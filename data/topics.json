@@ -62,6 +62,24 @@
         "tool": "fuelwindow",
         "label": "How much would the fuel for my trip cost?",
         "help": "Enter your distance and fuel economy. Price the trip at one city’s monthly gasoline average, or compare two city-price scenarios."
+      },
+      {
+        "tool": "subscriptionaudit",
+        "label": "How much does a four-week subscription cost in a year?",
+        "help": "Compare four-week and calendar-month billing, then enter the charges from your own statements.",
+        "record": "four-week-billing"
+      },
+      {
+        "tool": "splittab",
+        "label": "Who owes whom after a weekend trip?",
+        "help": "Follow the shared-expense example and try a different payer or split. Names and amounts stay in the browser.",
+        "record": "weekend-away"
+      },
+      {
+        "tool": "budgetmirror",
+        "record": "british-columbia",
+        "label": "Where does my household income fall among BC households?",
+        "help": "Choose the family-unit group and income definition before comparing your amount with the published decile limits."
       }
     ]
   },
@@ -465,6 +483,12 @@
         "tool": "exportneighbours",
         "label": "Where does a province send its exports?",
         "help": "Choose a domestic export and compare trading destinations across the years covered."
+      },
+      {
+        "tool": "exportneighbours",
+        "label": "Where does Nova Scotia export live, fresh or chilled lobster?",
+        "help": "Compare the shares of the leading markets through the latest published trade month and reopen that exact selection.",
+        "record": "ns-lobster"
       }
     ]
   },
@@ -528,6 +552,23 @@
         "record": "ontario",
         "label": "How much did the same three groceries cost in Ontario a year apart?",
         "help": "See which item moved the cost of butter, bread and eggs. Open the calculator to change the basket when planning your own groceries."
+      },
+      {
+        "tool": "drawledger",
+        "label": "What CRS score did a particular Express Entry round require?",
+        "help": "Find the round number and invitation category in IRCC’s history, then open the original instructions."
+      },
+      {
+        "tool": "lmiatrail",
+        "label": "Which employers received LMIA approvals for cooks?",
+        "help": "Search the published employer and occupation rows, and compare the number of approved positions by quarter.",
+        "record": "noc-63200"
+      },
+      {
+        "tool": "housing-pulse",
+        "record": "rent-increase-rules",
+        "label": "What rent increase and notice rules apply where I live?",
+        "help": "Compare the four covered provinces and follow the tenancy office’s rule for your lease, separate from local market rents."
       }
     ]
   },
@@ -556,6 +597,36 @@
           "slug": "booking-july-rv-campsites-in-nova-scotia",
           "label": "Compare July weekend RV bookings at Rissers Beach and Graves Island"
         }
+      },
+      {
+        "tool": "firefootprints",
+        "record": "kelowna-bc",
+        "label": "Which mapped fire perimeters are near Kelowna?",
+        "help": "See the fire years and distances to the community reference point, then check the official current notices before your trip."
+      }
+    ]
+  },
+  "canadian-public-disclosures": {
+    "title": "Follow federal funding, employer approvals and House debates",
+    "intro": "Start with a recipient, an employer or something said in Parliament. Each tool links the published record and identifies what its count represents.",
+    "tasks": [
+      {
+        "tool": "granttrail",
+        "label": "Which organizations received Sport Support Program funding?",
+        "help": "Filter agreement disclosures by place and recipient. Amendments are identified on their own rows.",
+        "record": "sport-support"
+      },
+      {
+        "tool": "lmiatrail",
+        "label": "Which Ontario employers appear in positive LMIA records?",
+        "help": "Compare approved positions across quarters. An LMIA approval does not establish that a person was hired.",
+        "record": "ontario"
+      },
+      {
+        "tool": "hansardlines",
+        "label": "Who used the word “housing” in recent House debates?",
+        "help": "Compare occurrences by sitting and open the original paragraph to read the speaker in context.",
+        "record": "housing"
       }
     ]
   }

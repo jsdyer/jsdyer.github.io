@@ -451,10 +451,19 @@
         ],
         "label": "Source retrieved",
         "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/census-lens/data/age-estimates.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Metropolitan age estimates retrieved"
       }
     ],
     "collection_steps": [
-      "Retrieve and check source files"
+      "Retrieve and check source files",
+      "Retrieve July 1 metropolitan population estimates"
     ]
   },
   "jsdyer/chargegaps/pages.yml": {
@@ -2799,6 +2808,102 @@
     ],
     "collection_steps": [
       "Refresh Bank of Canada annual rates"
+    ]
+  },
+  "jsdyer/collisionledger/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/collisionledger/data/edition.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "precision": "date",
+        "label": "Data retrieved",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Check Transport Canada source records"
+    ]
+  },
+  "jsdyer/drawledger/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/drawledger/data/edition.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "precision": "date",
+        "label": "Data retrieved",
+        "max_age_seconds": 259200
+      }
+    ],
+    "collection_steps": [
+      "Check IRCC source records"
+    ]
+  },
+  "jsdyer/firefootprints/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/firefootprints/data/status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Archive checked",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Check NRCan mapped fire archive"
+    ]
+  },
+  "jsdyer/granttrail/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/granttrail/data/manifest.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Federal disclosures checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Refresh official public data"
+    ]
+  },
+  "jsdyer/hansardlines/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/hansardlines/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "date",
+        "label": "Source checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Check House of Commons debate XML"
+    ]
+  },
+  "jsdyer/lmiatrail/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/lmiatrail/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "ESDC workbooks checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Check ESDC positive LMIA workbooks"
     ]
   }
 }

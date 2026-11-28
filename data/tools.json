@@ -3195,10 +3195,16 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation."
+      "note": "Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions."
     },
     "sync_manifest": true,
-    "task_label": "Aviation Occurrence Report Search"
+    "task_label": "Aviation Occurrence Report Search",
+    "use_cases": [
+      {
+        "title": "Find Canadian transportation occurrence data",
+        "path": "occurrences.html"
+      }
+    ]
   },
   {
     "id": "lightkeeper",
@@ -3839,7 +3845,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Compare filings or official annual rates for selected regions, then export the same range as CSV. Incomplete years stay blank, and consumer and business rates use different denominators, so compare like measures."
+      "note": "Compare filings or official annual rates for selected regions, then export the same range as CSV. Incomplete years stay blank, and consumer and business rates use different denominators, so compare like measures. The mortgage arrears section links to CMHC’s quarterly Equifax table for selected metro areas and explains its denominator. Housing Pulse links let you look up rents in the same market."
     },
     "sync_manifest": true,
     "task_label": "Canadian Insolvency Statistics",
@@ -5357,7 +5363,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select a dot on the junction map or search by road name. Choose a Langley junction and compare annual averages on either side of a reference year. Douglas Crescent at 203 Street and 56 Avenue at 201A Street have linked, completed city projects. The project year is excluded from both periods. Counts represent crashes reported to ICBC, and the view shows how many years support each average."
+      "note": "Select a dot on the junction map or search by road name. Choose a Langley junction and compare annual averages on either side of a reference year. Douglas Crescent at 203 Street and 56 Avenue at 201A Street have linked, completed city projects. The project year is excluded from both periods. Counts represent crashes reported to ICBC, and the view shows how many years support each average. Open the British Columbia profile in Collision Ledger to compare annual provincial road death and injury rates with Canada."
     },
     "task_label": "Langley Intersection Crash History",
     "result_directory": {
@@ -5528,13 +5534,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Route 555 on fall weekdays or browse the published route records. Each profile compares the same peaks across years, links to exact interactive selections and shows annual boardings from TransLink’s companion table. The three-route tour moves from directional comparisons to a combined route whose annual series is available even though its peak directions are missing."
+      "note": "Start with Route 555 on fall weekdays or browse the published route records. Each profile compares the same peaks across years, links to exact interactive selections and shows annual boardings from TransLink’s companion table. The three-route tour moves from directional comparisons to a combined route whose annual series is available even though its peak directions are missing. A separate transit route compass compares the alignment of Toronto subway lines or a GTFS feed opened locally. The published schedule shapes are weighted by length."
     },
     "task_label": "Metro Vancouver Peak Bus Passenger Patterns",
     "result_directory": {
       "path": "records/",
       "title": "Metro Vancouver bus route loads and peak comparisons"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Explore transit shape directions",
+        "path": "compass.html"
+      }
+    ]
   },
   {
     "id": "postmarkplaces",
@@ -6322,7 +6334,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up the tugboat challenge to find the roughly $193,000 on page 2 of the May 22 email. The department measured costs through March 31, and the reply came 71 days after the question."
+      "note": "Look up the tugboat challenge to find the roughly $193,000 on page 2 of the May 22 email. The department measured costs through March 31, and the reply came 71 days after the question. Hansard Lines provides the companion search for an exact phrase in House chamber debates."
     },
     "task_label": "House of Commons Committee Answer Search"
   },
@@ -7142,7 +7154,7 @@
   {
     "id": "census-lens",
     "title": "Census Lens",
-    "description": "Compare two Canadian communities on population, housing, income, education and language using the 2021 Census.",
+    "description": "Compare 2021 Census community profiles or see how the numbers of children and seniors changed across Canadian metropolitan areas.",
     "category": "explorers",
     "tags": [
       "census",
@@ -7158,7 +7170,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s 2021 Census Profile supplies 16 indicators for communities, metropolitan areas, provinces and territories across Canada.",
+      "detail": "Statistics Canada’s 2021 Census Profile supplies community indicators. Table 17-10-0148-01 supplies annual July 1 age estimates for metropolitan areas and agglomerations.",
       "cadence": "Quarterly",
       "probes": [
         {
@@ -7186,14 +7198,39 @@
           ],
           "label": "Coverage",
           "value": "2016–2021"
+        },
+        {
+          "url": "https://coolcode.ca/census-lens/data/age-estimates.json",
+          "path": [
+            "checked"
+          ],
+          "label": "Metropolitan estimates checked",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "areas"
+          },
+          "value": "2026-11-28",
+          "count": 152
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share."
+      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The release calendar identifies the first scheduled 2026 Census counts."
     },
-    "task_label": "Canadian Community Census Comparison"
+    "task_label": "Canadian Community Census Comparison",
+    "result_directory": {
+      "path": "ages/",
+      "title": "Children and seniors by Canadian metropolitan area"
+    },
+    "use_cases": [
+      {
+        "title": "2026 Census release dates by topic",
+        "path": "2026-release-calendar.html"
+      }
+    ]
   },
   {
     "id": "housing-pulse",
@@ -7255,7 +7292,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately."
+      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents."
     },
     "task_label": "Canadian Rent, Earnings and Housing Construction",
     "result_directory": {
@@ -8176,9 +8213,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a province, product and month to see where its domestic exports went. Compare a single month or January through the selected month with the same period one year earlier. Follow one destination’s share across months, inspect the CAD values behind the chart, or download every destination in your comparison. The Nova Scotia preset covers live, fresh or chilled lobster. The British Columbia preset covers five softwood lumber codes."
+      "note": "Choose a province, product and month to see where its domestic exports went. Compare a single month or January through the selected month with the same period one year earlier. Follow one destination’s share across months, inspect the CAD values behind the chart, or download every destination in your comparison. The Nova Scotia preset covers live, fresh or chilled lobster. The British Columbia preset covers five softwood lumber codes. Destination guides rank each place’s year-to-date markets and reopen the same product and period in the explorer."
     },
-    "task_label": "Canadian Provincial Exports by Destination"
+    "task_label": "Canadian Provincial Exports by Destination",
+    "result_directory": {
+      "path": "markets/",
+      "title": "Canadian export destinations by province and product"
+    }
   },
   {
     "id": "metroeconomy",
@@ -8487,7 +8528,7 @@
       ]
     },
     "readme": {
-      "note": "Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting."
+      "note": "Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Contract Awards and Amendments"
@@ -10888,13 +10929,17 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice."
+      "note": "Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule."
     },
     "task_label": "Canadian Business Day Calculator",
     "use_cases": [
       {
         "title": "How Many Business Days Are in the Next 30 Days in BC?",
         "path": "bc-business-days.html"
+      },
+      {
+        "title": "Find your three-paycheque months",
+        "path": "paydays.html"
       }
     ]
   },
@@ -11408,7 +11453,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling."
+      "note": "Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling. The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities."
     },
     "task_label": "BC Parks Advisories, Facilities and Gate Dates",
     "result_directory": {
@@ -12302,7 +12347,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Wage Window includes every occupation-region row in the ESDC Job Bank wage download, including unavailable estimates. Search by English/French occupation title or NOC code, compare any two regions, inspect low/median/high wages and their own reference periods, or compare a gross offer using your paid hours and weeks. Annual source wages remain annual; missing values stay missing. Optional private comparisons preserve the selected edition and assumptions, survive refreshes and export/import as JSON; current comparisons also export CSV. The official release is checked weekly; failed downloads retain the previous good edition with its original successful check date. Wage guides for provinces and territories show selected local and national medians with each row’s reference period. An example translates $30/hour from a year earlier into the latest CPI month. For territories the CPI applies to the named capital only. Each occupation opens directly in the calculator with the same geography, and the inflation example links to its exact months. The raise calculator compares your old and current hourly-equivalent pay with all-items CPI for the exact selected province and months. Separate hours and weeks prevent a longer work week from masquerading as a raise."
+      "note": "Wage Window includes every occupation-region row in the ESDC Job Bank wage download, including unavailable estimates. Search by English/French occupation title or NOC code, compare any two regions, inspect low/median/high wages and their own reference periods, or compare a gross offer using your paid hours and weeks. Annual source wages remain annual; missing values stay missing. Optional private comparisons preserve the selected edition and assumptions, survive refreshes and export/import as JSON; current comparisons also export CSV. The official release is checked weekly; failed downloads retain the previous good edition with its original successful check date. Wage guides for provinces and territories show selected local and national medians with each row’s reference period. An example translates $30/hour from a year earlier into the latest CPI month. For territories the CPI applies to the named capital only. Each occupation opens directly in the calculator with the same geography, and the inflation example links to its exact months. The raise calculator compares your old and current hourly-equivalent pay with all-items CPI for the exact selected province and months. Separate hours and weeks prevent a longer work week from masquerading as a raise. Look up published LMIA approvals for cooks alongside the Job Bank wage estimates."
     },
     "task_label": "Compare Canadian Wages and Purchasing Power",
     "use_cases": [
@@ -12546,7 +12591,7 @@
   {
     "id": "budgetmirror",
     "title": "Budget Mirror",
-    "description": "Compare your household spending with published Canadian averages, privately in your browser.",
+    "description": "Compare household spending with Canadian averages and look up income deciles for a family or individual in your province or territory.",
     "category": "money",
     "tags": [
       "Canada",
@@ -12560,13 +12605,43 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Statistics Canada household spending averages, with private comparisons calculated in your browser."
+      "detail": "Statistics Canada household spending averages and Canadian Income Survey decile limits, with private comparisons calculated in your browser.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Statistics Canada sources checked",
+          "url": "https://coolcode.ca/budgetmirror/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "profile_count"
+            ],
+            "unit": "spending profiles"
+          },
+          "value": "2026-11-28",
+          "count": 1147
+        },
+        {
+          "label": "Income decile reference year",
+          "url": "https://coolcode.ca/budgetmirror/data/income-deciles.json",
+          "path": [
+            "year"
+          ],
+          "value": "2024"
+        }
+      ]
     },
     "readme": {
-      "note": "Choose a published geography, income group, household type or tenure, then enter only the spending categories you know. Blank amounts are unknown, while zero means no spending; the comparison subtotal matches only entered categories with a published estimate. Survey-year averages are historical context, not recommended budgets or current prices."
+      "note": "Choose a published geography, income group, household type or tenure, then enter only the spending categories you know. Blank amounts are unknown, while zero means no spending; the comparison subtotal matches only entered categories with a published estimate. A separate income-decile lookup compares family or individual income with the latest Canadian Income Survey cutoffs for the selected area. Both comparisons run on this device."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Household Spending Comparison"
+    "task_label": "Canadian Household Spending Comparison",
+    "result_directory": {
+      "path": "income-deciles/",
+      "title": "Canadian income deciles by province, territory and family type"
+    }
   },
   {
     "id": "movebench",
@@ -12586,13 +12661,19 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Your private pay and cost scenarios, with separately labelled Statistics Canada provincial household-spending context."
+      "detail": "Your moving budget alongside Statistics Canada spending context and a dated comparison of official vehicle renewal fees."
     },
     "readme": {
-      "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. All salary comparisons are before income tax and payroll deductions; provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations."
+      "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. All salary comparisons are before income tax and payroll deductions; provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations. The vehicle-fee guide compares renewal bills and monthly allowances for the same car in five jurisdictions."
     },
     "sync_manifest": true,
-    "task_label": "Moving Cost and Job Offer Comparison"
+    "task_label": "Moving Cost and Job Offer Comparison",
+    "use_cases": [
+      {
+        "title": "Compare passenger car registration renewal fees",
+        "path": "vehicle-fees.html"
+      }
+    ]
   },
   {
     "id": "canadapulse",
@@ -13316,7 +13397,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose the country applying from and one of four IRCC country-based programs. The first result shows the latest retained value and IRCC source edition. Open the country comparison to see all four application types together, with dated changes from a prior edition around four weeks earlier. Review earlier observations with source links, download the selected history as CSV, or subscribe to its RSS change feed. A point is an observed estimate, never an individual completion date."
+      "note": "Choose the country applying from and one of four IRCC country-based programs. The first result shows the latest retained value and IRCC source edition. Open the country comparison to see all four application types together, with dated changes from a prior edition around four weeks earlier. Review earlier observations with source links, download the selected history as CSV, or subscribe to its RSS change feed. A point is an observed estimate, never an individual completion date. For permanent residence invitation rounds, the main page and country directory link to Draw Ledger’s national draw and cut-off score history."
     },
     "use_cases": [
       {
@@ -13794,8 +13875,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a Canadian industry and region, then enter annual revenue and expenses to compare a profit margin privately. In 2024, the 7,546 businesses in the photographic services cohort averaged $142,100 in revenue and $49,300 in net profit. Open a profile for quality grades, revenue quartiles and the original ISED files."
-    }
+      "note": "Choose a Canadian industry and region, then enter annual revenue and expenses to compare a profit margin privately. In 2024, the 7,546 businesses in the photographic services cohort averaged $142,100 in revenue and $49,300 in net profit. Open a profile for quality grades, revenue quartiles and the original ISED files. Compare standard incorporation fees for a numbered or named company federally, in British Columbia, Ontario or Nova Scotia."
+    },
+    "use_cases": [
+      {
+        "title": "Compare incorporation filing fees",
+        "path": "fees.html"
+      }
+    ]
   },
   {
     "id": "mainstreetcensus",
@@ -14018,6 +14105,399 @@
     "sync_manifest": true,
     "readme": {
       "note": "Start with nursing in Nova Scotia and British Columbia, then change the places, field or academic year. Open a place’s tuition history to inspect the reported fees and preliminary years. The graduate-income comparison uses earlier Canadian undergraduate degree cohorts and broader fields, each labelled with the graduation year and constant-dollar basis."
+    }
+  },
+  {
+    "id": "lmiatrail",
+    "title": "LMIA Trail",
+    "description": "Look up employers, occupations and business locations in Canada’s quarterly positive LMIA records.",
+    "category": "disclosures",
+    "tags": [
+      "LMIA",
+      "employers",
+      "temporary foreign workers",
+      "occupations",
+      "Canada"
+    ],
+    "icon": "file-check-2",
+    "url": "/lmiatrail/",
+    "source": "https://github.com/jsdyer/lmiatrail",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Employment and Social Development Canada publishes quarterly lists of approved LMIAs and positions by employer, occupation and business location.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "ESDC workbooks checked",
+          "url": "https://coolcode.ca/lmiatrail/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "row_count"
+            ],
+            "unit": "published rows"
+          },
+          "value": "2026-11-28",
+          "count": 37149
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "LMIA records by place, occupation and quarter"
+    },
+    "task_label": "Canadian LMIA Employer Lookup",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit."
+    }
+  },
+  {
+    "id": "granttrail",
+    "title": "Grant Trail",
+    "description": "Look up who received federal grants and contributions in selected Canadian programs. Search a recipient, city, riding or agreement number.",
+    "category": "disclosures",
+    "tags": [
+      "federal grants",
+      "contributions",
+      "recipients",
+      "sport funding",
+      "economic development",
+      "Canada"
+    ],
+    "icon": "history",
+    "url": "/granttrail/",
+    "source": "https://github.com/jsdyer/granttrail",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Selected federal grant and contribution disclosures from the Government of Canada, including recipient locations and reported amendments.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Federal disclosures checked",
+          "url": "https://coolcode.ca/granttrail/data/manifest.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "source_rows"
+            ],
+            "unit": "disclosure records"
+          },
+          "value": "2026-11-28",
+          "count": 6530
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "collections/",
+      "title": "Federal grant disclosures by collection and recipient province"
+    },
+    "task_label": "Search Federal Grants and Contributions",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding."
+    }
+  },
+  {
+    "id": "hansardlines",
+    "title": "Hansard Lines",
+    "description": "Find a word or phrase in recent Canadian House of Commons debates, compare its use by sitting or speaker, and read the exchanges in the official Hansard.",
+    "category": "disclosures",
+    "tags": [
+      "Hansard",
+      "House of Commons",
+      "Canadian Parliament",
+      "speeches",
+      "MPs",
+      "phrase frequency"
+    ],
+    "icon": "mic-vocal",
+    "url": "/hansardlines/",
+    "source": "https://github.com/jsdyer/hansardlines",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "House of Commons English Hansard XML supplies the speakers, debate text and links to the official transcript for each sitting.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/hansardlines/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "interventions"
+            ],
+            "unit": "interventions"
+          },
+          "value": "2026-11-28",
+          "count": 6092
+        },
+        {
+          "label": "Sitting dates",
+          "url": "https://coolcode.ca/hansardlines/data/status.json",
+          "path": [
+            "start"
+          ],
+          "end_path": [
+            "end"
+          ],
+          "value": "2026-10-26–2026-11-27"
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "phrases/",
+      "title": "Phrases in recent Canadian House debates"
+    },
+    "task_label": "Search Phrases in House of Commons Debates",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search consecutive words across the most recent 20 numbered sittings available in the current session of the Canadian House of Commons. Each result opens the official speaker turn. Compare mentions per 10,000 words and filter by sitting, recorded party or speaker. The English edition includes translated remarks. Published phrase reports work without JavaScript."
+    }
+  },
+  {
+    "id": "drawledger",
+    "title": "Draw Ledger",
+    "description": "Look up Canadian Express Entry invitations, compare CRS cut-offs within a round type, and read the original IRCC instructions.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "immigration",
+      "Express Entry",
+      "CRS",
+      "IRCC"
+    ],
+    "icon": "calendar-days",
+    "url": "/drawledger/",
+    "source": "https://github.com/jsdyer/drawledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "IRCC publishes invitations, CRS cut-offs and tie-break dates for Express Entry rounds.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/drawledger/data/edition.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "rounds"
+          },
+          "value": "2026-11-28",
+          "count": 457
+        },
+        {
+          "label": "Coverage",
+          "url": "https://coolcode.ca/drawledger/data/edition.json",
+          "path": [
+            "start"
+          ],
+          "end_path": [
+            "end"
+          ],
+          "value": "2015-01-31–2026-11-26"
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "rounds/",
+      "title": "Express Entry rounds and category histories"
+    },
+    "task_label": "Express Entry Invitation Rounds and CRS Cut-offs",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare cut-offs for rounds with the same IRCC program or category version, then open a draw to see its invitation count, published tie-break and ministerial instructions. Search a round number such as 91a to find decisions made on the same date."
+    }
+  },
+  {
+    "id": "collisionledger",
+    "title": "Collision Ledger",
+    "description": "Compare road collision fatality and injury rates in Canadian provinces and territories by year, population, distance driven or licensed drivers.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "road safety",
+      "injuries",
+      "provinces",
+      "Transport Canada"
+    ],
+    "icon": "signpost-big",
+    "url": "/collisionledger/",
+    "source": "https://github.com/jsdyer/collisionledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Transport Canada publishes annual road casualty rates using three different denominators.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/collisionledger/data/edition.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "jurisdiction-years"
+          },
+          "value": "2026-11-28",
+          "count": 84
+        },
+        {
+          "label": "Coverage",
+          "url": "https://coolcode.ca/collisionledger/data/edition.json",
+          "path": [
+            "start"
+          ],
+          "end_path": [
+            "end"
+          ],
+          "value": "2019–2024"
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Road casualty rates by province and territory"
+    },
+    "task_label": "Compare Canadian Road Collision Rates",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose a province or territory, then switch between rates per resident, distance driven and licensed driver. Each place has a history with the matching national rate, a link to the annual report and available reporting notes."
+    }
+  },
+  {
+    "id": "firefootprints",
+    "title": "Fire Footprints",
+    "description": "Find historical wildfire perimeters within 25 km of a Canadian community. See when they were mapped, their closest distance and the cause recorded by the fire agency.",
+    "category": "places",
+    "tags": [
+      "wildfire history",
+      "Canada",
+      "fire perimeters",
+      "Canadian National Fire Database",
+      "wildland fire",
+      "fire causes",
+      "Natural Resources Canada"
+    ],
+    "icon": "map-pin",
+    "url": "/firefootprints/",
+    "source": "https://github.com/jsdyer/firefootprints",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Natural Resources Canada’s Canadian National Fire Database supplies fire perimeters and agency cause codes. Federal geographical names supply the community reference points.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Archive checked",
+          "url": "https://coolcode.ca/firefootprints/data/status.json",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "mapped fire records"
+          },
+          "value": "2026-11-28",
+          "count": 914
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Wildfire history by Canadian community"
+    },
+    "task_label": "Explore Wildfire History Near Canadian Communities",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose a Canadian community to see which mapped fire perimeters reached within 25 km of its federal place-name point since 2000. Compare the nearest distances, agency cause codes and whole-polygon areas, or filter the footprint diagram by year. Source submissions and size thresholds vary by agency. Missing records cannot establish that no fires occurred. Each place page links its reference point, the national archive and the agency coverage notes."
+    }
+  },
+  {
+    "id": "subscriptionaudit",
+    "title": "Subscription Audit",
+    "description": "Add recurring bills to see what you spend per month, per year and each time you use a subscription.",
+    "category": "money",
+    "tags": [
+      "subscriptions",
+      "recurring bills",
+      "annual cost",
+      "cost per use",
+      "budget"
+    ],
+    "icon": "wallet",
+    "url": "/subscriptionaudit/",
+    "source": "https://github.com/jsdyer/subscriptionaudit",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Totals use the amounts, billing cycles and usage you enter."
+    },
+    "result_directory": {
+      "path": "examples/",
+      "title": "Subscription budget examples"
+    },
+    "task_label": "Calculate Subscription Costs and Cost per Use",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary."
+    }
+  },
+  {
+    "id": "splittab",
+    "title": "Split Tab",
+    "description": "Enter who paid for shared expenses and who took part. See each person’s share and the transfers that settle the bill.",
+    "category": "money",
+    "tags": [
+      "bill splitting",
+      "shared expenses",
+      "roommates",
+      "trip costs",
+      "settle up"
+    ],
+    "icon": "receipt-text",
+    "url": "/splittab/",
+    "source": "https://github.com/jsdyer/splittab",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Shares and transfers are calculated from the names and expense amounts you enter."
+    },
+    "result_directory": {
+      "path": "examples/",
+      "title": "Shared expense examples"
+    },
+    "task_label": "Split Shared Bills and Trip Expenses",
+    "sync_manifest": true,
+    "readme": {
+      "note": "Add the people sharing costs, then record each expense, its payer and the people sharing it. Shares use whole cents. Leftover cents go to participants in group order. The settlement combines balances across all expenses."
     }
   }
 ]

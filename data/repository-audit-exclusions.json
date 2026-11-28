@@ -36,12 +36,6 @@
     "reviewed_at": "2026-11-23"
   },
   {
-    "repo": "liminal-hacker",
-    "status": "personal-or-business-site",
-    "reason": "Separate personal or business website, not a standalone CoolCode utility.",
-    "reviewed_at": "2026-11-23"
-  },
-  {
     "repo": "slash-access",
     "status": "personal-or-business-site",
     "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -88,5 +82,11 @@
     "status": "template",
     "reason": "Contains the uninitialized CoolCode browser tool template.",
     "reviewed_at": "2026-11-27"
+  },
+  {
+    "repo": "jsdyer",
+    "status": "personal-or-business-site",
+    "reason": "GitHub account profile README for the site author.",
+    "reviewed_at": "2026-11-28"
   }
 ]

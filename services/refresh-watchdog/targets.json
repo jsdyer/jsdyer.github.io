@@ -752,10 +752,19 @@
           ],
           "label": "Source retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/census-lens/data/age-estimates.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "date",
+          "label": "Metropolitan age estimates retrieved"
         }
       ],
       "collection_steps": [
-        "Retrieve and check source files"
+        "Retrieve and check source files",
+        "Retrieve July 1 metropolitan population estimates"
       ]
     },
     {
@@ -930,6 +939,29 @@
           "label": "Data retrieved",
           "precision": "date"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/collisionledger",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "43 14 1 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/collisionledger/data/edition.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "precision": "date",
+          "label": "Data retrieved",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Check Transport Canada source records"
       ]
     },
     {
@@ -1161,6 +1193,29 @@
       ]
     },
     {
+      "repo": "jsdyer/drawledger",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "37 16 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/drawledger/data/edition.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "precision": "date",
+          "label": "Data retrieved",
+          "max_age_seconds": 259200
+        }
+      ],
+      "collection_steps": [
+        "Check IRCC source records"
+      ]
+    },
+    {
       "repo": "jsdyer/drivecohort",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -1382,6 +1437,29 @@
           "label": "Data retrieved",
           "precision": "timestamp"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/firefootprints",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "27 13 12 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/firefootprints/data/status.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "date",
+          "label": "Archive checked",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Check NRCan mapped fire archive"
       ]
     },
     {
@@ -1727,6 +1805,29 @@
       ]
     },
     {
+      "repo": "jsdyer/granttrail",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 15 * * 5"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/granttrail/data/manifest.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Federal disclosures checked",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Refresh official public data"
+      ]
+    },
+    {
       "repo": "jsdyer/grid-dark",
       "branch": "main",
       "workflow": "pages.yml",
@@ -1805,6 +1906,29 @@
           "label": "Photo index retrieved",
           "precision": "date"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/hansardlines",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "47 10 * * 6"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/hansardlines/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "date",
+          "label": "Source checked",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Check House of Commons debate XML"
       ]
     },
     {
@@ -2302,6 +2426,29 @@
           "label": "Data retrieved",
           "precision": "date"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/lmiatrail",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "23 9 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/lmiatrail/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "ESDC workbooks checked",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Check ESDC positive LMIA workbooks"
       ]
     },
     {
