@@ -61,7 +61,9 @@ class SearchFilesTests(unittest.TestCase):
         self.assertEqual(source_check_time("38 9 * * 3"), "Each Wednesday at 09:38 UTC")
         self.assertEqual(source_check_time("24 14 6 * *"), "Day 6 of each month at 14:24 UTC")
         self.assertEqual(source_check_time("31 9 5,20 * *"), "Days 5 and 20 of each month at 09:31 UTC")
-        for unsupported in ("0 36 * * *", "9 8 5 * 3", "0 */6 * * *", "31 9 5,32 * *"):
+        self.assertEqual(source_check_time("17 * * * *"), "Hourly at :17 UTC")
+        self.assertEqual(source_check_time("29 */6 * * *"), "Daily at 00:29, 06:29, 12:29, 18:29 UTC")
+        for unsupported in ("0 36 * * *", "9 8 5 * 3", "0 */0 * * *", "60 * * * *", "31 9 5,32 * *"):
             self.assertIsNone(source_check_time(unsupported))
 
     def test_multi_file_dataset_links_to_explanatory_download_section(self):

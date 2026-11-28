@@ -4942,9 +4942,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "One 454 g butter, one 675 g white bread and a dozen eggs totalled $9.69 in September 2017 and $13.99 in September 2026 at Canadian scanner averages. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage."
+      "note": "Open a province basket page to compare the same three packages with the previous year, then adjust the basket in the calculator. One 454 g butter, one 675 g white bread and a dozen eggs totalled $9.69 in September 2017 and $13.99 in September 2026 at Canadian scanner averages. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage."
     },
-    "task_label": "Canadian Grocery Basket and Coffee Price History"
+    "task_label": "Canadian Grocery Basket and Coffee Price History",
+    "result_directory": {
+      "path": "provinces/",
+      "title": "Grocery basket prices by province"
+    }
   },
   {
     "id": "bridgeledger",
@@ -5364,7 +5368,7 @@
   {
     "id": "parkvisits",
     "title": "Park Visits",
-    "description": "Compare annual visits at Parks Canada places across the country using trend lines and fiscal-year comparisons.",
+    "description": "Compare annual Parks Canada attendance for two sites, or start with a pair of national parks in the same province.",
     "category": "explorers",
     "tags": [
       "places",
@@ -5411,13 +5415,22 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Fort Langley and Halifax Citadel, pick a fiscal year, then compare their trend lines, year bars and full annual table. Counts represent visits and can include repeat visitors. Try Jasper and Gros Morne, or the northern parks Aulavik and Ivvavik."
+      "note": "Choose a regional pair such as Banff and Jasper or Fundy and Kouchibouguac to see their latest comparable counts, then open the same parks and year in the chart. You can change either park and share the resulting URL. The annual tables distinguish reporting gaps, temporary closures and recorded zeros."
     },
     "task_label": "Parks Canada Visitor Statistics",
     "result_directory": {
       "path": "places/",
-      "title": "Parks Canada attendance by park and historic site"
-    }
+      "title": "Parks Canada attendance by park and historic site",
+      "additional_paths": [
+        "comparisons/"
+      ]
+    },
+    "use_cases": [
+      {
+        "title": "Compare two national parks by province",
+        "path": "comparisons/"
+      }
+    ]
   },
   {
     "id": "streetworkdiary",
@@ -5801,7 +5814,7 @@
   {
     "id": "sunledger",
     "title": "Sun Ledger",
-    "description": "Compare the solar energy reaching Langley and Halifax by month and year, alongside NASA’s clear-sky estimate.",
+    "description": "Compare monthly solar energy in six Canadian cities, see how winter compares with summer and explore NASA’s clear-sky estimates.",
     "category": "field-kit",
     "tags": [
       "solar energy",
@@ -5810,7 +5823,11 @@
       "Halifax",
       "sunlight",
       "climate",
-      "science"
+      "science",
+      "Calgary",
+      "Winnipeg",
+      "Toronto",
+      "Montréal"
     ],
     "icon": "lightbulb",
     "url": "/sunledger/",
@@ -5819,7 +5836,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "NASA POWER supplies monthly all-sky and clear-sky solar energy for grid areas around Langley, BC, and Halifax, NS.",
+      "detail": "NASA POWER provides monthly all-sky and clear-sky solar energy for grid areas around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -5834,7 +5851,7 @@
             ],
             "unit": "paired months"
           },
-          "value": "2026-11-24",
+          "value": "2026-11-28",
           "count": 307
         },
         {
@@ -5852,9 +5869,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In the 2001–2020 average, December brings 0.68 kWh/m²/day to Langley and 1.14 to Halifax. Select June to see the two sites nearly coincide, then open the monthly ledger to inspect the individual years."
+      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline."
     },
-    "task_label": "Langley and Halifax Solar Energy Comparison"
+    "task_label": "Monthly Solar Energy by Canadian City",
+    "result_directory": {
+      "path": "cities/",
+      "title": "Monthly solar energy profiles for six Canadian cities"
+    }
   },
   {
     "id": "planetpapers",
@@ -8276,14 +8297,21 @@
   {
     "id": "tidereceipt",
     "title": "Tide Receipt",
-    "description": "Save tomorrow’s tide predictions and compare them with measured water levels at Vancouver and Halifax.",
+    "description": "Compare saved hourly tide predictions with measured water levels at Canadian gauges from Vancouver to Charlottetown.",
     "category": "places",
     "tags": [
       "tides",
       "Vancouver",
       "Halifax",
       "water levels",
-      "forecasts"
+      "forecasts",
+      "Canadian tide gauges",
+      "predictions",
+      "Saint John",
+      "Charlottetown",
+      "Rimouski",
+      "Port aux Basques",
+      "Churchill"
     ],
     "icon": "history",
     "url": "/tidereceipt/",
@@ -8309,16 +8337,20 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-11-28 14:38 UTC",
-          "count": 81
+          "value": "2026-11-28 18:06 UTC",
+          "count": 94
         }
       ]
     },
     "readme": {
-      "note": "Choose a gauge and a saved receipt. A prediction of 3.2 m followed by a 3.5 m gauge reading gives a −0.3 m signed difference. That residual includes non-tidal effects and is not a storm-surge forecast score."
+      "note": "Choose a harbour to see how its latest measured water levels compared with predictions saved in advance. Each station summary links back to the gauge and the exact saved comparison. A prediction of 3.2 m followed by a 3.5 m gauge reading gives a −0.3 m signed difference. That residual includes non-tidal effects and is not a storm-surge forecast score."
     },
     "sync_manifest": true,
-    "task_label": "Vancouver and Halifax Tide Prediction Accuracy"
+    "task_label": "Canadian Tide Predictions and Gauge Readings",
+    "result_directory": {
+      "path": "stations/",
+      "title": "Canadian tide predictions and gauge readings by station"
+    }
   },
   {
     "id": "gridreceipt",
@@ -10162,7 +10194,7 @@
   {
     "id": "dockdiary",
     "title": "Dock Diary",
-    "description": "Find bike-share stations and compare how often bikes or return spaces were unavailable.",
+    "description": "Find bikes and return spaces in Vancouver, Toronto and Montréal, then compare a station’s saved readings by day and hour.",
     "category": "places",
     "tags": [
       "bike share",
@@ -10170,7 +10202,9 @@
       "Vancouver",
       "mobility",
       "availability",
-      "history"
+      "history",
+      "Toronto",
+      "Montréal"
     ],
     "icon": "bike",
     "url": "/dockdiary/",
@@ -10197,16 +10231,20 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-11-28 14:49 UTC",
-          "count": 262
+          "value": "2026-11-28 18:04 UTC",
+          "count": 1717
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a network and use **Fetch current availability**, then select a station to inspect bikes, return spaces and a weekday/hour heatmap. Vancouver starts with a real retained capture; the history grows through hourly scheduled checks. An empty heatmap cell means no observations, not uninterrupted availability. A percentage is the share of sampled, distinct observations with zero bikes or spaces, not the share of time unavailable and not a trip count. Download **Save diary JSON** before closing the tab to retain manual lookups; imports and comparisons stay local. Edit **web/config.json** to add tracked networks and their time zones, then run **Dock Diary · Capture, check and publish** to begin retaining them."
+      "note": "Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups."
     },
-    "task_label": "Bike Share Station Availability History"
+    "task_label": "Canadian Bike Share Station Availability",
+    "result_directory": {
+      "path": "cities/",
+      "title": "Bike-share station availability by Canadian city"
+    }
   },
   {
     "id": "buoybench",
@@ -10663,7 +10701,7 @@
   {
     "id": "restroomreach",
     "title": "Restroom Reach",
-    "description": "Find mapped toilets, inspect accessibility details and keep a dated local record.",
+    "description": "Find mapped washrooms in Metro Vancouver, Halifax, central Ottawa and central Winnipeg. Explore wheelchair access, changing tables and fees.",
     "category": "places",
     "tags": [
       "washrooms",
@@ -10672,7 +10710,9 @@
       "Langley",
       "Vancouver",
       "Halifax",
-      "public toilets"
+      "public toilets",
+      "Ottawa",
+      "Winnipeg"
     ],
     "icon": "map",
     "url": "/restroomreach/",
@@ -10691,7 +10731,7 @@
             "sourceUpdatedAt"
           ],
           "allow_unknown": true,
-          "value": "2026-07-15"
+          "value": "2026-11-28"
         },
         {
           "label": "Data retrieved",
@@ -10706,16 +10746,20 @@
             ],
             "unit": "mapped toilets"
           },
-          "value": "2026-11-23 11:36 UTC",
-          "count": 1285
+          "value": "2026-11-28 18:10 UTC",
+          "count": 1397
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a region, then filter wheelchair access, fees or changing tables. **Mapped yes** is a contributor’s report; **Not recorded** is a separate state. Expand **Sort by distance from a point** for coordinates or the Willoughby, Vancouver and Halifax presets. Distances are straight-line, not walking routes. Turn on **Show street map** only when you want background tiles. The capture date and OSM database edition are displayed separately: downloading an old source edition does not make the observations current. Export a receipt to retain the evidence outside this tab. A refresh collects all configured regions before publishing; a failed or incomplete region keeps the last good capture available."
+      "note": "Choose an area guide for Metro Vancouver and Langley, Halifax, central Ottawa or central Winnipeg. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. Distance sorting and the optional street map are available in the finder. A weekly refresh collects all configured regions before publishing. A failed or incomplete region keeps the last good capture available."
     },
-    "task_label": "Public Toilet and Accessibility Map"
+    "task_label": "Mapped Washrooms and Accessibility by Area",
+    "result_directory": {
+      "path": "areas/",
+      "title": "Mapped washroom guides by Canadian area"
+    }
   },
   {
     "id": "translationdesk",
@@ -12212,7 +12256,7 @@
   {
     "id": "wagewindow",
     "title": "Wage Window",
-    "description": "Compare Canadian wages and see whether your raise beat provincial inflation.",
+    "description": "Compare Canadian wages and check your raise against inflation in your province or territorial capital.",
     "category": "money",
     "tags": [
       "wages",
@@ -12228,20 +12272,49 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ESDC Job Bank wage benchmarks and Statistics Canada monthly provincial CPI support private pay comparisons.",
-      "cadence": "Weekly"
+      "detail": "ESDC Job Bank publishes wages by occupation and region. Monthly Statistics Canada CPI measures price change for Canada, the ten provinces and each territorial capital.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Job Bank wages checked",
+          "url": "https://coolcode.ca/wagewindow/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "occupation_count"
+            ],
+            "unit": "occupations"
+          },
+          "value": "2026-11-25",
+          "count": 516
+        },
+        {
+          "label": "Statistics Canada CPI checked",
+          "url": "https://coolcode.ca/wagewindow/data/cpi.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-11-25"
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Wage Window includes every occupation-region row in the ESDC Job Bank wage download, including unavailable estimates. Search by English/French occupation title or NOC code, compare any two regions, inspect low/median/high wages and their own reference periods, or compare a gross offer using your paid hours and weeks. Annual source wages remain annual; missing values stay missing. Optional private comparisons preserve the selected edition and assumptions, survive refreshes and export/import as JSON; current comparisons also export CSV. The official release is checked weekly; failed downloads retain the previous good edition with its original successful check date. The raise calculator compares your old and current hourly-equivalent pay with all-items CPI for the exact selected province and months. Separate hours and weeks prevent a longer work week from masquerading as a raise."
+      "note": "Wage Window includes every occupation-region row in the ESDC Job Bank wage download, including unavailable estimates. Search by English/French occupation title or NOC code, compare any two regions, inspect low/median/high wages and their own reference periods, or compare a gross offer using your paid hours and weeks. Annual source wages remain annual; missing values stay missing. Optional private comparisons preserve the selected edition and assumptions, survive refreshes and export/import as JSON; current comparisons also export CSV. The official release is checked weekly; failed downloads retain the previous good edition with its original successful check date. Wage guides for provinces and territories show selected local and national medians with each row’s reference period. An example translates $30/hour from a year earlier into the latest CPI month. For territories the CPI applies to the named capital only. Each occupation opens directly in the calculator with the same geography, and the inflation example links to its exact months. The raise calculator compares your old and current hourly-equivalent pay with all-items CPI for the exact selected province and months. Separate hours and weeks prevent a longer work week from masquerading as a raise."
     },
-    "task_label": "Did My Raise Beat Inflation?",
+    "task_label": "Compare Canadian Wages and Purchasing Power",
     "use_cases": [
       {
         "title": "Registered Nurse Wages in Halifax and the Lower Mainland",
         "path": "nurse-wages-halifax-lower-mainland.html"
       }
-    ]
+    ],
+    "result_directory": {
+      "path": "places/",
+      "title": "Wages and purchasing power by province and territory"
+    }
   },
   {
     "id": "carecompass",

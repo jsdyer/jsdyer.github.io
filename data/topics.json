@@ -251,6 +251,12 @@
         "label": "Which licensed Halifax child-care programs serve my child’s age?",
         "help": "Review the services each facility reports and open the local directory to shortlist providers and confirm spaces.",
         "record": "ns-halifax"
+      },
+      {
+        "tool": "tidereceipt",
+        "record": "halifax",
+        "label": "Which tidal water levels were predicted for Halifax?",
+        "help": "Each saved prediction has a capture time. The station page shows whether a quality-checked gauge observation is available for comparison."
       }
     ]
   },
@@ -327,6 +333,12 @@
         "label": "Which Golden Ears park notices affect my trip?",
         "help": "Check the dates, location and wording of each notice, then follow BC Parks for current conditions.",
         "record": "golden-ears-park"
+      },
+      {
+        "tool": "dockdiary",
+        "record": "vancouver",
+        "label": "When did my Vancouver bike-share station have a bike or a space to return one?",
+        "help": "Open a station to see the times it was observed. A saved count can help you compare patterns before checking the operator for current availability."
       }
     ]
   },
@@ -407,6 +419,12 @@
         "tool": "pantryprices",
         "label": "How has the price of ground coffee changed in my province?",
         "help": "Open Commodity to shelf and compare two provinces for the same 340 g package. Use the same base month to compare price changes with the Arabica benchmark."
+      },
+      {
+        "tool": "pantryprices",
+        "record": "alberta",
+        "label": "Which items changed the cost of this Alberta grocery basket?",
+        "help": "Compare the same package sizes a year apart. See how much of the total change came from each item, then adjust the basket."
       }
     ]
   },
@@ -498,6 +516,18 @@
         "label": "How have Canadian visa and permit estimates changed for applicants in India?",
         "help": "Compare visitor, study and work estimates for the same application country. Check the observation date and units before opening the official IRCC tool.",
         "record": "in"
+      },
+      {
+        "tool": "wagewindow",
+        "record": "ontario",
+        "label": "How does pay for my occupation in Ontario compare with Canada?",
+        "help": "Start with the published wage estimates, then choose your occupation and region. Check the reference period and whether the source reports hourly or annual pay."
+      },
+      {
+        "tool": "pantryprices",
+        "record": "ontario",
+        "label": "How much did the same three groceries cost in Ontario a year apart?",
+        "help": "See which item moved the cost of butter, bread and eggs. Open the calculator to change the basket when planning your own groceries."
       }
     ]
   },

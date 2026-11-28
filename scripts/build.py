@@ -317,7 +317,17 @@ def use_case_links(tool):
 
 
 def source_check_time(cron):
-    """Describe the daily, weekly and monthly schedules used by result collections."""
+    """Describe the source-check schedules used by result collections."""
+    repeating = re.fullmatch(r"(\d{1,2}) \*(?:/(\d{1,2}))? \* \* \*", cron)
+    if repeating:
+        minute = int(repeating[1])
+        step = int(repeating[2] or 1)
+        if minute > 59 or step < 1 or step > 23:
+            return None
+        if step == 1:
+            return f"Hourly at :{minute:02d} UTC"
+        hours = ", ".join(f"{hour:02d}:{minute:02d}" for hour in range(0, 24, step))
+        return f"Daily at {hours} UTC"
     match = re.fullmatch(r"(\d{1,2}) (\d{1,2}) (\*|\d{1,2}(?:,\d{1,2})*) \* (\*|[0-6])", cron)
     if not match:
         return None
