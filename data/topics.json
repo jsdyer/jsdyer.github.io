@@ -633,6 +633,18 @@
         "tool": "presencedays",
         "label": "Count your physical presence for Canadian citizenship",
         "help": "Check how trips abroad change the total credited days. Try the two-week and same-day trip example before entering your own dates."
+      },
+      {
+        "tool": "carecompass",
+        "record": "mb-winnipeg",
+        "label": "Find licensed child care in Winnipeg",
+        "help": "Compare publicly listed infant, nursery, preschool and school-age programs, check contact details and save a private shortlist."
+      },
+      {
+        "tool": "carecompass",
+        "record": "mb-brandon",
+        "label": "Look for child care in Brandon",
+        "help": "Browse providers in the provincial finder and follow each official listing to confirm openings and licence details."
       }
     ]
   },

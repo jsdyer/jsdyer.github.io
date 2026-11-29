@@ -12372,13 +12372,14 @@
   {
     "id": "carecompass",
     "title": "Care Compass",
-    "description": "Find child care by community or postal code in Alberta, British Columbia, New Brunswick, Nova Scotia, Ontario and Québec. Save a private shortlist or open your province or territory’s official finder.",
+    "description": "Find child care by community or postal code in Alberta, British Columbia, Manitoba, New Brunswick, Nova Scotia, Ontario and Québec. Save a private shortlist or open your province or territory’s official finder.",
     "category": "places",
     "tags": [
       "child care",
       "family",
       "Alberta",
       "British Columbia",
+      "Manitoba",
       "New Brunswick",
       "Nova Scotia",
       "Ontario",
@@ -12391,7 +12392,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Open provincial directories supply child-care contacts and services in six provinces. British Columbia includes dated vacancy indicators. Families elsewhere can use their official finder.",
+      "detail": "Provincial directories supply child-care contacts and services in seven provinces. British Columbia includes dated vacancy indicators. Manitoba preserves provider privacy choices. Families elsewhere can use their official finder.",
       "probes": [
         {
           "url": "https://coolcode.ca/carecompass/data/status.json",
@@ -12406,15 +12407,15 @@
             ],
             "unit": "facilities"
           },
-          "value": "2026-11-28 17:37 UTC",
-          "count": 20677
+          "value": "2026-11-29 02:17 UTC",
+          "count": 21916
         }
       ],
       "cadence": "Daily"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with a community, a postal code or a provider name. Open a community guide to see the published services near you. Save providers and contact notes privately on this device. A blank search opens on the search controls. British Columbia’s map covers licensed facilities receiving ministry funding. Its dated vacancy indicators come from that map. Ontario lists active centres and home child-care agency offices. Alberta lists programs in its quarterly publication. Québec lists operating CPEs and garderies by contact location. New Brunswick publishes language of service and licensed age-group capacities. Nova Scotia publishes licensed ages and program details. Published capacity describes authorized places. Call a provider to check openings and fees. Communities and postal codes use the addresses in each source. Some official records contain only a locality or the address of an agency. Use the provincial finder for the most recent information. Map points appear only where supplied. Search stays in the browser. Opening the map requests map tiles from OpenStreetMap."
+      "note": "Start with a community, a postal code or a provider name. Open a community guide to see the published services near you. Save providers and contact notes privately on this device. A blank search opens on the search controls. British Columbia’s map covers licensed facilities receiving ministry funding. Its dated vacancy indicators come from that map. Ontario lists active centres and home child-care agency offices. Alberta lists programs in its quarterly publication. Québec lists operating CPEs and garderies by contact location. Manitoba lists licensed, open centres, nursery schools and family or group homes, with the provider’s public contact details. Hidden locations remain limited to the published postal prefix. New Brunswick publishes language of service and licensed age-group capacities. Nova Scotia publishes licensed ages and program details. Published capacity describes authorized places. Call a provider to check openings and fees. Communities and postal codes use the addresses in each source. Some official records contain only a locality or the address of an agency. Use the provincial finder for the most recent information. Map points appear only where supplied. Search stays in the browser. Opening the map requests map tiles from OpenStreetMap."
     },
     "task_label": "Canadian Child Care Finder by Community and Postal Code",
     "result_directory": {
