@@ -701,6 +701,46 @@
           "slug": "finding-child-care-in-canadas-territories",
           "label": "How to read the three territorial child-care directories"
         }
+      },
+      {
+        "tool": "carecompass",
+        "record": "pe-charlottetown",
+        "label": "Find child-care centres in Charlottetown",
+        "help": "Browse the dated PEI centre index, read the published age groups and open official profiles for current details and waiting-list registration.",
+        "field_note": {
+          "slug": "finding-child-care-in-pei-and-saskatchewan",
+          "label": "How to use the PEI and Saskatchewan child-care listings"
+        }
+      },
+      {
+        "tool": "carecompass",
+        "record": "pe-summerside",
+        "label": "Find child-care centres in Summerside",
+        "help": "Build a contact shortlist from public PEI centre profiles. Check the browser-review date and confirm openings directly.",
+        "field_note": {
+          "slug": "finding-child-care-in-pei-and-saskatchewan",
+          "label": "How to use the PEI and Saskatchewan child-care listings"
+        }
+      },
+      {
+        "tool": "carecompass",
+        "record": "sk-saskatoon",
+        "label": "Find child-care centres in Saskatoon",
+        "help": "Find centre contacts and explicitly published infant-care categories. Family homes remain in the official provincial finder.",
+        "field_note": {
+          "slug": "finding-child-care-in-pei-and-saskatchewan",
+          "label": "How to use the PEI and Saskatchewan child-care listings"
+        }
+      },
+      {
+        "tool": "carecompass",
+        "record": "sk-regina",
+        "label": "Find child-care centres in Regina",
+        "help": "Compare centre listings, save private notes and ask providers about age groups, hours and openings.",
+        "field_note": {
+          "slug": "finding-child-care-in-pei-and-saskatchewan",
+          "label": "How to use the PEI and Saskatchewan child-care listings"
+        }
       }
     ]
   },

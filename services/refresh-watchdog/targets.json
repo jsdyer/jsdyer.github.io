@@ -706,11 +706,21 @@
         {
           "url": "https://coolcode.ca/carecompass/data/status.json",
           "json_path": [
-            "checked_at"
+            "automated_checked_at"
           ],
           "precision": "timestamp",
-          "label": "Complete child-care directories checked",
+          "label": "Oldest automated child-care source check",
           "max_age_seconds": 129600
+        },
+        {
+          "url": "https://coolcode.ca/carecompass/data/status.json",
+          "json_path": [
+            "reviewed_sources",
+            "pe"
+          ],
+          "precision": "timestamp",
+          "label": "PEI public registry browser review (manual)",
+          "max_age_seconds": 1209600
         }
       ],
       "collection_steps": [

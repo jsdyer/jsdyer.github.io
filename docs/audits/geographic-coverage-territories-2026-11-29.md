@@ -1,5 +1,7 @@
 # Care Compass territorial expansion · November 29, 2026
 
+Follow-up: [PEI and Saskatchewan added with source-specific coverage and review dates](geographic-coverage-pei-saskatchewan-2026-11-29.md). The two-province gap described below is the earlier rollout state.
+
 This continues the [Canada-first coverage audit](geographic-coverage-followup-2026-11-28.md).
 Tools whose purpose is deliberately local, including Camp Calendar, retain their
 existing subject. General directories expand when comparable, reusable data exists.
