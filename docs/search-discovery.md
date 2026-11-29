@@ -54,6 +54,8 @@ A topic task can also link to a worked Field Note using `field_note` with a `slu
 
 ## Review production search metadata
 
+The [November 28 production review](audits/search-discovery-2026-11-28.md) covers the current root metadata, sampled result sitemaps and the next group of result collections.
+
 The [November 26, 2026 production baseline](audits/search-inventory-2026-11-26.md) records the catalogue revision, observation window and page-by-page results. Run `python3 scripts/audit_search.py` for the initial HTML of public browser tools on coolcode.ca. For a small sample, use `python3 scripts/audit_search.py --tool fxreceipt --tool dnslens --candidate-budget 4`. The JSON report records the observation time, HTTP status, titles, descriptions, canonical targets, headings and indexing directives. It also identifies titles and headings that match the tool ID or recorded brand. A separate review flag identifies an exact match with the legacy catalogue title when a different task label or brand label is recorded. A short existing name can still be a good task label. Search Console and Bing Webmaster Tools provide separate evidence about indexing and traffic.
 
 The manual **Catalogue · Link audit** workflow can save this report as the **catalogue-search-inventory** artifact by selecting the **search_inventory** input. The regular link audit covers registered preset canonicals. The search inventory checks up to 32 additional native HTML links discovered directly on tool homepages. Eligible pages have a title, H1 and self-canonical URL. Review their working inputs, example and usefulness before registering them. Results apply to the fetched initial HTML and up to 384 KiB per page. Dynamic pages can expose additional material after JavaScript executes.

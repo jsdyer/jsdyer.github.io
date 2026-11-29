@@ -80,6 +80,11 @@
         "record": "british-columbia",
         "label": "Where does my household income fall among BC households?",
         "help": "Choose the family-unit group and income definition before comparing your amount with the published decile limits."
+      },
+      {
+        "tool": "tfsaroom",
+        "label": "Calculate your available TFSA contribution room",
+        "help": "Add up eligible room and contributions across your TFSAs. Use the worked example to see when withdrawals add room back."
       }
     ]
   },
@@ -160,6 +165,16 @@
         "record": "warnings",
         "label": "Has a regulator published a warning about this gambling domain?",
         "help": "Search the domain and open the regulator’s dated notice to check where it applies and what it says."
+      },
+      {
+        "tool": "domainsales",
+        "record": "canada",
+        "label": "Find reported domain sales with “Canada” in the name",
+        "help": "Compare placements and read the sample count beside the average price. Use the extension history for a different market view.",
+        "field_note": {
+          "slug": "reading-canadian-domain-sales",
+          "label": "See how a high-priced sale moves a keyword average"
+        }
       }
     ]
   },
@@ -357,6 +372,12 @@
         "record": "vancouver",
         "label": "When did my Vancouver bike-share station have a bike or a space to return one?",
         "help": "Open a station to see the times it was observed. A saved count can help you compare patterns before checking the operator for current availability."
+      },
+      {
+        "tool": "occurrenceatlas",
+        "record": "rail-british-columbia",
+        "label": "Read reported rail accidents and incidents in B.C.",
+        "help": "Compare the available counts and reported categories by year, then open the filtered explorer. Use Collision Ledger for separate road casualty rates."
       }
     ]
   },
@@ -569,6 +590,11 @@
         "record": "rent-increase-rules",
         "label": "What rent increase and notice rules apply where I live?",
         "help": "Compare the four covered provinces and follow the tenancy office’s rule for your lease, separate from local market rents."
+      },
+      {
+        "tool": "presencedays",
+        "label": "Count your physical presence for Canadian citizenship",
+        "help": "Check how trips abroad change the total credited days. Try the two-week and same-day trip example before entering your own dates."
       }
     ]
   },

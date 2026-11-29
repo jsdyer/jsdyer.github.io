@@ -12096,6 +12096,14 @@
       {
         "title": "Alderney Ferry Departures to Halifax",
         "path": "alderney-ferry.html"
+      },
+      {
+        "title": "Downtown Halifax Ferry Terminal Departures",
+        "path": "halifax-ferry-terminal.html"
+      },
+      {
+        "title": "Woodside Ferry Departures to Halifax",
+        "path": "woodside-ferry.html"
       }
     ]
   },
@@ -14522,7 +14530,14 @@
     "sync_manifest": true,
     "readme": {
       "note": "Choose 2026 and enter $2,000 of contributions and $1,000 of withdrawals in that year. The deposit reduces the 2026 room immediately. The eligible withdrawal appears as a January 2027 add-back. Use the opening-room option if your older transactions are already reconciled."
-    }
+    },
+    "task_label": "Canadian TFSA Contribution Room Calculator",
+    "use_cases": [
+      {
+        "path": "tfsa-withdrawal-next-year/",
+        "title": "When does a TFSA withdrawal add back contribution room?"
+      }
+    ]
   },
   {
     "id": "presencedays",
@@ -14546,7 +14561,14 @@
     "sync_manifest": true,
     "readme": {
       "note": "Load the example to see how a two-week trip and a same-day trip affect the five-year window. Departures and returns count as days in Canada when they fall inside the window. Move the application date to see earlier days age out and check the projected threshold."
-    }
+    },
+    "task_label": "Canadian Citizenship Physical Presence and Travel Day Calculator",
+    "use_cases": [
+      {
+        "path": "citizenship-travel-day-example/",
+        "title": "How do departure and return dates count toward citizenship?"
+      }
+    ]
   },
   {
     "id": "occurrenceatlas",
@@ -14588,7 +14610,12 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search for derailments in British Columbia or look for the Harbour Princess grounding in Burrard Inlet under Marine. Click an occurrence ID to show its source and share that record. Rail has thousands of rows, while the other modes currently show selected TSB records."
+      "note": "Search for derailments in British Columbia or look for the Harbour Princess grounding in Burrard Inlet under Marine. Click an occurrence ID to show its source and share that record. Rail has thousands of rows, while the other modes currently show selected TSB records. Explore the rail snapshot by province and open selected aviation, marine and pipeline records."
+    },
+    "task_label": "Search Canadian Rail, Marine, Aviation and Pipeline Occurrences",
+    "result_directory": {
+      "path": "records/",
+      "title": "Canadian rail summaries and selected transportation occurrences"
     }
   },
   {
@@ -14631,7 +14658,12 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose British Columbia and a date to inspect BC Hydro’s hourly control-area load. Switch to Nova Scotia or PEI and select wind generation. Each source has its own observation time and cadence, so compare like measurements within the same feed."
+      "note": "Choose British Columbia and a date to inspect BC Hydro’s hourly control-area load. Switch to Nova Scotia or PEI and select wind generation. Each source has its own observation time and cadence, so compare like measurements within the same feed. Read daily load summaries for provinces with sufficient published observations."
+    },
+    "task_label": "BC, Nova Scotia and PEI Electricity Load and Wind",
+    "result_directory": {
+      "path": "records/",
+      "title": "Provincial electricity demand histories"
     }
   },
   {
@@ -14673,7 +14705,12 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start at Saanich Inlet Sill (73 m), choose a January 2024 date, then switch between oxygen and temperature. Patricia Bay (89 m) offers a different historical deployment and its own DOI. Each chart plots the original observation times and keeps missing readings out of the range."
+      "note": "Start at Saanich Inlet Sill (73 m), choose a January 2024 date, then switch between oxygen and temperature. Patricia Bay (89 m) offers a different historical deployment and its own DOI. Each chart plots the original observation times and keeps missing readings out of the range. Read daily oxygen ranges for the two Ocean Networks Canada deployments."
+    },
+    "task_label": "Saanich Inlet Oxygen and Temperature Records",
+    "result_directory": {
+      "path": "records/",
+      "title": "Saanich Inlet dissolved oxygen deployment summaries"
     }
   },
   {
@@ -14714,7 +14751,12 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare .ca, .com, .games and .lol for the past year, then switch to all-time retail. Use “cloud” to see how recorded retail sales differ when the keyword is the whole name, at the start, at the end or in the middle."
+      "note": "Compare .ca, .com, .games and .lol for the past year, then switch to all-time retail. Use “cloud” to see how recorded retail sales differ when the keyword is the whole name, at the start, at the end or in the middle. Explore selected NameBio retail keywords and compare recorded sales by placement."
+    },
+    "task_label": "Reported Domain Sales by Extension and Keyword",
+    "result_directory": {
+      "path": "records/",
+      "title": "Domain keyword sales by position"
     }
   }
 ]
