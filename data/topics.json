@@ -211,7 +211,21 @@
         "tool": "postmarkplaces",
         "record": "names/langley-prairie",
         "label": "Which office used the Langley Prairie postmark?",
-        "help": "Compare the name on the envelope with the cancellation date. On May 16, 1911, one office became Murrayville and another took the Langley Prairie name."
+        "help": "Compare the name on the envelope with the cancellation date. On May 16, 1911, one office became Murrayville and another took the Langley Prairie name.",
+        "field_note": {
+          "slug": "langley-prairie-postmark-1911",
+          "label": "Which post office used the Langley Prairie postmark in 1911?"
+        }
+      },
+      {
+        "tool": "schoolhouseledger",
+        "record": "langley",
+        "label": "Langley school attendance series",
+        "help": "The provincial report lists 32 pupils enrolled at Langley and 23 at Langley East. On an average school day, roughly 20 and 13 pupils respectively were present.",
+        "field_note": {
+          "slug": "langley-school-attendance-1895",
+          "label": "How many pupils attended Langley and Langley East schools in 1894–95?"
+        }
       }
     ]
   },
@@ -234,7 +248,11 @@
         "tool": "stormtracks",
         "record": "dorian-2019",
         "label": "How high did Bedford Basin rise above the predicted tide during Dorian?",
-        "help": "Compare the time of the highest measured difference at Bedford Institute with the storm’s track. The record identifies the gauge, units and hours with observations."
+        "help": "Compare the time of the highest measured difference at Bedford Institute with the storm’s track. The record identifies the gauge, units and hours with observations.",
+        "field_note": {
+          "slug": "dorian-fiona-bedford-water-levels",
+          "label": "How far above predicted tide did Halifax Harbour rise during Dorian and Fiona?"
+        }
       },
       {
         "tool": "lakeprofiles",
@@ -290,6 +308,26 @@
         "record": "halifax",
         "label": "Which tidal water levels were predicted for Halifax?",
         "help": "Each saved prediction has a capture time. The station page shows whether a quality-checked gauge observation is available for comparison."
+      },
+      {
+        "tool": "parkvisits",
+        "record": "halifax-citadel-national-historic-site",
+        "label": "Halifax Citadel attendance history",
+        "help": "Halifax Citadel recorded 1,088,705 visits and the Fortress of Louisbourg recorded 110,148. Both sites gained visits over the preceding fiscal year.",
+        "field_note": {
+          "slug": "halifax-citadel-louisbourg-attendance",
+          "label": "How many visits did Halifax Citadel and Louisbourg record in 2025–26?"
+        }
+      },
+      {
+        "tool": "clamground",
+        "record": "nova-scotia",
+        "label": "Nova Scotia landings since 1990",
+        "help": "Nova Scotia landed 21.3 million kg of commercial clams worth $31.7 million in 2024. Landed weight fell from 2023 while the total landed value rose.",
+        "field_note": {
+          "slug": "nova-scotia-clam-landings-value",
+          "label": "How much were Nova Scotia’s commercial clam landings worth in 2024?"
+        }
       }
     ]
   },
