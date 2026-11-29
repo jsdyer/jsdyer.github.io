@@ -18,12 +18,24 @@ The importer checks result counts, page sizes, page identity and unique facility
 
 Manitoba references are the [public finder](https://childcaresearch.gov.mb.ca/), [finder FAQ](https://www.gov.mb.ca/education/childcare/mccs-faq.html), and [OpenMB licence](https://www.gov.mb.ca/asset_library/en/legal/OpenMB-Information-Data-Use-Licence.pdf).
 
+## Follow-up: Newfoundland and Labrador
+
+The next Care Compass expansion adds 272 named child-care centres from Newfoundland and Labrador, taking searchable coverage to 22,188 listings across eight provinces. All 67 published address communities are searchable; 30 have generated community guides, including St. John’s (76 centres), Corner Brook (11), Happy Valley-Goose Bay (5), Labrador City (1) and Nain (1). These pages contain provider contacts, exact age ranges, source attribution and links into the configured shortlist tool. They enter the existing Care Compass sitemap on the same build as the source capture.
+
+The public list and map must agree on every centre ID, name, street and community. The importer follows a complete page size offered by the source, validates the displayed total, checks government reuse permission and rechecks the full list before publication. It retains public centre contacts, exact ages and Operating Grant participation. Individual contact names are discarded. Family-home community totals, family resource centres and satellite programs are separate categories and are excluded. Postal codes, capacities, opening hours and vacancies stay unknown in this extract. Under 3 means a published minimum age below 36 months, not acceptance of every age below three.
+
+References: [provincial directory explanation](https://www.gov.nl.ca/education/childcare/registry/), [public finder](https://childcare.gov.nl.ca/public/ccr/search), [government copyright permission](https://www.gov.nl.ca/disclaimer/) and the [source/field review](https://github.com/jsdyer/carecompass/blob/main/docs/newfoundland-source-notes.md). No new repository, API key or deployment secret is required.
+
+PEI's linked directory is explicitly compiled through July 2024, and its general website copying terms are restrictive. Keep its official finder link while looking for a current reusable source. Saskatchewan and the territories also retain official links pending source and reuse review. Canada-wide finder links should not be described as Canada-wide imported provider coverage.
+
+The follow-up inventory check accounts for all 315 public repositories: 309 catalogue tools, 15 documented exclusions and no repositories awaiting review. The deployed Worker accepts all 310 measured IDs, including the existing unlisted measurement. The current Federal Property Atlas, Toxic Ground and Spill Ledger collectors were rechecked and still contain explicit BC/NS filters; they remain the first broader-data batch below.
+
 ## Next practical batches
 
 1. Federal Property Atlas, Toxic Ground and Spill Ledger. Their collectors contain explicit BC/NS filters over broader federal sources. Expand them together so property, contamination and incident links remain useful across provinces.
 2. Forecast Receipt, Mushroom Calendar, Museum Drawer, Sun Ledger and Restroom Reach. Add Canadian stations or bounded city areas from existing sources, check collector limits and let new history accumulate with honest dates.
 3. Violation Sheet, Grid Pulse, Well Layers and Snow Courses. Verified source candidates are Ontario police-service crime table 35-10-0180, IESO hourly demand, Ontario WWIS and CanSWE. Each needs field/period mapping before publication.
-4. Care Compass’s remaining jurisdictions. Saskatchewan’s public finder is present, but the reviewed website terms contain specific reproduction restrictions. PEI publishes a directory document, and NL has an official finder. Review suitable reusable structured sources for these and territorial directories next.
+4. Care Compass’s remaining jurisdictions. Saskatchewan’s public finder is present, but the reviewed website terms contain specific reproduction restrictions. PEI's linked directory is dated July 2024. Review current reusable sources for these and territorial directories next; Newfoundland and Labrador is covered by the follow-up above.
 
 Source references for batch 3 are [Statistics Canada](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510018001), [IESO](https://ieso.ca/en/Power-Data/Data-Directory), [Ontario well records](https://data.ontario.ca/en/dataset/well-records) and [CanSWE v8](https://zenodo.org/records/19075529). The CanSWE release ends in 2025, so its historical coverage must be labelled alongside newer BC measurements.
 
@@ -92,7 +104,7 @@ The priority numbers describe implementation order. Entries marked for source re
 | [Halifax Next](https://coolcode.ca/halifaxnext/) | Keep named scope | Halifax live bus and ferry departures are explicit in the name and feed. |
 | [Inspection Trail](https://coolcode.ca/inspectiontrail/) | 2 · Different inspection systems | NS reports underpin the current tool. Assess Toronto DineSafe and Québec inspection publications for compatible facility IDs, dates and findings. Provincial/municipal ratings need explicit source meanings. |
 | [Fuel Window](https://coolcode.ca/fuelwindow/) | 2 · Expand one component | The city gasoline-price component is already national. Evaluate NB and NL regulated-price publications for the provincial-limit component. |
-| [Care Compass](https://coolcode.ca/carecompass/) | Shipped in this pass | Added Manitoba to the six existing searchable provinces. Public directory pages are collected with provider display privacy choices applied before persistence. Other jurisdictions retain their official finders. |
+| [Care Compass](https://coolcode.ca/carecompass/) | Expanded in two passes | Added Manitoba and Newfoundland and Labrador to the six existing searchable provinces. Provider display privacy choices are applied before persistence. NL imports named centres with exact age ranges and excludes family-home community totals. Other jurisdictions retain their official finders. |
 | [Harbour Now](https://coolcode.ca/harbournow/) | 2 · Collector configuration | The separately installed AIS collector could add other Canadian ports when coverage and retention are adequate. Verify the deployed collector before promising harbour history. |
 | [Address Chronicle](https://coolcode.ca/addresschronicle/) | 2 · Historical source review | Expand indexed directory OCR to other Canadian cities, preserving printed-page citations and edition dates. |
 | [Grid Pulse](https://coolcode.ca/gridpulse/) | 2 · Additional utility feed | IESO supplies Ontario hourly demand reports. Map Ontario demand, market demand, units and time conventions explicitly before adding Ontario. Current NS/PEI captures have a different history depth from BC. |
@@ -107,4 +119,4 @@ NASA POWER, Aviation Weather Center, GBIF, iNaturalist, OpenStreetMap and shared
 
 ## Release integration
 
-The Care Compass identity, accepted Cloudflare ID, daily schedule, schedule guard and watchdog freshness field remain the existing ones. Its own build generates all new community pages and its child sitemap from the validated capture. The hub already includes that child sitemap, so the new Manitoba routes require no extra sitemap service. The hub release updates the catalogue and imported guide, and adds Winnipeg and Brandon links to the moving-and-settling-in-Canada topic after verification of the deployed tool.
+The Care Compass identity, accepted Cloudflare ID, daily schedule, schedule guard and watchdog freshness field remain the existing ones. Its own build generates all new community pages and its child sitemap from the validated capture. The hub already includes that child sitemap, so the new Manitoba and NL routes require no extra sitemap service. The hub releases update the catalogue and imported guide, and add Winnipeg, Brandon, St. John’s and Happy Valley-Goose Bay links to the moving-and-settling-in-Canada topic after verification of the deployed tool. Camp Calendar remains explicitly focused on Nova Scotia.
