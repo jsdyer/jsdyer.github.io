@@ -2449,7 +2449,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Health Canada recall notices appear alongside Transport Canada’s 60-day vehicle recall file.",
+      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls.",
       "probes": [
         {
           "url": "https://coolcode.ca/recallradar/data-status.json",
@@ -2467,10 +2467,10 @@
           "count": 34451
         }
       ],
-      "cadence": "Daily"
+      "cadence": "Daily current recall notices; historical vehicle archive refreshed manually"
     },
     "readme": {
-      "note": "Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications."
+      "note": "Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications. The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. A campaign listing does not establish whether an individual vehicle is affected or repaired. Check the official recall and manufacturer VIN lookup."
     },
     "sync_manifest": true,
     "task_label": "Canadian Product and Vehicle Recall Search",
@@ -2482,11 +2482,18 @@
       {
         "title": "Ford Escape Recalls in Canada",
         "path": "ford-escape.html"
+      },
+      {
+        "title": "1975 Volvo 200 Series vehicle recalls",
+        "path": "vehicle-history/volvo-200-series-1975/"
       }
     ],
     "result_directory": {
       "path": "records/",
-      "title": "Canadian consumer product recall topics"
+      "title": "Canadian consumer product recall topics",
+      "additional_paths": [
+        "vehicle-history/"
+      ]
     }
   },
   {
@@ -2728,7 +2735,7 @@
   {
     "id": "forgottenplaces",
     "title": "Forgotten Places",
-    "description": "Explore sites in Canada’s historic places register.",
+    "description": "Explore Canada’s historic places, military memorials and community-curated historical plaques.",
     "category": "places",
     "tags": [
       "heritage",
@@ -2745,7 +2752,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Parks Canada’s register supplies the records of federally designated heritage places.",
+      "detail": "Parks Canada federal heritage records, plus separately dated Veterans Affairs military memorials and Open Plaques Canadian records.",
       "probes": [
         {
           "url": "https://coolcode.ca/forgottenplaces/data/manifest.json",
@@ -2771,13 +2778,23 @@
           "value": "2025-12-12"
         }
       ],
-      "cadence": "Weekly"
+      "cadence": "Weekly federal register rebuild; memorial and plaque snapshots refreshed manually"
     },
     "readme": {
-      "note": "Search a locality or choose a theme, then open the original designation and its historical description. Theme matches describe archive wording and do not establish current abandonment, access permission or a site’s physical condition."
+      "note": "Search a locality or choose a theme, then open the original designation and its historical description. Theme matches describe archive wording and do not establish current abandonment, access permission or a site’s physical condition. Search the separate memorials and plaques directory by community; each result identifies its own source."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Historic Places Search"
+    "task_label": "Canadian Historic Places Search",
+    "result_directory": {
+      "path": "local-history/",
+      "title": "Canadian memorials and plaques by community"
+    },
+    "use_cases": [
+      {
+        "title": "Halifax memorials and historical plaques",
+        "path": "local-history/communities/halifax-nova-scotia-f42d77/"
+      }
+    ]
   },
   {
     "id": "namesforget",
@@ -2853,7 +2870,7 @@
   {
     "id": "hiddenwater",
     "title": "Hidden Water",
-    "description": "Explore mapped Langley waterways and follow a Fraser Valley fish crossing from barrier assessment to completed repair.",
+    "description": "Explore Langley waterways, Canadian fishways and Toronto’s historical waterfront and lost rivers.",
     "category": "places",
     "tags": [
       "bc",
@@ -2871,7 +2888,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Langley maps trace channels and culverts. BC records document crossing 1474, and a separate Canadian Wildlife Federation snapshot covers fishways nationally.",
+      "detail": "Langley maps trace channels and culverts; explore national fishway records and digitized 1802 and 1834 Toronto historical water layers.",
       "probes": [
         {
           "url": "https://coolcode.ca/hiddenwater/data/status.json",
@@ -2897,17 +2914,26 @@
           "value": "2026-11-24"
         }
       ],
-      "cadence": "Weekly"
+      "cadence": "Weekly Langley refresh; fishway and historical Toronto layers refreshed manually"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "At Chilliwack Bench, compare the verified habitat length in the database with the length of habitat the project report says became accessible. The separate national fishway directory searches Canadian Wildlife Federation records by river, watershed and province, with field-level source links and the snapshot date."
+      "note": "At Chilliwack Bench, compare the verified habitat length in the database with the length of habitat the project report says became accessible. The separate national fishway directory searches Canadian Wildlife Federation records by river, watershed and province, with field-level source links and the snapshot date. Compare Toronto’s digitized 1802 and 1834 waterways against present-day streets in the historical waterfront map."
     },
     "task_label": "Langley Waterways and Fraser Valley Fish Crossings",
     "result_directory": {
       "path": "fishways/",
-      "title": "Canadian fishways by river and watershed"
-    }
+      "title": "Canadian fishways by river and watershed",
+      "additional_paths": [
+        "toronto-waterfront/"
+      ]
+    },
+    "use_cases": [
+      {
+        "title": "Toronto waterways in 1802 and 1834",
+        "path": "toronto-waterfront/"
+      }
+    ]
   },
   {
     "id": "halifaxtimelens",
@@ -5643,7 +5669,7 @@
   {
     "id": "lakeprofiles",
     "title": "Lake Profiles",
-    "description": "Compare dissolved oxygen and temperature at measured depths on different Halifax lake visits.",
+    "description": "Compare Halifax lake oxygen profiles and explore Ontario and Manitoba fish-stocking histories.",
     "category": "places",
     "tags": [
       "halifax",
@@ -5658,8 +5684,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Municipal LakeWatchers measurements cover Halifax-area deep-water stations with repeat sampling visits.",
-      "cadence": "Weekly",
+      "detail": "Halifax LakeWatchers depth measurements and separately dated Ontario and Manitoba fish-stocking histories.",
+      "cadence": "Weekly Halifax profiles; fish-stocking histories refreshed manually",
       "probes": [
         {
           "label": "Municipal profiles retrieved",
@@ -5691,13 +5717,22 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. The plot and table include only measured depths."
+      "note": "Choose Lake Banook, compare April 18 and August 14, 2023 at 10 metres, and switch between oxygen and temperature. The plot and table include only measured depths. The separate stocking directory searches Ontario and Manitoba waterbodies by name and region. Arrow Lake in Manitoba has a recorded 2026 stocking of 100,000 walleye fry. Stocking events do not measure current fish populations or establish fishing regulations."
     },
     "task_label": "Halifax Lake Oxygen and Temperature Profiles",
     "result_directory": {
       "path": "stations/",
-      "title": "Halifax lake water profiles by monitoring station"
-    }
+      "title": "Halifax lake water profiles by monitoring station",
+      "additional_paths": [
+        "stocking/"
+      ]
+    },
+    "use_cases": [
+      {
+        "title": "Arrow Lake fish stocking in Manitoba",
+        "path": "stocking/29815fea97d7b3f8/"
+      }
+    ]
   },
   {
     "id": "forecastreceipt",
@@ -8328,7 +8363,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Save bus arrival predictions and compare them with later vehicle sightings at selected stops.",
+    "description": "Compare saved bus predictions with vehicle sightings and explore Canadian transit feed providers.",
     "category": "places",
     "tags": [
       "transit",
@@ -8344,8 +8379,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Saved Halifax bus arrival estimates are compared with later vehicle sightings; TransLink collection is optional.",
-      "cadence": "Hourly",
+      "detail": "Saved Halifax bus predictions and vehicle sightings, plus a separately dated MobilityData directory of Canadian transit feeds.",
+      "cadence": "Hourly Halifax receipts; Canadian feed directory refreshed manually",
       "probes": [
         {
           "url": "https://coolcode.ca/transitreceipt/data/index.json",
@@ -8367,10 +8402,20 @@
       ]
     },
     "readme": {
-      "note": "Start with a Halifax stop, then choose a saved prediction receipt. A positive difference means the first retained vehicle sighting was later than the estimate. A missing sighting stays unmatched; it never becomes an on-time arrival."
+      "note": "Start with a Halifax stop, then choose a saved prediction receipt. A positive difference means the first retained vehicle sighting was later than the estimate. A missing sighting stays unmatched; it never becomes an on-time arrival. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
     },
     "sync_manifest": true,
-    "task_label": "Bus Arrival Prediction and Sighting Comparison"
+    "task_label": "Bus Arrival Prediction and Sighting Comparison",
+    "result_directory": {
+      "path": "feeds/",
+      "title": "Canadian transit data feeds by provider"
+    },
+    "use_cases": [
+      {
+        "title": "Halifax Transit data feeds",
+        "path": "feeds/cdc14d6d49a3bde3/"
+      }
+    ]
   },
   {
     "id": "tidereceipt",
@@ -8848,7 +8893,7 @@
   {
     "id": "borderpulse",
     "title": "Border Pulse",
-    "description": "Canada-bound waits, kept in context. Compare reported crossing conditions, older hourly patterns and monthly service-standard results.",
+    "description": "Compare Canada-bound border wait reports and look up CBSA office hours and services.",
     "category": "places",
     "tags": [
       "border",
@@ -8864,8 +8909,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Current national CBSA Canada-bound reports, with retained four-crossing BC hourly and monthly history.",
-      "cadence": "Every 30 minutes",
+      "detail": "Current CBSA Canada-bound reports and retained four-crossing BC history, plus a separately dated national directory of office hours and services.",
+      "cadence": "Border waits every 30 minutes; CBSA office directory refreshed manually",
       "probes": [
         {
           "url": "https://coolcode.ca/borderpulse/data/current.json",
@@ -8894,7 +8939,13 @@
     "result_directory": {
       "path": "offices/",
       "title": "Canadian border office hours and services"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Peace Bridge office hours and services",
+        "path": "offices/1003/"
+      }
+    ]
   },
   {
     "id": "oicdiary",
@@ -9795,7 +9846,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Met, Chicago and Cleveland searches plus dated NGA, Getty and Montréal selections with individual image rights."
+      "detail": "Live Met, Chicago and Cleveland searches plus dated NGA, Getty and Montréal selections with individual image rights.",
+      "cadence": "Live museum searches; opening collection and Montréal selection refreshed manually"
     },
     "sync_manifest": true,
     "readme": {
@@ -10448,7 +10500,7 @@
   {
     "id": "flightweather",
     "title": "Flight Weather",
-    "description": "Keep airport forecasts and compare them with later observations.",
+    "description": "Compare airport forecasts with observations and look up Canadian airport codes.",
     "category": "field-kit",
     "tags": [
       "aviation",
@@ -10466,8 +10518,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Retained NOAA/NWS airport forecasts and observations, with issue, validity and capture times.",
-      "cadence": "Hourly",
+      "detail": "Retained NOAA/NWS airport weather and a separately dated OurAirports directory of Canadian airport codes.",
+      "cadence": "Hourly weather reports; Canadian airport directory refreshed manually",
       "probes": [
         {
           "label": "Data retrieved",
@@ -10490,9 +10542,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose an airport and a dated capture, then select a TAF edition. **Saved before observation** shows only outcomes that occurred after this tool had saved that forecast. A new collection can have no such outcomes yet; hourly captures grow the record. **Issued before observation (reconstructed)** can inspect earlier observations but is explicitly labelled retrospective. TEMPO and PROB alternatives stay separate, and BECMG transitions are excluded from deterministic pairing until the next FM period. Save receipt JSON to keep a portable copy."
+      "note": "Choose an airport and a dated capture, then select a TAF edition. **Saved before observation** shows only outcomes that occurred after this tool had saved that forecast. A new collection can have no such outcomes yet; hourly captures grow the record. **Issued before observation (reconstructed)** can inspect earlier observations but is explicitly labelled retrospective. TEMPO and PROB alternatives stay separate, and BECMG transitions are excluded from deterministic pairing until the next FM period. Save receipt JSON to keep a portable copy. The airport-code directory adds a separately dated Canadian OurAirports snapshot. Search an IATA code such as YFB, an ICAO code such as CYFB, or a community name. The catalogue includes airfields, heliports and closed facilities, and its scheduled-service flag is not a live flight schedule."
     },
-    "task_label": "Airport Forecast and Observation Comparison"
+    "task_label": "Airport Forecast and Observation Comparison",
+    "result_directory": {
+      "path": "airports/",
+      "title": "Canadian airport codes and locations"
+    },
+    "use_cases": [
+      {
+        "title": "Iqaluit airport codes YFB and CYFB",
+        "path": "airports/1729/"
+      }
+    ]
   },
   {
     "id": "ephemeraatlas",
@@ -13151,7 +13213,7 @@
   {
     "id": "dincompare",
     "title": "DIN Compare",
-    "description": "Search BC and Ontario drug formulary listings by DIN or medication, then compare official Health Canada product details.",
+    "description": "Search BC and Ontario drug formulary listings by DIN, compare Health Canada drugs, and look up NPN natural health products.",
     "category": "field-kit",
     "tags": [
       "health",
@@ -13171,7 +13233,7 @@
     "data_info": {
       "mode": "mixed",
       "cadence": "Weekly BC refresh; retained Ontario snapshot; live product lookup",
-      "detail": "Dated BC and Ontario formulary records with plan/restriction flags, plus live Health Canada product details; listing is separate from personal eligibility.",
+      "detail": "Dated BC and Ontario formulary records with plan/restriction flags, plus live Health Canada drug and natural product licence lookups; listing is separate from personal eligibility.",
       "probes": [
         {
           "label": "BC formulary retrieved",
@@ -13208,14 +13270,23 @@
       ]
     },
     "readme": {
-      "note": "Search a medication or eight-digit DIN across captured BC and Ontario formulary records. Keep plan membership separate from listing: BC preserves each active plan row, Special Authority/non-benefit labels and source limits; Ontario preserves its Limited Use and therapeutic-note flags with official criteria links. Every result shows source editions and retrieval date. Local saved searches, JSON exports, share links and eight real DIN guide pages sit alongside the original live Health Canada product comparison. Matching ingredients do not establish interchangeability or treatment suitability."
+      "note": "Search a medication or eight-digit DIN across captured BC and Ontario formulary records. Keep plan membership separate from listing: BC preserves each active plan row, Special Authority/non-benefit labels and source limits; Ontario preserves its Limited Use and therapeutic-note flags with official criteria links. Every result shows source editions and retrieval date. Local saved searches, JSON exports, share links and eight real DIN guide pages sit alongside the original live Health Canada product comparison. Matching ingredients do not establish interchangeability or treatment suitability. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage."
     },
     "sync_manifest": true,
     "task_label": "BC and Ontario Drug Formulary Search",
     "result_directory": {
       "path": "formulary/",
-      "title": "Medication formulary record guides"
-    }
+      "title": "Medication formulary record guides",
+      "additional_paths": [
+        "natural-health/"
+      ]
+    },
+    "use_cases": [
+      {
+        "title": "Look up a natural product number",
+        "path": "natural-health/"
+      }
+    ]
   },
   {
     "id": "canadaboard",
@@ -13805,7 +13876,7 @@
     },
     "data_info": {
       "mode": "snapshot",
-      "cadence": "Monthly",
+      "cadence": "Monthly product checks; meat-establishment directory refreshed manually",
       "detail": "Named product origin claims and a separately dated CFIA meat-establishment number lookup. Product wording is checked monthly; the establishment file is refreshed separately.",
       "probes": [
         {
@@ -13836,7 +13907,13 @@
     "sync_manifest": true,
     "readme": {
       "note": "Compare OKA Original cheese with Hortus espresso roasted in Laval. One Québec mark documents where the main ingredients come from and the other documents processing. Each product record separates ingredient or material origin, manufacturing and company ownership, with a link to the original evidence. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Look up CFIA establishment number 051",
+        "path": "establishments/051/"
+      }
+    ]
   },
   {
     "id": "slowweb",
