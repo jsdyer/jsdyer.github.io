@@ -240,6 +240,15 @@
           "slug": "langley-school-attendance-1895",
           "label": "How many pupils attended Langley and Langley East schools in 1894–95?"
         }
+      },
+      {
+        "tool": "municipalballot",
+        "label": "Who ran for Toronto mayor in 1972?",
+        "help": "Read historical candidate totals and follow the researchers’ source. Coverage varies by municipality and year.",
+        "field_note": {
+          "slug": "toronto-mayoral-election-1972",
+          "label": "Read the Toronto 1972 election field note"
+        }
       }
     ]
   },

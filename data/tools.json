@@ -2871,7 +2871,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Langley maps trace channels and culverts. BC fish-passage records document the assessment, habitat and repair of crossing 1474.",
+      "detail": "Langley maps trace channels and culverts. BC records document crossing 1474, and a separate Canadian Wildlife Federation snapshot covers fishways nationally.",
       "probes": [
         {
           "url": "https://coolcode.ca/hiddenwater/data/status.json",
@@ -2901,9 +2901,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "At Chilliwack Bench, compare the verified habitat length in the database with the length of habitat the project report says became accessible."
+      "note": "At Chilliwack Bench, compare the verified habitat length in the database with the length of habitat the project report says became accessible. The separate national fishway directory searches Canadian Wildlife Federation records by river, watershed and province, with field-level source links and the snapshot date."
     },
-    "task_label": "Langley Waterways and Fraser Valley Fish Crossings"
+    "task_label": "Langley Waterways and Fraser Valley Fish Crossings",
+    "result_directory": {
+      "path": "fishways/",
+      "title": "Canadian fishways by river and watershed"
+    }
   },
   {
     "id": "halifaxtimelens",
@@ -8883,10 +8887,14 @@
       ]
     },
     "readme": {
-      "note": "Compare every currently reported Canada-bound crossing nationally, save favourites on this browser, and distinguish current reports, the 2019 Q4 hourly sample and newer monthly service-standard percentages. No delay means up to five minutes; missing and conflicting observations are excluded from wait statistics. If a crossing is absent from the current CBSA feed, its historical records remain available and its current report is explicitly unavailable."
+      "note": "Compare every currently reported Canada-bound crossing nationally, save favourites on this browser, and distinguish current reports, the 2019 Q4 hourly sample and newer monthly service-standard percentages. No delay means up to five minutes; missing and conflicting observations are excluded from wait statistics. If a crossing is absent from the current CBSA feed, its historical records remain available and its current report is explicitly unavailable. The office directory adds separately dated CBSA traveller, NEXUS, commercial and other service hours. It includes inland offices and airports as well as crossings. Confirm current schedules and holiday exceptions with CBSA."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Border Wait Times and History"
+    "task_label": "Canadian Border Wait Times and History",
+    "result_directory": {
+      "path": "offices/",
+      "title": "Canadian border office hours and services"
+    }
   },
   {
     "id": "oicdiary",
@@ -9771,7 +9779,7 @@
   {
     "id": "arttimeline",
     "title": "Art Timeline",
-    "description": "Explore five museum collections through time, compare art and materials, and size open images for printing.",
+    "description": "Explore six museum collections through time, compare art and materials, and size open images for printing.",
     "category": "media",
     "tags": [
       "art",
@@ -9787,13 +9795,17 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Met, Chicago and Cleveland searches plus dated NGA and Getty selections with individual image rights."
+      "detail": "Live Met, Chicago and Cleveland searches plus dated NGA, Getty and Montréal selections with individual image rights."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the Met, Chicago or Cleveland live, then compare periods and materials across five museums. The opening selection adds NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json."
+      "note": "Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json."
     },
-    "task_label": "Museum Art Search and Print Size Calculator"
+    "task_label": "Museum Art Search and Print Size Calculator",
+    "result_directory": {
+      "path": "canadian-art/",
+      "title": "Montréal museum artworks"
+    }
   },
   {
     "id": "labelcompare",
@@ -13781,7 +13793,10 @@
     "access": "browser",
     "result_directory": {
       "path": "records/",
-      "title": "Canadian product-origin records and label criteria"
+      "title": "Canadian product-origin records and label criteria",
+      "additional_paths": [
+        "establishments/"
+      ]
     },
     "dataset": {
       "title": "Canadian product-origin claims and sources",
@@ -13791,7 +13806,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Monthly",
-      "detail": "Named products, producer statements and regional program listings are reviewed individually. Monthly checks test selected source wording, with manual sources and review dates identified.",
+      "detail": "Named product origin claims and a separately dated CFIA meat-establishment number lookup. Product wording is checked monthly; the establishment file is refreshed separately.",
       "probes": [
         {
           "label": "Monitored source wording last matched",
@@ -13820,7 +13835,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare OKA Original cheese with Hortus espresso roasted in Laval. One Québec mark documents where the main ingredients come from and the other documents processing. Each product record separates ingredient or material origin, manufacturing and company ownership, with a link to the original evidence."
+      "note": "Compare OKA Original cheese with Hortus espresso roasted in Laval. One Québec mark documents where the main ingredients come from and the other documents processing. Each product record separates ingredient or material origin, manufacturing and company ownership, with a link to the original evidence. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
     }
   },
   {
@@ -15236,6 +15251,209 @@
     "result_directory": {
       "path": "guides/",
       "title": "Provincial and territorial rental guides"
+    }
+  },
+  {
+    "id": "plantatlas",
+    "title": "Plant Atlas",
+    "description": "Find Canadian planting zones and look up native plant status by province.",
+    "category": "places",
+    "tags": [
+      "gardening",
+      "plants",
+      "hardiness",
+      "native species",
+      "Canada"
+    ],
+    "icon": "map",
+    "url": "/plantatlas/",
+    "source": "https://github.com/jsdyer/plantatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Canadian hardiness zones from NRCan and provincial plant status from VASCAN."
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Canadian planting zones and plant records"
+    },
+    "use_cases": [
+      {
+        "title": "Halifax planting zone",
+        "path": "places/halifax-ns-planting-zone/"
+      },
+      {
+        "title": "Langley planting zone",
+        "path": "places/langley-bc-planting-zone/"
+      },
+      {
+        "title": "Red maple native status",
+        "path": "places/red-maple-native-status/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence."
+    }
+  },
+  {
+    "id": "municipalballot",
+    "title": "Municipal Ballot",
+    "description": "Explore historical municipal election candidates, votes and winners across Canada.",
+    "category": "explorers",
+    "tags": [
+      "municipal elections",
+      "candidates",
+      "history",
+      "Canada"
+    ],
+    "icon": "map",
+    "url": "/municipalballot/",
+    "source": "https://github.com/jsdyer/municipalballot",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Canadian Municipal Elections Database, version 6. Coverage differs by community and year. Candidate totals and outcomes are historical records."
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Canadian municipal election examples"
+    },
+    "use_cases": [
+      {
+        "title": "Toronto mayoral election in 1972",
+        "path": "places/toronto-mayor-1972/"
+      },
+      {
+        "title": "Abbotsford mayoral election in 2022",
+        "path": "places/abbotsford-mayor-2022/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Canadian Municipal Elections Database, version 6. Coverage differs by community and year. Candidate totals and outcomes are historical records. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. Research by the Canadian Municipal Elections Database team and contributing archives. Dataset released under CC0 1.0."
+    }
+  },
+  {
+    "id": "recreationatlas",
+    "title": "Recreation Atlas",
+    "description": "Find recorded courts, fields, recreation spaces and parks in communities across Canada.",
+    "category": "places",
+    "tags": [
+      "sports",
+      "parks",
+      "facilities",
+      "recreation",
+      "Canada"
+    ],
+    "icon": "map",
+    "url": "/recreationatlas/",
+    "source": "https://github.com/jsdyer/recreationatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary."
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Canadian recreation facilities by community"
+    },
+    "use_cases": [
+      {
+        "title": "Langley parks and recreation spaces",
+        "path": "places/langley-parks/"
+      },
+      {
+        "title": "Halifax pools",
+        "path": "places/halifax-pools/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. Statistics Canada and the local source providers, Open Government Licence – Canada. Listings may be incomplete or out of date."
+    }
+  },
+  {
+    "id": "publicartatlas",
+    "title": "Public Art Atlas",
+    "description": "Explore public artworks, artists and neighbourhoods in Vancouver and Montréal.",
+    "category": "places",
+    "tags": [
+      "art",
+      "sculpture",
+      "Vancouver",
+      "Montreal",
+      "walking"
+    ],
+    "icon": "map",
+    "url": "/publicartatlas/",
+    "source": "https://github.com/jsdyer/publicartatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Vancouver’s public art registry and Montréal’s municipal collection record public artworks. The date below is when these files were retrieved."
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Public art in Vancouver and Montréal"
+    },
+    "use_cases": [
+      {
+        "title": "Vancouver City Hall sculpture",
+        "path": "places/vancouver-city-hall-sculpture/"
+      },
+      {
+        "title": "Public art in Mount Pleasant",
+        "path": "places/vancouver-mount-pleasant-art/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Vancouver’s public art registry and Montréal’s municipal collection record public artworks. The date below is when these files were retrieved. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. City of Vancouver Open Government Licence and Montréal CC BY 4.0. Artist and municipal credits are retained with the work."
+    }
+  },
+  {
+    "id": "railcrossings",
+    "title": "Rail Crossings",
+    "description": "Search Transport Canada’s inventory of road and railway crossings.",
+    "category": "places",
+    "tags": [
+      "rail",
+      "crossings",
+      "roads",
+      "Canada",
+      "transport"
+    ],
+    "icon": "map",
+    "url": "/railcrossings/",
+    "source": "https://github.com/jsdyer/railcrossings",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Transport Canada’s 2023 inventory records reported crossing characteristics and traffic estimates. Conditions and volumes may have changed."
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Canadian railway crossings by road"
+    },
+    "use_cases": [
+      {
+        "title": "Langley 96 Avenue crossing",
+        "path": "places/langley-96-avenue-crossing/"
+      },
+      {
+        "title": "Mississauga Lorne Park Road crossing",
+        "path": "places/mississauga-lorne-park-crossing/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Transport Canada’s 2023 inventory records reported crossing characteristics and traffic estimates. Conditions and volumes may have changed. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. Transport Canada, Grade Crossings Inventory, Open Government Licence – Canada. Traffic figures are estimates from the 2023 edition."
     }
   }
 ]
