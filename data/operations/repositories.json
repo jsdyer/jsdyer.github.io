@@ -638,6 +638,23 @@
     ]
   },
   {
+    "repo": "jsdyer/carehomeatlas",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "21 10 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/ccts-ledger",
     "branch": "main",
     "workflows": [
@@ -2029,7 +2046,9 @@
         "crons": [
           "17 15 * * 1"
         ],
-        "inputs": {}
+        "inputs": {
+          "search_inventory": "false"
+        }
       },
       {
         "workflow": "catalogue-freshness.yml",
@@ -3435,6 +3454,23 @@
     ]
   },
   {
+    "repo": "jsdyer/schoolcompass",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "11 10 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/schoolhouseledger",
     "branch": "main",
     "workflows": [
@@ -3986,6 +4022,23 @@
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/tradelicence",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "31 10 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/trademarktrail",

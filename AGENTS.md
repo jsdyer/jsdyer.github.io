@@ -1,6 +1,11 @@
 # Working on CoolCode
 
 - For human-authored commits by jsdyer, use 911357+jsdyer@users.noreply.github.com for both the author and the committer. Verify both raw emails on outgoing commits before publishing. Preserve the existing noreply identity for bot-authored data updates.
+- Push completed code changes yourself to the authorized GitHub repositories, with
+  setup, refresh and publication instructions committed alongside the code. Never
+  deliver a ZIP or Git bundle as a substitute for pushing. If native Git needs
+  authentication, request that sign-in and retain responsibility for the push;
+  do not ask to waive the noreply identity requirement.
 
 - Every tool addition, update, rename or removal must follow `docs/tool-lifecycle.md`.
   A repo alone is not a completed release. Reconcile documentation, catalogue,

@@ -741,6 +741,33 @@
           "slug": "finding-child-care-in-pei-and-saskatchewan",
           "label": "How to use the PEI and Saskatchewan child-care listings"
         }
+      },
+      {
+        "tool": "schoolcompass",
+        "label": "Find schools in BC and Ontario",
+        "help": "Compare published school levels and language programs, then confirm catchments and registration with the board.",
+        "field_note": {
+          "slug": "schools-care-homes-and-trade-licences",
+          "label": "Work through the school, care-home and licence examples"
+        }
+      },
+      {
+        "tool": "carehomeatlas",
+        "label": "Find care homes by community and care type",
+        "help": "Separate long-term care, retirement homes and assisted living; inspect source dates before contacting a shortlist.",
+        "field_note": {
+          "slug": "schools-care-homes-and-trade-licences",
+          "label": "Work through the school, care-home and licence examples"
+        }
+      },
+      {
+        "tool": "tradelicence",
+        "label": "Check a Québec construction licence",
+        "help": "Search a quote’s licence number and open the regulator’s current record for restrictions and permitted work.",
+        "field_note": {
+          "slug": "schools-care-homes-and-trade-licences",
+          "label": "Work through the school, care-home and licence examples"
+        }
       }
     ]
   },

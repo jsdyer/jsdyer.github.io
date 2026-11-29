@@ -14816,5 +14816,163 @@
       "path": "records/",
       "title": "Domain keyword sales by position"
     }
+  },
+  {
+    "id": "schoolcompass",
+    "title": "SchoolCompass",
+    "description": "Find and compare schools in British Columbia and Ontario by community, school level and published language programs.",
+    "category": "places",
+    "tags": [
+      "schools",
+      "education",
+      "British Columbia",
+      "Ontario",
+      "French immersion"
+    ],
+    "icon": "landmark",
+    "url": "/schoolcompass/",
+    "source": "https://github.com/jsdyer/schoolcompass",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Official schools downloads with source dates, coverage notes and regulator links.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/schoolcompass/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "schools"
+          }
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with Langley, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. School locations do not establish catchment eligibility, registration availability or school quality. Confirm boundaries, programs and registration with the school board. Ontario program coverage and BC indicators are not equivalent."
+    },
+    "result_directory": {
+      "path": "communities/",
+      "title": "School directories by province and community"
+    },
+    "dataset": {
+      "title": "BC and Ontario school directory sources",
+      "section": "sources"
+    },
+    "task_label": "Find schools in BC and Ontario"
+  },
+  {
+    "id": "carehomeatlas",
+    "title": "CareHomeAtlas",
+    "description": "Find care homes in Ontario and Nova Scotia and explore a clearly dated BC assisted-living directory.",
+    "category": "places",
+    "tags": [
+      "care homes",
+      "long-term care",
+      "retirement homes",
+      "assisted living",
+      "Ontario",
+      "Nova Scotia",
+      "British Columbia"
+    ],
+    "icon": "landmark",
+    "url": "/carehomeatlas/",
+    "source": "https://github.com/jsdyer/carehomeatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Official care locations downloads with source dates, coverage notes and regulator links.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/carehomeatlas/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "care locations"
+          }
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with Halifax, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry."
+    },
+    "result_directory": {
+      "path": "communities/",
+      "title": "Care-home directories by province and community"
+    },
+    "dataset": {
+      "title": "Care-home source directories and their editions",
+      "section": "sources"
+    },
+    "task_label": "Find care homes by type and community"
+  },
+  {
+    "id": "tradelicence",
+    "title": "TradeLicence",
+    "description": "Search Québec RBQ active construction licences by business, licence number, municipality and work category.",
+    "category": "explorers",
+    "tags": [
+      "contractors",
+      "construction",
+      "Québec",
+      "RBQ",
+      "licence lookup"
+    ],
+    "icon": "landmark",
+    "url": "/tradelicence/",
+    "source": "https://github.com/jsdyer/tradelicence",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Official active licences downloads with source dates, coverage notes and regulator links.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/tradelicence/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "active licences"
+          }
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with Montréal, search a business or licence number, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. Québec active RBQ licences only. A missing match is not evidence of an unlicensed business. This snapshot does not cover inactive licences or all occupations. Confirm the exact legal name, licence number, restrictions and permitted work in the regulator’s current record before hiring. Owner-builder licences are distinct from contractor licences."
+    },
+    "result_directory": {
+      "path": "communities/",
+      "title": "Québec construction licences by municipality"
+    },
+    "dataset": {
+      "title": "Québec RBQ active-licence source and downloads",
+      "section": "sources"
+    },
+    "task_label": "Check a Québec contractor licence"
   }
 ]

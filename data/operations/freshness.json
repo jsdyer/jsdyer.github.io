@@ -2915,5 +2915,50 @@
     "collection_steps": [
       "Check ESDC positive LMIA workbooks"
     ]
+  },
+  "jsdyer/schoolcompass/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/schoolcompass/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Official directories retrieved and validated"
+      }
+    ],
+    "collection_steps": [
+      "Import and validate official directories"
+    ]
+  },
+  "jsdyer/carehomeatlas/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/carehomeatlas/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Official directories retrieved and validated"
+      }
+    ],
+    "collection_steps": [
+      "Import and validate official directories"
+    ]
+  },
+  "jsdyer/tradelicence/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/tradelicence/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Official directories retrieved and validated"
+      }
+    ],
+    "collection_steps": [
+      "Import and validate official directories"
+    ]
   }
 }
