@@ -4331,7 +4331,7 @@
   {
     "id": "welllayers",
     "title": "Well Layers",
-    "description": "Pick a depth to read every sampled Langley and rural Halifax well log, or compare two drillers’ exact intervals side by side.",
+    "description": "Compare sampled BC, Nova Scotia and Ontario well layers at the same depth, inspect drilling history and look up another Ontario well.",
     "category": "places",
     "tags": [
       "geology",
@@ -4340,9 +4340,8 @@
       "Halifax",
       "depth",
       "groundwater",
-      "borehole",
-      "interval",
-      "Hammonds Plains"
+      "Ontario",
+      "well records"
     ],
     "icon": "layers",
     "url": "/welllayers/",
@@ -4350,8 +4349,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "B.C. GWELLS descriptions and Nova Scotia well-log material codes supply source intervals, gaps and drilling observations.",
+      "mode": "mixed",
+      "detail": "BC GWELLS, the 2020 Nova Scotia archive and Ontario well-map records; selected historical logs, explicit units and source dates.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -4366,16 +4365,40 @@
             ],
             "unit": "well logs"
           },
-          "value": "2026-11-24",
-          "count": 66
+          "value": "2026-11-29",
+          "count": 226
+        },
+        {
+          "label": "Ontario sample retrieved",
+          "url": "https://coolcode.ca/welllayers/data/ontario-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "sampled Ontario logs"
+          },
+          "value": "2026-11-29 16:31 UTC",
+          "count": 160
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log."
+      "note": "Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey. At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log."
     },
-    "task_label": "Langley and Halifax Well Logs by Depth"
+    "task_label": "BC, Nova Scotia and Ontario Well Logs",
+    "result_directory": {
+      "path": "communities/",
+      "title": "Community well-log guides"
+    },
+    "dataset": {
+      "title": "BC, NS and Ontario well-log sources",
+      "section": "sources"
+    }
   },
   {
     "id": "campcalendar",
@@ -12191,12 +12214,15 @@
   {
     "id": "inspectiontrail",
     "title": "Inspection Trail",
-    "description": "Search Nova Scotia food inspection histories, dated findings, remedies and boil-water advisory timelines.",
+    "description": "Search Nova Scotia and Toronto food inspection histories, dated findings and enforcement outcomes with original source terminology.",
     "category": "places",
     "tags": [
       "food",
       "inspections",
-      "Nova Scotia"
+      "Nova Scotia",
+      "Toronto",
+      "DineSafe",
+      "Ontario"
     ],
     "icon": "file-check-2",
     "url": "/inspectiontrail/",
@@ -12205,7 +12231,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Nova Scotia official inspection searches and selected dated starter captures.",
+      "detail": "Live Nova Scotia reports plus daily Toronto DineSafe downloads; original dates, findings, remedies and enforcement wording.",
+      "cadence": "Daily starter checks; live on demand",
       "probes": [
         {
           "url": "https://coolcode.ca/inspectiontrail/data/status.json",
@@ -12220,17 +12247,40 @@
             ],
             "unit": "starter histories"
           },
-          "value": "2026-11-29 11:38 UTC",
+          "value": "2026-11-29 17:12 UTC",
           "count": 8
+        },
+        {
+          "label": "Toronto DineSafe retrieved",
+          "url": "https://coolcode.ca/inspectiontrail/data/toronto-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "record_count"
+            ],
+            "unit": "establishments"
+          },
+          "value": "2026-11-29 17:12 UTC",
+          "count": 20495
         }
-      ],
-      "cadence": "Daily starter checks; live on demand"
+      ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
+      "note": "Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
     },
-    "task_label": "Nova Scotia Food Inspection History"
+    "task_label": "Nova Scotia and Toronto Food Inspection History",
+    "result_directory": {
+      "path": "guides/",
+      "title": "Toronto food inspection street guides"
+    },
+    "dataset": {
+      "title": "Toronto DineSafe records and source definitions",
+      "section": "toronto-sources"
+    }
   },
   {
     "id": "weatherwindow",
@@ -13089,14 +13139,17 @@
   {
     "id": "dincompare",
     "title": "DIN Compare",
-    "description": "Find Canadian drug products by DIN or name and compare official ingredient, strength, form and status information.",
+    "description": "Search BC and Ontario drug formulary listings by DIN or medication, then compare official Health Canada product details.",
     "category": "field-kit",
     "tags": [
       "health",
       "Canada",
       "drugs",
       "DIN",
-      "reference"
+      "reference",
+      "formulary",
+      "Ontario",
+      "British Columbia"
     ],
     "icon": "hand-heart",
     "url": "/dincompare/",
@@ -13104,14 +13157,53 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "live",
-      "detail": "Live product, ingredient, form, route and status information from Health Canada’s Drug Product Database."
+      "mode": "mixed",
+      "cadence": "Weekly BC refresh; retained Ontario snapshot; live product lookup",
+      "detail": "Dated BC and Ontario formulary records with plan/restriction flags, plus live Health Canada product details; listing is separate from personal eligibility.",
+      "probes": [
+        {
+          "label": "BC formulary retrieved",
+          "url": "https://coolcode.ca/dincompare/data/coverage/status.json",
+          "path": [
+            "bc_checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "bc_dins"
+            ],
+            "unit": "BC DINs"
+          },
+          "value": "2026-11-29 17:12 UTC",
+          "count": 39763
+        },
+        {
+          "label": "Ontario retained capture",
+          "url": "https://coolcode.ca/dincompare/data/coverage/status.json",
+          "path": [
+            "on_checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "on_dins"
+            ],
+            "unit": "Ontario DINs"
+          },
+          "value": "2026-11-29 16:58 UTC",
+          "count": 8421
+        }
+      ]
     },
     "readme": {
-      "note": "Keep leading zeros when entering a DIN. Search a brand name or exact DIN, choose a status and refine returned products by company or class. Add products to compare ingredients and strengths, dosage forms, administration routes, company and status. Open the official record for available monographs. Searches go directly to Health Canada; nothing is saved locally unless you explicitly export a comparison. Matching fields do not establish interchangeability, suitable treatment, dosage equivalence, retail price or pharmacy stock."
+      "note": "Search a medication or eight-digit DIN across captured BC and Ontario formulary records. Keep plan membership separate from listing: BC preserves each active plan row, Special Authority/non-benefit labels and source limits; Ontario preserves its Limited Use and therapeutic-note flags with official criteria links. Every result shows source editions and retrieval date. Local saved searches, JSON exports, share links and eight real DIN guide pages sit alongside the original live Health Canada product comparison. Matching ingredients do not establish interchangeability or treatment suitability."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Drug Identification Number Lookup"
+    "task_label": "BC and Ontario Drug Formulary Search",
+    "result_directory": {
+      "path": "formulary/",
+      "title": "Medication formulary record guides"
+    }
   },
   {
     "id": "canadaboard",
@@ -14979,5 +15071,171 @@
       "section": "sources"
     },
     "task_label": "Check a Québec contractor licence"
+  },
+  {
+    "id": "waitatlas",
+    "title": "Wait Atlas",
+    "description": "Explore published surgical wait times by procedure, facility and reporting period, with historical trends and source definitions.",
+    "category": "places",
+    "tags": [
+      "health",
+      "wait times",
+      "surgery",
+      "British Columbia",
+      "Nova Scotia"
+    ],
+    "icon": "activity",
+    "url": "/waitatlas/",
+    "source": "https://github.com/jsdyer/waitatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "cadence": "Monthly source checks; source reporting periods vary",
+      "detail": "Open provincial surgical-wait aggregates from BC and Nova Scotia, with reporting periods and definitions; historical measures, not patient estimates.",
+      "probes": [
+        {
+          "label": "Published waits retrieved",
+          "url": "https://coolcode.ca/waitatlas/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "record_count"
+            ],
+            "unit": "published rows"
+          },
+          "value": "2026-11-29 16:51 UTC",
+          "count": 210170
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with BC cataract surgery, then choose another procedure, facility and reporting period. Read the median and 90th percentile with the source’s units and definition; open all periods, export the selected facility history or copy a selection link. BC fiscal quarters and Nova Scotia source periods remain distinct. Consult and surgery waits are separate and must not be added into a personal estimate. Missing/suppressed values are never treated as zero. Eight procedure guides publish actual captured results with sources and CSV downloads."
+    },
+    "task_label": "Surgical Wait Times by Procedure and Facility",
+    "result_directory": {
+      "path": "procedures/",
+      "title": "Published surgical wait-time guides"
+    },
+    "dataset": {
+      "title": "Provincial surgical-wait source downloads",
+      "section": "sources"
+    }
+  },
+  {
+    "id": "waternotice",
+    "title": "Water Notice",
+    "description": "Find dated drinking-water advisories in Saskatchewan and Manitoba, with original terminology, source records and capture histories.",
+    "category": "places",
+    "tags": [
+      "water",
+      "advisories",
+      "Saskatchewan",
+      "Manitoba",
+      "history"
+    ],
+    "icon": "map-pin",
+    "url": "/waternotice/",
+    "source": "https://github.com/jsdyer/waternotice",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "cadence": "Daily source checks and retained captures",
+      "detail": "Dated Saskatchewan WSA/Environment advisories and Manitoba public-system boil-water records; retained captures and original advisory terms.",
+      "probes": [
+        {
+          "label": "Source lists checked",
+          "url": "https://coolcode.ca/waternotice/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "record_count"
+            ],
+            "unit": "advisory records"
+          },
+          "value": "2026-11-29 16:58 UTC",
+          "count": 114
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search dated drinking-water advisories by community, system, reason or province. Starts with Saskatchewan WSA/Environment-regulated systems and Manitoba public-system boil-water advisories. Every result names its issue date, source edition and coverage; absence never means all clear. Change the saved capture, inspect each record's presence history, export filtered CSV, or share a reproducible selection. Eight community pages publish actual records and retained capture histories. Use the issuing authority for current instructions."
+    },
+    "task_label": "Saskatchewan and Manitoba Water Advisories",
+    "result_directory": {
+      "path": "communities/",
+      "title": "Community drinking-water advisory records"
+    }
+  },
+  {
+    "id": "rebateroutes",
+    "title": "Rebate Routes",
+    "description": "Find home-energy rebate and direct-install program routes, check what must happen before work starts, and build an application checklist.",
+    "category": "field-kit",
+    "tags": [
+      "energy",
+      "rebates",
+      "Canada",
+      "home",
+      "heat pumps"
+    ],
+    "icon": "route",
+    "url": "/rebateroutes/",
+    "source": "https://github.com/jsdyer/rebateroutes",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Dated official program requirements and application sequences for selected home-energy offers in seven provinces, with closed intakes identified."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Filter home-energy program routes by province, project, role or keyword. See what must happen before work begins, original provider links, approval stages and a practical checklist. This first catalogue contains ten reviewed references across seven provinces and former federal programs; it is not exhaustive Canadian coverage. Closed Québec heat-pump registration and closed federal grant/loan programs are explicitly separated from potential application routes. Select routes to export a checklist, with questions to verify before combining funding. No account, income entry, automatic eligibility decision or rebate total."
+    },
+    "task_label": "Home-Energy Rebate Application Checklists",
+    "result_directory": {
+      "path": "programs/",
+      "title": "Home-energy program application guides"
+    }
+  },
+  {
+    "id": "rentaldesk",
+    "title": "Rental Desk",
+    "description": "Compare provincial and territorial rental deposit guidance, rent-change procedures and official dispute forms with dated source notes.",
+    "category": "places",
+    "tags": [
+      "housing",
+      "tenancy",
+      "Canada",
+      "deposits",
+      "forms"
+    ],
+    "icon": "building-2",
+    "url": "/rentaldesk/",
+    "source": "https://github.com/jsdyer/rentaldesk",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Manually reviewed official tenancy sources for all 13 provinces and territories, with distinct deposit purposes, exceptions and review dates."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose any Canadian province or territory and a topic: deposits, rent changes or dispute preparation. Compare a second jurisdiction, check the scope and exceptions, follow the official forms, and export or print a practical checklist. The starting example compares BC and Nova Scotia deposits. Thirteen source-backed guides are pre-rendered for search. Every summary has a manual review date; Yukon’s December 1, 2026 transition and older territorial guide editions are explicit. No legal deadline calculator, filing or rent-withholding recommendation."
+    },
+    "task_label": "Rental Deposits, Notices and Forms Across Canada",
+    "result_directory": {
+      "path": "guides/",
+      "title": "Provincial and territorial rental guides"
+    }
   }
 ]

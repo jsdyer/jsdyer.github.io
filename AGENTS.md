@@ -6,6 +6,10 @@
   deliver a ZIP or Git bundle as a substitute for pushing. If native Git needs
   authentication, request that sign-in and retain responsibility for the push;
   do not ask to waive the noreply identity requirement.
+- Reuse the existing valid GitHub authorization. Do not log out, revoke it or
+  delete its credential configuration as cleanup. Request sign-in only after
+  confirming the existing authorization cannot perform the required operation;
+  never commit credentials to a repository.
 
 - Every tool addition, update, rename or removal must follow `docs/tool-lifecycle.md`.
   A repo alone is not a completed release. Reconcile documentation, catalogue,

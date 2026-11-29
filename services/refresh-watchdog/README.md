@@ -415,3 +415,13 @@ Sources: [GitHub scheduled workflow policy](https://docs.github.com/en/actions/r
 ## November 29 provincial directories
 
 SchoolCompass, CareHomeAtlas and TradeLicence add daily `pages.yml` collectors at 10:11, 10:21 and 10:31 UTC. Each imports and validates official directories before building, retains its last successful publication on failure, and exposes `data/status.json` with `checked_at`. Their separate schedule guards cover the collector and themselves. The generated registry adds these targets without changing the watchdog runtime. After publishing this registry, confirm the next private server report includes all three repositories and can read or dispatch their workflows. Existing all-repositories App access is expected to cover them; a local registry test does not verify the server's credentials.
+
+### Provincial records batch — November 29, 2026
+
+DIN Compare adds a Tuesday 10:29 UTC `refresh.yml` collector for BC formulary data and Health Canada DIN identities. Its freshness probe reads `bc_checked_at`. Ontario is a retained, explicitly dated capture: automated source retrieval encountered a CAPTCHA and is paused. A successful BC check must never advance the Ontario capture date or claim its listings were rechecked.
+
+Wait Atlas adds a monthly source check on day 5 at 11:17 UTC. Its `checked_at` timestamp measures retrieval of the BC and NS sources, not the age of the reporting periods. Water Notice checks daily at 13:43 UTC and records a successful `checked_at` separately from its retained capture dates and upstream advisory editions. Both collectors and DIN Compare have separate inactivity guards with explicit workflow allowlists.
+
+Inspection Trail's existing daily collector now checks Toronto DineSafe as well as its NS starter reports; both published timestamps are monitored. Well Layers' existing monthly collector now checks its Ontario sample, with a separate Ontario timestamp probe alongside the combined capture metadata. Collection step names are recorded for all five tools so the outcome observer can distinguish source collection from an ordinary deployment.
+
+Rental Desk and Rebate Routes are manually reviewed reference catalogues and have explicit empty schedules. Their review dates may only advance after reading the actual official rules or program terms; an HTTP success is not a substantive review. No server runtime update or new data-provider secret is required for this batch. The server downloads the new validated targets on its next pass. Public Actions and published timestamps were verified; the private VPS report remains necessary to establish that server's actual dispatch access.

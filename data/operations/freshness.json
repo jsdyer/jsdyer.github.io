@@ -1244,6 +1244,15 @@
         "precision": "timestamp",
         "label": "Official starter reports checked",
         "max_age_seconds": 129600
+      },
+      {
+        "url": "https://coolcode.ca/inspectiontrail/data/toronto-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Toronto DineSafe retrieved",
+        "max_age_seconds": 259200
       }
     ],
     "collection_steps": [
@@ -2571,7 +2580,19 @@
         ],
         "label": "Data retrieved",
         "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/welllayers/data/ontario-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Ontario sample retrieved",
+        "max_age_seconds": 5616000
       }
+    ],
+    "collection_steps": [
+      "Run python3 scripts/refresh.py"
     ]
   },
   "jsdyer/wrongdoings/pages.yml": {
@@ -2959,6 +2980,54 @@
     ],
     "collection_steps": [
       "Import and validate official directories"
+    ]
+  },
+  "jsdyer/dincompare/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/dincompare/data/coverage/status.json",
+        "json_path": [
+          "bc_checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "BC formulary retrieved; Ontario retained separately",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Run python3 scripts/coverage_refresh.py"
+    ]
+  },
+  "jsdyer/waitatlas/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/waitatlas/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Provincial wait-time sources retrieved",
+        "max_age_seconds": 5616000
+      }
+    ],
+    "collection_steps": [
+      "Run python3 scripts/refresh.py"
+    ]
+  },
+  "jsdyer/waternotice/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/waternotice/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Public advisory sources retrieved",
+        "max_age_seconds": 259200
+      }
+    ],
+    "collection_steps": [
+      "Run python3 scripts/refresh.py"
     ]
   }
 }
