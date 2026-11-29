@@ -822,10 +822,20 @@
       "detail": "Inspect pasted headers, a local HAR or a dated HTTP redirect and its final response."
     },
     "readme": {
-      "note": "Paste headers or open a HAR locally, then inspect its HTTP status context and security-header checklist. Status notes distinguish cache validation, authentication, rate limits and gateway failures, with direct specification links. A code alone does not establish why a request failed. Use Gov Grade for dated MDN provider grades and TLS evidence."
+      "note": "Start with the dated HTTP response already filled in and analyzed. The worked pages explain the captured response and its 301-to-200 redirect comparison. Replace the headers, open a HAR or choose Clear to use your own capture. Paste headers or open a HAR locally, then inspect its HTTP status context and security-header checklist. Status notes distinguish cache validation, authentication, rate limits and gateway failures, with direct specification links. A code alone does not establish why a request failed. Use Gov Grade for dated MDN provider grades and TLS evidence."
     },
     "sync_manifest": true,
-    "task_label": "HTTP Header Analyzer"
+    "task_label": "HTTP Header Analyzer",
+    "use_cases": [
+      {
+        "title": "HTTP response headers explained with a captured example",
+        "path": "http-response-headers/"
+      },
+      {
+        "title": "Compare HTTP 301 redirect and 200 response headers",
+        "path": "http-redirect-comparison/"
+      }
+    ]
   },
   {
     "id": "mailpath",
@@ -9595,9 +9605,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Paste a MySQL or MariaDB JSON execution plan, or open a local JSON file, then choose **Visualize plan**. Add a second plan to compare access types, chosen indexes, row estimates, filtering and reported cost. Select any tree node to inspect the source JSON and any available MariaDB `r_rows` / `r_loops` measurements. The built-in comparison is an explicitly hand-written illustration, not a benchmark. Plans stay in memory in your browser; JSON and CSV downloads are optional. No account, API key or database connection is needed. Supports the traditional `query_block` JSON layout, including EXPLAIN-column exports; text/TREE output and MySQL JSON format version 2 are not supported."
+      "note": "The illustrative Before and After plans open with a completed comparison. Start with the worked MySQL table-scan/index example, then replace the JSON or choose Clear plans. Paste a MySQL or MariaDB JSON execution plan, or open a local JSON file, then choose **Visualize plan**. Add a second plan to compare access types, chosen indexes, row estimates, filtering and reported cost. Select any tree node to inspect the source JSON and any available MariaDB `r_rows` / `r_loops` measurements. The built-in comparison is an explicitly hand-written illustration, not a benchmark. Plans stay in memory in your browser; JSON and CSV downloads are optional. No account, API key or database connection is needed. Supports the traditional `query_block` JSON layout, including EXPLAIN-column exports; text/TREE output and MySQL JSON format version 2 are not supported."
     },
-    "task_label": "MySQL and MariaDB Query Plan Analyzer"
+    "task_label": "MySQL and MariaDB Query Plan Analyzer",
+    "use_cases": [
+      {
+        "title": "MySQL EXPLAIN JSON example: table scan and index lookup",
+        "path": "mysql-explain-index-comparison/"
+      }
+    ]
   },
   {
     "id": "filingdelta",
@@ -10735,9 +10751,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter latitude, longitude, WGS84 ellipsoid height and a date in **2025–2029**, or start with Langley or Halifax. East declination is positive: **true bearing = magnetic bearing + declination**. The compass drawing is a schematic, not a reading from your device. The chart shows one model’s predictions at a fixed place, not observed magnetic history. Save receipt JSON or CSV to retain your result; inputs are not saved automatically. Add places in **web/config.json** and push to publish them."
+      "note": "The calculator opens with Langley and the current date. Worked Langley and Halifax pages use a fixed, visible date and prefilled coordinates so their published bearing calculations can be reproduced. Enter latitude, longitude, WGS84 ellipsoid height and a date in **2025–2029**, or start with Langley or Halifax. East declination is positive: **true bearing = magnetic bearing + declination**. The compass drawing is a schematic, not a reading from your device. The chart shows one model’s predictions at a fixed place, not observed magnetic history. Save receipt JSON or CSV to retain your result; inputs are not saved automatically. Add places in **web/config.json** and push to publish them."
     },
-    "task_label": "Magnetic Declination and Bearing Calculator"
+    "task_label": "Magnetic Declination and Bearing Calculator",
+    "use_cases": [
+      {
+        "title": "Magnetic declination in Langley, BC — worked bearing example",
+        "path": "langley-magnetic-declination/"
+      },
+      {
+        "title": "Magnetic declination in Halifax, NS — worked bearing example",
+        "path": "halifax-magnetic-declination/"
+      }
+    ]
   },
   {
     "id": "restroomreach",
@@ -11047,9 +11073,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare before and after configurations, narrow the results by service or change type, and export a dated report. Values start hidden in results and exports; reveal them only after checking for secrets, and remember that comments and mapping order are not structural changes."
+      "note": "The example homelab stack opens with a completed comparison. Worked pages show six structural changes and equivalent environment list/map forms. Replace the inputs or choose Clear to compare your own files. Compare before and after configurations, narrow the results by service or change type, and export a dated report. Values start hidden in results and exports; reveal them only after checking for secrets, and remember that comments and mapping order are not structural changes."
     },
-    "task_label": "Docker Compose File Comparison"
+    "task_label": "Docker Compose File Comparison",
+    "use_cases": [
+      {
+        "title": "Docker Compose diff example: images, ports and services",
+        "path": "docker-compose-change-example/"
+      },
+      {
+        "title": "Docker Compose environment list versus map example",
+        "path": "compose-environment-list-vs-map/"
+      }
+    ]
   },
   {
     "id": "mimecabinet",
@@ -11075,9 +11111,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up **report.docx**, **image/jpeg** or any extension. Shared extensions can return several media types. Paste a Content-Type value to inspect its parameters. For a local file, **Inspect file header** reads at most 64 KiB and keeps extension, browser type and signature as separate observations. A ZIP header can be compatible with an Office file without proving that subtype. Unknown signatures remain unknown; no file is uploaded or executed. **Save inspection JSON** includes the filename and first 64 bytes, so review it before sharing."
+      "note": "The example filename report.docx opens with its reference result. Worked pages explain DOCX media types and a JSON Content-Type declaration; replace either input to inspect your own value. Look up **report.docx**, **image/jpeg** or any extension. Shared extensions can return several media types. Paste a Content-Type value to inspect its parameters. For a local file, **Inspect file header** reads at most 64 KiB and keeps extension, browser type and signature as separate observations. A ZIP header can be compatible with an Office file without proving that subtype. Unknown signatures remain unknown; no file is uploaded or executed. **Save inspection JSON** includes the filename and first 64 bytes, so review it before sharing."
     },
-    "task_label": "MIME Type and File Signature Lookup"
+    "task_label": "MIME Type and File Signature Lookup",
+    "use_cases": [
+      {
+        "title": "DOCX MIME type and file extension lookup",
+        "path": "docx-mime-type/"
+      },
+      {
+        "title": "JSON Content-Type and charset parameter example",
+        "path": "json-content-type/"
+      }
+    ]
   },
   {
     "id": "translink",

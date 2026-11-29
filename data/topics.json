@@ -175,6 +175,20 @@
           "slug": "reading-canadian-domain-sales",
           "label": "See how a high-priced sale moves a keyword average"
         }
+      },
+      {
+        "tool": "headerautopsy",
+        "label": "Understand an HTTP response or redirect",
+        "help": "Start with the dated public response and its 301-to-200 comparison, then paste your own capture.",
+        "field_note": {
+          "slug": "reading-worked-tool-examples",
+          "label": "Work through the prefilled examples and their results"
+        }
+      },
+      {
+        "tool": "mimecabinet",
+        "label": "Find the media type for a file or Content-Type value",
+        "help": "Try the DOCX lookup or JSON declaration example, then replace the input with your own value."
       }
     ]
   },
@@ -703,6 +717,41 @@
         "label": "Who used the word “housing” in recent House debates?",
         "help": "Compare occurrences by sitting and open the original paragraph to read the speaker in context.",
         "record": "housing"
+      }
+    ]
+  },
+  "developer-and-homelab-tools": {
+    "title": "Developer and homelab tools with worked examples",
+    "intro": "Inspect a configuration or response before changing your setup. Start with a completed example, then replace its inputs with your own files or values.",
+    "tasks": [
+      {
+        "tool": "composediff",
+        "label": "Compare Docker Compose configurations",
+        "help": "Review an example with six structural changes, or compare equivalent environment list and map forms.",
+        "field_note": {
+          "slug": "reading-worked-tool-examples",
+          "label": "Work through the prefilled examples and their results"
+        }
+      },
+      {
+        "tool": "queryplan",
+        "label": "Understand a MySQL or MariaDB execution plan",
+        "help": "Inspect the illustrative table-scan and index-lookup comparison before pasting your own EXPLAIN JSON."
+      },
+      {
+        "tool": "headerautopsy",
+        "label": "Read HTTP response headers",
+        "help": "Compare a captured redirect and destination response with their original dates."
+      },
+      {
+        "tool": "mimecabinet",
+        "label": "Check a filename or HTTP media type",
+        "help": "Separate the extension, reference entry and declared Content-Type before inspecting file bytes."
+      },
+      {
+        "tool": "rack-recipes",
+        "label": "Plan a homelab Compose stack",
+        "help": "Choose the services you need and review the generated configuration before running it."
       }
     ]
   }
