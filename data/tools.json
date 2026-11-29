@@ -4709,8 +4709,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "BC Ferries reports actual round trips and vehicle capacity by route. A 2013 provincial briefing documents passenger-only services to Bowen Island.",
+      "mode": "mixed",
+      "detail": "BC Ferries operations reports supply route history. An optional lookup checks today’s sailings using an unofficial feed.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -4743,7 +4743,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857."
+      "note": "On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading."
     },
     "task_label": "BC Ferries Route Service History",
     "result_directory": {
@@ -14498,6 +14498,223 @@
     "sync_manifest": true,
     "readme": {
       "note": "Add the people sharing costs, then record each expense, its payer and the people sharing it. Shares use whole cents. Leftover cents go to participants in group order. The settlement combines balances across all expenses."
+    }
+  },
+  {
+    "id": "tfsaroom",
+    "title": "TFSA Room",
+    "description": "Estimate Canadian TFSA contribution room and track your deposits and withdrawals privately.",
+    "category": "money",
+    "tags": [
+      "TFSA",
+      "Canada",
+      "contribution room"
+    ],
+    "icon": "wallet",
+    "url": "/tfsaroom/",
+    "source": "https://github.com/jsdyer/tfsaroom",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "CRA annual limits and your own figures are combined on this device."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose 2026 and enter $2,000 of contributions and $1,000 of withdrawals in that year. The deposit reduces the 2026 room immediately. The eligible withdrawal appears as a January 2027 add-back. Use the opening-room option if your older transactions are already reconciled."
+    }
+  },
+  {
+    "id": "presencedays",
+    "title": "Presence Days",
+    "description": "Track trips outside Canada and estimate when you reach 1,095 days for citizenship.",
+    "category": "explorers",
+    "tags": [
+      "citizenship",
+      "IRCC",
+      "travel diary"
+    ],
+    "icon": "history",
+    "url": "/presencedays/",
+    "source": "https://github.com/jsdyer/presencedays",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "IRCC rules are applied to trips and status dates entered on this device."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Load the example to see how a two-week trip and a same-day trip affect the five-year window. Departures and returns count as days in Canada when they fall inside the window. Move the application date to see earlier days age out and check the projected threshold."
+    }
+  },
+  {
+    "id": "occurrenceatlas",
+    "title": "Occurrence Atlas",
+    "description": "Find Canadian transportation occurrences and read the original safety records.",
+    "category": "explorers",
+    "tags": [
+      "TSB",
+      "accidents",
+      "rail",
+      "marine"
+    ],
+    "icon": "map",
+    "url": "/occurrenceatlas/",
+    "source": "https://github.com/jsdyer/occurrenceatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Transport Canada’s RODS layer and selected TSB source pages supply the published records.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/occurrenceatlas/data/rail.json",
+          "path": [
+            "captured"
+          ],
+          "label": "Data retrieved",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "rail occurrences",
+            "measure": "length"
+          },
+          "value": "2026-11-29",
+          "count_value": 3196
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search for derailments in British Columbia or look for the Harbour Princess grounding in Burrard Inlet under Marine. Click an occurrence ID to show its source and share that record. Rail has thousands of rows, while the other modes currently show selected TSB records."
+    }
+  },
+  {
+    "id": "gridpulse",
+    "title": "Grid Pulse",
+    "description": "Compare provincial electricity load and wind observations with their published times.",
+    "category": "explorers",
+    "tags": [
+      "electricity",
+      "BC",
+      "Nova Scotia",
+      "wind"
+    ],
+    "icon": "history",
+    "url": "/gridpulse/",
+    "source": "https://github.com/jsdyer/gridpulse",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "BC Hydro provides hourly load. Nova Scotia Power and the PEI Electricity Data mirror provide captured load and wind observations.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/gridpulse/data/series.json",
+          "path": [
+            "captured"
+          ],
+          "label": "Data retrieved",
+          "count_at": {
+            "path": [
+              "series"
+            ],
+            "unit": "provincial feeds",
+            "measure": "length"
+          },
+          "value": "2026-11-29",
+          "count_value": 3
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose British Columbia and a date to inspect BC Hydro’s hourly control-area load. Switch to Nova Scotia or PEI and select wind generation. Each source has its own observation time and cadence, so compare like measurements within the same feed."
+    }
+  },
+  {
+    "id": "oceanobservatory",
+    "title": "Ocean Observatory",
+    "description": "Explore Ocean Networks Canada instrument deployments and public sensor data.",
+    "category": "explorers",
+    "tags": [
+      "ocean",
+      "sensors",
+      "Saanich Inlet"
+    ],
+    "icon": "map",
+    "url": "/oceanobservatory/",
+    "source": "https://github.com/jsdyer/oceanobservatory",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Ocean Networks Canada public ERDDAP deployment series provide corrected dissolved oxygen and water temperature observations.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/oceanobservatory/data/series.json",
+          "path": [
+            "captured"
+          ],
+          "label": "Data retrieved",
+          "count_at": {
+            "path": [
+              "series"
+            ],
+            "unit": "sensor deployments",
+            "measure": "length"
+          },
+          "value": "2026-11-29",
+          "count_value": 2
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start at Saanich Inlet Sill (73 m), choose a January 2024 date, then switch between oxygen and temperature. Patricia Bay (89 m) offers a different historical deployment and its own DOI. Each chart plots the original observation times and keeps missing readings out of the range."
+    }
+  },
+  {
+    "id": "domainsales",
+    "title": "Domain Sales",
+    "description": "Compare reported domain sales by extension or keyword using NameBio aggregates.",
+    "category": "money",
+    "tags": [
+      "domains",
+      "NameBio",
+      "sales"
+    ],
+    "icon": "history",
+    "url": "/domainsales/",
+    "source": "https://github.com/jsdyer/domainsales",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "NameBio publishes aggregate domain sales by extension and retail sales by keyword.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/domainsales/data/index.json",
+          "path": [
+            "retrieved"
+          ],
+          "label": "Data retrieved",
+          "count_at": {
+            "path": [
+              "extensions"
+            ],
+            "unit": "extensions"
+          },
+          "value": "2026-11-28",
+          "count_value": 745
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare .ca, .com, .games and .lol for the past year, then switch to all-time retail. Use “cloud” to see how recorded retail sales differ when the keyword is the whole name, at the start, at the end or in the middle."
     }
   }
 ]
