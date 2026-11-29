@@ -566,7 +566,7 @@
     ]
   },
   "moving-and-settling-in-canada": {
-    "title": "Planning a move to Canada or between provinces",
+    "title": "Planning a move to Canada or within Canada",
     "intro": "Check the rent a new tenant might face, find child-care contacts and compare moving costs. If you are applying from abroad, look up the published processing estimate for your application type and country.",
     "tasks": [
       {
@@ -671,6 +671,36 @@
         "record": "nl-happy-valley-goose-bay",
         "label": "Find child care in Happy Valley-Goose Bay",
         "help": "Browse the named centres in the provincial directory, check exact age ranges and open official profiles before contacting providers."
+      },
+      {
+        "tool": "carecompass",
+        "record": "yt-whitehorse",
+        "label": "Find child care in Whitehorse",
+        "help": "Compare listed ages and licensed capacity for centres and family day homes. Read the exact age wording and contact providers about openings.",
+        "field_note": {
+          "slug": "finding-child-care-in-canadas-territories",
+          "label": "How to read the three territorial child-care directories"
+        }
+      },
+      {
+        "tool": "carecompass",
+        "record": "nt-yellowknife",
+        "label": "Find child care in Yellowknife",
+        "help": "Find providers marked Open in the territorial directory. Check their public contacts and ask about current fees and availability.",
+        "field_note": {
+          "slug": "finding-child-care-in-canadas-territories",
+          "label": "How to read the three territorial child-care directories"
+        }
+      },
+      {
+        "tool": "carecompass",
+        "record": "nu-iqaluit",
+        "label": "Find child care in Iqaluit",
+        "help": "Browse providers in the dated regional contact list. Confirm age groups, the care location and current openings directly.",
+        "field_note": {
+          "slug": "finding-child-care-in-canadas-territories",
+          "label": "How to read the three territorial child-care directories"
+        }
       }
     ]
   },
