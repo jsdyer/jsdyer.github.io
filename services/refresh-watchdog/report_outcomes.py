@@ -75,6 +75,7 @@ def classify(row):
         issues.append('No ' + ('scheduled/manual ' if row['output']['status'] != 'not_configured' else '') + 'run observed for the latest due time')
     latest = execution.get('latest')
     refresh = execution.get('latest_collection', execution.get('latest_refresh'))
+    collection_result = execution.get('collection_result')
     if latest and latest.get('conclusion') in FAILED:
         issues.append('Latest workflow run ' + latest['conclusion'].replace('_', ' '))
     if output['status'] in ('stale', 'unavailable', 'invalid'):
@@ -86,13 +87,15 @@ def classify(row):
         issues.append('Published capture reports source problems: ' + ', '.join(failed_sources))
     if output.get('source_status_error'):
         issues.append('Published source results could not be verified')
-    if execution.get('collection_result') == 'failure' and refresh == latest and latest and latest.get('conclusion') not in FAILED:
+    if collection_result == 'failure' and refresh == latest and latest and latest.get('conclusion') not in FAILED:
         issues.append('Reviewed source collection steps failed, despite the workflow result')
-    if refresh and refresh.get('conclusion') in FAILED and refresh != latest:
-        if execution.get('latest_step_check', {}).get('status') == 'skipped':
+    if refresh and refresh != latest and collection_result == 'failure':
+        if latest and latest.get('conclusion') == 'success' and execution.get('latest_step_check', {}).get('status') == 'skipped':
             issues.append('Latest download attempt failed. Website successfully published using previously saved data; collection was skipped in that build')
         else:
             issues.append('Latest source refresh attempt failed; the later successful build does not confirm recovery')
+    elif refresh and refresh != latest and collection_result is None and refresh.get('conclusion') in FAILED:
+        issues.append('Latest scheduled or manual refresh workflow failed')
     if issues:
         return 'attention', issues
     if latest and latest['status'] in ACTIVE:
@@ -201,7 +204,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
               else 'unavailable' if 'error' in states else 'stale' if 'stale' in states else 'recent')
     row['output'] = {'status': status, 'checks': checks}
     refresh = row['execution'].get('latest_collection', row['execution'].get('latest_refresh'))
-    if refresh and refresh.get('conclusion') == 'success' and checks:
+    collected = row['execution'].get('collection_result', refresh and refresh.get('conclusion')) == 'success'
+    if refresh and collected and checks:
         collection_start = wd.timestamp(row['execution'].get('collection_started_at') or refresh['at'])
         precise = [c for c in checks if c['precision'] != 'date' and c.get('timestamp')]
         early = [(c, p) for c, p in zip(checks, probes) if c in precise and

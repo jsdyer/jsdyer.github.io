@@ -197,6 +197,19 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertEqual(row['status'],'attention')
         self.assertEqual(row['execution']['latest_collection']['id'],42)
         self.assertIn('collection was skipped',' '.join(row['reasons']))
+    def test_download_success_is_kept_when_a_later_job_step_fails(self):
+        class BrowserFailure(StepEvidence):
+            def request(self,method,path,**kwargs):
+                result=super().request(method,path,**kwargs)
+                if '/runs?' in path:
+                    result['workflow_runs'][1]['conclusion']='failure'
+                return result
+        for stamp, status in [('2026-11-24T11:41:00Z','checked'),('2026-11-24T11:00:00Z','limited')]:
+            with self.subTest(stamp=stamp):
+                row=observe(self.target(),TOOLS,NOW,BrowserFailure(refresh_step='success',stamp=stamp))
+                self.assertEqual(row['execution']['latest_collection']['conclusion'],'failure')
+                self.assertEqual(row['execution']['collection_result'],'success')
+                self.assertEqual(row['status'],status)
     def test_verified_collection_on_push_can_recover_and_satisfy_due_time(self):
         row=observe(self.target(),TOOLS,NOW,StepEvidence(latest_step='success',stamp='2026-11-24T11:41:00Z'))
         self.assertEqual(row['status'],'checked')
