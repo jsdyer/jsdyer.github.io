@@ -25,6 +25,14 @@ nav a:hover, .back:hover { text-decoration: underline; }
 .back { color: #d0d9c6; }
 h1 { font-size: clamp(3.6rem, 7vw, 6rem); line-height: .95; letter-spacing: -.075em; margin: 1.4rem 0 1rem; }
 h1 span { color: var(--green); }
+.record-hero { padding-block: clamp(2rem, 5.3vw, 4rem); }
+.record-hero h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); line-height: 1.02; }
+.record-hero p { margin-block: 0; }
+.record-table { width: 100%; border-collapse: collapse; }
+.record-table caption { text-align: left; color: var(--muted); margin-bottom: .45rem; }
+.record-table th, .record-table td { padding: .45em .65em; border-bottom: 1px solid var(--line); text-align: left; }
+.record-table td, .record-table thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.record-table thead th { background: #e5e8d7; }
 .intro > p { max-width: 33em; margin: 0; color: #dae0d2; font-size: clamp(1rem, 1.5vw, 1.16rem); }
 .issue { position: relative; isolation: isolate; padding: 1.25rem 1.35rem .8rem; color: var(--dark); background-color: #e8e4cd; border: 1px solid #263828; box-shadow: 4px 4px 0 #a8b59c, 5px 5px 0 #243024, 8px 8px 0 #879984; transform: rotate(-2deg); }
 .serial, .issue-foot { display: flex; align-items: center; justify-content: space-between; gap: .4rem; font: 600 .69rem/1.4 var(--mono); }

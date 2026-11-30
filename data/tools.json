@@ -144,7 +144,25 @@
     "readme": {
       "note": "Search “dial-up” to compare page 2 of the July 26, 2001 issue with page 5 of the September 23, 2003 issue. Open the PDF at either page or download the matching citations."
     },
-    "task_label": "Canadian Internet Survey Archive Search"
+    "task_label": "Canadian Internet Survey Archive Search",
+    "use_cases": [
+      {
+        "title": "Canadian Internet Use in 2005",
+        "path": "records/internet-use-2005/"
+      },
+      {
+        "title": "Canadian Internet Use in 2007",
+        "path": "records/internet-use-2007/"
+      },
+      {
+        "title": "Internet Use by Province in 2009",
+        "path": "records/internet-use-2009/"
+      },
+      {
+        "title": "Canadian Online Shopping in 2009",
+        "path": "records/online-shopping-2009/"
+      }
+    ]
   },
   {
     "id": "waystation",
