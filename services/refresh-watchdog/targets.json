@@ -385,6 +385,29 @@
       ]
     },
     {
+      "repo": "jsdyer/beachsheet",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "23 7 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Collect municipal beach samples"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/beachsheet/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Published source snapshot checked",
+          "max_age_seconds": 1296000
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/benefitcalendar",
       "branch": "main",
       "workflow": "pages.yml",
@@ -845,6 +868,29 @@
     {
       "repo": "jsdyer/carehomeatlas",
       "branch": "main",
+      "workflow": "inspection-directories.yml",
+      "crons": [
+        "17 5 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Verify public Ontario home directories"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/carehomeatlas/data/inspection-status.json",
+          "json_path": [
+            "directory_checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Ontario facility directory links checked",
+          "max_age_seconds": 345600
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/carehomeatlas",
+      "branch": "main",
       "workflow": "pages.yml",
       "crons": [
         "21 10 * * *"
@@ -858,10 +904,20 @@
           ],
           "precision": "timestamp",
           "label": "Official directories retrieved and validated"
+        },
+        {
+          "url": "https://coolcode.ca/carehomeatlas/data/inspection-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Secondary source collection checked",
+          "max_age_seconds": 259200
         }
       ],
       "collection_steps": [
-        "Import and validate official directories"
+        "Import and validate official directories",
+        "Refresh official inspection links"
       ]
     },
     {
@@ -1436,6 +1492,29 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/eidesk",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "13 10 * * 1"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Collect and validate regional data"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/eidesk/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Published source snapshot checked",
+          "max_age_seconds": 1382400
         }
       ]
     },
@@ -2791,6 +2870,29 @@
       ]
     },
     {
+      "repo": "jsdyer/lobbytrail",
+      "branch": "main",
+      "workflow": "toronto.yml",
+      "crons": [
+        "47 13 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Retrieve and validate the official export"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/lobbytrail/toronto/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Published source snapshot checked",
+          "max_age_seconds": 259200
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/mainstreetcensus",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -2913,6 +3015,29 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/memberledger",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "27 10 8 * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Collect and validate House quarterly reports"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/memberledger/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Published source snapshot checked",
+          "max_age_seconds": 4147200
         }
       ]
     },
@@ -4136,6 +4261,15 @@
           ],
           "precision": "timestamp",
           "label": "Official directories retrieved and validated"
+        },
+        {
+          "url": "https://coolcode.ca/schoolcompass/data/catchment-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Secondary source collection checked",
+          "max_age_seconds": 259200
         }
       ],
       "collection_steps": [
@@ -4974,6 +5108,29 @@
       ]
     },
     {
+      "repo": "jsdyer/vacancywindow",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "47 14 * * 5"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Collect and validate regional data"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/vacancywindow/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Published source snapshot checked",
+          "max_age_seconds": 1382400
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/wagewindow",
       "branch": "main",
       "workflow": "pages.yml",
@@ -5048,7 +5205,8 @@
         }
       ],
       "collection_steps": [
-        "Run python3 scripts/refresh.py"
+        "Run python3 scripts/refresh.py",
+        "Run python3 scripts/isc.py"
       ]
     },
     {

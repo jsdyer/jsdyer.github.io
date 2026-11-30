@@ -82,3 +82,9 @@ pre code { font-size: inherit; overflow-wrap: normal; }
 .field-guide h3 { margin: 1.4rem 0 .45rem; line-height: 1.3; }
 
 .article-body { max-width: 77ch; padding-top: 2rem; }
+
+.note-table { overflow-x: auto; }
+.note-table table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.note-table caption { text-align: left; font-weight: 650; padding-bottom: .55rem; }
+.note-table th, .note-table td { text-align: right; vertical-align: top; padding: .45rem; border-bottom: 1px solid var(--line); }
+.note-table th:first-child { text-align: left; }

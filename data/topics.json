@@ -85,6 +85,12 @@
         "tool": "tfsaroom",
         "label": "Calculate your available TFSA contribution room",
         "help": "Add up eligible room and contributions across your TFSAs. Use the worked example to see when withdrawals add room back."
+      },
+      {
+        "tool": "eidesk",
+        "label": "How many insurable hours does the EI table show for Halifax and Eastern Nova Scotia?",
+        "help": "Read the published period and use the official postal-code lookup to identify the applicable EI region.",
+        "record": "halifax-eastern-nova-scotia-hours"
       }
     ]
   },
@@ -403,6 +409,12 @@
         "record": "macdonald-bridge-bicycle-counts",
         "label": "How many bicycles did the Macdonald Bridge counter record?",
         "help": "Compare the inbound counter across months and inspect how many days contributed observations."
+      },
+      {
+        "tool": "beachsheet",
+        "label": "What do the published Chocolate Lake beach samples show?",
+        "help": "Look up dated Halifax laboratory results and see which summers the municipal records cover. Follow the local posting for current beach conditions.",
+        "record": "chocolate-lake-beach-water-quality"
       }
     ]
   },
@@ -503,6 +515,16 @@
         "record": "langley",
         "label": "Which earthquakes were recorded near Langley?",
         "help": "Read the dated magnitude-three-and-higher catalogue or change the radius and minimum magnitude."
+      },
+      {
+        "tool": "radonregions",
+        "label": "What did Health Canada measure in Fraser East homes?",
+        "help": "Read the 2009–2011 survey count and concentration bands for the historical health region.",
+        "record": "fraser-east-5921",
+        "field_note": {
+          "slug": "okanagan-fraser-east-radon-survey",
+          "label": "Compare the published survey samples in Fraser East and the Okanagan"
+        }
       }
     ]
   },
@@ -832,8 +854,8 @@
       },
       {
         "tool": "schoolcompass",
-        "label": "Find schools in BC and Ontario",
-        "help": "Compare published school levels and language programs, then confirm catchments and registration with the board.",
+        "label": "Find a school and check its catchment in Surrey or Vancouver",
+        "help": "Look up schools in the provincial directories. For Surrey or Vancouver, enter a map point to see the elementary and secondary boundaries that contain it.",
         "field_note": {
           "slug": "schools-care-homes-and-trade-licences",
           "label": "Work through the school, care-home and licence examples"
@@ -842,7 +864,7 @@
       {
         "tool": "carehomeatlas",
         "label": "Find care homes by community and care type",
-        "help": "Separate long-term care, retirement homes and assisted living; inspect source dates before contacting a shortlist.",
+        "help": "Choose the care type, then look for provincial inspection reports on the home’s profile. Check the report date alongside its publication date.",
         "field_note": {
           "slug": "schools-care-homes-and-trade-licences",
           "label": "Work through the school, care-home and licence examples"
@@ -855,6 +877,16 @@
         "field_note": {
           "slug": "schools-care-homes-and-trade-licences",
           "label": "Work through the school, care-home and licence examples"
+        }
+      },
+      {
+        "tool": "vacancywindow",
+        "label": "What hourly wages are employers offering in Halifax and the Lower Mainland?",
+        "help": "Compare regional vacancies and offered pay for the same quarter, then follow the trend in each region.",
+        "record": "halifax-lower-mainland-offered-wages",
+        "field_note": {
+          "slug": "halifax-lower-mainland-job-offers",
+          "label": "Read the two-year wage comparison"
         }
       }
     ]
@@ -920,6 +952,22 @@
         "record": "iqaluit-airport",
         "label": "Find civil aviation occurrence reports for Iqaluit Airport",
         "help": "Read annual counts for reports with the CYFB aerodrome code and follow individual CADORS identifiers to the source."
+      },
+      {
+        "tool": "memberledger",
+        "label": "What office expenses did the member for Halifax West report?",
+        "help": "Compare quarterly spending categories and open the underlying House of Commons reports.",
+        "record": "lena-metlege-diab-halifax-west",
+        "field_note": {
+          "slug": "reading-halifax-west-mp-expenses",
+          "label": "Compare the four published expense categories across two spring quarters"
+        }
+      },
+      {
+        "tool": "lobbytrail",
+        "label": "Who registered to lobby on Toronto transit?",
+        "help": "See active and closed registrations about Transit / TTC, then follow the Toronto register to the original subject matter.",
+        "record": "toronto-transit-lobbying"
       }
     ]
   },

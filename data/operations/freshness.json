@@ -2979,6 +2979,15 @@
         ],
         "precision": "timestamp",
         "label": "Official directories retrieved and validated"
+      },
+      {
+        "url": "https://coolcode.ca/schoolcompass/data/catchment-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Secondary source collection checked",
+        "max_age_seconds": 259200
       }
     ],
     "collection_steps": [
@@ -2994,10 +3003,20 @@
         ],
         "precision": "timestamp",
         "label": "Official directories retrieved and validated"
+      },
+      {
+        "url": "https://coolcode.ca/carehomeatlas/data/inspection-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Secondary source collection checked",
+        "max_age_seconds": 259200
       }
     ],
     "collection_steps": [
-      "Import and validate official directories"
+      "Import and validate official directories",
+      "Refresh official inspection links"
     ]
   },
   "jsdyer/tradelicence/pages.yml": {
@@ -3060,7 +3079,8 @@
       }
     ],
     "collection_steps": [
-      "Run python3 scripts/refresh.py"
+      "Run python3 scripts/refresh.py",
+      "Run python3 scripts/isc.py"
     ]
   },
   "jsdyer/ballothistory/pages.yml": {
@@ -3364,6 +3384,102 @@
         "precision": "timestamp",
         "label": "Source snapshot checked",
         "max_age_seconds": 4147200
+      }
+    ]
+  },
+  "jsdyer/vacancywindow/refresh.yml": {
+    "collection_steps": [
+      "Collect and validate regional data"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/vacancywindow/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Published source snapshot checked",
+        "max_age_seconds": 1382400
+      }
+    ]
+  },
+  "jsdyer/eidesk/refresh.yml": {
+    "collection_steps": [
+      "Collect and validate regional data"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/eidesk/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Published source snapshot checked",
+        "max_age_seconds": 1382400
+      }
+    ]
+  },
+  "jsdyer/memberledger/refresh.yml": {
+    "collection_steps": [
+      "Collect and validate House quarterly reports"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/memberledger/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Published source snapshot checked",
+        "max_age_seconds": 4147200
+      }
+    ]
+  },
+  "jsdyer/beachsheet/refresh.yml": {
+    "collection_steps": [
+      "Collect municipal beach samples"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/beachsheet/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Published source snapshot checked",
+        "max_age_seconds": 1296000
+      }
+    ]
+  },
+  "jsdyer/lobbytrail/toronto.yml": {
+    "collection_steps": [
+      "Retrieve and validate the official export"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/lobbytrail/toronto/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Published source snapshot checked",
+        "max_age_seconds": 259200
+      }
+    ]
+  },
+  "jsdyer/carehomeatlas/inspection-directories.yml": {
+    "collection_steps": [
+      "Verify public Ontario home directories"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/carehomeatlas/data/inspection-status.json",
+        "json_path": [
+          "directory_checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Ontario facility directory links checked",
+        "max_age_seconds": 345600
       }
     ]
   }

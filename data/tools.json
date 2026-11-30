@@ -2222,14 +2222,16 @@
   {
     "id": "lobbytrail",
     "title": "Lobby Trail",
-    "description": "Explore reported federal lobbying communications by organization, subject and institution.",
+    "description": "Search Canada’s federal in-house lobbying reports and Toronto’s municipal registrations and communications.",
     "category": "disclosures",
     "tags": [
       "lobbying",
       "communication",
       "canada",
       "federal",
-      "influence"
+      "influence",
+      "toronto",
+      "municipal"
     ],
     "icon": "messages-square",
     "url": "/lobbytrail/",
@@ -2238,7 +2240,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Federal lobbying reports identify the organizations reporting in-house communications with public office holders.",
+      "detail": "Federal in-house communication reports and separate City of Toronto subject registrations, registered firms and dated communication entries.",
       "probes": [
         {
           "url": "https://coolcode.ca/lobbytrail/index.json",
@@ -2246,7 +2248,7 @@
             "retrievedAt"
           ],
           "label": "Data retrieved",
-          "value": "2026-11-24"
+          "value": "2026-11-30"
         },
         {
           "url": "https://coolcode.ca/lobbytrail/index.json",
@@ -2267,9 +2269,9 @@
             "equals": "bundled",
             "text": "Verified saved export"
           },
-          "value": "2026-11-23",
+          "value": "2026-11-30",
           "notice": "Verified saved export",
-          "count": 270514
+          "count": 270745
         },
         {
           "url": "https://coolcode.ca/lobbytrail/index.json",
@@ -2277,16 +2279,52 @@
             "to"
           ],
           "label": "Data through",
-          "value": "2026-11-20"
+          "value": "2026-11-28"
+        },
+        {
+          "url": "https://coolcode.ca/lobbytrail/toronto/status.json",
+          "path": [
+            "sourceDate"
+          ],
+          "label": "Toronto registry edition",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "dated communication entries"
+          },
+          "value": "2026-11-29",
+          "count": 128267
         }
       ],
-      "cadence": "Weekly"
+      "cadence": "Federal weekly; Toronto daily"
     },
     "readme": {
-      "note": "Select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Each report counts once even when several subjects are named; consultant registrations are outside this index."
+      "note": "Choose the federal or Toronto registry. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Each report counts once even when several subjects are named; consultant registrations are outside this index."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Federal Lobbying Records"
+    "task_label": "Federal and Toronto lobbying records",
+    "result_directory": {
+      "path": "results/",
+      "title": "Toronto lobbying results by registered subject",
+      "additional_paths": [
+        "toronto/"
+      ]
+    },
+    "use_cases": [
+      {
+        "path": "toronto/",
+        "title": "Toronto lobbying activity"
+      },
+      {
+        "path": "results/toronto-zoning-lobbying/",
+        "title": "Toronto zoning by-law lobbying"
+      },
+      {
+        "path": "results/toronto-transit-lobbying/",
+        "title": "Toronto transit lobbying"
+      }
+    ]
   },
   {
     "id": "charityflows",
@@ -15292,14 +15330,15 @@
   {
     "id": "schoolcompass",
     "title": "SchoolCompass",
-    "description": "Find and compare schools in British Columbia and Ontario by community, school level and published language programs.",
+    "description": "Find schools in British Columbia and Ontario. Check an address against published Surrey and Vancouver elementary and secondary school catchments.",
     "category": "places",
     "tags": [
       "schools",
       "education",
       "British Columbia",
       "Ontario",
-      "French immersion"
+      "French immersion",
+      "school catchments"
     ],
     "icon": "landmark",
     "url": "/schoolcompass/",
@@ -15308,7 +15347,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Official schools downloads with source dates, coverage notes and regulator links.",
+      "detail": "Provincial school directories and four dated Surrey and Vancouver catchment layers.",
       "cadence": "Daily",
       "probes": [
         {
@@ -15324,29 +15363,62 @@
             ],
             "unit": "schools"
           },
-          "value": "2026-11-29 15:29 UTC",
+          "value": "2026-11-30 14:43 UTC",
           "count": 6868
+        },
+        {
+          "label": "Catchment boundaries checked",
+          "url": "https://coolcode.ca/schoolcompass/data/catchment-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "boundary records"
+          },
+          "value": "2026-11-30 14:43 UTC",
+          "count": 212
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Langley, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. School locations do not establish catchment eligibility, registration availability or school quality. Confirm boundaries, programs and registration with the school board. Ontario program coverage and BC indicators are not equivalent."
+      "note": "Start with Langley, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. School locations do not establish catchment eligibility, registration availability or school quality. Confirm boundaries, programs and registration with the school board. Ontario program coverage and BC indicators are not equivalent. In Surrey and Vancouver, check a residential address, coordinates or a map point against both published catchment levels. Only the optional address search sends the entered address to the BC Address Geocoder. The library examples show the schools, source editions and registration links before you run a search."
     },
     "result_directory": {
       "path": "communities/",
-      "title": "School directories by province and community"
+      "title": "School directories by province and community",
+      "additional_paths": [
+        "catchments/"
+      ]
     },
     "dataset": {
       "title": "BC and Ontario school directory sources",
       "section": "sources"
     },
-    "task_label": "Find schools in BC and Ontario"
+    "task_label": "Find schools and check Surrey or Vancouver catchments",
+    "use_cases": [
+      {
+        "path": "catchments/",
+        "title": "Which school catchment covers this address?"
+      },
+      {
+        "path": "catchments/surrey-city-centre-library/",
+        "title": "School catchments at Surrey City Centre Library"
+      },
+      {
+        "path": "catchments/vancouver-central-library/",
+        "title": "School catchments at Vancouver Central Library"
+      }
+    ]
   },
   {
     "id": "carehomeatlas",
     "title": "CareHomeAtlas",
-    "description": "Find care homes in Ontario and Nova Scotia and explore a clearly dated BC assisted-living directory.",
+    "description": "Find care homes, open matched Ontario and Nova Scotia inspection reports, and explore a dated BC assisted-living directory.",
     "category": "places",
     "tags": [
       "care homes",
@@ -15380,24 +15452,57 @@
             ],
             "unit": "care locations"
           },
-          "value": "2026-11-29 15:10 UTC",
+          "value": "2026-11-30 14:56 UTC",
           "count": 1887
+        },
+        {
+          "label": "Inspection links checked",
+          "url": "https://coolcode.ca/carehomeatlas/data/inspection-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "matched_homes"
+            ],
+            "unit": "matched care homes"
+          },
+          "value": "2026-11-30 14:57 UTC",
+          "count": 116
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Halifax, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry."
+      "note": "Start with Halifax, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. BC entries come from an older 2022 download; verify every BC record in the current registry. Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately."
     },
     "result_directory": {
       "path": "communities/",
-      "title": "Care-home directories by province and community"
+      "title": "Care-home directories by province and community",
+      "additional_paths": [
+        "inspections/"
+      ]
     },
     "dataset": {
       "title": "Care-home source directories and their editions",
       "section": "sources"
     },
-    "task_label": "Find care homes by type and community"
+    "task_label": "Find care homes and provincial inspection reports",
+    "use_cases": [
+      {
+        "path": "inspections/",
+        "title": "Care home inspection reports in Nova Scotia and Ontario"
+      },
+      {
+        "path": "inspections/on-care-321790048/",
+        "title": "St. Patrick's Home inspection reports in Ottawa, ON"
+      },
+      {
+        "path": "inspections/ns-care-wllg/",
+        "title": "Willow Lodge inspection reports in Tatamagouche, NS"
+      }
+    ]
   },
   {
     "id": "tradelicence",
@@ -15510,14 +15615,15 @@
   {
     "id": "waternotice",
     "title": "Water Notice",
-    "description": "Find dated drinking-water advisories in Saskatchewan and Manitoba, with original terminology, source records and capture histories.",
+    "description": "Search Saskatchewan and Manitoba water notices and browse active and lifted long-term advisories on ISC-supported public water systems on reserves.",
     "category": "places",
     "tags": [
       "water",
       "advisories",
       "Saskatchewan",
       "Manitoba",
-      "history"
+      "history",
+      "First Nations"
     ],
     "icon": "map-pin",
     "url": "/waternotice/",
@@ -15527,7 +15633,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Daily source checks and retained captures",
-      "detail": "Dated Saskatchewan WSA/Environment advisories and Manitoba public-system boil-water records; retained captures and original advisory terms.",
+      "detail": "Provincial water notices retain their source histories. ISC-supported on-reserve systems have separate records with issue, long-term and confirmed lifting dates.",
       "probes": [
         {
           "label": "Source lists checked",
@@ -15542,20 +15648,53 @@
             ],
             "unit": "advisory records"
           },
-          "value": "2026-11-29 17:32 UTC",
+          "value": "2026-11-30 14:42 UTC",
           "count": 114
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/isc.json",
+          "path": [
+            "edition"
+          ],
+          "label": "ISC advisory source edition",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "water system advisories",
+            "measure": "length"
+          },
+          "value": "2026-10-20",
+          "count": 197
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search dated drinking-water advisories by community, system, reason or province. Starts with Saskatchewan WSA/Environment-regulated systems and Manitoba public-system boil-water advisories. Every result names its issue date, source edition and coverage; absence never means all clear. Change the saved capture, inspect each record's presence history, export filtered CSV, or share a reproducible selection. Eight community pages publish actual records and retained capture histories. Use the issuing authority for current instructions."
+      "note": "Search dated drinking-water advisories by community, system, reason or province. Starts with Saskatchewan WSA/Environment-regulated systems and Manitoba public-system boil-water advisories. Every result names its issue date, source edition and coverage; absence never means all clear. Change the saved capture, inspect each record's presence history, export filtered CSV, or share a reproducible selection. The separate First Nations directory links systems and communities to the ISC map and displays its issue, long-term and lifted dates. Eight provincial community pages publish actual records and retained capture histories. Use the issuing authority for current instructions."
     },
-    "task_label": "Saskatchewan and Manitoba Water Advisories",
+    "task_label": "Provincial water notices and First Nations advisory history",
     "result_directory": {
       "path": "communities/",
-      "title": "Community drinking-water advisory records"
-    }
+      "title": "Community drinking-water advisory records",
+      "additional_paths": [
+        "isc/"
+      ]
+    },
+    "use_cases": [
+      {
+        "path": "isc/",
+        "title": "First Nations drinking water advisories by community"
+      },
+      {
+        "path": "isc/001/",
+        "title": "Abegweit, PE drinking water advisory history"
+      },
+      {
+        "path": "isc/122/",
+        "title": "Chippewas of Nawash First Nation, ON drinking water advisory history"
+      }
+    ]
   },
   {
     "id": "rebateroutes",
@@ -16035,7 +16174,7 @@
   {
     "id": "pollutantledger",
     "title": "Pollutant Ledger",
-    "description": "Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time.",
+    "description": "Search facility-reported NPRI releases, disposal and recycling routes, and Canadian greenhouse gas reports by facility and year.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -16053,7 +16192,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "National Pollutant Release Inventory reported releases and latest facility locations.",
+      "detail": "NPRI releases, disposal and transfer categories and latest facility locations. Separate GHGRP annual records retain the source-reported greenhouse gas measures and NPRI IDs.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -16074,7 +16213,10 @@
     },
     "result_directory": {
       "path": "results/",
-      "title": "Industrial releases in Canadian communities"
+      "title": "Canadian facility pollutant and greenhouse gas results",
+      "additional_paths": [
+        "facility-reports/"
+      ]
     },
     "use_cases": [
       {
@@ -16084,16 +16226,29 @@
       {
         "path": "results/dartmouth-industrial-pollutant-releases/",
         "title": "Industrial pollutant releases in Dartmouth, Nova Scotia"
+      },
+      {
+        "path": "facility-reports/",
+        "title": "Facility disposals, transfers and greenhouse gas reports"
+      },
+      {
+        "path": "results/alma-greenhouse-gas-history/",
+        "title": "Division Alma greenhouse gas emissions by year"
+      },
+      {
+        "path": "results/hamilton-disposals-and-transfers/",
+        "title": "Hamilton industrial disposals and transfers"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location."
+      "note": "Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location. Choose the facility-reports search for disposal, recycling and treatment routes or a separately reported greenhouse gas history. Open a facility and select a substance, management route or greenhouse gas indicator."
     },
     "dataset": {
       "title": "Canadian facility-reported pollutant releases",
       "section": "sources"
-    }
+    },
+    "task_label": "Canadian industrial pollution and greenhouse gas reports"
   },
   {
     "id": "ballothistory",
@@ -16784,5 +16939,317 @@
         "title": "When did Influenza peak in British Columbia?"
       }
     ]
+  },
+  {
+    "id": "vacancywindow",
+    "title": "Vacancy Window",
+    "description": "Compare job vacancy rates, open positions and average offered hourly wages across Canadian provinces, territories and economic regions.",
+    "category": "explorers",
+    "tags": [
+      "jobs",
+      "wages",
+      "vacancies",
+      "Statistics Canada",
+      "employment"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/vacancywindow/",
+    "source": "https://github.com/jsdyer/vacancywindow",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada Job Vacancy and Wage Survey tables 14-10-0371-01 (monthly) and 14-10-0441-01 (quarterly).",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/vacancywindow/data/index.json",
+          "label": "Official tables checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "regional observations"
+          },
+          "value": "2026-11-30",
+          "count": 5500
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Compare Canadian job vacancies, vacancy rates and offered wages"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose monthly provincial and territorial vacancy rates or quarterly economic-region wages. Compare the same month or quarter in earlier years and keep the letter quality flags beside each estimate. The average offered wage covers openings and does not measure pay for everyone currently employed."
+    },
+    "task_label": "Canadian job vacancies and offered wages",
+    "use_cases": [
+      {
+        "path": "results/halifax-lower-mainland-offered-wages/",
+        "title": "Average offered hourly wages in Halifax and the Lower Mainland"
+      },
+      {
+        "path": "results/ontario-quebec-vacancy-rates/",
+        "title": "Job vacancy rates in Ontario and Quebec"
+      },
+      {
+        "path": "results/toronto-montreal-offered-wages/",
+        "title": "Average offered hourly wages in Toronto and Montréal"
+      }
+    ]
+  },
+  {
+    "id": "eidesk",
+    "title": "EI Desk",
+    "description": "Look up regional EI regular benefit hours and weeks, compare two regions and follow historical unemployment rates used by the EI program.",
+    "category": "explorers",
+    "tags": [
+      "Employment Insurance",
+      "EI",
+      "benefits",
+      "Canada",
+      "employment"
+    ],
+    "icon": "file-check-2",
+    "url": "/eidesk/",
+    "source": "https://github.com/jsdyer/eidesk",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Employment and Social Development Canada’s effective-period EI characteristics and annual archive of regional unemployment rates.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/eidesk/data/index.json",
+          "label": "Official tables checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "regional observations"
+          },
+          "value": "2026-11-30",
+          "count": 2232
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "EI hours, benefit weeks and unemployment rates by region in Canada"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Find the EI economic region for your address using the official postal-code lookup, then compare hours and benefit weeks for the stated effective period. The historical view follows program unemployment rates from 2024 onward. Service Canada determines actual eligibility and entitlement, including the effect of insurable hours and previous violations."
+    },
+    "task_label": "EI qualifying hours and rates by region",
+    "use_cases": [
+      {
+        "path": "results/halifax-eastern-nova-scotia-hours/",
+        "title": "EI hours and benefit weeks in Halifax and Eastern Nova Scotia"
+      },
+      {
+        "path": "results/vancouver-abbotsford-ei/",
+        "title": "EI hours and benefit weeks in Vancouver and Abbotsford"
+      },
+      {
+        "path": "results/charlottetown-prince-edward-island/",
+        "title": "EI hours in Charlottetown and the rest of Prince Edward Island"
+      }
+    ]
+  },
+  {
+    "id": "memberledger",
+    "title": "Member Ledger",
+    "description": "Find quarterly House of Commons expenses by MP or constituency, compare spending categories and open the original reports.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "Parliament",
+      "expenses",
+      "MPs"
+    ],
+    "icon": "landmark",
+    "url": "/memberledger/",
+    "source": "https://github.com/jsdyer/memberledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "House of Commons quarterly Summary of Expenditures reports for members by constituency and expense category.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/memberledger/data/status.json",
+          "label": "House quarterly reports checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "member-quarter records"
+          },
+          "value": "2026-11-30",
+          "count": 8891
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian MP expense histories by constituency"
+    },
+    "dataset": {
+      "title": "House of Commons Members — Summary of Expenditures",
+      "section": "sources",
+      "file": "data/catalogue.json",
+      "format": "JSON"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Look up an MP or constituency to compare quarterly salaries, travel, hospitality and contracts. Select two quarters for the difference in each category, or expand the history to open the original House reports. The timeline keeps a member’s riding as published and lists vacant seats separately. A missing quarter means the House supplied no row for that name and riding."
+    },
+    "task_label": "Canadian MP expenses by quarter",
+    "use_cases": [
+      {
+        "path": "results/lena-metlege-diab-halifax-west/",
+        "title": "Lena Metlege Diab expenses in Halifax West"
+      },
+      {
+        "path": "results/brendan-hanley-yukon/",
+        "title": "Brendan Hanley expenses in Yukon"
+      },
+      {
+        "path": "results/ziad-aboultaif-edmonton-manning/",
+        "title": "Ziad Aboultaif expenses in Edmonton Manning"
+      }
+    ]
+  },
+  {
+    "id": "radonregions",
+    "title": "Radon Regions",
+    "description": "Compare the 2009–2011 Health Canada home radon survey across historical health regions and see how many homes were tested.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "radon",
+      "health regions",
+      "housing",
+      "survey"
+    ],
+    "icon": "map",
+    "url": "/radonregions/",
+    "source": "https://github.com/jsdyer/radonregions",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Health Canada’s 2012 final report and open measurement file from the 2009–2011 Cross-Canada Survey of Radon Concentrations in Homes."
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Radon survey results by Canadian health region"
+    },
+    "dataset": {
+      "title": "Cross-Canada Survey of Radon Concentrations in Homes",
+      "section": "sources",
+      "file": "data/catalogue.json",
+      "format": "JSON"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare two regions from Health Canada’s 2009–2011 home radon survey. Each profile shows how many homes contributed to the final report and what share were in each concentration band. The results use 2007 health region boundaries and the original regional samples. Only a home test can establish the radon level in an individual home."
+    },
+    "task_label": "Historical radon survey by Canadian health region",
+    "use_cases": [
+      {
+        "path": "results/okanagan-5913/",
+        "title": "Okanagan home radon survey results"
+      },
+      {
+        "path": "results/fraser-east-5921/",
+        "title": "Fraser East home radon survey results"
+      },
+      {
+        "path": "results/yukon-6001/",
+        "title": "Yukon home radon survey results"
+      }
+    ]
+  },
+  {
+    "id": "beachsheet",
+    "title": "Beach Sheet",
+    "description": "Look up historical beach water samples by beach, date and sampling station in Toronto and Halifax.",
+    "category": "places",
+    "tags": [
+      "beach water quality",
+      "Toronto beaches",
+      "Halifax beaches",
+      "E. coli",
+      "enterococci"
+    ],
+    "icon": "map-pin",
+    "url": "/beachsheet/",
+    "source": "https://github.com/jsdyer/beachsheet",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "City of Toronto and Halifax Regional Municipality beach sampling records, with reporting dates, units and station identifiers.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Municipal records checked",
+          "url": "https://coolcode.ca/beachsheet/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "sample records"
+          },
+          "value": "2026-11-30",
+          "count": 105500
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Beach water quality histories"
+    },
+    "use_cases": [
+      {
+        "title": "Marie Curtis Park East Beach water quality history",
+        "path": "results/marie-curtis-park-east-beach-water-quality/"
+      },
+      {
+        "title": "Chocolate Lake Beach water quality history",
+        "path": "results/chocolate-lake-beach-water-quality/"
+      },
+      {
+        "title": "Kew Balmy Beach water quality history",
+        "path": "results/kew-balmy-beach-water-quality/"
+      },
+      {
+        "title": "Kinap Beach water quality history",
+        "path": "results/kinap-beach-water-quality/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose a beach and season to see the original sampling dates and station labels. “All dates” shows every row from that season. A beach may have multiple station results on the same day. Toronto measures E. coli. Halifax records E. coli and enterococci in separate sample rows. CFU/100 mL means colony-forming units per 100 millilitres. An empty measurement stays blank, ND retains the source’s non-detect code and reporting limit where available, and a value such as >500 remains a lower bound. Halifax stations with no recorded beach name remain searchable in their own group. Each municipality has its own coverage dates. Check the linked municipality for current swimming notices."
+    },
+    "task_label": "Toronto and Halifax beach water quality history"
   }
 ]

@@ -352,6 +352,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/beachsheet",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "23 7 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/benefitcalendar",
     "branch": "main",
     "workflows": [
@@ -727,6 +744,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "inspection-directories.yml",
+        "crons": [
+          "17 5 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "pages.yml",
         "crons": [
           "21 10 * * *"
@@ -735,6 +759,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/inspection-directories.yml",
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
@@ -1295,6 +1320,23 @@
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/eidesk",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "13 10 * * 1"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/ephemeraatlas",
@@ -2423,11 +2465,19 @@
           "37 15 * * 2"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "toronto.yml",
+        "crons": [
+          "47 13 * * *"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/refresh.yml",
-      ".github/workflows/schedule-guard.yml"
+      ".github/workflows/schedule-guard.yml",
+      ".github/workflows/toronto.yml"
     ]
   },
   {
@@ -2582,6 +2632,23 @@
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/memberledger",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "27 10 8 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/metermath",
@@ -3361,6 +3428,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/radonregions",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/railcrossings",
@@ -4516,6 +4589,23 @@
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/vacancywindow",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "47 14 * * 5"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/violationsheet",

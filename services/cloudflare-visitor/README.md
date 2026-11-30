@@ -65,6 +65,8 @@ verify its source and `/registry`, and record the resulting receipt. Deployments
 through `deploy.py` continue to require exact uploaded/downloaded bytes and refuse
 to overwrite unexpected live changes.
 
+On November 30 the public `/registry` returned all 342 expected IDs, including Vacancy Window, EI Desk, Member Ledger, Radon Regions and Beach Sheet. All five tools serve their data through their project Pages sites. A read-only download of the deployed module produced SHA-256 `3b648f207c17a0a0742fb2b36ac0a2dbd72389daa4a4baad5243749cb741c964`. The generated source for this release has SHA-256 `3ee39cec8a6b36ae6fa32a84392bce50bf9ce7155dcb43629075d91fe8d9edb9`. The downloaded module includes executable differences outside the tool list. Compare those edits before a future Worker deployment.
+
 ## Public tool APIs and secrets
 
 Use the existing Worker **Settings → Variables and Secrets → Secret**. These are
