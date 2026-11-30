@@ -790,19 +790,8 @@
   {
     "repo": "jsdyer/civiclookup",
     "branch": "main",
-    "workflows": [
-      {
-        "workflow": "refresh-feature.yml",
-        "crons": [
-          "36 9 5 * *"
-        ],
-        "inputs": {}
-      }
-    ],
-    "guarded_paths": [
-      ".github/workflows/refresh-feature.yml",
-      ".github/workflows/schedule-guard.yml"
-    ]
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/civicrevision",

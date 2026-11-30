@@ -3062,22 +3062,6 @@
       "Refresh official source records"
     ]
   },
-  "jsdyer/civiclookup/refresh-feature.yml": {
-    "freshness": [
-      {
-        "url": "https://coolcode.ca/civiclookup/federal-riding-profiles/status.json",
-        "json_path": [
-          "checked_at"
-        ],
-        "precision": "timestamp",
-        "label": "Official source capture checked",
-        "max_age_seconds": 4147200
-      }
-    ],
-    "collection_steps": [
-      "Refresh official collection"
-    ]
-  },
   "jsdyer/consultationwatch/pages.yml": {
     "freshness": [
       {

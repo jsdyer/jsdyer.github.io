@@ -42,6 +42,12 @@ Browser Receipt, Session Harbour, Heat Bench and DIN Compare need no scheduled
 collector. Town Heritage is measured but unlisted and manually refreshed, so it
 also has no watchdog target. The optional DNS observer is a separate VPS service.
 
+## November 30 Canadian data collections
+
+The watchdog checks thirteen additional source refreshes. Consultation Watch, Bill Clock, Terminal Pulse, SARA Atlas, Ballot History, Pollutant Ledger and Research Grants publish their checked capture date at `data/index.json`. Headline Vault, Occurrence Atlas, Grid Pulse, Library Workbench, Spectrum Explorer and Harbour Now each publish `status.json` under the new collection’s page. The generated targets contain their exact URLs, collection steps and expected intervals. The existing watchdog downloads these targets on its next pass.
+
+Civic Lookup’s 343 profiles use a fixed 2021 Census edition on 2023 electoral boundaries. Its README identifies the source archive, checksum and manual rebuild command. The representative lookup queries Open North when a visitor searches.
+
 ## Earlier registry additions
 
 Park Ready and Clam Counter added scheduled work: park/advisory collection and menu
