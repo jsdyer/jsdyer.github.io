@@ -408,6 +408,29 @@
       ]
     },
     {
+      "repo": "jsdyer/bikecounts",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "37 8 * * 0"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh municipal bicycle counts"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/bikecounts/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "date",
+          "label": "Source snapshot checked",
+          "max_age_seconds": 1382400
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/billclock",
       "branch": "main",
       "workflow": "pages.yml",
@@ -592,6 +615,29 @@
       ]
     },
     {
+      "repo": "jsdyer/burstboard",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "21 7 6 * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Check CHIME catalogue"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/burstboard/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Source snapshot checked",
+          "max_age_seconds": 3888000
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/businessbench",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -714,6 +760,29 @@
           ],
           "label": "Source retrieved",
           "precision": "date"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/canopycensus",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "41 8 4 * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh municipal inventories"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/canopycensus/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "date",
+          "label": "Source snapshot checked",
+          "max_age_seconds": 3888000
         }
       ]
     },
@@ -1016,7 +1085,19 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/coalbelow/data/openings-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "date",
+          "label": "Regional catalogue retrieved",
+          "max_age_seconds": 4147200
         }
+      ],
+      "collection_steps": [
+        "Refresh provincial mine opening records"
       ]
     },
     {
@@ -1678,6 +1759,15 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/fossilneighbours/data/nearby-status.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "precision": "date",
+          "label": "Regional catalogue retrieved",
+          "max_age_seconds": 4147200
         }
       ]
     },
@@ -2966,6 +3056,29 @@
       ]
     },
     {
+      "repo": "jsdyer/namewaves",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "11 9 7 * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh official source records"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/namewaves/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Source snapshot checked",
+          "max_age_seconds": 4147200
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/nasa",
       "branch": "main",
       "workflow": "pages.yml",
@@ -3525,7 +3638,19 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/quakeecho/data/community-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Regional catalogue retrieved",
+          "max_age_seconds": 4147200
         }
+      ],
+      "collection_steps": [
+        "Update community earthquake catalogue"
       ]
     },
     {
@@ -3734,6 +3859,29 @@
           ],
           "precision": "timestamp",
           "label": "Crossref capture"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/respiratoryseasons",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "42 10 6 * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Collect and validate completed seasons"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/respiratoryseasons/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Source snapshot checked",
+          "max_age_seconds": 3888000
         }
       ]
     },
@@ -4410,6 +4558,29 @@
           ],
           "precision": "timestamp",
           "label": "CADORS sources retrieved"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/streetnamesakes",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "37 9 7 * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh official source records"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/streetnamesakes/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Source snapshot checked",
+          "max_age_seconds": 4147200
         }
       ]
     },

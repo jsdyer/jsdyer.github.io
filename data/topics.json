@@ -265,6 +265,22 @@
           "slug": "northern-canada-museum-collections",
           "label": "Explore three museums in Yukon, the Northwest Territories and Nunavut"
         }
+      },
+      {
+        "tool": "namewaves",
+        "record": "jeffrey-in-nova-scotia",
+        "label": "When did the name Jeffrey peak in Nova Scotia?",
+        "help": "Compare the number of boys registered under the same spelling with its place among the twenty most common names.",
+        "field_note": {
+          "slug": "jeffrey-nova-scotia-baby-name",
+          "label": "Read the example from 1967 and 1976"
+        }
+      },
+      {
+        "tool": "streetnamesakes",
+        "record": "boulevard-saint-laurent",
+        "label": "How did boulevard Saint-Laurent get its name?",
+        "help": "Follow the Montréal naming record, its date and the city’s account of the boulevard."
       }
     ]
   },
@@ -281,7 +297,11 @@
         "tool": "halifaxtimelens",
         "label": "How did the Dartmouth ferry waterfront change?",
         "help": "Compare the Portland Street and ferry docks photograph with the later Queen Street and City Hall view. Open the same area on the dated aerial maps.",
-        "record": "dartmouth-ferry-landing"
+        "record": "dartmouth-ferry-landing",
+        "field_note": {
+          "slug": "halifax-titanic-burial-records",
+          "label": "Find an individual entry in the archival burial list"
+        }
       },
       {
         "tool": "stormtracks",
@@ -377,6 +397,12 @@
           "slug": "halifax-explosion-centenary-readership",
           "label": "Trace the centenary pageviews and original Halifax records"
         }
+      },
+      {
+        "tool": "bikecounts",
+        "record": "macdonald-bridge-bicycle-counts",
+        "label": "How many bicycles did the Macdonald Bridge counter record?",
+        "help": "Compare the inbound counter across months and inspect how many days contributed observations."
       }
     ]
   },
@@ -465,6 +491,18 @@
         "record": "rail-british-columbia",
         "label": "Read reported rail accidents and incidents in B.C.",
         "help": "Compare the available counts and reported categories by year, then open the filtered explorer. Use Collision Ledger for separate road casualty rates."
+      },
+      {
+        "tool": "canopycensus",
+        "record": "kwanzan-cherries-dunbar-southlands",
+        "label": "Where are Kwanzan cherry trees recorded in Dunbar-Southlands?",
+        "help": "Find them in Vancouver’s public-tree inventory and compare the street totals."
+      },
+      {
+        "tool": "quakeecho",
+        "record": "langley",
+        "label": "Which earthquakes were recorded near Langley?",
+        "help": "Read the dated magnitude-three-and-higher catalogue or change the radius and minimum magnitude."
       }
     ]
   },

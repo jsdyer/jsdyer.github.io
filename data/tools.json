@@ -3011,7 +3011,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open a named harbour viewpoint to compare three matched image extracts, browse dated archive photographs and return to the same place in the map. Start with Cogswell and Scotia Square to compare the blocks before clearance with the 1977 mosaic, then open the 1961 photograph and the later demolition view. At the ferry terminal, see the closest 1955 and 2001 archive references within one kilometre, show the indexed points on both maps, and save references to a downloadable GeoJSON notebook."
+      "note": "Open a named harbour viewpoint to compare three matched image extracts, browse dated archive photographs and return to the same place in the map. Start with Cogswell and Scotia Square to compare the blocks before clearance with the 1977 mosaic, then open the 1961 photograph and the later demolition view. At the ferry terminal, see the closest 1955 and 2001 archive references within one kilometre, show the indexed points on both maps, and save references to a downloadable GeoJSON notebook. The Fairview Lawn preset centres the cemetery neighbourhood in both aerial surveys and links to the 1912 Titanic burial records."
     },
     "task_label": "Halifax Historical Aerial Photo Comparison",
     "use_cases": [
@@ -3267,7 +3267,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions. Terminal Pulse supplies airport passenger context. CADORS reporting coverage and passenger screening use different units."
+      "note": "Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions. Open a report at one of eight matched Canadian airports and expand its passenger traffic entry to see boardings and arrivals for the occurrence year. The tool matches the aerodrome identifier and leaves missing years blank. Halifax Stanfield and Vancouver also have saved summaries."
     },
     "sync_manifest": true,
     "task_label": "Aviation Occurrence Report Search",
@@ -3275,6 +3275,10 @@
       {
         "title": "Find Canadian transportation occurrence data",
         "path": "occurrences.html"
+      },
+      {
+        "path": "records/halifax-stanfield-airport/",
+        "title": "Halifax Stanfield Airport aviation occurrence reports by year"
       }
     ],
     "result_directory": {
@@ -4661,7 +4665,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Paste a Canadian number to check its prefix and any published thousands-block assignment. Browse Halifax and Vancouver exchanges or compare dated Canadian IP registrations."
+      "note": "Paste a Canadian number to check its prefix and any published thousands-block assignment. Browse Halifax and Vancouver exchanges, trace when Canadian area codes split or overlapped, or compare dated Canadian IP registrations."
     },
     "task_label": "Canadian Phone Prefix Lookup",
     "brand_name": "Prefix Diary",
@@ -4677,13 +4681,21 @@
       {
         "title": "Canadian IPv4 and IPv6 Registration Lookup",
         "path": "ip/"
+      },
+      {
+        "path": "area-code-history/british-columbia/",
+        "title": "British Columbia area code history"
+      },
+      {
+        "path": "area-code-history/atlantic-canada/",
+        "title": "Atlantic Canada area code history"
       }
     ]
   },
   {
     "id": "coalbelow",
     "title": "Coal Below",
-    "description": "Explore Nova Scotia coal seams and underground workings against modern streets, then inspect the original provincial records.",
+    "description": "Explore Nova Scotia coal seams and underground workings, and search the province’s abandoned mine openings by county, locality, type or commodity.",
     "category": "places",
     "tags": [
       "Nova Scotia",
@@ -4699,7 +4711,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Nova Scotia Geological Survey coal seam and mine workings layers appear over an OpenStreetMap basemap.",
+      "detail": "Nova Scotia Geological Survey records supply mapped coal seams, mine workings and a separate provincial inventory of abandoned mine openings.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -4714,7 +4726,7 @@
             ],
             "unit": "mapped features"
           },
-          "value": "2026-11-24",
+          "value": "2026-11-30",
           "count": 366
         },
         {
@@ -4724,14 +4736,47 @@
             "edition"
           ],
           "value": "2026-10"
+        },
+        {
+          "label": "Mine openings checked",
+          "url": "https://coolcode.ca/coalbelow/data/openings-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "recorded openings"
+          },
+          "value": "2026-11-30",
+          "count": 8619
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with modern streets and landmarks beneath the Springhill coalfield. Toggle the seam lines and shaded workings separately, then select a workings outline to read its mapped area and mine-plan note. The three Sydney Mines, Florence and Point Aconi workings areas share a seam layer and appear together in the area selector."
+      "note": "Start with modern streets and landmarks beneath the Springhill coalfield. Toggle the seam lines and shaded workings separately, then select a workings outline to read its mapped area and mine-plan note. The three Sydney Mines, Florence and Point Aconi workings areas share a seam layer and appear together in the area selector. Open the provincial mine openings directory to compare shaft, pit and slope counts by county or locality. One mine can have multiple openings. An area with no recorded openings still has unknown hazards."
     },
-    "task_label": "Nova Scotia Coal Mine Map"
+    "task_label": "Nova Scotia Coal Maps and Abandoned Mine Openings",
+    "result_directory": {
+      "path": "openings/",
+      "title": "Nova Scotia mine openings by county"
+    },
+    "use_cases": [
+      {
+        "path": "openings/halifax/",
+        "title": "Recorded abandoned mine openings in Halifax County"
+      },
+      {
+        "path": "openings/cape-breton/",
+        "title": "Recorded abandoned mine openings in Cape Breton County"
+      },
+      {
+        "path": "openings/cumberland/",
+        "title": "Recorded abandoned mine openings in Cumberland County"
+      }
+    ]
   },
   {
     "id": "iceweeks",
@@ -5163,15 +5208,23 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures. BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage."
+      "note": "Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures. BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage. Compare two library boards in the same province and survey year. The 2025 Burnaby and Vancouver circulation comparison shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population."
     },
     "task_label": "Library 3D Printing and Tape Transfer Planner",
     "use_cases": [
       {
         "path": "provincial-library-statistics/",
         "title": "BC and Ontario public library usage statistics"
+      },
+      {
+        "path": "provincial-library-statistics/burnaby-vancouver-2025/",
+        "title": "Burnaby and Vancouver public library circulation in 2025"
       }
-    ]
+    ],
+    "result_directory": {
+      "path": "provincial-library-statistics/",
+      "title": "Public library board comparisons"
+    }
   },
   {
     "id": "shopfrontdiary",
@@ -5656,7 +5709,7 @@
   {
     "id": "postmarkplaces",
     "title": "Postmark Places",
-    "description": "Read a historic postmark by matching its name and date to documented post-office openings, renamings and closures.",
+    "description": "Search Canada’s 1874 post-office directory by place or postmaster, and compare dated local histories to an old postmark.",
     "category": "places",
     "tags": [
       "Langley",
@@ -5673,7 +5726,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Langley and Dartmouth heritage reports document office names, openings, closures and moves.",
+      "detail": "The 1874 Post Office Department directory covers seven provinces. Langley and Dartmouth heritage reports supply local timelines.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -5695,18 +5748,39 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards."
+      "note": "Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
       "path": "records/",
-      "title": "Postal histories by office, place and postmark name"
+      "title": "Postal histories by office, place and postmark name",
+      "additional_paths": [
+        "postal-directory-1874/"
+      ]
     },
     "dataset": {
       "title": "Historic post-office names, dates and places",
       "file": "data/edition.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "postal-directory-1874/",
+        "title": "Canadian post offices and postmasters in 1874"
+      },
+      {
+        "path": "postal-directory-1874/manitoba/",
+        "title": "Manitoba post offices and postmasters in 1874"
+      },
+      {
+        "path": "postal-directory-1874/changes/",
+        "title": "Canadian post-office closures and name changes, 1873–1874"
+      },
+      {
+        "path": "postal-directory-1874/prince-edward-island/",
+        "title": "Prince Edward Island post offices and postmasters in 1874"
+      }
+    ]
   },
   {
     "id": "lakeprofiles",
@@ -5889,7 +5963,7 @@
   {
     "id": "fossilneighbours",
     "title": "Fossil Neighbours",
-    "description": "Explore the fossils recorded at Joggins and Haslam, then compare Canadian collections whose ages overlap.",
+    "description": "Find Canadian fossil collections within a radius, explore recorded fossil names and ages, or compare Joggins and Haslam with other formations.",
     "category": "places",
     "tags": [
       "paleontology",
@@ -5897,8 +5971,7 @@
       "Joggins",
       "Haslam",
       "fossils",
-      "geology",
-      "science"
+      "geology"
     ],
     "icon": "layers",
     "url": "/fossilneighbours/",
@@ -5907,7 +5980,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Paleobiology Database collections, occurrence identifications and references document the Joggins and Haslam formations and selected age peers.",
+      "detail": "Paleobiology Database collections and occurrences cover Canada, with additional source papers and age comparisons for the Joggins and Haslam formations.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -5924,18 +5997,50 @@
           },
           "value": "2026-11-24",
           "count": 509
+        },
+        {
+          "label": "National records retrieved",
+          "url": "https://coolcode.ca/fossilneighbours/data/nearby-status.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "occurrences"
+            ],
+            "unit": "national occurrence records"
+          },
+          "value": "2026-11-30",
+          "count": 79944
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Coal Mine Point fossil profile to see the original identifications and accepted names. Follow a collection with overlapping age bounds or with matching accepted PBDB taxon IDs. Switch to Haslam on Vancouver Island to compare its much younger collections with Canadian collections whose age ranges overlap."
+      "note": "Search a radius around your own coordinates or start with the saved Drumheller and Ottawa comparisons. Open the Coal Mine Point fossil profile to see the original identifications and accepted names. Follow a collection with overlapping age bounds or with matching accepted PBDB taxon IDs. Switch to Haslam on Vancouver Island to compare its much younger collections with Canadian collections whose age ranges overlap."
     },
     "task_label": "Joggins and Haslam Fossil Collection Comparison",
     "result_directory": {
       "path": "records/",
-      "title": "Canadian fossil collection and formation profiles"
-    }
+      "title": "Canadian fossil collection and formation profiles",
+      "additional_paths": [
+        "nearby/"
+      ]
+    },
+    "use_cases": [
+      {
+        "path": "nearby/",
+        "title": "Find Canadian fossil collections near a location"
+      },
+      {
+        "path": "records/nearby/drumheller/",
+        "title": "Fossils within 50 km of Drumheller, Alberta"
+      },
+      {
+        "path": "records/nearby/whitehorse/",
+        "title": "Fossils within 50 km of Whitehorse, Yukon"
+      }
+    ]
   },
   {
     "id": "sunledger",
@@ -6302,14 +6407,14 @@
   {
     "id": "quakeecho",
     "title": "Quake Echo",
-    "description": "Compare agency estimates of the same Sunshine Coast earthquake and explore where people reported feeling it.",
+    "description": "Search earthquake history around Canadian communities and compare agency estimates and felt reports for the February 2025 Sunshine Coast event.",
     "category": "places",
     "tags": [
-      "BC",
+      "Canada",
       "earthquakes",
-      "Sunshine Coast",
+      "felt reports",
       "USGS",
-      "science"
+      "Sunshine Coast"
     ],
     "icon": "activity",
     "url": "/quakeecho/",
@@ -6318,7 +6423,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Earthquakes Canada publishes a reviewed event bulletin. USGS supplies its preferred estimate, dated products and public intensity reports.",
+      "detail": "USGS supplies magnitude 3+ events since 2016 in a Canada-centred rectangle, plus public felt reports for an event documented by Earthquakes Canada.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6333,16 +6438,49 @@
             ],
             "unit": "reported areas"
           },
-          "value": "2026-11-24",
+          "value": "2026-11-30",
           "count": 144
+        },
+        {
+          "label": "Community catalogue checked",
+          "url": "https://coolcode.ca/quakeecho/data/community-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "earthquakes"
+          },
+          "value": "2026-11-30",
+          "count": 4045
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search for Sechelt, then compare its community intensity with the preferred Canadian and US magnitudes. Change the minimum response count to see which places are supported by many independent submissions."
+      "note": "Search for Sechelt, then compare its community intensity with the preferred Canadian and US magnitudes. Change the minimum response count to see which places are supported by many independent submissions. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count."
     },
-    "task_label": "Sunshine Coast Earthquake Reports and Felt Locations"
+    "task_label": "Earthquake History Near Canadian Communities",
+    "result_directory": {
+      "path": "community/",
+      "title": "Earthquake history near Canadian communities"
+    },
+    "use_cases": [
+      {
+        "path": "community/langley/",
+        "title": "Earthquake history near Langley, BC"
+      },
+      {
+        "path": "community/halifax/",
+        "title": "Earthquake history near Halifax, NS"
+      },
+      {
+        "path": "community/whitehorse/",
+        "title": "Earthquake history near Whitehorse, YT"
+      }
+    ]
   },
   {
     "id": "aircheckdiary",
@@ -7104,15 +7242,23 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter 3550 MHz to open the 3500–3650 MHz band. Compare BC and Nova Scotia in the regional table and follow the link to Spectrum Atlas to inspect individual sites. The ISED extracts contain club assignments and dated special events. Only club and event fields are included here. ISED’s available-call-sign service is the authority for checking a proposed call."
+      "note": "Enter 3550 MHz to open the 3500–3650 MHz band. Compare BC and Nova Scotia in the regional table and follow the link to Spectrum Atlas to inspect individual sites. The ISED extracts contain club assignments and dated special events. Only club and event fields are included here. ISED’s available-call-sign service is the authority for checking a proposed call. The amateur radio collection shows how many individual and sponsored club call signs are assigned in each province or territory. Each distinct sign counts once. The weekly collector publishes only aggregate numbers for individual assignments."
     },
     "task_label": "Canadian Frequency Band and Transmitter Lookup",
     "use_cases": [
       {
         "path": "amateur-call-signs/",
         "title": "Canadian amateur radio clubs and special-event call signs"
+      },
+      {
+        "path": "amateur-call-signs/provincial-counts/",
+        "title": "Assigned amateur radio call signs by province and territory"
       }
-    ]
+    ],
+    "result_directory": {
+      "path": "amateur-call-signs/",
+      "title": "Amateur radio calls and provincial counts"
+    }
   },
   {
     "id": "asn-canada",
@@ -7483,9 +7629,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search seven configurable network/portal profiles, then choose two and a year. Start with VCN and Chebucto, or inspect the early Sympatico and Shaw @Home eras. Milestones cite historical sources and link the nearest saved year-edge capture where one exists. Missing source indexes are labelled unavailable, never zero. Enter another historic domain to prepare archive and Domain Biography links locally."
+      "note": "Search seven configurable network/portal profiles, then choose two and a year. Start with VCN and Chebucto, or inspect the early Sympatico and Shaw @Home eras. Milestones cite historical sources and link the nearest saved year-edge capture where one exists. Missing source indexes are labelled unavailable, never zero. Enter another historic domain to prepare archive and Domain Biography links locally. Explore earlier dial-up bulletin boards in two dated magazines."
     },
-    "task_label": "Canada’s Early Community Networks and ISPs"
+    "task_label": "Canada’s Early Community Networks and ISPs",
+    "use_cases": [
+      {
+        "path": "bbs-directory/",
+        "title": "Canadian dial-up bulletin board directories, 1985 and 1992"
+      }
+    ]
   },
   {
     "id": "toxic-ground",
@@ -8565,10 +8717,20 @@
       ]
     },
     "readme": {
-      "note": "Select a saved forecast issue. Positive error means the forecast exceeded reported demand. Archived source issues are marked separately from forecasts captured live; both use the same hourly average demand series."
+      "note": "Select a saved forecast issue. Positive error means the forecast exceeded reported demand. Archived source issues are marked separately from forecasts captured live; both use the same hourly average demand series. The dated Ontario results directory links to the latest saved comparison. Each result compares the forecast with reported hourly demand in MW, then links to monthly electricity production by source in MWh."
     },
     "sync_manifest": true,
-    "task_label": "Ontario Electricity Demand Forecast Comparison"
+    "task_label": "Ontario Electricity Demand Forecast Comparison",
+    "use_cases": [
+      {
+        "path": "results/ontario-electricity-demand-forecast/",
+        "title": "Ontario electricity demand forecast versus reported demand"
+      }
+    ],
+    "result_directory": {
+      "path": "results/",
+      "title": "Ontario electricity demand forecast results"
+    }
   },
   {
     "id": "govtrackercensus",
@@ -12984,14 +13146,20 @@
       ]
     },
     "readme": {
-      "note": "“Read from Canada” counts article views originating in Canada; “Canadian topics worldwide” follows a curated list globally. Country figures are privacy-protected upper bounds, not exact reader counts. Browse saved report dates by month, share a date link or export its results. Historical observations and each saved day’s topic selection are retained in the repository. A retrospective import extends the configured topic series to July 2015 and available country rankings to January 2021; these are distinct measures. Missing days remain gaps. A spike compares a complete earlier baseline; it does not explain why people are reading."
+      "note": "“Read from Canada” counts article views originating in Canada; “Canadian topics worldwide” follows a curated list globally. Country figures are privacy-protected upper bounds, not exact reader counts. Browse saved report dates by month, share a date link or export its results. Historical observations and each saved day’s topic selection are retained in the repository. A retrospective import extends the configured topic series to July 2015 and available country rankings to January 2021; these are distinct measures. Missing days remain gaps. The Canadian places report compares two complete UTC weeks of worldwide views for selected local articles. A spike compares a complete earlier baseline; it does not explain why people are reading."
     },
     "sync_manifest": true,
     "task_label": "Wikipedia Reading Trends in Canada",
     "result_directory": {
       "path": "records/",
       "title": "Saved Wikipedia rankings and Canadian topic trends"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "records/canadian-place-pageviews/",
+        "title": "Trending Canadian place articles on Wikipedia"
+      }
+    ]
   },
   {
     "id": "planehere",
@@ -13497,10 +13665,24 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. The source edition is shown separately from the last successful check."
+      "note": "Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue."
     },
     "sync_manifest": true,
-    "task_label": "Historical Computer, Modem and Telephone Museum Search"
+    "task_label": "Historical Computer, Modem and Telephone Museum Search",
+    "use_cases": [
+      {
+        "path": "canadian-makers/",
+        "title": "Canadian radios, computers and telephones by maker"
+      },
+      {
+        "path": "canadian-makers/ontario-computers/",
+        "title": "Ontario computers from Dynalogic and Research in Motion"
+      },
+      {
+        "path": "canadian-makers/radio-receivers/",
+        "title": "Canadian radio receivers in museum collections"
+      }
+    ]
   },
   {
     "id": "benefitcalendar",
@@ -14901,7 +15083,7 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Transport Canada’s RODS layer and selected TSB source pages supply the published records.",
+      "detail": "Transport Canada’s RODS layer, selected TSB records and the CER pipeline incident dataset supply separately dated collections.",
       "probes": [
         {
           "url": "https://coolcode.ca/occurrenceatlas/data/rail.json",
@@ -14924,7 +15106,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search for derailments in British Columbia or look for the Harbour Princess grounding in Burrard Inlet under Marine. Click an occurrence ID to show its source and share that record. Rail has thousands of rows, while the other modes currently show selected TSB records. Explore the rail snapshot by province and open selected aviation, marine and pipeline records. This table covers incidents reported under the federal regulator’s jurisdiction. Each incident keeps its CER identifier. The tool’s TSB investigations reflect a different reporting process. The published event and cause fields can contain several classifications."
+      "note": "Search for derailments in British Columbia or look for the Harbour Princess grounding in Burrard Inlet under Marine. Click an occurrence ID to show its source and share that record. Rail has thousands of rows, while the other modes currently show selected TSB records. Explore the rail snapshot by province and open selected aviation, marine and pipeline records. This table covers incidents reported under the federal regulator’s jurisdiction. Each incident keeps its CER identifier. The tool’s TSB investigations reflect a different reporting process. The published event and cause fields can contain several classifications. CER pipeline records can be filtered by company and year. The company comparison groups reported cubic metres by substance and gives the number of incidents with a numeric volume. Air Canada Flight 624’s Halifax investigation includes the airport’s passenger movements in the year of the occurrence."
     },
     "task_label": "Search Canadian Rail, Marine, Aviation and Pipeline Occurrences",
     "result_directory": {
@@ -14935,6 +15117,14 @@
       {
         "path": "pipeline-incidents/",
         "title": "Canadian pipeline incidents by company and province"
+      },
+      {
+        "path": "records/pipeline-company-trends/",
+        "title": "Canadian pipeline incidents by company in 2025"
+      },
+      {
+        "path": "records/a15h0002/",
+        "title": "A15H0002 · Collision with terrain on approach near Halifax Stanfield International Airport"
       }
     ]
   },
@@ -14979,17 +15169,28 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose British Columbia and a date to inspect BC Hydro’s hourly control-area load. Switch to Nova Scotia or PEI and select wind generation. Each source has its own observation time and cadence, so compare like measurements within the same feed. Read daily load summaries for provinces with sufficient published observations. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted."
+      "note": "Choose British Columbia and a date to inspect BC Hydro’s hourly control-area load. Switch to Nova Scotia or PEI and select wind generation. Each source has its own observation time and cadence, so compare like measurements within the same feed. Read daily load summaries for provinces with sufficient published observations. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures."
     },
     "task_label": "BC, Nova Scotia and PEI Electricity Load and Wind",
     "result_directory": {
       "path": "records/",
-      "title": "Provincial electricity demand histories"
+      "title": "Provincial electricity demand histories",
+      "additional_paths": [
+        "monthly-generation/"
+      ]
     },
     "use_cases": [
       {
         "path": "monthly-generation/",
         "title": "Electricity generation by Canadian province and month"
+      },
+      {
+        "path": "monthly-generation/ontario/",
+        "title": "Ontario electricity generation by source"
+      },
+      {
+        "path": "monthly-generation/quebec-bc-hydro-2026-08/",
+        "title": "Quebec and BC hydroelectric generation in August 2026"
       }
     ]
   },
@@ -15455,11 +15656,15 @@
       {
         "title": "Red maple native status",
         "path": "places/red-maple-native-status/"
+      },
+      {
+        "path": "places/butternut-ontario-species-at-risk/",
+        "title": "Butternut in Ontario: federal status and COSEWIC assessment"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Plant results link to Schedule 1. A unique scientific name can have several legally listed populations, so each matching legal entry keeps its population label."
+      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Enter Butternut to see both its federal Schedule 1 listing and its matched COSEWIC assessment and date. Each listed population retains its own status and label. The saved Ontario Butternut result includes the federal and regional records."
     }
   },
   {
@@ -15808,11 +16013,19 @@
       {
         "path": "results/halifax-airport-passenger-traffic/",
         "title": "Halifax Stanfield airport passenger traffic"
+      },
+      {
+        "path": "results/busiest-canadian-airports/",
+        "title": "Canada’s busiest airports by annual passenger traffic"
+      },
+      {
+        "path": "results/screened-passenger-rankings/",
+        "title": "Canadian airport rankings by monthly screened passengers"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. Missing values stay blank. Airport activity here measures past traffic and does not estimate today’s security wait."
+      "note": "Compare airport rankings for one calendar year or one screening month in the saved results. Equal counts share a rank, and each table includes only airports reporting that period. Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. Missing values stay blank. Airport activity here measures past traffic and does not estimate today’s security wait."
     },
     "dataset": {
       "title": "Canadian airport passenger traffic and screened passengers",
@@ -15885,7 +16098,7 @@
   {
     "id": "ballothistory",
     "title": "Ballot History",
-    "description": "Look up federal and British Columbia election results by district, elected candidate, votes, margin and turnout where reported.",
+    "description": "Find federal, British Columbia and Ontario election results by riding, including candidate votes, winning margins and turnout where reported.",
     "category": "explorers",
     "icon": "landmark",
     "tags": [
@@ -15902,7 +16115,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Official riding and candidate results from Elections Canada and Elections BC.",
+      "detail": "Official riding and candidate results from Elections Canada, Elections BC and Elections Ontario.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -15923,7 +16136,7 @@
     },
     "result_directory": {
       "path": "results/",
-      "title": "Federal and BC district election results"
+      "title": "Federal, British Columbia and Ontario riding election results"
     },
     "use_cases": [
       {
@@ -15933,11 +16146,15 @@
       {
         "path": "results/langley-election-results/",
         "title": "Langley federal and provincial election results"
+      },
+      {
+        "path": "results/ottawa-ontario-election-results-2025/",
+        "title": "Ottawa riding results in the 2025 Ontario election"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates."
+      "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election."
     }
   },
   {
@@ -16004,7 +16221,7 @@
   {
     "id": "saraatlas",
     "title": "SARA Atlas",
-    "description": "Search the federal list of species at risk by common name, scientific name, population, taxon and legal status.",
+    "description": "Search federally listed species by legal status, taxon and population. Filter matching COSEWIC assessment ranges by province, territory or ocean.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -16021,7 +16238,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Schedule 1 of the Species at Risk Act and matched Parks Canada assessment records.",
+      "detail": "Schedule 1, Parks Canada assessment records and COSEWIC’s 2025 national range tables.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -16052,17 +16269,29 @@
       {
         "path": "results/threatened-canadian-plants/",
         "title": "Plants listed as Threatened in Canada"
+      },
+      {
+        "path": "results/ontario-species-at-risk/",
+        "title": "Federally listed species with an assessed range in Ontario"
+      },
+      {
+        "path": "results/nunavut-species-at-risk/",
+        "title": "Federally listed species with an assessed range in Nunavut"
+      },
+      {
+        "path": "results/nova-scotia-species-at-risk/",
+        "title": "Federally listed species with an assessed range in Nova Scotia"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Each entry preserves the population or subspecies named in the Act. A COSEWIC assessment is shown only for a unique scientific-name and common-name/population match in the Parks Canada export. Federal legal status and the scientific assessment have separate fields."
+      "note": "Each entry preserves the population or subspecies named in the Act. A COSEWIC assessment is shown only for a unique scientific-name and common-name/population match in the Parks Canada export. Federal legal status and the scientific assessment have separate fields. Geographic filters use the COSEWIC 2025 national report and exclude historical ranges. A blank range means the legal entry could not be matched uniquely. Ranges use the assessment’s geography and do not describe a provincial legal designation."
     }
   },
   {
     "id": "researchgrants",
     "title": "Research Grants",
-    "description": "Find NSERC research award expenditure records by title, institution, researcher, program and fiscal year.",
+    "description": "Search NSERC expenditures, SSHRC payments and CIHR fiscal funding by agency, institution, province, researcher and project.",
     "category": "disclosures",
     "icon": "file-check-2",
     "tags": [
@@ -16079,7 +16308,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "NSERC fiscal-year awards expenditure files on the Open Government Portal.",
+      "detail": "Official fiscal payment records published by NSERC, SSHRC and CIHR.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -16110,15 +16339,450 @@
       {
         "path": "results/dalhousie-research-funding/",
         "title": "Dalhousie University NSERC research funding"
+      },
+      {
+        "path": "results/ontario-sshrc-research-payments/",
+        "title": "SSHRC research payments in Ontario"
+      },
+      {
+        "path": "results/nova-scotia-cihr-health-research-funding/",
+        "title": "CIHR health research funding in Nova Scotia"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "The dollar amount is the expenditure recorded for that fiscal year in Canadian dollars. An application can have more than one expenditure, and its competition can predate the fiscal year. The geography is the institution’s location. This edition covers NSERC."
+      "note": "Amounts are in Canadian dollars for the fiscal period printed by each agency. NSERC reports expenditures, SSHRC reports payments and CIHR reports the amount paid in the fiscal year. One project can receive several payments. Geography follows the institution administering the funds. Each agency’s coverage is shown above."
     },
     "dataset": {
-      "title": "NSERC fiscal research award expenditures",
+      "title": "Canadian research grant fiscal payments by agency",
       "section": "sources"
     }
+  },
+  {
+    "id": "canopycensus",
+    "title": "Canopy Census",
+    "description": "Find public trees by street or neighbourhood and compare recorded species in Canadian municipal inventories.",
+    "category": "places",
+    "tags": [
+      "public trees",
+      "urban forestry",
+      "street trees",
+      "municipal inventories"
+    ],
+    "icon": "map",
+    "url": "/canopycensus/",
+    "source": "https://github.com/jsdyer/canopycensus",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Municipal public-tree inventories from Vancouver, Montréal and Halifax, aggregated by street, reporting area and recorded species.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Snapshot checked",
+          "url": "https://coolcode.ca/canopycensus/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "tree inventory records"
+          },
+          "value": "2026-11-30",
+          "count": 594007
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Public-tree inventory examples"
+    },
+    "use_cases": [
+      {
+        "title": "Kwanzan cherry trees in Dunbar-Southlands",
+        "path": "results/kwanzan-cherries-dunbar-southlands/"
+      },
+      {
+        "title": "Where Montréal records its maple trees",
+        "path": "results/montreal-maple-trees/"
+      },
+      {
+        "title": "Oak trees in Halifax’s public inventory",
+        "path": "results/halifax-oak-trees/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years."
+    }
+  },
+  {
+    "id": "bikecounts",
+    "title": "Bike Counts",
+    "description": "Compare bicycle passages at municipal counters by station, month and observed day.",
+    "category": "places",
+    "tags": [
+      "bicycle traffic",
+      "cycling",
+      "counters",
+      "transportation"
+    ],
+    "icon": "route",
+    "url": "/bikecounts/",
+    "source": "https://github.com/jsdyer/bikecounts",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Municipal bicycle counters in Halifax, Montréal and Vancouver, grouped by station, reporting series and calendar month.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Snapshot checked",
+          "url": "https://coolcode.ca/bikecounts/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "counter observations"
+          },
+          "value": "2026-11-30",
+          "count": 7346865
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Bicycle counter station histories"
+    },
+    "use_cases": [
+      {
+        "title": "Inbound bicycle counts on Halifax’s Macdonald Bridge",
+        "path": "results/macdonald-bridge-bicycle-counts/"
+      },
+      {
+        "title": "Bicycle counts at Burrard and Cornwall in Vancouver",
+        "path": "results/burrard-bridge-bicycle-counts/"
+      },
+      {
+        "title": "Bicycle counts on Notre-Dame in Montréal",
+        "path": "results/montreal-notre-dame-bicycle-counts/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start at the inbound Macdonald Bridge counter, then try another city, station or year. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places."
+    }
+  },
+  {
+    "id": "cratershelf",
+    "title": "Crater Shelf",
+    "description": "Compare confirmed Canadian impact structures by diameter, published age, target rock and distance from a location.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "geology",
+      "craters",
+      "deep time"
+    ],
+    "icon": "map",
+    "url": "/cratershelf/",
+    "source": "https://github.com/jsdyer/cratershelf",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Schmieder and Kring’s September 2019 compilation records the ages, sizes and locations of Canadian impact structures."
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian impact structure profiles"
+    },
+    "dataset": {
+      "title": "Canadian impact structures from Schmieder and Kring",
+      "file": "data/catalogue.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with Montagnais to see a 45 km impact structure off Nova Scotia and its published age of 51.1 ± 1.6 million years. Choose a city or enter your own coordinates to rank the Canadian structures by their approximate centre-to-point distance."
+    },
+    "use_cases": [
+      {
+        "path": "results/montagnais/",
+        "title": "Montagnais impact structure"
+      },
+      {
+        "path": "results/manicouagan/",
+        "title": "Manicouagan impact structure"
+      },
+      {
+        "path": "results/sudbury/",
+        "title": "Sudbury impact structure"
+      }
+    ]
+  },
+  {
+    "id": "burstboard",
+    "title": "Burst Board",
+    "description": "Find fast radio bursts in CHIME’s second catalogue and compare observed detection times for repeating sources.",
+    "category": "field-kit",
+    "tags": [
+      "astronomy",
+      "radio astronomy",
+      "CHIME",
+      "Canada"
+    ],
+    "icon": "moon-star",
+    "url": "/burstboard/",
+    "source": "https://github.com/jsdyer/burstboard",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "The CHIME/FRB Collaboration’s second catalogue records burst arrivals and repeating-source associations.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Catalogue checked",
+          "url": "https://coolcode.ca/burstboard/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "bursts"
+            ],
+            "unit": "distinct bursts"
+          },
+          "value": "2026-11-30",
+          "count": 4539
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Repeating fast radio burst timelines"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "The initial search opens the 113 distinct bursts associated with FRB20180916B in the January 2026 release. Choose another repeating source to compare measured intervals, or choose Show all bursts and search for an individual name such as FRB20181222A."
+    },
+    "use_cases": [
+      {
+        "path": "results/frb20180916b/",
+        "title": "FRB20180916B fast radio burst timeline"
+      },
+      {
+        "path": "results/frb20220912a/",
+        "title": "FRB20220912A fast radio burst timeline"
+      }
+    ]
+  },
+  {
+    "id": "namewaves",
+    "title": "Name Waves",
+    "description": "Find when a first name peaked in Canada, Nova Scotia or Ontario and compare its published baby-name counts across years.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "Nova Scotia",
+      "Ontario",
+      "baby names",
+      "history"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/namewaves/",
+    "source": "https://github.com/jsdyer/namewaves",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada and provincial vital statistics publish annual first-name frequencies.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/namewaves/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "name, sex, area and year records"
+          },
+          "value": "2026-11-30",
+          "count": 403113
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian baby names by year – saved results"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Look up Jeffrey in Nova Scotia’s male series or enter another first name. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces."
+    },
+    "use_cases": [
+      {
+        "path": "results/jeffrey-in-nova-scotia/",
+        "title": "When was Jeffrey most popular in Nova Scotia?"
+      },
+      {
+        "path": "results/jennifer-in-ontario/",
+        "title": "When did Jennifer peak in Ontario?"
+      },
+      {
+        "path": "results/olivia-in-canada/",
+        "title": "How popular is Olivia in Canada?"
+      }
+    ],
+    "dataset": {
+      "title": "Canadian, Nova Scotia and Ontario baby-name source files",
+      "section": "sources"
+    }
+  },
+  {
+    "id": "streetnamesakes",
+    "title": "Street Namesakes",
+    "description": "Find the origins, former names and designation dates of Montréal streets, parks and public places.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "Québec",
+      "Montréal",
+      "street names",
+      "history"
+    ],
+    "icon": "map",
+    "url": "/streetnamesakes/",
+    "source": "https://github.com/jsdyer/streetnamesakes",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Montréal’s historical directory documents the naming of streets, parks and public places.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/streetnamesakes/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "municipal place-name records"
+          },
+          "value": "2026-11-30",
+          "count": 6211
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Montréal street name origins – saved results"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try Meaux to find the French town behind a street name in Saint-Léonard. Filter to a borough or a municipal topic such as women’s history. Names can recur in multiple boroughs. Each entry shows the city’s original French account, its cited reference, documented former name and available designation date."
+    },
+    "use_cases": [
+      {
+        "path": "results/rue-de-meaux/",
+        "title": "Why is rue de Meaux in Saint-Léonard called Meaux?"
+      },
+      {
+        "path": "results/boulevard-saint-laurent/",
+        "title": "The origins of Montréal’s boulevard Saint-Laurent"
+      },
+      {
+        "path": "results/womens-history-in-montreal/",
+        "title": "Montréal streets and parks linked to women’s history"
+      }
+    ],
+    "dataset": {
+      "title": "Montréal street and park name histories",
+      "file": "data/records.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "respiratoryseasons",
+    "title": "Respiratory Seasons",
+    "description": "Compare weekly influenza and RSV test positivity across completed Canadian surveillance seasons, with the tests, detections and dates behind each peak.",
+    "category": "explorers",
+    "tags": [
+      "health",
+      "influenza",
+      "RSV",
+      "FluWatch",
+      "Canada"
+    ],
+    "icon": "activity",
+    "url": "/respiratoryseasons/",
+    "source": "https://github.com/jsdyer/respiratoryseasons",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "PHAC FluWatch+ season-ending snapshots of influenza and RSV specimens tested and detected in Canada and each province and territory.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/respiratoryseasons/data/index.json",
+          "label": "Completed-season archives checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "surveillance weeks"
+          },
+          "value": "2026-11-30",
+          "count": 105
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian influenza and RSV peak comparisons"
+    },
+    "dataset": {
+      "title": "Respiratory Virus Detection Surveillance System",
+      "section": "sources"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Find the week when the highest share of tested specimens was positive for influenza or RSV in Canada, a province or a territory. Compare two completed seasons, open the weekly table for counts and denominators, or share the URL after changing the filters. A blank count or zero tests leaves a gap. Testing eligibility, participating laboratories and reporting methods can change between seasons."
+    },
+    "use_cases": [
+      {
+        "path": "results/canada-influenza-peaks/",
+        "title": "When did Influenza peak in Canada?"
+      },
+      {
+        "path": "results/nova-scotia-rsv-peaks/",
+        "title": "When did RSV peak in Nova Scotia?"
+      },
+      {
+        "path": "results/british-columbia-influenza-peaks/",
+        "title": "When did Influenza peak in British Columbia?"
+      }
+    ]
   }
 ]

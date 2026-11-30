@@ -431,3 +431,10 @@ Wait Atlas adds a monthly source check on day 5 at 11:17 UTC. Its `checked_at` t
 Inspection Trail's existing daily collector now checks Toronto DineSafe as well as its NS starter reports; both published timestamps are monitored. Well Layers' existing monthly collector now checks its Ontario sample, with a separate Ontario timestamp probe alongside the combined capture metadata. Collection step names are recorded for all five tools so the outcome observer can distinguish source collection from an ordinary deployment.
 
 Rental Desk and Rebate Routes are manually reviewed reference catalogues and have explicit empty schedules. Their review dates may only advance after reading the actual official rules or program terms; an HTTP success is not a substantive review. No server runtime update or new data-provider secret is required for this batch. The server downloads the new validated targets on its next pass. Public Actions and published timestamps were verified; the private VPS report remains necessary to establish that server's actual dispatch access.
+
+
+### Municipal, names and science collections
+
+Bike Counts checks municipal bicycle counts weekly. Canopy Census, Name Waves, Street Namesakes, Burst Board and Respiratory Seasons check their named source collections monthly. Their workflow steps and public check timestamps are registered in `targets.json`. For Bike Counts, the city series and source-check dates distinguish Vancouver’s historical workbooks from the continuing Halifax and Montréal series. Crater Shelf uses the fixed September 2019 scientific compilation.
+
+Quake Echo, Coal Below and Fossil Neighbours also expose small status files for their regional data. The watchdog checks these alongside the tools’ original data probes. An unchanged source edition can still have a newer successful retrieval date.
