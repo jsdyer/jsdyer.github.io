@@ -3267,7 +3267,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions."
+      "note": "Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions. Terminal Pulse supplies airport passenger context. CADORS reporting coverage and passenger screening use different units."
     },
     "sync_manifest": true,
     "task_label": "Aviation Occurrence Report Search",
@@ -4521,7 +4521,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the July guide for Rissers Beach to compare how early tent and RV campers reserved, then compare a second park with the same arrival month. The percentile range covers the middle half of successful bookings."
+      "note": "Open the July guide for Rissers Beach to compare how early tent and RV campers reserved, then compare a second park with the same arrival month. The percentile range covers the middle half of successful bookings. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit."
     },
     "task_label": "Nova Scotia Campsite Booking History",
     "result_directory": {
@@ -5163,9 +5163,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures."
+      "note": "Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures. BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage."
     },
-    "task_label": "Library 3D Printing and Tape Transfer Planner"
+    "task_label": "Library 3D Printing and Tape Transfer Planner",
+    "use_cases": [
+      {
+        "path": "provincial-library-statistics/",
+        "title": "BC and Ontario public library usage statistics"
+      }
+    ]
   },
   {
     "id": "shopfrontdiary",
@@ -7098,9 +7104,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter 3550 MHz to open the 3500–3650 MHz band. Compare BC and Nova Scotia in the regional table and follow the link to Spectrum Atlas to inspect individual sites."
+      "note": "Enter 3550 MHz to open the 3500–3650 MHz band. Compare BC and Nova Scotia in the regional table and follow the link to Spectrum Atlas to inspect individual sites. The ISED extracts contain club assignments and dated special events. Only club and event fields are included here. ISED’s available-call-sign service is the authority for checking a proposed call."
     },
-    "task_label": "Canadian Frequency Band and Transmitter Lookup"
+    "task_label": "Canadian Frequency Band and Transmitter Lookup",
+    "use_cases": [
+      {
+        "path": "amateur-call-signs/",
+        "title": "Canadian amateur radio clubs and special-event call signs"
+      }
+    ]
   },
   {
     "id": "asn-canada",
@@ -9945,7 +9957,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection."
+      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s."
     },
     "task_label": "Historical Newspaper Page and OCR Search",
     "use_cases": [
@@ -9964,6 +9976,10 @@
       {
         "title": "Bank Fraud Reports in U.S. Newspapers in 1900",
         "path": "search/bank-fraud-1900/"
+      },
+      {
+        "path": "bc-newspapers/",
+        "title": "BC historical newspaper issues by town and date"
       }
     ]
   },
@@ -10058,9 +10074,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Civic Lookup accepts **any syntactically valid Canadian postal code**, or latitude/longitude entered explicitly. Search is not restricted to the city presets. It shows source-reported representative names, offices, districts, assemblies, parties and public office contacts, with official profile/source links. Filter by government level or text, inspect boundary records, and save CSV or a complete JSON lookup receipt. JSON receipts can be reopened locally without sending them to a provider. The opening Ottawa city-centre result is a dated, real saved example, not a live lookup. A submitted lookup sends only the chosen coordinates or postal code (plus normal connection information) to Open North. There is no automatic geolocation or local search history. Receipts include the location query: review them before sharing. Postal codes can overlap districts. Available **centroid** and **concordance** matches are combined, deduplicated and labelled. Open North omits representative groups with no matches; these are accepted as empty groups while the original response is preserved in exported receipts. Coordinates narrow the geographic match, but neither method guarantees current officeholders or complete municipal coverage. A retrieval date is not an election date or source-update date. Other boundary records may include historical district versions, school boards and statistical areas; records linked to a returned representative are labelled separately. Confirm contacts and electoral eligibility through the official institution or election authority. **Expand or customize:** edit `web/config.json`. Change `defaultQuery`, add/remove `presets` (any postal code or coordinates), or tune `pageSize`, `maxPages`, `timeoutMs`, `requestGapMs` and `importMaxBytes`. Presets only fill the form; pressing **Find representatives** submits it. No allowlist of places exists. To replace the saved public example, set `defaultQuery` to a public location and run `python3 scripts/refresh_example.py`, then commit `web/config.json` and `web/data/example.json`. The collector preserves the last-good file on an error and rejects truncated examples. Run the repository's **Browser tool · Check and publish** workflow after committing; main-branch changes build and publish automatically. There is no scheduled collector and no need to rerun it to search a new location."
+      "note": "Civic Lookup accepts **any syntactically valid Canadian postal code**, or latitude/longitude entered explicitly. Search is not restricted to the city presets. It shows source-reported representative names, offices, districts, assemblies, parties and public office contacts, with official profile/source links. Filter by government level or text, inspect boundary records, and save CSV or a complete JSON lookup receipt. JSON receipts can be reopened locally without sending them to a provider. The opening Ottawa city-centre result is a dated, real saved example, not a live lookup. A submitted lookup sends only the chosen coordinates or postal code (plus normal connection information) to Open North. There is no automatic geolocation or local search history. Receipts include the location query: review them before sharing. Postal codes can overlap districts. Available **centroid** and **concordance** matches are combined, deduplicated and labelled. Open North omits representative groups with no matches; these are accepted as empty groups while the original response is preserved in exported receipts. Coordinates narrow the geographic match, but neither method guarantees current officeholders or complete municipal coverage. A retrieval date is not an election date or source-update date. Other boundary records may include historical district versions, school boards and statistical areas; records linked to a returned representative are labelled separately. Confirm contacts and electoral eligibility through the official institution or election authority. **Expand or customize:** edit `web/config.json`. Change `defaultQuery`, add/remove `presets` (any postal code or coordinates), or tune `pageSize`, `maxPages`, `timeoutMs`, `requestGapMs` and `importMaxBytes`. Presets only fill the form; pressing **Find representatives** submits it. No allowlist of places exists. To replace the saved public example, set `defaultQuery` to a public location and run `python3 scripts/refresh_example.py`, then commit `web/config.json` and `web/data/example.json`. The collector preserves the last-good file on an error and rejects truncated examples. Run the repository's **Browser tool · Check and publish** workflow after committing; main-branch changes build and publish automatically. There is no scheduled collector and no need to rerun it to search a new location. These are riding-level figures. The household income reference year is 2020. A postal code can intersect multiple ridings. The profile uses the district’s 2023 code and name, and always links to the Statistics Canada record."
     },
-    "task_label": "Canadian Elected Representative Lookup"
+    "task_label": "Canadian Elected Representative Lookup",
+    "use_cases": [
+      {
+        "path": "federal-riding-profiles/",
+        "title": "Census profiles of federal electoral districts"
+      }
+    ]
   },
   {
     "id": "streamatlas",
@@ -11632,7 +11654,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling. The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities."
+      "note": "Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling. The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities. The campfire link opens the current BC Parks prohibitions and advisories. Check the individual park and applicable local restrictions."
     },
     "task_label": "BC Parks Advisories, Facilities and Gate Dates",
     "result_directory": {
@@ -12671,10 +12693,16 @@
       "detail": "A separately installed VPS collector records AISStream observations continuously. Position dates, observation gaps and approximate boundaries are explicit. Requires a connected collector."
     },
     "readme": {
-      "note": "Choose Halifax or Vancouver, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser."
+      "note": "Choose Halifax or Vancouver, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser. Port of registry is an administrative designation. The small-vessel extract identifies boats by official number and omits vessel names and IMO numbers. A live vessel links to a registry record only when a valid IMO number has one matching entry."
     },
     "sync_manifest": true,
-    "task_label": "Halifax and Vancouver Harbour Vessel Map"
+    "task_label": "Halifax and Vancouver Harbour Vessel Map",
+    "use_cases": [
+      {
+        "path": "vessel-register/",
+        "title": "Canadian registered vessels by name or official number"
+      }
+    ]
   },
   {
     "id": "screenplaces",
@@ -12987,7 +13015,7 @@
       "detail": "Community ADS-B observations from adsb.lol, shared in five-minute area snapshots with individual position times."
     },
     "readme": {
-      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation."
+      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Canadian registrations on aircraft cards link to the Transport Canada register. Search by the displayed registration mark to confirm the aircraft particulars."
     },
     "sync_manifest": true,
     "task_label": "Aircraft Near Me"
@@ -13318,7 +13346,7 @@
       ]
     },
     "readme": {
-      "note": "Search a medication or eight-digit DIN across captured BC and Ontario formulary records. Keep plan membership separate from listing: BC preserves each active plan row, Special Authority/non-benefit labels and source limits; Ontario preserves its Limited Use and therapeutic-note flags with official criteria links. Every result shows source editions and retrieval date. Local saved searches, JSON exports, share links and eight real DIN guide pages sit alongside the original live Health Canada product comparison. Matching ingredients do not establish interchangeability or treatment suitability. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage."
+      "note": "Search a medication or eight-digit DIN across captured BC and Ontario formulary records. Keep plan membership separate from listing: BC preserves each active plan row, Special Authority/non-benefit labels and source limits; Ontario preserves its Limited Use and therapeutic-note flags with official criteria links. Every result shows source editions and retrieval date. Local saved searches, JSON exports, share links and eight real DIN guide pages sit alongside the original live Health Canada product comparison. Matching ingredients do not establish interchangeability or treatment suitability. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts."
     },
     "sync_manifest": true,
     "task_label": "BC and Ontario Drug Formulary Search",
@@ -14896,13 +14924,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search for derailments in British Columbia or look for the Harbour Princess grounding in Burrard Inlet under Marine. Click an occurrence ID to show its source and share that record. Rail has thousands of rows, while the other modes currently show selected TSB records. Explore the rail snapshot by province and open selected aviation, marine and pipeline records."
+      "note": "Search for derailments in British Columbia or look for the Harbour Princess grounding in Burrard Inlet under Marine. Click an occurrence ID to show its source and share that record. Rail has thousands of rows, while the other modes currently show selected TSB records. Explore the rail snapshot by province and open selected aviation, marine and pipeline records. This table covers incidents reported under the federal regulator’s jurisdiction. Each incident keeps its CER identifier. The tool’s TSB investigations reflect a different reporting process. The published event and cause fields can contain several classifications."
     },
     "task_label": "Search Canadian Rail, Marine, Aviation and Pipeline Occurrences",
     "result_directory": {
       "path": "records/",
       "title": "Canadian rail summaries and selected transportation occurrences"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "pipeline-incidents/",
+        "title": "Canadian pipeline incidents by company and province"
+      }
+    ]
   },
   {
     "id": "gridpulse",
@@ -14945,13 +14979,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose British Columbia and a date to inspect BC Hydro’s hourly control-area load. Switch to Nova Scotia or PEI and select wind generation. Each source has its own observation time and cadence, so compare like measurements within the same feed. Read daily load summaries for provinces with sufficient published observations."
+      "note": "Choose British Columbia and a date to inspect BC Hydro’s hourly control-area load. Switch to Nova Scotia or PEI and select wind generation. Each source has its own observation time and cadence, so compare like measurements within the same feed. Read daily load summaries for provinces with sufficient published observations. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted."
     },
     "task_label": "BC, Nova Scotia and PEI Electricity Load and Wind",
     "result_directory": {
       "path": "records/",
       "title": "Provincial electricity demand histories"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "monthly-generation/",
+        "title": "Electricity generation by Canadian province and month"
+      }
+    ]
   },
   {
     "id": "oceanobservatory",
@@ -15419,7 +15459,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence."
+      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Plant results link to Schedule 1. A unique scientific name can have several legally listed populations, so each matching legal entry keeps its population label."
     }
   },
   {
@@ -15655,5 +15695,426 @@
         "path": "collections/nunavut/"
       }
     ]
+  },
+  {
+    "id": "consultationwatch",
+    "title": "Consultation Watch",
+    "description": "Find federal consultations by subject, department and deadline, then open the participation or published report link.",
+    "category": "explorers",
+    "icon": "landmark",
+    "tags": [
+      "Canada",
+      "consultations",
+      "government",
+      "deadlines",
+      "reports"
+    ],
+    "url": "/consultationwatch/",
+    "source": "https://github.com/jsdyer/consultationwatch",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Departmental records in the Privy Council Office consultation register.",
+      "probes": [
+        {
+          "label": "Official sources checked",
+          "url": "https://coolcode.ca/consultationwatch/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "records"
+          },
+          "value": "2026-11-30",
+          "count": 5212
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Federal consultation deadlines and report searches"
+    },
+    "use_cases": [
+      {
+        "path": "results/open-federal-consultations/",
+        "title": "Federal consultations accepting public input"
+      },
+      {
+        "path": "results/health-canada-consultations/",
+        "title": "Health Canada consultation deadlines and reports"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Confirm that submissions are still accepted on the department’s page."
+    },
+    "dataset": {
+      "title": "Canadian federal public consultation register",
+      "section": "sources"
+    }
+  },
+  {
+    "id": "terminalpulse",
+    "title": "Terminal Pulse",
+    "description": "Compare annual passenger movements and monthly security-screened passengers at Canadian airports with the previous year and 2019.",
+    "category": "places",
+    "icon": "map",
+    "tags": [
+      "Canada",
+      "airports",
+      "traffic",
+      "flights",
+      "passengers",
+      "travel"
+    ],
+    "url": "/terminalpulse/",
+    "source": "https://github.com/jsdyer/terminalpulse",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Statistics Canada annual airport movements and monthly screening series.",
+      "probes": [
+        {
+          "label": "Official sources checked",
+          "url": "https://coolcode.ca/terminalpulse/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "records"
+          },
+          "value": "2026-11-30",
+          "count": 553
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian airport passenger traffic histories"
+    },
+    "use_cases": [
+      {
+        "path": "results/vancouver-airport-passenger-traffic/",
+        "title": "Vancouver airport passenger traffic and 2019 comparison"
+      },
+      {
+        "path": "results/halifax-airport-passenger-traffic/",
+        "title": "Halifax Stanfield airport passenger traffic"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. Missing values stay blank. Airport activity here measures past traffic and does not estimate today’s security wait."
+    },
+    "dataset": {
+      "title": "Canadian airport passenger traffic and screened passengers",
+      "section": "sources"
+    }
+  },
+  {
+    "id": "pollutantledger",
+    "title": "Pollutant Ledger",
+    "description": "Search NPRI facilities by community, company or substance, then inspect reported releases to air, water and land over time.",
+    "category": "places",
+    "icon": "map",
+    "tags": [
+      "Canada",
+      "pollution",
+      "releases",
+      "industry",
+      "NPRI",
+      "emissions",
+      "environment"
+    ],
+    "url": "/pollutantledger/",
+    "source": "https://github.com/jsdyer/pollutantledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "National Pollutant Release Inventory reported releases and latest facility locations.",
+      "probes": [
+        {
+          "label": "Official sources checked",
+          "url": "https://coolcode.ca/pollutantledger/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "records"
+          },
+          "value": "2026-11-30",
+          "count": 24126
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Industrial releases in Canadian communities"
+    },
+    "use_cases": [
+      {
+        "path": "results/sarnia-industrial-pollutant-releases/",
+        "title": "Industrial pollutant releases in Sarnia, Ontario"
+      },
+      {
+        "path": "results/dartmouth-industrial-pollutant-releases/",
+        "title": "Industrial pollutant releases in Dartmouth, Nova Scotia"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location."
+    },
+    "dataset": {
+      "title": "Canadian facility-reported pollutant releases",
+      "section": "sources"
+    }
+  },
+  {
+    "id": "ballothistory",
+    "title": "Ballot History",
+    "description": "Look up federal and British Columbia election results by district, elected candidate, votes, margin and turnout where reported.",
+    "category": "explorers",
+    "icon": "landmark",
+    "tags": [
+      "Canada",
+      "elections",
+      "ridings",
+      "votes",
+      "turnout",
+      "British-Columbia"
+    ],
+    "url": "/ballothistory/",
+    "source": "https://github.com/jsdyer/ballothistory",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Official riding and candidate results from Elections Canada and Elections BC.",
+      "probes": [
+        {
+          "label": "Official sources checked",
+          "url": "https://coolcode.ca/ballothistory/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "records"
+          },
+          "value": "2026-11-30",
+          "count": 1873
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Federal and BC district election results"
+    },
+    "use_cases": [
+      {
+        "path": "results/halifax-federal-election-results/",
+        "title": "Halifax federal election results"
+      },
+      {
+        "path": "results/langley-election-results/",
+        "title": "Langley federal and provincial election results"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates."
+    }
+  },
+  {
+    "id": "billclock",
+    "title": "Bill Clock",
+    "description": "Follow bills through Parliament and compare elapsed days between readings and royal assent by session and bill type.",
+    "category": "explorers",
+    "icon": "landmark",
+    "tags": [
+      "Canada",
+      "Parliament",
+      "bills",
+      "legislation",
+      "history"
+    ],
+    "url": "/billclock/",
+    "source": "https://github.com/jsdyer/billclock",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Session records and reading dates from Parliament of Canada’s LEGISinfo.",
+      "probes": [
+        {
+          "label": "Official sources checked",
+          "url": "https://coolcode.ca/billclock/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "records"
+          },
+          "value": "2026-11-30",
+          "count": 2904
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian parliamentary session timelines"
+    },
+    "use_cases": [
+      {
+        "path": "results/44th-parliament-time-to-assent/",
+        "title": "Time to royal assent in the 44th Parliament"
+      },
+      {
+        "path": "results/42nd-parliament-bill-timelines/",
+        "title": "Federal bill timelines in the 42nd Parliament"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Times are calendar days between recorded stages in the same session. A blank interval means one or both dates are unavailable. Historical medians include bills with both dates, so an unfinished bill has no time to assent. Reintroduced bills have separate session records."
+    }
+  },
+  {
+    "id": "saraatlas",
+    "title": "SARA Atlas",
+    "description": "Search the federal list of species at risk by common name, scientific name, population, taxon and legal status.",
+    "category": "places",
+    "icon": "map",
+    "tags": [
+      "Canada",
+      "wildlife",
+      "conservation",
+      "species",
+      "plants",
+      "populations"
+    ],
+    "url": "/saraatlas/",
+    "source": "https://github.com/jsdyer/saraatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Schedule 1 of the Species at Risk Act and matched Parks Canada assessment records.",
+      "probes": [
+        {
+          "label": "Official sources checked",
+          "url": "https://coolcode.ca/saraatlas/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "records"
+          },
+          "value": "2026-11-30",
+          "count": 670
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian species by legal status and taxon"
+    },
+    "use_cases": [
+      {
+        "path": "results/endangered-canadian-birds/",
+        "title": "Birds listed as Endangered in Canada"
+      },
+      {
+        "path": "results/threatened-canadian-plants/",
+        "title": "Plants listed as Threatened in Canada"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Each entry preserves the population or subspecies named in the Act. A COSEWIC assessment is shown only for a unique scientific-name and common-name/population match in the Parks Canada export. Federal legal status and the scientific assessment have separate fields."
+    }
+  },
+  {
+    "id": "researchgrants",
+    "title": "Research Grants",
+    "description": "Find NSERC research award expenditure records by title, institution, researcher, program and fiscal year.",
+    "category": "disclosures",
+    "icon": "file-check-2",
+    "tags": [
+      "Canada",
+      "NSERC",
+      "university",
+      "research",
+      "funding",
+      "grants"
+    ],
+    "url": "/researchgrants/",
+    "source": "https://github.com/jsdyer/researchgrants",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "NSERC fiscal-year awards expenditure files on the Open Government Portal.",
+      "probes": [
+        {
+          "label": "Official sources checked",
+          "url": "https://coolcode.ca/researchgrants/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "records"
+          },
+          "value": "2026-11-30",
+          "count": 114566
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "University research award and expenditure summaries"
+    },
+    "use_cases": [
+      {
+        "path": "results/ubc-research-funding/",
+        "title": "NSERC research funding at the University of British Columbia"
+      },
+      {
+        "path": "results/dalhousie-research-funding/",
+        "title": "Dalhousie University NSERC research funding"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "The dollar amount is the expenditure recorded for that fiscal year in Canadian dollars. An application can have more than one expenditure, and its competition can predate the fiscal year. The geography is the institution’s location. This edition covers NSERC."
+    },
+    "dataset": {
+      "title": "NSERC fiscal research award expenditures",
+      "section": "sources"
+    }
   }
 ]

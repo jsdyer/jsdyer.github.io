@@ -343,6 +343,29 @@
       ]
     },
     {
+      "repo": "jsdyer/ballothistory",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "19 10 5 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/ballothistory/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 4147200
+        }
+      ],
+      "collection_steps": [
+        "Refresh official source records"
+      ]
+    },
+    {
       "repo": "jsdyer/bankrates",
       "branch": "main",
       "workflow": "pages.yml",
@@ -382,6 +405,29 @@
       ],
       "collection_steps": [
         "Refresh official data"
+      ]
+    },
+    {
+      "repo": "jsdyer/billclock",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "37 8 * * 1-5"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/billclock/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 345600
+        }
+      ],
+      "collection_steps": [
+        "Refresh official source records"
       ]
     },
     {
@@ -871,6 +917,29 @@
       ]
     },
     {
+      "repo": "jsdyer/civiclookup",
+      "branch": "main",
+      "workflow": "refresh-feature.yml",
+      "crons": [
+        "36 9 5 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/civiclookup/federal-riding-profiles/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 4147200
+        }
+      ],
+      "collection_steps": [
+        "Refresh official collection"
+      ]
+    },
+    {
       "repo": "jsdyer/civicrevision",
       "branch": "main",
       "workflow": "pages.yml",
@@ -994,6 +1063,29 @@
       ],
       "collection_steps": [
         "Check Transport Canada source records"
+      ]
+    },
+    {
+      "repo": "jsdyer/consultationwatch",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "17 9 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/consultationwatch/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 345600
+        }
+      ],
+      "collection_steps": [
+        "Refresh official source records"
       ]
     },
     {
@@ -1902,6 +1994,29 @@
       ]
     },
     {
+      "repo": "jsdyer/gridpulse",
+      "branch": "main",
+      "workflow": "refresh-feature.yml",
+      "crons": [
+        "21 9 5 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/gridpulse/monthly-generation/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 4147200
+        }
+      ],
+      "collection_steps": [
+        "Refresh official collection"
+      ]
+    },
+    {
       "repo": "jsdyer/gridreceipt",
       "branch": "main",
       "workflow": "pages.yml",
@@ -1984,6 +2099,52 @@
       ],
       "collection_steps": [
         "Check House of Commons debate XML"
+      ]
+    },
+    {
+      "repo": "jsdyer/harbournow",
+      "branch": "main",
+      "workflow": "refresh-feature.yml",
+      "crons": [
+        "41 8 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/harbournow/vessel-register/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 1382400
+        }
+      ],
+      "collection_steps": [
+        "Refresh official collection"
+      ]
+    },
+    {
+      "repo": "jsdyer/headlinevault",
+      "branch": "main",
+      "workflow": "refresh-feature.yml",
+      "crons": [
+        "11 9 5 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/headlinevault/bc-newspapers/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 4147200
+        }
+      ],
+      "collection_steps": [
+        "Refresh official collection"
       ]
     },
     {
@@ -2459,6 +2620,29 @@
     {
       "repo": "jsdyer/libraryworkbench",
       "branch": "main",
+      "workflow": "refresh-feature.yml",
+      "crons": [
+        "26 9 5 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/libraryworkbench/provincial-library-statistics/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 4147200
+        }
+      ],
+      "collection_steps": [
+        "Refresh official collection"
+      ]
+    },
+    {
+      "repo": "jsdyer/libraryworkbench",
+      "branch": "main",
       "workflow": "refresh.yml",
       "crons": [
         "23 10 3 * *"
@@ -2834,6 +3018,29 @@
       ]
     },
     {
+      "repo": "jsdyer/occurrenceatlas",
+      "branch": "main",
+      "workflow": "refresh-feature.yml",
+      "crons": [
+        "16 8 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/occurrenceatlas/pipeline-incidents/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 1382400
+        }
+      ],
+      "collection_steps": [
+        "Refresh official collection"
+      ]
+    },
+    {
       "repo": "jsdyer/offshorerecords",
       "branch": "main",
       "workflow": "pages.yml",
@@ -3199,6 +3406,29 @@
       ]
     },
     {
+      "repo": "jsdyer/pollutantledger",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "27 8 8 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/pollutantledger/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 4147200
+        }
+      ],
+      "collection_steps": [
+        "Refresh official source records"
+      ]
+    },
+    {
       "repo": "jsdyer/portwindow",
       "branch": "main",
       "workflow": "pages.yml",
@@ -3485,6 +3715,29 @@
       ]
     },
     {
+      "repo": "jsdyer/researchgrants",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "41 9 4 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/researchgrants/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 4147200
+        }
+      ],
+      "collection_steps": [
+        "Refresh official source records"
+      ]
+    },
+    {
       "repo": "jsdyer/researchledger",
       "branch": "main",
       "workflow": "pages.yml",
@@ -3676,6 +3929,29 @@
           "label": "Sources checked",
           "precision": "timestamp"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/saraatlas",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "43 8 * * 2"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/saraatlas/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 1382400
+        }
+      ],
+      "collection_steps": [
+        "Refresh official source records"
       ]
     },
     {
@@ -4028,6 +4304,29 @@
       ]
     },
     {
+      "repo": "jsdyer/spectrum-explorer",
+      "branch": "main",
+      "workflow": "refresh-feature.yml",
+      "crons": [
+        "31 8 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/spectrum-explorer/amateur-call-signs/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 1382400
+        }
+      ],
+      "collection_steps": [
+        "Refresh official collection"
+      ]
+    },
+    {
       "repo": "jsdyer/spectrumatlas",
       "branch": "main",
       "workflow": "pages.yml",
@@ -4253,6 +4552,29 @@
           "precision": "timestamp",
           "label": "Telecom sources retrieved"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/terminalpulse",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 8 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/terminalpulse/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official source capture checked",
+          "max_age_seconds": 1382400
+        }
+      ],
+      "collection_steps": [
+        "Refresh official source records"
       ]
     },
     {

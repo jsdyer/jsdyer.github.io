@@ -306,6 +306,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/ballothistory",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "19 10 5 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/bankrates",
     "branch": "main",
     "workflows": [
@@ -342,6 +359,23 @@
         "workflow": "pages.yml",
         "crons": [
           "17 10 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/billclock",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "37 8 * * 1-5"
         ],
         "inputs": {}
       }
@@ -756,8 +790,19 @@
   {
     "repo": "jsdyer/civiclookup",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh-feature.yml",
+        "crons": [
+          "36 9 5 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh-feature.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/civicrevision",
@@ -884,6 +929,23 @@
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/consultationwatch",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "17 9 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/contaminatedplaces",
@@ -1717,8 +1779,19 @@
   {
     "repo": "jsdyer/gridpulse",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh-feature.yml",
+        "crons": [
+          "21 9 5 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh-feature.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/gridreceipt",
@@ -1791,8 +1864,19 @@
   {
     "repo": "jsdyer/harbournow",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh-feature.yml",
+        "crons": [
+          "41 8 * * 3"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh-feature.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/headerautopsy",
@@ -1803,8 +1887,19 @@
   {
     "repo": "jsdyer/headlinevault",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh-feature.yml",
+        "crons": [
+          "11 9 5 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh-feature.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/heatbench",
@@ -2218,6 +2313,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "refresh-feature.yml",
+        "crons": [
+          "26 9 5 * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "refresh.yml",
         "crons": [
           "23 10 3 * *"
@@ -2226,6 +2328,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/refresh-feature.yml",
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
@@ -2611,8 +2714,19 @@
   {
     "repo": "jsdyer/occurrenceatlas",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh-feature.yml",
+        "crons": [
+          "16 8 * * 3"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh-feature.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/oceanobservatory",
@@ -3003,6 +3117,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/pollutantledger",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "27 8 8 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/portwindow",
     "branch": "main",
     "workflows": [
@@ -3290,6 +3421,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/researchgrants",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "41 9 4 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/researchledger",
     "branch": "main",
     "workflows": [
@@ -3461,6 +3609,23 @@
         "workflow": "pages.yml",
         "crons": [
           "11 10 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/saraatlas",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "43 8 * * 2"
         ],
         "inputs": {}
       }
@@ -3785,10 +3950,18 @@
           "41 10 9 * *"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "refresh-feature.yml",
+        "crons": [
+          "31 8 * * 3"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
+      ".github/workflows/refresh-feature.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -3996,6 +4169,23 @@
         "workflow": "pages.yml",
         "crons": [
           "31 11 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/terminalpulse",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "23 8 * * 3"
         ],
         "inputs": {}
       }
