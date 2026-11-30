@@ -119,6 +119,11 @@ class SearchFilesTests(unittest.TestCase):
             return ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'
                     + prefix + '</loc></url><url><loc>' + child + '</loc></url></urlset>')
         self.assertEqual(result_urls(document(prefix + "jasper/"), prefix), [prefix, prefix + "jasper/"])
+        home = "https://coolcode.ca/parks/"
+        with_home = document(prefix + "jasper/").replace("</urlset>", f"<url><loc>{home}</loc></url></urlset>")
+        self.assertEqual(result_urls(with_home, prefix), [home, prefix, prefix + "jasper/"])
+        with self.assertRaises(ValueError):
+            result_urls(document(home), prefix)
         for invalid in ("https://other.example/parks/", prefix + "?q=me", prefix + "../private/", prefix):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 result_urls(document(invalid), prefix)

@@ -54,6 +54,8 @@ A topic task can also link to a worked Field Note using `field_note` with a `slu
 
 ## Review production search metadata
 
+The [November 30 popular-tool review](audits/popular-tools-2026-11-30.md) covers 32 public tool homepages, their existing examples and the new saved-result pages.
+
 The [November 28 first-visit review](audits/first-use-2026-11-28.md) screens 298 tool roots and records five completed first-visit upgrades with nine worked examples.
 
 The [November 28 production review](audits/search-discovery-2026-11-28.md) covers the current root metadata, sampled result sitemaps and the next group of result collections.

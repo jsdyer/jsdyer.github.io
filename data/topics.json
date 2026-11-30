@@ -116,6 +116,12 @@
         "tool": "prefixdiary",
         "label": "Look up a Canadian telephone prefix",
         "help": "Start with the area code and exchange to learn where a number block is assigned. People can keep a number when they switch carriers."
+      },
+      {
+        "tool": "backbonecompare",
+        "record": "eastlink-vs-bell-aliant",
+        "label": "Which network records do Eastlink and Bell Aliant have in common?",
+        "help": "See AS11260 and AS855 in a dated public BGP observation and in exchange and facility listings."
       }
     ]
   },
@@ -361,6 +367,16 @@
           "slug": "nova-scotia-clam-landings-value",
           "label": "How much were Nova Scotia’s commercial clam landings worth in 2024?"
         }
+      },
+      {
+        "tool": "canadapulse",
+        "record": "halifax-explosion",
+        "label": "How much did Halifax Explosion Wikipedia readership rise on December 6?",
+        "help": "Compare anniversary views with the preceding week. Then open the archival map and follow the Narrows in Halifax Time Lens.",
+        "field_note": {
+          "slug": "halifax-explosion-centenary-readership",
+          "label": "Trace the centenary pageviews and original Halifax records"
+        }
       }
     ]
   },
@@ -486,6 +502,16 @@
         "record": "arar-inquiry",
         "label": "Where can I read the Arar inquiry and the government’s response?",
         "help": "Follow the inquiry’s findings in September 2006 to the apology and settlement announcement in January 2007. Both are linked to their official publications."
+      },
+      {
+        "tool": "atipmetrics",
+        "record": "ircc",
+        "label": "How many federal access requests did IRCC report?",
+        "help": "Compare annual requests received, closed and overdue. Open related Privacy Act figures or follow up on released summaries.",
+        "field_note": {
+          "slug": "finding-released-atip-records",
+          "label": "Find a previously released ATIP record"
+        }
       }
     ]
   },
@@ -581,6 +607,11 @@
         "label": "Where does Nova Scotia export live, fresh or chilled lobster?",
         "help": "Compare the shares of the leading markets through the latest published trade month and reopen that exact selection.",
         "record": "ns-lobster"
+      },
+      {
+        "tool": "corporateghosts",
+        "label": "Find a Nova Scotia housing co-operative or look up a business registration",
+        "help": "Start with the saved housing co-op directory or search BC registrations and the federal corporation database."
       }
     ]
   },
@@ -845,6 +876,12 @@
         "label": "Who used the word “housing” in recent House debates?",
         "help": "Compare occurrences by sitting and open the original paragraph to read the speaker in context.",
         "record": "housing"
+      },
+      {
+        "tool": "strangeskies",
+        "record": "iqaluit-airport",
+        "label": "Find civil aviation occurrence reports for Iqaluit Airport",
+        "help": "Read annual counts for reports with the CYFB aerodrome code and follow individual CADORS identifiers to the source."
       }
     ]
   },
@@ -880,6 +917,12 @@
         "tool": "rack-recipes",
         "label": "Plan a homelab Compose stack",
         "help": "Choose the services you need and review the generated configuration before running it."
+      },
+      {
+        "tool": "distropilot",
+        "record": "ubuntu-24-04-vs-debian-13",
+        "label": "Which PHP and PostgreSQL versions appear on Ubuntu LTS and Debian 13?",
+        "help": "Read saved package entries and distribution support dates, then open the same two releases in Distro Pilot."
       }
     ]
   }

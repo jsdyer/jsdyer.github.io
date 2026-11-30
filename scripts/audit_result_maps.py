@@ -23,10 +23,12 @@ def result_urls(xml, prefix, additional_paths=()):
     if prefix not in urls or len(set(urls)) != len(urls) or len(urls) < 2:
         raise ValueError("Result sitemap requires a directory and distinct result pages")
     scopes = result_prefixes(prefix, additional_paths)
-    if not any(url not in scopes for url in urls):
+    project_root = prefix.rstrip("/").rsplit("/", 1)[0] + "/"
+    directories = {project_root, *scopes}
+    if not any(url not in directories for url in urls):
         raise ValueError("Result sitemap contains directories without any result pages")
     for url in urls:
-        if url in scopes:
+        if url in directories:
             continue
         if not any(url.startswith(scope) and re.fullmatch(r"(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+", url[len(scope):])
                    for scope in scopes):
@@ -48,8 +50,8 @@ def audit(tool, check):
         additional_paths = directory.get("additional_paths", ())
         urls = result_urls(xml, directory_url, additional_paths)
         scopes = result_prefixes(directory_url, additional_paths)
-        pages = [page for page in urls if page not in scopes]
-        selected = {pages[0], pages[-1], *(scope for scope in scopes if scope in urls)}
+        pages = [page for page in urls if page != root and page not in scopes]
+        selected = {pages[0], pages[-1], *(directory for directory in (root, *scopes) if directory in urls)}
         for scope in scopes:
             sample = next((page for page in pages if page.startswith(scope)), None)
             if sample:

@@ -1683,7 +1683,11 @@
       "note": "Select an institution and keep Access to Information Act and Privacy Act results separate when comparing years. Use its research workspace to collect public disclosure citations and edit a request draft; a missing publisher match does not prove that no relevant records exist."
     },
     "sync_manifest": true,
-    "task_label": "Federal Access Request Statistics"
+    "task_label": "Federal ATIP Request Statistics",
+    "result_directory": {
+      "path": "records/",
+      "title": "Federal ATIP request statistics by institution"
+    }
   },
   {
     "id": "ministersays",
@@ -2185,7 +2189,17 @@
       "note": "Search the dated name/number index, open a result and choose Get current federal API record. A nine-digit CRA business number (BN) is different from a corporation number: the current lookup first matches it against the federal snapshot, then requests that corporation’s API record. A missing federal match can be a provincial business; the BC link carries the BN into a current-registration search. Compare status details, annual returns, directors and dated filings; save a capture on this device to compare it with a later lookup. Legal registration does not verify a website’s ownership or honesty. BC historical search includes GLOBAL TELEGRAPH LIMITED (BC0401241); the Nova Scotia co-operative list includes ABC HOUSING CO-OPERATIVE LIMITED, registry ID 3057952."
     },
     "sync_manifest": true,
-    "task_label": "Federal Corporation and Business Number Lookup"
+    "task_label": "Federal Corporation and Business Number Lookup",
+    "use_cases": [
+      {
+        "title": "Nova Scotia housing co-operatives by community",
+        "path": "ns-housing-coops.html"
+      },
+      {
+        "title": "BC business and Nova Scotia co-op register search",
+        "path": "provinces.html"
+      }
+    ]
   },
   {
     "id": "lobbytrail",
@@ -3244,7 +3258,11 @@
         "title": "Find Canadian transportation occurrence data",
         "path": "occurrences.html"
       }
-    ]
+    ],
+    "result_directory": {
+      "path": "records/",
+      "title": "Canadian aviation occurrence summaries"
+    }
   },
   {
     "id": "lightkeeper",
@@ -11992,7 +12010,11 @@
       "note": "Browse captured desktop apps, media tools, backup utilities, developer software and servers, then compare their package evidence across indexed Linux releases. Search and filter the app and distribution pickers; arbitrary valid Repology project identifiers still work through the cached gateway. Rolling releases and Debian’s development branch are labelled separately from fixed releases. Official lifecycle dates, source coverage and dated migration notes travel with exported plans. Mint coverage is explicitly unverified; an Ubuntu base comparison is not Mint package evidence. Missing records do not prove absence, and older versions may have security backports."
     },
     "sync_manifest": true,
-    "task_label": "Linux Package and Distribution Comparison"
+    "task_label": "Linux Package and Distribution Comparison",
+    "result_directory": {
+      "path": "records/",
+      "title": "Linux server package and support comparisons"
+    }
   },
   {
     "id": "recipemath",
@@ -12114,7 +12136,11 @@
       "note": "Find providers by name, alias or ASN, including Eastlink (AS11260 / Bragg Communications), then compare RIPE RIS neighbours and PeeringDB exchange/facility listings. Filter IPv4 or IPv6 evidence, inspect shared and one-sided records, and see observation dates separately from fetch dates. Save named private pairs with notes, export JSON/CSV, or import earlier evidence. Uncertain RIS observations are excluded by default. Shared directory listings and AS-path adjacency do not prove physical route diversity, direct peering or a contractual transit relationship."
     },
     "sync_manifest": true,
-    "task_label": "ISP and Network Backbone Comparison"
+    "task_label": "ISP and Network Backbone Comparison",
+    "result_directory": {
+      "path": "records/",
+      "title": "Dated Canadian ISP network comparisons"
+    }
   },
   {
     "id": "channelqueue",
@@ -12915,7 +12941,11 @@
       "note": "“Read from Canada” counts article views originating in Canada; “Canadian topics worldwide” follows a curated list globally. Country figures are privacy-protected upper bounds, not exact reader counts. Browse saved report dates by month, share a date link or export its results. Historical observations and each saved day’s topic selection are retained in the repository. A retrospective import extends the configured topic series to July 2015 and available country rankings to January 2021; these are distinct measures. Missing days remain gaps. A spike compares a complete earlier baseline; it does not explain why people are reading."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Wikipedia Reading Trends"
+    "task_label": "Wikipedia Reading Trends in Canada",
+    "result_directory": {
+      "path": "records/",
+      "title": "Saved Wikipedia rankings and Canadian topic trends"
+    }
   },
   {
     "id": "planehere",
