@@ -15532,5 +15532,80 @@
     "readme": {
       "note": "Transport Canada’s 2023 inventory records reported crossing characteristics and traffic estimates. Conditions and volumes may have changed. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. Transport Canada, Grade Crossings Inventory, Open Government Licence – Canada. Traffic figures are estimates from the 2023 edition."
     }
+  },
+  {
+    "id": "museumatlas",
+    "title": "Museum Atlas",
+    "description": "Find Canadian museums and heritage collections by province, subject or online access.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "museums",
+      "heritage",
+      "collections",
+      "archives",
+      "art"
+    ],
+    "icon": "library-big",
+    "url": "/museumatlas/",
+    "source": "https://github.com/jsdyer/museumatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "CHIN’s 2022–23 museum survey with independently checked links to selected museum collections.",
+      "probes": [
+        {
+          "label": "CHIN survey observations",
+          "url": "https://coolcode.ca/museumatlas/data/status.json",
+          "path": [
+            "observed_from"
+          ],
+          "end_path": [
+            "observed_through"
+          ],
+          "count_at": {
+            "path": [
+              "institutions"
+            ],
+            "unit": "institutions"
+          },
+          "value": "2022-05-27",
+          "end_value": "2023-09-28",
+          "count": 1870
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "collections/",
+      "title": "Canadian museum collections by province and territory",
+      "additional_paths": [
+        "institutions/"
+      ]
+    },
+    "dataset": {
+      "title": "Canadian museum and heritage institution survey",
+      "file": "data/survey.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search Pier 21 for the museum’s immigration collection, or choose a province or territory and filter for reviewed collection links. The CHIN survey details show what researchers observed in 2022–23, so use the separately reviewed links to explore what is online today."
+    },
+    "use_cases": [
+      {
+        "title": "Pier 21 immigration collection in Halifax",
+        "path": "institutions/pier-21/"
+      },
+      {
+        "title": "Royal BC Museum online collection",
+        "path": "institutions/royal-bc-museum/"
+      },
+      {
+        "title": "Museums and online collections in Nunavut",
+        "path": "collections/nunavut/"
+      }
+    ]
   }
 ]

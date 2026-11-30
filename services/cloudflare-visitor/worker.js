@@ -178,6 +178,7 @@ const toolList = [
   "missionmedia",
   "movebench",
   "municipalballot",
+  "museumatlas",
   "museumdrawer",
   "mushroomcalendar",
   "namesforget",
