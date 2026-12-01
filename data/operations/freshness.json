@@ -3635,5 +3635,69 @@
         "max_age_seconds": 259200
       }
     ]
+  },
+  "jsdyer/depotfinder/refresh.yml": {
+    "collection_steps": [
+      "Refresh recycling depot listings"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/depotfinder/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "label": "Manitoba and Calgary recycling depot sources checked",
+        "precision": "timestamp",
+        "max_age_seconds": 777600
+      }
+    ]
+  },
+  "jsdyer/foodaccessatlas/refresh.yml": {
+    "collection_steps": [
+      "Refresh British Columbia food bank directory"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/foodaccessatlas/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "label": "British Columbia food bank directory checked",
+        "precision": "timestamp",
+        "max_age_seconds": 777600
+      }
+    ]
+  },
+  "jsdyer/pickupday/refresh.yml": {
+    "collection_steps": [
+      "Refresh Calgary collection schedules"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/pickupday/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "label": "Calgary waste and recycling schedules checked",
+        "precision": "timestamp",
+        "max_age_seconds": 777600
+      }
+    ]
+  },
+  "jsdyer/programshelf/refresh.yml": {
+    "collection_steps": [
+      "Check ISED business support editions"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/programshelf/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "label": "ISED business support program editions checked",
+        "precision": "timestamp",
+        "max_age_seconds": 777600
+      }
+    ]
   }
 }

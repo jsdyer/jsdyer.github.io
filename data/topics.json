@@ -721,6 +721,11 @@
         "tool": "corporateghosts",
         "label": "Find a Nova Scotia housing co-operative or look up a business registration",
         "help": "Start with the saved housing co-op directory or search BC registrations and the federal corporation database."
+      },
+      {
+        "tool": "programshelf",
+        "label": "Which Canadian providers list support for exporters?",
+        "help": "Find a program in the dated business support catalogue, then check its provider for current intake and application rules."
       }
     ]
   },
@@ -937,6 +942,29 @@
           "slug": "halifax-lower-mainland-job-offers",
           "label": "Read the two-year wage comparison"
         }
+      },
+      {
+        "tool": "pickupday",
+        "label": "Which carts go out on my Calgary collection day?",
+        "help": "Look up the regular collection schedule for the service address and confirm any holiday changes in the City's calendar.",
+        "field_note": {
+          "slug": "calgary-cardboard-and-battery-recycling",
+          "label": "See when Calgary moves a December collection day"
+        }
+      },
+      {
+        "tool": "depotfinder",
+        "label": "Where can I take cardboard or other household recyclables?",
+        "help": "Choose the material and check the local depot record for what the operator accepts.",
+        "field_note": {
+          "slug": "calgary-cardboard-and-battery-recycling",
+          "label": "Find Calgary’s North Hill depot and compare battery drop-off options"
+        }
+      },
+      {
+        "tool": "foodaccessatlas",
+        "label": "Which food bank can I contact in my B.C. community?",
+        "help": "Find the local provider and use its contact information to ask about the area served, registration and distribution times."
       }
     ]
   },

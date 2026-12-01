@@ -6,14 +6,14 @@ Each proposal starts from the tool’s public guide. The rows below track future
 
 ## Canadian service directories reviewed December 1, 2026
 
-### New repositories with usable public data
+### Follow-up work for the four service directories
 
-| Proposed repository | First visitor question | Data available and limits |
-| --- | --- | --- |
-| `depotfinder` | Where can I take rechargeable batteries, paint or electronics? | Manitoba publishes a location-level flag for each accepted material. Its feature service returned 2,103 records, including 1,873 marked active. Calgary publishes 16 recycling depot features with site types. Retain the source edition and link to the operator to check hours. [Manitoba data and reuse terms](https://open.canada.ca/data/en/dataset/98eab650-0c7f-2e1a-67b0-6b611c05b8f3) · [Calgary depot features and terms](https://services1.arcgis.com/AVP60cs0Q9PEA8rH/ArcGIS/rest/services/Recycling_Depot/FeatureServer/0) |
-| `pickupday` | Which carts usually go out on my Calgary collection day? | The city publishes service-address records with summer and winter collection days and intervals. Keep address matching local where practical and link to the city calendar for holidays. Add Toronto after matching addresses to its published collection areas. [Calgary dataset](https://data.calgary.ca/Services-and-Amenities/Waste-and-Recycling-Collection-Schedule/jq4t-b745/2921637) · [Toronto lookup](https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/collection-schedule/) |
-| `programshelf` | Which public program offered this kind of support, and who runs it? | ISED’s July 2025 Business Benefits Finder workbook contains 1,616 bilingual program and service rows with organization names and destination URLs. Visitors can compare editions and follow the issuer for current intake. The workbook includes advice and loans alongside grants. Use Grant Trail for past awards. [ISED workbook and earlier editions](https://open.canada.ca/data/dataset/4e75337e-70d0-4ed7-92d1-3b85192ec6b1) |
-| `foodaccessatlas` | Who can I call about a food bank near me? | B.C.’s feed returned 100 locations with a phone number. It does not supply structured opening hours or inventory. Link directly to local service details. Ontario 211 accepts requests for programmatic access. [B.C. catalogue](https://catalogue.data.gov.bc.ca/dataset/food-banks) · [Feed Nova Scotia](https://feednovascotia.ca/find-food/) · [Ontario 211 API access](https://211ontario.ca/211-data/) |
+| Published tool | Next investigation |
+| --- | --- |
+| [Depot Finder](https://coolcode.ca/depotfinder/) | Seek a maintained feed for Nova Scotia and B.C. from the recycling operators. Ask for a site identifier, location-specific materials, seasonal changes and closures so each local search can send someone to a depot that accepts their item. [Divert NS](https://divertns.ca/find-depot) · [Recycle BC](https://recyclebc.ca/where-can-i-recycle/find-a-depot/) |
+| [Pickup Day](https://coolcode.ca/pickupday/) | Check whether Toronto addresses can be assigned reliably to published collection areas, including routes affected by changes in recycling responsibility. Test boundary streets against the city lookup. [Toronto collection schedules](https://www.toronto.ca/services-payments/recycling-organics-garbage/houses/collection-schedule/) |
+| [Program Shelf](https://coolcode.ca/programshelf/) | Compare ISED editions for new, renamed or removed programs. Check a provider’s current intake page before describing a program as open. [ISED workbooks](https://open.canada.ca/data/dataset/4e75337e-70d0-4ed7-92d1-3b85192ec6b1) |
+| [Food Access Atlas](https://coolcode.ca/foodaccessatlas/) | Ask provincial networks for a maintained feed of public intake contacts, including changes of telephone number or location. Preserve the source and verification date for each correction. [Feed Nova Scotia](https://feednovascotia.ca/find-food/) · [Ontario 211 data access](https://211ontario.ca/211-data/) |
 
 ### Additional sources and partner feeds
 

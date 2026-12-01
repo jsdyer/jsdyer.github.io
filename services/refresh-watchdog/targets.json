@@ -1361,6 +1361,29 @@
       ]
     },
     {
+      "repo": "jsdyer/depotfinder",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "23 11 * * 3"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh recycling depot listings"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/depotfinder/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "Manitoba and Calgary recycling depot sources checked",
+          "precision": "timestamp",
+          "max_age_seconds": 777600
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/dincompare",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -1868,6 +1891,29 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/foodaccessatlas",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "47 15 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh British Columbia food bank directory"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/foodaccessatlas/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "British Columbia food bank directory checked",
+          "precision": "timestamp",
+          "max_age_seconds": 777600
         }
       ]
     },
@@ -3690,6 +3736,31 @@
       ]
     },
     {
+      "repo": "jsdyer/pickupday",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "19 11 * * 1"
+      ],
+      "inputs": {
+        "full": "false"
+      },
+      "collection_steps": [
+        "Refresh Calgary collection schedules"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/pickupday/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "Calgary waste and recycling schedules checked",
+          "precision": "timestamp",
+          "max_age_seconds": 777600
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/pipeda-findings",
       "branch": "main",
       "workflow": "pages.yml",
@@ -3871,6 +3942,29 @@
       ],
       "collection_steps": [
         "Collect IRCC observations"
+      ]
+    },
+    {
+      "repo": "jsdyer/programshelf",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "23 9 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Check ISED business support editions"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/programshelf/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "ISED business support program editions checked",
+          "precision": "timestamp",
+          "max_age_seconds": 777600
+        }
       ]
     },
     {

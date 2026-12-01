@@ -1150,6 +1150,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/depotfinder",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "23 11 * * 3"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/diagrambench",
     "branch": "main",
     "workflows": [],
@@ -1608,6 +1625,23 @@
         "workflow": "refresh.yml",
         "crons": [
           "15 8 8 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/foodaccessatlas",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "47 15 * * 2"
         ],
         "inputs": {}
       }
@@ -3211,6 +3245,25 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/pickupday",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "19 11 * * 1"
+        ],
+        "inputs": {
+          "full": "false"
+        }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/pipeda-findings",
     "branch": "main",
     "workflows": [
@@ -3396,6 +3449,23 @@
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/programshelf",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "23 9 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },

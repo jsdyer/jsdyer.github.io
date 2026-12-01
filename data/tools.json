@@ -17818,5 +17818,285 @@
         "title": "City of Toronto employee salary disclosures"
       }
     ]
+  },
+  {
+    "id": "depotfinder",
+    "title": "Depot Finder",
+    "description": "Find recycling drop-offs by material, city or postal code in Manitoba and Calgary, with listed addresses and operator details.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "recycling",
+      "drop-off",
+      "Manitoba",
+      "Calgary",
+      "batteries",
+      "cardboard",
+      "paint"
+    ],
+    "icon": "map",
+    "url": "/depotfinder/",
+    "source": "https://github.com/jsdyer/depotfinder",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Manitoba lists materials by depot. Calgary publishes community recycling locations and the materials accepted in its residential bins.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/depotfinder/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Depot directories checked",
+          "count_at": {
+            "path": [
+              "location_count"
+            ],
+            "unit": "depot listings"
+          },
+          "value": "2026-12-01",
+          "count": 1889
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Recycling drop-off guides by city and material"
+    },
+    "use_cases": [
+      {
+        "path": "results/calgary-cardboard-recycling/",
+        "title": "Where to recycle cardboard in Calgary"
+      },
+      {
+        "path": "results/winnipeg-rechargeable-battery-recycling/",
+        "title": "Rechargeable battery drop-off locations in Winnipeg"
+      },
+      {
+        "path": "results/brandon-paint-recycling/",
+        "title": "Where to take leftover paint in Brandon"
+      }
+    ],
+    "dataset": {
+      "title": "Manitoba and Calgary recycling depot listings",
+      "file": "data/depots.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose rechargeable batteries in Winnipeg or paint in Brandon to see the province’s site-specific material flags, address and listed contact details. Calgary’s cardboard guide uses the City’s operational address list. Check with the depot about hours, item condition and quantities before travelling."
+    },
+    "task_label": "Find recycling depots by material in Manitoba and Calgary"
+  },
+  {
+    "id": "programshelf",
+    "title": "Program Shelf",
+    "description": "Search dated Canadian business support programs and services in English and French. Compare ISED editions and follow the issuing organization to check current intake.",
+    "category": "money",
+    "tags": [
+      "Canada",
+      "business programs",
+      "funding",
+      "loans",
+      "export",
+      "advisory services",
+      "ISED",
+      "historical editions"
+    ],
+    "icon": "landmark",
+    "url": "/programshelf/",
+    "source": "https://github.com/jsdyer/programshelf",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "ISED Business Benefits Finder workbooks record dated bilingual program and service listings.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/programshelf/data/status.json",
+          "label": "ISED editions checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "program_count"
+            ],
+            "unit": "program and service listings"
+          },
+          "value": "2026-12-01",
+          "count": 1616
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Saved Canadian business support searches"
+    },
+    "use_cases": [
+      {
+        "path": "results/export-programs/",
+        "title": "Canadian export programs and services"
+      },
+      {
+        "path": "results/apprenticeship-support/",
+        "title": "Canadian apprenticeship support for employers"
+      }
+    ],
+    "dataset": {
+      "title": "Canadian business programs and services in the ISED inventory",
+      "file": "data/programs-2025-07.json",
+      "format": "JSON",
+      "section": "source"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose an inventory edition and search in either language. Try the export title search to find advisory services, loan guarantees and named export programs, or search “apprentice” across all descriptions for wider coverage. Open a listing’s organization link to check current intake. Grant Trail shows previously disclosed awards."
+    },
+    "task_label": "Canadian business support programs by provider and purpose"
+  },
+  {
+    "id": "foodaccessatlas",
+    "title": "Food Access Atlas",
+    "description": "Find a B.C. food bank by community, call a listed provider and check its contact details before visiting.",
+    "category": "places",
+    "tags": [
+      "food banks",
+      "British Columbia",
+      "food assistance",
+      "community services",
+      "Canada"
+    ],
+    "icon": "map",
+    "url": "/foodaccessatlas/",
+    "source": "https://github.com/jsdyer/foodaccessatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "GeoBC’s food bank directory provides community, phone, record date and any listed street address or website.",
+      "cadence": "Checked weekly.",
+      "probes": [
+        {
+          "label": "B.C. food bank directory checked",
+          "url": "https://coolcode.ca/foodaccessatlas/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "listed food bank contacts"
+          },
+          "value": "2026-12-01",
+          "count": 100
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Food bank contacts by B.C. region"
+    },
+    "use_cases": [
+      {
+        "path": "places/lower-mainland/",
+        "title": "Lower Mainland food bank contacts"
+      },
+      {
+        "path": "places/vancouver-island/",
+        "title": "Vancouver Island food bank contacts"
+      },
+      {
+        "path": "places/okanagan/",
+        "title": "Okanagan food bank contacts"
+      }
+    ],
+    "dataset": {
+      "title": "British Columbia food bank contact listings",
+      "file": "data/directory.json",
+      "format": "JSON",
+      "section": "dataset"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Find a B.C. food bank by community or organization. In the Lower Mainland guide, search Surrey to see the provincial listings and their phone numbers. Check the source record’s date and call to confirm intake and the pickup address. For another province or a missing listing, use the Food Banks Canada locator."
+    },
+    "task_label": "Find a food bank phone number in British Columbia"
+  },
+  {
+    "id": "pickupday",
+    "title": "Pickup Day",
+    "description": "Look up regular garbage, recycling and compost collection days for a Calgary service address in summer and winter.",
+    "category": "places",
+    "tags": [
+      "Calgary",
+      "garbage",
+      "recycling",
+      "compost",
+      "collection schedule",
+      "cart pickup",
+      "Alberta"
+    ],
+    "icon": "calendar-days",
+    "url": "/pickupday/",
+    "source": "https://github.com/jsdyer/pickupday",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Calgary’s residential service records give regular summer and winter collection weekdays and alternating weeks for each cart.",
+      "cadence": "Checked weekly on Mondays.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/pickupday/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Calgary collection schedules checked",
+          "count_at": {
+            "path": [
+              "address_count"
+            ],
+            "unit": "service addresses"
+          },
+          "value": "2026-12-01",
+          "count": 372068
+        }
+      ]
+    },
+    "dataset": {
+      "title": "Calgary residential cart collection schedules",
+      "section": "sources",
+      "file": "data/city.json",
+      "format": "JSON"
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Calgary collection days by cart colour"
+    },
+    "use_cases": [
+      {
+        "path": "results/calgary-blue-cart-recycling/",
+        "title": "Calgary blue cart recycling collection days"
+      },
+      {
+        "path": "results/calgary-green-cart-compost/",
+        "title": "Calgary green cart compost collection days"
+      },
+      {
+        "path": "results/calgary-black-cart-garbage/",
+        "title": "Calgary black cart garbage collection days"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Try the Woodbine example to see all three carts, or enter your Calgary service address and change the starting date. The city defines the even collection cycle from the week beginning July 17, 2017. Use its address calendar for holiday changes and shared-building service."
+    },
+    "task_label": "Calgary garbage, recycling and compost pickup days"
   }
 ]
