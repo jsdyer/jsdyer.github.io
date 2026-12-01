@@ -77,6 +77,11 @@ def main():
             assert page.locator('[data-tool]:visible').count() == browser_count
             assert not page.locator('#install').is_visible()
             page.get_by_role('button', name='All tools', exact=True).click()
+            for query, tool in [('restaurant counts', 'businessbench'), ('LL881', 'lightkeeper'),
+                                ('Kepler 1869b', 'planetpapers'), ('Kepler-1869b', 'planetpapers')]:
+                page.locator('#hero-search').fill(query)
+                page.locator('#hero-search').press('Enter')
+                assert page.locator(f'li[data-tool-id="{tool}"]').is_visible()
             for query in ('wordweave', 'Word Weave'):
                 page.locator('#tool-search').fill(query)
                 assert page.locator('[data-tool]:visible').count() == 1
