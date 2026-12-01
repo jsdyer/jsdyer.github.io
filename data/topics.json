@@ -91,6 +91,12 @@
         "label": "How many insurable hours does the EI table show for Halifax and Eastern Nova Scotia?",
         "help": "Read the published period and use the official postal-code lookup to identify the applicable EI region.",
         "record": "halifax-eastern-nova-scotia-hours"
+      },
+      {
+        "tool": "fuelwindow",
+        "label": "What does New Brunswick’s maximum gasoline price mean for a fill-up?",
+        "help": "Read the regulator’s effective date and use the published price per litre for a tank-size estimate.",
+        "record": "new-brunswick-gas-diesel-prices"
       }
     ]
   },
@@ -431,6 +437,12 @@
         "record": "halifax-west-mp-votes",
         "label": "How did the MP for Halifax West vote?",
         "help": "Find the dated motion, member and recorded choice, then read the original House of Commons division."
+      },
+      {
+        "tool": "ferryrecord",
+        "label": "Where can I check the ferry to Newfoundland or New Brunswick?",
+        "help": "Choose a direction on the North Sydney or Digby crossing and open the operator’s sailing information.",
+        "record": "sailing-status"
       }
     ]
   },
@@ -649,6 +661,15 @@
         "record": "alberta",
         "label": "Which items changed the cost of this Alberta grocery basket?",
         "help": "Compare the same package sizes a year apart. See how much of the total change came from each item, then adjust the basket."
+      },
+      {
+        "tool": "recallradar",
+        "label": "Does a used car still have an open safety recall?",
+        "help": "Search the Canadian campaign records for the make, model and year. Use the manufacturer’s VIN lookup to check outstanding work on the vehicle.",
+        "field_note": {
+          "slug": "checking-a-used-bmw-x3-for-recalls",
+          "label": "Compare the two official notices for a 2011 BMW X3"
+        }
       }
     ]
   },

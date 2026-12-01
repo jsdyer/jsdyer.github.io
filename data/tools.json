@@ -2495,7 +2495,7 @@
   {
     "id": "recallradar",
     "title": "Recall Radar",
-    "description": "Search Canadian safety notices by product category, brand or vehicle model, and check the official notice for affected products.",
+    "description": "Search Canadian product safety notices and vehicle model-year records, or use a masked VIN pattern to find the manufacturer’s recall lookup.",
     "category": "disclosures",
     "tags": [
       "health",
@@ -2510,7 +2510,10 @@
       "tires",
       "alerts",
       "toys",
-      "electronics"
+      "electronics",
+      "VIN",
+      "used car",
+      "vehicle recall"
     ],
     "icon": "shield-alert",
     "url": "/recallradar/",
@@ -2534,16 +2537,16 @@
             "unit": "notices"
           },
           "value": "2026-12-01",
-          "count": 34451
+          "count": 34453
         }
       ],
       "cadence": "Daily current recall notices; historical vehicle archive refreshed manually"
     },
     "readme": {
-      "note": "Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications. The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. A campaign listing does not establish whether an individual vehicle is affected or repaired. Check the official recall and manufacturer VIN lookup."
+      "note": "Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications. The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. Start with a saved vehicle pattern or choose to send a shortened pattern to NHTSA, then open the manufacturer’s VIN lookup for outstanding repairs. A model-year match in the Canadian archive can include a label notice or an already completed repair."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Product and Vehicle Recall Search",
+    "task_label": "Canadian vehicle VIN and product recall search",
     "use_cases": [
       {
         "title": "Ford F-150 Recalls in Canada",
@@ -2556,6 +2559,10 @@
       {
         "title": "1975 Volvo 200 Series vehicle recalls",
         "path": "vehicle-history/volvo-200-series-1975/"
+      },
+      {
+        "title": "2011 BMW X3 Canadian campaign records and manufacturer VIN check",
+        "path": "vehicle-history/bmw-x3-2011/"
       }
     ],
     "result_directory": {
@@ -4005,7 +4012,7 @@
   {
     "id": "eventradar",
     "title": "Event Radar",
-    "description": "Find shows and community events in 37 Canadian cities and save outings from several cities to one calendar.",
+    "description": "Find shows and community events in 37 Canadian cities, search Toronto Public Library programs and save outings to a calendar.",
     "category": "media",
     "tags": [
       "halifax",
@@ -4025,7 +4032,9 @@
       "Iqaluit",
       "Whitehorse",
       "Yellowknife",
-      "calendar"
+      "calendar",
+      "Toronto Public Library",
+      "branch programs"
     ],
     "icon": "calendar-days",
     "url": "/eventradar/",
@@ -4033,14 +4042,42 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "live",
-      "detail": "Has Things supplies local showtimes across all ten provinces and three territories. Langley links to venue calendars."
+      "mode": "mixed",
+      "detail": "Has Things supplies city event listings across Canada. Toronto Public Library supplies a daily saved branch-program calendar. Langley links to venue calendars.",
+      "cadence": "City feeds on demand. Toronto library snapshot checked daily.",
+      "probes": [
+        {
+          "label": "Toronto library program snapshot",
+          "url": "https://coolcode.ca/eventradar/data/library-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "distinct library program listings"
+          },
+          "value": "2026-12-01",
+          "count": 2470
+        }
+      ]
     },
     "readme": {
-      "note": "Choose a city to see the next two weeks of shows and community events. Filter by title, venue or date and add showtimes from several cities to one calendar. Download your plans before leaving the tab and check unlisted times or availability with the organizer."
+      "note": "Choose a city to see the next two weeks of shows and community events, or open Toronto Public Library to find branch programs by activity, audience and language. Filter by title, venue or date and add showtimes from several cities to one calendar. Download your plans before leaving the tab and check unlisted times or availability with the organizer."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Local Events and Show Calendar"
+    "task_label": "Local Canadian events and Toronto library programs",
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian event calendar summaries"
+    },
+    "use_cases": [
+      {
+        "title": "Toronto Public Library branch programs and events",
+        "path": "results/toronto-library-programs/"
+      }
+    ]
   },
   {
     "id": "atlanticdial",
@@ -4874,7 +4911,7 @@
   {
     "id": "ferryrecord",
     "title": "Ferry Record",
-    "description": "Trace service on a BC ferry route, compare quarters and read the original operations reports.",
+    "description": "Compare service on BC ferry routes or find official sailing updates for three crossings in Atlantic Canada and BC.",
     "category": "places",
     "tags": [
       "BC Ferries",
@@ -4883,7 +4920,10 @@
       "Horseshoe Bay",
       "ferry",
       "operations",
-      "transit"
+      "transit",
+      "Marine Atlantic",
+      "Bay Ferries",
+      "sailing status"
     ],
     "icon": "route",
     "url": "/ferryrecord/",
@@ -4892,7 +4932,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "BC Ferries operations reports supply route history. An optional lookup checks today’s sailings using an unofficial feed.",
+      "detail": "BC Ferries operations reports supply route history. An optional lookup uses an unofficial BC feed. A separate guide links to Marine Atlantic, Bay Ferries and BC Ferries for sailing status.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -4925,13 +4965,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading."
+      "note": "On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading. For North Sydney–Port aux Basques, Saint John–Digby or Tsawwassen–Swartz Bay, choose your departure port in the sailing guide to reach the operator’s schedule and service notices."
     },
-    "task_label": "BC Ferries Route Service History",
+    "task_label": "B.C. ferry traffic history and Canadian sailing status",
     "result_directory": {
       "path": "routes/",
-      "title": "BC Ferries passenger counts and round trips by route"
-    }
+      "title": "B.C. ferry traffic histories and ferry operator sailing information"
+    },
+    "use_cases": [
+      {
+        "title": "Check sailing status for Atlantic and B.C. ferry crossings",
+        "path": "routes/sailing-status/"
+      }
+    ]
   },
   {
     "id": "schoolhouseledger",
@@ -12233,8 +12279,8 @@
           "path": [
             "checked_at"
           ],
-          "label": "Oldest available schedule checked",
           "precision": "minute",
+          "label": "Oldest available schedule checked",
           "count_at": {
             "path": [
               "count"
@@ -12247,7 +12293,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a port and its published schedule year, search any vessel in that source, and filter dates. Pacific coverage includes Vancouver, Victoria and Juneau. Maritime coverage includes Halifax, Charlottetown, Saint John, Sydney and Louisbourg, with an explicit availability notice when an official schedule cannot yet be downloaded. Each port keeps its own year and last successful check. Sydney and Louisbourg currently publish 2026 schedules, while the Pacific sources publish 2027. Past sailing dates are labelled as a prior season. A fresh download of an old schedule does not turn it into an upcoming schedule. Halifax's public source is currently inaccessible to the collector; Charlottetown says its schedule is coming soon, and Saint John says the 2027 release is expected in January. Their official links stay prominent. Use the daily calendar to compare scheduled entries and peak overlap among intervals with both times. It does not estimate crowds or passenger numbers. Set your own minutes after arrival and before departure to estimate a planning window; your operator decides disembarkation and all-aboard times. Blank times remain unknown, 24:00 means the end of that date, and separate overnight rows remain separate. Favourites stay in this tab until you explicitly save them on this device. Export complete filtered intervals as an ICS calendar file, including source years, source links and each port's real check time. Historical captures retain their original coverage. The changes view records observed additions, removals and time changes. Sources are checked independently every day. If one fails, its earlier verified rows and their original check time remain visible while other ports can update. An unavailable port without a prior capture shows no fabricated calls. Always confirm plans with the official port source and your cruise operator."
+      "note": "Choose a port and its published schedule year, search any vessel in that source, and filter dates. Pacific coverage includes Vancouver, Victoria and Juneau. Maritime coverage includes Halifax, Charlottetown, Saint John, Sydney and Louisbourg, with an explicit availability notice when an official schedule cannot yet be downloaded. For Halifax or Vancouver, open Harbour Now from the port coverage panel to compare the published calls with separately timestamped vessel observations. Each port keeps its own year and last successful check. Sydney and Louisbourg currently publish 2026 schedules, while the Pacific sources publish 2027. Past sailing dates are labelled as a prior season. A fresh download of an old schedule does not turn it into an upcoming schedule. Halifax's public source is currently inaccessible to the collector; Charlottetown says its schedule is coming soon, and Saint John says the 2027 release is expected in January. Their official links stay prominent. Use the daily calendar to compare scheduled entries and peak overlap among intervals with both times. It does not estimate crowds or passenger numbers. Set your own minutes after arrival and before departure to estimate a planning window; your operator decides disembarkation and all-aboard times. Blank times remain unknown, 24:00 means the end of that date, and separate overnight rows remain separate. Favourites stay in this tab until you explicitly save them on this device. Export complete filtered intervals as an ICS calendar file, including source years, source links and each port's real check time. Historical captures retain their original coverage. The changes view records observed additions, removals and time changes. Sources are checked independently every day. If one fails, its earlier verified rows and their original check time remain visible while other ports can update. An unavailable port without a prior capture shows no fabricated calls. Always confirm plans with the official port source and your cruise operator."
     },
     "sync_manifest": true,
     "task_label": "Canadian Cruise Port Schedule Comparison"
@@ -12608,7 +12654,9 @@
       "Nova Scotia",
       "Toronto",
       "DineSafe",
-      "Ontario"
+      "Ontario",
+      "food recalls",
+      "allergens"
     ],
     "icon": "file-check-2",
     "url": "/inspectiontrail/",
@@ -12633,7 +12681,7 @@
             ],
             "unit": "starter histories"
           },
-          "value": "2026-11-30 22:52 UTC",
+          "value": "2026-12-01 09:35 UTC",
           "count": 8
         },
         {
@@ -12649,14 +12697,14 @@
             ],
             "unit": "establishments"
           },
-          "value": "2026-11-30 22:52 UTC",
-          "count": 20495
+          "value": "2026-12-01 09:35 UTC",
+          "count": 20521
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
+      "note": "Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall. Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
     },
     "task_label": "Nova Scotia and Toronto Food Inspection History",
     "result_directory": {
@@ -12710,7 +12758,7 @@
   {
     "id": "fuelwindow",
     "title": "Fuel Window",
-    "description": "Estimate Canadian trip fuel costs using monthly city gasoline prices, compare regulated fuel limits in Nova Scotia and PEI, and keep private vehicle budgets.",
+    "description": "Compare regulated pump prices in Nova Scotia, PEI and New Brunswick, explore Newfoundland and Labrador’s historical gas prices, or estimate a trip from Canadian city averages.",
     "category": "money",
     "tags": [
       "fuel",
@@ -12720,7 +12768,9 @@
       "heating oil",
       "Canada",
       "Statistics Canada",
-      "gasoline prices"
+      "gasoline prices",
+      "New Brunswick",
+      "Newfoundland and Labrador"
     ],
     "icon": "wallet",
     "url": "/fuelwindow/",
@@ -12729,7 +12779,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada monthly regular self-serve city averages and the Nova Scotia and PEI regulated limits are checked twice daily. Trip inputs stay in your browser.",
+      "detail": "Statistics Canada city averages and three provincial regulators’ latest fuel limits are checked twice daily. Newfoundland and Labrador’s separate historical series covers 2001–2019.",
       "probes": [
         {
           "url": "https://coolcode.ca/fuelwindow/data/prices.json",
@@ -12740,7 +12790,7 @@
           ],
           "label": "Nova Scotia fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-01 09:33 UTC"
+          "value": "2026-12-01 09:42 UTC"
         },
         {
           "url": "https://coolcode.ca/fuelwindow/data/prices.json",
@@ -12751,7 +12801,7 @@
           ],
           "label": "PEI fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-01 09:33 UTC"
+          "value": "2026-12-01 09:42 UTC"
         },
         {
           "label": "Monthly city gasoline prices checked",
@@ -12766,17 +12816,30 @@
             ],
             "unit": "cities and urban areas"
           },
-          "value": "2026-12-01 09:33 UTC",
+          "value": "2026-12-01 09:42 UTC",
           "count": 18
+        },
+        {
+          "url": "https://coolcode.ca/fuelwindow/data/prices.json",
+          "path": [
+            "sources",
+            {
+              "id": "nb"
+            },
+            "checked_at"
+          ],
+          "label": "New Brunswick fuel prices checked",
+          "precision": "minute",
+          "value": "2026-12-01 09:42 UTC"
         }
       ],
       "cadence": "Twice daily"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below. Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. Public sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning."
+      "note": "The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below. In New Brunswick, use the self-serve regular or diesel cap for the standard delivery allowance. For older Newfoundland and Labrador prices, choose any published date in the separate 2001–2019 archive and compare the zone rows. Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. The latest-price sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning."
     },
-    "task_label": "Canadian City Gas Prices, Trip Costs and Atlantic Fuel Prices",
+    "task_label": "Canadian city gas prices and Atlantic regulated fuel prices",
     "use_cases": [
       {
         "title": "PEI Gas Prices and Fill-Up Calculator",
@@ -12785,8 +12848,20 @@
       {
         "title": "Trip Fuel Cost Using Canadian City Gas Prices",
         "path": "city-trip-cost.html"
+      },
+      {
+        "title": "New Brunswick regulated gasoline and diesel prices",
+        "path": "results/new-brunswick-gas-diesel-prices/"
+      },
+      {
+        "title": "Newfoundland and Labrador historical gasoline prices by zone",
+        "path": "results/newfoundland-labrador-gas-price-history/"
       }
-    ]
+    ],
+    "result_directory": {
+      "path": "results/",
+      "title": "Atlantic fuel prices and historical zone comparisons"
+    }
   },
   {
     "id": "wagewindow",
@@ -12918,7 +12993,7 @@
   {
     "id": "harbournow",
     "title": "Harbour Now",
-    "description": "Identify observed ships around Halifax and Vancouver, explore recorded harbour movements, and compare time observed at anchor.",
+    "description": "Find ships observed around Halifax and Vancouver, view planned cruise calls, and explore recorded harbour movements and time at anchor.",
     "category": "places",
     "tags": [
       "ships",
@@ -12927,7 +13002,8 @@
       "Vancouver",
       "English Bay",
       "harbours",
-      "anchorage"
+      "anchorage",
+      "cruise schedules"
     ],
     "icon": "map",
     "url": "/harbournow/",
@@ -12935,14 +13011,90 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "live",
-      "detail": "A separately installed VPS collector records AISStream observations continuously. Position dates, observation gaps and approximate boundaries are explicit. Requires a connected collector."
+      "mode": "mixed",
+      "detail": "A VPS collector records timestamped AIS observations. Port Window separately supplies each port’s last checked cruise schedule and coverage status.",
+      "cadence": "Continuous AIS observations and daily cruise schedule checks",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/portwindow/data/status.json",
+          "label": "Halifax cruise schedule last verified",
+          "path": [
+            "ports",
+            {
+              "code": "HAL"
+            },
+            "checked_at"
+          ],
+          "precision": "minute",
+          "allow_unknown": true,
+          "count_at": {
+            "path": [
+              "ports",
+              {
+                "code": "HAL"
+              },
+              "count"
+            ],
+            "unit": "verified Halifax schedule entries"
+          },
+          "notice_if": {
+            "path": [
+              "ports",
+              {
+                "code": "HAL"
+              },
+              "status"
+            ],
+            "equals": "unavailable",
+            "text": "The schedule source could not be verified."
+          },
+          "value": null,
+          "count": 0,
+          "notice": "The schedule source could not be verified."
+        },
+        {
+          "url": "https://coolcode.ca/portwindow/data/status.json",
+          "label": "Vancouver cruise schedule last verified",
+          "path": [
+            "ports",
+            {
+              "code": "VAN"
+            },
+            "checked_at"
+          ],
+          "precision": "minute",
+          "allow_unknown": true,
+          "count_at": {
+            "path": [
+              "ports",
+              {
+                "code": "VAN"
+              },
+              "count"
+            ],
+            "unit": "verified Vancouver schedule entries"
+          },
+          "notice_if": {
+            "path": [
+              "ports",
+              {
+                "code": "VAN"
+              },
+              "status"
+            ],
+            "equals": "unavailable",
+            "text": "The schedule source could not be verified."
+          },
+          "value": "2026-12-01 09:38 UTC",
+          "count": 369
+        }
+      ]
     },
     "readme": {
-      "note": "Choose Halifax or Vancouver, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser. Port of registry is an administrative designation. The small-vessel extract identifies boats by official number and omits vessel names and IMO numbers. A live vessel links to a registry record only when a valid IMO number has one matching entry."
+      "note": "Choose Halifax or Vancouver to see scheduled cruise calls and terminal schedule links, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser. Port of registry is an administrative designation. The small-vessel extract identifies boats by official number and omits vessel names and IMO numbers. A live vessel links to a registry record only when a valid IMO number has one matching entry."
     },
     "sync_manifest": true,
-    "task_label": "Halifax and Vancouver Harbour Vessel Map",
+    "task_label": "Halifax and Vancouver observed ships and scheduled cruise arrivals",
     "use_cases": [
       {
         "path": "vessel-register/",
@@ -15921,14 +16073,17 @@
   {
     "id": "recreationatlas",
     "title": "Recreation Atlas",
-    "description": "Find recorded courts, fields, recreation spaces and parks in communities across Canada.",
+    "description": "Find sports and recreation facilities across Canada and check published Toronto drop-in swim and skate times.",
     "category": "places",
     "tags": [
       "sports",
       "parks",
       "facilities",
       "recreation",
-      "Canada"
+      "Canada",
+      "Toronto",
+      "drop-in swim",
+      "skating"
     ],
     "icon": "map",
     "url": "/recreationatlas/",
@@ -15937,11 +16092,28 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary."
+      "detail": "Statistics Canada’s national facility inventory and the City of Toronto’s drop-in schedules cover different places and dates. Toronto times come from the city’s dated swim and skate sections.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/recreationatlas/places/toronto-drop-in/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Toronto drop-in calendar checked",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "dated swim and skate sessions"
+          },
+          "value": "2026-12-01",
+          "count": 15409
+        }
+      ]
     },
     "result_directory": {
       "path": "places/",
-      "title": "Canadian recreation facilities by community"
+      "title": "Canadian recreation facilities and Toronto drop-in times"
     },
     "use_cases": [
       {
@@ -15951,12 +16123,17 @@
       {
         "title": "Halifax pools",
         "path": "places/halifax-pools/"
+      },
+      {
+        "title": "Toronto drop-in swim and skate schedules by date and facility",
+        "path": "places/toronto-drop-in/"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Statistics Canada’s 2026 version of the Open Database of Sports and Recreational Facilities combines municipal and other sources. Coverage, accessibility information and operating status vary. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. Statistics Canada and the local source providers, Open Government Licence – Canada. Listings may be incomplete or out of date."
-    }
+      "note": "Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving."
+    },
+    "task_label": "Canadian recreation facilities and Toronto swim and skate times"
   },
   {
     "id": "publicartatlas",

@@ -1560,6 +1560,29 @@
       ]
     },
     {
+      "repo": "jsdyer/eventradar",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "32 12 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh Toronto Public Library programs"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/eventradar/data/library-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "Toronto Public Library branch programs checked",
+          "precision": "timestamp",
+          "max_age_seconds": 259200
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/expensereceipt",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -1990,6 +2013,17 @@
           ],
           "precision": "timestamp",
           "label": "Monthly city gasoline prices checked",
+          "max_age_seconds": 172800
+        },
+        {
+          "url": "https://coolcode.ca/fuelwindow/data/prices.json",
+          "json_path": [
+            "sources",
+            2,
+            "checked_at"
+          ],
+          "label": "New Brunswick fuel prices checked",
+          "precision": "timestamp",
           "max_age_seconds": 172800
         }
       ],
@@ -3978,6 +4012,29 @@
       ],
       "collection_steps": [
         "Refresh the official CNF release"
+      ]
+    },
+    {
+      "repo": "jsdyer/recreationatlas",
+      "branch": "main",
+      "workflow": "dropin-refresh.yml",
+      "crons": [
+        "37 10 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh Toronto swim and skate schedules"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/recreationatlas/places/toronto-drop-in/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "Toronto drop-in swim and skate schedules checked",
+          "precision": "timestamp",
+          "max_age_seconds": 259200
+        }
       ]
     },
     {

@@ -969,6 +969,17 @@
         "precision": "timestamp",
         "label": "Monthly city gasoline prices checked",
         "max_age_seconds": 172800
+      },
+      {
+        "url": "https://coolcode.ca/fuelwindow/data/prices.json",
+        "json_path": [
+          "sources",
+          2,
+          "checked_at"
+        ],
+        "label": "New Brunswick fuel prices checked",
+        "precision": "timestamp",
+        "max_age_seconds": 172800
       }
     ],
     "collection_steps": [
@@ -3590,6 +3601,38 @@
         "precision": "timestamp",
         "label": "Ontario and British Columbia salary editions checked",
         "max_age_seconds": 3888000
+      }
+    ]
+  },
+  "jsdyer/eventradar/refresh.yml": {
+    "collection_steps": [
+      "Refresh Toronto Public Library programs"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/eventradar/data/library-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "label": "Toronto Public Library branch programs checked",
+        "precision": "timestamp",
+        "max_age_seconds": 259200
+      }
+    ]
+  },
+  "jsdyer/recreationatlas/dropin-refresh.yml": {
+    "collection_steps": [
+      "Refresh Toronto swim and skate schedules"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/recreationatlas/places/toronto-drop-in/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "label": "Toronto drop-in swim and skate schedules checked",
+        "precision": "timestamp",
+        "max_age_seconds": 259200
       }
     ]
   }

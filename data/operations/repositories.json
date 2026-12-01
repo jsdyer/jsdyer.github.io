@@ -1364,8 +1364,19 @@
   {
     "repo": "jsdyer/eventradar",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "32 12 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/evidencelab",
@@ -3535,8 +3546,19 @@
   {
     "repo": "jsdyer/recreationatlas",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "dropin-refresh.yml",
+        "crons": [
+          "37 10 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/dropin-refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/registrarwatch",
