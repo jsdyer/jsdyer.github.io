@@ -44,6 +44,10 @@ Google's documentation: [titles](https://developers.google.com/search/docs/appea
 [datasets](https://developers.google.com/search/docs/appearance/structured-data/dataset).
 Dataset markup assists Dataset Search; structured data is not a ranking guarantee.
 
+## Ask the Record
+
+Maintain the public question guide in `ask/index.html`. Give each question a stable section ID so a tool can link directly to its answer. Link to the saved result and primary source, name the reporting period or measurement, and explain one limit that changes how a visitor should read it. When a question needs a calculation or a comparison across editions, link to a Field Note with the steps. The site build includes the guide in the page sitemap.
+
 ## Common tasks and configured examples
 
 Use the hub's optional `task_label` to give a card a descriptive link while keeping its app name searchable. Add a `use_cases` array to a public browser tool's hub record after checking the deployed pages. Each item has a human-readable `title` and a relative `path` ending in a slash or `.html`. For example, a path of `usd-to-cad/` on FX Receipt points to `/fxreceipt/usd-to-cad/`. Use an ordinary HTML page with a self-referencing canonical, an example/result in the initial HTML and the calculator or lookup already configured. Keep personal searches and saved reports out of the list.
