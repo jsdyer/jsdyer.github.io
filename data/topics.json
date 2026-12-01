@@ -415,6 +415,22 @@
         "label": "What do the published Chocolate Lake beach samples show?",
         "help": "Look up dated Halifax laboratory results and see which summers the municipal records cover. Follow the local posting for current beach conditions.",
         "record": "chocolate-lake-beach-water-quality"
+      },
+      {
+        "tool": "backgrounddose",
+        "record": "halifax-dartmouth-background-radiation",
+        "label": "How do the Halifax and Dartmouth radiation readings compare?",
+        "help": "Choose the same months at the two Health Canada stations and compare total air KERMA in nanograys.",
+        "field_note": {
+          "slug": "halifax-dartmouth-gamma-readings",
+          "label": "Work through the eleven matched months in the 2025 tables"
+        }
+      },
+      {
+        "tool": "voterecord",
+        "record": "halifax-west-mp-votes",
+        "label": "How did the MP for Halifax West vote?",
+        "help": "Find the dated motion, member and recorded choice, then read the original House of Commons division."
       }
     ]
   },
@@ -525,6 +541,18 @@
           "slug": "okanagan-fraser-east-radon-survey",
           "label": "Compare the published survey samples in Fraser East and the Okanagan"
         }
+      },
+      {
+        "tool": "bikecounts",
+        "record": "burrard-bridge-wet-dry-days",
+        "label": "How did wet and dry days compare at Burrard and Cornwall?",
+        "help": "Compare bicycle passages on days with complete counter and precipitation records at Vancouver Harbour."
+      },
+      {
+        "tool": "beachsheet",
+        "record": "kitsilano-beach-water-quality",
+        "label": "What did the historical E. coli series show at Kitsilano Beach?",
+        "help": "Read Metro Vancouver’s 30-day geometric mean series and use the health authority’s link for current postings."
       }
     ]
   },
@@ -922,6 +950,12 @@
         "record": "kelowna-bc",
         "label": "Which mapped fire perimeters are near Kelowna?",
         "help": "See the fire years and distances to the community reference point, then check the official current notices before your trip."
+      },
+      {
+        "tool": "parkready",
+        "record": "bc-recreation-campsites",
+        "label": "Which B.C. recreation sites list defined campsites?",
+        "help": "Search named recreation sites by district and check the official site record for directions, fees and closures."
       }
     ]
   },
@@ -968,6 +1002,24 @@
         "label": "Who registered to lobby on Toronto transit?",
         "help": "See active and closed registrations about Transit / TTC, then follow the Toronto register to the original subject matter.",
         "record": "toronto-transit-lobbying"
+      },
+      {
+        "tool": "voterecord",
+        "record": "bill-c5-building-canada-act-votes",
+        "label": "Which motions did MPs vote on for Bill C-5?",
+        "help": "Read the wording, outcome and member roll call for each division in the first session of the 45th Parliament."
+      },
+      {
+        "tool": "expensereceipt",
+        "record": "global-affairs-hospitality-2025",
+        "label": "What hospitality expenses did Global Affairs Canada disclose in 2025?",
+        "help": "Check the number of disclosures, total costs and individual references, then use the institution and year filters."
+      },
+      {
+        "tool": "sunshineledger",
+        "record": "ontario-city-of-toronto",
+        "label": "What does Ontario disclose about pay at the City of Toronto?",
+        "help": "Compare the count and median of disclosed salaries across the available calendar years. The table covers employees who met the provincial threshold."
       }
     ]
   },

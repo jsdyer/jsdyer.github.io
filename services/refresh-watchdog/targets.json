@@ -343,6 +343,29 @@
       ]
     },
     {
+      "repo": "jsdyer/backgrounddose",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "41 8 * * 1"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh and verify monthly station readings"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/backgrounddose/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Health Canada station files checked",
+          "max_age_seconds": 1296000
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/ballothistory",
       "branch": "main",
       "workflow": "pages.yml",
@@ -404,6 +427,15 @@
           "precision": "timestamp",
           "label": "Published source snapshot checked",
           "max_age_seconds": 1296000
+        },
+        {
+          "url": "https://coolcode.ca/beachsheet/data/metro-vancouver.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "date",
+          "label": "Metro Vancouver historical series checked",
+          "max_age_seconds": 1296000
         }
       ]
     },
@@ -449,6 +481,15 @@
           ],
           "precision": "date",
           "label": "Source snapshot checked",
+          "max_age_seconds": 1382400
+        },
+        {
+          "url": "https://coolcode.ca/bikecounts/data/burrard-weather.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "date",
+          "label": "Burrard counter and weather records checked",
           "max_age_seconds": 1382400
         }
       ]
@@ -1515,6 +1556,29 @@
           "precision": "timestamp",
           "label": "Published source snapshot checked",
           "max_age_seconds": 1382400
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/expensereceipt",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "17 15 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Collect and validate federal disclosures"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/expensereceipt/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Federal travel and hospitality files checked",
+          "max_age_seconds": 1296000
         }
       ]
     },
@@ -2841,10 +2905,20 @@
           "precision": "timestamp",
           "label": "ESDC workbooks checked",
           "max_age_seconds": 864000
+        },
+        {
+          "url": "https://coolcode.ca/lmiatrail/data/compliance.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "IRCC employer decisions checked",
+          "max_age_seconds": 864000
         }
       ],
       "collection_steps": [
-        "Check ESDC positive LMIA workbooks"
+        "Check ESDC positive LMIA workbooks",
+        "Check IRCC employer non-compliance decisions"
       ]
     },
     {
@@ -3500,6 +3574,24 @@
           "label": "BC Parks sources checked",
           "precision": "timestamp",
           "max_age_seconds": 21600
+        },
+        {
+          "url": "https://coolcode.ca/parkready/data/recreation.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "date",
+          "label": "B.C. recreation sites checked",
+          "max_age_seconds": 172800
+        },
+        {
+          "url": "https://coolcode.ca/parkready/data/recreation-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "date",
+          "label": "B.C. recreation sites checked",
+          "max_age_seconds": 1296000
         }
       ],
       "collection_steps": [
@@ -4757,6 +4849,29 @@
       ]
     },
     {
+      "repo": "jsdyer/sunshineledger",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "37 11 5 * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Collect and validate salary disclosures"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/sunshineledger/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Ontario and British Columbia salary editions checked",
+          "max_age_seconds": 3888000
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/surplus-crown",
       "branch": "main",
       "workflow": "pages.yml",
@@ -5127,6 +5242,29 @@
           "precision": "timestamp",
           "label": "Published source snapshot checked",
           "max_age_seconds": 1382400
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/voterecord",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "41 8 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Collect and validate Commons recorded divisions"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/voterecord/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "House of Commons divisions checked",
+          "max_age_seconds": 259200
         }
       ]
     },

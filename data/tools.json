@@ -7234,7 +7234,10 @@
       "spectrum",
       "radio",
       "ISED",
-      "allocation"
+      "allocation",
+      "amateur radio",
+      "qualifications",
+      "call signs"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -7275,14 +7278,30 @@
           },
           "value": "2026-11-03",
           "count": 2108492
+        },
+        {
+          "url": "https://coolcode.ca/spectrum-explorer/amateur-call-signs/qualifications/counts.json",
+          "label": "ISED qualifications file checked",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "geographic groups",
+            "measure": "length"
+          },
+          "value": "2026-12-01",
+          "count": 14
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter 3550 MHz to open the 3500–3650 MHz band. Compare BC and Nova Scotia in the regional table and follow the link to Spectrum Atlas to inspect individual sites. The ISED extracts contain club assignments and dated special events. Only club and event fields are included here. ISED’s available-call-sign service is the authority for checking a proposed call. The amateur radio collection shows how many individual and sponsored club call signs are assigned in each province or territory. Each distinct sign counts once. The weekly collector publishes only aggregate numbers for individual assignments."
+      "note": "Enter 3550 MHz to open the 3500–3650 MHz band. Compare BC and Nova Scotia in the regional table and follow the link to Spectrum Atlas to inspect individual sites. The ISED extracts contain club assignments and dated special events. Only club and event fields are included here. ISED’s available-call-sign service is the authority for checking a proposed call. The amateur radio collection shows how many individual and sponsored club call signs are assigned in each province or territory. Each distinct sign counts once. The weekly collector publishes only aggregate numbers for individual assignments. The qualification table counts individual call sign assignments. One person may hold multiple calls and the flags can overlap. Club records are excluded from the denominator."
     },
-    "task_label": "Canadian Frequency Band and Transmitter Lookup",
+    "task_label": "Canadian radio frequencies, transmitter counts and amateur qualifications",
     "use_cases": [
       {
         "path": "amateur-call-signs/",
@@ -7291,6 +7310,10 @@
       {
         "path": "amateur-call-signs/provincial-counts/",
         "title": "Assigned amateur radio call signs by province and territory"
+      },
+      {
+        "path": "amateur-call-signs/qualifications/",
+        "title": "Canadian amateur radio qualifications by province and territory"
       }
     ],
     "result_directory": {
@@ -11822,7 +11845,9 @@
       "camping",
       "hiking",
       "day trips",
-      "gate dates"
+      "gate dates",
+      "recreation sites",
+      "campgrounds"
     ],
     "icon": "map",
     "url": "/parkready/",
@@ -11831,7 +11856,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The official BC Parks public catalogue supplies protected areas, published advisories, facility descriptions and year-specific gate dates. It does not determine that a park is open or safe.",
+      "detail": "The official BC Parks public catalogue supplies protected areas, published advisories, facility descriptions and year-specific gate dates. It does not determine that a park is open or safe. BC Recreation Polygons supplies a weekly directory of defined campsites.",
       "cadence": "Hourly",
       "probes": [
         {
@@ -11847,16 +11872,31 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-01 02:57 UTC",
+          "value": "2026-12-01 09:13 UTC",
           "count": 1037
+        },
+        {
+          "url": "https://coolcode.ca/parkready/data/recreation-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Recreation campsite inventory checked (weekly)",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "recreation sites"
+          },
+          "value": "2026-12-01",
+          "count": 1226
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling. The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities. The campfire link opens the current BC Parks prohibitions and advisories. Check the individual park and applicable local restrictions."
+      "note": "Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling. The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities. The campfire link opens the current BC Parks prohibitions and advisories. Check the individual park and applicable local restrictions. Browse Crown-land recreation sites by natural resource district and defined campsite count. Open the official site listing for closures, access and fees."
     },
-    "task_label": "BC Parks Advisories, Facilities and Gate Dates",
+    "task_label": "B.C. park advisories, gate dates and recreation campsites",
     "result_directory": {
       "path": "records/",
       "title": "BC park visit guides and regional comparisons"
@@ -11865,7 +11905,13 @@
       "title": "BC Parks protected areas, recorded facilities and published notices",
       "file": "data/index.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "BC recreation sites with defined campsites",
+        "path": "records/bc-recreation-campsites/"
+      }
+    ]
   },
   {
     "id": "tariffbench",
@@ -14651,14 +14697,17 @@
   {
     "id": "lmiatrail",
     "title": "LMIA Trail",
-    "description": "Look up employers, occupations and business locations in Canada’s quarterly positive LMIA records.",
+    "description": "Search positive LMIA approvals by employer or occupation, and look up IRCC’s separate list of employer non-compliance decisions.",
     "category": "disclosures",
     "tags": [
       "LMIA",
       "employers",
       "temporary foreign workers",
       "occupations",
-      "Canada"
+      "Canada",
+      "employer compliance",
+      "International Mobility Program",
+      "IRCC"
     ],
     "icon": "file-check-2",
     "url": "/lmiatrail/",
@@ -14684,18 +14733,42 @@
           },
           "value": "2026-11-28",
           "count": 37149
+        },
+        {
+          "label": "IRCC employer findings checked",
+          "url": "https://coolcode.ca/lmiatrail/data/compliance.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "decision records"
+          },
+          "value": "2026-12-01",
+          "count": 1570
         }
       ]
     },
     "result_directory": {
       "path": "places/",
-      "title": "LMIA records by place, occupation and quarter"
+      "title": "LMIA records by place, occupation and quarter",
+      "additional_paths": [
+        "compliance/"
+      ]
     },
-    "task_label": "Canadian LMIA Employer Lookup",
+    "task_label": "Canadian LMIA employer search and IRCC compliance decisions",
     "sync_manifest": true,
     "readme": {
-      "note": "Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit."
-    }
+      "note": "Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit. Use the separate IRCC lookup to search employer inspection findings under both the TFWP and the LMIA-exempt International Mobility Program. Results use the published legal and operating names."
+    },
+    "use_cases": [
+      {
+        "path": "compliance/decisions-by-year/",
+        "title": "Published employer compliance decisions by year"
+      }
+    ]
   },
   {
     "id": "granttrail",
@@ -16583,7 +16656,9 @@
       "bicycle traffic",
       "cycling",
       "counters",
-      "transportation"
+      "transportation",
+      "Burrard Bridge",
+      "precipitation"
     ],
     "icon": "route",
     "url": "/bikecounts/",
@@ -16592,11 +16667,11 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Municipal bicycle counters in Halifax, Montréal and Vancouver, grouped by station, reporting series and calendar month.",
+      "detail": "Municipal bicycle counters in Halifax, Montréal and Vancouver, grouped by station, reporting series and calendar month. A Burrard Bridge comparison pairs complete directional counts with Vancouver Harbour CS daily precipitation.",
       "cadence": "Weekly",
       "probes": [
         {
-          "label": "Snapshot checked",
+          "label": "Municipal counter archive checked",
           "url": "https://coolcode.ca/bikecounts/data/index.json",
           "path": [
             "checked_at"
@@ -16609,6 +16684,22 @@
           },
           "value": "2026-11-30",
           "count": 7346865
+        },
+        {
+          "url": "https://coolcode.ca/bikecounts/data/burrard-weather.json",
+          "label": "Burrard and weather files checked",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "complete days joined to weather",
+            "measure": "length"
+          },
+          "value": "2026-12-01",
+          "count": 1010
         }
       ]
     },
@@ -16628,12 +16719,17 @@
       {
         "title": "Bicycle counts on Notre-Dame in Montréal",
         "path": "results/montreal-notre-dame-bicycle-counts/"
+      },
+      {
+        "title": "Burrard Bridge bicycle counts on wet and dry days",
+        "path": "results/burrard-bridge-wet-dry-days/"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start at the inbound Macdonald Bridge counter, then try another city, station or year. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places."
-    }
+      "note": "Start at the inbound Macdonald Bridge counter, then try another city, station or year. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places. The Burrard Bridge wet/dry history compares complete four-channel days using observed precipitation at Vancouver Harbour CS, matching by year, month and day of week."
+    },
+    "task_label": "Bicycle counter histories in Halifax, Montréal and Vancouver"
   },
   {
     "id": "cratershelf",
@@ -16744,14 +16840,17 @@
   {
     "id": "namewaves",
     "title": "Name Waves",
-    "description": "Find when a first name peaked in Canada, Nova Scotia or Ontario and compare its published baby-name counts across years.",
+    "description": "Compare first-name popularity in Canada, Alberta, British Columbia, Nova Scotia, Ontario and Québec. Find peak years and published annual counts.",
     "category": "explorers",
     "tags": [
       "Canada",
       "Nova Scotia",
       "Ontario",
       "baby names",
-      "history"
+      "history",
+      "British Columbia",
+      "Alberta",
+      "Québec"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/namewaves/",
@@ -16760,7 +16859,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada and provincial vital statistics publish annual first-name frequencies.",
+      "detail": "Statistics Canada and five provincial sources publish annual first-name counts with distinct coverage and suppression rules.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -16775,8 +16874,8 @@
             ],
             "unit": "name, sex, area and year records"
           },
-          "value": "2026-11-30",
-          "count": 403113
+          "value": "2026-12-01",
+          "count": 1473191
         }
       ]
     },
@@ -16786,7 +16885,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up Jeffrey in Nova Scotia’s male series or enter another first name. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces."
+      "note": "Look up Jeffrey in Nova Scotia’s male series or enter another first name. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces. Québec counts children eligible for family benefits, including arrivals from outside the province."
     },
     "use_cases": [
       {
@@ -16800,12 +16899,25 @@
       {
         "path": "results/olivia-in-canada/",
         "title": "How popular is Olivia in Canada?"
+      },
+      {
+        "path": "results/olivia-in-british-columbia/",
+        "title": "How popular was Olivia in British Columbia?"
+      },
+      {
+        "path": "results/noah-in-alberta/",
+        "title": "How popular was Noah in Alberta?"
+      },
+      {
+        "path": "results/emma-in-quebec/",
+        "title": "How popular was Emma in Québec?"
       }
     ],
     "dataset": {
       "title": "Canadian, Nova Scotia and Ontario baby-name source files",
       "section": "sources"
-    }
+    },
+    "task_label": "Canadian baby name popularity by province and year"
   },
   {
     "id": "streetnamesakes",
@@ -17188,14 +17300,16 @@
   {
     "id": "beachsheet",
     "title": "Beach Sheet",
-    "description": "Look up historical beach water samples by beach, date and sampling station in Toronto and Halifax.",
+    "description": "Look up historical beach water samples in Toronto and Halifax and 30-day E. coli means at Vancouver beaches.",
     "category": "places",
     "tags": [
       "beach water quality",
       "Toronto beaches",
       "Halifax beaches",
       "E. coli",
-      "enterococci"
+      "enterococci",
+      "Metro Vancouver beaches",
+      "Kitsilano"
     ],
     "icon": "map-pin",
     "url": "/beachsheet/",
@@ -17204,11 +17318,11 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "City of Toronto and Halifax Regional Municipality beach sampling records, with reporting dates, units and station identifiers.",
+      "detail": "City of Toronto and Halifax Regional Municipality beach sampling records, with reporting dates, units and station identifiers. Metro Vancouver supplies separate 30-day E. coli geometric means.",
       "cadence": "Weekly",
       "probes": [
         {
-          "label": "Municipal records checked",
+          "label": "Toronto and Halifax samples checked",
           "url": "https://coolcode.ca/beachsheet/data/status.json",
           "path": [
             "checked_at"
@@ -17221,6 +17335,22 @@
           },
           "value": "2026-11-30",
           "count": 105500
+        },
+        {
+          "url": "https://coolcode.ca/beachsheet/data/metro-vancouver.json",
+          "label": "Metro Vancouver series checked",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "sites"
+            ],
+            "unit": "published beach series",
+            "measure": "length"
+          },
+          "value": "2026-12-01",
+          "count": 3
         }
       ]
     },
@@ -17244,12 +17374,272 @@
       {
         "title": "Kinap Beach water quality history",
         "path": "results/kinap-beach-water-quality/"
+      },
+      {
+        "title": "Kitsilano Beach 30-day E. coli history",
+        "path": "results/kitsilano-beach-water-quality/"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a beach and season to see the original sampling dates and station labels. “All dates” shows every row from that season. A beach may have multiple station results on the same day. Toronto measures E. coli. Halifax records E. coli and enterococci in separate sample rows. CFU/100 mL means colony-forming units per 100 millilitres. An empty measurement stays blank, ND retains the source’s non-detect code and reporting limit where available, and a value such as >500 remains a lower bound. Halifax stations with no recorded beach name remain searchable in their own group. Each municipality has its own coverage dates. Check the linked municipality for current swimming notices."
+      "note": "Choose a beach and season to see the original sampling dates and station labels. “All dates” shows every row from that season. A beach may have multiple station results on the same day. Toronto measures E. coli. Halifax records E. coli and enterococci in separate sample rows. CFU/100 mL means colony-forming units per 100 millilitres. An empty measurement stays blank, ND retains the source’s non-detect code and reporting limit where available, and a value such as >500 remains a lower bound. Halifax stations with no recorded beach name remain searchable in their own group. Each municipality has its own coverage dates. Check the linked municipality for current swimming notices. Metro Vancouver beach histories list dated 30-day E. coli geometric means, with a link to current Vancouver Coastal Health notices."
     },
-    "task_label": "Toronto and Halifax beach water quality history"
+    "task_label": "Beach water quality history in Toronto, Halifax and Metro Vancouver"
+  },
+  {
+    "id": "backgrounddose",
+    "title": "Background Dose",
+    "description": "Compare monthly environmental gamma radiation readings from Health Canada monitoring stations across Canada.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "radiation",
+      "monitoring stations",
+      "gamma radiation",
+      "Health Canada"
+    ],
+    "icon": "activity",
+    "url": "/backgrounddose/",
+    "source": "https://github.com/jsdyer/backgrounddose",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Health Canada’s monthly total air KERMA and three noble-gas series for Fixed Point Surveillance stations across Canada.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Station files checked",
+          "url": "https://coolcode.ca/backgrounddose/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "station-months"
+          },
+          "value": "2026-12-01",
+          "count": 1790
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian radiation station comparisons"
+    },
+    "dataset": {
+      "title": "Dose Data from the Fixed Point Surveillance Network",
+      "section": "sources",
+      "file": "data/catalogue.json",
+      "format": "JSON"
+    },
+    "use_cases": [
+      {
+        "title": "Monthly background radiation in Halifax and Dartmouth",
+        "path": "results/halifax-dartmouth-background-radiation/"
+      },
+      {
+        "title": "Monthly background radiation in Victoria and Nanaimo",
+        "path": "results/victoria-nanaimo-background-radiation/"
+      },
+      {
+        "title": "Monthly background radiation in Whitehorse and Yellowknife",
+        "path": "results/whitehorse-yellowknife-background-radiation/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "The Halifax and Dartmouth example opens with published monthly gamma measurements already on screen. Choose any two stations to compare the same calendar months, or select argon-41, xenon-133 or xenon-135. Each bar uses the same scale as its partner. Short months have fewer days to accumulate dose. Below-detection readings and equipment gaps retain their source meanings. The tool compares outdoor station observations and cannot estimate anyone’s personal dose."
+    },
+    "task_label": "Canadian radiation station readings by month"
+  },
+  {
+    "id": "voterecord",
+    "title": "Vote Record",
+    "description": "Search Canadian House of Commons recorded votes by MP, riding, bill or motion. See the division totals and how each participating member voted.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "Parliament",
+      "House of Commons",
+      "MP",
+      "votes",
+      "bills",
+      "ridings"
+    ],
+    "icon": "landmark",
+    "url": "/voterecord/",
+    "source": "https://github.com/jsdyer/voterecord",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Recorded divisions and participant votes from the House of Commons, checked daily.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/voterecord/data/status.json",
+          "label": "House of Commons votes checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "vote_count"
+            ],
+            "unit": "recorded divisions"
+          },
+          "value": "2026-12-01",
+          "count": 215
+        }
+      ],
+      "cadence": "Daily"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Select an MP by name or riding, then search a bill such as C-5 to see how the MP voted on its amendments and reading stages. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP."
+    },
+    "task_label": "How Canadian MPs voted in the House of Commons",
+    "result_directory": {
+      "path": "results/",
+      "title": "Recorded House votes by bill, MP and riding"
+    },
+    "use_cases": [
+      {
+        "path": "results/bill-c5-building-canada-act-votes/",
+        "title": "House votes on Bill C-5, the One Canadian Economy Act"
+      },
+      {
+        "path": "results/halifax-west-mp-votes/",
+        "title": "How the MP for Halifax West voted"
+      },
+      {
+        "path": "results/halifax-mp-votes/",
+        "title": "How the MP for Halifax voted"
+      }
+    ]
+  },
+  {
+    "id": "expensereceipt",
+    "title": "Expense Receipt",
+    "description": "Search Canadian federal travel and hospitality disclosures by official, institution, destination or reference and compare reported expense totals.",
+    "category": "disclosures",
+    "tags": [
+      "expenses",
+      "federal government",
+      "travel",
+      "hospitality",
+      "disclosures"
+    ],
+    "icon": "receipt-text",
+    "url": "/expensereceipt/",
+    "source": "https://github.com/jsdyer/expensereceipt",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Treasury Board of Canada Secretariat proactive disclosures of federal travel and hospitality expenses.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/expensereceipt/data/status.json",
+          "label": "Federal expense disclosures checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "expense records"
+          },
+          "value": "2026-12-01",
+          "count": 227334
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Federal travel and hospitality spending by institution"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Select travel or hospitality and the trip or event’s start year. Search a name, destination or disclosure reference, or choose an institution to see its records and their reported total. Open a row to verify the costs in the federal disclosure. A single trip can generate multiple disclosures for different officials."
+    },
+    "task_label": "Federal travel and hospitality expense disclosures",
+    "use_cases": [
+      {
+        "path": "results/atlantic-agency-travel-2025/",
+        "title": "Atlantic Canada Opportunities Agency travel in 2025"
+      },
+      {
+        "path": "results/global-affairs-hospitality-2025/",
+        "title": "Global Affairs Canada hospitality in 2025"
+      }
+    ]
+  },
+  {
+    "id": "sunshineledger",
+    "title": "Sunshine Ledger",
+    "description": "Explore disclosed public-sector salaries by job title in Ontario and British Columbia, or by Ontario employer.",
+    "category": "disclosures",
+    "tags": [
+      "salaries",
+      "public accounts",
+      "Ontario",
+      "British Columbia",
+      "disclosure"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/sunshineledger/",
+    "source": "https://github.com/jsdyer/sunshineledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Ontario public sector salary disclosures and British Columbia’s Consolidated Revenue Fund employee salary schedules.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/sunshineledger/data/status.json",
+          "label": "Salary files checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "disclosure rows across editions"
+          },
+          "value": "2026-12-01",
+          "count": 1585602
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Public salary disclosures by job title and employer"
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare the exact job title across several annual disclosures, or switch to an Ontario employer. The initial example shows Ontario registered nurse titles. British Columbia’s schedule uses the fiscal year ended March 31 and a $75,000 threshold. Ontario uses the calendar year and $100,000. Counts are published rows, and median pay covers only those rows. An absent group may have fewer than five disclosures or a different published label."
+    },
+    "task_label": "Ontario and B.C. public salary disclosures",
+    "use_cases": [
+      {
+        "path": "results/ontario-registered-nurse/",
+        "title": "Registered Nurse salary disclosures in Ontario"
+      },
+      {
+        "path": "results/bc-child-protection-worker/",
+        "title": "Child Protection Worker pay in the B.C. public service"
+      },
+      {
+        "path": "results/ontario-city-of-toronto/",
+        "title": "City of Toronto employee salary disclosures"
+      }
+    ]
   }
 ]

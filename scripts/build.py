@@ -22,7 +22,7 @@ DATA_MODES = {
 }
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
-PUBLIC_PATHS = {"admin", "report", "metrics", "about", "assets", "field-notes", "tools", "favicon.svg", "CNAME",
+PUBLIC_PATHS = {"admin", "report", "metrics", "about", "ask", "assets", "field-notes", "tools", "favicon.svg", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
 RESERVED = PUBLIC_PATHS | {"datasets", "topics", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
@@ -531,7 +531,7 @@ def write_search_files(stage, tools):
                       if t["access"] == "browser" and t["hosting"] in {"local", "project"}}
     if (stage / "about/index.html").is_file():
         routes.add("/about/")
-    for section in ("datasets", "results"):
+    for section in ("ask", "datasets", "results"):
         if (stage / section / "index.html").is_file():
             routes.add(f"/{section}/")
     for tool in tools:
