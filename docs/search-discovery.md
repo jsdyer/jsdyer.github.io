@@ -30,6 +30,12 @@ requirement to the hub build or require a new service.
   title, publication date and links to the tool and original evidence. Link back from
   the tool, update the notes index/RSS and homepage feature, and preserve old URLs.
   `scripts/build.py` discovers note routes for the sitemap automatically.
+- To update a developing note such as [the NEXCOL breach timeline](../field-notes/canada-federal-cyberattack-nexcol/index.html),
+  add the dated change and its source to the existing article. After a substantive
+  edit, align its visible verification time, JSON-LD `dateModified` and Open Graph
+  `article:modified_time`. The build copies the declared modification time into
+  `sitemap-pages.xml`. Keep the original publication time and RSS GUID. The top
+  homepage link and Field Notes feature can rotate when a newer story takes their place.
 - Keep old examples' original dates. If adding navigation to them, do not imply the
   underlying data was re-researched. The 35-example guide has stable example anchors.
 

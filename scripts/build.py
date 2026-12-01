@@ -2,8 +2,9 @@
 """Validate the catalogue and build the static site; Python standard library only."""
 import argparse
 from collections import Counter
-from datetime import date
+from datetime import date, datetime
 from html import escape
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
@@ -524,6 +525,26 @@ def write_topics(stage, tools, root):
         (directory / "index.html").write_text(content, encoding="utf-8")
 
 
+class FieldNoteHead(HTMLParser):
+    """Read the editorial modification time used by social cards and the sitemap."""
+
+    def __init__(self):
+        super().__init__()
+        self.lastmod = None
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "meta":
+            return
+        meta = dict(attrs)
+        if meta.get("property") != "article:modified_time":
+            return
+        try:
+            modified = datetime.fromisoformat(meta.get("content") or "")
+        except ValueError:
+            return
+        self.lastmod = modified.isoformat() if modified.tzinfo else modified.date().isoformat()
+
+
 def write_search_files(stage, tools):
     origin = "https://coolcode.ca"
     # Project sites deploy separately and do not have directories in the hub.
@@ -536,14 +557,23 @@ def write_search_files(stage, tools):
             routes.add(f"/{section}/")
     for tool in tools:
         routes.update(tool["url"] + case["path"] for case in tool.get("use_cases", []))
+    modification_dates = {}
     for folder in ("field-notes", "topics"):
         for article in (stage / folder).rglob("index.html"):
-            routes.add("/" + quote(article.parent.relative_to(stage).as_posix()) + "/")
+            route = "/" + quote(article.parent.relative_to(stage).as_posix()) + "/"
+            routes.add(route)
+            if folder == "field-notes":
+                head = FieldNoteHead()
+                head.feed(article.read_text(encoding="utf-8").partition("</head>")[0])
+                if head.lastmod:
+                    modification_dates[route] = head.lastmod
 
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for route in sorted(routes):
         entry = ElementTree.SubElement(sitemap, "url")
         ElementTree.SubElement(entry, "loc").text = origin + route
+        if route in modification_dates:
+            ElementTree.SubElement(entry, "lastmod").text = modification_dates[route]
     ElementTree.indent(sitemap)
     ElementTree.ElementTree(sitemap).write(stage / "sitemap-pages.xml", encoding="utf-8", xml_declaration=True)
     index = ElementTree.Element("sitemapindex", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")

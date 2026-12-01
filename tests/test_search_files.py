@@ -89,6 +89,9 @@ class SearchFilesTests(unittest.TestCase):
             for path in ["ask", "datasets", "topics/money", "field-notes", "field-notes/reading", "admin", "tools/example"]:
                 (stage / path).mkdir(parents=True)
                 (stage / path / "index.html").write_text("<!doctype html>")
+            (stage / "field-notes/reading/index.html").write_text(
+                '<head><meta content="2026-12-01T11:23:00-05:00" property="article:modified_time"></head>'
+            )
             write_search_files(stage, tools)
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             index = ElementTree.parse(stage / "sitemap.xml")
@@ -102,6 +105,11 @@ class SearchFilesTests(unittest.TestCase):
             )
             self.assertEqual((stage / "robots.txt").read_text().splitlines(),
                              ["User-agent: *", "Allow: /", "Sitemap: https://coolcode.ca/sitemap.xml"])
+            dated_pages = {node.findtext("s:loc", namespaces=ns): node.findtext("s:lastmod", namespaces=ns)
+                           for node in sitemap.findall("s:url[s:lastmod]", ns)}
+            self.assertEqual(dated_pages, {
+                "https://coolcode.ca/field-notes/reading/": "2026-12-01T11:23:00-05:00"
+            })
 
     def test_collection_links_separate_tool_section_and_direct_download(self):
         tools = [{"id": "example", "url": "/example/", "title": "Example", "data_info": {"detail": "Published rates."},
