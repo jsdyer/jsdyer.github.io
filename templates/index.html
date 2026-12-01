@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#17201c">
-  <title>Free Canadian Calculators, Internet Checks &amp; Public Data Tools · CoolCode</title>
-  <meta name="description" content="Calculate Canadian sales tax, convert currency, check ISP outages and search public records. Explore historical newspapers, local maps and free tools for the night sky.">
+  <title>CoolCode.ca · Canadian public data tools and calculators</title>
+  <meta name="description" content="Search free Canadian tools for business counts, tuition, mortgage renewals and public records. Open a worked example, check the source or run your own search.">
   <link rel="canonical" href="https://coolcode.ca/">
   <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"CoolCode","alternateName":"CoolCode.ca","url":"https://coolcode.ca/","inLanguage":"en-CA"}
   </script>
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CoolCode">
-  <meta property="og:title" content="Free Canadian Calculators, Internet Checks &amp; Public Data Tools · CoolCode">
-  <meta property="og:description" content="Calculate Canadian sales tax, convert currency, check ISP outages and search public records. Explore historical newspapers, local maps and free tools for the night sky.">
+  <meta property="og:title" content="CoolCode.ca · Canadian public data tools and calculators">
+  <meta property="og:description" content="Search free Canadian tools for business counts, tuition, mortgage renewals and public records. Open a worked example, check the source or run your own search.">
   <meta property="og:url" content="https://coolcode.ca/">
   <meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
   <meta property="og:image:width" content="1200">
@@ -22,10 +22,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="/field-notes/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/coolcode.css?v=7">
+  <link rel="stylesheet" href="assets/coolcode.css?v=8">
   <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script>
   <script src="assets/featured.js" defer></script>
-  <script src="assets/tool-index.js" defer></script>
+  <script src="assets/tool-index.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -45,10 +45,21 @@
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div>
-          <p class="byline"><span aria-hidden="true"></span>A software collection by jsdyer</p>
+          <p class="byline"><span aria-hidden="true"></span>An independent Canadian project by Jeffrey Dyer</p>
           <h1 id="hero-title">Canadian data tools<br><em>and calculators.</em></h1>
-          <p class="intro">Explore {{TOOL_TOTAL}} tools from an independent Canadian developer. Compare public records, find local events, explore the night sky, or investigate a network.</p>
+          <p class="intro">Search {{TOOL_TOTAL}} tools. Look up a local record, compare costs or explore an astronomical discovery. Each tool explains where its figures come from.</p>
           <p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+          <form class="hero-search" id="hero-search-form" role="search" aria-label="Search the catalogue" hidden>
+            <label for="hero-search">Find a tool</label>
+            <div><input type="search" id="hero-search" autocomplete="off" placeholder="Try tuition, mortgages or business counts"><button type="submit">Search tools</button></div>
+          </form>
+          <noscript><p><a href="#workbench">Browse the full tool catalogue</a></p></noscript>
+          <nav class="start-examples" aria-label="Try a worked example">
+            <a href="/tuitiontrail/records/education/ontario/">Education tuition in Ontario</a>
+            <a href="/businessbench/records/7225/">Canadian restaurant counts</a>
+            <a href="/field-notes/checking-langley-permits/">Langley permits</a>
+          </nav>
+          <details class="topic-disclosure"><summary>Browse by topic</summary>
           <nav class="task-topics" aria-label="Browse by task">
             <a href="/ask/">Ask the Record</a>
             <a href="/results/">Data results and worked examples</a>
@@ -60,12 +71,10 @@
             <a href="/topics/internet-and-isp/">Internet and ISP checks</a>
             <a href="/topics/website-and-email/">Website and email checks</a>
             <a href="/topics/newspapers-and-local-history/">Newspapers and local history</a>
-          </nav>
-          <div class="hero-actions"><a class="primary" href="#workbench">Use in browser <span aria-hidden="true">↓</span></a>
-            <a class="code-link" href="#install">Install yourself <span aria-hidden="true">↓</span></a></div>
+          </nav></details>
         </div>
         <figure class="computer">
-          <div class="case">
+          <div class="case" data-nosnippet>
             <div class="well"><div class="glass">
               <div class="tty-top"><span>Slackware Linux</span><span>tty1</span></div>
               <div class="login">coolcode login: guest</div>
@@ -94,7 +103,7 @@
     <section class="workbench" id="workbench" aria-labelledby="workbench-heading">
       <div class="wrap">
         <div class="section-head"><h2 id="workbench-heading">Find a tool.</h2><a class="code-link" href="https://github.com/jsdyer/jsdyer.github.io#find-a-tool">Tool guides <span aria-hidden="true">↗</span></a></div>
-        <form class="tool-search" id="tool-search-form" role="search" hidden>
+        <form class="tool-search" id="tool-search-form" role="search" aria-label="Filter catalogue results" hidden>
           <label for="tool-search">Search by name or task</label>
           <div><input type="search" id="tool-search" autocomplete="off" placeholder="Try DNS, PDFs, or Halifax">
             <button id="clear-tools" type="button" disabled>Clear</button></div>

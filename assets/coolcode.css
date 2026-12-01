@@ -33,7 +33,7 @@ h1, h2, h3, p, figure { margin: 0; }
 .hero-inner { display: grid; grid-template-columns: 1fr .96fr; align-items: center; gap: clamp(46px, 6vw, 100px); padding-block: clamp(54px, 5.5vw, 86px); }
 .byline { color: #c5d0be; display: flex; align-items: center; gap: .72rem; font: .75rem/1.5 var(--mono); }
 .byline span { width: 24px; height: 2px; background: var(--signal); }
-h1 { margin: 1.2rem 0 1.55rem; font-size: clamp(3.4rem, 7.7vw, 7.25rem); line-height: .92; font-weight: 750; letter-spacing: -.077em; }
+h1 { margin: 1.2rem 0 1.55rem; font-size: clamp(3.4rem, 5.25vw, 5.4rem); line-height: .92; font-weight: 750; letter-spacing: -.077em; }
 h1 em { font-style: normal; color: var(--signal); }
 .intro { color: #cbd1c5; max-width: 30em; font-size: clamp(1rem, 1.4vw, 1.13rem); line-height: 1.65; }
 .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .9rem 1.45rem; margin-top: 1.6rem; }
@@ -42,6 +42,16 @@ h1 em { font-style: normal; color: var(--signal); }
 .primary:hover { background: #d9ffa5; text-decoration: none; }
 .primary span { font-size: 1.15rem; line-height: 1; }
 
+/* The first search and the full catalogue use the same in-page filter. */
+.hero-search { margin: 1.15rem 0 .65rem; max-width: 34rem; }
+.hero-search label { display: block; margin-bottom: .4rem; font-weight: 700; }
+.hero-search > div { display: flex; align-items: stretch; }
+.hero-search input { min-width: 0; flex: 1; padding: .65rem .8rem; border: 1px solid #b9c7b4; border-radius: 0; background: #f6f5e9; color: #17201c; font: inherit; }
+.hero-search button { min-height: 46px; padding: .6rem .85rem; border: 1px solid var(--signal); background: var(--signal); color: var(--coal); font: 700 .9rem/1.2 var(--mono); cursor: pointer; }
+.start-examples { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+.start-examples a, .topic-disclosure summary { text-decoration: underline; text-underline-offset: .18em; }
+.topic-disclosure { margin-top: .85rem; }
+.topic-disclosure summary { width: fit-content; cursor: pointer; }
 /* One virtual console in a CSS-drawn CRT housing. */
 .computer { width: min(100%, 445px); margin-inline: auto; }
 .case { padding: 19px 21px 0; border: 1px solid #d5d1af; border-right: 7px solid #94957e; border-bottom: 8px solid #848574; border-radius: 19px 19px 13px 13px; background: linear-gradient(115deg, #d2cfb1, #b8b8a0 65%, #b1b29d); box-shadow: inset 2px 2px 0 #e7e2c7, 8px 13px 0 #0002; }
@@ -65,7 +75,7 @@ figcaption span, .category span { opacity: .62; padding-inline: .3em; }
 
 
 .workbench { padding-block: clamp(36px, 5vw, 68px); border-top: 1px solid var(--line); }
-.tool-search { display: grid; gap: .45rem; margin-bottom: 1.65rem; max-width: 41rem; }
+.tool-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; margin-bottom: 1.65rem; max-width: 41rem; }
 .tool-search label { font: 700 .82rem/1.4 var(--mono); }
 .tool-search > div { display: flex; gap: .4rem; }
 .tool-search input, .tool-search button { min-height: 46px; border: 1px solid var(--line); border-radius: 0; font: inherit; }

@@ -6,6 +6,8 @@
   const empty = document.getElementById('tool-empty');
   const filters = [...document.querySelectorAll('[data-access-filter]')];
   const collections = [...document.querySelectorAll('[data-tool-collection]')];
+  const heroForm = document.getElementById('hero-search-form');
+  const heroInput = document.getElementById('hero-search');
   let access = 'all';
 
   const normalize = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('en-CA');
@@ -46,21 +48,34 @@
     status.textContent = `${total} ${total === 1 ? 'tool' : 'tools'} ${terms.length || access !== 'all' ? 'found' : 'available'}`;
   }
 
+  function selectAccess(value) {
+    access = value;
+    for (const filter of filters) filter.setAttribute('aria-pressed', String(filter.dataset.accessFilter === access));
+    filterTools();
+  }
   for (const button of filters) {
-    button.addEventListener('click', () => {
-      access = button.dataset.accessFilter;
-      for (const filter of filters) filter.setAttribute('aria-pressed', String(filter === button));
-      filterTools();
-    });
+    button.addEventListener('click', () => selectAccess(button.dataset.accessFilter));
   }
 
-  input.addEventListener('input', filterTools);
+  heroForm.addEventListener('submit', event => {
+    event.preventDefault();
+    input.value = heroInput.value;
+    selectAccess('all');
+    input.focus({preventScroll: true});
+    document.getElementById('workbench').scrollIntoView({block: 'start'});
+  });
+  heroForm.hidden = false;
+  input.addEventListener('input', () => {
+    heroInput.value = input.value;
+    filterTools();
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     filterTools();
   });
   clear.addEventListener('click', () => {
     input.value = '';
+    heroInput.value = '';
     input.focus();
     filterTools();
   });

@@ -60,6 +60,16 @@ def main():
             assert page.locator('[data-tool]:visible').count() == install_count
             assert not page.locator('#browser-tools').is_visible()
             assert page.get_by_role('link', name='Offline Website Archiver', exact=True).is_visible()
+            page.locator('#hero-search').fill('wordweave')
+            page.locator('#hero-search').press('Enter')
+            assert page.locator('#tool-search').input_value() == 'wordweave'
+            assert page.locator('#tool-search').evaluate('(input) => input === document.activeElement')
+            assert page.locator('[data-tool]:visible').count() == 1
+            assert page.locator('[data-tool-id="wordweave"]').is_visible()
+            assert page.url == url + '/'
+            page.locator('#clear-tools').click()
+            assert page.locator('#hero-search').input_value() == ''
+            page.get_by_role('button', name='Install yourself', exact=True).click()
             page.locator('#tool-search').fill('Waystation')
             assert page.locator('[data-tool]:visible').count() == 1
             page.locator('#clear-tools').click()
