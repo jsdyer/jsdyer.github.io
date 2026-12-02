@@ -1948,6 +1948,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "refresh-atlantic.yml",
+        "crons": [
+          "46 11 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "refresh-feature.yml",
         "crons": [
           "21 9 5 * *"
@@ -1956,6 +1963,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/refresh-atlantic.yml",
       ".github/workflows/refresh-feature.yml",
       ".github/workflows/schedule-guard.yml"
     ]

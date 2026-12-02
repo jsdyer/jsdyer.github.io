@@ -3628,7 +3628,7 @@
   {
     "id": "satpasses",
     "title": "Satellite Pass",
-    "description": "Calculate passes for the ISS and other satellites from your location.",
+    "description": "Find sunlit ISS and satellite windows, where to look and how long to watch. Compare 13 Canadian capitals or plan from your coordinates.",
     "category": "field-kit",
     "tags": [
       "iss",
@@ -3636,7 +3636,10 @@
       "astronomy",
       "orbit",
       "celestrak",
-      "nasa"
+      "nasa",
+      "visible passes",
+      "viewing direction",
+      "Canadian capitals"
     ],
     "icon": "satellite",
     "url": "/satpasses/",
@@ -3653,7 +3656,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-02 02:27 UTC",
+          "value": "2026-12-02 04:51 UTC",
           "precision": "minute",
           "count_at": {
             "path": [
@@ -3671,7 +3674,13 @@
       "note": "Calculate passes for your location and chosen minimum elevation, filter to likely visible windows, and download the shown passes as CSV or an ICS calendar. The calendar is a dated export, not a live subscription; refresh orbital elements and recalculate before observing."
     },
     "sync_manifest": true,
-    "task_label": "ISS and Satellite Pass Calculator"
+    "task_label": "ISS and Satellite Pass Calculator",
+    "use_cases": [
+      {
+        "title": "48-hour ISS observing outlook for 13 Canadian capitals",
+        "path": "canadian-iss-outlook/"
+      }
+    ]
   },
   {
     "id": "skyarchive",
@@ -6873,7 +6882,7 @@
   {
     "id": "donairafterdark",
     "title": "Donair After Dark",
-    "description": "Price your usual donair order and see which Halifax counters list pickup hours for the time you choose.",
+    "description": "Compare Halifax-area donair pickup prices, sizes, extra sauce and hours. Find what fits your budget in Halifax, Dartmouth, Bedford and Lower Sackville.",
     "category": "places",
     "tags": [
       "Halifax",
@@ -6881,7 +6890,11 @@
       "donair",
       "food",
       "pickup",
-      "late night"
+      "late night",
+      "Dartmouth",
+      "Bedford",
+      "Lower Sackville",
+      "restaurant menus"
     ],
     "icon": "map-pin",
     "url": "/donairafterdark/",
@@ -6890,7 +6903,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Halifax shop menus supply counter prices, sauce sizes and weekly pickup hours.",
+      "detail": "Restaurant menus supply pickup prices and portions. Each branch shows its manual review date. A weekly check flags source changes.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -6906,15 +6919,21 @@
             "unit": "branches"
           },
           "value": "2026-11-19",
-          "count": 5
+          "count": 11
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Saturday at 12:45 a.m. to see Friday’s hours carry past midnight at Tony’s and Metro Pizza. Compare two entry-size donairs with the smallest extra sauce, or request exactly 4 oz to see which menus publish that portion. Save your usual basket on this device."
+      "note": "Try Saturday at 12:45 a.m. to see Friday’s hours carry past midnight at Tony’s and Metro Pizza. Compare two entry-size donairs with the smallest extra sauce, or request exactly 4 oz to see which menus publish that portion. Choose a community and an order budget, or use the $15 guide to see the largest listed size you can buy with tax. Share a link to the order or save your usual on this device."
     },
-    "task_label": "Halifax Donair Prices and Pickup Hours"
+    "task_label": "Halifax Donair Prices and Pickup Hours",
+    "use_cases": [
+      {
+        "path": "donairs-under-15/",
+        "title": "Halifax-area donairs under $15 with tax"
+      }
+    ]
   },
   {
     "id": "paperchequetrail",
@@ -12159,14 +12178,16 @@
   {
     "id": "tariffbench",
     "title": "Tariff Bench",
-    "description": "Estimate device electricity costs and compare BC Hydro plans or Nova Scotia Power standard rates.",
+    "description": "Estimate the electricity cost of appliances and devices with BC Hydro, Manitoba Hydro, SaskPower or Nova Scotia Power rates.",
     "category": "money",
     "tags": [
       "electricity",
       "energy",
       "British Columbia",
       "Nova Scotia",
-      "calculator"
+      "calculator",
+      "Manitoba",
+      "Saskatchewan"
     ],
     "icon": "wallet",
     "url": "/tariffbench/",
@@ -12175,7 +12196,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Private device and household inputs with manually reviewed BC Hydro and Nova Scotia Power residential tariffs, effective April/May 2026; reviewed November 24, 2026. Monthly ENERGY STAR Canadian-market appliance model snapshots provide rated annual kWh.",
+      "detail": "Manually reviewed utility tariffs in four provinces. ENERGY STAR Canadian-market refrigeration ratings are checked monthly. Household inputs stay in the browser.",
       "cadence": "Monthly appliance checks; tariffs reviewed manually",
       "probes": [
         {
@@ -12198,9 +12219,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter actual billing days and the household kWh **excluding** the devices in your scenario. Add arbitrary devices with average watts, hours per day and quantity. Tariff Bench calculates total bills and the extra cost of all devices together, sharing the household's BC tier threshold rather than giving each device a new lower tier. BC time-of-day estimates use separate energy shares for household and added-device loads; check eligibility with BC Hydro before switching. NS standard service uses its published combined energy rate and your actual number of billed months. Rates were manually reviewed November 24, 2026, with effective dates shown on the page; this reference edition ends December 31, 2026. Tax defaults to zero; an optional simple percentage does not reproduce all tax/rebate rules. Save on your device only when requested, download/open scenario JSON or export CSV results. No inputs leave the browser. NS time-of-day equipment tariffs and enrollment-limited pilots are outside this calculator's coverage. Search the Canadian-market ENERGY STAR refrigeration catalogue by brand or model and add its rated annual energy use to the same household scenario. Catalogue capture dates are separate from manually reviewed tariff dates."
+      "note": "Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check."
     },
-    "task_label": "Electricity Cost and Utility Rate Calculator"
+    "task_label": "Electricity Cost and Utility Rate Calculator",
+    "use_cases": [
+      {
+        "path": "manitoba-hydro-electricity-cost/",
+        "title": "Manitoba Hydro residential electricity bill example"
+      },
+      {
+        "path": "saskpower-electricity-cost/",
+        "title": "SaskPower residential electricity bill example"
+      }
+    ]
   },
   {
     "id": "basketmath",
@@ -13209,7 +13240,7 @@
   {
     "id": "harbournow",
     "title": "Harbour Now",
-    "description": "Find ships observed around Halifax and Vancouver, view planned cruise calls, and explore recorded harbour movements and time at anchor.",
+    "description": "Find ships observed in Halifax and Vancouver, compare passenger ferry traffic by local hour, and check published cruise calls.",
     "category": "places",
     "tags": [
       "ships",
@@ -13219,7 +13250,12 @@
       "English Bay",
       "harbours",
       "anchorage",
-      "cruise schedules"
+      "cruise schedules",
+      "ports",
+      "passenger ferries",
+      "SeaBus",
+      "Alderney",
+      "Woodside"
     ],
     "icon": "map",
     "url": "/harbournow/",
@@ -13228,7 +13264,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "A VPS collector records timestamped AIS observations. Port Window separately supplies each port’s last checked cruise schedule and coverage status.",
+      "detail": "A VPS collector records timestamped AIS observations. Ferry Counts supplies historical hourly passenger volumes from Halifax Transit and TransLink. Port Window supplies dated cruise schedules.",
       "cadence": "Continuous AIS observations and daily cruise schedule checks",
       "probes": [
         {
@@ -13307,7 +13343,7 @@
       ]
     },
     "readme": {
-      "note": "Choose Halifax or Vancouver to see scheduled cruise calls and terminal schedule links, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser. Port of registry is an administrative designation. The small-vessel extract identifies boats by official number and omits vessel names and IMO numbers. A live vessel links to a registry record only when a valid IMO number has one matching entry."
+      "note": "Select a local hour to compare historical passenger ferry traffic in both directions, or choose Halifax or Vancouver to see scheduled cruise calls and terminal schedule links, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser. Port of registry is an administrative designation. The small-vessel extract identifies boats by official number and omits vessel names and IMO numbers. A live vessel links to a registry record only when a valid IMO number has one matching entry."
     },
     "sync_manifest": true,
     "task_label": "Halifax and Vancouver observed ships and scheduled cruise arrivals",
@@ -13315,6 +13351,14 @@
       {
         "path": "vessel-register/",
         "title": "Canadian registered vessels by name or official number"
+      },
+      {
+        "path": "passenger-ferries/halifax/",
+        "title": "Halifax harbour ferry passenger traffic by hour"
+      },
+      {
+        "path": "passenger-ferries/vancouver/",
+        "title": "Vancouver SeaBus passenger traffic by hour"
       }
     ]
   },
@@ -13616,14 +13660,18 @@
   {
     "id": "planehere",
     "title": "Plane Here",
-    "description": "Identify aircraft near you by callsign, direction, distance and altitude, with dated ADS-B observations.",
+    "description": "Identify nearby aircraft from dated observations, decode common airliner type codes and compare aircraft sizes.",
     "category": "field-kit",
     "tags": [
       "aircraft",
       "ADS-B",
       "Halifax",
       "Vancouver",
-      "aviation"
+      "aviation",
+      "Canada",
+      "aircraft type codes",
+      "wingspan",
+      "regional jets"
     ],
     "icon": "plane",
     "url": "/planehere/",
@@ -13631,14 +13679,32 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "live",
-      "detail": "Community ADS-B observations from adsb.lol, shared in five-minute area snapshots with individual position times."
+      "mode": "mixed",
+      "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners."
     },
     "readme": {
-      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Canadian registrations on aircraft cards link to the Transport Canada register. Search by the displayed registration mark to confirm the aircraft particulars."
+      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register."
     },
     "sync_manifest": true,
-    "task_label": "Aircraft Near Me"
+    "task_label": "Aircraft Near Me",
+    "result_directory": {
+      "path": "aircraft-types/",
+      "title": "Civil airliner type codes and size comparison"
+    },
+    "use_cases": [
+      {
+        "path": "aircraft-types/regional-turboprops/",
+        "title": "Identify regional turboprop aircraft"
+      },
+      {
+        "path": "aircraft-types/regional-jets/",
+        "title": "Compare regional jet models and wingspans"
+      },
+      {
+        "path": "aircraft-types/boeing-737/",
+        "title": "Boeing 737 aircraft type codes and sizes"
+      }
+    ]
   },
   {
     "id": "civicrevision",
@@ -15452,14 +15518,17 @@
   {
     "id": "subscriptionaudit",
     "title": "Subscription Audit",
-    "description": "Add recurring bills to see what you spend per month, per year and each time you use a subscription.",
+    "description": "Calculate subscription costs per month, year and use, or compare the fees and time involved in paying a recurring bill automatically or manually.",
     "category": "money",
     "tags": [
       "subscriptions",
       "recurring bills",
       "annual cost",
       "cost per use",
-      "budget"
+      "budget",
+      "manual EFT",
+      "card fees",
+      "payment method"
     ],
     "icon": "wallet",
     "url": "/subscriptionaudit/",
@@ -15468,7 +15537,7 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Totals use the amounts, billing cycles and usage you enter."
+      "detail": "Calculations use the invoice amounts, billing frequencies, fees, usage and payment time you enter."
     },
     "result_directory": {
       "path": "examples/",
@@ -15477,8 +15546,14 @@
     "task_label": "Calculate Subscription Costs and Cost per Use",
     "sync_manifest": true,
     "readme": {
-      "note": "Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary."
-    }
+      "note": "Enter each bill's final charge in the same currency and choose its billing interval. Add typical uses per month to compare cost per use. Annual estimates use 52 weekly, 26 fortnightly, 13 four-weekly or 12 monthly payments. A calendar year's actual billing dates can vary. Select Compare fees beside a bill to compare automatic and manual payments. The calculator shows annual cash costs and how much the fee saving is worth per extra hour spent paying manually."
+    },
+    "use_cases": [
+      {
+        "path": "examples/automatic-card-vs-manual-bank-payment/",
+        "title": "Automatic card fees versus manual bank payments"
+      }
+    ]
   },
   {
     "id": "splittab",
@@ -15639,13 +15714,18 @@
   {
     "id": "gridpulse",
     "title": "Grid Pulse",
-    "description": "Compare provincial electricity load and wind observations with their published times.",
+    "description": "Explore Nova Scotia and PEI electricity load and wind, compare monthly energy received and generated, and inspect BC Hydro hourly load.",
     "category": "explorers",
     "tags": [
       "electricity",
       "BC",
       "Nova Scotia",
-      "wind"
+      "wind",
+      "Prince Edward Island",
+      "PEI",
+      "energy imports",
+      "electricity supply",
+      "grid demand"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -15654,30 +15734,78 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "BC Hydro provides hourly load. Nova Scotia Power and the PEI Electricity Data mirror provide captured load and wind observations.",
+      "detail": "Nova Scotia Power supplies hourly net load and two-minute reports. An independent archive preserves PEI’s provincial gauges. Statistics Canada reports monthly generation and supply in MWh. BC Hydro supplies hourly load.",
       "probes": [
         {
-          "url": "https://coolcode.ca/gridpulse/data/series.json",
+          "label": "Nova Scotia load and wind reports",
+          "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-points-status.json",
           "path": [
-            "captured"
+            "checked_at"
           ],
-          "label": "Data retrieved",
+          "precision": "minute",
           "count_at": {
             "path": [
-              "series"
+              "measurements"
             ],
-            "unit": "provincial feeds",
-            "measure": "length"
+            "unit": "point reports"
           },
-          "value": "2026-11-29",
-          "count_value": 3,
-          "count": 3
+          "value": "2026-12-02 04:51 UTC",
+          "count": 2
+        },
+        {
+          "label": "PEI gauge archive",
+          "url": "https://coolcode.ca/gridpulse/data/atlantic/pe-archive-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "measurements"
+            ],
+            "unit": "gauge timestamps"
+          },
+          "value": "2026-12-02 04:49 UTC",
+          "count": 1346
+        },
+        {
+          "label": "Nova Scotia hourly load archive",
+          "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-hourly-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "measurements"
+            ],
+            "unit": "hourly readings"
+          },
+          "value": "2026-12-02 04:49 UTC",
+          "count": 14011
+        },
+        {
+          "label": "Atlantic monthly energy supply",
+          "url": "https://coolcode.ca/gridpulse/data/atlantic/balance-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "months"
+            ],
+            "unit": "months per province"
+          },
+          "value": "2026-12-02 04:49 UTC",
+          "count": 225
         }
-      ]
+      ],
+      "cadence": "Atlantic point and gauge checks daily. Federal and Nova Scotia hourly archives checked monthly."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose British Columbia and a date to inspect BC Hydro’s hourly control-area load. Switch to Nova Scotia or PEI and select wind generation. Each source has its own observation time and cadence, so compare like measurements within the same feed. Read daily load summaries for provinces with sufficient published observations. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures."
+      "note": "Open the PEI or Nova Scotia guide for electricity load, wind, and monthly receipts and deliveries. In the explorer, choose a province and data source, select a measurement and export the dates you need. Nova Scotia has separate hourly net load and two-minute report captures. PEI’s recent archive usually samples the province’s gauges every 15 minutes. Each source reports its own observation and check dates. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures."
     },
     "task_label": "BC, Nova Scotia and PEI Electricity Load and Wind",
     "result_directory": {
@@ -15699,6 +15827,14 @@
       {
         "path": "monthly-generation/quebec-bc-hydro-2026-08/",
         "title": "Quebec and BC hydroelectric generation in August 2026"
+      },
+      {
+        "path": "records/prince-edward-island/",
+        "title": "PEI electricity demand, wind and imports"
+      },
+      {
+        "path": "records/nova-scotia/",
+        "title": "Nova Scotia electricity demand, wind and supply"
       }
     ]
   },

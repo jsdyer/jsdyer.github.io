@@ -2310,6 +2310,39 @@
     {
       "repo": "jsdyer/gridpulse",
       "branch": "main",
+      "workflow": "refresh-atlantic.yml",
+      "crons": [
+        "46 11 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-points-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Nova Scotia current report checked",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/gridpulse/data/atlantic/pe-archive-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "PEI gauge archive checked",
+          "max_age_seconds": 259200
+        }
+      ],
+      "collection_steps": [
+        "Refresh Nova Scotia current report",
+        "Refresh PEI gauge archive"
+      ]
+    },
+    {
+      "repo": "jsdyer/gridpulse",
+      "branch": "main",
       "workflow": "refresh-feature.yml",
       "crons": [
         "21 9 5 * *"
@@ -2324,10 +2357,30 @@
           "precision": "timestamp",
           "label": "Official source capture checked",
           "max_age_seconds": 4147200
+        },
+        {
+          "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-hourly-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Nova Scotia hourly archive checked",
+          "max_age_seconds": 3888000
+        },
+        {
+          "url": "https://coolcode.ca/gridpulse/data/atlantic/balance-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Federal monthly supply checked",
+          "max_age_seconds": 3888000
         }
       ],
       "collection_steps": [
-        "Refresh official collection"
+        "Refresh official collection",
+        "Refresh Nova Scotia hourly load archive",
+        "Refresh federal monthly electricity balances"
       ]
     },
     {
