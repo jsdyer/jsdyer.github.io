@@ -21,6 +21,8 @@ DATA_MODES = {
     "reference": "Reference collection", "mixed": "Multiple data sources",
     "installed": "Self-hosted data",
 }
+# Result folders may use a hostname, such as domains/www.wikipedia.org/.
+RESULT_SEGMENT = r"[a-z0-9]+(?:[.-][a-z0-9]+)*"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
 PUBLIC_PATHS = {"admin", "report", "metrics", "about", "ask", "assets", "field-notes", "tools", "favicon.svg", "CNAME",
@@ -101,7 +103,7 @@ def validate(categories, tools, root=ROOT):
             for case in cases:
                 require(isinstance(case, dict) and set(case) == {"title", "path"} and nonempty(case["title"])
                         and isinstance(case["path"], str) and re.fullmatch(
-                            r"(?:[a-z0-9]+(?:-[a-z0-9]+)*/)*(?:[a-z0-9]+(?:-[a-z0-9]+)*(?:/|\.html))", case["path"])
+                            rf"(?:{RESULT_SEGMENT}/)*{RESULT_SEGMENT}(?:/|\.html)", case["path"])
                         and case["path"] not in paths, f"{tid}: invalid or duplicate public use case")
                 paths.add(case["path"])
         if "result_directory" in tool:

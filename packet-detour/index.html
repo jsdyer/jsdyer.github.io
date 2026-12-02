@@ -4,17 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182d3c">
-  <meta name="description" content="Explore annotated Canadian network routes. Compare hop locations and round-trip times, then paste your own notes into this offline route notebook.">
+  <meta name="description" content="Read Linux traceroute or Windows tracert output privately. Compare five Canadian RIPE Atlas routes to K-root, including silent hops and destination round-trip times.">
   <title>Canadian Traceroute Analyzer · CoolCode</title>
   <link rel="canonical" href="https://coolcode.ca/packet-detour/">
   <meta property="og:title" content="Canadian Traceroute Analyzer · CoolCode">
   <meta property="og:url" content="https://coolcode.ca/packet-detour/">
-  <meta property="og:description" content="Inspect Canadian traceroute measurements and annotate the hops in your own route.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian Traceroute Analyzer", "alternateName": "Packet Detour", "url": "https://coolcode.ca/packet-detour/", "description": "Inspect Canadian traceroute measurements and annotate the hops in your own route.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
+  <meta property="og:description" content="Compare archived Canadian routes to K-root or read traceroute and tracert output locally.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian Traceroute Analyzer", "alternateName": "Packet Detour", "url": "https://coolcode.ca/packet-detour/", "description": "Compare archived Canadian routes to K-root or read traceroute and tracert output locally.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="packet.css">
-  <script src="measurements.js" defer></script>
-  <script src="packet.js" defer></script>
+  <link rel="stylesheet" href="packet.css?v=20261202">
+  <script src="measurements.js?v=20261202" defer></script>
+  <script src="trace-text.js" defer></script>
+  <script src="packet.js?v=20261202" defer></script>
 <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body>
   <a class="skip" href="#notebook">Skip to route notebook</a>
@@ -26,7 +27,7 @@
     <div class="hero wrap">
       <p class="kicker">Networking / Route notebook</p>
       <h1>Canadian Traceroute Analyzer</h1>
-      <p>Compare recorded Vancouver and Montréal routes to K-root, inspect hop timings, or annotate a trace of your own.</p>
+      <p>Read a traceroute from your terminal, or see how five Canadian probes reached the same K-root address.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
     </div>
   </header>
@@ -35,7 +36,9 @@
     <aside>
       <h2 class="kicker">Captured routes</h2>
       <div class="selector" id="samples" aria-label="Choose a recorded RIPE Atlas route"></div>
-      <a class="paste-link" href="#editor">Enter your own notes ↓</a>
+      <a class="paste-link" href="canadian-k-root-routes/">Compare the five Canadian routes</a>
+      <a class="paste-link" href="#terminal">Paste traceroute or tracert output</a>
+      <a class="paste-link" href="#editor">Enter annotated hop notes</a>
     </aside>
     <section class="paper" aria-labelledby="route-title">
       <div class="intro">
@@ -56,13 +59,23 @@
           <thead><tr><th scope="col">Hop</th><th scope="col">Location note</th><th scope="col">Country</th><th scope="col" class="timing">RTT (ms)</th></tr></thead>
           <tbody id="hops"></tbody>
         </table>
-        <p class="legend">Recorded traces use the median of the successful replies at each hop. Bars show round-trip time from the source to each hop, scaled to the largest timed hop in this route.</p>
+        <p class="legend">Expand a hop to see its reported timings. The RTT column uses the median of its timed replies. Each bar measures the round trip from the source to that hop. A timeout can appear between two routers that replied.</p>
       </div>
+      <section class="editor" id="terminal" aria-labelledby="terminal-title">
+        <h3 id="terminal-title">Paste terminal traceroute output</h3>
+        <form id="terminal-form">
+          <label for="terminal-text">Linux or macOS traceroute, or Windows tracert</label>
+          <p class="legend" id="terminal-help">Paste the numbered hop lines, including any asterisks. The reader keeps timeouts and sub-millisecond bounds. Your trace stays in this tab.</p>
+          <textarea id="terminal-text" rows="6" maxlength="64000" spellcheck="false" aria-describedby="terminal-help terminal-error"></textarea>
+          <p class="error" id="terminal-error" role="alert"></p>
+          <button type="submit">Read traceroute</button>
+        </form>
+      </section>
       <div class="editor" id="editor">
         <h3>Your route notes</h3>
         <form id="note-form">
           <label for="notes">One hop per line, in traversal order</label>
-          <p id="format">Use <code>location | country | RTT in ms</code>. Enter a two-letter country code and a number, or <code>?</code> for either unknown. Tabs also work.</p>
+          <p id="format">Use <code>location | country | RTT in ms</code>. Enter a two-letter country code and a time such as <code>4.2</code> or <code>&lt;1</code>. Use <code>?</code> for an unknown. Tabs also work.</p>
           <textarea id="notes" spellcheck="false" maxlength="16000" rows="6" aria-describedby="format error"></textarea>
           <p class="error" id="error" role="alert"></p>
           <button type="submit">Analyze these notes <span aria-hidden="true">→</span></button>

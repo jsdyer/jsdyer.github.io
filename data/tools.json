@@ -488,7 +488,7 @@
   {
     "id": "outagescope",
     "title": "Canadian Internet Outage Check",
-    "description": "Check recent ISP connectivity signals for Eastlink, Rogers, Bell and TELUS and inspect dated outage history.",
+    "description": "Check internet connectivity measurements for nine Canadian ISP networks and all 13 provinces and territories, or compare two regions over the same UTC dates.",
     "category": "liminal-tools",
     "tags": [
       "ioda",
@@ -496,7 +496,13 @@
       "outage",
       "connectivity",
       "ping",
-      "bgp"
+      "bgp",
+      "Northwestel",
+      "SaskTel",
+      "Vidéotron",
+      "Cogeco",
+      "territories",
+      "province"
     ],
     "icon": "chart-no-axes-column-decreasing",
     "url": "/outagescope/",
@@ -508,12 +514,16 @@
       "detail": "Georgia Tech IODA supplies outage signals for a window of up to 30 days."
     },
     "readme": {
-      "note": "Start with a provider page for Rogers, TELUS, Bell, Bell Aliant or Eastlink. Each preloads the recent IODA window and pairs it with a separately dated, attributed daily Radar capture. Try the July 2022 Rogers AS812 example and compare routing visibility, probing and background traffic over the same UTC window. Missing samples or an empty detection list do not establish network health; follow the linked source evidence."
+      "note": "Choose one of nine ISP network pages, including Northwestel, SaskTel, Vidéotron and Cogeco, or open a province or territory from the regional directory. Each preloads the recent IODA window and pairs it with a separately dated, attributed daily Radar capture. Try the July 2022 Rogers AS812 example and compare routing visibility, probing and background traffic over the same UTC window. Missing samples or an empty detection list do not establish network health; follow the linked source evidence."
     },
     "sync_manifest": true,
     "task_label": "Canadian Internet Outage Check",
     "brand_name": "Outage Scope",
     "use_cases": [
+      {
+        "path": "regions/",
+        "title": "Internet connectivity by province and territory"
+      },
       {
         "title": "Eastlink internet outage signals",
         "path": "eastlink/"
@@ -533,6 +543,22 @@
       {
         "title": "TELUS internet outage signals",
         "path": "telus/"
+      },
+      {
+        "path": "northwestel/",
+        "title": "Northwestel internet outage signals"
+      },
+      {
+        "path": "sasktel/",
+        "title": "SaskTel internet outage signals"
+      },
+      {
+        "path": "videotron/",
+        "title": "Vidéotron internet outage signals"
+      },
+      {
+        "path": "cogeco/",
+        "title": "Cogeco internet outage signals"
       }
     ]
   },
@@ -690,13 +716,20 @@
   {
     "id": "blockedorgone",
     "title": "Blocked or Gone?",
-    "description": "Investigate interference and test coverage in public OONI measurements.",
+    "description": "Compare OONI website measurements by domain, country and date, including Wikipedia, Instagram, Discord and independent media.",
     "category": "liminal-tools",
     "tags": [
       "censorship",
       "network",
       "interference",
-      "ooni"
+      "ooni",
+      "OONI",
+      "Wikipedia",
+      "Instagram",
+      "Twitter",
+      "DW",
+      "TikTok",
+      "Telegram"
     ],
     "icon": "wifi-off",
     "url": "/blockedorgone/",
@@ -705,9 +738,18 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "OONI case studies supply the historical measurements, and a daily check updates the Canadian Discord example.",
+      "detail": "OONI Web Connectivity supplies historical daily counts and linked measurements. Canadian Wikipedia and Discord snapshots refresh daily.",
       "cadence": "Daily",
       "probes": [
+        {
+          "url": "https://coolcode.ca/blockedorgone/data-status.json",
+          "path": [
+            "oldest_retrieval"
+          ],
+          "label": "Oldest rolling case retrieval",
+          "precision": "minute",
+          "value": "2026-12-02 04:33 UTC"
+        },
         {
           "url": "https://coolcode.ca/blockedorgone/snapshots.json",
           "path": [
@@ -716,27 +758,45 @@
             },
             "capturedAt"
           ],
-          "label": "Canadian sample retrieved",
-          "value": "2026-12-01",
+          "label": "Canadian Discord sample retrieved",
           "count_at": {
             "path": [],
-            "unit": "case studies",
+            "unit": "case periods",
             "measure": "length"
           },
-          "count": 5
+          "value": "2026-12-02",
+          "count": 12
         }
       ]
     },
     "readme": {
-      "note": "Open a case and compare its daily measurement outcomes, then follow the evidence into OONI Explorer. Use the lookup form for another domain and country; an anomalous measurement alone does not establish intentional blocking."
+      "note": "Filter the saved OONI cases by website and country, then choose a measurement period to compare daily outcomes and gaps. Browse all websites and UTC periods in the domain directory. Each hostname has a shareable evidence page with its UTC dates, counts and original source links. The lookup form opens OONI Explorer for other domains."
     },
     "sync_manifest": true,
-    "task_label": "Internet Blocking Measurement Explorer"
+    "task_label": "Internet Blocking Measurement Explorer",
+    "result_directory": {
+      "path": "domains/",
+      "title": "OONI website measurement directory"
+    },
+    "use_cases": [
+      {
+        "path": "domains/www.wikipedia.org/",
+        "title": "Wikipedia measurements in Pakistan and Canada"
+      },
+      {
+        "path": "domains/www.instagram.com/",
+        "title": "Instagram measurements in Türkiye"
+      },
+      {
+        "path": "domains/twitter.com/",
+        "title": "Twitter measurements in Brazil"
+      }
+    ]
   },
   {
     "id": "packet-detour",
     "title": "Packet Detour",
-    "description": "Inspect Canadian traceroute measurements and annotate the hops in your own route.",
+    "description": "Read traceroute and Windows tracert output privately, or compare five Canadian routes to the same K-root address.",
     "category": "liminal-tools",
     "tags": [
       "traceroute",
@@ -745,7 +805,15 @@
       "RIPE Atlas",
       "K-root",
       "Vancouver",
-      "Montréal"
+      "Montréal",
+      "tracert",
+      "Windows",
+      "Linux",
+      "Saskatoon",
+      "Winnipeg",
+      "Toronto",
+      "round-trip time",
+      "anycast"
     ],
     "icon": "signpost-big",
     "url": "/packet-detour/",
@@ -754,12 +822,18 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "RIPE Atlas recorded the Vancouver and Montréal routes to K-root on October 1, 2025. You can also enter your own hop notes."
+      "detail": "Five RIPE Atlas anchors recorded IPv4 routes to K-root in the same half hour on October 1, 2025. Pasted traces and annotations are processed in your browser."
     },
     "readme": {
-      "note": "Compare measured hop timings from Vancouver and Montréal, open the exact RIPE Atlas result, then annotate known countries and see where a route’s evidence runs out."
+      "note": "Open the five-city K-root comparison and select Saskatoon to inspect its sub-millisecond destination replies. Paste terminal traceroute output to read the median timings and missing hops privately, including Windows tracert replies below one millisecond."
     },
-    "task_label": "Canadian Traceroute Analyzer"
+    "task_label": "Canadian Traceroute Analyzer",
+    "use_cases": [
+      {
+        "title": "Five Canadian traceroutes to K-root",
+        "path": "canadian-k-root-routes/"
+      }
+    ]
   },
   {
     "id": "protocol-cabinet",
@@ -1025,7 +1099,7 @@
   {
     "id": "patchsignal",
     "title": "Patch Signal",
-    "description": "Check CVE shortlists against known exploitation, inspect affected versions and follow patch guidance.",
+    "description": "Review a CVE shortlist against CISA KEV, track patch decisions and export a remediation worksheet.",
     "category": "security",
     "tags": [
       "cisa",
@@ -1035,7 +1109,10 @@
       "patch",
       "zero",
       "day",
-      "vulnerability"
+      "vulnerability",
+      "remediation",
+      "patch worksheet",
+      "vendor advisories"
     ],
     "icon": "crosshair",
     "url": "/patchsignal/",
@@ -1082,10 +1159,16 @@
       ]
     },
     "readme": {
-      "note": "Paste CVE identifiers from your inventory or a bulletin to match up to 250 distinct IDs against the saved CISA known-exploited catalogue. Open an identifier for affected-version records, patch guidance and FIRST EPSS estimates. Not listed in KEV does not mean safe, and an ID match does not establish that your installed version is affected."
+      "note": "Match up to 250 distinct CVEs against the saved CISA catalogue, record which updates need review and export the full worksheet as CSV. Review statuses stay in this tab. Open a CVE individually for affected-version records and FIRST EPSS estimates."
     },
     "sync_manifest": true,
-    "task_label": "CVE Patch and Advisory Checker"
+    "task_label": "CVE Patch and Advisory Checker",
+    "use_cases": [
+      {
+        "path": "patch-review/",
+        "title": "CVE patch review worksheet and vendor update guides"
+      }
+    ]
   },
   {
     "id": "fraudpulse",
@@ -3501,7 +3584,7 @@
   {
     "id": "nightfinder",
     "title": "Nightfinder",
-    "description": "Plan cloud-aware observing sessions and golden-hour photography, with saved locations, horizon obstructions and coastal presets.",
+    "description": "Compare 14 nights of Moon-down darkness, plan target sessions around a local horizon and find golden-hour photography windows.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -3515,7 +3598,11 @@
       "observing sites",
       "obstructions",
       "horizon",
-      "Moon separation"
+      "Moon separation",
+      "moonless nights",
+      "astronomical darkness",
+      "Iqaluit",
+      "Halifax"
     ],
     "icon": "telescope",
     "url": "/nightfinder/",
@@ -3530,7 +3617,13 @@
       "note": "Read the opening summary for your site’s dark hours and Moon phase, then change the community or date. Save a local horizon to find when a target clears your balcony, set a minimum Moon separation or check a week of golden and blue light. Cloud forecasts are optional and send the selected coordinates to Open-Meteo."
     },
     "sync_manifest": true,
-    "task_label": "Stargazing and Night Photography Planner"
+    "task_label": "Stargazing and Night Photography Planner",
+    "use_cases": [
+      {
+        "title": "Summer and winter dark hours in 13 Canadian capitals",
+        "path": "canadian-dark-hours/"
+      }
+    ]
   },
   {
     "id": "satpasses",
@@ -4041,7 +4134,7 @@
   {
     "id": "eventradar",
     "title": "Event Radar",
-    "description": "Find shows and community events in 37 Canadian cities, search Toronto Public Library programs and save outings to a calendar.",
+    "description": "Find events in 37 Canadian cities, browse Whitehorse and Edmonton city calendars, search Toronto library programs and save outings.",
     "category": "media",
     "tags": [
       "halifax",
@@ -4063,7 +4156,11 @@
       "Yellowknife",
       "calendar",
       "Toronto Public Library",
-      "branch programs"
+      "branch programs",
+      "Edmonton",
+      "Yukon",
+      "Alberta",
+      "municipal calendar"
     ],
     "icon": "calendar-days",
     "url": "/eventradar/",
@@ -4072,8 +4169,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Has Things supplies city event listings across Canada. Toronto Public Library supplies a daily saved branch-program calendar. Langley links to venue calendars.",
-      "cadence": "City feeds on demand. Toronto library snapshot checked daily.",
+      "detail": "Has Things supplies 37 city feeds. The City of Whitehorse, the City of Edmonton and Toronto Public Library supply dated municipal and library listings. Langley links to venues.",
+      "cadence": "City feeds on demand. Municipal and Toronto library snapshots checked daily.",
       "probes": [
         {
           "label": "Toronto library program snapshot",
@@ -4089,22 +4186,68 @@
           },
           "value": "2026-12-01",
           "count": 2470
+        },
+        {
+          "label": "Whitehorse municipal calendar",
+          "url": "https://coolcode.ca/eventradar/data/municipal-status.json",
+          "path": [
+            "sources",
+            "whitehorse-civic",
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "sources",
+              "whitehorse-civic",
+              "count"
+            ],
+            "unit": "municipal calendar entries"
+          },
+          "value": "2026-12-02",
+          "count": 22
+        },
+        {
+          "label": "Edmonton municipal calendar",
+          "url": "https://coolcode.ca/eventradar/data/municipal-status.json",
+          "path": [
+            "sources",
+            "edmonton-civic",
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "sources",
+              "edmonton-civic",
+              "count"
+            ],
+            "unit": "municipal calendar entries"
+          },
+          "value": "2026-12-02",
+          "count": 13
         }
       ]
     },
     "readme": {
-      "note": "Choose a city to see the next two weeks of shows and community events, or open Toronto Public Library to find branch programs by activity, audience and language. Filter by title, venue or date and add showtimes from several cities to one calendar. Download your plans before leaving the tab and check unlisted times or availability with the organizer."
+      "note": "Choose a city to see the next two weeks of shows and community events, open the City of Whitehorse or City of Edmonton calendar to browse municipal outings, or open Toronto Public Library to find branch programs by activity, audience and language. Filter by title, venue or date and add showtimes from several cities to one calendar. Download your plans before leaving the tab and check unlisted times or availability with the organizer."
     },
     "sync_manifest": true,
-    "task_label": "Local Canadian events and Toronto library programs",
+    "task_label": "Local Canadian events and municipal calendars",
     "result_directory": {
       "path": "results/",
       "title": "Canadian event calendar summaries"
     },
     "use_cases": [
       {
-        "title": "Toronto Public Library branch programs and events",
-        "path": "results/toronto-library-programs/"
+        "path": "results/toronto-library-programs/",
+        "title": "Toronto Public Library branch programs and events"
+      },
+      {
+        "path": "results/whitehorse-municipal-events/",
+        "title": "Whitehorse municipal events calendar"
+      },
+      {
+        "path": "results/edmonton-municipal-events/",
+        "title": "Edmonton municipal events calendar"
       }
     ]
   },
@@ -12355,14 +12498,19 @@
   {
     "id": "distropilot",
     "title": "Distro Pilot",
-    "description": "Compare Linux package versions and support windows, then save a migration plan.",
+    "description": "Compare Linux package versions and support dates, including official AlmaLinux and Rocky Linux RPMs, and save a migration plan.",
     "category": "projects",
     "tags": [
       "linux",
       "distributions",
       "packages",
       "migration",
-      "support"
+      "support",
+      "AlmaLinux",
+      "Rocky Linux",
+      "AppStream",
+      "BaseOS",
+      "RPM"
     ],
     "icon": "server-cog",
     "url": "/distropilot/",
@@ -12371,7 +12519,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Repology package captures and official distro lifecycle dates; live project lookups use a cached gateway.",
+      "detail": "Repology package captures, distribution lifecycle dates and official AlmaLinux and Rocky Linux RPM indexes. Additional project lookups use a cached gateway.",
       "cadence": "Daily",
       "probes": [
         {
@@ -12393,14 +12541,28 @@
       ]
     },
     "readme": {
-      "note": "Browse captured desktop apps, media tools, backup utilities, developer software and servers, then compare their package evidence across indexed Linux releases. Search and filter the app and distribution pickers; arbitrary valid Repology project identifiers still work through the cached gateway. Rolling releases and Debian’s development branch are labelled separately from fixed releases. Official lifecycle dates, source coverage and dated migration notes travel with exported plans. Mint coverage is explicitly unverified; an Ubuntu base comparison is not Mint package evidence. Missing records do not prove absence, and older versions may have security backports."
+      "note": "Browse captured desktop apps, media tools, backup utilities, developer software and servers, then compare their package evidence across indexed Linux releases. Search and filter the app and distribution pickers; arbitrary valid Repology project identifiers still work through the cached gateway. For Enterprise Linux migrations, compare exact RPM names across AlmaLinux 9 and 10 or Rocky Linux 9 and 10 using vendor BaseOS and AppStream indexes. Filter upstream-version differences or packages observed on one side. Rolling releases and Debian’s development branch are labelled separately from fixed releases. Official lifecycle dates, source coverage and dated migration notes travel with exported plans. Mint coverage is explicitly unverified; an Ubuntu base comparison is not Mint package evidence. Missing records do not prove absence, and older versions may have security backports."
     },
     "sync_manifest": true,
     "task_label": "Linux Package and Distribution Comparison",
     "result_directory": {
       "path": "records/",
       "title": "Linux server package and support comparisons"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "records/almalinux-9-vs-10-rpm-packages/",
+        "title": "AlmaLinux 9 and 10 RPM comparison"
+      },
+      {
+        "path": "records/rocky-linux-9-vs-10-rpm-packages/",
+        "title": "Rocky Linux 9 and 10 RPM comparison"
+      },
+      {
+        "path": "records/almalinux-10-vs-rocky-linux-10-rpm-packages/",
+        "title": "AlmaLinux 10 and Rocky Linux 10 RPM comparison"
+      }
+    ]
   },
   {
     "id": "recipemath",

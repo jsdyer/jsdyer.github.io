@@ -46,5 +46,23 @@ def check_protocols(browser, url):
         page.locator('#note-form button').click()
         assert page.locator('#changes').inner_text() == '2'
         assert page.locator('#source').is_hidden()
+        page.get_by_role('link', name='Compare the five Canadian routes').click()
+        assert page.locator('tbody tr').count() == 5
+        page.get_by_role('link', name='Saskatoon', exact=True).click()
+        assert page.locator('#final-rtt').inner_text() == '0.571 ms'
+        assert 'probe=7128' in page.url
+        page.locator('#terminal-text').fill(' 1   <1 ms   <1 ms   <1 ms   router [192.0.2.1]\n 2   *   *   *   Request timed out.\n 3   9 ms   8 ms   13 ms   192.0.2.9')
+        page.locator('#terminal-form button').click()
+        assert page.locator('#route-title').inner_text() == 'Your terminal traceroute'
+        assert page.locator('#hops tr').first.locator('td').last.inner_text() == '≤1'
+        assert page.locator('#final-rtt').inner_text() == '9 ms'
+        assert page.locator('#notes').input_value().startswith('router [192.0.2.1] | ? | ≤1')
+        assert not page.url.split('#')[0].endswith('probe=7128') and '192.0.2' not in page.url
+        page.locator('#note-form button').click()
+        assert page.locator('#hops tr').first.locator('td').last.inner_text() == '≤1'
+        page.locator('#terminal-text').fill('invalid')
+        page.locator('#terminal-form button').click()
+        assert page.locator('#terminal-error').is_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     finally:
         page.close()

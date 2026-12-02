@@ -122,7 +122,7 @@
       {
         "tool": "packet-detour",
         "label": "Understand a Canadian traceroute",
-        "help": "Inspect measured paths or supply your own trace. Check the destination, direction and unknown hops before interpreting a border crossing."
+        "help": "Open a recorded Canadian route or paste traceroute or tracert output. Compare destination timings and expand silent or slow hops before drawing conclusions about the path."
       },
       {
         "tool": "prefixdiary",

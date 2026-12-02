@@ -140,7 +140,8 @@ class CatalogueTests(unittest.TestCase):
 
     def test_use_cases_cannot_index_user_queries_or_external_urls(self):
         tool = next(t for t in self.tools if t["hosting"] == "project" and t["access"] == "browser")
-        for path in ["https://example.org/", "../admin/", "/admin/", "lookup/?id=private", "saved/#receipt", ""]:
+        for path in ["https://example.org/", "../admin/", "/admin/", "domains/../admin/",
+                     "domains/.example.org/", "lookup/?id=private", "saved/#receipt", ""]:
             with self.subTest(path=path):
                 tool["use_cases"] = [{"title": "Public example", "path": path}]
                 with self.assertRaisesRegex(ValueError, "public use case"):

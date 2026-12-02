@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five Canadian traceroutes to K-root, compared · CoolCode</title>
+  <meta name="description" content="Compare five RIPE Atlas measurements to the same K-root address, from Saskatoon’s 0.571 ms to Vancouver’s 71.298 ms. Inspect every hop and the original results.">
+  <link rel="canonical" href="https://coolcode.ca/packet-detour/canadian-k-root-routes/">
+  <meta property="og:title" content="Five Canadian traceroutes to K-root, compared">
+  <meta property="og:description" content="Read the original traceroutes from Vancouver, Saskatoon, Winnipeg, Toronto and Montréal and compare their destination timings.">
+  <meta property="og:url" content="https://coolcode.ca/packet-detour/canadian-k-root-routes/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../packet.css?v=20261202">
+</head>
+<body>
+  <a class="skip" href="#results">Skip to measurements</a>
+  <header>
+    <nav class="wrap" aria-label="Project links"><a class="brand" href="/">CoolCode.ca</a><a href="../">Packet Detour</a></nav>
+    <div class="wrap hero"><h1>Five Canadian routes to K-root</h1>
+      <p>On October 1, 2025, five RIPE Atlas probes traced a route to the same IPv4 address, 193.0.14.129. The Saskatoon probe received a reply in under a millisecond. The Vancouver probe recorded a median round trip of 71.298 ms.</p>
+    </div>
+  </header>
+  <main id="results" class="wrap route-study">
+    <h2>What each probe measured</h2>
+    <p>Open a city to inspect its hops, or open the original result to see the responses RIPE Atlas recorded. All five traces began within the same half hour.</p>
+    <div class="table-scroll" role="region" aria-label="Canadian route comparison" tabindex="0">
+      <table>
+        <caption>K-root IPv4 traceroutes on October 1, 2025, UTC</caption>
+        <thead><tr><th scope="col">Probe city</th><th scope="col">Start (UTC)</th><th scope="col">Hops listed</th><th scope="col">Hops without a timed reply</th><th scope="col">Destination median RTT (ms)</th><th scope="col">Original result</th></tr></thead>
+        <tbody>
+<!-- capture rows -->
+<tr><th scope="row"><a href="../?probe=6493">Vancouver</a></th><td>00:02:31</td><td>13</td><td>4</td><td>71.298</td><td><a href="https://atlas.ripe.net/api/v2/measurements/5001/results/?probe_ids=6493&amp;start=1759276951&amp;stop=1759276952">Probe 6493</a></td></tr>
+<tr><th scope="row"><a href="../?probe=7128">Saskatoon</a></th><td>00:02:56</td><td>5</td><td>1</td><td>0.571</td><td><a href="https://atlas.ripe.net/api/v2/measurements/5001/results/?probe_ids=7128&amp;start=1759276976&amp;stop=1759276977">Probe 7128</a></td></tr>
+<tr><th scope="row"><a href="../?probe=6498">Montréal</a></th><td>00:11:56</td><td>9</td><td>3</td><td>51.069</td><td><a href="https://atlas.ripe.net/api/v2/measurements/5001/results/?probe_ids=6498&amp;start=1759277516&amp;stop=1759277517">Probe 6498</a></td></tr>
+<tr><th scope="row"><a href="../?probe=6456">Toronto</a></th><td>00:19:51</td><td>9</td><td>3</td><td>63.138</td><td><a href="https://atlas.ripe.net/api/v2/measurements/5001/results/?probe_ids=6456&amp;start=1759277991&amp;stop=1759277992">Probe 6456</a></td></tr>
+<tr><th scope="row"><a href="../?probe=7332">Winnipeg</a></th><td>00:27:49</td><td>10</td><td>3</td><td>41.873</td><td><a href="https://atlas.ripe.net/api/v2/measurements/5001/results/?probe_ids=7332&amp;start=1759278469&amp;stop=1759278470">Probe 7332</a></td></tr>
+<!-- /capture rows -->
+        </tbody>
+      </table>
+    </div>
+    <h2>How the same address can have different timings</h2>
+    <p>K-root uses anycast. Multiple sites announce the same address, and the network’s routing decisions determine where traffic goes. The destination address alone cannot tell us which physical instance answered. These five observations describe the particular probes and their networks during this half hour.</p>
+    <p>Each Vancouver destination reply took about 71 ms. The three Toronto replies were more spread out, from 53.403 to 88.164 ms. Their middle value, 63.138 ms, is the number in the table. A traceroute reply measures network round-trip time. A DNS lookup also includes the time spent answering the query.</p>
+    <p><a href="https://www.ripe.net/analyse/dns/k-root/">Read RIPE NCC’s description of K-root anycast</a> · <a href="https://atlas.ripe.net/measurements/5001/">View RIPE Atlas measurement 5001</a></p>
+    <h2>What an unanswered hop tells you</h2>
+    <p>Winnipeg’s trace lists ten hops. Three returned no timing, yet the destination replied three times. An asterisk tells you a particular probe received no reply within its timeout. The entries after it show how far later probes got. Each RTT starts from the source, so subtracting two adjacent RTTs cannot reliably isolate the time on the link between those routers.</p>
+    <p><a href="../?probe=7332">Inspect the Winnipeg hop ledger</a> · <a href="../#terminal">Read your own traceroute in the browser</a></p>
+  </main>
+  <footer class="wrap"><a href="/report/?tool=packet-detour">Report a problem</a></footer>
+</body>
+</html>

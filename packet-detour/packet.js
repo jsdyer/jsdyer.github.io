@@ -1,12 +1,16 @@
 "use strict";
 
 function atlasHops(measurement) {
-  return measurement.hops.map(hop=>{
-    const times=hop.replies.map(reply=>reply.rtt).sort((a,b)=>a-b);
-    const middle=Math.floor(times.length/2);
-    const median=times.length ? times.length%2 ? times[middle] : (times[middle-1]+times[middle])/2 : null;
-    return {number:hop.hop,location:[...new Set(hop.replies.map(r=>r.from))].join(', ') || 'No timed reply',
-      country:'?',rtt:median,time:median===null?'?':String(Number(median.toFixed(3)))};
+  return measurement.hops.map(hop => {
+    const result = median(hop.replies.map(reply => reply.rtt));
+    return {
+      number: hop.hop,
+      location: [...new Set(hop.replies.map(reply => reply.from))].join(", ") || "No timed reply",
+      country: "?",
+      rtt: result,
+      time: result === null ? "?" : String(Number(result.toFixed(3))),
+      samples: hop.replies.map(reply => reply.from + " · " + reply.rtt + " ms")
+    };
   });
 }
 
@@ -27,11 +31,12 @@ function parseNotes(input) {
     const [location, countryCode, time] = fields;
     if (!location || location.length > 100) throw new Error(prefix + "enter a location note of 1 to 100 characters.");
     if (!/^(?:[a-z]{2}|\?)$/i.test(countryCode)) throw new Error(prefix + "use a two-letter country code or ?.");
-    if (time !== "?" && !/^\d+(?:\.\d{1,3})?$/.test(time)) {
+    if (time !== "?" && !/^[<≤]?\d+(?:\.\d{1,3})?$/.test(time)) {
       throw new Error(prefix + "use a nonnegative RTT in milliseconds with up to three decimal places, or ?.");
     }
-    const rtt = time === "?" ? null : Number(time);
-    if (rtt !== null && rtt > 60000) throw new Error(prefix + "RTT must be 60,000 ms or less.");
+    const amount = time === "?" ? null : Number(time.replace(/^[<≤]/, ""));
+    const rtt = /^[<≤]/.test(time) ? null : amount;
+    if (amount !== null && amount > 60000) throw new Error(prefix + "RTT must be 60,000 ms or less.");
     hops.push({ location, country: countryCode.toUpperCase(), rtt, time });
   }
   if (!hops.length) throw new Error("Enter at least one hop before analyzing.");
@@ -74,7 +79,7 @@ function render(title, source, hops) {
   const adjacentKnown = hops.some((hop,i)=>i>0 && hop.country!=='?' && hops[i-1].country!=='?');
   byId("changes").textContent = adjacentKnown ? changes : 'Unknown';
   byId("gaps").textContent = gapCount;
-  byId("final-rtt").textContent = last.rtt === null ? "Unknown" : last.time + " ms";
+  byId("final-rtt").textContent = last.time === "?" ? "Unknown" : last.time + " ms";
   const rows = document.createDocumentFragment();
   for (const [i, hop] of hops.entries()) {
     const row = document.createElement("tr");
@@ -83,15 +88,27 @@ function render(title, source, hops) {
     index.scope = "row";
     index.textContent = String(hop.number ?? i + 1).padStart(2, "0");
     row.append(index);
-    for (const value of [hop.location, hop.country, hop.rtt === null ? "—" : hop.time]) {
+    for (const value of [hop.location, hop.country, hop.time === "?" ? "—" : hop.time]) {
       const cell = document.createElement("td");
       cell.textContent = value;
       row.append(cell);
     }
+    if (hop.samples) {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      const count = hop.samples.length;
+      summary.textContent = count + (count === 1 ? " timed reply" : " timed replies");
+      const values = document.createElement("p");
+      const parts = [...hop.samples];
+      if (hop.timeouts) parts.push(hop.timeouts + (hop.timeouts === 1 ? " timeout" : " timeouts"));
+      values.textContent = parts.join(" / ") || "No timed replies were recorded at this hop.";
+      details.append(summary, values);
+      row.cells[1].append(details);
+    }
     const timing = row.lastElementChild;
     timing.className = "timing";
     if (hop.rtt === null) {
-      timing.setAttribute("aria-label", "Unknown round-trip time");
+      timing.setAttribute("aria-label", hop.time === "?" ? "Unknown round-trip time" : "Round-trip time in ms: " + hop.time);
     } else {
       const bar = document.createElement("span");
       bar.className = "bar";
@@ -122,7 +139,13 @@ for (const [i,measurement] of measuredRoutes.entries()) {
   const button=document.createElement('button');
   button.type='button';button.textContent=measurement.city;
   const sub=document.createElement('small');sub.textContent='RIPE Atlas · '+measurement.probe;
-  button.append(sub);button.addEventListener('click',()=>selectMeasurement(i));
+  button.append(sub);
+  button.addEventListener("click", () => {
+    selectMeasurement(i);
+    const url = new URL(window.location.href);
+    url.searchParams.set("probe", String(measurement.probe));
+    history.replaceState(null, "", url);
+  });
   byId('samples').append(button);measuredButtons.push(button);
 }
 
@@ -139,11 +162,58 @@ byId("note-form").addEventListener("submit", event => {
   }
   error.textContent = "";
   notes.removeAttribute("aria-invalid");
-  byId('source').hidden=true;
-  for (const button of measuredButtons) button.setAttribute("aria-pressed", "false");
+  clearRecordedSelection();
   render("Your annotated route", "Local notes", hops);
   byId("notice").textContent = "Analyzed " + hops.length + (hops.length === 1 ? " hop." : " hops.");
   byId("route-title").focus();
 });
 
-selectMeasurement(0);
+function clearRecordedSelection() {
+  byId("source").hidden = true;
+  for (const button of measuredButtons) button.setAttribute("aria-pressed", "false");
+  const url = new URL(window.location.href);
+  if (url.searchParams.has("probe")) {
+    url.searchParams.delete("probe");
+    history.replaceState(null, "", url);
+  }
+}
+
+byId("terminal-form").addEventListener("submit", event => {
+  event.preventDefault();
+  const input = byId("terminal-text");
+  let hops;
+  try {
+    hops = parseTerminalTrace(input.value);
+  } catch (reason) {
+    input.setAttribute("aria-invalid", "true");
+    byId("terminal-error").textContent = reason.message;
+    input.focus();
+    return;
+  }
+  input.removeAttribute("aria-invalid");
+  byId("terminal-error").textContent = "";
+  clearRecordedSelection();
+  render("Your terminal traceroute", "Local terminal output", hops);
+  const timedHops = hops.filter(hop => hop.samples.length).length;
+  byId("reading").textContent = timedHops + " of " + hops.length + " listed hops reported a time. " +
+    "A ≤ value is an upper bound on the median when the terminal printed a time such as <1 ms.";
+  const canAnnotate = hops.at(-1).number <= 128 && hops.every(hop =>
+    hop.location.length <= 100 && !/[|\t]/.test(hop.location) &&
+    (hop.time === "?" || Number(hop.time.replace(/^[<≤]/, "")) <= 60000)
+  );
+  notes.value = "";
+  if (canAnnotate) {
+    const rows = Array.from({length: hops.at(-1).number}, () => "Unlisted hop | ? | ?");
+    for (const hop of hops) rows[hop.number - 1] = [hop.location, "?", hop.time].join(" | ");
+    const text = rows.join("\n");
+    if (text.length <= notes.maxLength) notes.value = text;
+  }
+  error.textContent = "";
+  notes.removeAttribute("aria-invalid");
+  byId("notice").textContent = "Read " + hops.length + " hops from the pasted trace.";
+  byId("route-title").focus();
+});
+
+const requestedProbe = new URLSearchParams(window.location.search).get("probe");
+const initialRoute = measuredRoutes.findIndex(route => String(route.probe) === requestedProbe);
+selectMeasurement(initialRoute < 0 ? 0 : initialRoute);

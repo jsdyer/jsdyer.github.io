@@ -126,6 +126,8 @@ class SearchFilesTests(unittest.TestCase):
         def document(child):
             return ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'
                     + prefix + '</loc></url><url><loc>' + child + '</loc></url></urlset>')
+        hostname = prefix + "www.wikipedia.org/"
+        self.assertEqual(result_urls(document(hostname), prefix), [prefix, hostname])
         self.assertEqual(result_urls(document(prefix + "jasper/"), prefix), [prefix, prefix + "jasper/"])
         home = "https://coolcode.ca/parks/"
         with_home = document(prefix + "jasper/").replace("</urlset>", f"<url><loc>{home}</loc></url></urlset>")

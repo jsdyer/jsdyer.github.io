@@ -3,6 +3,8 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 import re
 
+from build import RESULT_SEGMENT
+
 
 ORIGIN = "https://coolcode.ca"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -30,7 +32,7 @@ def result_urls(xml, prefix, additional_paths=()):
     for url in urls:
         if url in directories:
             continue
-        if not any(url.startswith(scope) and re.fullmatch(r"(?:[a-z0-9]+(?:-[a-z0-9]+)*/)+", url[len(scope):])
+        if not any(url.startswith(scope) and re.fullmatch(rf"(?:{RESULT_SEGMENT}/)+", url[len(scope):])
                    for scope in scopes):
             raise ValueError("Unexpected URL in result sitemap")
     return sorted(urls)

@@ -3606,7 +3606,9 @@
   },
   "jsdyer/eventradar/refresh.yml": {
     "collection_steps": [
-      "Refresh Toronto Public Library programs"
+      "Refresh Toronto Public Library programs",
+      "Refresh Whitehorse municipal calendar",
+      "Refresh Edmonton municipal calendar"
     ],
     "freshness": [
       {
@@ -3615,6 +3617,28 @@
           "checked_at"
         ],
         "label": "Toronto Public Library branch programs checked",
+        "precision": "timestamp",
+        "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/eventradar/data/municipal-status.json",
+        "json_path": [
+          "sources",
+          "whitehorse-civic",
+          "checked_at"
+        ],
+        "label": "Whitehorse municipal events checked",
+        "precision": "timestamp",
+        "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/eventradar/data/municipal-status.json",
+        "json_path": [
+          "sources",
+          "edmonton-civic",
+          "checked_at"
+        ],
+        "label": "Edmonton municipal events checked",
         "precision": "timestamp",
         "max_age_seconds": 259200
       }
