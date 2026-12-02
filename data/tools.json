@@ -658,7 +658,7 @@
             ],
             "unit": "coverage areas"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 6634
         }
       ]
@@ -1516,8 +1516,8 @@
             ],
             "unit": "summaries"
           },
-          "value": "2026-12-01",
-          "count": 207129
+          "value": "2026-12-02",
+          "count": 207250
         },
         {
           "url": "https://coolcode.ca/atip/data/manifest.json",
@@ -1713,7 +1713,7 @@
             ],
             "unit": "release and month combinations"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 58806
         },
         {
@@ -1837,7 +1837,7 @@
             ],
             "unit": "notes"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 7676
         },
         {
@@ -1846,7 +1846,7 @@
             "modified"
           ],
           "label": "Source updated",
-          "value": "2026-12-01"
+          "value": "2026-12-02"
         }
       ],
       "cadence": "Daily"
@@ -2591,7 +2591,7 @@
   {
     "id": "recallradar",
     "title": "Recall Radar",
-    "description": "Search Canadian product safety notices and vehicle model-year records, or use a masked VIN pattern to find the manufacturer’s recall lookup.",
+    "description": "Search Canadian product and vehicle recalls, confirm a decoded model year, or match a child car seat’s model and manufacture date to reviewed notices.",
     "category": "disclosures",
     "tags": [
       "health",
@@ -2618,7 +2618,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls.",
+      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date.",
       "probes": [
         {
           "url": "https://coolcode.ca/recallradar/data-status.json",
@@ -2632,14 +2632,14 @@
             ],
             "unit": "notices"
           },
-          "value": "2026-12-01",
-          "count": 34454
+          "value": "2026-12-02",
+          "count": 34456
         }
       ],
-      "cadence": "Daily current recall notices; historical vehicle archive refreshed manually"
+      "cadence": "Daily current notices; weekly child-seat source check; historical vehicle archive refreshed manually"
     },
     "readme": {
-      "note": "Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications. The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. Start with a saved vehicle pattern or choose to send a shortened pattern to NHTSA, then open the manufacturer’s VIN lookup for outstanding repairs. A model-year match in the Canadian archive can include a label notice or an already completed repair."
+      "note": "Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications. The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. Start with a saved vehicle pattern or choose to send a shortened pattern to NHTSA, then open the manufacturer’s VIN lookup for outstanding repairs. A model-year match in the Canadian archive can include a label notice or an already completed repair. A VIN decoder suggestion without a supplied model year requires confirmation against the registration before the Canadian model-year filters change. Search selected Transport Canada child-seat notices using an exact model number and manufacture date or month."
     },
     "sync_manifest": true,
     "task_label": "Canadian vehicle VIN and product recall search",
@@ -2672,7 +2672,7 @@
   {
     "id": "patentattic",
     "title": "Patent Attic",
-    "description": "Look up Canadian pre-grant applications by title, applicant, IPC class or number, and explore older technology publications.",
+    "description": "Look up a stamped patent number, identify Canadian historical grants, and search the weekly pre-grant queue by applicant, title or classification.",
     "category": "disclosures",
     "tags": [
       "cipo",
@@ -2690,7 +2690,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CIPO’s weekly pre-grant queue and 22 individually checked technology publications are searchable collections.",
+      "detail": "CIPO’s weekly pre-grant queue, 22 technology publications and two historical grants support exact Canadian number searches.",
       "probes": [
         {
           "label": "Pre-grant workbook",
@@ -2704,14 +2704,14 @@
             ],
             "unit": "pre-grant applications"
           },
-          "value": "2026-11-24",
-          "count": 13963
+          "value": "2026-11-26",
+          "count": 12873
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Search 3016489 to inspect the Gearing System application in the November 17, 2026 pre-grant edition, or G01S to find applications in its IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. For the historical collection choose Selected technology publications and search Autofocus."
+      "note": "Search 3016489 to inspect the Gearing System application in the November 17, 2026 pre-grant edition, or G01S to find applications in its IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus."
     },
     "sync_manifest": true,
     "task_label": "Canadian Patent Application Search"
@@ -2770,7 +2770,7 @@
   {
     "id": "weatherarchive",
     "title": "Weather Archive",
-    "description": "Compare rainfall, snowfall, snow depth, gusts, humidity and temperature at Canadian weather stations on matching dates. Explore source flags and download a CSV.",
+    "description": "Compare Canadian station weather or see Shubenacadie Sam’s 25 predictions beside the next 42 days of temperature and snow observations.",
     "category": "places",
     "tags": [
       "eccc",
@@ -2802,10 +2802,10 @@
     "access": "browser",
     "data_info": {
       "mode": "live",
-      "detail": "ECCC supplies archived daily weather and available temperature normals. The explorer reads the selected stations live. Four historical comparisons publish daily tables with their ECCC sources."
+      "detail": "ECCC supplies live station queries and historical comparisons. Nova Scotia’s 1999–2023 groundhog predictions are paired with 42 archived days each."
     },
     "readme": {
-      "note": "Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables."
+      "note": "Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
@@ -2912,7 +2912,7 @@
             ],
             "unit": "shipwreck records"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 4957
         },
         {
@@ -3110,7 +3110,7 @@
             ],
             "unit": "mapped segments"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 28922
         },
         {
@@ -3119,7 +3119,7 @@
             "crossing_retrieved"
           ],
           "label": "Fish passage retrieved",
-          "value": "2026-12-01"
+          "value": "2026-12-02"
         }
       ],
       "cadence": "Weekly Langley refresh; fishway and historical Toronto layers refreshed manually"
@@ -3216,7 +3216,7 @@
   {
     "id": "langleychanges",
     "title": "Langley Changes",
-    "description": "Follow Langley development applications and see when Township building permits appeared or left the active list.",
+    "description": "Track Langley development applications and Township permit history, or look up a West Kelowna building permit and its status.",
     "category": "places",
     "tags": [
       "canada",
@@ -3232,7 +3232,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Daily",
-      "detail": "City and Township planning records include application status and original documents. The Township active permit list provides folder numbers, issue dates, project descriptions and civic addresses.",
+      "detail": "City and Township planning records include application status and original documents. The Township active permit list provides folder numbers, issue dates, project descriptions and civic addresses. West Kelowna publishes its current and recently closed building permit layer.",
       "probes": [
         {
           "url": "https://coolcode.ca/langleychanges/data/applications.json",
@@ -3269,7 +3269,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search a street to see which permit folders were listed there, then open a folder to compare its issue date with the first and last times CoolCode saw it."
+      "note": "Search a street to see which permit folders were listed there, then open a folder to compare its issue date with the first and last times CoolCode saw it. Search West Kelowna by permit number or published status. Keep the city’s entry, final and expiration dates separate from the dates this tool observed its status. An issue date is unavailable from this layer."
     },
     "task_label": "Langley Development Application and Permit Tracker"
   },
@@ -3430,14 +3430,14 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count_at": {
             "path": [
               "total"
             ],
             "unit": "aviation occurrences"
           },
-          "count": 409153
+          "count": 409245
         },
         {
           "url": "https://coolcode.ca/strangeskies/data/manifest.json",
@@ -4541,7 +4541,7 @@
       "detail": "Software Heritage supplies archived origins, crawl visits and branches for each lookup."
     },
     "readme": {
-      "note": "Search a project name or public repository URL, select an archive visit, and inspect its preserved branches or tags. A visit is an archive observation; missing or partial captures do not establish whether the source survives elsewhere."
+      "note": "Search a project name or public repository URL, select an archive visit, and inspect its preserved branches or tags. A visit is an archive observation; missing or partial captures do not establish whether the source survives elsewhere. The federal collection shows where each project was listed, where GitHub last observed it, and the repository ID. Open both archive searches if the recorded URLs differ."
     },
     "sync_manifest": true,
     "task_label": "Archived Software Repository Search"
@@ -5556,7 +5556,7 @@
             ],
             "unit": "library-region years"
           },
-          "value": "2026-11-28",
+          "value": "2026-12-02",
           "count": 54
         }
       ]
@@ -5675,7 +5675,7 @@
             ],
             "unit": "transit routes"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 8
         },
         {
@@ -5752,7 +5752,7 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-01"
+          "value": "2026-12-02"
         }
       ]
     },
@@ -5829,7 +5829,7 @@
   {
     "id": "crossingrecord",
     "title": "Crossing Record",
-    "description": "Map Langley junctions and compare ICBC crash counts before and after documented road work.",
+    "description": "Search reported intersection crashes in Langley and New Westminster, map named junctions and compare yearly ICBC counts.",
     "category": "explorers",
     "tags": [
       "langley",
@@ -5843,7 +5843,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ICBC supplies approximate junction coordinates and yearly crash counts. Langley City project records identify selected road improvements.",
+      "detail": "ICBC’s workbook supplies annual counts and approximate junction coordinates for Langley and New Westminster. Langley project records document selected road improvements.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -5858,8 +5858,8 @@
             ],
             "unit": "junctions"
           },
-          "value": "2026-11-24",
-          "count": 1245
+          "value": "2026-12-02",
+          "count": 1780
         },
         {
           "label": "Coverage",
@@ -5876,7 +5876,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select a dot on the junction map or search by road name. Choose a Langley junction and compare annual averages on either side of a reference year. Douglas Crescent at 203 Street and 56 Avenue at 201A Street have linked, completed city projects. The project year is excluded from both periods. Counts represent crashes reported to ICBC, and the view shows how many years support each average. Open the British Columbia profile in Collision Ledger to compare annual provincial road death and injury rates with Canada."
+      "note": "Choose New Westminster to see ICBC’s yearly counts for Braid Street at Brunette Avenue, or search another exact intersection label. The municipality selector keeps coordinate coverage and project records tied to the selected city. Langley’s matched road-work comparisons still show the source project and complete years."
     },
     "task_label": "Langley Intersection Crash History",
     "result_directory": {
@@ -6081,7 +6081,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The 1874 Post Office Department directory covers seven provinces. Langley and Dartmouth heritage reports supply local timelines.",
+      "detail": "The 1874 Canadian directory spans seven provinces. Local heritage reports and three archival card histories cover selected openings, renamings and closures.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6241,8 +6241,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-02 02:15 UTC",
-          "count": 86
+          "value": "2026-12-02 08:25 UTC",
+          "count": 88
         },
         {
           "url": "https://coolcode.ca/forecastreceipt/data/index.json",
@@ -6257,7 +6257,7 @@
             "unit": "forecast points"
           },
           "value": "2026-11-19",
-          "count": 3440
+          "count": 3520
         }
       ]
     },
@@ -6607,7 +6607,7 @@
             ],
             "unit": "paired station-hours"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 503
         },
         {
@@ -6617,7 +6617,7 @@
             "catalog",
             "langleyLatest"
           ],
-          "value": "2026-12-01"
+          "value": "2026-12-02"
         },
         {
           "url": "https://coolcode.ca/airpair/data/pairs.json",
@@ -7460,8 +7460,8 @@
             ],
             "unit": "parcel records"
           },
-          "value": "2026-12-01",
-          "count": 4340
+          "value": "2026-12-02",
+          "count": 4338
         }
       ]
     },
@@ -7564,7 +7564,7 @@
   {
     "id": "spectrum-explorer",
     "title": "Spectrum Explorer",
-    "description": "Look up a Canadian frequency band and compare published transmitter records by province and territory.",
+    "description": "Look up Canadian spectrum bands, compare provincial transmitter counts and find operating TV stations near a receiving point.",
     "category": "liminal-tools",
     "tags": [
       "Canada",
@@ -7583,7 +7583,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED’s Canadian allocation table is paired with counts from the terrestrial spectrum licence site extract.",
+      "detail": "ISED supplies allocation bands, terrestrial licence-site totals and operating Canadian television assignments.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7636,7 +7636,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter 3550 MHz to open the 3500–3650 MHz band. Compare BC and Nova Scotia in the regional table and follow the link to Spectrum Atlas to inspect individual sites. The ISED extracts contain club assignments and dated special events. Only club and event fields are included here. ISED’s available-call-sign service is the authority for checking a proposed call. The amateur radio collection shows how many individual and sponsored club call signs are assigned in each province or territory. Each distinct sign counts once. The weekly collector publishes only aggregate numbers for individual assignments. The qualification table counts individual call sign assignments. One person may hold multiple calls and the flags can overlap. Club records are excluded from the denominator."
+      "note": "Set a receiving point in Halifax or Vancouver to compare operating TV callsigns, physical RF channels, distances and true bearings. The table also accepts your own coordinates and keeps them on your device. Use the allocation search and provincial licence counts for other spectrum questions."
     },
     "task_label": "Canadian radio frequencies, transmitter counts and amateur qualifications",
     "use_cases": [
@@ -7913,7 +7913,7 @@
   {
     "id": "housing-pulse",
     "title": "Housing Pulse",
-    "description": "Compare Canadian rents, earnings and housing construction with matched places and dated series.",
+    "description": "Compare Canadian rents, earnings, construction and monthly BC property transfers by jurisdiction.",
     "category": "money",
     "tags": [
       "housing",
@@ -7929,7 +7929,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CMHC housing surveys and Statistics Canada rent CPI, earnings and rent estimates retain exact geography and observation dates.",
+      "detail": "CMHC housing surveys and Statistics Canada rent CPI, earnings and rent estimates retain exact geography and observation dates. Measures include BC Finance municipal market and residential transfer counts by month.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7970,7 +7970,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents."
+      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable."
     },
     "task_label": "Canadian Rent, Earnings and Housing Construction",
     "result_directory": {
@@ -8085,7 +8085,7 @@
             ],
             "unit": "sites"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 6670
         }
       ]
@@ -8130,7 +8130,7 @@
             ],
             "unit": "records"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 279
         }
       ]
@@ -8175,7 +8175,7 @@
             ],
             "unit": "disclosures"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 5495
         },
         {
@@ -8346,7 +8346,7 @@
             ],
             "unit": "utility bulletins"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 10
         }
       ]
@@ -8391,7 +8391,7 @@
             ],
             "unit": "directory entries"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 215
         },
         {
@@ -8554,7 +8554,7 @@
   {
     "id": "hosted-where",
     "title": "Hosted Where",
-    "description": "Compare what Canadian institutions disclose about a service provider, mail gateway and storage location.",
+    "description": "Compare institutional hosting disclosures, email providers’ registered offices, published storage regions and observed incoming mail gateways.",
     "category": "liminal-tools",
     "tags": [
       "Canada",
@@ -8570,7 +8570,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Institutional service guides document hosting and storage. Public MX answers for named mail services identify the receiving gateway.",
+      "detail": "Institutional guides, provider legal disclosures and product policies document each service. Dated DNS answers show incoming mail gateways.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8586,13 +8586,13 @@
             "unit": "service records"
           },
           "value": "2026-11-19",
-          "count": 9
+          "count": 11
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Dalhousie email with University of Victoria OneDrive. One guide identifies the mail provider, while the other explicitly locates stored files in Canada. The MX interpreter also accepts records pasted privately."
+      "note": "Compare Dalhousie email with University of Victoria OneDrive. One guide identifies the mail provider, while the other explicitly locates stored files in Canada. The MX interpreter also accepts records pasted privately. The provider comparison separates the operator’s registered office, disclosed storage countries and observed MX answers. Each field has its own dated source."
     },
     "task_label": "Canadian Institutional Hosting Disclosures"
   },
@@ -8677,8 +8677,8 @@
             "unit": "predicted tide events"
           },
           "precision": "minute",
-          "value": "2026-12-01 11:00 UTC",
-          "count": 409
+          "value": "2026-12-02 06:08 UTC",
+          "count": 410
         },
         {
           "label": "Official tide dates",
@@ -8689,7 +8689,7 @@
           "end_path": [
             "through"
           ],
-          "value": "2026-11-30–2026-12-16"
+          "value": "2026-12-01–2026-12-17"
         },
         {
           "label": "Independent model dates",
@@ -9073,8 +9073,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-02 03:11 UTC",
-          "count": 289
+          "value": "2026-12-02 08:40 UTC",
+          "count": 302
         }
       ]
     },
@@ -9124,8 +9124,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-02 03:26 UTC",
-          "count": 283
+          "value": "2026-12-02 08:26 UTC",
+          "count": 288
         }
       ]
     },
@@ -9180,7 +9180,7 @@
             "unit": "homepages",
             "measure": "length"
           },
-          "value": "2026-12-01 11:32 UTC",
+          "value": "2026-12-02 07:02 UTC",
           "count": 15
         }
       ]
@@ -9319,7 +9319,7 @@
             "unit": "published decisions",
             "measure": "length"
           },
-          "value": "2026-12-01 09:51 UTC",
+          "value": "2026-12-02 04:59 UTC",
           "count": 1346
         }
       ]
@@ -9424,7 +9424,7 @@
   {
     "id": "anycastcompass",
     "title": "Anycast Compass",
-    "description": "Which root-server instances do Canadian probes reach? Follow returned instance names and changes in a dated volunteer-probe sample.",
+    "description": "Explore Canadian RIPE Atlas observations and compare which K-root instance answered the same probe in two archived windows.",
     "category": "liminal-tools",
     "tags": [
       "anycastcompass",
@@ -9439,7 +9439,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Daily one-hour samples from 50 Canadian RIPE Atlas probes across 13 IPv4 root servers.",
+      "detail": "Daily Canadian RIPE Atlas samples cover 13 IPv4 root servers. Matched K-root comparisons use the same probe, measurement and UTC hour on different dates.",
       "cadence": "Daily",
       "probes": [
         {
@@ -9456,13 +9456,13 @@
             "unit": "observations",
             "measure": "length"
           },
-          "value": "2026-12-01 14:53 UTC",
-          "count": 7565
+          "value": "2026-12-02 08:22 UTC",
+          "count": 7568
         }
       ]
     },
     "readme": {
-      "note": "Filter a root server and probe ASN. Instance names are returned TXT answers, not destinations inferred from IP geography. Province is estimated from obfuscated probe coordinates; volunteer probes are not representative of all ISP customers."
+      "note": "Filter a root server and probe ASN. Instance names are returned TXT answers, not destinations inferred from IP geography. Province is estimated from obfuscated probe coordinates; volunteer probes are not representative of all ISP customers. The paired K-root view matches one-hour UTC windows on different dates by public probe and measurement. It reports unique instance answers, changes, ambiguity and missing evidence."
     },
     "sync_manifest": true,
     "task_label": "DNS Root Server Locations Observed from Canada"
@@ -9502,7 +9502,7 @@
             "unit": "list entries",
             "measure": "length"
           },
-          "value": "2026-12-01 12:22 UTC",
+          "value": "2026-12-02 07:54 UTC",
           "count": 5823
         }
       ]
@@ -9549,8 +9549,8 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-02 04:31 UTC",
-          "count": 29
+          "value": "2026-12-02 09:29 UTC",
+          "count": 28
         }
       ]
     },
@@ -9573,7 +9573,7 @@
   {
     "id": "oicdiary",
     "title": "Order in Council Diary",
-    "description": "Read the cabinet decisions hiding in plain sight. Search orders, appointments, departments and enabling statutes, then follow what changed.",
+    "description": "Search Canadian cabinet orders and explore Canada Gazette proposals, notices and published regulations by issue and part.",
     "category": "explorers",
     "tags": [
       "oicdiary",
@@ -9588,7 +9588,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "A dated index of current-year Orders in Council, with a weekly capture and change feed.",
+      "detail": "The weekly collection preserves current-year Orders in Council and indexes recent issues from the two official Gazette feeds.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -9611,7 +9611,7 @@
       ]
     },
     "readme": {
-      "note": "Search a department, statute or subject and open the original order. The weekly diary identifies newly observed and changed entries. Approval date is separate from the date the order first appeared in our archive."
+      "note": "Search a department, statute or subject and open the original order. The weekly diary identifies newly observed and changed entries. Approval date is separate from the date the order first appeared in our archive. Gazette Watch indexes the latest issues in each official RSS feed and selected tables of contents. Publication, consultation and effective dates have different meanings."
     },
     "sync_manifest": true,
     "task_label": "Canadian Orders in Council Search"
@@ -9701,8 +9701,8 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-02 03:05 UTC",
-          "count": 1508
+          "value": "2026-12-02 08:38 UTC",
+          "count": 1519
         }
       ]
     },
@@ -10063,8 +10063,8 @@
             ],
             "unit": "hourly traffic points"
           },
-          "value": "2026-12-01 11:55 UTC",
-          "count": 504
+          "value": "2026-12-02 07:13 UTC",
+          "count": 501
         }
       ],
       "cadence": "Daily"
@@ -10163,8 +10163,8 @@
             ],
             "unit": "reported species"
           },
-          "value": "2026-12-01 12:29 UTC",
-          "count": 138
+          "value": "2026-12-02 08:05 UTC",
+          "count": 137
         }
       ],
       "cadence": "Daily"
@@ -10245,7 +10245,7 @@
   {
     "id": "researchledger",
     "title": "Research Ledger",
-    "description": "Search research papers by funder and award, inspect recorded updates, and trace dated Crossref metadata.",
+    "description": "Trace research papers by funder and award, inspect updates, and find open copies by exact DOI.",
     "category": "explorers",
     "tags": [
       "research",
@@ -10261,7 +10261,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Crossref live search and weekly saved samples from three Canadian topic queries and four university affiliation queries.",
+      "detail": "Crossref live search and weekly Canadian research samples, plus exact-DOI open-location metadata from OpenAlex.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -10284,7 +10284,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the saved wildfire, water or open-government collection, then inspect a paper's authors, funding and recorded update links. Search Crossref by topic, title, author or DOI for other work; export a CSV or save a timestamped receipt. Missing funding or correction metadata means unknown, and citation counts are incomplete—not a measure of quality. Filter by recorded author affiliation for Dalhousie, Saint Mary’s Halifax, UBC or SFU; keep private saved searches and subscribe to the institution’s weekly sample RSS. Missing affiliation metadata remains unknown. Choose a recorded funder, then enter award text to find works with both on the same entry. Each work DOI counts once per funder. Funding amounts and undisclosed support remain unknown."
+      "note": "Start with the saved wildfire, water or open-government collection, then inspect a paper's authors, funding and recorded update links. Search Crossref by topic, title, author or DOI for other work; export a CSV or save a timestamped receipt. Missing funding or correction metadata means unknown, and citation counts are incomplete—not a measure of quality. Filter by recorded author affiliation for Dalhousie, Saint Mary’s Halifax, UBC or SFU; keep private saved searches and subscribe to the institution’s weekly sample RSS. Missing affiliation metadata remains unknown. Choose a recorded funder, then enter award text to find works with both on the same entry. Each work DOI counts once per funder. Funding amounts and undisclosed support remain unknown. Open a paper from the results to check its DOI in OpenAlex. Where available, follow the reported open location and see its version, host and licence. The five worked examples retain their own check date."
     },
     "task_label": "Research Paper, Funding and Update Search",
     "use_cases": [
@@ -10398,7 +10398,7 @@
             "label"
           ],
           "precision": "minute",
-          "value": "2026-12-01 11:07 UTC"
+          "value": "2026-12-02 06:10 UTC"
         }
       ]
     },
@@ -10442,7 +10442,7 @@
             ],
             "unit": "currency-year observations"
           },
-          "value": "2026-12-01 12:39 UTC",
+          "value": "2026-12-02 08:06 UTC",
           "count": 216
         }
       ],
@@ -10910,7 +10910,7 @@
             "lastSuccessfulAt"
           ],
           "precision": "minute",
-          "value": "2026-12-02 00:17 UTC"
+          "value": "2026-12-02 07:51 UTC"
         }
       ]
     },
@@ -10977,7 +10977,7 @@
             "capturedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-02 02:54 UTC"
+          "value": "2026-12-02 08:19 UTC"
         }
       ]
     },
@@ -11083,7 +11083,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-02 03:54 UTC",
+          "value": "2026-12-02 08:50 UTC",
           "count": 1600
         }
       ]
@@ -11135,8 +11135,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-02 02:35 UTC",
-          "count": 969
+          "value": "2026-12-02 08:23 UTC",
+          "count": 993
         }
       ]
     },
@@ -11175,7 +11175,7 @@
             "checkedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-01 12:30 UTC"
+          "value": "2026-12-02 07:58 UTC"
         },
         {
           "label": "Catalogue edition",
@@ -11194,7 +11194,7 @@
             ],
             "unit": "objects"
           },
-          "value": "2026-11-30 19:13 UTC",
+          "value": "2026-12-01 22:35 UTC",
           "count": 71478
         }
       ]
@@ -11249,8 +11249,8 @@
             "measure": "length",
             "unit": "reports"
           },
-          "value": "2026-12-02 03:55 UTC",
-          "count": 1250
+          "value": "2026-12-02 08:52 UTC",
+          "count": 1272
         }
       ]
     },
@@ -11625,7 +11625,7 @@
             "sourceUpdatedAt"
           ],
           "allow_unknown": true,
-          "value": "2026-12-01"
+          "value": "2026-12-02"
         },
         {
           "label": "Data retrieved",
@@ -11640,8 +11640,8 @@
             ],
             "unit": "mapped toilets"
           },
-          "value": "2026-12-01 10:58 UTC",
-          "count": 1401
+          "value": "2026-12-02 06:11 UTC",
+          "count": 1402
         }
       ]
     },
@@ -11988,8 +11988,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-02 04:35 UTC",
-          "count": 558
+          "value": "2026-12-02 08:59 UTC",
+          "count": 116
         },
         {
           "label": "Network",
@@ -12043,8 +12043,8 @@
             ],
             "unit": "traces"
           },
-          "value": "2026-12-01 11:47 UTC",
-          "count": 72
+          "value": "2026-12-02 07:15 UTC",
+          "count": 90
         }
       ]
     },
@@ -12094,7 +12094,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-02 03:08 UTC",
+          "value": "2026-12-02 08:39 UTC",
           "count": 4
         }
       ]
@@ -12284,7 +12284,7 @@
   {
     "id": "parkready",
     "title": "Park Ready",
-    "description": "Check BC park advisories, gate dates and facilities before you go. Search the full BC Parks catalogue and save a local visit plan.",
+    "description": "Check BC park advisories, gates and facilities, or compare Alberta public-land camping passes and campground fees.",
     "category": "places",
     "tags": [
       "BC",
@@ -12305,7 +12305,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The official BC Parks public catalogue supplies protected areas, published advisories, facility descriptions and year-specific gate dates. It does not determine that a park is open or safe. BC Recreation Polygons supplies a weekly directory of defined campsites.",
+      "detail": "The official BC Parks public catalogue supplies protected areas, published advisories, facility descriptions and year-specific gate dates. It does not determine that a park is open or safe. BC Recreation Polygons supplies a weekly directory of defined campsites. Alberta camping rates and local rules are reviewed separately and dated on the guide.",
       "cadence": "Hourly",
       "probes": [
         {
@@ -12321,7 +12321,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-02 03:59 UTC",
+          "value": "2026-12-02 08:59 UTC",
           "count": 1037
         },
         {
@@ -12343,7 +12343,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling. The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities. The campfire link opens the current BC Parks prohibitions and advisories. Check the individual park and applicable local restrictions. Browse Crown-land recreation sites by natural resource district and defined campsite count. Open the official site listing for closures, access and fees."
+      "note": "Browse BC park visit guides by region to compare entrances and facilities. At Golden Ears, for example, the gate instructions distinguish seasonal hours from access-road restrictions. Choose a visit date in the planner to check notices for that day. Read the published notices and check the recorded gate dates before following the official park link. A facility listing is a description, not a guarantee that it is available. No notice does not mean open or safe. Save parks locally for next time, copy a shareable plan link, or download a dated planning snapshot. Check the source timestamp and the official page again before travelling. The Okanagan, Cariboo and northern regional guides link to historical fire perimeters around selected communities. The campfire link opens the current BC Parks prohibitions and advisories. Check the individual park and applicable local restrictions. Browse Crown-land recreation sites by natural resource district and defined campsite count. Open the official site listing for closures, access and fees. For Alberta, choose your group size and trip length to compare the Eastern Slopes camping pass with nightly charges at Waiparous Creek and Interlakes. Check the separate vehicle pass at Interlakes."
     },
     "task_label": "B.C. park advisories, gate dates and recreation campsites",
     "result_directory": {
@@ -12613,7 +12613,7 @@
             ],
             "unit": "independent sites"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 6
         }
       ]
@@ -12753,7 +12753,7 @@
             ],
             "unit": "projects"
           },
-          "value": "2026-12-02 04:31 UTC",
+          "value": "2026-12-02 06:00 UTC",
           "count": 64
         }
       ]
@@ -12930,7 +12930,7 @@
             ],
             "unit": "ASNs"
           },
-          "value": "2026-12-02 05:14 UTC",
+          "value": "2026-12-02 06:12 UTC",
           "count": 12
         }
       ]
@@ -13010,7 +13010,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Global Affairs Canada advisory summaries are checked hourly. Your itinerary, notes and saved comparison stay on your device.",
+      "detail": "Global Affairs Canada advisory summaries are checked hourly. Your itinerary, notes and saved comparison stay on your device. Three reviewed tourist-entry summaries have a separate weekly section check.",
       "cadence": "Hourly",
       "probes": [
         {
@@ -13026,13 +13026,13 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-02 04:11 UTC",
+          "value": "2026-12-02 09:17 UTC",
           "count": 230
         }
       ]
     },
     "readme": {
-      "note": "Search any of the 230 destinations in Global Affairs Canada's current index, including territories. Filter by advice level or regional advisories, then open a destination to read its latest published change and the full official advice. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated."
+      "note": "Search any of the 230 destinations in Global Affairs Canada's current index, including territories. Filter by advice level or regional advisories, then open a destination to read its latest published change and the full official advice. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated. All destination details and offline briefs link to the official entry and exit section and IRCC’s Canadian entry document route. France, Japan and Mexico also have independently dated short-stay summaries for regular Canadian passports."
     },
     "sync_manifest": true,
     "task_label": "Canadian Travel Advisory and Itinerary Planner"
@@ -13072,7 +13072,7 @@
             ],
             "unit": "stops"
           },
-          "value": "2026-12-01 10:20 UTC",
+          "value": "2026-12-02 05:51 UTC",
           "count": 2360
         }
       ]
@@ -13170,7 +13170,7 @@
             ],
             "unit": "starter histories"
           },
-          "value": "2026-12-01 11:39 UTC",
+          "value": "2026-12-02 07:12 UTC",
           "count": 8
         },
         {
@@ -13186,7 +13186,7 @@
             ],
             "unit": "establishments"
           },
-          "value": "2026-12-01 11:39 UTC",
+          "value": "2026-12-02 07:11 UTC",
           "count": 20521
         }
       ]
@@ -13234,7 +13234,7 @@
           ],
           "label": "ECCC APIs and place directory checked",
           "precision": "minute",
-          "value": "2026-12-01 11:34 UTC"
+          "value": "2026-12-02 07:02 UTC"
         }
       ]
     },
@@ -13279,7 +13279,7 @@
           ],
           "label": "Nova Scotia fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-02 04:29 UTC"
+          "value": "2026-12-02 09:32 UTC"
         },
         {
           "url": "https://coolcode.ca/fuelwindow/data/prices.json",
@@ -13290,7 +13290,7 @@
           ],
           "label": "PEI fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-02 04:29 UTC"
+          "value": "2026-12-02 09:32 UTC"
         },
         {
           "label": "Monthly city gasoline prices checked",
@@ -13305,7 +13305,7 @@
             ],
             "unit": "cities and urban areas"
           },
-          "value": "2026-12-02 04:29 UTC",
+          "value": "2026-12-02 09:32 UTC",
           "count": 18
         },
         {
@@ -13319,7 +13319,7 @@
           ],
           "label": "New Brunswick fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-02 04:29 UTC"
+          "value": "2026-12-02 09:32 UTC"
         }
       ],
       "cadence": "Twice daily"
@@ -13460,7 +13460,7 @@
             "unit": "facilities"
           },
           "value": "2026-11-29 11:44 UTC",
-          "count": 22968
+          "count": 22970
         }
       ],
       "cadence": "Daily checks; PEI manual review"
@@ -13579,7 +13579,7 @@
             "equals": "unavailable",
             "text": "The schedule source could not be verified."
           },
-          "value": "2026-12-01 12:56 UTC",
+          "value": "2026-12-02 08:16 UTC",
           "count": 369
         }
       ]
@@ -13664,7 +13664,7 @@
   {
     "id": "addresschronicle",
     "title": "Address Chronicle",
-    "description": "Search historical Vancouver and Halifax directories by address, street, person or business, with original scanned-page citations.",
+    "description": "Search historical Vancouver and Halifax directories and trace Vancouver City Hall’s parcel assessments and heritage record.",
     "category": "places",
     "tags": [
       "history",
@@ -13681,10 +13681,11 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Page-indexed Internet Archive OCR from selected historical Vancouver and Halifax directories;monthly source checks."
+      "detail": "Historical Vancouver and Halifax directory indexes come from Internet Archive. Vancouver Open Data supplies the City Hall parcel assessments and heritage building record.",
+      "cadence": "Monthly"
     },
     "readme": {
-      "note": "Start with a street such as Granville or Barrington, then add a number or surname. OCR errors, changed street numbering and selective directory coverage can hide a match. Open the original scan and confirm the printed city heading before treating an excerpt as evidence."
+      "note": "Start with a street such as Granville or Barrington, then add a number or surname. OCR errors, changed street numbering and selective directory coverage can hide a match. Open the original scan and confirm the printed city heading before treating an excerpt as evidence. Trace Vancouver City Hall from heritage building 1697 to parcel 014-570-505. Compare two assessment years, with separate land and improvement figures and an official source for each year."
     },
     "sync_manifest": true,
     "task_label": "Historical Vancouver and Halifax Address Search"
@@ -13922,10 +13923,11 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners."
+      "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract.",
+      "cadence": "Nearby observations on demand; civil register checked weekly"
     },
     "readme": {
-      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register."
+      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Use the registration lookup to check the common make and model for an exact current type-certified mark in the weekly Transport Canada extract. A flight callsign alone cannot supply a mark."
     },
     "sync_manifest": true,
     "task_label": "Aircraft Near Me",
@@ -14167,7 +14169,7 @@
             ],
             "unit": "vehicle variants"
           },
-          "value": "2026-12-01 11:05 UTC",
+          "value": "2026-12-02 06:11 UTC",
           "count": 13033
         }
       ],
@@ -14258,7 +14260,7 @@
             ],
             "unit": "BC DINs"
           },
-          "value": "2026-12-02 05:55 UTC",
+          "value": "2026-12-02 08:06 UTC",
           "count": 39763
         },
         {
@@ -14290,7 +14292,7 @@
             ],
             "unit": "Nova Scotia DINs"
           },
-          "value": "2026-12-02 05:55 UTC",
+          "value": "2026-12-02 08:06 UTC",
           "count": 8030
         },
         {
@@ -14515,7 +14517,7 @@
           "path": [
             "checked_at"
           ],
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count_at": {
             "path": [
               "record_count"
@@ -14618,7 +14620,7 @@
           "path": [
             "checked_at"
           ],
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count_at": {
             "path": [
               "record_count"
@@ -15011,7 +15013,8 @@
             "unit": "pages"
           },
           "value": "2026-11-30",
-          "count": 8
+          "count": 8,
+          "unavailable": true
         }
       ]
     },
@@ -15113,8 +15116,8 @@
             ],
             "unit": "extensions"
           },
-          "value": "2026-12-01",
-          "count": 744
+          "value": "2026-12-02",
+          "count": 746
         }
       ]
     },
@@ -16033,8 +16036,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-02 04:51 UTC",
-          "count": 2
+          "value": "2026-12-02 04:58 UTC",
+          "count": 3
         },
         {
           "label": "PEI gauge archive",
@@ -16049,7 +16052,7 @@
             ],
             "unit": "gauge timestamps"
           },
-          "value": "2026-12-02 04:49 UTC",
+          "value": "2026-12-02 04:58 UTC",
           "count": 1346
         },
         {
@@ -16253,7 +16256,7 @@
             ],
             "unit": "schools"
           },
-          "value": "2026-12-01 12:23 UTC",
+          "value": "2026-12-02 07:59 UTC",
           "count": 6868
         },
         {
@@ -16269,7 +16272,7 @@
             ],
             "unit": "boundary records"
           },
-          "value": "2026-12-01 12:23 UTC",
+          "value": "2026-12-02 07:59 UTC",
           "count": 212
         }
       ]
@@ -16345,7 +16348,7 @@
             ],
             "unit": "care locations"
           },
-          "value": "2026-12-02 04:17 UTC",
+          "value": "2026-12-02 08:06 UTC",
           "count": 2011
         },
         {
@@ -16361,7 +16364,7 @@
             ],
             "unit": "matched care homes"
           },
-          "value": "2026-12-02 04:18 UTC",
+          "value": "2026-12-02 08:07 UTC",
           "count": 116
         }
       ]
@@ -16436,8 +16439,8 @@
             ],
             "unit": "active licences"
           },
-          "value": "2026-12-01 12:47 UTC",
-          "count": 54609
+          "value": "2026-12-02 08:08 UTC",
+          "count": 54612
         }
       ]
     },
@@ -16778,7 +16781,7 @@
             ],
             "unit": "dated swim and skate sessions"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 15409
         }
       ]
@@ -17017,7 +17020,7 @@
             ],
             "unit": "records"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 5212
         }
       ]
@@ -17289,8 +17292,8 @@
             ],
             "unit": "records"
           },
-          "value": "2026-12-01",
-          "count": 5675
+          "value": "2026-12-02",
+          "count": 5676
         }
       ]
     },
@@ -17351,7 +17354,7 @@
             ],
             "unit": "records"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 670
         }
       ]
@@ -17460,7 +17463,7 @@
   {
     "id": "canopycensus",
     "title": "Canopy Census",
-    "description": "Find public trees by street or neighbourhood and compare recorded species in Canadian municipal inventories.",
+    "description": "Search public-tree inventories in four Canadian cities and compare species, neighbourhoods and Edmonton’s edible-fruit records.",
     "category": "places",
     "tags": [
       "public trees",
@@ -17475,7 +17478,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Municipal public-tree inventories from Vancouver, Montréal and Halifax, aggregated by street, reporting area and recorded species.",
+      "detail": "Municipal inventories from Vancouver, Edmonton, Montréal and Halifax. Edmonton supplies the edible-fruit flag and recorded fruit types.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -17491,7 +17494,7 @@
             "unit": "tree inventory records"
           },
           "value": "2026-11-30",
-          "count": 594007
+          "count": 1087003
         }
       ]
     },
@@ -17515,7 +17518,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years."
+      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years."
     }
   },
   {
@@ -18067,7 +18070,7 @@
   {
     "id": "memberledger",
     "title": "Member Ledger",
-    "description": "Find quarterly House of Commons expenses by MP or constituency, compare spending categories and open the original reports.",
+    "description": "Compare quarterly House of Commons expenses by MP and riding, or look up sponsors and disclosed benefits for MPs’ 2025 travel.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -18082,7 +18085,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "House of Commons quarterly Summary of Expenditures reports for members by constituency and expense category.",
+      "detail": "House of Commons quarterly reports supply member expenses. The separate 2025 sponsored travel edition comes from the Ethics Commissioner’s annual list, published March 24, 2026.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -18114,7 +18117,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up an MP or constituency to compare quarterly salaries, travel, hospitality and contracts. Select two quarters for the difference in each category, or expand the history to open the original House reports. The timeline keeps a member’s riding as published and lists vacant seats separately. A missing quarter means the House supplied no row for that name and riding."
+      "note": "Look up an MP or constituency to compare quarterly salaries, travel, hospitality and contracts. Select two quarters for the difference in each category, or expand the history to open the original House reports. The timeline keeps a member’s riding as published and lists vacant seats separately. A missing quarter means the House supplied no row for that name and riding. The 2025 sponsored travel table has a separate annual source. Search all 19 trips by member, sponsor or destination and open the original report page for each figure."
     },
     "task_label": "Canadian MP expenses by quarter",
     "use_cases": [
@@ -18219,7 +18222,7 @@
             ],
             "unit": "sample records"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 105500
         },
         {
@@ -18235,7 +18238,7 @@
             "unit": "published beach series",
             "measure": "length"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 3
         }
       ]
@@ -18740,7 +18743,7 @@
   {
     "id": "pickupday",
     "title": "Pickup Day",
-    "description": "Look up regular garbage, recycling and compost collection days for a Calgary service address in summer and winter.",
+    "description": "Look up Calgary cart collection days by service address, or check a Halifax collection-area point and reviewed holiday dates.",
     "category": "places",
     "tags": [
       "Calgary",
@@ -18758,7 +18761,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Calgary’s residential service records give regular summer and winter collection weekdays and alternating weeks for each cart.",
+      "detail": "Calgary supplies seasonal service-address records. Halifax supplies municipal collection polygons and a dated garbage and organics calendar.",
       "cadence": "Checked weekly on Mondays.",
       "probes": [
         {
@@ -18804,7 +18807,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try the Woodbine example to see all three carts, or enter your Calgary service address and change the starting date. The city defines the even collection cycle from the week beginning July 17, 2017. Use its address calendar for holiday changes and shared-building service."
+      "note": "Use a Calgary service address for seasonal cart days, or select a point in Halifax to check its regular weekday and December 2026 garbage and organics calendar. The Friday holiday example moves December 25 to December 26. A point on a shared edge returns the candidate areas and the official address calendar."
     },
     "task_label": "Calgary garbage, recycling and compost pickup days"
   },
@@ -18916,7 +18919,7 @@
             ],
             "unit": "listed addresses"
           },
-          "value": "2026-12-02 07:00 UTC",
+          "value": "2026-12-02 07:27 UTC",
           "count": 210
         },
         {
@@ -18934,7 +18937,7 @@
             ],
             "unit": "listed addresses"
           },
-          "value": "2026-12-02 07:00 UTC",
+          "value": "2026-12-02 07:27 UTC",
           "count": 50
         }
       ]
@@ -18996,7 +18999,7 @@
             ],
             "unit": "source rows"
           },
-          "value": "2026-12-02 07:08 UTC",
+          "value": "2026-12-02 07:27 UTC",
           "count": 2997
         }
       ]
@@ -19055,7 +19058,7 @@
             ],
             "unit": "registry entries"
           },
-          "value": "2026-12-02 07:50 UTC",
+          "value": "2026-12-02 08:08 UTC",
           "count": 9065
         },
         {
@@ -19118,7 +19121,7 @@
             ],
             "unit": "distinct postal prefixes in the latest edition"
           },
-          "value": "2026-12-02 07:42 UTC",
+          "value": "2026-12-02 08:17 UTC",
           "count": 1665
         }
       ]
@@ -19165,7 +19168,7 @@
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-12-02 07:48 UTC"
+          "value": "2026-12-02 08:08 UTC"
         }
       ]
     },
@@ -19222,7 +19225,7 @@
             ],
             "unit": "in-window entries"
           },
-          "value": "2026-12-02 07:41 UTC",
+          "value": "2026-12-02 08:07 UTC",
           "count": 55
         }
       ]
@@ -19282,7 +19285,7 @@
             ],
             "unit": "reviewed entries"
           },
-          "value": "2026-12-02 07:41 UTC",
+          "value": "2026-12-02 08:07 UTC",
           "count": 49
         }
       ]
@@ -19413,7 +19416,7 @@
             ],
             "unit": "permit-source rows"
           },
-          "value": "2026-12-02 07:54 UTC",
+          "value": "2026-12-02 08:08 UTC",
           "count": 72515
         }
       ]
