@@ -1,6 +1,36 @@
 """Exercise the unlisted preview and its source-specific comparisons at both layouts."""
+from home_orbit_browser import check_home_orbit
+
+
+def check_orbit_bookmarks(browser, base):
+    context = browser.new_context()
+    stale_requests = []
+
+    def cached_desk(route):
+        stale_requests.append(route.request.url)
+        route.abort()
+
+    context.route("**/assets/desk.js", cached_desk)
+    page = context.new_page()
+    page.goto(base + "/v2/?view=orbit")
+    page.wait_for_url("**/v2/orbit/")
+    assert page.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-orbit"
+    assert "somewhere else?" in page.locator("h1").inner_text()
+    page.get_by_role("tab", name="Lift locks").click()
+    assert page.locator("#lk-scene").is_visible()
+    page.go_back()
+    assert page.locator("#dd-sky").is_visible()
+    page.go_forward()
+    assert page.locator("#lk-scene").is_visible()
+    page.get_by_role("tab", name="Orbit clock").click()
+    page.reload()
+    assert page.locator("#dd-sky").is_visible()
+    assert not stale_requests, stale_requests
+    context.close()
 
 def check_home_preview(browser, base):
+    check_orbit_bookmarks(browser, base)
+    check_home_orbit(browser, base)
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -50,4 +80,8 @@ def check_home_preview(browser, base):
     static.goto(base + "/v2/")
     assert static.locator("#lk-scene").is_visible()
     assert static.get_by_role("link", name="Parks Canada lift data").is_visible()
+    static.goto(base + "/v2/orbit/")
+    assert static.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-orbit"
+    assert static.locator("#dd-sky").is_visible()
+    assert "somewhere else?" in static.locator("h1").inner_text()
     offline_controls.close()

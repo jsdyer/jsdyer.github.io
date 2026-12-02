@@ -3,9 +3,9 @@
 .data-desk [hidden]{display:none!important}
 .data-desk .dd-top{display:flex;gap:3px;padding:9px 11px;background:#0a2727;border-bottom:1px solid #42645b}
 .data-desk button,.data-desk select,.data-desk input{font:inherit}
-.data-desk .dd-top button{background:transparent;color:#c6d8cc;border:1px solid transparent;padding:8px clamp(8px,2.4cqw,20px);border-radius:5px;line-height:1.2;font-size:.85rem;font-weight:650;cursor:pointer}
-.data-desk .dd-top button[aria-selected="true"]{background:#c6efd1;border-color:#c6efd1;color:#102e28}
-.data-desk .dd-top button:hover:not([aria-selected="true"]),.data-desk .dd-toggle button:hover:not([aria-pressed="true"]){background:#23453f}
+.data-desk .dd-top [role="tab"]{text-align:center;text-decoration:none;background:transparent;color:#c6d8cc;border:1px solid transparent;padding:8px clamp(8px,2.4cqw,20px);border-radius:5px;line-height:1.2;font-size:.85rem;font-weight:650;cursor:pointer}
+.data-desk .dd-top [role="tab"][aria-selected="true"]{background:#c6efd1;border-color:#c6efd1;color:#102e28}
+.data-desk .dd-top [role="tab"]:hover:not([aria-selected="true"]),.data-desk .dd-toggle button:hover:not([aria-pressed="true"]){background:#23453f}
 .data-desk :is(button,select,input,a):focus-visible{outline:2px solid #ffce96;outline-offset:3px}
 .data-desk .dd-face{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(143px,.8fr);align-items:center;gap:clamp(12px,2.7cqw,24px);padding:clamp(16px,3.6cqw,29px) clamp(15px,3.6cqw,28px) clamp(10px,2cqw,18px);min-height:clamp(210px,38cqw,275px)}
 .data-desk .dd-orbit-art,.data-desk .dd-chart-wrap{min-width:0}
@@ -45,15 +45,15 @@
  .data-desk .dd-pair p{display:block}.data-desk .dd-pair strong{margin-left:6px;font-size:1.02rem}
  .data-desk .dd-controls{gap:.65rem}.data-desk .dd-bottom{font-size:.72rem}
 }
-@container(max-width:330px){.data-desk .dd-top{padding:6px}.data-desk .dd-top button{padding:7px 5px;font-size:.78rem}.data-desk .dd-face{grid-template-columns:minmax(0,1.2fr) minmax(98px,.85fr)}.data-desk .dd-legend{gap:.25rem}.data-desk .dd-field{font-size:.7rem}}
+@container(max-width:330px){.data-desk .dd-top{padding:6px}.data-desk .dd-top [role="tab"]{padding:7px 5px;font-size:.78rem}.data-desk .dd-face{grid-template-columns:minmax(0,1.2fr) minmax(98px,.85fr)}.data-desk .dd-legend{gap:.25rem}.data-desk .dd-field{font-size:.7rem}}
 
 .data-desk .dd-top { flex-wrap:wrap; gap:2px; padding:7px; }
-.data-desk .dd-top button { flex:1 0 auto; font-size:.79rem; padding:9px 7px; }
+.data-desk .dd-top [role="tab"] { flex:1 0 auto; font-size:.79rem; padding:9px 7px; }
 .visual-picker { display:none; }
 .visual-noscript { font-size:.8rem; margin:.5rem 1rem 1rem; }
 @container(max-width:535px) {
-  .data-desk .dd-top { display:none; }
-  .data-desk .visual-picker { display:flex; gap:.4rem; align-items:center; padding:.45rem .65rem; border-bottom:1px solid #42645b; background:#0a2727; }
+  .data-desk[data-route-ready] .dd-top { display:none; }
+  .data-desk[data-route-ready] .visual-picker { display:flex; gap:.4rem; align-items:center; padding:.45rem .65rem; border-bottom:1px solid #42645b; background:#0a2727; }
   .visual-picker label { display:flex; align-items:center; flex:1; gap:.6rem; min-width:0; font-size:.76rem; color:#d3e2d8; }
   .visual-picker select { flex:1; min-width:0; padding:.4rem; min-height:38px; font-weight:650; border:1px solid #6a8579; border-radius:4px; color:#102e28; background:#c6efd1; }
   .visual-picker button { min-height:38px; min-width:36px; color:#f3f8ef; background:#163c36; font-size:1.1rem; border:1px solid #56736a; border-radius:4px; cursor:pointer; }

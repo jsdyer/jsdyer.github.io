@@ -9,6 +9,7 @@
   const link = panel.querySelector("#dd-map-record");
   const status = panel.querySelector("#dd-map-status");
   const years = ["1884", "1890"];
+  const mapDirectory = new URL(".", panel.querySelector("#dd-map-early").src);
   let currentPlace = selector.value;
   let request = 0;
 
@@ -35,7 +36,7 @@
     try {
       const pair = await Promise.all(years.map(async (year) => {
         const scan = new Image();
-        scan.src = "./assets/map-plates/" + slug + "-" + year + ".webp";
+        scan.src = new URL(slug + "-" + year + ".webp", mapDirectory).href;
         await scan.decode();
         return scan.src;
       }));

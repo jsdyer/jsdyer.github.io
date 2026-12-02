@@ -1,6 +1,8 @@
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+import shutil
 import sys
 import tempfile
 import unittest
@@ -18,6 +20,9 @@ class PreviewMarkup(HTMLParser):
         self.in_directory = False
         self.index = None
         self.robots = set()
+        self.visible_panels = []
+        self.selected_tabs = []
+        self.assets = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -25,6 +30,14 @@ class PreviewMarkup(HTMLParser):
             self.robots = set(attrs["content"].split(","))
         if tag == "script":
             self.in_directory = attrs.get("id") == "directory-data"
+        if attrs.get("role") == "tabpanel" and "hidden" not in attrs:
+            self.visible_panels.append(attrs["id"])
+        if attrs.get("role") == "tab" and attrs.get("aria-selected") == "true":
+            self.selected_tabs.append((attrs["aria-controls"], attrs["href"]))
+        if tag == "script" and "src" in attrs:
+            self.assets.append(attrs["src"])
+        if tag == "link" and attrs.get("rel") == "stylesheet":
+            self.assets.append(attrs["href"])
 
     def handle_endtag(self, tag):
         if tag == "script":
@@ -40,13 +53,31 @@ class HomePreviewTests(unittest.TestCase):
         categories, tools = load_catalogue(ROOT)
         with tempfile.TemporaryDirectory() as tmp:
             stage = Path(tmp)
-            (stage / "v2").mkdir()
+            shutil.copytree(ROOT / "v2/assets", stage / "v2/assets")
             write_home_preview(stage, ROOT, categories, tools)
             markup = PreviewMarkup()
             markup.feed((stage / "v2/index.html").read_text())
             self.assertIn("noindex", markup.robots)
             self.assertCountEqual([tool["id"] for tool in tools],
                                   [tool["id"] for tool in markup.index["tools"]])
+            for view in ("lock", "maps", "weather", "orbit", "prices", "bus", "licences"):
+                with self.subTest(view=view):
+                    folder = stage / "v2" / view
+                    exhibit = PreviewMarkup()
+                    exhibit.feed((folder / "index.html").read_text())
+                    self.assertIn("noindex", exhibit.robots)
+                    self.assertEqual(exhibit.visible_panels, ["dd-" + view])
+                    [(panel, href)] = exhibit.selected_tabs
+                    self.assertEqual(panel, "dd-" + view)
+                    self.assertEqual((folder / href).resolve(), folder.resolve())
+                    self.assertTrue(exhibit.assets)
+                    for asset in exhibit.assets:
+                        path = (folder / asset).resolve()
+                        self.assertTrue(path.is_file(), asset)
+                        name, digest, extension = path.name.rsplit(".", 2)
+                        original = ROOT / "v2/assets" / f"{name}.{extension}"
+                        self.assertEqual(path.read_bytes(), original.read_bytes())
+                        self.assertEqual(digest, sha256(path.read_bytes()).hexdigest()[:12])
             write_search_files(stage, tools)
             for filename in ("sitemap.xml", "sitemap-pages.xml"):
                 locations = ElementTree.parse(stage / filename).findall(".//{*}loc")

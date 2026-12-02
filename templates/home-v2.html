@@ -6,13 +6,27 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f7f7f1">
-  <title>CoolCode.ca · Interactive homepage preview</title>
+  <title>{{TITLE}}</title>
+  <script>
+    (() => {
+      const address = new URL(location.href);
+      const view = address.searchParams.get('view');
+      if (!{{EXHIBIT_KEYS}}.includes(view)) return;
+      const target = new URL('{{ROOT_PREFIX}}' + view + '/', address);
+      address.searchParams.delete('view');
+      target.search = address.search;
+      target.hash = address.hash;
+      document.documentElement.hidden = true;
+      location.replace(target.href);
+    })();
+  </script>
   <meta name="description" content="Raise two boats, slide between historic Toronto maps, compare city weather and play with real records from CoolCode’s collection.">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/home.css">
   <link rel="stylesheet" href="./assets/desk.css">
   {{EXHIBIT_STYLES}}
   <link rel="stylesheet" href="./assets/catalogue.css">
+  <script defer src="./assets/exhibits.js"></script>
   <script defer src="./assets/desk.js"></script>
   {{EXHIBIT_SCRIPTS}}
   <script defer src="./assets/catalogue.js"></script>
@@ -42,41 +56,49 @@
   <section id="dd-orbit" role="tabpanel" aria-labelledby="dd-tab-orbit" hidden>
     <div class="dd-face">
       <div class="dd-orbit-art">
-        <svg id="dd-sky" viewBox="0 0 340 180" role="img" aria-label="Earth orbits the Sun. Kepler-1869 b orbits Kepler-1869. Both clocks show 365.25 elapsed Earth days.">
+        <svg id="dd-sky" viewBox="0 0 360 160" role="img" aria-label="Day zero. Earth circles the Sun and Kepler-1869 b circles Kepler-1869.">
           <defs>
-            <radialGradient id="dd-sunhalo"><stop offset="0" stop-color="#ffe2a7" stop-opacity=".8"/><stop offset=".22" stop-color="#eda660" stop-opacity=".25"/><stop offset="1" stop-color="#d89f65" stop-opacity="0"/></radialGradient>
-            <pattern id="dd-skygrid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0v29" fill="none" stroke="#72a8a0" stroke-opacity=".1" stroke-width=".7"/></pattern>
+            <radialGradient id="dd-sunhalo"><stop stop-color="#ffe2a7" stop-opacity=".85"/><stop offset=".25" stop-color="#eda660" stop-opacity=".3"/><stop offset="1" stop-color="#d89f65" stop-opacity="0"/></radialGradient>
           </defs>
-          <rect width="340" height="180" fill="url(#dd-skygrid)"/>
-          <g fill="#cee5d6" opacity=".65" id="dd-stars"></g>
-          <path d="M170 19v141" fill="none" stroke="#60867b" stroke-opacity=".5" stroke-dasharray="2 5"/>
+          <path d="M180 13v131" fill="none" stroke="#60867b" opacity=".5" stroke-dasharray="2 5"/>
           <g fill="none" stroke-width="1.5">
-            <ellipse cx="83" cy="80" rx="64" ry="48" stroke="#a2d6c4"/>
-            <ellipse cx="257" cy="80" rx="64" ry="48" stroke="#e7ae7a"/>
+            <ellipse id="dd-earth-track" cx="86" cy="71" rx="55" ry="54.99233" stroke="#85b5a5"/>
+            <ellipse id="dd-planet-track" cx="274" cy="71" rx="55" ry="55" stroke="#c69669"/>
+            <path d="M141 66v10M329 66v10" stroke="#e3e8cc"/>
           </g>
-          <g fill="url(#dd-sunhalo)"><circle cx="83" cy="80" r="22"/><circle cx="257" cy="80" r="22"/></g>
-          <g fill="#ffdd9f"><circle cx="83" cy="80" r="4.5"/><circle cx="257" cy="80" r="4.5"/></g>
-          <g text-anchor="middle" font-family="system-ui,sans-serif">
-            <text x="83" y="104" font-size="14" fill="#f4e6c2">Sun</text>
-            <text id="dd-host" x="257" y="104" font-size="14" fill="#f4e6c2">Kepler-1869</text>
-            <text x="83" y="156" fill="#b0eacb" font-size="16">Earth</text>
-            <text id="dd-legend-planet" x="257" y="156" fill="#ffc18d" font-size="16">Kepler-1869 b</text>
+          <g id="dd-sun-focus" transform="translate(86.9185 71)">
+            <circle r="18" fill="url(#dd-sunhalo)"/><circle r="4.3" fill="#ffe6b2"/>
+            <text y="19" class="orbit-host-label" text-anchor="middle">Sun</text>
           </g>
-          <g id="dd-earth-mark" transform="translate(83 32)"><circle r="8" fill="none" stroke="#b0e8cb" opacity=".35"/><circle r="4.3" fill="#c0f1d4"/></g>
-          <g id="dd-planet-mark" transform="translate(194.08 88.79)"><circle r="8" fill="none" stroke="#ffbe85" opacity=".35"/><circle r="4.3" fill="#ffbd82"/></g>
+          <g id="dd-star-focus" transform="translate(274 71)">
+            <circle r="18" fill="url(#dd-sunhalo)"/><circle r="4.3" fill="#ffe6b2"/>
+            <text id="dd-host" y="19" class="orbit-host-label" text-anchor="middle">Kepler-1869</text>
+          </g>
+          <path id="dd-earth-trail" fill="none" stroke="#b0eacb" stroke-width="3.5" stroke-linecap="round"/>
+          <path id="dd-planet-trail" fill="none" stroke="#ffc18d" stroke-width="3.5" stroke-linecap="round"/>
+          <g id="dd-earth-mark" transform="translate(141 71)"><circle r="9" fill="#aee7ca" opacity=".16"/><circle r="5.4" fill="#c0f1d4" stroke="#194338" stroke-width="1.2"/></g>
+          <g id="dd-planet-mark" transform="translate(329 71)"><circle r="9" fill="#ffbe85" opacity=".16"/><circle r="5.4" fill="#ffc18d" stroke="#583a2c" stroke-width="1.2"/></g>
+          <g class="orbit-name" text-anchor="middle"><text x="86" y="148" fill="#b0eacb">Earth</text><text id="dd-legend-planet" x="274" y="148" fill="#ffc18d">Kepler-1869 b</text></g>
         </svg>
       </div>
       <div class="dd-reading">
         <label class="dd-field">Compare with Earth<select id="dd-planet"><option value="kepler-1869-b">Kepler-1869 b</option></select></label>
-        <p class="dd-big"><strong id="dd-turns">44.72</strong><span>planet orbits</span></p>
-        <p class="dd-detail">One orbit takes <b id="dd-period">8.17</b> Earth days.</p>
+        <p class="dd-detail">One planet year is <b id="dd-period">8.17</b> Earth days.</p>
+        <dl class="orbit-laps" aria-label="Orbits since the clock started">
+          <div><dt>Earth orbits</dt><dd id="dd-earth-turns">0</dd></div>
+          <div><dt>Planet orbits</dt><dd id="dd-turns">0</dd></div>
+        </dl>
       </div>
     </div>
-    <div class="dd-controls">
-      <button id="dd-play" class="dd-play" type="button" aria-label="Play orbit clock"><span aria-hidden="true">▶</span><span>Play</span></button>
-      <label class="dd-range"><span>Elapsed time <output id="dd-elapsed">365.25 days</output></span><input type="range" id="dd-clock" min="0" max="365.25" step="0.25" value="365.25"></label>
+    <div class="orbit-time">
+      <div class="orbit-playback">
+        <button id="dd-play" class="dd-play" type="button" aria-label="Play orbit clock"><span aria-hidden="true">▶</span><span>Play</span></button>
+        <label class="dd-field">Time span<select id="dd-orbit-span"><option value="planet">One planet year</option><option value="earth">One Earth year</option></select></label>
+      </div>
+      <label class="dd-range"><span>Elapsed Earth days <output id="dd-elapsed" for="dd-clock">0</output></span><input type="range" id="dd-clock" min="0" max="1000" step="1" value="0" aria-valuetext="0 Earth days"></label>
     </div>
-    <div class="dd-bottom"><span>NASA Exoplanet Archive · Ring sizes and starting positions are illustrative.</span><a id="dd-planet-link" href="https://coolcode.ca/planetpapers/records/planets/kepler-1869-b/#orbit-clock">Planet record</a></div>
+    <p class="orbit-model" id="dd-orbit-model">Face-on paths, each drawn to its own scale. The catalogue gives no eccentricity for Kepler-1869 b, so its path is shown as a circle. Both start at the right-hand marks.</p>
+    <div class="dd-bottom"><span>NASA Exoplanet Archive · Comparative orbital model</span><a id="dd-planet-link" href="https://coolcode.ca/planetpapers/records/planets/kepler-1869-b/#orbit-clock">Planet record</a></div>
   </section>
   <section id="dd-prices" role="tabpanel" aria-labelledby="dd-tab-prices" hidden>
     <div class="dd-face">

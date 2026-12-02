@@ -1,5 +1,7 @@
 """Build the portable preview directory from CoolCode's existing public catalogue."""
+from hashlib import sha256
 import json
+import re
 from html import escape
 from urllib.parse import urljoin, urlsplit
 
@@ -63,21 +65,11 @@ def write_home_preview(stage, root, categories, catalogue):
     data = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     options = "".join(f'<option value="{escape(k,quote=True)}">{escape(v)}</option>' for k,v in topics.items())
     page = (root / "templates/home-v2.html").read_text(encoding="utf-8")
-    tabs, choices = [], []
-    for index, (slug, label, lead, accent, intro) in enumerate(EXHIBITS):
-        attrs = " ".join(f'data-{key}="{escape(value, quote=True)}"'
-                         for key, value in (("lead", lead), ("accent", accent), ("intro", intro)))
-        selected = "true" if index == 0 else "false"
-        tabs.append(f'<button type="button" role="tab" id="dd-tab-{slug}" data-desk-tab="{slug}" '
-                    f'aria-controls="dd-{slug}" aria-selected="{selected}" tabindex="{0 if index == 0 else -1}" '
-                    f'{attrs}>{escape(label)}</button>')
-        choices.append(f'<option value="{slug}">{escape(label)}</option>')
     panels = [(root / "templates" / f"v2-{slug}.html").read_text(encoding="utf-8") for slug in EXTRA_PANELS]
     tokens = {"TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
               "INITIAL": "".join(initial_card(t, topics) for t in ordered[:4]),
-              "LEAD": escape(EXHIBITS[0][2]), "ACCENT": escape(EXHIBITS[0][3]),
-              "INTRO": escape(EXHIBITS[0][4]), "EXHIBIT_TABS": "\n".join(tabs),
-              "EXHIBIT_COUNT": str(len(EXHIBITS)), "EXHIBIT_OPTIONS": "".join(choices),
+              "EXHIBIT_KEYS": json.dumps([row[0] for row in EXHIBITS]),
+              "EXHIBIT_COUNT": str(len(EXHIBITS)),
               "EXHIBIT_PANELS": "\n".join(panels),
               "EXHIBIT_STYLES": "\n  ".join(f'<link rel="stylesheet" href="./assets/{slug}.css">'
                                             for slug in ("orbit", *EXTRA_PANELS)),
@@ -87,4 +79,45 @@ def write_home_preview(stage, root, categories, catalogue):
                               .replace("<", "\\u003c").replace(">", "\\u003e")}
     for key, value in tokens.items():
         page = page.replace("{{" + key + "}}", value)
-    (stage / "v2/index.html").write_text(page, encoding="utf-8")
+    preview = stage / "v2"
+    asset_dir = preview / "assets"
+    asset_dir.mkdir(parents=True, exist_ok=True)
+
+    def version_asset(match):
+        name = match.group("name")
+        contents = (root / "v2" / "assets" / name).read_bytes()
+        stem, suffix = name.rsplit(".", 1)
+        filename = f"{stem}.{sha256(contents).hexdigest()[:12]}.{suffix}"
+        (asset_dir / filename).write_bytes(contents)
+        return match.group("attribute") + "./assets/" + filename
+
+    page = re.sub(r'(?P<attribute>(?:src|href)=")\./assets/(?P<name>[\w-]+\.(?:js|css))(?=")',
+                  version_asset, page)
+    for route in (None, *EXHIBITS):
+        selected, title, hero_lead, hero_accent, hero_intro = route or EXHIBITS[0]
+        prefix = "../" if route else "./"
+        folder = preview / (selected if route else "")
+        folder.mkdir(exist_ok=True)
+        tabs, choices = [], []
+        for slug, label, lead, accent, intro in EXHIBITS:
+            active = slug == selected
+            attrs = " ".join(f'data-{key}="{escape(value, quote=True)}"'
+                             for key, value in (("lead", lead), ("accent", accent), ("intro", intro)))
+            tabs.append(f'<a href="{prefix}{slug}/" role="tab" id="dd-tab-{slug}" data-desk-tab="{slug}" '
+                        f'aria-controls="dd-{slug}" aria-selected="{str(active).lower()}" {attrs}>{escape(label)}</a>')
+            choices.append(f'<option value="{slug}"{" selected" if active else ""}>{escape(label)}</option>')
+        view_tokens = {
+            "LEAD": escape(hero_lead), "ACCENT": escape(hero_accent), "INTRO": escape(hero_intro),
+            "TITLE": f"{escape(title)} · CoolCode.ca" if route else "CoolCode.ca · Interactive homepage preview",
+            "ROOT_PREFIX": prefix, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": "".join(choices),
+        }
+        html = page.replace('="./assets/', f'="{prefix}assets/')
+        for key, value in view_tokens.items():
+            html = html.replace("{{" + key + "}}", value)
+
+        def show_route(match):
+            return match[1] + ("" if match[2] == selected else " hidden") + ">"
+
+        html = re.sub(r'(<section id="dd-([a-z]+)" role="tabpanel" aria-labelledby="dd-tab-\2")(?: hidden)?>',
+                      show_route, html)
+        (folder / "index.html").write_text(html, encoding="utf-8")
