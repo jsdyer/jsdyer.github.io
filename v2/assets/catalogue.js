@@ -1,0 +1,130 @@
+(() => {
+  "use strict";
+  const dir = document.getElementById("directory");
+  const search = document.getElementById("tool-search");
+  if (!dir || !search) return;
+
+  const { topics, tools } = JSON.parse(dir.querySelector("#directory-data").textContent);
+  const list = dir.querySelector("#directory-results");
+  const status = dir.querySelector("#directory-status");
+  const subject = dir.querySelector("#directory-topic");
+  const pageSelect = dir.querySelector("#directory-page");
+  const pager = dir.querySelector("#directory-pager");
+  const previous = dir.querySelector("#directory-prev");
+  const next = dir.querySelector("#directory-next");
+  const reset = dir.querySelector("#directory-reset");
+  const directorySearch = dir.querySelector("#directory-query");
+  const modeButtons = [...dir.querySelectorAll("[data-mode]")];
+  const pageSize = 4;
+  const clean = text => text.normalize("NFKD").replace(/\p{M}/gu,"").toLocaleLowerCase("en-CA")
+    .replace(/[^\p{L}\p{N}]+/gu," ").trim();
+  const entries = tools.map((tool, order) => {
+    const name = clean(tool.name);
+    const task = clean(tool.task);
+    const terms = clean([tool.id, tool.tags, topics[tool.topic], tool.description,
+      tool.requires || "", ...(tool.examples || []).map(([title]) => title)].join(" "));
+    return {tool, order, name, task, id: clean(tool.id), haystack: [name, task, terms].join(" ")};
+  });
+  let mode = "all", page = 1;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+  function link(text, url) {
+    const anchor = element("a", text);
+    anchor.href = url;
+    return anchor;
+  }
+  function card({tool}, terms) {
+    const installView = mode === "install" || !tool.browser;
+    const item = element("li", "", "dir-card");
+    const category = element("span", topics[tool.topic], "dir-topic");
+    if (installView) category.append(document.createTextNode(" · Install yourself"));
+    const title = element("h3");
+    title.append(link(tool.name, installView ? tool.install : tool.url));
+    item.append(category, title, element("p", tool.description));
+    if (installView && tool.requires) item.append(element("small", tool.requires, "dir-requires"));
+    if (!installView && terms.length && tool.examples) {
+      const example = tool.examples.map(([label, url]) => ({label, url,
+        hits: terms.filter(term => clean(label).includes(term)).length
+      })).sort((a,b) => b.hits - a.hits)[0];
+      if (example.hits) {
+        const detail = element("div", "", "dir-example");
+        detail.append(link(example.label, example.url));
+        item.append(detail);
+      }
+    }
+    if (!installView && tool.install) {
+      const install = element("div", "", "dir-example");
+      install.append(link("Installation guide", tool.install));
+      item.append(install);
+    }
+    return item;
+  }
+  function render() {
+    const phrase = clean(search.value);
+    const words = phrase ? phrase.split(" ") : [];
+    const condensed = phrase.replaceAll(" ", "");
+    const matches = entries.filter(entry => {
+      const t = entry.tool;
+      return (!subject.value || t.topic === subject.value)
+        && (mode !== "install" || t.install) && (mode !== "browser" || t.browser)
+        && words.every(w => entry.haystack.includes(w));
+    });
+    if (words.length) {
+      const score = e => (e.name === phrase || e.id === condensed ? 100 : 0)
+        + (e.name.includes(phrase) ? 25 : 0) + (e.task.includes(phrase) ? 12 : 0)
+        + words.reduce((sum,w) => sum + (e.name.includes(w) ? 3 : 0) + (e.task.includes(w) ? 2 : 0),0);
+      matches.sort((a,b) => score(b) - score(a) || a.order - b.order);
+    }
+    const pages = Math.ceil(matches.length / pageSize);
+    page = Math.min(Math.max(1, page), Math.max(1, pages));
+    const start = (page-1) * pageSize;
+    list.replaceChildren(...matches.slice(start,start+pageSize).map(e => card(e, words)));
+    list.hidden = !matches.length;
+    dir.querySelector("#directory-empty").hidden = Boolean(matches.length);
+    const count = matches.length.toLocaleString("en-CA");
+    status.textContent = matches.length
+      ? `Showing ${start+1}–${Math.min(start+pageSize,matches.length)} of ${count} ${matches.length===1?"tool":"tools"}`
+      : "0 tools";
+    reset.hidden = !(search.value || subject.value || mode !== "all");
+    for (const button of modeButtons) button.setAttribute("aria-pressed", String(button.dataset.mode === mode));
+    pager.hidden = pages < 2;
+    previous.disabled = page === 1;
+    next.disabled = page === pages || !pages;
+    if (pageSelect.length !== pages) {
+      pageSelect.replaceChildren(...Array.from({length:pages},(_,i) => new Option(String(i+1),String(i+1))));
+    }
+    pageSelect.value = String(page);
+    dir.querySelector("#directory-total-pages").textContent = "of " + pages;
+  }
+
+  for (const field of [search, directorySearch]) {
+    field.addEventListener("input", () => {
+      const otherField = field === search ? directorySearch : search;
+      otherField.value = field.value;
+      page = 1;
+      render();
+    });
+  }
+  search.form?.addEventListener("submit", event => {
+    event.preventDefault(); page=1; render();
+    dir.querySelector("#directory-heading").focus({preventScroll:true});
+    dir.scrollIntoView({block:"start"});
+  });
+  subject.addEventListener("change", () => { page=1; render(); });
+  for (const button of modeButtons) button.addEventListener("click", () => {
+    mode=button.dataset.mode; page=1; render();
+  });
+  reset.addEventListener("click", () => {
+    search.value=""; directorySearch.value=""; subject.value=""; page=1; mode="all"; render(); directorySearch.focus();
+  });
+  previous.addEventListener("click", () => { page--; render(); if(previous.disabled) next.focus(); });
+  next.addEventListener("click", () => { page++; render(); if(next.disabled) previous.focus(); });
+  pageSelect.addEventListener("change", () => { page=Number(pageSelect.value); render(); });
+  render();
+  dir.querySelector("#directory-controls").hidden = false;
+})();

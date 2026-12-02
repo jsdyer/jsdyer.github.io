@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>CoolCode.ca · Interactive homepage preview</title>
+  <meta name="description" content="Try three public-data tools on the homepage and find more Canadian calculators, maps and searchable records.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/home.css">
+  <link rel="stylesheet" href="./assets/desk.css">
+  <link rel="stylesheet" href="./assets/catalogue.css">
+  <script defer src="./assets/desk.js"></script>
+  <script defer src="./assets/catalogue.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="frame">
+    <header class="mast">
+      <a class="brand" href="#top" aria-label="CoolCode.ca homepage preview"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a class="nav-notes" href="https://coolcode.ca/field-notes/">Field Notes</a></nav>
+      <span class="visibility">Unlisted preview</span>
+    </header>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Explore<br> <em>public data.</em></h1>
+          <p class="intro">Turn an orbit clock, compare grocery prices or see which way buses fill up at rush hour.</p>
+        </div>
+        <div class="instrument-slot"><section id="data-desk" class="data-desk" aria-label="Interactive data explorer">
+  <div class="dd-top" role="tablist" aria-label="Choose a data explorer">
+    <button type="button" id="dd-tab-orbit" role="tab" aria-selected="true" aria-controls="dd-orbit" data-desk-tab="orbit">Orbit clock</button>
+    <button type="button" id="dd-tab-prices" role="tab" aria-selected="false" aria-controls="dd-prices" tabindex="-1" data-desk-tab="prices">Grocery prices</button>
+    <button type="button" id="dd-tab-bus" role="tab" aria-selected="false" aria-controls="dd-bus" tabindex="-1" data-desk-tab="bus">Rush hour</button>
+  </div>
+  <section id="dd-orbit" role="tabpanel" aria-labelledby="dd-tab-orbit">
+    <div class="dd-face">
+      <div class="dd-orbit-art">
+        <svg id="dd-sky" viewBox="0 0 340 200" role="img" aria-label="Earth and the selected planet advance around separate illustrative rings as elapsed time changes.">
+          <defs>
+            <radialGradient id="dd-sunhalo"><stop offset="0" stop-color="#ffe2a7" stop-opacity=".8"/><stop offset=".22" stop-color="#eda660" stop-opacity=".25"/><stop offset="1" stop-color="#d89f65" stop-opacity="0"/></radialGradient>
+            <pattern id="dd-skygrid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0v29" fill="none" stroke="#72a8a0" stroke-opacity=".10" stroke-width=".7"/></pattern>
+          </defs>
+          <rect width="340" height="200" fill="url(#dd-skygrid)"/>
+          <g fill="#cee5d6" opacity=".65" id="dd-stars"></g>
+          <g transform="translate(166 104) rotate(-19)" fill="none">
+            <ellipse rx="139" ry="65" stroke="#a2d6c4" stroke-width="1.5"/>
+            <ellipse rx="88" ry="41" stroke="#e7ae7a" stroke-width="1.5"/>
+            <path d="M0 -74V-69 M0 69v5 M-148 0h5 M143 0h5" stroke="#b8d4c9"/>
+            <ellipse rx="149" ry="72" stroke="#69948a" stroke-width=".65" stroke-dasharray="1 6"/>
+          </g>
+          <circle cx="166" cy="104" r="29" fill="url(#dd-sunhalo)"/>
+          <circle cx="166" cy="104" r="4.5" fill="#ffdd9f"/>
+          <g id="dd-earth-mark" transform="translate(144.84 42.54)"><circle r="8" fill="none" stroke="#b0e8cb" opacity=".3"/><circle r="4.3" fill="#c0f1d4"/></g>
+          <g id="dd-planet-mark" transform="translate(86.65 139.26)"><circle r="8" fill="none" stroke="#ffbe85" opacity=".35"/><circle r="4.3" fill="#ffbd82"/></g>
+        </svg>
+        <div class="dd-legend"><span><i class="dd-dot mint"></i>Earth</span><span><i class="dd-dot amber"></i><span id="dd-legend-planet">Kepler-1869 b</span></span></div>
+      </div>
+      <div class="dd-reading">
+        <label class="dd-field">Compare with Earth<select id="dd-planet"><option value="kepler-1869-b">Kepler-1869 b</option></select></label>
+        <p class="dd-big"><strong id="dd-turns">44.72</strong><span>planet orbits</span></p>
+        <p class="dd-detail">One orbit takes <b id="dd-period">8.17</b> Earth days.</p>
+      </div>
+    </div>
+    <div class="dd-controls">
+      <button id="dd-play" class="dd-play" type="button" aria-label="Play orbit clock"><span aria-hidden="true">▶</span><span>Play</span></button>
+      <label class="dd-range"><span>Elapsed time <output id="dd-elapsed">365.25 days</output></span><input type="range" id="dd-clock" min="0" max="365.25" step="0.25" value="365.25"></label>
+    </div>
+    <div class="dd-bottom"><span>NASA Exoplanet Archive · Rings schematic</span><a id="dd-planet-link" href="https://coolcode.ca/planetpapers/records/planets/kepler-1869-b/#orbit-clock">Planet record</a></div>
+  </section>
+  <section id="dd-prices" role="tabpanel" aria-labelledby="dd-tab-prices" hidden>
+    <div class="dd-face">
+      <div class="dd-chart-wrap"><svg id="dd-price-chart" viewBox="0 0 340 200" role="img" aria-label="Monthly average retail prices in British Columbia and Nova Scotia"></svg>
+        <div class="dd-legend"><span><i class="dd-dot mint"></i>British Columbia</span><span><i class="dd-dot amber"></i>Nova Scotia</span></div></div>
+      <div class="dd-reading">
+        <label class="dd-field">Grocery item<select id="dd-product"></select></label>
+        <div class="dd-pair"><p><span>British Columbia</span><strong id="dd-price-bc"></strong></p><p><span>Nova Scotia</span><strong id="dd-price-ns"></strong></p></div>
+      </div>
+    </div>
+    <div class="dd-controls"><label class="dd-range"><span>Compare a month <output id="dd-month-label"></output></span><input type="range" id="dd-month" min="0" max="11" step="1" value="11"></label></div>
+    <div class="dd-bottom"><span>Statistics Canada · Average retail price (CAD)</span><a id="dd-price-link" href="https://coolcode.ca/priceatlas/">Price history</a></div>
+  </section>
+  <section id="dd-bus" role="tabpanel" aria-labelledby="dd-tab-bus" hidden>
+    <div class="dd-face">
+      <div class="dd-chart-wrap"><svg id="dd-bus-chart" viewBox="0 0 340 200" role="img" aria-label="Peak load factors for the morning and afternoon by direction"></svg>
+        <div class="dd-legend"><span><i class="dd-dot mint"></i><span id="dd-bus-a"></span></span><span><i class="dd-dot amber"></i><span id="dd-bus-b"></span></span></div></div>
+      <div class="dd-reading">
+        <label class="dd-field">Metro Vancouver route<select id="dd-route"></select></label>
+        <p class="dd-big"><strong id="dd-lead"></strong><span id="dd-leader"></span></p>
+        <p class="dd-detail" id="dd-points"></p>
+      </div>
+    </div>
+    <div class="dd-controls"><span class="dd-unit">Inspect peak</span><div class="dd-toggle" role="group" aria-label="Inspect peak"><button type="button" data-peak="0" aria-pressed="true">Morning</button><button type="button" data-peak="1" aria-pressed="false">Afternoon</button></div></div>
+    <div class="dd-bottom"><span>TransLink · Fall 2025 weekdays</span><a id="dd-bus-link" href="https://coolcode.ca/routemirror/">Route record</a></div>
+  </section>
+</section>
+</div>
+        <div class="finder">
+          <form id="home-search" role="search" aria-label="Search CoolCode tools" action="#directory">
+            <label for="tool-search">Find a tool</label>
+            <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
+          </form>
+          <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a>
+        </div>
+      </section>
+      <section id="visual-tools" class="shelf" aria-labelledby="shelf-title">
+        <div class="shelf-heading"><h2 id="shelf-title">More visual tools</h2><a href="https://coolcode.ca/topics/visual-data-tools/">View the gallery</a></div>
+        <div class="visual-row"><a class="visual-card" href="https://coolcode.ca/torontofireplates/results/front-street-rail-yards/"><img src="./assets/photos/torontofireplates.webp" alt="" width="480" height="270"><span class="visual-text"><small>Historical maps</small><h3>Toronto’s rail yards, 1884 and 1890</h3></span></a>
+<a class="visual-card" href="https://coolcode.ca/weatherarchive/weather-loom/"><img src="./assets/photos/weatherarchive.webp" alt="" width="480" height="270"><span class="visual-text"><small>Weather</small><h3>Compare 25 Halifax winters</h3></span></a>
+<a class="visual-card" href="https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&amp;b=Saskatchewan%2FMoose+Jaw&amp;year=2024-2025"><img src="./assets/photos/prairiegrain.webp" alt="" width="480" height="270"><span class="visual-text"><small>Agriculture</small><h3>What filled these grain bins?</h3></span></a></div>
+      </section>
+      <section id="directory" class="dir" aria-labelledby="directory-heading">
+  <div class="dir-heading"><h2 id="directory-heading" tabindex="-1">Tool directory</h2>
+    <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{COUNT}} tools</p>
+  </div>
+  <div class="dir-controls" id="directory-controls" hidden>
+    <label class="dir-query"><span class="dir-visually-hidden">Search the directory</span><input id="directory-query" type="search" placeholder="Search the directory" autocomplete="off"></label>
+    <div class="dir-mode" role="group" aria-label="How to use the tool">
+      <button type="button" data-mode="all" aria-pressed="true">All tools</button>
+      <button type="button" data-mode="browser" aria-pressed="false">In browser</button>
+      <button type="button" data-mode="install" aria-pressed="false">Install yourself</button>
+    </div>
+    <label class="dir-select"> <span class="dir-visually-hidden">Filter by subject</span>
+      <select id="directory-topic"><option value="">All subjects</option>{{TOPICS}}</select>
+    </label>
+    <button type="button" id="directory-reset" class="dir-reset" hidden>Clear filters</button>
+  </div>
+  <ul id="directory-results" class="dir-results">{{INITIAL}}</ul>
+  <p id="directory-empty" class="dir-empty" hidden>No matching tools. Try a broader search or clear the filters.</p>
+  <nav class="dir-pager" id="directory-pager" aria-label="Tool directory pages" hidden>
+    <button type="button" id="directory-prev">Previous</button>
+    <label>Page <select id="directory-page" aria-label="Go to results page"></select> <span id="directory-total-pages"></span></label>
+    <button type="button" id="directory-next">Next</button>
+  </nav>
+  <noscript><p><a href="https://coolcode.ca/#workbench">Browse the complete public tool catalogue</a></p></noscript>
+  <script type="application/json" id="directory-data">{{DATA}}</script>
+</section>
+
+    </main>
+    <footer>
+      <p><b>CoolCode.ca</b> · An independent Canadian project by Jeffrey Dyer</p>
+      <nav aria-label="Project information"><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="https://coolcode.ca/">Current homepage</a></nav>
+    </footer>
+  </div>
+</body>
+</html>

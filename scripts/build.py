@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
+from home_preview import write_home_preview
 from measurement import unlisted_tools
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,7 +26,7 @@ DATA_MODES = {
 RESULT_SEGMENT = r"[a-z0-9]+(?:[.-][a-z0-9]+)*"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
-PUBLIC_PATHS = {"admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
+PUBLIC_PATHS = {"v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
 RESERVED = PUBLIC_PATHS | {"datasets", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
@@ -649,6 +650,7 @@ def build(root=ROOT):
         repositories = json.loads((root / "data/operations/repositories.json").read_text(encoding="utf-8"))
         result_template = result_template.replace("{{RESULT_SCHEDULES}}", render_result_schedules(tools, repositories))
         (result_dir / "index.html").write_text(result_template.replace("{{RESULTS}}", "\n".join(result_sections)), encoding="utf-8")
+        write_home_preview(stage, root, categories, tools)
         write_topics(stage, tools, root)
         write_search_files(stage, tools)
         require((stage / "CNAME").read_text().strip() == "coolcode.ca", "Keep the CoolCode custom domain")
