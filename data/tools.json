@@ -3538,7 +3538,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-01 18:27 UTC",
+          "value": "2026-12-02 02:27 UTC",
           "precision": "minute",
           "count_at": {
             "path": [
@@ -4663,7 +4663,7 @@
           "path": [
             "latest"
           ],
-          "value": "2026-11-30"
+          "value": "2026-12-01"
         }
       ]
     },
@@ -5977,8 +5977,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-01 20:26 UTC",
-          "count": 84
+          "value": "2026-12-02 02:15 UTC",
+          "count": 86
         },
         {
           "url": "https://coolcode.ca/forecastreceipt/data/index.json",
@@ -5993,7 +5993,7 @@
             "unit": "forecast points"
           },
           "value": "2026-11-19",
-          "count": 3360
+          "count": 3440
         }
       ]
     },
@@ -8212,8 +8212,8 @@
             ],
             "unit": "trace observations"
           },
-          "value": "2026-11-28",
-          "count": 32122
+          "value": "2026-11-30",
+          "count": 34479
         },
         {
           "url": "https://coolcode.ca/boomerang-meter/data/status.json",
@@ -8221,7 +8221,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-11-30"
+          "value": "2026-12-02"
         }
       ]
     },
@@ -8721,7 +8721,8 @@
             "unit": "saved receipts"
           },
           "value": "2026-12-01 21:09 UTC",
-          "count": 15799
+          "count": 15799,
+          "unavailable": true
         }
       ]
     },
@@ -8784,8 +8785,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-01 20:41 UTC",
-          "count": 263
+          "value": "2026-12-02 03:11 UTC",
+          "count": 289
         }
       ]
     },
@@ -8835,8 +8836,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-01 20:26 UTC",
-          "count": 270
+          "value": "2026-12-02 03:26 UTC",
+          "count": 283
         }
       ]
     },
@@ -9260,8 +9261,8 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-01 21:30 UTC",
-          "count": 30
+          "value": "2026-12-02 03:25 UTC",
+          "count": 29
         }
       ]
     },
@@ -9412,8 +9413,8 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-01 20:40 UTC",
-          "count": 1456
+          "value": "2026-12-02 03:05 UTC",
+          "count": 1508
         }
       ]
     },
@@ -10546,7 +10547,7 @@
             "lastSuccessfulAt"
           ],
           "precision": "minute",
-          "value": "2026-12-01 07:53 UTC"
+          "value": "2026-12-02 00:17 UTC"
         }
       ]
     },
@@ -10613,7 +10614,7 @@
             "capturedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-01 20:29 UTC"
+          "value": "2026-12-02 02:54 UTC"
         }
       ]
     },
@@ -10719,7 +10720,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-01 21:24 UTC",
+          "value": "2026-12-02 02:49 UTC",
           "count": 1600
         }
       ]
@@ -10771,8 +10772,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-01 20:24 UTC",
-          "count": 946
+          "value": "2026-12-02 02:35 UTC",
+          "count": 969
         }
       ]
     },
@@ -10879,8 +10880,8 @@
             "measure": "length",
             "unit": "reports"
           },
-          "value": "2026-12-01 21:17 UTC",
-          "count": 1222
+          "value": "2026-12-02 02:50 UTC",
+          "count": 1246
         }
       ]
     },
@@ -11602,8 +11603,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-01 21:00 UTC",
-          "count": 881
+          "value": "2026-12-02 02:55 UTC",
+          "count": 749
         },
         {
           "label": "Network",
@@ -11611,7 +11612,7 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-01"
+          "value": "2026-12-02"
         }
       ]
     },
@@ -11708,7 +11709,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-01 20:40 UTC",
+          "value": "2026-12-02 03:08 UTC",
           "count": 4
         }
       ]
@@ -11935,7 +11936,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-01 20:58 UTC",
+          "value": "2026-12-02 02:53 UTC",
           "count": 1037
         },
         {
@@ -12554,7 +12555,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-01 21:10 UTC",
+          "value": "2026-12-02 03:14 UTC",
           "count": 230
         }
       ]
@@ -13813,7 +13814,7 @@
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-12-01 11:14 UTC"
+          "value": "2026-12-02 00:57 UTC"
         }
       ],
       "cadence": "Weekdays"
