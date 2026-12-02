@@ -748,7 +748,7 @@
           ],
           "label": "Oldest rolling case retrieval",
           "precision": "minute",
-          "value": "2026-12-02 04:33 UTC"
+          "value": "2026-12-02 04:34 UTC"
         },
         {
           "url": "https://coolcode.ca/blockedorgone/snapshots.json",
@@ -1137,7 +1137,7 @@
             "unit": "KEV entries",
             "measure": "length"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 1810
         },
         {
@@ -7232,7 +7232,7 @@
             ],
             "unit": "monthly comparison groups"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-02",
           "count": 9645
         },
         {
@@ -7597,7 +7597,7 @@
             ],
             "unit": "registered ASNs"
           },
-          "value": "2026-11-29",
+          "value": "2026-11-30",
           "count": 2534
         },
         {
@@ -7606,7 +7606,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-01"
+          "value": "2026-12-02"
         }
       ]
     },
@@ -9440,7 +9440,7 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-02 03:25 UTC",
+          "value": "2026-12-02 04:31 UTC",
           "count": 29
         }
       ]
@@ -10899,7 +10899,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-02 02:49 UTC",
+          "value": "2026-12-02 03:54 UTC",
           "count": 1600
         }
       ]
@@ -11059,8 +11059,8 @@
             "measure": "length",
             "unit": "reports"
           },
-          "value": "2026-12-02 02:50 UTC",
-          "count": 1246
+          "value": "2026-12-02 03:55 UTC",
+          "count": 1250
         }
       ]
     },
@@ -11569,7 +11569,7 @@
             "measure": "length",
             "unit": "cached years"
           },
-          "value": "2026-12-01 09:22 UTC",
+          "value": "2026-12-02 04:22 UTC",
           "count": 4
         }
       ]
@@ -11782,8 +11782,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-02 02:55 UTC",
-          "count": 749
+          "value": "2026-12-02 04:35 UTC",
+          "count": 558
         },
         {
           "label": "Network",
@@ -12115,7 +12115,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-02 02:53 UTC",
+          "value": "2026-12-02 03:59 UTC",
           "count": 1037
         },
         {
@@ -12535,7 +12535,7 @@
             ],
             "unit": "projects"
           },
-          "value": "2026-12-01 16:43 UTC",
+          "value": "2026-12-02 04:31 UTC",
           "count": 64
         }
       ]
@@ -12753,7 +12753,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-02 03:14 UTC",
+          "value": "2026-12-02 04:11 UTC",
           "count": 230
         }
       ]
@@ -13006,7 +13006,7 @@
           ],
           "label": "Nova Scotia fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-01 21:24 UTC"
+          "value": "2026-12-02 04:29 UTC"
         },
         {
           "url": "https://coolcode.ca/fuelwindow/data/prices.json",
@@ -13017,7 +13017,7 @@
           ],
           "label": "PEI fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-01 21:24 UTC"
+          "value": "2026-12-02 04:29 UTC"
         },
         {
           "label": "Monthly city gasoline prices checked",
@@ -13032,7 +13032,7 @@
             ],
             "unit": "cities and urban areas"
           },
-          "value": "2026-12-01 21:24 UTC",
+          "value": "2026-12-02 04:29 UTC",
           "count": 18
         },
         {
@@ -13046,7 +13046,7 @@
           ],
           "label": "New Brunswick fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-01 21:24 UTC"
+          "value": "2026-12-02 04:29 UTC"
         }
       ],
       "cadence": "Twice daily"
@@ -15925,7 +15925,7 @@
             ],
             "unit": "care locations"
           },
-          "value": "2026-12-02 04:14 UTC",
+          "value": "2026-12-02 04:17 UTC",
           "count": 2011
         },
         {
@@ -15941,7 +15941,7 @@
             ],
             "unit": "matched care homes"
           },
-          "value": "2026-12-02 04:15 UTC",
+          "value": "2026-12-02 04:18 UTC",
           "count": 116
         }
       ]
