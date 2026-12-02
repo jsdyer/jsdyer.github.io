@@ -2609,7 +2609,8 @@
       "electronics",
       "VIN",
       "used car",
-      "vehicle recall"
+      "vehicle recall",
+      "used vehicle"
     ],
     "icon": "shield-alert",
     "url": "/recallradar/",
@@ -2634,6 +2635,21 @@
           },
           "value": "2026-12-02",
           "count": 34456
+        },
+        {
+          "url": "https://coolcode.ca/recallradar/car-seats/notices.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Child-seat notices checked",
+          "count_at": {
+            "path": [
+              "notices"
+            ],
+            "unit": "reviewed notices"
+          },
+          "value": "2026-12-02",
+          "count": 6
         }
       ],
       "cadence": "Daily current notices; weekly child-seat source check; historical vehicle archive refreshed manually"
@@ -2659,12 +2675,17 @@
       {
         "title": "2011 BMW X3 Canadian campaign records and manufacturer VIN check",
         "path": "vehicle-history/bmw-x3-2011/"
+      },
+      {
+        "path": "car-seats/",
+        "title": "Match a Canadian car seat recall by model and manufacture date"
       }
     ],
     "result_directory": {
       "path": "records/",
       "title": "Canadian consumer product recall topics",
       "additional_paths": [
+        "car-seats/",
         "vehicle-history/"
       ]
     }
@@ -2681,7 +2702,9 @@
       "computing",
       "networking",
       "electronics",
-      "photography"
+      "photography",
+      "historical grants",
+      "patent stamps"
     ],
     "icon": "lightbulb",
     "url": "/patentattic/",
@@ -2714,7 +2737,22 @@
       "note": "Search 3016489 to inspect the Gearing System application in the November 17, 2026 pre-grant edition, or G01S to find applications in its IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Patent Application Search"
+    "task_label": "Canadian Patent Application Search",
+    "use_cases": [
+      {
+        "path": "date-my-find/",
+        "title": "Look up a stamped patent number"
+      },
+      {
+        "path": "date-my-find/robertson-screw/",
+        "title": "Robertson screw, Canadian patent 116463"
+      },
+      {
+        "path": "date-my-find/woodward-evans-light/",
+        "title": "Woodward and Evans electric light, Canadian patent 3738"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "trailglass",
@@ -2825,8 +2863,13 @@
       {
         "path": "comparisons/toronto-montreal-snowfall/",
         "title": "Snowfall in Toronto and Montréal"
+      },
+      {
+        "path": "groundhog/",
+        "title": "Shubenacadie Sam’s predictions and six weeks of observed weather"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "spectrumatlas",
@@ -3264,6 +3307,21 @@
           },
           "value": "2026-12-01",
           "count": 2053
+        },
+        {
+          "url": "https://coolcode.ca/langleychanges/data/west-kelowna-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "West Kelowna permits checked",
+          "count_at": {
+            "path": [
+              "permit_count"
+            ],
+            "unit": "identified permit files"
+          },
+          "value": "2026-12-02",
+          "count": 1376
         }
       ]
     },
@@ -3271,7 +3329,14 @@
     "readme": {
       "note": "Search a street to see which permit folders were listed there, then open a folder to compare its issue date with the first and last times CoolCode saw it. Search West Kelowna by permit number or published status. Keep the city’s entry, final and expiration dates separate from the dates this tool observed its status. An issue date is unavailable from this layer."
     },
-    "task_label": "Langley Development Application and Permit Tracker"
+    "task_label": "Langley Development Application and Permit Tracker",
+    "use_cases": [
+      {
+        "path": "west-kelowna/",
+        "title": "Find West Kelowna building permit records"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "langleytrades",
@@ -4522,14 +4587,17 @@
   {
     "id": "lostcode",
     "title": "Lost Code",
-    "description": "Look up archived repository visits, branches and tags.",
+    "description": "Find software archive visits and track Canadian federal open-source repository URLs, IDs and archive flags.",
     "category": "media",
     "tags": [
       "source",
       "software",
       "heritage",
       "repositories",
-      "git"
+      "git",
+      "Canada",
+      "open source",
+      "federal repositories"
     ],
     "icon": "file-code-2",
     "url": "/lostcode/",
@@ -4537,14 +4605,40 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "live",
-      "detail": "Software Heritage supplies archived origins, crawl visits and branches for each lookup."
+      "mode": "mixed",
+      "detail": "Software Heritage supplies live archive lookups. A weekly collection matches five federal departments’ Open Resource Exchange listings with GitHub public repository records.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/lostcode/data/federal-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Federal repository collection checked",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "repositories"
+          },
+          "value": "2026-12-02 09:02 UTC",
+          "count": 25
+        }
+      ]
     },
     "readme": {
       "note": "Search a project name or public repository URL, select an archive visit, and inspect its preserved branches or tags. A visit is an archive observation; missing or partial captures do not establish whether the source survives elsewhere. The federal collection shows where each project was listed, where GitHub last observed it, and the repository ID. Open both archive searches if the recorded URLs differ."
     },
     "sync_manifest": true,
-    "task_label": "Archived Software Repository Search"
+    "task_label": "Archived Software Repository Search",
+    "use_cases": [
+      {
+        "title": "Canadian federal open-source repositories and archive histories",
+        "path": "federal-repositories/"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "unreleased",
@@ -5834,7 +5928,8 @@
     "tags": [
       "langley",
       "roads",
-      "crashes"
+      "crashes",
+      "New Westminster"
     ],
     "icon": "signpost-big",
     "url": "/crossingrecord/",
@@ -5881,8 +5976,17 @@
     "task_label": "Langley Intersection Crash History",
     "result_directory": {
       "path": "junctions/",
-      "title": "Langley intersection crash histories around completed road projects"
-    }
+      "title": "Langley intersection crash histories around completed road projects",
+      "additional_paths": [
+        "new-westminster/"
+      ]
+    },
+    "use_cases": [
+      {
+        "path": "new-westminster/",
+        "title": "New Westminster intersection crash history"
+      }
+    ]
   },
   {
     "id": "parkvisits",
@@ -6072,7 +6176,12 @@
       "postal history",
       "place names",
       "Dartmouth",
-      "Halifax"
+      "Halifax",
+      "postmasters",
+      "1874",
+      "Yukon",
+      "New Brunswick",
+      "Cape Breton"
     ],
     "icon": "map",
     "url": "/postmarkplaces/",
@@ -6096,14 +6205,14 @@
             ],
             "unit": "post offices"
           },
-          "value": "2026-11-24",
-          "count": 12
+          "value": "2026-12-02",
+          "count": 15
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings."
+      "note": "Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -6134,6 +6243,14 @@
       {
         "path": "postal-directory-1874/prince-edward-island/",
         "title": "Prince Edward Island post offices and postmasters in 1874"
+      },
+      {
+        "path": "records/archival-office-cards/",
+        "title": "Atlantic and Yukon post-office cards"
+      },
+      {
+        "path": "records/offices/pelly-fort-selkirk/",
+        "title": "Pelly and Fort Selkirk post office in Yukon Territory"
       }
     ]
   },
@@ -7574,7 +7691,11 @@
       "allocation",
       "amateur radio",
       "qualifications",
-      "call signs"
+      "call signs",
+      "TV",
+      "antenna",
+      "RF channel",
+      "true bearing"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -7631,6 +7752,21 @@
           },
           "value": "2026-12-01",
           "count": 14
+        },
+        {
+          "url": "https://coolcode.ca/spectrum-explorer/tv-transmitters/status.json",
+          "label": "Operating TV stations checked",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "TV station records"
+          },
+          "value": "2026-12-02",
+          "count": 347
         }
       ]
     },
@@ -7651,11 +7787,18 @@
       {
         "path": "amateur-call-signs/qualifications/",
         "title": "Canadian amateur radio qualifications by province and territory"
+      },
+      {
+        "path": "tv-transmitters/",
+        "title": "Find over-the-air TV channels and true bearings"
       }
     ],
     "result_directory": {
       "path": "amateur-call-signs/",
-      "title": "Amateur radio calls and provincial counts"
+      "title": "Amateur radio calls and provincial counts",
+      "additional_paths": [
+        "tv-transmitters/"
+      ]
     }
   },
   {
@@ -7965,6 +8108,21 @@
           ],
           "label": "Comparable series checked",
           "value": "2026-11-25"
+        },
+        {
+          "url": "https://coolcode.ca/housing-pulse/data/transfer-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "BC transfers checked",
+          "count_at": {
+            "path": [
+              "jurisdictions"
+            ],
+            "unit": "jurisdiction and regional district pairs"
+          },
+          "value": "2026-12-02",
+          "count": 241
         }
       ]
     },
@@ -7975,13 +8133,22 @@
     "task_label": "Canadian Rent, Earnings and Housing Construction",
     "result_directory": {
       "path": "records/",
-      "title": "Canadian apartment rents by city and housing trends by province"
+      "title": "Canadian apartment rents by city and housing trends by province",
+      "additional_paths": [
+        "bc-property-transfers/"
+      ]
     },
     "dataset": {
       "title": "Rent CPI, weekly payroll earnings and housing completions by province",
       "file": "data/context.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "bc-property-transfers/",
+        "title": "Compare Langley City and Township property transfers"
+      }
+    ]
   },
   {
     "id": "freenet-echo",
@@ -8594,7 +8761,14 @@
     "readme": {
       "note": "Compare Dalhousie email with University of Victoria OneDrive. One guide identifies the mail provider, while the other explicitly locates stored files in Canada. The MX interpreter also accepts records pasted privately. The provider comparison separates the operator’s registered office, disclosed storage countries and observed MX answers. Each field has its own dated source."
     },
-    "task_label": "Canadian Institutional Hosting Disclosures"
+    "task_label": "Canadian Institutional Hosting Disclosures",
+    "use_cases": [
+      {
+        "path": "providers/",
+        "title": "Compare Proton Mail and Tuta storage and registered offices"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "gc-domain-graveyard",
@@ -9465,7 +9639,14 @@
       "note": "Filter a root server and probe ASN. Instance names are returned TXT answers, not destinations inferred from IP geography. Province is estimated from obfuscated probe coordinates; volunteer probes are not representative of all ISP customers. The paired K-root view matches one-hour UTC windows on different dates by public probe and measurement. It reports unique instance answers, changes, ambiguity and missing evidence."
     },
     "sync_manifest": true,
-    "task_label": "DNS Root Server Locations Observed from Canada"
+    "task_label": "DNS Root Server Locations Observed from Canada",
+    "use_cases": [
+      {
+        "path": "compare/",
+        "title": "Compare K-root instance answers from Canadian probes"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "sanctionsledger",
@@ -9607,6 +9788,14 @@
           },
           "value": "2026-11-30 21:45 UTC",
           "count": 1161
+        },
+        {
+          "label": "Canada Gazette feeds checked",
+          "url": "https://coolcode.ca/oicdiary/data/gazette.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-02"
         }
       ]
     },
@@ -9614,7 +9803,14 @@
       "note": "Search a department, statute or subject and open the original order. The weekly diary identifies newly observed and changed entries. Approval date is separate from the date the order first appeared in our archive. Gazette Watch indexes the latest issues in each official RSS feed and selected tables of contents. Publication, consultation and effective dates have different meanings."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Orders in Council Search"
+    "task_label": "Canadian Orders in Council Search",
+    "use_cases": [
+      {
+        "path": "gazette/",
+        "title": "Search Canada Gazette proposals and published instruments"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "maplephish",
@@ -10279,6 +10475,21 @@
           },
           "value": "2026-11-30 17:28 UTC",
           "count": 435
+        },
+        {
+          "label": "Open-copy locations checked",
+          "url": "https://coolcode.ca/researchledger/data/open-copies.json",
+          "path": [
+            "checkedAt"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "reviewed DOIs"
+          },
+          "value": "2026-12-02",
+          "count": 5
         }
       ]
     },
@@ -10291,8 +10502,13 @@
       {
         "path": "funding-records/",
         "title": "Trace a research funder and award in Crossref"
+      },
+      {
+        "path": "open-copies/",
+        "title": "Find an open copy of a research paper by DOI"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "statusledger",
@@ -12296,7 +12512,9 @@
       "day trips",
       "gate dates",
       "recreation sites",
-      "campgrounds"
+      "campgrounds",
+      "Alberta",
+      "camping passes"
     ],
     "icon": "map",
     "url": "/parkready/",
@@ -12348,7 +12566,7 @@
     "task_label": "B.C. park advisories, gate dates and recreation campsites",
     "result_directory": {
       "path": "records/",
-      "title": "BC park visit guides and regional comparisons"
+      "title": "BC park visit guides and Alberta camping"
     },
     "dataset": {
       "title": "BC Parks protected areas, recorded facilities and published notices",
@@ -12359,6 +12577,10 @@
       {
         "title": "BC recreation sites with defined campsites",
         "path": "records/bc-recreation-campsites/"
+      },
+      {
+        "title": "Alberta public-land camping passes and campground fees",
+        "path": "records/alberta-public-land-camping/"
       }
     ]
   },
@@ -13028,6 +13250,21 @@
           },
           "value": "2026-12-02 09:17 UTC",
           "count": 230
+        },
+        {
+          "label": "Destination entry sections checked",
+          "url": "https://coolcode.ca/tripbrief/data/entry-requirements.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "reviewed destinations"
+          },
+          "value": "2026-12-02",
+          "count": 3
         }
       ]
     },
@@ -13035,7 +13272,25 @@
       "note": "Search any of the 230 destinations in Global Affairs Canada's current index, including territories. Filter by advice level or regional advisories, then open a destination to read its latest published change and the full official advice. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated. All destination details and offline briefs link to the official entry and exit section and IRCC’s Canadian entry document route. France, Japan and Mexico also have independently dated short-stay summaries for regular Canadian passports."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Travel Advisory and Itinerary Planner"
+    "task_label": "Canadian Travel Advisory and Itinerary Planner",
+    "use_cases": [
+      {
+        "path": "entry/france/",
+        "title": "Check tourist entry requirements for France"
+      },
+      {
+        "path": "entry/japan/",
+        "title": "Check tourist entry requirements for Japan"
+      },
+      {
+        "path": "entry/mexico/",
+        "title": "Check tourist entry requirements for Mexico"
+      }
+    ],
+    "result_directory": {
+      "path": "entry/",
+      "title": "Destination entry requirements and returning to Canada"
+    }
   },
   {
     "id": "halifaxnext",
@@ -13682,13 +13937,30 @@
     "data_info": {
       "mode": "snapshot",
       "detail": "Historical Vancouver and Halifax directory indexes come from Internet Archive. Vancouver Open Data supplies the City Hall parcel assessments and heritage building record.",
-      "cadence": "Monthly"
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/addresschronicle/data/city-hall.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "City Hall parcel checked",
+          "value": "2026-12-02"
+        }
+      ]
     },
     "readme": {
       "note": "Start with a street such as Granville or Barrington, then add a number or surname. OCR errors, changed street numbering and selective directory coverage can hide a match. Open the original scan and confirm the printed city heading before treating an excerpt as evidence. Trace Vancouver City Hall from heritage building 1697 to parcel 014-570-505. Compare two assessment years, with separate land and improvement figures and an official source for each year."
     },
     "sync_manifest": true,
-    "task_label": "Historical Vancouver and Halifax Address Search"
+    "task_label": "Historical Vancouver and Halifax Address Search",
+    "use_cases": [
+      {
+        "path": "vancouver-city-hall/",
+        "title": "Compare Vancouver City Hall assessments by year"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "torrentlens",
@@ -13924,7 +14196,24 @@
     "data_info": {
       "mode": "mixed",
       "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract.",
-      "cadence": "Nearby observations on demand; civil register checked weekly"
+      "cadence": "Nearby observations on demand; civil register checked weekly",
+      "probes": [
+        {
+          "label": "Civil aircraft register checked",
+          "url": "https://coolcode.ca/planehere/registration/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "type-certified marks"
+          },
+          "value": "2026-12-02",
+          "count": 19169
+        }
+      ]
     },
     "readme": {
       "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Use the registration lookup to check the common make and model for an exact current type-certified mark in the weekly Transport Canada extract. A flight callsign alone cannot supply a mark."
@@ -13933,7 +14222,10 @@
     "task_label": "Aircraft Near Me",
     "result_directory": {
       "path": "aircraft-types/",
-      "title": "Civil airliner type codes and size comparison"
+      "title": "Civil airliner type codes and size comparison",
+      "additional_paths": [
+        "registration/"
+      ]
     },
     "use_cases": [
       {
@@ -13947,6 +14239,10 @@
       {
         "path": "aircraft-types/boeing-737/",
         "title": "Boeing 737 aircraft type codes and sizes"
+      },
+      {
+        "path": "registration/",
+        "title": "Look up a Canadian civil aircraft registration"
       }
     ]
   },
@@ -17514,6 +17810,10 @@
       {
         "title": "Oak trees in Halifax’s public inventory",
         "path": "results/halifax-oak-trees/"
+      },
+      {
+        "title": "Where Edmonton records edible-fruit trees",
+        "path": "results/edmonton-edible-fruit-trees/"
       }
     ],
     "sync_manifest": true,
@@ -18132,6 +18432,10 @@
       {
         "path": "results/ziad-aboultaif-edmonton-manning/",
         "title": "Ziad Aboultaif expenses in Edmonton Manning"
+      },
+      {
+        "path": "results/sponsored-travel-2025/",
+        "title": "Search Canadian MPs’ 2025 sponsored travel"
       }
     ]
   },
@@ -18752,7 +19056,10 @@
       "compost",
       "collection schedule",
       "cart pickup",
-      "Alberta"
+      "Alberta",
+      "Halifax",
+      "Nova Scotia",
+      "holiday schedule"
     ],
     "icon": "calendar-days",
     "url": "/pickupday/",
@@ -18778,6 +19085,21 @@
           },
           "value": "2026-12-01",
           "count": 372068
+        },
+        {
+          "url": "https://coolcode.ca/pickupday/halifax/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Halifax collection areas checked",
+          "count_at": {
+            "path": [
+              "zone_count"
+            ],
+            "unit": "service polygons"
+          },
+          "value": "2026-12-02",
+          "count": 54
         }
       ]
     },
@@ -18789,7 +19111,10 @@
     },
     "result_directory": {
       "path": "results/",
-      "title": "Calgary collection days by cart colour"
+      "title": "Calgary collection days by cart colour",
+      "additional_paths": [
+        "halifax/"
+      ]
     },
     "use_cases": [
       {
@@ -18803,6 +19128,10 @@
       {
         "path": "results/calgary-black-cart-garbage/",
         "title": "Calgary black cart garbage collection days"
+      },
+      {
+        "path": "halifax/",
+        "title": "Halifax collection areas and holiday dates"
       }
     ],
     "sync_manifest": true,

@@ -23,10 +23,20 @@
         "precision": "timestamp",
         "label": "Archive directory sources checked and indexes validated",
         "max_age_seconds": 3456000
+      },
+      {
+        "url": "https://coolcode.ca/addresschronicle/data/city-hall.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "City Hall assessment and heritage sources checked",
+        "max_age_seconds": 3888000
       }
     ],
     "collection_steps": [
-      "Check archive sources and rebuild page indexes"
+      "Check archive sources and rebuild page indexes",
+      "City Hall parcel checked"
     ]
   },
   "jsdyer/aircheckdiary/refresh.yml": {
@@ -1215,6 +1225,15 @@
         "label": "Compatible rent, earnings and completions sources checked",
         "precision": "timestamp",
         "max_age_seconds": 5616000
+      },
+      {
+        "url": "https://coolcode.ca/housing-pulse/data/transfer-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "BC transfer reports checked",
+        "max_age_seconds": 3888000
       }
     ],
     "collection_steps": [
@@ -1336,7 +1355,30 @@
         ],
         "label": "Permit list checked",
         "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/langleychanges/data/applications.json",
+        "json_path": [
+          "retrieved_at"
+        ],
+        "precision": "timestamp",
+        "label": "Langley City and Township planning applications checked",
+        "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/langleychanges/data/west-kelowna-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "West Kelowna permits checked",
+        "max_age_seconds": 259200
       }
+    ],
+    "collection_steps": [
+      "Refresh all Township permit pages",
+      "West Kelowna permits checked",
+      "Refresh municipal snapshot"
     ]
   },
   "jsdyer/langleytrades/refresh.yml": {
@@ -1619,7 +1661,19 @@
         ],
         "label": "Sources checked",
         "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/oicdiary/data/gazette.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Canada Gazette issue feeds checked",
+        "max_age_seconds": 864000
       }
+    ],
+    "collection_steps": [
+      "Collect public source evidence"
     ]
   },
   "jsdyer/offshorerecords/pages.yml": {
@@ -1767,15 +1821,6 @@
         "label": "BC Parks sources checked",
         "precision": "timestamp",
         "max_age_seconds": 21600
-      },
-      {
-        "url": "https://coolcode.ca/parkready/data/recreation.json",
-        "json_path": [
-          "checked"
-        ],
-        "precision": "date",
-        "label": "B.C. recreation sites checked",
-        "max_age_seconds": 172800
       },
       {
         "url": "https://coolcode.ca/parkready/data/recreation-status.json",
@@ -2133,7 +2178,19 @@
         ],
         "precision": "timestamp",
         "label": "Crossref capture"
+      },
+      {
+        "url": "https://coolcode.ca/researchledger/data/open-copies.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "precision": "timestamp",
+        "label": "Open research copy locations checked",
+        "max_age_seconds": 864000
       }
+    ],
+    "collection_steps": [
+      "Capture the Crossref sample"
     ]
   },
   "jsdyer/restroomreach/pages.yml": {
@@ -2418,7 +2475,20 @@
         ],
         "label": "Source retrieved",
         "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/spectrum-explorer/tv-transmitters/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Operating TV transmitter inventory checked",
+        "max_age_seconds": 3456000
       }
+    ],
+    "collection_steps": [
+      "Retrieve and validate the current source edition",
+      "Refresh operating Canadian television stations"
     ]
   },
   "jsdyer/spectrumatlas/pages.yml": {
@@ -3829,7 +3899,8 @@
   },
   "jsdyer/pickupday/refresh.yml": {
     "collection_steps": [
-      "Refresh Calgary collection schedules"
+      "Refresh Calgary collection schedules",
+      "Refresh Halifax collection areas and calendar"
     ],
     "freshness": [
       {
@@ -3840,6 +3911,15 @@
         "label": "Calgary waste and recycling schedules checked",
         "precision": "timestamp",
         "max_age_seconds": 777600
+      },
+      {
+        "url": "https://coolcode.ca/pickupday/halifax/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Halifax collection areas and calendar checked",
+        "max_age_seconds": 864000
       }
     ]
   },
@@ -4029,6 +4109,70 @@
         "label": "Ontario workbooks checked",
         "max_age_seconds": 3456000
       }
+    ]
+  },
+  "jsdyer/recallradar/seat-check.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/recallradar/car-seats/notices.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Transport Canada child seat notices checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Check reviewed Transport Canada notices"
+    ]
+  },
+  "jsdyer/lostcode/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/lostcode/data/federal-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Federal repository observations checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Refresh federal repository observations"
+    ]
+  },
+  "jsdyer/tripbrief/entry-check.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/tripbrief/data/entry-requirements.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Entry requirements checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Check reviewed entry sections"
+    ]
+  },
+  "jsdyer/planehere/refresh-register.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/planehere/registration/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Transport Canada aircraft register checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Validate and project the aircraft table"
     ]
   }
 }
