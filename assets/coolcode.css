@@ -282,6 +282,7 @@ h3 { margin: .55rem 0 .7rem; font-size: clamp(1.35rem, 1.7vw, 1.65rem); letter-s
 .notes-strip { border-top: 1px solid var(--line); }
 .notes-row { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding-block: clamp(32px, 4vw, 55px); align-items: start; }
 .notes-label .code-link { margin-top: .85rem; }
+.featured-notes { display: grid; gap: 1.5rem; }
 .notes-row h3 { margin-block: .4rem .55rem; }
 .notes-row article > p:last-child { max-width: 53ch; }
 .run { border-top: 1px solid var(--line); padding-block: clamp(38px, 4.5vw, 65px); }

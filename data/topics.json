@@ -117,7 +117,7 @@
       {
         "tool": "browserreceipt",
         "label": "Look up my public IP and network",
-        "help": "Request a connection check to see the public address, network and serving edge that the website observes."
+        "help": "Request a connection check to see the public address, network and serving edge that the website observes. To see what changed after a browser update, compare two previously exported receipts on your device."
       },
       {
         "tool": "packet-detour",
@@ -1126,6 +1126,11 @@
         "tool": "rangeledger",
         "label": "What changed in my provider’s published IP ranges?",
         "help": "Choose two saved snapshots to compare the provider’s published CIDR blocks. Inspect region and service labels and the last successful retrieval before updating a local allowlist."
+      },
+      {
+        "tool": "malwarelineage",
+        "label": "How often did a malware family label appear in the saved records?",
+        "help": "Look up a family label and compare its daily observations with the number of distinct file fingerprints. Follow the provider attribution and the dates in the saved sample."
       }
     ]
   }
