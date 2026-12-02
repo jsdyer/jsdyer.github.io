@@ -684,6 +684,12 @@
         "help": "Compare employer locations in Langley City and the Township of Langley for the same industry and edition. The municipal boundaries identify different places."
       },
       {
+        "tool": "mainstreetcensus",
+        "record": "region-saskatchewan",
+        "label": "Which Saskatchewan communities have employers in my industry?",
+        "help": "Choose an industry and compare census subdivisions in the same Statistics Canada edition. Employee-size bands show the mix of smaller and larger locations."
+      },
+      {
         "tool": "businessbench",
         "record": "54192",
         "label": "What do Canadian photography businesses spend?",
@@ -918,7 +924,7 @@
       {
         "tool": "carehomeatlas",
         "label": "Find care homes by community and care type",
-        "help": "Choose the care type, then look for provincial inspection reports on the home’s profile. Check the report date alongside its publication date.",
+        "help": "Filter Manitoba’s personal care homes by health region, or open inspection reports linked to Ontario and Nova Scotia homes. The directories identify the date and source for each record.",
         "field_note": {
           "slug": "schools-care-homes-and-trade-licences",
           "label": "Work through the school, care-home and licence examples"

@@ -3,7 +3,7 @@
 Search 75 physical pages from nine issues of Statistics Canada’s *The Daily*, published from July 2001 to September 2010. The issues follow Canadian internet access and online shopping. Each PDF preserves the complete publication, including unrelated releases from the same day.
 
 <!-- coolcode:guide -->
-Search “dial-up” to compare page 2 of the July 26, 2001 issue with page 5 of the September 23, 2003 issue. Open the PDF at either page or download the matching citations.
+Search “dial-up” to compare page 2 of the July 26, 2001 issue with page 5 of the September 23, 2003 issue. Open either original PDF by page. In the 2003 activity table, compare weather searches in the Northwest Territories with Canada or choose any two areas. Asterisks identify estimates Statistics Canada flagged for their smaller samples.
 <!-- /coolcode:guide -->
 
 [Open Archive Shelf](https://coolcode.ca/archive-shelf/) · [Read the field note](https://coolcode.ca/field-notes/finding-the-dial-up-page/)
@@ -11,6 +11,10 @@ Search “dial-up” to compare page 2 of the July 26, 2001 issue with page 5 of
 Search a word or consecutive words across the collection, or narrow the search to a single issue. A public search keeps the phrase and issue in the URL so another reader can repeat it. Each result includes the passage, the page text, and a link to the physical PDF page. Download results as JSON for the entire matching set. The complete issues and links to the government originals remain available with JavaScript disabled.
 
 Choose **Your files** to search UTF-8 plain text and Markdown in your browser. Form-feed characters mark page breaks. Files, search phrases and excerpts from this collection stay in memory in the tab until you remove the files or reload. The export is a download to your device. For a persistent PDF and text collection, use the [Linux edition](../tools/archive-shelf/README.md).
+
+## Internet use by region in 2003
+
+[Compare 13 internet activities](records/internet-activities-2003/) across Canada, its ten provinces and three territories. The complete table in the HTML is transcribed from [Table 5 of Statistics Canada’s Adult Literacy and Life Skills Survey analysis](https://www150.statcan.gc.ca/n1/pub/56f0004m/2005012/tbl/tbl5-eng.htm). Preserve the cell-level reliability footnotes when editing the table. The browser reads the figures from that same table to calculate percentage-point differences. The complete table is available with JavaScript turned off. The 2003 survey covers internet users aged 16 to 65, a different population from the later internet use surveys in The Daily.
 
 ## Sources and reproduction
 

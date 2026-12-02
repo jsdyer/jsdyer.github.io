@@ -75,5 +75,28 @@ def check_archive_shelf(browser, base, screenshots):
     assert page.locator("#results li").count() == 12
     page.locator("#more").click()
     assert page.locator("#results li").count() == 24
+
+    page.goto(base + "/archive-shelf/")
+    page.get_by_role("link", name="What Canadians did online in 2003, by province and territory").click()
+    comparison = page.locator("#compared-activities")
+    weather = comparison.get_by_role("row", name="Checking the weather")
+    assert weather.locator("td").all_text_contents() == ["64.0%", "44.9%", "+19.1"]
+    page.get_by_label("First area", exact=True).select_option("sk")
+    page.get_by_label("Comparison area", exact=True).select_option("nu")
+    page.reload()
+    games = comparison.get_by_role("row", name="Playing games with others")
+    assert games.locator("td").all_text_contents() == ["14.4%*", "13.0%*", "+1.4"]
+    assert games.get_by_role("link", name="Lower reliability estimate").count() == 2
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto(base + "/archive-shelf/records/internet-activities-2003/?area=invalid&compare=ca")
+    assert page.get_by_label("First area", exact=True).input_value() == "nt"
+
+    without_js = browser.new_context(java_script_enabled=False, viewport={"width": 360, "height": 800})
+    static = without_js.new_page()
+    static.goto(base + "/archive-shelf/records/internet-activities-2003/")
+    full = static.locator("#survey-activities")
+    assert full.is_visible() and full.locator("tbody td").count() == 13 * 14
+    assert static.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    without_js.close()
     assert not errors, errors
     page.close()
