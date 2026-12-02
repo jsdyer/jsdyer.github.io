@@ -1,0 +1,93 @@
+{
+  "creator": "Chas. E. Goad",
+  "institution": "Library and Archives Canada",
+  "editions": {
+    "1884": {
+      "title": "Atlas of the city of Toronto and suburbs",
+      "catalogue": "https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?app=fonandcol&IdNumber=3825041",
+      "record": "R6990-415-2-E",
+      "pdf": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Atlas_of_the_city_of_Toronto_and_suburbs%2C_1884.pdf",
+      "sha256": "644578c8d3a5fda07cbc6abfaf9ea5b102c6273133af286a13b1a37d609f4ceb",
+      "rightsRecord": "https://commons.wikimedia.org/wiki/File:Atlas_of_the_city_of_Toronto_and_suburbs%2C_1884.pdf",
+      "rights": "Public domain in Canada and the United States; see the file's rights record."
+    },
+    "1890": {
+      "title": "Atlas of the City of Toronto and vicinity, March 1890",
+      "catalogue": "https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?app=fonandcol&IdNumber=3825030",
+      "record": "R6990-414-0-E",
+      "pdf": "https://upload.wikimedia.org/wikipedia/commons/6/66/Atlas_of_the_city_of_Toronto_and_vicinity%2C_March_1890.pdf",
+      "sha256": "52fd2f8b901603152c26e400da874702815da5b1e789c0418b5b3d3150fa0019",
+      "rightsRecord": "https://commons.wikimedia.org/wiki/File:Atlas_of_the_city_of_Toronto_and_vicinity%2C_March_1890.pdf",
+      "rights": "Public domain in Canada and the United States; see the file's rights record."
+    }
+  },
+  "processing": "Each preview is cropped from the corresponding aligned WebP in jsdyer/torontofireplates/web/maps and resized to 768 by 384 pixels using Lanczos sampling. Crop coordinates refer to those aligned images. Local offsets remain in the original map linework.",
+  "places": [
+    {
+      "slug": "front-street-rail-yards",
+      "alignment": "Street corners along Front Street, circular rail buildings and the Toronto Water Works building.",
+      "crop": [
+        200,
+        190,
+        1400,
+        790
+      ],
+      "sources": {
+        "1884": {
+          "printedPlate": 2,
+          "pdfPage": 7,
+          "alignedWebP_SHA256": "306016403982a074de249cee536ffd7879d37a078402da3cf9df3504ec310454"
+        },
+        "1890": {
+          "printedPlate": 2,
+          "pdfPage": 8,
+          "alignedWebP_SHA256": "68866da69fd6199bf6bf2aa51a6e5cdc0163e130a0aab8cea9a9ebea37c880cf"
+        }
+      }
+    },
+    {
+      "slug": "king-and-church",
+      "alignment": "Street and block corners along King, Church, Richmond and George streets.",
+      "crop": [
+        296,
+        276,
+        1140,
+        698
+      ],
+      "sources": {
+        "1884": {
+          "printedPlate": 7,
+          "pdfPage": 12,
+          "alignedWebP_SHA256": "c0aaaf06e368bed1c9184da375bfd24e92a80e8c7d3147e69edb3554ddf96678"
+        },
+        "1890": {
+          "printedPlate": 7,
+          "pdfPage": 13,
+          "alignedWebP_SHA256": "a24c30ca9254c536e0ea193dafec6cde089a904b533a9b4e843fa04a14bc38fb"
+        }
+      }
+    },
+    {
+      "slug": "toronto-island",
+      "alignment": "The Hanlan’s Point hotel, numbered lot boundaries and intersections on the island plan. Shoreline matches vary between editions.",
+      "crop": [
+        126,
+        297,
+        1136,
+        802
+      ],
+      "sources": {
+        "1884": {
+          "printedPlate": 30,
+          "pdfPage": 35,
+          "alignedWebP_SHA256": "385fd881416d2fecbdedaf571663e489e0407b74e939a3f80018304910a3212f"
+        },
+        "1890": {
+          "printedPlate": 30,
+          "pdfPage": 36,
+          "alignedWebP_SHA256": "aedc8b6671712c935c50af7c25d5d6a2a76eb700a4fc67cd6903e9a0774c4c34"
+        }
+      }
+    }
+  ]
+}

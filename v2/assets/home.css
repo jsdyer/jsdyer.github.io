@@ -69,3 +69,17 @@ footer a{white-space:nowrap}
 }
 @media(max-width:380px){.mast nav{gap:.6rem}.mast nav a{font-size:.8rem}.visual-card h3{font-size:.83rem}.visual-text{padding:.4rem}.visual-card small{display:none}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+.hero h1 { font-size:clamp(3.4rem,5.65vw,5.5rem); letter-spacing:-.054em; word-spacing:.025em; line-height:.98; }
+.hero h1 em { display:block; font-size:1.04em; line-height:1.02; }
+.intro { max-width:36ch; }
+.hero-copy { padding-block-start:.4rem; }
+@media (max-width:930px) and (min-width:721px) {
+  .hero h1 { font-size:clamp(2.8rem,5.4vw,3.45rem); }
+}
+@media (max-width:720px) {
+  .hero-copy { padding:0; }
+  .hero h1 { font-size:clamp(2.25rem,7.8vw,3.15rem); }
+  .hero h1 em { display:block; margin-left:0; }
+  .intro { max-width:52ch; }
+}

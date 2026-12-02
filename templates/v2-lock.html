@@ -1,0 +1,69 @@
+<section id="dd-lock" role="tabpanel" aria-labelledby="dd-tab-lock">
+  <div class="lk-heading">
+    <h2>Lift two boats</h2>
+    <p>Two hydraulic lift locks on Ontario’s Trent–Severn Waterway.</p>
+  </div>
+  <div class="lk-compare">
+    <div class="lk-stations">
+      <div>
+        <a href="https://coolcode.ca/lockprofile/stations/peterborough-lift-lock/">Peterborough</a>
+        <p><strong id="lk-peterborough-height">9.9 m</strong> <span>of 19.8 m</span></p>
+      </div>
+      <div>
+        <a href="https://coolcode.ca/lockprofile/stations/kirkfield-lift-lock/">Kirkfield</a>
+        <p><strong id="lk-kirkfield-height">7.5 m</strong> <span>of 14.9 m</span></p>
+      </div>
+    </div>
+    <svg id="lk-scene" viewBox="0 0 520 160" role="img" aria-labelledby="lk-title lk-desc">
+      <title id="lk-title">Two hydraulic lift chambers on a common vertical scale</title>
+      <desc id="lk-desc">Both chambers are halfway up. Peterborough has risen 9.9 metres and Kirkfield has risen 7.5 metres from their lower levels.</desc>
+      <defs>
+        <linearGradient id="lk-sky" x2="0" y2="1"><stop stop-color="#173e41"/><stop offset="1" stop-color="#234c46"/></linearGradient>
+        <linearGradient id="lk-water" x2="0" y2="1"><stop stop-color="#578e90"/><stop offset="1" stop-color="#2a6161"/></linearGradient>
+        <linearGradient id="lk-ram"><stop stop-color="#688789"/><stop offset=".45" stop-color="#c0cbc1"/><stop offset="1" stop-color="#4b7677"/></linearGradient>
+        <pattern id="lk-masonry" width="15" height="9" patternUnits="userSpaceOnUse"><rect width="15" height="9" fill="#6b7970"/><path d="M0 9h15M0 4.5h15M5 0v4.5M12 4.5V9" fill="none" stroke="#55655f" stroke-width=".8"/></pattern>
+        <g id="lk-cabin-boat" stroke-linejoin="round">
+          <path d="M-34 -9h56l13 -5 -6 12 -8 2h-42l-9 -3z" fill="currentColor" stroke="#1c3637" stroke-width="1.4"/>
+          <path d="M-22 -10v-8h7l4 -9h16l8 12h7v5z" fill="#f9edd1" stroke="#294644" stroke-width="1.4"/>
+          <path d="M-9 -24h6v7h-9zm9 0h4l4 7H0z" fill="#3f6969"/>
+          <path d="M-14 -28H7M-23 -10H22" stroke="#bdd1bd" stroke-width="1.4"/>
+          <path d="M-6 -28v-3" stroke="#e4d9be" stroke-width="1.5"/>
+        </g>
+        <g id="lk-caisson">
+          <path d="M-57 1H58v8H-57z" fill="#397f83"/><path d="M-57 1H58" stroke="#91d2d2" stroke-width="1.8"/>
+          <path d="M-60 -6v15H61V-6" fill="none" stroke="#dfce96" stroke-width="3.2" stroke-linejoin="round"/>
+          <path d="M-60 10H61l-4 4H-55z" fill="#9c946f"/><path d="M-46 10l5 3 5 -3m55 0 6 3 4 -3" fill="none" stroke="#504f43"/>
+          <use href="#lk-cabin-boat" transform="translate(0,1)"/>
+        </g>
+      </defs>
+      <rect width="520" height="160" rx="4" fill="url(#lk-sky)"/>
+      <g stroke="#749d97" stroke-opacity=".24" stroke-dasharray="2 5">
+        <path d="M30 31H510M30 81H510M30 131H510"/>
+      </g>
+      <path d="M28 31v100m-4 -100h7m-7 50h7m-7 50h7" fill="none" stroke="#a8c0b2"/>
+      <g fill="#d8e5d8" font-family="system-ui,sans-serif" font-size="11" text-anchor="end"><text x="22" y="35">20</text><text x="22" y="85">10</text><text x="22" y="135">0</text><text x="22" y="18">m</text></g>
+      <path d="M39 132H508v22H39z" fill="url(#lk-water)"/>
+      <path d="M40 132H508M44 141h17m175 3h16m12 -6h14m201 4h17" fill="none" stroke="#8ec7be" stroke-opacity=".8"/>
+      <path d="M267 14v138" stroke="#98b4a1" stroke-opacity=".3" stroke-dasharray="2 6"/>
+      <g transform="translate(149,131)" data-lock="peterborough" data-metres="19.8">
+        <path d="M-71 7V-99h8V15h-8zm136 0V-99h8V15h-8z" fill="url(#lk-masonry)" stroke="#a5ac93"/>
+        <path d="M-78 -99H78" stroke="#e4dbb6" stroke-dasharray="3 4" opacity=".82"/>
+        <rect class="lk-ram" x="-7" y="-39.5" width="14" height="57.5" fill="url(#lk-ram)"/>
+        <path d="M-17 16h34v7h-34z" fill="#a59677"/>
+        <g class="lk-lift" transform="translate(0,-49.5)" color="#ffb482"><use href="#lk-caisson"/><rect class="lk-grip" x="-61" y="-34" width="123" height="50" fill="transparent"/></g>
+      </g>
+      <g transform="translate(388,131)" data-lock="kirkfield" data-metres="14.9">
+        <path d="M-71 7v-81.5h8V15h-8zm136 0v-81.5h8V15h-8z" fill="url(#lk-masonry)" stroke="#a5ac93"/>
+        <path d="M-78 -74.5H78" stroke="#e4dbb6" stroke-dasharray="3 4" opacity=".82"/>
+        <rect class="lk-ram" x="-7" y="-27.25" width="14" height="45.25" fill="url(#lk-ram)"/>
+        <path d="M-17 16h34v7h-34z" fill="#a59677"/>
+        <g class="lk-lift" transform="translate(0,-37.25)" color="#b0e8c5"><use href="#lk-caisson"/><rect class="lk-grip" x="-61" y="-34" width="123" height="50" fill="transparent"/></g>
+      </g>
+    </svg>
+    <p class="lk-caption"><span id="lk-instruction">Both water-filled chambers are halfway up.</span> Each height starts at its lock’s lower level.</p>
+    <label class="dd-range"><span>Raise both boats <output id="lk-progress" for="lk-range">50%</output></span>
+      <input id="lk-range" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50 percent of each lock’s average lift" disabled>
+    </label>
+  </div>
+  <div class="dd-bottom"><a href="https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data">Parks Canada lift data</a><a href="https://coolcode.ca/lockprofile/#explorer">Explore Lock Profile</a></div>
+</section>

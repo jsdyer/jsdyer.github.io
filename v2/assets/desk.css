@@ -46,3 +46,19 @@
  .data-desk .dd-controls{gap:.65rem}.data-desk .dd-bottom{font-size:.72rem}
 }
 @container(max-width:330px){.data-desk .dd-top{padding:6px}.data-desk .dd-top button{padding:7px 5px;font-size:.78rem}.data-desk .dd-face{grid-template-columns:minmax(0,1.2fr) minmax(98px,.85fr)}.data-desk .dd-legend{gap:.25rem}.data-desk .dd-field{font-size:.7rem}}
+
+.data-desk .dd-top { flex-wrap:wrap; gap:2px; padding:7px; }
+.data-desk .dd-top button { flex:1 0 auto; font-size:.79rem; padding:9px 7px; }
+.visual-picker { display:none; }
+.visual-noscript { font-size:.8rem; margin:.5rem 1rem 1rem; }
+@container(max-width:535px) {
+  .data-desk .dd-top { display:none; }
+  .data-desk .visual-picker { display:flex; gap:.4rem; align-items:center; padding:.45rem .65rem; border-bottom:1px solid #42645b; background:#0a2727; }
+  .visual-picker label { display:flex; align-items:center; flex:1; gap:.6rem; min-width:0; font-size:.76rem; color:#d3e2d8; }
+  .visual-picker select { flex:1; min-width:0; padding:.4rem; min-height:38px; font-weight:650; border:1px solid #6a8579; border-radius:4px; color:#102e28; background:#c6efd1; }
+  .visual-picker button { min-height:38px; min-width:36px; color:#f3f8ef; background:#163c36; font-size:1.1rem; border:1px solid #56736a; border-radius:4px; cursor:pointer; }
+}
+@container(max-width:335px) {
+  .visual-picker label { gap:.35rem; }
+  .visual-picker label span { white-space:nowrap; font-size:.72rem; }
+}

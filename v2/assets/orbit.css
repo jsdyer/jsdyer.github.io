@@ -1,0 +1,13 @@
+/* Keep the names inside both dials readable on a narrow data desk. */
+@container (max-width: 455px) {
+  #dd-orbit .dd-face { grid-template-columns: minmax(0,1fr); gap: 0; }
+  #dd-orbit .dd-orbit-art svg { max-height: 148px; }
+  #dd-orbit .dd-reading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    align-items: center;
+    gap: .2rem .85rem;
+  }
+  #dd-orbit .dd-big { margin: 0; }
+  #dd-orbit .dd-detail { grid-column: 1/-1; }
+}

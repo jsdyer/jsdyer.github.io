@@ -1,0 +1,30 @@
+#dd-weather .wx-inside{padding:.9rem clamp(.85rem,3.4cqw,1.6rem) .35rem}
+#dd-weather .wx-header{display:flex;align-items:flex-end;justify-content:space-between;gap:.6rem;margin-bottom:.5rem}
+#dd-weather .wx-header select{min-width:0;max-width:100%}
+#dd-weather .wx-measure{margin:0;text-align:right;color:var(--dd-muted);font-size:.75rem;line-height:1.3}
+#dd-weather .wx-measure strong{display:block;margin-top:.15rem;color:var(--dd-ink);font-size:.85rem;white-space:nowrap}
+#dd-weather #wx-chart{width:100%;height:auto;max-height:234px;display:block;cursor:crosshair;touch-action:pan-y}
+#dd-weather #wx-chart text{font-family:inherit}
+#dd-weather .wx-rules path{fill:none;stroke:#658275;stroke-width:.65;stroke-dasharray:1.8 3.2}
+#dd-weather .wx-scale,#dd-weather .wx-days{fill:#c1d6c9;font-size:10px}
+#dd-weather .wx-cursor{fill:#e4ffe8;fill-opacity:.085}
+#dd-weather #wx-line{fill:none;stroke:#e8f3db;stroke-width:.85;stroke-dasharray:2 3}
+#dd-weather [data-wx-series="0"],#dd-weather [data-wx-label="0"]{color:#a4e7cd}
+#dd-weather [data-wx-series="1"],#dd-weather [data-wx-label="1"]{color:#ffc191}
+#dd-weather .wx-bars,#dd-weather .wx-station{fill:currentColor}
+#dd-weather .wx-station{font-size:14px;font-weight:650}
+#dd-weather .wx-station text:last-child{font-variant-numeric:tabular-nums;font-weight:750}
+#dd-weather .wx-zeros,#dd-weather .wx-trace,#dd-weather .wx-missing{fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+#dd-weather .wx-key{display:flex;gap:.85rem;align-items:center;color:var(--dd-muted);font-size:.7rem;line-height:1.2;margin-top:.2rem}
+#dd-weather .wx-key span{display:flex;align-items:center;gap:.33rem}
+#dd-weather .wx-key-trace{height:6px;width:6px;transform:rotate(45deg);border:1px solid currentColor}
+#dd-weather .wx-key b{font-size:.85rem;font-weight:500}
+#dd-weather .wx-range{display:block;margin:.5rem 0 .15rem}
+#dd-weather .wx-links{display:flex;gap:.3rem .8rem;flex-wrap:wrap}
+@container(max-width:370px){
+  #dd-weather .wx-inside{padding-inline:.7rem}
+  #dd-weather .wx-header{gap:.4rem}
+  #dd-weather .wx-header label{flex:1;min-width:0}
+  #dd-weather .wx-header select{width:100%}
+  #dd-weather .wx-measure strong{font-size:.76rem}
+}

@@ -7,12 +7,14 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f7f7f1">
   <title>CoolCode.ca · Interactive homepage preview</title>
-  <meta name="description" content="Try three public-data tools on the homepage and find more Canadian calculators, maps and searchable records.">
+  <meta name="description" content="Raise two boats, slide between historic Toronto maps, compare city weather and play with real records from CoolCode’s collection.">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/home.css">
   <link rel="stylesheet" href="./assets/desk.css">
+  {{EXHIBIT_STYLES}}
   <link rel="stylesheet" href="./assets/catalogue.css">
   <script defer src="./assets/desk.js"></script>
+  {{EXHIBIT_SCRIPTS}}
   <script defer src="./assets/catalogue.js"></script>
 </head>
 <body id="top">
@@ -26,37 +28,43 @@
     <main id="main">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h1 id="hero-title">Explore<br> <em>public data.</em></h1>
-          <p class="intro">Turn an orbit clock, compare grocery prices or see which way buses fill up at rush hour.</p>
+          <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
+          <p class="intro" id="experiment-intro">{{INTRO}}</p>
         </div>
         <div class="instrument-slot"><section id="data-desk" class="data-desk" aria-label="Interactive data explorer">
-  <div class="dd-top" role="tablist" aria-label="Choose a data explorer">
-    <button type="button" id="dd-tab-orbit" role="tab" aria-selected="true" aria-controls="dd-orbit" data-desk-tab="orbit">Orbit clock</button>
-    <button type="button" id="dd-tab-prices" role="tab" aria-selected="false" aria-controls="dd-prices" tabindex="-1" data-desk-tab="prices">Grocery prices</button>
-    <button type="button" id="dd-tab-bus" role="tab" aria-selected="false" aria-controls="dd-bus" tabindex="-1" data-desk-tab="bus">Rush hour</button>
+  <div class="dd-top" role="tablist" aria-label="Choose a visual">{{EXHIBIT_TABS}}</div>
+  <div class="visual-picker">
+    <label><span aria-hidden="true">{{EXHIBIT_COUNT}} visuals</span><select id="visual-choice" aria-label="Choose a visual">{{EXHIBIT_OPTIONS}}</select></label>
+    <button id="previous-visual" type="button" aria-label="Previous visual">←</button>
+    <button id="next-visual" type="button" aria-label="Next visual">→</button>
   </div>
-  <section id="dd-orbit" role="tabpanel" aria-labelledby="dd-tab-orbit">
+  {{EXHIBIT_PANELS}}
+  <section id="dd-orbit" role="tabpanel" aria-labelledby="dd-tab-orbit" hidden>
     <div class="dd-face">
       <div class="dd-orbit-art">
-        <svg id="dd-sky" viewBox="0 0 340 200" role="img" aria-label="Earth and the selected planet advance around separate illustrative rings as elapsed time changes.">
+        <svg id="dd-sky" viewBox="0 0 340 180" role="img" aria-label="Earth orbits the Sun. Kepler-1869 b orbits Kepler-1869. Both clocks show 365.25 elapsed Earth days.">
           <defs>
             <radialGradient id="dd-sunhalo"><stop offset="0" stop-color="#ffe2a7" stop-opacity=".8"/><stop offset=".22" stop-color="#eda660" stop-opacity=".25"/><stop offset="1" stop-color="#d89f65" stop-opacity="0"/></radialGradient>
-            <pattern id="dd-skygrid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0v29" fill="none" stroke="#72a8a0" stroke-opacity=".10" stroke-width=".7"/></pattern>
+            <pattern id="dd-skygrid" width="29" height="29" patternUnits="userSpaceOnUse"><path d="M29 0H0v29" fill="none" stroke="#72a8a0" stroke-opacity=".1" stroke-width=".7"/></pattern>
           </defs>
-          <rect width="340" height="200" fill="url(#dd-skygrid)"/>
+          <rect width="340" height="180" fill="url(#dd-skygrid)"/>
           <g fill="#cee5d6" opacity=".65" id="dd-stars"></g>
-          <g transform="translate(166 104) rotate(-19)" fill="none">
-            <ellipse rx="139" ry="65" stroke="#a2d6c4" stroke-width="1.5"/>
-            <ellipse rx="88" ry="41" stroke="#e7ae7a" stroke-width="1.5"/>
-            <path d="M0 -74V-69 M0 69v5 M-148 0h5 M143 0h5" stroke="#b8d4c9"/>
-            <ellipse rx="149" ry="72" stroke="#69948a" stroke-width=".65" stroke-dasharray="1 6"/>
+          <path d="M170 19v141" fill="none" stroke="#60867b" stroke-opacity=".5" stroke-dasharray="2 5"/>
+          <g fill="none" stroke-width="1.5">
+            <ellipse cx="83" cy="80" rx="64" ry="48" stroke="#a2d6c4"/>
+            <ellipse cx="257" cy="80" rx="64" ry="48" stroke="#e7ae7a"/>
           </g>
-          <circle cx="166" cy="104" r="29" fill="url(#dd-sunhalo)"/>
-          <circle cx="166" cy="104" r="4.5" fill="#ffdd9f"/>
-          <g id="dd-earth-mark" transform="translate(144.84 42.54)"><circle r="8" fill="none" stroke="#b0e8cb" opacity=".3"/><circle r="4.3" fill="#c0f1d4"/></g>
-          <g id="dd-planet-mark" transform="translate(86.65 139.26)"><circle r="8" fill="none" stroke="#ffbe85" opacity=".35"/><circle r="4.3" fill="#ffbd82"/></g>
+          <g fill="url(#dd-sunhalo)"><circle cx="83" cy="80" r="22"/><circle cx="257" cy="80" r="22"/></g>
+          <g fill="#ffdd9f"><circle cx="83" cy="80" r="4.5"/><circle cx="257" cy="80" r="4.5"/></g>
+          <g text-anchor="middle" font-family="system-ui,sans-serif">
+            <text x="83" y="104" font-size="14" fill="#f4e6c2">Sun</text>
+            <text id="dd-host" x="257" y="104" font-size="14" fill="#f4e6c2">Kepler-1869</text>
+            <text x="83" y="156" fill="#b0eacb" font-size="16">Earth</text>
+            <text id="dd-legend-planet" x="257" y="156" fill="#ffc18d" font-size="16">Kepler-1869 b</text>
+          </g>
+          <g id="dd-earth-mark" transform="translate(83 32)"><circle r="8" fill="none" stroke="#b0e8cb" opacity=".35"/><circle r="4.3" fill="#c0f1d4"/></g>
+          <g id="dd-planet-mark" transform="translate(194.08 88.79)"><circle r="8" fill="none" stroke="#ffbe85" opacity=".35"/><circle r="4.3" fill="#ffbd82"/></g>
         </svg>
-        <div class="dd-legend"><span><i class="dd-dot mint"></i>Earth</span><span><i class="dd-dot amber"></i><span id="dd-legend-planet">Kepler-1869 b</span></span></div>
       </div>
       <div class="dd-reading">
         <label class="dd-field">Compare with Earth<select id="dd-planet"><option value="kepler-1869-b">Kepler-1869 b</option></select></label>
@@ -68,7 +76,7 @@
       <button id="dd-play" class="dd-play" type="button" aria-label="Play orbit clock"><span aria-hidden="true">▶</span><span>Play</span></button>
       <label class="dd-range"><span>Elapsed time <output id="dd-elapsed">365.25 days</output></span><input type="range" id="dd-clock" min="0" max="365.25" step="0.25" value="365.25"></label>
     </div>
-    <div class="dd-bottom"><span>NASA Exoplanet Archive · Rings schematic</span><a id="dd-planet-link" href="https://coolcode.ca/planetpapers/records/planets/kepler-1869-b/#orbit-clock">Planet record</a></div>
+    <div class="dd-bottom"><span>NASA Exoplanet Archive · Ring sizes and starting positions are illustrative.</span><a id="dd-planet-link" href="https://coolcode.ca/planetpapers/records/planets/kepler-1869-b/#orbit-clock">Planet record</a></div>
   </section>
   <section id="dd-prices" role="tabpanel" aria-labelledby="dd-tab-prices" hidden>
     <div class="dd-face">
@@ -95,6 +103,7 @@
     <div class="dd-controls"><span class="dd-unit">Inspect peak</span><div class="dd-toggle" role="group" aria-label="Inspect peak"><button type="button" data-peak="0" aria-pressed="true">Morning</button><button type="button" data-peak="1" aria-pressed="false">Afternoon</button></div></div>
     <div class="dd-bottom"><span>TransLink · Fall 2025 weekdays</span><a id="dd-bus-link" href="https://coolcode.ca/routemirror/">Route record</a></div>
   </section>
+  <noscript><p class="visual-noscript">The working controls use JavaScript. <a href="https://coolcode.ca/topics/visual-data-tools/">Browse the full visual tools</a>.</p></noscript>
 </section>
 </div>
         <div class="finder">
@@ -106,10 +115,10 @@
         </div>
       </section>
       <section id="visual-tools" class="shelf" aria-labelledby="shelf-title">
-        <div class="shelf-heading"><h2 id="shelf-title">More visual tools</h2><a href="https://coolcode.ca/topics/visual-data-tools/">View the gallery</a></div>
-        <div class="visual-row"><a class="visual-card" href="https://coolcode.ca/torontofireplates/results/front-street-rail-yards/"><img src="./assets/photos/torontofireplates.webp" alt="" width="480" height="270"><span class="visual-text"><small>Historical maps</small><h3>Toronto’s rail yards, 1884 and 1890</h3></span></a>
-<a class="visual-card" href="https://coolcode.ca/weatherarchive/weather-loom/"><img src="./assets/photos/weatherarchive.webp" alt="" width="480" height="270"><span class="visual-text"><small>Weather</small><h3>Compare 25 Halifax winters</h3></span></a>
-<a class="visual-card" href="https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&amp;b=Saskatchewan%2FMoose+Jaw&amp;year=2024-2025"><img src="./assets/photos/prairiegrain.webp" alt="" width="480" height="270"><span class="visual-text"><small>Agriculture</small><h3>What filled these grain bins?</h3></span></a></div>
+        <div class="shelf-heading"><h2 id="shelf-title">A closer look</h2><a href="https://coolcode.ca/topics/visual-data-tools/">View the gallery</a></div>
+        <div class="visual-row"><a class="visual-card" href="https://coolcode.ca/torontofireplates/results/front-street-rail-yards/"><img src="./assets/photos/torontofireplates.webp" alt="" width="480" height="270"><span class="visual-text"><small>Toronto · Fire insurance maps</small><h3>Toronto’s rail yards, 1884 and 1890</h3></span></a>
+<a class="visual-card" href="https://coolcode.ca/weatherarchive/weather-loom/"><img src="./assets/photos/weatherarchive.webp" alt="" width="480" height="270"><span class="visual-text"><small>Halifax Stanfield · Weather</small><h3>25 winters at one station</h3></span></a>
+<a class="visual-card" href="https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&amp;b=Saskatchewan%2FMoose+Jaw&amp;year=2024-2025"><img src="./assets/photos/prairiegrain.webp" alt="" width="480" height="270"><span class="visual-text"><small>Saskatchewan · Grain deliveries</small><h3>Saskatoon vs. Moose Jaw</h3></span></a></div>
       </section>
       <section id="directory" class="dir" aria-labelledby="directory-heading">
   <div class="dir-heading"><h2 id="directory-heading" tabindex="-1">Tool directory</h2>
