@@ -2764,7 +2764,7 @@
   {
     "id": "weatherarchive",
     "title": "Weather Archive",
-    "description": "Compare up to 30 years of daily Canadian station weather, inspect monthly tables and export measurements with their flags.",
+    "description": "Compare rainfall, snowfall, snow depth, gusts, humidity and temperature at Canadian weather stations on matching dates. Explore source flags and download a CSV.",
     "category": "places",
     "tags": [
       "eccc",
@@ -2777,7 +2777,17 @@
       "snow",
       "temperature",
       "langley",
-      "halifax"
+      "halifax",
+      "wind gusts",
+      "snow depth",
+      "humidity",
+      "precipitation",
+      "yellowknife",
+      "whitehorse",
+      "regina",
+      "winnipeg",
+      "montréal",
+      "st. john’s"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -2786,13 +2796,31 @@
     "access": "browser",
     "data_info": {
       "mode": "live",
-      "detail": "ECCC supplies daily records and available monthly normals. The tool follows every results page for the selected stations and dates."
+      "detail": "ECCC supplies archived daily weather and available temperature normals. The explorer reads the selected stations live. Four historical comparisons publish daily tables with their ECCC sources."
     },
     "readme": {
-      "note": "Compare all of 2024 at Langley and Halifax, inspect the daily table one month at a time and download both stations in a single CSV. Blank measurements keep their place in the record."
+      "note": "Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Historical Weather by Station"
+    "task_label": "Canadian Historical Weather by Station",
+    "use_cases": [
+      {
+        "path": "comparisons/whitehorse-yellowknife-snow-depth/",
+        "title": "Snow depth in Whitehorse and Yellowknife"
+      },
+      {
+        "path": "comparisons/regina-winnipeg-wind-gusts/",
+        "title": "Wind gusts in Regina and Winnipeg"
+      },
+      {
+        "path": "comparisons/halifax-st-johns-rainfall/",
+        "title": "Rainfall in Halifax and St. John’s"
+      },
+      {
+        "path": "comparisons/toronto-montreal-snowfall/",
+        "title": "Snowfall in Toronto and Montréal"
+      }
+    ]
   },
   {
     "id": "spectrumatlas",
@@ -3685,7 +3713,7 @@
   {
     "id": "skyarchive",
     "title": "Sky Archive Explorer",
-    "description": "Find selected Hubble and Webb observations and open the original archive records.",
+    "description": "Compare selected Hubble and Webb observations by instrument, exposure and wavelength, then open their MAST previews and FITS products.",
     "category": "field-kit",
     "tags": [
       "mast",
@@ -3695,7 +3723,12 @@
       "astronomy",
       "fits",
       "images",
-      "telescope"
+      "telescope",
+      "Pillars of Creation",
+      "M16",
+      "Eagle Nebula",
+      "WFC3",
+      "exposure time"
     ],
     "icon": "sparkles",
     "url": "/skyarchive/",
@@ -3704,7 +3737,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The MAST archive supplies selected Hubble and Webb observations of five targets.",
+      "detail": "The MAST archive supplies selected Hubble and Webb observations of six targets.",
       "probes": [
         {
           "url": "https://coolcode.ca/skyarchive/catalog.json",
@@ -3712,7 +3745,7 @@
             "updated"
           ],
           "label": "Data retrieved",
-          "value": "2026-11-27",
+          "value": "2026-12-02",
           "count_at": {
             "path": [
               "records"
@@ -3720,7 +3753,7 @@
             "unit": "selected observations",
             "measure": "length"
           },
-          "count": 30
+          "count": 36
         }
       ],
       "cadence": "Weekly"
@@ -3729,7 +3762,13 @@
       "note": "Search the selected observation index, inspect a record’s dates and instruments, and request its source preview or export metadata. Use Search all of MAST for arbitrary targets; the local selection is not the full archive and individual products can require additional attribution."
     },
     "sync_manifest": true,
-    "task_label": "Hubble and Webb Observation Search"
+    "task_label": "Hubble and Webb Observation Search",
+    "use_cases": [
+      {
+        "title": "Pillars of Creation observations by Hubble and Webb",
+        "path": "pillars-of-creation/"
+      }
+    ]
   },
   {
     "id": "nasa",
@@ -11110,7 +11149,11 @@
       "postcards",
       "pamphlets",
       "NYPL",
-      "ephemera"
+      "ephemera",
+      "1890s",
+      "New York Public Library",
+      "historical menus",
+      "timeline"
     ],
     "icon": "library-big",
     "url": "/ephemeraatlas/",
@@ -11149,9 +11192,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search a word such as **railroad** or use **Canadian traces** to find mentions in titles, subjects and notes. The separate place filter searches only recorded geographic subjects and publication places, which many items lack. Open a title for its original dates, source notes, rights and NYPL scan link. **Compare** keeps two records side by side; **Save record JSON** downloads the evidence. Optional scan previews contact NYPL; all searches stay in this tab. This is a selected edition of NYPL’s **30 December 2015** public-domain metadata release, not a live search or a complete inventory of its collections. The download date is separate from the original item date. Year filters overlap recorded ranges; the chart counts each item by its earliest recorded year. Missing dates remain explicitly undated."
+      "note": "Search a word such as **railroad** or use **Canadian traces** to find mentions in titles, subjects and notes. The separate place filter searches only recorded geographic subjects and publication places, which many items lack. Open a title for its original dates, source notes, rights and NYPL scan link. **Compare** keeps two records side by side; **Save record JSON** downloads the evidence. Optional scan previews contact NYPL; all searches stay in this tab. This is a selected edition of NYPL’s **30 December 2015** public-domain metadata release, not a live search or a complete inventory of its collections. The download date is separate from the original item date. Year filters overlap recorded ranges by default. The timeline shows annual counts for a ten-year window, and groups longer periods into labelled intervals. Select a bar to see exactly the items that start in its years. Back to previous period restores the time range. Searches accept accented or unaccented spellings. Missing dates remain explicitly undated."
     },
-    "task_label": "Historical Menu, Postcard and Pamphlet Search"
+    "task_label": "Historical Menu, Postcard and Pamphlet Search",
+    "use_cases": [
+      {
+        "path": "1890s/",
+        "title": "1890s menus, postcards and pamphlets by year"
+      }
+    ]
   },
   {
     "id": "fireballledger",
@@ -12645,7 +12694,7 @@
   {
     "id": "missionmedia",
     "title": "Mission Media",
-    "description": "Search NASA images, video and audio, inspect original assets and collect private research boards with credits.",
+    "description": "Search NASA photos, video and audio by subject or exact archive ID, browse curated collections and save credited sources to private boards.",
     "category": "media",
     "tags": [
       "NASA",
@@ -12654,7 +12703,12 @@
       "video",
       "audio",
       "research",
-      "credits"
+      "credits",
+      "NASA ID",
+      "Apollo 11",
+      "Canadarm",
+      "Dextre",
+      "Pillars of Creation"
     ],
     "icon": "telescope",
     "url": "/missionmedia/",
@@ -12662,26 +12716,58 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "live",
-      "detail": "Searches NASA’s public media library on demand. Saved board names and notes stay on your device; source dates and credits come from NASA metadata."
+      "mode": "mixed",
+      "detail": "NASA supplies live search results, file manifests and credits. Curated collections preserve checked identifiers, media types and catalogue dates."
     },
     "readme": {
-      "note": "Search any subject in NASA’s media library, filter by type and year, then inspect original assets and captions. Save records into private local boards with notes; export a backup or credits for the selected board. Dates reflect source records, and credits do not grant reuse rights. No API key is needed."
+      "note": "Search NASA by subject, paste a NASA ID or record URL, or browse the curated archive collections. Open a record to inspect its original assets and captions. Save records into private local boards with notes; export a backup or credits for the selected board. Dates reflect source records, and credits do not grant reuse rights. The exact record link can be shared without sharing board names or notes. No API key is needed."
     },
     "sync_manifest": true,
-    "task_label": "NASA Image, Video and Audio Search"
+    "task_label": "NASA Image, Video and Audio Search",
+    "result_directory": {
+      "path": "collections/",
+      "title": "NASA archive media collections"
+    },
+    "use_cases": [
+      {
+        "path": "collections/pillars-of-creation/",
+        "title": "Pillars of Creation in NASA’s media archive"
+      },
+      {
+        "path": "collections/canadarm-and-dextre/",
+        "title": "Canadarm and Dextre images and footage"
+      },
+      {
+        "path": "collections/perseverance-landing/",
+        "title": "Mars Perseverance landing video and audio"
+      },
+      {
+        "path": "collections/apollo-11-launch/",
+        "title": "Apollo 11 launch footage"
+      },
+      {
+        "path": "collections/mission-control-podcasts/",
+        "title": "NASA mission control podcasts"
+      }
+    ]
   },
   {
     "id": "backbonecompare",
     "title": "Backbone Compare",
-    "description": "Find providers by name or ASN and compare observed BGP neighbours, exchanges and facilities.",
+    "description": "Compare public BGP neighbours and exchange listings for two networks. Inspect the IPv4 and IPv6 evidence they share, including Québec and northern Canadian providers.",
     "category": "liminal-tools",
     "tags": [
       "networks",
       "asn",
       "bgp",
       "peering",
-      "internet"
+      "internet",
+      "IPv4",
+      "IPv6",
+      "Vidéotron",
+      "Cogeco",
+      "Northwestel",
+      "PeeringDB"
     ],
     "icon": "network",
     "url": "/backbonecompare/",
@@ -12706,20 +12792,38 @@
             ],
             "unit": "ASNs"
           },
-          "value": "2026-12-01 11:03 UTC",
-          "count": 8
+          "value": "2026-12-02 05:14 UTC",
+          "count": 12
         }
       ]
     },
     "readme": {
-      "note": "Find providers by name, alias or ASN, including Eastlink (AS11260 / Bragg Communications), then compare RIPE RIS neighbours and PeeringDB exchange/facility listings. Filter IPv4 or IPv6 evidence, inspect shared and one-sided records, and see observation dates separately from fetch dates. Save named private pairs with notes, export JSON/CSV, or import earlier evidence. Uncertain RIS observations are excluded by default. Shared directory listings and AS-path adjacency do not prove physical route diversity, direct peering or a contractual transit relationship."
+      "note": "Find providers by name, alias or ASN, including Eastlink (AS11260 / Bragg Communications), then compare RIPE RIS neighbours and PeeringDB exchange/facility listings. Use the family breakdown to distinguish a shared identifier with IPv4 and IPv6 on both networks from an ID with no common address family shown. Select a count to inspect the records, and see observation dates separately from fetch dates. Save named private pairs with notes, export JSON/CSV, or import earlier evidence. Uncertain RIS observations are excluded by default. Shared directory listings and AS-path adjacency do not prove physical route diversity, direct peering or a contractual transit relationship."
     },
     "sync_manifest": true,
     "task_label": "ISP and Network Backbone Comparison",
     "result_directory": {
       "path": "records/",
       "title": "Dated Canadian ISP network comparisons"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "records/videotron-vs-cogeco/",
+        "title": "Vidéotron and Cogeco network comparison"
+      },
+      {
+        "path": "records/northwestel-vs-telus/",
+        "title": "Northwestel and TELUS network comparison"
+      },
+      {
+        "path": "records/sasktel-vs-shaw/",
+        "title": "SaskTel and Shaw network comparison"
+      },
+      {
+        "path": "records/northwestel-networks/",
+        "title": "Northwestel’s AS6058 and AS22573 networks"
+      }
+    ]
   },
   {
     "id": "channelqueue",

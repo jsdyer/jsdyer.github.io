@@ -133,7 +133,7 @@
         "tool": "backbonecompare",
         "record": "eastlink-vs-bell-aliant",
         "label": "Which network records do Eastlink and Bell Aliant have in common?",
-        "help": "See AS11260 and AS855 in a dated public BGP observation and in exchange and facility listings."
+        "help": "Compare RIPE’s observed neighbours with PeeringDB’s exchange and facility listings. Check whether both networks report the same address family for a shared entry."
       }
     ]
   },
@@ -228,6 +228,11 @@
         "tool": "shopfrontdiary",
         "label": "Look up an old Halifax or Vancouver street address",
         "help": "Compare two directory editions side by side and follow the citation to the printed listing. Street numbers and business names can change between editions."
+      },
+      {
+        "tool": "ephemeraatlas",
+        "label": "Browse menus and postcards from the 1890s",
+        "help": "Search by a place or an event, choose a year on the timeline, then open the original New York Public Library record."
       },
       {
         "tool": "oldnews-oddities",
