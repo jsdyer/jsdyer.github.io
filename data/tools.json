@@ -4008,7 +4008,7 @@
   {
     "id": "priceatlas",
     "title": "Canadian Grocery Price Comparison",
-    "description": "Compare monthly grocery prices for Canada and all ten provinces, plus Whitehorse and Yellowknife where Statistics Canada publishes city observations.",
+    "description": "Compare monthly grocery prices across Canada or explore the March 2025 Nunavut food basket in all 25 communities.",
     "category": "money",
     "tags": [
       "statcan",
@@ -4019,7 +4019,8 @@
       "grocery",
       "inflation",
       "retail",
-      "prices"
+      "prices",
+      "Canadian Price Atlas"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -4028,7 +4029,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada monthly retail prices for Canada, all 10 provinces, Whitehorse and Yellowknife. City-only northern coverage; Nunavut is explicitly unavailable with its separate survey linked.",
+      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. A separate March 2025 Government of Nunavut survey covers 25 communities.",
       "probes": [
         {
           "url": "https://coolcode.ca/priceatlas/snapshot.json",
@@ -4036,7 +4037,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-11-29",
+          "value": "2026-12-02",
           "count_at": {
             "path": [
               "products"
@@ -4063,21 +4064,38 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Look up a staple such as eggs, butter or coffee in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only; Nunavut is explicitly marked unavailable with a link to its separate survey. Add package quantities to a basket and compare exact endpoint months. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
+      "note": "Look up a staple such as eggs, butter or coffee in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only; For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. Add package quantities to a basket and compare exact endpoint months. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
     "brand_name": "Canadian Price Atlas",
     "result_directory": {
       "path": "records/",
-      "title": "Grocery prices by product and province"
+      "title": "Grocery prices by product and province",
+      "additional_paths": [
+        "nunavut-food-price-survey/"
+      ]
     },
     "dataset": {
       "title": "Monthly grocery prices by product, package and Canadian region",
       "file": "snapshot.json",
       "format": "JSON",
       "section": "sources"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "nunavut-food-price-survey/",
+        "title": "March 2025 food prices in 25 Nunavut communities"
+      },
+      {
+        "path": "nunavut-food-price-survey/iqaluit/",
+        "title": "Iqaluit food prices by package"
+      },
+      {
+        "path": "nunavut-food-price-survey/arviat/",
+        "title": "Arviat food prices by package"
+      }
+    ]
   },
   {
     "id": "insolvencyatlas",
@@ -5341,7 +5359,7 @@
   {
     "id": "pantryprices",
     "title": "Pantry Prices",
-    "description": "Compare Canadian grocery baskets across time and follow world coffee prices to supermarket shelves across all ten provinces.",
+    "description": "Compare Canadian grocery baskets across time, from monthly bread, butter and egg prices in 1940–1959 to modern provincial groceries and coffee.",
     "category": "money",
     "tags": [
       "Canada",
@@ -5375,8 +5393,8 @@
             ],
             "unit": "published prices"
           },
-          "value": "2026-11-28",
-          "count": 19733
+          "value": "2026-12-02",
+          "count": 20453
         },
         {
           "label": "Retail scanner months",
@@ -5410,13 +5428,26 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open a province basket page to compare the same three packages with the previous year, then adjust the basket in the calculator. One 454 g butter, one 675 g white bread and a dozen eggs totalled $9.69 in September 2017 and $13.99 in September 2026 at Canadian scanner averages. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage."
+      "note": "Open a province basket page to compare the same three packages with the previous year, then adjust the basket in the calculator. The historical calculator also prices one pound each of butter and bread plus a dozen eggs in any two months from January 1940 through December 1959. The 1947 basket rose from 101.4¢ in January to 135.1¢ in December, with butter accounting for 23.2¢ of the 33.7¢ increase. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage."
     },
     "task_label": "Canadian Grocery Basket and Coffee Price History",
     "result_directory": {
       "path": "provinces/",
-      "title": "Grocery basket prices by province"
-    }
+      "title": "Grocery basket prices by province",
+      "additional_paths": [
+        "history/"
+      ]
+    },
+    "use_cases": [
+      {
+        "path": "history/",
+        "title": "Monthly Canadian butter, bread and egg prices, 1940–1959"
+      },
+      {
+        "path": "history/1947-grocery-basket/",
+        "title": "What changed the cost of a grocery basket in 1947?"
+      }
+    ]
   },
   {
     "id": "bridgeledger",
@@ -7677,7 +7708,7 @@
   {
     "id": "rangeledger",
     "title": "Range Ledger",
-    "description": "Follow the IP ranges published by Cloudflare, AWS, Google Cloud, Fastly, Oracle and GitHub, see what changed each day, and check any address.",
+    "description": "Compare cloud IP range snapshots, check an IPv4 or IPv6 address and review published lists from AWS, Cloudflare, Google Cloud, Fastly, Oracle, GitHub, Stripe and Atlassian.",
     "category": "liminal-tools",
     "tags": [
       "ip ranges",
@@ -7689,7 +7720,11 @@
       "oracle",
       "github",
       "allowlist",
-      "firewall"
+      "firewall",
+      "stripe",
+      "atlassian",
+      "webhooks",
+      "ip history"
     ],
     "icon": "list-filter",
     "url": "/rangeledger/",
@@ -7698,7 +7733,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Daily snapshots of the IP range files Cloudflare, AWS, Google Cloud, Fastly, Oracle Cloud and GitHub publish, with day-by-day changes.",
+      "detail": "Daily captures of eight providers’ official IP lists include per-source collection status, Canadian cloud regions, Stripe webhook senders and Atlassian traffic directions.",
       "cadence": "Daily",
       "probes": [
         {
@@ -7714,16 +7749,26 @@
             ],
             "unit": "published prefixes"
           },
-          "value": "2026-12-01 16:47 UTC",
-          "count": 13999
+          "value": "2026-12-02 05:36 UTC",
+          "count": 14395
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Paste an address into \"Check an address\" to see which provider publishes it, in which region or service, and whether that region is Canadian. \"What changed\" lists, by day, every prefix a provider added or removed. A move between regions shows as one removal and one addition. \"Build an allowlist\" turns a provider's current list, filtered by family, region, service or Canadian regions, into plain text, nginx `allow` rules or CSV. Rebuild from the newest snapshot before you rely on one. A provider marked \"stale\" couldn't be refreshed that day and shows its last good list."
+      "note": "Compare two retained snapshots to see net prefix additions, removals and changes in the label on an existing prefix. Each comparison reports providers with two fresh captures. Stripe separates webhook senders from API and file-service destinations. Atlassian keeps the traffic direction with its published perimeter. An address lookup runs in the browser and a filtered list downloads as text, nginx rules or CSV."
     },
-    "task_label": "Cloud Provider IP Range Changes"
+    "task_label": "Cloud Provider IP Range Changes",
+    "use_cases": [
+      {
+        "path": "providers/stripe/",
+        "title": "Stripe IP ranges by purpose"
+      },
+      {
+        "path": "providers/atlassian/",
+        "title": "Atlassian IP ranges and traffic direction"
+      }
+    ]
   },
   {
     "id": "cancon-atlas",
@@ -10171,7 +10216,7 @@
   {
     "id": "researchledger",
     "title": "Research Ledger",
-    "description": "Search research metadata, inspect funding and updates, and follow dated Crossref records.",
+    "description": "Search research papers by funder and award, inspect recorded updates, and trace dated Crossref metadata.",
     "category": "explorers",
     "tags": [
       "research",
@@ -10187,14 +10232,38 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Crossref bibliographic metadata from live searches and weekly snapshots of three Canadian topic queries; selected records, not complete research coverage.",
-      "cadence": "Weekly"
+      "detail": "Crossref live search and weekly saved samples from three Canadian topic queries and four university affiliation queries.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Crossref sample captured",
+          "url": "https://coolcode.ca/researchledger/data/funding-coverage.json",
+          "path": [
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "workCount"
+            ],
+            "unit": "distinct works"
+          },
+          "value": "2026-11-30 17:28 UTC",
+          "count": 435
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the saved wildfire, water or open-government collection, then inspect a paper's authors, funding and recorded update links. Search Crossref by topic, title, author or DOI for other work; export a CSV or save a timestamped receipt. Missing funding or correction metadata means unknown, and citation counts are incomplete—not a measure of quality. Filter by recorded author affiliation for Dalhousie, Saint Mary’s Halifax, UBC or SFU; keep private saved searches and subscribe to the institution’s weekly sample RSS. Missing affiliation metadata remains unknown."
+      "note": "Start with the saved wildfire, water or open-government collection, then inspect a paper's authors, funding and recorded update links. Search Crossref by topic, title, author or DOI for other work; export a CSV or save a timestamped receipt. Missing funding or correction metadata means unknown, and citation counts are incomplete—not a measure of quality. Filter by recorded author affiliation for Dalhousie, Saint Mary’s Halifax, UBC or SFU; keep private saved searches and subscribe to the institution’s weekly sample RSS. Missing affiliation metadata remains unknown. Choose a recorded funder, then enter award text to find works with both on the same entry. Each work DOI counts once per funder. Funding amounts and undisclosed support remain unknown."
     },
-    "task_label": "Research Paper, Funding and Update Search"
+    "task_label": "Research Paper, Funding and Update Search",
+    "use_cases": [
+      {
+        "path": "funding-records/",
+        "title": "Trace a research funder and award in Crossref"
+      }
+    ]
   },
   {
     "id": "statusledger",
@@ -11205,7 +11274,7 @@
   {
     "id": "fireballledger",
     "title": "Fireball Ledger",
-    "description": "Explore reported fireballs, compare their energies and retain changes to the published catalogue.",
+    "description": "Find recorded fireballs near a Canadian city or your coordinates, compare source energies and inspect changes between NASA/JPL catalogue captures.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -11252,9 +11321,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier."
+      "note": "Use **Find fireballs near a place** to rank recorded positions within a radius of your city or coordinates. Start with **At least 1 kt**, then select a map point or an event time in the table to inspect its source values. Change the dates or energy threshold freely; the presets are optional. Events without reported coordinates remain in the ledger but are omitted from the map. **Save capture JSON** keeps the entire selected capture and its changes; **Export filtered CSV** saves only the current results. The capture date is when the catalogue was retrieved, not when the fireball occurred. The first capture is a baseline; later weekly captures show revisions to same-time records and records newly appearing or no longer present. A changed event time can appear as both an addition and an absence because the source provides no immutable event identifier."
     },
-    "task_label": "Fireball Sightings and Energy Comparison"
+    "task_label": "Fireball Sightings and Energy Comparison",
+    "use_cases": [
+      {
+        "title": "Nearest reported fireballs to 13 Canadian capitals",
+        "path": "canadian-fireball-distances/"
+      }
+    ]
   },
   {
     "id": "chargegaps",

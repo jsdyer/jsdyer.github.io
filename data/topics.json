@@ -1121,6 +1121,11 @@
         "record": "ubuntu-24-04-vs-debian-13",
         "label": "Which PHP and PostgreSQL versions appear on Ubuntu LTS and Debian 13?",
         "help": "Read saved package entries and distribution support dates, then open the same two releases in Distro Pilot."
+      },
+      {
+        "tool": "rangeledger",
+        "label": "What changed in my provider’s published IP ranges?",
+        "help": "Choose two saved snapshots to compare the provider’s published CIDR blocks. Inspect region and service labels and the last successful retrieval before updating a local allowlist."
       }
     ]
   }

@@ -4132,14 +4132,84 @@
       "inputs": {},
       "freshness": [
         {
-          "url": "https://coolcode.ca/rangeledger/data/index.json",
+          "url": "https://coolcode.ca/rangeledger/data/providers.json",
           "json_path": [
-            "snapshots",
-            0,
+            "cloudflare",
             "retrieved"
           ],
           "precision": "timestamp",
-          "label": "Provider capture"
+          "label": "Cloudflare ranges retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/rangeledger/data/providers.json",
+          "json_path": [
+            "aws",
+            "retrieved"
+          ],
+          "precision": "timestamp",
+          "label": "AWS ranges retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/rangeledger/data/providers.json",
+          "json_path": [
+            "google-cloud",
+            "retrieved"
+          ],
+          "precision": "timestamp",
+          "label": "Google Cloud ranges retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/rangeledger/data/providers.json",
+          "json_path": [
+            "github",
+            "retrieved"
+          ],
+          "precision": "timestamp",
+          "label": "GitHub ranges retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/rangeledger/data/providers.json",
+          "json_path": [
+            "fastly",
+            "retrieved"
+          ],
+          "precision": "timestamp",
+          "label": "Fastly ranges retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/rangeledger/data/providers.json",
+          "json_path": [
+            "oracle",
+            "retrieved"
+          ],
+          "precision": "timestamp",
+          "label": "Oracle ranges retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/rangeledger/data/providers.json",
+          "json_path": [
+            "stripe",
+            "retrieved"
+          ],
+          "precision": "timestamp",
+          "label": "Stripe ranges retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/rangeledger/data/providers.json",
+          "json_path": [
+            "atlassian",
+            "retrieved"
+          ],
+          "precision": "timestamp",
+          "label": "Atlassian ranges retrieved",
+          "max_age_seconds": 259200
         }
       ]
     },
@@ -4296,10 +4366,8 @@
       },
       "freshness": [
         {
-          "url": "https://coolcode.ca/researchledger/data/ledger.json",
+          "url": "https://coolcode.ca/researchledger/data/funding-coverage.json",
           "json_path": [
-            "captures",
-            0,
             "capturedAt"
           ],
           "precision": "timestamp",
