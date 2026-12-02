@@ -1,9 +1,9 @@
 # Packet Detour
 
-[Open the route notebook](https://coolcode.ca/packet-detour/) to compare five archived Canadian measurements, paste Linux/macOS traceroute or Windows tracert output, or enter your own annotated hops. The recorded routes target K-root on October 1, 2025 UTC.
+[Open the route notebook](https://coolcode.ca/packet-detour/) to compare five Canadian city anchors, explore archived Canadian Starlink routes, paste Linux/macOS traceroute or Windows tracert output, or enter your own annotated hops. The five-city measurements target K-root on October 1, 2025 UTC. The Starlink page compares two four-hour windows in November 2026.
 
 <!-- coolcode:guide -->
-Open the five-city K-root comparison and select Saskatoon to inspect its sub-millisecond destination replies. Paste terminal traceroute output to read the median timings and missing hops privately, including Windows tracert replies below one millisecond.
+Compare two four-hour windows from Canadian Starlink probes to K-root. Filter the first identifiable outside network and see whether an AS14593 reply appeared at the preceding hop. Open the five-city comparison for individual city anchors or paste a terminal trace to inspect its timings privately.
 <!-- /coolcode:guide -->
 
 The snapshots come from RIPE Atlas built-in traceroute measurement 5001. Each result links to its exact probe and measurement time. The ledger shows the responding addresses and the median RTT among timed replies at each hop. Empty hops have no reported RTT. An IP address alone does not establish a physical location. Country labels are intentionally blank until you provide them. Adjacent-country changes require two neighbouring known labels.
@@ -19,3 +19,20 @@ The [Canadian K-root comparison](https://coolcode.ca/packet-detour/canadian-k-ro
 Paste one numbered terminal trace with timings in milliseconds. Timed replies contribute to the median. For a reply such as `<1 ms`, the reader computes the possible lower and upper medians and shows an upper bound if the median is uncertain. An unanswered final hop has no RTT. User-supplied location labels are the only country evidence.
 
 To add a comparable archived capture, retrieve an existing result from RIPE Atlas measurement 5001, verify the probe city against the [anchor directory](https://atlas.ripe.net/anchors/), and add the probe, UTC timestamp, destination, exact result URL and numbered hops to `measurements.js`. Keep all ordinary timed replies, leaving empty lists where none were reported. Rebuild the comparison rows with `python3 scripts/packet_detour_rows.py` from the repository root and review the article’s dates and interpretation. Verify with `python3 scripts/packet_detour_rows.py --check`, the normal hub build, and the browser checks.
+
+## Canadian Starlink route sample
+
+The [Canadian Starlink comparison](https://coolcode.ca/packet-detour/canadian-starlink-routes/) compares November 23 and November 30, 2026, 08:00–12:00 UTC. Each archived window contains 96 traces. AS25152 appeared first outside AS14593 in 82 traces in the first window and 87 in the second. Filter the group table by date, network and the evidence immediately before that reply. The controls update the URL so a filtered view can be shared. The article and both result tables also work without JavaScript.
+
+For each day, read the [daily RIPE Atlas probe archive](https://ftp.ripe.net/ripe/atlas/probes/archive/) and select public, connected IPv4 AS14593 probes listed in Canada. Retrieve existing IPv4 [measurement 5001 results](https://atlas.ripe.net/measurements/5001/) for that set and time window. Count unique `(probe, timestamp)` observations to K-root’s `193.0.14.129`. Resolve public, non-source IPv4 reply addresses with [RIPEstat Routing Status](https://stat.ripe.net/docs/data-api/api-endpoints/routing-status.html) at the 08:00 UTC historical snapshot and the API’s default ten-peer threshold. A hop qualifies when its ordinary response addresses all map to the same origin. Timeouts can coexist with a qualifying reply. Private, ambiguous, source and unmapped replies leave the hop unresolved. Replies marked late are excluded. Probe identifiers, coordinates and hop addresses are never written to the aggregate file.
+
+With Python 3.10 or newer, run from the repository root:
+
+```sh
+python3 packet-detour/canadian-starlink-routes/import_snapshot.py
+python3 packet-detour/canadian-starlink-routes/render_sample.py
+python3 packet-detour/canadian-starlink-routes/render_sample.py --check
+python3 -m unittest discover -s tests -p test_packet_detour_starlink.py -v
+```
+
+The importer uses read-only HTTPS requests to the Atlas and RIPEstat archives. It collects both dates before replacing `sample.json`. To try another set of UTC dates without replacing the published sample, pass `--days 2026-11-23 2026-11-30 2026-11-16 --output /tmp/starlink-routes.json`. To publish an expanded edition, supply all desired dates, omit `--output`, render the page, review the window counts and interpretation, and update the sample dates and example here. Publish through the existing hub Pages build. The archive study has no scheduled refresh, and the page requires no live data API.

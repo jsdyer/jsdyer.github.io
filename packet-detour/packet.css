@@ -101,3 +101,17 @@ textarea { display: block; width: 100%; resize: vertical; min-height: 7rem; marg
 .route-study caption { text-align: left; margin-block: .65rem; font-weight: 650; }
 .route-study :is(th, td) { padding: .45rem; width: auto; }
 .route-study td { font-variant-numeric: tabular-nums; }
+
+.starlink-study .table-scroll { background: var(--paper); border: 1px solid var(--rule); padding: 0 .55rem .4rem; }
+.starlink-study .table-scroll table { min-width: 43rem; }
+.starlink-study .table-scroll th:first-child { white-space: nowrap; }
+.starlink-study #route-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: end; }
+.starlink-study #route-filters label { display: grid; gap: .25rem; font-weight: 600; }
+.starlink-study :is(select, button) { color: var(--ink); border: 1px solid #697d85; border-radius: .2rem; padding: .5rem; font: inherit; background: var(--paper); }
+.starlink-study button { cursor: pointer; }
+.starlink-study .evidence-key dt { font-weight: 650; }
+.starlink-study .evidence-key dd { margin: 0 0 .65rem; max-width: 70ch; }
+.starlink-study #group-status { font-family: var(--mono); font-size: .88rem; }
+.starlink-study h3 { margin-top: 1.3rem; }
+.starlink-study details { margin-block: 1rem; }
+.starlink-study summary { cursor: pointer; }

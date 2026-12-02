@@ -463,6 +463,31 @@
       ]
     },
     {
+      "repo": "jsdyer/bidwindow",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 15 * * *"
+      ],
+      "inputs": {
+        "refresh": "true"
+      },
+      "collection_steps": [
+        "Refresh CanadaBuys open notices"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/bidwindow/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "CanadaBuys open notices retrieved",
+          "max_age_seconds": 259200
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/bikecounts",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -655,6 +680,41 @@
       ],
       "collection_steps": [
         "Refresh validated Statistics Canada spending data"
+      ]
+    },
+    {
+      "repo": "jsdyer/buildingreport",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "13 11 * * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Check Vancouver",
+        "Check Halifax"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/buildingreport/data/status.json",
+          "json_path": [
+            "vancouver",
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Vancouver records retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/buildingreport/data/status.json",
+          "json_path": [
+            "halifax",
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Halifax records retrieved",
+          "max_age_seconds": 259200
+        }
       ]
     },
     {
@@ -2990,7 +3050,19 @@
           ],
           "label": "Captured",
           "precision": "timestamp"
+        },
+        {
+          "url": "https://coolcode.ca/lawdelta/data/federal/privacy-act.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Federal Privacy Act checked",
+          "max_age_seconds": 864000
         }
+      ],
+      "collection_steps": [
+        "Refresh immutable source captures"
       ]
     },
     {
@@ -3862,6 +3934,29 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/pipepulse",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "41 9 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Check retained history"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/pipepulse/data/index.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "precision": "timestamp",
+          "label": "CER oil pipeline files retrieved",
+          "max_age_seconds": 864000
         }
       ]
     },

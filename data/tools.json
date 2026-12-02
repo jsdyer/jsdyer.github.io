@@ -796,7 +796,7 @@
   {
     "id": "packet-detour",
     "title": "Packet Detour",
-    "description": "Read traceroute and Windows tracert output privately, or compare five Canadian routes to the same K-root address.",
+    "description": "Read a pasted traceroute privately, compare five Canadian routes to K-root or explore two archived Canadian Starlink measurement windows.",
     "category": "liminal-tools",
     "tags": [
       "traceroute",
@@ -813,7 +813,9 @@
       "Winnipeg",
       "Toronto",
       "round-trip time",
-      "anycast"
+      "anycast",
+      "Starlink",
+      "AS14593"
     ],
     "icon": "signpost-big",
     "url": "/packet-detour/",
@@ -822,16 +824,20 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Five RIPE Atlas anchors recorded IPv4 routes to K-root in the same half hour on October 1, 2025. Pasted traces and annotations are processed in your browser."
+      "detail": "Five Canadian K-root anchors cover a half hour on October 1, 2025. The Canadian Starlink study compares two four-hour RIPE Atlas windows in November 2026. Pasted traces stay in the browser."
     },
     "readme": {
-      "note": "Open the five-city K-root comparison and select Saskatoon to inspect its sub-millisecond destination replies. Paste terminal traceroute output to read the median timings and missing hops privately, including Windows tracert replies below one millisecond."
+      "note": "Compare two four-hour windows from Canadian Starlink probes to K-root. Filter the first identifiable outside network and see whether an AS14593 reply appeared at the preceding hop. Open the five-city comparison for individual city anchors or paste a terminal trace to inspect its timings privately."
     },
-    "task_label": "Canadian Traceroute Analyzer",
+    "task_label": "Read Traceroutes and Compare Canadian Network Paths",
     "use_cases": [
       {
         "title": "Five Canadian traceroutes to K-root",
         "path": "canadian-k-root-routes/"
+      },
+      {
+        "title": "Compare Canadian Starlink routes to K-root",
+        "path": "canadian-starlink-routes/"
       }
     ]
   },
@@ -9915,12 +9921,15 @@
   {
     "id": "lawdelta",
     "title": "Law Delta",
-    "description": "Search British Columbia Acts and regulations by title. Find a section in four privacy laws, compare dated copies and open the original text on BC Laws.",
+    "description": "Search BC legislation and compare dated sections of Canada’s federal Privacy Act, with the official wording and source links for both editions.",
     "category": "explorers",
     "tags": [
       "british-columbia",
       "legislation",
-      "changes"
+      "changes",
+      "federal",
+      "privacy",
+      "legal-history"
     ],
     "icon": "gavel",
     "url": "/lawdelta/",
@@ -9929,7 +9938,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly BC Laws title catalogue plus immutable CiviX XML captures of four privacy laws. Broader title search does not imply full-text history for all laws.",
+      "detail": "BC Laws supplies the provincial catalogue and four privacy-law captures. Justice Canada supplies selected federal Privacy Act editions and the weekly checked XML consolidation.",
       "probes": [
         {
           "url": "https://coolcode.ca/lawdelta/data/index.json",
@@ -9946,15 +9955,35 @@
           },
           "value": "2026-11-30 21:34 UTC",
           "count": 207
+        },
+        {
+          "label": "Federal Privacy Act checked",
+          "url": "https://coolcode.ca/lawdelta/data/federal/privacy-act.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-02 07:01 UTC"
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Start with the Residential Tenancy Act or the consent provision in section 6 of the Personal Information Protection Act. Search the wider BC legislation title catalogue and full text across the four privacy laws in the selected capture. Historical versions and legislative change tables are labelled separately. Open a section to inspect its recorded text and compare captures. Observation dates are distinct from effective dates; catalogue title matches do not add change history for other laws."
+      "note": "Start with the Residential Tenancy Act or the consent provision in section 6 of the Personal Information Protection Act. Search the wider BC legislation title catalogue and full text across the four privacy laws in the selected capture. Historical versions and legislative change tables are labelled separately. Open a section to inspect its recorded text and compare captures. Observation dates are distinct from effective dates. In the separate federal Privacy Act collection, search seven numbered sections, choose two Justice Canada editions, and open the official sources for both. The section 27 guide compares the June 17 and June 21, 2019 consolidations. Share the exact selection or export its wording, section links and capture receipts."
     },
     "sync_manifest": true,
-    "task_label": "BC Legislation Search and Historical Changes"
+    "task_label": "Compare BC Legislation and Federal Privacy Act Versions",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "title": "Compare editions of the federal Privacy Act",
+        "path": "federal/privacy-act/"
+      },
+      {
+        "title": "Federal Privacy Act section 27 before and after June 21, 2019",
+        "path": "federal/privacy-act/section-27/"
+      }
+    ]
   },
   {
     "id": "dawnchorus",
@@ -18778,5 +18807,215 @@
       "note": "Try the Woodbine example to see all three carts, or enter your Calgary service address and change the starting date. The city defines the even collection cycle from the week beginning July 17, 2017. Use its address calendar for holiday changes and shared-building service."
     },
     "task_label": "Calgary garbage, recycling and compost pickup days"
+  },
+  {
+    "id": "bidwindow",
+    "url": "/bidwindow/",
+    "title": "Bid Window",
+    "description": "Search federal tender notices by delivery region, category, reference and closing date. Check amendments and open the original opportunity.",
+    "category": "disclosures",
+    "tags": [
+      "tenders",
+      "procurement",
+      "CanadaBuys",
+      "small business"
+    ],
+    "icon": "calendar-days",
+    "source": "https://github.com/jsdyer/bidwindow",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "CanadaBuys daily open federal tender notices, with source closing times, delivery regions and amendments.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "CanadaBuys open notices retrieved",
+          "url": "https://coolcode.ca/bidwindow/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "notice_count"
+            ],
+            "unit": "notices"
+          },
+          "value": "2026-12-02 06:54 UTC",
+          "count": 924
+        },
+        {
+          "label": "CanadaBuys source file modified",
+          "url": "https://coolcode.ca/bidwindow/data/status.json",
+          "path": [
+            "source_modified_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-01 11:20 UTC"
+        }
+      ]
+    },
+    "readme": {
+      "note": "Choose a delivery region or an exact reference to find a federal tender, then check its closing time, amendment number and original notice. Results use the CanadaBuys open file. National and unspecified delivery labels remain separate. Seven-day windows include the selected calendar date and use the source’s fixed UTC−05:00 time."
+    },
+    "sync_manifest": true,
+    "task_label": "Search Open Federal Tenders in Canada",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "delivery-regions/",
+        "title": "Find federal tenders by delivery region"
+      },
+      {
+        "path": "closing-dates/",
+        "title": "Check federal tender closing dates and amendments"
+      }
+    ],
+    "dataset": {
+      "title": "CanadaBuys open federal tender notices",
+      "section": "sources",
+      "file": "data/notices.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "buildingreport",
+    "url": "/buildingreport/",
+    "title": "Building Report",
+    "description": "Look up Vancouver rental properties with outstanding bylaw issues and residential standards orders recorded at Halifax civic addresses.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "rental housing",
+      "bylaw orders",
+      "Vancouver",
+      "Halifax"
+    ],
+    "icon": "building-2",
+    "source": "https://github.com/jsdyer/buildingreport",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Vancouver reports outstanding bylaw issues for licensed rental properties with five or more units. Halifax publishes residential standards order records by civic address.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Vancouver records retrieved",
+          "url": "https://coolcode.ca/buildingreport/data/status.json",
+          "path": [
+            "vancouver",
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "vancouver",
+              "buildings"
+            ],
+            "unit": "listed addresses"
+          },
+          "value": "2026-12-02 07:00 UTC",
+          "count": 210
+        },
+        {
+          "label": "Halifax records retrieved",
+          "url": "https://coolcode.ca/buildingreport/data/status.json",
+          "path": [
+            "halifax",
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "halifax",
+              "buildings"
+            ],
+            "unit": "listed addresses"
+          },
+          "value": "2026-12-02 07:00 UTC",
+          "count": 50
+        }
+      ]
+    },
+    "readme": {
+      "note": "Select Vancouver or Halifax and search a civic number and street. Vancouver lists licensed rental properties with at least five units that currently have outstanding bylaw issues. Halifax groups M-200 violation-section records by municipal order number, civic address and community. Closed orders remain visible. Filter by local area or community, check the dates for the selected municipality and open the matching municipal rows. The Kitsilano and Dartmouth guides illustrate the two counting methods."
+    },
+    "sync_manifest": true,
+    "task_label": "Look Up Rental Building Records in Vancouver and Halifax",
+    "result_directory": {
+      "path": "cities/",
+      "title": "Rental building records by city"
+    },
+    "use_cases": [
+      {
+        "title": "Vancouver rental properties with outstanding issues",
+        "path": "cities/vancouver/"
+      },
+      {
+        "title": "Halifax residential standards orders by address",
+        "path": "cities/halifax/"
+      }
+    ]
+  },
+  {
+    "id": "pipepulse",
+    "url": "/pipepulse/",
+    "title": "Pipe Pulse",
+    "description": "Compare monthly Canadian oil pipeline throughput, product mix and reported capacity for Trans Mountain and Keystone.",
+    "category": "explorers",
+    "tags": [
+      "pipelines",
+      "energy",
+      "oil",
+      "Canada",
+      "historical data"
+    ],
+    "icon": "activity",
+    "source": "https://github.com/jsdyer/pipepulse",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Historical Canada Energy Regulator oil pipeline CSVs report monthly flows by point and product and capacity at specific scopes.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "CER oil pipeline files retrieved",
+          "url": "https://coolcode.ca/pipepulse/data/index.json",
+          "path": [
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "rowCount"
+            ],
+            "unit": "source rows"
+          },
+          "value": "2026-12-02 07:08 UTC",
+          "count": 2997
+        }
+      ]
+    },
+    "readme": {
+      "note": "Choose two reporting points and compare the same month and product. September 2026 has a reported zero for Burnaby heavy oil and a missing refined-product row at Sumas. Keystone utilization uses a complete point-wide flow and a single reported available capacity. Download the matching source rows or select a retained edition to revisit a comparison."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Historical Canadian Oil Pipeline Throughput",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "title": "Compare Trans Mountain deliveries by product in September 2026",
+        "path": "trans-mountain-deliveries/"
+      }
+    ],
+    "dataset": {
+      "title": "Monthly Trans Mountain and Keystone throughput and capacity records",
+      "section": "sources"
+    }
   }
 ]

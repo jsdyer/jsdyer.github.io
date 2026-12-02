@@ -42,6 +42,7 @@
     <p>K-root uses anycast. Multiple sites announce the same address, and the network’s routing decisions determine where traffic goes. The destination address alone cannot tell us which physical instance answered. These five observations describe the particular probes and their networks during this half hour.</p>
     <p>Each Vancouver destination reply took about 71 ms. The three Toronto replies were more spread out, from 53.403 to 88.164 ms. Their middle value, 63.138 ms, is the number in the table. A traceroute reply measures network round-trip time. A DNS lookup also includes the time spent answering the query.</p>
     <p><a href="https://www.ripe.net/analyse/dns/k-root/">Read RIPE NCC’s description of K-root anycast</a> · <a href="https://atlas.ripe.net/measurements/5001/">View RIPE Atlas measurement 5001</a></p>
+    <p><a href="../canadian-starlink-routes/">Compare separate four-hour samples from Canadian Starlink probes to K-root</a>.</p>
     <h2>What an unanswered hop tells you</h2>
     <p>Winnipeg’s trace lists ten hops. Three returned no timing, yet the destination replied three times. An asterisk tells you a particular probe received no reply within its timeout. The entries after it show how far later probes got. Each RTT starts from the source, so subtracting two adjacent RTTs cannot reliably isolate the time on the link between those routers.</p>
     <p><a href="../?probe=7332">Inspect the Winnipeg hop ledger</a> · <a href="../#terminal">Read your own traceroute in the browser</a></p>

@@ -18,7 +18,7 @@ def check_built(root, tools):
     index = ElementTree.parse(root / 'dist/sitemap.xml').getroot()
     children = [node.text for node in index.findall(f'{ns}sitemap/{ns}loc')]
     expected_children = {'https://coolcode.ca/sitemap-pages.xml'} | {
-        'https://coolcode.ca' + t['url'] + 'sitemap.xml' for t in tools if t.get('result_directory')}
+        'https://coolcode.ca' + t['url'] + 'sitemap.xml' for t in tools if t.get('result_directory') or t.get('project_sitemap')}
     if index.tag != ns + 'sitemapindex' or sorted(children) != sorted(expected_children):
         raise ValueError('Built sitemap index differs from the registered result publishers')
     locations = {node.text for node in ElementTree.parse(root / 'dist/sitemap-pages.xml').findall(f'{ns}url/{ns}loc')}

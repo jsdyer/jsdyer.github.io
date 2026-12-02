@@ -74,7 +74,7 @@ def validate(categories, tools, root=ROOT):
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "readme"}
     for tool in tools:
         require(isinstance(tool, dict), "Each tool must be an object")
-        require(required <= set(tool) <= required | {"requirements", "install_url", "data_date_badge", "data_info", "sync_manifest", "dataset", "task_label", "brand_name", "use_cases", "result_directory"}, f"Missing or unknown tool fields: {tool.get('id', '?')}")
+        require(required <= set(tool) <= required | {"requirements", "install_url", "data_date_badge", "data_info", "sync_manifest", "dataset", "task_label", "brand_name", "use_cases", "result_directory", "project_sitemap"}, f"Missing or unknown tool fields: {tool.get('id', '?')}")
         tid = tool["id"]
         require(isinstance(tid, str) and SLUG.fullmatch(tid), f"Invalid tool ID: {tid!r}")
         require(tid not in ids, f"Duplicate tool ID: {tid}")
@@ -106,6 +106,9 @@ def validate(categories, tools, root=ROOT):
                             rf"(?:{RESULT_SEGMENT}/)*{RESULT_SEGMENT}(?:/|\.html)", case["path"])
                         and case["path"] not in paths, f"{tid}: invalid or duplicate public use case")
                 paths.add(case["path"])
+        if "project_sitemap" in tool:
+            require(tool["project_sitemap"] is True and tool["hosting"] == "project"
+                    and tool["access"] == "browser", f"{tid}: expected a public project sitemap")
         if "result_directory" in tool:
             directory = tool["result_directory"]
             require(tool["access"] == "browser" and tool["hosting"] == "project"
@@ -580,7 +583,7 @@ def write_search_files(stage, tools):
     ElementTree.ElementTree(sitemap).write(stage / "sitemap-pages.xml", encoding="utf-8", xml_declaration=True)
     index = ElementTree.Element("sitemapindex", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     children = [origin + "/sitemap-pages.xml"] + sorted(
-        origin + t["url"] + "sitemap.xml" for t in tools if t.get("result_directory"))
+        origin + t["url"] + "sitemap.xml" for t in tools if t.get("result_directory") or t.get("project_sitemap"))
     for url in children:
         ElementTree.SubElement(ElementTree.SubElement(index, "sitemap"), "loc").text = url
     ElementTree.indent(index)

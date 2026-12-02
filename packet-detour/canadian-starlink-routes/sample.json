@@ -1,0 +1,108 @@
+{
+  "measurement_id": 5001,
+  "destination": "193.0.14.129",
+  "source_asn": 14593,
+  "source_country": "CA",
+  "windows": [
+    {
+      "day": "2026-11-23",
+      "start_utc": "2026-11-23T08:00:00Z",
+      "end_utc": "2026-11-23T12:00:00Z",
+      "rib_time": "2026-11-23T08:00:00Z",
+      "eligible_probes": 13,
+      "traces": 96,
+      "probes": 12,
+      "timed_destinations": 96,
+      "median_rtt_ms": 25.662,
+      "hops": {
+        "mapped": 296,
+        "silent": 70,
+        "unresolved": 348
+      },
+      "groups": [
+        {
+          "evidence": "adjacent",
+          "outside_asn": 25152,
+          "traces": 66,
+          "probes": 9,
+          "timed_destinations": 66,
+          "median_rtt_ms": 24.89
+        },
+        {
+          "evidence": "gap",
+          "outside_asn": 25152,
+          "traces": 16,
+          "probes": 2,
+          "timed_destinations": 16,
+          "median_rtt_ms": 22.736
+        },
+        {
+          "evidence": "outside_only",
+          "outside_asn": 1273,
+          "traces": 6,
+          "probes": 1,
+          "timed_destinations": 6,
+          "median_rtt_ms": 59.2
+        },
+        {
+          "evidence": "outside_only",
+          "outside_asn": 6461,
+          "traces": 8,
+          "probes": 1,
+          "timed_destinations": 8,
+          "median_rtt_ms": 101.477
+        }
+      ]
+    },
+    {
+      "day": "2026-11-30",
+      "start_utc": "2026-11-30T08:00:00Z",
+      "end_utc": "2026-11-30T12:00:00Z",
+      "rib_time": "2026-11-30T08:00:00Z",
+      "eligible_probes": 14,
+      "traces": 96,
+      "probes": 12,
+      "timed_destinations": 95,
+      "median_rtt_ms": 25.539,
+      "hops": {
+        "mapped": 286,
+        "silent": 40,
+        "unresolved": 336
+      },
+      "groups": [
+        {
+          "evidence": "adjacent",
+          "outside_asn": 25152,
+          "traces": 79,
+          "probes": 10,
+          "timed_destinations": 79,
+          "median_rtt_ms": 25.017
+        },
+        {
+          "evidence": "gap",
+          "outside_asn": 25152,
+          "traces": 8,
+          "probes": 1,
+          "timed_destinations": 8,
+          "median_rtt_ms": 24.556
+        },
+        {
+          "evidence": "outside_only",
+          "outside_asn": 6461,
+          "traces": 8,
+          "probes": 1,
+          "timed_destinations": 8,
+          "median_rtt_ms": 101.371
+        },
+        {
+          "evidence": "unseen",
+          "outside_asn": null,
+          "traces": 1,
+          "probes": 1,
+          "timed_destinations": 0,
+          "median_rtt_ms": null
+        }
+      ]
+    }
+  ]
+}

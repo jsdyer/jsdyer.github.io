@@ -80,6 +80,7 @@ class SearchFilesTests(unittest.TestCase):
             {"access": "browser", "hosting": "project", "url": "/from-another-repo/",
              "result_directory": {"title": "Records", "path": "records/"},
              "use_cases": [{"title": "Ready example", "path": "common/"}]},
+            {"access": "browser", "hosting": "project", "url": "/guide/", "project_sitemap": True},
             {"access": "browser", "hosting": "local", "url": "/shared/", "install_url": "https://github.com/example"},
             {"access": "install", "hosting": "external", "url": "https://github.com/example/install"},
             {"access": "browser", "hosting": "external", "url": "https://example.org/widget"},
@@ -96,12 +97,13 @@ class SearchFilesTests(unittest.TestCase):
             ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
             index = ElementTree.parse(stage / "sitemap.xml")
             self.assertEqual([node.text for node in index.findall("s:sitemap/s:loc", ns)],
-                             ["https://coolcode.ca/sitemap-pages.xml", "https://coolcode.ca/from-another-repo/sitemap.xml"])
+                             ["https://coolcode.ca/sitemap-pages.xml", "https://coolcode.ca/from-another-repo/sitemap.xml",
+                              "https://coolcode.ca/guide/sitemap.xml"])
             sitemap = ElementTree.parse(stage / "sitemap-pages.xml")
             self.assertEqual(
                 [el.text for el in sitemap.findall("s:url/s:loc", ns)],
                 ["https://coolcode.ca" + path for path in
-                 ["/", "/ask/", "/datasets/", "/field-notes/", "/field-notes/reading/", "/from-another-repo/", "/from-another-repo/common/", "/shared/", "/topics/money/"]],
+                 ["/", "/ask/", "/datasets/", "/field-notes/", "/field-notes/reading/", "/from-another-repo/", "/from-another-repo/common/", "/guide/", "/shared/", "/topics/money/"]],
             )
             self.assertEqual((stage / "robots.txt").read_text().splitlines(),
                              ["User-agent: *", "Allow: /", "Sitemap: https://coolcode.ca/sitemap.xml"])

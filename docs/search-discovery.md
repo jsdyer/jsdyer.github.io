@@ -82,4 +82,6 @@ The root sitemap is an index. The hub generates `/sitemap-pages.xml` for the cat
 
 After verifying a collection on the public site, register its directory in that tool’s catalogue record, for example `"result_directory": {"path": "places/", "title": "Parks Canada attendance by park and historic site"}`. The hub adds the directory to the tool card and the public results directory and includes the project sitemap in the root index. New records enter search discovery on the next successful project deployment without any hub edits. Keep query permutations, missing records and personal selections outside the sitemap.
 
+A project with standalone guides or sections can use `"project_sitemap": true` after its deployed sitemap and canonical pages have been verified. This includes its sitemap in the hub index without requiring a separate directory. Register the most useful examples in `use_cases` for the homepage.
+
 When the directory links to results in sibling folders, list those folders in its `additional_paths` array, for example `["places/", "investigations/"]`. Each path is a single folder under the same project. The link audit checks the directory and samples pages from each populated folder.

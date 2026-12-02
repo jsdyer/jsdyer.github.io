@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canadian Starlink routes to K-root · Packet Detour</title>
+  <meta name="description" content="Compare archived Canadian Starlink traceroutes to K-root by date, first identifiable outside network, unanswered hops and destination round-trip time.">
+  <link rel="canonical" href="https://coolcode.ca/packet-detour/canadian-starlink-routes/">
+  <meta property="og:title" content="Canadian Starlink routes to K-root">
+  <meta property="og:url" content="https://coolcode.ca/packet-detour/canadian-starlink-routes/">
+  <meta property="og:description" content="See which networks replied after Starlink in archived RIPE Atlas traces and how often K-root returned a timed reply.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../packet.css?v=starlink1">
+  <script src="filter.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#comparison">Skip to the comparison</a>
+  <header>
+    <nav class="wrap" aria-label="Project links"><a class="brand" href="/">CoolCode.ca</a><a href="../">Packet Detour</a></nav>
+    <div class="wrap hero"><h1>Canadian Starlink routes to K-root</h1>
+      <p>Which network first replied outside Starlink, and did K-root answer? Compare four-hour windows from public RIPE Atlas probes listed in Canada on Starlink’s network, AS14593.</p>
+    </div>
+  </header>
+  <main id="comparison" class="wrap route-study starlink-study">
+    <h2>Compare the same four hours</h2>
+    <p>Each window covers 08:00 to 12:00 UTC. All traces used IPv4 and the same K-root destination, <code>193.0.14.129</code>. A probe can contribute several traces.</p>
+<!-- summary results -->
+<div class="table-scroll" role="region" aria-label="Daily comparison" tabindex="0"><table>
+<caption>Probe participation and K-root round-trip time by date</caption>
+<thead><tr><th scope="col">Date (UTC)</th><th scope="col">Eligible probes</th><th scope="col">Probes with traces</th><th scope="col">Traces</th><th scope="col">Traces with timed destination replies</th><th scope="col">Median destination RTT (ms)</th></tr></thead>
+<tbody>
+<tr><th scope="row">2026-11-23</th><td>13</td><td>12</td><td>96</td><td>96</td><td>25.662</td></tr>
+<tr><th scope="row">2026-11-30</th><td>14</td><td>12</td><td>96</td><td>95</td><td>25.539</td></tr>
+</tbody></table></div>
+<h3>How often was AS25152 the first identifiable outside network?</h3>
+<p>On 2026-11-23, AS25152 appeared first outside AS14593 in 82 of 96 traces. An AS14593 reply appeared at the preceding hop in 66 of those traces. <a href="?day=2026-11-23&amp;network=25152#outside">Inspect the 2026-11-23 groups</a>.</p>
+<p>On 2026-11-30, AS25152 appeared first outside AS14593 in 87 of 96 traces. An AS14593 reply appeared at the preceding hop in 79 of those traces. <a href="?day=2026-11-30&amp;network=25152#outside">Inspect the 2026-11-30 groups</a>.</p>
+<details><summary>How many hops could be identified?</summary><ul>
+<li>On 2026-11-23, 296 listed hops mapped to one ASN, 70 had no ordinary reply address and 348 had replies without one identifiable origin.</li>
+<li>On 2026-11-30, 286 listed hops mapped to one ASN, 40 had no ordinary reply address and 336 had replies without one identifiable origin.</li>
+</ul></details>
+<!-- /summary results -->
+    <h2 id="outside">First identifiable outside network</h2>
+    <p>Read down each traceroute until a hop’s responding addresses can all be assigned to one network other than AS14593. The evidence column describes what appeared before that hop.</p>
+    <form id="route-filters" hidden aria-label="Filter archived traceroutes">
+      <label><span id="day-label">Date (UTC)</span><select aria-labelledby="day-label" name="day"><option value="">All windows</option></select></label>
+      <label><span id="network-label">Outside network</span><select aria-labelledby="network-label" name="network"><option value="">All networks</option></select></label>
+      <label><span id="evidence-label">Evidence</span><select aria-labelledby="evidence-label" name="evidence"><option value="">All evidence</option></select></label>
+      <button type="reset">Clear filters</button>
+    </form>
+    <p id="group-status" role="status"></p>
+    <div class="table-scroll" role="region" aria-label="Outside network results" tabindex="0">
+      <table class="group-table"><caption>Traces grouped by date, outside network and evidence</caption>
+        <thead><tr><th scope="col">Date (UTC)</th><th scope="col">First outside ASN</th><th scope="col">Evidence</th><th scope="col">Traces</th><th scope="col">Probes</th><th scope="col">Timed destination replies¹</th><th scope="col">Median RTT (ms)²</th></tr></thead>
+        <tbody id="route-groups">
+<!-- group results -->
+<tr data-day="2026-11-23" data-network="25152" data-evidence="adjacent" data-traces="66"><th scope="row">2026-11-23</th><td>AS25152</td><td>Consecutive with AS14593</td><td>66</td><td>9</td><td>66</td><td>24.890</td></tr>
+<tr data-day="2026-11-23" data-network="25152" data-evidence="gap" data-traces="16"><th scope="row">2026-11-23</th><td>AS25152</td><td>Gap after AS14593</td><td>16</td><td>2</td><td>16</td><td>22.736</td></tr>
+<tr data-day="2026-11-23" data-network="1273" data-evidence="outside_only" data-traces="6"><th scope="row">2026-11-23</th><td>AS1273</td><td>No earlier AS14593 reply</td><td>6</td><td>1</td><td>6</td><td>59.200</td></tr>
+<tr data-day="2026-11-23" data-network="6461" data-evidence="outside_only" data-traces="8"><th scope="row">2026-11-23</th><td>AS6461</td><td>No earlier AS14593 reply</td><td>8</td><td>1</td><td>8</td><td>101.477</td></tr>
+<tr data-day="2026-11-30" data-network="25152" data-evidence="adjacent" data-traces="79"><th scope="row">2026-11-30</th><td>AS25152</td><td>Consecutive with AS14593</td><td>79</td><td>10</td><td>79</td><td>25.017</td></tr>
+<tr data-day="2026-11-30" data-network="25152" data-evidence="gap" data-traces="8"><th scope="row">2026-11-30</th><td>AS25152</td><td>Gap after AS14593</td><td>8</td><td>1</td><td>8</td><td>24.556</td></tr>
+<tr data-day="2026-11-30" data-network="6461" data-evidence="outside_only" data-traces="8"><th scope="row">2026-11-30</th><td>AS6461</td><td>No earlier AS14593 reply</td><td>8</td><td>1</td><td>8</td><td>101.371</td></tr>
+<tr data-day="2026-11-30" data-network="unknown" data-evidence="unseen" data-traces="1"><th scope="row">2026-11-30</th><td>Unidentified</td><td>No identifiable outside reply</td><td>1</td><td>1</td><td>0</td><td>—</td></tr>
+<!-- /group results -->
+        </tbody>
+      </table>
+    </div>
+    <p class="legend">¹ Number of traces with at least one timed reply from the K-root address. ² Within each such trace, take the median of its destination reply times. The table shows the median of those per-trace values. A dash means no destination timing. A probe may appear in several groups.</p>
+    <h2>What counts as evidence?</h2>
+    <dl class="evidence-key">
+      <dt>Consecutive with AS14593</dt><dd>The preceding numbered hop mapped to AS14593. The two replying hops identify a change in announced network origin.</dd>
+      <dt>Gap after AS14593</dt><dd>At least one hop number separates the last mapped AS14593 reply from the first identifiable outside reply. The change could have happened anywhere in that gap.</dd>
+      <dt>No earlier AS14593 reply</dt><dd>The daily archive lists the source probe on Starlink. Its traceroute reached an identifiable outside network before any hop mapped to AS14593.</dd>
+      <dt>No identifiable outside reply</dt><dd>No responding hop could be assigned to a single outside network. The trace stays in the denominator.</dd>
+    </dl>
+    <h2>Where the evidence ends</h2>
+    <p>A hop’s ASN is the origin that RIPE’s routing collectors observed for the responding IP prefix at 08:00 UTC. A router can answer using another network’s interface address. RIPEstat’s threshold of ten peers can exclude local announcements. Silent hops, private addresses, mixed origins and unseen announcements can hide intermediate networks. Even consecutive replies cannot establish a physical interconnection, a country crossing, a satellite gateway or a particular K-root site. K-root operates at multiple sites using the same address.</p>
+    <p>The probe pool uses that date’s archive of public, connected Canadian probes on AS14593. Availability and participation can change between windows. These counts describe the sampled traces and the times their devices reported. They cannot measure typical Starlink latency across Canada.</p>
+    <h2>Sources and data</h2>
+    <p>The public dataset contains counts, ASNs and aggregate timings. The importer reads existing observations and matches public reply addresses against historical routing data. Probe identifiers, source addresses and coordinates are excluded from the download.</p>
+    <ul>
+      <li><a href="sample.json" download>Download the aggregate observations (JSON)</a></li>
+      <li><a href="https://atlas.ripe.net/measurements/5001/">RIPE Atlas measurement 5001</a> and <a href="https://atlas.ripe.net/docs/getting-started/built-in-measurements/">built-in measurement documentation</a></li>
+      <li><a href="https://ftp.ripe.net/ripe/atlas/probes/archive/">Daily RIPE Atlas probe archive</a></li>
+      <li><a href="https://stat.ripe.net/docs/data-api/api-endpoints/routing-status.html">RIPEstat Routing Status and historical RIB times</a></li>
+      <li><a href="https://www.ripe.net/analyse/dns/k-root/">RIPE NCC’s K-root service</a></li>
+      <li><a href="https://github.com/jsdyer/jsdyer.github.io/tree/main/packet-detour#canadian-starlink-route-sample">Reproduce the sample from the public archive</a></li>
+    </ul>
+    <p><a href="../canadian-k-root-routes/">Compare five city anchors to K-root</a> · <a href="../#terminal">Read a traceroute from your terminal</a></p>
+  </main>
+  <footer class="wrap"><a href="/report/?tool=packet-detour">Report a problem</a></footer>
+</body>
+</html>

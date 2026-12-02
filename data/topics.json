@@ -122,7 +122,7 @@
       {
         "tool": "packet-detour",
         "label": "Understand a Canadian traceroute",
-        "help": "Open a recorded Canadian route or paste traceroute or tracert output. Compare destination timings and expand silent or slow hops before drawing conclusions about the path."
+        "help": "Open a recorded Canadian route or paste traceroute or tracert output. Compare destination timings and expand silent or slow hops before drawing conclusions about the path. Open the archived Canadian Starlink comparison to see what a responding network hop can establish."
       },
       {
         "tool": "prefixdiary",
@@ -448,6 +448,12 @@
         "label": "Where can I check the ferry to Newfoundland or New Brunswick?",
         "help": "Choose a direction on the North Sydney or Digby crossing and open the operator’s sailing information.",
         "record": "sailing-status"
+      },
+      {
+        "tool": "buildingreport",
+        "record": "halifax",
+        "label": "Has Halifax published a residential standards order for this address?",
+        "help": "Read the status and dates reported for the address, then open the municipal rows to see the sections cited."
       }
     ]
   },
@@ -570,6 +576,12 @@
         "record": "kitsilano-beach-water-quality",
         "label": "What did the historical E. coli series show at Kitsilano Beach?",
         "help": "Read Metro Vancouver’s 30-day geometric mean series and use the health authority’s link for current postings."
+      },
+      {
+        "tool": "buildingreport",
+        "record": "vancouver",
+        "label": "Does Vancouver list outstanding issues at a licensed rental building?",
+        "help": "Check the street address, building size and the number of issues shown in the municipal snapshot."
       }
     ]
   },
@@ -617,6 +629,11 @@
           "slug": "finding-released-atip-records",
           "label": "Find a previously released ATIP record"
         }
+      },
+      {
+        "tool": "lawdelta",
+        "label": "How did section 27 of the federal Privacy Act change in June 2019?",
+        "help": "Compare the two dated Justice Canada editions and follow each version back to the source text."
       }
     ]
   },
@@ -737,6 +754,11 @@
         "tool": "programshelf",
         "label": "Which Canadian providers list support for exporters?",
         "help": "Find a program in the dated business support catalogue, then check its provider for current intake and application rules."
+      },
+      {
+        "tool": "bidwindow",
+        "label": "Which federal tenders list delivery in my province or territory?",
+        "help": "Look for a delivery region, check the closing time and open the CanadaBuys notice for its latest amendments."
       }
     ]
   },
@@ -976,6 +998,15 @@
         "tool": "foodaccessatlas",
         "label": "Which food bank can I contact in my B.C. community?",
         "help": "Find the local provider and use its contact information to ask about the area served, registration and distribution times."
+      },
+      {
+        "tool": "buildingreport",
+        "label": "What does the city’s record say about this rental address?",
+        "help": "Choose Halifax for published residential standards orders or Vancouver for unresolved issues at covered licensed properties. Search using the street address.",
+        "field_note": {
+          "slug": "reading-halifax-vancouver-rental-records",
+          "label": "How to read the two cities’ rental records"
+        }
       }
     ]
   },
@@ -1080,6 +1111,11 @@
         "record": "ontario-city-of-toronto",
         "label": "What does Ontario disclose about pay at the City of Toronto?",
         "help": "Compare the count and median of disclosed salaries across the available calendar years. The table covers employees who met the provincial threshold."
+      },
+      {
+        "tool": "pipepulse",
+        "label": "What products did Trans Mountain deliver at Burnaby, Sumas and Westridge?",
+        "help": "Choose a month and read the Canada Energy Regulator figures for each delivery point. Keep the system capacity series separate."
       }
     ]
   },

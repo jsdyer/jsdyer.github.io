@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>What can you learn about a rental address in Halifax or Vancouver? · CoolCode</title>
+  <meta name="description" content="One Halifax order can cite several by-law sections. Vancouver reports an outstanding issue count. Read each city’s rental records and reproduce a count of 59 Halifax orders.">
+  <meta property="og:type" content="article"><meta property="og:title" content="What can you learn about a rental address in Halifax or Vancouver?">
+  <meta property="og:description" content="One Halifax order can cite several by-law sections. Vancouver reports an outstanding issue count. Read each city’s rental records and reproduce a count of 59 Halifax orders."><meta property="og:url" content="https://coolcode.ca/field-notes/reading-halifax-vancouver-rental-records/">
+  <link rel="canonical" href="https://coolcode.ca/field-notes/reading-halifax-vancouver-rental-records/"><link rel="stylesheet" href="../notes.css"><link rel="icon" href="/favicon.svg">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="../feed.xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "What can you learn about a rental address in Halifax or Vancouver?", "description": "One Halifax order can cite several by-law sections. Vancouver reports an outstanding issue count. Read each city’s rental records and reproduce a count of 59 Halifax orders.", "datePublished": "2026-12-02", "author": {"@type": "Organization", "name": "CoolCode.ca", "url": "https://coolcode.ca/"}, "mainEntityOfPage": "https://coolcode.ca/field-notes/reading-halifax-vancouver-rental-records/"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner"><a class="wordmark" href="/">CoolCode.ca</a><nav aria-label="Site"><a href="../">Field Notes</a><a href="/results/">Worked results</a></nav></div></header>
+<main class="wrap" id="main"><article>
+<header class="article-head"><a href="../">← Field Notes</a><h1>What can you learn about a rental address in Halifax or Vancouver?</h1><time datetime="2026-12-02">2 December 2026</time></header>
+<div class="article-grid"><div class="prose">
+<p>If you’re looking at a rental in Halifax, the municipal record can tell you which by-law sections an enforcement order cited and how the city recorded its status. In Vancouver, you can look up the number of outstanding by-law issues the city lists for a licensed rental property with five or more units. Start with the street address and read the date beside the result. <a href="/buildingreport/">Search both cities in Building Report</a>.</p>
+<h2>How 228 Halifax entries became 59 orders</h2>
+<p>In the launch snapshot, Halifax published 228 rows. Several rows can carry the same enforcement number because the city lists the individual sections cited. Grouping rows by enforcement number gives 59 orders. Counting the different address strings in the location field gives 50. Each number answers a different question. <a href="/buildingreport/cities/halifax/">Open the Halifax order guide</a>.</p>
+<div class="note-table"><table><caption>Halifax orders grouped by the city’s published enforcement status in the launch snapshot</caption><thead><tr><th scope="col">Status</th><th scope="col">Distinct orders</th></tr></thead><tbody><tr><th scope="row">Closed</th><td>52</td></tr><tr><th scope="row">In Progress</th><td>6</td></tr><tr><th scope="row">Non-Compliant</th><td>1</td></tr></tbody></table></div>
+<p>To repeat the count, use the recorded enforcement number once per status. Every order in this edition has a single published status. In Building Report, search an address, then choose “View municipal source rows” to read the sections the city cited. A closed order still appears in this historical count, so adding all 59 together would overstate the number of orders recorded as in progress. <a href="https://www.arcgis.com/home/item.html?id=37f516111f4d4ebd81f5dbcbe6270dc6">See Halifax’s dataset and field definitions</a>.</p>
+<h2>What Vancouver’s outstanding count covers</h2>
+<p>Vancouver publishes licensed rental properties with five or more units that have unresolved by-law issues. Look up the street, check the outstanding count and follow the city’s property link. The city says most updates take about 48 hours to reach the public feed. A smaller building or a property with no published unresolved issue can both return an empty result. <a href="/buildingreport/cities/vancouver/">Open the Vancouver rental guide</a> · <a href="https://opendata.vancouver.ca/explore/dataset/rental-standards-current-issues/">Read the source coverage</a>.</p>
+<p>For a prospective tenant, the most useful follow-up is specific. In Halifax, ask about the dated order and the section it cites. In Vancouver, open the current city record and check which issues are still listed. Neither city’s file covers every repair a tenant might encounter.</p>
+</div><aside class="source"><h2>Repeat the lookup</h2>
+<p>The Halifax figures use the city layer last edited on November 29, 2026. The saved address file was retrieved on December 2 at 07:00 UTC. To reproduce 59 from the saved file, sum the orders field across its 50 address records.</p>
+<ul><li><a href="https://raw.githubusercontent.com/jsdyer/buildingreport/095b1590f1c72c7a5f62b25a114d4ba7f0aea9cb/web/data/halifax.json">Saved Halifax counts by civic address</a></li>
+<li><a href="https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/PPLC_Residential_Standards_Violations/FeatureServer/0/query?where=1%3D1&amp;outFields=ENFORCEMENT_NUMBER%2CENFORCEMENT_STATUS%2CVIOLATION_BYLAW_SECTION&amp;returnGeometry=false&amp;f=pjson">Current city rows with order numbers and cited sections</a></li><li><a href="https://www.arcgis.com/home/item.html?id=37f516111f4d4ebd81f5dbcbe6270dc6">Halifax residential standards violations</a></li><li><a href="https://opendata.vancouver.ca/explore/dataset/rental-standards-current-issues/">Vancouver rental standards and update timing</a></li></ul>
+</aside></div></article></main>
+<footer><div class="foot-inner"><a href="/">CoolCode.ca</a><a href="../">More Field Notes</a></div></footer>
+</body></html>
