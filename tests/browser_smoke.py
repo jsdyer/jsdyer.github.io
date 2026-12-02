@@ -133,7 +133,8 @@ def main():
             nojs.get_by_role("link", name="Explore visual data tools").click()
             gallery = nojs.locator(".instruments a.instrument")
             registered = {tool["url"] + case["path"] for tool in tools for case in tool.get("use_cases", [])}
-            assert gallery.count() >= 4
+            registered.update(tool["url"] for tool in tools if tool["access"] == "browser")
+            assert gallery.count() >= 11
             for link in gallery.all():
                 assert link.get_attribute("href") in registered
                 preview = link.locator("img")

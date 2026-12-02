@@ -2191,6 +2191,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/herringshore",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/hiddenwater",
     "branch": "main",
     "workflows": [
@@ -2674,6 +2680,12 @@
       ".github/workflows/schedule-guard.yml",
       ".github/workflows/toronto.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/lockprofile",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/lostcode",
@@ -3568,6 +3580,12 @@
     ]
   },
   {
+    "repo": "jsdyer/prairiegrain",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/prefixdiary",
     "branch": "main",
     "workflows": [
@@ -4335,6 +4353,12 @@
     ]
   },
   {
+    "repo": "jsdyer/sightlines",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/signalrelics",
     "branch": "main",
     "workflows": [
@@ -4754,6 +4778,12 @@
     ]
   },
   {
+    "repo": "jsdyer/torontofireplates",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/torrentlens",
     "branch": "main",
     "workflows": [],
@@ -4889,6 +4919,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/trawldeck",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/tripbrief",
@@ -5088,6 +5124,12 @@
   },
   {
     "repo": "jsdyer/wikitrails",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/winterroadcalendar",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

@@ -19887,5 +19887,446 @@
       "title": "Ontario permit sources and reported annual water takings",
       "section": "sources"
     }
+  },
+  {
+    "id": "lockprofile",
+    "title": "Lock Profile",
+    "description": "Explore the Trent–Severn Waterway lock by lock. Move a boat through a scaled lift diagram and compare chamber dimensions and distances across Ontario.",
+    "category": "places",
+    "tags": [
+      "Ontario",
+      "Trent–Severn Waterway",
+      "canal",
+      "Peterborough",
+      "locks",
+      "hydraulic lift",
+      "Big Chute",
+      "bridges"
+    ],
+    "icon": "map",
+    "url": "/lockprofile/",
+    "source": "https://github.com/jsdyer/lockprofile",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Parks Canada lists metric station dimensions, average lifts and bridge clearances along the Trent–Severn Waterway.",
+      "probes": [
+        {
+          "label": "Chart updated",
+          "url": "https://coolcode.ca/lockprofile/data/status.json",
+          "path": [
+            "source_modified"
+          ],
+          "count_at": {
+            "path": [
+              "stations"
+            ],
+            "unit": "station entries"
+          },
+          "value": "2026-06-02",
+          "count": 42
+        }
+      ]
+    },
+    "readme": {
+      "note": "At Peterborough, move the boat through a 19.8 m lift and compare it with Kirkfield. Select Big Chute to see a rail carriage carry the boat between levels. Each station has a shareable selection and a link to its Parks Canada record."
+    },
+    "sync_manifest": true,
+    "task_label": "Trent–Severn Waterway lock lifts and bridge measurements",
+    "result_directory": {
+      "path": "stations/",
+      "title": "Ontario Trent–Severn Waterway lock guides"
+    },
+    "use_cases": [
+      {
+        "path": "stations/peterborough-lift-lock/",
+        "title": "Peterborough Lift Lock · Trent–Severn Lock 21"
+      },
+      {
+        "path": "stations/big-chute-marine-railway/",
+        "title": "Big Chute Marine Railway · Trent–Severn Lock 44"
+      },
+      {
+        "path": "stations/kirkfield-lift-lock/",
+        "title": "Kirkfield Lift Lock · Trent–Severn Lock 36"
+      }
+    ],
+    "dataset": {
+      "title": "Trent–Severn lock lifts, station dimensions and bridge clearances",
+      "file": "data/route.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "sightlines",
+    "title": "Sightlines",
+    "description": "Explore protected views in Vancouver, Halifax and Dartmouth. Pick a viewpoint to trace its mapped footprint and read the municipal source.",
+    "category": "places",
+    "tags": [
+      "view cones",
+      "view planes",
+      "Vancouver",
+      "Halifax",
+      "Dartmouth",
+      "urban planning",
+      "British Columbia",
+      "Nova Scotia"
+    ],
+    "icon": "map",
+    "url": "/sightlines/",
+    "source": "https://github.com/jsdyer/sightlines",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "View boundaries from the City of Vancouver and Halifax Regional Municipality, with Vancouver shoreline and Nova Scotia hydrography for context.",
+      "probes": [
+        {
+          "label": "Map data retrieved",
+          "url": "https://coolcode.ca/sightlines/data/views.json",
+          "path": [
+            "retrieved"
+          ],
+          "value": "2026-12-02"
+        }
+      ]
+    },
+    "readme": {
+      "note": "Choose a city and a named or numbered view. Fit the selected footprint, rotate the map to any cardinal direction, switch off neighbouring outlines, or open the municipality’s source for the selected record. Vancouver records describe the view’s distant subject. Halifax records identify numbered planes at the Citadel and Dartmouth Common. Each result has a shareable URL and approximate horizontal area and span."
+    },
+    "sync_manifest": true,
+    "task_label": "Vancouver and Halifax protected view maps",
+    "result_directory": {
+      "path": "results/",
+      "title": "View corridors in Vancouver, Halifax and Dartmouth"
+    },
+    "use_cases": [
+      {
+        "path": "results/vancouver/",
+        "title": "Vancouver public view cones · Sightlines"
+      },
+      {
+        "path": "results/halifax-citadel/",
+        "title": "Halifax Citadel view planes · Sightlines"
+      },
+      {
+        "path": "results/dartmouth-common/",
+        "title": "Dartmouth Common view planes · Sightlines"
+      }
+    ]
+  },
+  {
+    "id": "torontofireplates",
+    "title": "Toronto Fire Plates",
+    "description": "Slide between two Goad fire insurance atlases to see how Toronto streets, buildings and neighbourhoods changed from 1884 to 1890.",
+    "category": "places",
+    "tags": [
+      "Toronto",
+      "Ontario",
+      "fire insurance",
+      "historical maps",
+      "Goad atlas",
+      "Toronto Island",
+      "Davisville"
+    ],
+    "icon": "map",
+    "url": "/torontofireplates/",
+    "source": "https://github.com/jsdyer/torontofireplates",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Two public-domain Goad atlases from Library and Archives Canada supply matched Toronto map excerpts from 1884 and March 1890."
+    },
+    "readme": {
+      "note": "Start at the Front Street rail yards and slide between editions to follow the freight shed. Select a place, use the edition buttons or arrow keys to move the divider, then zoom both images together and select an area to inspect. Davisville includes a third, larger-scale 1890 plate and the City’s heritage report. The index links to an individual page for every comparison."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare historical Toronto fire insurance maps",
+    "result_directory": {
+      "path": "results/",
+      "title": "Matched fire insurance maps of Toronto, 1884 and 1890"
+    },
+    "use_cases": [
+      {
+        "path": "results/front-street-rail-yards/",
+        "title": "Front Street rail yards in 1884 and 1890 | Toronto Fire Plates"
+      },
+      {
+        "path": "results/davisville-and-deer-park/",
+        "title": "Davisville and Deer Park in 1884 and 1890 | Toronto Fire Plates"
+      },
+      {
+        "path": "results/toronto-island/",
+        "title": "Toronto Island and Block House Bay in 1884 and 1890 | Toronto Fire Plates"
+      }
+    ]
+  },
+  {
+    "id": "prairiegrain",
+    "title": "Prairie Grain",
+    "description": "Compare annual grain deliveries at Canadian shipping points by crop, station and crop year.",
+    "category": "explorers",
+    "tags": [
+      "grain deliveries",
+      "agriculture",
+      "shipping points",
+      "wheat",
+      "canola",
+      "Prairies",
+      "Canadian Grain Commission"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/prairiegrain/",
+    "source": "https://github.com/jsdyer/prairiegrain",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Canadian Grain Commission annual delivery records at primary-elevator shipping points, reported by crop and crop year.",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/prairiegrain/data/status.json",
+          "path": [
+            "retrieved_at"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "delivery records"
+          },
+          "value": "2026-12-02",
+          "count": 22466
+        }
+      ]
+    },
+    "readme": {
+      "note": "Choose two stations, then change the crop year or isolate a crop. Switch the grain bins from tonnes to shares to compare the crop mix at differently sized shipping points. Select a year in the history chart to inspect its records. The address preserves the comparison. Curated station pages include a table and source links that work without JavaScript."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare grain deliveries at Canadian shipping points",
+    "result_directory": {
+      "path": "results/",
+      "title": "Canadian grain delivery comparisons by station"
+    },
+    "use_cases": [
+      {
+        "path": "results/saskatoon-and-moose-jaw/",
+        "title": "Saskatoon and Moose Jaw grain deliveries · Prairie Grain"
+      },
+      {
+        "path": "results/rycroft-and-morinville/",
+        "title": "Rycroft and Morinville grain deliveries · Prairie Grain"
+      },
+      {
+        "path": "results/bloom-and-brandon/",
+        "title": "Bloom and Brandon grain deliveries · Prairie Grain"
+      }
+    ]
+  },
+  {
+    "id": "herringshore",
+    "title": "Herring Shore",
+    "description": "Explore Pacific herring spawn dates along the British Columbia coast. Pick a place to see when spawning was recorded and how much shoreline each survey covered.",
+    "category": "places",
+    "tags": [
+      "Pacific herring",
+      "spawn surveys",
+      "British Columbia",
+      "Fisheries and Oceans Canada",
+      "Salish Sea",
+      "Haida Gwaii"
+    ],
+    "icon": "map-pin",
+    "url": "/herringshore/",
+    "source": "https://github.com/jsdyer/herringshore",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Fisheries and Oceans Canada publishes historical Pacific herring spawn records by location, herring season and survey method.",
+      "probes": [
+        {
+          "label": "Data retrieved",
+          "url": "https://coolcode.ca/herringshore/data/status.json",
+          "path": [
+            "retrieved_at"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "spawn records"
+          },
+          "value": "2026-12-02",
+          "count": 31460
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "places/",
+      "title": "Pacific herring spawning places in British Columbia"
+    },
+    "use_cases": [
+      {
+        "path": "places/qualicum-beach/",
+        "title": "Qualicum Beach herring spawn history"
+      },
+      {
+        "path": "places/klaskish-inlet/",
+        "title": "Klaskish Inlet herring spawn history"
+      },
+      {
+        "path": "places/big-bay/",
+        "title": "Big Bay herring spawn history"
+      },
+      {
+        "path": "compare/",
+        "title": "Compare two herring spawn calendars on the BC coast"
+      }
+    ],
+    "readme": {
+      "note": "The calendar opens on the Strait of Georgia. Search a location or select a mark to see its original survey method, dates and shoreline dimensions. Records without start dates remain in the table."
+    },
+    "sync_manifest": true,
+    "task_label": "British Columbia herring spawn dates by place"
+  },
+  {
+    "id": "trawldeck",
+    "title": "Trawl Deck",
+    "description": "Explore Scotian Shelf and Bay of Fundy research trawls by year, location and catch. Open a tow to see its gear, depth and recorded species weights.",
+    "category": "places",
+    "tags": [
+      "Scotian Shelf",
+      "Bay of Fundy",
+      "DFO",
+      "trawl survey",
+      "fish",
+      "marine ecology",
+      "Nova Scotia"
+    ],
+    "icon": "map",
+    "url": "/trawldeck/",
+    "source": "https://github.com/jsdyer/trawldeck",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Fisheries and Oceans Canada summer research vessel tow and catch tables for the Scotian Shelf, Bay of Fundy and adjacent waters.",
+      "probes": [
+        {
+          "label": "Survey dates",
+          "url": "https://coolcode.ca/trawldeck/data/status.json",
+          "path": [
+            "start"
+          ],
+          "end_path": [
+            "through"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "research tows"
+          },
+          "value": "1970-07-06–2023-08-07",
+          "count": 9437
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Maritimes survey tow logs"
+    },
+    "readme": {
+      "note": "Choose a summer and a fish or invertebrate to map tows with a corresponding catch entry. Click a start point or choose a mission and set from the tow list to inspect weights and surface and bottom temperatures. The 1970–2023 archive includes published zeros, missing measurements and some fractional piece counts."
+    },
+    "sync_manifest": true,
+    "task_label": "Explore Scotian Shelf survey tows and their catches",
+    "use_cases": [
+      {
+        "path": "results/bay-of-fundy-1970/",
+        "title": "Atlantic cod in the Bay of Fundy, July 1970 | Trawl Deck"
+      },
+      {
+        "path": "results/scotian-shelf-1970/",
+        "title": "A deep-water Scotian Shelf tow, July 1970 | Trawl Deck"
+      },
+      {
+        "path": "results/scotian-shelf-2023/",
+        "title": "Redfish on the Scotian Shelf, June 2023 | Trawl Deck"
+      }
+    ]
+  },
+  {
+    "id": "winterroadcalendar",
+    "title": "Winter Road Calendar",
+    "description": "Compare historical opening dates, closing dates and season lengths for Northwest Territories winter roads and ice crossings.",
+    "category": "places",
+    "tags": [
+      "Northwest Territories",
+      "winter roads",
+      "ice crossings",
+      "transportation history",
+      "Tsiigehtchic",
+      "Dettah"
+    ],
+    "icon": "map",
+    "url": "/winterroadcalendar/",
+    "source": "https://github.com/jsdyer/winterroadcalendar",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Historical opening and closing records from the NWT Bureau of Statistics and Department of Infrastructure.",
+      "probes": [
+        {
+          "label": "Source issued",
+          "url": "https://coolcode.ca/winterroadcalendar/data/status.json",
+          "path": [
+            "issued"
+          ],
+          "count_at": {
+            "path": [
+              "dated_records"
+            ],
+            "unit": "dated route-seasons"
+          },
+          "value": "2025-08-31",
+          "count": 516
+        }
+      ]
+    },
+    "readme": {
+      "note": "Compare routes in one winter, or read one crossing across winters. Each route guide lists the original dates and flags missing or inconsistent records."
+    },
+    "sync_manifest": true,
+    "task_label": "Northwest Territories winter road opening and closing history",
+    "result_directory": {
+      "path": "results/",
+      "title": "Northwest Territories winter road histories"
+    },
+    "use_cases": [
+      {
+        "path": "results/mackenzie-river-crossing-at-tsiigehtchic/",
+        "title": "Mackenzie River Crossing at Tsiigehtchic opening and closing dates"
+      },
+      {
+        "path": "results/dettah-ice-road/",
+        "title": "Dettah Ice Road opening and closing dates"
+      },
+      {
+        "path": "results/whati-winter-road/",
+        "title": "Whatì Winter Road opening and closing dates"
+      }
+    ],
+    "dataset": {
+      "title": "NWT winter road and ice crossing seasons",
+      "file": "data/winter-road-seasons.csv",
+      "format": "CSV"
+    }
   }
 ]

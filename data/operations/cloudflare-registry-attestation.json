@@ -1,23 +1,24 @@
 {
   "schema": "coolcode.visitor-registry-attestation.v1",
   "scope": "Public visitor and issue-report tool ID registration",
-  "verified_at": "2026-12-02T07:59:37+00:00",
+  "verified_at": "2026-12-02T19:36:29+00:00",
   "worker": "coolcode-visitor-api",
   "registry_url": "https://coolcode-visitor-api.jeffdyer.workers.dev/registry",
   "release_tool_ids": [
-    "dutycheck",
-    "enforcementledger",
-    "fineprintledger",
-    "fsaprofile",
-    "paygrid",
-    "registrationcheck",
-    "waterrights"
+    "lockprofile",
+    "prairiegrain",
+    "sightlines",
+    "torontofireplates",
+    "herringshore",
+    "trawldeck",
+    "winterroadcalendar"
   ],
-  "registered_ids": 360,
+  "registered_ids": 367,
   "registry_matches_expected_ids": true,
-  "sorted_ids_sha256": "d199a4e21a1c5fffd705fc84d8a85d63cce6ec5d7e8dafce79d9830580878c52",
+  "sorted_ids_sha256": "094845dd67afd34880e2a22475a7c3382b640d857bf3da243af1e28adca3f526",
   "sorted_ids_encoding": "UTF-8 compact JSON array of unique, lexicographically sorted IDs, without a final newline",
-  "active_module_sha256": "745deafe5279f4f3cd8897143bb830975fe359b2bc223e1a86ef9a66110e96a8",
-  "generated_module_sha256": "554fea5bf671d8583846da87eaf9b53d14de8e532edc6485c7076a09b5af2491",
-  "module_comparison": "The active and generated modules differ outside the tool ID list. This source difference was documented before this release. The full-source deployment receipt is tracked separately in cloudflare-deployment.json."
+  "active_module_sha256": "9fd4f826e9f9aeb55ed6605e494f5065cda45b685de0c2ced5613a31ee5bdd46",
+  "generated_module_sha256": "667f27fe124ed09acfe3d526db49d1e68869b66bd0625f8465f945598a3b0718",
+  "module_comparison": "Downloaded the active module through the Cloudflare API. Removing only the seven-ID registry line reproduced the previous active module SHA-256 exactly. The public registry and generated catalogue accept the same IDs. The previously documented full-source difference is tracked separately in cloudflare-deployment.json.",
+  "previous_active_module_sha256": "745deafe5279f4f3cd8897143bb830975fe359b2bc223e1a86ef9a66110e96a8"
 }
