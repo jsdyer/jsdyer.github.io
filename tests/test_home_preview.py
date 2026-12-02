@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build import load_catalogue, write_search_files
-from home_preview import write_home_preview
+from home_preview import EXHIBITS, write_home_preview
 
 
 class PreviewMarkup(HTMLParser):
@@ -58,9 +58,10 @@ class HomePreviewTests(unittest.TestCase):
             markup = PreviewMarkup()
             markup.feed((stage / "v2/index.html").read_text())
             self.assertIn("noindex", markup.robots)
+            self.assertEqual(markup.visible_panels, ["dd-spectrum"])
             self.assertCountEqual([tool["id"] for tool in tools],
                                   [tool["id"] for tool in markup.index["tools"]])
-            for view in ("lock", "maps", "weather", "orbit", "prices", "bus", "licences"):
+            for view, *_ in EXHIBITS:
                 with self.subTest(view=view):
                     folder = stage / "v2" / view
                     exhibit = PreviewMarkup()

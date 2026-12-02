@@ -4,10 +4,17 @@ import json
 import re
 from html import escape
 from urllib.parse import urljoin, urlsplit
+from import_preview_register_dates import tobique_year_split
 
 ORIGIN = "https://coolcode.ca/"
 FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
 EXHIBITS = (
+    ("spectrum", "Radio waves", "How long is", "a radio wave?",
+     "Drag the amber dot until four waves fit across six metres. Then see which radio services Canada lists at that frequency."),
+    ("salmon", "Salmon runs", "How many sockeye", "came home?",
+     "Pick a B.C. river. Each scale on the fish is a year. Select one to see the estimate of adult sockeye that spawned naturally."),
+    ("winterroads", "Winter roads", "When did the winter road", "connect four towns?",
+     "Trace three stretches of road from Wrigley to Fort Good Hope in the Northwest Territories. Slide through a winter to see when their recorded seasons overlapped."),
     ("lock", "Lift locks", "How high can", "a boat climb?",
      "Raise a boat, rewind a Toronto street map or race an exoplanet. Play with real maps, measurements and records."),
     ("maps", "Toronto maps", "What stood", "here before?",
@@ -20,10 +27,10 @@ EXHIBITS = (
      "Check one grocery shelf on opposite coasts. Pick an item and compare monthly average prices in British Columbia and Nova Scotia."),
     ("bus", "Rush hour", "Which way does", "rush hour go?",
      "Compare the morning and afternoon loads on four Metro Vancouver bus routes in TransLink’s fall 2025 weekday data."),
-    ("licences", "Licence dates", "When does the", "licence run out?",
-     "Pick a regulator and a year to see which expiry or permission term-end dates appear in its saved register."),
+    ("licences", "Gambling licences", "When do gambling", "licences expire?",
+     "Pick a gambling regulator and a year to see the licence expiry or permission end dates published in its register."),
 )
-EXTRA_PANELS = ("lock", "maps", "weather", "licences")
+EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
 
 
 def absolute(path, base=ORIGIN):
@@ -74,9 +81,12 @@ def write_home_preview(stage, root, categories, catalogue):
               "EXHIBIT_STYLES": "\n  ".join(f'<link rel="stylesheet" href="./assets/{slug}.css">'
                                             for slug in ("orbit", *EXTRA_PANELS)),
               "EXHIBIT_SCRIPTS": "\n  ".join(f'<script defer src="./assets/{slug}.js"></script>'
-                                             for slug in EXTRA_PANELS),
-              "REGISTER_DATA": (root / "data/v2-register-dates.json").read_text(encoding="utf-8")
-                              .replace("<", "\\u003c").replace(">", "\\u003e")}
+                                             for slug in EXTRA_PANELS)}
+    for key, filename in (("REGISTER_DATA", "v2-register-dates.json"), ("SPECTRUM_DATA", "v2-spectrum.json"),
+                          ("WINTERROADS_DATA", "v2-winterroads.json")):
+        raw = (root / "data" / filename).read_text(encoding="utf-8")
+        tokens[key] = raw.replace("<", "\\u003c").replace(">", "\\u003e")
+    tokens["TOBIQUE_YEAR_SPLIT"] = tobique_year_split(json.loads(tokens["REGISTER_DATA"])["tobique"])
     for key, value in tokens.items():
         page = page.replace("{{" + key + "}}", value)
     preview = stage / "v2"
@@ -108,6 +118,8 @@ def write_home_preview(stage, root, categories, catalogue):
             choices.append(f'<option value="{slug}"{" selected" if active else ""}>{escape(label)}</option>')
         view_tokens = {
             "LEAD": escape(hero_lead), "ACCENT": escape(hero_accent), "INTRO": escape(hero_intro),
+            "META_DESCRIPTION": escape(hero_intro, quote=True) if route else
+                "Tune a radio wave, explore sockeye runs or follow a winter road. Play with real Canadian maps, measurements and records on CoolCode.",
             "TITLE": f"{escape(title)} · CoolCode.ca" if route else "CoolCode.ca · Interactive homepage preview",
             "ROOT_PREFIX": prefix, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": "".join(choices),
         }

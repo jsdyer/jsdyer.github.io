@@ -1,5 +1,6 @@
 (() => {
   const desk = document.getElementById('data-desk');
+  const tablist = desk.querySelector('[role="tablist"]');
   const tabs = [...desk.querySelectorAll('[data-desk-tab]')];
   const chooser = document.getElementById('visual-choice');
   const home = new URL('../', document.currentScript.src);
@@ -16,6 +17,15 @@
     return location.pathname.replace(/\/index\.html$/, '/');
   }
 
+  function revealActiveTab() {
+    const strip = tablist.getBoundingClientRect();
+    const tab = active.getBoundingClientRect();
+    // Scroll only the strip. Opening a deep link or rotating a phone should
+    // leave the reader's vertical position on the page alone.
+    if (tab.left < strip.left) tablist.scrollLeft += tab.left - strip.left;
+    else if (tab.right > strip.right) tablist.scrollLeft += tab.right - strip.right;
+  }
+
   function display(tab) {
     if (tab !== active) desk.dispatchEvent(new Event('exhibitchange'));
     active = tab;
@@ -30,6 +40,7 @@
     document.getElementById('experiment-accent').textContent = tab.dataset.accent;
     document.getElementById('experiment-intro').textContent = tab.dataset.intro;
     document.title = currentPath() === home.pathname ? homeTitle : tab.textContent + ' · CoolCode.ca';
+    revealActiveTab();
   }
 
   function navigate(tab) {
@@ -59,7 +70,7 @@
       event.preventDefault();
       const next = tabs[(index + step + tabs.length) % tabs.length];
       navigate(next);
-      next.focus();
+      next.focus({preventScroll:true});
     });
   }
 
@@ -70,6 +81,7 @@
   document.getElementById('previous-visual').addEventListener('click', () => advance(-1));
   document.getElementById('next-visual').addEventListener('click', () => advance(1));
   window.addEventListener('popstate', fromAddress);
-  display(active);
   desk.dataset.routeReady = '';
+  display(active);
+  new ResizeObserver(revealActiveTab).observe(tablist);
 })();

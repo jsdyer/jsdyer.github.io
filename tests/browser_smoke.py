@@ -8,6 +8,7 @@ from playwright.sync_api import sync_playwright
 from archive_shelf_browser import check_archive_shelf
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
+from home_exhibits_browser import check_new_home_exhibits
 from report_browser import check_report
 from tool_commitments_browser import check_tool_commitments
 from packet_detour_starlink_browser import check_starlink
@@ -154,6 +155,7 @@ def main():
             context.close()
             check_featured(browser, url)
             check_home_preview(browser, url)
+            check_new_home_exhibits(browser, url)
             check_outcomes(browser, url, screenshots)
             check_report(browser, url)
             check_tool_commitments(browser, ROOT / "dist")

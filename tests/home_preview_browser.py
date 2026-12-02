@@ -1,4 +1,6 @@
 """Exercise the unlisted preview and its source-specific comparisons at both layouts."""
+import json
+
 from home_orbit_browser import check_home_orbit
 
 
@@ -35,6 +37,8 @@ def check_home_preview(browser, base):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base + "/v2/")
+    assert page.locator("#dd-spectrum").is_visible()
+    page.get_by_role("tab", name="Lift locks").click()
     assert page.locator("#dd-lock").is_visible()
     assert "a boat climb?" in page.locator("h1").inner_text()
     page.locator("#lk-range").press("End")
@@ -46,9 +50,11 @@ def check_home_preview(browser, base):
     assert "1884 map only" in page.locator("#dd-map-reveal").get_attribute("aria-valuetext")
     page.locator("#dd-map-place").select_option("king-and-church")
     page.wait_for_function("document.getElementById('dd-map-record').href.includes('king-and-church')")
-    page.get_by_role("tab", name="Licence dates").click()
-    page.locator("#rg-authority").select_option("cga")
+    page.get_by_role("tab", name="Gambling licences").click()
+    page.get_by_label("Gambling regulator", exact=True).select_option("cga")
     assert "403 of 669" in page.locator("#rg-coverage").inner_text()
+    assert page.get_by_role("group", name="Curaçao · Published licence expiry dates by year").is_visible()
+    assert page.get_by_role("link", name="Curaçao gambling register").is_visible()
     page.locator('#rg-bars [data-year="2025"]').click()
     assert page.locator('#rg-records').get_attribute("href").endswith("#register-year-2025")
     page.reload()
@@ -78,8 +84,17 @@ def check_home_preview(browser, base):
     offline_controls = browser.new_context(java_script_enabled=False)
     static = offline_controls.new_page()
     static.goto(base + "/v2/")
+    assert static.locator("#dd-spectrum").is_visible()
+    static.get_by_role("tab", name="Lift locks").click()
     assert static.locator("#lk-scene").is_visible()
     assert static.get_by_role("link", name="Parks Canada lift data").is_visible()
+    static.goto(base + "/v2/licences/")
+    record = json.loads(static.locator("#v2-register-dates").text_content())["tobique"]
+    assert static.locator("#rg-static").is_visible()
+    assert static.locator("#rg-static li").count() == len(record["years"])
+    assert static.locator("#rg-static meter").evaluate_all(
+        "(bars) => bars.map(bar => bar.value)") == list(record["years"].values())
+    assert static.get_by_role("link", name="Tobique expiry calendar").get_attribute("href").endswith("#calendar-title")
     static.goto(base + "/v2/orbit/")
     assert static.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-orbit"
     assert static.locator("#dd-sky").is_visible()

@@ -1,0 +1,49 @@
+<section id="dd-winterroads" role="tabpanel" aria-labelledby="dd-tab-winterroads" hidden>
+  <div class="wr-content">
+    <div class="wr-heading">
+      <h2>Wrigley to Fort Good Hope</h2>
+      <label class="dd-field" for="wr-season">Winter
+        <select id="wr-season" disabled><option value="2024" selected>2024–25</option></select>
+      </label>
+    </div>
+    <figure class="wr-route">
+      <div class="wr-terrain">
+        <svg id="wr-diagram" viewBox="0 0 320 120" preserveAspectRatio="none" role="img" aria-labelledby="wr-chart-title wr-chart-desc">
+          <title id="wr-chart-title">Three sections of the Northwest Territories winter road</title>
+          <desc id="wr-chart-desc">On Dec 20, 2024, Wrigley to Tulita and Norman Wells to Fort Good Hope were within their recorded dates. Tulita to Norman Wells had yet to open.</desc>
+          <defs>
+            <pattern id="wr-grain" width="13" height="11" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".7" fill="#a6d5cf" opacity=".28"/><circle cx="8" cy="9" r=".5" fill="#c7e8dd" opacity=".21"/></pattern>
+            <g id="wr-bank" fill="none"><path d="M-12 74Q19 37 44 46T96 32T144 27T191 7T248 2T310 -14"/><path d="M-12 83Q18 47 46 54T99 39T146 36T193 15T248 10T320 -8"/><path d="M-13 91Q20 58 48 61T103 47T149 44T196 23T249 18T335 -4"/></g>
+          </defs>
+          <rect width="320" height="120" fill="#173c43"/>
+          <rect width="320" height="120" fill="url(#wr-grain)"/>
+          <g stroke="#97c2ba" stroke-width=".65" opacity=".28"><use href="#wr-bank"/><use href="#wr-bank" transform="translate(325 126) rotate(180)"/></g>
+          <g class="wr-paths" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path id="wr-path-0" data-state="within" d="M21 85C41 84 38 67 58 70S82 54 112 47"/>
+            <path id="wr-path-1" data-state="before" d="M112 47C138 60 140 40 159 51S183 77 207 79"/>
+            <path id="wr-path-2" data-state="within" d="M207 79C239 83 225 56 251 58S277 39 296 36"/>
+          </g>
+          <g fill="#f6ecca" stroke="#183b42" stroke-width="2"><circle cx="21" cy="85" r="3.5"/><circle cx="112" cy="47" r="3.5"/><circle cx="207" cy="79" r="3.5"/><circle cx="296" cy="36" r="3.5"/></g>
+        </svg>
+        <div class="wr-places" aria-hidden="true"><span>Wrigley</span><span>Tulita</span><span>Norman Wells</span><span>Fort Good Hope</span></div>
+      </div>
+      <figcaption><span><i class="wr-key-in"></i>Within dates</span><span><i class="wr-key-out"></i>Outside dates</span><span>Route schematic</span></figcaption>
+    </figure>
+    <div class="wr-control">
+      <label class="dd-range" for="wr-day"><span>Travel through the winter <output id="wr-date" for="wr-day">Dec 20, 2024</output></span>
+        <input id="wr-day" type="range" min="0" max="180" value="49" step="1" aria-valuetext="Dec 20, 2024, 2 of 3 sections within dates" disabled>
+      </label>
+      <div class="wr-months" aria-hidden="true"><span style="left:0">Nov</span><span style="left:16.7%">Dec</span><span style="left:33.9%">Jan</span><span style="left:51.1%">Feb</span><span style="left:66.7%">Mar</span><span style="left:83.9%">Apr</span></div>
+    </div>
+    <p class="wr-count"><strong id="wr-count">2 of 3</strong> sections within dates</p>
+    <ul class="wr-sections">
+      <li id="wr-section-0" data-state="within"><a href="https://coolcode.ca/winterroadcalendar/results/wrigley-to-tulita-winter-road-highway-1/">Wrigley to Tulita</a><span class="wr-status">Within dates</span><span class="wr-dates">Dec 14 – Apr 3</span></li>
+      <li id="wr-section-1" data-state="before"><a href="https://coolcode.ca/winterroadcalendar/results/tulita-to-norman-wells-winter-road-highway-1/">Tulita to Norman Wells</a><span class="wr-status">Before opening</span><span class="wr-dates">Dec 23 – Apr 3</span></li>
+      <li id="wr-section-2" data-state="within"><a href="https://coolcode.ca/winterroadcalendar/results/norman-wells-to-fort-good-hope-winter-road-highway-1/">Norman Wells to Fort Good Hope</a><span class="wr-status">Within dates</span><span class="wr-dates">Dec 20 – Apr 7</span></li>
+    </ul>
+    <p class="wr-overlap" id="wr-overlap">All three intervals overlapped for 101 days, from Dec 23, 2024 to Apr 3, 2025.</p>
+    <p class="wr-method">Intervals run from opening to the start of the closing date. The archive does not list temporary interruptions.</p>
+  </div>
+  <div class="dd-bottom"><a href="https://www.statsnwt.ca/en/node/1073">NWT Bureau of Statistics workbook</a><a id="wr-calendar" href="https://coolcode.ca/winterroadcalendar/?season=2024&amp;type=Winter+Roads&amp;entry=wrigley-to-tulita-winter-road-highway-1">Full winter calendar</a></div>
+  <script type="application/json" id="wr-data">{{WINTERROADS_DATA}}</script>
+</section>

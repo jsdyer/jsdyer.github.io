@@ -1,13 +1,19 @@
 <section id="dd-licences" role="tabpanel" aria-labelledby="dd-tab-licences" hidden>
-  <div class="rg-head">
-    <label for="rg-authority" class="dd-field">Register<select id="rg-authority"></select></label>
-    <div class="rg-selected"><span id="rg-year"></span><output id="rg-count" aria-live="polite"></output></div>
-  </div>
-  <figure class="rg-chart"><figcaption id="rg-caption"></figcaption>
-    <div id="rg-bars" role="group" aria-label="Choose a year"></div>
-    <div class="rg-axis" aria-hidden="true"><span id="rg-first"></span><span id="rg-last"></span></div>
+  <figure id="rg-static">
+    <figcaption>Tobique gambling licences by published expiry year</figcaption>
+    {{TOBIQUE_YEAR_SPLIT}}
   </figure>
-  <p id="rg-coverage"></p>
-  <div class="dd-bottom"><a id="rg-source" href="https://thetgc.ca/license-holders/">Official register</a><a id="rg-records" href="https://coolcode.ca/gamblingregulatorwatch/regulators/tobique/">See dated entries</a><a href="https://coolcode.ca/gamblingregulatorwatch/">Browse all 8 authorities</a></div>
+  <div id="rg-interactive" hidden>
+    <div class="rg-head">
+      <div class="dd-field"><label for="rg-authority">Gambling regulator</label><select id="rg-authority"></select></div>
+      <div class="rg-selected"><span id="rg-year"></span><output id="rg-count" aria-live="polite"></output></div>
+    </div>
+    <figure class="rg-chart"><figcaption id="rg-caption"></figcaption>
+      <div id="rg-bars" role="group" aria-labelledby="rg-caption"></div>
+      <div class="rg-axis" aria-hidden="true"><span id="rg-first"></span><span id="rg-last"></span></div>
+    </figure>
+    <p id="rg-coverage"></p>
+  </div>
+  <div class="dd-bottom"><a id="rg-source" href="https://thetgc.ca/license-holders/">Tobique gambling register</a><a id="rg-records" href="https://coolcode.ca/gamblingregulatorwatch/regulators/tobique/#calendar-title">Tobique expiry calendar</a><a href="https://coolcode.ca/gamblingregulatorwatch/">Browse all gambling regulators</a></div>
   <script type="application/json" id="v2-register-dates">{{REGISTER_DATA}}</script>
 </section>

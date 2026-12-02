@@ -20,7 +20,7 @@
       location.replace(target.href);
     })();
   </script>
-  <meta name="description" content="Raise two boats, slide between historic Toronto maps, compare city weather and play with real records from CoolCode’s collection.">
+  <meta name="description" content="{{META_DESCRIPTION}}">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/home.css">
   <link rel="stylesheet" href="./assets/desk.css">
@@ -46,11 +46,13 @@
           <p class="intro" id="experiment-intro">{{INTRO}}</p>
         </div>
         <div class="instrument-slot"><section id="data-desk" class="data-desk" aria-label="Interactive data explorer">
-  <div class="dd-top" role="tablist" aria-label="Choose a visual">{{EXHIBIT_TABS}}</div>
-  <div class="visual-picker">
-    <label><span aria-hidden="true">{{EXHIBIT_COUNT}} visuals</span><select id="visual-choice" aria-label="Choose a visual">{{EXHIBIT_OPTIONS}}</select></label>
-    <button id="previous-visual" type="button" aria-label="Previous visual">←</button>
-    <button id="next-visual" type="button" aria-label="Next visual">→</button>
+  <div class="dd-nav">
+    <div class="dd-top" role="tablist" aria-label="Choose a visual">{{EXHIBIT_TABS}}</div>
+    <div class="visual-picker">
+      <label><span aria-hidden="true">All {{EXHIBIT_COUNT}} visuals</span><select id="visual-choice" aria-label="Choose from all {{EXHIBIT_COUNT}} visuals">{{EXHIBIT_OPTIONS}}</select></label>
+      <button id="previous-visual" type="button" aria-label="Previous visual">‹</button>
+      <button id="next-visual" type="button" aria-label="Next visual">›</button>
+    </div>
   </div>
   {{EXHIBIT_PANELS}}
   <section id="dd-orbit" role="tabpanel" aria-labelledby="dd-tab-orbit" hidden>

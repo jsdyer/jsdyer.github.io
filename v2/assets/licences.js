@@ -18,7 +18,7 @@
       button.setAttribute('aria-pressed', String(button.dataset.year === year));
     }
     const isTobique = field.value === 'tobique';
-    ref('records').textContent = isTobique ? 'Open the month calendar' : 'See entries for ' + year;
+    ref('records').textContent = isTobique ? 'Tobique expiry calendar' : 'See entries for ' + year;
     ref('records').href = 'https://coolcode.ca/gamblingregulatorwatch/regulators/' + field.value + '/' +
       (isTobique ? '#calendar-title' : '#register-year-' + year);
   }
@@ -28,12 +28,14 @@
     const pairs = Object.entries(record.years);
     const maxCount = Math.max(...Object.values(record.years));
     const withDates = Object.values(record.years).reduce((a,b) => a + b, 0);
-    ref('caption').textContent = 'Entries by ' + record.field + ' year';
-    ref('coverage').textContent = withDates + ' of ' + record.total + ' rows include a ' + record.field +
-      ' date. ' + (record.edition ? 'Register dated ' + dated(record.edition) : 'Observed ' + dated(record.observed)) + '.';
+    ref('caption').textContent = record.name + ' · Published ' + record.field + ' dates by year';
+    ref('coverage').textContent = withDates + ' of ' + record.total + ' entries give a date. ' +
+      (record.edition ? 'Register dated ' + dated(record.edition) : 'Register checked ' + dated(record.observed)) +
+      '. Past dates can appear here. Check the official register for current status.';
     ref('first').textContent = pairs[0][0];
     ref('last').textContent = pairs[pairs.length-1][0];
     ref('source').href = record.source;
+    ref('source').textContent = record.name + ' gambling register';
     bars.replaceChildren();
     for (const [year,count] of pairs) {
       const button = document.createElement('button');
@@ -60,4 +62,6 @@
     }
   });
   showRegister();
+  ref('interactive').hidden = false;
+  ref('static').hidden = true;
 })();

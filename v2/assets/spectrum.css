@@ -1,0 +1,31 @@
+#dd-spectrum .sp-inside { padding: .85rem clamp(15px,3.6cqw,28px) .65rem; }
+.sp-readouts { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; }
+.sp-readouts div { display: grid; gap: .16rem; }
+.sp-readouts div:last-child { text-align: right; }
+.sp-readouts span, .sp-scope figcaption, .sp-bounds { font-size: .81rem; color: var(--dd-muted); }
+.sp-readouts strong { font: 500 clamp(1.65rem,5.4cqw,2.75rem)/1.05 var(--display,Georgia,serif); font-variant-numeric: tabular-nums; color: var(--dd-mint); }
+#sp-wavelength { color: var(--dd-amber); }
+.sp-scope { margin: .65rem 0 .8rem; }
+.sp-scope svg { display: block; width: 100%; height: auto; }
+#sp-grip { cursor: ew-resize; touch-action: none; }
+.sp-scope figcaption { margin-top: .3rem; line-height: 1.3; }
+.sp-controls { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+.sp-controls .dd-range { flex: 1 1 12rem; }
+.sp-controls input[type="range"] { height: 30px; }
+.sp-bounds { font-weight: 400; }
+.sp-presets { display: flex; gap: .3rem; flex-wrap: wrap; }
+.sp-presets button { border: 1px solid #658379; border-radius: 5px; background: #163d38; color: var(--dd-ink); padding: .3rem .55rem; min-height: 33px; font-size: .8rem; font-weight: 600; cursor: pointer; }
+.sp-presets button[aria-pressed="true"] { background: #c6efd1; border-color: #c6efd1; color: #102e28; }
+.sp-presets button:hover { border-color: #ffce96; }
+.sp-allocation { border-top: 1px solid #3a5b52; margin-top: .7rem; padding-top: .55rem; line-height: 1.4; }
+.sp-allocation summary { font-size: .86rem; cursor: pointer; text-align: left; color: var(--dd-muted); }
+.sp-allocation summary:focus-visible { outline: 2px solid #ffce96; outline-offset: 3px; }
+.sp-allocation summary strong { display: inline-block; white-space: nowrap; margin: 0 .45rem; font-variant-numeric: tabular-nums; color: var(--dd-ink); }
+.sp-allocation summary span:last-child { color: var(--dd-mint); }
+.sp-allocation p { margin: .45rem 0; color: var(--dd-muted); font-size: .82rem; overflow-wrap: anywhere; }
+@container (max-width: 420px) {
+  .sp-controls { gap: .25rem; }
+  .sp-scope text { font-size: 20px; }
+  .sp-controls .dd-range { flex-basis: 100%; }
+  .sp-scope figcaption, .sp-bounds { font-size: .76rem; }
+}

@@ -1,4 +1,10 @@
 #dd-licences { padding-top:1rem; }
+#rg-static { margin:0 clamp(.85rem,4cqw,1.85rem) 1rem; }
+#rg-static figcaption { color:var(--dd-mint); font-weight:650; }
+#rg-static ul { display:grid; gap:.65rem; list-style:none; padding:0; margin:1rem 0; }
+#rg-static li { display:grid; grid-template-columns:auto minmax(2rem,1fr) auto; align-items:center; gap:.65rem; font-variant-numeric:tabular-nums; }
+#rg-static meter { width:100%; accent-color:var(--dd-mint); }
+#rg-static p { color:var(--dd-muted); font-size:.84rem; }
 #dd-licences .rg-head, #dd-licences .rg-chart, #rg-coverage { margin-inline:clamp(.85rem,4cqw,1.85rem); }
 .rg-head { display:flex; justify-content:space-between; align-items:center; gap:.7rem; }
 .rg-head select { min-width:9rem; }
