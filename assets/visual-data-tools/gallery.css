@@ -1,5 +1,5 @@
 .gallery { width: min(90%, 76rem); }
-.gallery .opening { padding-bottom: 2rem; }
+.gallery .opening { padding-block: clamp(1.85rem, 4vw, 3.3rem) 1.5rem; }
 .gallery .opening p { max-width: 56ch; }
 .gallery-jumps ul {
   display: flex;
@@ -14,7 +14,7 @@
   padding: .55rem 0;
   font: 650 .88rem/1.4 var(--sans);
 }
-.gallery-group { padding-block: clamp(2rem, 4vw, 3.25rem); }
+.gallery-group { padding-block: clamp(1.6rem, 3vw, 2.6rem); }
 .gallery-group + .gallery-group { border-top: 1px solid var(--line); }
 .gallery-group h2 {
   margin-bottom: 1.5rem;
@@ -61,3 +61,13 @@
   text-underline-offset: .18em;
 }
 .instrument:hover .action, .instrument:focus-visible .action { text-decoration-thickness: .14em; }
+
+@media (max-width: 40rem) {
+  .gallery .opening { padding-block: 1.45rem 1.15rem; }
+  .gallery h1 { font-size: clamp(2.4rem, 8.5vw, 3.3rem); }
+  .gallery .opening p { margin-top: .6rem; font-size: 1.08rem; }
+  .gallery-jumps ul { gap: 0 1.1rem; margin-top: .65rem; }
+  .gallery-jumps a { padding-block: .28rem; }
+  .gallery-group { padding-block: 1.5rem 2rem; }
+  .gallery-group h2 { margin-bottom: .9rem; }
+}

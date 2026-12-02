@@ -2136,7 +2136,7 @@
   {
     "id": "salmonlines",
     "title": "Salmon Lines",
-    "description": "Read annual Pacific salmon returns for a river, compare spawning estimates and inspect survey records.",
+    "description": "Explore Pacific salmon returns by river and population. Compare four DFO spawning measures year by year and inspect the survey behind an estimate.",
     "category": "explorers",
     "tags": [
       "British Columbia",
@@ -2199,7 +2199,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Read the latest and preceding estimates for one river, population and measure. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
+      "note": "Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Read the latest and preceding estimates for one river, population and measure. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
     },
     "data_date_badge": true,
     "dataset": {
@@ -2210,7 +2210,17 @@
     "result_directory": {
       "path": "series/",
       "title": "Pacific salmon returns by waterbody and population"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "series/46239-220/",
+        "title": "Compare four DFO spawning measures for Adams River late sockeye"
+      },
+      {
+        "path": "series/47954-54281/",
+        "title": "Read the Widgeon Slough salmon survey history"
+      }
+    ]
   },
   {
     "id": "datasetdiff",
@@ -2389,14 +2399,14 @@
             ],
             "unit": "dated communication entries"
           },
-          "value": "2026-12-01",
-          "count": 128311
+          "value": "2026-12-02",
+          "count": 128333
         }
       ],
       "cadence": "Federal weekly; Toronto daily"
     },
     "readme": {
-      "note": "Choose the federal or Toronto registry. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Each report counts once even when several subjects are named; consultant registrations are outside this index."
+      "note": "Choose the federal or Toronto registry. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Each report counts once even when several subjects are named; consultant registrations are outside this index."
     },
     "sync_manifest": true,
     "task_label": "Federal and Toronto lobbying records",
@@ -2418,7 +2428,7 @@
       },
       {
         "path": "results/toronto-transit-lobbying/",
-        "title": "Toronto transit lobbying"
+        "title": "Toronto transit lobbying by public office role and year"
       }
     ]
   },
@@ -4900,7 +4910,7 @@
   {
     "id": "campcalendar",
     "title": "Camp Calendar",
-    "description": "Compare how far ahead campers booked at Nova Scotia provincial parks, two parks at a time.",
+    "description": "Explore booking seasons at Nova Scotia provincial parks by arrival month and equipment, or compare how far ahead campers reserved at two parks.",
     "category": "places",
     "tags": [
       "Nova Scotia",
@@ -4952,7 +4962,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the July guide for Rissers Beach to compare how early tent and RV campers reserved, then compare a second park with the same arrival month. The percentile range covers the middle half of successful bookings. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit."
+      "note": "Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit."
     },
     "task_label": "Nova Scotia Campsite Booking History",
     "result_directory": {
@@ -4962,7 +4972,13 @@
     "dataset": {
       "title": "Nova Scotia provincial park camping reservation histories",
       "section": "sources"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "parks/rissers-beach/july/",
+        "title": "How far ahead were July stays booked at Rissers Beach?"
+      }
+    ]
   },
   {
     "id": "snowcourses",
@@ -6165,7 +6181,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Route 555 on fall weekdays or browse the published route records. Each profile compares the same peaks across years, links to exact interactive selections and shows annual boardings from TransLink’s companion table. The three-route tour moves from directional comparisons to a combined route whose annual series is available even though its peak directions are missing. A separate transit route compass compares the alignment of Toronto subway lines or a GTFS feed opened locally. The published schedule shapes are weighted by length."
+      "note": "Start with Route 555 on fall weekdays or browse the published route records. Each profile compares the same peaks across years, links to exact interactive selections and shows annual boardings from TransLink’s companion table. The three-route tour moves from directional comparisons to a combined route whose annual series is available even though its peak directions are missing. A separate transit route compass compares the alignment of Toronto subway lines or a GTFS feed opened locally. The published schedule shapes are weighted by length. In the network peak-load atlas, select Route 555 to see the difference between its two directions at each peak and compare its position with other routes on the same axis."
     },
     "task_label": "Metro Vancouver Peak Bus Passenger Patterns",
     "result_directory": {
@@ -6176,6 +6192,10 @@
       {
         "title": "Explore transit shape directions",
         "path": "compass.html"
+      },
+      {
+        "path": "records/peak-atlas/",
+        "title": "Compare morning and afternoon passenger loads across Metro Vancouver bus routes"
       }
     ]
   },
@@ -6226,7 +6246,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings."
+      "note": "Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -6265,6 +6285,10 @@
       {
         "path": "records/offices/pelly-fort-selkirk/",
         "title": "Pelly and Fort Selkirk post office in Yukon Territory"
+      },
+      {
+        "path": "postal-directory-1874/shared-names/",
+        "title": "Sort 1874 post offices with the same printed name"
       }
     ]
   },
@@ -12047,7 +12071,7 @@
   {
     "id": "holidayclock",
     "title": "Holiday Clock",
-    "description": "Count business days between two dates in Canada. Compare provincial holidays, choose your weekends and add workplace closures to see exactly which days count.",
+    "description": "Count business days, compare holiday calendars and map the names of Canadian holidays on the same observed date across provinces and territories.",
     "category": "places",
     "tags": [
       "holidays",
@@ -12087,7 +12111,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The September 28 to October 2, 2026 example opens with four working days in B.C. and five in Nova Scotia when both endpoints are included. Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule."
+      "note": "The September 28 to October 2, 2026 example opens with four working days in B.C. and five in Nova Scotia when both endpoints are included. Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule. The Canadian holiday map groups the saved provincial and territorial calendars by observed date. Choose the February Monday to see where Family Day, Louis Riel Day, Islander Day and Heritage Day appear."
     },
     "task_label": "Canadian Business Day Calculator",
     "use_cases": [
@@ -12098,8 +12122,13 @@
       {
         "title": "Find your three-paycheque months",
         "path": "paydays.html"
+      },
+      {
+        "path": "canadian-holiday-map.html",
+        "title": "Map Canadian holiday names across provinces and territories"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "screensaver",
@@ -15308,8 +15337,18 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Mastodon in Canada and Germany. Compare its share of hosted servers with its share of monthly active accounts in each country. Change the software, countries or export week, then open a country or software record for its history and the largest reporting server domains."
-    }
+      "note": "Start with Mastodon in Canada and Germany. Compare its share of hosted servers with its share of monthly active accounts in each country. Open the Pixelfed hosting mix to compare the country shares of servers and monthly active accounts across exports. Select a strip for its country counts and source file."
+    },
+    "use_cases": [
+      {
+        "path": "records/software/pixelfed/",
+        "title": "Compare where Pixelfed servers and active accounts were reported"
+      },
+      {
+        "path": "records/software/yojo-art/",
+        "title": "See which weeks include yojo-art in the software export"
+      }
+    ]
   },
   {
     "id": "maplelabel",
