@@ -37,7 +37,7 @@ def check_home_preview(browser, base):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base + "/v2/")
-    assert page.locator("#dd-spectrum").is_visible()
+    assert page.locator("#dd-shopfronts").is_visible()
     page.get_by_role("tab", name="Lift locks").click()
     assert page.locator("#dd-lock").is_visible()
     assert "a boat climb?" in page.locator("h1").inner_text()
@@ -84,7 +84,7 @@ def check_home_preview(browser, base):
     offline_controls = browser.new_context(java_script_enabled=False)
     static = offline_controls.new_page()
     static.goto(base + "/v2/")
-    assert static.locator("#dd-spectrum").is_visible()
+    assert static.locator("#dd-shopfronts").is_visible()
     static.get_by_role("tab", name="Lift locks").click()
     assert static.locator("#lk-scene").is_visible()
     assert static.get_by_role("link", name="Parks Canada lift data").is_visible()

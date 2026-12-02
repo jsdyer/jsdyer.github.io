@@ -1,0 +1,26 @@
+.co-inner { padding:clamp(.8rem,2.6cqw,1.25rem); }
+.co-figure { margin:0; }
+.co-figure svg { display:block; width:100%; height:auto; }
+.co-cities { font:600 13px system-ui,sans-serif; }
+.co-directions { font:600 11px system-ui,sans-serif; }
+.co-compass { color:#a6e6c9; }
+.co-compass[data-co-place="halifax"] { color:#ffc48a; }
+.co-compass[data-ready] { cursor:crosshair; touch-action:none; }
+.co-leg { stroke:currentColor; stroke-width:2.7; fill:none; }
+.co-reference { stroke:#efe9d2; stroke-width:1.7; stroke-dasharray:3 3; fill:none; }
+.co-dot { fill:currentColor; stroke:#133733; stroke-width:1; }
+.co-figure figcaption,.co-note { font-size:.8rem; margin:.35rem 0 .55rem; color:var(--dd-muted); line-height:1.38; }
+.co-results,.co-controls { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; }
+.co-results div { display:grid; color:var(--dd-mint); }
+.co-results div:last-child { color:var(--dd-amber); }
+.co-results span,.co-results small { color:var(--dd-muted); font-size:.79rem; }
+.co-results strong { font:italic 400 clamp(1.55rem,5cqw,2.1rem)/1.15 var(--display); }
+.co-controls { margin-top:.8rem; }
+.co-controls input { min-height:28px; }
+.co-summary { margin:.45rem 0; color:var(--dd-ink); line-height:1.35; font-size:.9rem; }
+.co-note { margin-bottom:0; }
+@container (max-width:420px) {
+  .co-controls { grid-template-columns:1fr; gap:.2rem; }
+  .co-results span,.co-results small { font-size:.75rem; }
+  .co-cities { font-size:15px; }
+}

@@ -59,6 +59,7 @@
 .visual-picker button { display:none; }
 .visual-noscript { font-size:.8rem; margin:.5rem 1rem 1rem; }
 @container(max-width:535px) {
+  .data-desk input[type="range"] { min-height:36px; }
   .dd-nav { display:grid; gap:.25rem; padding:.4rem .55rem; }
   .dd-top [role="tab"] { flex:0 0 calc((100% - .3rem) / 3); min-width:0; padding:.35rem .2rem; }
   .visual-picker label { margin-right:auto; }

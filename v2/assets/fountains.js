@@ -1,0 +1,75 @@
+(() => {
+  const panel = document.getElementById('dd-fountains');
+  if (!panel) return;
+  const get = key => panel.querySelector('#ft-' + key);
+  const {line, stops, visits} = JSON.parse(get('data').textContent);
+  const slider = get('position'), radius = get('radius'), season = get('season');
+  const rider = get('rider'), map = get('map');
+  const dots = [...map.querySelectorAll('[data-ft-stop]')];
+  const metres = number => Math.round(number).toLocaleString('en-CA') + ' m';
+
+  function pointAt(distance) {
+    const i = line.findIndex(p => p[2] >= distance);
+    if (i < 1) return (i < 0 ? line.at(-1) : line[0]).slice(0, 2);
+    const a = line[i-1], b = line[i], t = (distance-a[2])/(b[2]-a[2]);
+    return [a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1])];
+  }
+
+  function draw() {
+    const d = slider.valueAsNumber;
+    const shown = visits[radius.value].filter(([index]) => season.value === 'all' || stops[index].year);
+    const next = shown.find(([, at]) => Math.round(at) >= d);
+    for (const [i, dot] of dots.entries()) {
+      dot.style.display = shown.some(([index]) => index === i) ? '' : 'none';
+      dot.setAttribute('class', next && next[0] === i ? 'ft-chosen' : 'ft-station');
+      dot.setAttribute('r', next && next[0] === i ? '5' : '3.6');
+    }
+    rider.setAttribute('transform', 'translate(' + pointAt(d).join(' ') + ')');
+    get('distance').textContent = metres(d);
+    slider.setAttribute('aria-valuetext', metres(d) + ' from English Bay');
+    get('lead').style.display = next ? '' : 'none';
+    if (next) {
+      const [index, at, offset] = next, f = stops[index];
+      get('lead').setAttribute('d', 'M' + pointAt(at).join(' ') + 'L' + f.xy.join(' '));
+      get('ahead').textContent = metres(Math.max(0, at-d));
+      get('next').textContent = f.name;
+      get('offset').textContent = metres(offset) + ' off track · ' + (f.season || 'season unlisted');
+      get('description').textContent = 'The rider is ' + metres(d) + ' along the track. ' + f.name +
+        ' is ' + get('ahead').textContent + ' ahead and ' + metres(offset) + ' off the track.';
+    } else {
+      get('ahead').textContent = '—';
+      get('next').textContent = 'No further matching fountain';
+      get('offset').textContent = metres(Math.max(0, line.at(-1)[2]-d)) + ' to the end of the ride';
+      get('description').textContent = 'No further mapped fountain matches the selected season and offset.';
+    }
+  }
+
+  function drag(event) {
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(map.getScreenCTM().inverse());
+    let best = Infinity, distance = 0;
+    for (let i=1; i<line.length; i++) {
+      const a=line[i-1], b=line[i], dx=b[0]-a[0], dy=b[1]-a[1], squared=dx*dx+dy*dy;
+      if (!squared) continue;
+      const t=Math.max(0,Math.min(1,((point.x-a[0])*dx+(point.y-a[1])*dy)/squared));
+      const gap=(point.x-a[0]-t*dx)**2+(point.y-a[1]-t*dy)**2;
+      if (gap<best) { best=gap; distance=a[2]+t*(b[2]-a[2]); }
+    }
+    slider.value = Math.round(distance);
+    draw();
+  }
+
+  rider.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    rider.setPointerCapture(event.pointerId);
+    drag(event);
+  });
+  rider.addEventListener('pointermove', event => {
+    if (rider.hasPointerCapture(event.pointerId)) drag(event);
+  });
+  get('track').addEventListener('click', drag);
+  [slider,radius,season].forEach(el => { el.disabled = false; });
+  slider.addEventListener('input', draw);
+  radius.addEventListener('change', draw);
+  season.addEventListener('change', draw);
+  draw();
+})();

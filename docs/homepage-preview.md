@@ -1,25 +1,62 @@
 # Editing the unlisted homepage
 
-The hub build generates the alternate homepage at `/v2/`. Its directory uses the same catalogue as the main homepage. Keep the preview out of public navigation, tool listings and sitemaps while it is under review.
+The hub build publishes the alternate landing page at `/v2/`. It opens on **Halifax shopfronts**, with 80 Upper Water Street selected in the 1890–91 directory. The picker groups 22 exhibits by subject. Every exhibit also has a direct address, such as `/v2/shopfronts/` or `/v2/lakes/`, with its own title, introductory question, rendered example and source links. The tool directory below the exhibits uses the main homepage’s catalogue.
 
-Edit the opening questions and exhibit order in `scripts/home_preview.py`. Each visual names the place, period or source that it covers. Keep narrowly scoped studies tied to the relevant comparison. The weather exhibit, for example, links the Halifax winter study when the visitor has selected the Atlantic rainfall comparison.
+Anyone with a preview address can open it. Each preview route carries `noindex,nofollow,noarchive`. Keep those routes out of the public homepage, navigation, directory listings and sitemaps. Older links such as `/v2/?view=orbit` open the corresponding exhibit in browsers with JavaScript.
 
-The Toronto plates include their archive identifiers, crop coordinates and source hashes in `v2/assets/map-plates/sources.json`. The weather exhibit uses the saved daily records in Weather Archive's `data/station-examples.json`. Lock heights come from the Parks Canada navigation table linked below the two chambers. The orbit clocks use the NASA Planetary Systems period and host columns in Planet Papers. To refresh the dated register counts from a reviewed Gambling Regulator Watch checkout, run `python3 scripts/import_preview_register_dates.py /path/to/gamblingregulatorwatch/sources`. The normal hub build and all exhibits work from the saved data.
+## What the twelve new exhibits cover
 
-The opening radio dial uses the Canadian Table of Frequency Allocations and draws the wavelength in free space on a six-metre ruler. The salmon exhibit uses the DFO natural adult spawner measure throughout. A numerical zero, a blank estimate and a year with no survey row have distinct markings. The winter road exhibit follows the three Highway 1 sections from Wrigley to Fort Good Hope and counts the days their recorded intervals overlap. A conflicting date in one section leaves the corridor overlap unknown for that winter.
+| Route under `/v2/` | Source and scope |
+| --- | --- |
+| `shopfronts/` | Shopfront Diary transcriptions of McAlpine’s Halifax directories. Twenty printed Upper Water Street addresses or address ranges appear across the 1890–91 and 1899–1900 editions. A documented vacancy and an address missing from an edition have separate labels. The shop illustrations follow printed address order. |
+| `lakes/` | Lake Profiles uses HRM LakeWatchers dissolved oxygen and temperature readings at measured depths. The saved edition covers 77 stations with at least two visits, including Lake Banook (five), Kearney Lake (six) and Bayers Lake (six). Each comparison uses two actual visits to the same station. |
+| `moonshadow/` | Otherworld Names combines lunar crater coordinates with JPL Horizons ephemerides. A one-metre post stands on level ground at Copernicus, Plato or Tycho. The 14 evenings run from March 18–31, 2024, at 9 p.m. Pacific in Langley. |
+| `lights/` | Lightkeeper supplies Canadian Coast Guard List of Lights signal colours and flash intervals for six Atlantic and Pacific lights. A shared starting time lets readers compare the published patterns over 30 seconds. Actual lights run on independent clocks. |
+| `fountains/` | Last Refill combines its Vancouver route from English Bay to Second Beach with the City’s June 27, 2022 drinking-fountain inventory. The rider’s distance follows the track. The 50, 100 and 250 m filters measure straight-line offsets from it. Operating status can change. |
+| `compass/` | Magnetic North evaluates WMM2025 at the Langley and Halifax presets for November 28, 2026, at zero metres ellipsoid height. Each grid rotates the same magnetic bearing by the local declination and shows the resulting true course. |
+| `labels/` | Maple Label has product-level evidence for five examples, including OKA cheese and a block plane. Ingredients or materials, processing and ownership each have their own reading, with links to the source behind the claim. |
+| `patchbay/` | IX Ledger’s CAIDA/PeeringDB directory snapshots cover Halifax, Winnipeg and Vancouver on November 1 of 2018, 2020 and 2023, and November 30, 2026. Each socket tracks one listed autonomous system against the first edition. Its label uses the network’s last recorded name. |
+| `desktop/` | Archive Shelf reproduces Table 5 of Statistics Canada’s 2003 Adult Literacy and Life Skills Survey. Compare six activities across Canada and all 13 provinces and territories. The denominator is internet users aged 16–65 reporting an activity in a typical month. Starred estimates retain the source’s sample-size flag. |
+| `grain/` | Prairie Grain uses Canadian Grain Commission deliveries to shipping points. The saved records cover 20 crops and 19 crop years, 2006–07 through 2024–25, with points in Alberta, British Columbia, Manitoba, Ontario and Saskatchewan. The area of a cell shows the point’s share of reported tonnes for the selected province, crop and year. |
+| `wikipedia/` | Canada Pulse uses Wikimedia’s daily top-per-country pageview reports for readers in Canada. Compare English and French articles around the 2024 solar eclipse, 2024 Paris Olympics, 2025 federal election or the latest saved week. Ranks keep their positions in the country-wide report across languages. Pageview counts are privacy-protected upper bounds. |
+| `gifts/` | Charity Flows matches positive gifts to qualified donees in CRA charity filing data. Compare fiscal periods for four foundations in Halifax, Vancouver and Nova Scotia. Ribbon widths show each recipient’s share of the matched gift total in that filing. |
 
-Refresh those exhibits from reviewed checkouts of the corresponding tools:
+## Editing and refreshing the exhibits
+
+Edit opening questions, exhibit order and picker groups in `scripts/home_preview.py`. Each new exhibit has a template in `templates/v2-<slug>.html` and a script and stylesheet in `v2/assets/`. The selected example is rendered in the page HTML, so its data and source are visible with JavaScript disabled. The build packages each of the twelve new exhibits separately. Switching to one fetches its panel, CSS and script on demand. Some panels also fetch a saved dataset when mounted. The build gives each panel bundle, script and stylesheet a content-based filename.
+
+Run the following imports from the hub checkout when refreshing a source. Replace the example paths with reviewed local checkouts or build output. The ordinary hub build uses the committed extracts.
 
 ```sh
+python3 scripts/import_preview_shopfronts.py /path/to/shopfrontdiary/web/data/edition.json
+python3 scripts/import_preview_coastal.py /path/to/lightkeeper /path/to/lakeprofiles
+node scripts/import_preview_sky_instruments.mjs /path/to/otherworldnames /path/to/magneticnorth
+node scripts/import_preview_fountains.mjs /path/to/lastrefill
+python3 scripts/import_preview_labels.py /path/to/maplelabel
+python3 scripts/import_preview_patchbay_desktop.py /path/to/ix-ledger
+python3 scripts/import_preview_grain_wikipedia.py --grain /path/to/prairiegrain --wikipedia /path/to/canadapulse
+python3 scripts/import_preview_gifts.py /path/to/charityflows/dist
+```
+
+The patchbay and desktop importer reads the 2003 survey from the hub’s own `archive-shelf/records/internet-activities-2003/index.html`. The grain and Wikipedia imports can run independently using the corresponding option. The charity importer accepts a directory containing the published `manifest.json`, or `https://coolcode.ca/charityflows/`.
+
+## The ten existing exhibits
+
+The lift locks use the Parks Canada navigation table linked below the chambers. The Toronto plates carry archive identifiers, crop coordinates and source hashes in `v2/assets/map-plates/sources.json`. The weather exhibit uses Weather Archive’s saved daily records in `data/station-examples.json` and links the Halifax winter study from the Atlantic rainfall comparison.
+
+The orbit clock uses the NASA Planetary Systems period and host columns in Planet Papers. Each system is drawn face-on at its own scale. The clock uses eccentricity when available in the same source solution and labels circular approximations. The year selector sets the slider to one revolution of Earth or the selected planet.
+
+Grocery prices compare monthly average prices in British Columbia and Nova Scotia. Rush hour compares morning and afternoon loads on four Metro Vancouver bus routes in TransLink’s fall 2025 weekday data. Gambling licences compares dated register entries by regulator and year.
+
+The radio dial uses the Canadian Table of Frequency Allocations and a six-metre wavelength ruler. The salmon exhibit uses Fisheries and Oceans Canada’s natural adult spawner measure and distinguishes a numerical zero, a blank estimate and a year without a survey row. The winter road exhibit measures the overlap of three Highway 1 sections from Wrigley to Fort Good Hope. A conflicting section date leaves the overlap unknown for that season.
+
+```sh
+python3 scripts/import_preview_register_dates.py /path/to/gamblingregulatorwatch/sources
 python3 scripts/import_preview_spectrum.py /path/to/spectrum-explorer
 python3 scripts/import_preview_salmon.py /path/to/salmonlines/snapshot
 python3 scripts/import_preview_winterroads.py /path/to/winterroadcalendar/web/data/history.json
 ```
 
-After a refresh, compare the default readings with and without JavaScript. Select a different frequency, run and season, then follow the exhibit links to the full records.
+## Verifying a change
 
-Share the exhibit's own address, such as `/v2/orbit/` or `/v2/weather/`. Each address opens with that exhibit already selected in the HTML. Existing links such as `/v2/?view=orbit` redirect to the corresponding exhibit in browsers with JavaScript. The build gives each preview script and stylesheet a content-based filename so visitors receive the version that matches the page.
-
-The orbit clock measures elapsed time from a shared starting mark. Each system is drawn face-on at its own scale. Planet Papers supplies the period and, when available in the same source solution, the eccentricity. A planet without a published eccentricity in that solution gets a labelled circular approximation. The year selector sets the slider's span to one complete revolution of Earth or the selected planet.
-
-Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` to exercise the preview on desktop and phone. A successful main build deploys through the existing Pages workflow.
+Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the hub checkout. Compare the selected exhibit’s initial values with and without JavaScript, use its controls on phone and desktop, and follow its source and tool links. Check both the direct route and switching from a different exhibit. A successful main build deploys through the existing Pages workflow.

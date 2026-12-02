@@ -1,0 +1,26 @@
+#dd-wikipedia .wk-inside{padding:.85rem clamp(15px,3.6cqw,28px) .6rem}
+.wk-controls{display:grid;grid-template-columns:1.25fr 1fr;gap:.65rem}
+#dd-wikipedia .dd-field{display:grid;gap:.22rem;min-width:0}
+#dd-wikipedia select{width:100%;min-width:0}
+.wk-heading{margin:.75rem 0 .3rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .55rem;align-items:baseline}
+.wk-heading span{font:500 clamp(1.05rem,3.2cqw,1.5rem)/1.16 var(--display,Georgia,serif);color:#e6ead5}
+.wk-heading time{color:#ffd19f;font-variant-numeric:tabular-nums;font-weight:650;font-size:.86rem}
+.wk-board{list-style:none;margin:0;padding:0;border-block:1px solid #52756b}
+.wk-board li+li{border-top:1px solid #30594f}
+.wk-board button{display:grid;width:100%;grid-template-columns:2.8rem 1fr 2.6rem;align-items:center;gap:.5rem;padding:.31rem .42rem;border:0;background:#133a34;font:inherit;color:#e9f4e9;text-align:left;cursor:pointer;min-height:32px}
+.wk-board button:disabled{opacity:1;cursor:default}
+.wk-board button[aria-pressed=true]{background:#304f3d;box-shadow:inset 3px 0 #efb774}
+.wk-board b,.wk-trail b,.wk-board small{font-variant-numeric:tabular-nums}
+.wk-board b{font-size:1rem;color:#ffcd95}
+.wk-board span{font-size:.86rem;overflow-wrap:anywhere}
+.wk-board small{text-align:right;color:#b4d8c2;font-size:.8rem}
+.wk-caption,#wk-detail,.wk-empty{font-size:.79rem;line-height:1.4;color:var(--dd-muted)}
+.wk-caption{margin:.4rem 0}
+.wk-day{margin:.4rem 0}
+.wk-pinbox{border-top:1px solid #486357;padding-top:.5rem}
+#wk-trail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:.4rem}
+#wk-trail button{display:grid;gap:1px;justify-items:center;padding:.22rem .05rem;min-height:38px;color:#d1e6d8;background:#1d4440;border:1px solid #466a60;border-radius:3px;cursor:pointer;font:inherit}
+#wk-trail button[aria-pressed=true]{background:#e1c08d;border-color:#e1c08d;color:#162d27}
+#wk-trail button:disabled{opacity:1;cursor:default}
+#wk-trail small{font-size:.65rem}#wk-trail b{font-size:.77rem}
+#wk-detail{color:#f0d7ac;margin:.42rem 0}

@@ -25,10 +25,12 @@
   <link rel="stylesheet" href="./assets/home.css">
   <link rel="stylesheet" href="./assets/desk.css">
   {{EXHIBIT_STYLES}}
+{{VISUAL_STYLE}}
   <link rel="stylesheet" href="./assets/catalogue.css">
   <script defer src="./assets/exhibits.js"></script>
   <script defer src="./assets/desk.js"></script>
   {{EXHIBIT_SCRIPTS}}
+{{VISUAL_SCRIPT}}
   <script defer src="./assets/catalogue.js"></script>
 </head>
 <body id="top">
@@ -54,6 +56,8 @@
       <button id="next-visual" type="button" aria-label="Next visual">›</button>
     </div>
   </div>
+  <script type="application/json" id="visual-assets">{{VISUAL_ASSETS}}</script>
+  {{VISUAL_PANELS}}
   {{EXHIBIT_PANELS}}
   <section id="dd-orbit" role="tabpanel" aria-labelledby="dd-tab-orbit" hidden>
     <div class="dd-face">

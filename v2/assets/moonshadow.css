@@ -1,0 +1,14 @@
+.ms-inner { padding:clamp(.8rem,2.6cqw,1.25rem); }
+.ms-top { display:flex; align-items:end; justify-content:space-between; gap:1rem; }
+.ms-top .dd-field { min-width:0; flex:1; max-width:13rem; }
+.ms-length { display:grid; gap:.1rem; text-align:right; }
+.ms-length span,.ms-figure figcaption,.ms-note { font-size:.8rem; color:var(--dd-muted); }
+.ms-length strong { color:#ffcf96; font:italic 400 clamp(1.45rem,5cqw,2.15rem)/1 var(--display); }
+.ms-figure { margin:.85rem 0 .9rem; }
+.ms-figure svg { display:block; width:100%; height:auto; border-radius:7px; overflow:hidden; }
+.ms-figure figcaption,.ms-note { margin:.4rem 0 0; line-height:1.4; }
+.ms-ticks { font:600 13px system-ui,sans-serif; }
+.ms-day input { min-height:29px; }
+#ms-scene[data-light="night"] #ms-night-shade { opacity:.7; }
+#ms-scene[data-light="night"] .ms-ruler { stroke:#b2b5c0; }
+#ms-scene[data-light="night"] .ms-ticks { fill:#dddce2; }

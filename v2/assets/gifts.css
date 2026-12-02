@@ -1,0 +1,26 @@
+.gf-inner { padding:.9rem clamp(12px,3cqw,22px) .6rem; }
+.gf-controls { display:grid;grid-template-columns:minmax(0,1.7fr) minmax(7.7rem,1fr);align-items:end;gap:.65rem; }
+.gf-controls .dd-field select,.gf-picker select { max-width:100%; }
+.gf-summary { margin:.85rem 0 .25rem; color:var(--dd-muted); font-size:.82rem; }
+.gf-summary strong { color:var(--dd-mint); font:italic 500 clamp(1.5rem,5cqw,2rem)/1.1 Georgia,serif; margin-right:.27rem; }
+#gf-chart { display:grid; grid-template-columns:minmax(74px,.7fr) minmax(0,1.3fr); align-items:stretch; padding:.25rem 0; }
+#gf-chart svg { display:block;width:100%;height:100%; min-height:0; overflow:visible; }
+#gf-chart svg path[fill] { cursor:pointer; }
+#gf-chart svg path[fill]:hover { filter:brightness(1.25); }
+.gf-recipients { display:grid; gap:0; }
+.gf-recipients button { display:flex; align-items:center; justify-content:space-between; gap:.35rem; margin:1px 0; min-height:44px; height:44px; min-width:0; padding:.22rem .45rem; border:0; border-left:3px solid var(--gf-accent,#a4cab7); color:var(--dd-ink); background:#183b37; text-align:left; cursor:pointer; }
+.gf-recipients button[aria-pressed=true] { background:#295048; }
+.gf-recipients button span { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; line-height:1.2; font-size:.76rem; }
+.gf-recipients b { font-variant-numeric:tabular-nums; font-size:.8rem; color:#ffdfac; white-space:nowrap; }
+.data-desk .gf-picker { display:flex; align-items:center; flex-wrap:wrap; gap:.45rem; margin:.5rem 0; }
+.data-desk .gf-picker select { flex:1; min-width:0; max-width:100%; width:auto; margin:0; }
+.gf-detail { font-size:.84rem; color:var(--dd-ink); overflow-wrap:anywhere; line-height:1.35; }
+.gf-detail a { color:var(--dd-mint); }
+.gf-note { font-size:.75rem; color:var(--dd-muted); margin:.45rem 0 0; line-height:1.4; }
+@container(max-width:380px) {
+  .gf-recipients button { display:block; }
+  .gf-recipients button span { -webkit-line-clamp:1; }
+  .gf-controls { grid-template-columns:minmax(0,1.2fr) minmax(7rem,1fr); gap:.35rem; }
+  #gf-chart { grid-template-columns: minmax(56px,.47fr) minmax(0,1.53fr); }
+  .data-desk .gf-picker { display:block; } .data-desk .gf-picker select { width:100%; margin-top:3px; }
+}

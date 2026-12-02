@@ -11,13 +11,15 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build import load_catalogue, write_search_files
-from home_preview import EXHIBITS, write_home_preview
+from home_preview import EXHIBITS, PICKER_GROUPS, write_home_preview
 
 
 class PreviewMarkup(HTMLParser):
     def __init__(self):
         super().__init__()
         self.in_directory = False
+        self.in_manifest = False
+        self.manifest = {}
         self.index = None
         self.robots = set()
         self.visible_panels = []
@@ -30,6 +32,7 @@ class PreviewMarkup(HTMLParser):
             self.robots = set(attrs["content"].split(","))
         if tag == "script":
             self.in_directory = attrs.get("id") == "directory-data"
+            self.in_manifest = attrs.get("id") == "visual-assets"
         if attrs.get("role") == "tabpanel" and "hidden" not in attrs:
             self.visible_panels.append(attrs["id"])
         if attrs.get("role") == "tab" and attrs.get("aria-selected") == "true":
@@ -42,10 +45,13 @@ class PreviewMarkup(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "script":
             self.in_directory = False
+            self.in_manifest = False
 
     def handle_data(self, text):
         if self.in_directory:
             self.index = json.loads(text)
+        if self.in_manifest:
+            self.manifest = json.loads(text)
 
 
 class HomePreviewTests(unittest.TestCase):
@@ -58,9 +64,19 @@ class HomePreviewTests(unittest.TestCase):
             markup = PreviewMarkup()
             markup.feed((stage / "v2/index.html").read_text())
             self.assertIn("noindex", markup.robots)
-            self.assertEqual(markup.visible_panels, ["dd-spectrum"])
+            self.assertEqual(markup.visible_panels, ["dd-shopfronts"])
+            for slug, files in markup.manifest.items():
+                for kind, filename in files.items():
+                    contents = (stage / "v2/assets" / filename).read_bytes()
+                    self.assertEqual(filename.split(".")[-2], sha256(contents).hexdigest()[:12])
+                    if kind == "panel":
+                        self.assertEqual(json.loads(contents), (ROOT / "templates" / f"v2-{slug}.html").read_text())
+                    else:
+                        self.assertEqual(contents, (ROOT / "v2/assets" / f"{slug}.{kind}").read_bytes())
             self.assertCountEqual([tool["id"] for tool in tools],
                                   [tool["id"] for tool in markup.index["tools"]])
+            self.assertCountEqual([row[0] for row in EXHIBITS],
+                                  [slug for members in PICKER_GROUPS.values() for slug in members])
             for view, *_ in EXHIBITS:
                 with self.subTest(view=view):
                     folder = stage / "v2" / view

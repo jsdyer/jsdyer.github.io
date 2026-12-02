@@ -1,0 +1,131 @@
+"""Exercise the twelve source-backed scenes, including deferred loading and history."""
+from urllib.parse import parse_qs, urlsplit
+
+
+def check_selected_exhibits(browser, base):
+    page = browser.new_page(viewport={"width": 360, "height": 800}, reduced_motion="reduce")
+    errors, lake_requests = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("request", lambda request: lake_requests.append(request.url)
+            if "/lake-readings." in request.url else None)
+    view = page.locator("#visual-choice")
+
+    def open_exhibit(slug):
+        previous = page.locator('[role="tabpanel"]:visible').get_attribute("id")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), previous
+        view.select_option(slug)
+        assert page.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-" + slug
+
+    def record_query(selector):
+        return parse_qs(urlsplit(page.locator(selector).get_attribute("href")).query)
+
+    try:
+        page.goto(base + "/v2/")
+        page.locator("#data-desk[data-route-ready]").wait_for()
+        assert not lake_requests
+        open_exhibit("shopfronts")
+        page.locator("#sf-address").select_option("0")
+        page.locator("#sf-year").select_option("1899–1900")
+        assert "26–28 Upper Water · 1899–1900" in page.locator("#sf-detail-address").inner_text()
+        page.locator("#sf-next").click()
+        assert "32–34 Upper Water" in page.locator("#sf-detail-address").inner_text()
+
+        open_exhibit("lights")
+        page.locator("#lh-left").select_option("pac-386")
+        page.locator("#lh-time").press("Home")
+        assert page.locator("#lh-source-a").get_attribute("href").endswith("/records/pac-386/")
+        assert page.locator("#lh-beacon-a").get_attribute("data-on") == "true"
+
+        assert not lake_requests
+        open_exhibit("lakes")
+        page.locator("#lv-station").select_option("KEA_SD")
+        page.locator("#lv-metric").select_option("temperature")
+        page.locator("#lv-depth").press("End")
+        assert len(lake_requests) == 1
+        assert "KEA_SD" in page.locator("#lv-meta").inner_text()
+        assert record_query("#lv-record")["metric"] == ["temperature"]
+        assert float(record_query("#lv-record")["depth"][0]) > 0
+        page.locator("#lv-station").select_option("BAY_SD")
+        assert record_query("#lv-record")["station"] == ["BAY_SD"]
+        assert parse_qs(urlsplit(page.url).query)["lake"] == ["BAY_SD"]
+
+        open_exhibit("fountains")
+        assert "lake" not in parse_qs(urlsplit(page.url).query)
+        page.locator("#ft-position:enabled").press("End")
+        assert "No further matching fountain" in page.locator("#ft-next").inner_text()
+
+        open_exhibit("moonshadow")
+        page.locator("#ms-day:enabled").press("Home")
+        assert page.locator("#ms-length").inner_text() == "Lunar night"
+        page.locator("#ms-day").press("ArrowRight")
+        assert page.locator("#ms-length").inner_text() == "6.33 m"
+        assert record_query("#ms-record")["date"] == ["2024-03-19"]
+
+        open_exhibit("labels")
+        page.locator('[data-ml-layer="ownership"]').click()
+        assert page.locator("#ml-heading").inner_text() == "Ownership"
+        page.locator("#ml-product").select_option("veritas-block-plane")
+        assert page.locator("#ml-evidence").inner_text().strip()
+        assert page.locator("#ml-record").get_attribute("href").endswith("/veritas-block-plane/")
+
+        open_exhibit("patchbay")
+        page.locator("#pb-exchange").select_option("703")
+        page.locator("#pb-date").press("Home")
+        assert page.locator("#pb-join").inner_text() == page.locator("#pb-leave").inner_text() == "0"
+        params = record_query("#pb-record")
+        assert params["exchange"] == ["703"] and params["from"] == params["to"]
+
+        open_exhibit("desktop")
+        page.locator('[data-pc-app="mail"]').click()
+        page.locator("#pc-left").select_option("ns")
+        assert page.locator("#pc-left-value").inner_text().rstrip("*").endswith("%")
+        assert page.locator('[data-pc-app="mail"]').get_attribute("aria-pressed") == "true"
+        assert record_query("#pc-record")["area"] == ["ns"]
+
+        # Switch away before the grain panel arrives, then revisit it using Back.
+        # Installing an inactive panel must preserve the visible scene.
+        waiting = []
+        page.route("**/grain.panel.*.json", lambda route: waiting.append(route))
+        with page.expect_request(lambda request: "/grain.panel." in request.url):
+            open_exhibit("grain")
+        open_exhibit("compass")
+        page.locator("#co-bearing:enabled").press("Home")
+        assert page.locator("#co-halifax").inner_text() == "343.92°"
+        page.locator("#co-distance").press("Home")
+        assert "0.00 km" in page.locator("#co-summary").inner_text()
+        assert len(waiting) == 1
+        waiting[0].continue_()
+        page.locator("#gr-year").wait_for(state="attached")
+        assert page.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-compass"
+        page.go_back()
+        page.locator("#gr-province").select_option("Manitoba")
+        page.locator("#gr-year").press("Home")
+        assert record_query("#gr-link")["a"][0].startswith("Manitoba/")
+        assert page.locator("#gr-cells rect").count() > 0
+
+        open_exhibit("wikipedia")
+        page.locator("#wk-lang").select_option("fr")
+        page.locator("#wk-day").press("Home")
+        date = page.locator("#wk-date").get_attribute("datetime")
+        assert record_query("#wk-link")["date"] == [date]
+        assert page.locator("#wk-source").get_attribute("href").endswith(date.replace("-", "/"))
+
+        open_exhibit("gifts")
+        page.locator("#gf-recipient").select_option("1")
+        selected = page.locator("#gf-recipient option:checked").inner_text()
+        assert selected in page.locator("#gf-detail").inner_text()
+        assert page.locator('[data-gf-index="1"]').get_attribute("aria-pressed") == "true"
+
+        open_exhibit("lakes")
+        assert page.locator("#lv-station").input_value() == "BAY_SD"
+        assert len(lake_requests) == 1
+        assert not errors, errors
+        # A failed lazy request still offers a working full-page route.
+        page.goto(base + "/v2/")
+        page.route("**/lights.panel.*.json", lambda route: route.abort())
+        open_exhibit("lights")
+        page.get_by_role("link", name="Open Lighthouse signals directly").click()
+        page.locator("#lh-time:enabled").press("Home")
+        assert page.locator("#lh-beacon-a").get_attribute("data-on") == "true"
+    finally:
+        page.close()

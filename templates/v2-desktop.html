@@ -1,0 +1,38 @@
+<section id="dd-desktop" role="tabpanel" aria-labelledby="dd-tab-desktop" hidden>
+  <div class="pc-case">
+    <div class="pc-screen">
+      <div class="pc-title"><span>Internet activity</span><b>2003</b></div>
+      <div class="pc-apps" role="group" aria-label="Choose a desktop activity">
+        <button type="button" data-pc-app="weather" aria-pressed="true" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f4cf76" d="M12 2h4v2h3v3h2v4h-2v3h-3v2h-4v-2H9v-3H7V7h2V4h3z"/><path fill="#c2d9de" d="M4 11h6v3h3v-1h4v3h3v4H2v-6h2z"/><path fill="#6f9bb5" d="M2 19h18v2H2z"/></svg><span>Weather</span></button>
+        <button type="button" data-pc-app="mail" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fae9b0" d="M2 5h20v15H2z"/><path fill="#a37a43" d="M2 6h3v2H2zm3 2h3v2H5zm3 2h3v2H8zm3 2h2v2h-2zm2-2h3v2h-3zm3-2h3v2h-3zm3-2h3v2h-3z"/></svg><span>Email</span></button>
+        <button type="button" data-pc-app="bank" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#c3d3cd" d="M10 2h4v2h4v2h4v3H2V6h4V4h4zM4 11h3v8H4zm6 0h4v8h-4zm7 0h3v8h-3zM2 20h20v2H2z"/><path fill="#f6d27b" d="M11 5h2v2h-2z"/></svg><span>Banking</span></button>
+        <button type="button" data-pc-app="shop" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#e9ad77" d="M4 7h16v14H4z"/><path fill="#ffd48d" d="M4 7h3v14H4zM8 3h8v4h-2V5h-4v2H8z"/><path fill="#9e5c49" d="M17 9h3v12h-3z"/></svg><span>Shopping</span></button>
+        <button type="button" data-pc-app="music" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#a2bdf2" d="M8 5h4V4h5V3h4v15h-2v2h-5v-2h-1v-2h2v-1h3V8l-7 2v9H9v2H4v-1H3v-3h2v-1h3z"/></svg><span>Music</span></button>
+        <button type="button" data-pc-app="games" aria-pressed="false" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d9dae6" d="M5 6h14v2h2v3h1v7h-2v2h-3v-2h-2v-2H9v2H7v2H4v-2H2v-7h1V8h2z"/><path fill="#476070" d="M6 9h2v2h2v2H8v2H6v-2H4v-2h2z"/><path fill="#bb5d4f" d="M16 11h2v2h-2zm3-2h2v2h-2z"/></svg><span>Games</span></button>
+      </div>
+      <div class="pc-window">
+        <div class="pc-bar"><span id="pc-caption">Checking the weather</span><i aria-hidden="true"></i></div>
+        <div class="pc-report">
+          <div class="pc-meter">
+            <label for="pc-left">First area</label><select id="pc-left" disabled><!--left-options--><option value="ca">Canada</option><option value="nl">Newfoundland and Labrador</option><option value="pe">Prince Edward Island</option><option value="ns">Nova Scotia</option><option value="nb">New Brunswick</option><option value="qc">Quebec</option><option value="on">Ontario</option><option value="mb">Manitoba</option><option value="sk">Saskatchewan</option><option value="ab">Alberta</option><option value="bc">British Columbia</option><option value="yt">Yukon</option><option value="nt" selected>Northwest Territories</option><option value="nu">Nunavut</option><!--/left-options--></select>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><defs>
+              <pattern id="pc-pixels" patternUnits="userSpaceOnUse" width="10" height="10"><rect x="1" y="1" width="8" height="8" rx="1.2" fill="#4de0b6"/></pattern>
+              <pattern id="pc-dim" patternUnits="userSpaceOnUse" width="10" height="10"><rect x="1" y="1" width="8" height="8" rx="1.2" fill="#254e4f"/></pattern>
+            </defs><rect width="100" height="100" fill="url(#pc-dim)"/><path id="pc-left-mask" d="M0 0h100v60H0z M0 60h40v10H0z" fill="url(#pc-pixels)"/></svg>
+            <strong id="pc-left-value"><!--left-value-->64.0%<!--/left-value--></strong>
+          </div>
+          <div class="pc-meter">
+            <label for="pc-right">Second area</label><select id="pc-right" disabled><!--right-options--><option value="ca" selected>Canada</option><option value="nl">Newfoundland and Labrador</option><option value="pe">Prince Edward Island</option><option value="ns">Nova Scotia</option><option value="nb">New Brunswick</option><option value="qc">Quebec</option><option value="on">Ontario</option><option value="mb">Manitoba</option><option value="sk">Saskatchewan</option><option value="ab">Alberta</option><option value="bc">British Columbia</option><option value="yt">Yukon</option><option value="nt">Northwest Territories</option><option value="nu">Nunavut</option><!--/right-options--></select>
+            <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="url(#pc-dim)"/><path id="pc-right-mask" d="M0 0h100v40H0z M0 40h48.2v10H0z" fill="url(#pc-pixels)"/></svg>
+            <strong id="pc-right-value"><!--right-value-->44.9%<!--/right-value--></strong>
+          </div>
+        </div>
+      </div>
+      <div class="pc-task"><i aria-hidden="true"></i><span>Adult Literacy and Life Skills Survey</span><b>2003</b></div>
+    </div>
+    <p id="pc-reading" aria-live="polite">Share of internet users aged 16–65 who checked the weather in a typical month. Each grid contains 100 squares.</p>
+    <p id="pc-flag" hidden>* Statistics Canada flags the starred estimate as less reliable because of sample size.</p>
+  </div>
+  <div class="dd-bottom"><a href="https://www150.statcan.gc.ca/n1/pub/56f0004m/2005012/tbl/tbl5-eng.htm">Statistics Canada · Table 5</a><a id="pc-record" href="https://coolcode.ca/archive-shelf/records/internet-activities-2003/?area=nt&amp;compare=ca">All 13 survey activities</a></div>
+  <script type="application/json" id="pc-data">{"weather":{"label":"Checking the weather","values":{"ca":[44.9,false],"nl":[55.4,false],"pe":[45.5,false],"ns":[49.6,false],"nb":[47.3,false],"qc":[39.8,false],"on":[45.2,false],"mb":[49.2,false],"sk":[45.6,false],"ab":[48.7,false],"bc":[45.5,false],"yt":[48.6,false],"nt":[64.0,false],"nu":[47.9,false]}},"mail":{"label":"Email","values":{"ca":[87.0,false],"nl":[79.1,false],"pe":[83.2,false],"ns":[83.5,false],"nb":[81.7,false],"qc":[83.8,false],"on":[88.8,false],"mb":[83.9,false],"sk":[83.9,false],"ab":[87.5,false],"bc":[91.1,false],"yt":[89.8,false],"nt":[89.9,false],"nu":[81.0,false]}},"bank":{"label":"Banking","values":{"ca":[39.0,false],"nl":[34.3,false],"pe":[29.1,false],"ns":[36.6,false],"nb":[27.4,false],"qc":[33.2,false],"on":[42.3,false],"mb":[34.7,false],"sk":[36.2,false],"ab":[41.2,false],"bc":[42.2,false],"yt":[37.3,false],"nt":[40.2,false],"nu":[21.4,false]}},"shop":{"label":"Shopping or browsing products and services","values":{"ca":[43.2,false],"nl":[60.2,false],"pe":[45.1,false],"ns":[50.7,false],"nb":[45.9,false],"qc":[35.0,false],"on":[43.7,false],"mb":[44.3,false],"sk":[45.1,false],"ab":[42.5,false],"bc":[51.3,false],"yt":[55.6,false],"nt":[49.1,false],"nu":[35.1,false]}},"music":{"label":"Getting or saving music","values":{"ca":[38.2,false],"nl":[40.7,false],"pe":[42.6,false],"ns":[44.4,false],"nb":[38.6,false],"qc":[39.7,false],"on":[36.1,false],"mb":[37.5,false],"sk":[42.5,false],"ab":[37.7,false],"bc":[39.9,false],"yt":[29.1,false],"nt":[39.0,false],"nu":[26.2,false]}},"games":{"label":"Playing games with others","values":{"ca":[16.1,false],"nl":[20.0,false],"pe":[16.4,false],"ns":[18.5,false],"nb":[20.0,false],"qc":[14.5,false],"on":[16.9,false],"mb":[18.2,false],"sk":[14.4,true],"ab":[14.1,false],"bc":[16.5,false],"yt":[14.7,false],"nt":[19.1,false],"nu":[13.0,true]}}}</script>
+</section>

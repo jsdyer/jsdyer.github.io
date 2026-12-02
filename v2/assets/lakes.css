@@ -1,0 +1,17 @@
+#dd-lakes .lv-body {padding:.8rem clamp(.75rem,3cqw,1.5rem) .55rem}
+.lv-top,.lv-dates,.lv-reads {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.65rem}
+.lv-top {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.lv-dates {margin-top:.45rem}
+.lv-top label,.lv-dates label,.lv-dive {color:var(--dd-muted);font-size:.81rem;font-weight:600}
+#dd-lakes select {display:block;width:100%;min-width:0;border:1px solid #6b8a7d;border-radius:.35rem;color:var(--dd-ink);background:#143b38;padding:.3rem .2rem;margin-top:.14rem}
+.lv-view {margin:.6rem 0 .22rem}
+.lv-view svg {display:block;width:100%;max-height:210px;touch-action:pan-x;cursor:crosshair;background:#132e34;border:1px solid #47685d;border-radius:8px}
+.lv-view figcaption {display:flex;flex-wrap:wrap;gap:.2rem .8rem;justify-content:space-between;margin:.24rem 0 .4rem;color:var(--dd-muted);font-size:.73rem}
+.lv-key::before {content:'';display:inline-block;width:1.9rem;height:.36rem;margin-right:.3rem;vertical-align:middle;background:linear-gradient(to right,#c88745,#d0ae82,#83d3c3,#a2e8ea)}
+.lv-key[data-metric="temperature"]::before {background:linear-gradient(to right,#8edcdd,#8eb7bc,#d1b684,#f8a66e)}
+.lv-dive {display:block}.lv-dive output {float:right;color:#ffe0a5;font-variant-numeric:tabular-nums}
+#lv-depth {display:block;width:100%;height:26px;margin:0;accent-color:#ffc08a}
+.lv-reads p {margin:.15rem 0;line-height:1.32;font-variant-numeric:tabular-nums}
+.lv-reads small {display:block;color:var(--dd-muted);font-size:.76rem}
+.lv-reads span {color:#ffe0a5;font-size:clamp(.83rem,3cqw,1.06rem);font-weight:600}
+#lv-meta {margin:.4rem 0 .1rem;color:var(--dd-muted);font-size:.74rem}
+@container(max-width:350px){.lv-top,.lv-dates,.lv-reads{gap:.35rem}#dd-lakes select{font-size:.78rem}}

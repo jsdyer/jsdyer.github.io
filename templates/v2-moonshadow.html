@@ -1,0 +1,43 @@
+<section id="dd-moonshadow" role="tabpanel" aria-labelledby="dd-tab-moonshadow" hidden>
+  <div class="ms-inner">
+    <div class="ms-top">
+      <label class="dd-field" for="ms-crater">Lunar crater<select id="ms-crater" disabled><option value="1296">Copernicus</option><option value="4757">Plato</option><option value="6163">Tycho</option></select></label>
+      <div class="ms-length"><span>Shadow of a 1 m post</span><strong id="ms-length">6.33 m</strong></div>
+    </div>
+    <figure class="ms-figure">
+      <svg id="ms-scene" viewBox="0 0 400 158" role="img" aria-labelledby="ms-title ms-desc">
+        <title id="ms-title">A shadow at Copernicus crater</title>
+        <desc id="ms-desc">A one-metre upright post casts a 6.33 m shadow across level ground.</desc>
+        <defs>
+          <linearGradient id="ms-sky" x2="0" y2="1"><stop stop-color="#0a1721"/><stop offset="1" stop-color="#2b3445"/></linearGradient>
+          <linearGradient id="ms-soil" x2="0" y2="1"><stop stop-color="#aca9b6"/><stop offset="1" stop-color="#797785"/></linearGradient>
+          <clipPath id="ms-sky-edge"><rect width="400" height="96"/></clipPath>
+        </defs>
+        <rect width="400" height="158" rx="7" fill="url(#ms-sky)"/>
+        <g fill="#e8e3dd" opacity=".6"><circle cx="23" cy="21" r="1"/><circle cx="83" cy="33" r=".7"/><circle cx="167" cy="15" r=".8"/><circle cx="232" cy="38" r=".7"/><circle cx="310" cy="17" r="1"/><circle cx="366" cy="46" r=".7"/></g>
+        <path d="M0 82l24-2 23 3 19-4 23 4 22-2 28 2 25-6 20-1 12 2 18 5 33-5 12-4 11 1 18 6 38-2 23 2 25-4 23 3v24H0Z" fill="#4d5163"/>
+        <path d="M0 90l35-4 47 4 28-3 29 3 25-4 22 1 20 4 43-1 20-3 44 3 21-4 38 3 28-2v14H0Z" fill="#737584"/>
+        <path d="M0 96H400v62H0Z" fill="url(#ms-soil)"/>
+        <g fill="none" stroke="#666675" stroke-width="1.5" opacity=".65"><path d="M2 115q11-4 23 1m11 8 7-1m310-11q26-4 45-1m-290 8 14 1m145-14 14-1"/><ellipse cx="296" cy="117" rx="6" ry="1.2"/><ellipse cx="24" cy="149" rx="9" ry="1.6"/><ellipse cx="377" cy="139" rx="7" ry="1.2"/></g>
+        <rect id="ms-night-shade" width="400" height="158" fill="#101525" opacity="0" rx="7"/>
+        <g id="ms-light" clip-path="url(#ms-sky-edge)">
+          <line id="ms-beam" x1="12" y1="57.46" x2="255.78" y2="96" stroke="#f9c98a" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <circle id="ms-halo" cx="12" cy="57.46" r="11" fill="#efc575" opacity=".16"/>
+          <circle id="ms-sun" cx="12" cy="57.46" r="4.3" fill="#ffe2a0"/>
+        </g>
+        <path id="ms-shadow" d="M66 96L255.78 96L252.78 100L63 100Z" fill="#202535"/>
+        <path d="M63 96V66h4v30z" fill="#f0e5ca" stroke="#36373b" stroke-width="1.2"/>
+        <path d="M62 76h6m-6 10h6" stroke="#b0523e" stroke-width="2"/>
+        <g class="ms-ruler" stroke="#42434d" fill="none"><path d="M66 127h300m-300-4v8m60-8v8m60-8v8m60-8v8m60-8v8m60-8v8"/></g>
+        <g class="ms-ticks" fill="#222631" text-anchor="middle"><text x="66" y="148">0</text><text x="126" y="148">2</text><text x="186" y="148">4</text><text x="246" y="148">6</text><text x="306" y="148">8</text><text x="366" y="148">10 m</text></g>
+        <path id="ms-tip" d="M255.78 103v17m-3-3 3 3 3-3" fill="none" stroke="#473b39" stroke-width="1.6"/>
+      </svg>
+      <figcaption id="ms-caption">Sun elevation 9.0° · Shadow on level lunar ground.</figcaption>
+    </figure>
+    <label class="dd-range ms-day" for="ms-day"><span>Evening in Langley <output for="ms-day" id="ms-date">Mar 19, 2024</output></span>
+      <input type="range" id="ms-day" min="0" max="13" step="1" value="1" aria-valuetext="March 19, 2024 at 9 p.m. Pacific" disabled></label>
+    <p class="ms-note">Each step samples 9 p.m. Pacific from March 18–31, 2024. The diagram faces along the sunlight.</p>
+  </div>
+  <div class="dd-bottom"><a href="https://ssd.jpl.nasa.gov/horizons/">NASA JPL Horizons</a><a id="ms-record" href="https://coolcode.ca/otherworldnames/crater-light/?feature=1296&amp;site=langley&amp;date=2024-03-19">Open this crater and evening</a></div>
+  <script type="application/json" id="ms-data">{"days":["2024-03-18","2024-03-19","2024-03-20","2024-03-21","2024-03-22","2024-03-23","2024-03-24","2024-03-25","2024-03-26","2024-03-27","2024-03-28","2024-03-29","2024-03-30","2024-03-31"],"craters":{"1296":{"name":"Copernicus","sun":[-3.017823,8.982875,20.964142,32.905523,44.769588,56.46983,67.741988,77.375616,79.217075,70.862628,59.843491,48.215917,36.373703,24.433622]},"4757":{"name":"Plato","sun":[4.406779,11.827724,18.879855,25.301993,30.781,34.955423,37.46034,38.025748,36.584274,33.303932,28.511696,22.581139,15.856004,8.626876]},"6163":{"name":"Tycho","sun":[4.60612,13.355778,21.807695,29.701882,36.685476,42.277937,45.891851,46.993629,45.387194,41.348589,35.43992,28.234364,20.186665,11.628195]}}}</script>
+</section>

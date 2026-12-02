@@ -9,6 +9,30 @@ from import_preview_register_dates import tobique_year_split
 ORIGIN = "https://coolcode.ca/"
 FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
 EXHIBITS = (
+    ("shopfronts", "Halifax shopfronts", "Who ran this block", "in 1890s Halifax?",
+     "Walk along Upper Water Street and tap a shop window. Change directory editions to see whose name was printed at the same address."),
+    ("lakes", "Halifax lake dive", "What changes", "as you dive?",
+     "Lower a probe through two sampling visits to Lake Banook. Try the same comparison at Kearney Lake, Bayers Lake or another Halifax-area station."),
+    ("moonshadow", "Moon shadows", "How long is a shadow", "on the Moon?",
+     "Plant a one-metre post at a lunar crater. Move through the recorded evenings and watch its shadow change with the height of the Sun."),
+    ("lights", "Lighthouse signals", "When do two lights", "blink together?",
+     "Put two coastal lights on the horizon. Start their published patterns together, then move the clock to see when each one shines."),
+    ("fountains", "Next fountain", "How far to", "the next fountain?",
+     "Move a rider along a Vancouver route. Set how far off the track you would go and watch the distance to the next mapped fountain change."),
+    ("compass", "Two compasses", "Where does north point", "on opposite coasts?",
+     "Give Langley and Halifax the same magnetic bearing. Extend the two courses to see where each points relative to true north."),
+    ("labels", "Canadian labels", "What makes this", "a Canadian product?",
+     "Peel back a package to see what its label and source records say about ingredients, processing and ownership."),
+    ("patchbay", "Exchange patchbay", "Who plugged into", "the exchange?",
+     "Pick a Canadian internet exchange and switch between directory snapshots. Follow the networks that joined, stayed or disappeared from the listings."),
+    ("desktop", "Desktop 2003", "What did Canadians", "do online in 2003?",
+     "Open an activity on a 2003 desktop. Compare how often internet users in two parts of Canada reported doing it."),
+    ("grain", "Prairie grain", "Who filled the", "grain elevator?",
+     "Choose a crop, province and crop year. Each slice of the elevator shows a shipping point’s share of the reported deliveries."),
+    ("wikipedia", "Wikipedia ranks", "What climbed Canada’s", "Wikipedia rankings?",
+     "Pin an article and move through a week of Canadian readership rankings. Try the eclipse, an election or a recent saved week."),
+    ("gifts", "Charity gifts", "Where did the", "gifts go?",
+     "Pick a Canadian charity and follow its reported gifts to named recipients. Change fiscal periods to see which ribbons grow."),
     ("spectrum", "Radio waves", "How long is", "a radio wave?",
      "Drag the amber dot until four waves fit across six metres. Then see which radio services Canada lists at that frequency."),
     ("salmon", "Salmon runs", "How many sockeye", "came home?",
@@ -31,6 +55,14 @@ EXHIBITS = (
      "Pick a gambling regulator and a year to see the licence expiry or permission end dates published in its register."),
 )
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
+INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS}
+PICKER_GROUPS = {
+    "Places & journeys": ("shopfronts", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
+    "Water, wildlife & weather": ("lakes", "salmon", "weather"),
+    "Space & science": ("moonshadow", "orbit", "spectrum"),
+    "Internet & culture": ("patchbay", "desktop", "wikipedia"),
+    "Markets & public records": ("labels", "grain", "gifts", "prices", "licences"),
+}
 
 
 def absolute(path, base=ORIGIN):
@@ -93,36 +125,68 @@ def write_home_preview(stage, root, categories, catalogue):
     asset_dir = preview / "assets"
     asset_dir.mkdir(parents=True, exist_ok=True)
 
-    def version_asset(match):
-        name = match.group("name")
-        contents = (root / "v2" / "assets" / name).read_bytes()
+    def save_versioned(name, contents):
         stem, suffix = name.rsplit(".", 1)
         filename = f"{stem}.{sha256(contents).hexdigest()[:12]}.{suffix}"
         (asset_dir / filename).write_bytes(contents)
+        return filename
+
+    def version_asset(match):
+        name = match.group("name")
+        filename = save_versioned(name, (root / "v2/assets" / name).read_bytes())
         return match.group("attribute") + "./assets/" + filename
 
     page = re.sub(r'(?P<attribute>(?:src|href)=")\./assets/(?P<name>[\w-]+\.(?:js|css))(?=")',
                   version_asset, page)
+    # New exhibits travel independently, so a visit to the homepage does not
+    # download a dozen unrelated illustrations and datasets.
+    visuals, fragments = {}, {}
+    for slug, *_ in EXHIBITS:
+        if slug in INLINE_PANELS:
+            continue
+        source = (root / "templates" / f"v2-{slug}.html").read_text(encoding="utf-8")
+        fragments[slug] = source
+        payload = json.dumps(source, ensure_ascii=False).encode("utf-8")
+        visuals[slug] = {"panel": save_versioned(f"{slug}.panel.json", payload)}
+        for suffix in ("css", "js"):
+            filename = f"{slug}.{suffix}"
+            visuals[slug][suffix] = save_versioned(filename, (root / "v2/assets" / filename).read_bytes())
+    page = page.replace("{{VISUAL_ASSETS}}", json.dumps(visuals, separators=(",", ":")))
     for route in (None, *EXHIBITS):
         selected, title, hero_lead, hero_accent, hero_intro = route or EXHIBITS[0]
         prefix = "../" if route else "./"
         folder = preview / (selected if route else "")
         folder.mkdir(exist_ok=True)
-        tabs, choices = [], []
+        tabs, choices = [], {}
         for slug, label, lead, accent, intro in EXHIBITS:
             active = slug == selected
             attrs = " ".join(f'data-{key}="{escape(value, quote=True)}"'
                              for key, value in (("lead", lead), ("accent", accent), ("intro", intro)))
             tabs.append(f'<a href="{prefix}{slug}/" role="tab" id="dd-tab-{slug}" data-desk-tab="{slug}" '
                         f'aria-controls="dd-{slug}" aria-selected="{str(active).lower()}" {attrs}>{escape(label)}</a>')
-            choices.append(f'<option value="{slug}"{" selected" if active else ""}>{escape(label)}</option>')
+            choices[slug] = f'<option value="{slug}"{" selected" if active else ""}>{escape(label)}</option>'
+        chooser = "".join(f'<optgroup label="{escape(group, quote=True)}">' +
+                          "".join(choices[slug] for slug in members) + "</optgroup>"
+                          for group, members in PICKER_GROUPS.items())
         view_tokens = {
             "LEAD": escape(hero_lead), "ACCENT": escape(hero_accent), "INTRO": escape(hero_intro),
             "META_DESCRIPTION": escape(hero_intro, quote=True) if route else
-                "Tune a radio wave, explore sockeye runs or follow a winter road. Play with real Canadian maps, measurements and records on CoolCode.",
+                "Walk through 1890s Halifax, dive a local lake or cast a shadow on the Moon. Explore CoolCode’s interactive maps, measurements and records.",
             "TITLE": f"{escape(title)} · CoolCode.ca" if route else "CoolCode.ca · Interactive homepage preview",
-            "ROOT_PREFIX": prefix, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": "".join(choices),
+            "ROOT_PREFIX": prefix, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": chooser,
         }
+        view_tokens["VISUAL_PANELS"] = "\n".join(
+            fragments[slug].replace('="./assets/', f'="{prefix}assets/') if slug == selected else
+            f'<section id="dd-{slug}" role="tabpanel" aria-labelledby="dd-tab-{slug}" hidden data-pending-panel>'
+            '<p class="visual-noscript" role="status">Opening visual…</p></section>'
+            for slug in fragments)
+        active_assets = visuals.get(selected)
+        view_tokens["VISUAL_STYLE"] = (
+            f'<link rel="stylesheet" href="{prefix}assets/{active_assets["css"]}" data-visual-style="{selected}">'
+            if active_assets else "")
+        view_tokens["VISUAL_SCRIPT"] = (
+            f'<script defer src="{prefix}assets/{active_assets["js"]}" data-visual-code="{selected}"></script>'
+            if active_assets else "")
         html = page.replace('="./assets/', f'="{prefix}assets/')
         for key, value in view_tokens.items():
             html = html.replace("{{" + key + "}}", value)
