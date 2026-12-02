@@ -10093,14 +10093,22 @@
   {
     "id": "mushroomcalendar",
     "title": "Mushroom Calendar",
-    "description": "Explore when local fungi were observed around Langley and Halifax, with seasonal patterns, quality filters and a privacy-conscious map.",
+    "description": "Compare fungi observations around Langley, Edmonton, Winnipeg, London and Halifax by month, week and taxon, then inspect the source records.",
     "category": "places",
     "tags": [
       "fungi",
       "inaturalist",
       "seasons",
       "langley",
-      "halifax"
+      "halifax",
+      "edmonton",
+      "winnipeg",
+      "london ontario",
+      "alberta",
+      "manitoba",
+      "ontario",
+      "british columbia",
+      "nova scotia"
     ],
     "icon": "calendar-days",
     "url": "/mushroomcalendar/",
@@ -10109,7 +10117,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Public iNaturalist fungi observations from 2023–2025 in fixed Langley and Halifax areas, rechecked weekly with retained captures.",
+      "detail": "Licensed iNaturalist fungi observations from 2023–2025 in five fixed Canadian areas are rechecked weekly, with retained captures.",
       "probes": [
         {
           "url": "https://coolcode.ca/mushroomcalendar/data/index.json",
@@ -10124,17 +10132,35 @@
             ],
             "unit": "licensed observations"
           },
-          "value": "2026-11-29 17:02 UTC",
-          "count": 14829
+          "value": "2026-12-02 17:26 UTC",
+          "count": 24816
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Start with research-grade observations, compare the monthly share on each coast, then select a month or taxon to inspect its records. The 2023–2025 calendar describes observation activity, not abundance, edibility or a forecast; obscured records have month-only dates and never appear on the map."
+      "note": "Choose a primary region and a comparison region to see each month’s share of research-grade wild observations. Select a month to inspect records and contributor attribution for your primary region. Older captures retain the areas covered at the time. Obscured observations have month-only dates and stay off the map."
     },
     "sync_manifest": true,
-    "task_label": "Langley and Halifax Mushroom Observation Calendar"
+    "task_label": "Canadian Mushroom Observation Calendars by City",
+    "result_directory": {
+      "path": "regions/",
+      "title": "Fungi observation calendars by region"
+    },
+    "use_cases": [
+      {
+        "path": "regions/edmonton/",
+        "title": "Monthly fungi observations near Edmonton, Alberta"
+      },
+      {
+        "path": "regions/winnipeg/",
+        "title": "Monthly fungi observations near Winnipeg, Manitoba"
+      },
+      {
+        "path": "regions/london/",
+        "title": "Monthly fungi observations near London, Ontario"
+      }
+    ]
   },
   {
     "id": "lawdelta",
@@ -11842,7 +11868,7 @@
   {
     "id": "restroomreach",
     "title": "Restroom Reach",
-    "description": "Find mapped washrooms in Metro Vancouver, Halifax, central Ottawa and central Winnipeg. Explore wheelchair access, changing tables and fees.",
+    "description": "Find mapped washrooms in selected Canadian cities across all ten provinces. Check wheelchair access, changing tables, fees and the source of each listing.",
     "category": "places",
     "tags": [
       "washrooms",
@@ -11853,7 +11879,13 @@
       "Halifax",
       "public toilets",
       "Ottawa",
-      "Winnipeg"
+      "Winnipeg",
+      "Edmonton",
+      "Regina",
+      "Montréal",
+      "Fredericton",
+      "Charlottetown",
+      "St. John’s"
     ],
     "icon": "map",
     "url": "/restroomreach/",
@@ -11887,20 +11919,34 @@
             ],
             "unit": "mapped toilets"
           },
-          "value": "2026-12-02 06:11 UTC",
-          "count": 1402
+          "value": "2026-12-02 17:21 UTC",
+          "count": 1631
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose an area guide for Metro Vancouver and Langley, Halifax, central Ottawa or central Winnipeg. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. Distance sorting and the optional street map are available in the finder. A weekly refresh collects all configured regions before publishing. A failed or incomplete region keeps the last good capture available."
+      "note": "Choose a mapped city area in any of the ten provinces, including Charlottetown, Fredericton, Regina and St. John’s. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. Distance sorting and the optional street map are available in the finder. A weekly refresh collects all configured regions before publishing. A failed or incomplete region keeps the last good capture available."
     },
     "task_label": "Mapped Washrooms and Accessibility by Area",
     "result_directory": {
       "path": "areas/",
       "title": "Mapped washroom guides by Canadian area"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "areas/charlottetown/",
+        "title": "Mapped washrooms in Charlottetown, Prince Edward Island"
+      },
+      {
+        "path": "areas/regina/",
+        "title": "Mapped washrooms in central Regina, Saskatchewan"
+      },
+      {
+        "path": "areas/st-johns/",
+        "title": "Mapped washrooms in central St. John’s"
+      }
+    ]
   },
   {
     "id": "translationdesk",
@@ -16549,7 +16595,7 @@
   {
     "id": "schoolcompass",
     "title": "SchoolCompass",
-    "description": "Find schools in British Columbia and Ontario. Check an address against published Surrey and Vancouver elementary and secondary school catchments.",
+    "description": "Find schools in Alberta, British Columbia, Nova Scotia, Ontario and Prince Edward Island. Check published elementary and secondary catchments in Surrey and Vancouver.",
     "category": "places",
     "tags": [
       "schools",
@@ -16557,7 +16603,10 @@
       "British Columbia",
       "Ontario",
       "French immersion",
-      "school catchments"
+      "school catchments",
+      "Alberta",
+      "Nova Scotia",
+      "Prince Edward Island"
     ],
     "icon": "landmark",
     "url": "/schoolcompass/",
@@ -16582,8 +16631,8 @@
             ],
             "unit": "schools"
           },
-          "value": "2026-12-02 12:34 UTC",
-          "count": 6868
+          "value": "2026-12-02 17:26 UTC",
+          "count": 9744
         },
         {
           "label": "Catchment boundaries checked",
@@ -16598,14 +16647,14 @@
             ],
             "unit": "boundary records"
           },
-          "value": "2026-12-02 12:34 UTC",
+          "value": "2026-12-02 17:26 UTC",
           "count": 212
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Langley, change the province or search any name, and add up to six records to a comparison shortlist. Exported CSVs retain source links, editions and retrieval times. School locations do not establish catchment eligibility, registration availability or school quality. Confirm boundaries, programs and registration with the school board. Ontario program coverage and BC indicators are not equivalent. In Surrey and Vancouver, check a residential address, coordinates or a map point against both published catchment levels. Only the optional address search sends the entered address to the BC Address Geocoder. The library examples show the schools, source editions and registration links before you run a search."
+      "note": "Choose a province to see its communities and published school levels. Search by school name or postal code, compare up to six records and export results with source editions. The Alberta report identifies teaching levels, Nova Scotia supplies grade codes and PEI lists school locations. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup."
     },
     "result_directory": {
       "path": "communities/",
@@ -16615,7 +16664,7 @@
       ]
     },
     "dataset": {
-      "title": "BC and Ontario school directory sources",
+      "title": "School directories for Alberta, BC, Nova Scotia, Ontario and PEI",
       "section": "sources"
     },
     "task_label": "Find schools and check Surrey or Vancouver catchments",
@@ -16631,6 +16680,18 @@
       {
         "path": "catchments/vancouver-central-library/",
         "title": "School catchments at Vancouver Central Library"
+      },
+      {
+        "path": "communities/ab-edmonton/",
+        "title": "Edmonton schools by authority and teaching level"
+      },
+      {
+        "path": "communities/ns-halifax/",
+        "title": "Halifax public schools by authority and grade range"
+      },
+      {
+        "path": "communities/pe-charlottetown/",
+        "title": "Public schools in Charlottetown, PEI"
       }
     ]
   },
@@ -17139,7 +17200,7 @@
   {
     "id": "publicartatlas",
     "title": "Public Art Atlas",
-    "description": "Find public art in Calgary, Montréal, Toronto and Vancouver by artist, street or area, and open artwork locations on a map.",
+    "description": "Find public art by artist, street or area in Calgary, Fredericton, Montréal, Saskatoon, Toronto and Vancouver. Open published artwork locations on a map.",
     "category": "places",
     "tags": [
       "art",
@@ -17153,7 +17214,11 @@
       "Ontario",
       "Alberta public art",
       "ward",
-      "borough"
+      "borough",
+      "Fredericton",
+      "Saskatoon",
+      "New Brunswick",
+      "Saskatchewan"
     ],
     "icon": "map",
     "url": "/publicartatlas/",
@@ -17162,11 +17227,11 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Four municipal catalogues cover Vancouver’s public art registry, Montréal’s municipal collection, Calgary’s public art locations and Toronto’s public art inventory."
+      "detail": "Municipal art catalogues and public-art tours from Calgary, Fredericton, Montréal, Saskatoon, Toronto and Vancouver."
     },
     "result_directory": {
       "path": "places/",
-      "title": "Public art in Calgary, Montréal, Toronto and Vancouver"
+      "title": "Public art by city, neighbourhood and collection"
     },
     "use_cases": [
       {
@@ -17184,11 +17249,19 @@
       {
         "title": "Public art in Spadina–Fort York, Toronto",
         "path": "places/toronto-spadina-fort-york-public-art/"
+      },
+      {
+        "path": "places/fredericton-beaverbrook-sculpture-garden/",
+        "title": "Six works at the Beaverbrook Sculpture Garden in Fredericton"
+      },
+      {
+        "path": "places/saskatoon-river-landing-public-art/",
+        "title": "River Landing public art in Saskatoon"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a city, then filter by Calgary city area, Montréal borough, Toronto ward or Vancouver neighbourhood. Search for an artist, street, title or material when supplied. Each record links to its municipal source or the publisher’s artwork link. OpenStreetMap links use the published coordinates. Use “Link to this search” to share the city, area and search text."
+      "note": "Choose a city within a province. Filter by Calgary city area, Fredericton tour location, Montréal borough, Saskatoon tour area, Toronto ward or Vancouver neighbourhood. The city guides show record counts for each published area. Search for an artist, street, title or material when supplied. Each record links to its municipal source or the publisher’s artwork link. OpenStreetMap links use the published coordinates. Use “Link to this search” to share the city, area and search text."
     }
   },
   {
@@ -18868,7 +18941,7 @@
   {
     "id": "depotfinder",
     "title": "Depot Finder",
-    "description": "Find recycling drop-offs by material, city or postal code in Manitoba and Calgary, with listed addresses and operator details.",
+    "description": "Find recycling drop-offs across Manitoba, Calgary and Nova Scotia by material, place or postal code, with depot-specific details and source links.",
     "category": "places",
     "tags": [
       "Canada",
@@ -18878,7 +18951,13 @@
       "Calgary",
       "batteries",
       "cardboard",
-      "paint"
+      "paint",
+      "Nova Scotia",
+      "Dartmouth",
+      "Halifax",
+      "Enviro-Depot",
+      "beverage containers",
+      "electronics"
     ],
     "icon": "map",
     "url": "/depotfinder/",
@@ -18887,7 +18966,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Manitoba lists materials by depot. Calgary publishes community recycling locations and the materials accepted in its residential bins.",
+      "detail": "Manitoba and Divert NS publish depot-specific acceptance. Calgary lists household community depots with common bin rules.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -18903,7 +18982,7 @@
             "unit": "depot listings"
           },
           "value": "2026-12-02",
-          "count": 1889
+          "count": 1964
         }
       ]
     },
@@ -18923,19 +19002,31 @@
       {
         "path": "results/brandon-paint-recycling/",
         "title": "Where to take leftover paint in Brandon"
+      },
+      {
+        "path": "results/halifax-beverage-container-recycling/",
+        "title": "Where to return refundable beverage containers in Halifax"
+      },
+      {
+        "path": "results/dartmouth-electronics-recycling/",
+        "title": "Electronics recycling depots in Dartmouth, Nova Scotia"
+      },
+      {
+        "path": "results/nova-scotia-beverage-container-depots/",
+        "title": "Refundable beverage container depots across Nova Scotia"
       }
     ],
     "dataset": {
-      "title": "Manitoba and Calgary recycling depot listings",
+      "title": "Manitoba, Calgary and Nova Scotia recycling depot listings",
       "file": "data/depots.json",
       "format": "JSON",
       "section": "sources"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose rechargeable batteries in Winnipeg or paint in Brandon to see the province’s site-specific material flags, address and listed contact details. Calgary’s cardboard guide uses the City’s operational address list. Check with the depot about hours, item condition and quantities before travelling."
+      "note": "Choose rechargeable batteries in Winnipeg or paint in Brandon to see the province’s site-specific material flags, address and listed contact details. Calgary’s cardboard guide uses the City’s operational address list. In Nova Scotia, search the exact material listed at each Enviro-Depot, then open its official record and map. Halifax and Dartmouth have separate place filters. Check with the depot about hours, item condition and quantities before travelling."
     },
-    "task_label": "Find recycling depots by material in Manitoba and Calgary"
+    "task_label": "Find recycling depots by material in Manitoba, Calgary and Nova Scotia"
   },
   {
     "id": "programshelf",
