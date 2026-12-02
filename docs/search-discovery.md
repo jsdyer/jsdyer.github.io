@@ -60,6 +60,8 @@ Use the hub's optional `task_label` to give a card a descriptive link while keep
 
 The builder adds those URLs to the tool's catalogue card, its applicable topic guides and the public sitemap. The link audit checks them alongside tool roots. Edit `data/topics.json` for the curated task guides. Independent app repos own the working examples and their metadata. Test the generated links and the deployed page before adding a preset.
 
+The visual data gallery lives in `topics/visual-data-tools/index.html`. Link each preview to a registered use case and store its screenshot under `assets/visual-data-tools/`. Keep each image at 720 × 450 and capture it with the instrument’s data loaded. The build includes this page in the hub’s page sitemap.
+
 A topic task can also link to a worked Field Note using `field_note` with a `slug` and descriptive `label`. The build checks that the article exists. Link the article to the particular record or prefilled calculator that reproduces its example.
 
 ## Review production search metadata

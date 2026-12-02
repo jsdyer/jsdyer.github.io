@@ -2831,7 +2831,9 @@
       "regina",
       "winnipeg",
       "montréal",
-      "st. john’s"
+      "st. john’s",
+      "Weather Loom",
+      "weather visualization"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -2843,11 +2845,15 @@
       "detail": "ECCC supplies live station queries and historical comparisons. Nova Scotia’s 1999–2023 groundhog predictions are paired with 42 archived days each."
     },
     "readme": {
-      "note": "Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield."
+      "note": "Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
     "use_cases": [
+      {
+        "path": "weather-loom/",
+        "title": "Weather Loom: 25 winters of Halifax temperatures and snow depth"
+      },
       {
         "path": "comparisons/whitehorse-yellowknife-snow-depth/",
         "title": "Snow depth in Whitehorse and Yellowknife"
@@ -4079,7 +4085,7 @@
   {
     "id": "priceatlas",
     "title": "Canadian Grocery Price Comparison",
-    "description": "Compare monthly grocery prices across Canada or explore the March 2025 Nunavut food basket in all 25 communities.",
+    "description": "Ring up an itemized grocery receipt across Canadian areas and months, or compare the March 2025 Nunavut community food basket.",
     "category": "money",
     "tags": [
       "statcan",
@@ -4091,7 +4097,10 @@
       "inflation",
       "retail",
       "prices",
-      "Canadian Price Atlas"
+      "Canadian Price Atlas",
+      "Receipt Time Machine",
+      "grocery receipt",
+      "visual data"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -4135,7 +4144,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Look up a staple such as eggs, butter or coffee in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only; For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. Add package quantities to a basket and compare exact endpoint months. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
+      "note": "Look up a staple such as eggs, butter or coffee in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only; For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -4144,7 +4153,8 @@
       "path": "records/",
       "title": "Grocery prices by product and province",
       "additional_paths": [
-        "nunavut-food-price-survey/"
+        "nunavut-food-price-survey/",
+        "receipt-time-machine/"
       ]
     },
     "dataset": {
@@ -4154,6 +4164,10 @@
       "section": "sources"
     },
     "use_cases": [
+      {
+        "path": "receipt-time-machine/",
+        "title": "Receipt Time Machine: compare a grocery basket across places and months"
+      },
       {
         "path": "nunavut-food-price-survey/",
         "title": "March 2025 food prices in 25 Nunavut communities"
@@ -7681,7 +7695,7 @@
   {
     "id": "spectrum-explorer",
     "title": "Spectrum Explorer",
-    "description": "Look up Canadian spectrum bands, compare provincial transmitter counts and find operating TV stations near a receiving point.",
+    "description": "Look up Canadian spectrum bands, compare provincial transmitter counts and turn Channel Compass toward an operating digital TV station.",
     "category": "liminal-tools",
     "tags": [
       "Canada",
@@ -7695,7 +7709,10 @@
       "TV",
       "antenna",
       "RF channel",
-      "true bearing"
+      "true bearing",
+      "Channel Compass",
+      "antenna direction",
+      "digital TV"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -7772,10 +7789,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Set a receiving point in Halifax or Vancouver to compare operating TV callsigns, physical RF channels, distances and true bearings. The table also accepts your own coordinates and keeps them on your device. Use the allocation search and provincial licence counts for other spectrum questions."
+      "note": "Turn Channel Compass toward an operating digital TV station from Halifax, Vancouver or your own coordinates. Compare the physical RF channel, distance and true bearing with your chosen antenna heading. The transmitter table also includes analog assignments. Your coordinates stay in the browser. Use the allocation search and provincial licence counts for other spectrum questions."
     },
     "task_label": "Canadian radio frequencies, transmitter counts and amateur qualifications",
     "use_cases": [
+      {
+        "path": "channel-compass/",
+        "title": "Channel Compass: turn a TV antenna toward a Canadian digital transmitter"
+      },
       {
         "path": "amateur-call-signs/",
         "title": "Canadian amateur radio clubs and special-event call signs"
@@ -7797,7 +7818,8 @@
       "path": "amateur-call-signs/",
       "title": "Amateur radio calls and provincial counts",
       "additional_paths": [
-        "tv-transmitters/"
+        "tv-transmitters/",
+        "channel-compass/"
       ]
     }
   },
@@ -11489,7 +11511,7 @@
   {
     "id": "ephemeraatlas",
     "title": "Ephemera Atlas",
-    "description": "Search historical menus, postcards and pamphlets by date, place and subject, then inspect original scans.",
+    "description": "Search historical menus, postcards and pamphlets by date and place, or align two Niagara Falls stereographs.",
     "category": "media",
     "tags": [
       "archives",
@@ -11501,7 +11523,11 @@
       "1890s",
       "New York Public Library",
       "historical menus",
-      "timeline"
+      "timeline",
+      "Stereo Desk",
+      "Niagara Falls",
+      "stereographs",
+      "Library of Congress"
     ],
     "icon": "library-big",
     "url": "/ephemeraatlas/",
@@ -11510,7 +11536,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Selected NYPL public-domain metadata from its 30 December 2015 archive; searched locally.",
+      "detail": "Selected NYPL metadata from its 30 December 2015 archive and two Library of Congress stereograph scans.",
       "probes": [
         {
           "label": "Source metadata edition",
@@ -11540,15 +11566,20 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search a word such as **railroad** or use **Canadian traces** to find mentions in titles, subjects and notes. The separate place filter searches only recorded geographic subjects and publication places, which many items lack. Open a title for its original dates, source notes, rights and NYPL scan link. **Compare** keeps two records side by side; **Save record JSON** downloads the evidence. Optional scan previews contact NYPL; all searches stay in this tab. This is a selected edition of NYPL’s **30 December 2015** public-domain metadata release, not a live search or a complete inventory of its collections. The download date is separate from the original item date. Year filters overlap recorded ranges by default. The timeline shows annual counts for a ten-year window, and groups longer periods into labelled intervals. Select a bar to see exactly the items that start in its years. Back to previous period restores the time range. Searches accept accented or unaccented spellings. Missing dates remain explicitly undated."
+      "note": "Search a word such as **railroad** or use **Canadian traces** to find mentions in titles, subjects and notes. The separate place filter searches only recorded geographic subjects and publication places, which many items lack. Open a title for its original dates, source notes, rights and NYPL scan link. **Compare** keeps two records side by side; **Save record JSON** downloads the evidence. Optional scan previews contact NYPL; all searches stay in this tab. This is a selected edition of NYPL’s **30 December 2015** public-domain metadata release, not a live search or a complete inventory of its collections. The download date is separate from the original item date. Year filters overlap recorded ranges by default. The timeline shows annual counts for a ten-year window, and groups longer periods into labelled intervals. Select a bar to see exactly the items that start in its years. Back to previous period restores the time range. Searches accept accented or unaccented spellings. Missing dates remain explicitly undated. Stereo Desk lets you align two Library of Congress stereographs of Niagara Falls and switch between their left and right views."
     },
     "task_label": "Historical Menu, Postcard and Pamphlet Search",
     "use_cases": [
       {
+        "path": "stereo-desk/",
+        "title": "Stereo Desk · Align two Niagara Falls stereographs"
+      },
+      {
         "path": "1890s/",
         "title": "1890s menus, postcards and pamphlets by year"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "fireballledger",

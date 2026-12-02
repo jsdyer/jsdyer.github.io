@@ -130,6 +130,18 @@ def main():
             assert nojs.locator('#install').is_visible()
             nojs.locator('[data-tool-id="stormtracks"] summary').click()
             assert nojs.locator('[data-tool-id="stormtracks"] dl').is_visible()
+            nojs.get_by_role("link", name="Explore visual data tools").click()
+            gallery = nojs.locator(".instruments a.instrument")
+            registered = {tool["url"] + case["path"] for tool in tools for case in tool.get("use_cases", [])}
+            assert gallery.count() >= 4
+            for link in gallery.all():
+                assert link.get_attribute("href") in registered
+                preview = link.locator("img")
+                preview.scroll_into_view_if_needed()
+                preview.evaluate("(image) => image.decode()")
+                assert preview.evaluate("(image) => image.naturalWidth > 0")
+            nojs.set_viewport_size({"width": 360, "height": 780})
+            assert nojs.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             nojs.goto(url + "/archive-shelf/")
             assert nojs.locator("#issues").is_visible()
             assert nojs.locator(".issue-list li a").count() == 18
