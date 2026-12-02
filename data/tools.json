@@ -6640,7 +6640,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Try Kepler 1869b to see its orbital period, compare its radius to Earth at the same scale, and copy the measurement with the paper and snapshot date."
+      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty."
     },
     "task_label": "Exoplanet Measurement and Research Comparison",
     "result_directory": {
@@ -6651,6 +6651,18 @@
       {
         "title": "Kepler-1869 b radius and orbital period",
         "path": "records/planets/kepler-1869-b/"
+      },
+      {
+        "path": "records/planets/kepler-542-b/",
+        "title": "Kepler-542 b orbital period and size"
+      },
+      {
+        "path": "records/planets/kepler-344-c/",
+        "title": "Compare published measurements of Kepler-344 c"
+      },
+      {
+        "path": "records/planets/hd-181433-c/",
+        "title": "Compare the orbit of HD 181433 c with an Earth year"
       }
     ]
   },
@@ -10213,15 +10225,15 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Start with the Residential Tenancy Act or the consent provision in section 6 of the Personal Information Protection Act. Search the wider BC legislation title catalogue and full text across the four privacy laws in the selected capture. Historical versions and legislative change tables are labelled separately. Open a section to inspect its recorded text and compare captures. Observation dates are distinct from effective dates. In the separate federal Privacy Act collection, search seven numbered sections, choose two Justice Canada editions, and open the official sources for both. The section 27 guide compares the June 17 and June 21, 2019 consolidations. Share the exact selection or export its wording, section links and capture receipts."
+      "note": "Open the federal Privacy Act edition chart and choose a pair of dates to see which saved sections have different wording. Each highlighted section opens that exact comparison. Start with the Residential Tenancy Act or the consent provision in section 6 of the Personal Information Protection Act. Search the wider BC legislation title catalogue and full text across the four privacy laws in the selected capture. Historical versions and legislative change tables are labelled separately. Open a section to inspect its recorded text and compare captures. Observation dates are distinct from effective dates. In the separate federal Privacy Act collection, search seven numbered sections, choose two Justice Canada editions, and open the official sources for both. The section 27 guide compares the June 17 and June 21, 2019 consolidations. Share the exact selection or export its wording, section links and capture receipts."
     },
     "sync_manifest": true,
     "task_label": "Compare BC Legislation and Federal Privacy Act Versions",
     "project_sitemap": true,
     "use_cases": [
       {
-        "title": "Compare editions of the federal Privacy Act",
-        "path": "federal/privacy-act/"
+        "path": "federal/privacy-act/",
+        "title": "Compare federal Privacy Act wording by edition"
       },
       {
         "title": "Federal Privacy Act section 27 before and after June 21, 2019",
@@ -12930,7 +12942,7 @@
   {
     "id": "renewalbench",
     "title": "Renewal Bench",
-    "description": "Estimate monthly payments at a new Canadian fixed mortgage rate. Compare renewal quotes, interest, fees and the balance owing over the same term or comparison period.",
+    "description": "See how a different fixed rate changes your monthly mortgage payment at renewal in Canada. Compare written offers, interest, fees and the balance owing over the same period.",
     "category": "money",
     "tags": [
       "mortgage",
@@ -12950,7 +12962,7 @@
       "detail": "Your entered fixed-rate mortgage quotes, fees and prepayment plans are calculated privately in the browser. No live lender offers or API keys are used."
     },
     "readme": {
-      "note": "Compare written fixed-rate offers over a period no longer than the shortest term. The editable example compares a $400,000 mortgage over 36 months, with different rates and upfront fees; those offers are invented. Include your own fees and lender-quoted penalties, then inspect both borrowing cost and the amount owing. Dated lump sums apply to every offer; recurring extras and contract limits are set per offer. Save deliberately on your device or export a private JSON workspace, schedule CSV and text report. A separate payment-scenario panel compares your own assumed current/renewal rates at the same balance and amortization without changing any written offer."
+      "note": "Compare written fixed-rate offers over a period no longer than the shortest term. The editable example compares a $400,000 mortgage over 36 months, with different rates and upfront fees; those offers are invented. Include your own fees and lender-quoted penalties, then inspect both borrowing cost and the amount owing. Dated lump sums apply to every offer; recurring extras and contract limits are set per offer. Save deliberately on your device or export a private JSON workspace, schedule CSV and text report. Use the payment curve to see how a different renewal rate changes the monthly payment at the same balance and amortization. Select a point to read its exact payment and change from your current rate."
     },
     "sync_manifest": true,
     "task_label": "Canadian Mortgage Renewal Calculator",
@@ -12959,7 +12971,8 @@
         "title": "What Does an Extra $100 per Mortgage Payment Save?",
         "path": "monthly-prepayments.html"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "portwindow",
@@ -13467,7 +13480,7 @@
   {
     "id": "inspectiontrail",
     "title": "Inspection Trail",
-    "description": "Search Nova Scotia and Toronto food inspection histories, dated findings and enforcement outcomes with original source terminology.",
+    "description": "Find Nova Scotia restaurant inspection reports and Toronto DineSafe records by name or address, then read dated findings and required remedies.",
     "category": "places",
     "tags": [
       "food",
@@ -13502,7 +13515,7 @@
             ],
             "unit": "starter histories"
           },
-          "value": "2026-12-02 11:41 UTC",
+          "value": "2026-12-02 19:57 UTC",
           "count": 8
         },
         {
@@ -13518,24 +13531,30 @@
             ],
             "unit": "establishments"
           },
-          "value": "2026-12-02 11:41 UTC",
+          "value": "2026-12-02 19:57 UTC",
           "count": 20545
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall. Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
+      "note": "In the Nova Scotia restaurant inspection guide, choose a captured establishment and month to open its source-dated entry. The calendar counts published report entries per month and retains separate entries on the same date. Use the provincial lookup to search beyond the selected histories. Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall. Search any establishment name, community or street, or use the province’s current/past-year closure and warning searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 results; refine the query for more precise coverage. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
     },
     "task_label": "Nova Scotia and Toronto Food Inspection History",
     "result_directory": {
       "path": "guides/",
-      "title": "Toronto food inspection street guides"
+      "title": "Nova Scotia and Toronto food inspection guides"
     },
     "dataset": {
       "title": "Toronto DineSafe records and source definitions",
       "section": "toronto-sources"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "guides/nova-scotia/",
+        "title": "Find Nova Scotia restaurant inspection reports"
+      }
+    ]
   },
   {
     "id": "weatherwindow",
@@ -15150,8 +15169,22 @@
       ]
     },
     "readme": {
-      "note": "Search by legal entity or a source-listed trading name. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Look up an exact website in the Tobique and Malta warning lists. The result preserves each regulator’s date, source and listing category."
-    }
+      "note": "Search by legal entity or a source-listed trading name. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number."
+    },
+    "use_cases": [
+      {
+        "path": "regulators/tobique/",
+        "title": "Look up Tobique gaming licence holders by expiry month"
+      },
+      {
+        "path": "records/carrer-n-v-ef16f8d7ed/",
+        "title": "Read the Curaçao licence record for Carrer N.V."
+      },
+      {
+        "path": "records/bravalla-b-v-e4ae3f7195/",
+        "title": "Trace the effective date of Bravalla B.V.’s Curaçao revocation"
+      }
+    ]
   },
   {
     "id": "offshorerecords",
@@ -15557,7 +15590,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a Canadian industry and region, then enter annual revenue and expenses to compare a profit margin privately. In 2024, the 7,546 businesses in the photographic services cohort averaged $142,100 in revenue and $49,300 in net profit. Open a profile for quality grades, revenue quartiles and the original ISED files. Copy the restaurant location count with its two Statistics Canada sources, or choose a region to cite that region’s financial benchmark. Compare standard incorporation fees for a numbered or named company federally, in British Columbia, Ontario or Nova Scotia."
+      "note": "Choose a Canadian industry and region, then enter annual revenue and expenses to compare a profit margin privately. In 2024, the 7,546 businesses in the photographic services cohort averaged $142,100 in revenue and $49,300 in net profit. Follow each $100 of revenue into cost of sales, operating expenses and net profit. Choose a region to see its figures against Canada on the same scale. Copy the restaurant location count with its two Statistics Canada sources, or choose a region to cite that region’s financial benchmark. Compare standard incorporation fees for a numbered or named company federally, in British Columbia, Ontario or Nova Scotia."
     },
     "use_cases": [
       {
@@ -15569,8 +15602,16 @@
         "path": "records/7225/"
       },
       {
-        "title": "New car dealer revenue and profit in Canada",
+        "title": "New car dealer costs and profit per $100 of revenue",
         "path": "records/44111/"
+      },
+      {
+        "title": "Veterinary practice revenue and profit in Canada",
+        "path": "records/54194/"
+      },
+      {
+        "title": "Full-service restaurant costs and profit",
+        "path": "records/722511/"
       }
     ]
   },
@@ -15757,7 +15798,7 @@
   {
     "id": "tuitiontrail",
     "title": "Tuition Trail",
-    "description": "Compare Canadian undergraduate tuition by field, province and academic year, then explore reported employment income for earlier graduate cohorts.",
+    "description": "Compare annual domestic undergraduate fees across Canada with a tuition heatmap by field and academic year. Explore earlier graduate income cohorts separately.",
     "category": "money",
     "tags": [
       "tuition",
@@ -15807,12 +15848,24 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with nursing in Nova Scotia and British Columbia, then change the places, field or academic year. Open a place’s tuition history to see the change from the preceding academic year and copy the figures with their source. The Ontario education record also charts the full published history. The graduate-income comparison uses earlier Canadian undergraduate degree cohorts and broader fields, each labelled with the graduation year and constant-dollar basis."
+      "note": "Open a field or place record and move through the tuition bands one academic year at a time. Each row shows the fee in current Canadian dollars. Start with Ontario education or compare the cost of one year of law school across Canada. Place links carry the selected year into the next fee history. The graduate-income comparison uses earlier Canadian undergraduate degree cohorts and broader fields, each labelled with the graduation year and constant-dollar basis."
     },
     "use_cases": [
       {
         "title": "Undergraduate tuition for education programs in Ontario",
         "path": "records/education/ontario/"
+      },
+      {
+        "path": "records/law/ontario/",
+        "title": "What is annual undergraduate law tuition in Ontario?"
+      },
+      {
+        "path": "records/total-field-of-study/ontario/",
+        "title": "Compare Ontario undergraduate tuition across academic years"
+      },
+      {
+        "path": "records/other-field-of-study/ontario/",
+        "title": "Ontario tuition for the other field of study category"
       }
     ]
   },

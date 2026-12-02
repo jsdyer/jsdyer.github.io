@@ -134,13 +134,13 @@ def main():
             gallery = nojs.locator(".instruments a.instrument")
             registered = {tool["url"] + case["path"] for tool in tools for case in tool.get("use_cases", [])}
             registered.update(tool["url"] for tool in tools if tool["access"] == "browser")
-            assert gallery.count() >= 11
+            assert gallery.count() >= 18
             for link in gallery.all():
-                assert link.get_attribute("href") in registered
+                assert link.get_attribute("href").partition("#")[0] in registered
                 preview = link.locator("img")
                 preview.scroll_into_view_if_needed()
                 preview.evaluate("(image) => image.decode()")
-                assert preview.evaluate("(image) => image.naturalWidth > 0")
+                assert preview.evaluate("(image) => image.naturalWidth === 720 && image.naturalHeight === 450")
             nojs.set_viewport_size({"width": 360, "height": 780})
             assert nojs.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             nojs.goto(url + "/archive-shelf/")
