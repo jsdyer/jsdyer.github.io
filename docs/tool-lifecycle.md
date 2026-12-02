@@ -34,6 +34,10 @@ Application source imports still belong in the individual tool repositories.
    user task on the published page or documented installation path. Check real source
    dates and data, not merely HTTP 200. Never list a starter, fixture or unfinished
    repository as a finished tool.
+   For a data visualization, open the tool's ordinary landing URL on a phone and
+   a desktop. A visitor should see a populated map, chart or viewer there and be
+   able to change a selection immediately. Keep search, source dates and links
+   to full records within reach. Preserve existing deep links to specific views.
 3. **Register or reconcile.** Add/update the hub catalogue, guide excerpt, probes,
    dataset metadata, category and browser/install classification. Remove a prior
    exclusion when a starter becomes a tool. Review the full repository inventory;
