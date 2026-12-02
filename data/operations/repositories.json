@@ -1386,6 +1386,25 @@
     ]
   },
   {
+    "repo": "jsdyer/dutycheck",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "37 16 * * 1"
+        ],
+        "inputs": {
+          "refresh": "true"
+        }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/edge-map",
     "branch": "main",
     "workflows": [],
@@ -1399,6 +1418,23 @@
         "workflow": "refresh.yml",
         "crons": [
           "13 10 * * 1"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/enforcementledger",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "41 12 * * 5"
         ],
         "inputs": {}
       }
@@ -1601,6 +1637,23 @@
     ]
   },
   {
+    "repo": "jsdyer/fineprintledger",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "12 13 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/fireballledger",
     "branch": "main",
     "workflows": [
@@ -1771,6 +1824,25 @@
           "41 10 9 * *"
         ],
         "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/fsaprofile",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "37 15 8 * *"
+        ],
+        "inputs": {
+          "refresh": "true"
+        }
       }
     ],
     "guarded_paths": [
@@ -3265,6 +3337,23 @@
     ]
   },
   {
+    "repo": "jsdyer/paygrid",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "41 9 4 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/payments",
     "branch": "main",
     "workflows": [],
@@ -3699,6 +3788,23 @@
         "workflow": "refresh.yml",
         "crons": [
           "17 14 7,21 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/registrationcheck",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "19 14 * * 1"
         ],
         "inputs": {}
       }
@@ -4876,6 +4982,23 @@
         "workflow": "refresh.yml",
         "crons": [
           "43 13 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/waterrights",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "23 11 5 * *"
         ],
         "inputs": {}
       }

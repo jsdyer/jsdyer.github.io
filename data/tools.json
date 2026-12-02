@@ -19017,5 +19017,422 @@
       "title": "Monthly Trans Mountain and Keystone throughput and capacity records",
       "section": "sources"
     }
+  },
+  {
+    "id": "registrationcheck",
+    "title": "Registration Check",
+    "description": "Search FINTRAC’s Canadian money services business registry by legal name, operating name, registration number or submitted website. Compare the published status and dates.",
+    "category": "disclosures",
+    "tags": [
+      "FINTRAC",
+      "MSB",
+      "registration number",
+      "money transfer",
+      "foreign exchange",
+      "virtual currency",
+      "registered business",
+      "Canada"
+    ],
+    "icon": "badge-check",
+    "url": "/registrationcheck/",
+    "source": "https://github.com/jsdyer/registrationcheck",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "FINTRAC publishes the money services business registry monthly. The lookup shows the source status and the dates printed on each row.",
+      "probes": [
+        {
+          "label": "FINTRAC registry checked",
+          "url": "https://coolcode.ca/registrationcheck/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "record_count"
+            ],
+            "unit": "registry entries"
+          },
+          "value": "2026-12-02 07:50 UTC",
+          "count": 9065
+        },
+        {
+          "label": "FINTRAC CSV modified",
+          "url": "https://coolcode.ca/registrationcheck/data/status.json",
+          "path": [
+            "file_modified_at"
+          ],
+          "value": "2026-12-01"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search a money services business by MSB number, legal or operating name, or submitted website hostname. Compare all the rows listed under a number and use the printed status alongside the dates. FINTRAC may keep a registration active while a renewal is being processed. Registration does not mean FINTRAC licenses or endorses the business."
+    },
+    "task_label": "Check a Canadian Money Services Business",
+    "use_cases": [
+      {
+        "path": "guide/",
+        "title": "How to read a Canadian money services business registration"
+      }
+    ],
+    "project_sitemap": true
+  },
+  {
+    "id": "fsaprofile",
+    "title": "FSA Profile",
+    "description": "Compare Canada Child Benefit recipients and net payments for two Canadian postal prefixes by benefit year and number of dependent children.",
+    "category": "money",
+    "tags": [
+      "Canada Child Benefit",
+      "CRA",
+      "FSA",
+      "postal code",
+      "family benefits",
+      "B2Y",
+      "V3A"
+    ],
+    "icon": "wallet",
+    "url": "/fsaprofile/",
+    "source": "https://github.com/jsdyer/fsaprofile",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "CRA Table 5 reports recipients and net Canada Child Benefit payments by postal prefix and dependent-child group for each benefit year.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "CRA Table 5 files checked",
+          "url": "https://coolcode.ca/fsaprofile/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "latest_fsa_count"
+            ],
+            "unit": "distinct postal prefixes in the latest edition"
+          },
+          "value": "2026-12-02 07:42 UTC",
+          "count": 1665
+        }
+      ]
+    },
+    "use_cases": [
+      {
+        "path": "b2y-v3a-child-benefit/",
+        "title": "Compare Canada Child Benefit in B2Y and V3A"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare B2Y and V3A in the 2025–2026 benefit year. B2Y had 1,350 recipients, with $10.353 million issued across the group. Select the preceding benefit year or a dependent-child group to see how the comparison changes. A cell marked zero or suppressed stays unavailable in a difference."
+    },
+    "task_label": "Compare Child Benefit Payments by Postal Prefix",
+    "project_sitemap": true
+  },
+  {
+    "id": "paygrid",
+    "title": "Pay Grid",
+    "description": "Look up Treasury Board IT annual pay rates by level and step, compare two dates and see the published adjustments in order.",
+    "category": "money",
+    "tags": [
+      "Canada",
+      "salary",
+      "Treasury Board",
+      "IT",
+      "public service"
+    ],
+    "icon": "wallet",
+    "url": "/paygrid/",
+    "source": "https://github.com/jsdyer/paygrid",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "cadence": "Monthly source check",
+      "detail": "Treasury Board’s English and French IT agreement tables provide annual salary rates by classification, step, effective date and adjustment order.",
+      "probes": [
+        {
+          "label": "Treasury Board IT agreement checked",
+          "url": "https://coolcode.ca/paygrid/data/rates.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-02 07:48 UTC"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Pay Grid reads both official language versions of Treasury Board’s IT annual salary tables. Choose IT-01 through IT-05, keep the same step, and compare two dates from December 22, 2020 through the agreement’s stated expiry on December 21, 2025. Each result shows the source rows in order. For IT-02 step 1, December 22, 2024 lists $85,640 followed by a wage adjustment to $85,854. The IT-05 reference table includes its ninth step. Share the selection or export a JSON receipt with both sources and the date checked."
+    },
+    "task_label": "Compare Federal IT Pay Rates by Level and Step",
+    "use_cases": [
+      {
+        "path": "it-02/",
+        "title": "Federal IT-02 annual pay by step and effective date"
+      }
+    ],
+    "project_sitemap": true,
+    "dataset": {
+      "title": "Treasury Board IT annual rates by step and effective date",
+      "section": "sources",
+      "file": "data/rates.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "enforcementledger",
+    "title": "Enforcement Ledger",
+    "description": "Search dated snapshots of Canada’s federal environmental convictions registry by reported corporation, legislation, conviction date and offence province or territory.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "environment",
+      "environmental law",
+      "corporate convictions"
+    ],
+    "icon": "gavel",
+    "url": "/enforcementledger/",
+    "source": "https://github.com/jsdyer/enforcementledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Dated ECCC registry workbook captures show published corporate convictions within each edition’s five-year window, reconciled to federal record numbers.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Federal registry checked",
+          "url": "https://coolcode.ca/enforcementledger/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "in-window entries"
+          },
+          "value": "2026-12-02 07:41 UTC",
+          "count": 55
+        }
+      ]
+    },
+    "result_directory": {
+      "path": "results/",
+      "title": "Federal environmental registry lookup examples",
+      "additional_paths": [
+        "editions/"
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose a dated edition, then search part of a reported corporate name or filter by offence province, legislation and conviction date. Each edition limits the federal export to convictions dated in the five years ending on its check date. The workbook itself also contains older records. The edition archive preserves normalized rows and fingerprints. Subsequent captures distinguish an older date passing the cutoff, a reference absent from the newer capture, and altered published fields at the same federal reference."
+    },
+    "task_label": "Search Federal Environmental Convictions",
+    "use_cases": [
+      {
+        "path": "results/fisheries-act-2024/",
+        "title": "Compare 2024 Fisheries Act registry searches"
+      }
+    ]
+  },
+  {
+    "id": "fineprintledger",
+    "title": "Fine Print Ledger",
+    "description": "Search Competition Bureau deceptive marketing cases by company, issue and reported outcome. Follow the dated documents behind selected cases.",
+    "category": "disclosures",
+    "tags": [
+      "Competition Bureau",
+      "consumer pricing",
+      "drip pricing",
+      "Cineplex",
+      "deceptive marketing",
+      "Canada"
+    ],
+    "icon": "file-check-2",
+    "url": "/fineprintledger/",
+    "source": "https://github.com/jsdyer/fineprintledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Reviewed Competition Bureau case-index entries, with dated regulator releases and Supreme Court docket references for the Cineplex timeline.",
+      "cadence": "Weekly index checks",
+      "probes": [
+        {
+          "label": "Bureau index checked",
+          "url": "https://coolcode.ca/fineprintledger/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "record_count"
+            ],
+            "unit": "reviewed entries"
+          },
+          "value": "2026-12-02 07:41 UTC",
+          "count": 49
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search a company or practice and filter by the stage recorded in the Competition Bureau index. Compare the two Bell entries from 2015 and 2019, or open the Cineplex timeline to distinguish the Tribunal decision, the appeal decision and the later application for leave. Each source link opens the document associated with that entry. The date on a card is the Bureau index date. Text searches run locally and filter choices can be shared through the page URL."
+    },
+    "task_label": "Search Competition Bureau Marketing Cases",
+    "use_cases": [
+      {
+        "path": "cases/cineplex-online-booking/",
+        "title": "Timeline of the Cineplex online booking fee case"
+      },
+      {
+        "path": "cases/ticket-fees/",
+        "title": "Compare three Canadian ticket pricing settlements"
+      }
+    ],
+    "result_directory": {
+      "path": "cases/",
+      "title": "Canadian consumer pricing case guides"
+    }
+  },
+  {
+    "id": "dutycheck",
+    "title": "Duty Check",
+    "description": "Search Canadian tariff items and statistical suffixes. Trace the rate to its parent item and compare the published tariff treatment columns.",
+    "category": "explorers",
+    "tags": [
+      "customs",
+      "tariff",
+      "imports",
+      "duty",
+      "Canada"
+    ],
+    "icon": "package-search",
+    "url": "/dutycheck/",
+    "source": "https://github.com/jsdyer/dutycheck",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "CBSA English Customs Tariff workbook, edition T2026-3 effective December 1, 2026. Rates remain conditional on the item and treatment.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "CBSA edition checked",
+          "url": "https://coolcode.ca/dutycheck/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "item_count"
+            ],
+            "unit": "eight-digit tariff items"
+          },
+          "value": "2026-12-02 07:48 UTC",
+          "count": 7372
+        },
+        {
+          "label": "Tariff edition effective",
+          "url": "https://coolcode.ca/dutycheck/data/status.json",
+          "path": [
+            "effective_date"
+          ],
+          "value": "2026-12-01"
+        }
+      ]
+    },
+    "use_cases": [
+      {
+        "path": "footwear-6401101100/",
+        "title": "Trace footwear tariff code 6401.10.11.00"
+      },
+      {
+        "path": "tariff-treatments/",
+        "title": "Compare tariff rates and quota conditions"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search the English CBSA Customs Tariff by code or description. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate."
+    },
+    "task_label": "Look Up Canadian Customs Tariff Rates",
+    "project_sitemap": true,
+    "dataset": {
+      "title": "Canadian customs tariff edition and treatment columns",
+      "section": "method"
+    }
+  },
+  {
+    "id": "waterrights",
+    "title": "Water Rights",
+    "description": "Search Ontario water-taking permit holders, municipalities and sources, then compare daily permit limits with separately reported annual withdrawals.",
+    "category": "explorers",
+    "tags": [
+      "Ontario",
+      "water",
+      "permits",
+      "municipalities",
+      "environment"
+    ],
+    "icon": "map-pin",
+    "url": "/waterrights/",
+    "source": "https://github.com/jsdyer/waterrights",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Ontario permit-source limits and separately reported annual water takings are captured from provincial workbooks under the Open Government Licence – Ontario.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Ontario workbooks checked",
+          "url": "https://coolcode.ca/waterrights/data/index.json",
+          "path": [
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "editions",
+              0,
+              "permitCount"
+            ],
+            "unit": "permit-source rows"
+          },
+          "value": "2026-12-02 07:54 UTC",
+          "count": 72515
+        }
+      ]
+    },
+    "use_cases": [
+      {
+        "title": "How Ontario permit limits and annual water takings match",
+        "path": "ontario-permit-and-use/"
+      }
+    ],
+    "sync_manifest": true,
+    "readme": {
+      "note": "Search Guelph for Speed River or a named permit holder. Select a source to read its maximum litres per day alongside the litres reported for the selected year. Keep a source to compare it with a second record. The annual-report view includes unresolved rows under Municipality unassigned. Ontario’s annual files exclude e-Permits and list only the reporting years supplied in the catalogue."
+    },
+    "task_label": "Look Up Ontario Water Permits and Reported Takings",
+    "project_sitemap": true,
+    "dataset": {
+      "title": "Ontario permit sources and reported annual water takings",
+      "section": "sources"
+    }
   }
 ]

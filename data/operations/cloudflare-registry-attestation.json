@@ -1,15 +1,23 @@
 {
   "schema": "coolcode.visitor-registry-attestation.v1",
   "scope": "Public visitor and issue-report tool ID registration",
-  "verified_at": "2026-12-02T07:03:18Z",
+  "verified_at": "2026-12-02T07:59:37+00:00",
   "worker": "coolcode-visitor-api",
   "registry_url": "https://coolcode-visitor-api.jeffdyer.workers.dev/registry",
-  "release_tool_ids": ["bidwindow", "buildingreport", "pipepulse"],
-  "registered_ids": 353,
+  "release_tool_ids": [
+    "dutycheck",
+    "enforcementledger",
+    "fineprintledger",
+    "fsaprofile",
+    "paygrid",
+    "registrationcheck",
+    "waterrights"
+  ],
+  "registered_ids": 360,
   "registry_matches_expected_ids": true,
-  "sorted_ids_sha256": "6e7afa939d3861b6770895f18e8f82f1c99da3a72122d0b387380ccf478268c8",
+  "sorted_ids_sha256": "d199a4e21a1c5fffd705fc84d8a85d63cce6ec5d7e8dafce79d9830580878c52",
   "sorted_ids_encoding": "UTF-8 compact JSON array of unique, lexicographically sorted IDs, without a final newline",
-  "active_module_sha256": "6ceca9693363fe1c7be2fc0bf4e4bf21e9c9e9592505c8f15731f4e8ffdf6630",
-  "generated_module_sha256": "fc59ea414108fc7414134bacec7dbe2ae4c2934d5f31fca93148ff34e71a32f8",
+  "active_module_sha256": "745deafe5279f4f3cd8897143bb830975fe359b2bc223e1a86ef9a66110e96a8",
+  "generated_module_sha256": "554fea5bf671d8583846da87eaf9b53d14de8e532edc6485c7076a09b5af2491",
   "module_comparison": "The active and generated modules differ outside the tool ID list. This source difference was documented before this release. The full-source deployment receipt is tracked separately in cloudflare-deployment.json."
 }

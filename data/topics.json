@@ -97,6 +97,20 @@
         "label": "What does New Brunswick’s maximum gasoline price mean for a fill-up?",
         "help": "Read the regulator’s effective date and use the published price per litre for a tank-size estimate.",
         "record": "new-brunswick-gas-diesel-prices"
+      },
+      {
+        "tool": "registrationcheck",
+        "label": "Which FINTRAC status is listed for a money transfer business?",
+        "help": "Match the registration number, legal name, website and the status published in the latest edition.",
+        "field_note": {
+          "slug": "fintrac-registration-expiry-date",
+          "label": "Read the December 1 Wise registry example"
+        }
+      },
+      {
+        "tool": "paygrid",
+        "label": "What annual rate applied at my federal IT level and step?",
+        "help": "Compare the same step on two dates in the published agreement and inspect adjustments that took effect on the same day."
       }
     ]
   },
@@ -692,6 +706,12 @@
           "slug": "checking-a-used-bmw-x3-for-recalls",
           "label": "Compare the two official notices for a 2011 BMW X3"
         }
+      },
+      {
+        "tool": "fineprintledger",
+        "label": "What happened in the Cineplex online booking fee case?",
+        "help": "Follow the Bureau application, Tribunal finding, appeal decision and Supreme Court leave filings.",
+        "record": "cineplex-online-booking"
       }
     ]
   },
@@ -759,6 +779,11 @@
         "tool": "bidwindow",
         "label": "Which federal tenders list delivery in my province or territory?",
         "help": "Look for a delivery region, check the closing time and open the CanadaBuys notice for its latest amendments."
+      },
+      {
+        "tool": "dutycheck",
+        "label": "Which tariff item supplies the rate for my statistical suffix?",
+        "help": "Start with footwear code 6401.10.11.00, inspect the parent and read the separate tariff treatments."
       }
     ]
   },
@@ -1007,6 +1032,11 @@
           "slug": "reading-halifax-vancouver-rental-records",
           "label": "How to read the two cities’ rental records"
         }
+      },
+      {
+        "tool": "fsaprofile",
+        "label": "How many Canada Child Benefit recipients lived in these postal areas?",
+        "help": "Compare two forward sortation areas for the same benefit period. Read the payment units, source rounding and suppression notes."
       }
     ]
   },
@@ -1116,6 +1146,17 @@
         "tool": "pipepulse",
         "label": "What products did Trans Mountain deliver at Burnaby, Sumas and Westridge?",
         "help": "Choose a month and read the Canada Energy Regulator figures for each delivery point. Keep the system capacity series separate."
+      },
+      {
+        "tool": "enforcementledger",
+        "label": "Which federal environmental registry entries cite the Fisheries Act?",
+        "help": "Compare the published Act category with mentions in legislative text for the same conviction year.",
+        "record": "fisheries-act-2024"
+      },
+      {
+        "tool": "waterrights",
+        "label": "How much water was permitted and what annual use was reported in Ontario?",
+        "help": "Search a municipality or permit and inspect the source match, permit term, daily limit and reported annual volume."
       }
     ]
   },

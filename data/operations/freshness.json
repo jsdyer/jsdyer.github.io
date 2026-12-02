@@ -3918,5 +3918,117 @@
         "max_age_seconds": 864000
       }
     ]
+  },
+  "jsdyer/registrationcheck/refresh.yml": {
+    "collection_steps": [
+      "Fetch and validate FINTRAC registry"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/registrationcheck/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "FINTRAC registry checked",
+        "max_age_seconds": 1209600
+      }
+    ]
+  },
+  "jsdyer/fsaprofile/pages.yml": {
+    "collection_steps": [
+      "Refresh CRA CCB Table 5 editions"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/fsaprofile/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "CRA Table 5 files checked",
+        "max_age_seconds": 3456000
+      }
+    ]
+  },
+  "jsdyer/paygrid/refresh.yml": {
+    "collection_steps": [
+      "Check English and French IT annual pay tables"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/paygrid/data/rates.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Treasury Board IT agreement checked",
+        "max_age_seconds": 3456000
+      }
+    ]
+  },
+  "jsdyer/enforcementledger/refresh.yml": {
+    "collection_steps": [
+      "Reconcile workbook and federal registry references"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/enforcementledger/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Federal registry checked",
+        "max_age_seconds": 864000
+      }
+    ]
+  },
+  "jsdyer/fineprintledger/refresh.yml": {
+    "collection_steps": [
+      "Check the reviewed Competition Bureau index"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/fineprintledger/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Bureau index checked",
+        "max_age_seconds": 864000
+      }
+    ]
+  },
+  "jsdyer/dutycheck/pages.yml": {
+    "collection_steps": [
+      "Check the CBSA tariff edition"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/dutycheck/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "CBSA edition checked",
+        "max_age_seconds": 864000
+      }
+    ]
+  },
+  "jsdyer/waterrights/refresh.yml": {
+    "collection_steps": [
+      "Check retained history"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/waterrights/data/index.json",
+        "json_path": [
+          "checkedAt"
+        ],
+        "precision": "timestamp",
+        "label": "Ontario workbooks checked",
+        "max_age_seconds": 3456000
+      }
+    ]
   }
 }
