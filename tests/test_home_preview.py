@@ -61,6 +61,19 @@ class HomePreviewTests(unittest.TestCase):
             stage = Path(tmp)
             shutil.copytree(ROOT / "v2/assets", stage / "v2/assets")
             write_home_preview(stage, ROOT, categories, tools)
+            board = (stage / "v2/community/index.html").read_text()
+            self.assertIn('content="noindex,nofollow,noarchive"', board)
+            self.assertIn("connect-src 'none'", board)
+            self.assertIn("form-action 'none'", board)
+            self.assertNotIn("tool-metrics.js", board)
+            self.assertNotIn("{{", board)
+            items = json.loads(board.split('id="items">', 1)[1].split('</script>', 1)[0])
+            for tool in tools:
+                self.assertIn("tool:" + tool["id"], items)
+            for slug, *_ in EXHIBITS:
+                self.assertEqual(items["view:" + slug][1], "../" + slug + "/")
+            self.assertEqual(items["fact:winterroads-dettah-rebound"][1],
+                             "/facts/winterroads/#winterroads-dettah-rebound")
             markup = PreviewMarkup()
             markup.feed((stage / "v2/index.html").read_text())
             self.assertIn("noindex", markup.robots)

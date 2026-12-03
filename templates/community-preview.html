@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Community preview · CoolCode.ca</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="../assets/community.css">
+  <script defer src="../assets/community.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to discussions</a>
+<div class="frame">
+  <header class="mast">
+    <a class="brand" href="../"><span class="shell-mark" aria-hidden="true">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+    <nav aria-label="Preview"><a href="../">← V2 home</a><a href="/facts/">Facts</a><a href="./" aria-current="page">Community</a></nav>
+  </header>
+  <main id="main">
+    <div class="welcome">
+      <section>
+        <p class="eyebrow">Community forum · Unlisted preview</p>
+        <h1>What did you <em>find?</em></h1>
+        <p>Bring a question, share a discovery or suggest what a tool could show next. Attach a record so someone else can follow along.</p>
+        <button class="primary" id="start" hidden>Start a discussion</button>
+        <p class="privacy" id="privacy" role="status">Practice space. Your changes stay in this browser profile. Nothing is posted publicly. Leave out personal or sensitive information.</p>
+      </section>
+      <aside class="spotlight" aria-labelledby="ice">
+        <p class="eyebrow">Conversation starter · NWT</p>
+        <h2 id="ice">Did the ice road open earlier or close later?</h2>
+        <p>Dettah Ice Road · Time between opening and closing, including any interruptions</p>
+        {{BARS}}
+        <div class="actions"><a href="/facts/winterroads/#winterroads-dettah-rebound">Check the dates</a>
+          <button id="join" hidden>Discuss the chart →</button></div>
+      </aside>
+    </div>
+    <noscript>Enable JavaScript to try local discussions. You can still check the ice road dates above.</noscript>
+    <section id="board" hidden aria-labelledby="heading">
+      <div class="toolbar"><h2 id="heading" tabindex="-1">Discussions</h2>
+        <label>Search<input type="search" id="search" placeholder="Topic, place or tool" autocomplete="off"></label>
+        <label>Show<select id="filter">
+          <option value="">All discussions</option><option>Question</option><option>Discovery</option>
+          <option>Tool idea</option><option>Data correction</option><option>Saved</option><option>Mine</option>
+        </select></label>
+      </div>
+      <p id="status" role="status"></p>
+      <div id="threads"></div>
+      <div class="bottom"><p>Examples are written for this preview. Replies, votes and corrections stay here. For a real correction, <a href="/report/">use the issue form</a>.</p>
+        <button id="clear">Clear preview data</button></div>
+    </section>
+  </main>
+</div>
+<dialog aria-labelledby="compose-title">
+  <form id="compose" method="dialog">
+    <div class="actions"><h2 id="compose-title">Start a discussion</h2><button id="cancel" type="button">Cancel</button></div>
+    <label>Category<select id="kind"><option>Question</option><option>Discovery</option><option>Tool idea</option><option>Data correction</option></select></label>
+    <label>Title<input id="subject" required maxlength="120" autofocus></label>
+    <label>What would you like to discuss?<textarea id="message" required maxlength="3000" rows="4"></textarea></label>
+    <fieldset><legend>Attach something from CoolCode (optional)</legend>
+      <label>Find a visual, tool or fact<input id="lookup" type="search" autocomplete="off" placeholder="Try Halifax or Planet Papers"></label>
+      <label>Attachment<select id="attachment"></select></label><p id="hint"></p>
+    </fieldset>
+    <p>Saved in this browser only. No one receives this message.</p>
+    <button class="primary">Save discussion</button>
+  </form>
+</dialog>
+<script type="application/json" id="items">{{ITEMS}}</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ from pathlib import Path
 import threading
 from playwright.sync_api import sync_playwright
 from archive_shelf_browser import check_archive_shelf
+from community_browser import check_community
 from facts_browser import check_facts
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
@@ -158,6 +159,7 @@ def main():
             context.close()
             check_featured(browser, url)
             check_home_preview(browser, url)
+            check_community(browser, url)
             check_new_home_exhibits(browser, url)
             check_selected_exhibits(browser, url)
             check_home_sources(browser, url)

@@ -83,3 +83,13 @@ footer a{white-space:nowrap}
   .hero h1 em { display:block; margin-left:0; }
   .intro { max-width:52ch; }
 }
+
+.conversation{display:flex;align-items:baseline;flex-wrap:wrap;gap:.4rem 1rem;border-top:1px solid var(--rule);padding:1rem 0}
+.conversation a{font-weight:700}
+.conversation small{color:var(--muted);margin-left:auto}
+@media(max-width:900px){.mast .visibility{display:none}}
+@media(max-width:540px){
+  .mast{flex-wrap:wrap;padding-block:.8rem}
+  .mast nav{flex-wrap:wrap;gap:.55rem .9rem}
+  .conversation small{margin-left:0;width:100%}
+}

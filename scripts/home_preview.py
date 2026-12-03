@@ -4,6 +4,7 @@ import json
 import re
 from html import escape
 from urllib.parse import urljoin, urlsplit
+from community_preview import write_community
 from import_preview_register_dates import tobique_year_split
 
 ORIGIN = "https://coolcode.ca/"
@@ -131,6 +132,8 @@ def write_home_preview(stage, root, categories, catalogue):
         (asset_dir / filename).write_bytes(contents)
         return filename
 
+    write_community(preview, root, tools, EXHIBITS, save_versioned)
+
     def version_asset(match):
         name = match.group("name")
         filename = save_versioned(name, (root / "v2/assets" / name).read_bytes())
@@ -173,7 +176,7 @@ def write_home_preview(stage, root, categories, catalogue):
             "META_DESCRIPTION": escape(hero_intro, quote=True) if route else
                 "Walk through 1890s Halifax, dive a local lake or cast a shadow on the Moon. Explore CoolCode’s interactive maps, measurements and records.",
             "TITLE": f"{escape(title)} · CoolCode.ca" if route else "CoolCode.ca · Interactive homepage preview",
-            "ROOT_PREFIX": prefix, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": chooser,
+            "ROOT_PREFIX": prefix, "DISCUSSION_VIEW": selected, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": chooser,
         }
         view_tokens["VISUAL_PANELS"] = "\n".join(
             fragments[slug].replace('="./assets/', f'="{prefix}assets/') if slug == selected else

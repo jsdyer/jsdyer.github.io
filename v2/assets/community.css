@@ -1,0 +1,62 @@
+[hidden]{display:none!important}
+.frame{max-width:1170px}
+main{padding-bottom:3rem;overflow-wrap:anywhere}
+h1,h2,p{margin:0}
+h1{font-size:clamp(3.3rem,6.4vw,5.9rem);line-height:.98;letter-spacing:-.035em;word-spacing:.045em;margin:.75rem 0 1rem}
+h1 em{font:italic 400 1.12em/.9 var(--display);color:#48784d;letter-spacing:-.035em}
+h2{font-size:clamp(1.6rem,3vw,2.15rem);line-height:1.12;letter-spacing:-.024em}
+.welcome{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:clamp(1.6rem,4vw,3.8rem) 0}
+.welcome section>p:not(.eyebrow){max-width:49ch}
+.eyebrow{font:650 .78rem/1.4 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.privacy,.bottom,#status,#hint,dialog p,.labels,.count{font-size:.88rem;color:var(--muted)}
+.privacy{margin-top:.8rem}
+button,input,select,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button{border:1px solid #8c9f92;border-radius:.5rem;min-height:42px;padding:.5rem .85rem;cursor:pointer;background:transparent;font-weight:620}
+button:hover,button[aria-pressed=true]{background:#def1cb;color:#163d34}
+.primary{background:var(--ink);color:white;border-color:var(--ink);margin-top:1rem}
+.spotlight{background:#133f37;color:var(--paper);padding:clamp(1.2rem,3vw,2rem);border-radius:1rem}
+.spotlight .eyebrow,.spotlight b{color:#d9f698}
+.spotlight h2{margin:.8rem 0}
+.spotlight p:not(.eyebrow){font-size:.92rem;color:#e1eae1}
+.season{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.3rem;margin-top:1rem;font-size:.9rem}
+meter{grid-column:1/-1;width:100%;height:.85rem;background:#396057;border:none;border-radius:1rem;overflow:hidden;appearance:none}
+meter::-webkit-meter-bar{background:#396057;border:none;height:100%}
+meter::-webkit-meter-optimum-value{background:#d9f698;border-radius:1rem}
+meter::-moz-meter-bar{background:#d9f698}
+.actions,.bottom,.toolbar,.labels{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+.spotlight .actions,.bottom,dialog .actions{justify-content:space-between}
+.spotlight .actions{margin-top:1.35rem}
+.spotlight button{border-color:#daefc1}
+#board{border-top:1px solid var(--rule);padding-top:1.5rem}
+.toolbar{align-items:end;gap:1rem}
+.toolbar h2{margin-right:auto}
+label,legend{display:block;font-size:.92rem;font-weight:650}
+input,select,textarea{display:block;width:100%;padding:.58rem;margin-top:.28rem;border:1px solid #81958b;background:white;border-radius:.4rem;font-weight:400;font-size:1rem}
+textarea{resize:vertical}
+#status{margin:1rem 0}
+details{background:#fffefa;border:1px solid var(--rule);border-radius:.7rem;margin-bottom:.65rem;scroll-margin-top:1rem}
+summary{cursor:pointer;padding:1.1rem 3rem 1.1rem 1.25rem;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';position:absolute;right:1.15rem;top:1rem;font-size:1.6rem}
+details[open] summary:after{content:'−'}
+summary strong{display:block;font-size:1.22rem;letter-spacing:-.02em;margin:.48rem 0 .2rem}
+.tag{background:#e4efd9;color:#224835;font-weight:650;padding:.15rem .52rem;border-radius:.35rem}
+.labels span:last-child:not(:nth-child(2)){border-left:1px solid var(--rule);padding-left:.6rem}
+.content-body{padding:0 1.25rem 1.3rem;max-width:78ch}
+.message{white-space:pre-wrap}
+.source,.reply{margin:1rem 0;padding:1rem;background:#eff3eb;border-left:3px solid #528463}
+.source p,.reply p{margin-bottom:.6rem}
+.source a{font-weight:650}
+.content-body form{margin-top:1.3rem}
+.bottom{margin-top:1.3rem}
+.bottom p{max-width:66ch}
+dialog{width:min(92vw,37rem);max-height:90dvh;border:1px solid var(--rule);color:inherit;background:var(--paper);border-radius:1rem;padding:clamp(1rem,3vw,2rem)}
+dialog::backdrop{background:#0a2922a8}
+dialog label,fieldset,dialog p{margin-top:.85rem}
+fieldset{min-width:0;border:1px solid var(--rule);border-radius:.5rem;padding:0 .85rem .85rem}
+@media(max-width:760px){
+ .welcome{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+ .toolbar h2{width:100%}
+ .toolbar label{flex:1 1 13rem;min-width:0}
+ .content-body{padding-inline:1rem}
+}

@@ -4,6 +4,8 @@ The hub build publishes the alternate landing page at `/v2/`. It opens on **Hali
 
 Anyone with a preview address can open it. Each preview route carries `noindex,nofollow,noarchive`. Keep those routes out of the public homepage, navigation, directory listings and sitemaps. Older links such as `/v2/?view=orbit` open the corresponding exhibit in browsers with JavaScript.
 
+The [community preview](community-preview.md) lets readers try discussions linked to the current visual.
+
 ## What the twelve new exhibits cover
 
 | Route under `/v2/` | Source and scope |

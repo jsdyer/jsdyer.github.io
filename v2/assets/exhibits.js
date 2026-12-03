@@ -85,6 +85,7 @@
       document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
     }
     chooser.value = tab.dataset.deskTab;
+    document.getElementById('discuss-view').href = new URL('community/?view=' + tab.dataset.deskTab, home);
     openVisual(tab);
     document.getElementById('experiment-lead').textContent = tab.dataset.lead;
     document.getElementById('experiment-accent').textContent = tab.dataset.accent;
