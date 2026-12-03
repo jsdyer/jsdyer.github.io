@@ -35,6 +35,19 @@
     if (!entries.length) {
       details.textContent = 'No listing transcribed for this exact address in this edition.';
     }
+    const tool = new URL('https://coolcode.ca/shopfrontdiary/');
+    tool.search = new URLSearchParams({city:'Halifax', address:row.number+' Upper Water', edition});
+    tool.hash = 'history';
+    document.getElementById('sf-record').href = tool;
+    const original = document.getElementById('sf-official');
+    if (entries.length) {
+      original.href = entries[0].source;
+      original.textContent = edition+' directory scan · '+entries[0].page;
+    } else {
+      const example = rows.find(item => item.editions[edition]?.length);
+      original.href = example.editions[edition][0].source.split('#')[0];
+      original.textContent = 'Browse the '+edition+' directory scan';
+    }
     entries.forEach(entry => {
       const line = document.createElement('p');
       const who = document.createElement('strong');

@@ -40,6 +40,16 @@ Application source imports still belong in the individual tool repositories.
    direct link. A homepage feature can showcase that study with its place and
    time span visible. Test the chart and its route from the tool on phone and
    desktop, including search, source dates and links to the original records.
+   For a numeric visualization, link the selected marks or figures to the same
+   rows in the CoolCode tool and to the publisher's original table, file or
+   register. Identify the edition, keys, units and relevant time or geography.
+   Show how to reproduce derived figures, including the denominator or baseline.
+   If a publisher offers one file for many records, name the sheet and fields or
+   the row identifiers needed to find the observation. Update the evidence with
+   the controls and include a worked example in the first render. For archival
+   images, credit the creator or collection and link the exact scan or plate.
+   Apply this also to the answer reveal in a data-based game. Distinguish its
+   scoring and simulated choices from observations in the source.
 3. **Register or reconcile.** Add/update the hub catalogue, guide excerpt, probes,
    dataset metadata, category and browser/install classification. Remove a prior
    exclusion when a starter becomes a tool. Review the full repository inventory;

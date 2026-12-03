@@ -59,4 +59,18 @@ python3 scripts/import_preview_winterroads.py /path/to/winterroadcalendar/web/da
 
 ## Verifying a change
 
+For a numeric exhibit, place a visible `.dd-proof` block beside the reading.
+Show the current record key (place, date, station, series, or filing period), its
+unit, a link into the same selection in the CoolCode tool, and a link to the
+original publisher. Explain the calculation when a number differs from the
+source unit or combines several rows. When a source changes, refresh the
+worked example, the interactive evidence and the data extract together.
+For historical scans, identify the creator, collection, edition and scan page.
+
+During review, follow the links after a non-default selection and reconstruct a
+value from the source. For the grain elevator, choose Saskatchewan canola
+in 2024–25 and Melfort. The linked provincial table lists the input rows for
+both Melfort's tonnage and its share of the provincial crop. Check a missing
+record or empty selection where the dataset allows one.
+
 Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the hub checkout. Compare the selected exhibit’s initial values with and without JavaScript, use its controls on phone and desktop, and follow its source and tool links. Check both the direct route and switching from a different exhibit. A successful main build deploys through the existing Pages workflow.

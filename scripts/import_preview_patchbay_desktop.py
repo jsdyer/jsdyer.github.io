@@ -77,6 +77,21 @@ def patchbay(ledger):
                 'join': str(counts['new']), 'leave':str(counts['gone']),
                 'range': f'Panel 1 of {(len(rack) + 7) // 8}',
                 'detail': f'{escape(name)} · AS{asn} · {status[state]}'}
+    days = [day for i, day in enumerate(dates) if mask & (1 << i)]
+    pair = [d for d in (dates[0], dates[-1]) if d in days]
+    snapshot['proof'] = (f'AS{asn} is listed on ' + ' and '.join(pair) + '.' if pair else
+                         f'AS{asn} is absent from the selected snapshots. Its network row is from {days[-1]}.')
+    def href(key, url):
+        nonlocal html
+        html = re.sub(r'(<a id="pb-'+key+r'" href=")[^"]*', lambda m: m[1]+escape(url, quote=True), html)
+    def archive(day):
+        return f"https://data.caida.org/datasets/peeringdb-v2/{day[:7].replace('-', '/')}/peeringdb_2_dump_{day.replace('-', '_')}.json"
+    href('earlier',archive(dates[0]))
+    href('later',archive(dates[-1]))
+    start, end = (dates[0],dates[-1]) if pair else (days[-1],days[-1])
+    href('asn-record', f'https://coolcode.ca/ix-ledger/?exchange=906&from={start}&to={end}&query=AS{asn}#records')
+    attr = 'hidden' if pair else f'href="{archive(days[-1])}"'
+    html = re.sub(r'<a id="pb-other"[^>]*>', f'<a id="pb-other" {attr}>', html)
     for key, text in snapshot.items():
         html = section(template.name, html, key, text)
     html = re.sub(r'(id="pb-date" type="range" min="0" )max="\d+" value="\d+"',
@@ -92,6 +107,7 @@ class ActivityTable(HTMLParser):
         self.inside = False
         self.cell = None
         self.row = []
+        self.row_attrs = {}
         self.rows = []
 
     def handle_starttag(self, tag, attrs):
@@ -99,8 +115,9 @@ class ActivityTable(HTMLParser):
             self.inside = dict(attrs).get('id') == 'survey-activities'
         if self.inside and tag == 'tr':
             self.row = []
+            self.row_attrs = dict(attrs)
         if self.inside and tag in ('th','td'):
-            self.cell = [dict(attrs), '']
+            self.cell = [{**self.row_attrs, **dict(attrs)}, '']
 
     def handle_data(self, text):
         if self.cell is not None:
@@ -137,16 +154,23 @@ def desktop():
             if not match:
                 raise ValueError(f'Unrecognized survey cell: {text}')
             values[region] = [float(match[1]), bool(match[2])]
-        data[key] = {'label':label,'values':values}
+        attrs = next(r[0][0] for r in table.rows[1:] if r[0][1] == label)
+        data[key] = {'label':label, 'sourceRow':attrs['data-statcan-row'], 'values':values}
     template = ROOT / 'templates/v2-desktop.html'
     html = template.read_text()
+    readings = []
     for side, region in [('left','nt'),('right','ca')]:
         value, flag = data['weather']['values'][region]
+        readings.append(f'{regions[region]} {value:.1f}%' + ('*' if flag else ''))
         options = ''.join(f'<option value="{k}"{" selected" if k==region else ""}>{escape(v)}</option>'
                           for k,v in regions.items())
         html = section(template.name,html,side+'-options',options)
         html = section(template.name,html,side+'-value',f'{value:.1f}%'+('*' if flag else ''))
         html = re.sub(r'(<path id="pc-'+side+'-mask" d=")[^"]*"',lambda m:m[1]+grid_path(value)+'"',html)
+    reading = (ACTIVITIES['weather'] + ' in a typical month among internet users aged 16–65. '
+               + ' · '.join(readings) + '. Each square represents one percentage point.')
+    html = section(template.name, html, 'reading', escape(reading))
+    html = re.sub(r'(<a id="pc-original" href="[^"#]+#)[^"]*', lambda m: m[1] + data['weather']['sourceRow'], html)
     template.write_text(embed(html,'pc-data',data))
 
 

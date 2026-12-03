@@ -88,7 +88,7 @@
         </svg>
       </div>
       <div class="dd-reading">
-        <label class="dd-field">Compare with Earth<select id="dd-planet"><option value="kepler-1869-b">Kepler-1869 b</option></select></label>
+        <label class="dd-field">Compare with Earth<select id="dd-planet" disabled><option value="kepler-1869-b">Kepler-1869 b</option></select></label>
         <p class="dd-detail">One planet year is <b id="dd-period">8.17</b> Earth days.</p>
         <dl class="orbit-laps" aria-label="Orbits since the clock started">
           <div><dt>Earth orbits</dt><dd id="dd-earth-turns">0</dd></div>
@@ -98,38 +98,85 @@
     </div>
     <div class="orbit-time">
       <div class="orbit-playback">
-        <button id="dd-play" class="dd-play" type="button" aria-label="Play orbit clock"><span aria-hidden="true">▶</span><span>Play</span></button>
-        <label class="dd-field">Time span<select id="dd-orbit-span"><option value="planet">One planet year</option><option value="earth">One Earth year</option></select></label>
+        <button id="dd-play" disabled class="dd-play" type="button" aria-label="Play orbit clock"><span aria-hidden="true">▶</span><span>Play</span></button>
+        <label class="dd-field">Time span<select id="dd-orbit-span" disabled><option value="planet">One planet year</option><option value="earth">One Earth year</option></select></label>
       </div>
-      <label class="dd-range"><span>Elapsed Earth days <output id="dd-elapsed" for="dd-clock">0</output></span><input type="range" id="dd-clock" min="0" max="1000" step="1" value="0" aria-valuetext="0 Earth days"></label>
+      <label class="dd-range"><span>Elapsed Earth days <output id="dd-elapsed" for="dd-clock">0</output></span><input type="range" id="dd-clock" disabled min="0" max="1000" step="1" value="0" aria-valuetext="0 Earth days"></label>
     </div>
     <p class="orbit-model" id="dd-orbit-model">Face-on paths, each drawn to its own scale. The catalogue gives no eccentricity for Kepler-1869 b, so its path is shown as a circle. Both start at the right-hand marks.</p>
-    <div class="dd-bottom"><span>NASA Exoplanet Archive · Comparative orbital model</span><a id="dd-planet-link" href="https://coolcode.ca/planetpapers/records/planets/kepler-1869-b/#orbit-clock">Planet record</a></div>
+    <section class="dd-proof" aria-label="Orbital periods and sources">
+      <h3>Check the orbit clock</h3>
+      <p id="dd-orbit-input">NASA’s Planetary Systems table lists a period of 8.167360306 Earth days for Kepler-1869 b (Valizadegan et al. 2022).</p>
+      <p>Orbit counts divide elapsed days by each period. The Earth model uses a 365.25-day comparison year and eccentricity 0.0167.</p>
+      <div class="dd-proof-links"><a id="dd-planet-link" href="https://coolcode.ca/planetpapers/records/planets/kepler-1869-b/#orbit-clock">Planet Papers · planet record</a><a id="dd-orbit-source" href="https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_orbeccen%2Cpl_refname+from+ps+where+pl_name%3D%27Kepler-1869+b%27+and+pl_refname+like+%27%252022ApJ...926..120V%25%27&amp;format=json">NASA · published orbital solution</a></div>
+    </section>
   </section>
   <section id="dd-prices" role="tabpanel" aria-labelledby="dd-tab-prices" hidden>
     <div class="dd-face">
-      <div class="dd-chart-wrap"><svg id="dd-price-chart" viewBox="0 0 340 200" role="img" aria-label="Monthly average retail prices in British Columbia and Nova Scotia"></svg>
+      <div class="dd-chart-wrap"><svg id="dd-price-chart" viewBox="0 0 340 200" role="img" aria-label="Eggs, 1 dozen in Oct 2026: $5.78 in British Columbia and $5.47 in Nova Scotia. Twelve months of average retail prices.">
+          <text x="3" y="18" fill="#bcd0c6" font-size="14" font-family="system-ui, sans-serif">Monthly average · CAD</text>
+          <line x1="44" y1="160" x2="325" y2="160" stroke="#48635d"/>
+          <text x="38" y="164" fill="#bcd0c6" font-size="12" font-family="system-ui, sans-serif" text-anchor="end">$5.00</text>
+          <line x1="44" y1="99.5" x2="325" y2="99.5" stroke="#48635d"/>
+          <text x="38" y="103.5" fill="#bcd0c6" font-size="12" font-family="system-ui, sans-serif" text-anchor="end">$5.50</text>
+          <line x1="44" y1="39" x2="325" y2="39" stroke="#48635d"/>
+          <text x="38" y="43" fill="#bcd0c6" font-size="12" font-family="system-ui, sans-serif" text-anchor="end">$6.00</text>
+          <polyline points="44,99.5 69.364,100.71 94.727,95.87 120.091,94.66 145.455,100.71 170.818,89.82 196.182,76.51 221.545,83.77 246.909,69.25 272.273,74.09 297.636,74.09 323,65.62" stroke="#b0eacb" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+          <polyline points="44,122.49 69.364,129.75 94.727,120.07 120.091,117.65 145.455,123.7 170.818,117.65 196.182,112.81 221.545,112.81 246.909,109.18 272.273,123.7 297.636,118.86 323,103.13" stroke="#ffc18d" stroke-width="2.6" fill="none" stroke-linejoin="round"/>
+          <line x1="323" y1="32" x2="323" y2="164" stroke="#c8decf" stroke-dasharray="3 3" opacity="0.6"/>
+          <circle cx="323" cy="65.62" r="4.3" fill="#b0eacb" stroke="#15382f" stroke-width="1.4"/>
+          <circle cx="323" cy="103.13" r="4.3" fill="#ffc18d" stroke="#15382f" stroke-width="1.4"/>
+          <text x="44" y="183" fill="#bcd0c6" font-size="12" font-family="system-ui, sans-serif">Nov 2025</text>
+          <text x="325" y="183" fill="#bcd0c6" font-size="12" font-family="system-ui, sans-serif" text-anchor="end">Oct 2026</text>
+        </svg>
         <div class="dd-legend"><span><i class="dd-dot mint"></i>British Columbia</span><span><i class="dd-dot amber"></i>Nova Scotia</span></div></div>
       <div class="dd-reading">
-        <label class="dd-field">Grocery item<select id="dd-product"></select></label>
-        <div class="dd-pair"><p><span>British Columbia</span><strong id="dd-price-bc"></strong></p><p><span>Nova Scotia</span><strong id="dd-price-ns"></strong></p></div>
+        <label class="dd-field">Grocery item<select id="dd-product" disabled><option value="eggs">Eggs, 1 dozen</option></select></label>
+        <div class="dd-pair"><p><span>British Columbia</span><strong id="dd-price-bc">$5.78</strong></p><p><span>Nova Scotia</span><strong id="dd-price-ns">$5.47</strong></p></div>
       </div>
     </div>
-    <div class="dd-controls"><label class="dd-range"><span>Compare a month <output id="dd-month-label"></output></span><input type="range" id="dd-month" min="0" max="11" step="1" value="11"></label></div>
-    <div class="dd-bottom"><span>Statistics Canada · Average retail price (CAD)</span><a id="dd-price-link" href="https://coolcode.ca/priceatlas/">Price history</a></div>
+    <div class="dd-controls"><label class="dd-range"><span>Compare a month <output id="dd-month-label">Oct 2026</output></span><input type="range" id="dd-month" disabled min="0" max="11" step="1" value="11"></label></div>
+    <section class="dd-proof" aria-label="Grocery prices and sources">
+      <h3>Check these prices</h3>
+      <p id="dd-price-fields">Eggs, 1 dozen · Oct 2026. Each dot is the monthly average in Canadian dollars for the published package. Series v1159447354 covers BC and v1159447074 covers Nova Scotia.</p>
+      <div class="dd-proof-links"><a id="dd-price-link" href="https://coolcode.ca/priceatlas/?product=v1353834290&amp;areas=BC%2CNS&amp;from=2026-10&amp;through=2026-10&amp;unit=package#explore">Price Atlas · this month and both provinces</a><a id="dd-price-source" href="https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=%221159447354%22%2C%221159447074%22&amp;startRefPeriod=2026-10-01&amp;endReferencePeriod=2026-10-01">Statistics Canada · both source rows (JSON)</a><a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501">Table 18-10-0245-01</a></div>
+    </section>
   </section>
   <section id="dd-bus" role="tabpanel" aria-labelledby="dd-tab-bus" hidden>
     <div class="dd-face">
-      <div class="dd-chart-wrap"><svg id="dd-bus-chart" viewBox="0 0 340 200" role="img" aria-label="Peak load factors for the morning and afternoon by direction"></svg>
-        <div class="dd-legend"><span><i class="dd-dot mint"></i><span id="dd-bus-a"></span></span><span><i class="dd-dot amber"></i><span id="dd-bus-b"></span></span></div></div>
+      <div class="dd-chart-wrap"><svg id="dd-bus-chart" viewBox="0 0 340 200" role="img" aria-label="Route 555, fall 2025 weekdays. Morning load factors: Westbound 83.3%, Eastbound 32.7%. Afternoon: Westbound 44.7%, Eastbound 95.7%.">
+          <text x="4" y="18" fill="#bcd0c6" font-size="14" font-family="system-ui, sans-serif">Average peak load factor</text>
+          <line x1="53" y1="36" x2="53" y2="167" stroke="#48635d"/>
+          <text x="53" y="188" fill="#bcd0c6" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">0%</text>
+          <line x1="178.5" y1="36" x2="178.5" y2="167" stroke="#48635d"/>
+          <text x="178.5" y="188" fill="#bcd0c6" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">50%</text>
+          <line x1="304" y1="36" x2="304" y2="167" stroke="#48635d"/>
+          <text x="304" y="188" fill="#bcd0c6" font-size="12" font-family="system-ui, sans-serif" text-anchor="middle">100%</text>
+          <text x="9" y="68" fill="#fbf6e8" font-size="15" font-family="system-ui, sans-serif" font-weight="700">AM</text>
+          <rect x="53" y="44" width="208.992" height="12" rx="2.5" fill="#b0eacb" opacity="1"/>
+          <text x="265.992" y="54" fill="#f0f7ed" font-size="11" font-family="system-ui, sans-serif">83.3</text>
+          <rect x="53" y="67" width="82.057" height="12" rx="2.5" fill="#ffc18d" opacity="1"/>
+          <text x="139.057" y="77" fill="#f0f7ed" font-size="11" font-family="system-ui, sans-serif">32.7</text>
+          <text x="9" y="137" fill="#bcd0c6" font-size="15" font-family="system-ui, sans-serif" font-weight="550">PM</text>
+          <rect x="53" y="113" width="112.265" height="12" rx="2.5" fill="#b0eacb" opacity="0.55"/>
+          <text x="169.265" y="123" fill="#f0f7ed" font-size="11" font-family="system-ui, sans-serif">44.7</text>
+          <rect x="53" y="136" width="240.204" height="12" rx="2.5" fill="#ffc18d" opacity="0.55"/>
+          <text x="297.204" y="146" fill="#f0f7ed" font-size="11" font-family="system-ui, sans-serif">95.7</text>
+        </svg>
+        <div class="dd-legend"><span><i class="dd-dot mint"></i><span id="dd-bus-a">Westbound</span></span><span><i class="dd-dot amber"></i><span id="dd-bus-b">Eastbound</span></span></div></div>
       <div class="dd-reading">
-        <label class="dd-field">Metro Vancouver route<select id="dd-route"></select></label>
-        <p class="dd-big"><strong id="dd-lead"></strong><span id="dd-leader"></span></p>
-        <p class="dd-detail" id="dd-points"></p>
+        <label class="dd-field">Metro Vancouver route<select id="dd-route" disabled><option value="555">Route 555</option></select></label>
+        <p class="dd-big"><strong id="dd-lead">83.3%</strong><span id="dd-leader">Westbound peak load</span></p>
+        <p class="dd-detail" id="dd-points">50.6 points above eastbound.</p>
       </div>
     </div>
-    <div class="dd-controls"><span class="dd-unit">Inspect peak</span><div class="dd-toggle" role="group" aria-label="Inspect peak"><button type="button" data-peak="0" aria-pressed="true">Morning</button><button type="button" data-peak="1" aria-pressed="false">Afternoon</button></div></div>
-    <div class="dd-bottom"><span>TransLink · Fall 2025 weekdays</span><a id="dd-bus-link" href="https://coolcode.ca/routemirror/">Route record</a></div>
+    <div class="dd-controls"><span class="dd-unit">Inspect peak</span><div class="dd-toggle" role="group" aria-label="Inspect peak"><button type="button" disabled data-peak="0" aria-pressed="true">Morning</button><button type="button" disabled data-peak="1" aria-pressed="false">Afternoon</button></div></div>
+    <section class="dd-proof" aria-label="Transit loads and sources">
+      <h3>Check the two directions</h3>
+      <p id="dd-bus-fields">Route 555 · Fall 2025 weekdays · 06:00 time band. Westbound 83.2637% minus eastbound 32.6921% gives the 50.6 percentage-point gap.</p>
+      <p>TransLink’s average peak load factor measures passengers at the busiest point of a trip as a percentage of vehicle capacity. In the CSV, select the route, day type MF and hour range 6 or 15.</p>
+      <div class="dd-proof-links"><a id="dd-bus-link" href="https://coolcode.ca/routemirror/?route=555&amp;year=2025&amp;season=Fall&amp;day=MF#chart">Route Mirror · both peaks for this route</a><a href="https://www.translink.ca/-/media/translink/documents/plans-and-projects/managing-the-transit-network/tspr/csv-data/2025/tspr2025_bus_peakload_yearlinedaytypeseasontimerangedirection.csv">TransLink · 2025 peak load CSV</a></div>
+    </section>
   </section>
   <noscript><p class="visual-noscript">The working controls use JavaScript. <a href="https://coolcode.ca/topics/visual-data-tools/">Browse the full visual tools</a>.</p></noscript>
 </section>

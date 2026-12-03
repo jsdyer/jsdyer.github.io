@@ -31,6 +31,9 @@
     const spoken = typeof value === 'number' ? count + ' estimated adult spawners' : count;
     year.setAttribute('aria-valuetext', year.value + ', ' + spoken);
     panel.querySelector('#sl-svg-title').textContent = run.name + ', ' + year.value + ', ' + spoken;
+    const [population, waterbody] = river.value.split('-');
+    panel.querySelector('#sl-row').textContent = 'Population ' + population + ' · waterbody ' +
+      waterbody + ' · analysis year ' + year.value + '.';
     panel.querySelector('#sl-record').href = 'https://coolcode.ca/salmonlines/series/' +
       river.value + '/?year=' + year.value + '#survey-strips';
   }

@@ -31,6 +31,9 @@
       ends.push(vector(heading, km));
     }
     const apart = Math.hypot(ends[0].x - ends[1].x, ends[0].y - ends[1].y);
+    panel.querySelector('#co-proof').textContent = 'At '+reading+'° magnetic, add '+field.langley.toFixed(2)+
+      '° in Langley or subtract '+Math.abs(field.halifax).toFixed(2)+'° in Halifax, then wrap to 0–360°. In either calculator, choose “Magnetic north → true north”. The '+
+      apart.toFixed(2)+' km separation is calculated between two '+km+' km courses drawn from one starting point.';
     panel.querySelector('#co-summary').textContent = 'If both grids shared a start, the endpoints would be ' + apart.toFixed(2) + ' km apart.';
     panel.querySelector('#co-desc').textContent = 'At ' + reading + '° magnetic and ' + km + ' km, the true bearings are ' + summary.join(' and ') + '.';
     panel.querySelector('#co-az').textContent = reading + '°';

@@ -2,7 +2,7 @@
   const panel = document.getElementById('dd-moonshadow');
   if (!panel) return;
   const el = id => panel.querySelector('#ms-' + id);
-  const {days, craters} = JSON.parse(el('data').textContent);
+  const {days, craters, samples} = JSON.parse(el('data').textContent);
   const day = el('day'), crater = el('crater');
   const formatter = new Intl.DateTimeFormat('en-CA', {month:'short', day:'numeric', year:'numeric', timeZone:'UTC'});
 
@@ -43,6 +43,20 @@
     day.setAttribute('aria-valuetext', dateLabel + ' at 9 p.m. Pacific, ' + label);
     el('record').href = 'https://coolcode.ca/otherworldnames/crater-light/?' +
       new URLSearchParams({feature:crater.value, site:'langley', date});
+    const sample = samples[index];
+    const stamp = sample.utc.replace('T',' ');
+    el('inputs').textContent = 'At ' + stamp + ' UTC, Horizons places the Sun overhead at latitude ' +
+      sample.latitude + '°, longitude ' + sample.longitude + '°. The USGS centre of ' + selected.name +
+      ' is at latitude ' + selected.latitude + '°, longitude ' + selected.longitude + '° (east positive).';
+    el('calculation').textContent = lit ? 'At the crater, 1 m ÷ tan(' + angle.toFixed(6) + '°) gives a ' +
+      label + ' shadow on level ground.' : 'The calculated Sun elevation is ' + angle.toFixed(6) +
+      '°. The post receives no direct sunlight.';
+    el('usgs').href = 'https://planetarynames.wr.usgs.gov/Feature/' + crater.value;
+    el('horizons').href = 'https://ssd.jpl.nasa.gov/api/horizons.api?' + new URLSearchParams({
+      format:'text', COMMAND:"'301'", CENTER:"'coord@399'", COORD_TYPE:"'GEODETIC'",
+      SITE_COORD:"'-122.658,49.105,0'", QUANTITIES:"'4,14,15,20'", OBJ_DATA:'NO',
+      CSV_FORMAT:'YES', APPARENT:'AIRLESS', TLIST:"'" + stamp + "'",
+    });
   }
 
   day.max = days.length - 1;

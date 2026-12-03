@@ -30,6 +30,9 @@
       return label;
     });
     progress.value = percent + '%';
+    panel.querySelector('#lk-calculation').textContent = 'At ' + percent + '%, Peterborough rises ' +
+      locks[0].height + ' m × ' + percent / 100 + ' ≈ ' + readings[0] + ' and Kirkfield rises ' +
+      locks[1].height + ' m × ' + percent / 100 + ' ≈ ' + readings[1] + '. Heights are rounded to 0.1 m.';
     const detail = 'Peterborough ' + readings[0] + ', Kirkfield ' + readings[1] + ' above their lower levels.';
     description.textContent = detail;
     slider.setAttribute('aria-valuetext', percent + ' percent of average lift. ' + detail);

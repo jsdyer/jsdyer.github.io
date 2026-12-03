@@ -16,6 +16,22 @@
     field('counter').textContent = 'Layer ' + (index + 1) + ' of ' + layers.length;
     field('heading').textContent = titles[index];
     field('evidence').textContent = item[key] || 'The product sources leave this layer undocumented.';
+    const citations = item.citations[key] || [];
+    field('layer-sources').replaceChildren(...citations.map(i => {
+      const [name, url] = item.sources[i];
+      const link = document.createElement('a');
+      link.href = url;
+      link.textContent = name;
+      if (item.needsReview.includes(i)) link.append(' (source check needs review)');
+      return link;
+    }));
+    const descriptions = ['ingredient or materials', 'processing', 'ownership'];
+    field('citation-note').textContent = citations.length
+      ? 'The linked evidence documents this '+descriptions[index]+' claim.'
+      : 'The reviewed sources give no '+descriptions[index]+' finding for this product.';
+    for (const note of new Set(citations.map(i => item.reviewNotes[i]).filter(Boolean))) {
+      field('citation-note').append(' '+note);
+    }
     field('sheet').textContent = titles[index];
     tag.setAttribute('aria-label', 'Peel label to ' + titles[(index + 1) % layers.length].toLowerCase());
     for (const [i, button] of layers.entries()) button.setAttribute('aria-pressed', String(i === index));

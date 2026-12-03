@@ -37,6 +37,16 @@
     field('desc').textContent = d+' metres. '+dates.map((date,i)=>date.selectedOptions[0].textContent+', '+readings[i]).join('. ')+'.';
     const params = new URLSearchParams({station:station.value,first:dates[0].value,second:dates[1].value,metric:metric.value,depth:d});
     field('record').href='https://coolcode.ca/lakeprofiles/?'+params;
+    const visitDays = [...new Set(dates.map(select=>select.value))];
+    field('proof-key').textContent=station.value+' · '+visitDays.join(' and ')+' · '+d+' m below the surface.';
+    const ranges = visitDays.map(day=>{
+      const end = new Date(day+'T00:00:00Z');
+      end.setUTCDate(end.getUTCDate()+1);
+      return "(MON_DATE >= DATE '"+day+"' AND MON_DATE < DATE '"+end.toISOString().slice(0,10)+"')";
+    });
+    const official = new URL(field('official').href);
+    official.searchParams.set('where',"MONLOCID='"+station.value+"' AND SAMPTYPE='D' AND DEPTH="+(-d)+' AND ('+ranges.join(' OR ')+')');
+    field('official').href=official.href;
   }
   function redraw(preferredDepth) {
     profiles = dates.map(s=>chosen.visits[s.value]);

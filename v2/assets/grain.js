@@ -30,6 +30,25 @@
       split(items.slice(cut), x, y+h*f, w, h*(1-f), cells);
     }
   }
+  const exact = value => value.toLocaleString('en-CA',{maximumFractionDigits:6});
+
+  function showRows() {
+    const slice = [province.value, crop.value, label(data.years[Number(year.value)])].join(' · ');
+    el('caption').textContent = slice;
+    el('rows-box').hidden = !rows.length;
+    el('rows-label').textContent = 'Check the ' + rows.length + ' shipping-point source rows';
+    el('rows').replaceChildren(...rows.map(row => {
+      const tr = document.createElement('tr'), name = document.createElement('th');
+      name.scope = 'row';
+      name.textContent = row.name;
+      const kt = document.createElement('td'), t = document.createElement('td');
+      kt.textContent = exact(row.kg / 1e6);
+      t.textContent = exact(row.kg / 1000);
+      tr.append(name,kt,t);
+      return tr;
+    }));
+  }
+
   function inspect() {
     const selected = rows.find(r => r.name === station.value);
     el('cells').querySelectorAll('rect').forEach(rect =>
@@ -39,12 +58,17 @@
       (100 * selected.kg / total).toFixed(2) + '% of the reported total' : 'Share unavailable';
     const key = name => province.value + '/' + name;
     const link = new URL('https://coolcode.ca/prairiegrain/');
-    if (selected) {
-      link.searchParams.set('a', key(selected.name));
-      link.searchParams.set('b', key((rows.find(r => r !== selected) || selected).name));
-      link.searchParams.set('crop', crop.value);
-      link.searchParams.set('year', data.years[Number(year.value)]);
-    }
+    const lead = selected || data.stations.find(s => s.province === province.value);
+    link.searchParams.set('a', key(lead.name));
+    link.searchParams.set('b', key((rows.find(r => r !== lead) || lead).name));
+    link.searchParams.set('crop', crop.value);
+    link.searchParams.set('year', data.years[Number(year.value)]);
+    link.hash = 'province-ledger';
+    el('equation').textContent = !selected ? 'No source rows match this province, crop and year.' :
+      !total ? 'Total deliveries were zero. No provincial share can be calculated.' :
+      selected.name + ' reported ' + exact(selected.kg / 1e6) + ' kT (' + exact(selected.kg / 1000) +
+      ' t). ' + exact(selected.kg / 1000) + ' t ÷ ' + exact(total / 1000) + ' t across ' +
+      rows.length + ' shipping points × 100 = ' + (100 * selected.kg / total).toFixed(2) + '%.';
     el('link').href = link;
   }
   function draw() {
@@ -81,6 +105,7 @@
     el('total').textContent = rows.length ?
       rows.length + ' shipping point' + (rows.length === 1 ? '' : 's') + ' · ' + tonnes(total) + ' t reported.' :
       'No published rows for this province, crop and year.';
+    showRows();
     inspect();
   }
   async function activate() {

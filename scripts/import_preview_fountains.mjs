@@ -6,7 +6,7 @@ const root = process.argv[2];
 if (!root) throw new Error('Supply a reviewed Last Refill checkout');
 const read = file => JSON.parse(readFileSync(resolve(root, 'web', file), 'utf8'));
 const {analyze, distance, yearRound} = await import(pathToFileURL(resolve(root, 'web/route.mjs')));
-const source = read('data.json'), route = source.route, edition = read('status.json').dates.fountains;
+const source = read('data.json'), route = source.route, dates = read('status.json').dates, edition = dates.fountains;
 const stops = [], visits = {};
 for (const radius of [50, 100, 250]) {
   const analysis = analyze([route], source, radius, 'all');
@@ -61,11 +61,22 @@ const scene='<path id="ft-track" d="M'+line.map(([x,y])=>x+' '+y).join('L')+'" f
   '<g fill="#d2e1d7" font-size="14" font-family="system-ui"><text x="14" y="158">English Bay</text><text x="486" y="158" text-anchor="end">Second Beach</text></g>';
 const path=new URL('../templates/v2-fountains.html',import.meta.url);
 let html=readFileSync(path,'utf8');
-for (const [tag,v] of Object.entries({scene,ahead:Math.round(at-defaultM).toLocaleString('en-CA')+' m',name:s.name,offset:Math.round(offset)+' m off track · '+s.season,date:edition})) {
+const distanceText = n=>Math.round(n).toLocaleString('en-CA')+' m';
+const proof = 'City fountain '+s.id+' is mapped '+distanceText(at)+' along the English Bay route. Subtract the rider’s '+
+  distanceText(defaultM)+' to get '+distanceText(at-defaultM)+' ahead. Last Refill computes the offset from the City’s bikeway geometry ('+dates.bikeways+').';
+for (const [tag,v] of Object.entries({scene,ahead:distanceText(at-defaultM),name:s.name,offset:Math.round(offset)+' m off track · '+s.season,date:edition,proof})) {
   const safe=tag==='scene'?v:v.replaceAll('&','&amp;').replaceAll('<','&lt;');
   html=html.replace(new RegExp('(<!-- ft:'+tag+' -->)[\\s\\S]*?(<!-- /ft:'+tag+' -->)'),(_m,a,b)=>a+safe+b);
 }
 html=html.replace(/(<input id="ft-position" type="range" min="0" max=")[^"]+/, '$1'+Math.round(metres));
-const data=JSON.stringify({line,stops,visits,edition}).replaceAll('<','\\u003c');
+const base = 'https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/';
+const links = {
+  official:base+'drinking-fountains/records?'+new URLSearchParams({where:'mapid="'+s.id+'"',limit:'1'}),
+  'route-source':base+'bikeways/records?'+new URLSearchParams({where:'object_id IN ('+source.bikewayIds.map(id=>'"'+id+'"').join(',')+')',select:'object_id,geom',limit:String(source.bikewayIds.length)})
+};
+for (const [id,url] of Object.entries(links)) {
+  html=html.replace(new RegExp('(<a id="ft-'+id+'" href=")[^"]*'),(_,a)=>a+url.replaceAll('&','&amp;'));
+}
+const data=JSON.stringify({line,stops,visits,edition,bikewayDate:dates.bikeways}).replaceAll('<','\\u003c');
 html=html.replace(/(<script type="application\/json" id="ft-data">)[\s\S]*?(<\/script>)/,(_m,a,b)=>a+data+b);
 writeFileSync(path,html);

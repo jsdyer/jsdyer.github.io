@@ -26,10 +26,12 @@
     }
     el('caption').textContent = record.label;
     el('flag').hidden = !starred;
-    el('reading').textContent = record.label + ' in a typical month among internet users aged 16–65. ' + readings.join(' · ') + '. Each grid contains 100 squares.';
+    el('reading').textContent = record.label + ' in a typical month among internet users aged 16–65. ' + readings.join(' · ') + '. Each square represents one percentage point.';
     const link = new URL('https://coolcode.ca/archive-shelf/records/internet-activities-2003/');
     link.search = new URLSearchParams({area:el('left').value,compare:el('right').value});
+    link.hash = 'activity-'+activity;
     el('record').href = link.href;
+    el('original').hash = record.sourceRow;
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.pcApp === activity));
   }
   for (const button of buttons) {

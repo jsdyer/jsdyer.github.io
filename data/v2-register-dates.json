@@ -8,7 +8,25 @@
       "2027": 199
     },
     "observed": "2026-11-30",
-    "source": "https://thetgc.ca/license-holders/"
+    "source": "https://thetgc.ca/license-holders/",
+    "original": "https://thetgc.ca/license-holders/",
+    "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/a10b06e4c98c25bbf26c34c8d0ac2b1a1c2cbf19/sources/tobique.json",
+    "months": {
+      "2026-11": 3,
+      "2026-12": 18,
+      "2027-01": 13,
+      "2027-02": 10,
+      "2027-03": 17,
+      "2027-04": 16,
+      "2027-05": 18,
+      "2027-06": 13,
+      "2027-07": 21,
+      "2027-08": 17,
+      "2027-09": 20,
+      "2027-10": 23,
+      "2027-11": 24,
+      "2027-12": 7
+    }
   },
   "cga": {
     "name": "Curaçao",
@@ -21,6 +39,8 @@
     },
     "observed": "2026-11-30",
     "source": "https://www.cga.cw/en/133i348441001",
+    "original": "https://gamingcontrol.spin-cdn.com/media/license_registry/20261120_20261120_ogl_registry.pdf",
+    "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/a10b06e4c98c25bbf26c34c8d0ac2b1a1c2cbf19/sources/cga.json",
     "edition": "2026-11-20"
   },
   "ksa": {
@@ -43,6 +63,8 @@
       "2038": 1
     },
     "observed": "2026-11-30",
-    "source": "https://kansspelautoriteit.nl/kansspelwijzer"
+    "source": "https://kansspelautoriteit.nl/kansspelwijzer",
+    "original": "https://kansspelautoriteit.nl/api/gambling-providers",
+    "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/a10b06e4c98c25bbf26c34c8d0ac2b1a1c2cbf19/sources/ksa.json"
   }
 }

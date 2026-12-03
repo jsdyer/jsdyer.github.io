@@ -34,7 +34,7 @@ def load_snapshot(directory):
             runs[key] = {"name": name, "counts": [values.get(year, "absent") for year in YEARS]}
     if runs.keys() != RUNS.keys():
         raise ValueError(f"Missing populations: {RUNS.keys() - runs.keys()}")
-    return {"edition": source["edition"], "sourceSHA256": source["sha256"],
+    return {"edition": source["edition"], "sourceSHA256": source["sha256"], "csv": source["url"],
             "first": YEARS.start, "runs": {key: runs[key] for key in RUNS}}
 
 
@@ -84,8 +84,10 @@ def main():
     default = data["runs"][next(iter(RUNS))]["counts"]
     options = "".join(f'<option value="{key}">{escape(label)}</option>' for key, label in RUNS.items())
     html = TEMPLATE.read_text(encoding="utf-8")
+    csv = f'<a href="{escape(data["csv"], quote=True)}">DFO source CSV · {escape(data["edition"])}</a>'
     for tag, value in {"options": options, "scales": scales(default),
                        "count": reading(default[DEFAULT_YEAR - YEARS.start]),
+                       "csv": csv,
                        "gaps": "Hollow scales mark a reported zero." if 0 in default else ""}.items():
         pattern = rf"(<!-- sl:{tag} -->).*?(<!-- /sl:{tag} -->)"
         html, matches = re.subn(pattern, lambda match: match[1] + value + match[2], html, flags=re.S)

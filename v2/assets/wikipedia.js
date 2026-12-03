@@ -74,8 +74,22 @@
     field('detail').textContent = position ?
       'Source rank #'+position[1]+' · Pageviews upper bound '+position[2].toLocaleString('en-CA')+'.' :
       (data.rows[index] === null ? 'No saved country report for this day.' : 'The pinned article is outside this day’s saved list.');
+    const title = data.titles[id], project = lang.value + '.wikipedia';
+    const previous = rowAt(data.rows[index-1],id);
+    const movement = previous && position ? ' Previous daily rank #' + previous[1] +
+      ', current rank #' + position[1] + '.' : '';
+    field('key').textContent = title ? date + ' UTC · ' + project + ' · ' + title + '.' +
+      (position ? movement :
+        ' No matching entry in the saved list for this selection.') :
+      date + ' UTC · ' + project + ' · No article is available for this selection.';
     field('source').href = 'https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/CA/all-access/' + date.replaceAll('-','/');
-    field('link').href = 'https://coolcode.ca/canadapulse/?date=' + date + '&view=country';
+    const query = new URLSearchParams({date,view:'country'});
+    if (title) {
+      query.set('language',lang.value);
+      query.set('q',title);
+    }
+    field('link').href = 'https://coolcode.ca/canadapulse/?' + query;
+    field('link').textContent = title ? 'Check this article in Canada Pulse' : 'Check this day in Canada Pulse';
   }
   function language() {
     data = windowData.languages[lang.value];

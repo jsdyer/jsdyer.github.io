@@ -8,6 +8,8 @@
   let page = 0, selected = 0;
   const labels = {both:'Both editions', new:'Later only', gone:'Earlier only', off:'Other edition'};
   const state = (mask, bit) => (mask & 1) ? (mask & bit ? 'both' : 'gone') : (mask & bit ? 'new' : 'off');
+  const snapshot = day => 'https://data.caida.org/datasets/peeringdb-v2/'+
+    day.slice(0,7).replace('-','/')+'/peeringdb_2_dump_'+day.replaceAll('-','_')+'.json';
   function draw() {
     const dateIndex = Number(slider.value), bit = 1 << dateIndex;
     const board = data.exchanges[exchange.value], end = data.dates[dateIndex];
@@ -44,6 +46,26 @@
     const link = new URL('https://coolcode.ca/ix-ledger/');
     link.search = new URLSearchParams({exchange:exchange.value,from:data.dates[0],to:end});
     el('record').href = link.href;
+    el('earlier').href = snapshot(data.dates[0]);
+    el('later').href = snapshot(end);
+    el('later').hidden = dateIndex === 0;
+    const [asn,, mask] = record;
+    const presence = state(mask,bit);
+    const other = el('other');
+    other.hidden = presence !== 'off';
+    if (presence === 'off') {
+      const recorded = data.dates.findLast((day, i) => mask & (1 << i));
+      link.searchParams.set('from', recorded);
+      link.searchParams.set('to', recorded);
+      other.href = snapshot(recorded);
+      el('proof-name').textContent = 'AS'+asn+' is absent from the selected snapshots. Its network row is from '+recorded+'.';
+    } else {
+      const days = [...new Set([...(mask & 1 ? [data.dates[0]] : []), ...(mask & bit ? [end] : [])])];
+      el('proof-name').textContent = 'AS'+asn+' is listed on '+days.join(' and ')+'.';
+    }
+    link.searchParams.set('query','AS'+asn);
+    link.hash = 'records';
+    el('asn-record').href = link.href;
   }
   ports.addEventListener('click',event => {
     const button = event.target.closest('button[data-index]');

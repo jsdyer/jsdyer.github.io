@@ -62,7 +62,13 @@
       beacon.querySelector('.lh-halo').setAttribute('fill','url(#lh-glow-'+light.colour.toLowerCase()+')');
       const a = field('source-'+id);
       a.href = 'https://coolcode.ca/lightkeeper/records/'+side[i].value.replaceAll('.','-d-')+'/';
-      a.textContent = light.name+' record';
+      a.textContent = light.name+' in Lightkeeper';
+      const official = field('official-'+id);
+      official.href = light.official;
+      official.textContent = 'Coast Guard table · LL '+light.number;
+      const phases = light.durations.map((duration,j)=>duration+' s '+(j%2===0?'lit':'dark')).join(', ');
+      const method = light.rhythm==='Iso' ? ' (equal halves of the published isophase cycle)' : '';
+      field('proof-'+id).textContent = light.name+' · LL '+light.number+' · '+phases+method+'. Section edition '+light.edition+'.';
     });
     showTime();
   }

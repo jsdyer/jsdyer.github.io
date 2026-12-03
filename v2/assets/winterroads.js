@@ -57,8 +57,12 @@
       tick.style.left = (100 * (Date.UTC(year, 10 + i, 1) - origin) / (end - origin)) + '%';
     });
     records.forEach(([opening, closing, status], i) => {
+      const calendar = new URL('https://coolcode.ca/winterroadcalendar/');
+      calendar.search = new URLSearchParams({season: year, type: 'Winter Roads', entry: snapshot.route_ids[i]});
+      sections[i].querySelector('a').href = calendar.href;
       sections[i].querySelector('.wr-dates').textContent = status === 'recorded' ?
-        shortDate.format(Date.parse(opening)) + ' – ' + shortDate.format(Date.parse(closing)) : 'See route record';
+        shortDate.format(Date.parse(opening)) + ' – ' + shortDate.format(Date.parse(closing)) :
+        status === 'outside-season' ? opening + ' – ' + closing : 'Unreported';
     });
     let overlap;
     if (records.every(record => record[2] === 'recorded')) {
@@ -73,9 +77,9 @@
         'A missing interval leaves the three-way overlap unknown this winter.';
     }
     panel.querySelector('#wr-overlap').textContent = overlap;
-    const calendar = new URL('https://coolcode.ca/winterroadcalendar/');
-    calendar.search = new URLSearchParams({season: year, type: 'Winter Roads', entry: snapshot.route_ids[0]});
-    panel.querySelector('#wr-calendar').href = calendar.href;
+    panel.querySelector('#wr-calendar').href = sections[0].querySelector('a').href;
+    panel.querySelector('#wr-workbook').href = snapshot.workbook;
+    panel.querySelector('#wr-source-season').textContent = year + '/' + String(year + 1).slice(-2);
     updateDate();
   }
 

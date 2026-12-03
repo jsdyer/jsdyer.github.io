@@ -1,12 +1,14 @@
 """Refresh the lighthouse clocks and HRM lake dive from reviewed tool checkouts."""
 import argparse
 from collections import defaultdict
+from datetime import date, timedelta
 from hashlib import sha256
 from html import escape
 import json
 import math
 from pathlib import Path
 import re
+from urllib.parse import urlencode
 
 ROOT = Path(__file__).resolve().parents[1]
 LIGHTS = ('atl-487', 'atl-486', 'atl-260', 'nl-1', 'nl-100', 'pac-386')
@@ -50,7 +52,10 @@ def lights(checkout):
             raise ValueError(f'Review the exact signal timings for {key}')
         colour, tint = COLOURS[row['colour']]
         name = row['name'].replace(' Light Station & Fog Signal','').replace(' Light Station and Fog Signal','')
-        items[key] = dict(name=name, colour=colour, tint=tint, period=period, durations=durations)
+        section = source['sections'][row['section']]
+        items[key] = dict(name=name, colour=colour, tint=tint, period=period, durations=durations,
+                          number=row['number'], official=section['url'], edition=section['correction'],
+                          rhythm=row['rhythm'])
     path = ROOT / 'templates/v2-lights.html'
     text = path.read_text()
     for side, selected in zip(('left','right'),LIGHTS):
@@ -58,6 +63,17 @@ def lights(checkout):
                        for k, v in items.items())
         text = embed(text, 'lh:'+side, opts)
     text = embed(text, 'lh:timings', ''.join(light_track(items[k]) for k in LIGHTS[:2]))
+    examples = []
+    for side,key in zip('ab',LIGHTS[:2]):
+        item = items[key]
+        phases = ', '.join(f'{duration:g} s {"lit" if i % 2 == 0 else "dark"}' for i,duration in enumerate(item['durations']))
+        examples.append(
+            f'<p id="lh-proof-{side}">{escape(item["name"])} · LL {escape(item["number"])} · '
+            f'{phases}. Section edition {escape(item["edition"])}.</p>'
+            f'<div class="dd-proof-links"><a id="lh-source-{side}" href="https://coolcode.ca/lightkeeper/records/{key}/">'
+            f'{escape(item["name"])} in Lightkeeper</a><a id="lh-official-{side}" href="{escape(item["official"])}">'
+            f'Coast Guard table · LL {escape(item["number"])}</a></div>')
+    text = embed(text,'lh:evidence','\n    '.join(examples))
     text = embed(text, 'lh:credit', escape(source['attribution']) +
                  ' <a href="'+escape(source['licence'])+'">Licence</a> · <a href="https://notmar.gc.ca/list-lights">Official List of Lights</a>.')
     text = re.sub(r'(<script type="application/json" id="lh-data">).*?(</script>)',
@@ -90,8 +106,8 @@ def lakes(checkout):
     stations = {}
     for record in source['stations']:
         visits = defaultdict(list)
-        for date,depth,oxygen,temp,_ in record['values']:
-            visits[date].append([depth,oxygen,temp])
+        for day,depth,oxygen,temp,_ in record['values']:
+            visits[day].append([depth,oxygen,temp])
         if len(visits)>=2:
             stations[record['code']] = dict(name=record['name'],visits=visits)
     path = ROOT / 'v2/assets/lake-readings.json'
@@ -117,6 +133,15 @@ def lakes(checkout):
         text=re.sub(rf'(<span id="lv-reading-{side}">).*?(</span>)',lambda m:m[1]+reading+m[2],text)
     text=re.sub(r'data-file="lake-readings.json[^"]*"',
                 'data-file="lake-readings.json?v='+sha256(payload.encode()).hexdigest()[:12]+'"',text)
+    text=embed(text,'lv:edition',escape(source['retrieved']))
+    dates = [date.fromisoformat(d) for d in ('2023-04-18','2023-08-14')]
+    matches = ' OR '.join(f"(MON_DATE >= DATE '{d}' AND MON_DATE < DATE '{d + timedelta(days=1)}')" for d in dates)
+    url = ('https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/'
+           'LakeWatchers_OD_View/FeatureServer/43/query?' + urlencode({
+               'where': f"MONLOCID='BAN_SD' AND SAMPTYPE='D' AND DEPTH=-10 AND ({matches})",
+               'outFields': 'MONLOCID,MON_DATE,DEPTH,DO,TEMP,INSTRUMT,OBJECTID',
+               'returnGeometry': 'false', 'f': 'pjson'}))
+    text = re.sub(r'(<a id="lv-official" href=")[^"]*', lambda m: m[1] + escape(url,quote=True), text)
     template.write_text(text)
 
 

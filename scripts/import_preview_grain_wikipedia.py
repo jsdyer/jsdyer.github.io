@@ -71,14 +71,22 @@ def grain(repo):
     file = TEMPLATES/'v2-grain.html'
     page = replace_markers(file.read_text(), 'gr:cells', ''.join(cells))
     season = ys[-1][:4]+"–"+ys[-1][-2:]
-    entries = {"gr-season":season, "gr-tonnes":f"{quantity/1000:,.1f} t", "gr-share":f"{100*quantity/total:.2f}% of the reported total",
+    def exact(n, places):
+        return f'{n / (10**places):,.{places}f}'.rstrip('0').rstrip('.')
+    table = ''.join(f'<tr><th scope="row">{escape(station)}</th><td>{exact(kg,6)}</td><td>{exact(kg,3)}</td></tr>' for station,kg in rows)
+    page = replace_markers(page,'gr:rows',table)
+    equation = (f'{name} reported {exact(quantity,6)} kT ({exact(quantity,3)} t). {exact(quantity,3)} t ÷ '
+                f'{exact(total,3)} t across {len(rows)} shipping points × 100 = {100*quantity/total:.2f}%.')
+    entries = {"gr-caption":f"Saskatchewan · Canola · {season}", "gr-equation":equation,
+               "gr-rows-label":f"Check the {len(rows)} shipping-point source rows", "gr-season":season, "gr-tonnes":f"{quantity/1000:,.1f} t", "gr-share":f"{100*quantity/total:.2f}% of the reported total",
                "gr-total":f"{len(rows)} shipping points · {total/1000:,.1f} t reported."}
     for key,value in entries.items():
         page = re.sub(f'(<[^>]+id="{key}"[^>]*>)[^<]*(</)', lambda m: m[1]+value+m[2], page)
     page = re.sub(r'(<select id="gr-station" disabled><option>)[^<]+(</option>)',lambda m:m[1]+escape(name)+m[2],page)
     page = re.sub(r'(id="gr-year" min="0" max=")\d+(" step="1" value=")\d+(")', lambda m:m[1]+str(len(ys)-1)+m[2]+str(len(ys)-1)+m[3],page)
     query = urlencode(dict(a="Saskatchewan/"+name,b="Saskatchewan/"+rows[1][0],year=ys[-1],crop="Canola"))
-    page = re.sub(r'(id="gr-link" href=")[^"]+',lambda m:m[1]+'https://coolcode.ca/prairiegrain/?'+escape(query),page)
+    page = re.sub(r'(id="gr-link" href=")[^"]*',lambda m:m[1]+'https://coolcode.ca/prairiegrain/?'+escape(query)+'#province-ledger',page)
+    page = re.sub(r'(id="gr-csv" href=")[^"]*',lambda m:m[1]+escape(status['source'],quote=True),page)
     save(ASSETS/"grain.json",data)
     file.write_text(page)
 
@@ -122,7 +130,15 @@ def wiki(repo):
         diff='—' if delta is None else ('↑ '+str(delta-rank) if delta>rank else '↓ '+str(rank-delta) if delta<rank else '·')
         board.append(f'<li><button type="button" disabled aria-pressed="{str(index==0).lower()}"><b>#{rank}</b><span>{escape(en["titles"][identifier])}</span><small>{diff}</small></button></li>')
     page=replace_markers(page,'wk:board',''.join(board))
-    pin=day[0][0]
+    pin,rank,upper=day[0]
+    pinned_title = escape(en['titles'][pin])
+    stamp = ref['dates'][ref['pivot']]
+    movement = f' Previous daily rank #{prev[pin]}, current rank #{rank}.' if pin in prev else ''
+    page = replace_markers(page,'wk:key',f'{stamp} UTC · en.wikipedia · {pinned_title}.{movement}')
+    query = urlencode(dict(date=stamp,view='country',language='en',q=en['titles'][pin]))
+    page = re.sub(r'(id="wk-link" href=")[^"]*',lambda m:m[1]+'https://coolcode.ca/canadapulse/?'+escape(query),page)
+    page = re.sub(r'(<p id="wk-detail">).*?(</p>)', lambda m:m[1]+f'Source rank #{rank} · Pageviews upper bound {upper:,}.'+m[2], page)
+    page = re.sub(r'(<select id="wk-pin" disabled><option>).*?(</option>)',lambda m:m[1]+pinned_title+m[2],page)
     trail=[]
     for tag,rows in zip(ref['dates'],en['rows']):
         point=next((r for r in (rows or []) if r[0]==pin),None)

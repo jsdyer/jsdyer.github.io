@@ -10,6 +10,7 @@ from featured_browser import check_featured
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
 from home_selected_browser import check_selected_exhibits
+from home_source_browser import check_home_sources
 from report_browser import check_report
 from tool_commitments_browser import check_tool_commitments
 from packet_detour_starlink_browser import check_starlink
@@ -158,6 +159,7 @@ def main():
             check_home_preview(browser, url)
             check_new_home_exhibits(browser, url)
             check_selected_exhibits(browser, url)
+            check_home_sources(browser, url)
             check_outcomes(browser, url, screenshots)
             check_report(browser, url)
             check_tool_commitments(browser, ROOT / "dist")

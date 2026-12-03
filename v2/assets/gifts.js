@@ -13,11 +13,15 @@
     Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
     return node;
   }
-  function showDetail(entry) {
+  function showDetail(entry, isRemainder) {
     const [number, name, amount, indexed] = entry;
     const bold = document.createElement('strong');
     bold.textContent = name;
     get('detail').replaceChildren(bold, ' · ' + money(amount) + ' CAD · ' + share(amount, filing.total) + ' of matched gifts');
+    const record = isRemainder ? 'Filing total less the displayed named gifts' :
+      name + (number ? ' · Donee BN ' + number : ' · filed without a recognized donee number');
+    get('equation').textContent = record + '. ' + money(amount) + ' ÷ ' +
+      money(filing.total) + ' CAD × 100 = ' + share(amount, filing.total) + ' of matched gifts.';
     const donee = get('donee');
     donee.hidden = !indexed;
     if (indexed) donee.href = base + '#charity=' + encodeURIComponent(number);
@@ -29,6 +33,7 @@
     get('donee').hidden = true;
     if (!filing.entries.length) {
       get('detail').textContent = 'The filing has no matched positive gift entries.';
+      get('equation').textContent = 'The matched total is zero for this return. No share can be calculated.';
       return;
     }
     const groups = filing.entries.slice(0,3).map((entry,index) => ({entry,index}));
@@ -70,7 +75,7 @@
     });
     svg.append(svgElement('path', {d:`M6 ${(height-36)/2}v36`,stroke:'#e5e4c9','stroke-width':5}));
     chart.append(svg, buttons);
-    showDetail(current.entry);
+    showDetail(current.entry,current.index === -1);
   }
   function changePeriod() {
     filing = donors[donor.value].periods[period.selectedIndex];
@@ -79,12 +84,13 @@
     const end = get('summary');
     const large = document.createElement('strong');
     large.textContent = money(filing.total);
-    end.replaceChildren(large, ' across ' + filing.count.toLocaleString('en-CA') + ' matched gift ' + (filing.count===1?'entry':'entries'));
+    end.replaceChildren(large, ' across ' + filing.count.toLocaleString('en-CA') + ' grouped gift ' + (filing.count===1?'entry':'entries'));
     recipient.replaceChildren(...filing.entries.map((entry,index) => new Option(entry[1],index)));
     if (filing.entries.length > 3) recipient.add(new Option('Other matched gifts combined', '-1'));
     recipient.disabled = !filing.entries.length;
     get('record').href = base + '#charity=' + donor.value + '&period=' + filing.index;
-    get('cra').href = filing.source;
+    get('keys').textContent = 'Donor BN ' + donor.value + ' · Fiscal period ending ' + filing.day + '.';
+    get('cra').href = filing.csv;
     draw();
   }
   function changeDonor() {

@@ -67,11 +67,17 @@
     const label = dayFormat.format(new Date(date));
     const x = left + index * width;
     find('date').textContent = label;
+    const record = find('record');
+    record.href = 'https://coolcode.ca/weatherarchive/comparisons/' + example.slug + '/#:~:text=' + date;
+    record.textContent = 'Weather Archive · ' + label;
     find('band').setAttribute('x', x);
     find('band').setAttribute('width', width);
     find('line').setAttribute('d', 'M' + (x + width / 2) + ' 30V165');
     const descriptions = example.stations.map((station, i) => {
       const value = readingLabel(station.readings[date]);
+      const source = find('source-' + i);
+      source.href = 'https://api.weather.gc.ca/collections/climate-daily/items/' + station.id + '.' + date.replaceAll('-', '.') + '?f=json';
+      source.textContent = station.city + ' · ECCC ' + station.id;
       const labelGroup = chart.querySelector('[data-wx-label="' + i + '"]');
       labelGroup.firstElementChild.textContent = station.city + ' · ' + station.region;
       labelGroup.lastElementChild.textContent = value;
@@ -102,8 +108,8 @@
     ticks.lastElementChild.textContent = tickFormat.format(new Date(example.end));
     find('month').textContent = monthFormat.format(new Date(example.start));
     find('measure').textContent = example.measure + ' (' + example.unit + ')';
-    find('record').href = 'https://coolcode.ca/weatherarchive/comparisons/' + example.slug + '/';
-    find('loom').hidden = example.slug !== 'halifax-st-johns-rainfall';
+    find('field').textContent = example.field;
+    find('related').hidden = example.slug !== 'halifax-st-johns-rainfall';
     day.max = dates.length;
     day.value = example.focus;
     example.stations.forEach((station, index) => plotSeries(station, index, ceiling));

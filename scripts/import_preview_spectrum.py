@@ -20,7 +20,7 @@ def main():
     for i, (low, high, services) in enumerate(bands):
         if low >= high or not services or (i and bands[i - 1][1] != low):
             raise ValueError(f"Incomplete allocation coverage near {low} MHz")
-    data = {"table": status["table"], "retrieved": status["retrieved"], "bandsMHz": bands}
+    data = {"table": status["table"], "source": status["table_url"], "retrieved": status["retrieved"], "bandsMHz": bands}
     out = Path(__file__).resolve().parents[1] / "data" / "v2-spectrum.json"
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Saved {len(bands)} Canadian allocation ranges from the {status['table']} table.")

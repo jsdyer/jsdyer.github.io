@@ -34,9 +34,17 @@ for (const id of [1296, 4757, 6163]) {
     if (!Number.isFinite(row?.sun)) throw Error('Missing solar elevation on ' + day);
     return Number(row.sun.toFixed(6));
   });
-  craters[id] = {name: feature.name, sun};
+  craters[id] = {name: feature.name, latitude: feature.lat, longitude: feature.lon, sun};
 }
-await save('moonshadow', 'ms-data', {days, craters});
+// Each evening starts at 18:00 local. Keep the actual UTC epoch and the
+// two published subsolar coordinates used for its fourth (21:00) sample.
+const samples = days.map(day => {
+  const evening = evenings[day];
+  const utc = new Date(Date.parse(evening.utc) + 3 * 3600000).toISOString().slice(0, 16);
+  const [longitude, latitude] = evening.samples[3].slice(3, 5);
+  return {utc, longitude, latitude};
+});
+await save('moonshadow', 'ms-data', {days, craters, samples});
 
 const magnetic = await loadModel(compassDir, 'model.mjs');
 const coeff = magnetic.parseCoefficients((await read(compassDir, 'data/WMM.COF')).toString());

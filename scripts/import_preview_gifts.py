@@ -13,6 +13,12 @@ DONORS = {
     '118950898RR0001': 'Halifax Foundation', '119281640RR0001': 'Vancouver Foundation',
     '870389368RR0001': 'Community Foundation of Nova Scotia', '858635675RR0001': 'Mental Health Foundation of Nova Scotia',
 }
+# CRA qualified-donee resource IDs, as indexed by the annual Charity Flows import.
+GIFT_RESOURCES = {
+    "2022": "af071c2f-e88d-4d9f-9d1c-173bcb161d3e",
+    "2023": "c603fe1f-cc4c-480e-b1cd-7fd949c42487",
+    "2024": "8195b2cb-ce2d-4cd2-b829-6d07f4959f49",
+}
 COLORS = ['#9ee6c6', '#e8ba83', '#94c7e4', '#c9aadd', '#859c91']
 
 
@@ -31,7 +37,11 @@ def snapshot(location):
             if len(row) != 9 or len(row[8]) > manifest['grantLimit'] or sum(g[2] for g in row[8]) > row[7]:
                 raise ValueError(f'Review the source filing {bn}, {row[0]}')
             entries = [[person, name or person or 'Unnamed recipient', amount, person in registered] for person,name,amount in row[8]]
-            periods.append(dict(day=row[0], source=manifest['sources'][str(row[1])], count=row[6], total=row[7], index=index, entries=entries))
+            year = str(row[1])
+            source = manifest['sources'][year]
+            resource = GIFT_RESOURCES[year]
+            csv_url = f'{source}/resource/{resource}/download/qualified_donees_{year}_updated.csv'
+            periods.append(dict(day=row[0], source=source, csv=csv_url, count=row[6], total=row[7], index=index, entries=entries))
         output[bn] = dict(name=label, periods=periods)
     return output
 
@@ -74,9 +84,11 @@ def main():
         'periods': ''.join(f'<option value="{i}">{p["day"]}</option>' for i,p in enumerate(data[bn]['periods'])),
         'recipients': ''.join(f'<option value="{i}">{escape(g[1])}</option>' for i,g in enumerate(period['entries'])),
         'chart': initial_chart(period['entries'], period['total']),
-        'summary': f'<strong>{money(period["total"])}</strong> across {period["count"]:,} matched gift entries',
+        'summary': f'<strong>{money(period["total"])}</strong> across {period["count"]:,} grouped gift entries',
         'detail': f'<strong>{escape(first[1])}</strong> · {money(first[2])} CAD · {first[2]/period["total"]:.1%} of matched gifts',
-        'links': f'<a id="gf-cra" href="{period["source"]}">CRA annual dataset</a><a id="gf-record" href="{share}">Open donor filing</a>',
+        'keys': f'Donor BN {bn} · Fiscal period ending {period["day"]}.',
+        'equation': f'{escape(first[1])} · Donee BN {first[0]}. {money(first[2])} ÷ {money(period["total"])} CAD × 100 = {first[2]/period["total"]:.1%} of matched gifts.',
+        'links': f'<a id="gf-record" href="{share}">Donor return in Charity Flows</a><a id="gf-cra" href="{period["csv"]}">CRA qualified-donees CSV</a>',
     }
     html = TEMPLATE.read_text()
     for key, value in values.items():

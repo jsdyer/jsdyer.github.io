@@ -6,7 +6,7 @@
   const presets = [...panel.querySelectorAll('[data-sp-mhz]')];
   const record = field('record');
   const recordUrl = new URL(record.href);
-  const { table, bandsMHz } = JSON.parse(field('data').textContent);
+  const { table, source, bandsMHz } = JSON.parse(field('data').textContent);
   const mhz = new Intl.NumberFormat('en-CA', { maximumFractionDigits: 4 });
   const lightMetresPerMicrosecond = 299.792458;
   const screenMetres = 6;
@@ -30,6 +30,9 @@
     field('grip').setAttribute('cx', nextCrest);
     recordUrl.searchParams.set('mhz', String(frequency));
     record.href = recordUrl.href;
+    record.textContent = 'Check ' + frequencyText + ' in Spectrum Explorer';
+    field('equation').textContent = '299,792,458 m/s ÷ ' + mhz.format(Math.round(frequency * 1e6)) +
+      ' Hz ≈ ' + wavelength.toFixed(2) + ' m. The wave uses the speed of light in vacuum.';
     field('frequency-value').textContent = frequencyText;
     field('wavelength').textContent = wavelength.toFixed(2) + ' m';
     const reading = 'At ' + frequencyText + ', neighbouring crests are ' + wavelength.toFixed(2) + ' metres apart in free space.';
@@ -47,11 +50,14 @@
       field('services').textContent = shortName + (services.length > 1 ? ' + ' + (services.length - 1) + ' more' : '');
       field('band').textContent = mhz.format(low) + '–' + mhz.format(high) + ' MHz';
       field('original').textContent = description;
+      field('row').textContent = 'ISED’s ' + table + ' table lists the band from ' +
+        mhz.format(low * 1000) + ' to ' + mhz.format(high * 1000) + ' kHz. The allocation above uses its English services column.';
       previousBand = band;
     }
   }
 
   field('edition').textContent = table;
+  field('source').href = source;
   slider.disabled = false;
   slider.addEventListener('input', tune);
   const screen = field('screen');

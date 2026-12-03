@@ -2,7 +2,7 @@
   const panel = document.getElementById('dd-fountains');
   if (!panel) return;
   const get = key => panel.querySelector('#ft-' + key);
-  const {line, stops, visits} = JSON.parse(get('data').textContent);
+  const {line, stops, visits, bikewayDate} = JSON.parse(get('data').textContent);
   const slider = get('position'), radius = get('radius'), season = get('season');
   const rider = get('rider'), map = get('map');
   const dots = [...map.querySelectorAll('[data-ft-stop]')];
@@ -17,6 +17,10 @@
 
   function draw() {
     const d = slider.valueAsNumber;
+    const record = new URL('https://coolcode.ca/lastrefill/');
+    record.search = new URLSearchParams({radius:radius.value, filter:season.value, from:d});
+    record.hash = 'stops';
+    get('record').href = record.href;
     const shown = visits[radius.value].filter(([index]) => season.value === 'all' || stops[index].year);
     const next = shown.find(([, at]) => Math.round(at) >= d);
     for (const [i, dot] of dots.entries()) {
@@ -36,11 +40,22 @@
       get('offset').textContent = metres(offset) + ' off track · ' + (f.season || 'season unlisted');
       get('description').textContent = 'The rider is ' + metres(d) + ' along the track. ' + f.name +
         ' is ' + get('ahead').textContent + ' ahead and ' + metres(offset) + ' off the track.';
+      get('proof').textContent = 'City fountain '+f.id+' is mapped '+metres(at)+' along the English Bay route. Subtract the rider’s '+
+        metres(d)+' to get '+get('ahead').textContent+' ahead. Last Refill computes the offset from the City’s bikeway geometry ('+bikewayDate+').';
+      const url = new URL('https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/drinking-fountains/records');
+      url.search = new URLSearchParams({where:'mapid="'+f.id+'"',limit:'1'});
+      get('official').href=url.href;
+      get('official').textContent='City fountain row (JSON)';
     } else {
       get('ahead').textContent = '—';
       get('next').textContent = 'No further matching fountain';
       get('offset').textContent = metres(Math.max(0, line.at(-1)[2]-d)) + ' to the end of the ride';
       get('description').textContent = 'No further mapped fountain matches the selected season and offset.';
+      get('proof').textContent = 'Last Refill compares the City’s mapped fountains with the bikeway segments ('+bikewayDate+
+        '). Check the remaining route from '+metres(d)+' using '+metres(Number(radius.value))+
+        ' and '+season.selectedOptions[0].textContent.toLowerCase()+'.';
+      get('official').href='https://opendata.vancouver.ca/explore/dataset/drinking-fountains/';
+      get('official').textContent='City fountain inventory';
     }
   }
 

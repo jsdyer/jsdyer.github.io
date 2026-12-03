@@ -6,6 +6,13 @@ const first = document.querySelector("#first-area");
 const second = document.querySelector("#second-area");
 const result = document.querySelector("#compared-activities");
 const url = new URL(window.location.href);
+// The same bookmark locates the published table row without scripts and the two-area row with scripts.
+const rowAnchors = new Map();
+for (const row of source.tBodies[0].rows) {
+  if (!row.id) continue;
+  rowAnchors.set(row, row.id);
+  row.removeAttribute("id");
+}
 
 for (const header of areas) {
   for (const select of [first, second]) {
@@ -28,6 +35,7 @@ function updateComparison() {
   body.replaceChildren();
   for (const sourceRow of source.tBodies[0].rows) {
     const row = body.insertRow();
+    if (rowAnchors.has(sourceRow)) row.id = rowAnchors.get(sourceRow);
     row.append(sourceRow.cells[0].cloneNode(true));
     const leftCell = sourceRow.cells[left.cellIndex];
     const rightCell = sourceRow.cells[right.cellIndex];

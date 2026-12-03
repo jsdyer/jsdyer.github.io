@@ -29,7 +29,8 @@ def make_snapshot(source):
                 raise ValueError(f"Review {status} in winter {year} before displaying it")
             sections.append([opened, closed, status])
         seasons[year] = sections
-    return {"source": archive["source"]["landing"], "issued": archive["source"]["issued"],
+    return {"source": archive["source"]["landing"], "workbook": archive["source"]["workbook"],
+            "issued": archive["source"]["issued"],
             "workbook_sha256": archive["source"]["sha256"], "route_ids": ROUTES, "seasons": seasons}
 
 

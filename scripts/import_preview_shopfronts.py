@@ -56,6 +56,9 @@ def main():
         'detail': ''.join(f'<p><strong>{escape(x["name"])}</strong> · {escape(x["trade"])} · <a href="{escape(x["source"], quote=True)}">{escape(x["page"])}</a></p>' for x in entries),
     }
     html = TEMPLATE.read_text()
+    first = entries[0]
+    html = re.sub(r'(<a id="sf-official" href=")[^"]*">[^<]*', lambda m: m[1] +
+                  escape(first['source'], quote=True) + '">' + year + ' directory scan · ' + escape(first['page']), html)
     for key, value in values.items():
         html, count = re.subn(rf'(<!-- sf:{key} -->).*?(<!-- /sf:{key} -->)',lambda m:m[1]+value+m[2],html,flags=re.S)
         assert count == 1

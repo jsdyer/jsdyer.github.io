@@ -24,6 +24,11 @@
     <div class="lv-reads"><p><small>First visit</small><span id="lv-reading-a">12.37 mg/L · 7.5 °C</span></p><p><small>Second visit</small><span id="lv-reading-b">0.08 mg/L · 14.7 °C</span></p></div>
     <p id="lv-meta">Lake Banook · HRM LakeWatchers · BAN_SD</p>
   </div>
-  <div class="dd-bottom"><a href="https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43">HRM water measurements</a><a id="lv-record" href="https://coolcode.ca/lakeprofiles/?station=BAN_SD&amp;first=2023-04-18&amp;second=2023-08-14&amp;metric=oxygen&amp;depth=10">Open these profiles</a></div>
+  <section class="dd-proof" aria-label="Lake measurement sources">
+    <h3>Check the probe readings</h3>
+    <p>Halifax LakeWatchers measured dissolved oxygen (DO, mg/L) and temperature (TEMP, °C). Each stripe represents a sampled depth. The municipal table records depths below the surface as negative metres. Snapshot retrieved <!-- lv:edition -->2026-12-02<!-- /lv:edition -->.</p>
+    <p id="lv-proof-key">BAN_SD · 2023-04-18 and 2023-08-14 · 10 m below the surface.</p>
+    <div class="dd-proof-links"><a id="lv-record" href="https://coolcode.ca/lakeprofiles/?station=BAN_SD&amp;first=2023-04-18&amp;second=2023-08-14&amp;metric=oxygen&amp;depth=10">Compare these readings in Lake Profiles</a><a id="lv-official" href="https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43/query?where=MONLOCID%3D%27BAN_SD%27+AND+SAMPTYPE%3D%27D%27+AND+DEPTH%3D-10+AND+%28%28MON_DATE+%3E%3D+DATE+%272023-04-18%27+AND+MON_DATE+%3C+DATE+%272023-04-19%27%29+OR+%28MON_DATE+%3E%3D+DATE+%272023-08-14%27+AND+MON_DATE+%3C+DATE+%272023-08-15%27%29%29&amp;outFields=MONLOCID%2CMON_DATE%2CDEPTH%2CDO%2CTEMP%2CINSTRUMT%2COBJECTID&amp;returnGeometry=false&amp;f=pjson">HRM source rows at this depth (JSON)</a></div>
+  </section>
   <span hidden id="lv-snapshot" data-file="lake-readings.json?v=c8e7adad5fb0"></span>
 </section>

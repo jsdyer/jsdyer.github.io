@@ -5,6 +5,7 @@ from datetime import date
 from html import escape
 import json
 from pathlib import Path
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = {
@@ -13,11 +14,26 @@ FIELDS = {
     "ksa": ("Netherlands", "permission term end", "end_date"),
 }
 
+def saved_edition(path):
+    """Link a committed source extract only when it matches the input bytes."""
+    try:
+        revision = subprocess.check_output(
+            ["git", "log", "-1", "--format=%H", "--", path.name],
+            cwd=path.parent, stderr=subprocess.DEVNULL, text=True).strip()
+        blob = subprocess.check_output(["git", "show", f"{revision}:sources/{path.name}"],
+                                      cwd=path.parent, stderr=subprocess.DEVNULL)
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    if revision and blob == path.read_bytes():
+        return f"https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/{revision}/sources/{path.name}"
+    return None
+
 
 def export(sources):
     result = {}
     for slug, (name, label, field) in FIELDS.items():
-        source = json.loads((sources / (slug + ".json")).read_text(encoding="utf-8"))
+        path = sources / (slug + ".json")
+        source = json.loads(path.read_text(encoding="utf-8"))
         dates = [date.fromisoformat(row[field]) for row in source["licences"] if row.get(field)]
         if not dates:
             raise ValueError(f"No {field} in {slug}")
@@ -26,6 +42,13 @@ def export(sources):
                         "observed": source.get("observed_at") or source["checked_at"],
                         "source": source["register_url"]}
         version = source.get("source_versions", {}).get("licences", {})
+        data = result[slug]
+        data["original"] = version.get("url") or (
+            "https://kansspelautoriteit.nl/api/gambling-providers" if slug == "ksa" else source["register_url"])
+        if archive := saved_edition(path):
+            data["archive"] = archive
+        if slug == "tobique":
+            data["months"] = dict(sorted(Counter(d.isoformat()[:7] for d in dates).items()))
         if version.get("as_of"):
             result[slug]["edition"] = version["as_of"]
     return result
@@ -42,8 +65,11 @@ def tobique_year_split(record):
                     f'value="{count}"></meter><strong>{label}</strong></li>')
     observed = date.fromisoformat(record["observed"]).isoformat()
     coverage = f'{with_dates:,} of {record["total"]:,} entries give an expiry date.'
+    archive = ''
+    if record.get("archive"):
+        archive = f' <a href="{escape(record["archive"], quote=True)}">Saved register rows (JSON)</a>'
     return ('<ul>' + ''.join(rows) + '</ul><p>' + escape(coverage) +
-            f' Register checked <time datetime="{observed}">{observed}</time>.</p>')
+            f' Register checked <time datetime="{observed}">{observed}</time>.{archive}</p>')
 
 
 if __name__ == "__main__":
