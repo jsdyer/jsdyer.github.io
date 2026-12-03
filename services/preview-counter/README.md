@@ -25,6 +25,32 @@ dated snapshot from completed UTC days through 2 December 2026. To refresh the
 fallback, sum the same counts for complete days and update both displayed
 numbers, the accessible label and the coverage dates in templates/home-v2.html.
 
+## Coverage change on December 3, 2026
+
+Existing counts stay intact, including historical prototype views. The homepage
+and public information sections now send a single shared `site` ID. Admin shows
+this amount separately and includes it in daily totals. Tool rankings keep their
+tool-only denominator. Changing a filter or answering a quiz question in the
+same document does not generate another view.
+
+The hub build in `scripts/tool_layout.py` supplies the allowed public browser
+IDs, minus the privacy exceptions, and an explicit list of public sections.
+Admin, private report forms, internal utilities, unlisted tools and V2 stay
+outside those lists. Both counter bundles also skip pages marked noindex and
+redirect documents. Existing historical rows remain in the total. The Worker
+still accepts older valid IDs, so cached earlier clients can briefly continue
+reporting under their old rules.
+
+For a new public hub section, review its privacy commitments before updating
+`COUNT_SECTIONS` and About. Run `python3 scripts/build.py` and
+`python3 tests/browser_smoke.py`, then publish through the usual Pages workflow.
+This change uses the existing collector and database without a Worker release.
+Independently deployed tools still need their own templates to include either
+`/assets/tool-metrics.js` (navigation and counts) or `/assets/page-views.js`
+(counts only). Use a deferred script with `referrerpolicy="no-referrer"`.
+Review each template, including its content policy and privacy promises,
+before opting it in. Keep the two isolated tools independent.
+
 ## Auditing coverage
 
 The displayed sum includes every accepted `pageview` row, including eligible
@@ -45,7 +71,8 @@ record pages. Inspect the served HTML for the shared script on each template,
 including generated records. A plain HTTP GET avoids creating test events.
 
 * `assets/tool-metrics.js` runs on top-level pages at the production origin.
-  On a tool page it sends the first path component once per document load.
+  On a participating tool page it sends the first path component once per document load.
+  On a participating hub information page or the homepage it sends `site`.
   Query changes and in-page interactions do not independently count.
 * `metrics/bridge.mjs` forwards eligible events. Privacy signals, disabled
   JavaScript, blocked requests and embedded pages can all reduce coverage.

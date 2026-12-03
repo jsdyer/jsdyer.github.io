@@ -43,3 +43,10 @@ html[data-mode=classic] .trial-strip{border:2px inset silver;padding:.35rem}
 .retro-card a.digits{text-decoration:none}
 
 .badge-row a:hover img,.badge-row a:focus-visible img{outline:2px solid currentColor;outline-offset:2px}
+
+.picture-strip{display:grid;grid-template-columns:minmax(12rem,29%) 1fr;align-items:center;gap:clamp(1rem,3vw,2.4rem);padding-top:1.5rem}
+.picture-strip img{display:block;width:100%;height:auto}
+.picture-strip h3{font-size:1.6rem;margin:0}
+.picture-strip p{max-width:65ch;margin:.5rem 0}
+.picture-strip .retro-links{font-weight:650}
+@media(max-width:620px){.picture-strip{grid-template-columns:1fr}}

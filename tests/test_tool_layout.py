@@ -19,7 +19,7 @@ class SharedLayout(unittest.TestCase):
             (self.root / folder).mkdir()
         shutil.copy(ROOT / "assets/fact-deck.mjs", self.root / "assets")
         shutil.copy(ROOT / "templates/tool-layout.js", self.root / "templates")
-        (self.root / "assets/tool-metrics.js").write_text("// original counter")
+        shutil.copy(ROOT / "assets/tool-metrics.js", self.root / "assets")
         (self.root / "facts/discovery.json").write_text("[]")
         self.settings = json.loads((ROOT / "data/tool-layout.json").read_text())
         self.settings["excludeTools"] = []
@@ -39,8 +39,13 @@ class SharedLayout(unittest.TestCase):
         self.assertIn("New records", ui)
         self.assertIn("More data", ui)
         self.assertIn('"tools":["sample"]', ui)
-        self.assertEqual((self.root / "assets/tool-metrics.js").read_text(), ui + "\n// original counter")
-        self.assertNotIn("original counter", ui)
+        counter = (self.root / "assets/page-views.js").read_text()
+        self.assertIn('"tools":["sample"]', counter)
+        self.assertEqual((self.root / "assets/tool-metrics.js").read_text(), ui + "\n" + counter)
+        self.assertNotIn("countToolEvent", ui)
+        for folder in ("directory", "facts"):
+            self.assertEqual((self.root / folder / "index.html").read_text().count("/assets/page-views.js"), 1)
+        self.assertNotIn("page-views", (self.root / "v2/index.html").read_text())
         self.assertIn("/assets/tool-layout.js", (self.root / "directory/index.html").read_text())
         for folder in ("v2", "facts"):
             self.assertNotIn("tool-layout", (self.root / folder / "index.html").read_text())

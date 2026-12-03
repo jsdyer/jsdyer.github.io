@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Web garden · A little Canadian lighthouse for your site · CoolCode</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="./garden.css">
+  <script defer src="./garden.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the light</a>
+<div class="frame">
+  <header class="mast">
+    <a class="brand" href="../"><span class="shell-mark" aria-hidden="true">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+    <nav aria-label="Preview"><a href="../">V2 home</a><a href="../indie/">Indie web</a><a href="../link/">Button wall</a></nav>
+  </header>
+  <main id="main">
+    <section class="showcase">
+      <div>
+        <p class="eyebrow">Web garden · Unlisted trial</p>
+        <h1>Keep a light <em>in your window.</em></h1>
+        <p>Give a Canadian beacon a little corner of your homepage. Press <strong>Play</strong> to see its rhythm, or slide through a cycle at your own pace. Try Point Atkinson and watch for the double flash.</p>
+        <p class="note">The coastline and tower are illustrations. The timing comes from published light records. Never use this display for navigation.</p>
+      </div>
+      <figure>
+        <iframe src="./light/" width="250" height="250" title="Lightkeeper · Canadian lighthouse signals" referrerpolicy="no-referrer"></iframe>
+        <figcaption>Pot 01 · Lightkeeper · <a href="./light/">Open on its own</a></figcaption>
+      </figure>
+    </section>
+    <section class="details">
+      <div>
+        <h2>What’s a web garden?</h2>
+        <p>People make tiny web pages called pots. Friends display them together in a greenhouse. Each pot is a 250 × 250 window back to the maker’s site, so the maker can tend it wherever it appears.</p>
+        <p>Read about <a href="https://wiki.melonland.net/web_gardens">web gardens at MelonLand</a> or try a <a href="../link/">smaller, static web button</a>.</p>
+        <h2>Check the signal</h2>
+        <p>In the pot, <strong>Signal data</strong> lists each lit and dark interval, the edition and the Canadian Coast Guard table. The coloured strip under the slider marks the lit intervals. <strong>Lightkeeper</strong> opens that station’s CoolCode record.</p>
+        <p><a href="../lights/">Compare two lights side by side</a> or browse the <a href="https://notmar.gc.ca/list-lights">official List of Lights</a>.</p>
+      </div>
+      <div class="builder">
+        <h2>Try it on a test page</h2>
+        <p>Keep this unlisted address off public pages during the trial. Anyone with the link can open it.</p>
+        <div id="settings" hidden>
+          <label for="first">Light to show first</label>
+          <select id="first"></select>
+          <label for="format">What to put on your page</label>
+          <select id="format"><option value="frame">Interactive pot and a fallback link</option><option value="link">Plain Lightkeeper link only</option></select>
+          <label for="code">HTML</label>
+          <textarea id="code" rows="7" readonly spellcheck="false"></textarea>
+          <button type="button" id="copy">Copy HTML</button> <span role="status" id="status"></span>
+        </div>
+        <p class="note">The interactive version loads a small page from CoolCode. It sets no cookies, records no views and saves no choices. A plain link contacts CoolCode only when someone follows it.</p>
+        <noscript><p>Use a plain link to <a href="/lightkeeper/">Lightkeeper</a> or enable JavaScript to customise the embed.</p></noscript>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

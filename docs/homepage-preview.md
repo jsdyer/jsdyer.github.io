@@ -126,3 +126,50 @@ both Melfort's tonnage and its share of the provincial crop. Check a missing
 record or empty selection where the dataset allows one.
 
 Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the hub checkout. Compare the selected exhibit’s initial values with and without JavaScript, use its controls on phone and desktop, and follow its source and tool links. Check both the direct route and switching from a different exhibit. A successful main build deploys through the existing Pages workflow.
+
+## Picture club, postcards and the first web garden
+
+Keep these trials unlisted. The picture club at `/v2/indie/` is a guide and
+a personal photo challenge. It has no submission service, member list or
+third-party image feed. Review external links periodically. The twelve
+assignments live in reading order in `v2/indie/index.html`. Keep their IDs
+stable for shared links. The weekly rotation uses Monday UTC and repeats
+when it reaches the end. Changing the length changes the rotation. Check
+a pinned assignment, the weekly choice and the printable sheet separately.
+
+The two Niagara scans in `v2/postcards/` are copies of the Ephemera Atlas
+Stereo Desk originals. The Library of Congress item IDs are 2017659422 and
+2017659417. Preserve the catalogue links, crop explanation and individual
+rights advisories. The six Toronto details use the same images and
+`sources.json` as the maps exhibit. When updating them, check the plate,
+edition, crop and source links in the saved PNG and on screen. The editor
+renders a new image locally. Never put a personal picture, signature or
+message in a URL, log or shared store. No card is sent automatically.
+
+The small lighthouse in `/v2/garden/light/` is a standalone 250 × 250 page.
+It has its own styles and uses no shared navigation, storage or measurement.
+Keep its six options in sync with `templates/v2-lights.html`. The browser
+test compares their data and timings. Check the workshop embed on a separate
+test page. Change the suggested embed address to a stable public URL before
+inviting other sites to use it.
+
+Run the regular build and browser tests above. Check the pages in Classic,
+Light and Dark, with reduced motion and on a phone. Verify the absence of V2
+URLs in the public directory and sitemaps. The existing Pages workflow
+publishes these static files with the hub.
+
+### Possible community pilot
+
+Start with a single monthly theme and invite people to publish a photo on
+their own site. Collect links by email. A useful submission includes a
+permanent post URL, a display name, a caption, an approximate place, the
+date, and a related CoolCode record where available. Offer link-only
+participation. Obtain separate permission for a thumbnail, confirm credit,
+record the terms privately and honour removals. Strip location metadata
+from approved copies and check the visible image for identifying details.
+Keep correspondence and email addresses out of the public repository.
+
+Publish an edited roundup with source links, an RSS feed and an OPML list
+of opt-in feeds. A webring stamp can link to a member’s site independently
+of their participation in a particular challenge. If Webmention is added
+later, review incoming links before displaying them.

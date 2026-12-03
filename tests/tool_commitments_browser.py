@@ -72,3 +72,77 @@ def check_tool_commitments(browser, built):
         if path == "/directory/":
             assert "/assets/tool-metrics.js" not in requests
     context.close()
+
+
+def check_page_views(browser, built):
+    """Replay the real production-origin bridge offline. Never write test counts."""
+    from urllib.parse import urlsplit
+
+    context = browser.new_context()
+    events = []
+    requested = []
+    origin = "https://coolcode.ca"
+
+    def serve(route):
+        request = route.request
+        url = urlsplit(request.url)
+        requested.append(url.path)
+        if request.method == "POST":
+            assert url.path == "/event" and "referer" not in request.headers
+            events.append(request.post_data_json)
+            route.fulfill(status=204, headers={"Access-Control-Allow-Origin": origin})
+            return
+        if url.netloc != "coolcode.ca":
+            route.abort()
+            return
+        path = built / url.path.lstrip("/")
+        if path.is_dir():
+            path /= "index.html"
+        if path.is_file():
+            route.fulfill(path=path)
+        else:
+            route.abort()
+
+    context.route("**/*", serve)
+    try:
+        page = context.new_page()
+        for path, expected in [
+            ("/", "site"), ("/about/", "site"), ("/facts/", "site"),
+            ("/field-notes/checking-langley-permits/", "site"),
+            ("/archive-shelf/records/internet-activities-2003/", "archive-shelf"),
+            ("/packet-detour/canadian-k-root-routes/", "packet-detour"),
+        ]:
+            events.clear()
+            with page.expect_response("**/event"):
+                page.goto(origin + path + "?q=private#example")
+            # An accidental duplicate include cannot count the same document twice.
+            page.add_script_tag(url=origin + "/assets/page-views.js")
+            assert page.locator('iframe[src="/metrics/bridge.html"]').count() == 1
+            assert [e for e in events if e["type"] == "pageview"] == [
+                {"type": "pageview", "tool": expected}
+            ], (path, events)
+            if path == "/":
+                page.locator("[data-featured-grid]").scroll_into_view_if_needed()
+                page.wait_for_function("document.querySelector('[data-featured-grid]').dataset.metricsBound === 'true'")
+                page.locator("[data-featured-card]").first.scroll_into_view_if_needed()
+                with page.expect_response(lambda r: r.request.method == "POST" and r.request.post_data_json["type"] == "click"):
+                    page.locator("[data-featured-tool]").first.evaluate(
+                        """el => { el.addEventListener('click', e => e.preventDefault(), {once:true}); el.click(); }""")
+                assert any(e["type"] == "impression" for e in events)
+        events.clear()
+        with page.expect_response("**/event"):
+            page.reload()
+        assert events == [{"type": "pageview", "tool": "packet-detour"}], events
+        for path in ("admin", "metrics", "report", "v2", "townheritage", "noticeguide", "pwncheck-kanon", "unknown"):
+            requested.clear()
+            # Even if a template accidentally includes the counter, fail closed.
+            url = origin + "/" + path + "/"
+            page.route(url, lambda route: route.fulfill(content_type="text/html", body='<script defer src="/assets/page-views.js"></script>'))
+            page.goto(url)
+            assert "/metrics/bridge.html" not in requested, path
+        page.add_init_script("Object.defineProperty(navigator, 'doNotTrack', {get: () => '1'})")
+        requested.clear()
+        page.goto(origin + "/facts/")
+        assert "/metrics/bridge.html" not in requested
+    finally:
+        context.close()

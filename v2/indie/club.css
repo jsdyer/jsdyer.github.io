@@ -1,0 +1,39 @@
+.frame{max-width:1170px;overflow-wrap:anywhere}
+.mast,.mast nav,.controls{flex-wrap:wrap}
+.opening,.spread{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,5vw,4rem);align-items:center}
+main>section{padding:clamp(2rem,5vw,4.2rem) 0;border-bottom:1px solid var(--rule);scroll-margin-top:1rem}
+h1,h2,h3{line-height:1.04;margin:.45em 0;letter-spacing:-.035em}
+h1{font-size:clamp(3.2rem,7vw,5.7rem);letter-spacing:-.065em;margin:.22em 0}
+h1 em{margin-inline-start:.09em;font:italic 400 1.1em/1 var(--display);letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,3.2rem)}
+h3{font-size:1.3rem}
+p{max-width:66ch}
+.eyebrow,figcaption,.quiet,#permalink{font-size:.9rem;color:var(--muted)}
+.eyebrow,#edition{font:650 .78rem/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.lead{font-size:1.17rem;max-width:42ch}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;transform:rotate(1deg);box-shadow:0 6px 14px #13272024}
+figcaption{margin-top:1.2rem}
+.go,button{display:inline-block;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:.65rem .9rem;border-radius:.4rem;font-weight:650;cursor:pointer}
+.controls:not([hidden]){display:flex;gap:.45rem;align-items:center}
+button{background:var(--card);color:var(--ink)}
+#assignments article{background:#fff4cf;color:#203638;border:1px solid #b7aa85;padding:clamp(1rem,3vw,2rem);border-top:7px solid #b3492c;margin-bottom:1rem;box-shadow:0 4px 10px #13272013}
+#assignments h3{font:italic 400 clamp(2.4rem,4vw,3.4rem)/1 var(--display);letter-spacing:0}
+#assignments a,.shelves a{font-weight:680}
+.pot{display:grid;justify-items:center;gap:1rem;min-width:0}
+iframe{border:0;max-width:100%;box-shadow:0 5px 16px #13272030}
+.shelves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem 2rem;margin-top:2rem}
+.shelves article{border-top:2px solid var(--rule);padding-top:.8rem}
+[data-mode=classic] figure img{transform:none}
+@media(max-width:900px){.shelves{grid-template-columns:1fr 1fr}}
+@media(max-width:710px){.opening,.spread,.shelves{grid-template-columns:minmax(0,1fr)}}
+@media print{
+  .controls,#permalink,.go,.pot{display:none!important}
+  .opening,.spread,.shelves{display:block}
+  figure{max-width:75mm}
+  main>section{padding:1rem 0}
+  article{break-inside:avoid}
+  .sheet main>section:not(#walk),.sheet #walk>div:first-child{display:none!important}
+  .sheet #walk article{border:1px dashed #555;padding:1cm}
+  .sheet #walk article:after{display:block;content:"Place ____________________    Date ____________";margin-top:1cm}
+}

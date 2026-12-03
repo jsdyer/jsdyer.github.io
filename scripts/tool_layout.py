@@ -3,6 +3,13 @@ import json
 import re
 
 
+EDITORIAL = ("about", "directory", "field-notes", "topics", "datasets", "results")
+COUNT_SECTIONS = (*EDITORIAL, "facts", "ask")
+# Both tools promise to avoid background measurement. Keep their exceptions
+# independent of navigation preferences in tool-layout.json.
+NO_COUNTER = {"noticeguide", "pwncheck-kanon"}
+
+
 def write_layout(stage, root, tools):
     settings = json.loads((root / "data/tool-layout.json").read_text())
     ids = sorted(t["id"] for t in tools if t["access"] == "browser")
@@ -36,12 +43,31 @@ def write_layout(stage, root, tools):
     layout = source.replace("/*LAYOUT*/null", payload)
     (stage / "assets/tool-layout.js").write_text(layout)
     legacy = stage / "assets/tool-metrics.js"
-    legacy.write_text(layout + "\n" + legacy.read_text())
+    routes = dict(sections=COUNT_SECTIONS, tools=sorted(set(ids) - NO_COUNTER))
+    counter = legacy.read_text()
+    if counter.count("/*COUNT_ROUTES*/null") != 1:
+        raise ValueError("Missing coverage placeholder in tool-metrics.js")
+    counter = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))
+    legacy.write_text(layout + "\n" + counter)
+    (stage / "assets/page-views.js").write_text(counter)
 
-    # Editorial pages keep their own footer and load only the interface.
+    # Editorial pages keep their own footer. The interface remains independent of counts.
     include = '<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>'
-    for section in ("about", "directory", "field-notes", "topics", "datasets", "results"):
+    for section in EDITORIAL:
         for page in (stage / section).rglob("index.html"):
             html = page.read_text()
             if '<main' in html and '/assets/tool-metrics.js' not in html:
                 page.write_text(html.replace('</head>', include + '\n</head>', 1))
+
+    # Include the collector alone where adding the full navigation would change
+    # the page. The homepage already loads the combined script for featured cards.
+    include = '<script defer src="/assets/page-views.js" referrerpolicy="no-referrer"></script>'
+    local = {t["id"] for t in tools if t.get("hosting") == "local" and t["id"] in routes["tools"]}
+    for section in (*COUNT_SECTIONS, *sorted(local)):
+        for page in (stage / section).rglob("*.html"):
+            html = page.read_text()
+            if "/assets/tool-metrics.js" in html or "/assets/page-views.js" in html:
+                continue
+            if re.search(r'<meta\b[^>]*(?:noindex|http-equiv=["\']refresh)', html, re.I):
+                continue
+            page.write_text(html.replace('</head>', include + '\n</head>', 1))

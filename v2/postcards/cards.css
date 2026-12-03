@@ -1,0 +1,43 @@
+[hidden]{display:none!important}
+.frame{max-width:1270px}
+.mast,.mast nav,.actions,#source div{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1rem}
+.mast{padding-block:1rem}
+.intro-card{margin:2rem 0 1.6rem}
+p,h1,h2{margin:0}
+.eyebrow{font:650 .8rem/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(2.6rem,5vw,4.8rem);line-height:1.04;letter-spacing:-.065em;margin:.45rem 0 .7rem}
+h1 em{margin-left:.09em;font:italic 400 1.12em/1 var(--display);letter-spacing:-.02em}
+.bench{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(18rem,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
+.preview,.editor{min-width:0}
+.mat{background:#174d47;padding:clamp(.7rem,2.5vw,2rem);border-radius:.65rem}
+canvas{display:block;width:100%;height:auto;box-shadow:0 8px 20px #092a26a0;background:#fffaec}
+.actions{margin-top:1rem}
+.actions span,.editor p{font-size:.9rem;color:var(--muted)}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card,var(--paper));border:1px solid var(--muted);border-radius:.35rem;padding:.55rem;min-height:44px}
+button{font-weight:650;padding-inline:1rem;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+#save{color:var(--paper);background:var(--ink)}
+.editor{background:var(--card,var(--paper));padding:clamp(.9rem,2vw,1.45rem);border:1px solid var(--rule);border-radius:.65rem}
+label{display:block;font-weight:650;margin:1rem 0 .3rem}
+.editor>label:first-child{margin-top:0}
+input,select,textarea{width:100%;min-width:0}
+textarea{resize:vertical}
+.editor p,#status,#source p,#source div,#blank{margin-top:.7rem}
+#blank{display:inline-block}
+#source,footer{margin:1.25rem 0;padding-top:1rem;border-top:1px solid var(--rule)}
+h2{font-size:1.25rem}
+footer{padding-bottom:1rem}
+[data-mode=classic] :is(.mat,.editor){border-radius:0}
+@media(max-width:800px){
+  .bench{grid-template-columns:minmax(0,1fr)}
+  .preview{display:contents}
+  #source{order:2}
+  .actions,#status,#source{margin-top:0}
+  #status:empty{display:none}
+  .actions span{font-size:.8rem}
+}
+@media print{
+  html body main::before,html body main .paper-stamp[data-paper-label][hidden],.intro-card,.editor,.actions,#status,#source,footer{display:none!important}
+  .bench,.preview,.mat{display:block;background:none;margin:0;padding:0;border:none}
+  canvas{border:.2mm solid #888;width:6in;max-width:100%;height:auto;box-sizing:content-box;break-inside:avoid}
+}

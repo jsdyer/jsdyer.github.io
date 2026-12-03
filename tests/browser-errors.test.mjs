@@ -4,7 +4,8 @@ import {test} from 'node:test';
 import {runInNewContext} from 'node:vm';
 import {webcrypto} from 'node:crypto';
 
-const code = readFileSync(new URL('../assets/tool-metrics.js', import.meta.url), 'utf8');
+const code = readFileSync(new URL('../assets/tool-metrics.js', import.meta.url), 'utf8')
+  .replace('/*COUNT_ROUTES*/null', JSON.stringify({sections:['about'], tools:['scorecard','pantryprices','datasetdiff']}));
 
 function page(path, privacy = {}, consent = false) {
   const handlers = {}, requests = [];

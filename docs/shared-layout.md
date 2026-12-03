@@ -39,7 +39,9 @@ Both versions run on top-level coolcode.ca pages. The interface loads a
 same-origin stylesheet and keeps the facts in the script, with no storage or
 measurement of its own. Keep isolated pages such as Notice Guide and the password
 checker independent. Check generated record templates as well as landing pages.
-A page without either include stays unchanged.
+The build separately adds `/assets/page-views.js` on eligible hub pages that lack
+the combined script. This preserves each page’s navigation. See the
+[counter coverage guide](../services/preview-counter/README.md) for exclusions.
 
 Use an empty element with `data-coolcode-header` to choose the position, or put
 `data-no-coolcode-layout` on the body to opt out. Tool pages get the shared

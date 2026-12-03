@@ -9,6 +9,9 @@ from archive_shelf_browser import check_archive_shelf
 from community_browser import check_community
 from print_browser import check_print
 from webring_browser import check_webring
+from indie_browser import check_indie
+from garden_browser import check_garden
+from postcards_browser import check_postcards
 from buttons_browser import check_buttons
 from modes_browser import check_modes
 from retro_browser import check_retro
@@ -19,7 +22,7 @@ from home_exhibits_browser import check_new_home_exhibits
 from home_selected_browser import check_selected_exhibits
 from home_source_browser import check_home_sources
 from report_browser import check_report
-from tool_commitments_browser import check_tool_commitments
+from tool_commitments_browser import check_tool_commitments, check_page_views
 from packet_detour_starlink_browser import check_starlink
 from protocol_captures_browser import check_protocols
 from rack_recipes_browser import check_rack_recipes
@@ -166,6 +169,9 @@ def main():
             check_home_preview(browser, url)
             check_community(browser, url)
             check_webring(browser, url)
+            check_indie(browser, url)
+            check_garden(browser, url)
+            check_postcards(browser, url)
             check_buttons(browser, url)
             check_modes(browser, url)
             check_retro(browser, url)
@@ -176,6 +182,7 @@ def main():
             check_outcomes(browser, url, screenshots)
             check_report(browser, url)
             check_tool_commitments(browser, ROOT / "dist")
+            check_page_views(browser, ROOT / "dist")
             check_starlink(browser, url)
             check_protocols(browser,url)
             check_archive_shelf(browser,url,screenshots)

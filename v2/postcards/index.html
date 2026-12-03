@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Make a picture postcard · CoolCode.ca</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="./cards.css">
+  <script defer src="./cards.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to postcards</a>
+<div class="frame">
+  <header class="mast">
+    <a class="brand" href="../"><span class="shell-mark" aria-hidden="true">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+    <nav aria-label="Preview"><a href="../">V2 home</a><a href="../indie/">Indie web</a><a href="../link/">Button wall</a></nav>
+  </header>
+  <main id="main">
+    <div class="intro-card">
+      <p class="eyebrow">Unlisted preview · Picture postcards</p>
+      <h1>Wish you were <em>here</em></h1>
+      <p>Pick a view, write a note and take a little piece of the web with you. Print it, email the PNG or put it on your own site.</p>
+    </div>
+    <noscript>The postcard editor needs JavaScript. Browse the <a href="/ephemeraatlas/stereo-desk/">original Niagara stereographs</a> or <a href="../maps/">compare the Toronto maps</a>.</noscript>
+    <div class="bench" hidden id="bench">
+      <div class="preview">
+        <div class="mat"><canvas id="picture" width="1800" height="1200" role="img" aria-label="Postcard preview"></canvas></div>
+        <div class="actions">
+          <button id="save" disabled>Save PNG</button>
+          <button id="print" data-print disabled>Print 6 × 4 in</button>
+          <span>1,800 × 1,200 pixels</span>
+        </div>
+        <p id="status" role="status"></p>
+        <section id="source" aria-label="Picture source"></section>
+      </div>
+      <section class="editor" aria-label="Design your postcard">
+        <label for="scene">Picture</label>
+        <select id="scene">
+          <option value="niagara">Niagara · Suspension bridge</option>
+          <option value="rapids">Niagara · Rapids</option>
+          <option value="toronto">Toronto · Front Street, 1884</option>
+          <option value="yards-1890">Toronto · Front Street, 1890</option>
+          <option value="island-1884">Toronto Island, 1884</option>
+          <option value="island-1890">Toronto Island, 1890</option>
+          <option value="king-1884">King and Church, 1884</option>
+          <option value="king-1890">King and Church, 1890</option>
+          <option value="own">My own photo</option>
+        </select>
+        <div id="local" hidden>
+          <label for="file">Choose a JPEG, PNG or WebP</label>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp">
+          <p>Your photo and note stay in this tab. The PNG contains the visible picture and words. Check them for private details before sharing.</p>
+        </div>
+        <div id="crop" hidden>
+          <label for="position">Move the crop</label>
+          <input type="range" id="position" min="0" max="100" value="50">
+        </div>
+        <label for="place">Greetings from</label>
+        <input id="place" maxlength="36" autocomplete="off">
+        <label for="message">Your note</label>
+        <textarea id="message" rows="3" maxlength="165" autocomplete="off">Wish you could see this in person. I saved you a view.</textarea>
+        <label for="credit">Signature or photo credit</label>
+        <input id="credit" maxlength="45" placeholder="Your name or website" autocomplete="off">
+        <p>The picture credit travels with archive cards. For your own photo, add the credit you want people to see.</p>
+        <a id="blank">Link to this starting picture</a>
+      </section>
+    </div>
+    <footer>Try a different kind of souvenir on the <a href="../link/">button wall</a> or find more <a href="../indie/">independent web projects</a>.</footer>
+  </main>
+</div>
+</body>
+</html>

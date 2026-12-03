@@ -151,12 +151,17 @@ function searchPhrases(parent) {
   });
 }
 
-function renderTraffic(target, rows, titles) {
+function renderTraffic(target, counts, titles) {
+  // The shared site bucket must never become a tool, including in the
+  // denominator used for each tool’s share.
+  const site = counts.find(row => row.tool === "site")?.views || 0;
+  const rows = counts.filter(row => row.tool !== "site");
   const values = new Map(rows.map(row => [row.tool, row.views]));
   const all = [...new Set([...titles.keys(), ...values.keys()])].map(id => ({
     id, title: titles.get(id) || id, views: values.get(id) || 0,
   })).sort((a, b) => b.views - a.views || a.title.localeCompare(b.title));
   const total = rows.reduce((sum, row) => sum + row.views, 0);
+  target.append(el("p", `${number.format(total + site)} recorded pageviews in all. The homepage and public information pages contributed ${number.format(site)} combined.`));
   target.append(el("p", `${number.format(total)} tool pageviews across ${number.format(rows.filter(r => r.views > 0).length)} tools with activity. A zero means this collector received no pageview for that tool in the selected period.`));
   const search = el("input");
   search.type = "search";
@@ -168,7 +173,7 @@ function renderTraffic(target, rows, titles) {
     const q = search.value.trim().toLocaleLowerCase("en-CA");
     const filtered = all.filter(row => (display.value === "all" || row.views)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
-    if (filtered.length) output.replaceChildren(table("Recorded tool pageviews", ["Tool", "Pageviews", "Share of all opens"],
+    if (filtered.length) output.replaceChildren(table("Recorded tool pageviews", ["Tool", "Pageviews", "Share of tool views"],
       filtered.map(r => [r.title, number.format(r.views), rate(r.views, total)])));
     else output.replaceChildren(el("p", q ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
   }
@@ -187,8 +192,8 @@ function renderDaily(target, metrics) {
   });
   const peak = Math.max(...days.map(row => row.views));
   const details = el("details");
-  details.append(el("summary", "Daily tool opens · " + days[0].day + " to " + metrics.through + " (UTC)"));
-  details.append(el("p", "Across all tools. The current UTC day is still accumulating. A zero means no opens were recorded that day."));
+  details.append(el("summary", "Daily pageviews · " + days[0].day + " to " + metrics.through + " (UTC)"));
+  details.append(el("p", "Includes tool views and the shared site total. The current UTC day is still accumulating. A zero means no opens were recorded that day."));
   details.append(table("Daily recorded pageviews", ["UTC date", "Pageviews", "Relative to busiest day"], days.map(row => {
     const bar = el("meter");
     bar.min = 0;
@@ -352,7 +357,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [])
       const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, period.value), getReports(session)]);
       if (serial !== request || session.signal.aborted) return;
       const traffic = section(results, "Tool traffic");
-      traffic.append(el("p", "Pageviews count successful reports from instrumented tool pages. Returning visitors and reloads can count again. Older visits and browsers that block reporting are absent."));
+      traffic.append(el("p", "Coverage expanded on December 3, 2026 to include the homepage, public information pages and more tool records. Some pages still omit the counter. Reloads can count again. Featured card impressions and clicks are separate."));
       renderTraffic(traffic, metrics.tools, names);
       renderDaily(traffic, metrics);
       renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session);

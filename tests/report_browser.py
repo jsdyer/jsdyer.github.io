@@ -78,8 +78,9 @@ def check_admin_traffic(browser, url):
                 days = 28 if route.request.url.endswith("days=28") else 7
                 lineup = {"experiment": "test", "variant": "a", "impressions": 4, "clicks": 1}
                 payload = {"days": days, "through": "2026-11-19",
-                           "tools": [{"tool": "nightfinder", "views": 3}, {"tool": "atip", "views": 1}],
-                           "daily": [{"day": "2026-11-19", "views": 4}],
+                           "tools": [{"tool": "nightfinder", "views": 3}, {"tool": "atip", "views": 1},
+                                     {"tool": "site", "views": 6}],
+                           "daily": [{"day": "2026-11-19", "views": 10}],
                            "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
             else:
                 payload = {"reports": []}
@@ -199,8 +200,9 @@ def check_admin_traffic(browser, url):
         page.get_by_text("Counts cover the entire shared site repository.", exact=False).wait_for()
         page.get_by_label("Find a tool").fill("nightfinder")
         assert "75%" in page.get_by_role("table", name="Recorded tool pageviews").inner_text()
-        page.get_by_text("Daily tool opens ·", exact=False).click()
-        assert page.locator("meter").evaluate_all("(bars) => bars.map(b => b.value)") == [0]*6 + [4]
+        assert page.get_by_text("10 recorded pageviews in all.", exact=False).is_visible()
+        page.get_by_text("Daily pageviews ·", exact=False).click()
+        assert page.locator("meter").evaluate_all("(bars) => bars.map(b => b.value)") == [0]*6 + [10]
         page.get_by_text("See individual featured cards").click()
         assert "25%" in page.get_by_role("table", name="Featured tool performance").inner_text()
         page.get_by_label("Reporting period").select_option("28")

@@ -1,4 +1,4 @@
-/* Only tool IDs and the public homepage lineup are eligible for counting. */
+/* The build supplies public sections and eligible tool IDs. Never send a page URL. */
 (function start() {
   if (location.origin !== 'https://coolcode.ca' || window.top !== window) return;
   if (document.readyState === 'loading') {
@@ -7,9 +7,16 @@
   }
   const home = location.pathname === '/' || location.pathname === '/index.html';
   const match = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/|$)/.exec(location.pathname);
-  if (!home && !match) return;
+  const routes = /*COUNT_ROUTES*/null;
+  if (!routes || window.coolcodeCounterStarted) return;
+  const section = match?.[1];
+  const hub = home || routes.sections.includes(section);
+  if (!hub && !routes.tools.includes(section)) return;
+  const tool = hub ? 'site' : section;
+  if (document.querySelector('meta[name="robots" i][content*="noindex" i], meta[http-equiv="refresh" i]')) return;
 
   if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+  window.coolcodeCounterStarted = true;
   // Diagnostics are an explicit, per-tab choice on the About page.
   try {
     if (window.sessionStorage.getItem('coolcode:diagnostics-consent') === 'enabled') monitorPublicErrors();
@@ -34,10 +41,8 @@
   });
   frame.src = '/metrics/bridge.html';
   document.body.appendChild(frame);
-  if (!home) {
-    send({type:'pageview',tool:match[1]});
-    return;
-  }
+  send({type:'pageview',tool});
+  if (!home) return;
 
   function measureFeatured(grid) {
     if (grid.dataset.metricsBound) return;
