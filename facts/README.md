@@ -16,6 +16,13 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 
 | Collection | Check the saved facts |
 | --- | --- |
+| Population by age | `python3 facts/miners/ages.py --check` with optional `--checkout PATH` to Census Lens. |
+| Airport traffic | `python3 facts/miners/airports.py --check` with optional `--checkout PATH` to Terminal Pulse. |
+| Federal paper cheques | `python3 facts/miners/cheques.py --check` with optional `--checkout PATH` to Paper Cheque Trail. |
+| Fireballs | `python3 facts/miners/fireballs.py --check` with optional `--checkout PATH` to Fireball Ledger. |
+| Given names | `python3 facts/miners/names.py --check` with optional `--checkout PATH` to Name Waves. |
+| Parks and historic sites | `python3 facts/miners/parks.py --check` with optional `--checkout PATH` to Park Visits. |
+| Historic schools | `python3 facts/miners/schools.py --check` with optional `--checkout PATH` to Schoolhouse Ledger. |
 | Canadian postal history | `python3 facts/miners/postmarks.py --check` with optional `--checkout PATH` to Postmark Places. |
 | Municipal public art | `python3 facts/miners/publicart.py --check` with optional `--checkout PATH` to Public Art Atlas. |
 | Pacific herring | `python3 facts/miners/herring.py --check` with optional `--checkout PATH` to Herring Shore. |

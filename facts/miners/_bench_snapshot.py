@@ -1,4 +1,4 @@
-"""Shared pinned-edition reader for Tuition Trail and Business Bench."""
+"""Read a pinned tool edition and reproduce its reviewed facts and quiz choices."""
 import argparse
 import hashlib
 import json

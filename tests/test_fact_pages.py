@@ -1,4 +1,5 @@
 from html import escape
+import gzip
 import json
 from pathlib import Path
 import sys
@@ -75,7 +76,10 @@ class FactPagesTest(unittest.TestCase):
         stage.mkdir()
         write_fact_pages(stage, root)
         payload = (stage / "facts/discovery.json").read_bytes()
-        self.assertLess(len(payload), 24 * 1024)
+        # The feed is embedded in both cached header scripts. Budget for the
+        # expanded collection on the wire as well as uncompressed clients.
+        self.assertLess(len(payload), 40 * 1024)
+        self.assertLess(len(gzip.compress(payload)), 12 * 1024)
         rows = {row["permalink"]: row for row in json.loads((stage / "facts/bank.json").read_text())}
         self.assertEqual(len({row["question"] for row in rows.values()}), len(rows))
         for row in rows.values():

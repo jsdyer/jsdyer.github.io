@@ -1,0 +1,377 @@
+[
+  {
+    "id": "fireballs-eight-minutes",
+    "topic": "Fireballs",
+    "title": "Two fireballs in under ten minutes",
+    "fact": "On March 23, 2011, two fireballs reached peak brightness just 8 min 14 s apart. That was the shortest gap in 1,074 NASA/JPL reports.",
+    "method": "Sort all peak times in UTC and subtract each from the next. Keep reports with missing coordinates. The second report has no position, so the time gap alone cannot tell us how close the events were in space.",
+    "question": "How far apart in time were the two fireball peaks recorded on March 23, 2011?",
+    "answer": "8 min 14 s",
+    "options": [
+      "2 min 14 s",
+      "8 min 14 s",
+      "22 min 48 s",
+      "42 min 34 s"
+    ],
+    "evidence": [
+      {
+        "label": "2011-03-23 04:16:32 UTC",
+        "value": "16.8° S, 85.6° W",
+        "url": "https://coolcode.ca/fireballledger/?day=2011-03-23#rows"
+      },
+      {
+        "label": "2011-03-23 04:24:46 UTC",
+        "value": "Position unreported",
+        "url": "https://coolcode.ca/fireballledger/?day=2011-03-23#rows"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/?day=2011-03-23#rows",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-three-in-a-day",
+    "topic": "Fireballs",
+    "title": "The only day with three entries",
+    "fact": "Only one UTC date appears three times in a set of 1,074 NASA/JPL fireball reports. All three peaks fell on November 28, 2019.",
+    "method": "Count entries by the UTC date of peak brightness, including events without coordinates. This counts published sensor reports. Other meteors can go unreported.",
+    "question": "How many fireball peaks did NASA/JPL list on November 28, 2019, the busiest UTC day in the November 2026 capture?",
+    "answer": "3",
+    "options": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "evidence": [
+      {
+        "label": "2019-11-28 11:55:02 UTC",
+        "value": "22.1° S, 25.7° E",
+        "url": "https://coolcode.ca/fireballledger/?day=2019-11-28#rows"
+      },
+      {
+        "label": "2019-11-28 13:22:10 UTC",
+        "value": "Position unreported",
+        "url": "https://coolcode.ca/fireballledger/?day=2019-11-28#rows"
+      },
+      {
+        "label": "2019-11-28 20:30:53 UTC",
+        "value": "35.7° N, 31.7° W",
+        "url": "https://coolcode.ca/fireballledger/?day=2019-11-28#rows"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/?day=2019-11-28#rows",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-distant-peaks",
+    "topic": "Fireballs",
+    "title": "Far apart on the map, close on the clock",
+    "fact": "Two fireballs peaked 42 min 34 s apart on March 8, 2010. NASA/JPL put their positions about 13,919 km apart across Earth’s surface.",
+    "method": "Subtract the UTC times. For distance, use the shorter great-circle arc between the two published positions on a sphere of radius 6,371.0088 km. Ignore altitude. Each position belongs to a different fireball.",
+    "question": "Roughly how far apart on Earth’s surface were the two fireball positions reported on March 8, 2010?",
+    "answer": "13,919 km",
+    "options": [
+      "130 km",
+      "1,300 km",
+      "6,500 km",
+      "13,919 km"
+    ],
+    "evidence": [
+      {
+        "label": "2010-03-08 22:02:07 UTC",
+        "value": "32.0° N, 92.9° W",
+        "url": "https://coolcode.ca/fireballledger/?day=2010-03-08#rows"
+      },
+      {
+        "label": "2010-03-08 22:44:41 UTC",
+        "value": "18.2° N, 110.1° E",
+        "url": "https://coolcode.ca/fireballledger/?day=2010-03-08#rows"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/?day=2010-03-08#rows",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-north-pole",
+    "topic": "Fireballs",
+    "title": "A flash near the North Pole",
+    "fact": "On October 12, 2007, NASA/JPL recorded a fireball at 88.5° N. Its peak lay about 167 km from the North Pole on the map.",
+    "method": "Sort the 888 reports with coordinates by signed latitude. For the northernmost, subtract latitude from 90°, convert to radians and multiply by 6,371.0088 km. This surface distance ignores altitude.",
+    "question": "How far from the North Pole was the reported position of the October 12, 2007 fireball, measured along Earth’s surface?",
+    "answer": "167 km",
+    "options": [
+      "17 km",
+      "167 km",
+      "710 km",
+      "1,670 km"
+    ],
+    "evidence": [
+      {
+        "label": "2007-10-12 09:14:03 UTC",
+        "value": "88.5° N, 116.6° E",
+        "url": "https://coolcode.ca/fireballledger/?day=2007-10-12#rows"
+      },
+      {
+        "label": "Angular distance to pole",
+        "value": "1.5°",
+        "url": "https://coolcode.ca/fireballledger/?day=2007-10-12#rows"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/?day=2007-10-12#rows",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-height-gap",
+    "topic": "Fireballs",
+    "title": "How high does a fireball shine brightest?",
+    "fact": "Among 602 NASA/JPL fireballs with a recorded altitude, peak brightness ranged from 14.0 to 90.5 km above the geoid, a spread of 76.5 km.",
+    "method": "Subtract the smallest reported peak altitude from the largest. Both use the geoid, a reference surface that approximates mean sea level. A peak altitude does not measure how low a fragment eventually travelled.",
+    "question": "What was the gap between the highest and lowest reported peak altitudes in the November 2026 Fireball Ledger capture?",
+    "answer": "76.5 km",
+    "options": [
+      "14 km",
+      "45.25 km",
+      "76.5 km",
+      "104.5 km"
+    ],
+    "evidence": [
+      {
+        "label": "2026-04-01 02:13:14 UTC",
+        "value": "90.5 km · 41.9° S, 54.7° W",
+        "url": "https://coolcode.ca/fireballledger/?day=2026-04-01#rows"
+      },
+      {
+        "label": "2022-09-04 03:54:55 UTC",
+        "value": "14.0 km · 20.0° N, 165.9° E",
+        "url": "https://coolcode.ca/fireballledger/?day=2022-09-04#rows"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/?day=2026-04-01#rows",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-speed",
+    "topic": "Fireballs",
+    "title": "One second at the fastest listed speed",
+    "fact": "NASA/JPL listed a speed of 71.1 km per second for a January 30, 2026 fireball. That works out to 255,960 km/h.",
+    "method": "Take the largest of 363 published speeds and multiply by 3,600 seconds per hour. This changes units only. It makes no assumption about the duration of the flight.",
+    "question": "A January 2026 fireball had a reported speed of 71.1 km/s. What is that in kilometres per hour?",
+    "answer": "255,960 km/h",
+    "options": [
+      "4,266 km/h",
+      "25,596 km/h",
+      "255,960 km/h",
+      "710,100 km/h"
+    ],
+    "evidence": [
+      {
+        "label": "2026-01-30 10:25:37 UTC",
+        "value": "71.1 km/s · 45.0° S, 174.5° E",
+        "url": "https://coolcode.ca/fireballledger/?day=2026-01-30#rows"
+      },
+      {
+        "label": "Seconds per hour",
+        "value": "60 × 60 = 3,600",
+        "url": "https://coolcode.ca/fireballledger/?day=2026-01-30#rows"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/?day=2026-01-30#rows",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-energy-gap",
+    "topic": "Fireballs",
+    "title": "A wide gap between first and second",
+    "fact": "Of 1,074 NASA/JPL fireball reports, one from February 15, 2013 had an estimated impact energy 9 times as large as the runner-up’s.",
+    "method": "Rank the estimated impact energies and divide the two largest published values. NASA/JPL infers these estimates from radiated energy. The term describes atmospheric entry and does not establish a ground strike.",
+    "question": "How many times the second-largest fireball energy estimate was the largest in the November 2026 NASA/JPL capture?",
+    "answer": "9 times",
+    "options": [
+      "2 times",
+      "4 times",
+      "9 times",
+      "18 times"
+    ],
+    "evidence": [
+      {
+        "label": "2013-02-15 03:20:26 UTC",
+        "value": "441 kt estimated impact energy · 54.8° N, 61.1° E",
+        "url": "https://coolcode.ca/fireballledger/?day=2013-02-15#rows"
+      },
+      {
+        "label": "2018-12-18 23:48:18 UTC",
+        "value": "49 kt estimated impact energy · 56.9° N, 172.4° E",
+        "url": "https://coolcode.ca/fireballledger/?day=2018-12-18#rows"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/?day=2013-02-15#rows",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-whitehorse",
+    "topic": "Fireballs",
+    "title": "The nearest reported peak among 13 capitals",
+    "fact": "Whitehorse was just 53 km from a 2000 fireball peak on the map, the closest match for any provincial or territorial capital in Fireball Ledger’s Nov. 2026 data.",
+    "method": "For each city centre, take the shortest great-circle distance to any of the 888 reported peak positions, including those across borders or over water. Use Earth radius 6,371.0088 km and round to the nearest kilometre. These are positions at peak brightness. They do not identify landing sites. Rank the 13 resulting distances. The three smallest are shown here.",
+    "question": "Which Canadian provincial or territorial capital lay closest to a mapped peak in the November 2026 Fireball Ledger capture?",
+    "answer": "Whitehorse",
+    "options": [
+      "Victoria",
+      "Regina",
+      "Whitehorse",
+      "Yellowknife"
+    ],
+    "evidence": [
+      {
+        "label": "2000-01-18 16:43:42 UTC",
+        "value": "60.3° N, 134.6° W",
+        "url": "https://coolcode.ca/fireballledger/?day=2000-01-18#rows"
+      },
+      {
+        "label": "Whitehorse, YT",
+        "value": "53 km to the 2000-01-18 16:43:42 UTC peak · centre 60.721°, -135.056°",
+        "url": "https://coolcode.ca/fireballledger/?near=whitehorse&km=500#nearby"
+      },
+      {
+        "label": "Victoria, BC",
+        "value": "223 km to the 2004-06-03 09:40:12 UTC peak · centre 48.4359°, -123.35155°",
+        "url": "https://coolcode.ca/fireballledger/?near=victoria&km=500#nearby"
+      },
+      {
+        "label": "Québec, QC",
+        "value": "229 km to the 1994-06-15 00:02:27 UTC peak · centre 46.81228°, -71.21454°",
+        "url": "https://coolcode.ca/fireballledger/?near=quebec&km=500#nearby"
+      },
+      {
+        "label": "City centres",
+        "value": "Nightfinder gazetteer, including GeoNames under CC BY 4.0",
+        "url": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/centres.mjs"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/canadian-fireball-distances/",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-prairies",
+    "topic": "Fireballs",
+    "title": "Two Prairie capitals share a nearest fireball",
+    "fact": "The same 1993 fireball was the closest mapped peak to Regina (277 km) and Winnipeg (308 km) in Fireball Ledger’s November 2026 capture.",
+    "method": "For each city centre, take the shortest great-circle distance to any of the 888 reported peak positions, including those across borders or over water. Use Earth radius 6,371.0088 km and round to the nearest kilometre. These are positions at peak brightness. They do not identify landing sites. Match the full UTC timestamps to identify the shared report.",
+    "question": "Which Prairie capitals share the same nearest recorded fireball in the November 2026 Fireball Ledger capture?",
+    "answer": "Regina and Winnipeg",
+    "options": [
+      "Edmonton and Regina",
+      "Regina and Winnipeg",
+      "Edmonton and Winnipeg",
+      "All three capitals"
+    ],
+    "evidence": [
+      {
+        "label": "1993-10-31 03:39:27 UTC",
+        "value": "51.3° N, 100.9° W",
+        "url": "https://coolcode.ca/fireballledger/?day=1993-10-31#rows"
+      },
+      {
+        "label": "Regina, SK",
+        "value": "277 km to the 1993-10-31 03:39:27 UTC peak · centre 50.45008°, -104.6178°",
+        "url": "https://coolcode.ca/fireballledger/?near=regina&km=500#nearby"
+      },
+      {
+        "label": "Winnipeg, MB",
+        "value": "308 km to the 1993-10-31 03:39:27 UTC peak · centre 49.8844°, -97.14704°",
+        "url": "https://coolcode.ca/fireballledger/?near=winnipeg&km=500#nearby"
+      },
+      {
+        "label": "Edmonton, AB",
+        "value": "242 km to the 2008-11-21 00:26:44 UTC peak · centre 53.55014°, -113.46871°",
+        "url": "https://coolcode.ca/fireballledger/?near=edmonton&km=500#nearby"
+      },
+      {
+        "label": "City centres",
+        "value": "Nightfinder gazetteer, including GeoNames under CC BY 4.0",
+        "url": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/centres.mjs"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/canadian-fireball-distances/",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  },
+  {
+    "id": "fireballs-maritimes",
+    "topic": "Fireballs",
+    "title": "A shared point off the Atlantic coast",
+    "fact": "One 2018 fireball was the nearest mapped peak to both Halifax (608 km) and Charlottetown (678 km) in Fireball Ledger’s November 2026 capture.",
+    "method": "For each city centre, take the shortest great-circle distance to any of the 888 reported peak positions, including those across borders or over water. Use Earth radius 6,371.0088 km and round to the nearest kilometre. These are positions at peak brightness. They do not identify landing sites. Match each city’s nearest report by its UTC timestamp.",
+    "question": "Which other Atlantic provincial capital shared Halifax’s nearest mapped fireball in the November 2026 Fireball Ledger capture?",
+    "answer": "Charlottetown",
+    "options": [
+      "Fredericton",
+      "Charlottetown",
+      "St. John’s",
+      "None of them"
+    ],
+    "evidence": [
+      {
+        "label": "2018-11-15 08:02:44 UTC",
+        "value": "42.0° N, 57.0° W",
+        "url": "https://coolcode.ca/fireballledger/?day=2018-11-15#rows"
+      },
+      {
+        "label": "Halifax, NS",
+        "value": "608 km to the 2018-11-15 08:02:44 UTC peak · centre 44.649°, -63.575°",
+        "url": "https://coolcode.ca/fireballledger/?near=halifax&km=700#nearby"
+      },
+      {
+        "label": "Charlottetown, PE",
+        "value": "678 km to the 2018-11-15 08:02:44 UTC peak · centre 46.23459°, -63.1256°",
+        "url": "https://coolcode.ca/fireballledger/?near=charlottetown&km=700#nearby"
+      },
+      {
+        "label": "Fredericton, NB",
+        "value": "533 km to the 1994-06-15 00:02:27 UTC peak · centre 45.94541°, -66.66558°",
+        "url": "https://coolcode.ca/fireballledger/?near=fredericton&km=600#nearby"
+      },
+      {
+        "label": "St. John’s, NL",
+        "value": "266 km to the 2024-05-15 12:48:27 UTC peak · centre 47.56494°, -52.70931°",
+        "url": "https://coolcode.ca/fireballledger/?near=st-johns&km=500#nearby"
+      },
+      {
+        "label": "City centres",
+        "value": "Nightfinder gazetteer, including GeoNames under CC BY 4.0",
+        "url": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/centres.mjs"
+      }
+    ],
+    "record": "https://coolcode.ca/fireballledger/canadian-fireball-distances/",
+    "source": "https://cneos.jpl.nasa.gov/fireballs/",
+    "publisher": "NASA/JPL CNEOS",
+    "snapshot": "Fireball Ledger · NASA/JPL capture 2026-11-30 · 1,074 reports from 1988-04-15 to 2026-10-04. Sensor coverage is incomplete.",
+    "input": "https://raw.githubusercontent.com/jsdyer/fireballledger/849344edaf8ebccacfbc53be1c3ac3192d8f9002/web/data/captures/20261130T232833Z.json"
+  }
+]

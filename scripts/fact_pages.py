@@ -8,6 +8,13 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "ages": "Compare the numbers of children and seniors in Canadian communities using Statistics Canada’s annual population estimates.",
+    "airports": "Follow passenger traffic at Canadian airports and compare monthly security screening counts with other airports.",
+    "cheques": "See which federal payments still went out on paper and how the cheque count compares with the dollars paid.",
+    "fireballs": "Compare the times, locations, heights and speeds of bright meteors in NASA’s fireball records.",
+    "names": "Find ties, long runs at number one and changes in the popularity of Canadian baby names.",
+    "parks": "Compare visits to national parks, historic sites and canals across 25 years of Parks Canada attendance records.",
+    "schools": "Look inside historic British Columbia school records and compare enrolment, attendance and spending.",
     "buses": "See how Metro Vancouver bus loads shift by direction and compare annual boardings in TransLink’s records.",
     "early-internet": "Trace the arrival of dial-up networks and high-speed internet through Canadian libraries and community networks.",
     "fungi": "Compare seasonal patterns in licensed iNaturalist fungi observations around five Canadian cities.",
@@ -27,6 +34,13 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 TOPIC_STARTERS = {
+    "ages": "ages-two-coasts",
+    "airports": "airports-winnipeg-halifax",
+    "cheques": "cheques-oas",
+    "parks": "parks-northern-tie",
+    "fireballs": "fireballs-distant-peaks",
+    "names": "names-emma-emily",
+    "schools": "schools-per-pupil",
     "buses": "buses-r4-and-49",
     "tuition": "tuition-nursing-gap-2025",
     "hospitality": "hospitality-2024-service-gap",
@@ -304,9 +318,9 @@ def write_fact_pages(stage, root):
         directory.mkdir(exist_ok=True)
         (directory / "index.html").write_text(page, encoding="utf-8")
 
-    lead = collections.get("postmarks", collections.get("space", bank))[0]
+    lead = next((row for row in bank if row["id"] == "ages-terrace-tie"), bank[0])
     sample = bank[-1]
-    write("", "Interesting facts from public data · CoolCode", "Search facts from Canadian postal history, winter roads, tuition, wildlife, exoplanets and more. Check the original records or try a five-question quiz.", landing(collections, lead))
+    write("", "Interesting facts from public data · CoolCode", "Discover surprising facts about Canada, from baby names and national parks to airports and winter roads. Check the source or try a five-question quiz.", landing(collections, lead))
     write("quiz", "Public data quiz · Five questions with verified answers · CoolCode", "Test your knowledge with five questions based on actual measurements and published records. Every answer links to the figures and their original source.", quiz_page(collections, sample))
     for slug, rows in collections.items():
         write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows))

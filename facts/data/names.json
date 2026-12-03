@@ -1,0 +1,382 @@
+[
+  {
+    "id": "names-mary",
+    "title": "Mary held first place for decades",
+    "fact": "Mary topped Nova Scotia’s list of baby girls’ names every year from 1920 through 1964. That’s 45 years in a row.",
+    "method": "Follow Mary’s rank from the first year of the provincial list. Count both endpoints. Mary slipped to second in 1965.",
+    "question": "Starting in 1920, how many consecutive years did Mary rank first among Nova Scotia baby girls?",
+    "answer": "45",
+    "options": [
+      "15",
+      "25",
+      "65",
+      "45"
+    ],
+    "evidence": [
+      {
+        "label": "Mary · girls · 1920",
+        "value": "639 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Mary&area=nova-scotia&sex=F"
+      },
+      {
+        "label": "Mary · girls · 1964",
+        "value": "280 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Mary&area=nova-scotia&sex=F"
+      },
+      {
+        "label": "Mary · girls · 1965",
+        "value": "194 · rank 2",
+        "url": "https://coolcode.ca/namewaves/?name=Mary&area=nova-scotia&sex=F"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=Mary&area=nova-scotia&sex=F",
+    "source": "https://data.novascotia.ca/Population-and-Demographics/NS-Top-Twenty-Baby-Names-1920-Current/emf8-vmuy",
+    "publisher": "Government of Nova Scotia",
+    "snapshot": "Nova Scotia Vital Statistics, Top Twenty Baby Names · Name Waves checked 2026-12-01 · Mary in names/68.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-emma-emily",
+    "title": "The same two names tied twice",
+    "fact": "Emma and Emily tied for Nova Scotia’s top girls’ name in 1999 with 122 babies each. They tied for first again in 2002 with 121 each.",
+    "method": "Match the years in the two provincial top-twenty lists. Keep years when both names rank first with identical counts.",
+    "question": "Which girls’ name tied Emily for first place in Nova Scotia in both 1999 and 2002?",
+    "answer": "Emma",
+    "options": [
+      "Emma",
+      "Ava",
+      "Olivia",
+      "Ella"
+    ],
+    "evidence": [
+      {
+        "label": "Emma · girls · 1999",
+        "value": "122 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Emma&area=nova-scotia&sex=F"
+      },
+      {
+        "label": "Emily · girls · 1999",
+        "value": "122 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Emily&area=nova-scotia&sex=F"
+      },
+      {
+        "label": "Emma · girls · 2002",
+        "value": "121 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Emma&area=nova-scotia&sex=F"
+      },
+      {
+        "label": "Emily · girls · 2002",
+        "value": "121 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Emily&area=nova-scotia&sex=F"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=Emma&area=nova-scotia&sex=F",
+    "source": "https://data.novascotia.ca/Population-and-Demographics/NS-Top-Twenty-Baby-Names-1920-Current/emf8-vmuy",
+    "publisher": "Government of Nova Scotia",
+    "snapshot": "Nova Scotia Vital Statistics, Top Twenty Baby Names · Name Waves checked 2026-12-01 · Emma in names/06.json, Emily in names/a3.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-robert",
+    "title": "A tie, a pause and a 22-year run",
+    "fact": "John and Robert tied for BC’s top boys’ name in 1935 at 282 babies each. Robert then ranked first every year from 1937 through 1958.",
+    "method": "Compare the two 1935 counts. Follow Robert’s rank through 1936 and the next 22 years. The BC series publishes counts of five or more.",
+    "question": "Which boys’ name ranked first in British Columbia every year from 1937 through 1958?",
+    "answer": "Robert",
+    "options": [
+      "William",
+      "Robert",
+      "David",
+      "John"
+    ],
+    "evidence": [
+      {
+        "label": "John · boys · 1935",
+        "value": "282 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=John&area=british-columbia&sex=M"
+      },
+      {
+        "label": "Robert · boys · 1935",
+        "value": "282 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Robert&area=british-columbia&sex=M"
+      },
+      {
+        "label": "Robert · boys · 1936",
+        "value": "287 · rank 2",
+        "url": "https://coolcode.ca/namewaves/?name=Robert&area=british-columbia&sex=M"
+      },
+      {
+        "label": "Robert · boys · 1937",
+        "value": "341 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Robert&area=british-columbia&sex=M"
+      },
+      {
+        "label": "Robert · boys · 1958",
+        "value": "862 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Robert&area=british-columbia&sex=M"
+      },
+      {
+        "label": "Robert · boys · 1959",
+        "value": "816 · rank 2",
+        "url": "https://coolcode.ca/namewaves/?name=Robert&area=british-columbia&sex=M"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=John&area=british-columbia&sex=M",
+    "source": "https://catalogue.data.gov.bc.ca/dataset/most-popular-boys-names-for-the-past-100-years",
+    "publisher": "British Columbia Vital Statistics Agency",
+    "snapshot": "BC Vital Statistics Agency, historical baby names · Name Waves checked 2026-12-01 · John in names/1c.json, Robert in names/85.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-charlotte",
+    "title": "A higher rank with fewer babies",
+    "fact": "Charlotte ranked first among Canadian girls born in 2025, even though 284 fewer babies received the name than in 2019, when it ranked second.",
+    "method": "Subtract the 2025 count from the 2019 count. The rank compares each name with others in the same year. Statistics Canada groups accented spellings with unaccented ones and estimates some small Québec counts.",
+    "question": "Which name went from second among Canadian girls in 2019 to first in 2025 despite a lower count?",
+    "answer": "Charlotte",
+    "options": [
+      "Charlotte",
+      "Olivia",
+      "Emma",
+      "Sophia"
+    ],
+    "evidence": [
+      {
+        "label": "Charlotte · girls · 2019",
+        "value": "1,786 · rank 2",
+        "url": "https://coolcode.ca/namewaves/?name=Charlotte&area=canada&sex=F"
+      },
+      {
+        "label": "Charlotte · girls · 2025",
+        "value": "1,502 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Charlotte&area=canada&sex=F"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=Charlotte&area=canada&sex=F",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014701",
+    "publisher": "Statistics Canada",
+    "snapshot": "Statistics Canada, Table 17-10-0147-01 · Name Waves checked 2026-12-01 · Charlotte in names/85.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-violet",
+    "title": "Violet climbed more than a thousand places",
+    "fact": "Violet rose from rank 1,171 among Canadian girls in 1991 to rank 12 in 2025. The count went from 14 to 759 babies.",
+    "method": "Compare the first and last years of the national table. Subtract the later rank from the earlier one for a climb of 1,159 places. Statistics Canada groups accented spellings with unaccented ones and estimates some small Québec counts.",
+    "question": "Where did Violet rank among Canadian girls born in 2025 after placing outside the top 1,000 in 1991?",
+    "answer": "12",
+    "options": [
+      "12",
+      "112",
+      "52",
+      "2"
+    ],
+    "evidence": [
+      {
+        "label": "Violet · girls · 1991",
+        "value": "14 · rank 1,171",
+        "url": "https://coolcode.ca/namewaves/?name=Violet&area=canada&sex=F"
+      },
+      {
+        "label": "Violet · girls · 2025",
+        "value": "759 · rank 12",
+        "url": "https://coolcode.ca/namewaves/?name=Violet&area=canada&sex=F"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=Violet&area=canada&sex=F",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014701",
+    "publisher": "Statistics Canada",
+    "snapshot": "Statistics Canada, Table 17-10-0147-01 · Name Waves checked 2026-12-01 · Violet in names/35.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-river",
+    "title": "One peak year for River",
+    "fact": "In Canada’s 1991–2025 baby name records, River peaked in 2021 for both girls and boys. That year, 172 girls and 279 boys received the name.",
+    "method": "Find the largest published annual count separately in the girls’ and boys’ histories. Leave gaps out of both comparisons. Statistics Canada groups accented spellings with unaccented ones and estimates some small Québec counts.",
+    "question": "When did River peak in both Canadian baby name series covering 1991–2025?",
+    "answer": "2021",
+    "options": [
+      "2011",
+      "2021",
+      "2025",
+      "2001"
+    ],
+    "evidence": [
+      {
+        "label": "River · girls · 2021",
+        "value": "172 · rank 165",
+        "url": "https://coolcode.ca/namewaves/?name=River&area=canada&sex=F"
+      },
+      {
+        "label": "River · boys · 2021",
+        "value": "279 · rank 128",
+        "url": "https://coolcode.ca/namewaves/?name=River&area=canada&sex=M"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=River&area=canada&sex=F",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014701",
+    "publisher": "Statistics Canada",
+    "snapshot": "Statistics Canada, Table 17-10-0147-01 · Name Waves checked 2026-12-01 · River in names/9c.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-jeffrey-taylor",
+    "title": "Jeffrey met Taylor at the same rank",
+    "fact": "Canada recorded 22 baby boys named Jeffrey and 22 named Taylor in 2025. In 1991, 1,034 boys were named Jeffrey, exactly 47 times the 2025 count.",
+    "method": "Compare the two boys’ counts and their shared rank of 1,127 in 2025. Divide Jeffrey’s 1991 count by its 2025 count to get 47. Statistics Canada groups accented spellings with unaccented ones and estimates some small Québec counts.",
+    "question": "How many times as many Canadian boys were named Jeffrey in 1991 as in 2025?",
+    "answer": "47 times",
+    "options": [
+      "7 times",
+      "47 times",
+      "97 times",
+      "17 times"
+    ],
+    "evidence": [
+      {
+        "label": "Jeffrey · boys · 1991",
+        "value": "1,034 · rank 47",
+        "url": "https://coolcode.ca/namewaves/?name=Jeffrey&area=canada&sex=M"
+      },
+      {
+        "label": "Jeffrey · boys · 2025",
+        "value": "22 · rank 1,127",
+        "url": "https://coolcode.ca/namewaves/?name=Jeffrey&area=canada&sex=M"
+      },
+      {
+        "label": "Taylor · boys · 2025",
+        "value": "22 · rank 1,127",
+        "url": "https://coolcode.ca/namewaves/?name=Taylor&area=canada&sex=M"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=Jeffrey&area=canada&sex=M",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014701",
+    "publisher": "Statistics Canada",
+    "snapshot": "Statistics Canada, Table 17-10-0147-01 · Name Waves checked 2026-12-01 · Jeffrey in names/b2.json, Taylor in names/6c.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-elsa",
+    "title": "A sharp peak for Elsa",
+    "fact": "Canada recorded 104 girls named Elsa in 2013, 247 in 2014 and 154 in 2015. The middle year was its 1991–2025 high.",
+    "method": "Find the largest published count for Elsa in the Canadian girls’ series and compare the years on either side. The records do not say why parents chose a name. Statistics Canada groups accented spellings with unaccented ones and estimates some small Québec counts.",
+    "question": "In what year did Canada record its highest published count of girls named Elsa in the 1991–2025 series?",
+    "answer": "2014",
+    "options": [
+      "2004",
+      "2024",
+      "1994",
+      "2014"
+    ],
+    "evidence": [
+      {
+        "label": "Elsa · girls · 2013",
+        "value": "104 · rank 315",
+        "url": "https://coolcode.ca/namewaves/?name=Elsa&area=canada&sex=F"
+      },
+      {
+        "label": "Elsa · girls · 2014",
+        "value": "247 · rank 126",
+        "url": "https://coolcode.ca/namewaves/?name=Elsa&area=canada&sex=F"
+      },
+      {
+        "label": "Elsa · girls · 2015",
+        "value": "154 · rank 207",
+        "url": "https://coolcode.ca/namewaves/?name=Elsa&area=canada&sex=F"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=Elsa&area=canada&sex=F",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014701",
+    "publisher": "Statistics Canada",
+    "snapshot": "Statistics Canada, Table 17-10-0147-01 · Name Waves checked 2026-12-01 · Elsa in names/57.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-summer-autumn",
+    "title": "Two seasons traded places",
+    "fact": "In 2015, Canada recorded 111 more baby girls named Autumn than Summer. In 2025, Summer led Autumn by 110.",
+    "method": "Subtract the smaller count from the larger in each year. Summer and Autumn are first names here. The table does not give the season of birth. Statistics Canada groups accented spellings with unaccented ones and estimates some small Québec counts.",
+    "question": "Which girls’ name trailed Autumn by 111 in Canada in 2015 and led it by 110 in 2025?",
+    "answer": "Summer",
+    "options": [
+      "Summer",
+      "April",
+      "June",
+      "Winter"
+    ],
+    "evidence": [
+      {
+        "label": "Autumn · girls · 2015",
+        "value": "313 · rank 93",
+        "url": "https://coolcode.ca/namewaves/?name=Autumn&area=canada&sex=F"
+      },
+      {
+        "label": "Summer · girls · 2015",
+        "value": "202 · rank 148",
+        "url": "https://coolcode.ca/namewaves/?name=Summer&area=canada&sex=F"
+      },
+      {
+        "label": "Autumn · girls · 2025",
+        "value": "183 · rank 149",
+        "url": "https://coolcode.ca/namewaves/?name=Autumn&area=canada&sex=F"
+      },
+      {
+        "label": "Summer · girls · 2025",
+        "value": "293 · rank 82",
+        "url": "https://coolcode.ca/namewaves/?name=Summer&area=canada&sex=F"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=Autumn&area=canada&sex=F",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014701",
+    "publisher": "Statistics Canada",
+    "snapshot": "Statistics Canada, Table 17-10-0147-01 · Name Waves checked 2026-12-01 · Autumn in names/cc.json, Summer in names/38.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  },
+  {
+    "id": "names-sophia-sofia",
+    "title": "What if two spellings counted together?",
+    "fact": "Canada counted Sophia and Sofia separately in 2025. Together they totalled 2,131 girls, 629 more than Charlotte, the top single name.",
+    "method": "Add Sophia and Sofia, then subtract Charlotte. This hypothetical sum combines only those two spellings. The published rankings keep them separate. Statistics Canada groups accented spellings with unaccented ones and estimates some small Québec counts.",
+    "question": "How many Canadian girls born in 2025 received either Sophia or Sofia as their first name?",
+    "answer": "2,131",
+    "options": [
+      "1,502",
+      "3,131",
+      "2,131",
+      "1,131"
+    ],
+    "evidence": [
+      {
+        "label": "Sophia · girls · 2025",
+        "value": "1,134 · rank 4",
+        "url": "https://coolcode.ca/namewaves/?name=Sophia&area=canada&sex=F"
+      },
+      {
+        "label": "Sofia · girls · 2025",
+        "value": "997 · rank 6",
+        "url": "https://coolcode.ca/namewaves/?name=Sofia&area=canada&sex=F"
+      },
+      {
+        "label": "Charlotte · girls · 2025",
+        "value": "1,502 · rank 1",
+        "url": "https://coolcode.ca/namewaves/?name=Charlotte&area=canada&sex=F"
+      }
+    ],
+    "topic": "Baby names",
+    "record": "https://coolcode.ca/namewaves/?name=Sophia&area=canada&sex=F",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014701",
+    "publisher": "Statistics Canada",
+    "snapshot": "Statistics Canada, Table 17-10-0147-01 · Name Waves checked 2026-12-01 · Sophia in names/45.json, Sofia in names/b4.json, Charlotte in names/85.json",
+    "input": "https://github.com/jsdyer/namewaves/tree/0af339326c9afc2403f10c0c0283da7871718984/web/data"
+  }
+]

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "parks-northern-tie",
+    "topic": "Parks and historic sites",
+    "title": "A tie in the Northwest Territories",
+    "fact": "Aulavik and Tuktut Nogait national parks each recorded exactly 14 visits in 2025–26.",
+    "method": "Compare the two national park rows in the same annual attendance file. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "How many visits did Parks Canada record at each of Aulavik and Tuktut Nogait in 2025–26?",
+    "answer": "14",
+    "options": [
+      "14",
+      "1,400",
+      "140",
+      "1,040"
+    ],
+    "evidence": [
+      {
+        "label": "Aulavik National Park · 2025–26",
+        "value": "14 visits",
+        "url": "https://coolcode.ca/parkvisits/places/aulavik-national-park/"
+      },
+      {
+        "label": "Tuktut Nogait National Park · 2025–26",
+        "value": "14 visits",
+        "url": "https://coolcode.ca/parkvisits/places/tuktut-nogait-national-park/"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/aulavik-national-park/",
+    "source": "https://open.canada.ca/data/dataset/1e2bd6b2-d6c7-415b-8c95-f5f6b2459759/resource/73609a87-77f6-4a69-bd96-b8e3f3451aa7/download/parks-canada-attendance-2025_26.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-citadel-million",
+    "topic": "Parks and historic sites",
+    "title": "The Citadel passes a million",
+    "fact": "Halifax Citadel recorded 1,088,705 visits in 2025–26, its first million-visit year in the Parks Canada series starting in 2001–02.",
+    "method": "Find the first annual count of at least one million. The highest earlier count was 913,514 in 2024–25. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "Starting in 2001–02, which was the first fiscal year with a million recorded visits to Halifax Citadel?",
+    "answer": "2025–26",
+    "options": [
+      "2023–24",
+      "2007–08",
+      "2025–26",
+      "2017–18"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax Citadel National Historic Site · 2025–26",
+        "value": "1,088,705 visits",
+        "url": "https://coolcode.ca/parkvisits/places/halifax-citadel-national-historic-site/"
+      },
+      {
+        "label": "Halifax Citadel National Historic Site · 2024–25",
+        "value": "913,514 visits",
+        "url": "https://coolcode.ca/parkvisits/places/halifax-citadel-national-historic-site/"
+      },
+      {
+        "label": "Parks Canada attendance file",
+        "value": "Includes 2024–25 (CSV)",
+        "url": "https://open.canada.ca/data/dataset/59fb63af-67ae-4495-9c05-d121360aaeb4/resource/35f76db5-3080-4b99-a343-884c221c9487/download/parks-canada-attendance-2024_25.csv"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/halifax-citadel-national-historic-site/",
+    "source": "https://open.canada.ca/data/dataset/1e2bd6b2-d6c7-415b-8c95-f5f6b2459759/resource/73609a87-77f6-4a69-bd96-b8e3f3451aa7/download/parks-canada-attendance-2025_26.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-banff-daily",
+    "topic": "Parks and historic sites",
+    "title": "What a quarter century looks like per day",
+    "fact": "Banff National Park logged 89,127,309 visits from April 2001 through March 2026. That averages 9,761 visits per calendar day.",
+    "method": "Sum all 25 annual counts and divide by 9,131 calendar days, including leap days. Round to the nearest visit. Actual daily attendance varies. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "About how many visits per calendar day did Banff National Park average from April 2001 through March 2026?",
+    "answer": "9,761",
+    "options": [
+      "976",
+      "9,761",
+      "24,400",
+      "4,120"
+    ],
+    "evidence": [
+      {
+        "label": "Banff National Park · 2025–26",
+        "value": "4,558,171 visits",
+        "url": "https://coolcode.ca/parkvisits/places/banff-national-park/"
+      },
+      {
+        "label": "Banff National Park · 2001–02",
+        "value": "3,106,470 visits",
+        "url": "https://coolcode.ca/parkvisits/places/banff-national-park/"
+      },
+      {
+        "label": "All 25 years",
+        "value": "89,127,309 visits over 9,131 days",
+        "url": "https://coolcode.ca/parkvisits/places/banff-national-park/"
+      },
+      {
+        "label": "Parks Canada attendance file",
+        "value": "Includes 2001–02 (CSV)",
+        "url": "https://open.canada.ca/data/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb/resource/00d4c87a-5116-483f-8d99-66a263689940/download/parks-canada-attendance-2001_02-to-2018_19.csv"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/banff-national-park/",
+    "source": "https://open.canada.ca/data/dataset/1e2bd6b2-d6c7-415b-8c95-f5f6b2459759/resource/73609a87-77f6-4a69-bd96-b8e3f3451aa7/download/parks-canada-attendance-2025_26.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-bruce-edges-ahead",
+    "topic": "Parks and historic sites",
+    "title": "Two parks near Tobermory change places",
+    "fact": "In 2011–12, Bruce Peninsula National Park edged Fathom Five by 1,190 visits, its first lead in the Parks Canada series starting in 2001–02.",
+    "method": "Compare the two annual series in order. In the first year Bruce Peninsula led, subtract Fathom Five’s count from Bruce Peninsula’s. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "How many more visits did Bruce Peninsula National Park record than Fathom Five National Marine Park in 2011–12?",
+    "answer": "1,190",
+    "options": [
+      "11,900",
+      "119",
+      "1,190",
+      "119,000"
+    ],
+    "evidence": [
+      {
+        "label": "Bruce Peninsula National Park · 2011–12",
+        "value": "244,139 visits",
+        "url": "https://coolcode.ca/parkvisits/places/bruce-peninsula-national-park/"
+      },
+      {
+        "label": "Fathom Five National Marine Park · 2011–12",
+        "value": "242,949 visits",
+        "url": "https://coolcode.ca/parkvisits/places/fathom-five-national-marine-park/"
+      },
+      {
+        "label": "Bruce Peninsula National Park · 2010–11",
+        "value": "224,149 visits",
+        "url": "https://coolcode.ca/parkvisits/places/bruce-peninsula-national-park/"
+      },
+      {
+        "label": "Fathom Five National Marine Park · 2010–11",
+        "value": "238,474 visits",
+        "url": "https://coolcode.ca/parkvisits/places/fathom-five-national-marine-park/"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/bruce-peninsula-national-park/",
+    "source": "https://open.canada.ca/data/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb/resource/00d4c87a-5116-483f-8d99-66a263689940/download/parks-canada-attendance-2001_02-to-2018_19.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-grasslands-growth",
+    "topic": "Parks and historic sites",
+    "title": "A change on the Saskatchewan prairie",
+    "fact": "Grasslands National Park recorded 6,773 visits in 2001–02 and 22,270 in 2025–26, about 3.3 times as many.",
+    "method": "Divide the final annual count by the initial count and round to one decimal place. The intervening years include declines. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "How many times its 2001–02 visit count did Grasslands National Park record in 2025–26?",
+    "answer": "About 3.3 times",
+    "options": [
+      "About 1.3 times",
+      "About 5.6 times",
+      "About 3.3 times",
+      "About 2.1 times"
+    ],
+    "evidence": [
+      {
+        "label": "Grasslands National Park · 2025–26",
+        "value": "22,270 visits",
+        "url": "https://coolcode.ca/parkvisits/places/grasslands-national-park/"
+      },
+      {
+        "label": "Grasslands National Park · 2001–02",
+        "value": "6,773 visits",
+        "url": "https://coolcode.ca/parkvisits/places/grasslands-national-park/"
+      },
+      {
+        "label": "Parks Canada attendance file",
+        "value": "Includes 2001–02 (CSV)",
+        "url": "https://open.canada.ca/data/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb/resource/00d4c87a-5116-483f-8d99-66a263689940/download/parks-canada-attendance-2001_02-to-2018_19.csv"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/grasslands-national-park/",
+    "source": "https://open.canada.ca/data/dataset/1e2bd6b2-d6c7-415b-8c95-f5f6b2459759/resource/73609a87-77f6-4a69-bd96-b8e3f3451aa7/download/parks-canada-attendance-2025_26.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-canal-reversal",
+    "topic": "Parks and historic sites",
+    "title": "Two canals trade the lead",
+    "fact": "The Rideau Canal led the Lachine Canal by 800,867 recorded visits in 2001–02. In 2025–26, Lachine led by 604,214.",
+    "method": "Compare the two historic sites at each endpoint. These figures describe site attendance and cannot be used to count boats through the locks. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "Which canal historic site trailed the Rideau Canal in recorded visits in 2001–02 but led it by 2025–26?",
+    "answer": "Lachine Canal",
+    "options": [
+      "Lachine Canal",
+      "Sault Ste. Marie Canal",
+      "Chambly Canal",
+      "Saint-Ours Canal"
+    ],
+    "evidence": [
+      {
+        "label": "Lachine Canal National Historic Site · 2025–26",
+        "value": "1,492,668 visits",
+        "url": "https://coolcode.ca/parkvisits/places/lachine-canal-national-historic-site/"
+      },
+      {
+        "label": "Rideau Canal National Historic Site · 2025–26",
+        "value": "888,454 visits",
+        "url": "https://coolcode.ca/parkvisits/places/rideau-canal-national-historic-site/"
+      },
+      {
+        "label": "Lachine Canal National Historic Site · 2001–02",
+        "value": "607,832 visits",
+        "url": "https://coolcode.ca/parkvisits/places/lachine-canal-national-historic-site/"
+      },
+      {
+        "label": "Rideau Canal National Historic Site · 2001–02",
+        "value": "1,408,699 visits",
+        "url": "https://coolcode.ca/parkvisits/places/rideau-canal-national-historic-site/"
+      },
+      {
+        "label": "Parks Canada attendance file",
+        "value": "Includes 2001–02 (CSV)",
+        "url": "https://open.canada.ca/data/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb/resource/00d4c87a-5116-483f-8d99-66a263689940/download/parks-canada-attendance-2001_02-to-2018_19.csv"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/lachine-canal-national-historic-site/",
+    "source": "https://open.canada.ca/data/dataset/1e2bd6b2-d6c7-415b-8c95-f5f6b2459759/resource/73609a87-77f6-4a69-bd96-b8e3f3451aa7/download/parks-canada-attendance-2025_26.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-fort-langley-peak",
+    "topic": "Parks and historic sites",
+    "title": "Fort Langley’s standout year",
+    "fact": "Fort Langley National Historic Site recorded 180,517 visits in 2017–18, 77,136 more than its next busiest year from 2001–02 through 2025–26.",
+    "method": "Sort all 25 annual counts from highest to lowest and subtract the second count from the first. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "Which fiscal year brought the most recorded visits to Fort Langley National Historic Site from 2001–02 through 2025–26?",
+    "answer": "2017–18",
+    "options": [
+      "2001–02",
+      "2017–18",
+      "2025–26",
+      "2019–20"
+    ],
+    "evidence": [
+      {
+        "label": "Fort Langley National Historic Site · 2017–18",
+        "value": "180,517 visits",
+        "url": "https://coolcode.ca/parkvisits/places/fort-langley-national-historic-site/"
+      },
+      {
+        "label": "Fort Langley National Historic Site · 2019–20",
+        "value": "103,381 visits",
+        "url": "https://coolcode.ca/parkvisits/places/fort-langley-national-historic-site/"
+      },
+      {
+        "label": "Parks Canada attendance file",
+        "value": "Includes 2019–20 (CSV)",
+        "url": "https://open.canada.ca/data/dataset/96d26ef3-bf21-4ea5-a9c9-80b909fbcbc2/resource/77acd8a2-1b71-4bda-bbd1-894880255cf1/download/parks-canada-attendance-2019-20.csv"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/fort-langley-national-historic-site/",
+    "source": "https://open.canada.ca/data/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb/resource/00d4c87a-5116-483f-8d99-66a263689940/download/parks-canada-attendance-2001_02-to-2018_19.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-wood-buffalo-peak",
+    "topic": "Parks and historic sites",
+    "title": "An unusual peak year",
+    "fact": "Wood Buffalo National Park’s busiest year in the 2001–02 to 2025–26 series was 2020–21, with 4,481 recorded visits.",
+    "method": "Compare all 25 annual counts. The two largest are shown below. The attendance table alone cannot explain the peak. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "Which of these national parks peaked at 4,481 visits in 2020–21 in the 2001–02 to 2025–26 series?",
+    "answer": "Wood Buffalo",
+    "options": [
+      "Fundy",
+      "Banff",
+      "Wood Buffalo",
+      "Prince Edward Island"
+    ],
+    "evidence": [
+      {
+        "label": "Wood Buffalo National Park · 2020–21",
+        "value": "4,481 visits",
+        "url": "https://coolcode.ca/parkvisits/places/wood-buffalo-national-park/"
+      },
+      {
+        "label": "Wood Buffalo National Park · 2017–18",
+        "value": "4,162 visits",
+        "url": "https://coolcode.ca/parkvisits/places/wood-buffalo-national-park/"
+      },
+      {
+        "label": "Parks Canada attendance file",
+        "value": "Includes 2017–18 (CSV)",
+        "url": "https://open.canada.ca/data/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb/resource/00d4c87a-5116-483f-8d99-66a263689940/download/parks-canada-attendance-2001_02-to-2018_19.csv"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/wood-buffalo-national-park/",
+    "source": "https://open.canada.ca/data/dataset/bcc90275-e139-4c2a-99ee-1c52e04a856f/resource/32334e09-a041-4a5a-a2e5-70c26485d586/download/parks-canada-attendance-2020_21.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-new-brunswick-gap",
+    "topic": "Parks and historic sites",
+    "title": "The closest year in New Brunswick",
+    "fact": "Fundy National Park recorded more visits than Kouchibouguac every year from 2001–02 to 2025–26. The smallest gap was 19,632 visits in 2023–24.",
+    "method": "Subtract Kouchibouguac’s annual count from Fundy’s in every year. All differences are positive. Select the smallest. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "When were the recorded visit counts for Fundy and Kouchibouguac national parks closest from 2001–02 through 2025–26?",
+    "answer": "2023–24",
+    "options": [
+      "2017–18",
+      "2001–02",
+      "2025–26",
+      "2023–24"
+    ],
+    "evidence": [
+      {
+        "label": "Fundy National Park · 2023–24",
+        "value": "271,511 visits",
+        "url": "https://coolcode.ca/parkvisits/places/fundy-national-park/"
+      },
+      {
+        "label": "Kouchibouguac National Park · 2023–24",
+        "value": "251,879 visits",
+        "url": "https://coolcode.ca/parkvisits/places/kouchibouguac-national-park/"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/fundy-national-park/",
+    "source": "https://open.canada.ca/data/dataset/f3288c4d-a273-440e-8693-268ce876fec1/resource/7f58c813-9a00-4223-b142-ef9aa9099681/download/parks-canada-attendance-2023_24.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  },
+  {
+    "id": "parks-cape-spear",
+    "topic": "Parks and historic sites",
+    "title": "A Newfoundland lighthouse draws a crowd",
+    "fact": "Cape Spear Lighthouse National Historic Site recorded 81,064 visits in 2018–19, its highest count from 2001–02 through 2025–26.",
+    "method": "Find the maximum in the 25 annual counts for the historic site. The site count does not tell us how many people entered the lighthouse itself. Parks Canada counts visits, including repeats, in April–March fiscal years. Counting methods can vary by site and year.",
+    "question": "Which Newfoundland historic site recorded 81,064 visits in 2018–19?",
+    "answer": "Cape Spear Lighthouse",
+    "options": [
+      "Cape Spear Lighthouse",
+      "Red Bay",
+      "Signal Hill",
+      "Castle Hill"
+    ],
+    "evidence": [
+      {
+        "label": "Cape Spear Lighthouse National Historic Site · 2018–19",
+        "value": "81,064 visits",
+        "url": "https://coolcode.ca/parkvisits/places/cape-spear-lighthouse-national-historic-site/"
+      },
+      {
+        "label": "Cape Spear Lighthouse National Historic Site · 2025–26",
+        "value": "54,737 visits",
+        "url": "https://coolcode.ca/parkvisits/places/cape-spear-lighthouse-national-historic-site/"
+      },
+      {
+        "label": "Parks Canada attendance file",
+        "value": "Includes 2025–26 (CSV)",
+        "url": "https://open.canada.ca/data/dataset/1e2bd6b2-d6c7-415b-8c95-f5f6b2459759/resource/73609a87-77f6-4a69-bd96-b8e3f3451aa7/download/parks-canada-attendance-2025_26.csv"
+      }
+    ],
+    "record": "https://coolcode.ca/parkvisits/places/cape-spear-lighthouse-national-historic-site/",
+    "source": "https://open.canada.ca/data/dataset/eaa1ff9c-a07c-4292-911c-612f39d81afb/resource/00d4c87a-5116-483f-8d99-66a263689940/download/parks-canada-attendance-2001_02-to-2018_19.csv",
+    "publisher": "Parks Canada",
+    "snapshot": "Park Visits · 2001–02 to 2025–26 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/parkvisits/e859257027ad4eb4c501ac59fe00b8e5b8d36b8f/web/data/edition.json"
+  }
+]

@@ -1,0 +1,226 @@
+[
+  {
+    "id": "cheques-oas",
+    "topic": "Federal paper cheques",
+    "title": "More pensions, fewer envelopes",
+    "fact": "Old Age Security issued 1,430,319 more payments in October 2026 than in October 2018, yet it sent 53,141 fewer paper cheques.",
+    "question": "How many fewer Old Age Security cheques were issued in October 2026 than in October 2018?",
+    "answer": "53,141",
+    "options": [
+      "53,141",
+      "5,314",
+      "153,141",
+      "23,141"
+    ],
+    "method": "Subtract the October 2018 total from the October 2026 total. Reverse the subtraction for the drop in cheques. Counts refer to domestic payments. One person can receive multiple payments.",
+    "evidence": [
+      {
+        "label": "Old Age Security (OAS) · 2026-10 · CSV row 20,480",
+        "value": "172,555 cheques among 7,554,966 payments. Cheques totalled $166,052,000.71 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=014-3020000000&second=&period=2026-10&measure=count&window=all"
+      },
+      {
+        "label": "Old Age Security (OAS) · 2018-10 · CSV row 1,135",
+        "value": "225,696 cheques among 6,124,647 payments. Cheques totalled $169,108,797.80 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=014-3020000000&second=&period=2018-10&measure=count&window=all"
+      }
+    ],
+    "record": "https://coolcode.ca/paperchequetrail/?first=014-3020000000&second=&period=2026-10&measure=count&window=all",
+    "source": "https://open.canada.ca/data/en/dataset/e19d7468-6f95-475a-bcfc-4141cad76268",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Domestic Payments · 2018-04 to 2026-10 · retrieved 2026-11-19. CSV row numbers refer to this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/paperchequetrail/1327cd45c637bc45d2a11633a54507f0ce5f9a49/data/edition.json.gz"
+  },
+  {
+    "id": "cheques-gst-peak",
+    "topic": "Federal paper cheques",
+    "title": "A month of millions",
+    "fact": "Canada issued 2,429,902 GST/HST credit cheques in April 2020, the highest monthly count from April 2018 through October 2026.",
+    "question": "Which month had the most GST/HST credit cheques in Canada’s April 2018 to October 2026 records?",
+    "answer": "April 2020",
+    "options": [
+      "July 2019",
+      "January 2024",
+      "April 2020",
+      "October 2021"
+    ],
+    "method": "Rank all 103 monthly cheque counts in the GST/HST Credits series. The two largest are shown below. Counts refer to domestic payments. One person can receive multiple payments.",
+    "evidence": [
+      {
+        "label": "GST/HST Credits · 2020-04 · CSV row 4,674",
+        "value": "2,429,902 cheques among 17,134,429 payments. Cheques totalled $902,496,713.38 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=122-4332300000&second=&period=2020-04&measure=count&window=all"
+      },
+      {
+        "label": "GST/HST Credits · 2026-05 · CSV row 19,534",
+        "value": "1,827,172 cheques among 1,946,925 payments. Cheques totalled $440,226,675.79 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=122-4332300000&second=&period=2026-05&measure=count&window=all"
+      }
+    ],
+    "record": "https://coolcode.ca/paperchequetrail/?first=122-4332300000&second=&period=2020-04&measure=count&window=all",
+    "source": "https://open.canada.ca/data/en/dataset/e19d7468-6f95-475a-bcfc-4141cad76268",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Domestic Payments · 2018-04 to 2026-10 · retrieved 2026-11-19. CSV row numbers refer to this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/paperchequetrail/1327cd45c637bc45d2a11633a54507f0ce5f9a49/data/edition.json.gz"
+  },
+  {
+    "id": "cheques-cpp",
+    "topic": "Federal paper cheques",
+    "title": "A smaller share of a bigger total",
+    "fact": "Canada Pension Plan cheque counts rose from October 2018 to October 2026, even as their share of payments fell from 2.25% to 1.92%.",
+    "question": "How did the number and share of Canada Pension Plan payments by cheque change from October 2018 to October 2026?",
+    "answer": "Count rose, share fell",
+    "options": [
+      "Both rose",
+      "Count rose, share fell",
+      "Both fell",
+      "Count fell, share rose"
+    ],
+    "method": "Divide cheques by all CPP payments in each month. The total number of payments grew faster than the cheque count. Counts refer to domestic payments. One person can receive multiple payments.",
+    "evidence": [
+      {
+        "label": "Canada Pension Plan · 2026-10 · CSV row 20,481",
+        "value": "133,032 cheques among 6,921,285 payments. Cheques totalled $143,694,659.45 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=014-3030000000&second=&period=2026-10&measure=share&window=all"
+      },
+      {
+        "label": "Canada Pension Plan · 2018-10 · CSV row 1,136",
+        "value": "129,125 cheques among 5,737,400 payments. Cheques totalled $97,202,403.84 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=014-3030000000&second=&period=2018-10&measure=share&window=all"
+      }
+    ],
+    "record": "https://coolcode.ca/paperchequetrail/?first=014-3030000000&second=&period=2026-10&measure=share&window=all",
+    "source": "https://open.canada.ca/data/en/dataset/e19d7468-6f95-475a-bcfc-4141cad76268",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Domestic Payments · 2018-04 to 2026-10 · retrieved 2026-11-19. CSV row numbers refer to this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/paperchequetrail/1327cd45c637bc45d2a11633a54507f0ce5f9a49/data/edition.json.gz"
+  },
+  {
+    "id": "cheques-pei",
+    "topic": "Federal paper cheques",
+    "title": "An Island tax credit",
+    "fact": "PEI sales tax credit payments by cheque went from 301 in October 2018 to 4,404 in October 2026, about 15 times as many.",
+    "question": "About how many times the October 2018 cheque count did the PEI sales tax credit reach in October 2026?",
+    "answer": "15 times",
+    "options": [
+      "30 times",
+      "5 times",
+      "2 times",
+      "15 times"
+    ],
+    "method": "Divide the later cheque count by the earlier count. These are two October observations, so the ratio says nothing about intervening months. Counts refer to domestic payments. One person can receive multiple payments.",
+    "evidence": [
+      {
+        "label": "Prince Edward Island sales tax credit (PEISTC) · 2026-10 · CSV row 20,630",
+        "value": "4,404 cheques among 62,079 payments. Cheques totalled $833,567.01 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=122-4385000000&second=&period=2026-10&measure=count&window=all"
+      },
+      {
+        "label": "Prince Edward Island sales tax credit (PEISTC) · 2018-10 · CSV row 1,276",
+        "value": "301 cheques among 31,502 payments. Cheques totalled $76,287.90 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=122-4385000000&second=&period=2018-10&measure=count&window=all"
+      }
+    ],
+    "record": "https://coolcode.ca/paperchequetrail/?first=122-4385000000&second=&period=2026-10&measure=count&window=all",
+    "source": "https://open.canada.ca/data/en/dataset/e19d7468-6f95-475a-bcfc-4141cad76268",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Domestic Payments · 2018-04 to 2026-10 · retrieved 2026-11-19. CSV row numbers refer to this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/paperchequetrail/1327cd45c637bc45d2a11633a54507f0ce5f9a49/data/edition.json.gz"
+  },
+  {
+    "id": "cheques-corporate",
+    "topic": "Federal paper cheques",
+    "title": "Fewer cheques, more dollars",
+    "fact": "In October 2026, CRA corporate income tax cheques totalled $974 million, about 5.9 times the value of all Old Age Security cheques that month.",
+    "question": "In October 2026, how did CRA corporate income tax cheques compare with Old Age Security cheques?",
+    "answer": "Fewer cheques, higher total value",
+    "options": [
+      "Fewer cheques, lower total value",
+      "Fewer cheques, higher total value",
+      "More cheques, lower total value",
+      "More cheques, higher total value"
+    ],
+    "method": "Compare cheque counts and divide total cheque dollars in the CRA T2 series by total cheque dollars in Old Age Security. This compares payments issued by government. Counts refer to domestic payments. One person can receive multiple payments.",
+    "evidence": [
+      {
+        "label": "Corporation Income Tax (CRA T2) · 2026-10 · CSV row 20,609",
+        "value": "22,265 cheques among 38,141 payments. Cheques totalled $974,109,879.14 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=122-4311000450&second=&period=2026-10&measure=amount&window=all"
+      },
+      {
+        "label": "Old Age Security (OAS) · 2026-10 · CSV row 20,480",
+        "value": "172,555 cheques among 7,554,966 payments. Cheques totalled $166,052,000.71 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=014-3020000000&second=&period=2026-10&measure=amount&window=all"
+      }
+    ],
+    "record": "https://coolcode.ca/paperchequetrail/?first=122-4311000450&second=014-3020000000&period=2026-10&measure=amount&window=all",
+    "source": "https://open.canada.ca/data/en/dataset/e19d7468-6f95-475a-bcfc-4141cad76268",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Domestic Payments · 2018-04 to 2026-10 · retrieved 2026-11-19. CSV row numbers refer to this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/paperchequetrail/1327cd45c637bc45d2a11633a54507f0ce5f9a49/data/edition.json.gz"
+  },
+  {
+    "id": "cheques-ei",
+    "topic": "Federal paper cheques",
+    "title": "Employment Insurance on paper",
+    "fact": "Employment Insurance issued 53,088 cheques in October 2018 and 32,868 in October 2026. That’s a 38% drop in cheque count.",
+    "question": "By roughly what percentage did Employment Insurance cheque counts fall between October 2018 and October 2026?",
+    "answer": "38%",
+    "options": [
+      "8%",
+      "68%",
+      "18%",
+      "38%"
+    ],
+    "method": "Divide the decrease in cheques by the October 2018 cheque count and round to the nearest percentage point. Counts refer to domestic payments. One person can receive multiple payments.",
+    "evidence": [
+      {
+        "label": "Employment Insurance · 2026-10 · CSV row 20,494",
+        "value": "32,868 cheques among 1,683,426 payments. Cheques totalled $36,400,648.00 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=014-4910000000&second=&period=2026-10&measure=count&window=all"
+      },
+      {
+        "label": "Employment Insurance · 2018-10 · CSV row 1,146",
+        "value": "53,088 cheques among 1,561,844 payments. Cheques totalled $39,484,247.00 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=014-4910000000&second=&period=2018-10&measure=count&window=all"
+      }
+    ],
+    "record": "https://coolcode.ca/paperchequetrail/?first=014-4910000000&second=&period=2026-10&measure=count&window=all",
+    "source": "https://open.canada.ca/data/en/dataset/e19d7468-6f95-475a-bcfc-4141cad76268",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Domestic Payments · 2018-04 to 2026-10 · retrieved 2026-11-19. CSV row numbers refer to this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/paperchequetrail/1327cd45c637bc45d2a11633a54507f0ce5f9a49/data/edition.json.gz"
+  },
+  {
+    "id": "cheques-gst-share",
+    "topic": "Federal paper cheques",
+    "title": "Counting cheques and counting dollars",
+    "fact": "Paper cheques made up 0.72% of Canadian GST/HST credit payments in October 2026 but carried 1.97% of the dollars.",
+    "question": "What share of GST/HST credit dollars went out by cheque in October 2026?",
+    "answer": "1.97%",
+    "options": [
+      "9.70%",
+      "19.70%",
+      "1.97%",
+      "0.72%"
+    ],
+    "method": "Divide cheque count by payment count. Separately divide cheque value by total payment value, using unrounded cents. Counts refer to domestic payments. One person can receive multiple payments.",
+    "evidence": [
+      {
+        "label": "GST/HST Credits · 2026-10 · CSV row 20,613",
+        "value": "60,394 cheques among 8,415,137 payments. Cheques totalled $29,559,801.65 CAD.",
+        "url": "https://coolcode.ca/paperchequetrail/?first=122-4332300000&second=&period=2026-10&measure=valueShare&window=all"
+      },
+      {
+        "label": "All payment methods",
+        "value": "$1,502,815,532.25 CAD",
+        "url": "https://coolcode.ca/paperchequetrail/?first=122-4332300000&second=&period=2026-10&measure=share&window=all"
+      }
+    ],
+    "record": "https://coolcode.ca/paperchequetrail/?first=122-4332300000&second=&period=2026-10&measure=valueShare&window=all",
+    "source": "https://open.canada.ca/data/en/dataset/e19d7468-6f95-475a-bcfc-4141cad76268",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Domestic Payments · 2018-04 to 2026-10 · retrieved 2026-11-19. CSV row numbers refer to this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/paperchequetrail/1327cd45c637bc45d2a11633a54507f0ce5f9a49/data/edition.json.gz"
+  }
+]

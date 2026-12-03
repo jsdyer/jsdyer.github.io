@@ -1,0 +1,315 @@
+[
+  {
+    "id": "ages-terrace-tie",
+    "topic": "Population by age",
+    "title": "An exact tie in Terrace",
+    "fact": "In 2024, the Terrace area of BC had the same estimated number of children under 15 and people aged 65 or older. Each group numbered 3,564.",
+    "method": "Compare the two age counts in every area and year from 2001 through 2025. Terrace in 2024 was the only exact tie in 3,800 pairs. The adjacent years show the change. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "Which BC area had exactly the same estimated number of children under 15 and residents aged 65+ in 2024?",
+    "answer": "Terrace",
+    "options": [
+      "Terrace",
+      "Vernon",
+      "Nanaimo",
+      "Parksville"
+    ],
+    "evidence": [
+      {
+        "label": "Terrace (CA), British Columbia · 2024",
+        "value": "3,564 aged 0–14 · 3,564 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504965/#y2024"
+      },
+      {
+        "label": "Terrace (CA), British Columbia · 2023",
+        "value": "3,562 aged 0–14 · 3,449 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504965/#y2023"
+      },
+      {
+        "label": "Terrace (CA), British Columbia · 2025",
+        "value": "3,571 aged 0–14 · 3,697 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504965/#y2025"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/2021s0504965/#y2024",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  },
+  {
+    "id": "ages-two-coasts",
+    "topic": "Population by age",
+    "title": "The same turning point on opposite coasts",
+    "fact": "In both metro Halifax and metro Vancouver, 2015 was the first year since 2001 when the estimated population aged 65+ outnumbered children under 15.",
+    "method": "For each metro area, scan the series from 2001 for the first year with more people aged 65+ than children aged 0–14. The margins that year were 113 in Halifax and 7,458 in Vancouver. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "Starting in 2001, when did residents aged 65+ first outnumber children under 15 in both the Halifax and Vancouver metro estimates?",
+    "answer": "2015",
+    "options": [
+      "2009",
+      "2015",
+      "2021",
+      "2012"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax (CMA), Nova Scotia · 2014",
+        "value": "63,683 aged 0–14 · 61,798 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0503205/#y2014"
+      },
+      {
+        "label": "Halifax (CMA), Nova Scotia · 2015",
+        "value": "63,916 aged 0–14 · 64,029 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0503205/#y2015"
+      },
+      {
+        "label": "Vancouver (CMA), British Columbia · 2014",
+        "value": "362,290 aged 0–14 · 357,783 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0503933/#y2014"
+      },
+      {
+        "label": "Vancouver (CMA), British Columbia · 2015",
+        "value": "364,725 aged 0–14 · 372,183 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0503933/#y2015"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/2021s0503205/#y2014",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  },
+  {
+    "id": "ages-parksville-wood-buffalo",
+    "topic": "Population by age",
+    "title": "Two very different age profiles",
+    "fact": "In 2025, people aged 65+ made up 48.3% of BC’s Parksville area and 6.1% of Alberta’s Wood Buffalo area, an almost eightfold difference.",
+    "method": "These are the largest and smallest shares among 152 areas in Census Lens. Divide each 65+ estimate by the local population, then divide the unrounded shares to get 7.98. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "In the 2025 estimates, how many times as large was the share aged 65+ around Parksville as around Wood Buffalo?",
+    "answer": "About 8 times",
+    "options": [
+      "About 4 times",
+      "About 12 times",
+      "About 2 times",
+      "About 8 times"
+    ],
+    "evidence": [
+      {
+        "label": "Parksville (CA), British Columbia · 2025",
+        "value": "15,720 aged 65+ out of 32,525 · 48.3%",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504939/#y2025"
+      },
+      {
+        "label": "Wood Buffalo (CA), Alberta · 2025",
+        "value": "5,051 aged 65+ out of 83,376 · 6.1%",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504860/#y2025"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/2021s0504939/#y2025",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  },
+  {
+    "id": "ages-manitoba-pair",
+    "topic": "Population by age",
+    "title": "Manitoba takes the top two spots",
+    "fact": "Winkler and Thompson, both in Manitoba, had the largest estimated shares of children under 15 among 152 Canadian areas in Census Lens in 2025.",
+    "method": "Divide each area’s estimate for ages 0–14 by its all-ages estimate. Rank the unrounded shares from largest to smallest. Each area gets one entry regardless of population size. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "Which province had both of the top two areas for the share of residents under 15 in the 2025 Census Lens estimates?",
+    "answer": "Manitoba",
+    "options": [
+      "Saskatchewan",
+      "Ontario",
+      "Manitoba",
+      "Alberta"
+    ],
+    "evidence": [
+      {
+        "label": "Winkler (CA), Manitoba · 2025",
+        "value": "8,885 aged 0–14 out of 37,719 · 23.6%",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504603/#y2025"
+      },
+      {
+        "label": "Thompson (CA), Manitoba · 2025",
+        "value": "2,981 aged 0–14 out of 13,065 · 22.8%",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504640/#y2025"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/2021s0504603/#y2025",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  },
+  {
+    "id": "ages-toronto-count-share",
+    "topic": "Population by age",
+    "title": "More children, a smaller share",
+    "fact": "Metro Toronto gained an estimated 42,521 children under 15 from 2001 to 2025, yet their share of the population fell from 19.4% to 13.9%.",
+    "method": "Subtract the earlier count of children from the later count. For the shares, divide each count by that year’s total population. Toronto’s overall population grew faster than its child population. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "What happened to metro Toronto’s estimated population under 15 between 2001 and 2025?",
+    "answer": "The count rose and the share fell",
+    "options": [
+      "Both fell",
+      "The count fell and the share rose",
+      "Both rose",
+      "The count rose and the share fell"
+    ],
+    "evidence": [
+      {
+        "label": "Toronto (CMA), Ontario · 2001",
+        "value": "945,018 aged 0–14 out of 4,883,177 · 19.4%",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0503535/#y2001"
+      },
+      {
+        "label": "Toronto (CMA), Ontario · 2025",
+        "value": "987,539 aged 0–14 out of 7,108,874 · 13.9%",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0503535/#y2025"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/2021s0503535/#y2001",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  },
+  {
+    "id": "ages-cape-breton-one",
+    "topic": "Population by age",
+    "title": "One apart in Cape Breton",
+    "fact": "Just one person separated the 2004 age estimates in the Cape Breton census agglomeration. Children under 15 numbered 18,222 and those aged 65+ numbered 18,221.",
+    "method": "Subtract the 65+ estimate from the child estimate for 2004. The next July, the older group led by 1,039. A difference of one in published estimates does not imply that level of precision. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "How far apart were the published 2004 estimates for ages 0–14 and 65+ in the Cape Breton census agglomeration?",
+    "answer": "1 person",
+    "options": [
+      "1,000 people",
+      "10 people",
+      "1 person",
+      "100 people"
+    ],
+    "evidence": [
+      {
+        "label": "Cape Breton (CA), Nova Scotia · 2004",
+        "value": "18,222 aged 0–14 · 18,221 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504225/#y2004"
+      },
+      {
+        "label": "Cape Breton (CA), Nova Scotia · 2005",
+        "value": "17,397 aged 0–14 · 18,436 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504225/#y2005"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/2021s0504225/#y2004",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  },
+  {
+    "id": "ages-weyburn-reversal",
+    "topic": "Population by age",
+    "title": "Nine years between two switches",
+    "fact": "Near Weyburn, Saskatchewan, children under 15 outnumbered people aged 65+ in every July estimate from 2012 to 2020. The older group led in 2011 and 2021.",
+    "method": "Compare the two counts each July and count the consecutive years when the younger group was larger. The first and last years both count. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "How many consecutive July estimates put children under 15 ahead of residents aged 65+ around Weyburn, starting in 2012?",
+    "answer": "9 years",
+    "options": [
+      "3 years",
+      "6 years",
+      "12 years",
+      "9 years"
+    ],
+    "evidence": [
+      {
+        "label": "Weyburn (CA), Saskatchewan · 2011",
+        "value": "2,137 aged 0–14 · 2,212 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504755/#y2011"
+      },
+      {
+        "label": "Weyburn (CA), Saskatchewan · 2012",
+        "value": "2,183 aged 0–14 · 2,182 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504755/#y2012"
+      },
+      {
+        "label": "Weyburn (CA), Saskatchewan · 2020",
+        "value": "2,391 aged 0–14 · 2,367 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504755/#y2020"
+      },
+      {
+        "label": "Weyburn (CA), Saskatchewan · 2021",
+        "value": "2,369 aged 0–14 · 2,452 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0504755/#y2021"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/2021s0504755/#y2011",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  },
+  {
+    "id": "ages-changing-majority",
+    "topic": "Population by age",
+    "title": "How many areas still had more children?",
+    "fact": "Of 152 Canadian areas in Census Lens, 124 had more children under 15 than people aged 65+ in the 2001 estimates. By 2025, only 25 did.",
+    "method": "Count the areas where the younger group was strictly larger in each year. Each area counts once. The directory shows the latest totals. The pinned input contains both years for every area. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "In how many of the 152 Canadian areas in Census Lens did the 2025 estimates put ages 0–14 ahead of ages 65+?",
+    "answer": "25",
+    "options": [
+      "124",
+      "25",
+      "76",
+      "52"
+    ],
+    "evidence": [
+      {
+        "label": "Areas with more children · 2025",
+        "value": "25 of 152",
+        "url": "https://coolcode.ca/census-lens/ages/"
+      },
+      {
+        "label": "Areas with more children · 2001",
+        "value": "124 of 152",
+        "url": "https://coolcode.ca/census-lens/ages/"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  },
+  {
+    "id": "ages-st-johns-growth",
+    "topic": "Population by age",
+    "title": "A growing older population in St. John’s",
+    "fact": "Metro St. John’s more than doubled its estimated population aged 65+, reaching 45,944 in 2025, up from 18,785 in 2001.",
+    "method": "Divide the later estimate for residents aged 65+ by the earlier estimate. The result is 2.45. Statistics Canada estimates the population on July 1 using 2021 census metropolitan area (CMA) and census agglomeration (CA) boundaries. These areas can extend beyond city limits. Estimates can be revised.",
+    "question": "How large was metro St. John’s estimated population aged 65+ in 2025 compared with 2001?",
+    "answer": "About 2.4 times as large",
+    "options": [
+      "About 2.4 times as large",
+      "About 3.2 times as large",
+      "About 1.1 times as large",
+      "About 1.5 times as large"
+    ],
+    "evidence": [
+      {
+        "label": "St. John's (CMA), Newfoundland and Labrador · 2001",
+        "value": "31,237 aged 0–14 · 18,785 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0503001/#y2001"
+      },
+      {
+        "label": "St. John's (CMA), Newfoundland and Labrador · 2025",
+        "value": "33,051 aged 0–14 · 45,944 aged 65+",
+        "url": "https://coolcode.ca/census-lens/ages/2021s0503001/#y2025"
+      }
+    ],
+    "record": "https://coolcode.ca/census-lens/ages/2021s0503001/#y2001",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710014801",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 17-10-0148-01 · Census Lens edition checked 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/census-lens/2db1a66f766e07f0a342d66975c53a7c41efa014/web/data/age-estimates.json"
+  }
+]

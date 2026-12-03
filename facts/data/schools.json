@@ -1,0 +1,303 @@
+[
+  {
+    "id": "schools-cloverdale",
+    "title": "A much fuller classroom",
+    "fact": "From 1889–90 to 1894–95, average daily attendance at Cloverdale school in BC nearly quadrupled. Enrolment rose from 37 to 66.",
+    "method": "Divide the later daily average by the earlier one. Enrolment counts everyone registered during the school year.",
+    "question": "How many times its 1889–90 level was Cloverdale’s average daily attendance in 1894–95?",
+    "answer": "3.92 times",
+    "options": [
+      "3.92 times",
+      "5.04 times",
+      "2.31 times",
+      "1.78 times"
+    ],
+    "evidence": [
+      {
+        "label": "Cloverdale · 1889–90",
+        "value": "37 enrolled, 11.28 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/cloverdale/"
+      },
+      {
+        "label": "Cloverdale · 1894–95",
+        "value": "66 enrolled, 44.17 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/cloverdale/"
+      }
+    ],
+    "topic": "Historic BC schools",
+    "record": "https://coolcode.ca/schoolhouseledger/schools/cloverdale/",
+    "source": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=84",
+    "input": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json",
+    "publisher": "Province of British Columbia via the Internet Archive",
+    "snapshot": "24th Annual Report of the Public Schools of British Columbia, 1894–95. The scan opens at printed page 274. Schoolhouse Ledger checked the report on 2026-12-03."
+  },
+  {
+    "id": "schools-tie",
+    "title": "A tie to two decimal places",
+    "fact": "In 1893–94, Aldergrove and Port Kells in BC both averaged 12.37 pupils present per day. Aldergrove enrolled 34 pupils and Port Kells 22.",
+    "method": "Compare the two daily averages as printed on pages 260 and 315. Subtract the smaller enrolment from the larger.",
+    "question": "Aldergrove and Port Kells tied for average daily attendance in 1893–94. How far apart were their enrolments?",
+    "answer": "12 pupils",
+    "options": [
+      "12 pupils",
+      "22 pupils",
+      "2 pupils",
+      "6 pupils"
+    ],
+    "evidence": [
+      {
+        "label": "Aldergrove · 1893–94",
+        "value": "34 enrolled, 12.37 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/aldergrove/"
+      },
+      {
+        "label": "Port Kells · 1893–94",
+        "value": "22 enrolled, 12.37 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/port-kells/"
+      }
+    ],
+    "topic": "Historic BC schools",
+    "record": "https://coolcode.ca/schoolhouseledger/schools/port-kells/",
+    "source": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=125",
+    "input": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json",
+    "publisher": "Province of British Columbia via the Internet Archive",
+    "snapshot": "24th Annual Report of the Public Schools of British Columbia, 1894–95. The scan opens at printed page 315. Schoolhouse Ledger checked the report on 2026-12-03."
+  },
+  {
+    "id": "schools-langley",
+    "title": "The same number on the roll",
+    "fact": "Langley school in BC enrolled 32 pupils in both 1889–90 and 1894–95. Average daily attendance rose from 15.70 to 19.79.",
+    "method": "Compare the first and last rows on printed page 297. The totals do not identify individual children.",
+    "question": "How many pupils did Langley school enrol in both 1889–90 and 1894–95?",
+    "answer": "32",
+    "options": [
+      "35",
+      "23",
+      "44",
+      "32"
+    ],
+    "evidence": [
+      {
+        "label": "Langley · 1889–90",
+        "value": "32 enrolled, 15.70 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/langley/"
+      },
+      {
+        "label": "Langley · 1894–95",
+        "value": "32 enrolled, 19.79 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/langley/"
+      }
+    ],
+    "topic": "Historic BC schools",
+    "record": "https://coolcode.ca/schoolhouseledger/schools/langley/",
+    "source": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=107",
+    "input": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json",
+    "publisher": "Province of British Columbia via the Internet Archive",
+    "snapshot": "24th Annual Report of the Public Schools of British Columbia, 1894–95. The scan opens at printed page 297. Schoolhouse Ledger checked the report on 2026-12-03."
+  },
+  {
+    "id": "schools-opposite-directions",
+    "title": "Fewer enrolments, fuller classrooms",
+    "fact": "Across seven BC schools, enrolment fell from 257 to 233 between 1893–94 and 1894–95, yet their combined daily average rose from 132.61 to 133.37.",
+    "method": "Open the seven school histories and add each column separately for both years. The sum uses each school’s own daily average. A pupil who transferred could appear on two rolls.",
+    "question": "Across Schoolhouse Ledger’s seven BC schools, what happened to total enrolments and summed daily averages from 1893–94 to 1894–95?",
+    "answer": "Enrolments fell and attendance rose",
+    "options": [
+      "Both rose",
+      "Enrolments rose and attendance fell",
+      "Both fell",
+      "Enrolments fell and attendance rose"
+    ],
+    "evidence": [
+      {
+        "label": "1893–94",
+        "value": "257 enrolments, summed daily averages 132.61",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/"
+      },
+      {
+        "label": "1894–95",
+        "value": "233 enrolments, summed daily averages 133.37",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/"
+      },
+      {
+        "label": "Transcribed figures for all seven schools",
+        "value": "Open the pinned edition",
+        "url": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json"
+      }
+    ],
+    "topic": "Historic BC schools",
+    "record": "https://coolcode.ca/schoolhouseledger/schools/cloverdale/",
+    "source": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=84",
+    "input": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json",
+    "publisher": "Province of British Columbia via the Internet Archive",
+    "snapshot": "24th Annual Report of the Public Schools of British Columbia, 1894–95. The scan opens at printed page 274. Schoolhouse Ledger checked the report on 2026-12-03."
+  },
+  {
+    "id": "schools-salary",
+    "title": "Seven schools, one pay figure",
+    "fact": "BC’s 1894–95 report lists the same monthly teacher salary ($50) and annual expenditure ($640) for all seven schools in Schoolhouse Ledger.",
+    "method": "Compare the salary and expenditure lines on printed pages 260, 274, 297, 298, 305, 315 and 333. These are historical dollars. The report gives a monthly salary and a separate annual school total.",
+    "question": "What monthly teacher salary did BC report at all seven Schoolhouse Ledger schools in 1894–95?",
+    "answer": "$50",
+    "options": [
+      "$50",
+      "$30",
+      "$100",
+      "$75"
+    ],
+    "evidence": [
+      {
+        "label": "Port Kells · printed page 315",
+        "value": "$50 monthly, $640 annual expenditure",
+        "url": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=125"
+      },
+      {
+        "label": "Cloverdale · printed page 274",
+        "value": "$50 monthly, $640 annual expenditure",
+        "url": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=84"
+      },
+      {
+        "label": "Surrey Centre · printed page 333",
+        "value": "$50 monthly, $640 annual expenditure",
+        "url": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=143"
+      },
+      {
+        "label": "All seven schools",
+        "value": "Compare spending and salary in the saved edition",
+        "url": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json"
+      }
+    ],
+    "topic": "Historic BC schools",
+    "record": "https://coolcode.ca/schoolhouseledger/schools/port-kells/",
+    "source": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=125",
+    "input": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json",
+    "publisher": "Province of British Columbia via the Internet Archive",
+    "snapshot": "24th Annual Report of the Public Schools of British Columbia, 1894–95. The scan opens at printed page 315. Schoolhouse Ledger checked the report on 2026-12-03."
+  },
+  {
+    "id": "schools-per-pupil",
+    "title": "The same spending spread over different rolls",
+    "fact": "In 1894–95, Port Kells and Cloverdale in BC each spent $640. That works out to about $36 per enrolled pupil at Port Kells and $10 at Cloverdale.",
+    "method": "Divide each school’s reported annual expenditure by its enrolment and round to the nearest whole historical dollar. The report also prints a different cost based on average attendance.",
+    "question": "Which BC school enrolled more pupils for the same annual expenditure as Port Kells in 1894–95, with roughly $10 per enrolment?",
+    "answer": "Cloverdale",
+    "options": [
+      "Langley",
+      "Surrey Centre",
+      "Aldergrove",
+      "Cloverdale"
+    ],
+    "evidence": [
+      {
+        "label": "Port Kells · 1894–95",
+        "value": "18 enrolled, 12.11 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/port-kells/"
+      },
+      {
+        "label": "Cloverdale · 1894–95",
+        "value": "66 enrolled, 44.17 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/cloverdale/"
+      },
+      {
+        "label": "Port Kells expenditure",
+        "value": "$640",
+        "url": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=125"
+      },
+      {
+        "label": "Cloverdale expenditure",
+        "value": "$640",
+        "url": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=84"
+      }
+    ],
+    "topic": "Historic BC schools",
+    "record": "https://coolcode.ca/schoolhouseledger/schools/port-kells/",
+    "source": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=125",
+    "input": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json",
+    "publisher": "Province of British Columbia via the Internet Archive",
+    "snapshot": "24th Annual Report of the Public Schools of British Columbia, 1894–95. The scan opens at printed page 315. Schoolhouse Ledger checked the report on 2026-12-03."
+  },
+  {
+    "id": "schools-growth",
+    "title": "Where the extra enrolments were",
+    "fact": "From 1891–92 to 1894–95, seven schools in Langley and Surrey, BC, gained 41 enrolments in total. Cloverdale alone gained 33, about 80% of the net increase.",
+    "method": "Use the same seven school histories at both endpoints. Subtract the first total from the last, then divide Cloverdale’s gain by that difference. Some schools lost enrolments.",
+    "question": "Roughly what share of the net enrolment gain across Schoolhouse Ledger’s seven BC schools from 1891–92 to 1894–95 came from Cloverdale?",
+    "answer": "80%",
+    "options": [
+      "40%",
+      "80%",
+      "20%",
+      "60%"
+    ],
+    "evidence": [
+      {
+        "label": "Cloverdale · 1891–92",
+        "value": "33 enrolled, 16.03 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/cloverdale/"
+      },
+      {
+        "label": "Cloverdale · 1894–95",
+        "value": "66 enrolled, 44.17 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/cloverdale/"
+      },
+      {
+        "label": "All seven · 1891–92",
+        "value": "192",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/"
+      },
+      {
+        "label": "All seven · 1894–95",
+        "value": "233",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/"
+      }
+    ],
+    "topic": "Historic BC schools",
+    "record": "https://coolcode.ca/schoolhouseledger/schools/cloverdale/",
+    "source": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=84",
+    "input": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json",
+    "publisher": "Province of British Columbia via the Internet Archive",
+    "snapshot": "24th Annual Report of the Public Schools of British Columbia, 1894–95. The scan opens at printed page 274. Schoolhouse Ledger checked the report on 2026-12-03."
+  },
+  {
+    "id": "schools-east",
+    "title": "The highest daily average relative to enrolment",
+    "fact": "In 1889–90, BC’s Langley East school averaged 70% of its roll in class each day. That was the highest share in Schoolhouse Ledger’s 38 school-year records.",
+    "method": "Divide each daily average by enrolment and rank all 38 available school-year rows. Round only after ranking. This ratio cannot tell us what fraction of school days an individual child attended.",
+    "question": "Which school had the highest daily attendance relative to enrolment in Schoolhouse Ledger’s 38 historical BC records?",
+    "answer": "Langley East",
+    "options": [
+      "Langley East",
+      "Port Kells",
+      "Mud Bay",
+      "Cloverdale"
+    ],
+    "evidence": [
+      {
+        "label": "Langley East · 1889–90",
+        "value": "16 enrolled, 11.18 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/langley-east/"
+      },
+      {
+        "label": "Port Kells · 1894–95",
+        "value": "18 enrolled, 12.11 present on average",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/port-kells/"
+      },
+      {
+        "label": "Highest ratio",
+        "value": "69.88%",
+        "url": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=108"
+      },
+      {
+        "label": "All 38 rows",
+        "value": "Compare the seven school histories",
+        "url": "https://coolcode.ca/schoolhouseledger/schools/"
+      }
+    ],
+    "topic": "Historic BC schools",
+    "record": "https://coolcode.ca/schoolhouseledger/schools/langley-east/",
+    "source": "https://archive.org/download/annualreportonpu2418brit/annualreportonpu2418brit.pdf#page=108",
+    "input": "https://raw.githubusercontent.com/jsdyer/schoolhouseledger/5cf8fff319997a66b282f0bddc31e31105ce21be/web/data/edition.json",
+    "publisher": "Province of British Columbia via the Internet Archive",
+    "snapshot": "24th Annual Report of the Public Schools of British Columbia, 1894–95. The scan opens at printed page 298. Schoolhouse Ledger checked the report on 2026-12-03."
+  }
+]

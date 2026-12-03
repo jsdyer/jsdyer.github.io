@@ -1,0 +1,365 @@
+[
+  {
+    "id": "airports-winnipeg-halifax",
+    "topic": "Airport traffic",
+    "title": "A near tie at security",
+    "fact": "Winnipeg and Halifax each screened over 147,000 airport passengers in April 2019. Winnipeg finished just 73 ahead.",
+    "method": "Subtract the Halifax count from Winnipeg’s in the April screening table. Monthly counts cover passengers screened at security. Month lengths differ. The linked edition stores these figures in 120.json, 125.json.",
+    "question": "How many more passengers went through airport security in Winnipeg than in Halifax in April 2019?",
+    "answer": "73",
+    "options": [
+      "7,300",
+      "73",
+      "13,700",
+      "730"
+    ],
+    "evidence": [
+      {
+        "label": "Winnipeg · 2019-04 · total",
+        "value": "147,822",
+        "url": "https://coolcode.ca/terminalpulse/results/screened-passenger-rankings/?period=2019-04"
+      },
+      {
+        "label": "Halifax Stanfield · 2019-04 · total",
+        "value": "147,749",
+        "url": "https://coolcode.ca/terminalpulse/results/screened-passenger-rankings/?period=2019-04"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/results/screened-passenger-rankings/?period=2019-04",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201",
+    "snapshot": "Table 23-10-0312-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-halifax-summer",
+    "topic": "Airport traffic",
+    "title": "Halifax’s busiest screening month",
+    "fact": "Halifax Stanfield screened 258,114 passengers in August 2026, more than twice its February total and the most in any month from January 2019 to October 2026.",
+    "method": "Rank all 94 monthly Halifax totals. Compare the peak with February of the same year. Monthly counts cover passengers screened at security. Month lengths differ. The linked edition stores these figures in 125.json.",
+    "question": "Which month had the most security screenings at Halifax Stanfield from January 2019 to October 2026?",
+    "answer": "August 2026",
+    "options": [
+      "March 2025",
+      "August 2026",
+      "December 2024",
+      "July 2019"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax Stanfield · 2026-08 · total",
+        "value": "258,114",
+        "url": "https://coolcode.ca/terminalpulse/results/screened-passenger-rankings/?period=2026-08"
+      },
+      {
+        "label": "Halifax Stanfield · 2026-02 · total",
+        "value": "118,923",
+        "url": "https://coolcode.ca/terminalpulse/results/screened-passenger-rankings/?period=2026-02"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/results/screened-passenger-rankings/?period=2026-08",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310031201",
+    "snapshot": "Table 23-10-0312-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-two-against-pearson",
+    "topic": "Airport traffic",
+    "title": "Two airports catch Toronto",
+    "fact": "Vancouver and Montréal Trudeau airports together overtook Toronto Pearson in passenger movements in 2023, a first in the 2008–2025 records.",
+    "method": "For every year from 2008 through 2025, add Vancouver and Montréal and subtract Pearson. The gap swung from -903,777 to +924,684. Annual movements count passengers boarding and leaving aircraft. One person can count more than once. The linked edition stores these figures in 56.json, 1.json, 37.json.",
+    "question": "In the 2008–2025 records, when did Vancouver and Montréal Trudeau first exceed Toronto Pearson’s passenger movements together?",
+    "answer": "2023",
+    "options": [
+      "2021",
+      "2010",
+      "2017",
+      "2023"
+    ],
+    "evidence": [
+      {
+        "label": "Vancouver · 2023 · total",
+        "value": "24,371,059",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2023"
+      },
+      {
+        "label": "Montréal Trudeau · 2023 · total",
+        "value": "20,384,014",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2023"
+      },
+      {
+        "label": "Toronto Pearson · 2023 · total",
+        "value": "43,830,389",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2023"
+      },
+      {
+        "label": "Vancouver · 2022 · total",
+        "value": "18,613,367",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2022"
+      },
+      {
+        "label": "Montréal Trudeau · 2022 · total",
+        "value": "15,511,340",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2022"
+      },
+      {
+        "label": "Toronto Pearson · 2022 · total",
+        "value": "35,028,484",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2022"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2023",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
+    "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-calgary-three",
+    "topic": "Airport traffic",
+    "title": "Calgary against three airports combined",
+    "fact": "Calgary International recorded 2,137,427 more passenger movements in 2025 than Edmonton, Winnipeg and Ottawa airports combined.",
+    "method": "Add Edmonton, Winnipeg and Ottawa (16,665,756) and subtract that sum from Calgary. Annual movements count passengers boarding and leaving aircraft. One person can count more than once. The linked edition stores these figures in 225.json, 97.json, 237.json, 81.json.",
+    "question": "Which of these airports recorded more passenger movements in 2025 than Edmonton, Winnipeg and Ottawa combined?",
+    "answer": "Calgary International",
+    "options": [
+      "Halifax Stanfield",
+      "Kelowna",
+      "Victoria International",
+      "Calgary International"
+    ],
+    "evidence": [
+      {
+        "label": "Calgary · 2025 · total",
+        "value": "18,803,183",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      },
+      {
+        "label": "Edmonton · 2025 · total",
+        "value": "7,658,691",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      },
+      {
+        "label": "Winnipeg · 2025 · total",
+        "value": "4,274,502",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      },
+      {
+        "label": "Ottawa · 2025 · total",
+        "value": "4,732,563",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
+    "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-kelowna-streak",
+    "topic": "Airport traffic",
+    "title": "Kelowna and Victoria trade places",
+    "fact": "Kelowna had more passenger movements than Victoria International every year from 2018 through 2025. The 2025 gap was 313,629.",
+    "method": "Compare the two airport totals year by year. Find the last year Victoria was level or ahead, then subtract Victoria’s 2025 count from Kelowna’s. Annual movements count passengers boarding and leaving aircraft. One person can count more than once. The linked edition stores these figures in 223.json, 193.json.",
+    "question": "When did Kelowna’s unbroken run ahead of Victoria in annual airport passenger movements through 2025 begin?",
+    "answer": "2018",
+    "options": [
+      "2010",
+      "2021",
+      "2013",
+      "2018"
+    ],
+    "evidence": [
+      {
+        "label": "Kelowna · 2017 · total",
+        "value": "1,865,241",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2017"
+      },
+      {
+        "label": "Victoria · 2017 · total",
+        "value": "1,881,833",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2017"
+      },
+      {
+        "label": "Kelowna · 2018 · total",
+        "value": "2,081,980",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2018"
+      },
+      {
+        "label": "Victoria · 2018 · total",
+        "value": "1,990,438",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2018"
+      },
+      {
+        "label": "Kelowna · 2025 · total",
+        "value": "2,244,830",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      },
+      {
+        "label": "Victoria · 2025 · total",
+        "value": "1,931,201",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2017",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
+    "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-halifax-three-million",
+    "topic": "Airport traffic",
+    "title": "The three-million mark",
+    "fact": "Of Halifax, Winnipeg and Ottawa, only Halifax’s main airport crossed three million passenger movements in 2022.",
+    "method": "Compare the three airport totals with 3,000,000 in the 2022 ranking. Annual movements count passengers boarding and leaving aircraft. One person can count more than once. The linked edition stores these figures in 242.json, 237.json, 81.json.",
+    "question": "Which of Halifax, Winnipeg and Ottawa recorded over three million passenger movements at its main airport in 2022?",
+    "answer": "Halifax alone",
+    "options": [
+      "Ottawa alone",
+      "Winnipeg alone",
+      "Halifax alone",
+      "All three"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax Stanfield · 2022 · total",
+        "value": "3,066,979",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2022"
+      },
+      {
+        "label": "Winnipeg · 2022 · total",
+        "value": "2,956,990",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2022"
+      },
+      {
+        "label": "Ottawa · 2022 · total",
+        "value": "2,931,659",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2022"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2022",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
+    "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-montreal-overseas",
+    "topic": "Airport traffic",
+    "title": "Nearly half of Montréal’s traffic",
+    "fact": "International routes outside the US accounted for 49.0% of passenger movements at Montréal Trudeau in 2025.",
+    "method": "Open Passenger history by period and sector in Terminal Pulse. Divide Other international by the total for 2025 and multiply by 100. Statistics Canada counts US traffic separately as transborder. Annual movements count passengers boarding and leaving aircraft. One person can count more than once. The linked edition stores these figures in 1.json.",
+    "question": "Roughly what share of Montréal Trudeau’s 2025 passenger movements was on international routes outside the US?",
+    "answer": "49%",
+    "options": [
+      "32%",
+      "19%",
+      "71%",
+      "49%"
+    ],
+    "evidence": [
+      {
+        "label": "Montréal Trudeau · 2025 · other international",
+        "value": "10,556,511",
+        "url": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YUL"
+      },
+      {
+        "label": "Montréal Trudeau · 2025 · total",
+        "value": "21,531,258",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YUL",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
+    "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-vancouver-split",
+    "topic": "Airport traffic",
+    "title": "Two directions at Vancouver",
+    "fact": "Vancouver airport counted 274,316 more passenger movements in 2025 than in 2019, even as international traffic including the US fell by 259,929.",
+    "method": "Open Passenger history by period and sector in Terminal Pulse. Subtract domestic from total in each year to include both international sectors. Compare 2025 with 2019 for each measure. Annual movements count passengers boarding and leaving aircraft. One person can count more than once. The linked edition stores these figures in 56.json.",
+    "question": "At Vancouver International, which totals grew from 2019 to 2025 when traffic is split into domestic and international movements?",
+    "answer": "Domestic only",
+    "options": [
+      "Both",
+      "Neither",
+      "Domestic only",
+      "International only, including US"
+    ],
+    "evidence": [
+      {
+        "label": "Vancouver · 2025 · domestic",
+        "value": "12,832,129",
+        "url": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YVR"
+      },
+      {
+        "label": "Vancouver · 2019 · domestic",
+        "value": "12,297,884",
+        "url": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YVR"
+      },
+      {
+        "label": "Vancouver · 2025 · total",
+        "value": "26,013,167",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      },
+      {
+        "label": "Vancouver · 2019 · total",
+        "value": "25,738,851",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2019"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YVR",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
+    "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-pearson-crossover",
+    "topic": "Airport traffic",
+    "title": "A change in Toronto’s route mix",
+    "fact": "In 2019, Toronto Pearson counted 202,230 more non-US international passenger movements than domestic ones, the first such lead in the 2008–2025 series.",
+    "method": "Open Passenger history by period and sector in Terminal Pulse. Compare Other international with Domestic for each year from 2008 to 2025. Transborder traffic is separate. Subtract Domestic in the first year it falls behind. Annual movements count passengers boarding and leaving aircraft. One person can count more than once. The linked edition stores these figures in 37.json.",
+    "question": "When did Toronto Pearson first record more non-US international passenger movements than domestic ones in the 2008–2025 series?",
+    "answer": "2019",
+    "options": [
+      "2019",
+      "2020",
+      "2017",
+      "2012"
+    ],
+    "evidence": [
+      {
+        "label": "Toronto Pearson · 2019 · other international",
+        "value": "17,882,627",
+        "url": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YYZ"
+      },
+      {
+        "label": "Toronto Pearson · 2019 · domestic",
+        "value": "17,680,397",
+        "url": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YYZ"
+      },
+      {
+        "label": "Toronto Pearson · 2018 · other international",
+        "value": "17,350,055",
+        "url": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YYZ"
+      },
+      {
+        "label": "Toronto Pearson · 2018 · domestic",
+        "value": "17,681,786",
+        "url": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YYZ"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YYZ",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
+    "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  }
+]
