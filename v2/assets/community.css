@@ -60,3 +60,9 @@ fieldset{min-width:0;border:1px solid var(--rule);border-radius:.5rem;padding:0 
  .toolbar label{flex:1 1 13rem;min-width:0}
  .content-body{padding-inline:1rem}
 }
+.byline{display:flex;align-items:baseline;flex-wrap:wrap;gap:.3rem .6rem;margin:.4rem 0;font-size:.91rem}
+.byline bdi{font-weight:700}
+.guest-mark{font-size:.78rem;border:1px solid var(--rule);border-radius:.3rem;padding:.04rem .4rem}
+.byline time,.name-help,#name-help{font-size:.85rem;color:var(--muted)}
+.name-help,#name-help{margin:.3rem 0 .9rem}
+.reply-name{max-width:24rem}

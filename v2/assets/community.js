@@ -15,7 +15,7 @@
     ['lake', 'Tool idea', 'Put two lake profiles side by side',
       'Could we line up oxygen readings by depth and flag samples taken in different months? That would help when comparing Lake Banook with Kearney Lake.', 'view:lakes'],
   ].map(([id, kind, title, body, attachment]) => ({id, kind, title, body, attachment, example:true}));
-  const empty = () => ({posts:[], replies:{}, saved:[], votes:[]});
+  const empty = () => ({posts:[], replies:{}, saved:[], votes:[], nickname:""});
   let state = empty(), snapshot = null;
   const warn = () => {
     $('privacy').textContent = 'Browser storage is unavailable or full. Changes may last only until you leave this page. Nothing is sent. Avoid sensitive information.';
@@ -23,7 +23,13 @@
   try {
     snapshot = localStorage.getItem(key);
     const previous = JSON.parse(snapshot);
-    if (previous) state = previous;
+    if (previous) {
+      state = {...empty(), ...previous};
+      // Earlier previews stored only reply text. Preserve the original posts.
+      for (const [id, list] of Object.entries(state.replies)) {
+        state.replies[id] = list.map(reply => typeof reply === 'string' ? {body:reply} : reply);
+      }
+    }
   } catch { warn(); }
   function persist() {
     try {
@@ -84,6 +90,7 @@
     for (const id of ['subject','message']) $(id).setCustomValidity('');
     $('compose').dataset.edit = post?.id || '';
     $('compose-title').textContent = post ? 'Edit discussion' : 'Start a discussion';
+    $('author').value = post ? post.author || '' : state.nickname;
     $('subject').value = post?.title || '';
     $('kind').value = post?.kind || 'Question';
     $('message').value = post?.body || '';
@@ -102,7 +109,9 @@
     event.preventDefault();
     if (!required($('subject')) || !required($('message'))) return;
     const old = state.posts.find(p => p.id === $('compose').dataset.edit);
-    const post = old || {id:crypto.randomUUID()};
+    const post = old || {id:crypto.randomUUID(), created:new Date().toISOString()};
+    post.author = $('author').value.trim();
+    if (!old) state.nickname = post.author;
     Object.assign(post, {title:$('subject').value.trim(), body:$('message').value.trim(),
       kind:$('kind').value, attachment:attachment.value});
     if (!old) state.posts.unshift(post);
@@ -131,6 +140,18 @@
     label();
     return control;
   }
+  function byline(entry) {
+    const line = el('span', '', 'byline');
+    line.append(el('bdi', entry.author || 'Guest'), el('span', 'Guest post', 'guest-mark'));
+    if (entry.created) {
+      const time = el('time', new Date(entry.created).toLocaleString('en-CA', {
+        dateStyle:'medium', timeStyle:'short'
+      }));
+      time.dateTime = entry.created;
+      line.append(time);
+    }
+    return line;
+  }
   function thread(post) {
     const panel = el('details');
     panel.id = 'thread-' + post.id;
@@ -140,7 +161,9 @@
     const item = items[post.attachment];
     if (item) labels.append(el('span', item[0].split(' · ')[0]));
     const count = el('span', '', 'count');
-    summary.append(labels, el('strong', post.title), count);
+    summary.append(labels, el('strong', post.title));
+    if (!post.example) summary.append(byline(post));
+    summary.append(count);
     const content = el('div', '', 'content-body');
     content.append(el('p', post.body, 'message'));
     if (item) {
@@ -170,9 +193,9 @@
       const list = state.replies[post.id] || [];
       count.textContent = list.length + (list.length === 1 ? ' reply' : ' replies');
       replies.replaceChildren();
-      list.forEach((text,i) => {
+      list.forEach((reply,i) => {
         const row = el('div', '', 'reply');
-        row.append(el('strong','Your reply'), el('p',text,'message'), button('Delete reply', () => {
+        row.append(byline(reply), el('p',reply.body,'message'), button('Delete reply', () => {
           if (!confirm('Delete this reply?')) return;
           list.splice(i,1);
           persist();
@@ -189,11 +212,28 @@
     input.maxLength = 2000;
     input.rows = 3;
     label.append(input);
-    form.append(label, el('button','Save reply','primary'));
+    const nameLabel = el('label','Display name (optional)');
+    const name = el('input', '', 'reply-name');
+    name.maxLength = 40;
+    name.autocomplete = 'off';
+    name.placeholder = 'Guest';
+    name.defaultValue = state.nickname;
+    nameLabel.append(name);
+    form.append(nameLabel, el('p','Pick any nickname. Others can use the same name. This browser remembers your latest choice.', 'name-help'),
+      label, el('button','Save reply','primary'));
     form.onsubmit = event => {
       event.preventDefault();
       if (!required(input)) return;
-      (state.replies[post.id] ||= []).push(input.value.trim());
+      state.nickname = name.value.trim();
+      (state.replies[post.id] ||= []).push({
+        author:state.nickname, body:input.value.trim(), created:new Date().toISOString()
+      });
+      // Keep a name someone has already typed in a different reply form.
+      for (const other of document.querySelectorAll('.reply-name')) {
+        if (other === name || other.value === other.defaultValue) {
+          other.defaultValue = other.value = state.nickname;
+        }
+      }
       persist();
       input.value = '';
       showReplies();
@@ -209,7 +249,9 @@
     for (const post of posts()) {
       const include = !kind || kind === post.kind || (kind === 'Saved' && state.saved.includes(post.id)) ||
         (kind === 'Mine' && !post.example);
-      const text = [post.title,post.body,post.kind,...(items[post.attachment] || []),...(state.replies[post.id] || [])];
+      const replies = (state.replies[post.id] || []).flatMap(reply => [reply.author || 'Guest', reply.body]);
+      const text = [post.title,post.body,post.kind,post.example ? '' : post.author || 'Guest',
+        ...(items[post.attachment] || []),...replies];
       const visible = include && matches(text.join(' '), query);
       $('thread-' + post.id).hidden = !visible;
       if (visible) count++;
@@ -232,8 +274,9 @@
   $('search').oninput = $('filter').onchange = filter;
   $('join').onclick = () => openPost('ice');
   $('clear').onclick = () => {
-    if (!confirm('Remove all your preview discussions, replies, saved threads and votes from this browser?')) return;
+    if (!confirm('Remove your remembered name, preview discussions, replies, saved threads and votes from this browser?')) return;
     state = empty();
+    $('compose').reset();
     try { localStorage.removeItem(key); snapshot = null; } catch { warn(); }
     $('search').value = $('filter').value = '';
     render();

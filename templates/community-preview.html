@@ -24,7 +24,7 @@
       <section>
         <p class="eyebrow">Community forum · Unlisted preview</p>
         <h1>What did you <em>find?</em></h1>
-        <p>Bring a question, share a discovery or suggest what a tool could show next. Attach a record so someone else can follow along.</p>
+        <p>Pick a name and join the conversation. No account or email needed. Ask a question, suggest a tool or share a discovery with a link to the data.</p>
         <button class="primary" id="start" hidden>Start a discussion</button>
         <p class="privacy" id="privacy" role="status">Practice space. Your changes stay in this browser profile. Nothing is posted publicly. Leave out personal or sensitive information.</p>
       </section>
@@ -40,7 +40,7 @@
     <noscript>Enable JavaScript to try local discussions. You can still check the ice road dates above.</noscript>
     <section id="board" hidden aria-labelledby="heading">
       <div class="toolbar"><h2 id="heading" tabindex="-1">Discussions</h2>
-        <label>Search<input type="search" id="search" placeholder="Topic, place or tool" autocomplete="off"></label>
+        <label>Search<input type="search" id="search" placeholder="Name, topic or tool" autocomplete="off"></label>
         <label>Show<select id="filter">
           <option value="">All discussions</option><option>Question</option><option>Discovery</option>
           <option>Tool idea</option><option>Data correction</option><option>Saved</option><option>Mine</option>
@@ -56,6 +56,8 @@
 <dialog aria-labelledby="compose-title">
   <form id="compose" method="dialog">
     <div class="actions"><h2 id="compose-title">Start a discussion</h2><button id="cancel" type="button">Cancel</button></div>
+    <label>Display name (optional)<input id="author" maxlength="40" autocomplete="off" placeholder="Guest" aria-describedby="name-help"></label>
+    <p id="name-help">Use any nickname or leave this blank to post as Guest. Other people can use the same name. This browser remembers your latest choice.</p>
     <label>Category<select id="kind"><option>Question</option><option>Discovery</option><option>Tool idea</option><option>Data correction</option></select></label>
     <label>Title<input id="subject" required maxlength="120" autofocus></label>
     <label>What would you like to discuss?<textarea id="message" required maxlength="3000" rows="4"></textarea></label>
