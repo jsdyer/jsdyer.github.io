@@ -66,3 +66,19 @@
  .beacon-card{max-width:165mm;margin:auto!important;print-color-adjust:exact;break-inside:avoid}
  #editor .beacon-note{margin-top:5mm}
 }
+.shapes{border:0;padding:0;min-width:0;margin:0}
+.shapes legend{padding:0;margin-bottom:.4rem;font-weight:650;font-size:.95rem}
+.shape-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem}
+.shape-grid label{position:relative;display:grid;text-align:center;cursor:pointer;padding:.2rem;border:2px solid var(--rule);border-radius:.42rem;font-size:.82rem}
+.shape-grid svg{width:100%;aspect-ratio:1;display:block;margin-bottom:.25rem}
+.beacon-settings .shape-grid input{position:absolute;top:.4rem;left:.4rem;margin:0;padding:0;width:1rem;height:1rem;min-height:0;accent-color:#154738}
+.shape-grid label:has(:checked){border-color:var(--ink);background:var(--paper)}
+.shape-grid label:focus-within{outline:3px solid #b04b1d;outline-offset:2px}
+.island-ideas{margin:.9rem 0 1rem;font-size:.92rem}
+.island-ideas summary{font-weight:650;text-decoration:underline;cursor:pointer}
+#editor .island-ideas p{margin:.6rem 0}
+.island-ideas ul{list-style:none;padding:0;margin:0}
+.island-ideas li{padding:.5rem 0;border-bottom:1px solid var(--rule)}
+.island-ideas li div{margin-top:.3rem}
+[data-mode=classic] .shape-grid label{border-radius:0}
+@media(max-width:410px),(min-width:861px) and (max-width:1020px){.shape-grid{grid-template-columns:1fr 1fr}}

@@ -33,6 +33,14 @@ def check_beacon_storage(browser,base):
         page.fill('#name','West Wind')
         page.select_option('#extra','whale')
         page.select_option('#preset','triple')
+        page.click('.island-ideas summary')
+        for style,shape in [('point-prim','round'),('east-point','octagonal'),('west-point','square'),('blockhouse','square')]:
+            page.click('[data-style='+style+']')
+            assert page.is_checked('input[value='+shape+']')
+            assert page.input_value('#name')=='West Wind'
+            assert page.input_value('#preset')=='triple'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        assert page.input_value('#house')=='attached'
         page.click('#add')
         page.locator('#steps input').first.fill('0.1')
         page.click('#save-light')
@@ -54,6 +62,7 @@ def check_beacon_storage(browser,base):
         page.locator('#saved-lights li button:first-child').click()
         page.wait_for_selector('#own-light')
         assert page.input_value('#name')=='West Wind'
+        assert page.is_checked('input[value=square]') and page.input_value('#house')=='attached'
         page.fill('#name','East Wind')
         page.click('#save-light')
         page.get_by_text('Updated.',exact=False).first.wait_for()
@@ -71,6 +80,14 @@ def check_beacon_storage(browser,base):
         page.click('#remove-light')
         page.wait_for_selector('#own-light',state='hidden')
         assert list(records)==['2'*32]
+        legacy = dict(records['2'*32][1], name='Old light', paint='red', tower='stripe')
+        del legacy['shape'], legacy['house']
+        page.once('dialog',lambda d:d.accept())
+        page.set_input_files('#import-design',dict(name='old.json',mimeType='application/json',
+                                                   buffer=json.dumps(legacy).encode()))
+        page.get_by_text("Opened a separate copy.",exact=False).first.wait_for(timeout=4000)
+        assert page.input_value("#name")=="Old light"
+        assert page.is_checked('input[value=classic]') and page.input_value('#house')=='cottage'
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors,errors
     finally:

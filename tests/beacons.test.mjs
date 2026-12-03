@@ -69,6 +69,29 @@ test('create, view, verify ownership, change and remove a light with separate pu
   assert.deepEqual((await call('GET','/'+second.id)).data,{design:sample});
 });
 
+test('new tower styles round-trip independently and older designs retain their original fields',async t => {
+  const {call,sql} = fixture(t);
+  const design = {...sample,shape:'square',house:'attached',paint:'black'};
+  const created = await call('POST','',{design});
+  assert.equal(created.status,201);
+  const {id,key} = created.data;
+  const path = '/' + id;
+  assert.deepEqual((await call('GET',path)).data,{design});
+  for (const updated of [
+    {...sample,shape:'round',tower:'plain'},
+    {...sample,shape:'octagonal',house:'none'},
+    {...sample,shape:'classic',house:'cottage'},
+    {...sample,house:'attached'},
+    sample
+  ]) {
+    assert.equal((await call('PUT',path,{key,design:updated})).status,200);
+    const before = sql.prepare('SELECT design FROM lights WHERE id=?').get(id).design;
+    assert.deepEqual(JSON.parse(before),updated);
+    assert.deepEqual((await call('GET',path,{key})).data,{design:updated});
+    assert.equal(sql.prepare('SELECT design FROM lights WHERE id=?').get(id).design,before);
+  }
+});
+
 test('no public list, no arbitrary fields or URLs and origin checks on writes',async t => {
   const {call} = fixture(t);
   assert.equal((await call('GET')).status,405);
@@ -83,6 +106,7 @@ test('no public list, no arbitrary fields or URLs and origin checks on writes',a
   assert.equal((await call('POST','',{design:sample,headers:{'Content-Type':'text/plain'}})).status,415);
   assert.equal((await call('POST','',{raw:JSON.stringify({design:sample,email:'private'})})).status,400);
   for (const change of [
+    {shape:'hexagon'},{shape:null},{house:'castle'},{house:false},{tower:'round'},{paint:'pink'},
     {name:' '},{name:'x'.repeat(49)},{name:'<tag>'},{keeper:'x'.repeat(33)},{keeper:null},
     {name:'a\nb'},{lamp:'pink'},{scene:'unknown'},{extra:'https://example.org/'},{upload:1},
     {times:[1,10]},{times:[5,101]},{times:[5.5,10]},{times:[5,10,10]},{times:[]},

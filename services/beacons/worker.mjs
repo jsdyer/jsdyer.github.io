@@ -6,7 +6,8 @@ const WINDOW_MS = 600000;
 const LIMITS = {create:8, change:40};
 const OPTIONS = {
   scene:['atlantic','pacific','island'], sky:['sunset','night','dawn'],
-  tower:['stripe','solid','bands'], paint:['red','blue','green','gold'],
+  tower:['stripe','solid','bands','plain'], paint:['red','blue','green','gold','black'],
+  shape:['classic','square','round','octagonal'], house:['cottage','attached','none'],
   lamp:['warm','red','green','blue','violet'], extra:['sailboat','whale','none']
 };
 const fields = new Set(['name','keeper','times',...Object.keys(OPTIONS)]);
@@ -39,6 +40,9 @@ function parseDesign(body) {
   if (!name || keeper === null) return null;
   const clean = {name,keeper};
   for (const [field, choices] of Object.entries(OPTIONS)) {
+    // Preserve older records exactly. The renderer supplies classic/cottage
+    // when an earlier editor or saved design omits these settings.
+    if ((field === 'shape' || field === 'house') && !Object.hasOwn(d,field)) continue;
     if (!choices.includes(d[field])) return null;
     clean[field] = d[field];
   }
@@ -53,7 +57,7 @@ async function readDesign(request) {
   if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
     return error(415,'Send the design as JSON.');
   if (Number(request.headers.get('Content-Length')) > MAX_BYTES) return error(413,'Design is too large.');
-  const invalid = () => error(400,'Check the name, keeper, colours and flash durations, then try again.');
+  const invalid = () => error(400,'Check the name, keeper, design choices and flash durations, then try again.');
   if (!request.body) return invalid();
   const reader = request.body.getReader();
   const decoder = new TextDecoder('utf-8',{fatal:true});

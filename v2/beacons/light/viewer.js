@@ -1,5 +1,5 @@
 import {loadLight} from '../api.js';
-import {renderScene, setLit, colours} from '../scene.js';
+import {renderScene, setLit, colours} from '../scene.js?v=architecture';
 
 const $ = id => document.getElementById(id);
 const id = new URL(location.href).searchParams.get('id');
@@ -10,7 +10,7 @@ async function openLight() {
     return;
   }
   const design = await loadLight(id);
-  const {name, keeper, times, lamp, scene, sky, tower, paint, extra} = design;
+  const {name, keeper, times, lamp, scene, sky, tower, paint, extra, shape='classic', house='cottage'} = design;
   const svg = $('scene'), slider = $('position'), play = $('play');
   const total = times.reduce((a,b) => a+b, 0);
   const tint = colours[lamp];
@@ -24,7 +24,8 @@ async function openLight() {
   $('summary').textContent = pattern + ' For illustration only. Never use for navigation.';
   $('copy').href = '../?copy=' + id;
   renderScene(svg, design);
-  svg.setAttribute('aria-label', 'Fictional ' + paint + ' lighthouse (' + tower + ') on the ' + scene +
+  svg.setAttribute('aria-label', 'Fictional ' + shape + ' lighthouse (' + tower + ', ' + paint + ' paint, ' +
+    ({cottage:'separate cottage',attached:'attached home',none:'no house'})[house] + ') on the ' + scene +
     ' coast at ' + sky + (extra !== 'none' ? ' with a ' + extra : '') + '. ' + pattern);
   document.documentElement.style.setProperty('--lamp', tint);
   slider.max = total - 1;

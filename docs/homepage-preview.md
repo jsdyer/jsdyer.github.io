@@ -182,6 +182,11 @@ The editor and viewer share `scene.js`. After changing the starting artwork,
 serialize the initial lit `#scene-art` SVG with XMLSerializer and refresh
 `v2/beacons/sample.svg`. The thumbnail is an illustration.
 
+The PEI examples (`?style=west-point`, `blockhouse`, `point-prim` and
+`east-point`) change the architecture and paint only. Link to Lightkeeper
+for recorded signals. Older designs default to the original tower and cottage.
+Saving a light does not enrol a site in the webring or publish a gallery entry.
+
 The [lighthouse service](../services/beacons/README.md) has a dedicated Worker
 and D1 database. A save is an explicit action. There is no searchable directory
 of user designs. Anyone with a viewing link can see the name and optional

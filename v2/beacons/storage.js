@@ -1,4 +1,4 @@
-import {getDesign,setDesign} from './editor.js';
+import {getDesign,setDesign} from './editor.js?v=architecture';
 import {validId,validKey,loadLight,createLight,updateLight,removeLight} from './api.js';
 
 const $ = id => document.getElementById(id);

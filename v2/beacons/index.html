@@ -24,7 +24,7 @@
     <div class="beacon-intro">
       <p class="beacon-label">Web garden · Unlisted preview</p>
       <h1>Make your own <em>lighthouse</em></h1>
-      <p>Pick a stretch of coast, paint the tower and give it a rhythm you’d know anywhere.</p>
+      <p>Choose a tower, paint it and give it a rhythm you’d know anywhere.</p>
     </div>
     <noscript>Enable JavaScript to design a light, or browse the <a href="/lightkeeper/">Canadian light records</a>.</noscript>
     <div id="editor" hidden>
@@ -62,12 +62,32 @@
           <p id="name-error" class="beacon-note" role="status"></p>
         </section>
         <section aria-labelledby="coast">
-          <h2 id="coast">Set the scene</h2>
+          <h2 id="coast">Build the lighthouse</h2>
+          <fieldset class="shapes">
+            <legend>Tower shape</legend>
+            <div class="shape-grid">
+              <label><input type="radio" name="shape" value="classic" checked><svg aria-hidden="true"></svg>Classic</label>
+              <label><input type="radio" name="shape" value="square"><svg aria-hidden="true"></svg>Square</label>
+              <label><input type="radio" name="shape" value="round"><svg aria-hidden="true"></svg>Round</label>
+              <label><input type="radio" name="shape" value="octagonal"><svg aria-hidden="true"></svg>Octagonal</label>
+            </div>
+          </fieldset>
+          <details class="island-ideas">
+            <summary>Try a Prince Edward Island style</summary>
+            <p>Borrow the look of a real light. These illustrations simplify the buildings and keep your own name, scenery and flash pattern. Follow each record for the actual signal.</p>
+            <ul>
+              <li><button type="button" data-style="west-point">West Point</button><div>Square with black bands · <a href="/lightkeeper/records/atl-1029/">Signal</a> · <a href="https://www.tourismpei.com/attractions/west-point-lighthouse-museum">Museum</a></div></li>
+              <li><button type="button" data-style="blockhouse">Blockhouse Point</button><div>Square with an attached home · <a href="/lightkeeper/records/atl-993/">Signal</a> · <a href="https://www.canada.ca/en/parks-canada/news/2024/08/government-of-canada-designates-the-blockhouse-point-lighthouse-as-a-heritage-lighthouse.html">Parks Canada</a></div></li>
+              <li><button type="button" data-style="point-prim">Point Prim</button><div>Round brick tower · <a href="/lightkeeper/records/atl-983/">Signal</a> · <a href="https://www.tourismpei.com/attractions/point-prim-lighthouse">Tourism PEI</a></div></li>
+              <li><button type="button" data-style="east-point">East Point</button><div>Eight sides and a red top · <a href="/lightkeeper/records/atl-943/">Signal</a> · <a href="https://www.tourismpei.com/attractions/east-point-lighthouse">Tourism PEI</a></div></li>
+            </ul>
+          </details>
           <div class="beacon-pair">
+            <label>Keeper’s house<select id="house"><option value="cottage">Separate cottage</option><option value="attached">Attached home</option><option value="none">No house</option></select></label>
             <label>Coast<select id="scene"><option value="atlantic">Atlantic</option><option value="pacific">Pacific</option><option value="island">Island</option></select></label>
             <label>Sky<select id="sky"><option value="sunset">Sunset</option><option value="night">Night</option><option value="dawn">Dawn</option></select></label>
-            <label>Tower<select id="tower"><option value="stripe">One stripe</option><option value="solid">Solid</option><option value="bands">Bands</option></select></label>
-            <label>Paint<select id="paint"><option value="red">Red</option><option value="blue">Blue</option><option value="green">Green</option><option value="gold">Gold</option></select></label>
+            <label>Markings<select id="tower"><option value="stripe">One stripe</option><option value="solid">Solid colour</option><option value="plain">White with trim</option><option value="bands">Bands</option></select></label>
+            <label>Paint<select id="paint"><option value="red">Red</option><option value="blue">Blue</option><option value="green">Green</option><option value="gold">Gold</option><option value="black">Black</option></select></label>
             <label>Light colour<select id="lamp"><option value="warm">Warm white</option><option value="red">Red</option><option value="green">Green</option><option value="blue">Blue</option><option value="violet">Violet</option></select></label>
             <label>Out at sea<select id="extra"><option value="sailboat">Sailboat</option><option value="whale">Whale</option><option value="none">Open water</option></select></label>
           </div>

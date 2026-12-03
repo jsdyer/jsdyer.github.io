@@ -8,7 +8,8 @@ const paints = {
   red: ['#e45237','#b63229','#732432'],
   blue: ['#397bbb','#245483','#173950'],
   green: ['#259479','#11645d','#114547'],
-  gold: ['#f4ac34','#ca721e','#994821']
+  gold: ['#f4ac34','#ca721e','#994821'],
+  black: ['#343943','#242633','#141725']
 };
 const palettes = {
   sunset: {
@@ -33,7 +34,7 @@ const stroke = (d,c,w=1,opacity=1) => path(d,'none',`stroke="${c}" stroke-width=
 const circle = (x,y,r,c,a=1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${a}"/>`;
 const group = (s,attrs='') => `<g ${attrs}>${s}</g>`;
 const repeat = (n,fn) => Array.from({length:n},(_,i)=>fn(i)).join('');
-const pick = (map,key,fallback) => Object.hasOwn(map,key) ? map[key] : map[fallback];
+const pick = (map,key,fallback) => Object.hasOwn(map,key) ? map[key] : fallback;
 const gradients = (id,list,attrs='x2="0" y2="1"') =>
   `<linearGradient id="${id}" ${attrs}>${list.map(([at,c,a=1]) =>
     `<stop offset="${at}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`;
@@ -188,7 +189,7 @@ function tower(id,p,paint,style,night) {
     path('M134 117H213V253H134Z',shades[1])+
     path('M157 117H166L155 253H133Z',shades[2])+
     path('M177 117H191L212 253H177Z',shades[0]);
-  const bands = style==='solid' ? '' : group(panels(paint),`clip-path="${url(id+'bands')}"`);
+  const bands = style==='solid'||style==='plain' ? '' : group(panels(paint),`clip-path="${url(id+'bands')}"`);
   const windows = [152,194].map(y=>group(
     path('M0 12V0a5 5 0 0 1 10 0v12Z',night?'#ffd282':ink)+
     stroke('M5-4v15M0 4h10M-2 13h14',white[0],1.4),
@@ -210,6 +211,143 @@ function tower(id,p,paint,style,night) {
     path('M174 57Q186 59 190 70H178Z',paint[0])+
     path('M150 74h48v4h-48zM172 56V44h4v12Z',ink)+circle(174,44,3,paint[0])+
     stroke('M138 110V99H210V110M138 104H210'+repeat(7,i=>`M${147+i*9} 99v11`),ink,1.4);
+}
+
+// A two-storey keeper's residence with a low roof and a covered entrance.
+// The right wall runs behind the tower, even on the narrow cylindrical design.
+function residence(p,paint,night) {
+  const glass=night?'#ffce71':ink;
+  return path('M40 249v-79h86l34 10v69Z',p.white[0])+
+    path('M126 170l34 10v69h-34Z',p.white[2])+
+    repeat(16,i=>stroke('M40 '+(174+4.5*i)+'h86l34 '+(10-i*.6),ink,.7,.22))+
+    path('M61 168v-19h12v19Zm41 0v-15h11v15Z',paint[1])+
+    path('M59 148h16v4H59zm41 4h15v4h-15z',ink)+
+    path('M35 164h94l34 11v9l-34-9H35Z',paint[1])+
+    path('M35 164h94v6H35Z',paint[0])+
+    stroke('M36 175h92l31 9',ink,2)+
+    repeat(3,i=>windowFrame(55+i*28,184,p,paint,glass))+
+    [55,111,137].map(x=>windowFrame(x,218,p,paint,glass)).join('')+
+    windowFrame(137,190,p,paint,glass)+
+    path('M75 248v-26h16v26Z',paint[2])+path('M79 226h8v9h-8Z',glass)+
+    stroke('M71 220v29m24-29v29',paint[1],2.8)+
+    path('M66 221l6-8h22l7 8Z',paint[0])+stroke('M66 221h35M37 249h120',ink,3)+
+    stroke('M68 249h30m-32 3h34',p.white[1],2);
+}
+
+function windowFrame(x,y,p,paint,glass) {
+  return group(path('M-7-2h14v20H-7Z',paint[1])+
+    path('M-5 0h10v15H-5Z',glass)+stroke('M0 0v15M-5 7H5',p.white[0],1)+
+    stroke('M-9-2H9M-8 18H8',paint[2],2),`transform="translate(${x} ${y})"`);
+}
+
+// Keep the panes at the same coordinates on every roof so the lamp, beam
+// and reflection use one clock. The gallery beneath follows the tower plan.
+function lantern(paint,shape) {
+  const cap=shape==='round' ? 'M148 75Q150 51 174 51T200 75Z' :
+    shape==='square' ? 'M144 74L174 49L204 74Z' : 'M146 74L155 66L174 52L193 66L202 74Z';
+  return path('M153 110V75H195V110Z',ink)+
+    path('M159 78h7v17h-7zm10 0h11v17h-11zm14 0h6v17h-6z','#50717d')+
+    path('M155 98h38v10h-38Z',paint[1])+path('M176 98h17v10h-17Z',paint[0])+
+    path(cap,paint[1])+path('M174 53l20 20h-15Z',paint[0])+
+    stroke('M144 75h60M174 53V39',ink,3)+circle(174,39,3,paint[0]);
+}
+
+function doorway(x,p,paint,glass) {
+  return group(path('M-12 250v-33h24v33Z',p.white[0])+
+    path('M-9 250v-30H9v30Z',paint[2])+path('M-6 223H6v10H-6Z',glass)+
+    stroke('M0 223v10M-6 228H6',p.white[0],1)+circle(6,238,1.2,'#ffda77')+
+    stroke('M-14 217h28',paint[1],3)+stroke('M-14 250h28m-30 3h32',p.white[1],2),
+    `transform="translate(${x} 0)"`);
+}
+
+// Timber courses turn the corner at a single ridge. The edge slopes reverse
+// towards the foot of the building, giving the square tower two distinct faces.
+function squareTower(p,paint,style,glass) {
+  const corner=y=>181+(y-120)*.106;
+  const left=y=>144-(y-120)*.22, right=y=>204+(y-120)*.22;
+  const rise=y=>6-(y-120)*.058;
+  function course(a,b,palette) {
+    return path(`M${left(a)} ${a}L${corner(a)} ${a+rise(a)}L${corner(b)} ${b+rise(b)}L${left(b)} ${b}Z`,palette[0])+
+      path(`M${corner(a)} ${a+rise(a)}L${right(a)} ${a-2}L${right(b)} ${b-2}L${corner(b)} ${b+rise(b)}Z`,palette[2]);
+  }
+  const bands=style==='bands' ? [[126,140],[158,173],[191,206],[224,239]] : style==='stripe' ? [[159,198]] : [];
+  return course(117,250,style==='solid'?paint:p.white)+
+    bands.map(([a,b])=>course(a,b,paint)).join('')+
+    repeat(32,i=>{
+      const y=122+4*i;
+      return stroke(`M${left(y)} ${y}L${corner(y)} ${y+rise(y)}L${right(y)} ${y-2}`,ink,.75,.24);
+    })+
+    stroke('M115 250L144 119M233 248L204 117',ink,1.5)+
+    stroke('M181 125L195 248',p.white[0],1.5,.6)+
+    path('M115 246h79l39-2v6l-39 2h-79Z',ink)+
+    windowFrame(164,144,p,paint,glass)+windowFrame(160,177,p,paint,glass)+
+    windowFrame(205,180,p,paint,glass)+doorway(156,p,paint,glass)+
+    path('M129 110l56 5 34-8v8l-15 9-20 6-41-4-14-9Z',ink)+
+    path('M133 116l52 5 30-8-12 8-19 6-40-4Z',paint[0])+
+    lantern(paint,'square')+
+    stroke('M129 113V96l56 5 34-8v17M129 103l56 5 34-8M129 110l56 5 34-8',ink,2)+
+    repeat(7,i=>stroke(`M${137+i*8} ${97+i*.68}v15`,ink,1.45))+
+    repeat(3,i=>stroke(`M${193+i*9} ${99-i*2}v15`,ink,1.45));
+}
+
+function roundTower(id,p,paint,style,glass) {
+  const shade=(key,c)=>gradients(id+key,[[0,c[2]],[.24,c[2]],[.45,c[1]],[.75,c[0]],[.9,c[0]],[1,c[1]]],'x2="1" y2="0"');
+  const curve=(a,b)=>`M143 ${a}Q174 ${a+11} 205 ${a}V${b}Q174 ${b+11} 143 ${b}Z`;
+  const bands=style==='bands' ? [[132,148],[162,178],[192,208]] : style==='stripe' ? [[152,191]] : [];
+  return '<defs>'+shade('stone',p.white)+shade('colour',paint)+'</defs>'+
+    path(curve(111,246),url(id+(style==='solid'?'colour':'stone')))+
+    bands.map(([a,b])=>path(curve(a,b),url(id+'colour'))).join('')+
+    repeat(18,i=>stroke(`M143 ${118+7*i}q31 11 62 0m${i%2?-18:-33} 5v7m-23-9v7`,ink,.7,.19))+
+    stroke('M143 118v128M205 118v128',ink,1.5)+
+    path('M137 240q37 12 74 0l3 8q-40 12-80 0Z',ink)+
+    [140,181].map(y=>group(
+      path('M-7 14V0a7 7 0 0 1 14 0v14Z',p.white[0])+
+      path('M-5 12V0a5 5 0 0 1 10 0v12Z',glass)+
+      stroke('M0-5v17M-5 4H5',p.white[0],1)+stroke('M-8 14H8',paint[1],2),
+      `transform="translate(179 ${y})"`)).join('')+
+    doorway(179,p,paint,glass)+
+    path('M131 105q43 12 86 0v9q-43 17-86 0Z',ink)+
+    path('M134 114q40 12 80 0l-9 10q-31 11-62 0Z',paint[1])+
+    lantern(paint,'round')+
+    stroke('M131 109V94q43 12 86 0v15M131 102q43 12 86 0M131 109q43 12 86 0',ink,2)+
+    repeat(11,i=>stroke(`M${134+i*8} ${100-5.2*((i-5)/5)**2}v14`,ink,1.5));
+}
+
+function octagonalTower(id,p,paint,style,glass) {
+  const faces=c=>path('M119 251L146 121H202L229 251Z',c[2])+
+    path('M136 251L155 121H193L212 251Z',c[1])+
+    path('M157 251L166 121H183L191 251Z',c[0]);
+  return faces(style==='solid'?paint:p.white)+
+    (style==='stripe'||style==='bands'?group(faces(paint),`clip-path="${url(id+'bands')}"`):'')+
+    stroke('M119 251L146 121M229 251L202 121',ink,1.5)+
+    stroke('M136 251L155 121M157 251L166 121M191 251L183 121M212 251L193 121',ink,2,.4)+
+    path('M118 246l18 2h76l18-2v6H118Z',ink)+
+    windowFrame(174,148,p,paint,glass)+windowFrame(174,187,p,paint,glass)+
+    doorway(174,p,paint,glass)+
+    path('M124 105l18 6h64l18-6v9l-22 15h-56l-22-15Z',ink)+
+    path('M131 114l14 4h58l14-4-17 11h-52Z',paint[0])+
+    lantern(paint,'octagonal')+
+    stroke('M124 108V91l18 6h64l18-6v17M124 99l18 6h64l18-6M124 106l18 6h64l18-6M142 97v16M206 97v16',ink,2)+
+    repeat(7,i=>stroke(`M${150+i*8} 97v15`,ink,1.4))+
+    stroke('M133 94v15M215 94v15',ink,1.4);
+}
+
+function buildings(id,p,paint,design,night) {
+  const glass=night?'#ffd282':ink;
+  let building;
+  switch (design.shape) {
+    case 'square': building=squareTower(p,paint,design.tower,glass); break;
+    case 'round': building=roundTower(id,p,paint,design.tower,glass); break;
+    case 'octagonal': building=octagonalTower(id,p,paint,design.tower,glass); break;
+    default: building=tower(id,p,paint,design.tower,night);
+  }
+  let home='';
+  if (design.house==='attached') home=residence(p,paint,night);
+  else if (design.house!=='none') {
+    home=house(p,paint,night);
+    if (design.shape==='square'||design.shape==='octagonal') home=group(home,'transform="translate(-25 0)"');
+  }
+  return home+building;
 }
 
 export function setLit(svg,lit) {
@@ -240,6 +378,6 @@ export function renderScene(svg,design={}) {
     stroke('M320 272h11m-21 7h21m-9 5h25m-17 7h8m-17 8h18m-7 8h5',light,1.5,.65);
   svg.setAttribute('viewBox','0 0 640 400');
   svg.innerHTML = '<defs>'+defs+'</defs>'+sky(id,p,night)+distance(scene,p)+water(id,p,night)+
-    visitor(design.extra,p)+coast(scene,p,night)+house(p,paint,night)+tower(id,p,paint,design.tower,night)+
+    visitor(design.extra,p)+coast(scene,p,night)+buildings(id,p,paint,design,night)+
     foreground(scene,night)+group(glow,'data-beacon-light=""');
 }

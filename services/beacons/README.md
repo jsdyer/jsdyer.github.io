@@ -71,7 +71,7 @@ A supplied incorrect key gives 403. Send keys only in the Authorization
 header. No endpoint accepts a query string. A typical create or update body is
 
 ```json
-{"design":{"name":"Evening bell","keeper":"","scene":"atlantic","sky":"sunset","tower":"bands","paint":"red","lamp":"warm","extra":"sailboat","times":[5,10,5,30]}}
+{"design":{"name":"Evening bell","keeper":"","scene":"atlantic","sky":"sunset","shape":"square","house":"attached","tower":"bands","paint":"black","lamp":"warm","extra":"sailboat","times":[5,10,5,30]}}
 ```
 
 Durations alternate lit and dark, starting lit. Units are tenths of a second.
@@ -79,6 +79,17 @@ The example gives two half-second flashes separated by a second of darkness,
 then three seconds dark. Each design takes one to six pairs, with each interval
 between 0.5 and 10 seconds. Names allow up to 48 Unicode code points and keeper
 labels up to 32. The module defines the exact finite choices for scene styling.
+
+The optional `shape` field selects `classic`, `square`, `round` or `octagonal`.
+The optional `house` field selects `cottage`, `attached` or `none`. Older designs
+omit these fields. The renderer uses the original classic tower and detached
+cottage for missing values. The Worker preserves omissions on write, so this
+change requires no database migration. Existing links and edit codes still work.
+
+The original `tower` field controls paint pattern independently of shape.
+It accepts `stripe`, `solid`, `bands` and `plain` (white body with coloured trim).
+The `paint` choices include black for a black-and-white banded light. Deploy the
+updated Worker before publishing the new editor choices.
 
 ## Trial limits
 

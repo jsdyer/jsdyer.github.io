@@ -1,8 +1,15 @@
-import {renderScene, setLit, colours} from './scene.js';
+import {renderScene, setLit, colours} from './scene.js?v=architecture';
 
 const $ = id => document.getElementById(id);
 const art = $('scene-art'), phase = $('phase'), steps = $('steps');
-const fields = ['scene','sky','tower','paint','lamp','extra'];
+const shapes = [...document.querySelectorAll('input[name=shape]')];
+const styles = {
+  'west-point': {shape:'square',house:'cottage',tower:'bands',paint:'black'},
+  blockhouse: {shape:'square',house:'attached',tower:'plain',paint:'red'},
+  'point-prim': {shape:'round',house:'none',tower:'plain',paint:'red'},
+  'east-point': {shape:'octagonal',house:'none',tower:'plain',paint:'red'}
+};
+const fields = ['house','scene','sky','tower','paint','lamp','extra'];
 const choices = Object.fromEntries(fields.map(k => [k, [...$(k).options].map(o => o.value)]));
 const presets = {
   single:[10,40], double:[6,7,6,31], triple:[5,6,5,6,5,33],
@@ -13,7 +20,7 @@ const initial = {
   tower:'stripe', paint:'red', lamp:'warm', extra:'sailboat', times:presets.double
 };
 const label = k => $(k).selectedOptions[0].textContent;
-const looks = () => Object.fromEntries(fields.map(k => [k,$(k).value]));
+const looks = () => ({shape:shapes.find(r => r.checked).value, ...Object.fromEntries(fields.map(k => [k,$(k).value]))});
 const seconds = tenths => String(tenths / 10);
 const equal = (a,b) => a.length === b.length && a.every((v,i) => v === b[i]);
 const isTime = v => Number.isInteger(v) && v >= 5 && v <= 100;
@@ -22,7 +29,7 @@ const validTimes = a => Array.isArray(a) && a.length >= 2 && a.length <= 12 &&
 const validName = (s,n) => typeof s === 'string' && [...s.trim().normalize('NFC')].length <= n &&
   !/[<>\p{Cc}\p{Cs}\p{Bidi_Control}\p{Zl}\p{Zp}]/u.test(s);
 const valid = d => d && validName(d.name,48) && !!d.name.trim() &&
-  validName(d.keeper,32) && fields.every(k => choices[k].includes(d[k])) && validTimes(d.times);
+  validName(d.keeper,32) && shapes.some(r => r.value === d.shape) && fields.every(k => choices[k].includes(d[k])) && validTimes(d.times);
 const values = () => [...steps.querySelectorAll('input')].map(input => input.valueAsNumber * 10);
 let times = [], total = 0, elapsed = 0, lit, frame = null, start = 0;
 
@@ -46,10 +53,18 @@ function updateCaption() {
 }
 
 function paintScene() {
-  renderScene(art, looks());
+  const appearance = looks();
+  renderScene(art, appearance);
+  for (const radio of shapes) {
+    const icon = radio.nextElementSibling;
+    renderScene(icon, {...appearance, shape:radio.value, house:'none', extra:'none'});
+    setLit(icon,false);
+    icon.setAttribute('viewBox','54 26 240 240');
+  }
   const extra = $('extra').value === 'none' ? 'open water' : 'a ' + label('extra').toLowerCase();
   art.setAttribute('aria-label', label('scene') + ' coast at ' + label('sky').toLowerCase() +
-    ' with ' + extra + '. Tower paint in ' + label('paint').toLowerCase() +
+    ' with ' + extra + '. ' + appearance.shape + ' tower, ' +
+    label('tower').toLowerCase() + ', ' + label('paint').toLowerCase() + ' paint. ' + label('house') +
     '. ' + label('lamp') + ' lamp.');
   lit = undefined;
 }
@@ -152,8 +167,9 @@ function buildSteps(raw) {
 }
 
 export function setDesign(input) {
-  const design = {keeper:'', ...input};
+  const design = {keeper:'',shape:'classic',house:'cottage', ...input};
   if (!valid(design)) throw new TypeError('This lighthouse design is incomplete.');
+  shapes.find(r => r.value === design.shape).checked = true;
   for (const key of ['name','keeper',...fields]) $(key).value = design[key];
   buildSteps(design.times.map(seconds));
   paintScene();
@@ -170,6 +186,22 @@ for (const key of ['name','keeper']) $(key).addEventListener('input', () => {
   changed();
 });
 
+for (const radio of shapes) radio.addEventListener('change', () => {
+  paintScene();
+  show(elapsed);
+  changed();
+});
+for (const button of document.querySelectorAll('[data-style]')) {
+  button.addEventListener('click', () => {
+    const {shape, ...finish} = styles[button.dataset.style];
+    shapes.find(r => r.value === shape).checked = true;
+    for (const [key,value] of Object.entries(finish)) $(key).value = value;
+    paintScene();
+    show(elapsed);
+    changed();
+    if (matchMedia('(max-width:860px)').matches) $('preview').focus();
+  });
+}
 for (const key of fields) $(key).addEventListener('change', () => {
   paintScene();
   if (key === 'lamp') updateRhythm();
@@ -210,5 +242,9 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 window.addEventListener('pagehide',pause);
 window.addEventListener('beforeprint', () => { pause(); show(0); });
 
-setDesign(initial);
+const query = new URL(location.href).searchParams;
+const style = query.get('style');
+const example = !query.has('copy') && Object.hasOwn(styles,style);
+setDesign(example ? {...initial,...styles[style]} : initial);
+if (example) document.querySelector('.island-ideas').open = true;
 $('editor').hidden = false;
