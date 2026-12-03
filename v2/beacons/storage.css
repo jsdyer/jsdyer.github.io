@@ -1,0 +1,19 @@
+#storage{border-top:1px solid var(--rule);padding:2rem 0;scroll-margin-top:1rem;overflow-wrap:anywhere}
+.keep-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(1rem,4vw,4rem)}
+#storage h2{margin-top:0}
+#storage details{border-top:1px solid var(--rule);padding:.9rem 0}
+#storage summary{cursor:pointer;font-weight:650}
+#storage label{display:block;margin:.8rem 0 .3rem}
+#storage input,#storage textarea{display:block;width:100%;font:1rem/1.4 var(--body);padding:.65rem;border:1px solid var(--muted);background:var(--card);color:var(--ink);margin-bottom:.6rem}
+#storage button{font:650 1rem/1.25 var(--body);background:var(--card);color:var(--ink);border:1px solid var(--muted);border-radius:.35rem;padding:.65rem .9rem;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+#storage .keep-primary{background:var(--ink);color:var(--paper)}
+#storage [hidden]{display:none!important}
+#storage .keep-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;margin-bottom:.9rem}
+#saved-lights{list-style:none;padding:0;display:grid;gap:.55rem}
+#keep-status{font-weight:600;min-height:1.5em}
+#storage[aria-busy=true] button{opacity:.6;cursor:wait}
+#storage input:focus-visible,#storage textarea:focus-visible{outline:3px solid #b04b1d}
+@media(max-width:720px){.keep-grid{grid-template-columns:minmax(0,1fr)}}
+@media print{#storage{display:none!important}}
+#saved-lights li{display:flex;flex-wrap:wrap;gap:.4rem}
+#saved-lights li button+button{border-color:transparent;text-decoration:underline;font-weight:400}

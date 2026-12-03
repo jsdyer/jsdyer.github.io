@@ -173,3 +173,25 @@ Publish an edited roundup with source links, an RSS feed and an OPML list
 of opt-in feeds. A webring stamp can link to a member’s site independently
 of their participation in a particular challenge. If Webmention is added
 later, review incoming links before displaying them.
+
+## Personal lighthouses
+
+The unlisted designer lives at `/v2/beacons/`. Keep its invented lights separate
+from the published Canadian light records in the garden and Lightkeeper.
+The editor and viewer share `scene.js`. After changing the starting artwork,
+serialize the initial lit `#scene-art` SVG with XMLSerializer and refresh
+`v2/beacons/sample.svg`. The thumbnail is an illustration.
+
+The [lighthouse service](../services/beacons/README.md) has a dedicated Worker
+and D1 database. A save is an explicit action. There is no searchable directory
+of user designs. Anyone with a viewing link can see the name and optional
+keeper, play the pattern or make a separate copy. Only the private edit code
+can change that saved design through the service. Names are display labels
+and need not be unique. A design download contains the settings without the
+code. Back up the edit code separately and keep it private. The browser keeps
+codes in same-origin local storage. Forget them on shared devices.
+
+Test the editor and viewer with the normal browser suite, which intercepts all
+writes. Test the deployed service with a disposable design in two independent
+browser profiles, then delete that test design. Keep the preview out of public
+menus and sitemaps until launch.

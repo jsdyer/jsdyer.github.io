@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://coolcode-beacons.jeffdyer.workers.dev; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Make your own lighthouse · CoolCode</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="./editor.css">
+  <link rel="stylesheet" href="./storage.css">
+  <script type="module" src="./storage.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lighthouse</a>
+<div class="frame">
+  <header class="mast">
+    <a class="brand" href="../"><span class="shell-mark" aria-hidden="true">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+    <nav aria-label="Preview"><a href="../">V2 home</a><a href="../garden/">Web garden</a><a href="../lights/">Compare real lights</a></nav>
+  </header>
+  <main id="main">
+    <div class="beacon-intro">
+      <p class="beacon-label">Web garden · Unlisted preview</p>
+      <h1>Make your own <em>lighthouse</em></h1>
+      <p>Pick a stretch of coast, paint the tower and give it a rhythm you’d know anywhere.</p>
+    </div>
+    <noscript>Enable JavaScript to design a light, or browse the <a href="/lightkeeper/">Canadian light records</a>.</noscript>
+    <div id="editor" hidden>
+      <div class="beacon-view" id="preview" tabindex="-1">
+        <figure class="beacon-card">
+          <svg id="scene-art" role="img" viewBox="0 0 640 400" width="640" height="400"></svg>
+          <figcaption>
+            <p class="beacon-label">Imaginary light</p>
+            <h2 id="beacon-title" dir="auto"></h2>
+            <p id="byline" dir="auto"></p>
+            <p id="summary"></p>
+            <div class="beacon-player">
+              <button id="play" type="button">Play</button>
+              <label for="phase" class="beacon-rail">
+                <span class="beacon-readout"><span id="state"></span><span id="clock"></span></span>
+                <input type="range" id="phase" min="0" max="1" value="0" step=".01" aria-label="Position in the light cycle">
+              </label>
+            </div>
+            <p id="pattern-text"></p>
+          </figcaption>
+        </figure>
+        <div class="beacon-links">
+          <a class="beacon-save" href="#storage">Save or open a light</a>
+          <a href="#rhythm">Edit the rhythm</a>
+        </div>
+        <p class="beacon-note">This fictional light is for fun. Never use it for navigation. See <a href="/lightkeeper/">Lightkeeper</a> for published Canadian records.</p>
+      </div>
+      <div class="beacon-settings">
+        <section aria-labelledby="identity">
+          <h2 id="identity">Name your light</h2>
+          <div class="beacon-pair">
+            <label>Light name<input id="name" maxlength="96" required autocomplete="off" dir="auto" aria-describedby="name-error"></label>
+            <label>Keeper <span>(optional)</span><input id="keeper" maxlength="64" aria-describedby="name-error" autocomplete="off" dir="auto" placeholder="A nickname is fine"></label>
+          </div>
+          <p id="name-error" class="beacon-note" role="status"></p>
+        </section>
+        <section aria-labelledby="coast">
+          <h2 id="coast">Set the scene</h2>
+          <div class="beacon-pair">
+            <label>Coast<select id="scene"><option value="atlantic">Atlantic</option><option value="pacific">Pacific</option><option value="island">Island</option></select></label>
+            <label>Sky<select id="sky"><option value="sunset">Sunset</option><option value="night">Night</option><option value="dawn">Dawn</option></select></label>
+            <label>Tower<select id="tower"><option value="stripe">One stripe</option><option value="solid">Solid</option><option value="bands">Bands</option></select></label>
+            <label>Paint<select id="paint"><option value="red">Red</option><option value="blue">Blue</option><option value="green">Green</option><option value="gold">Gold</option></select></label>
+            <label>Light colour<select id="lamp"><option value="warm">Warm white</option><option value="red">Red</option><option value="green">Green</option><option value="blue">Blue</option><option value="violet">Violet</option></select></label>
+            <label>Out at sea<select id="extra"><option value="sailboat">Sailboat</option><option value="whale">Whale</option><option value="none">Open water</option></select></label>
+          </div>
+          <a class="beacon-return" href="#preview">See your changes ↑</a>
+        </section>
+        <section id="rhythm" aria-labelledby="rhythm-heading">
+          <h2 id="rhythm-heading">Give it a rhythm</h2>
+          <p class="beacon-note">Each flash has a light and a pause. After the last pause, the pattern starts again. Press Play or drag along the coloured strip above.</p>
+          <label>Starting pattern<select id="preset">
+            <option value="single">Single flash</option><option value="double">Double flash</option>
+            <option value="triple">Three quick flashes</option><option value="long">Long, then short</option>
+            <option value="equal">Equal light and dark</option><option value="custom">Custom</option>
+          </select></label>
+          <p class="beacon-note" id="units">Set each time in seconds, from 0.5 to 10 in steps of 0.1.</p>
+          <div class="beacon-step-head" aria-hidden="true"><span>Flash</span><span>Lit (s)</span><span>Dark (s)</span></div>
+          <div id="steps"></div>
+          <p class="beacon-note" id="timing-error" role="status"></p>
+          <button id="add" type="button">+ Add flash</button>
+          <a class="beacon-return" href="#preview">Try the pattern ↑</a>
+        </section>
+      </div>
+    </div>
+    <section id="storage"></section>
+  </main>
+</div>
+</body>
+</html>

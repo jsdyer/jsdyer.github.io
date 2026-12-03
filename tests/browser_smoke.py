@@ -10,6 +10,8 @@ from community_browser import check_community
 from print_browser import check_print
 from webring_browser import check_webring
 from indie_browser import check_indie
+from beacon_storage_browser import check_beacon_storage
+from beacon_viewer_browser import check_beacon_viewer
 from garden_browser import check_garden
 from postcards_browser import check_postcards
 from buttons_browser import check_buttons
@@ -170,6 +172,8 @@ def main():
             check_community(browser, url)
             check_webring(browser, url)
             check_indie(browser, url)
+            check_beacon_storage(browser, url)
+            check_beacon_viewer(browser, url)
             check_garden(browser, url)
             check_postcards(browser, url)
             check_buttons(browser, url)
