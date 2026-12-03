@@ -77,6 +77,9 @@ class FactPagesTest(unittest.TestCase):
         payload = (stage / "facts/discovery.json").read_bytes()
         self.assertLess(len(payload), 24 * 1024)
         rows = {row["permalink"]: row for row in json.loads((stage / "facts/bank.json").read_text())}
+        self.assertEqual(len({row["question"] for row in rows.values()}), len(rows))
+        for row in rows.values():
+            self.assertTrue(row["toolName"] and row["input"])
         feed = json.loads(payload)
         self.assertEqual({item["topic"] for item in feed}, {row["topic"] for row in rows.values()})
         for item in feed:
@@ -85,7 +88,7 @@ class FactPagesTest(unittest.TestCase):
             self.assertEqual(item["fact"], row["fact"])
             page = (stage / route.lstrip("/") / "index.html").read_text()
             card = page.split(f'id="{key}" data-fact-card>', 1)[1].split("</article>", 1)[0]
-            for value in (row["fact"], row["record"], row["source"], row["method"], row["snapshot"]):
+            for value in (row["fact"], row["record"], row["source"], row["method"], row["snapshot"], row["toolName"], row["input"]):
                 self.assertIn(escape(value), card)
 
     def test_reject_ambiguous_answer_and_missing_snapshot(self):

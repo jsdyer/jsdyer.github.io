@@ -53,8 +53,10 @@ def check_tool_commitments(browser, built):
         assert page.locator('cc-links a[href="/directory/"]').is_visible()
         card = strip.locator(".fact")
         before = card.get_attribute("href")
+        topic = card.locator("strong").inner_text()
         strip.get_by_role("button", name="Another fact").press("Enter")
         assert card.get_attribute("href") != before
+        assert card.locator("strong").inner_text() != topic
         feed = json.loads((built / "facts/discovery.json").read_text())
         assert any(card.get_attribute("href") == "https://coolcode.ca" + row["href"]
                    and row["fact"] in card.inner_text() for row in feed)

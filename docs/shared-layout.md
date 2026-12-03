@@ -22,8 +22,8 @@ Edit [the reviewed IDs](../facts/discovery-ids.json) to add or retire a card.
 Use the exact ID from a [fact record](../facts/README.md). Choose statements that
 make sense on their own, including units and dates where relevant. Each build
 copies the original wording and evidence permalink. Missing, duplicated or
-overlong entries fail the build. Each visit starts at random. Another draws
-without replacement until the deck runs out. Dismissal lasts for this page only.
+overlong entries fail the build. Each visit starts at random. Another visits each available subject before
+returning to one, and shows every selected fact before repeating a card. Dismissal lasts for this page only.
 
 ## Connect a page once
 

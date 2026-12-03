@@ -19,6 +19,20 @@ def check_facts(browser, base):
         page.locator("#fact-shuffle").click()
         expect(featured).not_to_have_attribute("href", original)
 
+        shuffled = next(row for row in bank if row["permalink"] == featured.get_attribute("href"))
+        assert shuffled["topic"] != first_row["topic"]
+        expect(page.locator('#fact-feature [data-feature="record"]')).to_contain_text(shuffled["toolName"])
+        library = page.locator("#library-query")
+        library.fill("zzzzz-no-results")
+        expect(page.locator("#library-count")).to_have_text("0 matching facts")
+        library.fill(shuffled["toolName"].lower())
+        target = page.locator(f'#library-matches a[href="{shuffled["permalink"]}"]')
+        expect(target).to_have_text(shuffled["fact"])
+        target.click()
+        proof = page.locator("#" + shuffled["id"])
+        expect(proof.locator("details")).to_have_attribute("open", "")
+        expect(proof.locator(".proof-links a").first).to_have_text("Open in " + shuffled["toolName"])
+
         topic = bank[0]["topicSlug"]
         topic_records = [row for row in bank if row["topicSlug"] == topic]
         page.goto(base + f"/facts/{topic}/")

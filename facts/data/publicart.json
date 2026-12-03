@@ -1,0 +1,187 @@
+[
+  {
+    "id": "publicart-toronto-1812",
+    "title": "Two monuments to the same war",
+    "fact": "Toronto lists two War of 1812 sculptures in Spadina-Fort York. Their catalogue years are 1906 and 2008, a gap of 102 years.",
+    "method": "Find the two titles containing 1812. Check the ward and sculpture type, then subtract the earlier Year from the later Year.",
+    "question": "How far apart are the catalogue years for Toronto’s War of 1812 Memorial and Monument to the War of 1812?",
+    "answer": "102 years",
+    "options": [
+      "12 years",
+      "196 years",
+      "50 years",
+      "102 years"
+    ],
+    "evidence": [
+      {
+        "label": "War of 1812 Memorial",
+        "value": "1906 · bronze, masonry",
+        "url": "https://coolcode.ca/publicartatlas/?area=Toronto&q=War+of+1812+Memorial"
+      },
+      {
+        "label": "Monument to the War of 1812",
+        "value": "2008 · Steel and Resin",
+        "url": "https://coolcode.ca/publicartatlas/?area=Toronto&q=Monument+to+the+War+of+1812"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Toronto&q=1812",
+    "source": "https://open.toronto.ca/dataset/public-art/",
+    "publisher": "City of Toronto · Open Government Licence – Toronto",
+    "snapshot": "Public Art Atlas · Toronto municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/toronto.json"
+  },
+  {
+    "id": "publicart-royal-fountains",
+    "title": "Two royal fountains in Vancouver",
+    "fact": "Vancouver dates the Queen Victoria Memorial Drinking Fountain in Stanley Park to 1905. The King Edward VII Fountain downtown came 7 years later.",
+    "method": "Compare the Installed fields on the two named fountain records. Both lists of materials include bronze.",
+    "question": "Which material appears in both Vancouver’s Queen Victoria Memorial Drinking Fountain and its King Edward VII Fountain?",
+    "answer": "Bronze",
+    "options": [
+      "Bronze",
+      "Ceramic",
+      "Granite",
+      "Concrete"
+    ],
+    "evidence": [
+      {
+        "label": "Queen Victoria Memorial Drinking Fountain",
+        "value": "1905 · Granite, bronze",
+        "url": "https://coolcode.ca/publicartatlas/?area=Vancouver&q=Queen+Victoria+Memorial+Drinking+Fountain"
+      },
+      {
+        "label": "King Edward VII Fountain",
+        "value": "1912 · Concrete, bronze, ceramic",
+        "url": "https://coolcode.ca/publicartatlas/?area=Vancouver&q=King+Edward+VII+Fountain"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Vancouver&q=Fountain",
+    "source": "https://opendata.vancouver.ca/explore/dataset/public-art/",
+    "publisher": "City of Vancouver",
+    "snapshot": "Public Art Atlas · Vancouver municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/vancouver.json"
+  },
+  {
+    "id": "publicart-epp",
+    "title": "The exception among Bill Epp’s works",
+    "fact": "Of 7 Saskatoon public art records credited to Bill Epp in December 2026, 6 list bronze. The exception is Five Altar Pieces, in dolomite.",
+    "method": "Keep the exact artist credit Bill Epp. Group these tour records by the listed medium and inspect the one outside the bronze group.",
+    "question": "What medium does Saskatoon list for Bill Epp’s Five Altar Pieces?",
+    "answer": "Dolomite",
+    "options": [
+      "Granite",
+      "Steel",
+      "Dolomite",
+      "Bronze"
+    ],
+    "evidence": [
+      {
+        "label": "Bill Epp · bronze",
+        "value": "6",
+        "url": "https://coolcode.ca/publicartatlas/?area=Saskatoon&q=Bill+Epp"
+      },
+      {
+        "label": "Five Altar Pieces",
+        "value": "Dolomite",
+        "url": "https://coolcode.ca/publicartatlas/?area=Saskatoon&q=Five+Altar+Pieces"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Saskatoon&q=Bill+Epp",
+    "source": "https://www.saskatoon.ca/community-culture-heritage/arts-grants/public-art",
+    "publisher": "City of Saskatoon",
+    "snapshot": "Public Art Atlas · Saskatoon municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/saskatoon.json"
+  },
+  {
+    "id": "publicart-borduas",
+    "title": "Six consecutive catalogue numbers on Mount Royal",
+    "fact": "Montréal lists 6 works by Paul-Émile Borduas in Parc du Mont-Royal. Their accession numbers run from 0002 to 0007 in the 1931-IA-PE series.",
+    "method": "Select the exact artist credit, compare the Park fields and sort the full accession codes. The sequence describes catalogue numbers and gives no installation order.",
+    "question": "Which Montréal park is listed for six Paul-Émile Borduas works with consecutive accession numbers?",
+    "answer": "Parc du Mont-Royal",
+    "options": [
+      "Parc La Fontaine",
+      "Parc du Mont-Royal",
+      "Parc Jean-Drapeau",
+      "Parc Jarry"
+    ],
+    "evidence": [
+      {
+        "label": "Carte du site de Montréal par Champlain en 1611",
+        "value": "1931-IA-PE-0002",
+        "url": "https://coolcode.ca/publicartatlas/?area=Montr%C3%A9al&q=Carte+du+site+de+Montr%C3%A9al+par+Champlain+en+1611"
+      },
+      {
+        "label": "Les anciennes possessions françaises en Amérique",
+        "value": "1931-IA-PE-0003",
+        "url": "https://coolcode.ca/publicartatlas/?area=Montr%C3%A9al&q=Les+anciennes+possessions+fran%C3%A7aises+en+Am%C3%A9rique"
+      },
+      {
+        "label": "Les voyages de Jacques Cartier au Canada en 1534 et 1535",
+        "value": "1931-IA-PE-0004",
+        "url": "https://coolcode.ca/publicartatlas/?area=Montr%C3%A9al&q=Les+voyages+de+Jacques+Cartier+au+Canada+en+1534+et+1535"
+      },
+      {
+        "label": "Montréal de 1645 à 1672",
+        "value": "1931-IA-PE-0005",
+        "url": "https://coolcode.ca/publicartatlas/?area=Montr%C3%A9al&q=Montr%C3%A9al+de+1645+%C3%A0+1672"
+      },
+      {
+        "label": "Montréal en 1760",
+        "value": "1931-IA-PE-0006",
+        "url": "https://coolcode.ca/publicartatlas/?area=Montr%C3%A9al&q=Montr%C3%A9al+en+1760"
+      },
+      {
+        "label": "Plan d'Hochelaga par Jacques Cartier en 1535",
+        "value": "1931-IA-PE-0007",
+        "url": "https://coolcode.ca/publicartatlas/?area=Montr%C3%A9al&q=Plan+d%27Hochelaga+par+Jacques+Cartier+en+1535"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Montr%C3%A9al&q=Paul-%C3%89mile+Borduas",
+    "source": "https://www.donneesquebec.ca/recherche/fr/dataset/vmtl-art-public-information-sur-les-oeuvres-de-la-collection-municipale",
+    "publisher": "City of Montréal",
+    "snapshot": "Public Art Atlas · Montréal municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/montreal.json"
+  },
+  {
+    "id": "publicart-beaverbrook",
+    "title": "A pair in the Beaverbrook garden",
+    "fact": "Of 6 works in the Beaverbrook sculpture garden on Fredericton’s December 2026 art tour list, 2 are by Sorel Etrog, including King and Queen (Cornuti).",
+    "method": "Count records with the Beaverbrook sculpture garden tour location. Among these, count the entries credited to Sorel Etrog.",
+    "question": "Which artist does Fredericton credit for both King and Queen (Cornuti) and Survivors Are Not Heroes?",
+    "answer": "Sorel Etrog",
+    "options": [
+      "André Lapointe",
+      "Elizabeth Frink",
+      "Sorel Etrog",
+      "John Greer"
+    ],
+    "evidence": [
+      {
+        "label": "Garden records",
+        "value": "6",
+        "url": "https://coolcode.ca/publicartatlas/places/fredericton-beaverbrook-sculpture-garden/"
+      },
+      {
+        "label": "King and Queen (Cornuti)",
+        "value": "Sorel Etrog (Canadian, 1933 - 2014)",
+        "url": "https://coolcode.ca/publicartatlas/?area=Fredericton&q=King+and+Queen+%28Cornuti%29"
+      },
+      {
+        "label": "Survivors Are Not Heroes",
+        "value": "Sorel Etrog (Canadian, 1933 - 2014)",
+        "url": "https://coolcode.ca/publicartatlas/?area=Fredericton&q=Survivors+Are+Not+Heroes"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Fredericton&q=Beaverbrook+Sculpture+Garden",
+    "source": "https://fredericton.maps.arcgis.com/home/item.html?id=74aaf7d94ab046aab94294a0096b2c50",
+    "publisher": "City of Fredericton",
+    "snapshot": "Public Art Atlas · Fredericton municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/fredericton.json"
+  }
+]

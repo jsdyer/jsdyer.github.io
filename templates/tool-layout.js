@@ -82,14 +82,10 @@
     next.type = 'button';
     next.title = 'Show another fact';
     next.setAttribute('aria-label', settings.shuffleLabel + ' fact');
-    // Draw without replacement. Avoid the last card when starting a new deck.
-    let pool = [], last;
+    const deck = /*FACT_DECK*/null;
+    const another = deck(facts);
     function draw() {
-      if (!pool.length) pool = [...facts];
-      let index = Math.floor(Math.random() * pool.length);
-      if (pool[index] === last) index = (index + 1) % pool.length;
-      const [item] = pool.splice(index, 1);
-      last = item;
+      const item = another();
       fact.href = location.origin + item.href;
       fact.replaceChildren(element('strong', item.topic + ' · '), item.fact + ' ',
         element('span', settings.evidenceLabel + ' →'));

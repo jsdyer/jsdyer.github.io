@@ -1,5 +1,7 @@
 # Interesting facts and the data quiz
 
+Search across subjects by tool name, publisher, place or wording on the facts index. The shared strip and the index shuffle visit every available subject before returning to one. Each visit starts a new deck.
+
 The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry has a stable fragment on its subject page, a calculation, a dated input edition, a CoolCode record and the original publisher. The quiz draws its questions and answers from those same entries. A mixed five-question set visits each available subject before drawing from it again.
 
 ## Choose facts for the shared page header
@@ -14,6 +16,16 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 
 | Collection | Check the saved facts |
 | --- | --- |
+| Canadian postal history | `python3 facts/miners/postmarks.py --check` with optional `--checkout PATH` to Postmark Places. |
+| Municipal public art | `python3 facts/miners/publicart.py --check` with optional `--checkout PATH` to Public Art Atlas. |
+| Pacific herring | `python3 facts/miners/herring.py --check` with optional `--checkout PATH` to Herring Shore. |
+| Fungi observations | `python3 facts/miners/fungi.py --check` with optional `--checkout PATH` to Mushroom Calendar. |
+| Undergraduate tuition | `python3 facts/miners/tuition.py --check` with optional `--checkout PATH` to Tuition Trail. |
+| Restaurants and lodging | `python3 facts/miners/hospitality.py --check` with optional `--checkout PATH` to Business Bench. |
+| Winter roads | `python3 facts/miners/winterroads.py --check` with optional `--snapshot FILE` for the pinned history.json. |
+| Metro Vancouver buses | `python3 facts/miners/buses.py --check` with optional `--snapshot FILE` for the pinned loads.json. |
+| Toronto maps | `python3 facts/miners/toronto-maps.py --check` with optional `--checkout PATH` to Toronto Fire Plates. Compare the marked details with the scans when changing editions. |
+| Early Canadian internet | `python3 facts/miners/early-internet.py --check` with optional `--checkout PATH` to FreeNet Echo. |
 | Prairie grain | `python3 facts/miners/grain.py --check`. Use `--csv FILE` with the original 2024–25 Canadian Grain Commission CSV for an offline check. |
 | Coastal lights | `python3 facts/miners/lights.py --check`. Use `--checkout PATH` with a Lightkeeper repository containing the pinned revision for an offline check. |
 | Canal engineering | `python3 facts/miners/locks.py --check`. Use `--snapshot FILE` with Lock Profile’s pinned `web/data/route.json` for an offline check. |
@@ -29,3 +41,6 @@ To review a new edition, update that miner’s input reference, run it without `
 The grain comparisons use reported shipping-point deliveries, with the province, commodity and crop year specified in the finding. The weather comparisons use the station dates and measurement coverage stated on the card. The exoplanet comparisons refer to measurements in the named Planet Papers snapshot. A coastal-light cycle sums the published on/off intervals, while a geographic ranking uses only entries that have the requested measurement. The price comparisons use the same reference month and item sizes. Wherever a tool can show newer data, the saved edition is the reference for the answer.
 
 The canal comparisons follow Parks Canada’s charted distances and identify which stations are on the main route or a branch. The salmon comparisons use Fisheries and Oceans Canada’s natural adult spawner estimates for a named population and waterbody. An unreported survey year is distinct from a reported estimate of zero.
+
+
+Observation counts describe what people recorded. Survey coverage, dates and place boundaries matter when comparing them. Transit boardings can count one rider more than once. Each business comparison identifies its reporting band. Historical maps and documents also support questions about words or landmarks. For those cards, follow the evidence to the exact page or plate to check the reading.

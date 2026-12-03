@@ -17,6 +17,7 @@ class SharedLayout(unittest.TestCase):
         self.root = Path(temp.name)
         for folder in ("templates", "data", "assets", "facts", "directory", "v2"):
             (self.root / folder).mkdir()
+        shutil.copy(ROOT / "assets/fact-deck.mjs", self.root / "assets")
         shutil.copy(ROOT / "templates/tool-layout.js", self.root / "templates")
         (self.root / "assets/tool-metrics.js").write_text("// original counter")
         (self.root / "facts/discovery.json").write_text("[]")

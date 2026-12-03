@@ -1,0 +1,167 @@
+[
+  {
+    "id": "internet-opening-gap",
+    "topic": "Early Canadian internet",
+    "title": "Two public openings",
+    "fact": "Halifax’s Chebucto Community Net went public on June 16, 1994, exactly 500 days after Ottawa’s National Capital FreeNet formally opened.",
+    "method": "Subtract Ottawa’s formal opening on February 1, 1993 from Halifax’s public launch on June 16, 1994. Both network histories are linked below.",
+    "question": "How many days separated the public openings of Ottawa’s National Capital FreeNet and Halifax’s Chebucto Community Net?",
+    "answer": "500 days",
+    "options": [
+      "730 days",
+      "500 days",
+      "365 days",
+      "50 days"
+    ],
+    "record": "https://coolcode.ca/freenet-echo/?left=halifax&right=ottawa#milestone-halifax-1994-06-16",
+    "source": "https://chebucto.ns.ca/Chebucto/Membership/history.html",
+    "publisher": "Chebucto Community Net history",
+    "evidence": [
+      {
+        "label": "Chebucto Community Net · 1994-06-16",
+        "value": "Chebucto opened to the public.",
+        "url": "https://coolcode.ca/freenet-echo/?left=halifax&right=ottawa#milestone-halifax-1994-06-16"
+      },
+      {
+        "label": "National Capital FreeNet · 1993-02-01",
+        "value": "The public opening took place at the regional headquarters in Ottawa.",
+        "url": "https://coolcode.ca/freenet-echo/?left=halifax&right=ottawa#milestone-ottawa-1993-02-01"
+      },
+      {
+        "label": "Second network history",
+        "value": "National Capital FreeNet",
+        "url": "https://www.ncf.ca/ncf/freeport2html/papers/history.html"
+      }
+    ],
+    "snapshot": "FreeNet Echo · Historical milestones · 1994-06-16, 1993-02-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/freenet-echo/ca74460c124bfaec475fc0f2ee3cc1d7c05d9667/web/config.json"
+  },
+  {
+    "id": "internet-library",
+    "topic": "Early Canadian internet",
+    "title": "Library modems before opening day",
+    "fact": "Ottawa’s National Capital FreeNet received donated modems for the public library in September 1992, months before its formal opening.",
+    "method": "Read the September donation in the network history alongside the February public opening. The donation date does not establish when patrons first went online.",
+    "question": "Which Ottawa institution was the September 1992 donation of FreeNet modems and communications equipment meant to connect?",
+    "answer": "Ottawa Public Library",
+    "options": [
+      "National Gallery of Canada",
+      "Ottawa Public Library",
+      "National Arts Centre",
+      "Ottawa City Hall"
+    ],
+    "record": "https://coolcode.ca/freenet-echo/?left=ottawa&right=halifax#milestone-ottawa-1992-09",
+    "source": "https://www.ncf.ca/ncf/freeport2html/papers/history.html",
+    "publisher": "National Capital FreeNet history",
+    "evidence": [
+      {
+        "label": "National Capital FreeNet · 1992-09",
+        "value": "Donated modems and communications equipment connected the Ottawa Public Library.",
+        "url": "https://coolcode.ca/freenet-echo/?left=ottawa&right=halifax#milestone-ottawa-1992-09"
+      },
+      {
+        "label": "National Capital FreeNet · 1993-02-01",
+        "value": "The public opening took place at the regional headquarters in Ottawa.",
+        "url": "https://coolcode.ca/freenet-echo/?left=ottawa&right=halifax#milestone-ottawa-1993-02-01"
+      }
+    ],
+    "snapshot": "FreeNet Echo · Historical milestones · 1992-09, 1993-02-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/freenet-echo/ca74460c124bfaec475fc0f2ee3cc1d7c05d9667/web/config.json"
+  },
+  {
+    "id": "internet-toronto-accounts",
+    "topic": "Early Canadian internet",
+    "title": "Thousands of accounts in Toronto",
+    "fact": "Toronto Free-Net already had about 14,000 activated accounts by December 29, 1994, according to the Canadian Community Networks Directory.",
+    "method": "Read the Toronto entry’s December count of activated accounts. The directory lists applications separately and does not measure how often people logged in.",
+    "question": "Roughly how many activated accounts did the directory report for Toronto Free-Net on December 29, 1994?",
+    "answer": "14,000",
+    "options": [
+      "1,400",
+      "27,000",
+      "140,000",
+      "14,000"
+    ],
+    "record": "https://coolcode.ca/freenet-echo/?left=toronto&right=ottawa#milestone-toronto-1994-12-29",
+    "source": "https://www.ncf.ca/ncf/freeport2html/conferences/com-net94/directories.html",
+    "publisher": "Canadian Community Networks Directory",
+    "evidence": [
+      {
+        "label": "Toronto Free-Net · 1994-12-29",
+        "value": "The directory records approximately 14,000 activated accounts by this date.",
+        "url": "https://coolcode.ca/freenet-echo/?left=toronto&right=ottawa#milestone-toronto-1994-12-29"
+      },
+      {
+        "label": "Toronto Free-Net · 1994-11-03",
+        "value": "Operational by this date, according to the 1995 Canadian Community Networks Directory.",
+        "url": "https://coolcode.ca/freenet-echo/?left=toronto&right=ottawa#milestone-toronto-1994-11-03"
+      }
+    ],
+    "snapshot": "FreeNet Echo · Historical milestones · 1994-12-29, 1994-11-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/freenet-echo/ca74460c124bfaec475fc0f2ee3cc1d7c05d9667/web/config.json"
+  },
+  {
+    "id": "internet-calgary",
+    "topic": "Early Canadian internet",
+    "title": "High-speed service in 1996",
+    "fact": "Shaw dates the launch of its high-speed internet service to November 12, 1996, in Calgary.",
+    "method": "Find November 12 in Shaw’s filing. The company identifies the city and launch date for its own service.",
+    "question": "In which city does Shaw say it launched high-speed internet service on November 12, 1996?",
+    "answer": "Calgary",
+    "options": [
+      "Vancouver",
+      "Calgary",
+      "Winnipeg",
+      "Edmonton"
+    ],
+    "record": "https://coolcode.ca/freenet-echo/?left=shaw&right=ottawa#milestone-shaw-1996-11-12",
+    "source": "https://www.sec.gov/Archives/edgar/data/932872/000113031904000436/o13418e6vk.htm",
+    "publisher": "Shaw filing with the SEC",
+    "evidence": [
+      {
+        "label": "Shaw / Shaw @Home era · 1996-11-12",
+        "value": "Shaw says it launched high-speed Internet service in Calgary on this date.",
+        "url": "https://coolcode.ca/freenet-echo/?left=shaw&right=ottawa#milestone-shaw-1996-11-12"
+      },
+      {
+        "label": "Document",
+        "value": "Shaw filing with the SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/932872/000113031904000436/o13418e6vk.htm"
+      }
+    ],
+    "snapshot": "FreeNet Echo · Historical milestones · 1996-11-12",
+    "input": "https://raw.githubusercontent.com/jsdyer/freenet-echo/ca74460c124bfaec475fc0f2ee3cc1d7c05d9667/web/config.json"
+  },
+  {
+    "id": "internet-sympatico",
+    "topic": "Early Canadian internet",
+    "title": "Two portals, one address",
+    "fact": "Bell Canada and Microsoft combined their web portals at Sympatico.MSN.ca on June 9, 2004, according to BCE’s annual filing.",
+    "method": "Find the Sympatico.MSN.ca launch in BCE’s filing. The launch date precedes the reporting year of the filing.",
+    "question": "Which company partnered with Bell Canada to launch the combined Sympatico portal in June 2004?",
+    "answer": "Microsoft",
+    "options": [
+      "AOL",
+      "Google",
+      "Yahoo",
+      "Microsoft"
+    ],
+    "record": "https://coolcode.ca/freenet-echo/?left=sympatico&right=ottawa#milestone-sympatico-2004-06-09",
+    "source": "https://www.sec.gov/Archives/edgar/data/718940/000120621206000030/m30365e40vf.htm",
+    "publisher": "BCE annual filing with the SEC",
+    "evidence": [
+      {
+        "label": "Sympatico · 2004-06-09",
+        "value": "Bell launched Sympatico.MSN.ca with Microsoft, combining the two portals, according to BCE’s 2005 annual filing.",
+        "url": "https://coolcode.ca/freenet-echo/?left=sympatico&right=ottawa#milestone-sympatico-2004-06-09"
+      },
+      {
+        "label": "Document",
+        "value": "BCE annual filing with the SEC",
+        "url": "https://www.sec.gov/Archives/edgar/data/718940/000120621206000030/m30365e40vf.htm"
+      }
+    ],
+    "snapshot": "FreeNet Echo · Historical milestones · 2004-06-09",
+    "input": "https://raw.githubusercontent.com/jsdyer/freenet-echo/ca74460c124bfaec475fc0f2ee3cc1d7c05d9667/web/config.json"
+  }
+]

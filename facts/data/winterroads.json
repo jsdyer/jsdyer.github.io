@@ -1,0 +1,162 @@
+[
+  {
+    "id": "winterroads-peel-halloween",
+    "topic": "NWT winter roads",
+    "title": "From before Halloween into May",
+    "fact": "At 194 days in 2007–08, the Peel River crossing had the longest of 511 NWT route seasons where dates matched reported durations from 1993–94 to 2024–25.",
+    "method": "The Peel River crossing opened on October 30, 2007 and closed on May 11, 2008. Sort all route seasons with matching dates and published day counts by duration. Exclude missing entries, footnotes and conflicts. The two longest follow. Durations measure the gap between dates and can include interruptions.",
+    "question": "How many days separated the Peel River crossing’s opening and closing dates in 2007–08?",
+    "answer": "194 days",
+    "options": [
+      "194 days",
+      "154 days",
+      "124 days",
+      "94 days"
+    ],
+    "evidence": [
+      {
+        "label": "Peel River Crossing",
+        "value": "2007-10-30 to 2008-05-11 (194 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/peel-river-crossing/"
+      },
+      {
+        "label": "Peel River Crossing",
+        "value": "2012-11-08 to 2013-05-16 (189 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/peel-river-crossing/"
+      }
+    ],
+    "record": "https://coolcode.ca/winterroadcalendar/results/peel-river-crossing/",
+    "source": "https://www.statsnwt.ca/en/node/1073",
+    "publisher": "NWT Bureau of Statistics",
+    "snapshot": "GNWT Department of Infrastructure records, 1993–94 to 2024–25. The NWT Bureau of Statistics issued this workbook on August 31, 2025. Source data © Government of the Northwest Territories.",
+    "input": "https://raw.githubusercontent.com/jsdyer/winterroadcalendar/485cb254d5d66561edbbf1db711cc9e347e1d6e8/web/data/history.json"
+  },
+  {
+    "id": "winterroads-wekweeti-spring",
+    "topic": "NWT winter roads",
+    "title": "A winter road that opened in spring",
+    "fact": "In 2024, the NWT’s Wekweètì winter road opened on March 21 and closed just 18 days later. The previous winter’s span was 25 days.",
+    "method": "Compare the two consecutive route entries. Subtract opening from closing in each winter. Durations measure the gap between dates and can include interruptions.",
+    "question": "How far apart were the opening and closing dates of the Wekweètì winter road in spring 2024?",
+    "answer": "18 days",
+    "options": [
+      "18 days",
+      "9 days",
+      "36 days",
+      "72 days"
+    ],
+    "evidence": [
+      {
+        "label": "Wekweètì Winter Road",
+        "value": "2024-03-21 to 2024-04-08 (18 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/wekweeti-winter-road/"
+      },
+      {
+        "label": "Wekweètì Winter Road",
+        "value": "2023-03-20 to 2023-04-14 (25 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/wekweeti-winter-road/"
+      }
+    ],
+    "record": "https://coolcode.ca/winterroadcalendar/results/wekweeti-winter-road/",
+    "source": "https://www.statsnwt.ca/en/node/1073",
+    "publisher": "NWT Bureau of Statistics",
+    "snapshot": "GNWT Department of Infrastructure records, 1993–94 to 2024–25. The NWT Bureau of Statistics issued this workbook on August 31, 2025. Source data © Government of the Northwest Territories.",
+    "input": "https://raw.githubusercontent.com/jsdyer/winterroadcalendar/485cb254d5d66561edbbf1db711cc9e347e1d6e8/web/data/history.json"
+  },
+  {
+    "id": "winterroads-dettah-rebound",
+    "topic": "NWT winter roads",
+    "title": "Two very different winters at Dettah",
+    "fact": "The NWT’s Dettah Ice Road went from a 72-day season in 2023–24, its shortest in 32 winters since 1993–94, to 108 days in 2024–25. That’s a 50% increase.",
+    "method": "Find the shortest recorded Dettah season. Divide the next winter’s gain in days by the shorter season and multiply by 100. Durations measure the gap between dates and can include interruptions.",
+    "question": "How much longer was the Dettah Ice Road season in 2024–25 than in 2023–24?",
+    "answer": "50%",
+    "options": [
+      "50%",
+      "75%",
+      "33%",
+      "20%"
+    ],
+    "evidence": [
+      {
+        "label": "Dettah Ice Road",
+        "value": "2024-01-28 to 2024-04-09 (72 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/dettah-ice-road/"
+      },
+      {
+        "label": "Dettah Ice Road",
+        "value": "2024-12-21 to 2025-04-08 (108 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/dettah-ice-road/"
+      }
+    ],
+    "record": "https://coolcode.ca/winterroadcalendar/results/dettah-ice-road/",
+    "source": "https://www.statsnwt.ca/en/node/1073",
+    "publisher": "NWT Bureau of Statistics",
+    "snapshot": "GNWT Department of Infrastructure records, 1993–94 to 2024–25. The NWT Bureau of Statistics issued this workbook on August 31, 2025. Source data © Government of the Northwest Territories.",
+    "input": "https://raw.githubusercontent.com/jsdyer/winterroadcalendar/485cb254d5d66561edbbf1db711cc9e347e1d6e8/web/data/history.json"
+  },
+  {
+    "id": "winterroads-wrigley-range",
+    "topic": "NWT winter roads",
+    "title": "Two very different seasons on Highway 1",
+    "fact": "On the Wrigley–Tulita winter road in the NWT, the shortest season from 1993–94 to 2024–25 lasted 31 days (1996–97). The longest lasted 111 (2020–21).",
+    "method": "Sort the 32 valid Wrigley–Tulita entries by days and subtract the shortest span from the longest. Durations measure the gap between dates and can include interruptions.",
+    "question": "How many days separated the longest and shortest Wrigley–Tulita seasons in the 1993–94 to 2024–25 records?",
+    "answer": "80 days",
+    "options": [
+      "31 days",
+      "80 days",
+      "111 days",
+      "49 days"
+    ],
+    "evidence": [
+      {
+        "label": "Wrigley to Tulita Winter Road (Highway #1)",
+        "value": "1997-02-14 to 1997-03-17 (31 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/wrigley-to-tulita-winter-road-highway-1/"
+      },
+      {
+        "label": "Wrigley to Tulita Winter Road (Highway #1)",
+        "value": "2020-12-11 to 2021-04-01 (111 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/wrigley-to-tulita-winter-road-highway-1/"
+      }
+    ],
+    "record": "https://coolcode.ca/winterroadcalendar/results/wrigley-to-tulita-winter-road-highway-1/",
+    "source": "https://www.statsnwt.ca/en/node/1073",
+    "publisher": "NWT Bureau of Statistics",
+    "snapshot": "GNWT Department of Infrastructure records, 1993–94 to 2024–25. The NWT Bureau of Statistics issued this workbook on August 31, 2025. Source data © Government of the Northwest Territories.",
+    "input": "https://raw.githubusercontent.com/jsdyer/winterroadcalendar/485cb254d5d66561edbbf1db711cc9e347e1d6e8/web/data/history.json"
+  },
+  {
+    "id": "winterroads-mackenzie-may",
+    "topic": "NWT winter roads",
+    "title": "Ice crossings in May",
+    "fact": "The Mackenzie River crossing at Tsiigehtchic in the NWT closed in May in 27 of the 32 winters from 1993–94 to 2024–25.",
+    "method": "Count closing dates with month 5 for this crossing. Compare that count with the number of its consistent seasons. The examples show a May closing and an April closing. Durations measure the gap between dates and can include interruptions.",
+    "question": "In how many of the 32 winters from 1993–94 to 2024–25 did the Tsiigehtchic crossing close in May?",
+    "answer": "27",
+    "options": [
+      "5",
+      "13",
+      "27",
+      "32"
+    ],
+    "evidence": [
+      {
+        "label": "Mackenzie River Crossing at Tsiigehtchic",
+        "value": "2024-11-30 to 2025-05-03 (154 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/mackenzie-river-crossing-at-tsiigehtchic/"
+      },
+      {
+        "label": "Mackenzie River Crossing at Tsiigehtchic",
+        "value": "2018-11-28 to 2019-04-30 (153 days)",
+        "url": "https://coolcode.ca/winterroadcalendar/results/mackenzie-river-crossing-at-tsiigehtchic/"
+      }
+    ],
+    "record": "https://coolcode.ca/winterroadcalendar/results/mackenzie-river-crossing-at-tsiigehtchic/",
+    "source": "https://www.statsnwt.ca/en/node/1073",
+    "publisher": "NWT Bureau of Statistics",
+    "snapshot": "GNWT Department of Infrastructure records, 1993–94 to 2024–25. The NWT Bureau of Statistics issued this workbook on August 31, 2025. Source data © Government of the Northwest Territories.",
+    "input": "https://raw.githubusercontent.com/jsdyer/winterroadcalendar/485cb254d5d66561edbbf1db711cc9e347e1d6e8/web/data/history.json"
+  }
+]

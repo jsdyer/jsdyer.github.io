@@ -1,0 +1,181 @@
+[
+  {
+    "id": "toronto-front-street-rail-yards",
+    "topic": "Toronto fire maps",
+    "title": "Parliament faced a freight shed",
+    "fact": "Goad’s 1884 Toronto map puts Ontario’s Parliament Buildings on Front Street West, directly across the street from a railway freight shed.",
+    "question": "On Goad’s 1884 Front Street map, what faces Ontario’s Parliament Buildings across the street?",
+    "answer": "A railway freight shed",
+    "options": [
+      "A railway freight shed",
+      "A hotel",
+      "A market hall",
+      "A public library"
+    ],
+    "method": "Select 1884 in the map comparison. Find John Street at Front. Read the label just east of John, then look across Front toward the railway tracks. This describes the printing on the map.",
+    "record": "https://coolcode.ca/torontofireplates/results/front-street-rail-yards/",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAtlas_of_the_city_of_Toronto_and_suburbs%2C_1884.pdf",
+    "publisher": "Charles E. Goad · 1884 atlas scan",
+    "evidence": [
+      {
+        "label": "North of Front Street West",
+        "value": "Ontario Government, Parliament Buildings"
+      },
+      {
+        "label": "South of Front Street West",
+        "value": "Freight Shed"
+      },
+      {
+        "label": "Full atlas scan",
+        "value": "Plate 2, PDF page 7",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Atlas_of_the_city_of_Toronto_and_suburbs%2C_1884.pdf#page=7"
+      }
+    ],
+    "snapshot": "Atlas of the city of Toronto and suburbs · Library and Archives Canada R6990-415-2-E · Plate 2",
+    "input": "https://raw.githubusercontent.com/jsdyer/torontofireplates/b3fce0865507025336a788e0c6828c7bfb56e1cf/web/maps/front-street-rail-yards-1884.webp"
+  },
+  {
+    "id": "toronto-toronto-island",
+    "topic": "Toronto fire maps",
+    "title": "A place to walk and swim",
+    "fact": "An 1884 map of Toronto Island labels a lakeside strip “Promenade and Beach” and marks public bathing grounds right beside it.",
+    "question": "What does Goad’s 1884 Toronto Island plan mark next to the promenade and beach?",
+    "answer": "Public bathing grounds",
+    "options": [
+      "A botanical garden",
+      "Public bathing grounds",
+      "A cattle market",
+      "A railway station"
+    ],
+    "method": "Select 1884 in the map comparison. Follow the Lake Ontario shore. Zoom in just inland of the word “and” to read the smaller label. This describes the printing on the map.",
+    "record": "https://coolcode.ca/torontofireplates/results/toronto-island/",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAtlas_of_the_city_of_Toronto_and_suburbs%2C_1884.pdf",
+    "publisher": "Charles E. Goad · 1884 atlas scan",
+    "evidence": [
+      {
+        "label": "Lake Ontario shoreline",
+        "value": "Promenade and Beach"
+      },
+      {
+        "label": "Adjacent parcel",
+        "value": "Public Bathing Grounds"
+      },
+      {
+        "label": "Full atlas scan",
+        "value": "Plate 30, PDF page 35",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Atlas_of_the_city_of_Toronto_and_suburbs%2C_1884.pdf#page=35"
+      }
+    ],
+    "snapshot": "Atlas of the city of Toronto and suburbs · Library and Archives Canada R6990-415-2-E · Plate 30",
+    "input": "https://raw.githubusercontent.com/jsdyer/torontofireplates/b3fce0865507025336a788e0c6828c7bfb56e1cf/web/maps/toronto-island-1884.webp"
+  },
+  {
+    "id": "toronto-st-james-square",
+    "topic": "Toronto fire maps",
+    "title": "Two schools in a line",
+    "fact": "On Toronto’s 1884 St. James Square map, the Model School sits between the Normal School and the Education Department.",
+    "question": "Which label sits between the Education Department and the Normal School on the 1884 St. James Square map?",
+    "answer": "Model School",
+    "options": [
+      "Public Library",
+      "Court House",
+      "Post Office",
+      "Model School"
+    ],
+    "method": "Select 1884 in the map comparison. Start at Gould Street and read the three labels in the centre of the square in order as you move north. This describes the printing on the map.",
+    "record": "https://coolcode.ca/torontofireplates/results/st-james-square/",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAtlas_of_the_city_of_Toronto_and_suburbs%2C_1884.pdf",
+    "publisher": "Charles E. Goad · 1884 atlas scan",
+    "evidence": [
+      {
+        "label": "Nearest Gould Street",
+        "value": "Education Dept."
+      },
+      {
+        "label": "Middle",
+        "value": "Model School"
+      },
+      {
+        "label": "North",
+        "value": "Normal School"
+      },
+      {
+        "label": "Full atlas scan",
+        "value": "Plate 13, PDF page 18",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Atlas_of_the_city_of_Toronto_and_suburbs%2C_1884.pdf#page=18"
+      }
+    ],
+    "snapshot": "Atlas of the city of Toronto and suburbs · Library and Archives Canada R6990-415-2-E · Plate 13",
+    "input": "https://raw.githubusercontent.com/jsdyer/torontofireplates/b3fce0865507025336a788e0c6828c7bfb56e1cf/web/maps/st-james-square-1884.webp"
+  },
+  {
+    "id": "toronto-king-and-church",
+    "topic": "Toronto fire maps",
+    "title": "Two courts on one block",
+    "fact": "Goad’s 1890 Toronto map shows a Court House facing Adelaide Street and a separate Police Court facing Court Street on the same block.",
+    "question": "Which court does the 1890 map show on the Court Street side of the Court House block in Toronto?",
+    "answer": "Police Court",
+    "options": [
+      "County Court",
+      "Admiralty Court",
+      "Probate Court",
+      "Police Court"
+    ],
+    "method": "Select 1890 in the map comparison. Find the block between Toronto and Church streets just north of Court Street. Read the two building labels. This describes the printing on the map.",
+    "record": "https://coolcode.ca/torontofireplates/results/king-and-church/",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAtlas_of_the_city_of_Toronto_and_vicinity%2C_March_1890.pdf",
+    "publisher": "Charles E. Goad · 1890 atlas scan",
+    "evidence": [
+      {
+        "label": "Adelaide Street side",
+        "value": "Court House"
+      },
+      {
+        "label": "Court Street side",
+        "value": "Police Court"
+      },
+      {
+        "label": "Full atlas scan",
+        "value": "Plate 7, PDF page 13",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Atlas_of_the_city_of_Toronto_and_vicinity%2C_March_1890.pdf#page=13"
+      }
+    ],
+    "snapshot": "Atlas of the City of Toronto and vicinity, March 1890 · Library and Archives Canada R6990-414-0-E · Plate 7",
+    "input": "https://raw.githubusercontent.com/jsdyer/torontofireplates/b3fce0865507025336a788e0c6828c7bfb56e1cf/web/maps/king-and-church-1890.webp"
+  },
+  {
+    "id": "toronto-davisville-and-deer-park",
+    "topic": "Toronto fire maps",
+    "title": "Tracks across Mount Pleasant",
+    "fact": "Goad’s 1890 Toronto map traces the Belt Line Railway from station grounds near Yonge Street into a curve across Mount Pleasant Cemetery.",
+    "question": "Which Toronto cemetery does the Belt Line Railway cross on Goad’s 1890 map?",
+    "answer": "Mount Pleasant",
+    "options": [
+      "Prospect",
+      "St. James",
+      "Necropolis",
+      "Mount Pleasant"
+    ],
+    "method": "Select 1890 in the map comparison. On the district map, follow the paired lines east from the station grounds near Yonge Street, then southeast across the cemetery label. This describes the printing on the map.",
+    "record": "https://coolcode.ca/torontofireplates/results/davisville-and-deer-park/",
+    "source": "https://commons.wikimedia.org/wiki/File%3AAtlas_of_the_city_of_Toronto_and_vicinity%2C_March_1890.pdf",
+    "publisher": "Charles E. Goad · 1890 atlas scan",
+    "evidence": [
+      {
+        "label": "Line beside station grounds",
+        "value": "Belt Line Railway"
+      },
+      {
+        "label": "Land crossed",
+        "value": "Mount Pleasant Cemetery"
+      },
+      {
+        "label": "Full atlas scan",
+        "value": "Plate 49, PDF page 55",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Atlas_of_the_city_of_Toronto_and_vicinity%2C_March_1890.pdf#page=55"
+      }
+    ],
+    "snapshot": "Atlas of the City of Toronto and vicinity, March 1890 · Library and Archives Canada R6990-414-0-E · Plate 49",
+    "input": "https://raw.githubusercontent.com/jsdyer/torontofireplates/b3fce0865507025336a788e0c6828c7bfb56e1cf/web/maps/davisville-and-deer-park-1890.webp"
+  }
+]

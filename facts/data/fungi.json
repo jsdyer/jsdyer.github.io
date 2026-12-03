@@ -1,0 +1,182 @@
+[
+  {
+    "id": "fungi-langley-autumn",
+    "topic": "Fungi observations",
+    "title": "Two months outweigh the other ten",
+    "fact": "October and November account for 879 of 1,703 wild research-grade fungi observations in Mushroom Calendar’s 2023–25 Langley sample.",
+    "method": "Use Mushroom Calendar’s study rectangle and its CC0, CC BY and CC BY-NC iNaturalist fungi records from 2023–2025. Keep research-grade observations outside the captive or cultivated category. Count observations by date observed, including repeat sightings. Reporting effort affects counts, so these are not population estimates. Pool the three years. Divide the October and November sum by the count for all months.",
+    "question": "Which pair of months accounts for over half the Langley fungi observations in Mushroom Calendar’s 2023–25 research-grade wild sample?",
+    "options": [
+      "April and May",
+      "July and August",
+      "October and November",
+      "November and December"
+    ],
+    "answer": "October and November",
+    "record": "https://coolcode.ca/mushroomcalendar/regions/langley/",
+    "source": "https://api.inaturalist.org/v1/observations?taxon_id=47170&d1=2023-01-01&d2=2025-12-31&swlat=49.02&swlng=-122.8&nelat=49.2&nelng=-122.52&per_page=200&order_by=id&order=asc&license=cc-by%2Ccc-by-nc%2Ccc0&quality_grade=research&captive=false",
+    "publisher": "iNaturalist observations (API)",
+    "input": "https://raw.githubusercontent.com/jsdyer/mushroomcalendar/f1d1071587ee8b6e5583a988514146e6a4f7b47a/data/current.json",
+    "snapshot": "Mushroom Calendar · 2026-12-02 UTC. The saved records include contributor names, observation IDs and licences. Live identifications and counts can change.",
+    "evidence": [
+      {
+        "label": "October",
+        "value": "462",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=langley&month=10"
+      },
+      {
+        "label": "November",
+        "value": "417",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=langley&month=11"
+      },
+      {
+        "label": "Share of all months",
+        "value": "51.6%",
+        "url": "https://coolcode.ca/mushroomcalendar/regions/langley/"
+      }
+    ]
+  },
+  {
+    "id": "fungi-halifax-september",
+    "topic": "Fungi observations",
+    "title": "Two busy Fridays in Halifax",
+    "fact": "Two Fridays account for 133 of 288 September wild research-grade fungi observations in Mushroom Calendar’s Halifax sample for 2023–25.",
+    "method": "Use Mushroom Calendar’s study rectangle and its CC0, CC BY and CC BY-NC iNaturalist fungi records from 2023–2025. Keep research-grade observations outside the captive or cultivated category. Count observations by date observed, including repeat sightings. Reporting effort affects counts, so these are not population estimates. Filter September and group by full observation date. Add the two largest daily counts. September 29, 2023 and September 27, 2024 both fell on a Friday.",
+    "question": "Roughly what share of Mushroom Calendar’s 2023–25 Halifax September wild research-grade fungi records fell on its two busiest dates?",
+    "options": [
+      "82%",
+      "46%",
+      "16%",
+      "5%"
+    ],
+    "answer": "46%",
+    "record": "https://coolcode.ca/mushroomcalendar/?area=halifax&month=9",
+    "source": "https://api.inaturalist.org/v1/observations?taxon_id=47170&d1=2023-01-01&d2=2025-12-31&swlat=44.56&swlng=-63.7&nelat=44.74&nelng=-63.45&per_page=200&order_by=id&order=asc&license=cc-by%2Ccc-by-nc%2Ccc0&quality_grade=research&captive=false",
+    "publisher": "iNaturalist observations (API)",
+    "input": "https://raw.githubusercontent.com/jsdyer/mushroomcalendar/f1d1071587ee8b6e5583a988514146e6a4f7b47a/data/current.json",
+    "snapshot": "Mushroom Calendar · 2026-12-02 UTC. The saved records include contributor names, observation IDs and licences. Live identifications and counts can change.",
+    "evidence": [
+      {
+        "label": "2023-09-29",
+        "value": "71",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=halifax&month=9"
+      },
+      {
+        "label": "2024-09-27",
+        "value": "62",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=halifax&month=9"
+      },
+      {
+        "label": "All Septembers",
+        "value": "288",
+        "url": "https://coolcode.ca/mushroomcalendar/regions/halifax/"
+      }
+    ]
+  },
+  {
+    "id": "fungi-london-april",
+    "topic": "Fungi observations",
+    "title": "A spring peak in southwestern Ontario",
+    "fact": "Around London, Ontario, April alone beat September and October combined (336 to 309) in Mushroom Calendar’s 2023–25 wild research-grade fungi sample.",
+    "method": "Use Mushroom Calendar’s study rectangle and its CC0, CC BY and CC BY-NC iNaturalist fungi records from 2023–2025. Keep research-grade observations outside the captive or cultivated category. Count observations by date observed, including repeat sightings. Reporting effort affects counts, so these are not population estimates. Sum each calendar month across years. Compare April with the sum of September and October.",
+    "question": "Which month beat September and October combined for wild research-grade fungi records around London, Ontario, in Mushroom Calendar’s 2023–25 sample?",
+    "options": [
+      "July",
+      "August",
+      "May",
+      "April"
+    ],
+    "answer": "April",
+    "record": "https://coolcode.ca/mushroomcalendar/regions/london/",
+    "source": "https://api.inaturalist.org/v1/observations?taxon_id=47170&d1=2023-01-01&d2=2025-12-31&swlat=42.92&swlng=-81.35&nelat=43.07&nelng=-81.17&per_page=200&order_by=id&order=asc&license=cc-by%2Ccc-by-nc%2Ccc0&quality_grade=research&captive=false",
+    "publisher": "iNaturalist observations (API)",
+    "input": "https://raw.githubusercontent.com/jsdyer/mushroomcalendar/f1d1071587ee8b6e5583a988514146e6a4f7b47a/data/current.json",
+    "snapshot": "Mushroom Calendar · 2026-12-02 UTC. The saved records include contributor names, observation IDs and licences. Live identifications and counts can change.",
+    "evidence": [
+      {
+        "label": "April",
+        "value": "336",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=london&month=4"
+      },
+      {
+        "label": "September",
+        "value": "167",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=london&month=9"
+      },
+      {
+        "label": "October",
+        "value": "142",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=london&month=10"
+      }
+    ]
+  },
+  {
+    "id": "fungi-winnipeg-january",
+    "topic": "Fungi observations",
+    "title": "Fungi sightings in the Winnipeg winter",
+    "fact": "Winnipeg’s January count beat July by 9 observations (30 to 21) in Mushroom Calendar’s 2023–25 wild research-grade fungi sample.",
+    "method": "Use Mushroom Calendar’s study rectangle and its CC0, CC BY and CC BY-NC iNaturalist fungi records from 2023–2025. Keep research-grade observations outside the captive or cultivated category. Count observations by date observed, including repeat sightings. Reporting effort affects counts, so these are not population estimates. Add the three January counts and subtract the three July counts. Fungi include lichens and persistent growths that can be seen in winter.",
+    "question": "Which pair gives Winnipeg’s January and July counts, in that order, in the 2023–25 wild research-grade Mushroom Calendar sample?",
+    "options": [
+      "30 and 21",
+      "14 and 44",
+      "21 and 30",
+      "0 and 30"
+    ],
+    "answer": "30 and 21",
+    "record": "https://coolcode.ca/mushroomcalendar/regions/winnipeg/",
+    "source": "https://api.inaturalist.org/v1/observations?taxon_id=47170&d1=2023-01-01&d2=2025-12-31&swlat=49.82&swlng=-97.24&nelat=49.97&nelng=-97.05&per_page=200&order_by=id&order=asc&license=cc-by%2Ccc-by-nc%2Ccc0&quality_grade=research&captive=false",
+    "publisher": "iNaturalist observations (API)",
+    "input": "https://raw.githubusercontent.com/jsdyer/mushroomcalendar/f1d1071587ee8b6e5583a988514146e6a4f7b47a/data/current.json",
+    "snapshot": "Mushroom Calendar · 2026-12-02 UTC. The saved records include contributor names, observation IDs and licences. Live identifications and counts can change.",
+    "evidence": [
+      {
+        "label": "January",
+        "value": "30",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=winnipeg&month=1"
+      },
+      {
+        "label": "July",
+        "value": "21",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=winnipeg&month=7"
+      }
+    ]
+  },
+  {
+    "id": "fungi-black-knot",
+    "topic": "Fungi observations",
+    "title": "The same fungus tops two Prairie lists",
+    "fact": "Black knot led both Edmonton (82) and Winnipeg (50) by observation count in Mushroom Calendar’s 2023–25 wild research-grade fungi samples.",
+    "method": "Use Mushroom Calendar’s study rectangle and its CC0, CC BY and CC BY-NC iNaturalist fungi records from 2023–2025. Keep research-grade observations outside the captive or cultivated category. Count observations by date observed, including repeat sightings. Reporting effort affects counts, so these are not population estimates. Rank scientific names separately in each rectangle. The top name in both is Apiosporina morbosa, also called black knot. See the top taxa with all months selected.",
+    "question": "Which fungus tops both Edmonton and Winnipeg by observation count in Mushroom Calendar’s 2023–25 wild research-grade samples?",
+    "options": [
+      "Shaggy mane",
+      "Turkey-tail",
+      "Black knot",
+      "Oakmoss"
+    ],
+    "answer": "Black knot",
+    "record": "https://coolcode.ca/mushroomcalendar/?area=edmonton&compare=winnipeg",
+    "source": "https://api.inaturalist.org/v1/observations?taxon_id=47170&d1=2023-01-01&d2=2025-12-31&swlat=53.46&swlng=-113.62&nelat=53.6&nelng=-113.39&per_page=200&order_by=id&order=asc&license=cc-by%2Ccc-by-nc%2Ccc0&quality_grade=research&captive=false",
+    "publisher": "iNaturalist observations (API)",
+    "input": "https://raw.githubusercontent.com/jsdyer/mushroomcalendar/f1d1071587ee8b6e5583a988514146e6a4f7b47a/data/current.json",
+    "snapshot": "Mushroom Calendar · 2026-12-02 UTC. The saved records include contributor names, observation IDs and licences. Live identifications and counts can change.",
+    "evidence": [
+      {
+        "label": "Edmonton",
+        "value": "82 black knot records",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=edmonton"
+      },
+      {
+        "label": "Winnipeg",
+        "value": "50 black knot records",
+        "url": "https://coolcode.ca/mushroomcalendar/?area=winnipeg"
+      },
+      {
+        "label": "Winnipeg source query",
+        "value": "iNaturalist API",
+        "url": "https://api.inaturalist.org/v1/observations?taxon_id=47170&d1=2023-01-01&d2=2025-12-31&swlat=49.82&swlng=-97.24&nelat=49.97&nelng=-97.05&per_page=200&order_by=id&order=asc&license=cc-by%2Ccc-by-nc%2Ccc0&quality_grade=research&captive=false"
+      }
+    ]
+  }
+]

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "herring-qualicum-march",
+    "topic": "Pacific herring",
+    "title": "One month, decade after decade",
+    "fact": "Every one of the 59 herring spawn records at Qualicum Beach in DFO’s 2026 archive starts in March. They span 46 distinct seasons.",
+    "method": "Take every row at location 810. Group StartDate by month and count distinct DFO season years separately. Survey coverage varies. Counts describe records, not fish abundance.",
+    "question": "Which month contains every recorded herring spawn start at Qualicum Beach in the 2026 DFO edition?",
+    "options": [
+      "May",
+      "March",
+      "April",
+      "February"
+    ],
+    "answer": "March",
+    "record": "https://coolcode.ca/herringshore/places/qualicum-beach/",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/d892511c-d851-4f85-a0ec-708bc05d2810/attachments/Pacific_herring_spawn_index_data_2026_EN.csv",
+    "publisher": "Fisheries and Oceans Canada (CSV)",
+    "input": "https://raw.githubusercontent.com/jsdyer/herringshore/938a23d65965befb531f7327a3c835c2c90b0633/data/source.csv.gz",
+    "snapshot": "DFO Pacific Herring Spawn Index Data, 2026 English edition. Seasons ending 1951–2026. Retrieved 2 December 2026. Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "March starts",
+        "value": "59 of 59",
+        "url": "https://coolcode.ca/herringshore/places/qualicum-beach/"
+      },
+      {
+        "label": "Distinct seasons",
+        "value": "46",
+        "url": "https://coolcode.ca/herringshore/places/qualicum-beach/"
+      }
+    ]
+  },
+  {
+    "id": "herring-big-bay-two-dates",
+    "topic": "Pacific herring",
+    "title": "A busy pair of days at Big Bay",
+    "fact": "DFO logged 31 herring spawn records at Big Bay near Prince Rupert in 1985. All start on just two dates, March 26 and 27.",
+    "method": "Filter to location 260 and season 1985. Count rows per StartDate. Several distinct spawns can share a start date. Survey coverage varies. Counts describe records, not fish abundance.",
+    "question": "How many distinct start dates account for all the 1985 Big Bay herring spawn records?",
+    "options": [
+      "17",
+      "2",
+      "31",
+      "7"
+    ],
+    "answer": "2",
+    "record": "https://coolcode.ca/herringshore/#region=PRD&place=260&season=1985",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/d892511c-d851-4f85-a0ec-708bc05d2810/attachments/Pacific_herring_spawn_index_data_2026_EN.csv",
+    "publisher": "Fisheries and Oceans Canada (CSV)",
+    "input": "https://raw.githubusercontent.com/jsdyer/herringshore/938a23d65965befb531f7327a3c835c2c90b0633/data/source.csv.gz",
+    "snapshot": "DFO Pacific Herring Spawn Index Data, 2026 English edition. Seasons ending 1951–2026. Retrieved 2 December 2026. Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "1985-03-26",
+        "value": "17 records",
+        "url": "https://coolcode.ca/herringshore/#region=PRD&place=260&season=1985"
+      },
+      {
+        "label": "1985-03-27",
+        "value": "14 records",
+        "url": "https://coolcode.ca/herringshore/#region=PRD&place=260&season=1985"
+      }
+    ]
+  },
+  {
+    "id": "herring-moses-length",
+    "topic": "Pacific herring",
+    "title": "A spawn longer than a half marathon",
+    "fact": "One herring spawn at Moses Inlet in March 2004 stretched an estimated 24.24 km along shore, the longest single length in DFO’s 2026 B.C. archive.",
+    "method": "Rank the 31,134 rows with a reported Length in metres. Divide the largest by 1,000. At location 615 select spawn 5 starting March 29. Do not add overlapping records. Survey coverage varies. Counts describe records, not fish abundance.",
+    "question": "How much shoreline did the longest individual spawn record in DFO’s 2026 B.C. herring archive cover?",
+    "options": [
+      "10.63 km",
+      "42.20 km",
+      "2.42 km",
+      "24.24 km"
+    ],
+    "answer": "24.24 km",
+    "record": "https://coolcode.ca/herringshore/#region=NA&place=615&season=2004",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/d892511c-d851-4f85-a0ec-708bc05d2810/attachments/Pacific_herring_spawn_index_data_2026_EN.csv",
+    "publisher": "Fisheries and Oceans Canada (CSV)",
+    "input": "https://raw.githubusercontent.com/jsdyer/herringshore/938a23d65965befb531f7327a3c835c2c90b0633/data/source.csv.gz",
+    "snapshot": "DFO Pacific Herring Spawn Index Data, 2026 English edition. Seasons ending 1951–2026. Retrieved 2 December 2026. Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "Moses Inlet, 2004 · spawn 5",
+        "value": "24,240 m",
+        "url": "https://coolcode.ca/herringshore/#region=NA&place=615&season=2004"
+      },
+      {
+        "label": "Next longest · Kimsquit Bay, 1970",
+        "value": "24,130 m",
+        "url": "https://coolcode.ca/herringshore/#region=NA&place=587&season=1970"
+      }
+    ]
+  },
+  {
+    "id": "herring-macoah-seasons",
+    "topic": "Pacific herring",
+    "title": "A long record on Vancouver Island",
+    "fact": "Macoah Pass has a herring spawn record in 70 of 76 seasons ending in 1951–2026, more seasons than any other B.C. location in DFO’s archive.",
+    "method": "For each of 1,416 location codes count distinct Year values, even if a start date is missing. A gap does not establish that spawning stopped. Survey coverage varies. Counts describe records, not fish abundance.",
+    "question": "Which B.C. location has herring spawn records in the most distinct seasons in DFO’s 2026 edition?",
+    "options": [
+      "Poole Inlet",
+      "Macoah Pass",
+      "Qualicum Beach",
+      "Big Bay"
+    ],
+    "answer": "Macoah Pass",
+    "record": "https://coolcode.ca/herringshore/#region=WCVI&place=1144",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/d892511c-d851-4f85-a0ec-708bc05d2810/attachments/Pacific_herring_spawn_index_data_2026_EN.csv",
+    "publisher": "Fisheries and Oceans Canada (CSV)",
+    "input": "https://raw.githubusercontent.com/jsdyer/herringshore/938a23d65965befb531f7327a3c835c2c90b0633/data/source.csv.gz",
+    "snapshot": "DFO Pacific Herring Spawn Index Data, 2026 English edition. Seasons ending 1951–2026. Retrieved 2 December 2026. Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "Macoah Pass · code 1144",
+        "value": "70 seasons",
+        "url": "https://coolcode.ca/herringshore/#region=WCVI&place=1144"
+      },
+      {
+        "label": "Big Bay · code 260",
+        "value": "63 seasons",
+        "url": "https://coolcode.ca/herringshore/places/big-bay/"
+      },
+      {
+        "label": "Qualicum Beach · code 810",
+        "value": "46 seasons",
+        "url": "https://coolcode.ca/herringshore/places/qualicum-beach/"
+      }
+    ]
+  },
+  {
+    "id": "herring-shared-start",
+    "topic": "Pacific herring",
+    "title": "Two spawning places, one shared date",
+    "fact": "Qualicum Beach and Big Bay shared their first recorded herring spawn date just once in 38 jointly dated seasons in DFO’s 2026 archive, on March 31, 2014.",
+    "method": "At codes 810 and 260 take the earliest nonmissing StartDate in each DFO season. Compare only seasons with a date at both places. The first recorded date can differ from the biological onset. Survey coverage varies. Counts describe records, not fish abundance.",
+    "question": "Across the jointly dated seasons in DFO’s 2026 edition, how often did Qualicum Beach and Big Bay share the first recorded herring spawn date?",
+    "options": [
+      "Once",
+      "Twice",
+      "Every season",
+      "Never"
+    ],
+    "answer": "Once",
+    "record": "https://coolcode.ca/herringshore/compare/#a=810&b=260",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/d892511c-d851-4f85-a0ec-708bc05d2810/attachments/Pacific_herring_spawn_index_data_2026_EN.csv",
+    "publisher": "Fisheries and Oceans Canada (CSV)",
+    "input": "https://raw.githubusercontent.com/jsdyer/herringshore/938a23d65965befb531f7327a3c835c2c90b0633/data/source.csv.gz",
+    "snapshot": "DFO Pacific Herring Spawn Index Data, 2026 English edition. Seasons ending 1951–2026. Retrieved 2 December 2026. Open Government Licence – Canada.",
+    "evidence": [
+      {
+        "label": "Qualicum Beach earlier",
+        "value": "35 seasons",
+        "url": "https://coolcode.ca/herringshore/places/qualicum-beach/"
+      },
+      {
+        "label": "Big Bay earlier",
+        "value": "2 seasons",
+        "url": "https://coolcode.ca/herringshore/places/big-bay/"
+      },
+      {
+        "label": "Qualicum Beach · earliest in 2014",
+        "value": "2014-03-31",
+        "url": "https://coolcode.ca/herringshore/#place=810&season=2014"
+      },
+      {
+        "label": "Big Bay · earliest in 2014",
+        "value": "2014-03-31",
+        "url": "https://coolcode.ca/herringshore/#region=PRD&place=260&season=2014"
+      }
+    ]
+  }
+]

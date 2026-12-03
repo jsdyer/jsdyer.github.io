@@ -1,0 +1,167 @@
+[
+  {
+    "id": "tuition-law-2006-2025",
+    "topic": "Undergraduate tuition",
+    "title": "Two decades of law tuition",
+    "fact": "Average Canadian law tuition for domestic undergraduates more than doubled in current dollars, from $7,155 in 2006–07 to $15,167 in 2025–26.",
+    "method": "Divide the later national law average by the earlier one and round to two decimals. Statistics Canada weights annual fees by enrolment for full-time Canadian undergraduates. Figures are in current Canadian dollars before aid or rebates. Residency can affect the fee a student pays.",
+    "question": "Before adjusting for inflation, how many times the 2006–07 average did Canadian undergraduates pay for law tuition in 2025–26?",
+    "answer": "2.12 times",
+    "options": [
+      "3.18 times",
+      "1.12 times",
+      "1.59 times",
+      "2.12 times"
+    ],
+    "evidence": [
+      {
+        "label": "Law · Canada · 2025/2026",
+        "value": "$15,167",
+        "url": "https://coolcode.ca/tuitiontrail/records/law/canada/?academic-year=2025%2F2026#tuition-bands"
+      },
+      {
+        "label": "Law · Canada · 2006/2007",
+        "value": "$7,155",
+        "url": "https://coolcode.ca/tuitiontrail/records/law/canada/?academic-year=2006%2F2007#tuition-bands"
+      }
+    ],
+    "record": "https://coolcode.ca/tuitiontrail/records/law/canada/?academic-year=2025%2F2026#tuition-bands",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 37-10-0003-01 · Tuition Trail edition checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/tuitiontrail/0a4f9d72f6c9e9d1de82b0c460a89edabfd33020/web/data/edition.json"
+  },
+  {
+    "id": "tuition-ontario-drop-2006-2025",
+    "topic": "Undergraduate tuition",
+    "title": "Ontario’s largest one-year drop",
+    "fact": "Across all fields combined, Ontario’s average domestic undergraduate tuition fell $862 in 2019–20, its biggest annual drop from 2006–07 to 2025–26.",
+    "method": "Use the all-fields Ontario series. Subtract each year’s average from the preceding year’s average across 19 consecutive pairs and take the largest decrease. Statistics Canada weights annual fees by enrolment for full-time Canadian undergraduates. Figures are in current Canadian dollars before aid or rebates. Residency can affect the fee a student pays.",
+    "question": "When did Ontario’s all-fields domestic undergraduate tuition average fall the most in one year between 2006–07 and 2025–26?",
+    "answer": "2019–20",
+    "options": [
+      "2009–10",
+      "2021–22",
+      "2019–20",
+      "2015–16"
+    ],
+    "evidence": [
+      {
+        "label": "All fields · Ontario · 2019/2020",
+        "value": "$7,931",
+        "url": "https://coolcode.ca/tuitiontrail/records/total-field-of-study/ontario/?academic-year=2019%2F2020#tuition-bands"
+      },
+      {
+        "label": "All fields · Ontario · 2018/2019",
+        "value": "$8,793",
+        "url": "https://coolcode.ca/tuitiontrail/records/total-field-of-study/ontario/?academic-year=2018%2F2019#tuition-bands"
+      }
+    ],
+    "record": "https://coolcode.ca/tuitiontrail/records/total-field-of-study/ontario/?academic-year=2019%2F2020#tuition-bands",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 37-10-0003-01 · Tuition Trail edition checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/tuitiontrail/0a4f9d72f6c9e9d1de82b0c460a89edabfd33020/web/data/edition.json"
+  },
+  {
+    "id": "tuition-nursing-gap-2025",
+    "topic": "Undergraduate tuition",
+    "title": "A near tie in nursing",
+    "fact": "In 2025–26, just $23 separated Quebec and Newfoundland and Labrador on average domestic undergraduate nursing tuition.",
+    "method": "Take the absolute difference between the two provincial nursing averages for the same academic year. Statistics Canada weights annual fees by enrolment for full-time Canadian undergraduates. Figures are in current Canadian dollars before aid or rebates. Residency can affect the fee a student pays.",
+    "question": "How far apart were Quebec and Newfoundland and Labrador’s average domestic undergraduate nursing fees in 2025–26?",
+    "answer": "$23",
+    "options": [
+      "$2,300",
+      "$230",
+      "$23",
+      "$460"
+    ],
+    "evidence": [
+      {
+        "label": "Nursing · Newfoundland and Labrador · 2025/2026",
+        "value": "$3,115",
+        "url": "https://coolcode.ca/tuitiontrail/records/nursing/newfoundland-and-labrador/?academic-year=2025%2F2026#tuition-bands"
+      },
+      {
+        "label": "Nursing · Quebec · 2025/2026",
+        "value": "$3,138",
+        "url": "https://coolcode.ca/tuitiontrail/records/nursing/quebec/?academic-year=2025%2F2026#tuition-bands"
+      }
+    ],
+    "record": "https://coolcode.ca/tuitiontrail/records/nursing/newfoundland-and-labrador/?academic-year=2025%2F2026#tuition-bands",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 37-10-0003-01 · Tuition Trail edition checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/tuitiontrail/0a4f9d72f6c9e9d1de82b0c460a89edabfd33020/web/data/edition.json"
+  },
+  {
+    "id": "tuition-education-high-2025",
+    "topic": "Undergraduate tuition",
+    "title": "Where education tuition topped the provincial list",
+    "fact": "Prince Edward Island had the highest average domestic undergraduate tuition in education among the ten provinces in 2025–26, at $10,178.",
+    "method": "Rank the ten provincial education averages for 2025–26, excluding Canada and territories. Nova Scotia ranked second. Statistics Canada weights annual fees by enrolment for full-time Canadian undergraduates. Figures are in current Canadian dollars before aid or rebates. Residency can affect the fee a student pays.",
+    "question": "Which province had the highest average domestic undergraduate tuition in education in 2025–26?",
+    "answer": "Prince Edward Island",
+    "options": [
+      "Prince Edward Island",
+      "New Brunswick",
+      "Ontario",
+      "Nova Scotia"
+    ],
+    "evidence": [
+      {
+        "label": "Education · Prince Edward Island · 2025/2026",
+        "value": "$10,178",
+        "url": "https://coolcode.ca/tuitiontrail/records/education/prince-edward-island/?academic-year=2025%2F2026#tuition-bands"
+      },
+      {
+        "label": "Education · Nova Scotia · 2025/2026",
+        "value": "$8,975",
+        "url": "https://coolcode.ca/tuitiontrail/records/education/nova-scotia/?academic-year=2025%2F2026#tuition-bands"
+      },
+      {
+        "label": "Education · Ontario · 2025/2026",
+        "value": "$6,835",
+        "url": "https://coolcode.ca/tuitiontrail/records/education/ontario/?academic-year=2025%2F2026#tuition-bands"
+      }
+    ],
+    "record": "https://coolcode.ca/tuitiontrail/records/education/prince-edward-island/?academic-year=2025%2F2026#tuition-bands",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 37-10-0003-01 · Tuition Trail edition checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/tuitiontrail/0a4f9d72f6c9e9d1de82b0c460a89edabfd33020/web/data/edition.json"
+  },
+  {
+    "id": "tuition-dentistry-medicine-2025",
+    "topic": "Undergraduate tuition",
+    "title": "The gap between dentistry and medicine",
+    "fact": "In 2025–26, Canada’s domestic undergraduates faced average annual tuition of $27,669 in dentistry, $11,185 above the average for medicine.",
+    "method": "Subtract the national medicine average from the national dentistry average. This compares one academic year and excludes other costs and differences in program length. Statistics Canada weights annual fees by enrolment for full-time Canadian undergraduates. Figures are in current Canadian dollars before aid or rebates. Residency can affect the fee a student pays.",
+    "question": "How much higher was Canada’s average annual domestic undergraduate tuition in dentistry than in medicine in 2025–26?",
+    "answer": "$11,185",
+    "options": [
+      "$1,185",
+      "$5,185",
+      "$11,185",
+      "$21,185"
+    ],
+    "evidence": [
+      {
+        "label": "Dentistry · Canada · 2025/2026",
+        "value": "$27,669",
+        "url": "https://coolcode.ca/tuitiontrail/records/dentistry/canada/?academic-year=2025%2F2026#tuition-bands"
+      },
+      {
+        "label": "Medicine · Canada · 2025/2026",
+        "value": "$16,484",
+        "url": "https://coolcode.ca/tuitiontrail/records/medicine/canada/?academic-year=2025%2F2026#tuition-bands"
+      }
+    ],
+    "record": "https://coolcode.ca/tuitiontrail/records/dentistry/canada/?academic-year=2025%2F2026#tuition-bands",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710000301",
+    "publisher": "Statistics Canada",
+    "snapshot": "Table 37-10-0003-01 · Tuition Trail edition checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/tuitiontrail/0a4f9d72f6c9e9d1de82b0c460a89edabfd33020/web/data/edition.json"
+  }
+]

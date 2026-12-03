@@ -1,0 +1,173 @@
+[
+  {
+    "id": "postmarks-springfields",
+    "title": "Which Springfield?",
+    "fact": "Canada’s July 1874 postal directory lists 6 Springfields in 5 provinces. New Brunswick had both a Springfield and a Springfield way office.",
+    "method": "Count both exact printed names on page 132, then count distinct provinces. W. O. means way office.",
+    "question": "Including way offices, how many Springfield entries appear in Canada’s July 1874 postal directory?",
+    "answer": "6",
+    "options": [
+      "6",
+      "2",
+      "4",
+      "10"
+    ],
+    "evidence": [
+      {
+        "label": "Springfield",
+        "value": "ON, MB, NB, PE",
+        "url": "https://coolcode.ca/postmarkplaces/postal-directory-1874/?office=Springfield"
+      },
+      {
+        "label": "Springfield, W. O.",
+        "value": "NB, NS",
+        "url": "https://coolcode.ca/postmarkplaces/postal-directory-1874/?office=Springfield"
+      }
+    ],
+    "topic": "Canadian postal history",
+    "record": "https://coolcode.ca/postmarkplaces/postal-directory-1874/?office=Springfield",
+    "source": "https://mirrors.xmission.com/gutenberg/6/0/5/1/60516/60516-h/60516-h.htm#Page_132",
+    "publisher": "Post Office Department via Project Gutenberg",
+    "snapshot": "List of Post Offices in Canada, 1 July 1874. Postmark Places transcription of ebook 60516.",
+    "input": "https://raw.githubusercontent.com/jsdyer/postmarkplaces/19bbb1bd8963e9e9069a4c6639d1df018a5ccd9f/web/postal-directory-1874/edition.json"
+  },
+  {
+    "id": "postmarks-two-victorias",
+    "title": "A Victoria on each coast",
+    "fact": "Canada’s July 1874 postal directory lists Victoria in both British Columbia and Prince Edward Island, on consecutive printed pages.",
+    "method": "Keep only the exact office name Victoria. Compare the province, postmaster and printed page of both rows.",
+    "question": "Besides British Columbia, which province had a post office listed simply as Victoria in July 1874?",
+    "answer": "Prince Edward Island",
+    "options": [
+      "Ontario",
+      "Prince Edward Island",
+      "New Brunswick",
+      "Nova Scotia"
+    ],
+    "evidence": [
+      {
+        "label": "BC · Henry Wootton",
+        "value": "Page 143",
+        "url": "https://mirrors.xmission.com/gutenberg/6/0/5/1/60516/60516-h/60516-h.htm#Page_143"
+      },
+      {
+        "label": "PE · A. C. Leard",
+        "value": "Page 144",
+        "url": "https://mirrors.xmission.com/gutenberg/6/0/5/1/60516/60516-h/60516-h.htm#Page_144"
+      }
+    ],
+    "topic": "Canadian postal history",
+    "record": "https://coolcode.ca/postmarkplaces/postal-directory-1874/?office=Victoria",
+    "source": "https://mirrors.xmission.com/gutenberg/6/0/5/1/60516/60516-h/60516-h.htm#Page_143",
+    "publisher": "Post Office Department via Project Gutenberg",
+    "snapshot": "List of Post Offices in Canada, 1 July 1874. Postmark Places transcription of ebook 60516.",
+    "input": "https://raw.githubusercontent.com/jsdyer/postmarkplaces/19bbb1bd8963e9e9069a4c6639d1df018a5ccd9f/web/postal-directory-1874/edition.json"
+  },
+  {
+    "id": "postmarks-island",
+    "title": "An island with more than twice the listings",
+    "fact": "In July 1874, Canada’s postal directory listed 180 offices in Prince Edward Island, more than twice the 79 in British Columbia and Manitoba combined.",
+    "method": "Count directory rows by province, including way offices. Add Manitoba and British Columbia. The figures count listings, without adjusting for population or land area.",
+    "question": "How many Prince Edward Island offices appear in the July 1874 Canadian postal directory?",
+    "answer": "180",
+    "options": [
+      "90",
+      "180",
+      "360",
+      "79"
+    ],
+    "evidence": [
+      {
+        "label": "Prince Edward Island",
+        "value": "180 listings",
+        "url": "https://coolcode.ca/postmarkplaces/postal-directory-1874/prince-edward-island/"
+      },
+      {
+        "label": "British Columbia",
+        "value": "45 listings",
+        "url": "https://coolcode.ca/postmarkplaces/postal-directory-1874/british-columbia/"
+      },
+      {
+        "label": "Manitoba",
+        "value": "34 listings",
+        "url": "https://coolcode.ca/postmarkplaces/postal-directory-1874/manitoba/"
+      }
+    ],
+    "topic": "Canadian postal history",
+    "record": "https://coolcode.ca/postmarkplaces/postal-directory-1874/prince-edward-island/",
+    "source": "https://mirrors.xmission.com/gutenberg/6/0/5/1/60516/60516-h/60516-h.htm",
+    "publisher": "Post Office Department via Project Gutenberg",
+    "snapshot": "List of Post Offices in Canada, 1 July 1874. Postmark Places transcription of ebook 60516.",
+    "input": "https://raw.githubusercontent.com/jsdyer/postmarkplaces/19bbb1bd8963e9e9069a4c6639d1df018a5ccd9f/web/postal-directory-1874/edition.json"
+  },
+  {
+    "id": "postmarks-savings",
+    "title": "Post offices with a savings bank mark",
+    "fact": "Of 4,614 entries in Canada’s July 1874 postal directory, 257 carry the savings bank mark. Every one is in Ontario or Quebec.",
+    "method": "Select the savings bank service in the directory and count the marked rows by province. This counts printed designations only. An unmarked entry cannot establish which other services were available.",
+    "question": "Which two provinces account for every savings bank mark in Canada’s July 1874 postal directory?",
+    "answer": "Ontario and Quebec",
+    "options": [
+      "Ontario and Quebec",
+      "Quebec and New Brunswick",
+      "Nova Scotia and Ontario",
+      "Ontario and Manitoba"
+    ],
+    "evidence": [
+      {
+        "label": "Ontario",
+        "value": "207",
+        "url": "https://coolcode.ca/postmarkplaces/postal-directory-1874/ontario/"
+      },
+      {
+        "label": "Quebec",
+        "value": "50",
+        "url": "https://coolcode.ca/postmarkplaces/postal-directory-1874/quebec/"
+      },
+      {
+        "label": "All other listed provinces",
+        "value": "0"
+      }
+    ],
+    "topic": "Canadian postal history",
+    "record": "https://coolcode.ca/postmarkplaces/postal-directory-1874/",
+    "source": "https://mirrors.xmission.com/gutenberg/6/0/5/1/60516/60516-h/60516-h.htm",
+    "publisher": "Post Office Department via Project Gutenberg",
+    "snapshot": "List of Post Offices in Canada, 1 July 1874. Postmark Places transcription of ebook 60516.",
+    "input": "https://raw.githubusercontent.com/jsdyer/postmarkplaces/19bbb1bd8963e9e9069a4c6639d1df018a5ccd9f/web/postal-directory-1874/edition.json"
+  },
+  {
+    "id": "postmarks-renames",
+    "title": "A new name for Etobicoke’s post office",
+    "fact": "Canada’s 1874 postal directory records 34 name changes and 17 closures in its appendices. One Ontario office went from Etobicoke to Lambton Mills.",
+    "method": "Count rows separately in the two appendices. Read the old and new office names on the Etobicoke line. The change applies to the post office.",
+    "question": "What new post office name does Canada’s 1874 postal directory give for Etobicoke?",
+    "answer": "Lambton Mills",
+    "options": [
+      "Palmerston",
+      "Allandale",
+      "Lambton Mills",
+      "Dixville"
+    ],
+    "evidence": [
+      {
+        "label": "Name changes",
+        "value": "34"
+      },
+      {
+        "label": "Closures listed",
+        "value": "17"
+      },
+      {
+        "label": "Etobicoke · page 155",
+        "value": "Lambton Mills"
+      }
+    ],
+    "topic": "Canadian postal history",
+    "record": "https://coolcode.ca/postmarkplaces/postal-directory-1874/changes/",
+    "source": "https://mirrors.xmission.com/gutenberg/6/0/5/1/60516/60516-h/60516-h.htm#Page_155",
+    "publisher": "Post Office Department via Project Gutenberg",
+    "snapshot": "List of Post Offices in Canada, 1 July 1874. Postmark Places transcription of ebook 60516.",
+    "input": "https://raw.githubusercontent.com/jsdyer/postmarkplaces/19bbb1bd8963e9e9069a4c6639d1df018a5ccd9f/web/postal-directory-1874/edition.json"
+  }
+]

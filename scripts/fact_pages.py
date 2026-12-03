@@ -8,6 +8,16 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "buses": "See how Metro Vancouver bus loads shift by direction and compare annual boardings in TransLink’s records.",
+    "early-internet": "Trace the arrival of dial-up networks and high-speed internet through Canadian libraries and community networks.",
+    "fungi": "Compare seasonal patterns in licensed iNaturalist fungi observations around five Canadian cities.",
+    "herring": "Follow Pacific herring along the B.C. coast through decades of Fisheries and Oceans Canada spawning records.",
+    "hospitality": "Compare Canadian restaurant and accommodation businesses in the same revenue range.",
+    "postmarks": "Find shared place names, banking services and renamed offices in Canada’s July 1874 postal directory.",
+    "publicart": "Look for artists, materials and dates in municipal public art collections.",
+    "toronto-maps": "Read street labels, school plans and railway landmarks on Goad’s 1884 and 1890 Toronto maps.",
+    "tuition": "Compare domestic undergraduate tuition across Canadian provinces, fields of study and academic years.",
+    "winterroads": "See how long Northwest Territories winter roads and ice crossings stayed open from 1993–94 to 2024–25.",
     "grain": "Compare grain deliveries at Prairie delivery points across crop years.",
     "lights": "Explore the heights, ranges and flash patterns recorded for Canadian coastal lights.",
     "locks": "Compare station lifts and distances along Ontario’s Trent–Severn Waterway.",
@@ -17,6 +27,10 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 TOPIC_STARTERS = {
+    "buses": "buses-r4-and-49",
+    "tuition": "tuition-nursing-gap-2025",
+    "hospitality": "hospitality-2024-service-gap",
+    "herring": "herring-big-bay-two-dates",
     "grain": "grain-saskatchewan-wilkie-crop-switch",
     "lights": "lights-belle-isle",
     "prices": "prices-produce-basket-range-2026-10",
@@ -130,7 +144,8 @@ def evidence_list(row, *, featured=False):
 def proof_links(row, *, featured=False):
     record_attr = ' data-feature="record"' if featured else ""
     source_attr = ' data-feature="source"' if featured else ""
-    return ('<div class="proof-links">' + anchor(row["record"], "CoolCode record", record_attr)
+    label = "Open in " + row["toolName"] if row.get("toolName") else "CoolCode record"
+    return ('<div class="proof-links">' + anchor(row["record"], label, record_attr)
             + anchor(row["source"], row["publisher"], source_attr) + "</div>")
 
 
@@ -140,7 +155,7 @@ def fact_card(row):
     return f'''<article class="fact-item" id="{row['id']}" data-fact-card>
       <h3><a href="#{row['id']}">{title}</a></h3><p class="statement">{escape(row['fact'])}</p>
       {proof_links(row)}
-      <details class="working"><summary>Check the calculation</summary>
+      <details class="working"><summary>Check the evidence</summary>
         <p>{escape(row['method'])}</p>{evidence_list(row)}
         <p class="edition">{escape(row['snapshot'])}</p>{input_link}
       </details></article>'''
@@ -158,7 +173,7 @@ def featured_panel(row):
        <p id="shuffle-status" class="sr-only" role="status"></p>
        <div class="feature-body"><div><h2 id="feature-heading" data-feature="title">{escape(row['title'])}</h2>
        <p data-feature="fact">{escape(row['fact'])}</p>
-       {anchor(row['permalink'], 'See the calculation', ' class="calculation-link" data-feature="link"')}</div>
+       {anchor(row['permalink'], 'See the evidence', ' class="calculation-link" data-feature="link"')}</div>
        <div class="feature-evidence">{evidence_list(row, featured=True)}
        <p class="edition" data-feature="edition">{escape(row['snapshot'])}</p></div></div>
        {proof_links(row, featured=True)}</section>'''
@@ -174,7 +189,7 @@ def topic_description(slug, rows):
 
 def landing(collections, featured):
     total = sum(len(rows) for rows in collections.values())
-    intro = f"Explore {total} findings drawn from public data. Check the numbers behind each one or try a five-question quiz."
+    intro = f"Explore {total} findings across {len(collections)} subjects. Follow any fact back to the tool and original records, or try a five-question quiz."
     head = section_head("Interesting facts", intro, quiz_action("/facts/quiz/", "Take the quiz"))
     cards = []
     for slug, rows in collections.items():
@@ -185,7 +200,11 @@ def landing(collections, featured):
         cards.append(f'''<article class="collection-card"><p class="card-count">{len(rows)} facts</p>
             <h3>{anchor(f'/facts/{slug}/', topic)}</h3><p>{escape(topic_description(slug, rows))}</p>
             <p class="sample-link">{anchor(pick['permalink'], pick['title'])}</p></article>''')
-    return head + '<div class="wrap content">' + featured_panel(featured) + (
+    search = '''<section id="library-search" aria-label="Search all facts" hidden>
+      <label for="library-query">Search all facts</label>
+      <input id="library-query" type="search" autocomplete="off" placeholder="Try Halifax, salmon or a tool name">
+      <p id="library-count" role="status"></p><ul id="library-matches"></ul></section>'''
+    return head + '<div class="wrap content">' + search + featured_panel(featured) + (
         '<section class="collections" aria-labelledby="subject-heading"><h2 id="subject-heading">'
         'Browse by subject</h2><div class="collection-grid">' + "".join(cards) + '</div></section>'
         + (credits("lights") if "lights" in collections else "") + '</div>')
@@ -220,7 +239,7 @@ def quiz_page(collections, sample):
         <div class="quiz-card"><h2 id="quiz-question" tabindex="-1"></h2><div id="quiz-options" class="quiz-options"></div>
         <div id="quiz-reveal" class="quiz-reveal" hidden><h3 id="quiz-feedback" role="status"></h3>
         <p id="quiz-fact"></p><p id="quiz-method"></p><p class="evidence-hint">Evidence opens in a new tab so you can keep playing.</p><div class="proof-links">
-        <a id="quiz-proof" target="_blank" rel="noopener noreferrer">Check the calculation</a><a id="quiz-record" target="_blank" rel="noopener noreferrer">CoolCode record</a><a id="quiz-source" target="_blank" rel="noopener noreferrer">Original source</a></div></div>
+        <a id="quiz-proof" target="_blank" rel="noopener noreferrer">Check the evidence</a><a id="quiz-record" target="_blank" rel="noopener noreferrer">CoolCode record</a><a id="quiz-source" target="_blank" rel="noopener noreferrer">Original source</a></div></div>
         <button class="action" id="quiz-next" type="button" hidden>Next question</button>
         <div class="quiz-summary" id="quiz-summary" tabindex="-1" hidden></div>
         <button class="action" id="quiz-again" type="button" hidden>Play again</button></div>
@@ -255,7 +274,14 @@ def write_fact_pages(stage, root):
     pages = stage / "facts"
     pages.mkdir()
     bank = [row for rows in collections.values() for row in rows]
+    catalogue = root / "data/tools.json"
+    names = {tool["id"]: tool["title"] for tool in json.loads(catalogue.read_text())} if catalogue.exists() else {}
     for row in bank:
+        tool_id = urlsplit(row["record"]).path.split("/")[1]
+        if names:
+            if tool_id not in names:
+                raise ValueError(f"Unknown fact tool for {row['id']}: {tool_id}")
+            row["toolName"] = names[tool_id]
         relative = local_snapshot_path(row.get("input", ""))
         if relative:
             destination = stage / relative
@@ -278,9 +304,9 @@ def write_fact_pages(stage, root):
         directory.mkdir(exist_ok=True)
         (directory / "index.html").write_text(page, encoding="utf-8")
 
-    lead = collections.get("space", bank)[0]
+    lead = collections.get("postmarks", collections.get("space", bank))[0]
     sample = bank[-1]
-    write("", "Interesting facts from public data · CoolCode", "Discover extremes and trends in public datasets. Read the actual values, open the source records and test yourself in a five-question quiz.", landing(collections, lead))
+    write("", "Interesting facts from public data · CoolCode", "Search facts from Canadian postal history, winter roads, tuition, wildlife, exoplanets and more. Check the original records or try a five-question quiz.", landing(collections, lead))
     write("quiz", "Public data quiz · Five questions with verified answers · CoolCode", "Test your knowledge with five questions based on actual measurements and published records. Every answer links to the figures and their original source.", quiz_page(collections, sample))
     for slug, rows in collections.items():
         write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows))

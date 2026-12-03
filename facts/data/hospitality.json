@@ -1,0 +1,162 @@
+[
+  {
+    "id": "hospitality-2024-restaurant-dollar",
+    "topic": "Restaurants & lodging",
+    "title": "What remains from a restaurant’s $100",
+    "fact": "Canadian full-service restaurants with $30,000–$5 million in 2024 revenue earned $2.41 in net profit per $100 of revenue overall.",
+    "method": "Divide published mean net profit by mean revenue and multiply by 100. This weights higher-revenue businesses more heavily than a simple average of individual margins. The national sample includes incorporated and unincorporated businesses with annual revenue from $30,000 to $5 million CAD. Use the Canada figures in the linked profiles.",
+    "question": "In Canada’s 2024 $30,000–$5 million business revenue band, how much net profit did full-service restaurants report per $100 of revenue, using the ratio of means?",
+    "answer": "$2.41",
+    "options": [
+      "$24.10",
+      "$0.41",
+      "$2.41",
+      "$12.41"
+    ],
+    "evidence": [
+      {
+        "label": "Full-service restaurants · 36,010 businesses",
+        "value": "$921,000 mean revenue · $22,200 mean net profit",
+        "url": "https://coolcode.ca/businessbench/records/722511/"
+      },
+      {
+        "label": "Full-service restaurants · 36,010 businesses",
+        "value": "2.41% ratio of means",
+        "url": "https://coolcode.ca/businessbench/records/722511/"
+      }
+    ],
+    "record": "https://coolcode.ca/businessbench/records/722511/",
+    "source": "https://open.canada.ca/data/en/dataset/3f9e1080-4a08-4c0f-ace7-1b94a1afd61d",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Statistics Canada Financial Performance Data · 2024 · Business Bench sector 72, checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/businessbench/8c1c12e927488f2f3a797c7761bc35d7df6811d0/data/2024/72.json.gz"
+  },
+  {
+    "id": "hospitality-2024-mobile-profit",
+    "topic": "Restaurants & lodging",
+    "title": "How often mobile food businesses turned a profit",
+    "fact": "In Canada’s 2024 $30,000–$5 million revenue band, 77.6% of mobile food businesses were profitable, compared with 57.2% of full-service restaurants.",
+    "method": "Subtract the published profitable share for full-service restaurants from the mobile food share. This measures how often businesses made a profit, independent of its size. The national sample includes incorporated and unincorporated businesses with annual revenue from $30,000 to $5 million CAD. Use the Canada figures in the linked profiles.",
+    "question": "In Canada’s 2024 $30,000–$5 million business revenue band, how much higher was the profitable share in mobile food services than in full-service restaurants?",
+    "answer": "20.4 percentage points",
+    "options": [
+      "34.4 percentage points",
+      "10.2 percentage points",
+      "2.4 percentage points",
+      "20.4 percentage points"
+    ],
+    "evidence": [
+      {
+        "label": "Mobile food services · 2,326 businesses",
+        "value": "77.6% profitable",
+        "url": "https://coolcode.ca/businessbench/records/72233/"
+      },
+      {
+        "label": "Full-service restaurants · 36,010 businesses",
+        "value": "57.2% profitable",
+        "url": "https://coolcode.ca/businessbench/records/722511/"
+      }
+    ],
+    "record": "https://coolcode.ca/businessbench/records/72233/",
+    "source": "https://open.canada.ca/data/en/dataset/3f9e1080-4a08-4c0f-ace7-1b94a1afd61d",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Statistics Canada Financial Performance Data · 2024 · Business Bench sector 72, checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/businessbench/8c1c12e927488f2f3a797c7761bc35d7df6811d0/data/2024/72.json.gz"
+  },
+  {
+    "id": "hospitality-2024-hotel-motel",
+    "topic": "Restaurants & lodging",
+    "title": "Comparing hotels and motels on the same $100",
+    "fact": "Motels earned $14.09 net per $100 of revenue and hotels earned $8.63 in Canada’s 2024 comparison of businesses with $30,000–$5 million in revenue.",
+    "method": "For each industry divide mean net profit by mean revenue, multiply by 100 and round to cents. Use the separate six-digit hotel and motel categories. The national sample includes incorporated and unincorporated businesses with annual revenue from $30,000 to $5 million CAD. Use the Canada figures in the linked profiles.",
+    "question": "In Canada’s 2024 $30,000–$5 million business revenue band, how much net profit did motels report per $100 of revenue, using the ratio of means?",
+    "answer": "$14.09",
+    "options": [
+      "$14.09",
+      "$8.63",
+      "$24.09",
+      "$4.09"
+    ],
+    "evidence": [
+      {
+        "label": "Motels · 1,937 businesses",
+        "value": "$561,400 mean revenue · $79,100 mean net profit",
+        "url": "https://coolcode.ca/businessbench/records/721114/"
+      },
+      {
+        "label": "Hotels · 2,980 businesses",
+        "value": "$1,189,800 mean revenue · $102,700 mean net profit",
+        "url": "https://coolcode.ca/businessbench/records/721111/"
+      }
+    ],
+    "record": "https://coolcode.ca/businessbench/records/721114/",
+    "source": "https://open.canada.ca/data/en/dataset/3f9e1080-4a08-4c0f-ace7-1b94a1afd61d",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Statistics Canada Financial Performance Data · 2024 · Business Bench sector 72, checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/businessbench/8c1c12e927488f2f3a797c7761bc35d7df6811d0/data/2024/72.json.gz"
+  },
+  {
+    "id": "hospitality-2024-bed-breakfast",
+    "topic": "Restaurants & lodging",
+    "title": "The revenue spread among bed and breakfasts",
+    "fact": "Among Canadian B&Bs with $30,000–$5 million in 2024 revenue, the top quarter averaged $394,900, about 11 times the bottom quarter’s average.",
+    "method": "Rank the businesses by revenue and divide the top quarter’s mean revenue by the bottom quarter’s. Both figures are group averages. The national sample includes incorporated and unincorporated businesses with annual revenue from $30,000 to $5 million CAD. Use the Canada figures in the linked profiles.",
+    "question": "In Canada’s 2024 $30,000–$5 million business revenue band, how many times the bottom quarter’s mean revenue did the top quarter of bed and breakfasts average?",
+    "answer": "About 11 times",
+    "options": [
+      "About 11 times",
+      "About 20 times",
+      "About 6 times",
+      "About 3 times"
+    ],
+    "evidence": [
+      {
+        "label": "Bed and breakfast · 1,646 businesses",
+        "value": "Top quarter · $394,900 mean revenue",
+        "url": "https://coolcode.ca/businessbench/records/721191/"
+      },
+      {
+        "label": "Bed and breakfast · 1,646 businesses",
+        "value": "Bottom quarter · $36,000 mean revenue",
+        "url": "https://coolcode.ca/businessbench/records/721191/"
+      }
+    ],
+    "record": "https://coolcode.ca/businessbench/records/721191/",
+    "source": "https://open.canada.ca/data/en/dataset/3f9e1080-4a08-4c0f-ace7-1b94a1afd61d",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Statistics Canada Financial Performance Data · 2024 · Business Bench sector 72, checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/businessbench/8c1c12e927488f2f3a797c7761bc35d7df6811d0/data/2024/72.json.gz"
+  },
+  {
+    "id": "hospitality-2024-service-gap",
+    "topic": "Restaurants & lodging",
+    "title": "A wide revenue gap and a narrow profit gap",
+    "fact": "In Canada’s 2024 $30k–$5m revenue band, full-service restaurants averaged $160,700 more revenue than limited-service eateries but only $1,500 more net profit.",
+    "method": "Subtract the limited-service mean from the full-service mean separately for revenue and net profit. Both differences use the published rounded amounts. The national sample includes incorporated and unincorporated businesses with annual revenue from $30,000 to $5 million CAD. Use the Canada figures in the linked profiles.",
+    "question": "In Canada’s 2024 $30,000–$5 million business revenue band, full-service restaurants averaged $160,700 more revenue than limited-service eateries. How much higher was mean net profit?",
+    "answer": "$1,500",
+    "options": [
+      "$15,000",
+      "$1,500",
+      "$40,000",
+      "$80,000"
+    ],
+    "evidence": [
+      {
+        "label": "Full-service restaurants · 36,010 businesses",
+        "value": "$921,000 mean revenue · $22,200 mean net profit",
+        "url": "https://coolcode.ca/businessbench/records/722511/"
+      },
+      {
+        "label": "Limited-service eating places · 29,061 businesses",
+        "value": "$760,300 mean revenue · $20,700 mean net profit",
+        "url": "https://coolcode.ca/businessbench/records/722512/"
+      }
+    ],
+    "record": "https://coolcode.ca/businessbench/records/722511/",
+    "source": "https://open.canada.ca/data/en/dataset/3f9e1080-4a08-4c0f-ace7-1b94a1afd61d",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Statistics Canada Financial Performance Data · 2024 · Business Bench sector 72, checked 2026-11-27",
+    "input": "https://raw.githubusercontent.com/jsdyer/businessbench/8c1c12e927488f2f3a797c7761bc35d7df6811d0/data/2024/72.json.gz"
+  }
+]

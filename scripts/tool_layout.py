@@ -27,6 +27,12 @@ def write_layout(stage, root, tools):
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:
         raise ValueError("Missing shared layout placeholder")
+    # Inline the same deck used by the facts page. Some tools permit only
+    # the existing classic script and cannot fetch a separate fact bank.
+    deck = (root / "assets/fact-deck.mjs").read_text()
+    if not deck.startswith("export default function ") or source.count("/*FACT_DECK*/null") != 1:
+        raise ValueError("Check the shared fact deck export and placeholder")
+    source = source.replace("/*FACT_DECK*/null", deck.removeprefix("export default ").strip())
     layout = source.replace("/*LAYOUT*/null", payload)
     (stage / "assets/tool-layout.js").write_text(layout)
     legacy = stage / "assets/tool-metrics.js"

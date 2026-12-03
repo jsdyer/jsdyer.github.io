@@ -1,3 +1,5 @@
+import factDeck from './fact-deck.mjs';
+
 const byId = id => document.getElementById(id);
 let request;
 function getBank() {
@@ -23,7 +25,7 @@ function setUpFeature(feature) {
   const button = byId('fact-shuffle');
   const status = byId('shuffle-status');
   const field = name => feature.querySelector('[data-feature="' + name + '"]');
-  let pool = [];
+  let draw;
   button.hidden = false;
   button.addEventListener('click', async () => {
     button.disabled = true;
@@ -33,8 +35,8 @@ function setUpFeature(feature) {
         button.hidden = true;
         return;
       }
-      if (!pool.length) pool = shuffle(bank.filter(row => row.id !== feature.dataset.id));
-      const row = pool.pop();
+      draw ??= factDeck(bank, bank.find(row => row.id === feature.dataset.id));
+      const row = draw();
       feature.dataset.id = row.id;
       field('topic').textContent = row.topic;
       field('title').textContent = row.title;
@@ -42,6 +44,7 @@ function setUpFeature(feature) {
       field('edition').textContent = row.snapshot;
       field('link').href = row.permalink;
       field('record').href = row.record;
+      field('record').textContent = row.toolName ? 'Open in ' + row.toolName : 'CoolCode record';
       field('source').href = row.source;
       field('source').textContent = row.publisher;
       const evidence = row.evidence.slice(0, 2).map(item => {
@@ -66,6 +69,44 @@ function setUpFeature(feature) {
 }
 
 const normalise = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function setUpLibrarySearch(section) {
+  const input = byId('library-query');
+  const count = byId('library-count');
+  const matches = byId('library-matches');
+  let index, revision = 0;
+  async function search() {
+    const current = ++revision;
+    const words = normalise(input.value).trim().split(/\s+/).filter(Boolean);
+    matches.replaceChildren();
+    count.textContent = '';
+    if (!words.length) return;
+    try {
+      index ??= (await getBank()).map(row => ({
+        row, text: normalise([row.toolName, row.topic, row.title, row.fact, row.publisher].join(' ')),
+      }));
+    } catch {
+      if (current === revision) count.textContent = 'Search is unavailable. Browse by subject below.';
+      return;
+    }
+    if (current !== revision) return;
+    const results = index.filter(item => words.every(word => item.text.includes(word)));
+    count.textContent = results.length === 1 ? '1 matching fact' : results.length + ' matching facts';
+    for (const {row} of results) {
+      const li = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = row.permalink;
+      link.textContent = row.fact;
+      const tool = document.createElement('strong');
+      tool.textContent = row.toolName || row.topic;
+      li.append(tool, ' · ', link);
+      matches.append(li);
+    }
+  }
+  section.hidden = false;
+  input.addEventListener('input', search);
+  window.addEventListener('pageshow', search);
+}
+
 function setUpSearch(search) {
   const input = byId('fact-search');
   const count = byId('fact-count');
@@ -190,6 +231,7 @@ async function setUpQuiz(game) {
     byId('quiz-method').textContent = row.method;
     byId('quiz-proof').href = row.permalink;
     byId('quiz-record').href = row.record;
+    byId('quiz-record').textContent = row.toolName ? 'Open in ' + row.toolName : 'CoolCode record';
     byId('quiz-source').href = row.source;
     byId('quiz-source').textContent = row.publisher;
     byId('quiz-score').textContent = score() + ' correct';
@@ -259,5 +301,6 @@ async function setUpQuiz(game) {
 
 const feature = byId('fact-feature'), search = document.querySelector('[data-fact-search]'), game = byId('quiz-game');
 if (feature) setUpFeature(feature);
+if (byId('library-search')) setUpLibrarySearch(byId('library-search'));
 if (search) setUpSearch(search);
 if (game) setUpQuiz(game);
