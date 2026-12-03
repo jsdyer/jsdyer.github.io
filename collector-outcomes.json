@@ -9,6 +9,31 @@
             "value": 29
           }
         ],
+        "due_unobserved": false,
+        "error": null,
+        "latest_attempt": 1,
+        "latest_id": 47023611867,
+        "latest_result": null,
+        "older_checks": [],
+        "output": "recent",
+        "refresh_attempt": 1,
+        "refresh_id": 47023611867,
+        "refresh_result": null,
+        "run_alignment": "at_or_after_start",
+        "source_status_error": null,
+        "sources": [],
+        "state": "active",
+        "status": "running",
+        "step_read_error": null
+      },
+      "before": {
+        "collection_result": "success",
+        "counts": [
+          {
+            "label": "Sources checked",
+            "value": 29
+          }
+        ],
         "due_unobserved": true,
         "error": null,
         "latest_attempt": 1,
@@ -26,113 +51,86 @@
         "status": "attention",
         "step_read_error": null
       },
-      "before": {
-        "collection_result": "success",
-        "counts": [
-          {
-            "label": "Sources checked",
-            "value": 29
-          }
-        ],
-        "due_unobserved": false,
-        "error": null,
-        "latest_attempt": 1,
-        "latest_id": 47019673494,
-        "latest_result": "success",
-        "older_checks": [],
-        "output": "recent",
-        "refresh_attempt": 1,
-        "refresh_id": 47019673494,
-        "refresh_result": "success",
-        "run_alignment": "at_or_after_start",
-        "source_status_error": null,
-        "sources": [],
-        "state": "active",
-        "status": "checked",
-        "step_read_error": null
-      },
       "repo": "jsdyer/borderpulse",
       "workflow": "pages.yml"
     },
     {
       "after": {
-        "collection_result": "success",
-        "counts": [
-          {
-            "label": "Oldest source check or PEI browser review",
-            "value": 22970
-          }
-        ],
-        "due_unobserved": false,
-        "error": null,
-        "latest_attempt": 1,
-        "latest_id": 47022561401,
-        "latest_result": "success",
-        "older_checks": [
-          "Oldest automated child-care source check",
-          "PEI public registry browser review (manual)"
-        ],
-        "output": "stale",
-        "refresh_attempt": 1,
-        "refresh_id": 46871385558,
-        "refresh_result": "success",
-        "run_alignment": "predates_success",
-        "source_status_error": null,
-        "sources": [],
-        "state": "active",
-        "status": "attention",
-        "step_read_error": null
-      },
-      "before": {
-        "collection_result": "success",
-        "counts": [
-          {
-            "label": "Oldest source check or PEI browser review",
-            "value": 22970
-          }
-        ],
-        "due_unobserved": false,
-        "error": null,
-        "latest_attempt": 1,
-        "latest_id": 47022561401,
-        "latest_result": null,
-        "older_checks": [
-          "Oldest automated child-care source check",
-          "PEI public registry browser review (manual)"
-        ],
-        "output": "stale",
-        "refresh_attempt": 1,
-        "refresh_id": 46871385558,
-        "refresh_result": "success",
-        "run_alignment": "predates_success",
-        "source_status_error": null,
-        "sources": [],
-        "state": "active",
-        "status": "attention",
-        "step_read_error": null
-      },
-      "repo": "jsdyer/carecompass",
-      "workflow": "pages.yml"
-    },
-    {
-      "after": {
         "collection_result": null,
         "counts": [
           {
-            "label": "Data retrieved",
-            "value": 1350
+            "label": "CBSA edition checked",
+            "value": 7372
           }
         ],
         "due_unobserved": false,
         "error": null,
         "latest_attempt": 1,
-        "latest_id": 47022975782,
+        "latest_id": 47023353485,
         "latest_result": "success",
         "older_checks": [],
         "output": "recent",
         "refresh_attempt": 1,
-        "refresh_id": 47022975782,
+        "refresh_id": 46833327134,
         "refresh_result": "success",
+        "run_alignment": null,
+        "source_status_error": null,
+        "sources": [],
+        "state": "active",
+        "status": "limited",
+        "step_read_error": null
+      },
+      "before": {
+        "collection_result": null,
+        "counts": [
+          {
+            "label": "CBSA edition checked",
+            "value": 7372
+          }
+        ],
+        "due_unobserved": false,
+        "error": null,
+        "latest_attempt": 1,
+        "latest_id": 46837148778,
+        "latest_result": "success",
+        "older_checks": [],
+        "output": "recent",
+        "refresh_attempt": 1,
+        "refresh_id": 46833327134,
+        "refresh_result": "success",
+        "run_alignment": null,
+        "source_status_error": null,
+        "sources": [],
+        "state": "active",
+        "status": "limited",
+        "step_read_error": null
+      },
+      "repo": "jsdyer/dutycheck",
+      "workflow": "pages.yml"
+    },
+    {
+      "after": {
+        "collection_result": "success",
+        "counts": [
+          {
+            "label": "Sources checked",
+            "value": 13
+          },
+          {
+            "label": "CAFC extract coverage",
+            "value": 266553
+          }
+        ],
+        "due_unobserved": false,
+        "error": null,
+        "latest_attempt": 1,
+        "latest_id": 47022243688,
+        "latest_result": "success",
+        "older_checks": [],
+        "output": "recent",
+        "refresh_attempt": 1,
+        "refresh_id": 46985369748,
+        "refresh_result": "failure",
         "run_alignment": "at_or_after_start",
         "source_status_error": null,
         "sources": [],
@@ -144,29 +142,33 @@
         "collection_result": null,
         "counts": [
           {
-            "label": "Data retrieved",
-            "value": 1346
+            "label": "Sources checked",
+            "value": 13
+          },
+          {
+            "label": "CAFC extract coverage",
+            "value": 266553
           }
         ],
         "due_unobserved": false,
         "error": null,
         "latest_attempt": 1,
-        "latest_id": 47022975782,
-        "latest_result": null,
+        "latest_id": 47022243688,
+        "latest_result": "success",
         "older_checks": [],
         "output": "recent",
         "refresh_attempt": 1,
-        "refresh_id": 47022975782,
-        "refresh_result": null,
+        "refresh_id": 46985369748,
+        "refresh_result": "failure",
         "run_alignment": null,
         "source_status_error": null,
         "sources": [],
         "state": "active",
-        "status": "running",
+        "status": "attention",
         "step_read_error": null
       },
-      "repo": "jsdyer/flightweather",
-      "workflow": "refresh.yml"
+      "repo": "jsdyer/fraudpulse",
+      "workflow": "refresh-data.yml"
     },
     {
       "after": {
@@ -176,7 +178,7 @@
         "error": null,
         "latest_attempt": 1,
         "latest_id": 47023291046,
-        "latest_result": null,
+        "latest_result": "failure",
         "older_checks": [],
         "output": "not_configured",
         "refresh_attempt": 1,
@@ -195,8 +197,8 @@
         "due_unobserved": false,
         "error": null,
         "latest_attempt": 1,
-        "latest_id": 47001055113,
-        "latest_result": "failure",
+        "latest_id": 47023291046,
+        "latest_result": null,
         "older_checks": [],
         "output": "not_configured",
         "refresh_attempt": 1,
@@ -219,7 +221,7 @@
         "due_unobserved": false,
         "error": null,
         "latest_attempt": 1,
-        "latest_id": 47023291026,
+        "latest_id": 47023611851,
         "latest_result": null,
         "older_checks": [],
         "output": "not_configured",
@@ -239,7 +241,7 @@
         "due_unobserved": false,
         "error": null,
         "latest_attempt": 1,
-        "latest_id": 47022963971,
+        "latest_id": 47023291026,
         "latest_result": null,
         "older_checks": [],
         "output": "not_configured",
@@ -269,31 +271,6 @@
         "error": null,
         "latest_attempt": 1,
         "latest_id": 47023367060,
-        "latest_result": null,
-        "older_checks": [],
-        "output": "recent",
-        "refresh_attempt": 1,
-        "refresh_id": 45989199592,
-        "refresh_result": "success",
-        "run_alignment": null,
-        "source_status_error": null,
-        "sources": [],
-        "state": "active",
-        "status": "running",
-        "step_read_error": null
-      },
-      "before": {
-        "collection_result": null,
-        "counts": [
-          {
-            "label": "Sources checked",
-            "value": 232
-          }
-        ],
-        "due_unobserved": false,
-        "error": null,
-        "latest_attempt": 1,
-        "latest_id": 46038120699,
         "latest_result": "success",
         "older_checks": [],
         "output": "recent",
@@ -307,51 +284,32 @@
         "status": "limited",
         "step_read_error": null
       },
-      "repo": "jsdyer/offshorerecords",
-      "workflow": "pages.yml"
-    },
-    {
-      "after": {
-        "collection_result": null,
-        "counts": [],
-        "due_unobserved": false,
-        "error": null,
-        "latest_attempt": 1,
-        "latest_id": 47023109472,
-        "latest_result": "success",
-        "older_checks": [],
-        "output": "recent",
-        "refresh_attempt": 1,
-        "refresh_id": 47011857896,
-        "refresh_result": "failure",
-        "run_alignment": null,
-        "source_status_error": null,
-        "sources": [],
-        "state": "active",
-        "status": "attention",
-        "step_read_error": null
-      },
       "before": {
         "collection_result": null,
-        "counts": [],
+        "counts": [
+          {
+            "label": "Sources checked",
+            "value": 232
+          }
+        ],
         "due_unobserved": false,
         "error": null,
         "latest_attempt": 1,
-        "latest_id": 47022377113,
-        "latest_result": "failure",
+        "latest_id": 47023367060,
+        "latest_result": null,
         "older_checks": [],
         "output": "recent",
         "refresh_attempt": 1,
-        "refresh_id": 47011857896,
-        "refresh_result": "failure",
+        "refresh_id": 45989199592,
+        "refresh_result": "success",
         "run_alignment": null,
         "source_status_error": null,
         "sources": [],
         "state": "active",
-        "status": "attention",
+        "status": "running",
         "step_read_error": null
       },
-      "repo": "jsdyer/oldnews-oddities",
+      "repo": "jsdyer/offshorerecords",
       "workflow": "pages.yml"
     },
     {
@@ -359,25 +317,75 @@
         "collection_result": "success",
         "counts": [
           {
-            "label": "Source checked",
-            "value": 1037
-          },
-          {
-            "label": "Recreation campsite inventory checked (weekly)",
-            "value": 1226
+            "label": "Sources checked",
+            "value": 18061
           }
         ],
         "due_unobserved": false,
         "error": null,
         "latest_attempt": 1,
-        "latest_id": 47023179618,
+        "latest_id": 47023483390,
+        "latest_result": null,
+        "older_checks": [],
+        "output": "recent",
+        "refresh_attempt": 1,
+        "refresh_id": 47023483390,
+        "refresh_result": null,
+        "run_alignment": "at_or_after_start",
+        "source_status_error": null,
+        "sources": [],
+        "state": "active",
+        "status": "running",
+        "step_read_error": null
+      },
+      "before": {
+        "collection_result": "success",
+        "counts": [
+          {
+            "label": "Sources checked",
+            "value": 18061
+          }
+        ],
+        "due_unobserved": true,
+        "error": null,
+        "latest_attempt": 1,
+        "latest_id": 47022029501,
         "latest_result": "success",
         "older_checks": [],
         "output": "recent",
         "refresh_attempt": 1,
-        "refresh_id": 47023179618,
+        "refresh_id": 47015092151,
         "refresh_result": "success",
-        "run_alignment": "date_only",
+        "run_alignment": "at_or_after_start",
+        "source_status_error": null,
+        "sources": [],
+        "state": "active",
+        "status": "attention",
+        "step_read_error": null
+      },
+      "repo": "jsdyer/transitreceipt",
+      "workflow": "pages.yml"
+    },
+    {
+      "after": {
+        "collection_result": null,
+        "counts": [
+          {
+            "label": "Fleet captured",
+            "value": 755
+          }
+        ],
+        "due_unobserved": false,
+        "error": null,
+        "latest_attempt": 1,
+        "latest_id": 47023506011,
+        "latest_result": "success",
+        "older_checks": [],
+        "output": "recent",
+        "refresh_attempt": 1,
+        "refresh_id": 47023506011,
+        "refresh_result": "success",
+        "run_alignment": "at_or_after_start",
         "source_status_error": null,
         "sources": [],
         "state": "active",
@@ -385,41 +393,470 @@
         "step_read_error": null
       },
       "before": {
-        "collection_result": "success",
+        "collection_result": null,
         "counts": [
           {
-            "label": "Source checked",
-            "value": 1037
-          },
-          {
-            "label": "Recreation campsite inventory checked (weekly)",
-            "value": 1226
+            "label": "Fleet captured",
+            "value": 1034
           }
         ],
         "due_unobserved": true,
         "error": null,
         "latest_attempt": 1,
-        "latest_id": 47015766943,
+        "latest_id": 47016105977,
         "latest_result": "success",
         "older_checks": [],
         "output": "recent",
         "refresh_attempt": 1,
-        "refresh_id": 47015766943,
+        "refresh_id": 47016105977,
         "refresh_result": "success",
-        "run_alignment": "date_only",
+        "run_alignment": "at_or_after_start",
         "source_status_error": null,
         "sources": [],
         "state": "active",
         "status": "attention",
         "step_read_error": null
       },
-      "repo": "jsdyer/parkready",
-      "workflow": "pages.yml"
+      "repo": "jsdyer/translink",
+      "workflow": "refresh.yml"
     }
   ],
-  "checked_at": "2026-12-03T02:54:20.713424Z",
+  "checked_at": "2026-12-03T02:57:11.016853Z",
   "expected_interval_seconds": 3600,
   "history": [
+    {
+      "changes": [
+        {
+          "after": {
+            "collection_result": "success",
+            "counts": [
+              {
+                "label": "Sources checked",
+                "value": 29
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023611867,
+            "latest_result": null,
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 47023611867,
+            "refresh_result": null,
+            "run_alignment": "at_or_after_start",
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "running",
+            "step_read_error": null
+          },
+          "before": {
+            "collection_result": "success",
+            "counts": [
+              {
+                "label": "Sources checked",
+                "value": 29
+              }
+            ],
+            "due_unobserved": true,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47019673494,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 47019673494,
+            "refresh_result": "success",
+            "run_alignment": "at_or_after_start",
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "attention",
+            "step_read_error": null
+          },
+          "repo": "jsdyer/borderpulse",
+          "workflow": "pages.yml"
+        },
+        {
+          "after": {
+            "collection_result": null,
+            "counts": [
+              {
+                "label": "CBSA edition checked",
+                "value": 7372
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023353485,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 46833327134,
+            "refresh_result": "success",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "limited",
+            "step_read_error": null
+          },
+          "before": {
+            "collection_result": null,
+            "counts": [
+              {
+                "label": "CBSA edition checked",
+                "value": 7372
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 46837148778,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 46833327134,
+            "refresh_result": "success",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "limited",
+            "step_read_error": null
+          },
+          "repo": "jsdyer/dutycheck",
+          "workflow": "pages.yml"
+        },
+        {
+          "after": {
+            "collection_result": "success",
+            "counts": [
+              {
+                "label": "Sources checked",
+                "value": 13
+              },
+              {
+                "label": "CAFC extract coverage",
+                "value": 266553
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47022243688,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 46985369748,
+            "refresh_result": "failure",
+            "run_alignment": "at_or_after_start",
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "checked",
+            "step_read_error": null
+          },
+          "before": {
+            "collection_result": null,
+            "counts": [
+              {
+                "label": "Sources checked",
+                "value": 13
+              },
+              {
+                "label": "CAFC extract coverage",
+                "value": 266553
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47022243688,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 46985369748,
+            "refresh_result": "failure",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "attention",
+            "step_read_error": null
+          },
+          "repo": "jsdyer/fraudpulse",
+          "workflow": "refresh-data.yml"
+        },
+        {
+          "after": {
+            "collection_result": null,
+            "counts": [],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023291046,
+            "latest_result": "failure",
+            "older_checks": [],
+            "output": "not_configured",
+            "refresh_attempt": 1,
+            "refresh_id": 47001055113,
+            "refresh_result": "failure",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "attention",
+            "step_read_error": null
+          },
+          "before": {
+            "collection_result": null,
+            "counts": [],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023291046,
+            "latest_result": null,
+            "older_checks": [],
+            "output": "not_configured",
+            "refresh_attempt": 1,
+            "refresh_id": 47001055113,
+            "refresh_result": "failure",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "attention",
+            "step_read_error": null
+          },
+          "repo": "jsdyer/jsdyer.github.io",
+          "workflow": "catalogue-audit.yml"
+        },
+        {
+          "after": {
+            "collection_result": null,
+            "counts": [],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023611851,
+            "latest_result": null,
+            "older_checks": [],
+            "output": "not_configured",
+            "refresh_attempt": 1,
+            "refresh_id": 47018344872,
+            "refresh_result": "success",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "running",
+            "step_read_error": null
+          },
+          "before": {
+            "collection_result": null,
+            "counts": [],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023291026,
+            "latest_result": null,
+            "older_checks": [],
+            "output": "not_configured",
+            "refresh_attempt": 1,
+            "refresh_id": 47018344872,
+            "refresh_result": "success",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "running",
+            "step_read_error": null
+          },
+          "repo": "jsdyer/jsdyer.github.io",
+          "workflow": "service-monitor.yml"
+        },
+        {
+          "after": {
+            "collection_result": null,
+            "counts": [
+              {
+                "label": "Sources checked",
+                "value": 232
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023367060,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 45989199592,
+            "refresh_result": "success",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "limited",
+            "step_read_error": null
+          },
+          "before": {
+            "collection_result": null,
+            "counts": [
+              {
+                "label": "Sources checked",
+                "value": 232
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023367060,
+            "latest_result": null,
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 45989199592,
+            "refresh_result": "success",
+            "run_alignment": null,
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "running",
+            "step_read_error": null
+          },
+          "repo": "jsdyer/offshorerecords",
+          "workflow": "pages.yml"
+        },
+        {
+          "after": {
+            "collection_result": "success",
+            "counts": [
+              {
+                "label": "Sources checked",
+                "value": 18061
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023483390,
+            "latest_result": null,
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 47023483390,
+            "refresh_result": null,
+            "run_alignment": "at_or_after_start",
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "running",
+            "step_read_error": null
+          },
+          "before": {
+            "collection_result": "success",
+            "counts": [
+              {
+                "label": "Sources checked",
+                "value": 18061
+              }
+            ],
+            "due_unobserved": true,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47022029501,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 47015092151,
+            "refresh_result": "success",
+            "run_alignment": "at_or_after_start",
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "attention",
+            "step_read_error": null
+          },
+          "repo": "jsdyer/transitreceipt",
+          "workflow": "pages.yml"
+        },
+        {
+          "after": {
+            "collection_result": null,
+            "counts": [
+              {
+                "label": "Fleet captured",
+                "value": 755
+              }
+            ],
+            "due_unobserved": false,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47023506011,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 47023506011,
+            "refresh_result": "success",
+            "run_alignment": "at_or_after_start",
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "checked",
+            "step_read_error": null
+          },
+          "before": {
+            "collection_result": null,
+            "counts": [
+              {
+                "label": "Fleet captured",
+                "value": 1034
+              }
+            ],
+            "due_unobserved": true,
+            "error": null,
+            "latest_attempt": 1,
+            "latest_id": 47016105977,
+            "latest_result": "success",
+            "older_checks": [],
+            "output": "recent",
+            "refresh_attempt": 1,
+            "refresh_id": 47016105977,
+            "refresh_result": "success",
+            "run_alignment": "at_or_after_start",
+            "source_status_error": null,
+            "sources": [],
+            "state": "active",
+            "status": "attention",
+            "step_read_error": null
+          },
+          "repo": "jsdyer/translink",
+          "workflow": "refresh.yml"
+        }
+      ],
+      "checked_at": "2026-12-03T02:57:11.016853Z",
+      "run_url": "https://github.com/jsdyer/jsdyer.github.io/actions/runs/47023611851",
+      "summary": {
+        "attention": 5,
+        "checked": 257,
+        "limited": 4,
+        "running": 3,
+        "workflow_only": 4
+      }
+    },
     {
       "changes": [
         {
@@ -26842,399 +27279,6 @@
         "running": 1,
         "workflow_only": 3
       }
-    },
-    {
-      "changes": [
-        {
-          "after": {
-            "collection_result": "success",
-            "counts": [
-              {
-                "label": "Sources checked",
-                "value": 29
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46817708247,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46817708247,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "before": {
-            "collection_result": "success",
-            "counts": [
-              {
-                "label": "Sources checked",
-                "value": 29
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46813860653,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46813860653,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "repo": "jsdyer/borderpulse",
-          "workflow": "pages.yml"
-        },
-        {
-          "after": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Data retrieved",
-                "value": 1074
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46817814309,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46536915253,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "before": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Data retrieved",
-                "value": 1074
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46536915253,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46536915253,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "repo": "jsdyer/fireballledger",
-          "workflow": "pages.yml"
-        },
-        {
-          "after": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Sources checked",
-                "value": 286
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46816841413,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46816841413,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "before": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Sources checked",
-                "value": 283
-              }
-            ],
-            "due_unobserved": true,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46802592941,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46802592941,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "attention"
-          },
-          "repo": "jsdyer/gridreceipt",
-          "workflow": "pages.yml"
-        },
-        {
-          "after": {
-            "collection_result": null,
-            "counts": [],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46818788472,
-            "latest_result": null,
-            "output": "not_configured",
-            "refresh_attempt": 1,
-            "refresh_id": 46816051481,
-            "refresh_result": "success",
-            "run_alignment": null,
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "running"
-          },
-          "before": {
-            "collection_result": null,
-            "counts": [],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46816051481,
-            "latest_result": null,
-            "output": "not_configured",
-            "refresh_attempt": 1,
-            "refresh_id": 46816051481,
-            "refresh_result": null,
-            "run_alignment": null,
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "running"
-          },
-          "repo": "jsdyer/jsdyer.github.io",
-          "workflow": "service-monitor.yml"
-        },
-        {
-          "after": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Monthly tables retrieved",
-                "value": 20453
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46818487994,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 45268537742,
-            "refresh_result": "success",
-            "run_alignment": "date_only",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "before": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Monthly tables retrieved",
-                "value": 19733
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46151806312,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 45268537742,
-            "refresh_result": "success",
-            "run_alignment": "date_only",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "repo": "jsdyer/pantryprices",
-          "workflow": "refresh.yml"
-        },
-        {
-          "after": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Snapshot generated",
-                "value": 110
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46818014192,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 45696835481,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "before": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Snapshot generated",
-                "value": 110
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46211337598,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 45696835481,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "repo": "jsdyer/priceatlas",
-          "workflow": "pages.yml"
-        },
-        {
-          "after": {
-            "collection_result": null,
-            "counts": [],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46818365181,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46695386408,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "before": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Data retrieved",
-                "value": 13999
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46695386408,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46695386408,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "repo": "jsdyer/rangeledger",
-          "workflow": "pages.yml"
-        },
-        {
-          "after": {
-            "collection_result": null,
-            "counts": [
-              {
-                "label": "Crossref sample captured",
-                "value": 435
-              }
-            ],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46818233781,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46473587089,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "before": {
-            "collection_result": null,
-            "counts": [],
-            "due_unobserved": false,
-            "error": null,
-            "latest_attempt": 1,
-            "latest_id": 46473587089,
-            "latest_result": "success",
-            "output": "recent",
-            "refresh_attempt": 1,
-            "refresh_id": 46473587089,
-            "refresh_result": "success",
-            "run_alignment": "at_or_after_start",
-            "source_status_error": null,
-            "sources": [],
-            "state": "active",
-            "status": "checked"
-          },
-          "repo": "jsdyer/researchledger",
-          "workflow": "pages.yml"
-        }
-      ],
-      "checked_at": "2026-12-02T05:41:27.957550Z",
-      "run_url": "https://github.com/jsdyer/jsdyer.github.io/actions/runs/46818788472",
-      "summary": {
-        "attention": 12,
-        "checked": 233,
-        "limited": 10,
-        "running": 1,
-        "workflow_only": 3
-      }
     }
   ],
   "read_mode": "cached_where_unchanged",
@@ -27265,11 +27309,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:23.585381Z",
+      "observed_at": "2026-12-03T02:55:50.565177Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 79000,
+            "age_seconds": 79147,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -27357,11 +27401,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:23.586023Z",
+      "observed_at": "2026-12-03T02:55:50.565919Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 59678,
+            "age_seconds": 59825,
             "cached": true,
             "check": 0,
             "label": "Archive directory sources checked and indexes validated",
@@ -27373,7 +27417,7 @@
             "url": "https://coolcode.ca/addresschronicle/data/status.json"
           },
           {
-            "age_seconds": 59623,
+            "age_seconds": 59770,
             "cached": true,
             "check": 1,
             "label": "City Hall assessment and heritage sources checked",
@@ -27462,11 +27506,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:23.586762Z",
+      "observed_at": "2026-12-03T02:55:50.566684Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 730079,
+            "age_seconds": 730226,
             "cached": true,
             "check": 0,
             "label": "Official archive catalogue checked",
@@ -27538,11 +27582,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:23.587397Z",
+      "observed_at": "2026-12-03T02:55:50.567787Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96804,
+            "age_seconds": 96951,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -27613,11 +27657,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:24.266925Z",
+      "observed_at": "2026-12-03T02:55:51.620967Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 183204,
+            "age_seconds": 183352,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -27688,11 +27732,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:24.422659Z",
+      "observed_at": "2026-12-03T02:55:51.657672Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 42855,
+            "age_seconds": 43003,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -27754,11 +27798,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:24.483102Z",
+      "observed_at": "2026-12-03T02:55:51.763778Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 80805,
+            "age_seconds": 80953,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -27829,11 +27873,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:24.544807Z",
+      "observed_at": "2026-12-03T02:55:51.794106Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96805,
+            "age_seconds": 96952,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -27904,11 +27948,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:24.910687Z",
+      "observed_at": "2026-12-03T02:55:52.491370Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 51664,
+            "age_seconds": 51811,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -27979,11 +28023,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:25.146697Z",
+      "observed_at": "2026-12-03T02:55:52.672043Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 78813,
+            "age_seconds": 78961,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -28054,11 +28098,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:25.180084Z",
+      "observed_at": "2026-12-03T02:55:52.734014Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 269605,
+            "age_seconds": 269753,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -28070,7 +28114,7 @@
             "url": "https://coolcode.ca/atipmetrics/data.json"
           },
           {
-            "age_seconds": 269605,
+            "age_seconds": 269753,
             "cached": true,
             "check": 1,
             "label": "Research sources retrieved",
@@ -28146,11 +28190,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:25.191509Z",
+      "observed_at": "2026-12-03T02:55:52.818528Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 47948,
+            "age_seconds": 48095,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -28221,11 +28265,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:25.673183Z",
+      "observed_at": "2026-12-03T02:55:53.549131Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96806,
+            "age_seconds": 96954,
             "cached": true,
             "check": 0,
             "label": "Episode feeds retrieved",
@@ -28309,7 +28353,7 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:25.776343Z",
+      "observed_at": "2026-12-03T02:55:53.639082Z",
       "output": {
         "checks": [],
         "status": "not_configured"
@@ -28364,11 +28408,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:25.859509Z",
+      "observed_at": "2026-12-03T02:55:53.689037Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 32214,
+            "age_seconds": 32362,
             "cached": true,
             "check": 0,
             "label": "Capture started",
@@ -28439,11 +28483,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:25.987518Z",
+      "observed_at": "2026-12-03T02:55:53.880456Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788006,
+            "age_seconds": 788154,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -28536,11 +28580,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:26.444518Z",
+      "observed_at": "2026-12-03T02:55:54.551645Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 57013,
+            "age_seconds": 57162,
             "cached": true,
             "check": 0,
             "label": "Network evidence sources checked",
@@ -28633,11 +28677,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:26.517364Z",
+      "observed_at": "2026-12-03T02:55:54.593280Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 150784,
+            "age_seconds": 150932,
             "cached": true,
             "check": 0,
             "label": "Health Canada station files checked",
@@ -28729,11 +28773,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:26.633082Z",
+      "observed_at": "2026-12-03T02:55:54.838358Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 221174,
+            "age_seconds": 221322,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -28804,11 +28848,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:26.878448Z",
+      "observed_at": "2026-12-03T02:55:55.178702Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 44741,
+            "age_seconds": 44889,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -28909,11 +28953,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:27.304225Z",
+      "observed_at": "2026-12-03T02:55:55.578484Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 79716,
+            "age_seconds": 79865,
             "cached": true,
             "check": 0,
             "label": "Published source snapshot checked",
@@ -28925,7 +28969,7 @@
             "url": "https://coolcode.ca/beachsheet/data/status.json"
           },
           {
-            "age_seconds": 79716,
+            "age_seconds": 79865,
             "cached": true,
             "check": 1,
             "label": "Metro Vancouver historical series checked",
@@ -29023,11 +29067,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:27.546763Z",
+      "observed_at": "2026-12-03T02:55:56.021704Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67864,
+            "age_seconds": 68012,
             "cached": true,
             "check": 0,
             "label": "Official payment calendars checked",
@@ -29120,11 +29164,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:27.624322Z",
+      "observed_at": "2026-12-03T02:55:56.218193Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 33827,
+            "age_seconds": 33975,
             "cached": true,
             "check": 0,
             "label": "CanadaBuys open notices retrieved",
@@ -29225,11 +29269,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:27.921799Z",
+      "observed_at": "2026-12-03T02:55:56.768733Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 269608,
+            "age_seconds": 269757,
             "cached": true,
             "check": 0,
             "label": "Source snapshot checked",
@@ -29241,7 +29285,7 @@
             "url": "https://coolcode.ca/bikecounts/data/index.json"
           },
           {
-            "age_seconds": 183208,
+            "age_seconds": 183357,
             "cached": true,
             "check": 1,
             "label": "Burrard counter and weather records checked",
@@ -29338,11 +29382,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:28.050430Z",
+      "observed_at": "2026-12-03T02:55:56.773858Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 505,
+            "age_seconds": 654,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -29404,11 +29448,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:28.435274Z",
+      "observed_at": "2026-12-03T02:55:57.289991Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 43404,
+            "age_seconds": 43553,
             "cached": true,
             "check": 0,
             "label": "Rolling cases retrieved",
@@ -29479,11 +29523,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:28.450605Z",
+      "observed_at": "2026-12-03T02:55:57.453691Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96808,
+            "age_seconds": 96957,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -29524,7 +29568,7 @@
         {
           "definition": "[\"https://coolcode.ca/borderpulse/data/current.json\", {\"measure\": \"length\", \"path\": [\"records\"], \"unit\": \"crossings\"}]",
           "label": "Sources checked",
-          "read_at": "2026-12-03T02:53:28.743935Z",
+          "read_at": "2026-12-03T02:55:57.842216Z",
           "unit": "crossings",
           "url": "https://coolcode.ca/borderpulse/data/current.json",
           "value": 29
@@ -29535,16 +29579,16 @@
         "collection_started_at": "2026-12-03T02:26:27Z",
         "collection_unconfirmed": false,
         "due_at": "2026-12-03T02:37:00Z",
-        "due_unobserved": true,
+        "due_unobserved": false,
         "history_limit": 20,
         "latest": {
-          "at": "2026-12-03T02:26:14Z",
+          "at": "2026-12-03T02:55:40Z",
           "attempt": 1,
-          "conclusion": "success",
+          "conclusion": null,
           "event": "workflow_dispatch",
-          "id": 47019673494,
-          "status": "completed",
-          "url": "https://github.com/jsdyer/borderpulse/actions/runs/47019673494"
+          "id": 47023611867,
+          "status": "in_progress",
+          "url": "https://github.com/jsdyer/borderpulse/actions/runs/47023611867"
         },
         "latest_collection": {
           "at": "2026-12-03T02:26:14Z",
@@ -29556,37 +29600,30 @@
           "url": "https://github.com/jsdyer/borderpulse/actions/runs/47019673494"
         },
         "latest_refresh": {
-          "at": "2026-12-03T02:26:14Z",
+          "at": "2026-12-03T02:55:40Z",
           "attempt": 1,
-          "conclusion": "success",
+          "conclusion": null,
           "event": "workflow_dispatch",
-          "id": 47019673494,
-          "status": "completed",
-          "url": "https://github.com/jsdyer/borderpulse/actions/runs/47019673494"
+          "id": 47023611867,
+          "status": "in_progress",
+          "url": "https://github.com/jsdyer/borderpulse/actions/runs/47023611867"
         },
         "latest_step_check": {
-          "started_at": "2026-12-03T02:26:27Z",
-          "status": "success",
-          "steps": [
-            {
-              "conclusion": "success",
-              "name": "Collect public source evidence"
-            }
-          ]
+          "status": "pending"
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:28.743935Z",
+      "observed_at": "2026-12-03T02:55:57.842216Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1621,
+            "age_seconds": 1770,
             "cached": false,
             "check": 0,
             "label": "Sources checked",
             "max_age_seconds": 3600,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:28.743935Z",
+            "read_at": "2026-12-03T02:55:57.842216Z",
             "status": "fresh",
             "timestamp": "2026-12-03T02:26:28Z",
             "url": "https://coolcode.ca/borderpulse/data/current.json"
@@ -29597,16 +29634,16 @@
       },
       "probe_cache": {
         "0": {
-          "key": "86054239e3b52532fe71c2b2d3d27f8b20fa434e502fc8adb9187dfce65f0c24",
-          "read_at": "2026-12-03T02:53:28.743935Z",
+          "key": "30afdd0fd0efa7fe5ace389c6d12ca89cb53f16f021adcc30b0565cd518173ed",
+          "read_at": "2026-12-03T02:55:57.842216Z",
           "timestamp": "2026-12-03T02:26:28Z"
         }
       },
       "reasons": [
-        "No scheduled/manual run observed for the latest due time"
+        "Workflow is queued or running; output result is independent"
       ],
       "repo": "jsdyer/borderpulse",
-      "status": "attention",
+      "status": "running",
       "titles": [
         "Border Pulse"
       ],
@@ -29651,11 +29688,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:29.118587Z",
+      "observed_at": "2026-12-03T02:55:58.380025Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788009,
+            "age_seconds": 788158,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -29726,11 +29763,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:29.201328Z",
+      "observed_at": "2026-12-03T02:55:58.531035Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 39890,
+            "age_seconds": 40039,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -29801,11 +29838,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:29.385939Z",
+      "observed_at": "2026-12-03T02:55:58.570156Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 183209,
+            "age_seconds": 183359,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -29898,11 +29935,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:29.577706Z",
+      "observed_at": "2026-12-03T02:55:59.071338Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 373414,
+            "age_seconds": 373563,
             "cached": true,
             "check": 0,
             "label": "Statistics Canada spending sources checked",
@@ -30007,11 +30044,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:29.910563Z",
+      "observed_at": "2026-12-03T02:55:59.479152Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 48507,
+            "age_seconds": 48656,
             "cached": true,
             "check": 0,
             "label": "Vancouver records retrieved",
@@ -30023,7 +30060,7 @@
             "url": "https://coolcode.ca/buildingreport/data/status.json"
           },
           {
-            "age_seconds": 48506,
+            "age_seconds": 48655,
             "cached": true,
             "check": 1,
             "label": "Halifax records retrieved",
@@ -30099,11 +30136,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:30.011981Z",
+      "observed_at": "2026-12-03T02:55:59.575679Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 2025,
+            "age_seconds": 2175,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -30195,11 +30232,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:30.040992Z",
+      "observed_at": "2026-12-03T02:55:59.614185Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 75992,
+            "age_seconds": 76142,
             "cached": true,
             "check": 0,
             "label": "Source snapshot checked",
@@ -30292,11 +30329,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:30.501284Z",
+      "observed_at": "2026-12-03T02:56:00.364462Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 462026,
+            "age_seconds": 462175,
             "cached": true,
             "check": 0,
             "label": "ISED financial performance data checked",
@@ -30367,11 +30404,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:30.889836Z",
+      "observed_at": "2026-12-03T02:56:00.569155Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788011,
+            "age_seconds": 788161,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -30442,11 +30479,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:30.896659Z",
+      "observed_at": "2026-12-03T02:56:00.660105Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 42261,
+            "age_seconds": 42411,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -30530,11 +30567,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:31.359603Z",
+      "observed_at": "2026-12-03T02:56:01.314807Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 7079,
+            "age_seconds": 7229,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -30626,11 +30663,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:31.548683Z",
+      "observed_at": "2026-12-03T02:56:01.666092Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 30199,
+            "age_seconds": 30350,
             "cached": true,
             "check": 0,
             "label": "Wikimedia pageview sources checked",
@@ -30701,11 +30738,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:31.574643Z",
+      "observed_at": "2026-12-03T02:56:01.735679Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1220012,
+            "age_seconds": 1220162,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -30798,11 +30835,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:31.577492Z",
+      "observed_at": "2026-12-03T02:56:01.912817Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 269612,
+            "age_seconds": 269762,
             "cached": true,
             "check": 0,
             "label": "Source snapshot checked",
@@ -30895,11 +30932,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:32.092581Z",
+      "observed_at": "2026-12-03T02:56:02.470042Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 74544,
+            "age_seconds": 74694,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -30940,7 +30977,7 @@
         {
           "definition": "[\"https://coolcode.ca/carecompass/data/status.json\", {\"path\": [\"record_count\"], \"unit\": \"facilities\"}]",
           "label": "Oldest source check or PEI browser review",
-          "read_at": "2026-12-03T02:53:32.327802Z",
+          "read_at": "2026-12-03T02:56:02.796704Z",
           "unit": "facilities",
           "url": "https://coolcode.ca/carecompass/data/status.json",
           "value": 22970
@@ -30992,29 +31029,29 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:32.327802Z",
+      "observed_at": "2026-12-03T02:56:02.796704Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 313741,
+            "age_seconds": 313892,
             "cached": false,
             "check": 0,
             "label": "Oldest automated child-care source check",
             "max_age_seconds": 129600,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:32.327802Z",
+            "read_at": "2026-12-03T02:56:02.796704Z",
             "status": "stale",
             "timestamp": "2026-11-29T11:44:30.955288Z",
             "url": "https://coolcode.ca/carecompass/data/status.json"
           },
           {
-            "age_seconds": 310633,
+            "age_seconds": 310783,
             "cached": false,
             "check": 1,
             "label": "PEI public registry browser review (manual)",
             "max_age_seconds": 1209600,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:32.327802Z",
+            "read_at": "2026-12-03T02:56:02.796704Z",
             "status": "fresh",
             "timestamp": "2026-11-29T12:36:19.641000Z",
             "url": "https://coolcode.ca/carecompass/data/status.json"
@@ -31030,12 +31067,12 @@
       "probe_cache": {
         "0": {
           "key": "1b595aff2204b64d4b72f7d650ec6034fe1b85c55fdb5db7a6f35001b03029d4",
-          "read_at": "2026-12-03T02:53:32.327802Z",
+          "read_at": "2026-12-03T02:56:02.796704Z",
           "timestamp": "2026-11-29T11:44:30.955288Z"
         },
         "1": {
           "key": "38d1c0f8a0392cd4acba84ca5d9ca41994435f9069350d8b360b197c4739ed0a",
-          "read_at": "2026-12-03T02:53:32.327802Z",
+          "read_at": "2026-12-03T02:56:02.796704Z",
           "timestamp": "2026-11-29T12:36:19.641000Z"
         }
       },
@@ -31110,11 +31147,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:32.394525Z",
+      "observed_at": "2026-12-03T02:56:02.999293Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 69788,
+            "age_seconds": 69939,
             "cached": true,
             "check": 0,
             "label": "Ontario facility directory links checked",
@@ -31219,11 +31256,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:32.986769Z",
+      "observed_at": "2026-12-03T02:56:03.697177Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 51542,
+            "age_seconds": 51693,
             "cached": true,
             "check": 0,
             "label": "Official directories retrieved and validated",
@@ -31235,7 +31272,7 @@
             "url": "https://coolcode.ca/carehomeatlas/data/status.json"
           },
           {
-            "age_seconds": 51470,
+            "age_seconds": 51621,
             "cached": true,
             "check": 1,
             "label": "Secondary source collection checked",
@@ -31311,11 +31348,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:33.012316Z",
+      "observed_at": "2026-12-03T02:56:03.814328Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1220013,
+            "age_seconds": 1220164,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -31356,7 +31393,7 @@
         {
           "definition": "[\"https://coolcode.ca/census-lens/data/status.json\", {\"path\": [\"count\"], \"unit\": \"places\"}]",
           "label": "Source retrieved",
-          "read_at": "2026-12-03T02:53:33.215093Z",
+          "read_at": "2026-12-03T02:56:04.172470Z",
           "unit": "places",
           "url": "https://coolcode.ca/census-lens/data/status.json",
           "value": 5335
@@ -31364,7 +31401,7 @@
         {
           "definition": "[\"https://coolcode.ca/census-lens/data/age-estimates.json\", {\"path\": [\"count\"], \"unit\": \"areas\"}]",
           "label": "Metropolitan estimates checked",
-          "read_at": "2026-12-03T02:53:33.215093Z",
+          "read_at": "2026-12-03T02:56:04.172470Z",
           "unit": "areas",
           "url": "https://coolcode.ca/census-lens/data/age-estimates.json",
           "value": 152
@@ -31419,29 +31456,29 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:33.215093Z",
+      "observed_at": "2026-12-03T02:56:04.172470Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 10413,
+            "age_seconds": 10564,
             "cached": false,
             "check": 0,
             "label": "Source retrieved",
             "max_age_seconds": 15984000.0,
             "precision": "date",
-            "read_at": "2026-12-03T02:53:33.215093Z",
+            "read_at": "2026-12-03T02:56:04.172470Z",
             "status": "fresh",
             "timestamp": "2026-12-03T00:00:00Z",
             "url": "https://coolcode.ca/census-lens/data/status.json"
           },
           {
-            "age_seconds": 10413,
+            "age_seconds": 10564,
             "cached": false,
             "check": 1,
             "label": "Metropolitan age estimates retrieved",
             "max_age_seconds": 15984000.0,
             "precision": "date",
-            "read_at": "2026-12-03T02:53:33.215093Z",
+            "read_at": "2026-12-03T02:56:04.172470Z",
             "status": "fresh",
             "timestamp": "2026-12-03T00:00:00Z",
             "url": "https://coolcode.ca/census-lens/data/age-estimates.json"
@@ -31452,12 +31489,12 @@
       "probe_cache": {
         "0": {
           "key": "47bfcea420af56587e1b9337bb47eea0e17a72582314b68379e863b7f9101253",
-          "read_at": "2026-12-03T02:53:33.215093Z",
+          "read_at": "2026-12-03T02:56:04.172470Z",
           "timestamp": "2026-12-03T00:00:00Z"
         },
         "1": {
           "key": "31abb010c505c5d6fa51dcc7a35d554efb3bd70e4a17a69a65b0ab9d0368b96f",
-          "read_at": "2026-12-03T02:53:33.215093Z",
+          "read_at": "2026-12-03T02:56:04.172470Z",
           "timestamp": "2026-12-03T00:00:00Z"
         }
       },
@@ -31540,11 +31577,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:33.384246Z",
+      "observed_at": "2026-12-03T02:56:04.258998Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 191642,
+            "age_seconds": 191793,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -31556,7 +31593,7 @@
             "url": "https://coolcode.ca/chargegaps/data/index.json"
           },
           {
-            "age_seconds": 191635,
+            "age_seconds": 191786,
             "cached": true,
             "check": 1,
             "label": "AFDC Canadian directory checked",
@@ -31632,11 +31669,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:33.532100Z",
+      "observed_at": "2026-12-03T02:56:04.617134Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 615214,
+            "age_seconds": 615365,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -31707,11 +31744,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:33.971044Z",
+      "observed_at": "2026-12-03T02:56:05.122186Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788014,
+            "age_seconds": 788165,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -31795,11 +31832,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:34.115289Z",
+      "observed_at": "2026-12-03T02:56:05.397621Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 694,
+            "age_seconds": 845,
             "cached": true,
             "check": 0,
             "label": "Wikimedia revisions checked",
@@ -31892,11 +31929,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:34.427204Z",
+      "observed_at": "2026-12-03T02:56:05.745635Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 394,
+            "age_seconds": 546,
             "cached": true,
             "check": 0,
             "label": "All menu sources successfully checked",
@@ -31967,11 +32004,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:34.517834Z",
+      "observed_at": "2026-12-03T02:56:05.843026Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788015,
+            "age_seconds": 788166,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -32042,11 +32079,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:34.633481Z",
+      "observed_at": "2026-12-03T02:56:06.292587Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96815,
+            "age_seconds": 96966,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -32147,11 +32184,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:35.004465Z",
+      "observed_at": "2026-12-03T02:56:06.562497Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 269615,
+            "age_seconds": 269767,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -32163,7 +32200,7 @@
             "url": "https://coolcode.ca/coalbelow/data/index.json"
           },
           {
-            "age_seconds": 269615,
+            "age_seconds": 269767,
             "cached": true,
             "check": 1,
             "label": "Regional catalogue retrieved",
@@ -32261,11 +32298,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:35.180188Z",
+      "observed_at": "2026-12-03T02:56:06.976846Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96815,
+            "age_seconds": 96967,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -32358,11 +32395,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:35.343504Z",
+      "observed_at": "2026-12-03T02:56:07.103739Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 56006,
+            "age_seconds": 56158,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -32455,11 +32492,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:35.411608Z",
+      "observed_at": "2026-12-03T02:56:07.397728Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 47818,
+            "age_seconds": 47970,
             "cached": true,
             "check": 0,
             "label": "FCSI source checked",
@@ -32521,11 +32558,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:35.820395Z",
+      "observed_at": "2026-12-03T02:56:07.879508Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 58005,
+            "age_seconds": 58157,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -32596,11 +32633,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:35.986819Z",
+      "observed_at": "2026-12-03T02:56:08.116208Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 42664,
+            "age_seconds": 42816,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -32671,11 +32708,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:36.235765Z",
+      "observed_at": "2026-12-03T02:56:08.492135Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96816,
+            "age_seconds": 96968,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -32746,11 +32783,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:36.341076Z",
+      "observed_at": "2026-12-03T02:56:08.664173Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96816,
+            "age_seconds": 96969,
             "cached": true,
             "check": 0,
             "label": "Source snapshot generated",
@@ -32821,11 +32858,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:36.441399Z",
+      "observed_at": "2026-12-03T02:56:08.837478Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 191862,
+            "age_seconds": 192015,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -32918,11 +32955,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:36.739576Z",
+      "observed_at": "2026-12-03T02:56:09.162506Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 34202,
+            "age_seconds": 34354,
             "cached": true,
             "check": 0,
             "label": "Recycling depot directories checked",
@@ -33031,11 +33068,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:36.817755Z",
+      "observed_at": "2026-12-03T02:56:09.168482Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67635,
+            "age_seconds": 67787,
             "cached": true,
             "check": 0,
             "label": "BC formulary retrieved",
@@ -33047,7 +33084,7 @@
             "url": "https://coolcode.ca/dincompare/data/coverage/status.json"
           },
           {
-            "age_seconds": 67635,
+            "age_seconds": 67787,
             "cached": true,
             "check": 1,
             "label": "Nova Scotia formulary retrieved",
@@ -33123,11 +33160,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:36.974715Z",
+      "observed_at": "2026-12-03T02:56:09.690336Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788017,
+            "age_seconds": 788170,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -33220,11 +33257,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:37.025498Z",
+      "observed_at": "2026-12-03T02:56:09.781707Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 58218,
+            "age_seconds": 58371,
             "cached": true,
             "check": 0,
             "label": "Package sources checked",
@@ -33295,11 +33332,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:37.451882Z",
+      "observed_at": "2026-12-03T02:56:10.323653Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 235,
+            "age_seconds": 388,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -33392,11 +33429,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:37.526589Z",
+      "observed_at": "2026-12-03T02:56:10.348436Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96818,
+            "age_seconds": 96970,
             "cached": true,
             "check": 0,
             "label": "NameBio extension aggregates checked",
@@ -33458,7 +33495,7 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:37.640481Z",
+      "observed_at": "2026-12-03T02:56:10.399440Z",
       "output": {
         "checks": [],
         "status": "not_configured"
@@ -33513,11 +33550,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:38.166066Z",
+      "observed_at": "2026-12-03T02:56:11.081825Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 465210,
+            "age_seconds": 465363,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -33610,11 +33647,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:38.254399Z",
+      "observed_at": "2026-12-03T02:56:11.325713Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96818,
+            "age_seconds": 96971,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -33685,11 +33722,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:38.342752Z",
+      "observed_at": "2026-12-03T02:56:11.403794Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788018,
+            "age_seconds": 788171,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -33730,7 +33767,7 @@
         {
           "definition": "[\"https://coolcode.ca/dutycheck/data/status.json\", {\"path\": [\"item_count\"], \"unit\": \"eight-digit tariff items\"}]",
           "label": "CBSA edition checked",
-          "read_at": "2026-12-03T02:53:38.408012Z",
+          "read_at": "2026-12-03T02:56:11.615024Z",
           "unit": "eight-digit tariff items",
           "url": "https://coolcode.ca/dutycheck/data/status.json",
           "value": 7372
@@ -33743,13 +33780,13 @@
         "due_unobserved": false,
         "history_limit": 20,
         "latest": {
-          "at": "2026-12-02T07:58:45Z",
+          "at": "2026-12-03T02:53:42Z",
           "attempt": 1,
           "conclusion": "success",
           "event": "push",
-          "id": 46837148778,
+          "id": 47023353485,
           "status": "completed",
-          "url": "https://github.com/jsdyer/dutycheck/actions/runs/46837148778"
+          "url": "https://github.com/jsdyer/dutycheck/actions/runs/47023353485"
         },
         "latest_collection": null,
         "latest_refresh": {
@@ -33772,19 +33809,19 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:38.408012Z",
+      "observed_at": "2026-12-03T02:56:11.615024Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 68699,
+            "age_seconds": 388,
             "cached": false,
             "check": 0,
             "label": "CBSA edition checked",
             "max_age_seconds": 864000,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:38.408012Z",
+            "read_at": "2026-12-03T02:56:11.615024Z",
             "status": "fresh",
-            "timestamp": "2026-12-02T07:48:39Z",
+            "timestamp": "2026-12-03T02:49:44Z",
             "url": "https://coolcode.ca/dutycheck/data/status.json"
           }
         ],
@@ -33792,9 +33829,9 @@
       },
       "probe_cache": {
         "0": {
-          "key": "56df68224f4769194a5b7ccca4ad37e0323f28a46ad8a66a715e5ecc0cb0ff92",
-          "read_at": "2026-12-03T02:53:38.408012Z",
-          "timestamp": "2026-12-02T07:48:39Z"
+          "key": "d871e28963b11c68360c6ab13abbb8bd512bed59218b274e27a795220d25f4e7",
+          "read_at": "2026-12-03T02:56:11.615024Z",
+          "timestamp": "2026-12-03T02:49:44Z"
         }
       },
       "reasons": [
@@ -33868,11 +33905,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:38.764943Z",
+      "observed_at": "2026-12-03T02:56:11.966934Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 216621,
+            "age_seconds": 216774,
             "cached": true,
             "check": 0,
             "label": "Published source snapshot checked",
@@ -33965,11 +34002,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:38.806162Z",
+      "observed_at": "2026-12-03T02:56:12.111165Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67568,
+            "age_seconds": 67721,
             "cached": true,
             "check": 0,
             "label": "Federal registry checked",
@@ -34086,11 +34123,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:39.235832Z",
+      "observed_at": "2026-12-03T02:56:12.501206Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 43942,
+            "age_seconds": 44096,
             "cached": true,
             "check": 0,
             "label": "Toronto Public Library branch programs checked",
@@ -34102,7 +34139,7 @@
             "url": "https://coolcode.ca/eventradar/data/library-status.json"
           },
           {
-            "age_seconds": 43942,
+            "age_seconds": 44096,
             "cached": true,
             "check": 1,
             "label": "Whitehorse municipal events checked",
@@ -34114,7 +34151,7 @@
             "url": "https://coolcode.ca/eventradar/data/municipal-status.json"
           },
           {
-            "age_seconds": 43937,
+            "age_seconds": 44091,
             "cached": true,
             "check": 2,
             "label": "Edmonton municipal events checked",
@@ -34217,11 +34254,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:39.493713Z",
+      "observed_at": "2026-12-03T02:56:13.047382Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 49505,
+            "age_seconds": 49659,
             "cached": true,
             "check": 0,
             "label": "Federal travel and hospitality files checked",
@@ -34292,11 +34329,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:39.611648Z",
+      "observed_at": "2026-12-03T02:56:13.198856Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 43924,
+            "age_seconds": 44077,
             "cached": true,
             "check": 0,
             "label": "Canadian notices checked",
@@ -34389,11 +34426,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:40.117850Z",
+      "observed_at": "2026-12-03T02:56:13.568603Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96820,
+            "age_seconds": 96974,
             "cached": true,
             "check": 0,
             "label": "Trade data retrieved",
@@ -34464,11 +34501,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:40.150785Z",
+      "observed_at": "2026-12-03T02:56:14.153026Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96820,
+            "age_seconds": 96974,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -34561,11 +34598,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:40.208919Z",
+      "observed_at": "2026-12-03T02:56:14.157480Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 269620,
+            "age_seconds": 269774,
             "cached": true,
             "check": 0,
             "label": "FediDB weekly exports checked",
@@ -34658,11 +34695,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:40.352334Z",
+      "observed_at": "2026-12-03T02:56:14.636471Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96820,
+            "age_seconds": 96975,
             "cached": true,
             "check": 0,
             "label": "Canadian independent publisher feeds checked",
@@ -34724,11 +34761,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:40.812129Z",
+      "observed_at": "2026-12-03T02:56:15.048014Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788021,
+            "age_seconds": 788175,
             "cached": true,
             "check": 0,
             "label": "SeaBus retrieved",
@@ -34799,11 +34836,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:40.980093Z",
+      "observed_at": "2026-12-03T02:56:15.051610Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96821,
+            "age_seconds": 96975,
             "cached": true,
             "check": 0,
             "label": "Halifax retrieved",
@@ -34874,11 +34911,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:41.125359Z",
+      "observed_at": "2026-12-03T02:56:15.211874Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96821,
+            "age_seconds": 96975,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -34940,11 +34977,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:41.202144Z",
+      "observed_at": "2026-12-03T02:56:15.715823Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 57567,
+            "age_seconds": 57722,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -35037,11 +35074,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:41.289275Z",
+      "observed_at": "2026-12-03T02:56:15.763300Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67561,
+            "age_seconds": 67716,
             "cached": true,
             "check": 0,
             "label": "Bureau index checked",
@@ -35112,11 +35149,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:41.561766Z",
+      "observed_at": "2026-12-03T02:56:15.798599Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 185109,
+            "age_seconds": 185263,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -35209,11 +35246,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:41.599780Z",
+      "observed_at": "2026-12-03T02:56:16.070330Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 442422,
+            "age_seconds": 442576,
             "cached": true,
             "check": 0,
             "label": "Archive checked",
@@ -35284,12 +35321,12 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:41.985893Z",
+      "observed_at": "2026-12-03T02:56:16.655757Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 141,
-            "cached": false,
+            "age_seconds": 296,
+            "cached": true,
             "check": 0,
             "label": "Data retrieved",
             "max_age_seconds": 7200.0,
@@ -35359,11 +35396,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:42.179888Z",
+      "observed_at": "2026-12-03T02:56:16.774436Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788022,
+            "age_seconds": 788177,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -35456,11 +35493,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:42.192648Z",
+      "observed_at": "2026-12-03T02:56:16.823022Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 48991,
+            "age_seconds": 49146,
             "cached": true,
             "check": 0,
             "label": "British Columbia food bank directory checked",
@@ -35539,11 +35576,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:42.304895Z",
+      "observed_at": "2026-12-03T02:56:17.097651Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1889,
+            "age_seconds": 2044,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -35614,11 +35651,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:42.605043Z",
+      "observed_at": "2026-12-03T02:56:17.438796Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 172971,
+            "age_seconds": 173126,
             "cached": true,
             "check": 0,
             "label": "Heritage workbook retrieved",
@@ -35697,11 +35734,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:42.972216Z",
+      "observed_at": "2026-12-03T02:56:17.901426Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 269623,
+            "age_seconds": 269778,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -35713,7 +35750,7 @@
             "url": "https://coolcode.ca/fossilneighbours/data/index.json"
           },
           {
-            "age_seconds": 269623,
+            "age_seconds": 269778,
             "cached": true,
             "check": 1,
             "label": "Regional catalogue retrieved",
@@ -35759,7 +35796,7 @@
         {
           "definition": "[\"https://coolcode.ca/fraudpulse/data/manifest.json\", {\"measure\": \"length\", \"path\": [\"sources\"], \"unit\": \"official feeds\"}]",
           "label": "Sources checked",
-          "read_at": "2026-12-03T02:53:43.022444Z",
+          "read_at": "2026-12-03T02:56:17.908551Z",
           "unit": "official feeds",
           "url": "https://coolcode.ca/fraudpulse/data/manifest.json",
           "value": 13
@@ -35767,17 +35804,29 @@
         {
           "definition": "[\"https://coolcode.ca/fraudpulse/data/manifest.json\", {\"path\": [\"sources\", {\"id\": \"cafc\"}, \"canadaRecordCount\"], \"unit\": \"Canadian report records\"}]",
           "label": "CAFC extract coverage",
-          "read_at": "2026-12-03T02:53:43.022444Z",
+          "read_at": "2026-12-03T02:56:17.908551Z",
           "unit": "Canadian report records",
           "url": "https://coolcode.ca/fraudpulse/data/manifest.json",
           "value": 266553
         }
       ],
       "execution": {
+        "collection_result": "success",
+        "collection_started_at": "2026-12-03T02:45:29Z",
+        "collection_unconfirmed": false,
         "due_at": "2026-11-30T13:23:00Z",
         "due_unobserved": false,
         "history_limit": 20,
         "latest": {
+          "at": "2026-12-03T02:45:21Z",
+          "attempt": 1,
+          "conclusion": "success",
+          "event": "push",
+          "id": 47022243688,
+          "status": "completed",
+          "url": "https://github.com/jsdyer/fraudpulse/actions/runs/47022243688"
+        },
+        "latest_collection": {
           "at": "2026-12-03T02:45:21Z",
           "attempt": 1,
           "conclusion": "success",
@@ -35795,38 +35844,53 @@
           "status": "completed",
           "url": "https://github.com/jsdyer/fraudpulse/actions/runs/46985369748"
         },
+        "latest_step_check": {
+          "started_at": "2026-12-03T02:45:29Z",
+          "status": "success",
+          "steps": [
+            {
+              "conclusion": "success",
+              "name": "Retrieve known exploited vulnerabilities"
+            },
+            {
+              "conclusion": "success",
+              "name": "Retrieve and validate Canadian statistics"
+            }
+          ]
+        },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:43.022444Z",
+      "observed_at": "2026-12-03T02:56:17.908551Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 494,
+            "age_seconds": 649,
             "cached": false,
             "check": 0,
             "label": "Sources checked",
             "max_age_seconds": 1209600.0,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:43.022444Z",
+            "read_at": "2026-12-03T02:56:17.908551Z",
             "status": "fresh",
             "timestamp": "2026-12-03T02:45:29Z",
             "url": "https://coolcode.ca/fraudpulse/data/manifest.json"
           }
         ],
+        "run_alignment": "at_or_after_start",
         "status": "recent"
       },
       "probe_cache": {
         "0": {
           "key": "42b3867a0947e19411e5d70a28541f0ebca4eee58c6fd7680a070f2cbf7df797",
-          "read_at": "2026-12-03T02:53:43.022444Z",
+          "read_at": "2026-12-03T02:56:17.908551Z",
           "timestamp": "2026-12-03T02:45:29Z"
         }
       },
       "reasons": [
-        "Latest scheduled or manual refresh workflow failed"
+        "Workflow and configured published checks are available"
       ],
       "repo": "jsdyer/fraudpulse",
-      "status": "attention",
+      "status": "checked",
       "titles": [
         "FraudPulse Canada"
       ],
@@ -35871,11 +35935,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:43.048214Z",
+      "observed_at": "2026-12-03T02:56:18.242258Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1220023,
+            "age_seconds": 1220178,
             "cached": true,
             "check": 0,
             "label": "Archive index retrieved",
@@ -35968,11 +36032,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:43.351482Z",
+      "observed_at": "2026-12-03T02:56:18.534136Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 45277,
+            "age_seconds": 45433,
             "cached": true,
             "check": 0,
             "label": "CRA Table 5 files checked",
@@ -36065,11 +36129,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:43.453280Z",
+      "observed_at": "2026-12-03T02:56:18.579414Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 19406,
+            "age_seconds": 19562,
             "cached": true,
             "check": 0,
             "label": "Nova Scotia fuel prices checked",
@@ -36081,7 +36145,7 @@
             "url": "https://coolcode.ca/fuelwindow/data/prices.json"
           },
           {
-            "age_seconds": 19406,
+            "age_seconds": 19562,
             "cached": true,
             "check": 1,
             "label": "PEI fuel prices checked",
@@ -36093,7 +36157,7 @@
             "url": "https://coolcode.ca/fuelwindow/data/prices.json"
           },
           {
-            "age_seconds": 19407,
+            "age_seconds": 19563,
             "cached": true,
             "check": 2,
             "label": "Monthly city gasoline prices checked",
@@ -36105,7 +36169,7 @@
             "url": "https://coolcode.ca/fuelwindow/data/city-prices.json"
           },
           {
-            "age_seconds": 19406,
+            "age_seconds": 19562,
             "cached": true,
             "check": 3,
             "label": "New Brunswick fuel prices checked",
@@ -36213,11 +36277,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:43.692803Z",
+      "observed_at": "2026-12-03T02:56:19.127657Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67654,
+            "age_seconds": 67809,
             "cached": true,
             "check": 0,
             "label": "Official annual rates checked",
@@ -36309,11 +36373,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:43.727218Z",
+      "observed_at": "2026-12-03T02:56:19.419301Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 234017,
+            "age_seconds": 234172,
             "cached": true,
             "check": 0,
             "label": "All configured regulatory sources checked successfully",
@@ -36384,11 +36448,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:44.301080Z",
+      "observed_at": "2026-12-03T02:56:19.945529Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1220024,
+            "age_seconds": 1220180,
             "cached": true,
             "check": 0,
             "label": "Catalogue retrieved",
@@ -36459,11 +36523,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:44.504117Z",
+      "observed_at": "2026-12-03T02:56:20.012414Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96825,
+            "age_seconds": 96980,
             "cached": true,
             "check": 0,
             "label": "Government directory retrieved",
@@ -36525,11 +36589,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:44.680552Z",
+      "observed_at": "2026-12-03T02:56:20.429560Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 196942,
+            "age_seconds": 197097,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -36600,11 +36664,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:44.847218Z",
+      "observed_at": "2026-12-03T02:56:20.735252Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 166241,
+            "age_seconds": 166397,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -36675,11 +36739,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:45.154709Z",
+      "observed_at": "2026-12-03T02:56:21.010180Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 296619,
+            "age_seconds": 296775,
             "cached": true,
             "check": 0,
             "label": "Captured",
@@ -36772,11 +36836,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:45.286196Z",
+      "observed_at": "2026-12-03T02:56:21.132871Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 71469,
+            "age_seconds": 71625,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -36868,11 +36932,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:45.583665Z",
+      "observed_at": "2026-12-03T02:56:21.735760Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 373365,
+            "age_seconds": 373521,
             "cached": true,
             "check": 0,
             "label": "Federal disclosures checked",
@@ -36943,11 +37007,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:45.889168Z",
+      "observed_at": "2026-12-03T02:56:22.027648Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96826,
+            "age_seconds": 96982,
             "cached": true,
             "check": 0,
             "label": "Internet data retrieved",
@@ -37052,11 +37116,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:46.223684Z",
+      "observed_at": "2026-12-03T02:56:22.575691Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 46504,
+            "age_seconds": 46661,
             "cached": true,
             "check": 0,
             "label": "Nova Scotia current report checked",
@@ -37068,7 +37132,7 @@
             "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-points-status.json"
           },
           {
-            "age_seconds": 46504,
+            "age_seconds": 46661,
             "cached": true,
             "check": 1,
             "label": "PEI gauge archive checked",
@@ -37114,7 +37178,7 @@
         {
           "definition": "[\"https://coolcode.ca/gridpulse/data/atlantic/ns-hourly-status.json\", {\"path\": [\"measurements\"], \"unit\": \"hourly readings\"}]",
           "label": "Nova Scotia hourly load archive",
-          "read_at": "2026-12-03T02:53:46.412886Z",
+          "read_at": "2026-12-03T02:56:23.034794Z",
           "unit": "hourly readings",
           "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-hourly-status.json",
           "value": 14011
@@ -37122,7 +37186,7 @@
         {
           "definition": "[\"https://coolcode.ca/gridpulse/data/atlantic/balance-status.json\", {\"path\": [\"months\"], \"unit\": \"months per province\"}]",
           "label": "Atlantic monthly energy supply",
-          "read_at": "2026-12-03T02:53:46.412886Z",
+          "read_at": "2026-12-03T02:56:23.034794Z",
           "unit": "months per province",
           "url": "https://coolcode.ca/gridpulse/data/atlantic/balance-status.json",
           "value": 225
@@ -37168,41 +37232,41 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:46.412886Z",
+      "observed_at": "2026-12-03T02:56:23.034794Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 265,
+            "age_seconds": 422,
             "cached": false,
             "check": 0,
             "label": "Official source capture checked",
             "max_age_seconds": 4147200,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:46.412886Z",
+            "read_at": "2026-12-03T02:56:23.034794Z",
             "status": "fresh",
             "timestamp": "2026-12-03T02:49:21Z",
             "url": "https://coolcode.ca/gridpulse/monthly-generation/status.json"
           },
           {
-            "age_seconds": 272,
+            "age_seconds": 429,
             "cached": false,
             "check": 1,
             "label": "Nova Scotia hourly archive checked",
             "max_age_seconds": 3888000,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:46.412886Z",
+            "read_at": "2026-12-03T02:56:23.034794Z",
             "status": "fresh",
             "timestamp": "2026-12-03T02:49:14Z",
             "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-hourly-status.json"
           },
           {
-            "age_seconds": 272,
+            "age_seconds": 429,
             "cached": false,
             "check": 2,
             "label": "Federal monthly supply checked",
             "max_age_seconds": 3888000,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:46.412886Z",
+            "read_at": "2026-12-03T02:56:23.034794Z",
             "status": "fresh",
             "timestamp": "2026-12-03T02:49:14Z",
             "url": "https://coolcode.ca/gridpulse/data/atlantic/balance-status.json"
@@ -37213,17 +37277,17 @@
       "probe_cache": {
         "0": {
           "key": "c7d7fb0b797d449875ef3e822cf08d018b0569fa783ae6c4ee6c18b0372bde69",
-          "read_at": "2026-12-03T02:53:46.412886Z",
+          "read_at": "2026-12-03T02:56:23.034794Z",
           "timestamp": "2026-12-03T02:49:21Z"
         },
         "1": {
           "key": "958634d7cc886cc74804c0de0b674275d930ec09e3ffcd7dd7ae6d2a1da07570",
-          "read_at": "2026-12-03T02:53:46.412886Z",
+          "read_at": "2026-12-03T02:56:23.034794Z",
           "timestamp": "2026-12-03T02:49:14Z"
         },
         "2": {
           "key": "82ee422736bc2b5e82fcd2c67436c9bbf76fbe10ffe9e94d9ae32d168e88c155",
-          "read_at": "2026-12-03T02:53:46.412886Z",
+          "read_at": "2026-12-03T02:56:23.034794Z",
           "timestamp": "2026-12-03T02:49:14Z"
         }
       },
@@ -37276,11 +37340,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:46.733628Z",
+      "observed_at": "2026-12-03T02:56:23.115669Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 2256,
+            "age_seconds": 2412,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -37373,11 +37437,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:46.741569Z",
+      "observed_at": "2026-12-03T02:56:23.376169Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 59453,
+            "age_seconds": 59609,
             "cached": true,
             "check": 0,
             "label": "Halifax schedule downloaded",
@@ -37448,11 +37512,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:46.980137Z",
+      "observed_at": "2026-12-03T02:56:23.638497Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96827,
+            "age_seconds": 96984,
             "cached": true,
             "check": 0,
             "label": "Photo index retrieved",
@@ -37545,11 +37609,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:47.472051Z",
+      "observed_at": "2026-12-03T02:56:24.362517Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 442427,
+            "age_seconds": 442584,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -37633,11 +37697,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:47.473102Z",
+      "observed_at": "2026-12-03T02:56:24.434493Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 57485,
+            "age_seconds": 57642,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -37721,11 +37785,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:47.849580Z",
+      "observed_at": "2026-12-03T02:56:24.980990Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 661,
+            "age_seconds": 818,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -37796,11 +37860,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:47.999423Z",
+      "observed_at": "2026-12-03T02:56:25.127904Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 75596,
+            "age_seconds": 75753,
             "cached": true,
             "check": 0,
             "label": "Waterways retrieved",
@@ -37812,7 +37876,7 @@
             "url": "https://coolcode.ca/hiddenwater/data/status.json"
           },
           {
-            "age_seconds": 96828,
+            "age_seconds": 96985,
             "cached": true,
             "check": 1,
             "label": "Fish passage retrieved",
@@ -37888,11 +37952,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:48.241857Z",
+      "observed_at": "2026-12-03T02:56:25.455380Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 158206,
+            "age_seconds": 158363,
             "cached": true,
             "check": 0,
             "label": "Camera list",
@@ -37963,11 +38027,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:48.324670Z",
+      "observed_at": "2026-12-03T02:56:25.637174Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 81085,
+            "age_seconds": 81243,
             "cached": true,
             "check": 0,
             "label": "Canadian cache retrieved",
@@ -38038,11 +38102,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:48.499171Z",
+      "observed_at": "2026-12-03T02:56:25.894812Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1220028,
+            "age_seconds": 1220186,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -38113,11 +38177,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:48.634984Z",
+      "observed_at": "2026-12-03T02:56:26.104269Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 51412,
+            "age_seconds": 51569,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -38217,11 +38281,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:48.698913Z",
+      "observed_at": "2026-12-03T02:56:26.149139Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1133629,
+            "age_seconds": 1133786,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -38233,7 +38297,7 @@
             "url": "https://coolcode.ca/housing-pulse/data/status.json"
           },
           {
-            "age_seconds": 654310,
+            "age_seconds": 654467,
             "cached": true,
             "check": 1,
             "label": "Compatible rent, earnings and completions sources checked",
@@ -38245,7 +38309,7 @@
             "url": "https://coolcode.ca/housing-pulse/data/context.json"
           },
           {
-            "age_seconds": 64617,
+            "age_seconds": 64774,
             "cached": true,
             "check": 2,
             "label": "BC transfer reports checked",
@@ -38326,11 +38390,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:48.959540Z",
+      "observed_at": "2026-12-03T02:56:26.518501Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96829,
+            "age_seconds": 96987,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -38423,11 +38487,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:48.996128Z",
+      "observed_at": "2026-12-03T02:56:26.634964Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 462035,
+            "age_seconds": 462193,
             "cached": true,
             "check": 0,
             "label": "Canadian Importers Database editions checked",
@@ -38498,11 +38562,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:49.287594Z",
+      "observed_at": "2026-12-03T02:56:27.156169Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 442429,
+            "age_seconds": 442587,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -38514,7 +38578,7 @@
             "url": "https://coolcode.ca/inflation-basket/data/status.json"
           },
           {
-            "age_seconds": 388394,
+            "age_seconds": 388552,
             "cached": true,
             "check": 1,
             "label": "Full CPI dollar history checked",
@@ -38590,11 +38654,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:49.560677Z",
+      "observed_at": "2026-12-03T02:56:27.389306Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 41002,
+            "age_seconds": 41159,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -38695,11 +38759,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:49.714207Z",
+      "observed_at": "2026-12-03T02:56:27.642673Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 24742,
+            "age_seconds": 24900,
             "cached": true,
             "check": 0,
             "label": "Official starter reports checked",
@@ -38711,7 +38775,7 @@
             "url": "https://coolcode.ca/inspectiontrail/data/status.json"
           },
           {
-            "age_seconds": 24743,
+            "age_seconds": 24901,
             "cached": true,
             "check": 1,
             "label": "Toronto DineSafe retrieved",
@@ -38787,11 +38851,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:49.880872Z",
+      "observed_at": "2026-12-03T02:56:27.992706Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 542209,
+            "age_seconds": 542367,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -38862,11 +38926,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:50.269032Z",
+      "observed_at": "2026-12-03T02:56:28.256965Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96830,
+            "age_seconds": 96988,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -38928,7 +38992,7 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:50.480780Z",
+      "observed_at": "2026-12-03T02:56:28.859346Z",
       "output": {
         "checks": [],
         "status": "not_configured"
@@ -38949,14 +39013,17 @@
       "execution": {
         "due_at": "2026-11-30T15:17:00Z",
         "due_unobserved": false,
+        "failed_steps": [
+          "Check verified Worker deployment receipt"
+        ],
         "history_limit": 20,
         "latest": {
           "at": "2026-12-03T02:53:13Z",
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "failure",
           "event": "push",
           "id": 47023291046,
-          "status": "in_progress",
+          "status": "completed",
           "url": "https://github.com/jsdyer/jsdyer.github.io/actions/runs/47023291046"
         },
         "latest_refresh": {
@@ -38970,13 +39037,14 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:50.802867Z",
+      "observed_at": "2026-12-03T02:56:29.038838Z",
       "output": {
         "checks": [],
         "status": "not_configured"
       },
       "probe_cache": {},
       "reasons": [
+        "Latest workflow run failure",
         "Latest scheduled or manual refresh workflow failed"
       ],
       "repo": "jsdyer/jsdyer.github.io",
@@ -39012,7 +39080,7 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:50.866097Z",
+      "observed_at": "2026-12-03T02:56:29.159975Z",
       "output": {
         "checks": [],
         "status": "not_configured"
@@ -39035,13 +39103,13 @@
         "due_unobserved": false,
         "history_limit": 20,
         "latest": {
-          "at": "2026-12-03T02:53:13Z",
+          "at": "2026-12-03T02:55:40Z",
           "attempt": 1,
           "conclusion": null,
           "event": "push",
-          "id": 47023291026,
+          "id": 47023611851,
           "status": "in_progress",
-          "url": "https://github.com/jsdyer/jsdyer.github.io/actions/runs/47023291026"
+          "url": "https://github.com/jsdyer/jsdyer.github.io/actions/runs/47023611851"
         },
         "latest_refresh": {
           "at": "2026-12-03T02:16:17Z",
@@ -39054,7 +39122,7 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:51.223133Z",
+      "observed_at": "2026-12-03T02:56:29.913162Z",
       "output": {
         "checks": [],
         "status": "not_configured"
@@ -39105,11 +39173,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:51.361879Z",
+      "observed_at": "2026-12-03T02:56:30.241303Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96831,
+            "age_seconds": 96990,
             "cached": true,
             "check": 0,
             "label": "Municipal profiles retrieved",
@@ -39226,11 +39294,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:51.677047Z",
+      "observed_at": "2026-12-03T02:56:30.471363Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 13514,
+            "age_seconds": 13672,
             "cached": true,
             "check": 0,
             "label": "Permit list checked",
@@ -39242,7 +39310,7 @@
             "url": "https://coolcode.ca/langleychanges/data/permits.json"
           },
           {
-            "age_seconds": 13531,
+            "age_seconds": 13690,
             "cached": true,
             "check": 1,
             "label": "Langley City and Township planning applications checked",
@@ -39254,7 +39322,7 @@
             "url": "https://coolcode.ca/langleychanges/data/applications.json"
           },
           {
-            "age_seconds": 13511,
+            "age_seconds": 13669,
             "cached": true,
             "check": 2,
             "label": "West Kelowna permits checked",
@@ -39335,11 +39403,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:51.934397Z",
+      "observed_at": "2026-12-03T02:56:30.968589Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 756998,
+            "age_seconds": 757157,
             "cached": true,
             "check": 0,
             "label": "Licence data retrieved",
@@ -39410,11 +39478,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:52.025577Z",
+      "observed_at": "2026-12-03T02:56:31.023380Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96832,
+            "age_seconds": 96991,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -39501,11 +39569,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:52.406914Z",
+      "observed_at": "2026-12-03T02:56:31.574448Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96832,
+            "age_seconds": 96992,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -39567,11 +39635,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:52.629091Z",
+      "observed_at": "2026-12-03T02:56:31.989030Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 68554,
+            "age_seconds": 68713,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -39663,11 +39731,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:52.776556Z",
+      "observed_at": "2026-12-03T02:56:32.022308Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 191968,
+            "age_seconds": 192127,
             "cached": true,
             "check": 0,
             "label": "Captured",
@@ -39679,7 +39747,7 @@
             "url": "https://coolcode.ca/lawdelta/data/index.json"
           },
           {
-            "age_seconds": 71550,
+            "age_seconds": 71709,
             "cached": true,
             "check": 1,
             "label": "Federal Privacy Act checked",
@@ -39768,11 +39836,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:53.085457Z",
+      "observed_at": "2026-12-03T02:56:32.096534Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 220393,
+            "age_seconds": 220552,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -39843,11 +39911,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:53.167211Z",
+      "observed_at": "2026-12-03T02:56:32.538991Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96833,
+            "age_seconds": 96993,
             "cached": true,
             "check": 0,
             "label": "Survey retrieved",
@@ -39918,11 +39986,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:53.365324Z",
+      "observed_at": "2026-12-03T02:56:32.965834Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1133633,
+            "age_seconds": 1133793,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -40027,11 +40095,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:53.721610Z",
+      "observed_at": "2026-12-03T02:56:33.151383Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 547,
+            "age_seconds": 706,
             "cached": true,
             "check": 0,
             "label": "ESDC workbooks checked",
@@ -40043,7 +40111,7 @@
             "url": "https://coolcode.ca/lmiatrail/data/index.json"
           },
           {
-            "age_seconds": 544,
+            "age_seconds": 703,
             "cached": true,
             "check": 1,
             "label": "IRCC employer decisions checked",
@@ -40089,7 +40157,7 @@
         {
           "definition": "[\"https://coolcode.ca/lobbytrail/index.json\", {\"path\": [\"reports\"], \"unit\": \"communication reports\"}]",
           "label": "Source export",
-          "read_at": "2026-12-03T02:53:53.804566Z",
+          "read_at": "2026-12-03T02:56:33.324349Z",
           "unit": "communication reports",
           "url": "https://coolcode.ca/lobbytrail/index.json",
           "value": 270745
@@ -40144,17 +40212,17 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:53.804566Z",
+      "observed_at": "2026-12-03T02:56:33.324349Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 800,
+            "age_seconds": 959,
             "cached": false,
             "check": 0,
             "label": "Source checked",
             "max_age_seconds": 1209600.0,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:53.804566Z",
+            "read_at": "2026-12-03T02:56:33.324349Z",
             "status": "fresh",
             "timestamp": "2026-12-03T02:40:34Z",
             "url": "https://coolcode.ca/lobbytrail/index.json"
@@ -40165,7 +40233,7 @@
       "probe_cache": {
         "0": {
           "key": "b8f817c8fef8de3db037cd8099440f5bffb463e2e0497e6a7463aef86214b084",
-          "read_at": "2026-12-03T02:53:53.804566Z",
+          "read_at": "2026-12-03T02:56:33.324349Z",
           "timestamp": "2026-12-03T02:40:34Z"
         }
       },
@@ -40240,11 +40308,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:53.902815Z",
+      "observed_at": "2026-12-03T02:56:33.550403Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 22718,
+            "age_seconds": 22878,
             "cached": true,
             "check": 0,
             "label": "Published source snapshot checked",
@@ -40337,11 +40405,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:54.501145Z",
+      "observed_at": "2026-12-03T02:56:34.250744Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 62143,
+            "age_seconds": 62302,
             "cached": true,
             "check": 0,
             "label": "Federal repository observations checked",
@@ -40434,11 +40502,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:54.697633Z",
+      "observed_at": "2026-12-03T02:56:34.717498Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 462017,
+            "age_seconds": 462177,
             "cached": true,
             "check": 0,
             "label": "Statistics Canada business count editions checked",
@@ -40500,11 +40568,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:55.244439Z",
+      "observed_at": "2026-12-03T02:56:35.416470Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 62364,
+            "age_seconds": 62524,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -40575,11 +40643,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:55.353117Z",
+      "observed_at": "2026-12-03T02:56:35.418119Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 910347,
+            "age_seconds": 910507,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -40672,11 +40740,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:55.354465Z",
+      "observed_at": "2026-12-03T02:56:35.501254Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 10435,
+            "age_seconds": 10596,
             "cached": true,
             "check": 0,
             "label": "Monitored product source wording checked",
@@ -40747,11 +40815,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:55.463713Z",
+      "observed_at": "2026-12-03T02:56:35.717969Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 37326,
+            "age_seconds": 37487,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -40822,11 +40890,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:55.797519Z",
+      "observed_at": "2026-12-03T02:56:36.172692Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788036,
+            "age_seconds": 788196,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -40919,11 +40987,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:55.906480Z",
+      "observed_at": "2026-12-03T02:56:36.404177Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 216188,
+            "age_seconds": 216348,
             "cached": true,
             "check": 0,
             "label": "Published source snapshot checked",
@@ -40994,11 +41062,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:56.216495Z",
+      "observed_at": "2026-12-03T02:56:36.692686Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96836,
+            "age_seconds": 96997,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -41069,11 +41137,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:56.263284Z",
+      "observed_at": "2026-12-03T02:56:36.862638Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 444138,
+            "age_seconds": 444299,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -41144,11 +41212,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:56.401351Z",
+      "observed_at": "2026-12-03T02:56:36.945165Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 48261,
+            "age_seconds": 48421,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -41232,11 +41300,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:56.733943Z",
+      "observed_at": "2026-12-03T02:56:37.452323Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 373529,
+            "age_seconds": 373689,
             "cached": true,
             "check": 0,
             "label": "Statistics Canada spending sources checked",
@@ -41307,11 +41375,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:56.748846Z",
+      "observed_at": "2026-12-03T02:56:37.596108Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 906045,
+            "age_seconds": 906206,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -41382,11 +41450,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:57.017277Z",
+      "observed_at": "2026-12-03T02:56:37.688990Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 34054,
+            "age_seconds": 34215,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -41457,11 +41525,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:57.219877Z",
+      "observed_at": "2026-12-03T02:56:37.865214Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 41571,
+            "age_seconds": 41731,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -41553,11 +41621,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:57.337047Z",
+      "observed_at": "2026-12-03T02:56:38.358456Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 150651,
+            "age_seconds": 150812,
             "cached": true,
             "check": 0,
             "label": "Source snapshot checked",
@@ -41598,7 +41666,7 @@
         {
           "definition": "[\"https://coolcode.ca/nasa/data/index.json\", {\"measure\": \"length\", \"path\": [\"captures\"], \"unit\": \"daily captures\"}]",
           "label": "Data retrieved",
-          "read_at": "2026-12-03T02:53:57.514247Z",
+          "read_at": "2026-12-03T02:56:38.553428Z",
           "unit": "daily captures",
           "url": "https://coolcode.ca/nasa/data/index.json",
           "value": 10
@@ -41650,11 +41718,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:57.514247Z",
+      "observed_at": "2026-12-03T02:56:38.553428Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 40925,
+            "age_seconds": 41087,
             "cached": true,
             "check": 0,
             "label": "NASA/NOAA capture",
@@ -41770,11 +41838,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:57.570473Z",
+      "observed_at": "2026-12-03T02:56:38.618843Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 59360,
+            "age_seconds": 59521,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -41815,7 +41883,7 @@
         {
           "definition": "[\"https://coolcode.ca/offshorerecords/data/status.json\", {\"path\": [\"country_count\"], \"unit\": \"linked countries and territories\"}]",
           "label": "Sources checked",
-          "read_at": "2026-12-03T02:53:57.939512Z",
+          "read_at": "2026-12-03T02:56:38.855489Z",
           "unit": "linked countries and territories",
           "url": "https://coolcode.ca/offshorerecords/data/status.json",
           "value": 232
@@ -41830,10 +41898,10 @@
         "latest": {
           "at": "2026-12-03T02:53:48Z",
           "attempt": 1,
-          "conclusion": null,
+          "conclusion": "success",
           "event": "push",
           "id": 47023367060,
-          "status": "in_progress",
+          "status": "completed",
           "url": "https://github.com/jsdyer/offshorerecords/actions/runs/47023367060"
         },
         "latest_collection": null,
@@ -41847,23 +41915,29 @@
           "url": "https://github.com/jsdyer/offshorerecords/actions/runs/45989199592"
         },
         "latest_step_check": {
-          "status": "pending"
+          "status": "skipped",
+          "steps": [
+            {
+              "conclusion": "skipped",
+              "name": "Refresh archive and transparency sources"
+            }
+          ]
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:57.939512Z",
+      "observed_at": "2026-12-03T02:56:38.855489Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 528838,
+            "age_seconds": 10599,
             "cached": false,
             "check": 0,
             "label": "ICIJ archive and OECD review sources checked",
             "max_age_seconds": 5443200.0,
             "precision": "date",
-            "read_at": "2026-12-03T02:53:57.939512Z",
+            "read_at": "2026-12-03T02:56:38.855489Z",
             "status": "fresh",
-            "timestamp": "2026-11-27T00:00:00Z",
+            "timestamp": "2026-12-03T00:00:00Z",
             "url": "https://coolcode.ca/offshorerecords/data/status.json"
           }
         ],
@@ -41871,16 +41945,16 @@
       },
       "probe_cache": {
         "0": {
-          "key": "1e854c91800380767137eb241e0494c2736326dc3beb8579bd5e59783598bb0c",
-          "read_at": "2026-12-03T02:53:57.939512Z",
-          "timestamp": "2026-11-27T00:00:00Z"
+          "key": "98c6c6d86aa993d56ab9bb8cdf0e2b60b1793920d3d534359c136418481da74b",
+          "read_at": "2026-12-03T02:56:38.855489Z",
+          "timestamp": "2026-12-03T00:00:00Z"
         }
       },
       "reasons": [
-        "Workflow is queued or running; output result is independent"
+        "Latest build skipped source collection. No run with all current collection steps was verified in the inspected history."
       ],
       "repo": "jsdyer/offshorerecords",
-      "status": "running",
+      "status": "limited",
       "titles": [
         "Offshore Records Atlas"
       ],
@@ -41946,11 +42020,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:58.318216Z",
+      "observed_at": "2026-12-03T02:56:39.745568Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 191319,
+            "age_seconds": 191481,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -41962,7 +42036,7 @@
             "url": "https://coolcode.ca/oicdiary/data/current.json"
           },
           {
-            "age_seconds": 96838,
+            "age_seconds": 97000,
             "cached": true,
             "check": 1,
             "label": "Canada Gazette issue feeds checked",
@@ -42029,17 +42103,17 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:58.643691Z",
+      "observed_at": "2026-12-03T02:56:40.050842Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 784,
+            "age_seconds": 945,
             "cached": false,
             "check": 0,
             "label": "Source checked",
             "max_age_seconds": 1209600.0,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:53:58.643691Z",
+            "read_at": "2026-12-03T02:56:40.050842Z",
             "status": "fresh",
             "timestamp": "2026-12-03T02:40:55Z",
             "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json"
@@ -42050,7 +42124,7 @@
       "probe_cache": {
         "0": {
           "key": "791104e4534c8c54152e37f71dac8f146f8b9410e749faf0b746a22952d01d80",
-          "read_at": "2026-12-03T02:53:58.643691Z",
+          "read_at": "2026-12-03T02:56:40.050842Z",
           "timestamp": "2026-12-03T02:40:55Z"
         }
       },
@@ -42103,11 +42177,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:58.775469Z",
+      "observed_at": "2026-12-03T02:56:40.434324Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96839,
+            "age_seconds": 97000,
             "cached": true,
             "check": 0,
             "label": "Tor Metrics retrieved",
@@ -42178,11 +42252,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:59.392907Z",
+      "observed_at": "2026-12-03T02:56:41.104159Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96839,
+            "age_seconds": 97001,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -42266,11 +42340,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:59.451010Z",
+      "observed_at": "2026-12-03T02:56:41.546603Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 51995,
+            "age_seconds": 52157,
             "cached": true,
             "check": 0,
             "label": "Official download availability checked",
@@ -42341,11 +42415,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:53:59.934585Z",
+      "observed_at": "2026-12-03T02:56:42.220503Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 51982,
+            "age_seconds": 52144,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -42424,11 +42498,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:00.243808Z",
+      "observed_at": "2026-12-03T02:56:42.256761Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96840,
+            "age_seconds": 97002,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -42440,7 +42514,7 @@
             "url": "https://coolcode.ca/otherworldnames/data-status.json"
           },
           {
-            "age_seconds": 96840,
+            "age_seconds": 97002,
             "cached": true,
             "check": 1,
             "label": "Horizons retrieved",
@@ -42507,11 +42581,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:00.308647Z",
+      "observed_at": "2026-12-03T02:56:42.329108Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 75655,
+            "age_seconds": 75817,
             "cached": true,
             "check": 0,
             "label": "Package registry capture",
@@ -42582,11 +42656,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:00.510166Z",
+      "observed_at": "2026-12-03T02:56:42.940484Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96841,
+            "age_seconds": 97003,
             "cached": true,
             "check": 0,
             "label": "Monthly tables retrieved",
@@ -42657,11 +42731,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:00.659173Z",
+      "observed_at": "2026-12-03T02:56:42.947053Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1220041,
+            "age_seconds": 1220203,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -42762,12 +42836,12 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:00.699336Z",
+      "observed_at": "2026-12-03T02:56:43.284935Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 75,
-            "cached": false,
+            "age_seconds": 237,
+            "cached": true,
             "check": 0,
             "label": "BC Parks sources checked",
             "max_age_seconds": 21600,
@@ -42778,8 +42852,8 @@
             "url": "https://coolcode.ca/parkready/data/status.json"
           },
           {
-            "age_seconds": 183241,
-            "cached": false,
+            "age_seconds": 183403,
+            "cached": true,
             "check": 1,
             "label": "B.C. recreation sites checked",
             "max_age_seconds": 1296000,
@@ -42854,11 +42928,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:00.943585Z",
+      "observed_at": "2026-12-03T02:56:43.341331Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788041,
+            "age_seconds": 788203,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -42929,11 +43003,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:01.053324Z",
+      "observed_at": "2026-12-03T02:56:43.678320Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 43654,
+            "age_seconds": 43817,
             "cached": true,
             "check": 0,
             "label": "KEV source retrieved",
@@ -43004,11 +43078,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:01.185429Z",
+      "observed_at": "2026-12-03T02:56:43.737144Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 63606,
+            "age_seconds": 63769,
             "cached": true,
             "check": 0,
             "label": "Pre-grant workbook retrieved",
@@ -43092,11 +43166,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:01.494629Z",
+      "observed_at": "2026-12-03T02:56:43.975244Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67552,
+            "age_seconds": 67715,
             "cached": true,
             "check": 0,
             "label": "Treasury Board IT agreement checked",
@@ -43137,7 +43211,7 @@
         {
           "definition": "[\"https://coolcode.ca/pickupday/data/status.json\", {\"path\": [\"address_count\"], \"unit\": \"service addresses\"}]",
           "label": "Calgary collection schedules checked",
-          "read_at": "2026-12-03T02:54:01.826483Z",
+          "read_at": "2026-12-03T02:56:44.640668Z",
           "unit": "service addresses",
           "url": "https://coolcode.ca/pickupday/data/status.json",
           "value": 372068
@@ -43145,7 +43219,7 @@
         {
           "definition": "[\"https://coolcode.ca/pickupday/halifax/status.json\", {\"path\": [\"zone_count\"], \"unit\": \"service polygons\"}]",
           "label": "Halifax collection areas checked",
-          "read_at": "2026-12-03T02:54:01.826483Z",
+          "read_at": "2026-12-03T02:56:44.640668Z",
           "unit": "service polygons",
           "url": "https://coolcode.ca/pickupday/halifax/status.json",
           "value": 54
@@ -43190,31 +43264,31 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:01.826483Z",
+      "observed_at": "2026-12-03T02:56:44.640668Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 145028,
+            "age_seconds": 243,
             "cached": false,
             "check": 0,
             "label": "Calgary waste and recycling schedules checked",
             "max_age_seconds": 777600,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:54:01.826483Z",
+            "read_at": "2026-12-03T02:56:44.640668Z",
             "status": "fresh",
-            "timestamp": "2026-12-01T10:36:54Z",
+            "timestamp": "2026-12-03T02:52:42Z",
             "url": "https://coolcode.ca/pickupday/data/status.json"
           },
           {
-            "age_seconds": 64114,
+            "age_seconds": 421,
             "cached": false,
             "check": 1,
             "label": "Halifax collection areas and calendar checked",
             "max_age_seconds": 864000,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:54:01.826483Z",
+            "read_at": "2026-12-03T02:56:44.640668Z",
             "status": "fresh",
-            "timestamp": "2026-12-02T09:05:28Z",
+            "timestamp": "2026-12-03T02:49:44Z",
             "url": "https://coolcode.ca/pickupday/halifax/status.json"
           }
         ],
@@ -43223,13 +43297,13 @@
       "probe_cache": {
         "0": {
           "key": "9d2f02a8ba0d7e3a6ec5a147183e0bfa1847ea25417967b7a8a2a26fea678d83",
-          "read_at": "2026-12-03T02:54:01.826483Z",
-          "timestamp": "2026-12-01T10:36:54Z"
+          "read_at": "2026-12-03T02:56:44.640668Z",
+          "timestamp": "2026-12-03T02:52:42Z"
         },
         "1": {
           "key": "23db82d8ae2e8944ab55523e6e0d321c09b128fc8365ef30a1a1cb3184695ff2",
-          "read_at": "2026-12-03T02:54:01.826483Z",
-          "timestamp": "2026-12-02T09:05:28Z"
+          "read_at": "2026-12-03T02:56:44.640668Z",
+          "timestamp": "2026-12-03T02:49:44Z"
         }
       },
       "reasons": [
@@ -43281,11 +43355,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:01.916989Z",
+      "observed_at": "2026-12-03T02:56:44.707019Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 528842,
+            "age_seconds": 529005,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -43378,11 +43452,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:02.116193Z",
+      "observed_at": "2026-12-03T02:56:44.832728Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 69972,
+            "age_seconds": 70135,
             "cached": true,
             "check": 0,
             "label": "CER oil pipeline files retrieved",
@@ -43475,11 +43549,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:02.228394Z",
+      "observed_at": "2026-12-03T02:56:45.025537Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 62132,
+            "age_seconds": 62295,
             "cached": true,
             "check": 0,
             "label": "Transport Canada aircraft register checked",
@@ -43550,11 +43624,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:02.739763Z",
+      "observed_at": "2026-12-03T02:56:45.593379Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788043,
+            "age_seconds": 788206,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -43625,11 +43699,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:02.861790Z",
+      "observed_at": "2026-12-03T02:56:45.843381Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788043,
+            "age_seconds": 788206,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -43721,11 +43795,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:02.947564Z",
+      "observed_at": "2026-12-03T02:56:46.013989Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 216753,
+            "age_seconds": 216916,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -43818,11 +43892,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:03.026804Z",
+      "observed_at": "2026-12-03T02:56:46.216467Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 720,
+            "age_seconds": 883,
             "cached": true,
             "check": 0,
             "label": "Oldest available schedule checked",
@@ -43893,11 +43967,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:03.153315Z",
+      "observed_at": "2026-12-03T02:56:46.326667Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96843,
+            "age_seconds": 97006,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -43990,11 +44064,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:03.318697Z",
+      "observed_at": "2026-12-03T02:56:46.519270Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 10443,
+            "age_seconds": 10607,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -44065,11 +44139,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:03.622526Z",
+      "observed_at": "2026-12-03T02:56:46.945590Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 19631,
+            "age_seconds": 19794,
             "cached": true,
             "check": 0,
             "label": "Price table retrieved",
@@ -44162,11 +44236,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:04.062606Z",
+      "observed_at": "2026-12-03T02:56:47.671233Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 39515,
+            "age_seconds": 39679,
             "cached": true,
             "check": 0,
             "label": "IRCC estimates checked",
@@ -44259,11 +44333,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:04.277586Z",
+      "observed_at": "2026-12-03T02:56:47.858119Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 145395,
+            "age_seconds": 145559,
             "cached": true,
             "check": 0,
             "label": "ISED business support program editions checked",
@@ -44364,11 +44438,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:04.317512Z",
+      "observed_at": "2026-12-03T02:56:48.026112Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 269644,
+            "age_seconds": 269808,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -44380,7 +44454,7 @@
             "url": "https://coolcode.ca/quakeecho/data/edition.json"
           },
           {
-            "age_seconds": 220805,
+            "age_seconds": 220969,
             "cached": true,
             "check": 1,
             "label": "Regional catalogue retrieved",
@@ -44464,11 +44538,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:04.630322Z",
+      "observed_at": "2026-12-03T02:56:48.146188Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 184411,
+            "age_seconds": 184574,
             "cached": true,
             "check": 0,
             "label": "Catalogue checked",
@@ -44480,7 +44554,7 @@
             "url": "https://coolcode.ca/rackexpiry/data/index.json"
           },
           {
-            "age_seconds": 184411,
+            "age_seconds": 184574,
             "cached": true,
             "check": 1,
             "label": "Self-hosted software releases checked",
@@ -44556,11 +44630,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:04.976717Z",
+      "observed_at": "2026-12-03T02:56:48.882512Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 54699,
+            "age_seconds": 54863,
             "cached": true,
             "check": 0,
             "label": "Source checked",
@@ -44644,11 +44718,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:05.085904Z",
+      "observed_at": "2026-12-03T02:56:49.009955Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 503,
+            "age_seconds": 667,
             "cached": true,
             "check": 0,
             "label": "Cloudflare ranges retrieved",
@@ -44660,7 +44734,7 @@
             "url": "https://coolcode.ca/rangeledger/data/providers.json"
           },
           {
-            "age_seconds": 503,
+            "age_seconds": 667,
             "cached": true,
             "check": 1,
             "label": "AWS ranges retrieved",
@@ -44672,7 +44746,7 @@
             "url": "https://coolcode.ca/rangeledger/data/providers.json"
           },
           {
-            "age_seconds": 503,
+            "age_seconds": 667,
             "cached": true,
             "check": 2,
             "label": "Google Cloud ranges retrieved",
@@ -44684,7 +44758,7 @@
             "url": "https://coolcode.ca/rangeledger/data/providers.json"
           },
           {
-            "age_seconds": 503,
+            "age_seconds": 667,
             "cached": true,
             "check": 3,
             "label": "GitHub ranges retrieved",
@@ -44696,7 +44770,7 @@
             "url": "https://coolcode.ca/rangeledger/data/providers.json"
           },
           {
-            "age_seconds": 503,
+            "age_seconds": 667,
             "cached": true,
             "check": 4,
             "label": "Fastly ranges retrieved",
@@ -44708,7 +44782,7 @@
             "url": "https://coolcode.ca/rangeledger/data/providers.json"
           },
           {
-            "age_seconds": 503,
+            "age_seconds": 667,
             "cached": true,
             "check": 5,
             "label": "Oracle ranges retrieved",
@@ -44720,7 +44794,7 @@
             "url": "https://coolcode.ca/rangeledger/data/providers.json"
           },
           {
-            "age_seconds": 503,
+            "age_seconds": 667,
             "cached": true,
             "check": 6,
             "label": "Stripe ranges retrieved",
@@ -44732,7 +44806,7 @@
             "url": "https://coolcode.ca/rangeledger/data/providers.json"
           },
           {
-            "age_seconds": 503,
+            "age_seconds": 667,
             "cached": true,
             "check": 7,
             "label": "Atlassian ranges retrieved",
@@ -44838,11 +44912,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:05.157844Z",
+      "observed_at": "2026-12-03T02:56:49.016629Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 43585,
+            "age_seconds": 43749,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -44935,11 +45009,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:05.230665Z",
+      "observed_at": "2026-12-03T02:56:49.107446Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 62123,
+            "age_seconds": 62287,
             "cached": true,
             "check": 0,
             "label": "Transport Canada child seat notices checked",
@@ -45032,11 +45106,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:05.809466Z",
+      "observed_at": "2026-12-03T02:56:49.991689Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 57369,
+            "age_seconds": 57533,
             "cached": true,
             "check": 0,
             "label": "Official CNF release checked",
@@ -45129,11 +45203,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:05.969942Z",
+      "observed_at": "2026-12-03T02:56:50.133424Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 50436,
+            "age_seconds": 50600,
             "cached": true,
             "check": 0,
             "label": "Toronto drop-in swim and skate schedules checked",
@@ -45226,11 +45300,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:05.970952Z",
+      "observed_at": "2026-12-03T02:56:50.274376Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 728359,
+            "age_seconds": 728523,
             "cached": true,
             "check": 0,
             "label": "Quarterly sources checked",
@@ -45323,11 +45397,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:06.167096Z",
+      "observed_at": "2026-12-03T02:56:50.368528Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67552,
+            "age_seconds": 67716,
             "cached": true,
             "check": 0,
             "label": "FINTRAC registry checked",
@@ -45420,11 +45494,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:06.686159Z",
+      "observed_at": "2026-12-03T02:56:51.160710Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 10447,
+            "age_seconds": 10611,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -45436,7 +45510,7 @@
             "url": "https://coolcode.ca/releasereceipt/receipts.json"
           },
           {
-            "age_seconds": 452,
+            "age_seconds": 616,
             "cached": true,
             "check": 1,
             "label": "Configured Statistics Canada vectors checked",
@@ -45533,11 +45607,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:06.713091Z",
+      "observed_at": "2026-12-03T02:56:51.201544Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 220881,
+            "age_seconds": 221045,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -45637,11 +45711,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:06.765539Z",
+      "observed_at": "2026-12-03T02:56:51.283139Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 206759,
+            "age_seconds": 206923,
             "cached": true,
             "check": 0,
             "label": "Crossref capture",
@@ -45653,7 +45727,7 @@
             "url": "https://coolcode.ca/researchledger/data/funding-coverage.json"
           },
           {
-            "age_seconds": 64239,
+            "age_seconds": 64403,
             "cached": true,
             "check": 1,
             "label": "Open research copy locations checked",
@@ -45751,11 +45825,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:06.834920Z",
+      "observed_at": "2026-12-03T02:56:51.354174Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 220626,
+            "age_seconds": 220790,
             "cached": true,
             "check": 0,
             "label": "Source snapshot checked",
@@ -45848,11 +45922,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:07.606012Z",
+      "observed_at": "2026-12-03T02:56:52.510036Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 34342,
+            "age_seconds": 34507,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -45923,11 +45997,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:07.765406Z",
+      "observed_at": "2026-12-03T02:56:52.619611Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 181862,
+            "age_seconds": 182027,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -45989,11 +46063,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:07.906448Z",
+      "observed_at": "2026-12-03T02:56:52.825815Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 53474,
+            "age_seconds": 53639,
             "cached": true,
             "check": 0,
             "label": "River observation capture",
@@ -46055,11 +46129,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:08.344968Z",
+      "observed_at": "2026-12-03T02:56:53.421168Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1787,
+            "age_seconds": 1952,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -46130,11 +46204,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:08.431144Z",
+      "observed_at": "2026-12-03T02:56:53.450717Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 528848,
+            "age_seconds": 529013,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -46227,11 +46301,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:08.603222Z",
+      "observed_at": "2026-12-03T02:56:53.799088Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67666,
+            "age_seconds": 67831,
             "cached": true,
             "check": 0,
             "label": "Official rates checked",
@@ -46302,11 +46376,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:08.737584Z",
+      "observed_at": "2026-12-03T02:56:54.010405Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1306449,
+            "age_seconds": 1306614,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -46377,11 +46451,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:08.878762Z",
+      "observed_at": "2026-12-03T02:56:54.111969Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 51898,
+            "age_seconds": 52063,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -46474,11 +46548,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:09.044020Z",
+      "observed_at": "2026-12-03T02:56:54.592687Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 74591,
+            "age_seconds": 74757,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -46549,11 +46623,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:09.459299Z",
+      "observed_at": "2026-12-03T02:56:54.977638Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1778,
+            "age_seconds": 1944,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -46624,11 +46698,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:09.497819Z",
+      "observed_at": "2026-12-03T02:56:54.998031Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 35246,
+            "age_seconds": 35412,
             "cached": true,
             "check": 0,
             "label": "Browser captured",
@@ -46729,11 +46803,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:09.610503Z",
+      "observed_at": "2026-12-03T02:56:55.114766Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 33713,
+            "age_seconds": 33878,
             "cached": true,
             "check": 0,
             "label": "Official directories retrieved and validated",
@@ -46745,7 +46819,7 @@
             "url": "https://coolcode.ca/schoolcompass/data/status.json"
           },
           {
-            "age_seconds": 33697,
+            "age_seconds": 33862,
             "cached": true,
             "check": 1,
             "label": "Secondary source collection checked",
@@ -46821,11 +46895,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:10.009683Z",
+      "observed_at": "2026-12-03T02:56:55.985373Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788050,
+            "age_seconds": 788216,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -46896,11 +46970,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:10.091366Z",
+      "observed_at": "2026-12-03T02:56:56.015572Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 615250,
+            "age_seconds": 615416,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -46984,11 +47058,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:10.240782Z",
+      "observed_at": "2026-12-03T02:56:56.082098Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 545992,
+            "age_seconds": 546158,
             "cached": true,
             "check": 0,
             "label": "Wikidata filming locations fetched",
@@ -47059,11 +47133,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:10.544036Z",
+      "observed_at": "2026-12-03T02:56:56.334165Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788051,
+            "age_seconds": 788216,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -47125,11 +47199,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:10.556095Z",
+      "observed_at": "2026-12-03T02:56:56.676214Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96851,
+            "age_seconds": 97017,
             "cached": true,
             "check": 0,
             "label": "Timetable retrieved",
@@ -47222,11 +47296,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:10.560985Z",
+      "observed_at": "2026-12-03T02:56:56.692568Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 184118,
+            "age_seconds": 184284,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -47297,11 +47371,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:11.003137Z",
+      "observed_at": "2026-12-03T02:56:57.027996Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1397,
+            "age_seconds": 1563,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -47372,11 +47446,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:11.031119Z",
+      "observed_at": "2026-12-03T02:56:57.378171Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 48149,
+            "age_seconds": 48316,
             "cached": true,
             "check": 0,
             "label": "Snapshot generated",
@@ -47447,11 +47521,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:11.454991Z",
+      "observed_at": "2026-12-03T02:56:57.790746Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 615251,
+            "age_seconds": 615418,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -47543,11 +47617,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:11.523972Z",
+      "observed_at": "2026-12-03T02:56:58.026488Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 598803,
+            "age_seconds": 598970,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -47618,11 +47692,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:11.754141Z",
+      "observed_at": "2026-12-03T02:56:58.091983Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96852,
+            "age_seconds": 97018,
             "cached": true,
             "check": 0,
             "label": "MAST observations retrieved",
@@ -47715,11 +47789,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:11.779655Z",
+      "observed_at": "2026-12-03T02:56:58.522804Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 185300,
+            "age_seconds": 185467,
             "cached": true,
             "check": 0,
             "label": "Published website tasks measured",
@@ -47790,11 +47864,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:11.954005Z",
+      "observed_at": "2026-12-03T02:56:58.548958Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96852,
+            "age_seconds": 97019,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -47906,11 +47980,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:12.322478Z",
+      "observed_at": "2026-12-03T02:56:59.006601Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96852,
+            "age_seconds": 97019,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -47922,7 +47996,7 @@
             "url": "https://coolcode.ca/spectrum-explorer/data/status.json"
           },
           {
-            "age_seconds": 57853,
+            "age_seconds": 58020,
             "cached": true,
             "check": 1,
             "label": "Operating TV transmitter inventory checked",
@@ -48011,11 +48085,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:12.522535Z",
+      "observed_at": "2026-12-03T02:56:59.603531Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 57894,
+            "age_seconds": 58061,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -48086,11 +48160,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:12.709731Z",
+      "observed_at": "2026-12-03T02:56:59.631722Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 615253,
+            "age_seconds": 615420,
             "cached": true,
             "check": 0,
             "label": "Spectrum sources retrieved",
@@ -48161,11 +48235,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:13.017717Z",
+      "observed_at": "2026-12-03T02:56:59.946602Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788053,
+            "age_seconds": 788220,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -48249,11 +48323,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:13.281499Z",
+      "observed_at": "2026-12-03T02:57:00.484420Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 40791,
+            "age_seconds": 40958,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -48332,11 +48406,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:13.307327Z",
+      "observed_at": "2026-12-03T02:57:00.633917Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 788053,
+            "age_seconds": 788221,
             "cached": true,
             "check": 0,
             "label": "Tracks retrieved",
@@ -48348,7 +48422,7 @@
             "url": "https://coolcode.ca/stormtracks/data-status.json"
           },
           {
-            "age_seconds": 788053,
+            "age_seconds": 788221,
             "cached": true,
             "check": 1,
             "label": "Harbour data retrieved",
@@ -48424,11 +48498,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:13.430985Z",
+      "observed_at": "2026-12-03T02:57:00.700047Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 48065,
+            "age_seconds": 48232,
             "cached": true,
             "check": 0,
             "label": "CADORS sources retrieved",
@@ -48520,11 +48594,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:13.799711Z",
+      "observed_at": "2026-12-03T02:57:01.317293Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 220488,
+            "age_seconds": 220655,
             "cached": true,
             "check": 0,
             "label": "Source snapshot checked",
@@ -48595,11 +48669,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:14.109608Z",
+      "observed_at": "2026-12-03T02:57:01.592786Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96854,
+            "age_seconds": 97022,
             "cached": true,
             "check": 0,
             "label": "Cityworks data retrieved",
@@ -48670,11 +48744,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:14.283296Z",
+      "observed_at": "2026-12-03T02:57:01.719186Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 442454,
+            "age_seconds": 442622,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -48767,11 +48841,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:14.564921Z",
+      "observed_at": "2026-12-03T02:57:02.012890Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 149549,
+            "age_seconds": 149716,
             "cached": true,
             "check": 0,
             "label": "Ontario and British Columbia salary editions checked",
@@ -48842,11 +48916,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:14.603126Z",
+      "observed_at": "2026-12-03T02:57:02.362929Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96855,
+            "age_seconds": 97022,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -48917,11 +48991,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:14.811249Z",
+      "observed_at": "2026-12-03T02:57:02.451172Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 1366,
+            "age_seconds": 1533,
             "cached": true,
             "check": 0,
             "label": "All targets checked",
@@ -49014,11 +49088,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:14.868202Z",
+      "observed_at": "2026-12-03T02:57:02.864918Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 54139,
+            "age_seconds": 54307,
             "cached": true,
             "check": 0,
             "label": "Appliance catalogue checked",
@@ -49089,11 +49163,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:15.260463Z",
+      "observed_at": "2026-12-03T02:57:03.047872Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 63629,
+            "age_seconds": 63797,
             "cached": true,
             "check": 0,
             "label": "Telecom sources retrieved",
@@ -49186,11 +49260,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:15.263192Z",
+      "observed_at": "2026-12-03T02:57:03.337603Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 58517,
+            "age_seconds": 58685,
             "cached": true,
             "check": 0,
             "label": "Official source capture checked",
@@ -49283,11 +49357,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:15.535943Z",
+      "observed_at": "2026-12-03T02:57:03.692908Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 57195,
+            "age_seconds": 57363,
             "cached": true,
             "check": 0,
             "label": "Official CHS predictions checked",
@@ -49358,11 +49432,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:15.894314Z",
+      "observed_at": "2026-12-03T02:57:03.861421Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96856,
+            "age_seconds": 97024,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -49433,11 +49507,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:15.931191Z",
+      "observed_at": "2026-12-03T02:57:04.154778Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 875,
+            "age_seconds": 1043,
             "cached": true,
             "check": 0,
             "label": "Sources checked",
@@ -49508,11 +49582,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:16.194145Z",
+      "observed_at": "2026-12-03T02:57:04.632964Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96856,
+            "age_seconds": 97025,
             "cached": true,
             "check": 0,
             "label": "Source retrieved",
@@ -49605,11 +49679,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:16.411319Z",
+      "observed_at": "2026-12-03T02:57:04.772492Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 51076,
+            "age_seconds": 51245,
             "cached": true,
             "check": 0,
             "label": "Official directories retrieved and validated",
@@ -49702,11 +49776,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:16.437944Z",
+      "observed_at": "2026-12-03T02:57:05.185884Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 528856,
+            "age_seconds": 529025,
             "cached": true,
             "check": 0,
             "label": "CIPO trademark records checked",
@@ -49777,11 +49851,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:16.762740Z",
+      "observed_at": "2026-12-03T02:57:05.275307Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 53782,
+            "age_seconds": 53950,
             "cached": true,
             "check": 0,
             "label": "Oldest regional retrieval",
@@ -49852,11 +49926,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:16.938831Z",
+      "observed_at": "2026-12-03T02:57:05.521161Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 96857,
+            "age_seconds": 97026,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -49897,7 +49971,7 @@
         {
           "definition": "[\"https://coolcode.ca/transitreceipt/data/status.json\", {\"path\": [\"archive_count\"], \"unit\": \"saved receipts\"}]",
           "label": "Sources checked",
-          "read_at": "2026-12-03T02:54:17.124747Z",
+          "read_at": "2026-12-03T02:57:05.963258Z",
           "unit": "saved receipts",
           "url": "https://coolcode.ca/transitreceipt/data/status.json",
           "value": 18061
@@ -49908,16 +49982,16 @@
         "collection_started_at": "2026-12-03T01:52:25Z",
         "collection_unconfirmed": false,
         "due_at": "2026-12-03T02:13:00Z",
-        "due_unobserved": true,
+        "due_unobserved": false,
         "history_limit": 20,
         "latest": {
-          "at": "2026-12-03T02:43:45Z",
+          "at": "2026-12-03T02:54:42Z",
           "attempt": 1,
-          "conclusion": "success",
-          "event": "push",
-          "id": 47022029501,
-          "status": "completed",
-          "url": "https://github.com/jsdyer/transitreceipt/actions/runs/47022029501"
+          "conclusion": null,
+          "event": "workflow_dispatch",
+          "id": 47023483390,
+          "status": "in_progress",
+          "url": "https://github.com/jsdyer/transitreceipt/actions/runs/47023483390"
         },
         "latest_collection": {
           "at": "2026-12-03T01:52:13Z",
@@ -49929,36 +50003,30 @@
           "url": "https://github.com/jsdyer/transitreceipt/actions/runs/47015092151"
         },
         "latest_refresh": {
-          "at": "2026-12-03T01:52:13Z",
+          "at": "2026-12-03T02:54:42Z",
           "attempt": 1,
-          "conclusion": "success",
+          "conclusion": null,
           "event": "workflow_dispatch",
-          "id": 47015092151,
-          "status": "completed",
-          "url": "https://github.com/jsdyer/transitreceipt/actions/runs/47015092151"
+          "id": 47023483390,
+          "status": "in_progress",
+          "url": "https://github.com/jsdyer/transitreceipt/actions/runs/47023483390"
         },
         "latest_step_check": {
-          "status": "skipped",
-          "steps": [
-            {
-              "conclusion": "skipped",
-              "name": "Collect and preserve source receipts"
-            }
-          ]
+          "status": "pending"
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:17.124747Z",
+      "observed_at": "2026-12-03T02:57:05.963258Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 3161,
+            "age_seconds": 3330,
             "cached": false,
             "check": 0,
             "label": "Sources checked",
             "max_age_seconds": 7200.0,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:54:17.124747Z",
+            "read_at": "2026-12-03T02:57:05.963258Z",
             "status": "fresh",
             "timestamp": "2026-12-03T02:01:36Z",
             "url": "https://coolcode.ca/transitreceipt/data/status.json"
@@ -49969,16 +50037,16 @@
       },
       "probe_cache": {
         "0": {
-          "key": "91dc22978eb239a0df07d93e3fdd809022eb36a812e9d2b096f8f0b4bd66a2ee",
-          "read_at": "2026-12-03T02:54:17.124747Z",
+          "key": "7b4537f8f22347656a1862b21e6c622b6b56b2a99d9b09aa8ba0ebde11eba591",
+          "read_at": "2026-12-03T02:57:05.963258Z",
           "timestamp": "2026-12-03T02:01:36Z"
         }
       },
       "reasons": [
-        "No scheduled/manual run observed for the latest due time"
+        "Workflow is queued or running; output result is independent"
       ],
       "repo": "jsdyer/transitreceipt",
-      "status": "attention",
+      "status": "running",
       "titles": [
         "Transit Receipt"
       ],
@@ -49993,49 +50061,49 @@
         {
           "definition": "[\"https://coolcode.ca/translink/data/status.json\", {\"path\": [\"buses\"], \"unit\": \"buses out\"}]",
           "label": "Fleet captured",
-          "read_at": "2026-12-03T02:54:17.244288Z",
+          "read_at": "2026-12-03T02:57:06.188757Z",
           "unit": "buses out",
           "url": "https://coolcode.ca/translink/data/status.json",
-          "value": 1034
+          "value": 755
         }
       ],
       "execution": {
         "due_at": "2026-12-03T02:17:00Z",
-        "due_unobserved": true,
+        "due_unobserved": false,
         "history_limit": 20,
         "latest": {
-          "at": "2026-12-03T01:59:48Z",
+          "at": "2026-12-03T02:54:52Z",
           "attempt": 1,
           "conclusion": "success",
           "event": "workflow_dispatch",
-          "id": 47016105977,
+          "id": 47023506011,
           "status": "completed",
-          "url": "https://github.com/jsdyer/translink/actions/runs/47016105977"
+          "url": "https://github.com/jsdyer/translink/actions/runs/47023506011"
         },
         "latest_refresh": {
-          "at": "2026-12-03T01:59:48Z",
+          "at": "2026-12-03T02:54:52Z",
           "attempt": 1,
           "conclusion": "success",
           "event": "workflow_dispatch",
-          "id": 47016105977,
+          "id": 47023506011,
           "status": "completed",
-          "url": "https://github.com/jsdyer/translink/actions/runs/47016105977"
+          "url": "https://github.com/jsdyer/translink/actions/runs/47023506011"
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:17.244288Z",
+      "observed_at": "2026-12-03T02:57:06.188757Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 3256,
+            "age_seconds": 120,
             "cached": false,
             "check": 0,
             "label": "Live fleet capture",
             "max_age_seconds": 7200.0,
             "precision": "timestamp",
-            "read_at": "2026-12-03T02:54:17.244288Z",
+            "read_at": "2026-12-03T02:57:06.188757Z",
             "status": "fresh",
-            "timestamp": "2026-12-03T02:00:01Z",
+            "timestamp": "2026-12-03T02:55:06Z",
             "url": "https://coolcode.ca/translink/data/status.json"
           }
         ],
@@ -50044,16 +50112,16 @@
       },
       "probe_cache": {
         "0": {
-          "key": "02dad59f6bdf8f15bd2dea488443e6d4b95e790488238dd6bc7520bfea35b969",
-          "read_at": "2026-12-03T02:54:17.244288Z",
-          "timestamp": "2026-12-03T02:00:01Z"
+          "key": "02c459cbc283eaf417f2b47cba045d12c449c5dbf0df2d1e70c3bd62cd5f38a7",
+          "read_at": "2026-12-03T02:57:06.188757Z",
+          "timestamp": "2026-12-03T02:55:06Z"
         }
       },
       "reasons": [
-        "No scheduled/manual run observed for the latest due time"
+        "Workflow and configured published checks are available"
       ],
       "repo": "jsdyer/translink",
-      "status": "attention",
+      "status": "checked",
       "titles": [
         "Fleet Sheet"
       ],
@@ -50120,11 +50188,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:17.404919Z",
+      "observed_at": "2026-12-03T02:57:06.198700Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 62124,
+            "age_seconds": 62293,
             "cached": true,
             "check": 0,
             "label": "Entry requirements checked",
@@ -50217,11 +50285,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:17.599365Z",
+      "observed_at": "2026-12-03T02:57:06.608963Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 2861,
+            "age_seconds": 3030,
             "cached": true,
             "check": 0,
             "label": "Official advisory index checked",
@@ -50314,11 +50382,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:18.126989Z",
+      "observed_at": "2026-12-03T02:57:07.263208Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 462015,
+            "age_seconds": 462184,
             "cached": true,
             "check": 0,
             "label": "Statistics Canada tuition and graduate income tables checked",
@@ -50411,11 +50479,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:18.228539Z",
+      "observed_at": "2026-12-03T02:57:07.492884Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 216662,
+            "age_seconds": 216831,
             "cached": true,
             "check": 0,
             "label": "Published source snapshot checked",
@@ -50508,11 +50576,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:18.440275Z",
+      "observed_at": "2026-12-03T02:57:07.928944Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 57861,
+            "age_seconds": 58031,
             "cached": true,
             "check": 0,
             "label": "House of Commons divisions checked",
@@ -50605,11 +50673,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:18.695906Z",
+      "observed_at": "2026-12-03T02:57:08.197173Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 57832,
+            "age_seconds": 58001,
             "cached": true,
             "check": 0,
             "label": "Official wage edition checked",
@@ -50621,7 +50689,7 @@
             "url": "https://coolcode.ca/wagewindow/data/index.json"
           },
           {
-            "age_seconds": 57829,
+            "age_seconds": 57998,
             "cached": true,
             "check": 1,
             "label": "Provincial CPI checked",
@@ -50719,11 +50787,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:18.855649Z",
+      "observed_at": "2026-12-03T02:57:08.253803Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 292932,
+            "age_seconds": 293101,
             "cached": true,
             "check": 0,
             "label": "Provincial wait-time sources retrieved",
@@ -50820,11 +50888,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:18.919322Z",
+      "observed_at": "2026-12-03T02:57:08.460696Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 40035,
+            "age_seconds": 40205,
             "cached": true,
             "check": 0,
             "label": "Public advisory sources retrieved",
@@ -50917,11 +50985,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:19.188274Z",
+      "observed_at": "2026-12-03T02:57:08.923396Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 67545,
+            "age_seconds": 67715,
             "cached": true,
             "check": 0,
             "label": "Ontario workbooks checked",
@@ -51005,11 +51073,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:19.624830Z",
+      "observed_at": "2026-12-03T02:57:09.439039Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 55143,
+            "age_seconds": 55312,
             "cached": true,
             "check": 0,
             "label": "ECCC APIs and place directory checked",
@@ -51110,11 +51178,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:19.714961Z",
+      "observed_at": "2026-12-03T02:57:09.564486Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 356060,
+            "age_seconds": 356230,
             "cached": true,
             "check": 0,
             "label": "Data retrieved",
@@ -51126,7 +51194,7 @@
             "url": "https://coolcode.ca/welllayers/data/status.json"
           },
           {
-            "age_seconds": 296548,
+            "age_seconds": 296718,
             "cached": true,
             "check": 1,
             "label": "Ontario sample retrieved",
@@ -51202,11 +51270,11 @@
         },
         "state": "active"
       },
-      "observed_at": "2026-12-03T02:54:19.751365Z",
+      "observed_at": "2026-12-03T02:57:09.695628Z",
       "output": {
         "checks": [
           {
-            "age_seconds": 42951,
+            "age_seconds": 43120,
             "cached": true,
             "check": 0,
             "label": "Disclosure source retrieved",
@@ -51243,13 +51311,13 @@
       "workflow_url": "https://github.com/jsdyer/wrongdoings/actions/workflows/pages.yml"
     }
   ],
-  "run_url": "https://github.com/jsdyer/jsdyer.github.io/actions/runs/47023291026",
+  "run_url": "https://github.com/jsdyer/jsdyer.github.io/actions/runs/47023611851",
   "stale_after_seconds": 10800,
   "summary": {
-    "attention": 9,
-    "checked": 255,
-    "limited": 3,
-    "running": 2,
+    "attention": 5,
+    "checked": 257,
+    "limited": 4,
+    "running": 3,
     "workflow_only": 4
   },
   "version": 1
