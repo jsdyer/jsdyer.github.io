@@ -58,3 +58,20 @@ The canal comparisons follow Parks Canada’s charted distances and identify whi
 
 
 Observation counts describe what people recorded. Survey coverage, dates and place boundaries matter when comparing them. Transit boardings can count one rider more than once. Each business comparison identifies its reporting band. Historical maps and documents also support questions about words or landmarks. For those cards, follow the evidence to the exact page or plate to check the reading.
+
+## The Curiosity Cabinet
+
+The public index at `/facts/try/` leads to four short experiences. Each has a canonical HTML page, a worked example without JavaScript, a link to the underlying tool and a way to check the source. The covers are illustrations. Each experience loads only its own script and measurements. The four Name Waves examples are saved locally. Other spellings load published files from Name Waves when requested. Shared name links include the selected name and year in the fragment.
+
+Edit titles, introductions, topic connections and tool routes in `scripts/curiosity.py`. That list drives the facts shelf, the unlisted V2 shelf and the matching tool landing links in the shared header. Keep V2 out of the sitemap. The public stories enter the ordinary facts sitemap automatically. The four individual renderers live in `scripts/try_*.py`, with controls and styles under `assets/try-*`.
+
+To reproduce the saved editions, run these from the hub root. Omit the checkout option to read the pinned GitHub edition directly.
+
+```sh
+python3 facts/miners/try_sunlight.py --checkout ../sunledger --check
+python3 facts/miners/try_names.py --checkout ../namewaves --check
+python3 facts/miners/try_votes.py --checkout ../ballothistory --check
+python3 facts/miners/try_lake.py --checkout ../lakeprofiles --check
+```
+
+For a new edition, review the upstream changes, update the miner's revision and checks, regenerate without `--check` and inspect the new file under `facts/experiences/`. Check the worked examples, printed output and shared links against the tool before publishing. Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` with Playwright Chromium installed. Commit the reviewed inputs and code together. The existing main branch Pages workflow publishes the hub and shared includes. No extra database or schedule is required.

@@ -1,0 +1,126 @@
+{
+  "retrieved": "2026-11-28",
+  "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json",
+  "places": [
+    {
+      "name": "Langley",
+      "slug": "langley",
+      "province": "British Columbia",
+      "nasa": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN%2CCLRSKY_SFC_SW_DWN&community=RE&longitude=-122.66&latitude=49.15&start=2001&end=2026&format=JSON",
+      "values": [
+        0.86273,
+        1.743245,
+        2.562855,
+        3.90625,
+        5.198055,
+        5.521175,
+        6.18761,
+        5.240705,
+        3.603745,
+        2.015125,
+        1.00534,
+        0.68167
+      ]
+    },
+    {
+      "name": "Halifax",
+      "slug": "halifax",
+      "province": "Nova Scotia",
+      "nasa": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN%2CCLRSKY_SFC_SW_DWN&community=RE&longitude=-63.58&latitude=44.65&start=2001&end=2026&format=JSON",
+      "values": [
+        1.4121,
+        2.295875,
+        3.552585,
+        4.47219,
+        5.13494,
+        5.52774,
+        5.449345,
+        5.07682,
+        4.122755,
+        2.642575,
+        1.548045,
+        1.142845
+      ]
+    },
+    {
+      "name": "Winnipeg",
+      "slug": "winnipeg",
+      "province": "Manitoba",
+      "nasa": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN%2CCLRSKY_SFC_SW_DWN&community=RE&longitude=-97.14&latitude=49.9&start=2001&end=2026&format=JSON",
+      "values": [
+        1.51011,
+        2.803885,
+        3.980545,
+        4.90818,
+        5.53723,
+        5.94649,
+        6.266035,
+        5.133915,
+        3.71193,
+        2.21313,
+        1.2928,
+        0.996725
+      ]
+    },
+    {
+      "name": "Calgary",
+      "slug": "calgary",
+      "province": "Alberta",
+      "nasa": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN%2CCLRSKY_SFC_SW_DWN&community=RE&longitude=-114.07&latitude=51.05&start=2001&end=2026&format=JSON",
+      "values": [
+        1.16075,
+        2.19782,
+        3.4862,
+        4.490615,
+        5.34491,
+        5.817325,
+        6.296375,
+        5.197115,
+        3.641385,
+        2.284595,
+        1.22965,
+        0.876165
+      ]
+    },
+    {
+      "name": "Montréal",
+      "slug": "montreal",
+      "province": "Quebec",
+      "nasa": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN%2CCLRSKY_SFC_SW_DWN&community=RE&longitude=-73.57&latitude=45.5&start=2001&end=2026&format=JSON",
+      "values": [
+        1.45075,
+        2.376865,
+        3.55833,
+        4.429455,
+        5.256095,
+        5.758745,
+        5.768385,
+        5.062905,
+        3.96758,
+        2.34352,
+        1.438885,
+        1.039805
+      ]
+    },
+    {
+      "name": "Toronto",
+      "slug": "toronto",
+      "province": "Ontario",
+      "nasa": "https://power.larc.nasa.gov/api/temporal/monthly/point?parameters=ALLSKY_SFC_SW_DWN%2CCLRSKY_SFC_SW_DWN&community=RE&longitude=-79.38&latitude=43.65&start=2001&end=2026&format=JSON",
+      "values": [
+        1.430325,
+        2.13297,
+        3.35821,
+        4.514705,
+        5.50072,
+        6.08201,
+        6.00441,
+        5.284445,
+        4.164665,
+        2.50024,
+        1.607895,
+        1.165305
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json",
+  "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+  "retrieved": "2026-12-03",
+  "station": "CHO_SD",
+  "dates": [
+    "2022-08-18",
+    "2024-08-16"
+  ],
+  "pairs": [
+    {
+      "depth": 0,
+      "temperature": [
+        23.9,
+        23.7
+      ],
+      "oxygen": [
+        8.05,
+        6.97
+      ]
+    },
+    {
+      "depth": 1,
+      "temperature": [
+        23.8,
+        23.6
+      ],
+      "oxygen": [
+        8,
+        6.69
+      ]
+    },
+    {
+      "depth": 2,
+      "temperature": [
+        23.8,
+        23.6
+      ],
+      "oxygen": [
+        7.96,
+        6.88
+      ]
+    },
+    {
+      "depth": 3,
+      "temperature": [
+        23.8,
+        23.6
+      ],
+      "oxygen": [
+        7.98,
+        6.82
+      ]
+    },
+    {
+      "depth": 4,
+      "temperature": [
+        23.8,
+        23.6
+      ],
+      "oxygen": [
+        7.95,
+        6.12
+      ]
+    },
+    {
+      "depth": 5,
+      "temperature": [
+        23.8,
+        23.3
+      ],
+      "oxygen": [
+        7.94,
+        6.96
+      ]
+    },
+    {
+      "depth": 6,
+      "temperature": [
+        23.7,
+        21.8
+      ],
+      "oxygen": [
+        7.95,
+        6.2
+      ]
+    },
+    {
+      "depth": 7,
+      "temperature": [
+        23.7,
+        17.9
+      ],
+      "oxygen": [
+        7.92,
+        5.89
+      ]
+    },
+    {
+      "depth": 8,
+      "temperature": [
+        23.7,
+        15
+      ],
+      "oxygen": [
+        7.81,
+        7.06
+      ]
+    },
+    {
+      "depth": 9,
+      "temperature": [
+        23.7,
+        13.3
+      ],
+      "oxygen": [
+        7.73,
+        7.46
+      ]
+    },
+    {
+      "depth": 10,
+      "temperature": [
+        23.6,
+        12
+      ],
+      "oxygen": [
+        7.65,
+        5.36
+      ]
+    },
+    {
+      "depth": 11,
+      "temperature": [
+        23.5,
+        11.3
+      ],
+      "oxygen": [
+        7.33,
+        2.32
+      ]
+    },
+    {
+      "depth": 11.5,
+      "temperature": [
+        21.3,
+        11.3
+      ],
+      "oxygen": [
+        1.14,
+        2.33
+      ]
+    }
+  ]
+}

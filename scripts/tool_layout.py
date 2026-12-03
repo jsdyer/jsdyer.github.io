@@ -1,4 +1,5 @@
 """Bundle shared navigation for existing tool includes and UI-only pages."""
+import curiosity
 import json
 import re
 
@@ -42,7 +43,9 @@ def write_layout(stage, root, tools):
         if topic != item["topic"]:
             raise ValueError("Inconsistent discovery topic")
         cards.append([key, item["fact"]])
-    payload = json.dumps(dict(settings=settings, tools=ids, groups=groups), ensure_ascii=False, separators=(",", ":"))
+    stories = {item.tool: dict(label=item.title, href=curiosity.href(key))
+               for key, item in curiosity.EXHIBITS.items() if item.tool in ids}
+    payload = json.dumps(dict(settings=settings, tools=ids, stories=stories, groups=groups), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:
         raise ValueError("Missing shared layout placeholder")

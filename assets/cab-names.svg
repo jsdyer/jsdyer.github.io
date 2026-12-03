@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176">
+ <defs><pattern id="lines" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M0 20V0h20" fill="none" stroke="#fff" opacity=".24"/></pattern></defs>
+ <path fill="#52887b" d="M0 0h480v176H0z"/><path fill="url(#lines)" d="M0 0h480v176H0z"/>
+ <g font-family="Georgia,serif" text-anchor="middle">
+  <g transform="rotate(-15 102 104)"><rect x="-15" y="38" width="232" height="154" rx="4" fill="#f7bb95"/><text x="68" y="122" font-size="34" fill="#692e2d">Marie</text><path d="M14 65h173M14 143h173" stroke="#994635"/></g>
+  <g transform="rotate(14 382 100)"><rect x="270" y="35" width="236" height="156" rx="4" fill="#b9d4eb"/><text x="394" y="117" font-size="42" fill="#213554">Leo</text><path d="M300 61h178M300 141h178" stroke="#476586"/></g>
+  <g transform="rotate(-4 240 100)"><rect x="121" y="15" width="242" height="164" rx="5" fill="#193936" opacity=".32"/><rect x="118" y="9" width="242" height="164" rx="4" fill="#fff4d6"/><rect x="126" y="17" width="226" height="148" rx="2" fill="none" stroke="#c49b58"/>
+   <text x="239" y="53" font-family="sans-serif" letter-spacing="4" font-size="12" fill="#71542e">MY NAME</text>
+   <text x="239" y="109" font-size="52" font-style="italic" fill="#213f37">Jennifer</text>
+   <path d="M156 138h62m42 0h62" stroke="#c49b58"/><path fill="#ae6329" d="m239 126 3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+ </g>
+</svg>

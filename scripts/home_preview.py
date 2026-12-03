@@ -1,5 +1,6 @@
 """Build the portable preview directory from CoolCode's existing public catalogue."""
 from hashlib import sha256
+import curiosity
 import json
 import re
 from html import escape
@@ -133,6 +134,16 @@ def write_home_preview(stage, root, categories, catalogue):
         filename = f"{stem}.{sha256(contents).hexdigest()[:12]}.{suffix}"
         (asset_dir / filename).write_bytes(contents)
         return filename
+
+    covers = []
+    for key, item in curiosity.EXHIBITS.items():
+        name = f"cab-{key}.svg"
+        cover = save_versioned(name, (root / "assets" / name).read_bytes())
+        covers.append(f'<a class="visual-card" href="{urljoin(ORIGIN, curiosity.href(key))}">'
+                      f'<img loading="lazy" src="./assets/{cover}" alt="" width="480" height="176">'
+                      f'<span class="visual-text"><small>{escape(item.action)}</small>'
+                      f'<strong>{escape(item.title)}</strong></span></a>')
+    page = page.replace("{{CABINET}}", "".join(covers))
 
     write_community(preview, root, tools, EXHIBITS, save_versioned)
 

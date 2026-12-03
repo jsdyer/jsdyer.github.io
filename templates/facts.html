@@ -15,14 +15,15 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/coolcode.css?v=8">
   <link rel="stylesheet" href="/assets/facts.css">
-  <script type="module" src="/assets/facts.mjs"></script>
+  <link rel="stylesheet" href="/assets/curiosity.css">
+  {{PAGE_ASSETS}}
   <noscript><style>#quiz-loading{display:none}</style></noscript>
 </head>
 <body class="fact-site">
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast"><div class="wrap mast-inner">
     <a class="wordmark" href="/" aria-label="CoolCode.ca home"><span aria-hidden="true" class="mark">&gt;_</span>CoolCode<span class="domain">.ca</span></a>
-    <nav aria-label="Site"><a href="/#workbench">Tool catalogue</a><a href="/facts/"{{BROWSE_CURRENT}}>Interesting facts</a><a href="/facts/quiz/"{{QUIZ_CURRENT}}>Data quiz</a></nav>
+    <nav aria-label="Site"><a href="/#workbench">Tool catalogue</a><a href="/facts/"{{BROWSE_CURRENT}}>Interesting facts</a><a href="/facts/quiz/"{{QUIZ_CURRENT}}>Data quiz</a>{{CABINET_NAV}}</nav>
   </div></header>
   <main id="main">{{CONTENT}}</main>
   <footer class="fact-footer"><div class="wrap"><a href="/">CoolCode.ca</a><a href="/datasets/">Explore the datasets</a><a href="/report/">Report a data problem</a></div></footer>

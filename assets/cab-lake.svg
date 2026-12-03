@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176">
+ <defs>
+  <linearGradient id="water" x2="0" y2="1"><stop stop-color="#5ad4cc"/><stop offset=".42" stop-color="#157691"/><stop offset="1" stop-color="#092e52"/></linearGradient>
+  <path id="pine" d="M0 0 10-15H6l9-15h-4l9-19 9 19h-4l9 15h-4L40 0Z"/>
+  <path id="fish" d="M0 0q13-12 30 0-17 12-30 0l-9 6V-6z"/>
+ </defs>
+ <path fill="#ffdfaa" d="M0 0h480v176H0z"/><circle cx="316" cy="34" r="24" fill="#fff6cf"/>
+ <path fill="#477878" d="M0 19Q65 7 168 42T370 33Q441 5 480 16v50H0"/>
+ <g fill="#124957"><use href="#pine" y="48"/><use href="#pine" x="27" y="57"/><use href="#pine" x="54" y="68"/><use href="#pine" x="373" y="62"/><use href="#pine" x="402" y="48"/><use href="#pine" x="437" y="53"/></g>
+ <path fill="url(#water)" d="M0 51h480v125H0z"/>
+ <path fill="#d7fff0" opacity=".15" d="m283 51-114 125h51l77-125m11 0-68 125h13l62-125m10 0-32 125h98L346 51"/>
+ <path d="M0 52h480m-201 6h48m-33 6h56m-49 6h12M101 59h74" stroke="#e4fff0" stroke-width="2"/>
+ <path d="M147 47h92l-12 9h-67z" fill="#b74924"/><path d="M210 48V29l11 11h-10" fill="#173946"/>
+ <path d="M189 56v85" stroke="#fff8c5" stroke-dasharray="3 4" stroke-width="2"/><circle cx="189" cy="141" r="6" fill="#ffcf68"/><circle cx="189" cy="141" r="12" stroke="#ffcf68" fill="none"/>
+ <g fill="#082c46"><use href="#fish" x="281" y="113"/><use href="#fish" transform="translate(252 97) scale(.65)"/><use href="#fish" transform="translate(252 127) scale(.5)"/><path d="m0 128 67 33 91 15H0m480-53-71 35-94 18h165"/></g>
+</svg>

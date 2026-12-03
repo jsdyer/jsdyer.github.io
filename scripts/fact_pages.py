@@ -1,5 +1,6 @@
 """Generate CoolCode's source-linked facts library from reviewed, offline snapshot results."""
 from html import escape
+import curiosity
 import json
 import re
 import shutil
@@ -90,7 +91,7 @@ def read_collections(root):
     for source_file in sorted((root / "facts/data").glob("*.json")):
         slug = source_file.stem
         records = json.loads(source_file.read_text(encoding="utf-8"))
-        if not SLUG.fullmatch(slug) or slug in {"quiz", "inputs"} or not isinstance(records, list) or not records:
+        if not SLUG.fullmatch(slug) or slug in {"quiz", "inputs", "try"} or not isinstance(records, list) or not records:
             raise ValueError(f"Invalid or empty facts collection: {source_file.name}")
         for row in records:
             validate(row, seen, root)
@@ -215,7 +216,7 @@ def topic_description(slug, rows):
     return TOPIC_DESCRIPTIONS.get(slug, f"Explore {rows[0]['topic'].lower()} through the records.")
 
 
-def landing(collections, featured):
+def landing(collections, featured, shelf=""):
     total = sum(len(rows) for rows in collections.values())
     intro = f"Explore {total} findings across {len(collections)} subjects. Follow any fact back to the tool and original records, or try a five-question quiz."
     head = section_head("Interesting facts", intro, quiz_action("/facts/quiz/", "Take the quiz"))
@@ -232,18 +233,18 @@ def landing(collections, featured):
       <label for="library-query">Search all facts</label>
       <input id="library-query" type="search" autocomplete="off" placeholder="Try Halifax, salmon or a tool name">
       <p id="library-count" role="status"></p><ul id="library-matches"></ul></section>'''
-    return head + '<div class="wrap content">' + search + featured_panel(featured) + (
+    return head + '<div class="wrap content">' + search + shelf + featured_panel(featured) + (
         '<section class="collections" aria-labelledby="subject-heading"><h2 id="subject-heading">'
         'Browse by subject</h2><div class="collection-grid">' + "".join(cards) + '</div></section>'
         + (credits("lights") if "lights" in collections else "") + '</div>')
 
 
-def topic_page(slug, rows):
+def topic_page(slug, rows, related=""):
     title = rows[0]["topic"]
     head = section_head(title, topic_description(slug, rows),
                         quiz_action(f"/facts/quiz/?topic={slug}", "Quiz me on this subject"))
     return head + f'''<div class="wrap content">
-      <nav class="trail" aria-label="Breadcrumb">{anchor('/facts/', 'All interesting facts')} <span aria-hidden="true">/</span> {escape(title)}</nav>
+      <nav class="trail" aria-label="Breadcrumb">{anchor('/facts/', 'All interesting facts')} <span aria-hidden="true">/</span> {escape(title)}</nav>{related}
       <section aria-labelledby="fact-list-heading"><div class="list-top"><div>
         <h2 id="fact-list-heading">Findings</h2><p id="fact-count" role="status">{len(rows)} facts</p></div>
         <div data-fact-search hidden><label for="fact-search">Search this subject</label>
@@ -321,20 +322,29 @@ def write_fact_pages(stage, root):
     (pages / "discovery.json").write_text(feed, encoding="utf-8")
     template = (root / "templates/facts.html").read_text(encoding="utf-8")
 
-    def write(path, title, description, content):
+    cabinet = (root / "facts/experiences").is_dir()
+
+    def write(path, title, description, content, interactive=False, exhibit=None):
+        assets = '' if interactive else '<script type="module" src="/assets/facts.mjs"></script>'
+        if exhibit:
+            assets += (f'<link rel="stylesheet" href="/assets/try-{exhibit}.css">'
+                       f'<script type="module" src="/assets/try-{exhibit}.mjs"></script>')
         route = "/facts/" + (path + "/" if path else "")
         replacements = {"TITLE": escape(title), "DESCRIPTION": escape(description), "CANONICAL": ORIGIN + route,
                         "BROWSE_CURRENT": ' aria-current="page"' if not path else "",
                         "QUIZ_CURRENT": ' aria-current="page"' if path == "quiz" else "",
-                        "CONTENT": content}
+                        "CONTENT": content, "PAGE_ASSETS": assets,
+                        "CABINET_NAV": ('<a href="/facts/try/">Curiosity Cabinet</a>' if cabinet else '')}
         page = re.sub(r"{{([A-Z_]+)}}", lambda match: replacements[match[1]], template)
         directory = pages / path
-        directory.mkdir(exist_ok=True)
+        directory.mkdir(parents=True, exist_ok=True)
         (directory / "index.html").write_text(page, encoding="utf-8")
 
     lead = next((row for row in bank if row["id"] == "lakes-williams-step"), bank[0])
     sample = bank[-1]
-    write("", "Interesting facts from public data · CoolCode", "Discover surprising facts about Canada, from lake temperatures and earthquakes to elections and music. Check the source or try a five-question quiz.", landing(collections, lead))
+    write("", "Interesting facts from public data · CoolCode", "Discover surprising facts about Canada, from lake temperatures and earthquakes to elections and music. Check the source or try a five-question quiz.", landing(collections, lead, curiosity.shelf() if cabinet else ""))
     write("quiz", "Public data quiz · Five questions with verified answers · CoolCode", "Test your knowledge with five questions based on actual measurements and published records. Every answer links to the figures and their original source.", quiz_page(collections, sample))
     for slug, rows in collections.items():
-        write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows))
+        write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows, curiosity.related(slug) if cabinet else ""))
+    if cabinet:
+        curiosity.publish(root, write, collections)

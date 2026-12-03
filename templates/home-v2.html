@@ -193,12 +193,16 @@
             <label for="tool-search">Find a tool</label>
             <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
           </form>
-          <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a>
+          <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
         </div>
       </section>
       <div class="conversation"><span>Have a question or an idea?</span>
         <a id="discuss-view" href="/v2/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a>
         <button type="button" data-print>Print visual</button><small>Community preview · Saved in this browser</small></div>
+      <section class="shelf cabinet-preview" aria-labelledby="cabinet-title">
+        <div class="shelf-heading"><h2 id="cabinet-title">The Curiosity Cabinet</h2><a href="https://coolcode.ca/facts/try/">Explore →</a></div>
+        <div class="visual-row">{{CABINET}}</div>
+      </section>
       <section id="visual-tools" class="shelf" aria-labelledby="shelf-title">
         <div class="shelf-heading"><h2 id="shelf-title">A closer look</h2><a href="https://coolcode.ca/topics/visual-data-tools/">View the gallery</a></div>
         <div class="visual-row"><a class="visual-card" href="https://coolcode.ca/torontofireplates/results/front-street-rail-yards/"><img src="./assets/photos/torontofireplates.webp" alt="" width="480" height="270"><span class="visual-text"><small>Toronto · Fire insurance maps</small><h3>Toronto’s rail yards, 1884 and 1890</h3></span></a>

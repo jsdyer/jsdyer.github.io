@@ -18,6 +18,7 @@ from buttons_browser import check_buttons
 from modes_browser import check_modes
 from retro_browser import check_retro
 from facts_browser import check_facts
+from curiosity_browser import check_curiosity
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
@@ -202,6 +203,7 @@ def main():
             check_protocols(browser,url)
             check_archive_shelf(browser,url,screenshots)
             check_facts(browser, url)
+            check_curiosity(browser, url)
             assert not errors, errors
             browser.close()
         print("Browser checks passed: search, clear, theme, mobile, local pages and no-JS catalogue")

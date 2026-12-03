@@ -1,0 +1,74 @@
+"""End-to-end checks using only the bundled examples, including keyboard and print."""
+from urllib.parse import urljoin
+from playwright.sync_api import expect
+
+
+def check_curiosity(browser, base):
+    start = base + "/facts/try/"
+    page = browser.new_page(viewport={"width": 320, "height": 760}, reduced_motion="reduce")
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+
+    def fits():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), page.url
+
+    try:
+        page.goto(start)
+        fits()
+        assert page.locator('.cab-card img').evaluate_all('images => images.length === 4 && images.every(i => i.naturalWidth)')
+        for key in ("sunlight", "names", "votes", "lake"):
+            assert page.locator(f'.cab-card[href="/facts/try/{key}/"]').count() == 1
+        page.goto(start + "votes/")
+        assert page.locator('#vote-riding option').count() == 343
+        page.click('#vote-tie')
+        expect(page.locator('#vote-status')).to_contain_text('tie')
+        page.click('#vote-flip')
+        link = page.get_attribute('#vote-share', 'href')
+        assert 'moved=3' in link
+        page.goto(urljoin(page.url, link))
+        expect(page.locator('#vote-status')).to_contain_text('leads by 2')
+        assert '35118' in page.get_attribute('#vote-record', 'href')
+        fits()
+        page.goto(start + "sunlight/")
+        page.select_option('#sun-a', 'calgary')
+        page.locator('[data-sun-month="11"]').press("Enter")
+        assert 'month=12' in page.get_attribute('#sun-link', 'href')
+        assert 'calgary' in page.get_attribute('#sun-share', 'href')
+        page.click('#sun-play')
+        expect(page.locator('#sun-play')).to_have_text('Stop')
+        page.click('#sun-play')
+        fits()
+        page.goto(start + "lake/")
+        page.click('#lake-reveal')
+        expect(page.locator('#lake-result')).to_contain_text('11.6')
+        page.select_option('#lake-metric', 'oxygen')
+        page.locator('#lake-depth').press('End')
+        link = page.get_attribute('#lake-record', 'href')
+        assert 'depth=11.5' in link and 'metric=oxygen' in link
+        fits()
+        page.click('#lake-reset')
+        expect(page.locator('#lake-guess')).to_be_visible()
+        page.goto(start + "names/")
+        page.locator('#nw-year').press('Home')
+        page.click('#nw-peak')
+        expect(page.locator('#nw-year')).to_have_value('1975')
+        page.locator('#nw-examples button').filter(has_text='Jeffrey').click()
+        expect(page.locator('#nw-year')).to_have_value('1981')
+        assert 'jeffrey' in page.get_attribute('#nw-record', 'href').lower()
+        fits()
+        page.emulate_media(media='print')
+        expect(page.locator('#nw-printout')).to_be_visible()
+        expect(page.locator('.cab-next')).to_be_hidden()
+        assert not errors, errors
+    finally:
+        page.close()
+
+    plain = browser.new_page(java_script_enabled=False)
+    try:
+        for key, selector in [('lake', '#lk-evidence'), ('votes', '#vote-record'),
+                              ('sunlight', '#sun-link'), ('names', '#nw-record')]:
+            plain.goto(start + key + '/')
+            expect(plain.locator(selector)).to_be_visible()
+            assert plain.locator('.cab-next .cab-card').count() == 3
+    finally:
+        plain.close()

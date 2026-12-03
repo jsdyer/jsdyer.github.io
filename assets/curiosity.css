@@ -1,0 +1,38 @@
+/* The illustrated covers are invitations. The measurements live inside each story. */
+.fact-site .cab-story,.fact-site .cab-index { width:min(1080px,92%); padding-bottom:3rem }
+.cab-index,.cab-intro { padding-top:clamp(1.2rem,3vw,2.5rem) }
+.cab-intro { margin-bottom:1.4rem }
+.cab-intro>a,.cab-after a,.cab-related,.cab-shelf h2 a { color:#25533e; text-decoration:underline; text-underline-offset:.22em }
+.cab-intro h1,.cab-index h1 { font:600 clamp(2rem,5vw,3.7rem)/1.06 Georgia,serif; letter-spacing:-.045em; margin:.45em 0 .25em }
+.cab-index h1 { font-size:clamp(2.6rem,6vw,4.6rem); margin-top:.14em }
+.cab-index>p,.cab-intro>p { max-width:68ch; font-size:1.08rem }
+.cab-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; margin-top:1.5rem }
+.fact-site main a.cab-card { text-decoration:none }
+.cab-card { display:flex; flex-direction:column; border-radius:.65rem; background:#fffef8; overflow:hidden; border:1px solid #c9c9b7; color:#162d23 }
+.cab-card img { display:block; width:100%; height:auto }
+.cab-copy { display:grid; gap:.4rem; padding:1.15rem 1.35rem 1.4rem }
+.cab-copy small,.cab-index .cab-kicker { font:700 .8rem/1.4 var(--mono); text-transform:uppercase; letter-spacing:.06em; color:#315b49 }
+.cab-copy strong,.cab-next h2,.cab-shelf h2 { font:600 clamp(1.4rem,2.6vw,2rem)/1.12 Georgia,serif; letter-spacing:-.028em }
+.cab-copy small::after { content:" →" }
+.cab-card:hover { text-decoration:none; border-color:#305940; box-shadow:0 3px 0 #305940 }
+.cab-card:is(:hover,:focus-visible) strong { text-decoration:underline; text-underline-offset:.15em }
+.cab-after { display:flex; flex-wrap:wrap; gap:.7rem 1.6rem; margin:2rem 0; padding:1rem 0; border-block:1px solid #bcc4b8 }
+.cab-next .cab-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.cab-shelf { margin-bottom:2rem }
+.cab-shelf .cab-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; margin-top:1rem }
+.cab-shelf .cab-copy>span { display:none }
+.cab-shelf .cab-copy,.cab-next .cab-copy { padding:.9rem }
+.cab-shelf strong,.cab-next strong { font-size:1.32rem }
+.cab-related { display:inline-block; margin:0 0 1.4rem; font-weight:700 }
+@media(max-width:850px){.cab-shelf .cab-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }}
+@media(max-width:680px){
+ .cab-index .cab-grid,.cab-next .cab-grid { grid-template-columns:1fr }
+ .cab-shelf strong { font-size:1.12rem }
+ .cab-shelf .cab-copy { padding:.6rem; overflow-wrap:anywhere }
+ .cab-shelf small { font-size:.68rem }
+}
+@media print {
+ .cab-next,.cab-after,.cab-intro>a,.cab-shelf,.cab-related,.fact-site .mast,.fact-footer { display:none }
+ .fact-site .cab-story { width:100% }
+ .cab-card { break-inside:avoid }
+}

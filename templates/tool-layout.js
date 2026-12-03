@@ -6,7 +6,7 @@
     document.addEventListener('DOMContentLoaded', layout, {once:true});
     return;
   }
-  const {settings, groups, tools} = /*LAYOUT*/null;
+  const {settings, groups, tools, stories} = /*LAYOUT*/null;
   const path = location.pathname;
   const tool = path.split('/')[1];
   const isTool = tools.includes(tool);
@@ -66,6 +66,12 @@
   const bar = element('aside');
   bar.setAttribute('aria-label', 'Discover CoolCode');
   top.shadowRoot.append(bar);
+  if (stories[tool] && (path === '/' + tool + '/' || path === '/' + tool + '/index.html')) {
+    const story = link(stories[tool]);
+    story.className = 'announcement';
+    story.textContent = 'Try it · ' + story.textContent + ' →';
+    bar.append(story);
+  }
   if (settings.announcement) {
     const note = link(settings.announcement);
     note.className = 'announcement';

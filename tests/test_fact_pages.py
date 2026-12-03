@@ -87,7 +87,7 @@ class FactPagesTest(unittest.TestCase):
         script.write_bytes((root / "assets/tool-metrics.js").read_bytes())
         write_layout(stage, root, json.loads((root / "data/tools.json").read_text()))
         self.assertLess(len(gzip.compress(script.read_bytes())), 26 * 1024)
-        embedded = script.read_text().split("const {settings, groups, tools} = ", 1)[1]
+        embedded = script.read_text().split("const {settings, groups, tools, stories} = ", 1)[1]
         groups = json.JSONDecoder().raw_decode(embedded)[0]["groups"]
         rebuilt = [dict(topic=topic, fact=fact, href=f"/facts/{slug}/#{key}")
                    for slug, (topic, cards) in groups.items() for key, fact in cards]

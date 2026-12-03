@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176">
+ <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#452e64"/><stop offset=".55" stop-color="#ca5660"/><stop offset="1" stop-color="#ffac55"/></linearGradient></defs>
+ <path fill="url(#sky)" d="M0 0h480v176H0z"/>
+ <circle cx="240" cy="102" r="78" fill="#ffe494"/>
+ <path fill="#853950" d="m0 66 76 34 38-13 97 48 49-12 36 3 83-47 28 4 73-30v123H0"/>
+ <path fill="#392448" d="m0 93 66 24 52-8 118 43 53-7 81-26 36 3 74-41v95H0"/>
+ <path fill="#211d3e" d="m0 123 134 28 91 12 121-13 134-33v59H0"/>
+ <g fill="none" stroke="#fff3c3" stroke-opacity=".65">
+  <path id="wave" d="M0 105Q60 142 121 106T240 75T360 94T480 72"/>
+  <use href="#wave" y="7"/><use href="#wave" y="14"/><use href="#wave" y="21"/><use href="#wave" y="28"/>
+ </g>
+ <g fill="#31213d"><path d="m216 61 54-13v46h-4V61l-46 11v35h-4z"/><ellipse cx="209" cy="107" rx="12" ry="7" transform="rotate(-22 209 107)"/><ellipse cx="259" cy="95" rx="12" ry="7" transform="rotate(-22 259 95)"/></g>
+ <g fill="#ffefb1"><circle cx="69" cy="48" r="2"/><circle cx="118" cy="29" r="1.6"/><circle cx="378" cy="34" r="2"/><circle cx="412" cy="60" r="1.5"/><path d="m337 37 2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></g>
+</svg>
