@@ -2,11 +2,14 @@
 
 Only artists need Pillow, Inkscape and the Liberation Sans, Serif and Mono fonts
 (Debian packages python3-pil, inkscape and fonts-liberation). The site serves the
-checked-in exports. Add a design and timings here, then add its download links
-to v2/link/index.html. Preserve old filenames for sites embedding the buttons.
+checked-in exports. Add a design and timings to a collection module. Running this script also
+updates the wall, download links and destinations in v2/link/index.html. Preserve old filenames for sites embedding the buttons.
 Run python3 -m unittest discover -s tests -p test_button_art.py before publishing.
 """
 from functools import cache
+from html import escape
+import json
+from itertools import zip_longest
 from io import BytesIO
 from math import cos, pi, sin
 from pathlib import Path
@@ -60,6 +63,13 @@ def glyphs(text, face, width, height):
 
 
 def draw(name, frame=0, scale=1):
+    if name not in TIMINGS:
+        register()
+    if name in ART:
+        im = ART[name].draw(name, frame).convert('RGB')
+        assert im.size == xy(88,31)
+        ImageDraw.Draw(im).rectangle((0,0,im.width-1,im.height-1),outline=INK,width=6)
+        return im.resize((88*scale,31*scale), Image.Resampling.LANCZOS)
     im = Image.new('RGB', xy(88,31), WHITE)
     d = ImageDraw.Draw(im)
     t = 2*pi*frame/max(1, len(TIMINGS[name]))
@@ -265,7 +275,85 @@ def draw(name, frame=0, scale=1):
     return im.resize((88*scale,31*scale), Image.Resampling.LANCZOS)
 
 
+# Tool links come from the catalogue. A few older designs illustrate a
+# particular game or collection and have a more precise destination.
+LABELS = {'canada': 'Made in Canada',
+ 'harbour': 'Harbour Lights',
+ 'orbit': 'Explore the planets',
+ 'curiosity': 'Best viewed with curiosity',
+ 'no-ads': 'No ads',
+ 'aurora': 'Northern lights',
+ 'news': 'The CoolCode Gazette',
+ 'coffee': 'Best viewed with coffee',
+ 'wave': 'Surf the data',
+ 'terminal': 'CoolCode terminal',
+ 'atlas': 'Explore Canada',
+ 'floppy': 'Save the web',
+ 'maple': 'CoolCode.ca',
+ 'radar': 'On the radar',
+ 'eyes': 'Best viewed with eyes',
+ 'facts': 'Facts inside',
+ 'dialup': '56K and a dream',
+ 'work': 'Under construction'}
+SPECIAL = {'harbour':'/lightkeeper/play/', 'orbit':'/planetpapers/', 'facts':'/facts/'}
+
+
+def collections():
+    import buttons_sky, buttons_city, buttons_nature
+    return [('Sky & sea', buttons_sky), ('Places & history', buttons_city), ('Nature', buttons_nature)]
+
+
+def wall():
+    register()
+    catalogue = json.loads((OUT.parents[2] / 'data/tools.json').read_text())
+    urls = {t['id']: t['url'] for t in catalogue if t['access'] == 'browser'}
+    groups = [[(k, label, SPECIAL.get(k, '/'), 'CoolCode') for k, label in LABELS.items()]]
+    for group, module in collections():
+        groups.append([(k, label, urls[tool] if tool else '/', group if tool else 'CoolCode')
+                       for k, (tool, label, _) in module.DESIGNS.items()])
+    # Mix subjects so the first row also works as a sampler on a phone.
+    entries = [item for row in zip_longest(*groups) for item in row if item]
+    assert len(entries) == len(TIMINGS) and {e[0] for e in entries} == set(TIMINGS)
+    links, large, animated = [], [], []
+    for slug, label, url, group in entries:
+        assert url.startswith('/') and not url.startswith('//') and not url.startswith('/v2/')
+        label = escape(label)
+        gif = ' data-gif' if TIMINGS[slug] else ''
+        base = 'buttons/' + slug
+        links.append(f'<a href="{base}.png" download{gif} data-target="https://coolcode.ca{escape(url)}" '
+                     f'data-group="{escape(group)}"><img src="{base}.png" srcset="{base}@2x.png 2x" '
+                     f'alt="" width="88" height="31"><span>{label}</span></a>')
+        large.append(f'<a download href="{base}@2x.png">{label}</a>')
+        if gif:
+            animated.append(f'<a download href="{base}.gif">{label}</a>')
+    destinations = [f'<a href="{escape(url)}">{escape(label)}</a>' for _, label, url, _ in entries]
+    downloads = ['<h3>Where each button links</h3>', '<p>' + ' · '.join(destinations) + '</p>',
+                 '<h3>Download high-resolution PNGs</h3>', '<p>' + ' · '.join(large) + '</p>',
+                 '<h3>Download animated GIFs</h3>', '<p>' + ' · '.join(animated) + '</p>']
+    page = OUT.parent / 'index.html'
+    html = page.read_text()
+    for marker, rows in [('WALL', links), ('DOWNLOADS', downloads)]:
+        start, end = f'<!-- {marker} -->', f'<!-- /{marker} -->'
+        assert html.count(start) == html.count(end) == 1
+        html = html.split(start)[0] + start + '\n          ' + '\n          '.join(rows) + '\n          ' + end + html.split(end)[1]
+    page.write_text(html)
+
+
+ART = {}
+
+
+@cache
+def register():
+    for _, module in collections():
+        for slug, (_, _, durations) in module.DESIGNS.items():
+            if slug in TIMINGS:
+                raise ValueError('Duplicate button ' + slug)
+            ART[slug] = module
+            TIMINGS[slug] = durations
+
+
 def main():
+    wall()
     OUT.mkdir(parents=True,exist_ok=True)
     for name, durations in TIMINGS.items():
         draw(name).save(OUT / (name+'.png'), optimize=True)

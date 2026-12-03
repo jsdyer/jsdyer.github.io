@@ -38,16 +38,49 @@ def check_buttons(browser, base):
         assert 'src="orbit@2x.png"' in snippet.input_value()
         assert 'srcset="orbit.gif"' in snippet.input_value()
         assert 'width="88" height="31"' in snippet.input_value()
-        assert 'href="https://coolcode.ca/"' in snippet.input_value()
+        assert 'href="https://coolcode.ca/planetpapers/"' in snippet.input_value()
         page.locator("#motion").uncheck()
         assert "orbit.gif" not in snippet.input_value()
         with page.expect_download() as download:
             page.locator("#retina").click()
         assert download.value.suggested_filename == "orbit@2x.png"
+        # Tool-specific embeds, destination links and share URLs stay in sync.
+        page.locator("#groups").get_by_role("button", name="Places & history").click()
+        page.locator("#animated-only").check()
+        assert gallery.locator("button:visible").count() > 0
+        assert gallery.locator("button:visible").evaluate_all("""buttons =>
+            buttons.every(b => b.dataset.group === 'Places & history' && b.hasAttribute('data-gif'))""")
+        page.locator("#animated-only").uncheck()
+        halifax = gallery.locator('[data-slug="halifaxtimelens"]')
+        halifax.focus()
+        page.keyboard.press("End")
+        assert page.evaluate("document.activeElement === [...document.querySelectorAll('#gallery button:not([hidden])')].at(-1)")
+        halifax.press("Enter")
+        assert page.evaluate("document.activeElement.id") == "chosen"
+        assert page.url.endswith("#button-halifaxtimelens")
+        page.evaluate("""Object.defineProperty(navigator, 'clipboard', {
+            configurable:true, value:{writeText: async text => {window.copied=text;}}
+        })""")
+        page.locator("#permalink").click()
+        assert page.evaluate("window.copied") == page.url
+        target = "https://coolcode.ca/halifaxtimelens/"
+        assert page.locator("#visit").get_attribute("href") == target
+        assert target in snippet.input_value() and target in page.locator("#text-link").inner_text()
+        page.goto(base + "/v2/link/#button-planetpapers")
+        assert page.locator("#visit").get_attribute("href") == "https://coolcode.ca/planetpapers/"
+        page.go_back()
+        page.wait_for_selector('#gallery [data-slug="halifaxtimelens"][aria-pressed=true]')
+        page.locator("#groups").get_by_role("button", name="All", exact=True).click()
         page.set_viewport_size({"width": 320, "height": 720})
         page.locator('#gallery [data-slug="coffee"]').click()
         assert page.evaluate("document.activeElement.id") == "chosen"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#back").click()
+        assert page.evaluate("document.activeElement.dataset.slug") == "coffee"
+        page.goto(base + "/v2/link/?mode=classic#button-planetpapers")
+        assert page.locator("#visit").get_attribute("href") == "https://coolcode.ca/planetpapers/"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        assert 0 <= page.locator("#chosen").bounding_box()["y"] < 150
         assert not errors, errors
     finally:
         context.close()

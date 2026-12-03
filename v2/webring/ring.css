@@ -64,3 +64,5 @@ html[data-mode=classic] .console{border:4px inset #ddd;background:#0b2e32}
 html[data-mode=classic] :is(.controls,#list,.builder) button{color:#15152a;background:var(--chrome,#ddd);border:2px outset white;border-radius:0}
 html[data-mode=classic] :is(.controls,#list,.builder) button:active{border-style:inset}
 html[data-mode=classic] .builder :is(textarea,select){border:2px inset white;border-radius:0;color:#15152a;background:white}
+
+#neighbours{margin-bottom:1rem;font-size:.95rem}

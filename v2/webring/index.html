@@ -21,7 +21,7 @@
   <main id="main">
     <section class="ring-intro">
       <div><p class="eyebrow">Unlisted preview · A trip around Canada</p><h1>Canadian <em>Webring</em></h1></div>
-      <p>Remember following a link just to see where you’d end up? A webring connects independent sites in a loop. Every site carries the same little set of links. Keep going and you’ll come back to where you started.</p>
+      <p>Imagine finding a local history blog and clicking <strong>Next</strong> in its footer. You land on a photographer’s homepage. Another click takes you to a community radio station. Keep going and you’ll eventually get back to the blog. That loop is a webring.</p>
     </section>
     <section class="console" id="tour" hidden aria-label="Try the example ring">
       <div class="dial">
@@ -64,13 +64,16 @@
       </ol>
     </section>
     <section id="badge" class="section pair" hidden>
-      <div><h2>A little HTML for your homepage</h2>
-        <p>Choose a sample stop and try its badge. The links open the demo navigator at the neighbouring stop. The code works without a script on your page.</p>
+      <div><h2>Try a member’s badge</h2>
+        <p>Choose a site and imagine the green badge in its footer. Try <strong>Prev</strong> or <strong>Next</strong> to see its neighbours. <strong>Random</strong> skips to another member. In this demo you can read about each stop before choosing Visit.</p>
+        <p>Each member gets a permanent ID. CoolCode keeps the sites in order and looks up the neighbours when someone clicks. If a new site joins between two others, both neighbours can keep their original HTML.</p>
+        <p>A regular <a href="../link/">88 × 31 button</a> can link anywhere you like. Joining the ring also means giving visitors a way to continue around it.</p>
         <p><strong>For testing only.</strong> Keep this preview off public pages. Each participating site will get its own ID when the ring opens.</p>
       </div>
       <div class="builder">
         <label for="origin">Preview the badge from</label><select id="origin"></select>
         <div id="sample"></div>
+        <p id="neighbours" aria-live="polite"></p>
         <label for="code">Sample HTML</label><textarea id="code" rows="5" readonly spellcheck="false"></textarea>
         <button type="button" id="copy">Copy sample HTML</button> <span role="status" id="status"></span>
       </div>

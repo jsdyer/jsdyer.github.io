@@ -82,6 +82,10 @@
   const base = 'https://coolcode.ca/v2/webring/';
   function badge() {
     const id = $('origin').value;
+    const index = find(id);
+    $('neighbours').textContent = 'From ' + stops[index].title + ', Prev leads to ' +
+      stops[neighbour(index, 'prev')].title + ' and Next leads to ' +
+      stops[neighbour(index, 'next')].title + '.';
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'Canadian Webring demo');
     nav.setAttribute('style','display:inline-block;max-width:100%;text-align:center;box-sizing:border-box;border:1px solid #547e6c;border-radius:8px;background:#153d37;color:#ddf698;padding:8px 12px;font:600 14px/1.7 system-ui,sans-serif');

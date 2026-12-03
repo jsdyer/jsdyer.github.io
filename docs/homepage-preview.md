@@ -40,6 +40,22 @@ homepage stays at its original address during the trial.
   aggregate and dated offline fallback. Catalogue and fact totals come from
   each build.
 
+## Maintaining the button wall
+
+The homepage samples link directly to `/v2/link/#button-<slug>`. Keep slugs
+stable so saved links and existing embeds continue to work. For a new tool
+illustration, add the drawing and its catalogue ID, accessible label and
+frame timings in the appropriate `scripts/buttons_*.py` collection. Use an
+empty ID for a homepage design. The generator looks up public destinations
+in `data/tools.json`. Specific games and collections can override the
+homepage destination through `SPECIAL` in `scripts/button_art.py`.
+
+Run `python3 scripts/button_art.py` after changing artwork or destinations.
+Commit the PNGs, GIFs and generated sections of `v2/link/index.html` together.
+Review native-size lettering, the animation loop, the selected destination
+and both hosted and self-hosted HTML. Check a direct link on a phone and
+test the return to the wall. Use the normal build and preview checks below.
+
 ## What the twelve new exhibits cover
 
 | Route under `/v2/` | Source and scope |

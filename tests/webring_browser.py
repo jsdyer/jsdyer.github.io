@@ -29,6 +29,9 @@ def check_webring(browser, base):
         page.locator('#list button').nth(1).click()
         assert page.url == url + '#stop/' + ids[1]
         page.locator('#origin').select_option(ids[0])
+        names = page.locator('#list h3 a').all_inner_texts()
+        assert page.locator('#neighbours').inner_text() == (
+            f'From {names[0]}, Prev leads to {names[-1]} and Next leads to {names[1]}.')
         code = page.locator('#code').input_value()
         leaf = page.locator('#ring-leaf path').get_attribute('d')
         assert page.locator('#sample svg path').get_attribute('d') == leaf
