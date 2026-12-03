@@ -1,3 +1,4 @@
+from html import escape
 import json
 from pathlib import Path
 import sys
@@ -5,7 +6,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from fact_pages import read_collections, write_fact_pages
+from fact_pages import discovery_feed, read_collections, write_fact_pages
 
 
 class FactPagesTest(unittest.TestCase):
@@ -19,6 +20,8 @@ class FactPagesTest(unittest.TestCase):
         (self.root / "templates").mkdir()
         template = Path(__file__).resolve().parents[1] / "templates/facts.html"
         (self.root / "templates/facts.html").write_text(template.read_text())
+        self.selection = self.root / "facts/discovery-ids.json"
+        self.selection.write_text('["first-sample"]')
         self.record = {
             "id": "first-sample", "topic": "Samples", "title": "A exceeds B", "fact": "A reached 8 versus 5 for B.",
             "method": "Compare the two case counts.", "question": "Which case reached 8?", "options": list("ABCD"),
@@ -43,6 +46,47 @@ class FactPagesTest(unittest.TestCase):
             self.assertIn(value, proof)
         self.assertEqual((stage / "facts/inputs/edition.csv").read_bytes(),
                          (self.root / "facts/inputs/edition.csv").read_bytes())
+
+    def test_discovery_follows_edits_and_accepts_another_reviewed_id(self):
+        second = dict(self.record, id="next-sample", fact="On the two matched dates, Montréal reached 9.")
+        (self.root / "facts/data/samples.json").write_text(json.dumps([self.record, second]))
+        self.selection.write_text('["next-sample","first-sample"]')
+        stage = self.root / "dist"
+        stage.mkdir()
+        write_fact_pages(stage, self.root)
+        self.assertEqual(json.loads((stage / "facts/discovery.json").read_text()), [
+            {"topic": "Samples", "fact": second["fact"], "href": "/facts/samples/#next-sample"},
+            {"topic": "Samples", "fact": self.record["fact"], "href": "/facts/samples/#first-sample"},
+        ])
+
+    def test_discovery_rejects_missing_repeated_or_overlong_selections(self):
+        self.record["fact"] = "x" * 161
+        self.save()
+        bank = read_collections(self.root)["samples"]
+        for ids, error in [(["gone"], "Unknown"), (["first-sample"] * 2, "Duplicate"),
+                           (["first-sample"], "160 characters")]:
+            with self.subTest(ids=ids), self.assertRaisesRegex(ValueError, error):
+                self.selection.write_text(json.dumps(ids))
+                discovery_feed(self.root, bank)
+
+    def test_published_discovery_feed_is_small_and_links_to_exact_evidence(self):
+        root = Path(__file__).resolve().parents[1]
+        stage = self.root / "dist"
+        stage.mkdir()
+        write_fact_pages(stage, root)
+        payload = (stage / "facts/discovery.json").read_bytes()
+        self.assertLess(len(payload), 24 * 1024)
+        rows = {row["permalink"]: row for row in json.loads((stage / "facts/bank.json").read_text())}
+        feed = json.loads(payload)
+        self.assertEqual({item["topic"] for item in feed}, {row["topic"] for row in rows.values()})
+        for item in feed:
+            route, key = item["href"].split("#")
+            row = rows[item["href"]]
+            self.assertEqual(item["fact"], row["fact"])
+            page = (stage / route.lstrip("/") / "index.html").read_text()
+            card = page.split(f'id="{key}" data-fact-card>', 1)[1].split("</article>", 1)[0]
+            for value in (row["fact"], row["record"], row["source"], row["method"], row["snapshot"]):
+                self.assertIn(escape(value), card)
 
     def test_reject_ambiguous_answer_and_missing_snapshot(self):
         self.record["options"][-1] = "a"

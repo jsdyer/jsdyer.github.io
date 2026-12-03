@@ -1,0 +1,53 @@
+# Change the shared CoolCode header and footer
+
+Edit [data/tool-layout.json](../data/tool-layout.json) and publish the catalogue on
+main. The Pages build updates every participating tool on its next uncached load.
+You can change the fact label and link, button wording, injected commitments
+notice and footer links there. Use paths on CoolCode beginning with a slash.
+
+To post a temporary link above the fact, replace the null announcement with
+
+```json
+"announcement": {"label": "Browse the Canadian Data & Community Directory", "href": "/directory/"}
+```
+
+Set it back to null to remove it. Set showFacts to false to pause facts, use an
+empty footer list to hide that navigation, or add a catalogue ID to excludeTools
+to leave that tool's layout alone. Existing tool-specific headers, footers and
+handwritten commitments remain under their own repositories' control.
+
+## Choose discoveries
+
+Edit [the reviewed IDs](../facts/discovery-ids.json) to add or retire a card.
+Use the exact ID from a [fact record](../facts/README.md). Choose statements that
+make sense on their own, including units and dates where relevant. Each build
+copies the original wording and evidence permalink. Missing, duplicated or
+overlong entries fail the build. Each visit starts at random. Another draws
+without replacement until the deck runs out. Dismissal lasts for this page only.
+
+## Connect a page once
+
+Pages already loading `/assets/tool-metrics.js` receive the same interface in
+that bundle. Do not add a second include. For a catalogue tool page that needs
+only the interface, use
+
+```html
+<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>
+```
+
+Both versions run on top-level coolcode.ca pages. The interface loads a
+same-origin stylesheet and keeps the facts in the script, with no storage or
+measurement of its own. Keep isolated pages such as Notice Guide and the password
+checker independent. Check generated record templates as well as landing pages.
+A page without either include stays unchanged.
+
+Use an empty element with `data-coolcode-header` to choose the position, or put
+`data-no-coolcode-layout` on the body to opt out. Tool pages get the shared
+footer. The homepage and public editorial sections retain their own navigation.
+Quiz, evidence, admin and preview pages stay out of the rotation. The strip is
+excluded from search snippets and print.
+
+For deeper changes, edit [the component](../templates/tool-layout.js) and
+[its stylesheet](../assets/tool-layout.css). Run `python3 scripts/build.py`
+and `python3 tests/browser_smoke.py`. The browser test serves the built assets
+under the production origin offline. The normal local preview omits the strip.

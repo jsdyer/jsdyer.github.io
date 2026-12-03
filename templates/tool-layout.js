@@ -1,0 +1,130 @@
+// Built both on its own and into the existing shared script for older tools.
+// No storage, measurement, timers, third-party requests or HTML from records.
+(function layout() {
+  if (location.origin !== 'https://coolcode.ca' || window.top !== window) return;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', layout, {once:true});
+    return;
+  }
+  const {settings, facts, tools} = /*LAYOUT*/null;
+  const path = location.pathname;
+  const tool = path.split('/')[1];
+  const isTool = tools.includes(tool);
+  const home = path === '/' || path === '/index.html';
+  const editorial = /^\/(about|directory|field-notes|topics|datasets|results)(\/|$)/.test(path);
+  const body = document.body;
+  if (!body || (!home && !isTool && !editorial) || settings.excludeTools.includes(tool) ||
+      body.hasAttribute('data-no-coolcode-layout') || body.hasAttribute('data-cc-layout')) return;
+  body.setAttribute('data-cc-layout', '');
+
+  function element(tag, text) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    return node;
+  }
+  function link({label, href}) {
+    const a = element('a', label);
+    a.setAttribute('href', href);
+    return a;
+  }
+  function panel(tag) {
+    const host = element(tag);
+    host.hidden = true;
+    host.setAttribute('data-nosnippet', '');
+    const root = host.attachShadow({mode:'open'});
+    const css = element('link');
+    css.rel = 'stylesheet';
+    css.href = location.origin + '/assets/tool-layout.css';
+    css.referrerPolicy = 'no-referrer';
+    css.onload = () => { host.hidden = false; };
+    css.onerror = () => host.remove();
+    root.append(css);
+    return host;
+  }
+  const heading = document.querySelector('h1');
+  if (isTool && heading && settings.notice && !document.querySelector('[data-coolcode-commitments]')) {
+    const intro = heading.nextElementSibling;
+    const holder = panel('cc-notice');
+    const notice = element('small');
+    notice.setAttribute('data-coolcode-commitments', '');
+    notice.append(settings.notice.text + ' · ', link(settings.notice));
+    holder.shadowRoot.append(notice);
+    (intro?.tagName === 'P' ? intro : heading).after(holder);
+  }
+  if (isTool && settings.footer.length) {
+    const bottom = panel('cc-links');
+    const nav = element('nav');
+    nav.setAttribute('aria-label', 'Around CoolCode');
+    nav.append(...settings.footer.map(link));
+    bottom.shadowRoot.append(nav);
+    body.append(bottom);
+  }
+  if (!settings.announcement && !(settings.showFacts && facts.length)) return;
+  const top = panel('cc-discovery');
+  const bar = element('aside');
+  bar.setAttribute('aria-label', 'Discover CoolCode');
+  top.shadowRoot.append(bar);
+  if (settings.announcement) {
+    const note = link(settings.announcement);
+    note.className = 'announcement';
+    bar.append(note);
+  }
+  if (settings.showFacts && facts.length) {
+    const row = element('div');
+    row.className = 'row';
+    const brand = link(settings.header);
+    brand.className = 'brand';
+    const fact = element('a');
+    fact.className = 'fact';
+    fact.setAttribute('aria-live','polite');
+    fact.setAttribute('aria-atomic','true');
+    const next = element('button', '↻ ' + settings.shuffleLabel);
+    next.type = 'button';
+    next.title = 'Show another fact';
+    next.setAttribute('aria-label', settings.shuffleLabel + ' fact');
+    // Draw without replacement. Avoid the last card when starting a new deck.
+    let pool = [], last;
+    function draw() {
+      if (!pool.length) pool = [...facts];
+      let index = Math.floor(Math.random() * pool.length);
+      if (pool[index] === last) index = (index + 1) % pool.length;
+      const [item] = pool.splice(index, 1);
+      last = item;
+      fact.href = location.origin + item.href;
+      fact.replaceChildren(element('strong', item.topic + ' · '), item.fact + ' ',
+        element('span', settings.evidenceLabel + ' →'));
+    }
+    draw();
+    next.addEventListener('click', draw);
+    const close = element('button', '×');
+    close.type = 'button';
+    close.className = 'close';
+    close.title = 'Hide this fact';
+    close.setAttribute('aria-label', close.title);
+    close.addEventListener('click', () => {
+      const target = document.querySelector('main') || heading;
+      if (target) {
+        if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+        target.focus({preventScroll:true});
+      }
+      row.remove();
+      if (!settings.announcement) top.remove();
+    });
+    row.append(brand, fact);
+    if (facts.length > 1) row.append(next);
+    row.append(close);
+    bar.append(row);
+  }
+  const slot = document.querySelector('[data-coolcode-header]');
+  const mast = !isTool && body.querySelector(':scope > header');
+  const main = document.querySelector('main');
+  if (slot) slot.append(top);
+  else if (mast) mast.after(top);
+  else if (getComputedStyle(body).display.includes('grid') && main) main.prepend(top);
+  else {
+    const first = Array.from(body.children).find(el =>
+      !el.matches('script,style,link,noscript,template,[hidden],a[href^="#"],.skip,.skip-link,cc-links'));
+    if (first) first.before(top);
+    else body.prepend(top);
+  }
+})();

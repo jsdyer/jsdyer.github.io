@@ -5,6 +5,9 @@ projects for networking, public-data research, archiving and home labs.
 This repository contains the homepage, several browser tools, and the installable
 projects under `tools/`. Most other tools have their own repositories.
 
+Manage the [shared header, fact strip and footer](data/tool-layout.json) in one place.
+See [layout instructions](docs/shared-layout.md) for announcements and fact selection.
+
 The **catalogue** is simply the homepage's directory of tools: their names,
 descriptions, categories, requirements and links. The complete list lives in
 [data/tools.json](data/tools.json) and is displayed on [the website](https://coolcode.ca/).

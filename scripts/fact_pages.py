@@ -231,6 +231,25 @@ def quiz_page(collections, sample):
       {credits("lights") if "lights" in collections else ""}</div>'''
 
 
+def discovery_feed(root, bank):
+    """Select standalone statements without copying figures or truncating qualifications."""
+    ids = json.loads((root / "facts/discovery-ids.json").read_text(encoding="utf-8"))
+    if not isinstance(ids, list) or not ids or not all(isinstance(key, str) for key in ids):
+        raise ValueError("facts/discovery-ids.json must list reviewed fact IDs")
+    if len(set(ids)) != len(ids):
+        raise ValueError("Duplicate discovery fact ID")
+    by_id = {row["id"]: row for row in bank}
+    feed = []
+    for key in ids:
+        if key not in by_id:
+            raise ValueError(f"Unknown discovery fact ID: {key}")
+        row = by_id[key]
+        if len(row["fact"]) > 160:
+            raise ValueError(f"Discovery fact exceeds 160 characters: {key}")
+        feed.append({"topic": row["topic"], "fact": row["fact"], "href": row["permalink"]})
+    return feed
+
+
 def write_fact_pages(stage, root):
     collections = read_collections(root)
     pages = stage / "facts"
@@ -244,6 +263,8 @@ def write_fact_pages(stage, root):
                 destination.parent.mkdir(exist_ok=True)
                 shutil.copyfile(root / relative, destination)
     (pages / "bank.json").write_text(json.dumps(bank, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    feed = json.dumps(discovery_feed(root, bank), ensure_ascii=False, separators=(",", ":"))
+    (pages / "discovery.json").write_text(feed, encoding="utf-8")
     template = (root / "templates/facts.html").read_text(encoding="utf-8")
 
     def write(path, title, description, content):

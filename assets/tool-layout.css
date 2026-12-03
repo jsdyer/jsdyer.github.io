@@ -1,0 +1,44 @@
+:host {
+  all: initial; display: block; grid-column: 1 / -1; min-width: 0; width: 100%;
+  flex: none; box-sizing: border-box; background: #17251f; color: #f6f6eb;
+  font: 15px/1.45 system-ui, sans-serif; text-align: left; overflow-wrap: anywhere;
+}
+:host([hidden]) { display: none !important }
+* { box-sizing: border-box }
+.row, nav, .announcement {
+  max-width: 1200px; margin: auto; padding: 9px clamp(12px, 3vw, 32px);
+}
+.row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px }
+a { color: inherit; text-underline-offset: 3px }
+.brand, nav a:first-child { color: #c4ed89; font-weight: 750 }
+.brand { font-size: 14px }
+.brand::before { content: '✦'; margin-right: 7px }
+.fact, nav a { text-decoration: none }
+.fact strong { color: #c4ed89; font-size: 14px }
+.fact span { display: inline-block; text-decoration: underline; font-weight: 600; margin-left: 4px; font-size: 14px }
+a:hover { color: #c4ed89; text-decoration: underline }
+button {
+  font: 600 14px/1 system-ui, sans-serif; cursor: pointer; color: inherit;
+  background: transparent; border: 1px solid #85998c; border-radius: 20px;
+  padding: 0 14px; min-height: 36px;
+}
+.close { border: 0; padding: 0; width: 36px; font-size: 22px; font-weight: 400; grid-column: 4 }
+button:hover { background: #33483d }
+:focus-visible { outline: 3px solid #ffcc68; outline-offset: 2px }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; padding-block: 18px }
+nav a { padding-block: 7px }
+.announcement { display: block }
+@media (max-width: 700px) {
+  .row { grid-template-columns: 1fr auto 36px; gap: 5px; padding-block: 6px 12px }
+  .fact { grid-row: 2; grid-column: 1 / -1 }
+  .close { grid-column: 3 }
+  button { min-height: 40px }
+}
+@media print { :host { display: none !important } }
+:host(cc-notice) {
+  width: fit-content; max-width: 100%; margin-block: 10px;
+  background: #eef2e9; color: #25372e; border-radius: 5px; padding: 4px 9px;
+}
+small { font-size: 13px }
+small a:hover { color: #174724 }
+small a:focus-visible { outline-color: #174724 }

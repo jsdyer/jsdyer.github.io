@@ -2,6 +2,12 @@
 
 The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry has a stable fragment on its subject page, a calculation, a dated input edition, a CoolCode record and the original publisher. The quiz draws its questions and answers from those same entries. A mixed five-question set visits each available subject before drawing from it again.
 
+## Choose facts for the shared page header
+
+Edit `facts/discovery-ids.json` to rotate the selection. Use an existing reviewed ID once. Pick statements that make sense without their card title, keep each to 160 characters and include each subject. Keep dates, coverage and units in the original finding. When replacing a source edition, review these selections too.
+
+Run `python3 -m unittest discover -s tests -p test_fact_pages.py` and `python3 scripts/build.py`. The build writes `/facts/discovery.json` from those IDs. Each entry contains the original `topic` and `fact`, plus an `href` to the exact evidence card. Check a link in the local preview and publish the hub through its usual Pages workflow. Tools using the shared header pick up the new selection as caches refresh. No separate copy of the text or figures needs editing.
+
 ## Reproduce an edition
 
 Run these commands from the hub root with Python 3. The ordinary site build only reads the reviewed JSON in `facts/data/`. Source collection takes place separately.

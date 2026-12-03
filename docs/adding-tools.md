@@ -213,6 +213,8 @@ that an application or its data is correct.
 
 Use the catalogue ID as the first path segment for a browser tool (for example, `/nightfinder/`). The standalone template build adds the shared `/assets/tool-metrics.js` script and the `/report/?tool=ID` link. For a custom build, include the script once with `defer` and add the issue link to the published HTML. The counter reads the ID from the URL. Check the deployed page as well as its catalogue entry.
 
+The same include supplies the [shared header, fact strip and footer](shared-layout.md). Check generated record pages too. The layout guide covers the interface-only include for pages without measurement.
+
 The production `coolcode-visitor-api` Worker accepts the generated catalogue ID list. Run `scripts/sync_operations.py`, deploy `services/cloudflare-visitor/worker.js` using its documented content-only deployment, and verify `scripts/check_live_registry.py`. Do not edit a second array in the dashboard. The same IDs validate visits and private issues. Install-only listings can receive issues; external installation guides do not produce CoolCode pageviews.
 
 To verify, open the new browser tool with counting enabled and inspect the `POST /event` request for a successful response. Sign in to the owner dashboard and search Tool traffic for the tool. A catalogue listing alone does not confirm that the collector accepts its events.
