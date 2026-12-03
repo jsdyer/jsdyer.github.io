@@ -8,7 +8,7 @@ The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry
 
 Edit `facts/discovery-ids.json` to rotate the selection. Use an existing reviewed ID once. Pick statements that make sense without their card title, keep each to 160 characters and include each subject. Keep dates, coverage and units in the original finding. When replacing a source edition, review these selections too.
 
-Run `python3 -m unittest discover -s tests -p test_fact_pages.py` and `python3 scripts/build.py`. The build writes `/facts/discovery.json` from those IDs. Each entry contains the original `topic` and `fact`, plus an `href` to the exact evidence card. Check a link in the local preview and publish the hub through its usual Pages workflow. Tools using the shared header pick up the new selection as caches refresh. No separate copy of the text or figures needs editing.
+Run `python3 -m unittest discover -s tests -p test_fact_pages.py` and `python3 scripts/build.py`. The build writes `/facts/discovery.json` from those IDs. The shared scripts group entries by subject to save space and reconstruct those same links locally. Each feed entry contains the original `topic` and `fact`, plus an `href` to the exact evidence card. Check a link in the local preview and publish the hub through its usual Pages workflow. Tools using the shared header pick up the new selection as caches refresh. No separate copy of the text or figures needs editing.
 
 ## Reproduce an edition
 
@@ -16,6 +16,13 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 
 | Collection | Check the saved facts |
 | --- | --- |
+| Nova Scotia bridge inspections | `python3 facts/miners/bridges.py --check` with optional `--checkout PATH` to Bridge Ledger. |
+| Federal elections | `python3 facts/miners/elections.py --check` with optional `--checkout PATH` to Ballot History. |
+| Halifax lakes | `python3 facts/miners/lakes.py --check` with optional `--checkout PATH` to Lake Profiles. |
+| Museums and heritage | `python3 facts/miners/museums.py --check` with optional `--checkout PATH` to Museum Atlas. |
+| Canadian music | `python3 facts/miners/music.py --check` with optional `--checkout PATH` to CanCon Atlas. |
+| Earthquakes | `python3 facts/miners/quakes.py --check` with optional `--checkout PATH` to Quake Echo. |
+| Solar energy | `python3 facts/miners/sunlight.py --check` with optional `--checkout PATH` to Sun Ledger. |
 | Population by age | `python3 facts/miners/ages.py --check` with optional `--checkout PATH` to Census Lens. |
 | Airport traffic | `python3 facts/miners/airports.py --check` with optional `--checkout PATH` to Terminal Pulse. |
 | Federal paper cheques | `python3 facts/miners/cheques.py --check` with optional `--checkout PATH` to Paper Cheque Trail. |

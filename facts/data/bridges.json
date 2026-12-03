@@ -1,0 +1,318 @@
+[
+  {
+    "id": "bridges-dillmans",
+    "topic": "Nova Scotia bridge inspections",
+    "title": "A five-point jump at Dillmans",
+    "fact": "Halifax County’s Dillmans bridge went from 4 to 9 out of 9 on detailed inspections in 2016 and 2021, reaching the top of the scale.",
+    "question": "How many points did the detailed inspection rating rise at Dillmans in Halifax County from 2016 to 2021?",
+    "answer": "5",
+    "options": [
+      "3",
+      "1",
+      "5",
+      "7"
+    ],
+    "method": "Subtract the earlier Level 2 score from the later one. The two scores alone cannot explain the change. These finalised ratings describe the inspection dates only.",
+    "evidence": [
+      {
+        "label": "DILLMANS(SIBLEY'S) (HFX074) · 2016-06-22",
+        "value": "detailed · 4/9 · 2020 release, p. 113",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=113"
+      },
+      {
+        "label": "DILLMANS(SIBLEY'S) (HFX074) · 2021-11-21",
+        "value": "detailed · 9/9 · 2023 release, p. 100",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=100"
+      }
+    ],
+    "record": "https://coolcode.ca/bridgeledger/bridges/hfx074/",
+    "source": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=100",
+    "publisher": "Nova Scotia Public Works",
+    "snapshot": "Bridge Ledger · 2020 and 2023 releases · checked 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/bridgeledger/b4ba98cfdfb38b42817c99639db04d4aa94396aa/web/data/edition.json"
+  },
+  {
+    "id": "bridges-three-on-the-same-day",
+    "topic": "Nova Scotia bridge inspections",
+    "title": "Three bridges on the same two days",
+    "fact": "Shad Bay, Slaunwhite and Terrence Bay in Halifax County all earned Good on general bridge inspections on the same two days, June 25, 2019 and May 27, 2022.",
+    "question": "Which general rating did Shad Bay, Slaunwhite and Terrence Bay share on both June 25, 2019 and May 27, 2022?",
+    "answer": "Good",
+    "options": [
+      "Poor",
+      "They differed",
+      "Fair",
+      "Good"
+    ],
+    "method": "Match the dates across the three structure IDs. All six Level 1 entries carry code 3, meaning Good. These finalised ratings describe the inspection dates only.",
+    "evidence": [
+      {
+        "label": "SHAD BAY (HFX146) · 2019-06-25",
+        "value": "general · Good · 2020 release, p. 116",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=116"
+      },
+      {
+        "label": "SHAD BAY (HFX146) · 2022-05-27",
+        "value": "general · Good · 2023 release, p. 103",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=103"
+      },
+      {
+        "label": "SLAUNWHITE (HFX147) · 2019-06-25",
+        "value": "general · Good · 2020 release, p. 116",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=116"
+      },
+      {
+        "label": "SLAUNWHITE (HFX147) · 2022-05-27",
+        "value": "general · Good · 2023 release, p. 103",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=103"
+      },
+      {
+        "label": "TERRENCE BAY (HFX153) · 2019-06-25",
+        "value": "general · Good · 2020 release, p. 117",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=117"
+      },
+      {
+        "label": "TERRENCE BAY (HFX153) · 2022-05-27",
+        "value": "general · Good · 2023 release, p. 103",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=103"
+      }
+    ],
+    "record": "https://coolcode.ca/bridgeledger/bridges/hfx146/",
+    "source": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=103",
+    "publisher": "Nova Scotia Public Works",
+    "snapshot": "Bridge Ledger · 2020 and 2023 releases · checked 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/bridgeledger/b4ba98cfdfb38b42817c99639db04d4aa94396aa/web/data/edition.json"
+  },
+  {
+    "id": "bridges-morton-hollow",
+    "topic": "Nova Scotia bridge inspections",
+    "title": "Two scales tell different stories",
+    "fact": "At Morton Hollow Bridge in Annapolis County, the general rating rose from Poor in 2020 to Fair in 2023. Detailed inspections in both years gave it 4 out of 9.",
+    "question": "What happened to Morton Hollow Bridge’s detailed score from 2020 to 2023 while its general rating rose?",
+    "answer": "It stayed at 4",
+    "options": [
+      "It stayed at 6",
+      "It fell to 3",
+      "It rose to 5",
+      "It stayed at 4"
+    ],
+    "method": "Compare each scale separately. The general inspections took place in April, while the detailed visits fell in March 2020 and May 2023. These finalised ratings describe the inspection dates only.",
+    "evidence": [
+      {
+        "label": "Morton Hollow Bridge (ANN009) · 2020-04-03",
+        "value": "general · Poor · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      },
+      {
+        "label": "Morton Hollow Bridge (ANN009) · 2023-04-18",
+        "value": "general · Fair · 2023 release, p. 3",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3"
+      },
+      {
+        "label": "Morton Hollow Bridge (ANN009) · 2020-03-18",
+        "value": "detailed · 4/9 · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      },
+      {
+        "label": "Morton Hollow Bridge (ANN009) · 2023-05-12",
+        "value": "detailed · 4/9 · 2023 release, p. 3",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3"
+      }
+    ],
+    "record": "https://coolcode.ca/bridgeledger/bridges/ann009/",
+    "source": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3",
+    "publisher": "Nova Scotia Public Works",
+    "snapshot": "Bridge Ledger · 2020 and 2023 releases · checked 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/bridgeledger/b4ba98cfdfb38b42817c99639db04d4aa94396aa/web/data/edition.json"
+  },
+  {
+    "id": "bridges-two-creeks",
+    "topic": "Nova Scotia bridge inspections",
+    "title": "Matching inspection calendars",
+    "fact": "Anderson Brook and Bloody Creek bridges in Annapolis County shared both inspection dates and general ratings, Good on April 22, 2020 and Fair on April 26, 2023.",
+    "question": "Which Annapolis County bridge matched Anderson Brook’s general inspection dates and ratings in both 2020 and 2023?",
+    "answer": "Bloody Creek",
+    "options": [
+      "Bloody Creek",
+      "Foster Brook",
+      "Allain Creek",
+      "Morton Hollow"
+    ],
+    "method": "Match both dates and the Level 1 labels in the two histories. The records do not say why the ratings changed. These finalised ratings describe the inspection dates only.",
+    "evidence": [
+      {
+        "label": "Anderson Brook Bridge (ANN002) · 2020-04-22",
+        "value": "general · Good · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      },
+      {
+        "label": "Anderson Brook Bridge (ANN002) · 2023-04-26",
+        "value": "general · Fair · 2023 release, p. 3",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3"
+      },
+      {
+        "label": "Bloody Creek Bridge (ANN003) · 2020-04-22",
+        "value": "general · Good · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      },
+      {
+        "label": "Bloody Creek Bridge (ANN003) · 2023-04-26",
+        "value": "general · Fair · 2023 release, p. 3",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3"
+      },
+      {
+        "label": "ANN003",
+        "value": "Open the second inspection history",
+        "url": "https://coolcode.ca/bridgeledger/bridges/ann003/"
+      }
+    ],
+    "record": "https://coolcode.ca/bridgeledger/bridges/ann002/",
+    "source": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3",
+    "publisher": "Nova Scotia Public Works",
+    "snapshot": "Bridge Ledger · 2020 and 2023 releases · checked 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/bridgeledger/b4ba98cfdfb38b42817c99639db04d4aa94396aa/web/data/edition.json"
+  },
+  {
+    "id": "bridges-clementsport-gap",
+    "topic": "Nova Scotia bridge inspections",
+    "title": "A widening gap in Annapolis County",
+    "fact": "Clementsport #1 led Foster Brook by 1 point in their August 2018 detailed bridge ratings. The gap grew to 2 points in 2022 as Clementsport again scored 7/9.",
+    "question": "How far apart were the 2022 detailed inspection scores at Clementsport #1 and Foster Brook?",
+    "answer": "2 points",
+    "options": [
+      "3 points",
+      "Tied",
+      "1 point",
+      "2 points"
+    ],
+    "method": "Subtract Foster Brook’s Level 2 score from Clementsport’s in each year. Both 2018 visits fell on August 15. The 2022 visits were in different months. These finalised ratings describe the inspection dates only.",
+    "evidence": [
+      {
+        "label": "Clementsport #1 Bridge (ANN007) · 2018-08-15",
+        "value": "detailed · 7/9 · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      },
+      {
+        "label": "Clementsport #1 Bridge (ANN007) · 2022-09-01",
+        "value": "detailed · 7/9 · 2023 release, p. 3",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3"
+      },
+      {
+        "label": "Foster Brook Bridge (ANN008) · 2018-08-15",
+        "value": "detailed · 6/9 · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      },
+      {
+        "label": "Foster Brook Bridge (ANN008) · 2022-06-22",
+        "value": "detailed · 5/9 · 2023 release, p. 3",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3"
+      },
+      {
+        "label": "ANN008",
+        "value": "Open the second inspection history",
+        "url": "https://coolcode.ca/bridgeledger/bridges/ann008/"
+      }
+    ],
+    "record": "https://coolcode.ca/bridgeledger/bridges/ann007/",
+    "source": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3",
+    "publisher": "Nova Scotia Public Works",
+    "snapshot": "Bridge Ledger · 2020 and 2023 releases · checked 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/bridgeledger/b4ba98cfdfb38b42817c99639db04d4aa94396aa/web/data/edition.json"
+  },
+  {
+    "id": "bridges-trickway",
+    "topic": "Nova Scotia bridge inspections",
+    "title": "Both ends of the general scale",
+    "fact": "The Trickway bridge in Halifax County received ratings at both ends of the general inspection scale, Good in June 2019 and Poor in August 2022.",
+    "question": "Which general ratings did Nova Scotia record for Trickway in June 2019 and August 2022, in that order?",
+    "answer": "Good then Poor",
+    "options": [
+      "Good then Fair",
+      "Fair then Poor",
+      "Good then Poor",
+      "Poor then Good"
+    ],
+    "method": "Read the two Level 1 entries. Good and Poor bracket the middle category, Fair. The observations do not date any intervening change. These finalised ratings describe the inspection dates only.",
+    "evidence": [
+      {
+        "label": "TRICKWAY (HFX154) · 2019-06-04",
+        "value": "general · Good · 2020 release, p. 117",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=117"
+      },
+      {
+        "label": "TRICKWAY (HFX154) · 2022-08-03",
+        "value": "general · Poor · 2023 release, p. 103",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=103"
+      }
+    ],
+    "record": "https://coolcode.ca/bridgeledger/bridges/hfx154/",
+    "source": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=103",
+    "publisher": "Nova Scotia Public Works",
+    "snapshot": "Bridge Ledger · 2020 and 2023 releases · checked 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/bridgeledger/b4ba98cfdfb38b42817c99639db04d4aa94396aa/web/data/edition.json"
+  },
+  {
+    "id": "bridges-chute",
+    "topic": "Nova Scotia bridge inspections",
+    "title": "Back-to-back visits at Chute Bridge",
+    "fact": "Chute Bridge in Annapolis County had inspections on consecutive days in April 2020. The general visit gave it Good and the detailed visit gave it 4 out of 9.",
+    "question": "How many days separated the general and detailed inspections at Chute Bridge in April 2020?",
+    "answer": "1",
+    "options": [
+      "14",
+      "7",
+      "0",
+      "1"
+    ],
+    "method": "Subtract April 20 from April 21. The two visits used different scales, so the scores cannot measure an overnight change. These finalised ratings describe the inspection dates only.",
+    "evidence": [
+      {
+        "label": "Chute Bridge (ANN006) · 2020-04-20",
+        "value": "general · Good · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      },
+      {
+        "label": "Chute Bridge (ANN006) · 2020-04-21",
+        "value": "detailed · 4/9 · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      }
+    ],
+    "record": "https://coolcode.ca/bridgeledger/bridges/ann006/",
+    "source": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2",
+    "publisher": "Nova Scotia Public Works",
+    "snapshot": "Bridge Ledger · 2020 and 2023 releases · checked 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/bridgeledger/b4ba98cfdfb38b42817c99639db04d4aa94396aa/web/data/edition.json"
+  },
+  {
+    "id": "bridges-bridgetown",
+    "topic": "Nova Scotia bridge inspections",
+    "title": "Two visits in one year at Bridgetown",
+    "fact": "Bridgetown Bridge in Nova Scotia earned Good in April 2020 and 5 out of 9 that December. Inspectors used a different scale on the second visit.",
+    "question": "Which detailed score went alongside Bridgetown Bridge’s Good general rating in 2020?",
+    "answer": "5 out of 9",
+    "options": [
+      "3 out of 9",
+      "5 out of 9",
+      "7 out of 9",
+      "9 out of 9"
+    ],
+    "method": "Select the 2020 row in each history. General inspections use three categories. Detailed inspections use scores from 0 to 9. These finalised ratings describe the inspection dates only.",
+    "evidence": [
+      {
+        "label": "Bridgetown Bridge (ANN004) · 2020-04-17",
+        "value": "general · Good · 2020 release, p. 2",
+        "url": "https://openinformation.novascotia.ca/api/views/8psg-54u5/files/d1162ffb-acd0-4911-8983-5074ef4c8bd9?download=true&filename=2020-00906-TIR_PublicPackage.pdf#page=2"
+      },
+      {
+        "label": "Bridgetown Bridge (ANN004) · 2020-12-08",
+        "value": "detailed · 5/9 · 2023 release, p. 3",
+        "url": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3"
+      }
+    ],
+    "record": "https://coolcode.ca/bridgeledger/bridges/ann004/",
+    "source": "https://openinformation.novascotia.ca/download/5twe-uvhv/application/pdf#page=3",
+    "publisher": "Nova Scotia Public Works",
+    "snapshot": "Bridge Ledger · 2020 and 2023 releases · checked 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/bridgeledger/b4ba98cfdfb38b42817c99639db04d4aa94396aa/web/data/edition.json"
+  }
+]

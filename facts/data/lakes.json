@@ -1,0 +1,315 @@
+[
+  {
+    "id": "lakes-williams-step",
+    "topic": "Halifax lakes",
+    "title": "Half a metre into colder water",
+    "fact": "At Williams Lake in Spryfield on August 19, 2022, the temperature dropped 4.9 °C in just half a metre, from 23 °C at 5 m to 18.1 °C at 5.5 m.",
+    "method": "Subtract the reading at 5.5 m from the one at 5 m on the same visit. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "How much colder was the water at 5.5 m than at 5 m in Spryfield’s Williams Lake on August 19, 2022?",
+    "answer": "4.9 °C",
+    "options": [
+      "1.1 °C",
+      "4.9 °C",
+      "0.1 °C",
+      "9.8 °C"
+    ],
+    "evidence": [
+      {
+        "label": "Williams Lake (Spryfield) · 2022-08-19 · 5.5 m",
+        "value": "18.1 °C · dissolved oxygen 5.67 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=WILL-SF_SD&first=2022-08-19&second=2022-08-19&metric=temperature&depth=5.5"
+      },
+      {
+        "label": "Williams Lake (Spryfield) · 2022-08-19 · 5 m",
+        "value": "23 °C · dissolved oxygen 8.2 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=WILL-SF_SD&first=2022-08-19&second=2022-08-19&metric=temperature&depth=5"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=WILL-SF_SD&first=2022-08-19&second=2022-08-19&metric=temperature&depth=5.5",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  },
+  {
+    "id": "lakes-bayers-oxygen",
+    "topic": "Halifax lakes",
+    "title": "Two metres down at Bayers Lake",
+    "fact": "At Halifax’s Bayers Lake on August 13, 2024, temperatures at 0 and 2 m differed by 0.9 °C, yet dissolved oxygen at 0 m was about 5 times as high.",
+    "method": "Divide surface oxygen by oxygen at 2 m and round to the nearest whole multiple. The temperatures were 24.2 and 23.3 °C. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "At Bayers Lake on August 13, 2024, roughly how many times as high was dissolved oxygen at the surface as at 2 m?",
+    "answer": "5 times",
+    "options": [
+      "10 times",
+      "2 times",
+      "5 times",
+      "20 times"
+    ],
+    "evidence": [
+      {
+        "label": "Bayers Lake · 2024-08-13 · 2 m",
+        "value": "23.3 °C · dissolved oxygen 1.64 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=BAY_SD&first=2024-08-13&second=2024-08-13&metric=oxygen&depth=2"
+      },
+      {
+        "label": "Bayers Lake · 2024-08-13 · 0 m",
+        "value": "24.2 °C · dissolved oxygen 8.22 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=BAY_SD&first=2024-08-13&second=2024-08-13&metric=oxygen&depth=0"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=BAY_SD&first=2024-08-13&second=2024-08-13&metric=oxygen&depth=2",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  },
+  {
+    "id": "lakes-kearney-match",
+    "topic": "Halifax lakes",
+    "title": "Different temperatures, nearly equal oxygen",
+    "fact": "At Halifax’s Kearney Lake on August 29, 2023, the surface was 14.1 °C warmer than the water 26 m down, yet dissolved oxygen differed by only 0.08 mg/L.",
+    "method": "Subtract the 26 m reading from the surface reading for each measure. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "How far apart were the dissolved oxygen readings at the surface and at 26 m in Kearney Lake on August 29, 2023?",
+    "answer": "0.08 mg/L",
+    "options": [
+      "6.7 mg/L",
+      "0.08 mg/L",
+      "0.8 mg/L",
+      "3.3 mg/L"
+    ],
+    "evidence": [
+      {
+        "label": "Kearney Lake · 2023-08-29 · 26 m",
+        "value": "7.4 °C · dissolved oxygen 6.69 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=KEA_SD&first=2023-08-29&second=2023-08-29&metric=oxygen&depth=26"
+      },
+      {
+        "label": "Kearney Lake · 2023-08-29 · 0 m",
+        "value": "21.5 °C · dissolved oxygen 6.77 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=KEA_SD&first=2023-08-29&second=2023-08-29&metric=oxygen&depth=0"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=KEA_SD&first=2023-08-29&second=2023-08-29&metric=oxygen&depth=26",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  },
+  {
+    "id": "lakes-banook-visits",
+    "topic": "Halifax lakes",
+    "title": "Two visits to the same depth",
+    "fact": "Ten metres down in Dartmouth’s Lake Banook, dissolved oxygen measured 12.37 mg/L on April 18, 2023, and just 0.08 mg/L on August 14.",
+    "method": "Compare the same depth on two visits. The readings do not show when the change occurred. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "At 10 m in Lake Banook, dissolved oxygen measured 12.37 mg/L on April 18, 2023. What did the August 14 visit record?",
+    "answer": "0.08 mg/L",
+    "options": [
+      "12.11 mg/L",
+      "3.74 mg/L",
+      "7.01 mg/L",
+      "0.08 mg/L"
+    ],
+    "evidence": [
+      {
+        "label": "Lake Banook · 2023-04-18 · 10 m",
+        "value": "7.5 °C · dissolved oxygen 12.37 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=BAN_SD&first=2023-04-18&second=2023-08-14&metric=oxygen&depth=10"
+      },
+      {
+        "label": "Lake Banook · 2023-08-14 · 10 m",
+        "value": "14.7 °C · dissolved oxygen 0.08 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=BAN_SD&first=2023-04-18&second=2023-08-14&metric=oxygen&depth=10"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=BAN_SD&first=2023-04-18&second=2023-08-14&metric=oxygen&depth=10",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  },
+  {
+    "id": "lakes-charlotte-depth",
+    "topic": "Halifax lakes",
+    "title": "The deepest sample",
+    "fact": "The deepest reading in Halifax’s 2022–24 Lake Profiles collection came from Lake Charlotte. On August 29, 2024, the water measured 13 °C at 44 m.",
+    "method": "Find the greatest sampling depth across 9,461 readings at 77 stations. This ranks sampling depths. The lake bed may be deeper. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "Which lake supplied the deepest sample in the 2022–24 Halifax Lake Profiles collection?",
+    "answer": "Lake Charlotte",
+    "options": [
+      "Tucker Lake",
+      "Lake Banook",
+      "Kearney Lake",
+      "Lake Charlotte"
+    ],
+    "evidence": [
+      {
+        "label": "Lake Charlotte · 2024-08-29 · 44 m",
+        "value": "13 °C · dissolved oxygen 6.47 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=CHAR_SD&first=2024-08-29&second=2024-08-29&metric=temperature&depth=44"
+      },
+      {
+        "label": "Lake Charlotte · 2024-08-29 · 0 m",
+        "value": "22.5 °C · dissolved oxygen 8.35 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=CHAR_SD&first=2024-08-29&second=2024-08-29&metric=temperature&depth=0"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=CHAR_SD&first=2024-08-29&second=2024-08-29&metric=temperature&depth=44",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  },
+  {
+    "id": "lakes-oat-hill-warmth",
+    "topic": "Halifax lakes",
+    "title": "Warmer below the surface",
+    "fact": "At Oat Hill Lake in Dartmouth on April 28, 2022, the water was warmer 8.5 m down (9.8 °C) than at the surface (9.2 °C).",
+    "method": "Subtract the surface reading from the reading at 8.5 m. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "Compared with the surface, how warm was the water at 8.5 m in Oat Hill Lake on April 28, 2022?",
+    "answer": "0.6 °C warmer",
+    "options": [
+      "3 °C colder",
+      "0.6 °C warmer",
+      "0.6 °C colder",
+      "3 °C warmer"
+    ],
+    "evidence": [
+      {
+        "label": "Oat Hill Lake · 2022-04-28 · 8.5 m",
+        "value": "9.8 °C · dissolved oxygen 10.94 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=OAT_SD&first=2022-04-28&second=2022-04-28&metric=temperature&depth=8.5"
+      },
+      {
+        "label": "Oat Hill Lake · 2022-04-28 · 0 m",
+        "value": "9.2 °C · dissolved oxygen 11.08 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=OAT_SD&first=2022-04-28&second=2022-04-28&metric=temperature&depth=0"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=OAT_SD&first=2022-04-28&second=2022-04-28&metric=temperature&depth=8.5",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  },
+  {
+    "id": "lakes-chocolate-august",
+    "topic": "Halifax lakes",
+    "title": "Two Augusts at Chocolate Lake",
+    "fact": "At Halifax’s Chocolate Lake, August visits in 2022 and 2024 were just 0.2 °C apart at the surface. At 10 m, the readings differed by 11.6 °C.",
+    "method": "Compare August 18, 2022 with August 16, 2024 at each depth. Each reading represents a single visit. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "How far apart were Chocolate Lake’s 10 m temperatures on August 18, 2022 and August 16, 2024?",
+    "answer": "11.6 °C",
+    "options": [
+      "5.8 °C",
+      "2.4 °C",
+      "11.6 °C",
+      "0.2 °C"
+    ],
+    "evidence": [
+      {
+        "label": "Chocolate Lake · 2022-08-18 · 10 m",
+        "value": "23.6 °C · dissolved oxygen 7.65 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=CHO_SD&first=2022-08-18&second=2024-08-16&metric=temperature&depth=10"
+      },
+      {
+        "label": "Chocolate Lake · 2024-08-16 · 10 m",
+        "value": "12 °C · dissolved oxygen 5.36 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=CHO_SD&first=2022-08-18&second=2024-08-16&metric=temperature&depth=10"
+      },
+      {
+        "label": "Chocolate Lake · 2022-08-18 · 0 m",
+        "value": "23.9 °C · dissolved oxygen 8.05 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=CHO_SD&first=2022-08-18&second=2024-08-16&metric=temperature&depth=0"
+      },
+      {
+        "label": "Chocolate Lake · 2024-08-16 · 0 m",
+        "value": "23.7 °C · dissolved oxygen 6.97 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=CHO_SD&first=2022-08-18&second=2024-08-16&metric=temperature&depth=0"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=CHO_SD&first=2022-08-18&second=2024-08-16&metric=temperature&depth=10",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  },
+  {
+    "id": "lakes-second-middle",
+    "topic": "Halifax lakes",
+    "title": "More oxygen below the surface",
+    "fact": "At Second Lake in the Halifax region on August 22, 2024, dissolved oxygen was higher at 5 m (11.57 mg/L) than at the surface (9.69) or at 11 m (1.28).",
+    "method": "Compare the three specified depths from the same visit. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "At Second Lake on August 22, 2024, which of the readings at 0, 5 and 11 m had the most dissolved oxygen?",
+    "answer": "5 m",
+    "options": [
+      "Surface",
+      "All three tied",
+      "11 m",
+      "5 m"
+    ],
+    "evidence": [
+      {
+        "label": "Second Lake · 2024-08-22 · 5 m",
+        "value": "19.2 °C · dissolved oxygen 11.57 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=SEC_SD&first=2024-08-22&second=2024-08-22&metric=oxygen&depth=5"
+      },
+      {
+        "label": "Second Lake · 2024-08-22 · 0 m",
+        "value": "24.8 °C · dissolved oxygen 9.69 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=SEC_SD&first=2024-08-22&second=2024-08-22&metric=oxygen&depth=0"
+      },
+      {
+        "label": "Second Lake · 2024-08-22 · 11 m",
+        "value": "9.1 °C · dissolved oxygen 1.28 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=SEC_SD&first=2024-08-22&second=2024-08-22&metric=oxygen&depth=11"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=SEC_SD&first=2024-08-22&second=2024-08-22&metric=oxygen&depth=5",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  },
+  {
+    "id": "lakes-tucker-summer",
+    "topic": "Halifax lakes",
+    "title": "Summer barely registered at 20 metres",
+    "fact": "At Tucker Lake in the Halifax region, the surface was 6.5 °C warmer on August 7 than on May 22, 2024. At 20 m, the difference was just 0.2 °C.",
+    "method": "Subtract the May reading from the August reading separately at each depth. Depth is measured below the surface. Each reading describes the station at the time of sampling.",
+    "question": "How much warmer was Tucker Lake at 20 m on August 7 than on May 22, 2024?",
+    "answer": "0.2 °C",
+    "options": [
+      "1.8 °C",
+      "3.5 °C",
+      "6.5 °C",
+      "0.2 °C"
+    ],
+    "evidence": [
+      {
+        "label": "Tucker Lake · 2024-05-22 · 20 m",
+        "value": "5.6 °C · dissolved oxygen 5.67 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=TUC_SD&first=2024-05-22&second=2024-08-07&metric=temperature&depth=20"
+      },
+      {
+        "label": "Tucker Lake · 2024-08-07 · 20 m",
+        "value": "5.8 °C · dissolved oxygen 3.28 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=TUC_SD&first=2024-05-22&second=2024-08-07&metric=temperature&depth=20"
+      },
+      {
+        "label": "Tucker Lake · 2024-05-22 · 0 m",
+        "value": "18.2 °C · dissolved oxygen 9.94 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=TUC_SD&first=2024-05-22&second=2024-08-07&metric=temperature&depth=0"
+      },
+      {
+        "label": "Tucker Lake · 2024-08-07 · 0 m",
+        "value": "24.7 °C · dissolved oxygen 6.61 mg/L",
+        "url": "https://coolcode.ca/lakeprofiles/?station=TUC_SD&first=2024-05-22&second=2024-08-07&metric=temperature&depth=0"
+      }
+    ],
+    "record": "https://coolcode.ca/lakeprofiles/?station=TUC_SD&first=2024-05-22&second=2024-08-07&metric=temperature&depth=20",
+    "source": "https://services2.arcgis.com/11XBiaBYA9Ep0yNJ/arcgis/rest/services/LakeWatchers_OD_View/FeatureServer/43",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "LakeWatchers · 2022-04-25 to 2024-09-12 · retrieved 2026-12-03",
+    "input": "https://raw.githubusercontent.com/jsdyer/lakeprofiles/db09348c023305049cb7d11936c7104eae4a984e/web/data/profiles.json"
+  }
+]

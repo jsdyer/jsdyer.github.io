@@ -6,7 +6,7 @@
     document.addEventListener('DOMContentLoaded', layout, {once:true});
     return;
   }
-  const {settings, facts, tools} = /*LAYOUT*/null;
+  const {settings, groups, tools} = /*LAYOUT*/null;
   const path = location.pathname;
   const tool = path.split('/')[1];
   const isTool = tools.includes(tool);
@@ -59,6 +59,8 @@
     bottom.shadowRoot.append(nav);
     body.append(bottom);
   }
+  const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>
+    cards.map(([id, fact]) => ({topic, fact, href: '/facts/' + slug + '/#' + id})));
   if (!settings.announcement && !(settings.showFacts && facts.length)) return;
   const top = panel('cc-discovery');
   const bar = element('aside');

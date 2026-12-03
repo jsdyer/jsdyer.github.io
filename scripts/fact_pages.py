@@ -8,6 +8,13 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "bridges": "Compare Nova Scotia bridge inspections across years and see how general grades and detailed scores differ.",
+    "elections": "Explore close races, matching vote counts and turnout across Canada’s 343 ridings in the 2025 federal election.",
+    "lakes": "Follow temperature and dissolved oxygen down through Halifax lakes, including Kearney, Bayers, Banook and Chocolate Lake.",
+    "museums": "Compare online collections and subject coverage across Canadian museums, archives and heritage institutions in the 2022–23 survey.",
+    "music": "Explore the CRTC music database through Canadian artists, song lengths, genres and Canadian content decisions for individual entries.",
+    "quakes": "Explore earthquake clusters, depths and felt reports around Canadian communities using USGS records from 2016 to 2025.",
+    "sunlight": "Compare winter and summer solar energy in six Canadian cities using monthly NASA POWER averages for 2001–2020.",
     "ages": "Compare the numbers of children and seniors in Canadian communities using Statistics Canada’s annual population estimates.",
     "airports": "Follow passenger traffic at Canadian airports and compare monthly security screening counts with other airports.",
     "cheques": "See which federal payments still went out on paper and how the cheque count compares with the dollars paid.",
@@ -34,6 +41,13 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 TOPIC_STARTERS = {
+    "bridges": "bridges-dillmans",
+    "elections": "elections-same-count",
+    "lakes": "lakes-williams-step",
+    "museums": "museums-all-nine",
+    "music": "music-anka",
+    "quakes": "quakes-whitehorse-day",
+    "sunlight": "sunlight-langley",
     "ages": "ages-two-coasts",
     "airports": "airports-winnipeg-halifax",
     "cheques": "cheques-oas",
@@ -318,9 +332,9 @@ def write_fact_pages(stage, root):
         directory.mkdir(exist_ok=True)
         (directory / "index.html").write_text(page, encoding="utf-8")
 
-    lead = next((row for row in bank if row["id"] == "ages-terrace-tie"), bank[0])
+    lead = next((row for row in bank if row["id"] == "lakes-williams-step"), bank[0])
     sample = bank[-1]
-    write("", "Interesting facts from public data · CoolCode", "Discover surprising facts about Canada, from baby names and national parks to airports and winter roads. Check the source or try a five-question quiz.", landing(collections, lead))
+    write("", "Interesting facts from public data · CoolCode", "Discover surprising facts about Canada, from lake temperatures and earthquakes to elections and music. Check the source or try a five-question quiz.", landing(collections, lead))
     write("quiz", "Public data quiz · Five questions with verified answers · CoolCode", "Test your knowledge with five questions based on actual measurements and published records. Every answer links to the figures and their original source.", quiz_page(collections, sample))
     for slug, rows in collections.items():
         write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows))

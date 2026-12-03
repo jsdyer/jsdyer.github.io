@@ -1,0 +1,300 @@
+[
+  {
+    "id": "music-anka",
+    "topic": "Canadian music",
+    "title": "Thousands of entries, three titles",
+    "fact": "The October 2026 CRTC music database lists Paul Anka 2,242 times under just three titles. “Diana” alone takes up 1,106 rows.",
+    "question": "In the October 2026 CRTC music database, how many different titles account for all 2,242 rows credited to Paul Anka?",
+    "answer": "3",
+    "options": [
+      "17",
+      "42",
+      "3",
+      "128"
+    ],
+    "method": "Match the exact artist credit Paul Anka and count rows by title. Different recording codes can share a title.",
+    "evidence": [
+      {
+        "label": "Diana",
+        "value": "1,106 rows. Example CSV row 3430 · DELJ81624493",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Paul+Anka+DIANA&edition=2026-10-22&row=3430"
+      },
+      {
+        "label": "Puppy Love",
+        "value": "572 rows. Example CSV row 12450 · DER752076634",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Paul+Anka+PUPPY+LOVE&edition=2026-10-22&row=12450"
+      },
+      {
+        "label": "Put Your Head On My Shoulder",
+        "value": "564 rows. Example CSV row 13036 · DEBL61018174",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Paul+Anka+PUT+YOUR+HEAD+ON+MY+SHOULDER&edition=2026-10-22&row=13036"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=Paul+Anka+DIANA&edition=2026-10-22&row=3430",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  },
+  {
+    "id": "music-folk",
+    "topic": "Canadian music",
+    "title": "Two acts share the folk shelf",
+    "fact": "La Bottine Souriante accounts for 10 of the 11 folk entries in the October 2026 CRTC music database. Great Big Sea has the other one.",
+    "question": "In the October 2026 CRTC music database, which act shares the folk subcategory with Great Big Sea?",
+    "answer": "La Bottine Souriante",
+    "options": [
+      "Les Cowboys Fringants",
+      "La Bottine Souriante",
+      "The Band",
+      "Beau Dommage"
+    ],
+    "method": "Select subcategory 32 and group by artist credit. This narrow category covers only the selections filed there by the CRTC.",
+    "evidence": [
+      {
+        "label": "La Bottine Souriante",
+        "value": "10 of 11 rows. Example CSV row 3227 · FR6V82267992",
+        "url": "https://coolcode.ca/cancon-atlas/?q=&genre=32+-+Folk+and+folk-oriented&edition=2026-10-22&row=3227"
+      },
+      {
+        "label": "Great Big Sea",
+        "value": "1 of 11 rows. Example CSV row 18846 · CAW119501060",
+        "url": "https://coolcode.ca/cancon-atlas/?q=&genre=32+-+Folk+and+folk-oriented&edition=2026-10-22&row=18846"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=&genre=32+-+Folk+and+folk-oriented&edition=2026-10-22&row=3227",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  },
+  {
+    "id": "music-longest",
+    "topic": "Canadian music",
+    "title": "A song past the twenty-minute mark",
+    "fact": "At 21:24, Steppenwolf’s “The Pusher” has the longest listed duration in the October 2026 CRTC music database. “American Woman” comes next at 16:53.",
+    "question": "In the October 2026 CRTC music database, which title has the longest listed duration?",
+    "answer": "The Pusher",
+    "options": [
+      "Silence",
+      "American Woman",
+      "The Pusher",
+      "Oowatanite"
+    ],
+    "method": "Convert the listed minutes and seconds to seconds and rank individual rows. Other entries for the same title can have different durations.",
+    "evidence": [
+      {
+        "label": "The Pusher · Steppenwolf",
+        "value": "21:24 listed duration. Example CSV row 17135 · USUM70744510",
+        "url": "https://coolcode.ca/cancon-atlas/?q=THE+PUSHER+Steppenwolf&edition=2026-10-22&row=17135"
+      },
+      {
+        "label": "American Woman · Guess Who",
+        "value": "16:53 listed duration. Example CSV row 712 · USRC17208283",
+        "url": "https://coolcode.ca/cancon-atlas/?q=AMERICAN+WOMAN+Guess+Who&edition=2026-10-22&row=712"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=THE+PUSHER+Steppenwolf&edition=2026-10-22&row=17135",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  },
+  {
+    "id": "music-complicated",
+    "topic": "Canadian music",
+    "title": "It really is complicated",
+    "fact": "The October 2026 CRTC database marks 4 entries for Avril Lavigne’s “Complicated” as Canadian content and 52 as non-Canadian.",
+    "question": "In the October 2026 CRTC music database, how many of the 56 Avril Lavigne “Complicated” entries are marked Canadian?",
+    "answer": "4",
+    "options": [
+      "28",
+      "56",
+      "4",
+      "0"
+    ],
+    "method": "Match title and artist, then count the Canadian-content field. The flag applies to each selection. These rows do not explain the decisions.",
+    "evidence": [
+      {
+        "label": "Canadian content · No",
+        "value": "52 rows. Example CSV row 2736 · USEP62007001",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Avril+Lavigne+Complicated&cancon=No&edition=2026-10-22&row=2736"
+      },
+      {
+        "label": "Canadian content · Yes",
+        "value": "4 rows. Example CSV row 2743 · QZ38A1791553",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Avril+Lavigne+Complicated&cancon=Yes&edition=2026-10-22&row=2743"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=Avril+Lavigne+Complicated&cancon=No&edition=2026-10-22&row=2736",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  },
+  {
+    "id": "music-country",
+    "topic": "Canadian music",
+    "title": "A quarter of the country shelf",
+    "fact": "Shania Twain has more than a quarter of the country entries in the October 2026 CRTC music database, with 327 of 1,281 rows.",
+    "question": "In the October 2026 CRTC music database, whose name appears most often as the artist credit in the country subcategory?",
+    "answer": "Shania Twain",
+    "options": [
+      "Shania Twain",
+      "High Valley",
+      "Dallas Smith",
+      "Anne Murray"
+    ],
+    "method": "Select subcategory 22, rank exact artist credits and divide the largest count by all country rows. The share is 25.5%.",
+    "evidence": [
+      {
+        "label": "Shania Twain",
+        "value": "327 of 1,281 rows. Example CSV row 15 · USUM70833571",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Shania+Twain&genre=22+-+Country+and+country-oriented&edition=2026-10-22&row=15"
+      },
+      {
+        "label": "Anne Murray",
+        "value": "118 of 1,281 rows. Example CSV row 2828 · EMIDD0383075",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Anne+Murray&genre=22+-+Country+and+country-oriented&edition=2026-10-22&row=2828"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=Shania+Twain&genre=22+-+Country+and+country-oriented&edition=2026-10-22&row=15",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  },
+  {
+    "id": "music-sugar",
+    "topic": "Canadian music",
+    "title": "Where did the last Sugar Sugar go?",
+    "fact": "Of 499 entries by the Archies for “Sugar Sugar” in the October 2026 CRTC database, all but one fall under pop, rock and dance. That one is under jazz and blues.",
+    "question": "In the October 2026 CRTC music database, which category holds the lone Archies “Sugar Sugar” entry outside pop, rock and dance?",
+    "answer": "Jazz and blues",
+    "options": [
+      "Folk",
+      "Jazz and blues",
+      "Country",
+      "Acoustic"
+    ],
+    "method": "Match the title and artist, then count subcategories. The unusual label is reproduced as filed.",
+    "evidence": [
+      {
+        "label": "34 - Jazz and blues",
+        "value": "1 of 499 entries. Example CSV row 15803 · USBT20500510",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Archies+Sugar+Sugar&genre=34+-+Jazz+and+blues&edition=2026-10-22&row=15803"
+      },
+      {
+        "label": "21 - Pop, rock and dance",
+        "value": "498 of 499 entries. Example CSV row 15770 · USA560987207",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Archies+Sugar+Sugar&genre=21+-+Pop%2C+rock+and+dance&edition=2026-10-22&row=15770"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=Archies+Sugar+Sugar&genre=34+-+Jazz+and+blues&edition=2026-10-22&row=15803",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  },
+  {
+    "id": "music-dion",
+    "topic": "Canadian music",
+    "title": "Céline Dion in two languages",
+    "fact": "The October 2026 CRTC database lists 107 English and 87 French entries under the name Céline Dion. One more has no majority language listed.",
+    "question": "In the October 2026 CRTC music database, by how many rows does English lead French under the exact artist credit CELINE DION?",
+    "answer": "20",
+    "options": [
+      "40",
+      "1",
+      "10",
+      "20"
+    ],
+    "method": "Use only the exact credit CELINE DION and group by majority language. Subtract French from English, leaving the blank out of both counts.",
+    "evidence": [
+      {
+        "label": "English",
+        "value": "107 of 195 entries. Example CSV row 202 · CAC230700064",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Celine+Dion&lang=English&edition=2026-10-22&row=202"
+      },
+      {
+        "label": "French",
+        "value": "87 of 195 entries. Example CSV row 3368 · CAC229500015",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Celine+Dion&lang=French&edition=2026-10-22&row=3368"
+      },
+      {
+        "label": "Unspecified",
+        "value": "1 of 195 entries. Example CSV row 17819 · US89T0503399",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Celine+Dion&lang=Unspecified&edition=2026-10-22&row=17819"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=Celine+Dion&lang=English&edition=2026-10-22&row=202",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  },
+  {
+    "id": "music-silence",
+    "topic": "Canadian music",
+    "title": "How long is Silence?",
+    "fact": "In the October 2026 CRTC database, the shortest timed entry for Delerium’s “Silence” lasts 01:23. The longest runs 10 minutes and 11 seconds longer at 11:34.",
+    "question": "In the October 2026 CRTC music database, how far apart are the shortest and longest positive durations for Delerium’s “Silence” (minutes and seconds)?",
+    "answer": "10:11",
+    "options": [
+      "01:11",
+      "10:11",
+      "11:34",
+      "05:42"
+    ],
+    "method": "Keep the 48 of 99 matching rows with duration above 00:00. Subtract the shortest listed duration from the longest.",
+    "evidence": [
+      {
+        "label": "Shortest positive",
+        "value": "01:23 listed duration. Example CSV row 14808 · NLF711313796",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Delerium+Silence&edition=2026-10-22&row=14808"
+      },
+      {
+        "label": "Longest",
+        "value": "11:34 listed duration. Example CSV row 14803 · CAN110000030",
+        "url": "https://coolcode.ca/cancon-atlas/?q=Delerium+Silence&edition=2026-10-22&row=14803"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=Delerium+Silence&edition=2026-10-22&row=14808",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  },
+  {
+    "id": "music-american-woman",
+    "topic": "Canadian music",
+    "title": "American Woman counts as Canadian",
+    "fact": "All 65 “American Woman” entries in the October 2026 CRTC database count as Canadian content, including 23 credited to Lenny Kravitz.",
+    "question": "In the October 2026 CRTC music database, which act shares the title “American Woman” with the Guess Who and also has every entry for it marked Canadian?",
+    "answer": "Lenny Kravitz",
+    "options": [
+      "Steppenwolf",
+      "Lenny Kravitz",
+      "The Band",
+      "Rush"
+    ],
+    "method": "Keep the exact title AMERICAN WOMAN, group by artist credit and check the Canadian-content field on every row.",
+    "evidence": [
+      {
+        "label": "Guess Who",
+        "value": "All 42 entries marked Canadian. Example CSV row 691 · USQY51394895",
+        "url": "https://coolcode.ca/cancon-atlas/?q=American+Woman+Guess+Who&edition=2026-10-22&row=691"
+      },
+      {
+        "label": "Lenny Kravitz",
+        "value": "All 23 entries marked Canadian. Example CSV row 695 · USUM71316060",
+        "url": "https://coolcode.ca/cancon-atlas/?q=American+Woman+Lenny+Kravitz&edition=2026-10-22&row=695"
+      }
+    ],
+    "record": "https://coolcode.ca/cancon-atlas/?q=American+Woman+Guess+Who&edition=2026-10-22&row=691",
+    "source": "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db",
+    "publisher": "Canadian Radio-television and Telecommunications Commission",
+    "snapshot": "CanCon Atlas · CRTC Canadian Music Selections Database · 2026-10-22 · 19,687 rows. A title can appear many times. Counts describe this edition only.",
+    "input": "https://raw.githubusercontent.com/jsdyer/cancon-atlas/6af6412d78989820e4b103da4af8cfdf4fb7731f/web/data/recordings.json.gz"
+  }
+]

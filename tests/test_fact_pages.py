@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from tool_layout import write_layout
 from fact_pages import discovery_feed, read_collections, write_fact_pages
 
 
@@ -76,10 +77,21 @@ class FactPagesTest(unittest.TestCase):
         stage.mkdir()
         write_fact_pages(stage, root)
         payload = (stage / "facts/discovery.json").read_bytes()
-        # The feed is embedded in both cached header scripts. Budget for the
-        # expanded collection on the wire as well as uncompressed clients.
-        self.assertLess(len(payload), 40 * 1024)
-        self.assertLess(len(gzip.compress(payload)), 12 * 1024)
+        self.assertLess(len(payload), 56 * 1024)
+        self.assertLess(len(gzip.compress(payload)), 16 * 1024)
+        # Bound the actual script downloaded on tool visits, including the
+        # counter, navigation and packed facts. Verify every link survives.
+        assets = stage / "assets"
+        assets.mkdir(exist_ok=True)
+        script = assets / "tool-metrics.js"
+        script.write_bytes((root / "assets/tool-metrics.js").read_bytes())
+        write_layout(stage, root, json.loads((root / "data/tools.json").read_text()))
+        self.assertLess(len(gzip.compress(script.read_bytes())), 26 * 1024)
+        embedded = script.read_text().split("const {settings, groups, tools} = ", 1)[1]
+        groups = json.JSONDecoder().raw_decode(embedded)[0]["groups"]
+        rebuilt = [dict(topic=topic, fact=fact, href=f"/facts/{slug}/#{key}")
+                   for slug, (topic, cards) in groups.items() for key, fact in cards]
+        self.assertCountEqual(rebuilt, json.loads(payload))
         rows = {row["permalink"]: row for row in json.loads((stage / "facts/bank.json").read_text())}
         self.assertEqual(len({row["question"] for row in rows.values()}), len(rows))
         for row in rows.values():

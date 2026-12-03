@@ -30,7 +30,19 @@ def write_layout(stage, root, tools):
         raise ValueError("Shared layout labels must contain text")
 
     facts = json.loads((stage / "facts/discovery.json").read_text())
-    payload = json.dumps(dict(settings=settings, tools=ids, facts=facts), ensure_ascii=False, separators=(",", ":"))
+    # Store each subject and path prefix once in the shared scripts. The
+    # standalone JSON feed keeps its public format and full evidence links.
+    groups = {}
+    for item in facts:
+        match = re.fullmatch(r"/facts/([a-z0-9-]+)/#([a-z0-9-]+)", item["href"])
+        if not match:
+            raise ValueError("Unexpected discovery link")
+        slug, key = match.groups()
+        topic, cards = groups.setdefault(slug, [item["topic"], []])
+        if topic != item["topic"]:
+            raise ValueError("Inconsistent discovery topic")
+        cards.append([key, item["fact"]])
+    payload = json.dumps(dict(settings=settings, tools=ids, groups=groups), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:
         raise ValueError("Missing shared layout placeholder")

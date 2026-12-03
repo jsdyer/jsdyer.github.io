@@ -1,0 +1,320 @@
+[
+  {
+    "id": "quakes-whitehorse-day",
+    "topic": "Earthquakes",
+    "title": "One day in ten years",
+    "fact": "One UTC day, May 1, 2017, accounts for 73 of the 412 magnitude 3+ earthquakes USGS lists within 250 km of Whitehorse in 2016–2025.",
+    "method": "Group the ten years by UTC date. The busiest day accounts for 17.7% of the events. The two largest that day are linked below. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "How many magnitude 3+ earthquakes did USGS list within 250 km of Whitehorse on May 1, 2017 UTC?",
+    "answer": "73",
+    "options": [
+      "137",
+      "7",
+      "73",
+      "23"
+    ],
+    "evidence": [
+      {
+        "label": "2017-05-01",
+        "value": "73 of 412 events",
+        "url": "https://coolcode.ca/quakeecho/community/whitehorse/"
+      },
+      {
+        "label": "2017-05-01 · 47 km NW of Mosquito Lake, Alaska",
+        "value": "M6.2 · 12:31:55 UTC · 10 km deep · 728 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us10008mel"
+      },
+      {
+        "label": "2017-05-01 · 48 km NW of Mosquito Lake, Alaska",
+        "value": "M6.3 · 14:18:15 UTC · 2.53 km deep · 486 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us10008mgu"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/whitehorse/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us10008mel",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  },
+  {
+    "id": "quakes-mosquito-lake",
+    "topic": "Earthquakes",
+    "title": "Two big shocks near Mosquito Lake",
+    "fact": "Near Mosquito Lake, Alaska, a magnitude 6.2 earthquake was followed by a 6.3 just 106 minutes later on May 1, 2017.",
+    "method": "Set the minimum magnitude to 6. Open both dated USGS entries and subtract the first origin time from the second. Round to the nearest minute. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "Roughly how far apart were the magnitude 6.2 and 6.3 earthquakes near Mosquito Lake on May 1, 2017?",
+    "answer": "106 minutes",
+    "options": [
+      "9 hours",
+      "106 minutes",
+      "47 minutes",
+      "11 minutes"
+    ],
+    "evidence": [
+      {
+        "label": "2017-05-01 · 47 km NW of Mosquito Lake, Alaska",
+        "value": "M6.2 · 12:31:55 UTC · 10 km deep · 728 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us10008mel"
+      },
+      {
+        "label": "2017-05-01 · 48 km NW of Mosquito Lake, Alaska",
+        "value": "M6.3 · 14:18:15 UTC · 2.53 km deep · 486 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us10008mgu"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/whitehorse/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us10008mel",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  },
+  {
+    "id": "quakes-halifax-outer-ring",
+    "topic": "Earthquakes",
+    "title": "An empty inner circle around Halifax",
+    "fact": "All 4 magnitude 3+ earthquakes USGS lists within 250 km of Halifax in 2016–2025 had epicentres over 200 km away. The nearest was about 203 km away.",
+    "method": "Compare the Distance column for the four dates. The closest entry lies southwest of Digby. Smaller earthquakes fall outside this catalogue. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "How far from Halifax was the nearest magnitude 3+ epicentre in the 2016–2025 USGS results?",
+    "answer": "203 km",
+    "options": [
+      "23 km",
+      "203 km",
+      "153 km",
+      "83 km"
+    ],
+    "evidence": [
+      {
+        "label": "Distances from Halifax",
+        "value": "203 km · 223 km · 229 km · 237 km",
+        "url": "https://coolcode.ca/quakeecho/community/halifax/"
+      },
+      {
+        "label": "2016-12-13 · 42 km SW of Digby, Canada",
+        "value": "M3 · 14:40:21 UTC · 18 km deep · 5 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us200080m1"
+      },
+      {
+        "label": "2025-06-23 · 213 km SE of Cow Bay, Canada",
+        "value": "M3.8 · 00:50:34 UTC · 10 km deep",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000qlvk"
+      },
+      {
+        "label": "2019-01-10 · 22 km NW of Saint John, Canada",
+        "value": "M3.4 · 13:49:00 UTC · 5 km deep · 45 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us2000j2is"
+      },
+      {
+        "label": "2016-06-09 · 24 km S of Yarmouth, Canada",
+        "value": "M3 · 20:42:56 UTC · 5 km deep · 0 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us200063a5"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/halifax/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us200080m1",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  },
+  {
+    "id": "quakes-tofino-july",
+    "topic": "Earthquakes",
+    "title": "A busy July off Vancouver Island",
+    "fact": "July 2024 alone accounts for 30 of the 112 magnitude 3+ earthquakes USGS lists within 250 km of Tofino, BC, in 2016–2025.",
+    "method": "Count July 2024 dates and divide by the full ten-year count. The share is 26.8%. The largest that month reached magnitude 6.4. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "Which month accounts for more than a quarter of the 2016–2025 USGS magnitude 3+ earthquakes within 250 km of Tofino?",
+    "answer": "July 2024",
+    "options": [
+      "January 2025",
+      "October 2018",
+      "July 2024",
+      "March 2020"
+    ],
+    "evidence": [
+      {
+        "label": "July 2024",
+        "value": "30 events",
+        "url": "https://coolcode.ca/quakeecho/community/tofino/"
+      },
+      {
+        "label": "2016–2025",
+        "value": "112 events",
+        "url": "https://coolcode.ca/quakeecho/community/tofino/"
+      },
+      {
+        "label": "2024-07-11 · 209 km WSW of Tofino, Canada",
+        "value": "M6.4 · 15:08:47 UTC · 10 km deep · 79 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000mykj"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/tofino/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000mykj",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  },
+  {
+    "id": "quakes-langley-depth",
+    "topic": "Earthquakes",
+    "title": "Farther down than across",
+    "fact": "A magnitude 3.6 BC earthquake on October 4, 2024 UTC was about 61 km deep. Its epicentre was only 54 km from Langley.",
+    "method": "Compare the depth estimate with the surface distance in the Ganges row. These measure different directions. Neither gives the direct distance from Langley to the underground origin. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "How deep was the October 4, 2024 UTC magnitude 3.6 earthquake near Ganges, BC, according to USGS?",
+    "answer": "About 61 km",
+    "options": [
+      "About 61 km",
+      "About 23 km",
+      "About 113 km",
+      "About 6 km"
+    ],
+    "evidence": [
+      {
+        "label": "Langley to epicentre",
+        "value": "54 km",
+        "url": "https://coolcode.ca/quakeecho/community/langley/"
+      },
+      {
+        "label": "2024-10-04 · 22 km NNE of Ganges, Canada",
+        "value": "M3.6 · 09:08:58 UTC · 61.424 km deep · 1,364 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000nwgu"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/langley/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000nwgu",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  },
+  {
+    "id": "quakes-langley-reports",
+    "topic": "Earthquakes",
+    "title": "The smaller quake drew more reports",
+    "fact": "USGS logged 14,569 felt reports for the 2023 Port Townsend quake (M4.31), well above the 8,624 for BC’s larger 2025 Sunshine Coast quake (M4.8).",
+    "method": "Compare the largest published report count with the highest magnitude in the 2016–2025 Langley results. The difference is 5,945 reports. Felt reports are voluntary submissions from across the event area. Omit missing counts. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "About how many more USGS felt reports did the October 2023 Port Townsend quake draw than the February 2025 Sunshine Coast quake?",
+    "answer": "5,945",
+    "options": [
+      "945",
+      "5,945",
+      "2,945",
+      "8,945"
+    ],
+    "evidence": [
+      {
+        "label": "2023-10-09 · Port Townsend, WA",
+        "value": "M4.31 · 02:21:08 UTC · 54.94 km deep · 14,569 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/uw61965081"
+      },
+      {
+        "label": "2025-02-21 · 28 km W of Squamish, Canada",
+        "value": "M4.8 · 21:26:32 UTC · 10 km deep · 8,624 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000pfbs"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/langley/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/uw61965081",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  },
+  {
+    "id": "quakes-quebec-reports",
+    "topic": "Earthquakes",
+    "title": "Right at the magnitude cutoff",
+    "fact": "A magnitude 3.0 quake near L’Épiphanie in 2020 drew 1,493 USGS felt reports, the most listed for any M3+ event within 250 km of Québec City in 2016–2025.",
+    "method": "Rank the ten years by published report count. The top event sits at the catalogue’s minimum magnitude. Compare it with the largest quake by magnitude. Felt reports are voluntary submissions from across the event area. Omit missing counts. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "What magnitude was the earthquake with the most listed USGS felt reports within 250 km of Québec City among M3+ events in 2016–2025?",
+    "answer": "3.0",
+    "options": [
+      "3.8",
+      "3.2",
+      "3.4",
+      "3.0"
+    ],
+    "evidence": [
+      {
+        "label": "2020-03-29 · 3 km W of L'Épiphanie, Canada",
+        "value": "M3 · 07:21:04 UTC · 10.51 km deep · 1,493 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us70008i6u"
+      },
+      {
+        "label": "2024-09-01 · 5 km SE of Pierreville, Canada",
+        "value": "M3.8 · 09:43:36 UTC · 1.108 km deep · 812 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000np1d"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/quebec-city/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us70008i6u",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  },
+  {
+    "id": "quakes-two-cities",
+    "topic": "Earthquakes",
+    "title": "One quake appears in two city searches",
+    "fact": "The epicentre of the September 2024 magnitude 3.8 quake near Pierreville was about 239 km from Ottawa and 146 km from Québec City.",
+    "method": "Match the September 1 USGS event ID in both city tables before comparing distances. Adding the city counts would count this earthquake twice. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "Using Quake Echo’s displayed distances, how much closer was Québec City than Ottawa to the September 2024 Pierreville epicentre?",
+    "answer": "93 km",
+    "options": [
+      "63 km",
+      "93 km",
+      "33 km",
+      "123 km"
+    ],
+    "evidence": [
+      {
+        "label": "Ottawa",
+        "value": "239 km",
+        "url": "https://coolcode.ca/quakeecho/community/ottawa/"
+      },
+      {
+        "label": "Québec City",
+        "value": "146 km",
+        "url": "https://coolcode.ca/quakeecho/community/quebec-city/"
+      },
+      {
+        "label": "2024-09-01 · 5 km SE of Pierreville, Canada",
+        "value": "M3.8 · 09:43:36 UTC · 1.108 km deep · 812 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000np1d"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/ottawa/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000np1d",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  },
+  {
+    "id": "quakes-whitehorse-edge",
+    "topic": "Earthquakes",
+    "title": "Just inside the search circle",
+    "fact": "The 2025 magnitude 7.0 Hubbard Glacier quake barely makes Quake Echo’s 250 km Whitehorse search. Its epicentre plots about 249.5 km from the centre.",
+    "method": "Set minimum magnitude to 7. Compare radii of 249 and 250 km. The tool filters before rounding the displayed distance. Its spherical calculation uses a 6,371 km Earth radius and the saved Whitehorse point at 60.721° N, 135.057° W. In Quake Echo, use the saved community centre and the 250 km radius. Use Show more for older rows. Dates follow UTC. Distances run along the surface to the epicentre.",
+    "question": "Which whole-kilometre radius first includes the 2025 Hubbard Glacier epicentre in Quake Echo’s Whitehorse search?",
+    "answer": "250 km",
+    "options": [
+      "200 km",
+      "225 km",
+      "250 km",
+      "275 km"
+    ],
+    "evidence": [
+      {
+        "label": "Distance before whole-kilometre rounding",
+        "value": "About 249.52 km",
+        "url": "https://coolcode.ca/quakeecho/community/whitehorse/"
+      },
+      {
+        "label": "2025-12-06 · 2025 Hubbard Glacier Earthquake",
+        "value": "M7 · 20:41:49 UTC · 10.317 km deep · 1,058 felt reports",
+        "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rsy1"
+      }
+    ],
+    "record": "https://coolcode.ca/quakeecho/community/whitehorse/",
+    "source": "https://earthquake.usgs.gov/earthquakes/eventpage/us6000rsy1",
+    "publisher": "US Geological Survey",
+    "snapshot": "Quake Echo · USGS magnitude 3 and above, 2016–2025 · catalogue checked 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/quakeecho/d97ac6ee65ff0f1ac3d0ed1de30c078354925944/web/data/community.json"
+  }
+]

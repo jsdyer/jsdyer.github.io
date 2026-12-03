@@ -1,0 +1,315 @@
+[
+  {
+    "id": "elections-same-count",
+    "topic": "Federal elections",
+    "title": "Two winners with exactly the same vote count",
+    "fact": "Kelowna and Yorkton—Melville both elected MPs with 28,702 votes in 2025. One won by 1,082 votes and the other by 23,364.",
+    "method": "Compare the winner totals in BC and Saskatchewan, then subtract each runner-up’s votes. The margin in Yorkton—Melville was more than 20 times the margin in Kelowna.",
+    "question": "Which Saskatchewan riding elected its MP with exactly as many votes as Kelowna in 2025?",
+    "answer": "Yorkton—Melville",
+    "options": [
+      "Souris—Moose Mountain",
+      "Regina—Lewvan",
+      "Regina—Wascana",
+      "Yorkton—Melville"
+    ],
+    "evidence": [
+      {
+        "label": "Kelowna · 2025",
+        "value": "28,702 for the winner · 27,620 for the runner-up · margin of 1,082",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-59016"
+      },
+      {
+        "label": "Yorkton—Melville · 2025",
+        "value": "28,702 for the winner · 5,338 for the runner-up · margin of 23,364",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-47014"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-59016",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  },
+  {
+    "id": "elections-seven",
+    "topic": "Federal elections",
+    "title": "Seven votes ahead of everyone else combined",
+    "fact": "In Regina—Lewvan’s 2025 federal race, the winner beat the runner-up by 3,095 votes but all other candidates combined by just 7.",
+    "method": "Subtract 21,988 from the 43,969 valid votes to get the combined opposition vote. That gives a different comparison from the usual margin over second place.",
+    "question": "By how many votes did the 2025 Regina—Lewvan winner outpoll all other candidates combined?",
+    "answer": "7",
+    "options": [
+      "309",
+      "41",
+      "3,095",
+      "7"
+    ],
+    "evidence": [
+      {
+        "label": "Regina—Lewvan · 2025",
+        "value": "21,988 for the winner · 18,893 for the runner-up · margin of 3,095",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-47006"
+      },
+      {
+        "label": "Regina—Lewvan · 2025",
+        "value": "21,981 votes for all other candidates combined",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-47006"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-47006",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  },
+  {
+    "id": "elections-turnout",
+    "topic": "Federal elections",
+    "title": "Only two ridings above 80%",
+    "fact": "Only two Canadian ridings topped 80% turnout in the 2025 federal election. Malpeque reached 81.9% and Carleton reached 81.4%.",
+    "method": "Sort reported turnout across all 343 ridings. Cardigan came third, a percentage point below 80%. Turnout measures participation and includes rejected ballots.",
+    "question": "Which riding had Canada’s highest reported turnout in the 2025 federal election?",
+    "answer": "Malpeque",
+    "options": [
+      "Charlottetown",
+      "Cardigan",
+      "Carleton",
+      "Malpeque"
+    ],
+    "evidence": [
+      {
+        "label": "Malpeque · 2025",
+        "value": "81.9% turnout",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-11004"
+      },
+      {
+        "label": "Carleton · 2025",
+        "value": "81.4% turnout",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-35020"
+      },
+      {
+        "label": "Cardigan · 2025",
+        "value": "79.0% turnout",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-11001"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-11004",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  },
+  {
+    "id": "elections-four-votes",
+    "topic": "Federal elections",
+    "title": "Four votes out of more than seventy thousand",
+    "fact": "Windsor—Tecumseh—Lakeshore recorded 70,138 valid votes in the 2025 federal election. Just 4 separated the top two candidates.",
+    "method": "Subtract the runner-up’s count from the winner’s count. The district total includes votes for the other candidates too.",
+    "question": "How many votes separated first and second in Windsor—Tecumseh—Lakeshore in the 2025 federal election?",
+    "answer": "4",
+    "options": [
+      "4,000",
+      "40",
+      "400",
+      "4"
+    ],
+    "evidence": [
+      {
+        "label": "Windsor—Tecumseh—Lakeshore · 2025",
+        "value": "32,090 for the winner · 32,086 for the runner-up · margin of 4",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-35118"
+      },
+      {
+        "label": "Windsor—Tecumseh—Lakeshore · 2025",
+        "value": "32,090 of 70,138 valid votes · 45.75%",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-35118"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-35118",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  },
+  {
+    "id": "elections-territories",
+    "topic": "Federal elections",
+    "title": "One Ontario riding and three territories",
+    "fact": "In the 2025 federal election, Ontario’s Carleton riding recorded 86,060 valid votes. Yukon, the Northwest Territories and Nunavut together recorded 46,842.",
+    "method": "Carleton had the most valid votes of any riding. Add the totals for the three territorial ridings and subtract from Carleton’s count to get a difference of 39,218. These totals exclude rejected ballots.",
+    "question": "Which riding recorded the most valid votes in Canada’s 2025 federal election?",
+    "answer": "Carleton",
+    "options": [
+      "Halifax",
+      "Carleton",
+      "Ottawa Centre",
+      "Sherwood Park—Fort Saskatchewan"
+    ],
+    "evidence": [
+      {
+        "label": "Carleton · 2025",
+        "value": "86,060 valid votes",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-35020"
+      },
+      {
+        "label": "Yukon · 2025",
+        "value": "22,636 valid votes",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-60001"
+      },
+      {
+        "label": "Northwest Territories · 2025",
+        "value": "16,549 valid votes",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-61001"
+      },
+      {
+        "label": "Nunavut · 2025",
+        "value": "7,657 valid votes",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-62001"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-35020",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  },
+  {
+    "id": "elections-shares",
+    "topic": "Federal elections",
+    "title": "How much of the vote won a seat?",
+    "fact": "In Canada’s 2025 federal election, winning shares ranged from 34.1% in Chicoutimi—Le Fjord to 84.0% in Souris—Moose Mountain.",
+    "method": "Divide each winning count by all valid votes in that riding. Rank the 343 fractions before rounding. A candidate can win with less than half if every other candidate has fewer votes.",
+    "question": "About what share of valid votes was the smallest winning share in Canada’s 2025 federal election?",
+    "answer": "34.1%",
+    "options": [
+      "34.1%",
+      "44.1%",
+      "50.1%",
+      "24.1%"
+    ],
+    "evidence": [
+      {
+        "label": "Chicoutimi—Le Fjord · 2025",
+        "value": "17,356 of 50,839 valid votes · 34.14%",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-24018"
+      },
+      {
+        "label": "Souris—Moose Mountain · 2025",
+        "value": "34,793 of 41,428 valid votes · 83.98%",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-47012"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-24018",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  },
+  {
+    "id": "elections-matching-margins",
+    "topic": "Federal elections",
+    "title": "The same margin in Montréal and Vancouver",
+    "fact": "Saint-Léonard—Saint-Michel and Vancouver Quadra had identical winning margins in the 2025 federal election. Both winners finished 18,376 votes ahead.",
+    "method": "Compare first and second place in each riding. The winning totals differ, but subtracting the runner-up’s votes gives the same gap.",
+    "question": "Which Vancouver riding matched Saint-Léonard—Saint-Michel’s winning margin in the 2025 federal election?",
+    "answer": "Vancouver Quadra",
+    "options": [
+      "Vancouver Quadra",
+      "Vancouver Kingsway",
+      "Vancouver East",
+      "Vancouver Centre"
+    ],
+    "evidence": [
+      {
+        "label": "Saint-Léonard—Saint-Michel · 2025",
+        "value": "26,833 for the winner · 8,457 for the runner-up · margin of 18,376",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-24069"
+      },
+      {
+        "label": "Vancouver Quadra · 2025",
+        "value": "35,384 for the winner · 17,008 for the runner-up · margin of 18,376",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-59040"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-24069",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  },
+  {
+    "id": "elections-island",
+    "topic": "Federal elections",
+    "title": "The fewest votes and the widest lead on PEI",
+    "fact": "Charlottetown had PEI’s fewest valid votes in the 2025 federal election (21,089) and its largest winning margin (7,517 votes).",
+    "method": "Rank the four Prince Edward Island ridings twice, first by valid votes and then by the winner’s lead over second place in votes.",
+    "question": "Which PEI riding had the biggest winning margin in votes in the 2025 federal election?",
+    "answer": "Charlottetown",
+    "options": [
+      "Egmont",
+      "Cardigan",
+      "Malpeque",
+      "Charlottetown"
+    ],
+    "evidence": [
+      {
+        "label": "Charlottetown · 2025",
+        "value": "21,089 valid votes · margin of 7,517",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-11002"
+      },
+      {
+        "label": "Egmont · 2025",
+        "value": "24,008 valid votes · margin of 2,047",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-11003"
+      },
+      {
+        "label": "Cardigan · 2025",
+        "value": "25,261 valid votes · margin of 4,962",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-11001"
+      },
+      {
+        "label": "Malpeque · 2025",
+        "value": "26,883 valid votes · margin of 5,639",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-11004"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-11002",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  },
+  {
+    "id": "elections-majority",
+    "topic": "Federal elections",
+    "title": "One vote count, two different shares",
+    "fact": "In 2025, 29,418 federal votes won both La Prairie—Atateken and Scarborough North. Only in Scarborough North was that more than half the valid vote.",
+    "method": "Divide the identical winning count by each riding’s valid vote total. The smaller total in Scarborough North gives the winner a larger share.",
+    "question": "Two MPs each won 29,418 votes in 2025. Where did that count exceed half the riding’s valid votes?",
+    "answer": "Scarborough North only",
+    "options": [
+      "Both ridings",
+      "Neither riding",
+      "La Prairie—Atateken only",
+      "Scarborough North only"
+    ],
+    "evidence": [
+      {
+        "label": "La Prairie—Atateken · 2025",
+        "value": "29,418 of 66,761 valid votes · 44.06%",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-24032"
+      },
+      {
+        "label": "Scarborough North · 2025",
+        "value": "29,418 of 46,732 valid votes · 62.95%",
+        "url": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-35095"
+      }
+    ],
+    "record": "https://coolcode.ca/ballothistory/?group=Federal+2025&q=fed-2025-24032",
+    "source": "https://www.elections.ca/content.aspx?section=res&dir=rep/off/45gedata&document=summary&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "April 28, 2025 federal general election · Ballot History checked November 30, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/ballothistory/32dc5409055f5c25f50a192b67c1d8f7ddefa34e/web/data/group-10.json"
+  }
+]

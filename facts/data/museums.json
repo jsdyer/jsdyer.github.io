@@ -1,0 +1,325 @@
+[
+  {
+    "id": "museums-all-nine",
+    "topic": "Museums and heritage",
+    "title": "One institution in every subject",
+    "fact": "Only Library and Archives Canada appeared in all nine subjects in the 2022–23 museum survey of 1,870 institutions.",
+    "method": "Count the distinct discipline codes on each survey row. CHIN grouped the Ontario and Quebec operations of Library and Archives Canada in one row. A tag describes a subject and says nothing about collection size.",
+    "question": "Which institution covered all nine subjects in Canada’s 2022–23 museum survey?",
+    "answer": "Library and Archives Canada",
+    "options": [
+      "Royal Ontario Museum",
+      "Royal BC Museum",
+      "Glenbow",
+      "Library and Archives Canada"
+    ],
+    "evidence": [
+      {
+        "label": "Library and Archives Canada · 2022-07-29",
+        "value": "9 subjects",
+        "url": "https://coolcode.ca/museumatlas/?q=MUSE0473"
+      },
+      {
+        "label": "PEI Museum and Heritage Foundation · 2022-06-17",
+        "value": "8 subjects",
+        "url": "https://coolcode.ca/museumatlas/institutions/pei-museum-and-heritage-foundation/"
+      },
+      {
+        "label": "Glenbow · 2022-06-28",
+        "value": "8 subjects",
+        "url": "https://coolcode.ca/museumatlas/?q=MUSE0349"
+      },
+      {
+        "label": "Full survey",
+        "value": "1,870 institutions",
+        "url": "https://coolcode.ca/museumatlas/data/survey.json"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/?q=MUSE0473",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  },
+  {
+    "id": "museums-island",
+    "topic": "Museums and heritage",
+    "title": "Eight subjects on Prince Edward Island",
+    "fact": "Canada’s 2022–23 museum survey put the PEI Museum and Heritage Foundation in eight of nine subjects, a breadth matched or exceeded by just 2 other entries.",
+    "method": "Count the distinct discipline codes on each survey row. CHIN grouped the Ontario and Quebec operations of Library and Archives Canada in one row. A tag describes a subject and says nothing about collection size.",
+    "question": "How many of the nine survey subjects did the PEI Museum and Heritage Foundation cover in 2022?",
+    "answer": "8",
+    "options": [
+      "6",
+      "4",
+      "8",
+      "2"
+    ],
+    "evidence": [
+      {
+        "label": "PEI Museum and Heritage Foundation · 2022-06-17",
+        "value": "8 subjects",
+        "url": "https://coolcode.ca/museumatlas/institutions/pei-museum-and-heritage-foundation/"
+      },
+      {
+        "label": "Glenbow · 2022-06-28",
+        "value": "8 subjects",
+        "url": "https://coolcode.ca/museumatlas/?q=MUSE0349"
+      },
+      {
+        "label": "Library and Archives Canada · 2022-07-29",
+        "value": "9 subjects",
+        "url": "https://coolcode.ca/museumatlas/?q=MUSE0473"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/institutions/pei-museum-and-heritage-foundation/",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  },
+  {
+    "id": "museums-biodiversity",
+    "topic": "Museums and heritage",
+    "title": "Two large natural science catalogues",
+    "fact": "In 2022, Canada’s museum survey logged about 21,350 more online records at UBC’s Beaty Biodiversity Museum than at the Canadian Museum of Nature.",
+    "method": "Subtract the October count for the Canadian Museum of Nature from the September Beaty count. CHIN counted online records on institutions’ own websites. Some counts were rounded. These observations exclude shared discovery portals and cannot measure physical holdings.",
+    "question": "Roughly how far apart were the Beaty and Canadian Museum of Nature online record counts in the 2022 survey?",
+    "answer": "21,350",
+    "options": [
+      "213,500",
+      "1,450,000",
+      "2,135",
+      "21,350"
+    ],
+    "evidence": [
+      {
+        "label": "Beaty Biodiversity Museum · 2022-09-09",
+        "value": "740,710 online records",
+        "url": "https://coolcode.ca/museumatlas/?q=MUSE1261"
+      },
+      {
+        "label": "Canadian Museum of Nature · 2022-10-13",
+        "value": "719,360 online records",
+        "url": "https://coolcode.ca/museumatlas/institutions/canadian-museum-of-nature/"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/?q=MUSE1261",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  },
+  {
+    "id": "museums-rooms",
+    "topic": "Museums and heritage",
+    "title": "A quarter of a million at The Rooms",
+    "fact": "In June 2022, researchers counted about 250,000 online records at The Rooms in Newfoundland and Labrador for Canada’s museum survey.",
+    "method": "Read the online record count for The Rooms, survey ID MUSE1310. CHIN counted online records on institutions’ own websites. Some counts were rounded. These observations exclude shared discovery portals and cannot measure physical holdings.",
+    "question": "About how many online records did the June 2022 survey list for The Rooms?",
+    "answer": "250,000",
+    "options": [
+      "2,500",
+      "2,500,000",
+      "25,000",
+      "250,000"
+    ],
+    "evidence": [
+      {
+        "label": "The Rooms · 2022-06-29",
+        "value": "250,000 online records",
+        "url": "https://coolcode.ca/museumatlas/institutions/the-rooms/"
+      },
+      {
+        "label": "Survey row",
+        "value": "MUSE1310 · searchable collection",
+        "url": "https://coolcode.ca/museumatlas/?q=MUSE1310"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/institutions/the-rooms/",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  },
+  {
+    "id": "museums-dawson",
+    "topic": "Museums and heritage",
+    "title": "From Dawson City to Pier 21",
+    "fact": "In 2022, Canada’s museum survey listed about 10,000 online records for Dawson City Museum in Yukon and 10,657 for Pier 21 in Halifax.",
+    "method": "Compare the June observation for Dawson City with the October observation for Pier 21. CHIN counted online records on institutions’ own websites. Some counts were rounded. These observations exclude shared discovery portals and cannot measure physical holdings.",
+    "question": "Which Yukon museum did the 2022 survey list with about 10,000 online records, close to Pier 21’s count?",
+    "answer": "Dawson City Museum",
+    "options": [
+      "Dawson City Museum",
+      "Old Log Church Museum",
+      "Yukon Arts Centre",
+      "Yukon Transportation Museum"
+    ],
+    "evidence": [
+      {
+        "label": "Dawson City Museum · 2022-06-27",
+        "value": "10,000 online records",
+        "url": "https://coolcode.ca/museumatlas/institutions/dawson-city-museum/"
+      },
+      {
+        "label": "Canadian Museum of Immigration at Pier 21 · 2022-10-13",
+        "value": "10,657 online records",
+        "url": "https://coolcode.ca/museumatlas/institutions/pier-21/"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/institutions/dawson-city-museum/",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  },
+  {
+    "id": "museums-archaeology",
+    "topic": "Museums and heritage",
+    "title": "Archaeology across two provinces",
+    "fact": "Ontario and Quebec together accounted for 49 of the 91 institutions tagged for archaeology in Canada’s 2022–23 museum survey.",
+    "method": "Count each surveyed institution once if it has the named discipline, then group by province or territory. Institutions can have several subjects. The counts cover only institutions in the survey. Add Ontario and Quebec and compare with the national archaeology total.",
+    "question": "How many of the surveyed archaeology institutions were in Ontario and Quebec combined in 2022–23?",
+    "answer": "49",
+    "options": [
+      "19",
+      "72",
+      "34",
+      "49"
+    ],
+    "evidence": [
+      {
+        "label": "Ontario",
+        "value": "25 institutions",
+        "url": "https://coolcode.ca/museumatlas/subjects/archaeology/"
+      },
+      {
+        "label": "Quebec",
+        "value": "24 institutions",
+        "url": "https://coolcode.ca/museumatlas/subjects/archaeology/"
+      },
+      {
+        "label": "Canada",
+        "value": "91 institutions",
+        "url": "https://coolcode.ca/museumatlas/subjects/archaeology/"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/subjects/archaeology/",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  },
+  {
+    "id": "museums-fine-arts",
+    "topic": "Museums and heritage",
+    "title": "A close count in fine arts",
+    "fact": "Just one institution separated British Columbia (57) and Quebec (56) in the fine arts category of Canada’s 2022–23 museum survey.",
+    "method": "Count each surveyed institution once if it has the named discipline, then group by province or territory. Institutions can have several subjects. The counts cover only institutions in the survey.",
+    "question": "How far apart were the BC and Quebec fine arts institution counts in Canada’s 2022–23 museum survey?",
+    "answer": "1",
+    "options": [
+      "17",
+      "29",
+      "1",
+      "8"
+    ],
+    "evidence": [
+      {
+        "label": "British Columbia",
+        "value": "57 institutions",
+        "url": "https://coolcode.ca/museumatlas/subjects/fine-arts/"
+      },
+      {
+        "label": "Quebec",
+        "value": "56 institutions",
+        "url": "https://coolcode.ca/museumatlas/subjects/fine-arts/"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/subjects/fine-arts/",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  },
+  {
+    "id": "museums-prairies",
+    "topic": "Museums and heritage",
+    "title": "Two Prairie provinces of equal survey size",
+    "fact": "Canada’s 2022–23 museum survey covered 192 institutions each in Saskatchewan and Alberta. Social and community studies appeared at 126 and 104, respectively.",
+    "method": "Count each surveyed institution once if it has the named discipline, then group by province or territory. Institutions can have several subjects. The counts cover only institutions in the survey. Count all rows in each province separately for the overall totals.",
+    "question": "How many institutions did Canada’s 2022–23 museum survey cover in each of Saskatchewan and Alberta?",
+    "answer": "192",
+    "options": [
+      "144",
+      "96",
+      "192",
+      "288"
+    ],
+    "evidence": [
+      {
+        "label": "Saskatchewan",
+        "value": "126 institutions",
+        "url": "https://coolcode.ca/museumatlas/subjects/social-and-community-studies/"
+      },
+      {
+        "label": "Alberta",
+        "value": "104 institutions",
+        "url": "https://coolcode.ca/museumatlas/subjects/social-and-community-studies/"
+      },
+      {
+        "label": "Saskatchewan · all subjects",
+        "value": "192 institutions",
+        "url": "https://coolcode.ca/museumatlas/?region=SK"
+      },
+      {
+        "label": "Alberta · all subjects",
+        "value": "192 institutions",
+        "url": "https://coolcode.ca/museumatlas/?region=AB"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/subjects/social-and-community-studies/",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  },
+  {
+    "id": "museums-search",
+    "topic": "Museums and heritage",
+    "title": "Who could search the collection?",
+    "fact": "Canada’s 2022–23 museum survey found searchable collections or samples on just 211 of 1,870 institutions’ own websites.",
+    "method": "Add CHIN’s searchable sample (A) and searchable collection (C) counts, then divide by all survey rows, including institutions without a website. Shared portals were outside this measure.",
+    "question": "About what share of institutions in Canada’s 2022–23 museum survey offered a searchable sample or collection on their own site?",
+    "answer": "11%",
+    "options": [
+      "51%",
+      "73%",
+      "29%",
+      "11%"
+    ],
+    "evidence": [
+      {
+        "label": "Searchable sample or collection",
+        "value": "211 institutions",
+        "url": "https://coolcode.ca/museumatlas/?access=survey-searchable"
+      },
+      {
+        "label": "All surveyed institutions",
+        "value": "1,870",
+        "url": "https://coolcode.ca/museumatlas/"
+      },
+      {
+        "label": "Survey types A and C",
+        "value": "89 samples and 122 collections",
+        "url": "https://coolcode.ca/museumatlas/data/survey.json"
+      }
+    ],
+    "record": "https://coolcode.ca/museumatlas/?access=survey-searchable",
+    "source": "https://open.canada.ca/data/en/dataset/a01d8483-04d4-4428-8ad4-16949f91fe75",
+    "publisher": "Canadian Heritage Information Network (CHIN), Canadian Heritage",
+    "snapshot": "Museum Atlas · CHIN observations in 2022–23 · retrieved 2026-11-30",
+    "input": "https://raw.githubusercontent.com/jsdyer/museumatlas/4844bc3a4218e203fec4fde1fe2e4e003645c5cc/web/data/survey.json"
+  }
+]

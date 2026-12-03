@@ -1,0 +1,348 @@
+[
+  {
+    "id": "sunlight-langley",
+    "topic": "Solar energy",
+    "title": "Nine December days in one July day",
+    "fact": "In 2001–2020, an average July day around Langley, BC, delivered 9.1 times as much solar energy per square metre as a December day.",
+    "question": "In Sun Ledger’s 2001–2020 averages, roughly how many average December days in Langley equal one July day in solar energy?",
+    "answer": "9",
+    "options": [
+      "15",
+      "3",
+      "9",
+      "6"
+    ],
+    "evidence": [
+      {
+        "label": "Langley · July",
+        "value": "6.19 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/langley/"
+      },
+      {
+        "label": "Langley · December",
+        "value": "0.68 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/langley/"
+      }
+    ],
+    "method": "Divide July by December using the unrounded means. Each value averages 20 monthly daily means before rounding. NASA POWER estimates sunlight energy reaching a horizontal surface under actual sky conditions in the grid area around each city. Clouds affect the estimates. Actual panel output also depends on factors such as tilt and efficiency. Each city profile links to its NASA series.",
+    "record": "https://coolcode.ca/sunledger/?first=langley&second=toronto&month=7",
+    "source": "https://power.larc.nasa.gov/docs/services/api/temporal/monthly/",
+    "publisher": "NASA Langley Research Center POWER Project",
+    "snapshot": "Sun Ledger · 2001–2020 monthly means · NASA data retrieved 2026-11-28",
+    "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json"
+  },
+  {
+    "id": "sunlight-coasts",
+    "topic": "Solar energy",
+    "title": "Two coasts nearly tied in June",
+    "fact": "In 2001–2020, Halifax and Langley both averaged about 5.5 kWh/m² of sunlight a day in June. By July, Langley led by over 0.7 kWh/m² a day.",
+    "question": "In Sun Ledger’s 2001–2020 averages, which month nearly tied Halifax and Langley at 5.5 kWh/m²/day?",
+    "answer": "June",
+    "options": [
+      "July",
+      "June",
+      "September",
+      "March"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax · June",
+        "value": "5.53 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/halifax/"
+      },
+      {
+        "label": "Langley · June",
+        "value": "5.52 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/langley/"
+      },
+      {
+        "label": "Halifax · July",
+        "value": "5.45 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/halifax/"
+      },
+      {
+        "label": "Langley · July",
+        "value": "6.19 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/langley/"
+      }
+    ],
+    "method": "Compare the two June means, then subtract Halifax from Langley in July. Each value averages 20 monthly daily means before rounding. NASA POWER estimates sunlight energy reaching a horizontal surface under actual sky conditions in the grid area around each city. Clouds affect the estimates. Actual panel output also depends on factors such as tilt and efficiency. Each city profile links to its NASA series.",
+    "record": "https://coolcode.ca/sunledger/?first=halifax&second=langley&month=6",
+    "source": "https://power.larc.nasa.gov/docs/services/api/temporal/monthly/",
+    "publisher": "NASA Langley Research Center POWER Project",
+    "snapshot": "Sun Ledger · 2001–2020 monthly means · NASA data retrieved 2026-11-28",
+    "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json"
+  },
+  {
+    "id": "sunlight-spring",
+    "topic": "Solar energy",
+    "title": "Five months out front",
+    "fact": "In 2001–2020, Winnipeg led Sun Ledger’s six Canadian areas in daily solar energy every month from January through May. Toronto took the lead in June.",
+    "question": "In Sun Ledger’s 2001–2020 averages, which area led all six in daily solar energy from January through May?",
+    "answer": "Winnipeg",
+    "options": [
+      "Calgary",
+      "Halifax",
+      "Winnipeg",
+      "Toronto"
+    ],
+    "evidence": [
+      {
+        "label": "Winnipeg · January",
+        "value": "1.51 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Winnipeg · February",
+        "value": "2.80 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Winnipeg · March",
+        "value": "3.98 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Winnipeg · April",
+        "value": "4.91 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Winnipeg · May",
+        "value": "5.54 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Toronto · June",
+        "value": "6.08 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/toronto/"
+      }
+    ],
+    "method": "Rank all six grid areas separately in each month. The chart lets you change month and compare the leaders. Each value averages 20 monthly daily means before rounding. NASA POWER estimates sunlight energy reaching a horizontal surface under actual sky conditions in the grid area around each city. Clouds affect the estimates. Actual panel output also depends on factors such as tilt and efficiency. Each city profile links to its NASA series.",
+    "record": "https://coolcode.ca/sunledger/?first=winnipeg&second=toronto&month=1",
+    "source": "https://power.larc.nasa.gov/docs/services/api/temporal/monthly/",
+    "publisher": "NASA Langley Research Center POWER Project",
+    "snapshot": "Sun Ledger · 2001–2020 monthly means · NASA data retrieved 2026-11-28",
+    "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json"
+  },
+  {
+    "id": "sunlight-peak",
+    "topic": "Solar energy",
+    "title": "The brightest month across six cities",
+    "fact": "In 2001–2020, Calgary in July topped all 72 city and month combinations in Sun Ledger, averaging 6.30 kWh/m² of solar energy a day.",
+    "question": "In Sun Ledger’s 2001–2020 averages, which area had the highest single calendar-month mean for daily solar energy?",
+    "answer": "Calgary",
+    "options": [
+      "Langley",
+      "Winnipeg",
+      "Calgary",
+      "Toronto"
+    ],
+    "evidence": [
+      {
+        "label": "Calgary · July",
+        "value": "6.30 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/calgary/"
+      },
+      {
+        "label": "Winnipeg · July",
+        "value": "6.27 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Langley · July",
+        "value": "6.19 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/langley/"
+      },
+      {
+        "label": "Toronto · June",
+        "value": "6.08 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/toronto/"
+      },
+      {
+        "label": "Montréal · July",
+        "value": "5.77 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/montreal/"
+      },
+      {
+        "label": "Halifax · June",
+        "value": "5.53 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/halifax/"
+      }
+    ],
+    "method": "Find the highest of twelve monthly means in each area, then compare the six peaks. Each value averages 20 monthly daily means before rounding. NASA POWER estimates sunlight energy reaching a horizontal surface under actual sky conditions in the grid area around each city. Clouds affect the estimates. Actual panel output also depends on factors such as tilt and efficiency. Each city profile links to its NASA series.",
+    "record": "https://coolcode.ca/sunledger/?first=calgary&second=winnipeg&month=7",
+    "source": "https://power.larc.nasa.gov/docs/services/api/temporal/monthly/",
+    "publisher": "NASA Langley Research Center POWER Project",
+    "snapshot": "Sun Ledger · 2001–2020 monthly means · NASA data retrieved 2026-11-28",
+    "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json"
+  },
+  {
+    "id": "sunlight-montreal",
+    "topic": "Solar energy",
+    "title": "A summer plateau",
+    "fact": "In 2001–2020, Montréal’s June and July daily solar energy averages differed by less than 0.01 kWh/m². July edged ahead.",
+    "question": "In Sun Ledger’s 2001–2020 averages, which pair of months nearly tied around 5.76 kWh/m²/day in Montréal?",
+    "answer": "June and July",
+    "options": [
+      "June and July",
+      "April and May",
+      "May and June",
+      "July and August"
+    ],
+    "evidence": [
+      {
+        "label": "Montréal · July",
+        "value": "5.77 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/montreal/"
+      },
+      {
+        "label": "Montréal · June",
+        "value": "5.76 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/montreal/"
+      }
+    ],
+    "method": "Subtract the unrounded June mean from July. Rounding each first makes the gap look slightly larger. Each value averages 20 monthly daily means before rounding. NASA POWER estimates sunlight energy reaching a horizontal surface under actual sky conditions in the grid area around each city. Clouds affect the estimates. Actual panel output also depends on factors such as tilt and efficiency. Each city profile links to its NASA series.",
+    "record": "https://coolcode.ca/sunledger/?first=montreal&second=toronto&month=7",
+    "source": "https://power.larc.nasa.gov/docs/services/api/temporal/monthly/",
+    "publisher": "NASA Langley Research Center POWER Project",
+    "snapshot": "Sun Ledger · 2001–2020 monthly means · NASA data retrieved 2026-11-28",
+    "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json"
+  },
+  {
+    "id": "sunlight-december",
+    "topic": "Solar energy",
+    "title": "December’s leader",
+    "fact": "In 2001–2020, Toronto led Sun Ledger’s six areas in December solar energy, averaging 1.17 kWh/m² a day, just ahead of Halifax.",
+    "question": "In Sun Ledger’s 2001–2020 averages, which area led the six in December solar energy?",
+    "answer": "Toronto",
+    "options": [
+      "Toronto",
+      "Calgary",
+      "Langley",
+      "Halifax"
+    ],
+    "evidence": [
+      {
+        "label": "Toronto · December",
+        "value": "1.17 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/toronto/"
+      },
+      {
+        "label": "Halifax · December",
+        "value": "1.14 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/halifax/"
+      },
+      {
+        "label": "Montréal · December",
+        "value": "1.04 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/montreal/"
+      },
+      {
+        "label": "Winnipeg · December",
+        "value": "1.00 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Calgary · December",
+        "value": "0.88 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/calgary/"
+      },
+      {
+        "label": "Langley · December",
+        "value": "0.68 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/langley/"
+      }
+    ],
+    "method": "Sort the December means from highest to lowest. Each value averages 20 monthly daily means before rounding. NASA POWER estimates sunlight energy reaching a horizontal surface under actual sky conditions in the grid area around each city. Clouds affect the estimates. Actual panel output also depends on factors such as tilt and efficiency. Each city profile links to its NASA series.",
+    "record": "https://coolcode.ca/sunledger/?first=toronto&second=halifax&month=12",
+    "source": "https://power.larc.nasa.gov/docs/services/api/temporal/monthly/",
+    "publisher": "NASA Langley Research Center POWER Project",
+    "snapshot": "Sun Ledger · 2001–2020 monthly means · NASA data retrieved 2026-11-28",
+    "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json"
+  },
+  {
+    "id": "sunlight-october",
+    "topic": "Solar energy",
+    "title": "An Atlantic autumn lead",
+    "fact": "In 2001–2020, Halifax led Sun Ledger’s six areas in October sunlight energy, averaging 2.64 kWh/m² a day compared with Toronto’s 2.50.",
+    "question": "In Sun Ledger’s 2001–2020 averages, which area overtook Toronto to lead the six in October solar energy?",
+    "answer": "Halifax",
+    "options": [
+      "Winnipeg",
+      "Montréal",
+      "Calgary",
+      "Halifax"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax · October",
+        "value": "2.64 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/halifax/"
+      },
+      {
+        "label": "Toronto · October",
+        "value": "2.50 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/toronto/"
+      },
+      {
+        "label": "Montréal · October",
+        "value": "2.34 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/montreal/"
+      },
+      {
+        "label": "Calgary · October",
+        "value": "2.28 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/calgary/"
+      },
+      {
+        "label": "Winnipeg · October",
+        "value": "2.21 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Langley · October",
+        "value": "2.02 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/langley/"
+      }
+    ],
+    "method": "Rank the six October daily means. Each value averages 20 monthly daily means before rounding. NASA POWER estimates sunlight energy reaching a horizontal surface under actual sky conditions in the grid area around each city. Clouds affect the estimates. Actual panel output also depends on factors such as tilt and efficiency. Each city profile links to its NASA series.",
+    "record": "https://coolcode.ca/sunledger/?first=halifax&second=toronto&month=10",
+    "source": "https://power.larc.nasa.gov/docs/services/api/temporal/monthly/",
+    "publisher": "NASA Langley Research Center POWER Project",
+    "snapshot": "Sun Ledger · 2001–2020 monthly means · NASA data retrieved 2026-11-28",
+    "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json"
+  },
+  {
+    "id": "sunlight-february",
+    "topic": "Solar energy",
+    "title": "A short month with a big jump",
+    "fact": "In 2001–2020, Winnipeg gained 86% in average daily solar energy from January to February, rising from 1.51 to 2.80 kWh/m² a day.",
+    "question": "In Sun Ledger’s 2001–2020 averages, about how much did Winnipeg’s daily solar energy increase from January to February?",
+    "answer": "86%",
+    "options": [
+      "36%",
+      "86%",
+      "136%",
+      "16%"
+    ],
+    "evidence": [
+      {
+        "label": "Winnipeg · February",
+        "value": "2.80 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      },
+      {
+        "label": "Winnipeg · January",
+        "value": "1.51 kWh/m²/day",
+        "url": "https://coolcode.ca/sunledger/cities/winnipeg/"
+      }
+    ],
+    "method": "Divide the increase by January’s mean and multiply by 100. Daily means keep the different month lengths comparable. Each value averages 20 monthly daily means before rounding. NASA POWER estimates sunlight energy reaching a horizontal surface under actual sky conditions in the grid area around each city. Clouds affect the estimates. Actual panel output also depends on factors such as tilt and efficiency. Each city profile links to its NASA series.",
+    "record": "https://coolcode.ca/sunledger/?first=winnipeg&second=toronto&month=2",
+    "source": "https://power.larc.nasa.gov/docs/services/api/temporal/monthly/",
+    "publisher": "NASA Langley Research Center POWER Project",
+    "snapshot": "Sun Ledger · 2001–2020 monthly means · NASA data retrieved 2026-11-28",
+    "input": "https://raw.githubusercontent.com/jsdyer/sunledger/d01329ab9cb248e66c0c6b4d8c81a2b974a6e083/web/data/solar.json"
+  }
+]
