@@ -660,6 +660,10 @@ is required for browsing CoolCode or building its homepage. See the
 [Timefold guide](tools/timefold/README.md) for running it and the
 [GitHub workshop](tools/timefold/docs/github-guide.md) for more background.
 
+## Update the Canadian Data & Community Directory
+
+Edit the public listings in [data/community-directory.json](data/community-directory.json). Each entry has a subject, public name, destination URL, description and stable ID. Keep the ID when changing a name or URL so links to that listing keep working. Run `python3 scripts/build.py` to preview the directory in `dist/directory/`. The Pages workflow publishes it with the rest of the site. [View the directory](https://coolcode.ca/directory/).
+
 ## Add or maintain a tool
 
 1. Choose its home using the repository guidance above. Start a new standalone browser

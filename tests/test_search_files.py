@@ -87,7 +87,7 @@ class SearchFilesTests(unittest.TestCase):
         ]
         with tempfile.TemporaryDirectory() as temp:
             stage = Path(temp)
-            for path in ["ask", "datasets", "topics/money", "field-notes", "field-notes/reading", "admin", "tools/example"]:
+            for path in ["ask", "datasets", "directory", "topics/money", "field-notes", "field-notes/reading", "admin", "tools/example"]:
                 (stage / path).mkdir(parents=True)
                 (stage / path / "index.html").write_text("<!doctype html>")
             (stage / "field-notes/reading/index.html").write_text(
@@ -103,7 +103,7 @@ class SearchFilesTests(unittest.TestCase):
             self.assertEqual(
                 [el.text for el in sitemap.findall("s:url/s:loc", ns)],
                 ["https://coolcode.ca" + path for path in
-                 ["/", "/ask/", "/datasets/", "/field-notes/", "/field-notes/reading/", "/from-another-repo/", "/from-another-repo/common/", "/guide/", "/shared/", "/topics/money/"]],
+                 ["/", "/ask/", "/datasets/", "/directory/", "/field-notes/", "/field-notes/reading/", "/from-another-repo/", "/from-another-repo/common/", "/guide/", "/shared/", "/topics/money/"]],
             )
             self.assertEqual((stage / "robots.txt").read_text().splitlines(),
                              ["User-agent: *", "Allow: /", "Sitemap: https://coolcode.ca/sitemap.xml"])

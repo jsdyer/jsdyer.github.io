@@ -342,7 +342,7 @@ footer a { font-weight: 500; font-size: .74rem; }
   .wordmark { font-size: 1.18rem; }
   .mark { margin-right: .4rem; }
 }
-@media (max-width: 540px) {
+@media (max-width: 860px) {
   .mast nav { flex-wrap: wrap; gap: .52rem; }
   .mast-inner { flex-wrap: wrap; padding-block: .75rem; gap: .7rem; }
 }

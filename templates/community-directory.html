@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canadian Data &amp; Community Directory · CoolCode</title>
+  <meta name="description" content="Find organizations and resources for Canadian open data, freedom of information, public records and community research. Browse by subject or search the directory.">
+  <link rel="canonical" href="https://coolcode.ca/directory/">
+  <meta property="og:title" content="Canadian Data &amp; Community Directory · CoolCode">
+  <meta property="og:description" content="Find public records, research resources and the organizations that make them accessible.">
+  <meta property="og:site_name" content="CoolCode"><meta property="og:url" content="https://coolcode.ca/directory/"><meta property="og:type" content="website">
+  <meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CoolCode.ca, Canadian public data and browser tools">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/field-notes/notes.css"><link rel="stylesheet" href="/assets/community-directory.css">
+  <script type="module" src="/assets/community-directory.mjs"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://coolcode.ca/directory/#page","url":"https://coolcode.ca/directory/","name":"Canadian Data & Community Directory","inLanguage":"en-CA","description":"Organizations and public resources for Canadian open data, freedom of information, public records and community research.","isPartOf":{"@type":"WebSite","@id":"https://coolcode.ca/#website","name":"CoolCode","url":"https://coolcode.ca/"}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to directory</a>
+  <header class="masthead"><div class="mast-inner"><a class="wordmark" href="/"><span aria-hidden="true">&gt;_</span> CoolCode<span class="domain">.ca</span></a><nav aria-label="Site"><a href="/#workbench">All tools</a><a href="/field-notes/">Field Notes</a></nav></div></header>
+  <main id="main" class="wrap directory">
+    <div class="opening directory-intro">
+      <h1>Canadian Data <span>&amp; Community</span> Directory</h1>
+      <div class="introduction"><p>Find public records, research guides and the organizations behind them. Browse Canadian resources alongside international sources used by CoolCode’s tools.</p>
+        <div class="directory-search" role="search" aria-label="Directory" hidden>
+          <label for="directory-search">Search the directory</label>
+          <div class="input-group"><input type="search" id="directory-search" autocomplete="off" placeholder="Organization, subject or website"><button type="button" id="clear-search" hidden>Clear</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="directory-layout">
+      <nav class="subjects" aria-label="Directory subjects"><details id="directory-subjects" open><summary>Browse by subject</summary><ul>$navigation</ul></details></nav>
+      <div class="listings">
+        <p id="directory-status" role="status" aria-live="polite" aria-atomic="true">$count resources across $category_count subjects</p>
+        $groups
+        <p id="no-results" hidden>Try a broader term or clear the search to browse all subjects.</p>
+      </div>
+    </div>
+  </main>
+  <footer><div class="foot-inner"><a href="/about/">About CoolCode</a><a href="mailto:jeffrey@coolcode.ca?subject=Canadian%20Data%20and%20Community%20Directory">Suggest a resource or correction</a></div></footer>
+</body>
+</html>
