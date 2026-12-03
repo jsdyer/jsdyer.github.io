@@ -467,10 +467,11 @@
       {
         "url": "https://coolcode.ca/census-lens/data/status.json",
         "json_path": [
-          "retrieved"
+          "checked_at"
         ],
-        "label": "Source retrieved",
-        "precision": "date"
+        "label": "Census Profile values checked against Statistics Canada",
+        "precision": "timestamp",
+        "max_age_seconds": 15984000
       },
       {
         "url": "https://coolcode.ca/census-lens/data/age-estimates.json",

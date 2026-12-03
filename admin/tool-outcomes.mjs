@@ -44,6 +44,33 @@ function addRun(root, label, run, repo) {
   root.append(p);
 }
 
+function addFederalReceipt(output, row) {
+  const receipt=row.output.federal_export_receipt;
+  if (!receipt || row.repo!=='jsdyer/lobbytrail' || row.workflow!=='refresh.yml') return;
+  const methods={'independent-https':'Independent HTTPS source check','independent-file-import':'Independent file import',
+    'github-actions-https':'GitHub Actions HTTPS source check','github-actions-file-import':'GitHub Actions file import'};
+  if (receipt.status!=='verified' || !Object.hasOwn(methods,receipt.method) || !Number.isFinite(Date.parse(receipt.checked_at))
+      || !/^\d{4}-\d{2}-\d{2}$/.test(receipt.source_date) || !/^[0-9a-f]{40}$/.test(receipt.manifest_commit)
+      || !/^[0-9a-f]{64}$/.test(receipt.source_sha256) || !Number.isSafeInteger(receipt.reports) || receipt.reports<1
+      || !Number.isSafeInteger(receipt.organizations) || receipt.organizations<1) {
+    output.append(node('p',receipt.status==='unavailable'?'Federal export receipt could not be read.':'Federal export receipt could not be verified against the published edition and saved manifest.'));
+    return;
+  }
+  output.append(node('p',methods[receipt.method]+' completed '+time(receipt.checked_at)+'. Federal export dated '+receipt.source_date+
+    ' · '+receipt.reports.toLocaleString('en-CA')+' reports · '+receipt.organizations.toLocaleString('en-CA')+' organizations.'));
+  const failedAt=row.execution.collection_failed_at;
+  if (receipt.method==='independent-https' && row.execution.collection_result==='failure' && Number.isFinite(Date.parse(failedAt))) {
+    const comparison=Date.parse(receipt.checked_at)-Date.parse(failedAt);
+    const order=comparison>0?'after':comparison<0?'before':'at the same time as';
+    output.append(node('p','The independent check finished '+order+' the failed hosted collection step ('+time(failedAt)+').'));
+  }
+  const evidence=node('p');
+  evidence.append(link('Official source ZIP','https://lobbycanada.gc.ca/media/mqbbmaqk/communications_ocl_cal.zip'),' · ',
+    link('Published receipt','https://coolcode.ca/lobbytrail/source-receipt.json'),' · ',
+    link('Matching saved manifest','https://github.com/jsdyer/lobbytrail/blob/'+receipt.manifest_commit+'/data/seed/manifest.json'));
+  output.append(evidence);
+}
+
 export function renderOutcome(row) {
   const tr=node('tr');
   const tool=node('th'); tool.scope='row';
@@ -79,6 +106,7 @@ export function renderOutcome(row) {
   else if (row.output.run_alignment==='date_only') output.append(node('p','Date-only evidence cannot identify the individual run that produced it.'));
   else if (row.output.run_alignment==='at_or_after_start') output.append(node('p','Published check is at or after the '+(row.execution.collection_started_at?'verified collection step’s':'successful run’s')+' start; this is timestamp evidence, not a download receipt.'));
   for (const count of row.counts) output.append(node('p',count.error ? count.label + ': count unavailable' : count.label + ': ' + count.value.toLocaleString('en-CA') + ' ' + count.unit + (count.read_at ? ' · read ' + time(count.read_at) : '')));
+  addFederalReceipt(output,row);
   const result=node('td'); result.append(node('strong',statuses[row.status]));
   for (const reason of row.reasons) result.append(node('p',reason));
   tr.append(tool,execution,output,result);

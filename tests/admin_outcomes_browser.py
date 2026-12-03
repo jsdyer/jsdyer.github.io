@@ -21,6 +21,9 @@ def check_outcomes(browser, base, screenshots):
     good=json.loads(json.dumps(row));good.update(repo='jsdyer/example',titles=['Example'],status='checked',reasons=[])
     good['execution']['latest']['conclusion']=good['execution']['latest_refresh']['conclusion']='success'
     good['output']['run_alignment']='date_only'
+    row['execution'].update(collection_result='failure',collection_failed_at='2026-11-25T11:40:00Z')
+    row['output']['federal_export_receipt']={'status':'verified','method':'independent-https','checked_at':'2026-11-25T11:45:00Z',
+        'source_date':'2026-11-24','reports':270514,'organizations':6000,'source_sha256':'c'*64,'manifest_commit':'a'*40}
     report={'version':1,'checked_at':at,'rows':[row,good],'history':[]}
     context=browser.new_context()
     try:
@@ -54,6 +57,23 @@ def check_outcomes(browser, base, screenshots):
         expect(page.locator('#outcomes-body tbody tr')).to_have_count(1)
         expect(page.locator('#outcomes-body')).to_contain_text('Published check is recent')
         expect(page.locator('#outcomes-body')).to_contain_text('270,514')
+        expect(page.locator('#outcomes-body')).to_contain_text('Independent HTTPS source check completed 2026-11-25 11:45:00 UTC')
+        expect(page.locator('#outcomes-body')).to_contain_text('after the failed hosted collection step (2026-11-25 11:40:00 UTC)')
+        expect(page.get_by_role('link',name='Matching saved manifest')).to_have_attribute('href','https://github.com/jsdyer/lobbytrail/blob/'+'a'*40+'/data/seed/manifest.json')
+        receipt=row['output']['federal_export_receipt']
+        receipt['checked_at']='2026-11-25T11:35:00Z'
+        page.get_by_role('button',name='Load saved report').click()
+        expect(page.locator('#outcomes-body')).to_contain_text('before the failed hosted collection step')
+        receipt['method']='independent-file-import'
+        page.get_by_role('button',name='Load saved report').click()
+        expect(page.locator('#outcomes-body')).to_contain_text('Independent file import')
+        expect(page.locator('#outcomes-body')).not_to_contain_text('The independent check finished')
+        receipt['manifest_commit']='invalid'
+        page.get_by_role('button',name='Load saved report').click()
+        expect(page.locator('#outcomes-body')).to_contain_text('Federal export receipt could not be verified')
+        del row['output']['federal_export_receipt']
+        page.get_by_role('button',name='Load saved report').click()
+        expect(page.locator('#outcomes-body')).not_to_contain_text('Federal export receipt')
         page.get_by_label('Outcome results').select_option('')
         expect(page.locator('#outcomes-body tbody tr')).to_have_count(2)
         expect(page.locator('#outcomes-body')).to_contain_text('Date-only evidence cannot identify')

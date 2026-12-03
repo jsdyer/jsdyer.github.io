@@ -13,6 +13,7 @@ import sys
 from urllib.parse import quote, urlencode
 
 import watchdog as wd
+from lobby_receipt import verify_lobby_receipt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -70,6 +71,8 @@ def collection_check(http, repo, run, names):
             result['missing_steps'] = missing
         if status in ('success', 'failure') and all(s.get('started_at') for s in steps):
             result['started_at'] = wd.stamp(min(wd.timestamp(s['started_at']) for s in steps))
+        if status == 'failure' and all(s.get('completed_at') for s in steps):
+            result['completed_at'] = wd.stamp(max(wd.timestamp(s['completed_at']) for s in steps))
         return result
     except wd.SafeError as error:
         return {'status': 'unavailable', 'error': error.kind}
@@ -192,6 +195,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
                     collection, collection_result = candidate, evidence['status']
                     if evidence.get('started_at'):
                         row['execution']['collection_started_at'] = evidence['started_at']
+                    if evidence.get('completed_at'):
+                        row['execution']['collection_failed_at'] = evidence['completed_at']
                     break
             row['execution']['latest_step_check'] = latest_evidence
             row['execution']['latest_collection'] = collection
@@ -233,6 +238,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     status = ('not_configured' if not checks else 'invalid' if 'future_timestamp' in states
               else 'unavailable' if 'error' in states else 'stale' if 'stale' in states else 'recent')
     row['output'] = {'status': status, 'checks': checks}
+    if (repo, workflow) == ('jsdyer/lobbytrail', 'refresh.yml'):
+        row['output']['federal_export_receipt'] = verify_lobby_receipt(documents, now)
     refresh = row['execution'].get('latest_collection', row['execution'].get('latest_refresh'))
     collected = row['execution'].get('collection_result', refresh and refresh.get('conclusion')) == 'success'
     if refresh and collected and checks and all(c.get('timestamp') for c in checks):
@@ -318,6 +325,7 @@ def observation_signature(row):
             'older_checks': row['output'].get('older_checks', []),
             'sources': row['output'].get('sources', []),
             'source_status_error': row['output'].get('source_status_error'),
+            'federal_export_receipt': row['output'].get('federal_export_receipt'),
             'collection_result': row['execution'].get('collection_result'),
             'step_read_error': row['execution'].get('step_read_error'),
             'counts': [{k: c[k] for k in ('label', 'value', 'error') if k in c} for c in row.get('counts', [])]}

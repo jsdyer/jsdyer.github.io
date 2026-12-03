@@ -184,6 +184,8 @@ and published data independently, even while the service heartbeat is green. It
 does not read your private VPS report or retry history. A dry run never sends the
 production heartbeat and retains its nonzero exit for findings.
 
+For the federal Lobby Trail export, Tool outcomes also compares the published source receipt with the production index and the seed manifest at the exact revision named in the deployed receipt. It checks the official archive URL, completion time, source edition, archive and seed digests, and organization and report totals. The receipt identifies whether the collector downloaded the export or imported a file. If an independent HTTPS check and a failed GitHub source step both have precise completion times, the dashboard shows their order. GitHub execution and the recorded source check keep their separate results.
+
 The supplied report at `2026-11-26T04:04:29Z` already records
 `watchdog_health: healthy`, `watchdog_errors: 0`, and `heartbeat: delivered`.
 Its five attention rows are four recovery cooldowns and one accepted dispatch,
