@@ -26,7 +26,7 @@ token. It refuses to overwrite unreviewed live changes, uploads through Cloudfla
 It preserves the D1 binding, secrets, settings, routes and database contents.
 Commit `data/operations/cloudflare-deployment.json` with the generated Worker.
 No token or private report belongs in Git.
-The optional `LOC_DIAGNOSTIC_CONFIG` encrypted binding preserves the owner’s newspaper receiver check. Its JSON fields are `path`, `target` and `userAgent`. Keep their values private. A matching POST uses the configured search and test identity and returns the receiver’s status and capture ID.
+The encrypted `LOC_DIAGNOSTIC_CONFIG` binding preserves the owner’s newspaper receiver check. Its JSON fields are `path` (the private POST route), `target` (the fixed HTTPS receiver) and `userAgent` (the diagnostic request identity). A matching POST returns the receiver’s status and capture ID. The public newspaper search uses the separate `LOC_USER_AGENT` binding.
 
 An equivalent connected-tool deployment must produce the same verified receipt.
 The operations audit rejects a generated Worker whose code hash differs from that
@@ -36,7 +36,7 @@ not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
 
-## Deployment history and pending update
+## Deployment history
 
 The owner deployed the seven-tool release with 257 catalogue IDs and new Halifax
 Transit, Nova Scotia inspection, Canada Post and federal-corporation handlers.
@@ -47,7 +47,7 @@ alerts and vehicle positions also passed after correcting upstream MIME
 negotiation and the Workers redirect mode, then using native bounded streaming.
 The final cold trip-feed request used 8 ms CPU; all three feeds returned 200.
 Canada Post opening hours also passed after accepting canonical numeric-string
-day values. The receipt records that seven-tool source. Later releases must replace it only
+day values. That release’s receipt recorded the seven-tool source. Later releases must replace it only
 after downloading and verifying the actual deployed module.
 Instructions for future updates are in [seven-tools-setup.md](seven-tools-setup.md).
 
@@ -65,7 +65,9 @@ verify its source and `/registry`, and record the resulting receipt. Deployments
 through `deploy.py` continue to require exact uploaded/downloaded bytes and refuse
 to overwrite unexpected live changes.
 
-On November 30 the public `/registry` returned all 342 expected IDs, including Vacancy Window, EI Desk, Member Ledger, Radon Regions and Beach Sheet. All five tools serve their data through their project Pages sites. A read-only download of the deployed module produced SHA-256 `3b648f207c17a0a0742fb2b36ac0a2dbd72389daa4a4baad5243749cb741c964`. The generated source for this release has SHA-256 `3ee39cec8a6b36ae6fa32a84392bce50bf9ce7155dcb43629075d91fe8d9edb9`. The downloaded module includes executable differences outside the tool list. Compare those edits before a future Worker deployment.
+On November 30 the public `/registry` returned all 342 expected IDs, including Vacancy Window, EI Desk, Member Ledger, Radon Regions and Beach Sheet. All five tools serve their data through their project Pages sites. At that time the deployed module included manual edits outside the tool list.
+
+On December 3 (UTC), the three existing diagnostic settings were moved from the live script into `LOC_DIAGNOSTIC_CONFIG`. A content-only deployment preserved the other bindings and runtime settings. The downloaded active module matched the generated `worker.js` byte for byte. The [verified receipt](../../data/operations/cloudflare-deployment.json) records the active version and the two earlier versions around the migration.
 
 ## Public tool APIs and secrets
 

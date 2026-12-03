@@ -1,7 +1,9 @@
 {
-  "source_sha256": "d16f9c5e5dcb749c0fddcedc3b1e39d49b89e8b14b4d6f67082d18a7332a0af1",
-  "source_transform": "remove-final-newline",
   "worker": "coolcode-visitor-api",
-  "verified_at": "2026-11-26T09:22:48.299474+00:00",
-  "method": "Downloaded the active Cloudflare Worker module and compared it with the generated newspaper request fix at b3c58c6. The dashboard removed its final newline."
+  "source_sha256": "667f27fe124ed09acfe3d526db49d1e68869b66bd0625f8465f945598a3b0718",
+  "verified_at": "2026-12-03T03:20:51.888Z",
+  "method": "Content-only deployment after migrating the existing newspaper diagnostic to an encrypted binding. Re-downloaded the active Worker module and verified exact source bytes, all existing bindings and runtime settings, and a single version serving 100% of traffic.",
+  "version_id": "2c5cf5e1-33b5-4651-9aad-aee975b42225",
+  "previous_version_id": "04a73527-d012-4a5f-ba11-a6e8567acb58",
+  "version_after_secret": "db51c316-41bc-4e54-888b-a3a04c6d1612"
 }
