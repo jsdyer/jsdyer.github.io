@@ -1,0 +1,387 @@
+[
+  {
+    "id": "lights-pac66-height",
+    "topic": "Coastal lights",
+    "title": "Solander Island leads its section at 94.2 m",
+    "fact": "In the Coast Guard’s West Coast, Vancouver Island section, Solander Island has the highest focal height among the 139 Lightkeeper entries with a numeric value for that measurement: 94.2 m.",
+    "method": "Rank the recorded values for the West Coast, Vancouver Island section, highest first. Entries without this measurement are excluded.",
+    "question": "Which light has the highest focal height among the measured entries in the West Coast, Vancouver Island section?",
+    "options": [
+      "Solander Island",
+      "Cape Scott",
+      "Cape Beale",
+      "Pachena Point"
+    ],
+    "answer": "Solander Island",
+    "record": "https://coolcode.ca/lightkeeper/records/pac-77/",
+    "source": "https://notmar.gc.ca/publications/list-lights/pac/pac66-en.php#:~:text=Solander%20Island",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Solander Island",
+        "value": "94.2 m",
+        "url": "https://coolcode.ca/lightkeeper/records/pac-77/"
+      },
+      {
+        "label": "Cape Scott",
+        "value": "69.9 m",
+        "url": "https://coolcode.ca/lightkeeper/records/pac-66/"
+      },
+      {
+        "label": "Cape Beale",
+        "value": "50.8 m",
+        "url": "https://coolcode.ca/lightkeeper/records/pac-176/"
+      },
+      {
+        "label": "Pachena Point",
+        "value": "46.9 m",
+        "url": "https://coolcode.ca/lightkeeper/records/pac-178/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 01/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-nl100-height",
+    "topic": "Coastal lights",
+    "title": "Brunette Island Light leads its section at 124 m",
+    "fact": "In the Coast Guard’s Fortune Bay section, Brunette Island Light has the highest focal height among the 25 Lightkeeper entries with a numeric value for that measurement: 124 m.",
+    "method": "Rank the recorded values for the Fortune Bay section, highest first. Entries without this measurement are excluded.",
+    "question": "Which light has the highest focal height among the measured entries in the Fortune Bay section?",
+    "options": [
+      "Brunette Island Light",
+      "Ragged Point Light",
+      "Green Island Light Station and Fog Signal",
+      "St. Jacques Island Light Station and Fog Signal"
+    ],
+    "answer": "Brunette Island Light",
+    "record": "https://coolcode.ca/lightkeeper/records/nl-101/",
+    "source": "https://notmar.gc.ca/publications/list-lights/newfoundland/nl100-en.php#:~:text=Brunette%20Island%20Light",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Brunette Island Light",
+        "value": "124 m",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-101/"
+      },
+      {
+        "label": "Ragged Point Light",
+        "value": "62.2 m",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-113/"
+      },
+      {
+        "label": "Green Island Light Station and Fog Signal",
+        "value": "45.4 m",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-100/"
+      },
+      {
+        "label": "St. Jacques Island Light Station and Fog Signal",
+        "value": "39.9 m",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-118/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 09/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-atl327-range",
+    "topic": "Coastal lights",
+    "title": "Halifax Harbour Inner rear range light leads its section at 24 nautical miles",
+    "fact": "In the Coast Guard’s Nova Scotia, Southeast Coast section, Halifax Harbour Inner rear range light has the longest nominal range among the 118 Lightkeeper entries with a numeric value for that measurement: 24 nautical miles.",
+    "method": "Rank the recorded values for the Nova Scotia, Southeast Coast section, highest first. Entries without this measurement are excluded.",
+    "question": "Which light has the longest nominal range among the measured entries in the Nova Scotia, Southeast Coast section?",
+    "options": [
+      "Halifax Harbour Inner rear range light",
+      "Sambro",
+      "Cranberry Islands",
+      "Cape Sable"
+    ],
+    "answer": "Halifax Harbour Inner rear range light",
+    "record": "https://coolcode.ca/lightkeeper/records/atl-539/",
+    "source": "https://notmar.gc.ca/publications/list-lights/atl/atl327-en.php#:~:text=Halifax%20Harbour%20Inner%20rear%20range%20light",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Halifax Harbour Inner rear range light",
+        "value": "24 nautical miles",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-539/"
+      },
+      {
+        "label": "Sambro",
+        "value": "23 nautical miles",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-507/"
+      },
+      {
+        "label": "Cranberry Islands",
+        "value": "21 nautical miles",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-668/"
+      },
+      {
+        "label": "Cape Sable",
+        "value": "18 nautical miles",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-327/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 10/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-nl211-range",
+    "topic": "Coastal lights",
+    "title": "Amour Point Light Station leads its section at 24 nautical miles",
+    "fact": "In the Coast Guard’s Strait of Belle Isle section, Amour Point Light Station has the longest nominal range among the 42 Lightkeeper entries with a numeric value for that measurement: 24 nautical miles.",
+    "method": "Rank the recorded values for the Strait of Belle Isle section, highest first. Entries without this measurement are excluded.",
+    "question": "Which light has the longest nominal range among the measured entries in the Strait of Belle Isle section?",
+    "options": [
+      "Amour Point Light Station",
+      "Cape Norman Light Station",
+      "New Ferolle Peninsula Light Station and Fog Signal",
+      "Belle Isle, South End Lower Light"
+    ],
+    "answer": "Amour Point Light Station",
+    "record": "https://coolcode.ca/lightkeeper/records/nl-227/",
+    "source": "https://notmar.gc.ca/publications/list-lights/newfoundland/nl211-en.php#:~:text=Amour%20Point%20Light%20Station",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Amour Point Light Station",
+        "value": "24 nautical miles",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-227/"
+      },
+      {
+        "label": "Cape Norman Light Station",
+        "value": "21 nautical miles",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-223/"
+      },
+      {
+        "label": "New Ferolle Peninsula Light Station and Fog Signal",
+        "value": "20 nautical miles",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-220/"
+      },
+      {
+        "label": "Belle Isle, South End Lower Light",
+        "value": "18 nautical miles",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-234/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 10/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-atl11691-period",
+    "topic": "Coastal lights",
+    "title": "Cap d’Espoir leads its section at 30 s",
+    "fact": "In the Coast Guard’s Gaspé - Chaleur Bay section, Cap d’Espoir has the longest signal cycle among the 379 Lightkeeper entries with a numeric value for that measurement: 30 s.",
+    "method": "Rank the recorded values for the Gaspé - Chaleur Bay section, highest first. Entries without this measurement are excluded.",
+    "question": "Which light has the longest signal cycle among the measured entries in the Gaspé - Chaleur Bay section?",
+    "options": [
+      "Cap d’Espoir",
+      "Gammon Point West Cardinal light buoy MK",
+      "Miscou Island West Cardinal light and whistle buoy EB",
+      "Miscou Flat West Cardinal light buoy EAE"
+    ],
+    "answer": "Cap d’Espoir",
+    "record": "https://coolcode.ca/lightkeeper/records/atl-1403/",
+    "source": "https://notmar.gc.ca/publications/list-lights/atl/atl11691-en.php#:~:text=Cap%20d%E2%80%99Espoir",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Cap d’Espoir",
+        "value": "30 s",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-1403/"
+      },
+      {
+        "label": "Gammon Point West Cardinal light buoy MK",
+        "value": "15 s",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-1233/"
+      },
+      {
+        "label": "Miscou Island West Cardinal light and whistle buoy EB",
+        "value": "15 s",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-1265/"
+      },
+      {
+        "label": "Miscou Flat West Cardinal light buoy EAE",
+        "value": "15 s",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-1266/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 07/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-atl-1515-2-lit-share",
+    "topic": "Coastal lights",
+    "title": "The light at Cap-de-Rabast is lit for 0.78% of its cycle",
+    "fact": "At Cap-de-Rabast, the listed signal is lit for 0.234 seconds in each 30-second cycle. That works out to 0.78% of the cycle.",
+    "method": "Add the durations of the lit intervals in the published sequence, divide by the full cycle and multiply by 100. Round to two decimal places when needed.",
+    "question": "For what share of its published cycle is the light at Cap-de-Rabast lit?",
+    "options": [
+      "0.78%",
+      "7.8%",
+      "23.4%",
+      "78%"
+    ],
+    "answer": "0.78%",
+    "record": "https://coolcode.ca/lightkeeper/records/atl-1515-d-2/",
+    "source": "https://notmar.gc.ca/publications/list-lights/atl/atl14775-en.php#:~:text=Cap-de-Rabast",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Lit intervals",
+        "value": "0.078 s + 0.078 s + 0.078 s",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-1515-d-2/"
+      },
+      {
+        "label": "Dark intervals",
+        "value": "4.922 s + 4.922 s + 19.922 s",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-1515-d-2/"
+      },
+      {
+        "label": "Complete cycle",
+        "value": "30 s",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-1515-d-2/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 10/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-nl-1-lit-share",
+    "topic": "Coastal lights",
+    "title": "The light at Cape Race is lit for 3.33% of its cycle",
+    "fact": "At Cape Race, the listed signal is lit for 0.25 seconds in each 7.5-second cycle. That works out to 3.33% of the cycle.",
+    "method": "Add the durations of the lit intervals in the published sequence, divide by the full cycle and multiply by 100. Round to two decimal places when needed.",
+    "question": "For what share of its published cycle is the light at Cape Race lit?",
+    "options": [
+      "3.33%",
+      "7.5%",
+      "25%",
+      "75%"
+    ],
+    "answer": "3.33%",
+    "record": "https://coolcode.ca/lightkeeper/records/nl-1/",
+    "source": "https://notmar.gc.ca/publications/list-lights/newfoundland/nl1-en.php#:~:text=Cape%20Race%20Light%20Station%20%26%20Fog%20Signal",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Lit intervals",
+        "value": "0.25 s",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-1/"
+      },
+      {
+        "label": "Dark intervals",
+        "value": "7.25 s",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-1/"
+      },
+      {
+        "label": "Complete cycle",
+        "value": "7.5 s",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-1/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 10/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-nl-227-lit-share",
+    "topic": "Coastal lights",
+    "title": "The light at Amour Point is lit for 80% of its cycle",
+    "fact": "At Amour Point, the listed signal is lit for 16 seconds in each 20-second cycle. That works out to 80% of the cycle.",
+    "method": "Add the durations of the lit intervals in the published sequence, divide by the full cycle and multiply by 100. Round to two decimal places when needed.",
+    "question": "For what share of its published cycle is the light at Amour Point lit?",
+    "options": [
+      "80%",
+      "5%",
+      "20%",
+      "50%"
+    ],
+    "answer": "80%",
+    "record": "https://coolcode.ca/lightkeeper/records/nl-227/",
+    "source": "https://notmar.gc.ca/publications/list-lights/newfoundland/nl211-en.php#:~:text=Amour%20Point%20Light%20Station",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Lit intervals",
+        "value": "16 s",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-227/"
+      },
+      {
+        "label": "Dark intervals",
+        "value": "4 s",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-227/"
+      },
+      {
+        "label": "Complete cycle",
+        "value": "20 s",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-227/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 10/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-belle-isle",
+    "topic": "Coastal lights",
+    "title": "Two lights at Belle Isle share a rhythm at very different heights",
+    "fact": "The upper and lower lights at the south end of Belle Isle both flash for 1 second in each 20-second cycle. Their listed focal heights differ by 87.4 m.",
+    "method": "Compare the complete interval sequences, then subtract the lower focal height from the upper one. Focal height measures the elevation of the light.",
+    "question": "The two south-end Belle Isle lights have the same rhythm. How far apart are their published focal heights?",
+    "options": [
+      "20 m",
+      "49.7 m",
+      "87.4 m",
+      "137.1 m"
+    ],
+    "answer": "87.4 m",
+    "record": "https://coolcode.ca/lightkeeper/records/nl-233/",
+    "source": "https://notmar.gc.ca/publications/list-lights/newfoundland/nl211-en.php#:~:text=Belle%20Isle%20South%20End%20Upper%20Light%20Station",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Belle Isle South End Upper Light Station",
+        "value": "137.1 m focal height",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-233/"
+      },
+      {
+        "label": "Belle Isle, South End Lower Light",
+        "value": "49.7 m focal height",
+        "url": "https://coolcode.ca/lightkeeper/records/nl-234/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 10/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  },
+  {
+    "id": "lights-peggys-cove",
+    "topic": "Coastal lights",
+    "title": "The wharf flashes more often than Peggy’s Point",
+    "fact": "One minute contains 20 full cycles at Peggy’s Cove Wharf and 12 at Peggy’s Point. Each cycle has one flash.",
+    "method": "Divide 60 seconds by each listed period. Count one flash per completed cycle.",
+    "question": "How many flashes does the published Peggy’s Cove Wharf signal make in one minute of complete cycles?",
+    "options": [
+      "5 flashes",
+      "12 flashes",
+      "20 flashes",
+      "30 flashes"
+    ],
+    "answer": "20 flashes",
+    "record": "https://coolcode.ca/lightkeeper/records/atl-486/",
+    "source": "https://notmar.gc.ca/publications/list-lights/atl/atl327-en.php#:~:text=Peggy%27s%20Cove%20Wharf",
+    "publisher": "Canadian Coast Guard",
+    "evidence": [
+      {
+        "label": "Peggy's Cove Wharf",
+        "value": "3 s per cycle",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-486/"
+      },
+      {
+        "label": "Peggy's Point",
+        "value": "5 s per cycle",
+        "url": "https://coolcode.ca/lightkeeper/records/atl-487/"
+      }
+    ],
+    "snapshot": "Lightkeeper · 2026-11-20 · section corrected 10/2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lightkeeper/f5522f40c751fb3ef59d4931bccf35c336f2f6b1/web/data/lights.json"
+  }
+]

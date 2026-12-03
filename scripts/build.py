@@ -13,6 +13,7 @@ import subprocess
 import tempfile
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
+from fact_pages import write_fact_pages
 from home_preview import write_home_preview
 from measurement import unlisted_tools
 
@@ -28,7 +29,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
 PUBLIC_PATHS = {"v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
-RESERVED = PUBLIC_PATHS | {"datasets", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
+RESERVED = PUBLIC_PATHS | {"datasets", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
 
 def require(condition, message):
@@ -564,7 +565,7 @@ def write_search_files(stage, tools):
     for tool in tools:
         routes.update(tool["url"] + case["path"] for case in tool.get("use_cases", []))
     modification_dates = {}
-    for folder in ("field-notes", "topics"):
+    for folder in ("field-notes", "topics", "facts"):
         for article in (stage / folder).rglob("index.html"):
             route = "/" + quote(article.parent.relative_to(stage).as_posix()) + "/"
             routes.add(route)
@@ -650,6 +651,7 @@ def build(root=ROOT):
         repositories = json.loads((root / "data/operations/repositories.json").read_text(encoding="utf-8"))
         result_template = result_template.replace("{{RESULT_SCHEDULES}}", render_result_schedules(tools, repositories))
         (result_dir / "index.html").write_text(result_template.replace("{{RESULTS}}", "\n".join(result_sections)), encoding="utf-8")
+        write_fact_pages(stage, root)
         write_home_preview(stage, root, categories, tools)
         write_topics(stage, tools, root)
         write_search_files(stage, tools)

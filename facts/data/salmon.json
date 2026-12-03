@@ -1,0 +1,916 @@
+[
+  {
+    "id": "salmon-peak-51710-957",
+    "topic": "Salmon",
+    "title": "Koeye River sockeye peaked at an estimated 13,905 adults",
+    "fact": "DFO estimated 13,905 adults spawning naturally in 2025, the highest of the 16 numerical estimates for Koeye River sockeye in 2000–2025.",
+    "question": "Which DFO analysis year had the highest natural adult spawner estimate for Koeye River sockeye in 2000–2025?",
+    "answer": "2025",
+    "options": [
+      "2019",
+      "2021",
+      "2025",
+      "2020"
+    ],
+    "method": "Rank the natural adult spawner estimate for this population and waterbody by DFO analysis year. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/51710-957/?year=2025#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Koeye River sockeye · 2025 · natural adult spawners",
+        "value": "13,905",
+        "url": "https://coolcode.ca/salmonlines/series/51710-957/?year=2025#survey-strips"
+      },
+      {
+        "label": "Koeye River sockeye · 2021 · natural adult spawners",
+        "value": "10,861",
+        "url": "https://coolcode.ca/salmonlines/series/51710-957/?year=2021#survey-strips"
+      },
+      {
+        "label": "Koeye River sockeye · 2016 · natural adult spawners",
+        "value": "8,932",
+        "url": "https://coolcode.ca/salmonlines/series/51710-957/?year=2016#survey-strips"
+      },
+      {
+        "label": "Koeye River sockeye · 2012 · natural adult spawners",
+        "value": "8,838",
+        "url": "https://coolcode.ca/salmonlines/series/51710-957/?year=2012#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-14.json.gz"
+  },
+  {
+    "id": "salmon-peak-40021-1208",
+    "topic": "Salmon",
+    "title": "Cowichan River chum peaked at an estimated 280,000 adults",
+    "fact": "DFO estimated 280,000 adults spawning naturally in 2007, the highest of the 23 numerical estimates for Cowichan River chum in 2000–2025.",
+    "question": "What was the highest natural adult spawner estimate DFO published for Cowichan River chum in 2000–2025?",
+    "answer": "280,000",
+    "options": [
+      "280,000",
+      "308,000",
+      "350,000",
+      "238,000"
+    ],
+    "method": "Rank the natural adult spawner estimate for this population and waterbody by DFO analysis year. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/40021-1208/?year=2007#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Cowichan River chum · 2007 · natural adult spawners",
+        "value": "280,000",
+        "url": "https://coolcode.ca/salmonlines/series/40021-1208/?year=2007#survey-strips"
+      },
+      {
+        "label": "Cowichan River chum · 2012 · natural adult spawners",
+        "value": "246,280",
+        "url": "https://coolcode.ca/salmonlines/series/40021-1208/?year=2012#survey-strips"
+      },
+      {
+        "label": "Cowichan River chum · 2017 · natural adult spawners",
+        "value": "227,672",
+        "url": "https://coolcode.ca/salmonlines/series/40021-1208/?year=2017#survey-strips"
+      },
+      {
+        "label": "Cowichan River chum · 2014 · natural adult spawners",
+        "value": "221,993",
+        "url": "https://coolcode.ca/salmonlines/series/40021-1208/?year=2014#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-5.json.gz"
+  },
+  {
+    "id": "salmon-peak-41434-1369",
+    "topic": "Salmon",
+    "title": "Conuma River pink salmon peaked at an estimated 25 adults",
+    "fact": "DFO estimated 25 adults spawning naturally in 2000, the highest of the 18 numerical estimates for Conuma River pink salmon in 2000–2025.",
+    "question": "Which DFO analysis year had the highest natural adult spawner estimate for Conuma River pink salmon in 2000–2025?",
+    "answer": "2000",
+    "options": [
+      "2002",
+      "2000",
+      "2001",
+      "2003"
+    ],
+    "method": "Rank the natural adult spawner estimate for this population and waterbody by DFO analysis year. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/41434-1369/?year=2000#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Conuma River pink salmon · 2000 · natural adult spawners",
+        "value": "25",
+        "url": "https://coolcode.ca/salmonlines/series/41434-1369/?year=2000#survey-strips"
+      },
+      {
+        "label": "Conuma River pink salmon · 2007 · natural adult spawners",
+        "value": "7",
+        "url": "https://coolcode.ca/salmonlines/series/41434-1369/?year=2007#survey-strips"
+      },
+      {
+        "label": "Conuma River pink salmon · 2001 · natural adult spawners",
+        "value": "4",
+        "url": "https://coolcode.ca/salmonlines/series/41434-1369/?year=2001#survey-strips"
+      },
+      {
+        "label": "Conuma River pink salmon · 2003 · natural adult spawners",
+        "value": "4",
+        "url": "https://coolcode.ca/salmonlines/series/41434-1369/?year=2003#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-10.json.gz"
+  },
+  {
+    "id": "salmon-peak-52625-1112",
+    "topic": "Salmon",
+    "title": "Nimpkish River sockeye Run 1 peaked at an estimated 154,265 adults",
+    "fact": "DFO estimated 154,265 adults spawning naturally in 2011, the highest of the 24 numerical estimates for Nimpkish River sockeye Run 1 in 2000–2025.",
+    "question": "What was the highest natural adult spawner estimate DFO published for Nimpkish River sockeye Run 1 in 2000–2025?",
+    "answer": "154,265",
+    "options": [
+      "154,265",
+      "192,831",
+      "169,691",
+      "131,125"
+    ],
+    "method": "Rank the natural adult spawner estimate for this population and waterbody by DFO analysis year. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/52625-1112/?year=2011#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Nimpkish River sockeye Run 1 · 2011 · natural adult spawners",
+        "value": "154,265",
+        "url": "https://coolcode.ca/salmonlines/series/52625-1112/?year=2011#survey-strips"
+      },
+      {
+        "label": "Nimpkish River sockeye Run 1 · 2010 · natural adult spawners",
+        "value": "138,776",
+        "url": "https://coolcode.ca/salmonlines/series/52625-1112/?year=2010#survey-strips"
+      },
+      {
+        "label": "Nimpkish River sockeye Run 1 · 2025 · natural adult spawners",
+        "value": "124,460",
+        "url": "https://coolcode.ca/salmonlines/series/52625-1112/?year=2025#survey-strips"
+      },
+      {
+        "label": "Nimpkish River sockeye Run 1 · 2002 · natural adult spawners",
+        "value": "115,990",
+        "url": "https://coolcode.ca/salmonlines/series/52625-1112/?year=2002#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-1.json.gz"
+  },
+  {
+    "id": "salmon-peak-46246-220",
+    "topic": "Salmon",
+    "title": "Adams River Chinook Run 1 peaked at an estimated 21,564 adults",
+    "fact": "DFO estimated 21,564 adults spawning naturally in 2023, the highest of the 25 numerical estimates for Adams River Chinook Run 1 in 2000–2025.",
+    "question": "Which DFO analysis year had the highest natural adult spawner estimate for Adams River Chinook Run 1 in 2000–2025?",
+    "answer": "2023",
+    "options": [
+      "2024",
+      "2023",
+      "2021",
+      "2022"
+    ],
+    "method": "Rank the natural adult spawner estimate for this population and waterbody by DFO analysis year. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/46246-220/?year=2023#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Adams River Chinook Run 1 · 2023 · natural adult spawners",
+        "value": "21,564",
+        "url": "https://coolcode.ca/salmonlines/series/46246-220/?year=2023#survey-strips"
+      },
+      {
+        "label": "Adams River Chinook Run 1 · 2015 · natural adult spawners",
+        "value": "12,753",
+        "url": "https://coolcode.ca/salmonlines/series/46246-220/?year=2015#survey-strips"
+      },
+      {
+        "label": "Adams River Chinook Run 1 · 2010 · natural adult spawners",
+        "value": "9,691",
+        "url": "https://coolcode.ca/salmonlines/series/46246-220/?year=2010#survey-strips"
+      },
+      {
+        "label": "Adams River Chinook Run 1 · 2019 · natural adult spawners",
+        "value": "8,448",
+        "url": "https://coolcode.ca/salmonlines/series/46246-220/?year=2019#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-6.json.gz"
+  },
+  {
+    "id": "salmon-change-46893-291",
+    "topic": "Salmon",
+    "title": "A one-year rise of 1,782,303 for Horsefly River summer sockeye",
+    "fact": "The largest one-year rise in the natural adult spawner estimate for Horsefly River summer sockeye was 1,782,303, from 34,424 in 2000 to 1,816,727 in 2001. DFO had 22 consecutive-year pairs in 2000–2025.",
+    "question": "Which pair of consecutive DFO years saw the biggest rise in the natural adult spawner estimate for Horsefly River summer sockeye in 2000–2025?",
+    "answer": "2000–2001",
+    "options": [
+      "2000–2001",
+      "2017–2018",
+      "2004–2005",
+      "2021–2022"
+    ],
+    "method": "Subtract the earlier estimate from the later one for adjacent analysis years on the same measure. Gaps break a pair. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/46893-291/?year=2001#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Horsefly River summer sockeye · 2000 · natural adult spawners",
+        "value": "34,424",
+        "url": "https://coolcode.ca/salmonlines/series/46893-291/?year=2000#survey-strips"
+      },
+      {
+        "label": "Horsefly River summer sockeye · 2001 · natural adult spawners",
+        "value": "1,816,727",
+        "url": "https://coolcode.ca/salmonlines/series/46893-291/?year=2001#survey-strips"
+      },
+      {
+        "label": "Horsefly River summer sockeye · 2004 · natural adult spawners",
+        "value": "4,017",
+        "url": "https://coolcode.ca/salmonlines/series/46893-291/?year=2004#survey-strips"
+      },
+      {
+        "label": "Horsefly River summer sockeye · 2005 · natural adult spawners",
+        "value": "617,737",
+        "url": "https://coolcode.ca/salmonlines/series/46893-291/?year=2005#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-13.json.gz"
+  },
+  {
+    "id": "salmon-change-696-62",
+    "topic": "Salmon",
+    "title": "A one-year drop of 42,698 for Chilliwack River fall Chinook",
+    "fact": "The largest one-year drop in the natural adult spawner estimate for Chilliwack River fall Chinook was 42,698, from 81,509 in 2023 to 38,811 in 2024. DFO had 24 consecutive-year pairs in 2000–2025.",
+    "question": "Which pair of consecutive DFO years saw the biggest drop in the natural adult spawner estimate for Chilliwack River fall Chinook in 2000–2025?",
+    "answer": "2023–2024",
+    "options": [
+      "2019–2020",
+      "2011–2012",
+      "2010–2011",
+      "2023–2024"
+    ],
+    "method": "Subtract the earlier estimate from the later one for adjacent analysis years on the same measure. Gaps break a pair. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/696-62/?year=2024#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Chilliwack River fall Chinook · 2023 · natural adult spawners",
+        "value": "81,509",
+        "url": "https://coolcode.ca/salmonlines/series/696-62/?year=2023#survey-strips"
+      },
+      {
+        "label": "Chilliwack River fall Chinook · 2024 · natural adult spawners",
+        "value": "38,811",
+        "url": "https://coolcode.ca/salmonlines/series/696-62/?year=2024#survey-strips"
+      },
+      {
+        "label": "Chilliwack River fall Chinook · 2019 · natural adult spawners",
+        "value": "70,366",
+        "url": "https://coolcode.ca/salmonlines/series/696-62/?year=2019#survey-strips"
+      },
+      {
+        "label": "Chilliwack River fall Chinook · 2020 · natural adult spawners",
+        "value": "35,795",
+        "url": "https://coolcode.ca/salmonlines/series/696-62/?year=2020#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-8.json.gz"
+  },
+  {
+    "id": "salmon-change-41438-1369",
+    "topic": "Salmon",
+    "title": "A one-year rise of 55,885 for Conuma River Chinook",
+    "fact": "The largest one-year rise in the natural adult spawner estimate for Conuma River Chinook was 55,885, from 4,875 in 2012 to 60,760 in 2013. DFO had 25 consecutive-year pairs in 2000–2025.",
+    "question": "Which pair of consecutive DFO years saw the biggest rise in the natural adult spawner estimate for Conuma River Chinook in 2000–2025?",
+    "answer": "2012–2013",
+    "options": [
+      "2014–2015",
+      "2012–2013",
+      "2005–2006",
+      "2001–2002"
+    ],
+    "method": "Subtract the earlier estimate from the later one for adjacent analysis years on the same measure. Gaps break a pair. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/41438-1369/?year=2013#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Conuma River Chinook · 2012 · natural adult spawners",
+        "value": "4,875",
+        "url": "https://coolcode.ca/salmonlines/series/41438-1369/?year=2012#survey-strips"
+      },
+      {
+        "label": "Conuma River Chinook · 2013 · natural adult spawners",
+        "value": "60,760",
+        "url": "https://coolcode.ca/salmonlines/series/41438-1369/?year=2013#survey-strips"
+      },
+      {
+        "label": "Conuma River Chinook · 2014 · natural adult spawners",
+        "value": "15,000",
+        "url": "https://coolcode.ca/salmonlines/series/41438-1369/?year=2014#survey-strips"
+      },
+      {
+        "label": "Conuma River Chinook · 2015 · natural adult spawners",
+        "value": "38,178",
+        "url": "https://coolcode.ca/salmonlines/series/41438-1369/?year=2015#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-14.json.gz"
+  },
+  {
+    "id": "salmon-streak-40024-1208",
+    "topic": "Salmon",
+    "title": "Cowichan River fall Chinook stayed at or above 17,000 for 4 years",
+    "fact": "From 2022 through 2025, the natural adult spawner estimate for Cowichan River fall Chinook was at least 17,000 each year. This was the longest such run among 25 numeric estimates in 2000–2025.",
+    "question": "For how many consecutive years did the natural adult spawner estimate for Cowichan River fall Chinook stay at or above 17,000 at its longest stretch in 2000–2025?",
+    "answer": "4 years",
+    "options": [
+      "7 years",
+      "4 years",
+      "3 years",
+      "5 years"
+    ],
+    "method": "Count consecutive DFO analysis years at or above 17,000 on this measure. A missing year, blank or lower value ends a run. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2022#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Cowichan River fall Chinook · 2021 · natural adult spawners",
+        "value": "12,902",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2021#survey-strips"
+      },
+      {
+        "label": "Cowichan River fall Chinook · 2022 · natural adult spawners",
+        "value": "17,574",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2022#survey-strips"
+      },
+      {
+        "label": "Cowichan River fall Chinook · 2023 · natural adult spawners",
+        "value": "19,855",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2023#survey-strips"
+      },
+      {
+        "label": "Cowichan River fall Chinook · 2024 · natural adult spawners",
+        "value": "22,938",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2024#survey-strips"
+      },
+      {
+        "label": "Cowichan River fall Chinook · 2025 · natural adult spawners",
+        "value": "28,689",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2025#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-8.json.gz"
+  },
+  {
+    "id": "salmon-streak-49209-561",
+    "topic": "Salmon",
+    "title": "Nanika River sockeye stayed at or above 10,000 for 8 years",
+    "fact": "From 2014 through 2021, the natural adult spawner estimate for Nanika River sockeye was at least 10,000 each year. This was the longest such run among 23 numeric estimates in 2000–2025.",
+    "question": "For how many consecutive years did the natural adult spawner estimate for Nanika River sockeye stay at or above 10,000 at its longest stretch in 2000–2025?",
+    "answer": "8 years",
+    "options": [
+      "9 years",
+      "8 years",
+      "11 years",
+      "7 years"
+    ],
+    "method": "Count consecutive DFO analysis years at or above 10,000 on this measure. A missing year, blank or lower value ends a run. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/49209-561/?year=2014#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Nanika River sockeye · 2013 · natural adult spawners",
+        "value": "6,471",
+        "url": "https://coolcode.ca/salmonlines/series/49209-561/?year=2013#survey-strips"
+      },
+      {
+        "label": "Nanika River sockeye · 2014 · natural adult spawners",
+        "value": "14,400",
+        "url": "https://coolcode.ca/salmonlines/series/49209-561/?year=2014#survey-strips"
+      },
+      {
+        "label": "Nanika River sockeye · 2017 · natural adult spawners",
+        "value": "13,707",
+        "url": "https://coolcode.ca/salmonlines/series/49209-561/?year=2017#survey-strips"
+      },
+      {
+        "label": "Nanika River sockeye · 2021 · natural adult spawners",
+        "value": "14,458",
+        "url": "https://coolcode.ca/salmonlines/series/49209-561/?year=2021#survey-strips"
+      },
+      {
+        "label": "Nanika River sockeye · 2022 · natural adult spawners",
+        "value": "4,607",
+        "url": "https://coolcode.ca/salmonlines/series/49209-561/?year=2022#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-9.json.gz"
+  },
+  {
+    "id": "salmon-streak-46843-286",
+    "topic": "Salmon",
+    "title": "Chilko River summer sockeye stayed at or above 500,000 for 3 years",
+    "fact": "From 2013 through 2015, the natural adult spawner estimate for Chilko River summer sockeye was at least 500,000 each year. This was the longest such run among 25 numeric estimates in 2000–2025.",
+    "question": "For how many consecutive years did the natural adult spawner estimate for Chilko River summer sockeye stay at or above 500,000 at its longest stretch in 2000–2025?",
+    "answer": "3 years",
+    "options": [
+      "6 years",
+      "4 years",
+      "2 years",
+      "3 years"
+    ],
+    "method": "Count consecutive DFO analysis years at or above 500,000 on this measure. A missing year, blank or lower value ends a run. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/46843-286/?year=2013#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Chilko River summer sockeye · 2012 · natural adult spawners",
+        "value": "245,525",
+        "url": "https://coolcode.ca/salmonlines/series/46843-286/?year=2012#survey-strips"
+      },
+      {
+        "label": "Chilko River summer sockeye · 2013 · natural adult spawners",
+        "value": "1,197,733",
+        "url": "https://coolcode.ca/salmonlines/series/46843-286/?year=2013#survey-strips"
+      },
+      {
+        "label": "Chilko River summer sockeye · 2014 · natural adult spawners",
+        "value": "1,030,506",
+        "url": "https://coolcode.ca/salmonlines/series/46843-286/?year=2014#survey-strips"
+      },
+      {
+        "label": "Chilko River summer sockeye · 2015 · natural adult spawners",
+        "value": "660,600",
+        "url": "https://coolcode.ca/salmonlines/series/46843-286/?year=2015#survey-strips"
+      },
+      {
+        "label": "Chilko River summer sockeye · 2016 · natural adult spawners",
+        "value": "154,918",
+        "url": "https://coolcode.ca/salmonlines/series/46843-286/?year=2016#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-11.json.gz"
+  },
+  {
+    "id": "salmon-streak-41432-1369",
+    "topic": "Salmon",
+    "title": "Conuma River coho stayed at or above 10,000 for 3 years",
+    "fact": "From 2000 through 2002, the natural adult spawner estimate for Conuma River coho was at least 10,000 each year. This was the longest such run among 25 numeric estimates in 2000–2025.",
+    "question": "For how many consecutive years did the natural adult spawner estimate for Conuma River coho stay at or above 10,000 at its longest stretch in 2000–2025?",
+    "answer": "3 years",
+    "options": [
+      "2 years",
+      "3 years",
+      "4 years",
+      "6 years"
+    ],
+    "method": "Count consecutive DFO analysis years at or above 10,000 on this measure. A missing year, blank or lower value ends a run. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/41432-1369/?year=2000#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Conuma River coho · 2000 · natural adult spawners",
+        "value": "10,339",
+        "url": "https://coolcode.ca/salmonlines/series/41432-1369/?year=2000#survey-strips"
+      },
+      {
+        "label": "Conuma River coho · 2001 · natural adult spawners",
+        "value": "10,445",
+        "url": "https://coolcode.ca/salmonlines/series/41432-1369/?year=2001#survey-strips"
+      },
+      {
+        "label": "Conuma River coho · 2002 · natural adult spawners",
+        "value": "10,051",
+        "url": "https://coolcode.ca/salmonlines/series/41432-1369/?year=2002#survey-strips"
+      },
+      {
+        "label": "Conuma River coho · 2003 · natural adult spawners",
+        "value": "4,851",
+        "url": "https://coolcode.ca/salmonlines/series/41432-1369/?year=2003#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-8.json.gz"
+  },
+  {
+    "id": "salmon-paired-46845-286-46895-291",
+    "topic": "Salmon",
+    "title": "Chilko and Horsefly coho estimates were furthest apart in 2024",
+    "fact": "In 2024, DFO estimated 6,522 natural adult spawners for Chilko River coho and 665 for Horsefly River coho. Their gap of 5,857 was the largest in 22 matched years in 2000–2025.",
+    "question": "In which year was the gap between natural adult spawner estimates for Chilko River coho and Horsefly River coho largest in 2000–2025?",
+    "answer": "2024",
+    "options": [
+      "2023",
+      "2022",
+      "2024",
+      "2021"
+    ],
+    "method": "Match DFO analysis years with numerical natural adult spawner estimates at both named populations. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons. Rank the absolute difference between the two estimates.",
+    "record": "https://coolcode.ca/salmonlines/series/46845-286/?year=2024#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Chilko River coho · 2024 · natural adult spawners",
+        "value": "6,522",
+        "url": "https://coolcode.ca/salmonlines/series/46845-286/?year=2024#survey-strips"
+      },
+      {
+        "label": "Horsefly River coho · 2024 · natural adult spawners",
+        "value": "665",
+        "url": "https://coolcode.ca/salmonlines/series/46895-291/?year=2024#survey-strips"
+      },
+      {
+        "label": "Chilko River coho · 2016 · natural adult spawners",
+        "value": "3,849",
+        "url": "https://coolcode.ca/salmonlines/series/46845-286/?year=2016#survey-strips"
+      },
+      {
+        "label": "Horsefly River coho · 2016 · natural adult spawners",
+        "value": "498",
+        "url": "https://coolcode.ca/salmonlines/series/46895-291/?year=2016#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-13.json.gz"
+  },
+  {
+    "id": "salmon-paired-40021-1208-41436-1369",
+    "topic": "Salmon",
+    "title": "Cowichan’s chum estimate led in 23 matched years",
+    "fact": "The natural adult spawner estimate was higher for Cowichan River chum than for Conuma River chum in 23 of 23 years with both values in 2000–2025. The largest gap was in 2007, at 280,000 versus 3,297.",
+    "question": "In how many of 23 comparable years in 2000–2025 did the natural adult spawner estimate for Cowichan River chum exceed that for Conuma River chum?",
+    "answer": "23",
+    "options": [
+      "16",
+      "19",
+      "12",
+      "23"
+    ],
+    "method": "Match DFO analysis years with numerical natural adult spawner estimates at both named populations. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons. Count strictly higher estimates, leaving ties out of that count.",
+    "record": "https://coolcode.ca/salmonlines/series/40021-1208/?year=2007#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Cowichan River chum · 2007 · natural adult spawners",
+        "value": "280,000",
+        "url": "https://coolcode.ca/salmonlines/series/40021-1208/?year=2007#survey-strips"
+      },
+      {
+        "label": "Conuma River chum · 2007 · natural adult spawners",
+        "value": "3,297",
+        "url": "https://coolcode.ca/salmonlines/series/41436-1369/?year=2007#survey-strips"
+      },
+      {
+        "label": "Cowichan River chum · 2012 · natural adult spawners",
+        "value": "246,280",
+        "url": "https://coolcode.ca/salmonlines/series/40021-1208/?year=2012#survey-strips"
+      },
+      {
+        "label": "Conuma River chum · 2012 · natural adult spawners",
+        "value": "2,450",
+        "url": "https://coolcode.ca/salmonlines/series/41436-1369/?year=2012#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-5.json.gz"
+  },
+  {
+    "id": "salmon-paired-46328-229-46329-229",
+    "topic": "Salmon",
+    "title": "The two Seymour sockeye runs were furthest apart in 2010",
+    "fact": "In 2010, DFO estimated 533,133 natural adult spawners for Seymour River early summer sockeye and 1,255 for Seymour River late sockeye. Their gap of 531,878 was the largest in 23 matched years in 2000–2025.",
+    "question": "In which year was the gap between natural adult spawner estimates for Seymour River early summer sockeye and Seymour River late sockeye largest in 2000–2025?",
+    "answer": "2010",
+    "options": [
+      "2010",
+      "2009",
+      "2011",
+      "2008"
+    ],
+    "method": "Match DFO analysis years with numerical natural adult spawner estimates at both named populations. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons. Rank the absolute difference between the two estimates.",
+    "record": "https://coolcode.ca/salmonlines/series/46328-229/?year=2010#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Seymour River early summer sockeye · 2010 · natural adult spawners",
+        "value": "533,133",
+        "url": "https://coolcode.ca/salmonlines/series/46328-229/?year=2010#survey-strips"
+      },
+      {
+        "label": "Seymour River late sockeye · 2010 · natural adult spawners",
+        "value": "1,255",
+        "url": "https://coolcode.ca/salmonlines/series/46329-229/?year=2010#survey-strips"
+      },
+      {
+        "label": "Seymour River early summer sockeye · 2018 · natural adult spawners",
+        "value": "119,462",
+        "url": "https://coolcode.ca/salmonlines/series/46328-229/?year=2018#survey-strips"
+      },
+      {
+        "label": "Seymour River late sockeye · 2018 · natural adult spawners",
+        "value": "799",
+        "url": "https://coolcode.ca/salmonlines/series/46329-229/?year=2018#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-8.json.gz"
+  },
+  {
+    "id": "salmon-medians-48113-621",
+    "topic": "Salmon",
+    "title": "The five-year median for Bear River Chinook near Smithers was 3,778 lower",
+    "fact": "For Bear River Chinook near Smithers, the median natural adult spawner estimate was 6,000 in 2000–2004 and 2,222 in 2020–2024. Each period has five published estimates.",
+    "question": "What was the median natural adult spawner estimate for Bear River Chinook near Smithers in 2020–2024?",
+    "answer": "2,222",
+    "options": [
+      "6,000",
+      "2,462",
+      "3,778",
+      "2,222"
+    ],
+    "method": "Sort each period’s five adult estimates from lowest to highest and take the middle one. Both five-year windows must be complete. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/48113-621/?year=2024#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "2000–2004 · adult estimates in year order",
+        "value": "10,000 · 12,000 · 2,500 · 6,000 · 3,000",
+        "url": "https://coolcode.ca/salmonlines/series/48113-621/?year=2000#survey-strips"
+      },
+      {
+        "label": "2020–2024 · adult estimates in year order",
+        "value": "1,944 · 2,301 · 1,883 · 2,462 · 2,222",
+        "url": "https://coolcode.ca/salmonlines/series/48113-621/?year=2020#survey-strips"
+      },
+      {
+        "label": "Bear River Chinook near Smithers · 2003 · middle of the five adult estimates",
+        "value": "6,000",
+        "url": "https://coolcode.ca/salmonlines/series/48113-621/?year=2003#survey-strips"
+      },
+      {
+        "label": "Bear River Chinook near Smithers · 2024 · middle of the five adult estimates",
+        "value": "2,222",
+        "url": "https://coolcode.ca/salmonlines/series/48113-621/?year=2024#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-1.json.gz"
+  },
+  {
+    "id": "salmon-medians-46328-229",
+    "topic": "Salmon",
+    "title": "The five-year median for Seymour River early summer sockeye was 18,535 lower",
+    "fact": "For Seymour River early summer sockeye, the median natural adult spawner estimate was 24,518 in 2000–2004 and 5,983 in 2020–2024. Each period has five published estimates.",
+    "question": "What was the median natural adult spawner estimate for Seymour River early summer sockeye in 2020–2024?",
+    "answer": "5,983",
+    "options": [
+      "5,983",
+      "24,518",
+      "25,033",
+      "18,535"
+    ],
+    "method": "Sort each period’s five adult estimates from lowest to highest and take the middle one. Both five-year windows must be complete. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/46328-229/?year=2023#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "2000–2004 · adult estimates in year order",
+        "value": "24,518 · 6,343 · 111,469 · 30,998 · 1,323",
+        "url": "https://coolcode.ca/salmonlines/series/46328-229/?year=2000#survey-strips"
+      },
+      {
+        "label": "2020–2024 · adult estimates in year order",
+        "value": "920 · 8,061 · 25,033 · 5,983 · 707",
+        "url": "https://coolcode.ca/salmonlines/series/46328-229/?year=2020#survey-strips"
+      },
+      {
+        "label": "Seymour River early summer sockeye · 2000 · middle of the five adult estimates",
+        "value": "24,518",
+        "url": "https://coolcode.ca/salmonlines/series/46328-229/?year=2000#survey-strips"
+      },
+      {
+        "label": "Seymour River early summer sockeye · 2023 · middle of the five adult estimates",
+        "value": "5,983",
+        "url": "https://coolcode.ca/salmonlines/series/46328-229/?year=2023#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-8.json.gz"
+  },
+  {
+    "id": "salmon-medians-40024-1208",
+    "topic": "Salmon",
+    "title": "The five-year median for Cowichan River fall Chinook was 14,847 higher",
+    "fact": "For Cowichan River fall Chinook, the median natural adult spawner estimate was 2,727 in 2000–2004 and 17,574 in 2020–2024. Each period has five published estimates.",
+    "question": "What was the median natural adult spawner estimate for Cowichan River fall Chinook in 2020–2024?",
+    "answer": "17,574",
+    "options": [
+      "14,847",
+      "22,938",
+      "2,727",
+      "17,574"
+    ],
+    "method": "Sort each period’s five adult estimates from lowest to highest and take the middle one. Both five-year windows must be complete. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2022#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "2000–2004 · adult estimates in year order",
+        "value": "5,109 · 3,282 · 2,727 · 2,494 · 2,226",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2000#survey-strips"
+      },
+      {
+        "label": "2020–2024 · adult estimates in year order",
+        "value": "8,737 · 12,902 · 17,574 · 19,855 · 22,938",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2020#survey-strips"
+      },
+      {
+        "label": "Cowichan River fall Chinook · 2002 · middle of the five adult estimates",
+        "value": "2,727",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2002#survey-strips"
+      },
+      {
+        "label": "Cowichan River fall Chinook · 2022 · middle of the five adult estimates",
+        "value": "17,574",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2022#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-8.json.gz"
+  },
+  {
+    "id": "salmon-adams-four-peaks",
+    "topic": "Salmon",
+    "title": "The four biggest Adams River late sockeye estimates fell 4 years apart",
+    "fact": "The four highest natural adult spawner estimates in the 2000–2025 Adams River late sockeye series fell in 2002, 2006, 2010 and 2014. Each date was 4 years after the one before it.",
+    "question": "How far apart were the four highest natural adult spawner estimates for Adams River late sockeye when ordered by date in 2000–2025?",
+    "answer": "4 years",
+    "options": [
+      "4 years",
+      "5 years",
+      "2 years",
+      "3 years"
+    ],
+    "method": "Rank the 25 observed estimates, take the four largest, order their years by date and subtract adjacent dates. Use numerical estimates only, retaining explicit zeros. Survey effort and methods can change between seasons.",
+    "record": "https://coolcode.ca/salmonlines/series/46239-220/?year=2002#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Adams River late sockeye · 2002 · natural adult spawners",
+        "value": "3,738,172",
+        "url": "https://coolcode.ca/salmonlines/series/46239-220/?year=2002#survey-strips"
+      },
+      {
+        "label": "Adams River late sockeye · 2006 · natural adult spawners",
+        "value": "1,459,389",
+        "url": "https://coolcode.ca/salmonlines/series/46239-220/?year=2006#survey-strips"
+      },
+      {
+        "label": "Adams River late sockeye · 2010 · natural adult spawners",
+        "value": "3,859,976",
+        "url": "https://coolcode.ca/salmonlines/series/46239-220/?year=2010#survey-strips"
+      },
+      {
+        "label": "Adams River late sockeye · 2014 · natural adult spawners",
+        "value": "707,023",
+        "url": "https://coolcode.ca/salmonlines/series/46239-220/?year=2014#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-15.json.gz"
+  },
+  {
+    "id": "salmon-pink-blank-and-zero",
+    "topic": "Salmon",
+    "title": "Two Conuma pink salmon surveys, one numerical zero",
+    "fact": "In 2012 and 2017, DFO recorded ‘none observed’ for adult presence in the Conuma River pink salmon series. The adult spawner estimate was blank in 2012 and explicitly zero in 2017.",
+    "question": "Which of these Conuma River pink salmon analysis years had a published natural adult spawner estimate of zero?",
+    "answer": "2017",
+    "options": [
+      "2016",
+      "2017",
+      "2019",
+      "2012"
+    ],
+    "method": "Read the adult-presence field separately from the numerical estimate. A survey reporting no adults can leave the estimate blank.",
+    "record": "https://coolcode.ca/salmonlines/series/41434-1369/?year=2017#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "2012 · natural adult spawners",
+        "value": "No estimate",
+        "url": "https://coolcode.ca/salmonlines/series/41434-1369/?year=2012#survey-strips"
+      },
+      {
+        "label": "Conuma River pink salmon · 2017 · natural adult spawners",
+        "value": "0",
+        "url": "https://coolcode.ca/salmonlines/series/41434-1369/?year=2017#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-10.json.gz"
+  },
+  {
+    "id": "salmon-measures-46239-220",
+    "topic": "Salmon",
+    "title": "354 adults and 1,373 total natural spawners on the Adams River",
+    "fact": "DFO estimated 354 naturally spawning adults for Adams River late sockeye in 2024. Its total natural spawner estimate, which also includes jacks, was 1,373.",
+    "question": "What was DFO’s total natural spawner estimate for Adams River late sockeye in 2024?",
+    "answer": "1,373",
+    "options": [
+      "4,851",
+      "1,373",
+      "354",
+      "1,019"
+    ],
+    "method": "Read the separately named fields in the same population, waterbody and analysis year. Total natural spawners include jacks. Total return to river is a broader freshwater measure that can include broodstock and other removals.",
+    "record": "https://coolcode.ca/salmonlines/series/46239-220/?year=2024#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Adams River late sockeye · 2024 · natural adult spawners",
+        "value": "354",
+        "url": "https://coolcode.ca/salmonlines/series/46239-220/?year=2024#survey-strips"
+      },
+      {
+        "label": "Adams River late sockeye · 2024 · total natural spawners",
+        "value": "1,373",
+        "url": "https://coolcode.ca/salmonlines/series/46239-220/?year=2024#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-15.json.gz"
+  },
+  {
+    "id": "salmon-measures-40024-1208",
+    "topic": "Salmon",
+    "title": "Three estimates for the same Cowichan River fall Chinook season",
+    "fact": "For Cowichan River fall Chinook in 2025, DFO estimated 28,689 natural adult spawners, 46,617 total natural spawners including jacks, and a total return to river of 51,209.",
+    "question": "What was DFO’s total return to river estimate for Cowichan River fall Chinook in 2025?",
+    "answer": "51,209",
+    "options": [
+      "46,617",
+      "42,569",
+      "51,209",
+      "28,689"
+    ],
+    "method": "Read the separately named fields in the same population, waterbody and analysis year. Total natural spawners include jacks. Total return to river is a broader freshwater measure that can include broodstock and other removals.",
+    "record": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2025#survey-strips",
+    "source": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/c48669a3-045b-400d-b730-48aafe8c5ee6/attachments/All%20Areas%20Simplified%20Version_20260601.csv",
+    "publisher": "Fisheries and Oceans Canada (DFO)",
+    "evidence": [
+      {
+        "label": "Cowichan River fall Chinook · 2025 · natural adult spawners",
+        "value": "28,689",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2025#survey-strips"
+      },
+      {
+        "label": "Cowichan River fall Chinook · 2025 · total natural spawners",
+        "value": "46,617",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2025#survey-strips"
+      },
+      {
+        "label": "Cowichan River fall Chinook · 2025 · total return to river",
+        "value": "51,209",
+        "url": "https://coolcode.ca/salmonlines/series/40024-1208/?year=2025#survey-strips"
+      }
+    ],
+    "snapshot": "DFO NuSEDS · 2026-06-01",
+    "input": "https://raw.githubusercontent.com/jsdyer/salmonlines/13a0e292a97fa9139311c305edf539aa9d02edb5/snapshot/observations-8.json.gz"
+  }
+]

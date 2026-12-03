@@ -1,0 +1,1640 @@
+[
+  {
+    "id": "prices-potatoes-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "A 4.54 kg bag of potatoes spanned a $3.48 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for a 4.54 kg bag of potatoes ranged from $3.60 in Ontario to $7.08 in Manitoba.",
+    "method": "Rank the ten provincial averages for “Potatoes, 4.54 kilograms” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the lowest published average for a 4.54 kg bag of potatoes in October 2026?",
+    "options": [
+      "Newfoundland and Labrador",
+      "Manitoba",
+      "Ontario",
+      "New Brunswick"
+    ],
+    "answer": "Ontario",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834300&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447004%2C1159447044%2C1159447084%2C1159447124%2C1159447164%2C1159447204%2C1159447244%2C1159447284%2C1159447324%2C1159447364&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Ontario",
+        "value": "$3.60",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834300&areas=ON&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "New Brunswick",
+        "value": "$4.65",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834300&areas=NB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$5.28",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834300&areas=NL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Manitoba",
+        "value": "$7.08",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834300&areas=MB&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-eggs-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "A dozen eggs spanned a $1.72 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for a dozen eggs ranged from $4.06 in Quebec to $5.78 in British Columbia.",
+    "method": "Rank the ten provincial averages for “Eggs, 1 dozen” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the highest published average for a dozen eggs in October 2026?",
+    "options": [
+      "Newfoundland and Labrador",
+      "British Columbia",
+      "Quebec",
+      "New Brunswick"
+    ],
+    "answer": "British Columbia",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446994%2C1159447034%2C1159447074%2C1159447114%2C1159447154%2C1159447194%2C1159447234%2C1159447274%2C1159447314%2C1159447354&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "British Columbia",
+        "value": "$5.78",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=BC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$5.54",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=NL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "New Brunswick",
+        "value": "$5.23",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=NB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$4.06",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=QC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-milk-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "One litre of milk spanned a $1.89 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for one litre of milk ranged from $2.05 in Manitoba to $3.94 in Ontario.",
+    "method": "Rank the ten provincial averages for “Milk, 1 litre” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the highest published average for one litre of milk in October 2026?",
+    "options": [
+      "Manitoba",
+      "Newfoundland and Labrador",
+      "Saskatchewan",
+      "Ontario"
+    ],
+    "answer": "Ontario",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834283&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446988%2C1159447027%2C1159447067%2C1159447107%2C1159447147%2C1159447187%2C1159447227%2C1159447267%2C1159447307%2C1159447347&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Ontario",
+        "value": "$3.94",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834283&areas=ON&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$3.84",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834283&areas=NL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Saskatchewan",
+        "value": "$3.08",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834283&areas=SK&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Manitoba",
+        "value": "$2.05",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834283&areas=MB&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-salmon-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "A kilogram of salmon spanned a $12.92 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for a kilogram of salmon ranged from $24.39 in Quebec to $37.31 in British Columbia.",
+    "method": "Rank the ten provincial averages for “Salmon, per kilogram” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the highest published average for a kilogram of salmon in October 2026?",
+    "options": [
+      "Alberta",
+      "Nova Scotia",
+      "Quebec",
+      "British Columbia"
+    ],
+    "answer": "British Columbia",
+    "record": "https://coolcode.ca/priceatlas/?product=v1458869929&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1458869962%2C1458869995%2C1458870028%2C1458870061%2C1458870094%2C1458870127%2C1458870160%2C1458870193%2C1458870226%2C1458870259&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "British Columbia",
+        "value": "$37.31",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869929&areas=BC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Alberta",
+        "value": "$32.90",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869929&areas=AB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Nova Scotia",
+        "value": "$26.52",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869929&areas=NS&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$24.39",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869929&areas=QC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-rice-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "2 kg of white rice spanned a $2.23 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for 2 kg of white rice ranged from $8.44 in Manitoba to $10.67 in Quebec.",
+    "method": "Rank the ten provincial averages for “White rice, 2 kilograms” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the lowest published average for 2 kg of white rice in October 2026?",
+    "options": [
+      "Manitoba",
+      "Quebec",
+      "Saskatchewan",
+      "Newfoundland and Labrador"
+    ],
+    "answer": "Manitoba",
+    "record": "https://coolcode.ca/priceatlas/?product=v1458869937&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1458869970%2C1458870003%2C1458870036%2C1458870069%2C1458870102%2C1458870135%2C1458870168%2C1458870201%2C1458870234%2C1458870267&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Manitoba",
+        "value": "$8.44",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869937&areas=MB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Saskatchewan",
+        "value": "$8.62",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869937&areas=SK&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$10.12",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869937&areas=NL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$10.67",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869937&areas=QC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-carrots-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "1.36 kg of carrots spanned a $1.99 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for 1.36 kg of carrots ranged from $2.44 in Quebec to $4.43 in Alberta.",
+    "method": "Rank the ten provincial averages for “Carrots, 1.36 kilograms” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the highest published average for 1.36 kg of carrots in October 2026?",
+    "options": [
+      "Manitoba",
+      "Alberta",
+      "Quebec",
+      "Prince Edward Island"
+    ],
+    "answer": "Alberta",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834303&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447007%2C1159447047%2C1159447087%2C1159447127%2C1159447167%2C1159447207%2C1159447247%2C1159447287%2C1159447327%2C1159447367&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Alberta",
+        "value": "$4.43",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834303&areas=AB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Manitoba",
+        "value": "$4.35",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834303&areas=MB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Prince Edward Island",
+        "value": "$3.59",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834303&areas=PE&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$2.44",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834303&areas=QC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-broccoli-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "One unit of broccoli spanned a $1.45 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for one unit of broccoli ranged from $2.28 in Quebec to $3.73 in British Columbia.",
+    "method": "Rank the ten provincial averages for “Broccoli, unit” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the highest published average for one unit of broccoli in October 2026?",
+    "options": [
+      "Alberta",
+      "Quebec",
+      "British Columbia",
+      "Prince Edward Island"
+    ],
+    "answer": "British Columbia",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834309&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447013%2C1159447053%2C1159447093%2C1159447133%2C1159447173%2C1159447213%2C1159447253%2C1159447293%2C1159447333%2C1159447373&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "British Columbia",
+        "value": "$3.73",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834309&areas=BC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Alberta",
+        "value": "$3.71",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834309&areas=AB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Prince Edward Island",
+        "value": "$2.78",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834309&areas=PE&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$2.28",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834309&areas=QC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-pasta-sauce-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "650 mL of pasta sauce spanned a $1.39 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for 650 mL of pasta sauce ranged from $2.95 in Newfoundland and Labrador to $4.34 in Quebec.",
+    "method": "Rank the ten provincial averages for “Pasta sauce, 650 millilitres” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the lowest published average for 650 mL of pasta sauce in October 2026?",
+    "options": [
+      "Saskatchewan",
+      "New Brunswick",
+      "Newfoundland and Labrador",
+      "Quebec"
+    ],
+    "answer": "Newfoundland and Labrador",
+    "record": "https://coolcode.ca/priceatlas/?product=v1458869925&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1458869958%2C1458869991%2C1458870024%2C1458870057%2C1458870090%2C1458870123%2C1458870156%2C1458870189%2C1458870222%2C1458870255&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$2.95",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869925&areas=NL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Saskatchewan",
+        "value": "$2.97",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869925&areas=SK&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "New Brunswick",
+        "value": "$3.29",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869925&areas=NB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$4.34",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869925&areas=QC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-oranges-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "1.36 kg of oranges spanned a $2.74 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for 1.36 kg of oranges ranged from $4.68 in Ontario to $7.42 in Manitoba.",
+    "method": "Rank the ten provincial averages for “Oranges, 1.36 kilograms” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the lowest published average for 1.36 kg of oranges in October 2026?",
+    "options": [
+      "Manitoba",
+      "Quebec",
+      "Newfoundland and Labrador",
+      "Ontario"
+    ],
+    "answer": "Ontario",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834293&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446997%2C1159447037%2C1159447077%2C1159447117%2C1159447157%2C1159447197%2C1159447237%2C1159447277%2C1159447317%2C1159447357&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Ontario",
+        "value": "$4.68",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834293&areas=ON&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$5.05",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834293&areas=QC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$6.83",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834293&areas=NL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Manitoba",
+        "value": "$7.42",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834293&areas=MB&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-beef-ribs-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "A kilogram of beef rib cuts spanned a $17.59 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for a kilogram of beef rib cuts ranged from $23.20 in Newfoundland and Labrador to $40.79 in Quebec.",
+    "method": "Rank the ten provincial averages for “Beef rib cuts, per kilogram” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the lowest published average for a kilogram of beef rib cuts in October 2026?",
+    "options": [
+      "Ontario",
+      "Quebec",
+      "New Brunswick",
+      "Newfoundland and Labrador"
+    ],
+    "answer": "Newfoundland and Labrador",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834311&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1353834348%2C1353834384%2C1353834421%2C1353834458%2C1353834495%2C1353834532%2C1353834569%2C1353834606%2C1353834643%2C1353834680&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$23.20",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834311&areas=NL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Ontario",
+        "value": "$27.11",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834311&areas=ON&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "New Brunswick",
+        "value": "$28.85",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834311&areas=NB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$40.79",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834311&areas=QC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-bananas-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "A kilogram of bananas spanned a $0.91 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for a kilogram of bananas ranged from $1.70 in Ontario to $2.61 in Newfoundland and Labrador.",
+    "method": "Rank the ten provincial averages for “Bananas, per kilogram” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the lowest published average for a kilogram of bananas in October 2026?",
+    "options": [
+      "Ontario",
+      "Alberta",
+      "Newfoundland and Labrador",
+      "British Columbia"
+    ],
+    "answer": "Ontario",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834294&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446998%2C1159447038%2C1159447078%2C1159447118%2C1159447158%2C1159447198%2C1159447238%2C1159447278%2C1159447318%2C1159447358&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Ontario",
+        "value": "$1.70",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834294&areas=ON&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$1.84",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834294&areas=BC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Alberta",
+        "value": "$2.09",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834294&areas=AB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$2.61",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834294&areas=NL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-pork-shoulder-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "A kilogram of pork shoulder cuts spanned a $3.76 provincial price gap",
+    "fact": "Across the ten provinces in October 2026, the monthly average for a kilogram of pork shoulder cuts ranged from $6.68 in Quebec to $10.44 in Manitoba.",
+    "method": "Rank the ten provincial averages for “Pork shoulder cuts, per kilogram” in the same reference month. Subtract the lowest from the highest. Canada and the two northern cities are separate geographies.",
+    "question": "Which province had the highest published average for a kilogram of pork shoulder cuts in October 2026?",
+    "options": [
+      "Quebec",
+      "Manitoba",
+      "British Columbia",
+      "Saskatchewan"
+    ],
+    "answer": "Manitoba",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834312&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1353834349%2C1353834385%2C1353834422%2C1353834459%2C1353834496%2C1353834533%2C1353834570%2C1353834607%2C1353834644%2C1353834681&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Manitoba",
+        "value": "$10.44",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834312&areas=MB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$10.00",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834312&areas=BC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Saskatchewan",
+        "value": "$9.07",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834312&areas=SK&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Quebec",
+        "value": "$6.68",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834312&areas=QC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-fruit-spread-2026-10",
+    "topic": "Grocery prices",
+    "title": "Grapes had the widest relative spread of four fruit prices",
+    "fact": "In October 2026, the ten provincial averages for grapes (per kilogram) ran from $5.43 to $8.79. The high was 61.9% above the low, the widest relative gap among the four fruit prices compared.",
+    "method": "For each listed package, divide its highest provincial price by its lowest provincial price and subtract one. Rank those four spreads using unrounded values. All ten provinces reported each product.",
+    "question": "Which of these four fruit prices had the widest percentage gap between its lowest and highest provincial averages in October 2026?",
+    "options": [
+      "Apples, per kilogram",
+      "Grapes, per kilogram",
+      "Pears, per kilogram",
+      "Bananas, per kilogram"
+    ],
+    "answer": "Grapes, per kilogram",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834297&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446995%2C1159446998%2C1159446999%2C1159447001%2C1159447035%2C1159447038%2C1159447039%2C1159447041%2C1159447075%2C1159447078%2C1159447079%2C1159447081%2C1159447115%2C1159447118%2C1159447119%2C1159447121%2C1159447155%2C1159447158%2C1159447159%2C1159447161%2C1159447195%2C1159447198%2C1159447199%2C1159447201%2C1159447235%2C1159447238%2C1159447239%2C1159447241%2C1159447275%2C1159447278%2C1159447279%2C1159447281%2C1159447315%2C1159447318%2C1159447319%2C1159447321%2C1159447355%2C1159447358%2C1159447359%2C1159447361&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Apples, per kilogram",
+        "value": "$4.22 to $6.33 · 50.0% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834291&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Bananas, per kilogram",
+        "value": "$1.70 to $2.61 · 53.5% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834294&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Grapes, per kilogram",
+        "value": "$5.43 to $8.79 · 61.9% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834297&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Pears, per kilogram",
+        "value": "$5.72 to $7.25 · 26.7% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834295&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-beef-spread-2026-10",
+    "topic": "Grocery prices",
+    "title": "Beef rib cuts had the widest relative spread of four beef cuts",
+    "fact": "In October 2026, the ten provincial averages for beef rib cuts (per kilogram) ran from $23.20 to $40.79. The high was 75.8% above the low, the widest relative gap among the four beef cuts compared.",
+    "method": "For each listed package, divide its highest provincial price by its lowest provincial price and subtract one. Rank those four spreads using unrounded values. All ten provinces reported each product.",
+    "question": "Which of these four beef cuts had the widest percentage gap between its lowest and highest provincial averages in October 2026?",
+    "options": [
+      "Ground beef, per kilogram",
+      "Beef rib cuts, per kilogram",
+      "Beef top sirloin cuts, per kilogram",
+      "Beef striploin cuts, per kilogram"
+    ],
+    "answer": "Beef rib cuts, per kilogram",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834311&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446977%2C1159446978%2C1159446979%2C1159447016%2C1159447017%2C1159447018%2C1159447056%2C1159447057%2C1159447058%2C1159447096%2C1159447097%2C1159447098%2C1159447136%2C1159447137%2C1159447138%2C1159447176%2C1159447177%2C1159447178%2C1159447216%2C1159447217%2C1159447218%2C1159447256%2C1159447257%2C1159447258%2C1159447296%2C1159447297%2C1159447298%2C1159447336%2C1159447337%2C1159447338%2C1353834348%2C1353834384%2C1353834421%2C1353834458%2C1353834495%2C1353834532%2C1353834569%2C1353834606%2C1353834643%2C1353834680&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Beef rib cuts, per kilogram",
+        "value": "$23.20 to $40.79 · 75.8% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834311&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Beef striploin cuts, per kilogram",
+        "value": "$27.66 to $41.43 · 49.8% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834272&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Beef top sirloin cuts, per kilogram",
+        "value": "$23.02 to $31.35 · 36.2% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834273&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Ground beef, per kilogram",
+        "value": "$16.22 to $18.50 · 14.1% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834274&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-tinned-spread-2026-10",
+    "topic": "Grocery prices",
+    "title": "Canned soup had the widest relative spread of four canned foods",
+    "fact": "In October 2026, the ten provincial averages for canned soup (284 millilitres) ran from $1.16 to $1.58. The high was 36.2% above the low, the widest relative gap among the four canned foods compared.",
+    "method": "For each listed package, divide its highest provincial price by its lowest provincial price and subtract one. Rank those four spreads using unrounded values. All ten provinces reported each product.",
+    "question": "Which of these four canned foods had the widest percentage gap between its lowest and highest provincial averages in October 2026?",
+    "options": [
+      "Canned soup, 284 millilitres",
+      "Canned tomatoes, 796 millilitres",
+      "Canned corn, 341 millilitres",
+      "Canned tuna, 170 grams"
+    ],
+    "answer": "Canned soup, 284 millilitres",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834342&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446987%2C1159447026%2C1159447066%2C1159447106%2C1159447146%2C1159447186%2C1159447226%2C1159447266%2C1159447306%2C1159447346%2C1353834377%2C1353834378%2C1353834414%2C1353834415%2C1353834451%2C1353834452%2C1353834488%2C1353834489%2C1353834525%2C1353834526%2C1353834562%2C1353834563%2C1353834599%2C1353834600%2C1353834636%2C1353834637%2C1353834673%2C1353834674%2C1353834710%2C1353834711%2C1458869940%2C1458869973%2C1458870006%2C1458870039%2C1458870072%2C1458870105%2C1458870138%2C1458870171%2C1458870204%2C1458870237&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Canned soup, 284 millilitres",
+        "value": "$1.16 to $1.58 · 36.2% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834342&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Canned tuna, 170 grams",
+        "value": "$1.57 to $1.87 · 19.1% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834282&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Canned corn, 341 millilitres",
+        "value": "$1.55 to $1.69 · 9.0% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869907&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Canned tomatoes, 796 millilitres",
+        "value": "$2.14 to $2.32 · 8.4% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834341&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-freezer-spread-2026-10",
+    "topic": "Grocery prices",
+    "title": "Frozen green beans had the widest relative spread of four frozen foods",
+    "fact": "In October 2026, the ten provincial averages for frozen green beans (750 grams) ran from $4.26 to $5.00. The high was 17.4% above the low, the widest relative gap among the four frozen foods compared.",
+    "method": "For each listed package, divide its highest provincial price by its lowest provincial price and subtract one. Rank those four spreads using unrounded values. All ten provinces reported each product.",
+    "question": "Which of these four frozen foods had the widest percentage gap between its lowest and highest provincial averages in October 2026?",
+    "options": [
+      "Frozen broccoli, 500 grams",
+      "Frozen green beans, 750 grams",
+      "Frozen peas, 750 grams",
+      "Frozen french fried potatoes, 750 grams"
+    ],
+    "answer": "Frozen green beans, 750 grams",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834321&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1353834356%2C1353834357%2C1353834358%2C1353834361%2C1353834393%2C1353834394%2C1353834395%2C1353834398%2C1353834430%2C1353834431%2C1353834432%2C1353834435%2C1353834467%2C1353834468%2C1353834469%2C1353834472%2C1353834504%2C1353834505%2C1353834506%2C1353834509%2C1353834541%2C1353834542%2C1353834543%2C1353834546%2C1353834578%2C1353834579%2C1353834580%2C1353834583%2C1353834615%2C1353834616%2C1353834617%2C1353834620%2C1353834652%2C1353834653%2C1353834654%2C1353834657%2C1353834689%2C1353834690%2C1353834691%2C1353834694&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Frozen peas, 750 grams",
+        "value": "$3.58 to $4.06 · 13.4% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834325&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Frozen french fried potatoes, 750 grams",
+        "value": "$3.08 to $3.47 · 12.7% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834320&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Frozen broccoli, 500 grams",
+        "value": "$3.72 to $4.10 · 10.2% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834322&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Frozen green beans, 750 grams",
+        "value": "$4.26 to $5.00 · 17.4% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834321&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-dairy-spread-2026-10",
+    "topic": "Grocery prices",
+    "title": "Cream had the widest relative spread of four dairy products",
+    "fact": "In October 2026, the ten provincial averages for cream (1 litre) ran from $4.40 to $6.18. The high was 40.5% above the low, the widest relative gap among the four dairy products compared.",
+    "method": "For each listed package, divide its highest provincial price by its lowest provincial price and subtract one. Rank those four spreads using unrounded values. All ten provinces reported each product.",
+    "question": "Which of these four dairy products had the widest percentage gap between its lowest and highest provincial averages in October 2026?",
+    "options": [
+      "Butter, 454 grams",
+      "Block cheese, 500 grams",
+      "Cream, 1 litre",
+      "Yogurt, 500 grams"
+    ],
+    "answer": "Cream, 1 litre",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834286&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446990%2C1159446991%2C1159446992%2C1159446993%2C1159447030%2C1159447031%2C1159447032%2C1159447033%2C1159447070%2C1159447071%2C1159447072%2C1159447073%2C1159447110%2C1159447111%2C1159447112%2C1159447113%2C1159447150%2C1159447151%2C1159447152%2C1159447153%2C1159447190%2C1159447191%2C1159447192%2C1159447193%2C1159447230%2C1159447231%2C1159447232%2C1159447233%2C1159447270%2C1159447271%2C1159447272%2C1159447273%2C1159447310%2C1159447311%2C1159447312%2C1159447313%2C1159447350%2C1159447351%2C1159447352%2C1159447353&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Butter, 454 grams",
+        "value": "$5.49 to $6.19 · 12.8% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834287&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Block cheese, 500 grams",
+        "value": "$6.67 to $7.41 · 11.1% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834288&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Cream, 1 litre",
+        "value": "$4.40 to $6.18 · 40.5% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834286&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Yogurt, 500 grams",
+        "value": "$3.85 to $4.14 · 7.5% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834289&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-oils-spread-2026-10",
+    "topic": "Grocery prices",
+    "title": "Vegetable oil had the widest relative spread of four pantry items",
+    "fact": "In October 2026, the ten provincial averages for vegetable oil (3 litres) ran from $8.69 to $13.40. The high was 54.2% above the low, the widest relative gap among the four pantry items compared.",
+    "method": "For each listed package, divide its highest provincial price by its lowest provincial price and subtract one. Rank those four spreads using unrounded values. All ten provinces reported each product.",
+    "question": "Which of these four pantry items had the widest percentage gap between its lowest and highest provincial averages in October 2026?",
+    "options": [
+      "Vegetable oil, 3 litres",
+      "Olive oil, 1 litre",
+      "Peanut butter, 1 kilogram",
+      "Ketchup, 1 litre"
+    ],
+    "answer": "Vegetable oil, 3 litres",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834336&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1353834371%2C1353834372%2C1353834374%2C1353834408%2C1353834409%2C1353834411%2C1353834445%2C1353834446%2C1353834448%2C1353834482%2C1353834483%2C1353834485%2C1353834519%2C1353834520%2C1353834522%2C1353834556%2C1353834557%2C1353834559%2C1353834593%2C1353834594%2C1353834596%2C1353834630%2C1353834631%2C1353834633%2C1353834667%2C1353834668%2C1353834670%2C1353834704%2C1353834705%2C1353834707%2C1458869957%2C1458869990%2C1458870023%2C1458870056%2C1458870089%2C1458870122%2C1458870155%2C1458870188%2C1458870221%2C1458870254&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Vegetable oil, 3 litres",
+        "value": "$8.69 to $13.40 · 54.2% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834336&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Olive oil, 1 litre",
+        "value": "$11.59 to $12.94 · 11.6% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869924&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Ketchup, 1 litre",
+        "value": "$4.88 to $5.36 · 9.8% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834335&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Peanut butter, 1 kilogram",
+        "value": "$5.62 to $6.00 · 6.8% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834338&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-chicken-spread-2026-10",
+    "topic": "Grocery prices",
+    "title": "Chicken drumsticks had the widest relative spread of four chicken products",
+    "fact": "In October 2026, the ten provincial averages for chicken drumsticks (per kilogram) ran from $5.77 to $8.73. The high was 51.3% above the low, the widest relative gap among the four chicken products compared.",
+    "method": "For each listed package, divide its highest provincial price by its lowest provincial price and subtract one. Rank those four spreads using unrounded values. All ten provinces reported each product.",
+    "question": "Which of these four chicken products had the widest percentage gap between its lowest and highest provincial averages in October 2026?",
+    "options": [
+      "Whole chicken, per kilogram",
+      "Chicken thigh, per kilogram",
+      "Chicken breasts, per kilogram",
+      "Chicken drumsticks, per kilogram"
+    ],
+    "answer": "Chicken drumsticks, per kilogram",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834313&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446982%2C1159446983%2C1159446984%2C1159447021%2C1159447022%2C1159447023%2C1159447061%2C1159447062%2C1159447063%2C1159447101%2C1159447102%2C1159447103%2C1159447141%2C1159447142%2C1159447143%2C1159447181%2C1159447182%2C1159447183%2C1159447221%2C1159447222%2C1159447223%2C1159447261%2C1159447262%2C1159447263%2C1159447301%2C1159447302%2C1159447303%2C1159447341%2C1159447342%2C1159447343%2C1353834350%2C1353834386%2C1353834423%2C1353834460%2C1353834497%2C1353834534%2C1353834571%2C1353834608%2C1353834645%2C1353834682&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Chicken breasts, per kilogram",
+        "value": "$12.93 to $17.41 · 34.6% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834278&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Chicken drumsticks, per kilogram",
+        "value": "$5.77 to $8.73 · 51.3% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834313&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Chicken thigh, per kilogram",
+        "value": "$11.44 to $14.77 · 29.1% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834279&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Whole chicken, per kilogram",
+        "value": "$7.51 to $10.46 · 39.3% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834277&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-breakfast-spread-2026-10",
+    "topic": "Grocery prices",
+    "title": "Eggs had the widest relative spread of four breakfast items",
+    "fact": "In October 2026, the ten provincial averages for eggs (1 dozen) ran from $4.06 to $5.78. The high was 42.4% above the low, the widest relative gap among the four breakfast items compared.",
+    "method": "For each listed package, divide its highest provincial price by its lowest provincial price and subtract one. Rank those four spreads using unrounded values. All ten provinces reported each product.",
+    "question": "Which of these four breakfast items had the widest percentage gap between its lowest and highest provincial averages in October 2026?",
+    "options": [
+      "White bread, 675 grams",
+      "Cereal, 400 grams",
+      "Apple juice, 2 litres",
+      "Eggs, 1 dozen"
+    ],
+    "answer": "Eggs, 1 dozen",
+    "record": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446994%2C1159447034%2C1159447074%2C1159447114%2C1159447154%2C1159447194%2C1159447234%2C1159447274%2C1159447314%2C1159447354%2C1353834362%2C1353834364%2C1353834367%2C1353834399%2C1353834401%2C1353834404%2C1353834436%2C1353834438%2C1353834441%2C1353834473%2C1353834475%2C1353834478%2C1353834510%2C1353834512%2C1353834515%2C1353834547%2C1353834549%2C1353834552%2C1353834584%2C1353834586%2C1353834589%2C1353834621%2C1353834623%2C1353834626%2C1353834658%2C1353834660%2C1353834663%2C1353834695%2C1353834697%2C1353834700&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Cereal, 400 grams",
+        "value": "$4.17 to $4.42 · 6.0% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834328&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "White bread, 675 grams",
+        "value": "$3.28 to $4.29 · 30.8% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834326&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Eggs, 1 dozen",
+        "value": "$4.06 to $5.78 · 42.4% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Apple juice, 2 litres",
+        "value": "$3.90 to $4.58 · 17.4% spread",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834331&areas=BC%2CAB%2CSK%2CMB%2CON%2CQC%2CNB%2CNS%2CPE%2CNL&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-milk-pack-2026-10",
+    "topic": "Grocery prices",
+    "title": "Ontario had the largest per-L gap between 4 L milk and 1 L milk",
+    "fact": "In October 2026 in Ontario, 4 L milk averaged $6.93 ($1.73/L), versus $3.94/L for 1 L milk. The $2.21/L difference was the largest saving for the larger format among the 9 provinces with both prices.",
+    "method": "Divide the larger package price by 4 and subtract that unit price from the smaller-format price per L. Both series cover 9 provinces, excluding Newfoundland and Labrador. These are separately published product averages.",
+    "question": "Where was the biggest per-L saving for 4 L milk compared with 1 L milk in October 2026, among provinces with both prices?",
+    "options": [
+      "Manitoba",
+      "Ontario",
+      "British Columbia",
+      "Nova Scotia"
+    ],
+    "answer": "Ontario",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=BC&month=2026-10&basket=v1353834285%3A1%2Cv1353834283%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447027%2C1159447029%2C1159447067%2C1159447069%2C1159447107%2C1159447109%2C1159447147%2C1159447149%2C1159447187%2C1159447189%2C1159447227%2C1159447229%2C1159447267%2C1159447269%2C1159447307%2C1159447309%2C1159447347%2C1159447349&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Ontario",
+        "value": "$6.93 ÷ 4 vs. $3.94/L · $2.21/L gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=CA&month=2026-10&basket=v1353834285%3A1%2Cv1353834283%3A1"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$6.28 ÷ 4 vs. $3.20/L · $1.63/L gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=CA&month=2026-10&basket=v1353834285%3A1%2Cv1353834283%3A1"
+      },
+      {
+        "label": "Nova Scotia",
+        "value": "$7.30 ÷ 4 vs. $3.22/L · $1.40/L gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NS&right=CA&month=2026-10&basket=v1353834285%3A1%2Cv1353834283%3A1"
+      },
+      {
+        "label": "Manitoba",
+        "value": "$6.25 ÷ 4 vs. $2.05/L · $0.49/L gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=MB&right=CA&month=2026-10&basket=v1353834285%3A1%2Cv1353834283%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-onions-pack-2026-10",
+    "topic": "Grocery prices",
+    "title": "Newfoundland and Labrador had the largest per-kg gap between 1.36 kg onion bag and loose onions",
+    "fact": "In October 2026 in Newfoundland and Labrador, 1.36 kg onion bag averaged $4.39 ($3.23/kg), versus $6.41/kg for loose onions. The $3.18/kg difference was the largest saving for the larger format among the 10 provinces with both prices.",
+    "method": "Divide the larger package price by 1.36 and subtract that unit price from the smaller-format price per kg. Both series cover 10 provinces. These are separately published product averages.",
+    "question": "Where was the biggest per-kg saving for 1.36 kg onion bag compared with loose onions in October 2026, among provinces with both prices?",
+    "options": [
+      "British Columbia",
+      "New Brunswick",
+      "Manitoba",
+      "Newfoundland and Labrador"
+    ],
+    "answer": "Newfoundland and Labrador",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NL&right=NB&month=2026-10&basket=v1353834305%3A1%2Cv1353834304%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447008%2C1159447009%2C1159447048%2C1159447049%2C1159447088%2C1159447089%2C1159447128%2C1159447129%2C1159447168%2C1159447169%2C1159447208%2C1159447209%2C1159447248%2C1159447249%2C1159447288%2C1159447289%2C1159447328%2C1159447329%2C1159447368%2C1159447369&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$4.39 ÷ 1.36 vs. $6.41/kg · $3.18/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NL&right=CA&month=2026-10&basket=v1353834305%3A1%2Cv1353834304%3A1"
+      },
+      {
+        "label": "New Brunswick",
+        "value": "$4.21 ÷ 1.36 vs. $5.83/kg · $2.73/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NB&right=CA&month=2026-10&basket=v1353834305%3A1%2Cv1353834304%3A1"
+      },
+      {
+        "label": "Manitoba",
+        "value": "$4.87 ÷ 1.36 vs. $5.78/kg · $2.20/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=MB&right=CA&month=2026-10&basket=v1353834305%3A1%2Cv1353834304%3A1"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$5.15 ÷ 1.36 vs. $5.74/kg · $1.95/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=CA&month=2026-10&basket=v1353834305%3A1%2Cv1353834304%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-oranges-pack-2026-10",
+    "topic": "Grocery prices",
+    "title": "Quebec had the largest per-kg gap between 1.36 kg orange bag and loose oranges",
+    "fact": "In October 2026 in Quebec, 1.36 kg orange bag averaged $5.05 ($3.71/kg), versus $6.34/kg for loose oranges. The $2.63/kg difference was the largest saving for the larger format among the 10 provinces with both prices.",
+    "method": "Divide the larger package price by 1.36 and subtract that unit price from the smaller-format price per kg. Both series cover 10 provinces. These are separately published product averages.",
+    "question": "Where was the biggest per-kg saving for 1.36 kg orange bag compared with loose oranges in October 2026, among provinces with both prices?",
+    "options": [
+      "Ontario",
+      "Newfoundland and Labrador",
+      "Saskatchewan",
+      "Quebec"
+    ],
+    "answer": "Quebec",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=NL&month=2026-10&basket=v1353834293%3A1%2Cv1353834292%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446996%2C1159446997%2C1159447036%2C1159447037%2C1159447076%2C1159447077%2C1159447116%2C1159447117%2C1159447156%2C1159447157%2C1159447196%2C1159447197%2C1159447236%2C1159447237%2C1159447276%2C1159447277%2C1159447316%2C1159447317%2C1159447356%2C1159447357&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Quebec",
+        "value": "$5.05 ÷ 1.36 vs. $6.34/kg · $2.63/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=CA&month=2026-10&basket=v1353834293%3A1%2Cv1353834292%3A1"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$6.83 ÷ 1.36 vs. $6.24/kg · $1.22/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NL&right=CA&month=2026-10&basket=v1353834293%3A1%2Cv1353834292%3A1"
+      },
+      {
+        "label": "Saskatchewan",
+        "value": "$7.17 ÷ 1.36 vs. $5.98/kg · $0.71/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=SK&right=CA&month=2026-10&basket=v1353834293%3A1%2Cv1353834292%3A1"
+      },
+      {
+        "label": "Ontario",
+        "value": "$4.68 ÷ 1.36 vs. $3.55/kg · $0.11/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=CA&month=2026-10&basket=v1353834293%3A1%2Cv1353834292%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-potatoes-pack-2026-10",
+    "topic": "Grocery prices",
+    "title": "Newfoundland and Labrador had the largest per-kg gap between 4.54 kg potato bag and loose potatoes",
+    "fact": "In October 2026 in Newfoundland and Labrador, 4.54 kg potato bag averaged $5.28 ($1.16/kg), versus $5.87/kg for loose potatoes. The $4.71/kg difference was the largest saving for the larger format among the 10 provinces with both prices.",
+    "method": "Divide the larger package price by 4.54 and subtract that unit price from the smaller-format price per kg. Both series cover 10 provinces. These are separately published product averages.",
+    "question": "Where was the biggest per-kg saving for 4.54 kg potato bag compared with loose potatoes in October 2026, among provinces with both prices?",
+    "options": [
+      "Quebec",
+      "Alberta",
+      "Ontario",
+      "Newfoundland and Labrador"
+    ],
+    "answer": "Newfoundland and Labrador",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NL&right=ON&month=2026-10&basket=v1353834300%3A1%2Cv1353834316%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447004%2C1159447044%2C1159447084%2C1159447124%2C1159447164%2C1159447204%2C1159447244%2C1159447284%2C1159447324%2C1159447364%2C1353834353%2C1353834389%2C1353834426%2C1353834463%2C1353834500%2C1353834537%2C1353834574%2C1353834611%2C1353834648%2C1353834685&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$5.28 ÷ 4.54 vs. $5.87/kg · $4.71/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NL&right=CA&month=2026-10&basket=v1353834300%3A1%2Cv1353834316%3A1"
+      },
+      {
+        "label": "Ontario",
+        "value": "$3.60 ÷ 4.54 vs. $5.33/kg · $4.54/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=CA&month=2026-10&basket=v1353834300%3A1%2Cv1353834316%3A1"
+      },
+      {
+        "label": "Quebec",
+        "value": "$5.00 ÷ 4.54 vs. $4.54/kg · $3.44/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=CA&month=2026-10&basket=v1353834300%3A1%2Cv1353834316%3A1"
+      },
+      {
+        "label": "Alberta",
+        "value": "$6.82 ÷ 4.54 vs. $4.48/kg · $2.98/kg gap",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=AB&right=CA&month=2026-10&basket=v1353834300%3A1%2Cv1353834316%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-breakfast-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Milk explains the largest line difference in a breakfast basket",
+    "fact": "In October 2026, a four-item breakfast basket totalled $21.22 in British Columbia and $20.22 in Nova Scotia. Milk (2 litres) had the largest absolute price gap at $0.60, with the higher average in British Columbia.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices.",
+    "question": "In the four-item breakfast basket shown by the choices, which item had the largest price difference between British Columbia and Nova Scotia in October 2026?",
+    "options": [
+      "Milk, 2 litres",
+      "White bread, 675 grams",
+      "Butter, 454 grams",
+      "Eggs, 1 dozen"
+    ],
+    "answer": "Milk, 2 litres",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=NS&month=2026-10&basket=v1353834290%3A1%2Cv1353834284%3A1%2Cv1353834326%3A1%2Cv1353834287%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447068%2C1159447071%2C1159447074%2C1159447348%2C1159447351%2C1159447354%2C1353834436%2C1353834695&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Eggs, 1 dozen",
+        "value": "British Columbia $5.78 · Nova Scotia $5.47",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=BC%2CNS&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Milk, 2 litres",
+        "value": "British Columbia $5.67 · Nova Scotia $5.07",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834284&areas=BC%2CNS&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "White bread, 675 grams",
+        "value": "British Columbia $3.95 · Nova Scotia $3.86",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834326&areas=BC%2CNS&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Butter, 454 grams",
+        "value": "British Columbia $5.82 · Nova Scotia $5.82",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834287&areas=BC%2CNS&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-baking-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Eggs explains the largest line difference in a baking basket",
+    "fact": "In October 2026, a four-item baking basket totalled $19.35 in Alberta and $16.89 in Quebec. Eggs (1 dozen) had the largest absolute price gap at $1.18, with the higher average in Alberta.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices.",
+    "question": "In the four-item baking basket shown by the choices, which item had the largest price difference between Alberta and Quebec in October 2026?",
+    "options": [
+      "Wheat flour, 2.5 kilograms",
+      "Eggs, 1 dozen",
+      "Butter, 454 grams",
+      "White sugar, 2 kilograms"
+    ],
+    "answer": "Eggs, 1 dozen",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=AB&right=QC&month=2026-10&basket=v1353834329%3A1%2Cv1353834330%3A1%2Cv1353834287%3A1%2Cv1353834290%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447151%2C1159447154%2C1159447311%2C1159447314%2C1353834513%2C1353834514%2C1353834661%2C1353834662&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Wheat flour, 2.5 kilograms",
+        "value": "Alberta $5.26 · Quebec $4.94",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834329&areas=AB%2CQC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "White sugar, 2 kilograms",
+        "value": "Alberta $3.00 · Quebec $2.40",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834330&areas=AB%2CQC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Butter, 454 grams",
+        "value": "Alberta $5.85 · Quebec $5.49",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834287&areas=AB%2CQC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Eggs, 1 dozen",
+        "value": "Alberta $5.24 · Quebec $4.06",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834290&areas=AB%2CQC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-produce-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Potatoes explains the largest line difference in a produce basket",
+    "fact": "In October 2026, a four-item produce basket totalled $15.56 in Ontario and $20.52 in Manitoba. Potatoes (4.54 kilograms) had the largest absolute price gap at $3.48, with the higher average in Manitoba.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices.",
+    "question": "In the four-item produce basket shown by the choices, which item had the largest price difference between Ontario and Manitoba in October 2026?",
+    "options": [
+      "Apples, per kilogram",
+      "Potatoes, 4.54 kilograms",
+      "Carrots, 1.36 kilograms",
+      "Onions, 1.36 kilograms"
+    ],
+    "answer": "Potatoes, 4.54 kilograms",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=MB&month=2026-10&basket=v1353834291%3A1%2Cv1353834303%3A1%2Cv1353834300%3A1%2Cv1353834305%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447195%2C1159447204%2C1159447207%2C1159447209%2C1159447235%2C1159447244%2C1159447247%2C1159447249&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Apples, per kilogram",
+        "value": "Ontario $4.25 · Manitoba $4.22",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834291&areas=ON%2CMB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Carrots, 1.36 kilograms",
+        "value": "Ontario $3.17 · Manitoba $4.35",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834303&areas=ON%2CMB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Potatoes, 4.54 kilograms",
+        "value": "Ontario $3.60 · Manitoba $7.08",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834300&areas=ON%2CMB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Onions, 1.36 kilograms",
+        "value": "Ontario $4.54 · Manitoba $4.87",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834305&areas=ON%2CMB&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-coffee-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Roasted or ground coffee explains the largest line difference in a break-room basket",
+    "fact": "In October 2026, a four-item break-room basket totalled $21.63 in New Brunswick and $20.97 in Saskatchewan. Roasted or ground coffee (340 grams) had the largest absolute price gap at $1.03, with the higher average in New Brunswick.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices.",
+    "question": "In the four-item break-room basket shown by the choices, which item had the largest price difference between New Brunswick and Saskatchewan in October 2026?",
+    "options": [
+      "White sugar, 2 kilograms",
+      "Tea (20 bags)",
+      "Roasted or ground coffee, 340 grams",
+      "Cream, 1 litre"
+    ],
+    "answer": "Roasted or ground coffee, 340 grams",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NB&right=SK&month=2026-10&basket=v1353834333%3A1%2Cv1353834334%3A1%2Cv1353834286%3A1%2Cv1353834330%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447110%2C1159447270%2C1353834477%2C1353834480%2C1353834481%2C1353834625%2C1353834628%2C1353834629&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Roasted or ground coffee, 340 grams",
+        "value": "New Brunswick $9.52 · Saskatchewan $8.49",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834333&areas=NB%2CSK&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Tea (20 bags)",
+        "value": "New Brunswick $4.54 · Saskatchewan $4.29",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834334&areas=NB%2CSK&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Cream, 1 litre",
+        "value": "New Brunswick $4.92 · Saskatchewan $5.22",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834286&areas=NB%2CSK&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "White sugar, 2 kilograms",
+        "value": "New Brunswick $2.65 · Saskatchewan $2.97",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834330&areas=NB%2CSK&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-pasta-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Ground beef explains the largest line difference in a pasta-night basket",
+    "fact": "In October 2026, a four-item pasta-night basket totalled $30.96 in Newfoundland and Labrador and $30.40 in Prince Edward Island. Ground beef (per kilogram) had the largest absolute price gap at $0.93, with the higher average in Newfoundland and Labrador.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices.",
+    "question": "In the four-item pasta-night basket shown by the choices, which item had the largest price difference between Newfoundland and Labrador and Prince Edward Island in October 2026?",
+    "options": [
+      "Ground beef, per kilogram",
+      "Dry or fresh pasta, 500 grams",
+      "Pasta sauce, 650 millilitres",
+      "Block cheese, 500 grams"
+    ],
+    "answer": "Ground beef, per kilogram",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NL&right=PE&month=2026-10&basket=v1353834327%3A1%2Cv1458869925%3A1%2Cv1353834274%3A1%2Cv1353834288%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446979%2C1159446992%2C1159447018%2C1159447032%2C1353834363%2C1353834400%2C1458869958%2C1458869991&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Dry or fresh pasta, 500 grams",
+        "value": "Newfoundland and Labrador $3.72 · Prince Edward Island $3.83",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834327&areas=NL%2CPE&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Pasta sauce, 650 millilitres",
+        "value": "Newfoundland and Labrador $2.95 · Prince Edward Island $3.18",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869925&areas=NL%2CPE&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Ground beef, per kilogram",
+        "value": "Newfoundland and Labrador $17.15 · Prince Edward Island $16.22",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834274&areas=NL%2CPE&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Block cheese, 500 grams",
+        "value": "Newfoundland and Labrador $7.14 · Prince Edward Island $7.17",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834288&areas=NL%2CPE&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-soup-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Carrots explains the largest line difference in a soup-pot basket",
+    "fact": "In October 2026, a four-item soup-pot basket totalled $15.35 in Alberta and $13.84 in New Brunswick. Carrots (1.36 kilograms) had the largest absolute price gap at $1.00, with the higher average in Alberta.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices.",
+    "question": "In the four-item soup-pot basket shown by the choices, which item had the largest price difference between Alberta and New Brunswick in October 2026?",
+    "options": [
+      "Canned tomatoes, 796 millilitres",
+      "Carrots, 1.36 kilograms",
+      "Onions, 1.36 kilograms",
+      "Dried lentils, 900 grams"
+    ],
+    "answer": "Carrots, 1.36 kilograms",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=AB&right=NB&month=2026-10&basket=v1353834344%3A1%2Cv1353834341%3A1%2Cv1353834303%3A1%2Cv1353834305%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447127%2C1159447129%2C1159447327%2C1159447329%2C1353834488%2C1353834491%2C1353834673%2C1353834676&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Dried lentils, 900 grams",
+        "value": "Alberta $3.60 · New Brunswick $3.89",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834344&areas=AB%2CNB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Canned tomatoes, 796 millilitres",
+        "value": "Alberta $2.22 · New Brunswick $2.31",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834341&areas=AB%2CNB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Carrots, 1.36 kilograms",
+        "value": "Alberta $4.43 · New Brunswick $3.43",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834303&areas=AB%2CNB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Onions, 1.36 kilograms",
+        "value": "Alberta $5.10 · New Brunswick $4.21",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834305&areas=AB%2CNB&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-yellowknife-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Canola oil explains the largest line difference in a pantry basket",
+    "fact": "In October 2026, a four-item pantry basket totalled $32.32 in Whitehorse and $34.64 in Yellowknife. Canola oil (3 litres) had the largest absolute price gap at $2.68, with the higher average in Yellowknife.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices. Northern figures cover the named city.",
+    "question": "In the four-item pantry basket shown by the choices, which item had the largest price difference between Whitehorse and Yellowknife in October 2026?",
+    "options": [
+      "Dried lentils, 900 grams",
+      "Peanut butter, 1 kilogram",
+      "Canola oil, 3 litres",
+      "White rice, 2 kilograms"
+    ],
+    "answer": "Canola oil, 3 litres",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=YT&right=NT&month=2026-10&basket=v1458869910%3A1%2Cv1458869937%3A1%2Cv1353834344%3A1%2Cv1353834338%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1793770457%2C1793770463%2C1793770475%2C1793770476%2C1793770502%2C1793770508%2C1793770515%2C1793770516&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Canola oil, 3 litres",
+        "value": "Whitehorse $11.98 · Yellowknife $14.66",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869910&areas=YT%2CNT&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "White rice, 2 kilograms",
+        "value": "Whitehorse $9.53 · Yellowknife $9.70",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869937&areas=YT%2CNT&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Dried lentils, 900 grams",
+        "value": "Whitehorse $4.06 · Yellowknife $3.88",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834344&areas=YT%2CNT&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Peanut butter, 1 kilogram",
+        "value": "Whitehorse $6.75 · Yellowknife $6.40",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834338&areas=YT%2CNT&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-salmon-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Salmon explains the largest line difference in a fish-supper basket",
+    "fact": "In October 2026, a four-item fish-supper basket totalled $48.66 in British Columbia and $34.54 in Quebec. Salmon (per kilogram) had the largest absolute price gap at $12.92, with the higher average in British Columbia.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices.",
+    "question": "In the four-item fish-supper basket shown by the choices, which item had the largest price difference between British Columbia and Quebec in October 2026?",
+    "options": [
+      "Frozen peas, 750 grams",
+      "Salmon, per kilogram",
+      "Lemons, unit",
+      "Potatoes, 4.54 kilograms"
+    ],
+    "answer": "Salmon, per kilogram",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=QC&month=2026-10&basket=v1458869929%3A1%2Cv1353834296%3A1%2Cv1353834300%3A1%2Cv1353834325%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447160%2C1159447164%2C1159447360%2C1159447364%2C1353834509%2C1353834694%2C1458870094%2C1458870259&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Salmon, per kilogram",
+        "value": "British Columbia $37.31 · Quebec $24.39",
+        "url": "https://coolcode.ca/priceatlas/?product=v1458869929&areas=BC%2CQC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Lemons, unit",
+        "value": "British Columbia $1.13 · Quebec $1.09",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834296&areas=BC%2CQC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Potatoes, 4.54 kilograms",
+        "value": "British Columbia $6.53 · Quebec $5.00",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834300&areas=BC%2CQC&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Frozen peas, 750 grams",
+        "value": "British Columbia $3.69 · Quebec $4.06",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834325&areas=BC%2CQC&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-north-coffee-receipt-2026-10",
+    "topic": "Grocery prices",
+    "title": "Roasted or ground coffee explains the largest line difference in a breakfast basket",
+    "fact": "In October 2026, a four-item breakfast basket totalled $25.62 in Yellowknife and $22.95 in Alberta. Roasted or ground coffee (340 grams) had the largest absolute price gap at $1.18, with the higher average in Yellowknife.",
+    "method": "Add one of each listed package (one kilogram for per-kilogram items). Rank the absolute differences between corresponding lines. This illustrative receipt adds published average prices. Northern figures cover the named city.",
+    "question": "In the four-item breakfast basket shown by the choices, which item had the largest price difference between Yellowknife and Alberta in October 2026?",
+    "options": [
+      "Peanut butter, 1 kilogram",
+      "White bread, 675 grams",
+      "Roasted or ground coffee, 340 grams",
+      "Cereal, 400 grams"
+    ],
+    "answer": "Roasted or ground coffee, 340 grams",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NT&right=AB&month=2026-10&basket=v1353834333%3A1%2Cv1353834328%3A1%2Cv1353834326%3A1%2Cv1353834338%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1353834658%2C1353834660%2C1353834665%2C1353834670%2C1793770490%2C1793770492%2C1793770497%2C1793770502&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Roasted or ground coffee, 340 grams",
+        "value": "Yellowknife $10.28 · Alberta $9.10",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834333&areas=NT%2CAB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Cereal, 400 grams",
+        "value": "Yellowknife $4.74 · Alberta $4.29",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834328&areas=NT%2CAB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "White bread, 675 grams",
+        "value": "Yellowknife $4.20 · Alberta $3.75",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834326&areas=NT%2CAB&unit=package&from=2026-10&through=2026-10"
+      },
+      {
+        "label": "Peanut butter, 1 kilogram",
+        "value": "Yellowknife $6.40 · Alberta $5.81",
+        "url": "https://coolcode.ca/priceatlas/?product=v1353834338&areas=NT%2CAB&unit=package&from=2026-10&through=2026-10"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-breakfast-basket-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "The provincial gap on a four-item breakfast basket was $2.34",
+    "fact": "In October 2026, the lowest provincial total for this breakfast basket was $18.88 in Quebec. The same published quantities added to $21.22 in British Columbia, the highest of the ten provinces.",
+    "method": "Add one published unit of each item in each of ten provinces and rank the ten totals. The receipt uses eggs (1 dozen), milk (2 litres), white bread (675 grams) and butter (454 grams).",
+    "question": "Which province had the lowest four-item breakfast basket in October 2026? The items were eggs (1 dozen), milk (2 litres), white bread (675 grams) and butter (454 grams).",
+    "options": [
+      "New Brunswick",
+      "Quebec",
+      "British Columbia",
+      "Manitoba"
+    ],
+    "answer": "Quebec",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=BC&month=2026-10&basket=v1353834290%3A1%2Cv1353834284%3A1%2Cv1353834326%3A1%2Cv1353834287%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446989%2C1159446991%2C1159446994%2C1159447028%2C1159447031%2C1159447034%2C1159447068%2C1159447071%2C1159447074%2C1159447108%2C1159447111%2C1159447114%2C1159447148%2C1159447151%2C1159447154%2C1159447188%2C1159447191%2C1159447194%2C1159447228%2C1159447231%2C1159447234%2C1159447268%2C1159447271%2C1159447274%2C1159447308%2C1159447311%2C1159447314%2C1159447348%2C1159447351%2C1159447354%2C1353834362%2C1353834399%2C1353834436%2C1353834473%2C1353834510%2C1353834547%2C1353834584%2C1353834621%2C1353834658%2C1353834695&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Quebec",
+        "value": "$18.88",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=CA&month=2026-10&basket=v1353834290%3A1%2Cv1353834284%3A1%2Cv1353834326%3A1%2Cv1353834287%3A1"
+      },
+      {
+        "label": "Manitoba",
+        "value": "$19.09",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=MB&right=CA&month=2026-10&basket=v1353834290%3A1%2Cv1353834284%3A1%2Cv1353834326%3A1%2Cv1353834287%3A1"
+      },
+      {
+        "label": "New Brunswick",
+        "value": "$20.05",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NB&right=CA&month=2026-10&basket=v1353834290%3A1%2Cv1353834284%3A1%2Cv1353834326%3A1%2Cv1353834287%3A1"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$21.22",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=CA&month=2026-10&basket=v1353834290%3A1%2Cv1353834284%3A1%2Cv1353834326%3A1%2Cv1353834287%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-baking-basket-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "The provincial gap on a four-item baking basket was $3.01",
+    "fact": "In October 2026, the lowest provincial total for this baking basket was $16.89 in Quebec. The same published quantities added to $19.90 in British Columbia, the highest of the ten provinces.",
+    "method": "Add one published unit of each item in each of ten provinces and rank the ten totals. The receipt uses wheat flour (2.5 kilograms), white sugar (2 kilograms), butter (454 grams) and eggs (1 dozen).",
+    "question": "Which province had the lowest four-item baking basket in October 2026? The items were wheat flour (2.5 kilograms), white sugar (2 kilograms), butter (454 grams) and eggs (1 dozen).",
+    "options": [
+      "British Columbia",
+      "Prince Edward Island",
+      "Ontario",
+      "Quebec"
+    ],
+    "answer": "Quebec",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=BC&month=2026-10&basket=v1353834329%3A1%2Cv1353834330%3A1%2Cv1353834287%3A1%2Cv1353834290%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446991%2C1159446994%2C1159447031%2C1159447034%2C1159447071%2C1159447074%2C1159447111%2C1159447114%2C1159447151%2C1159447154%2C1159447191%2C1159447194%2C1159447231%2C1159447234%2C1159447271%2C1159447274%2C1159447311%2C1159447314%2C1159447351%2C1159447354%2C1353834365%2C1353834366%2C1353834402%2C1353834403%2C1353834439%2C1353834440%2C1353834476%2C1353834477%2C1353834513%2C1353834514%2C1353834550%2C1353834551%2C1353834587%2C1353834588%2C1353834624%2C1353834625%2C1353834661%2C1353834662%2C1353834698%2C1353834699&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Quebec",
+        "value": "$16.89",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=CA&month=2026-10&basket=v1353834329%3A1%2Cv1353834330%3A1%2Cv1353834287%3A1%2Cv1353834290%3A1"
+      },
+      {
+        "label": "Ontario",
+        "value": "$18.20",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=CA&month=2026-10&basket=v1353834329%3A1%2Cv1353834330%3A1%2Cv1353834287%3A1%2Cv1353834290%3A1"
+      },
+      {
+        "label": "Prince Edward Island",
+        "value": "$19.30",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=PE&right=CA&month=2026-10&basket=v1353834329%3A1%2Cv1353834330%3A1%2Cv1353834287%3A1%2Cv1353834290%3A1"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$19.90",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=CA&month=2026-10&basket=v1353834329%3A1%2Cv1353834330%3A1%2Cv1353834287%3A1%2Cv1353834290%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-produce-basket-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "The provincial gap on a four-item produce basket was $5.87",
+    "fact": "In October 2026, the lowest provincial total for this produce basket was $14.98 in Quebec. The same published quantities added to $20.85 in Alberta, the highest of the ten provinces.",
+    "method": "Add one published unit of each item in each of ten provinces and rank the ten totals. The receipt uses apples (per kilogram), carrots (1.36 kilograms), potatoes (4.54 kilograms) and onions (1.36 kilograms).",
+    "question": "Which province had the lowest four-item produce basket in October 2026? The items were apples (per kilogram), carrots (1.36 kilograms), potatoes (4.54 kilograms) and onions (1.36 kilograms).",
+    "options": [
+      "Alberta",
+      "Quebec",
+      "Ontario",
+      "Newfoundland and Labrador"
+    ],
+    "answer": "Quebec",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=AB&month=2026-10&basket=v1353834291%3A1%2Cv1353834303%3A1%2Cv1353834300%3A1%2Cv1353834305%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446995%2C1159447004%2C1159447007%2C1159447009%2C1159447035%2C1159447044%2C1159447047%2C1159447049%2C1159447075%2C1159447084%2C1159447087%2C1159447089%2C1159447115%2C1159447124%2C1159447127%2C1159447129%2C1159447155%2C1159447164%2C1159447167%2C1159447169%2C1159447195%2C1159447204%2C1159447207%2C1159447209%2C1159447235%2C1159447244%2C1159447247%2C1159447249%2C1159447275%2C1159447284%2C1159447287%2C1159447289%2C1159447315%2C1159447324%2C1159447327%2C1159447329%2C1159447355%2C1159447364%2C1159447367%2C1159447369&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Quebec",
+        "value": "$14.98",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=CA&month=2026-10&basket=v1353834291%3A1%2Cv1353834303%3A1%2Cv1353834300%3A1%2Cv1353834305%3A1"
+      },
+      {
+        "label": "Ontario",
+        "value": "$15.56",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=CA&month=2026-10&basket=v1353834291%3A1%2Cv1353834303%3A1%2Cv1353834300%3A1%2Cv1353834305%3A1"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$19.72",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NL&right=CA&month=2026-10&basket=v1353834291%3A1%2Cv1353834303%3A1%2Cv1353834300%3A1%2Cv1353834305%3A1"
+      },
+      {
+        "label": "Alberta",
+        "value": "$20.85",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=AB&right=CA&month=2026-10&basket=v1353834291%3A1%2Cv1353834303%3A1%2Cv1353834300%3A1%2Cv1353834305%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-coffee-basket-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "The provincial gap on a four-item break-room basket was $2.48",
+    "fact": "In October 2026, the lowest provincial total for this break-room basket was $20.53 in Ontario. The same published quantities added to $23.01 in Nova Scotia, the highest of the ten provinces.",
+    "method": "Add one published unit of each item in each of ten provinces and rank the ten totals. The receipt uses roasted or ground coffee (340 grams), tea (20 bags), cream (1 litre) and white sugar (2 kilograms).",
+    "question": "Which province had the lowest four-item break-room basket in October 2026? The items were roasted or ground coffee (340 grams), tea (20 bags), cream (1 litre) and white sugar (2 kilograms).",
+    "options": [
+      "Ontario",
+      "British Columbia",
+      "Nova Scotia",
+      "Saskatchewan"
+    ],
+    "answer": "Ontario",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=NS&month=2026-10&basket=v1353834333%3A1%2Cv1353834334%3A1%2Cv1353834286%3A1%2Cv1353834330%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446990%2C1159447030%2C1159447070%2C1159447110%2C1159447150%2C1159447190%2C1159447230%2C1159447270%2C1159447310%2C1159447350%2C1353834366%2C1353834369%2C1353834370%2C1353834403%2C1353834406%2C1353834407%2C1353834440%2C1353834443%2C1353834444%2C1353834477%2C1353834480%2C1353834481%2C1353834514%2C1353834517%2C1353834518%2C1353834551%2C1353834554%2C1353834555%2C1353834588%2C1353834591%2C1353834592%2C1353834625%2C1353834628%2C1353834629%2C1353834662%2C1353834665%2C1353834666%2C1353834699%2C1353834702%2C1353834703&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Ontario",
+        "value": "$20.53",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=CA&month=2026-10&basket=v1353834333%3A1%2Cv1353834334%3A1%2Cv1353834286%3A1%2Cv1353834330%3A1"
+      },
+      {
+        "label": "Saskatchewan",
+        "value": "$20.97",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=SK&right=CA&month=2026-10&basket=v1353834333%3A1%2Cv1353834334%3A1%2Cv1353834286%3A1%2Cv1353834330%3A1"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$21.70",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=CA&month=2026-10&basket=v1353834333%3A1%2Cv1353834334%3A1%2Cv1353834286%3A1%2Cv1353834330%3A1"
+      },
+      {
+        "label": "Nova Scotia",
+        "value": "$23.01",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NS&right=CA&month=2026-10&basket=v1353834333%3A1%2Cv1353834334%3A1%2Cv1353834286%3A1%2Cv1353834330%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-pasta-basket-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "The provincial gap on a four-item pasta-night basket was $2.80",
+    "fact": "In October 2026, the lowest provincial total for this pasta-night basket was $30.40 in Prince Edward Island. The same published quantities added to $33.20 in British Columbia, the highest of the ten provinces.",
+    "method": "Add one published unit of each item in each of ten provinces and rank the ten totals. The receipt uses dry or fresh pasta (500 grams), pasta sauce (650 millilitres), ground beef (per kilogram) and block cheese (500 grams).",
+    "question": "Which province had the lowest four-item pasta-night basket in October 2026? The items were dry or fresh pasta (500 grams), pasta sauce (650 millilitres), ground beef (per kilogram) and block cheese (500 grams).",
+    "options": [
+      "British Columbia",
+      "Prince Edward Island",
+      "Nova Scotia",
+      "Newfoundland and Labrador"
+    ],
+    "answer": "Prince Edward Island",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=PE&right=BC&month=2026-10&basket=v1353834327%3A1%2Cv1458869925%3A1%2Cv1353834274%3A1%2Cv1353834288%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159446979%2C1159446992%2C1159447018%2C1159447032%2C1159447058%2C1159447072%2C1159447098%2C1159447112%2C1159447138%2C1159447152%2C1159447178%2C1159447192%2C1159447218%2C1159447232%2C1159447258%2C1159447272%2C1159447298%2C1159447312%2C1159447338%2C1159447352%2C1353834363%2C1353834400%2C1353834437%2C1353834474%2C1353834511%2C1353834548%2C1353834585%2C1353834622%2C1353834659%2C1353834696%2C1458869958%2C1458869991%2C1458870024%2C1458870057%2C1458870090%2C1458870123%2C1458870156%2C1458870189%2C1458870222%2C1458870255&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Prince Edward Island",
+        "value": "$30.40",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=PE&right=CA&month=2026-10&basket=v1353834327%3A1%2Cv1458869925%3A1%2Cv1353834274%3A1%2Cv1353834288%3A1"
+      },
+      {
+        "label": "Nova Scotia",
+        "value": "$30.44",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NS&right=CA&month=2026-10&basket=v1353834327%3A1%2Cv1458869925%3A1%2Cv1353834274%3A1%2Cv1353834288%3A1"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "$30.96",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=NL&right=CA&month=2026-10&basket=v1353834327%3A1%2Cv1458869925%3A1%2Cv1353834274%3A1%2Cv1353834288%3A1"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$33.20",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=CA&month=2026-10&basket=v1353834327%3A1%2Cv1458869925%3A1%2Cv1353834274%3A1%2Cv1353834288%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  },
+  {
+    "id": "prices-soup-basket-range-2026-10",
+    "topic": "Grocery prices",
+    "title": "The provincial gap on a four-item soup-pot basket was $4.19",
+    "fact": "In October 2026, the lowest provincial total for this soup-pot basket was $11.28 in Quebec. The same published quantities added to $15.47 in British Columbia, the highest of the ten provinces.",
+    "method": "Add one published unit of each item in each of ten provinces and rank the ten totals. The receipt uses dried lentils (900 grams), canned tomatoes (796 millilitres), carrots (1.36 kilograms) and onions (1.36 kilograms).",
+    "question": "Which province had the lowest four-item soup-pot basket in October 2026? The items were dried lentils (900 grams), canned tomatoes (796 millilitres), carrots (1.36 kilograms) and onions (1.36 kilograms).",
+    "options": [
+      "Quebec",
+      "Ontario",
+      "British Columbia",
+      "Prince Edward Island"
+    ],
+    "answer": "Quebec",
+    "record": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=BC&month=2026-10&basket=v1353834344%3A1%2Cv1353834341%3A1%2Cv1353834303%3A1%2Cv1353834305%3A1",
+    "source": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorByReferencePeriodRange?vectorIds=1159447007%2C1159447009%2C1159447047%2C1159447049%2C1159447087%2C1159447089%2C1159447127%2C1159447129%2C1159447167%2C1159447169%2C1159447207%2C1159447209%2C1159447247%2C1159447249%2C1159447287%2C1159447289%2C1159447327%2C1159447329%2C1159447367%2C1159447369%2C1353834377%2C1353834380%2C1353834414%2C1353834417%2C1353834451%2C1353834454%2C1353834488%2C1353834491%2C1353834525%2C1353834528%2C1353834562%2C1353834565%2C1353834599%2C1353834602%2C1353834636%2C1353834639%2C1353834673%2C1353834676%2C1353834710%2C1353834713&startRefPeriod=2026-10-01&endReferencePeriod=2026-10-01",
+    "publisher": "Statistics Canada",
+    "evidence": [
+      {
+        "label": "Quebec",
+        "value": "$11.28",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=QC&right=CA&month=2026-10&basket=v1353834344%3A1%2Cv1353834341%3A1%2Cv1353834303%3A1%2Cv1353834305%3A1"
+      },
+      {
+        "label": "Ontario",
+        "value": "$13.46",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=ON&right=CA&month=2026-10&basket=v1353834344%3A1%2Cv1353834341%3A1%2Cv1353834303%3A1%2Cv1353834305%3A1"
+      },
+      {
+        "label": "Prince Edward Island",
+        "value": "$14.56",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=PE&right=CA&month=2026-10&basket=v1353834344%3A1%2Cv1353834341%3A1%2Cv1353834303%3A1%2Cv1353834305%3A1"
+      },
+      {
+        "label": "British Columbia",
+        "value": "$15.47",
+        "url": "https://coolcode.ca/priceatlas/receipt-time-machine/?left=BC&right=CA&month=2026-10&basket=v1353834344%3A1%2Cv1353834341%3A1%2Cv1353834303%3A1%2Cv1353834305%3A1"
+      }
+    ],
+    "snapshot": "October 2026 · CAD · Table 18-10-0245-01 · released December 2, 2026",
+    "input": "https://coolcode.ca/facts/inputs/prices-2026-10-899347823490.csv"
+  }
+]

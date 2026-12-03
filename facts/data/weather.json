@@ -1,0 +1,1419 @@
+[
+  {
+    "id": "weather-whitehorse-yellowknife-snow-depth-gap",
+    "topic": "Weather",
+    "title": "Whitehorse and Yellowknife were 27 cm apart",
+    "fact": "On February 1, 2007, the snow depth readings were 19 cm at Whitehorse and 46 cm at Yellowknife. The 27 cm gap was the widest on the 23 matched station dates in February 2007.",
+    "method": "Subtract the two readings on each shared date and sort by the absolute difference. 23 of 28 local dates in February 2007 have numeric snow depth at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "What was the largest same-day snow depth gap between Whitehorse and Yellowknife on the 23 matched station dates in February 2007?",
+    "options": [
+      "27 cm",
+      "22 cm",
+      "17 cm",
+      "32 cm"
+    ],
+    "answer": "27 cm",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/whitehorse-yellowknife-snow-depth/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2204100&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Whitehorse · February 1, 2007",
+        "value": "19 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2101300&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Yellowknife · February 1, 2007",
+        "value": "46 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2204100&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-whitehorse-yellowknife-snow-depth-days-ahead",
+    "topic": "Weather",
+    "title": "Yellowknife led in snow depth on 23 of 23 comparable dates",
+    "fact": "Yellowknife had the higher snow depth on 23 of the 23 matched station dates in February 2007 in its comparison with Whitehorse.",
+    "method": "Count strict daily comparisons after aligning the two station series by local date. 23 of 28 local dates in February 2007 have numeric snow depth at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "On how many of the 23 matched station dates in February 2007 did Yellowknife have higher snow depth than Whitehorse?",
+    "options": [
+      "20",
+      "23",
+      "22",
+      "18"
+    ],
+    "answer": "23",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/whitehorse-yellowknife-snow-depth/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2204100&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Whitehorse higher",
+        "value": "0 days",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2101300&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Yellowknife higher",
+        "value": "23 days",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2204100&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Equal readings",
+        "value": "0 days",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/whitehorse-yellowknife-snow-depth/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-whitehorse-yellowknife-snow-depth-depth-average",
+    "topic": "Weather",
+    "title": "Yellowknife’s snowpack averaged 11.4 cm deeper",
+    "fact": "Across the 23 matched station dates in February 2007, snow depth averaged 32.3 cm at Whitehorse and 43.7 cm at Yellowknife.",
+    "method": "Average each station’s snow depth on the same numeric dates, then subtract the unrounded means. 23 of 28 local dates in February 2007 have numeric snow depth at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "Averaged over the 23 matched station dates in February 2007, how much deeper was the snow at Yellowknife than at Whitehorse?",
+    "options": [
+      "32.3 cm",
+      "11.4 cm",
+      "43.7 cm",
+      "27 cm"
+    ],
+    "answer": "11.4 cm",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/whitehorse-yellowknife-snow-depth/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2204100&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Whitehorse mean depth",
+        "value": "32.3 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2101300&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Yellowknife mean depth",
+        "value": "43.7 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=2204100&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Matched dates",
+        "value": "23 of 28",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/whitehorse-yellowknife-snow-depth/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-regina-winnipeg-wind-gusts-gap",
+    "topic": "Weather",
+    "title": "Regina and Winnipeg were 33 km/h apart",
+    "fact": "On July 4, 2024, the peak gust readings were 33 km/h at Regina and 66 km/h at Winnipeg. The 33 km/h gap was the widest on the 13 matched station dates in July 2024.",
+    "method": "Subtract the two readings on each shared date and sort by the absolute difference. 13 of 31 local dates in July 2024 have numeric peak gust at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "What was the largest same-day peak gust gap between Regina and Winnipeg on the 13 matched station dates in July 2024?",
+    "options": [
+      "23 km/h",
+      "33 km/h",
+      "28 km/h",
+      "38 km/h"
+    ],
+    "answer": "33 km/h",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/regina-winnipeg-wind-gusts/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=502S001&datetime=2024-07-01%2F2024-07-31&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Regina · July 4, 2024",
+        "value": "33 km/h",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=4016699&datetime=2024-07-01%2F2024-07-31&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Winnipeg · July 4, 2024",
+        "value": "66 km/h",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=502S001&datetime=2024-07-01%2F2024-07-31&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-regina-winnipeg-wind-gusts-days-ahead",
+    "topic": "Weather",
+    "title": "Winnipeg led in peak gust on 8 of 13 comparable dates",
+    "fact": "Winnipeg had the higher peak gust on 8 of the 13 matched station dates in July 2024 in its comparison with Regina. Regina led on 5 days.",
+    "method": "Count strict daily comparisons after aligning the two station series by local date. 13 of 31 local dates in July 2024 have numeric peak gust at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "On how many of the 13 matched station dates in July 2024 did Winnipeg have higher peak gust than Regina?",
+    "options": [
+      "5",
+      "8",
+      "10",
+      "7"
+    ],
+    "answer": "8",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/regina-winnipeg-wind-gusts/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=502S001&datetime=2024-07-01%2F2024-07-31&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Regina higher",
+        "value": "5 days",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=4016699&datetime=2024-07-01%2F2024-07-31&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Winnipeg higher",
+        "value": "8 days",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=502S001&datetime=2024-07-01%2F2024-07-31&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Equal readings",
+        "value": "0 days",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/regina-winnipeg-wind-gusts/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-regina-winnipeg-wind-gusts-gust-sixty",
+    "topic": "Weather",
+    "title": "Prairie gusts reached 60 km/h on 4 comparable days",
+    "fact": "Regina or Winnipeg recorded a gust of at least 60 km/h on 4 of the 13 matched station dates in July 2024.",
+    "method": "Take the higher of the two daily peak gusts, then count the shared dates reaching 60 km/h. 13 of 31 local dates in July 2024 have numeric peak gust at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "On how many of the 13 matched station dates in July 2024 did either Regina or Winnipeg report a gust of at least 60 km/h?",
+    "options": [
+      "4",
+      "1",
+      "6",
+      "3"
+    ],
+    "answer": "4",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/regina-winnipeg-wind-gusts/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=4016699&datetime=2024-07-01%2F2024-07-31&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "July 1, 2024",
+        "value": "Regina 40 km/h · Winnipeg 60 km/h",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/regina-winnipeg-wind-gusts/"
+      },
+      {
+        "label": "July 4, 2024",
+        "value": "Regina 33 km/h · Winnipeg 66 km/h",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/regina-winnipeg-wind-gusts/"
+      },
+      {
+        "label": "July 7, 2024",
+        "value": "Regina 42 km/h · Winnipeg 64 km/h",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/regina-winnipeg-wind-gusts/"
+      },
+      {
+        "label": "July 12, 2024",
+        "value": "Regina 60 km/h · Winnipeg 38 km/h",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/regina-winnipeg-wind-gusts/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-halifax-st-johns-rainfall-gap",
+    "topic": "Weather",
+    "title": "Halifax and St. John’s were 42.2 mm apart",
+    "fact": "On November 14, 2024, the rainfall readings were 0 mm at Halifax and 42.2 mm at St. John’s. The 42.2 mm gap was the widest on the 20 matched station dates in November 2024.",
+    "method": "Subtract the two readings on each shared date and sort by the absolute difference. 20 of 30 local dates in November 2024 have numeric rainfall at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "What was the largest same-day rainfall gap between Halifax and St. John’s on the 20 matched station dates in November 2024?",
+    "options": [
+      "47.2 mm",
+      "37.2 mm",
+      "42.2 mm",
+      "32.2 mm"
+    ],
+    "answer": "42.2 mm",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/halifax-st-johns-rainfall/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8403505&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Halifax · November 14, 2024",
+        "value": "0 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "St. John’s · November 14, 2024",
+        "value": "42.2 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8403505&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-halifax-st-johns-rainfall-days-ahead",
+    "topic": "Weather",
+    "title": "St. John’s led in rainfall on 12 of 20 comparable dates",
+    "fact": "St. John’s had the higher rainfall on 12 of the 20 matched station dates in November 2024 in its comparison with Halifax. Halifax led on 5 days. The stations tied on 3 days.",
+    "method": "Count strict daily comparisons after aligning the two station series by local date. 20 of 30 local dates in November 2024 have numeric rainfall at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "On how many of the 20 matched station dates in November 2024 did St. John’s have higher rainfall than Halifax?",
+    "options": [
+      "11",
+      "14",
+      "12",
+      "9"
+    ],
+    "answer": "12",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/halifax-st-johns-rainfall/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8403505&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Halifax higher",
+        "value": "5 days",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "St. John’s higher",
+        "value": "12 days",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8403505&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Equal readings",
+        "value": "3 days",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/halifax-st-johns-rainfall/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-halifax-st-johns-rainfall-matched-total",
+    "topic": "Weather",
+    "title": "St. John’s measured 127.9 mm more rainfall",
+    "fact": "Over the 20 matched station dates in November 2024, Halifax accumulated 88.5 mm of rainfall and St. John’s accumulated 216.4 mm.",
+    "method": "Sum daily amounts over the common numeric dates only. Subtract the smaller sum from the larger. 20 of 30 local dates in November 2024 have numeric rainfall at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "How much more rainfall did St. John’s receive than Halifax over the 20 matched station dates in November 2024?",
+    "options": [
+      "42.2 mm",
+      "127.9 mm",
+      "216.4 mm",
+      "88.5 mm"
+    ],
+    "answer": "127.9 mm",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/halifax-st-johns-rainfall/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8403505&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Halifax matched-date sum",
+        "value": "88.5 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "St. John’s matched-date sum",
+        "value": "216.4 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8403505&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Matched dates",
+        "value": "20 of 30",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/halifax-st-johns-rainfall/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-halifax-st-johns-rainfall-peak-share",
+    "topic": "Weather",
+    "title": "One day supplied 60% of Halifax’s matched-date rainfall",
+    "fact": "Halifax recorded 52.8 mm on November 23, 2024, out of 88.5 mm across the 20 matched station dates in November 2024 in the Halifax–St. John’s comparison.",
+    "method": "Divide that station’s highest shared-date amount by its sum across all common numeric dates. Round the percentage to a whole number. 20 of 30 local dates in November 2024 have numeric rainfall at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "Roughly what share of Halifax’s rainfall on the 20 matched station dates in November 2024 in the Halifax–St. John’s comparison fell on November 23, 2024?",
+    "options": [
+      "60%",
+      "75%",
+      "40%",
+      "25%"
+    ],
+    "answer": "60%",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/halifax-st-johns-rainfall/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "November 23, 2024",
+        "value": "52.8 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&datetime=2024-11-01%2F2024-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Halifax matched-date sum",
+        "value": "88.5 mm",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/halifax-st-johns-rainfall/"
+      },
+      {
+        "label": "Matched dates",
+        "value": "20 of 30",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/halifax-st-johns-rainfall/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-toronto-montreal-snowfall-gap",
+    "topic": "Weather",
+    "title": "Toronto and Montréal were 7.2 cm apart",
+    "fact": "On February 14, 2007, the snowfall readings were 6.6 cm at Toronto and 13.8 cm at Montréal. The 7.2 cm gap was the widest on the 14 matched station dates in February 2007.",
+    "method": "Subtract the two readings on each shared date and sort by the absolute difference. 14 of 28 local dates in February 2007 have numeric snowfall at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "What was the largest same-day snowfall gap between Toronto and Montréal on the 14 matched station dates in February 2007?",
+    "options": [
+      "7.2 cm",
+      "9.2 cm",
+      "3.2 cm",
+      "5.2 cm"
+    ],
+    "answer": "7.2 cm",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/toronto-montreal-snowfall/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=7025250&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Toronto · February 14, 2007",
+        "value": "6.6 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=6158733&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Montréal · February 14, 2007",
+        "value": "13.8 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=7025250&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-toronto-montreal-snowfall-days-ahead",
+    "topic": "Weather",
+    "title": "Montréal led in snowfall on 6 of 14 comparable dates",
+    "fact": "Montréal had the higher snowfall on 6 of the 14 matched station dates in February 2007 in its comparison with Toronto. Toronto led on 5 days. The stations tied on 3 days.",
+    "method": "Count strict daily comparisons after aligning the two station series by local date. 14 of 28 local dates in February 2007 have numeric snowfall at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "On how many of the 14 matched station dates in February 2007 did Montréal have higher snowfall than Toronto?",
+    "options": [
+      "5",
+      "6",
+      "3",
+      "8"
+    ],
+    "answer": "6",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/toronto-montreal-snowfall/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=7025250&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Toronto higher",
+        "value": "5 days",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=6158733&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Montréal higher",
+        "value": "6 days",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=7025250&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Equal readings",
+        "value": "3 days",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/toronto-montreal-snowfall/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-toronto-montreal-snowfall-matched-total",
+    "topic": "Weather",
+    "title": "Toronto measured 5.8 cm more snowfall",
+    "fact": "Over the 14 matched station dates in February 2007, Toronto accumulated 26.8 cm of snowfall and Montréal accumulated 21 cm.",
+    "method": "Sum daily amounts over the common numeric dates only. Subtract the smaller sum from the larger. 14 of 28 local dates in February 2007 have numeric snowfall at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "How much more snowfall did Toronto receive than Montréal over the 14 matched station dates in February 2007?",
+    "options": [
+      "26.8 cm",
+      "21 cm",
+      "7.2 cm",
+      "5.8 cm"
+    ],
+    "answer": "5.8 cm",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/toronto-montreal-snowfall/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=6158733&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "Toronto matched-date sum",
+        "value": "26.8 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=6158733&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Montréal matched-date sum",
+        "value": "21 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=7025250&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Matched dates",
+        "value": "14 of 28",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/toronto-montreal-snowfall/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-toronto-montreal-snowfall-peak-share",
+    "topic": "Weather",
+    "title": "One day supplied 66% of Montréal’s matched-date snowfall",
+    "fact": "Montréal recorded 13.8 cm on February 14, 2007, out of 21 cm across the 14 matched station dates in February 2007 in the Toronto–Montréal comparison.",
+    "method": "Divide that station’s highest shared-date amount by its sum across all common numeric dates. Round the percentage to a whole number. 14 of 28 local dates in February 2007 have numeric snowfall at both stations. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded.",
+    "question": "Roughly what share of Montréal’s snowfall on the 14 matched station dates in February 2007 in the Toronto–Montréal comparison fell on February 14, 2007?",
+    "options": [
+      "66%",
+      "75%",
+      "40%",
+      "25%"
+    ],
+    "answer": "66%",
+    "record": "https://coolcode.ca/weatherarchive/comparisons/toronto-montreal-snowfall/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=7025250&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 14, 2007",
+        "value": "13.8 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=7025250&datetime=2007-02-01%2F2007-02-28&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "Montréal matched-date sum",
+        "value": "21 cm",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/toronto-montreal-snowfall/"
+      },
+      {
+        "label": "Matched dates",
+        "value": "14 of 28",
+        "url": "https://coolcode.ca/weatherarchive/comparisons/toronto-montreal-snowfall/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/station-examples.json"
+  },
+  {
+    "id": "weather-highest-high",
+    "topic": "Weather",
+    "title": "The six-week sample’s highest daytime high was 15.3 °C",
+    "fact": "The station’s daytime high was 15.3 °C on March 8, 2012, the highest among 1,035 numeric readings in the study. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "Rank 1,035 numeric readings of daytime high over the 25 observation windows. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "What was the highest daytime high measured in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "15.3 °C",
+      "5.3 °C",
+      "20.3 °C",
+      "10.3 °C"
+    ],
+    "answer": "15.3 °C",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2012-03-08&metric=high",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2012-02-03%2F2012-03-15&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "March 8, 2012",
+        "value": "15.3 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2012-03-08&metric=high"
+      },
+      {
+        "label": "February 13, 1999",
+        "value": "13.8 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=1999-02-13&metric=high"
+      },
+      {
+        "label": "February 28, 2000",
+        "value": "13.6 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2000-02-28&metric=high"
+      },
+      {
+        "label": "March 9, 2008",
+        "value": "13.6 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2008-03-09&metric=high"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-lowest-high",
+    "topic": "Weather",
+    "title": "The six-week sample’s coldest daytime high was −18.1 °C",
+    "fact": "The station’s daytime high was −18.1 °C on February 14, 2003, the lowest among 1,035 numeric readings in the study. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "Rank 1,035 numeric readings of daytime high over the 25 observation windows. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "On what date was the coldest daytime high recorded in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "February 15, 2003",
+      "February 16, 2003",
+      "February 14, 2003",
+      "February 4, 2023"
+    ],
+    "answer": "February 14, 2003",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2003-02-14&metric=high",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2003-02-03%2F2003-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 14, 2003",
+        "value": "−18.1 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2003-02-14&metric=high"
+      },
+      {
+        "label": "February 15, 2003",
+        "value": "−16.5 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2003-02-15&metric=high"
+      },
+      {
+        "label": "February 4, 2023",
+        "value": "−15.5 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-04&metric=high"
+      },
+      {
+        "label": "February 16, 2003",
+        "value": "−13.6 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2003-02-16&metric=high"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-lowest-low",
+    "topic": "Weather",
+    "title": "The six-week sample’s lowest daily minimum was −26 °C",
+    "fact": "The station’s daily low was −26 °C on February 4, 2023, the lowest among 1,034 numeric readings in the study. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "Rank 1,034 numeric readings of daily low over the 25 observation windows. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "What was the lowest daily minimum measured in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "−26 °C",
+      "−21 °C",
+      "−36 °C",
+      "−31 °C"
+    ],
+    "answer": "−26 °C",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-04&metric=low",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2023-02-03%2F2023-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 4, 2023",
+        "value": "−26 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-04&metric=low"
+      },
+      {
+        "label": "February 3, 2023",
+        "value": "−25.6 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-03&metric=low"
+      },
+      {
+        "label": "February 14, 2003",
+        "value": "−23.9 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2003-02-14&metric=low"
+      },
+      {
+        "label": "February 16, 2003",
+        "value": "−23.8 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2003-02-16&metric=low"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-mildest-low",
+    "topic": "Weather",
+    "title": "The six-week sample’s warmest daily minimum was 6.7 °C",
+    "fact": "The station’s daily low was 6.7 °C on February 28, 2000, the highest among 1,034 numeric readings in the study. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "Rank 1,034 numeric readings of daily low over the 25 observation windows. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "On what date was the warmest daily minimum recorded in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "February 25, 2016",
+      "February 4, 2016",
+      "March 8, 2008",
+      "February 28, 2000"
+    ],
+    "answer": "February 28, 2000",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2000-02-28&metric=low",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2000-02-03%2F2000-03-15&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 28, 2000",
+        "value": "6.7 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2000-02-28&metric=low"
+      },
+      {
+        "label": "February 4, 2016",
+        "value": "5.2 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2016-02-04&metric=low"
+      },
+      {
+        "label": "February 25, 2016",
+        "value": "4.4 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2016-02-25&metric=low"
+      },
+      {
+        "label": "March 8, 2008",
+        "value": "3.2 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2008-03-08&metric=low"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-deepest-snow",
+    "topic": "Weather",
+    "title": "The six-week sample’s greatest measured snow depth was 81 cm",
+    "fact": "The station’s snow depth was 81 cm on February 23, 2004, the highest among 864 numeric readings in the study. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "Rank 864 numeric readings of snow depth over the 25 observation windows. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "What was the greatest measured snow depth measured in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "76 cm",
+      "81 cm",
+      "86 cm",
+      "71 cm"
+    ],
+    "answer": "81 cm",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-02-23&metric=snow",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2004-02-03%2F2004-03-15&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 23, 2004",
+        "value": "81 cm",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-02-23&metric=snow"
+      },
+      {
+        "label": "February 21, 2015",
+        "value": "80 cm",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2015-02-21&metric=snow"
+      },
+      {
+        "label": "February 16, 2017",
+        "value": "80 cm",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2017-02-16&metric=snow"
+      },
+      {
+        "label": "February 24, 2004",
+        "value": "79 cm",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-02-24&metric=snow"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-daily-range-widest",
+    "topic": "Weather",
+    "title": "The widest daily temperature range in the sample was 26.7 °C",
+    "fact": "On February 3, 2023, Halifax Stanfield recorded a low of −25.6 °C and a high of 1.1 °C, a spread of 26.7 °C. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "Subtract daily low from daily high for each of the 1,033 dates with both measurements. Rank the unrounded spreads. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "What was the widest high-to-low temperature spread on a single day in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "16.7 °C",
+      "21.7 °C",
+      "26.7 °C",
+      "31.7 °C"
+    ],
+    "answer": "26.7 °C",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-03&metric=high",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2023-02-03%2F2023-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 3, 2023",
+        "value": "Low −25.6 °C · high 1.1 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-03&metric=high"
+      },
+      {
+        "label": "February 11, 2002",
+        "value": "Low −18.1 °C · high 7.7 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2002-02-11&metric=high"
+      },
+      {
+        "label": "March 3, 2003",
+        "value": "Low −16.2 °C · high 6.8 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2003-03-03&metric=high"
+      },
+      {
+        "label": "March 9, 2008",
+        "value": "Low −8.6 °C · high 13.6 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2008-03-09&metric=high"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-daily-range-narrowest",
+    "topic": "Weather",
+    "title": "The narrowest daily temperature range in the sample was 0.6 °C",
+    "fact": "On February 5, 1999, Halifax Stanfield recorded a low of −2 °C and a high of −1.4 °C, a spread of 0.6 °C. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "Subtract daily low from daily high for each of the 1,033 dates with both measurements. Rank the unrounded spreads. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "What was the narrowest high-to-low temperature spread on a single day in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "0.2 °C",
+      "0.6 °C",
+      "0.4 °C",
+      "0.8 °C"
+    ],
+    "answer": "0.6 °C",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=1999-02-05&metric=high",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=1999-02-03%2F1999-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 5, 1999",
+        "value": "Low −2 °C · high −1.4 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=1999-02-05&metric=high"
+      },
+      {
+        "label": "February 21, 2013",
+        "value": "Low −1.6 °C · high −0.5 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2013-02-21&metric=high"
+      },
+      {
+        "label": "March 3, 2000",
+        "value": "Low −1.1 °C · high 0.4 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2000-03-03&metric=high"
+      },
+      {
+        "label": "March 12, 2004",
+        "value": "Low −2.1 °C · high −0.6 °C",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-03-12&metric=high"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-high-jump",
+    "topic": "Weather",
+    "title": "A one-day rise of 18.9 °C in Halifax daytime high",
+    "fact": "The station’s daytime high rose by 18.9 °C from the previous day on February 5, 2023. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "For each of 1,002 adjacent pairs, compare the same measurement on successive local dates within a single window. Both dates must have a numeric reading. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "How large was the biggest rise between consecutive daytime high readings in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "8.9 °C",
+      "13.9 °C",
+      "18.9 °C",
+      "23.9 °C"
+    ],
+    "answer": "18.9 °C",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-05&metric=high",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2023-02-03%2F2023-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 5, 2023",
+        "value": "−15.5 °C to 3.4 °C since February 4, 2023",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-05&metric=high"
+      },
+      {
+        "label": "February 16, 2016",
+        "value": "−6.1 °C to 10.8 °C since February 15, 2016",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2016-02-16&metric=high"
+      },
+      {
+        "label": "February 8, 2017",
+        "value": "−9.8 °C to 6.2 °C since February 7, 2017",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2017-02-08&metric=high"
+      },
+      {
+        "label": "February 4, 2018",
+        "value": "−11.8 °C to 3.3 °C since February 3, 2018",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2018-02-04&metric=high"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-high-drop",
+    "topic": "Weather",
+    "title": "A one-day drop of 16.9 °C in Halifax daytime high",
+    "fact": "The station’s daytime high fell by 16.9 °C from the previous day on February 22, 2001. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "For each of 1,002 adjacent pairs, compare the same measurement on successive local dates within a single window. Both dates must have a numeric reading. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "How large was the biggest drop between consecutive daytime high readings in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "6.9 °C",
+      "16.9 °C",
+      "21.9 °C",
+      "11.9 °C"
+    ],
+    "answer": "16.9 °C",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2001-02-22&metric=high",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2001-02-03%2F2001-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 22, 2001",
+        "value": "5 °C to −11.9 °C since February 21, 2001",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2001-02-22&metric=high"
+      },
+      {
+        "label": "February 4, 2023",
+        "value": "1.1 °C to −15.5 °C since February 3, 2023",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2023-02-04&metric=high"
+      },
+      {
+        "label": "March 10, 2008",
+        "value": "13.6 °C to −2.9 °C since March 9, 2008",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2008-03-10&metric=high"
+      },
+      {
+        "label": "February 11, 2001",
+        "value": "7.3 °C to −7.7 °C since February 10, 2001",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2001-02-11&metric=high"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-low-jump",
+    "topic": "Weather",
+    "title": "A one-day rise of 17.7 °C in Halifax daily low",
+    "fact": "The station’s daily low rose by 17.7 °C from the previous day on February 17, 2022. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "For each of 1,000 adjacent pairs, compare the same measurement on successive local dates within a single window. Both dates must have a numeric reading. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "How large was the biggest rise between consecutive daily low readings in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "17.7 °C",
+      "22.7 °C",
+      "7.7 °C",
+      "12.7 °C"
+    ],
+    "answer": "17.7 °C",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2022-02-17&metric=low",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2022-02-03%2F2022-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 17, 2022",
+        "value": "−16 °C to 1.7 °C since February 16, 2022",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2022-02-17&metric=low"
+      },
+      {
+        "label": "February 4, 2016",
+        "value": "−10.9 °C to 5.2 °C since February 3, 2016",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2016-02-04&metric=low"
+      },
+      {
+        "label": "February 18, 2008",
+        "value": "−16.4 °C to −1.3 °C since February 17, 2008",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2008-02-18&metric=low"
+      },
+      {
+        "label": "February 16, 2020",
+        "value": "−20.3 °C to −5.6 °C since February 15, 2020",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2020-02-16&metric=low"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-snow-gain",
+    "topic": "Weather",
+    "title": "A one-day rise of 41 cm in Halifax snow depth",
+    "fact": "The station’s snow depth rose by 41 cm from the previous day on February 20, 2004 and February 14, 2017. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "For each of 778 adjacent pairs, compare the same measurement on successive local dates within a single window. Snow depth describes snow on the ground. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "How large was the biggest rise between consecutive snow depth readings in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "46 cm",
+      "36 cm",
+      "31 cm",
+      "41 cm"
+    ],
+    "answer": "41 cm",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-02-20&metric=snow",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2004-02-03%2F2004-03-15&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 20, 2004",
+        "value": "34 cm to 75 cm since February 19, 2004",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-02-20&metric=snow"
+      },
+      {
+        "label": "February 14, 2017",
+        "value": "23 cm to 64 cm since February 13, 2017",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2017-02-14&metric=snow"
+      },
+      {
+        "label": "February 19, 2004",
+        "value": "10 cm to 34 cm since February 18, 2004",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-02-19&metric=snow"
+      },
+      {
+        "label": "March 10, 2018",
+        "value": "2 cm to 26 cm since March 9, 2018",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2018-03-10&metric=snow"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-snow-drop",
+    "topic": "Weather",
+    "title": "A one-day drop of 41 cm in Halifax snow depth",
+    "fact": "The station’s snow depth fell by 41 cm from the previous day on February 27, 2004. The comparison covers Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023.",
+    "method": "For each of 778 adjacent pairs, compare the same measurement on successive local dates within a single window. Snow depth describes snow on the ground. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "How large was the biggest drop between consecutive snow depth readings in Halifax Stanfield’s 42-day periods starting February 3 each year from 1999 to 2023?",
+    "options": [
+      "31 cm",
+      "41 cm",
+      "46 cm",
+      "36 cm"
+    ],
+    "answer": "41 cm",
+    "record": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-02-27&metric=snow",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2004-02-03%2F2004-03-15&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "February 27, 2004",
+        "value": "66 cm to 25 cm since February 26, 2004",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2004-02-27&metric=snow"
+      },
+      {
+        "label": "February 23, 2015",
+        "value": "76 cm to 45 cm since February 22, 2015",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2015-02-23&metric=snow"
+      },
+      {
+        "label": "February 17, 2016",
+        "value": "29 cm to 2 cm since February 16, 2016",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2016-02-17&metric=snow"
+      },
+      {
+        "label": "February 14, 2008",
+        "value": "23 cm to 0 cm since February 13, 2008",
+        "url": "https://coolcode.ca/weatherarchive/weather-loom/?date=2008-02-14&metric=snow"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-period-mean-warmest",
+    "topic": "Weather",
+    "title": "2010 had the warmest six-week average",
+    "fact": "The average daily mean temperature was −1.26 °C in 2010, the warmest complete window. The comparison uses the 20 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Average the daily mean temperature across all 42 days. Compare the 20 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "Which year had the warmest average daily mean temperature among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "1999",
+      "2010",
+      "2000",
+      "2016"
+    ],
+    "answer": "2010",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2010/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2010-02-03%2F2010-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2010 · February 3 through March 16",
+        "value": "−1.26 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2010/"
+      },
+      {
+        "label": "1999 · February 3 through March 16",
+        "value": "−1.29 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/1999/"
+      },
+      {
+        "label": "2016 · February 3 through March 15",
+        "value": "−2.23 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2016/"
+      },
+      {
+        "label": "2000 · February 3 through March 15",
+        "value": "−2.43 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2000/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-period-mean-coldest",
+    "topic": "Weather",
+    "title": "2015 had the coldest six-week average",
+    "fact": "The average daily mean temperature was −8.27 °C in 2015, the coldest complete window. The comparison uses the 20 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Average the daily mean temperature across all 42 days. Compare the 20 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "Which year had the coldest average daily mean temperature among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "2015",
+      "2007",
+      "2014",
+      "2003"
+    ],
+    "answer": "2015",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2015/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2015-02-03%2F2015-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2015 · February 3 through March 16",
+        "value": "−8.27 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2015/"
+      },
+      {
+        "label": "2003 · February 3 through March 16",
+        "value": "−7.09 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2003/"
+      },
+      {
+        "label": "2007 · February 3 through March 16",
+        "value": "−6.22 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2007/"
+      },
+      {
+        "label": "2014 · February 3 through March 16",
+        "value": "−5.56 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2014/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-cold-afternoons",
+    "topic": "Weather",
+    "title": "2015 had 29 days with subzero highs",
+    "fact": "Daytime highs stayed below freezing on 29 days in 2015, the highest count. The comparison uses the 21 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Count days where the maximum temperature was strictly below 0 °C. Compare the 21 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "How many subzero daytime highs occurred in the 2015 window, the highest count among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "25 days",
+      "31 days",
+      "27 days",
+      "29 days"
+    ],
+    "answer": "29 days",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2015/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2015-02-03%2F2015-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2015 · February 3 through March 16",
+        "value": "29 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2015/"
+      },
+      {
+        "label": "2007 · February 3 through March 16",
+        "value": "25 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2007/"
+      },
+      {
+        "label": "2014 · February 3 through March 16",
+        "value": "25 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2014/"
+      },
+      {
+        "label": "2003 · February 3 through March 16",
+        "value": "24 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2003/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-mild-afternoons",
+    "topic": "Weather",
+    "title": "Halifax reached double digits on 7 days in 2000",
+    "fact": "Highs reached at least 10 °C on 7 days in 2000, more than in any other complete window. The comparison uses the 21 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Count daily highs of at least 10 °C. Compare the 21 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "Which year had the most days with highs of 10 °C or warmer among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "2000",
+      "2008",
+      "2016",
+      "2002"
+    ],
+    "answer": "2000",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2000/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2000-02-03%2F2000-03-15&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2000 · February 3 through March 15",
+        "value": "7 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2000/"
+      },
+      {
+        "label": "2016 · February 3 through March 15",
+        "value": "5 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2016/"
+      },
+      {
+        "label": "2008 · February 3 through March 15",
+        "value": "4 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2008/"
+      },
+      {
+        "label": "2002 · February 3 through March 16",
+        "value": "3 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2002/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-subzero-spell",
+    "topic": "Weather",
+    "title": "2003 had a run of 14 days with highs below freezing",
+    "fact": "Halifax Stanfield’s high stayed below 0 °C for 14 days in a row in 2003, the longest run. The comparison uses the 21 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Count the longest uninterrupted sequence of daily highs strictly below 0 °C within each window. Compare the 21 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "How long was the longest run of daytime highs below freezing among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "14 days",
+      "10 days",
+      "12 days",
+      "16 days"
+    ],
+    "answer": "14 days",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2003/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2003-02-03%2F2003-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2003 · February 3 through March 16",
+        "value": "14 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2003/"
+      },
+      {
+        "label": "2001 · February 3 through March 16",
+        "value": "11 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2001/"
+      },
+      {
+        "label": "2014 · February 3 through March 16",
+        "value": "11 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2014/"
+      },
+      {
+        "label": "2005 · February 3 through March 16",
+        "value": "10 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2005/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-cold-night-run",
+    "topic": "Weather",
+    "title": "The longest run of lows below −10 °C lasted 16 days",
+    "fact": "Daily lows fell below −10 °C on 16 days in a row in 2015, the longest such spell. The comparison uses the 20 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Find the longest consecutive run of daily minimum temperatures strictly below −10 °C in each window. Compare the 20 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "Which year had the longest run of lows below −10 °C among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "2002",
+      "2015",
+      "2003",
+      "2007"
+    ],
+    "answer": "2015",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2015/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2015-02-03%2F2015-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2015 · February 3 through March 16",
+        "value": "16 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2015/"
+      },
+      {
+        "label": "2007 · February 3 through March 16",
+        "value": "14 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2007/"
+      },
+      {
+        "label": "2002 · February 3 through March 16",
+        "value": "10 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2002/"
+      },
+      {
+        "label": "2003 · February 3 through March 16",
+        "value": "9 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2003/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-freeze-thaw-most",
+    "topic": "Weather",
+    "title": "2010 had the most days crossing freezing",
+    "fact": "Temperatures straddled 0 °C on 28 days in 2010, the most such days. The comparison uses the 20 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Count days with both a maximum above 0 °C and a minimum below 0 °C. Compare the 20 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "Which year had the most days with a high above freezing and a low below freezing among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "2023",
+      "2000",
+      "2010",
+      "2009"
+    ],
+    "answer": "2010",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2010/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2010-02-03%2F2010-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2010 · February 3 through March 16",
+        "value": "28 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2010/"
+      },
+      {
+        "label": "2023 · February 3 through March 16",
+        "value": "26 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2023/"
+      },
+      {
+        "label": "2000 · February 3 through March 15",
+        "value": "25 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2000/"
+      },
+      {
+        "label": "2009 · February 3 through March 16",
+        "value": "25 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2009/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-freeze-thaw-fewest",
+    "topic": "Weather",
+    "title": "2015 had the fewest days crossing freezing",
+    "fact": "Temperatures straddled 0 °C on 10 days in 2015, the fewest such days. The comparison uses the 20 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Count days with both a maximum above 0 °C and a minimum below 0 °C. Compare the 20 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "Which year had the fewest days with a high above freezing and a low below freezing among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "2015",
+      "2014",
+      "2007",
+      "2001"
+    ],
+    "answer": "2015",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2015/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&datetime=2015-02-03%2F2015-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2015 · February 3 through March 16",
+        "value": "10 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2015/"
+      },
+      {
+        "label": "2007 · February 3 through March 16",
+        "value": "14 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2007/"
+      },
+      {
+        "label": "2014 · February 3 through March 16",
+        "value": "15 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2014/"
+      },
+      {
+        "label": "2001 · February 3 through March 16",
+        "value": "18 days",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2001/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-first-last-rise",
+    "topic": "Weather",
+    "title": "The first and last weeks of 2007 differed by 13.3 °C",
+    "fact": "In 2007, the last week’s average daily mean was 13.3 °C warmer than the first week’s, the largest rise. The comparison uses the 20 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Average days 1–7 and days 36–42 separately. Compare the difference between those averages across the complete periods. Compare the 20 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "What was the largest rise in average daily mean temperature between the first and last weeks among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "8.3 °C",
+      "3.3 °C",
+      "13.3 °C",
+      "18.3 °C"
+    ],
+    "answer": "13.3 °C",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2007/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2007-02-03%2F2007-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2007 · February 3 through March 16",
+        "value": "13.3 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2007/"
+      },
+      {
+        "label": "2010 · February 3 through March 16",
+        "value": "9.8 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2010/"
+      },
+      {
+        "label": "2002 · February 3 through March 16",
+        "value": "9.5 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2002/"
+      },
+      {
+        "label": "2000 · February 3 through March 15",
+        "value": "8.5 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2000/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  },
+  {
+    "id": "weather-first-last-drop",
+    "topic": "Weather",
+    "title": "The first and last weeks of 2005 differed by 3.2 °C",
+    "fact": "In 2005, the last week’s average daily mean was 3.2 °C colder than the first week’s, the largest drop. The comparison uses the 20 windows with all required readings at Halifax Stanfield, each starting February 3 during 1999–2023.",
+    "method": "Average days 1–7 and days 36–42 separately. Compare the difference between those averages across the complete periods. Compare the 20 windows with 42 of 42 numeric daily readings for the required measures before rounding. Unflagged numeric readings and E-flagged estimates count. Trace, missing and other flags are excluded. The airport series uses climate ID 8202250 through 2012 and 8202251 thereafter.",
+    "question": "What was the largest drop in average daily mean temperature between the first and last weeks among complete 42-day Halifax Stanfield windows beginning February 3 in 1999–2023?",
+    "options": [
+      "5.2 °C",
+      "1.2 °C",
+      "3.2 °C",
+      "7.2 °C"
+    ],
+    "answer": "3.2 °C",
+    "record": "https://coolcode.ca/weatherarchive/groundhog/2005/",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2005-02-03%2F2005-03-16&limit=100&sortby=LOCAL_DATE&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2005 · February 3 through March 16",
+        "value": "3.2 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2005/"
+      },
+      {
+        "label": "2003 · February 3 through March 16",
+        "value": "2 °C",
+        "url": "https://coolcode.ca/weatherarchive/groundhog/2003/"
+      }
+    ],
+    "snapshot": "Weather Archive station observations saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/7099fd8c99870b8af0c6afb15c4e3cec7b4dee10/data/groundhog.json"
+  }
+]

@@ -1,0 +1,25 @@
+# Interesting facts and the data quiz
+
+The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry has a stable fragment on its subject page, a calculation, a dated input edition, a CoolCode record and the original publisher. The quiz draws its questions and answers from those same entries. A mixed five-question set visits each available subject before drawing from it again.
+
+## Reproduce an edition
+
+Run these commands from the hub root with Python 3. The ordinary site build only reads the reviewed JSON in `facts/data/`. Source collection takes place separately.
+
+| Collection | Check the saved facts |
+| --- | --- |
+| Prairie grain | `python3 facts/miners/grain.py --check`. Use `--csv FILE` with the original 2024–25 Canadian Grain Commission CSV for an offline check. |
+| Coastal lights | `python3 facts/miners/lights.py --check`. Use `--checkout PATH` with a Lightkeeper repository containing the pinned revision for an offline check. |
+| Canal engineering | `python3 facts/miners/locks.py --check`. Use `--snapshot FILE` with Lock Profile’s pinned `web/data/route.json` for an offline check. |
+| Pacific salmon | `python3 facts/miners/salmon.py --check`. Use `--checkout PATH` with the Salmon Lines repository containing its pinned snapshot for an offline check. |
+| Exoplanets | `python3 facts/miners/space.py --check`. Use `--checkout PATH` with a Planet Papers repository containing the pinned revisions for an offline check. |
+| Weather | `python3 facts/miners/weather.py --check`. Use `--checkout PATH` with a Weather Archive repository containing the pinned revision for an offline check. |
+| Grocery prices | `python3 facts/miners/prices.py --check` uses the saved month in `facts/inputs/`. Add `--verify-source` to compare its cells with Statistics Canada. |
+
+To review a new edition, update that miner’s input reference, run it without `--check` and inspect the changed facts and answer choices together. Keep existing fact IDs when the identity and scope of a finding are the same. Give a different period or comparison a new ID if an earlier quiz or citation would otherwise change meaning. The generator in `scripts/fact_pages.py` validates the bank and builds its public pages, permalink targets and quiz data with `python3 scripts/build.py`.
+
+## What an answer proves
+
+The grain comparisons use reported shipping-point deliveries, with the province, commodity and crop year specified in the finding. The weather comparisons use the station dates and measurement coverage stated on the card. The exoplanet comparisons refer to measurements in the named Planet Papers snapshot. A coastal-light cycle sums the published on/off intervals, while a geographic ranking uses only entries that have the requested measurement. The price comparisons use the same reference month and item sizes. Wherever a tool can show newer data, the saved edition is the reference for the answer.
+
+The canal comparisons follow Parks Canada’s charted distances and identify which stations are on the main route or a branch. The salmon comparisons use Fisheries and Oceans Canada’s natural adult spawner estimates for a named population and waterbody. An unreported survey year is distinct from a reported estimate of zero.

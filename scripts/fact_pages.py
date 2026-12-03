@@ -1,0 +1,265 @@
+"""Generate CoolCode's source-linked facts library from reviewed, offline snapshot results."""
+from html import escape
+import json
+import re
+import shutil
+from urllib.parse import urlsplit
+
+ORIGIN = "https://coolcode.ca"
+SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+TOPIC_DESCRIPTIONS = {
+    "grain": "Compare grain deliveries at Prairie delivery points across crop years.",
+    "lights": "Explore the heights, ranges and flash patterns recorded for Canadian coastal lights.",
+    "locks": "Compare station lifts and distances along Ontario’s Trent–Severn Waterway.",
+    "prices": "Compare what the same grocery items cost across places in the same month.",
+    "salmon": "Trace Pacific salmon spawning estimates across rivers, runs and survey years.",
+    "space": "Find the shortest orbits and compare planets within their star systems.",
+    "weather": "Find the extremes and changes in Canadian weather station records.",
+}
+TOPIC_STARTERS = {
+    "grain": "grain-saskatchewan-wilkie-crop-switch",
+    "lights": "lights-belle-isle",
+    "prices": "prices-produce-basket-range-2026-10",
+    "space": "space-kepler-1869-laps",
+    "weather": "weather-cold-night-run",
+}
+COAST_GUARD_CREDIT = (
+    '<details class="data-credit"><summary>Coastal light data credit</summary><p>Contains information '
+    'published by the Canadian Coast Guard and Department of Fisheries and Oceans licensed under the '
+    '<a href="https://www.canada.ca/en/canadian-coast-guard/corporate/publications/open-information-licence.html">'
+    'Canadian Coast Guard Open Information Licence</a>. This Information is available in its original format '
+    'for free download on the <a href="https://www.canada.ca/en/canadian-coast-guard.html">Canadian Coast '
+    'Guard website</a> and the <a href="https://notmar.gc.ca/">Monthly Edition of the Notices to Mariners '
+    '(NOTMAR) website</a>.</p></details>'
+)
+
+
+def link_ok(url, *, record=False):
+    if not isinstance(url, str) or any(c.isspace() for c in url) or "\\" in url:
+        return False
+    parsed = urlsplit(url)
+    return (parsed.scheme == "https" and bool(parsed.hostname) and not parsed.username and not parsed.password
+            and (not record or parsed.hostname == "coolcode.ca"))
+
+
+def read_collections(root):
+    collections = {}
+    seen = set()
+    for source_file in sorted((root / "facts/data").glob("*.json")):
+        slug = source_file.stem
+        records = json.loads(source_file.read_text(encoding="utf-8"))
+        if not SLUG.fullmatch(slug) or slug in {"quiz", "inputs"} or not isinstance(records, list) or not records:
+            raise ValueError(f"Invalid or empty facts collection: {source_file.name}")
+        for row in records:
+            validate(row, seen, root)
+            row["topicSlug"] = slug
+            row["permalink"] = f"/facts/{slug}/#{row['id']}"
+        if len({row["topic"] for row in records}) != 1:
+            raise ValueError(f"Use a single topic label in {source_file.name}")
+        collections[slug] = records
+    if not collections:
+        raise ValueError("No reviewed facts found in facts/data/")
+    return collections
+
+
+def local_snapshot_path(url):
+    if not url.startswith((ORIGIN + "/", "/")):
+        return None
+    path = url.removeprefix(ORIGIN).removeprefix("/")
+    if not path.startswith("facts/inputs/"):
+        return None
+    if not re.fullmatch(r"facts/inputs/[a-zA-Z0-9][a-zA-Z0-9_.-]*", path):
+        raise ValueError(f"Invalid input snapshot path: {url}")
+    return path
+
+
+def validate(row, seen, root):
+    text_fields = ("id", "topic", "title", "fact", "method", "question", "answer", "record",
+                   "source", "publisher", "snapshot")
+    if not isinstance(row, dict) or not all(isinstance(row.get(k), str) and row[k].strip() for k in text_fields):
+        raise ValueError("A fact is missing its identifying text, question or source")
+    key = row["id"]
+    if not SLUG.fullmatch(key) or key in seen:
+        raise ValueError(f"Invalid or repeated fact ID: {key}")
+    seen.add(key)
+    if not link_ok(row["record"], record=True) or not link_ok(row["source"]):
+        raise ValueError(f"{key}: invalid record or publisher link")
+    options = row.get("options")
+    if (not isinstance(options, list) or len(options) != 4 or row["answer"] not in options
+            or any(not isinstance(s, str) or not s.strip() for s in options)
+            or len({s.strip().casefold() for s in options}) != 4):
+        raise ValueError(f"{key}: the quiz needs four distinct choices including the answer")
+    evidence = row.get("evidence")
+    if not isinstance(evidence, list) or not 2 <= len(evidence) <= 6:
+        raise ValueError(f"{key}: expected two to six pieces of evidence")
+    for item in evidence:
+        if (not isinstance(item, dict) or any(not isinstance(item.get(k), str) or not item[k].strip()
+                                              for k in ("label", "value"))
+                or ("url" in item and not link_ok(item["url"]))):
+            raise ValueError(f"{key}: invalid evidence")
+    input_url = row.get("input")
+    if input_url:
+        if not isinstance(input_url, str):
+            raise ValueError(f"{key}: invalid input snapshot link")
+        relative = local_snapshot_path(input_url)
+        if relative:
+            input_file = root / relative
+            if input_file.is_symlink() or not input_file.is_file():
+                raise ValueError(f"{key}: missing input snapshot {input_url}")
+        elif not link_ok(input_url):
+            raise ValueError(f"{key}: invalid input snapshot link")
+
+
+def anchor(url, label, attrs=""):
+    return f'<a href="{escape(url, quote=True)}"{attrs}>{escape(label)}</a>'
+
+
+def credits(slug):
+    return COAST_GUARD_CREDIT if slug == "lights" else ""
+
+
+def evidence_list(row, *, featured=False):
+    items = []
+    for item in row["evidence"][:2] if featured else row["evidence"]:
+        label = (anchor(item["url"], item["label"]) if not featured and item.get("url") else escape(item["label"]))
+        items.append(f'<li><span>{label}</span><strong>{escape(item["value"])}</strong></li>')
+    attributes = ' data-feature="evidence"' if featured else ""
+    return f'<ul class="evidence-values"{attributes}>' + "".join(items) + "</ul>"
+
+
+def proof_links(row, *, featured=False):
+    record_attr = ' data-feature="record"' if featured else ""
+    source_attr = ' data-feature="source"' if featured else ""
+    return ('<div class="proof-links">' + anchor(row["record"], "CoolCode record", record_attr)
+            + anchor(row["source"], row["publisher"], source_attr) + "</div>")
+
+
+def fact_card(row):
+    title = escape(row["title"])
+    input_link = anchor(row["input"], "Inspect the input snapshot") if row.get("input") else ""
+    return f'''<article class="fact-item" id="{row['id']}" data-fact-card>
+      <h3><a href="#{row['id']}">{title}</a></h3><p class="statement">{escape(row['fact'])}</p>
+      {proof_links(row)}
+      <details class="working"><summary>Check the calculation</summary>
+        <p>{escape(row['method'])}</p>{evidence_list(row)}
+        <p class="edition">{escape(row['snapshot'])}</p>{input_link}
+      </details></article>'''
+
+
+def section_head(title, intro, action):
+    return f'''<div class="page-head"><div class="wrap page-head-inner"><div>
+      <h1>{escape(title)}</h1><p>{escape(intro)}</p></div>{action}</div></div>'''
+
+
+def featured_panel(row):
+    return f'''<section id="fact-feature" class="featured-fact" data-id="{row['id']}" aria-labelledby="feature-heading">
+       <div class="feature-head"><p data-feature="topic">{escape(row['topic'])}</p>
+         <button type="button" id="fact-shuffle" hidden>Show another fact</button></div>
+       <p id="shuffle-status" class="sr-only" role="status"></p>
+       <div class="feature-body"><div><h2 id="feature-heading" data-feature="title">{escape(row['title'])}</h2>
+       <p data-feature="fact">{escape(row['fact'])}</p>
+       {anchor(row['permalink'], 'See the calculation', ' class="calculation-link" data-feature="link"')}</div>
+       <div class="feature-evidence">{evidence_list(row, featured=True)}
+       <p class="edition" data-feature="edition">{escape(row['snapshot'])}</p></div></div>
+       {proof_links(row, featured=True)}</section>'''
+
+
+def quiz_action(href, label):
+    return anchor(href, label, ' class="action"')
+
+
+def topic_description(slug, rows):
+    return TOPIC_DESCRIPTIONS.get(slug, f"Explore {rows[0]['topic'].lower()} through the records.")
+
+
+def landing(collections, featured):
+    total = sum(len(rows) for rows in collections.values())
+    intro = f"Explore {total} findings drawn from public data. Check the numbers behind each one or try a five-question quiz."
+    head = section_head("Interesting facts", intro, quiz_action("/facts/quiz/", "Take the quiz"))
+    cards = []
+    for slug, rows in collections.items():
+        topic = rows[0]["topic"]
+        pick = next((row for row in rows if row["id"] == TOPIC_STARTERS.get(slug)), None)
+        if pick is None:
+            pick = next((row for row in rows if row["id"] != featured["id"]), rows[0])
+        cards.append(f'''<article class="collection-card"><p class="card-count">{len(rows)} facts</p>
+            <h3>{anchor(f'/facts/{slug}/', topic)}</h3><p>{escape(topic_description(slug, rows))}</p>
+            <p class="sample-link">{anchor(pick['permalink'], pick['title'])}</p></article>''')
+    return head + '<div class="wrap content">' + featured_panel(featured) + (
+        '<section class="collections" aria-labelledby="subject-heading"><h2 id="subject-heading">'
+        'Browse by subject</h2><div class="collection-grid">' + "".join(cards) + '</div></section>'
+        + (credits("lights") if "lights" in collections else "") + '</div>')
+
+
+def topic_page(slug, rows):
+    title = rows[0]["topic"]
+    head = section_head(title, topic_description(slug, rows),
+                        quiz_action(f"/facts/quiz/?topic={slug}", "Quiz me on this subject"))
+    return head + f'''<div class="wrap content">
+      <nav class="trail" aria-label="Breadcrumb">{anchor('/facts/', 'All interesting facts')} <span aria-hidden="true">/</span> {escape(title)}</nav>
+      <section aria-labelledby="fact-list-heading"><div class="list-top"><div>
+        <h2 id="fact-list-heading">Findings</h2><p id="fact-count" role="status">{len(rows)} facts</p></div>
+        <div data-fact-search hidden><label for="fact-search">Search this subject</label>
+        <input type="search" id="fact-search" placeholder="Search the findings" autocomplete="off"></div></div>
+        <p id="fact-empty" hidden>No matching facts. Try a shorter search.</p>
+        <div class="fact-list">{''.join(fact_card(row) for row in rows)}</div>
+      </section>{credits(slug)}</div>'''
+
+
+def quiz_page(collections, sample):
+    count = sum(len(rows) for rows in collections.values())
+    options = '<option value="">All subjects</option>' + "".join(
+        f'<option value="{slug}">{escape(rows[0]["topic"])}</option>' for slug, rows in collections.items())
+    head = section_head("The data quiz", f"Five questions from {count} findings. Pick an answer, then check it against the records.",
+                        anchor("/facts/", "Browse facts", ' class="quiet-action"'))
+    return head + f'''<div class="wrap content quiz-content">
+      <p id="quiz-loading" role="status">Loading the questions…</p>
+      <section id="quiz-game" aria-label="Data quiz" hidden>
+        <div class="quiz-bar"><label for="quiz-topic">Subject</label><select id="quiz-topic">{options}</select>
+        <span id="quiz-round"></span><span id="quiz-score"></span></div>
+        <div class="quiz-card"><h2 id="quiz-question" tabindex="-1"></h2><div id="quiz-options" class="quiz-options"></div>
+        <div id="quiz-reveal" class="quiz-reveal" hidden><h3 id="quiz-feedback" role="status"></h3>
+        <p id="quiz-fact"></p><p id="quiz-method"></p><p class="evidence-hint">Evidence opens in a new tab so you can keep playing.</p><div class="proof-links">
+        <a id="quiz-proof" target="_blank" rel="noopener noreferrer">Check the calculation</a><a id="quiz-record" target="_blank" rel="noopener noreferrer">CoolCode record</a><a id="quiz-source" target="_blank" rel="noopener noreferrer">Original source</a></div></div>
+        <button class="action" id="quiz-next" type="button" hidden>Next question</button>
+        <div class="quiz-summary" id="quiz-summary" tabindex="-1" hidden></div>
+        <button class="action" id="quiz-again" type="button" hidden>Play again</button></div>
+      </section>
+      <noscript><p>The interactive quiz uses JavaScript. Try this sample question or {anchor('/facts/', 'browse all the facts')}.</p></noscript>
+      <details class="sample-question"><summary>Sample question and source</summary><h2>{escape(sample['question'])}</h2>
+      <p>{escape(sample['fact'])}</p>{anchor(sample['permalink'], 'See the figures behind this answer')}{proof_links(sample)}</details>
+      {credits("lights") if "lights" in collections else ""}</div>'''
+
+
+def write_fact_pages(stage, root):
+    collections = read_collections(root)
+    pages = stage / "facts"
+    pages.mkdir()
+    bank = [row for rows in collections.values() for row in rows]
+    for row in bank:
+        relative = local_snapshot_path(row.get("input", ""))
+        if relative:
+            destination = stage / relative
+            if not destination.exists():
+                destination.parent.mkdir(exist_ok=True)
+                shutil.copyfile(root / relative, destination)
+    (pages / "bank.json").write_text(json.dumps(bank, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    template = (root / "templates/facts.html").read_text(encoding="utf-8")
+
+    def write(path, title, description, content):
+        route = "/facts/" + (path + "/" if path else "")
+        replacements = {"TITLE": escape(title), "DESCRIPTION": escape(description), "CANONICAL": ORIGIN + route,
+                        "BROWSE_CURRENT": ' aria-current="page"' if not path else "",
+                        "QUIZ_CURRENT": ' aria-current="page"' if path == "quiz" else "",
+                        "CONTENT": content}
+        page = re.sub(r"{{([A-Z_]+)}}", lambda match: replacements[match[1]], template)
+        directory = pages / path
+        directory.mkdir(exist_ok=True)
+        (directory / "index.html").write_text(page, encoding="utf-8")
+
+    lead = collections.get("space", bank)[0]
+    sample = bank[-1]
+    write("", "Interesting facts from public data · CoolCode", "Discover extremes and trends in public datasets. Read the actual values, open the source records and test yourself in a five-question quiz.", landing(collections, lead))
+    write("quiz", "Public data quiz · Five questions with verified answers · CoolCode", "Test your knowledge with five questions based on actual measurements and published records. Every answer links to the figures and their original source.", quiz_page(collections, sample))
+    for slug, rows in collections.items():
+        write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows))

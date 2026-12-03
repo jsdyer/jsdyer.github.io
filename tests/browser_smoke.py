@@ -6,6 +6,7 @@ from pathlib import Path
 import threading
 from playwright.sync_api import sync_playwright
 from archive_shelf_browser import check_archive_shelf
+from facts_browser import check_facts
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
@@ -166,6 +167,7 @@ def main():
             check_starlink(browser, url)
             check_protocols(browser,url)
             check_archive_shelf(browser,url,screenshots)
+            check_facts(browser, url)
             assert not errors, errors
             browser.close()
         print("Browser checks passed: search, clear, theme, mobile, local pages and no-JS catalogue")

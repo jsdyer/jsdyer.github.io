@@ -1,0 +1,1451 @@
+[
+  {
+    "id": "space-catalogue-shortest-orbital-period",
+    "topic": "Exoplanets",
+    "title": "A whole orbit in 4.25 hours",
+    "fact": "Among the 5,282 planets with a usable default orbital period in Planet Papers, KOI-1843.03 has the shortest orbital period at 0.1768913 days. Next is K2-137 b at 0.179719 days.",
+    "method": "Rank the positive, non-limit estimates from unique NASA default solutions in Planet Papers’ multi-publication subset. Missing values are excluded. Ranks apply to this snapshot.",
+    "question": "Which of these planets has the shortest orbital period in the Planet Papers snapshot?",
+    "options": [
+      "ZTF J1230-2655 b",
+      "KOI-1843.03",
+      "K2-137 b",
+      "TOI-2431 b"
+    ],
+    "answer": "KOI-1843.03",
+    "record": "https://coolcode.ca/planetpapers/?planet=KOI-1843.03&metric=orbital-period#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/KOI-1843.03",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "KOI-1843.03",
+        "value": "0.1768913 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=KOI-1843.03&metric=orbital-period#measurements"
+      },
+      {
+        "label": "K2-137 b",
+        "value": "0.179719 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=K2-137+b&metric=orbital-period#measurements"
+      },
+      {
+        "label": "TOI-2431 b",
+        "value": "0.22419578 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=TOI-2431+b&metric=orbital-period#measurements"
+      },
+      {
+        "label": "ZTF J1230-2655 b",
+        "value": "0.23597766 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=ZTF+J1230-2655+b&metric=orbital-period#measurements"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-catalogue-smallest-radius",
+    "topic": "Exoplanets",
+    "title": "Kepler-37 b has the smallest radius in Planet Papers",
+    "fact": "Among the 4,611 planets with a usable default radius in Planet Papers, Kepler-37 b has the smallest radius at 0.3098 Earth radii. Next is Kepler-444 b at 0.403 Earth radii.",
+    "method": "Rank the positive, non-limit estimates from unique NASA default solutions in Planet Papers’ multi-publication subset. Missing values are excluded. Ranks apply to this snapshot.",
+    "question": "Which of these planets has the smallest radius in the Planet Papers snapshot?",
+    "options": [
+      "Kepler-444 b",
+      "Kepler-37 b",
+      "Kepler-102 b",
+      "Kepler-444 c"
+    ],
+    "answer": "Kepler-37 b",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-37-b/#radius",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-37%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-37 b",
+        "value": "0.3098 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-37-b/#radius"
+      },
+      {
+        "label": "Kepler-444 b",
+        "value": "0.403 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-b/#radius"
+      },
+      {
+        "label": "Kepler-102 b",
+        "value": "0.46 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-102-b/#radius"
+      },
+      {
+        "label": "Kepler-444 c",
+        "value": "0.497 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-c/#radius"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-catalogue-smallest-mass",
+    "topic": "Exoplanets",
+    "title": "PSR B1257+12 b has the smallest mass in Planet Papers",
+    "fact": "Among the 1,585 planets with a usable default mass in Planet Papers, PSR B1257+12 b has the smallest mass at 0.02 Earth masses. Next is Kepler-138 b at 0.07 Earth masses.",
+    "method": "Rank the positive, non-limit estimates from unique NASA default solutions in Planet Papers’ multi-publication subset. Missing values are excluded. Ranks apply to this snapshot.",
+    "question": "Which of these planets has the smallest mass in the Planet Papers snapshot?",
+    "options": [
+      "Kepler-138 b",
+      "TRAPPIST-1 d",
+      "TRAPPIST-1 h",
+      "PSR B1257+12 b"
+    ],
+    "answer": "PSR B1257+12 b",
+    "record": "https://coolcode.ca/planetpapers/?planet=PSR+B1257%2B12+b&metric=mass#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/PSR%20B1257%2B12%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "PSR B1257+12 b",
+        "value": "0.02 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/?planet=PSR+B1257%2B12+b&metric=mass#measurements"
+      },
+      {
+        "label": "Kepler-138 b",
+        "value": "0.07 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-138-b/#mass"
+      },
+      {
+        "label": "TRAPPIST-1 h",
+        "value": "0.326 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/?planet=TRAPPIST-1+h&metric=mass#measurements"
+      },
+      {
+        "label": "TRAPPIST-1 d",
+        "value": "0.388 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/records/planets/trappist-1-d/#mass"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-longest-orbital-period",
+    "topic": "Exoplanets",
+    "title": "Kepler-454 d has the longest orbital period among the Kepler-named records",
+    "fact": "Among the 2,725 Kepler-named planets with a usable default orbital period in Planet Papers, Kepler-454 d has the longest orbital period at 4,073 days. Next is Kepler-68 e at 3,455 days.",
+    "method": "Rank the positive, non-limit estimates from unique NASA default solutions in Planet Papers’ multi-publication subset. Missing values are excluded. Use names starting with Kepler-.",
+    "question": "Which of these Kepler-named planets has the longest orbital period in the Planet Papers snapshot?",
+    "options": [
+      "Kepler-68 e",
+      "Kepler-454 d",
+      "Kepler-129 d",
+      "Kepler-407 c"
+    ],
+    "answer": "Kepler-454 d",
+    "record": "https://coolcode.ca/planetpapers/?planet=Kepler-454+d&metric=orbital-period#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-454%20d",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-454 d",
+        "value": "4,073 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=Kepler-454+d&metric=orbital-period#measurements"
+      },
+      {
+        "label": "Kepler-68 e",
+        "value": "3,455 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=Kepler-68+e&metric=orbital-period#measurements"
+      },
+      {
+        "label": "Kepler-407 c",
+        "value": "3,000 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=Kepler-407+c&metric=orbital-period#measurements"
+      },
+      {
+        "label": "Kepler-129 d",
+        "value": "2,646 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=Kepler-129+d&metric=orbital-period#measurements"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-shortest-orbital-period",
+    "topic": "Exoplanets",
+    "title": "Kepler-78 b has the shortest orbital period among the Kepler-named records",
+    "fact": "Among the 2,725 Kepler-named planets with a usable default orbital period in Planet Papers, Kepler-78 b has the shortest orbital period at 0.35500745 days. Next is Kepler-42 c at 0.45328509 days.",
+    "method": "Rank the positive, non-limit estimates from unique NASA default solutions in Planet Papers’ multi-publication subset. Missing values are excluded. Use names starting with Kepler-.",
+    "question": "Which of these Kepler-named planets has the shortest orbital period in the Planet Papers snapshot?",
+    "options": [
+      "Kepler-78 b",
+      "Kepler-1932 b",
+      "Kepler-42 c",
+      "Kepler-990 c"
+    ],
+    "answer": "Kepler-78 b",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-78-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-78%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-78 b",
+        "value": "0.35500745 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-78-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-42 c",
+        "value": "0.45328509 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-42-c/#orbit-clock"
+      },
+      {
+        "label": "Kepler-1932 b",
+        "value": "0.524177015 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-1932-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-990 c",
+        "value": "0.538354308 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-990-c/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-circumbinary-shortest-orbital-period",
+    "topic": "Exoplanets",
+    "title": "Kepler-47 b has the shortest orbital period among the circumbinary records",
+    "fact": "Among the 14 planets flagged as orbiting a pair of stars with a usable default orbital period in Planet Papers, Kepler-47 b has the shortest orbital period at 49.4643 days. Next is TOI-1338 b at 95.4001 days.",
+    "method": "Rank the positive, non-limit estimates from unique NASA default solutions in Planet Papers’ multi-publication subset. Missing values are excluded. Require the default circumbinary flag to equal 1.",
+    "question": "Which of these planets flagged as orbiting a pair of stars has the shortest orbital period in the Planet Papers snapshot?",
+    "options": [
+      "TOI-1338 b",
+      "Kepler-47 b",
+      "TIC 172900988 b",
+      "TOI-1338 c"
+    ],
+    "answer": "Kepler-47 b",
+    "record": "https://coolcode.ca/planetpapers/?planet=Kepler-47+b&metric=orbital-period#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-47%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-47 b",
+        "value": "49.4643 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=Kepler-47+b&metric=orbital-period#measurements"
+      },
+      {
+        "label": "TOI-1338 b",
+        "value": "95.4001 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/toi-1338-b/#orbit-clock"
+      },
+      {
+        "label": "TIC 172900988 b",
+        "value": "200.452 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=TIC+172900988+b&metric=orbital-period#measurements"
+      },
+      {
+        "label": "TOI-1338 c",
+        "value": "215.79 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=TOI-1338+c&metric=orbital-period#measurements"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-55-cnc-laps",
+    "topic": "Exoplanets",
+    "title": "One orbit of 55 Cnc d lasts about 6,520 orbits of 55 Cnc e",
+    "fact": "55 Cnc e has a reported period of 0.7365474 days and 55 Cnc d takes 4,799 days. At those rates 55 Cnc e makes about 6,520 circuits for every one by 55 Cnc d.",
+    "method": "Among planets in the snapshot with host 55 Cnc, divide the longest usable default orbital period by the shortest. The ratio includes partial orbits.",
+    "question": "About how many circuits does 55 Cnc e make while 55 Cnc d completes one?",
+    "options": [
+      "6,520",
+      "32,600",
+      "13,000",
+      "1,630"
+    ],
+    "answer": "6,520",
+    "record": "https://coolcode.ca/planetpapers/records/planets/55-cnc-e/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%2755+Cnc%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "55 Cnc e",
+        "value": "0.7365474 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/55-cnc-e/#orbit-clock"
+      },
+      {
+        "label": "55 Cnc d",
+        "value": "4,799 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/55-cnc-d/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-1869-laps",
+    "topic": "Exoplanets",
+    "title": "One orbit of Kepler-1869 b lasts about 4.76 orbits of Kepler-1869 c",
+    "fact": "Kepler-1869 c has a reported period of 1.716828304 days and Kepler-1869 b takes 8.167360306 days. At those rates Kepler-1869 c makes about 4.76 circuits for every one by Kepler-1869 b.",
+    "method": "Among planets in the snapshot with host Kepler-1869, divide the longest usable default orbital period by the shortest. The ratio includes partial orbits.",
+    "question": "About how many circuits does Kepler-1869 c make while Kepler-1869 b completes one?",
+    "options": [
+      "23.8",
+      "4.76",
+      "9.51",
+      "1.19"
+    ],
+    "answer": "4.76",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-1869-c/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-1869%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-1869 c",
+        "value": "1.716828304 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-1869-c/#orbit-clock"
+      },
+      {
+        "label": "Kepler-1869 b",
+        "value": "8.167360306 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-1869-b/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-344-laps",
+    "topic": "Exoplanets",
+    "title": "One orbit of Kepler-344 c lasts about 5.72 orbits of Kepler-344 b",
+    "fact": "Kepler-344 b has a reported period of 21.963945 days and Kepler-344 c takes 125.596809 days. At those rates Kepler-344 b makes about 5.72 circuits for every one by Kepler-344 c.",
+    "method": "Among planets in the snapshot with host Kepler-344, divide the longest usable default orbital period by the shortest. The ratio includes partial orbits.",
+    "question": "About how many circuits does Kepler-344 b make while Kepler-344 c completes one?",
+    "options": [
+      "11.4",
+      "1.43",
+      "28.6",
+      "5.72"
+    ],
+    "answer": "5.72",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-344-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-344%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-344 b",
+        "value": "21.963945 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-344-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-344 c",
+        "value": "125.596809 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-344-c/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-hd-10180-laps",
+    "topic": "Exoplanets",
+    "title": "One orbit of HD 10180 h lasts about 383 orbits of HD 10180 c",
+    "fact": "HD 10180 c has a reported period of 5.75969 days and HD 10180 h takes 2,205 days. At those rates HD 10180 c makes about 383 circuits for every one by HD 10180 h.",
+    "method": "Among planets in the snapshot with host HD 10180, divide the longest usable default orbital period by the shortest. The ratio includes partial orbits.",
+    "question": "About how many circuits does HD 10180 c make while HD 10180 h completes one?",
+    "options": [
+      "95.7",
+      "383",
+      "1,910",
+      "766"
+    ],
+    "answer": "383",
+    "record": "https://coolcode.ca/planetpapers/records/planets/hd-10180-c/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27HD+10180%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "HD 10180 c",
+        "value": "5.75969 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/hd-10180-c/#orbit-clock"
+      },
+      {
+        "label": "HD 10180 h",
+        "value": "2,205 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=HD+10180+h&metric=orbital-period#measurements"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-186-laps",
+    "topic": "Exoplanets",
+    "title": "One orbit of Kepler-186 f lasts about 33.4 orbits of Kepler-186 b",
+    "fact": "Kepler-186 b has a reported period of 3.8867907 days and Kepler-186 f takes 129.9441 days. At those rates Kepler-186 b makes about 33.4 circuits for every one by Kepler-186 f.",
+    "method": "Among planets in the snapshot with host Kepler-186, divide the longest usable default orbital period by the shortest. The ratio includes partial orbits.",
+    "question": "About how many circuits does Kepler-186 b make while Kepler-186 f completes one?",
+    "options": [
+      "8.36",
+      "33.4",
+      "66.9",
+      "167"
+    ],
+    "answer": "33.4",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-186-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-186%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-186 b",
+        "value": "3.8867907 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-186-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-186 f",
+        "value": "129.9441 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-186-f/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-32-laps",
+    "topic": "Exoplanets",
+    "title": "One orbit of Kepler-32 d lasts about 30.7 orbits of Kepler-32 f",
+    "fact": "Kepler-32 f has a reported period of 0.74296 days and Kepler-32 d takes 22.7802 days. At those rates Kepler-32 f makes about 30.7 circuits for every one by Kepler-32 d.",
+    "method": "Among planets in the snapshot with host Kepler-32, divide the longest usable default orbital period by the shortest. The ratio includes partial orbits.",
+    "question": "About how many circuits does Kepler-32 f make while Kepler-32 d completes one?",
+    "options": [
+      "7.67",
+      "61.3",
+      "30.7",
+      "153"
+    ],
+    "answer": "30.7",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-32-f/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-32%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-32 f",
+        "value": "0.74296 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-32-f/#orbit-clock"
+      },
+      {
+        "label": "Kepler-32 d",
+        "value": "22.7802 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-32-d/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-542-b-clock",
+    "topic": "Exoplanets",
+    "title": "Kepler-542 b fits 27 full orbits into 365.25 Earth days",
+    "fact": "The archive’s default period for Kepler-542 b is 13.14497566 days. Starting at the beginning of an orbit, 27 full trips around its host fit into 365.25 Earth days.",
+    "method": "Divide the stated Earth-time interval by the reported default period and discard the fractional orbit.",
+    "question": "Starting a fresh orbit, how many full trips around its host can Kepler-542 b complete in 365.25 Earth days?",
+    "options": [
+      "30 complete orbits",
+      "13 complete orbits",
+      "55 complete orbits",
+      "27 complete orbits"
+    ],
+    "answer": "27 complete orbits",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-542-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-542%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-542 b",
+        "value": "13.14497566 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-542-b/#orbit-clock"
+      },
+      {
+        "label": "Time available",
+        "value": "365.25 days"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-51-peg-b-clock",
+    "topic": "Exoplanets",
+    "title": "51 Peg b fits 7 full orbits into 30 Earth days",
+    "fact": "The archive’s default period for 51 Peg b is 4.2307966 days. Starting at the beginning of an orbit, 7 full trips around its host fit into 30 Earth days.",
+    "method": "Divide the stated Earth-time interval by the reported default period and discard the fractional orbit.",
+    "question": "Starting a fresh orbit, how many full trips around its host can 51 Peg b complete in 30 Earth days?",
+    "options": [
+      "15 complete orbits",
+      "7 complete orbits",
+      "10 complete orbits",
+      "3 complete orbits"
+    ],
+    "answer": "7 complete orbits",
+    "record": "https://coolcode.ca/planetpapers/records/planets/51-peg-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/51%20Peg%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "51 Peg b",
+        "value": "4.2307966 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/51-peg-b/#orbit-clock"
+      },
+      {
+        "label": "Time available",
+        "value": "30 days"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-78-b-clock",
+    "topic": "Exoplanets",
+    "title": "Kepler-78 b fits 19 full orbits into one Earth week",
+    "fact": "The archive’s default period for Kepler-78 b is 0.35500745 days. Starting at the beginning of an orbit, 19 full trips around its host fit into one Earth week.",
+    "method": "Divide the stated Earth-time interval by the reported default period and discard the fractional orbit.",
+    "question": "Starting a fresh orbit, how many full trips around its host can Kepler-78 b complete in one Earth week?",
+    "options": [
+      "19 complete orbits",
+      "22 complete orbits",
+      "39 complete orbits",
+      "9 complete orbits"
+    ],
+    "answer": "19 complete orbits",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-78-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-78%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-78 b",
+        "value": "0.35500745 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-78-b/#orbit-clock"
+      },
+      {
+        "label": "Time available",
+        "value": "7 days"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-16-b-clock",
+    "topic": "Exoplanets",
+    "title": "Kepler-16 b fits 15 full orbits into a decade of 3,652.5 Earth days",
+    "fact": "The archive’s default period for Kepler-16 b is 228.776 days. Starting at the beginning of an orbit, 15 full trips around its host fit into a decade of 3,652.5 Earth days.",
+    "method": "Divide the stated Earth-time interval by the reported default period and discard the fractional orbit.",
+    "question": "Starting a fresh orbit, how many full trips around its host can Kepler-16 b complete in a decade of 3,652.5 Earth days?",
+    "options": [
+      "7 complete orbits",
+      "15 complete orbits",
+      "18 complete orbits",
+      "31 complete orbits"
+    ],
+    "answer": "15 complete orbits",
+    "record": "https://coolcode.ca/planetpapers/?planet=Kepler-16+b&metric=orbital-period#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-16%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-16 b",
+        "value": "228.776 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=Kepler-16+b&metric=orbital-period#measurements"
+      },
+      {
+        "label": "Time available",
+        "value": "3,652.5 days"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-223-period-ratio",
+    "topic": "Exoplanets",
+    "title": "Kepler-223 b and Kepler-223 c run close to 4 to 3",
+    "fact": "For each orbit of Kepler-223 c, Kepler-223 b makes about 1.333 orbits. That is close to 4 to 3 in orbital counts.",
+    "method": "Divide the longer reported default period by the shorter. Compare this number with the four fractions in the question. The calculation describes timing only.",
+    "question": "Which ratio is closest to the number of orbits by Kepler-223 b for each orbit by Kepler-223 c?",
+    "options": [
+      "5 to 4",
+      "4 to 3",
+      "3 to 2",
+      "2 to 1"
+    ],
+    "answer": "4 to 3",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-223-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-223%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-223 b",
+        "value": "7.38449 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-223-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-223 c",
+        "value": "9.84564 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-223-c/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-k2-138-period-ratio",
+    "topic": "Exoplanets",
+    "title": "K2-138 b and K2-138 c run close to 3 to 2",
+    "fact": "For each orbit of K2-138 c, K2-138 b makes about 1.513 orbits. That is close to 3 to 2 in orbital counts.",
+    "method": "Divide the longer reported default period by the shorter. Compare this number with the four fractions in the question. The calculation describes timing only.",
+    "question": "Which ratio is closest to the number of orbits by K2-138 b for each orbit by K2-138 c?",
+    "options": [
+      "2 to 1",
+      "5 to 4",
+      "3 to 2",
+      "4 to 3"
+    ],
+    "answer": "3 to 2",
+    "record": "https://coolcode.ca/planetpapers/records/planets/k2-138-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27K2-138%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "K2-138 b",
+        "value": "2.35309 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/k2-138-b/#orbit-clock"
+      },
+      {
+        "label": "K2-138 c",
+        "value": "3.56004 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/k2-138-c/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-gj-876-period-ratio",
+    "topic": "Exoplanets",
+    "title": "GJ 876 c and GJ 876 b run close to 2 to 1",
+    "fact": "For each orbit of GJ 876 b, GJ 876 c makes about 2.031 orbits. That is close to 2 to 1 in orbital counts.",
+    "method": "Divide the longer reported default period by the shorter. Compare this number with the four fractions in the question. The calculation describes timing only.",
+    "question": "Which ratio is closest to the number of orbits by GJ 876 c for each orbit by GJ 876 b?",
+    "options": [
+      "2 to 1",
+      "4 to 3",
+      "5 to 4",
+      "3 to 2"
+    ],
+    "answer": "2 to 1",
+    "record": "https://coolcode.ca/planetpapers/records/planets/gj-876-c/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27GJ+876%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "GJ 876 c",
+        "value": "30.0881 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/gj-876-c/#orbit-clock"
+      },
+      {
+        "label": "GJ 876 b",
+        "value": "61.1166 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/gj-876-b/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-36-period-ratio",
+    "topic": "Exoplanets",
+    "title": "Kepler-36 b and Kepler-36 c run close to 7 to 6",
+    "fact": "For each orbit of Kepler-36 c, Kepler-36 b makes about 1.169 orbits. That is close to 7 to 6 in orbital counts.",
+    "method": "Divide the longer reported default period by the shorter. Compare this number with the four fractions in the question. The calculation describes timing only.",
+    "question": "Which ratio is closest to the number of orbits by Kepler-36 b for each orbit by Kepler-36 c?",
+    "options": [
+      "3 to 2",
+      "7 to 6",
+      "4 to 3",
+      "2 to 1"
+    ],
+    "answer": "7 to 6",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-36-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-36%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-36 b",
+        "value": "13.86825 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-36-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-36 c",
+        "value": "16.21865 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-36-c/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-444-period-ratio",
+    "topic": "Exoplanets",
+    "title": "Kepler-444 b and Kepler-444 c run close to 5 to 4",
+    "fact": "For each orbit of Kepler-444 c, Kepler-444 b makes about 1.263 orbits. That is close to 5 to 4 in orbital counts.",
+    "method": "Divide the longer reported default period by the shorter. Compare this number with the four fractions in the question. The calculation describes timing only.",
+    "question": "Which ratio is closest to the number of orbits by Kepler-444 b for each orbit by Kepler-444 c?",
+    "options": [
+      "4 to 3",
+      "2 to 1",
+      "3 to 2",
+      "5 to 4"
+    ],
+    "answer": "5 to 4",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-444-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-444%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-444 b",
+        "value": "3.6001053 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-444 c",
+        "value": "4.5458841 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-c/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-444-threshold",
+    "topic": "Exoplanets",
+    "title": "5 of 5 listed Kepler-444 planets orbit in under 10 Earth days",
+    "fact": "Among the 5 Kepler-444 planets in this snapshot with a usable default orbital period, 5 orbit in under 10 Earth days.",
+    "method": "Count positive default estimates strictly below 10 days and compare with all usable estimates for Kepler-444 in the Planet Papers subset. Missing estimates and limits are excluded.",
+    "question": "Of the 5 listed Kepler-444 planets with a measured orbital period, how many orbit in under 10 Earth days?",
+    "options": [
+      "3",
+      "1",
+      "5",
+      "0"
+    ],
+    "answer": "5",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-444-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-444%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Usable default estimates",
+        "value": "5"
+      },
+      {
+        "label": "Kepler-444 b",
+        "value": "3.6001053 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-444 c",
+        "value": "4.5458841 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-c/#orbit-clock"
+      },
+      {
+        "label": "Kepler-444 d",
+        "value": "6.189392 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-d/#orbit-clock"
+      },
+      {
+        "label": "Kepler-444 e",
+        "value": "7.743493 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-e/#orbit-clock"
+      },
+      {
+        "label": "Kepler-444 f",
+        "value": "9.740486 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-444-f/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-trappist-1-threshold",
+    "topic": "Exoplanets",
+    "title": "4 of 7 listed TRAPPIST-1 planets orbit in under 7 Earth days",
+    "fact": "Among the 7 TRAPPIST-1 planets in this snapshot with a usable default orbital period, 4 orbit in under 7 Earth days.",
+    "method": "Count positive default estimates strictly below 7 days and compare with all usable estimates for TRAPPIST-1 in the Planet Papers subset. Missing estimates and limits are excluded.",
+    "question": "Of the 7 listed TRAPPIST-1 planets with a measured orbital period, how many orbit in under 7 Earth days?",
+    "options": [
+      "4",
+      "1",
+      "7",
+      "3"
+    ],
+    "answer": "4",
+    "record": "https://coolcode.ca/planetpapers/records/planets/trappist-1-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27TRAPPIST-1%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Usable default estimates",
+        "value": "7"
+      },
+      {
+        "label": "TRAPPIST-1 c",
+        "value": "2.421937 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/trappist-1-c/#orbit-clock"
+      },
+      {
+        "label": "TRAPPIST-1 d",
+        "value": "4.049219 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/trappist-1-d/#orbit-clock"
+      },
+      {
+        "label": "TRAPPIST-1 e",
+        "value": "6.101013 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/trappist-1-e/#orbit-clock"
+      },
+      {
+        "label": "TRAPPIST-1 f",
+        "value": "9.20754 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/trappist-1-f/#orbit-clock"
+      },
+      {
+        "label": "TRAPPIST-1 g",
+        "value": "12.352446 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/trappist-1-g/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-11-threshold",
+    "topic": "Exoplanets",
+    "title": "3 of 6 listed Kepler-11 planets orbit in under 30 Earth days",
+    "fact": "Among the 6 Kepler-11 planets in this snapshot with a usable default orbital period, 3 orbit in under 30 Earth days.",
+    "method": "Count positive default estimates strictly below 30 days and compare with all usable estimates for Kepler-11 in the Planet Papers subset. Missing estimates and limits are excluded.",
+    "question": "Of the 6 listed Kepler-11 planets with a measured orbital period, how many orbit in under 30 Earth days?",
+    "options": [
+      "3",
+      "5",
+      "6",
+      "1"
+    ],
+    "answer": "3",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-11-b/#orbit-clock",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-11%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Usable default estimates",
+        "value": "6"
+      },
+      {
+        "label": "Kepler-11 b",
+        "value": "10.3039 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-11-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-11 c",
+        "value": "13.0241 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-11-c/#orbit-clock"
+      },
+      {
+        "label": "Kepler-11 d",
+        "value": "22.6845 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-11-d/#orbit-clock"
+      },
+      {
+        "label": "Kepler-11 e",
+        "value": "31.9996 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-11-e/#orbit-clock"
+      },
+      {
+        "label": "Kepler-11 f",
+        "value": "46.6888 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-11-f/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-20-threshold",
+    "topic": "Exoplanets",
+    "title": "2 of 5 listed Kepler-20 planets have a smaller reported radius than Earth",
+    "fact": "Among the 5 Kepler-20 planets in this snapshot with a usable default radius, 2 have a smaller reported radius than Earth.",
+    "method": "Count positive default estimates strictly below 1 Earth radii and compare with all usable estimates for Kepler-20 in the Planet Papers subset. Missing estimates and limits are excluded.",
+    "question": "Of the 5 listed Kepler-20 planets with a measured radius, how many have a smaller reported radius than Earth?",
+    "options": [
+      "1",
+      "5",
+      "2",
+      "3"
+    ],
+    "answer": "2",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-20-e/#radius",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-20%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Usable default estimates",
+        "value": "5"
+      },
+      {
+        "label": "Kepler-20 e",
+        "value": "0.821 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-20-e/#radius"
+      },
+      {
+        "label": "Kepler-20 f",
+        "value": "0.952 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-20-f/#radius"
+      },
+      {
+        "label": "Kepler-20 b",
+        "value": "1.773 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-20-b/#radius"
+      },
+      {
+        "label": "Kepler-20 d",
+        "value": "2.606 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-20-d/#radius"
+      },
+      {
+        "label": "Kepler-20 c",
+        "value": "2.894 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-20-c/#radius"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-toi-178-threshold",
+    "topic": "Exoplanets",
+    "title": "4 of 6 listed TOI-178 planets orbit in under 10 Earth days",
+    "fact": "Among the 6 TOI-178 planets in this snapshot with a usable default orbital period, 4 orbit in under 10 Earth days.",
+    "method": "Count positive default estimates strictly below 10 days and compare with all usable estimates for TOI-178 in the Planet Papers subset. Missing estimates and limits are excluded.",
+    "question": "Of the 6 listed TOI-178 planets with a measured orbital period, how many orbit in under 10 Earth days?",
+    "options": [
+      "1",
+      "3",
+      "4",
+      "6"
+    ],
+    "answer": "4",
+    "record": "https://coolcode.ca/planetpapers/?planet=TOI-178+b&metric=orbital-period#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27TOI-178%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Usable default estimates",
+        "value": "6"
+      },
+      {
+        "label": "TOI-178 b",
+        "value": "1.9145601 days",
+        "url": "https://coolcode.ca/planetpapers/?planet=TOI-178+b&metric=orbital-period#measurements"
+      },
+      {
+        "label": "TOI-178 c",
+        "value": "3.238486 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/toi-178-c/#orbit-clock"
+      },
+      {
+        "label": "TOI-178 d",
+        "value": "6.557569 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/toi-178-d/#orbit-clock"
+      },
+      {
+        "label": "TOI-178 e",
+        "value": "9.96318 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/toi-178-e/#orbit-clock"
+      },
+      {
+        "label": "TOI-178 f",
+        "value": "15.23335 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/toi-178-f/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-36-size-gap",
+    "topic": "Exoplanets",
+    "title": "Kepler-36 c has about 2.46 times the radius of Kepler-36 b",
+    "fact": "The default orbital periods of Kepler-36 b and Kepler-36 c differ by about 2.35 days. The reported radii are 1.498 Earth radii for Kepler-36 b and 3.679 for Kepler-36 c.",
+    "method": "Divide the larger default radius by the smaller. Subtract the shorter default period from the longer.",
+    "question": "How many times larger is the reported radius of Kepler-36 c than that of Kepler-36 b?",
+    "options": [
+      "4.91 times",
+      "0.614 times",
+      "2.46 times",
+      "12.3 times"
+    ],
+    "answer": "2.46 times",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-36-b/#radius",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-36%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-36 b",
+        "value": "1.498 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-36-b/#radius"
+      },
+      {
+        "label": "Kepler-36 c",
+        "value": "3.679 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-36-c/#radius"
+      },
+      {
+        "label": "Kepler-36 b",
+        "value": "13.86825 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-36-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-36 c",
+        "value": "16.21865 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-36-c/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-37-size-gap",
+    "topic": "Exoplanets",
+    "title": "Kepler-37 d has about 6.55 times the radius of Kepler-37 b",
+    "fact": "The default orbital periods of Kepler-37 b and Kepler-37 d differ by about 26.4 days. The reported radii are 0.3098 Earth radii for Kepler-37 b and 2.03 for Kepler-37 d.",
+    "method": "Divide the larger default radius by the smaller. Subtract the shorter default period from the longer.",
+    "question": "How many times larger is the reported radius of Kepler-37 d than that of Kepler-37 b?",
+    "options": [
+      "1.64 times",
+      "13.1 times",
+      "32.8 times",
+      "6.55 times"
+    ],
+    "answer": "6.55 times",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-37-b/#radius",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-37%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-37 b",
+        "value": "0.3098 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-37-b/#radius"
+      },
+      {
+        "label": "Kepler-37 d",
+        "value": "2.03 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-37-d/#radius"
+      },
+      {
+        "label": "Kepler-37 b",
+        "value": "13.36702 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-37-b/#orbit-clock"
+      },
+      {
+        "label": "Kepler-37 d",
+        "value": "39.7922622 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-37-d/#orbit-clock"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-51-b-density",
+    "topic": "Exoplanets",
+    "title": "Kepler-51 b’s mass and radius imply about 0.587% of Earth’s mean density",
+    "fact": "The same default solution gives Kepler-51 b a mass of 2.1 Earth masses and a radius of 7.1 Earth radii. Taken together, these central estimates imply about 0.587% of Earth’s mean density.",
+    "method": "For spherical volumes, the mean-density ratio is mass in Earth units divided by radius in Earth units cubed. Multiply by 100 for a percentage. The calculation uses the central estimates without propagating uncertainties.",
+    "question": "What percentage of Earth’s mean density do the default mass and radius of Kepler-51 b imply?",
+    "options": [
+      "0.147%",
+      "1.17%",
+      "0.587%",
+      "2.93%"
+    ],
+    "answer": "0.587%",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-51-b/#mass",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-51%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-51 b",
+        "value": "2.1 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-51-b/#mass"
+      },
+      {
+        "label": "Kepler-51 b",
+        "value": "7.1 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-51-b/#radius"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-55-cnc-e-density",
+    "topic": "Exoplanets",
+    "title": "55 Cnc e’s mass and radius imply about 121% of Earth’s mean density",
+    "fact": "The same default solution gives 55 Cnc e a mass of 7.99 Earth masses and a radius of 1.875 Earth radii. Taken together, these central estimates imply about 121% of Earth’s mean density.",
+    "method": "For spherical volumes, the mean-density ratio is mass in Earth units divided by radius in Earth units cubed. Multiply by 100 for a percentage. The calculation uses the central estimates without propagating uncertainties.",
+    "question": "What percentage of Earth’s mean density do the default mass and radius of 55 Cnc e imply?",
+    "options": [
+      "606%",
+      "242%",
+      "30.3%",
+      "121%"
+    ],
+    "answer": "121%",
+    "record": "https://coolcode.ca/planetpapers/records/planets/55-cnc-e/#mass",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/55%20Cnc%20e",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "55 Cnc e",
+        "value": "7.99 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/records/planets/55-cnc-e/#mass"
+      },
+      {
+        "label": "55 Cnc e",
+        "value": "1.875 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/55-cnc-e/#radius"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-30-mass-gap",
+    "topic": "Exoplanets",
+    "title": "Kepler-30 c has nearly 28 times the reported mass of Kepler-30 d",
+    "fact": "The ratio between the two reported masses is 27.7 to one. The ratio between their radii is only 1.4 to one.",
+    "method": "Divide c by d separately for mass and radius, using only positive default central estimates.",
+    "question": "How many times as massive as Kepler-30 d is Kepler-30 c in the archive’s default estimates?",
+    "options": [
+      "55.4 times",
+      "139 times",
+      "6.93 times",
+      "27.7 times"
+    ],
+    "answer": "27.7 times",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-30-c/#mass",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-30%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-30 c",
+        "value": "640 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-30-c/#mass"
+      },
+      {
+        "label": "Kepler-30 d",
+        "value": "23.1 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/?planet=Kepler-30+d&metric=mass#measurements"
+      },
+      {
+        "label": "Kepler-30 c",
+        "value": "12.3 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-30-c/#radius"
+      },
+      {
+        "label": "Kepler-30 d",
+        "value": "8.8 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-30-d/#radius"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-138-radius-match",
+    "topic": "Exoplanets",
+    "title": "Kepler-138 c and Kepler-138 d share a reported radius",
+    "fact": "Both default solutions report 1.51 Earth radii. Their reported years last 13.7815 days for Kepler-138 c and 23.0923 for Kepler-138 d.",
+    "method": "Compare the recorded central values at their published precision. Equality of the reported radii does not establish identical physical sizes.",
+    "question": "Which reported measurement is the same for Kepler-138 c and Kepler-138 d in the default solutions?",
+    "options": [
+      "Radius",
+      "Orbital period",
+      "Mass",
+      "Number of orbits per Earth year"
+    ],
+    "answer": "Radius",
+    "record": "https://coolcode.ca/planetpapers/records/planets/kepler-138-c/#radius",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Chostname%2Cpl_orbper%2Cpl_rade%2Cpl_masse+from+ps+where+default_flag%3D1+and+hostname%3D%27Kepler-138%27+order+by+pl_orbper&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Kepler-138 c",
+        "value": "1.51 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-138-c/#radius"
+      },
+      {
+        "label": "Kepler-138 d",
+        "value": "1.51 Earth radii",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-138-d/#radius"
+      },
+      {
+        "label": "Kepler-138 c",
+        "value": "13.7815 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-138-c/#orbit-clock"
+      },
+      {
+        "label": "Kepler-138 d",
+        "value": "23.0923 days",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-138-d/#orbit-clock"
+      },
+      {
+        "label": "Kepler-138 c",
+        "value": "2.3 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-138-c/#mass"
+      },
+      {
+        "label": "Kepler-138 d",
+        "value": "2.1 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/records/planets/kepler-138-d/#mass"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24 · host data 2026-12-02",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-52-b-mass-bound",
+    "topic": "Exoplanets",
+    "title": "The 135-Earth-mass entry for Kepler-52 b is a ceiling",
+    "fact": "Kepler-52 b’s default solution gives an upper mass limit of 135 Earth masses. A ranking of measured masses excludes that value.",
+    "method": "Read the mass-limit flag on the NASA Planetary Systems default row. Flag 1 indicates an upper limit.",
+    "question": "How does the archive classify the default 135-Earth-mass figure for Kepler-52 b?",
+    "options": [
+      "A central mass estimate",
+      "An upper limit",
+      "A lower limit",
+      "The orbital period"
+    ],
+    "answer": "An upper limit",
+    "record": "https://coolcode.ca/planetpapers/?planet=Kepler-52+b&metric=mass#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-52%20b",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Default mass",
+        "value": "< 135 Earth masses",
+        "url": "https://coolcode.ca/planetpapers/?planet=Kepler-52+b&metric=mass#measurements"
+      },
+      {
+        "label": "NASA mass-limit flag",
+        "value": "1 (upper limit)",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/API_PS_columns.html"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-trappist-1-e-quoted-mass",
+    "topic": "Exoplanets",
+    "title": "TRAPPIST-1 e’s later mass estimate has a narrower quoted range",
+    "fact": "The quoted relative half-width for TRAPPIST-1 e’s mass fell from about 93.5% in February 2017 to 3.18% in February 2021. That makes the earlier relative range about 29.4 times as wide.",
+    "method": "Use the first and last distinct dated references with positive non-limit estimates and two reported error bounds. Divide the mean absolute upper and lower errors by the central value, then compare the two relative half-widths. Publications can use different uncertainty conventions.",
+    "question": "For TRAPPIST-1 e’s mass, about how many times wider was the quoted relative range in February 2017 than in February 2021?",
+    "options": [
+      "58.9 times",
+      "147 times",
+      "29.4 times",
+      "7.36 times"
+    ],
+    "answer": "29.4 times",
+    "record": "https://coolcode.ca/planetpapers/?planet=TRAPPIST-1+e&metric=mass#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_pubdate%2Cpl_masse%2Cpl_masseerr1%2Cpl_masseerr2%2Cpl_masselim+from+ps+where+pl_name%3D%27TRAPPIST-1+e%27&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Gillon et al. 2017 · 2017-02",
+        "value": "0.62 +0.58 / −0.58 Earth masses · relative half-width 93.5%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2017Natur.542..456G/abstract"
+      },
+      {
+        "label": "Agol et al. 2021 · 2021-02",
+        "value": "0.692 +0.022 / −0.022 Earth masses · relative half-width 3.18%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-450-b-quoted-radius",
+    "topic": "Exoplanets",
+    "title": "Kepler-450 b’s later radius estimate has a narrower quoted range",
+    "fact": "The quoted relative half-width for Kepler-450 b’s radius fell from about 31.4% in January 2014 to 0.0362% in February 2021. That makes the earlier relative range about 868 times as wide.",
+    "method": "Use the first and last distinct dated references with positive non-limit estimates and two reported error bounds. Divide the mean absolute upper and lower errors by the central value, then compare the two relative half-widths. Publications can use different uncertainty conventions.",
+    "question": "For Kepler-450 b’s radius, about how many times wider was the quoted relative range in January 2014 than in February 2021?",
+    "options": [
+      "868 times",
+      "217 times",
+      "4,340 times",
+      "1,740 times"
+    ],
+    "answer": "868 times",
+    "record": "https://coolcode.ca/planetpapers/?planet=Kepler-450+b&metric=radius#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_pubdate%2Cpl_rade%2Cpl_radeerr1%2Cpl_radeerr2%2Cpl_radelim+from+ps+where+pl_name%3D%27Kepler-450+b%27&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Q1-Q17 DR25 Supplemental KOI Table · 2014-01-08",
+        "value": "5.1 +1.6 / −1.6 Earth radii · relative half-width 31.4%",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_KOI_docs.html"
+      },
+      {
+        "label": "Yoffe et al. 2021 · 2021-02",
+        "value": "6.0834 +0.0022 / −0.0022 Earth radii · relative half-width 0.0362%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908..114Y/abstract"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-kepler-79-d-quoted-radius",
+    "topic": "Exoplanets",
+    "title": "Kepler-79 d’s later radius estimate has a narrower quoted range",
+    "fact": "The quoted relative half-width for Kepler-79 d’s radius fell from about 31.1% in January 2014 to 0.203% in February 2021. That makes the earlier relative range about 154 times as wide.",
+    "method": "Use the first and last distinct dated references with positive non-limit estimates and two reported error bounds. Divide the mean absolute upper and lower errors by the central value, then compare the two relative half-widths. Publications can use different uncertainty conventions.",
+    "question": "For Kepler-79 d’s radius, about how many times wider was the quoted relative range in January 2014 than in February 2021?",
+    "options": [
+      "769 times",
+      "154 times",
+      "38.4 times",
+      "308 times"
+    ],
+    "answer": "154 times",
+    "record": "https://coolcode.ca/planetpapers/?planet=Kepler-79+d&metric=radius#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_pubdate%2Cpl_rade%2Cpl_radeerr1%2Cpl_radeerr2%2Cpl_radelim+from+ps+where+pl_name%3D%27Kepler-79+d%27&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Q1-Q17 DR25 Supplemental KOI Table · 2014-01-08",
+        "value": "6.1 +1.9 / −1.9 Earth radii · relative half-width 31.1%",
+        "url": "https://exoplanetarchive.ipac.caltech.edu/docs/Kepler_KOI_docs.html"
+      },
+      {
+        "label": "Yoffe et al. 2021 · 2021-02",
+        "value": "6.912 +0.014 / −0.014 Earth radii · relative half-width 0.203%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2021ApJ...908..114Y/abstract"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-51-peg-b-quoted-orbital-period",
+    "topic": "Exoplanets",
+    "title": "51 Peg b’s later orbital period estimate has a narrower quoted range",
+    "fact": "The quoted relative half-width for 51 Peg b’s orbital period fell from about 0.026% in November 1995 to 0.0000638% in June 2026. That makes the earlier relative range about 408 times as wide.",
+    "method": "Use the first and last distinct dated references with positive non-limit estimates and two reported error bounds. Divide the mean absolute upper and lower errors by the central value, then compare the two relative half-widths. Publications can use different uncertainty conventions.",
+    "question": "For 51 Peg b’s orbital period, about how many times wider was the quoted relative range in November 1995 than in June 2026?",
+    "options": [
+      "408 times",
+      "2,040 times",
+      "815 times",
+      "102 times"
+    ],
+    "answer": "408 times",
+    "record": "https://coolcode.ca/planetpapers/?planet=51+Peg+b&metric=orbital-period#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_pubdate%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_orbpererr2%2Cpl_orbperlim+from+ps+where+pl_name%3D%2751+Peg+b%27&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Mayor & Queloz 1995 · 1995-11",
+        "value": "4.2293 +0.0011 / −0.0011 days · relative half-width 0.026%",
+        "url": "https://ui.adsabs.harvard.edu/abs/1995Natur.378..355M/abstract"
+      },
+      {
+        "label": "Cont et al. 2026 · 2026-06",
+        "value": "4.2307966 +0.0000027 / −0.0000027 days · relative half-width 0.0000638%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2026A&A...710A.345C/abstract"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-hip-41378-f-quoted-orbital-period",
+    "topic": "Exoplanets",
+    "title": "HIP 41378 f’s later orbital period estimate has a narrower quoted range",
+    "fact": "The quoted relative half-width for HIP 41378 f’s orbital period fell from about 38.1% in August 2016 to 0.0000184% in June 2026. That makes the earlier relative range about 2,070,000 times as wide.",
+    "method": "Use the first and last distinct dated references with positive non-limit estimates and two reported error bounds. Divide the mean absolute upper and lower errors by the central value, then compare the two relative half-widths. Publications can use different uncertainty conventions.",
+    "question": "For HIP 41378 f’s orbital period, about how many times wider was the quoted relative range in August 2016 than in June 2026?",
+    "options": [
+      "4,130,000 times",
+      "10,300,000 times",
+      "2,070,000 times",
+      "517,000 times"
+    ],
+    "answer": "2,070,000 times",
+    "record": "https://coolcode.ca/planetpapers/?planet=HIP+41378+f&metric=orbital-period#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_pubdate%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_orbpererr2%2Cpl_orbperlim+from+ps+where+pl_name%3D%27HIP+41378+f%27&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Vanderburg et al. 2016 · 2016-08",
+        "value": "324 +121 / −126 days · relative half-width 38.1%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2016ApJ...827L..10V/abstract"
+      },
+      {
+        "label": "Grouffal et al. 2026 · 2026-06",
+        "value": "542.0797 +0.0001 / −0.0001 days · relative half-width 0.0000184%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2026arXiv260623103G/abstract"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  },
+  {
+    "id": "space-trappist-1-h-quoted-orbital-period",
+    "topic": "Exoplanets",
+    "title": "TRAPPIST-1 h’s later orbital period estimate has a narrower quoted range",
+    "fact": "The quoted relative half-width for TRAPPIST-1 h’s orbital period fell from about 52.5% in February 2017 to 0.00114% in February 2021. That makes the earlier relative range about 46,100 times as wide.",
+    "method": "Use the first and last distinct dated references with positive non-limit estimates and two reported error bounds. Divide the mean absolute upper and lower errors by the central value, then compare the two relative half-widths. Publications can use different uncertainty conventions.",
+    "question": "For TRAPPIST-1 h’s orbital period, about how many times wider was the quoted relative range in February 2017 than in February 2021?",
+    "options": [
+      "230,000 times",
+      "11,500 times",
+      "92,100 times",
+      "46,100 times"
+    ],
+    "answer": "46,100 times",
+    "record": "https://coolcode.ca/planetpapers/?planet=TRAPPIST-1+h&metric=orbital-period#measurements",
+    "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+pl_name%2Cpl_refname%2Cpl_pubdate%2Cpl_orbper%2Cpl_orbpererr1%2Cpl_orbpererr2%2Cpl_orbperlim+from+ps+where+pl_name%3D%27TRAPPIST-1+h%27&format=csv",
+    "publisher": "NASA Exoplanet Archive",
+    "evidence": [
+      {
+        "label": "Gillon et al. 2017 · 2017-02",
+        "value": "20 +15 / −6 days · relative half-width 52.5%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2017Natur.542..456G/abstract"
+      },
+      {
+        "label": "Agol et al. 2021 · 2021-02",
+        "value": "18.772866 +0.000214 / −0.000214 days · relative half-width 0.00114%",
+        "url": "https://ui.adsabs.harvard.edu/abs/2021PSJ.....2....1A/abstract"
+      }
+    ],
+    "snapshot": "Planet Papers · 2026-11-24",
+    "input": "https://github.com/jsdyer/planetpapers/tree/21c13887bdfa60cb8b01537dfd87dd267c0d153a/web/data"
+  }
+]

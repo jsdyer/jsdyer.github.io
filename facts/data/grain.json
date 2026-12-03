@@ -1,0 +1,1565 @@
+[
+  {
+    "id": "grain-manitoba-sunflower-share-2024-2025",
+    "topic": "Prairie grain",
+    "title": "Winkler handled 86.8% of Manitoba’s reported sunflower seed",
+    "fact": "In 2024–25, Winkler led 3 reporting Manitoba shipping points for sunflower seed. It handled 18,331 of the 21,127 tonnes reported in that province.",
+    "method": "Sum this crop’s published station rows for the province and year. Divide the leading station’s unrounded quantity by that sum. The percentage describes deliveries to reporting points.",
+    "question": "Which shipping point handled 86.8% of Manitoba’s reported sunflower seed in 2024–25?",
+    "options": [
+      "Agassiz",
+      "Deloraine",
+      "Letellier",
+      "Winkler"
+    ],
+    "answer": "Winkler",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinkler&b=Manitoba%2FDeloraine&year=2024-2025&crop=Sunflower#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Winkler",
+        "value": "18,331.321 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinkler&b=Manitoba%2FDeloraine&year=2024-2025&crop=Sunflower#province-ledger"
+      },
+      {
+        "label": "All 3 reporting points in Manitoba",
+        "value": "21,127.165 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinkler&b=Manitoba%2FDeloraine&year=2024-2025&crop=Sunflower#province-ledger"
+      },
+      {
+        "label": "Second: Deloraine",
+        "value": "1,402.51 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinkler&b=Manitoba%2FDeloraine&year=2024-2025&crop=Sunflower#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-corn-share-2024-2025",
+    "topic": "Prairie grain",
+    "title": "Lethbridge handled 89.7% of Alberta’s reported corn",
+    "fact": "In 2024–25, Lethbridge led 3 reporting Alberta shipping points for corn. It handled 97,566 of the 108,789 tonnes reported in that province.",
+    "method": "Sum this crop’s published station rows for the province and year. Divide the leading station’s unrounded quantity by that sum. The percentage describes deliveries to reporting points.",
+    "question": "Which shipping point handled 89.7% of Alberta’s reported corn in 2024–25?",
+    "options": [
+      "Carmangay",
+      "Lethbridge",
+      "Carseland",
+      "Acheson"
+    ],
+    "answer": "Lethbridge",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FCarseland&year=2024-2025&crop=Corn#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Lethbridge",
+        "value": "97,565.557 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FCarseland&year=2024-2025&crop=Corn#province-ledger"
+      },
+      {
+        "label": "All 3 reporting points in Alberta",
+        "value": "108,789.384 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FCarseland&year=2024-2025&crop=Corn#province-ledger"
+      },
+      {
+        "label": "Second: Carseland",
+        "value": "11,093.047 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FCarseland&year=2024-2025&crop=Corn#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-canola-share-2024-2025",
+    "topic": "Prairie grain",
+    "title": "Melfort handled 5.5% of Saskatchewan’s reported canola",
+    "fact": "In 2024–25, Melfort led 80 reporting Saskatchewan shipping points for canola. It handled 306,705 of the 5,575,926 tonnes reported in that province.",
+    "method": "Sum this crop’s published station rows for the province and year. Divide the leading station’s unrounded quantity by that sum. The percentage describes deliveries to reporting points.",
+    "question": "Which shipping point handled 5.5% of Saskatchewan’s reported canola in 2024–25?",
+    "options": [
+      "Melfort",
+      "Moose Jaw",
+      "Weyburn",
+      "Saskatoon"
+    ],
+    "answer": "Melfort",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMelfort&b=Saskatchewan%2FWeyburn&year=2024-2025&crop=Canola#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Melfort",
+        "value": "306,705.393 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMelfort&b=Saskatchewan%2FWeyburn&year=2024-2025&crop=Canola#province-ledger"
+      },
+      {
+        "label": "All 80 reporting points in Saskatchewan",
+        "value": "5,575,926.34 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMelfort&b=Saskatchewan%2FWeyburn&year=2024-2025&crop=Canola#province-ledger"
+      },
+      {
+        "label": "Second: Weyburn",
+        "value": "243,932.156 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMelfort&b=Saskatchewan%2FWeyburn&year=2024-2025&crop=Canola#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-peas-share-2024-2025",
+    "topic": "Prairie grain",
+    "title": "Brandon handled 44.9% of Manitoba’s reported peas",
+    "fact": "In 2024–25, Brandon led 17 reporting Manitoba shipping points for peas. It handled 52,507 of the 117,064 tonnes reported in that province.",
+    "method": "Sum this crop’s published station rows for the province and year. Divide the leading station’s unrounded quantity by that sum. The percentage describes deliveries to reporting points.",
+    "question": "Which shipping point handled 44.9% of Manitoba’s reported peas in 2024–25?",
+    "options": [
+      "St Joseph",
+      "Boissevain",
+      "Medora",
+      "Brandon"
+    ],
+    "answer": "Brandon",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FBoissevain&year=2024-2025&crop=Peas#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Brandon",
+        "value": "52,506.795 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FBoissevain&year=2024-2025&crop=Peas#province-ledger"
+      },
+      {
+        "label": "All 17 reporting points in Manitoba",
+        "value": "117,064.204 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FBoissevain&year=2024-2025&crop=Peas#province-ledger"
+      },
+      {
+        "label": "Second: Boissevain",
+        "value": "17,891.27 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FBoissevain&year=2024-2025&crop=Peas#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-flaxseed-share-2024-2025",
+    "topic": "Prairie grain",
+    "title": "Saskatoon handled 20.1% of Saskatchewan’s reported flaxseed",
+    "fact": "In 2024–25, Saskatoon led 36 reporting Saskatchewan shipping points for flaxseed. It handled 20,787 of the 103,354 tonnes reported in that province.",
+    "method": "Sum this crop’s published station rows for the province and year. Divide the leading station’s unrounded quantity by that sum. The percentage describes deliveries to reporting points.",
+    "question": "Which shipping point handled 20.1% of Saskatchewan’s reported flaxseed in 2024–25?",
+    "options": [
+      "Weyburn",
+      "Estevan",
+      "Saskatoon",
+      "Regina"
+    ],
+    "answer": "Saskatoon",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&b=Saskatchewan%2FRegina&year=2024-2025&crop=Flaxseed#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Saskatoon",
+        "value": "20,786.579 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&b=Saskatchewan%2FRegina&year=2024-2025&crop=Flaxseed#province-ledger"
+      },
+      {
+        "label": "All 36 reporting points in Saskatchewan",
+        "value": "103,354.29 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&b=Saskatchewan%2FRegina&year=2024-2025&crop=Flaxseed#province-ledger"
+      },
+      {
+        "label": "Second: Regina",
+        "value": "18,131.909 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&b=Saskatchewan%2FRegina&year=2024-2025&crop=Flaxseed#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-canaryseed-share-2024-2025",
+    "topic": "Prairie grain",
+    "title": "Morris handled 99.3% of Manitoba’s reported canaryseed",
+    "fact": "In 2024–25, Morris led 2 reporting Manitoba shipping points for canaryseed. It handled 603 of the 607 tonnes reported in that province.",
+    "method": "Sum this crop’s published station rows for the province and year. Divide the leading station’s unrounded quantity by that sum. The percentage describes deliveries to reporting points.",
+    "question": "Which shipping point handled 99.3% of Manitoba’s reported canaryseed in 2024–25?",
+    "options": [
+      "Winkler",
+      "Morris",
+      "Agassiz",
+      "Alexander"
+    ],
+    "answer": "Morris",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinkler&year=2024-2025&crop=Canaryseed#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Morris",
+        "value": "602.6 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinkler&year=2024-2025&crop=Canaryseed#province-ledger"
+      },
+      {
+        "label": "All 2 reporting points in Manitoba",
+        "value": "607.136 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinkler&year=2024-2025&crop=Canaryseed#province-ledger"
+      },
+      {
+        "label": "Second: Winkler",
+        "value": "4.536 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinkler&year=2024-2025&crop=Canaryseed#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-chick-peas-share-2024-2025",
+    "topic": "Prairie grain",
+    "title": "Fort Macleod handled 93.6% of Alberta’s reported chickpeas",
+    "fact": "In 2024–25, Fort Macleod led 2 reporting Alberta shipping points for chickpeas. It handled 12,881 of the 13,760 tonnes reported in that province.",
+    "method": "Sum this crop’s published station rows for the province and year. Divide the leading station’s unrounded quantity by that sum. The percentage describes deliveries to reporting points.",
+    "question": "Which shipping point handled 93.6% of Alberta’s reported chickpeas in 2024–25?",
+    "options": [
+      "Alliance",
+      "Calgary",
+      "Acheson",
+      "Fort Macleod"
+    ],
+    "answer": "Fort Macleod",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FCalgary&year=2024-2025&crop=Chick+Peas#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Fort Macleod",
+        "value": "12,880.63 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FCalgary&year=2024-2025&crop=Chick+Peas#province-ledger"
+      },
+      {
+        "label": "All 2 reporting points in Alberta",
+        "value": "13,760.003 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FCalgary&year=2024-2025&crop=Chick+Peas#province-ledger"
+      },
+      {
+        "label": "Second: Calgary",
+        "value": "879.373 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FCalgary&year=2024-2025&crop=Chick+Peas#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-mustard-seed-share-2024-2025",
+    "topic": "Prairie grain",
+    "title": "Balgonie handled 51.1% of Saskatchewan’s reported mustard seed",
+    "fact": "In 2024–25, Balgonie led 3 reporting Saskatchewan shipping points for mustard seed. It handled 16,278 of the 31,824 tonnes reported in that province.",
+    "method": "Sum this crop’s published station rows for the province and year. Divide the leading station’s unrounded quantity by that sum. The percentage describes deliveries to reporting points.",
+    "question": "Which shipping point handled 51.1% of Saskatchewan’s reported mustard seed in 2024–25?",
+    "options": [
+      "Balgonie",
+      "Aberdeen",
+      "Gravelbourg",
+      "Dafoe"
+    ],
+    "answer": "Balgonie",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FBalgonie&b=Saskatchewan%2FDafoe&year=2024-2025&crop=Mustard+Seed#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Balgonie",
+        "value": "16,277.637 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FBalgonie&b=Saskatchewan%2FDafoe&year=2024-2025&crop=Mustard+Seed#province-ledger"
+      },
+      {
+        "label": "All 3 reporting points in Saskatchewan",
+        "value": "31,824.029 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FBalgonie&b=Saskatchewan%2FDafoe&year=2024-2025&crop=Mustard+Seed#province-ledger"
+      },
+      {
+        "label": "Second: Dafoe",
+        "value": "9,979.725 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FBalgonie&b=Saskatchewan%2FDafoe&year=2024-2025&crop=Mustard+Seed#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-canola-streak",
+    "topic": "Prairie grain",
+    "title": "Rycroft led Alberta for canola across 19 crop years",
+    "fact": "Rycroft ranked first for reported canola deliveries in Alberta every crop year from 2006–07 through 2024–25. In the last year shown it handled 273,992 tonnes.",
+    "method": "Rank this crop’s published shipping points separately for every crop year. Count backwards from 2024–25 while the same point is the sole leader and at least two points have records. The evidence shows the first, middle and latest years of that run.",
+    "question": "For how many consecutive crop years through 2024–25 did Rycroft rank first for reported deliveries of canola in Alberta?",
+    "options": [
+      "19",
+      "17",
+      "13",
+      "9"
+    ],
+    "answer": "19",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FMorinville&year=2024-2025&crop=Canola#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2006–07 · Rycroft",
+        "value": "1 of 51 · 378,518.933 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FLegacy&year=2006-2007&crop=Canola#province-ledger"
+      },
+      {
+        "label": "2015–16 · Rycroft",
+        "value": "1 of 46 · 306,406.294 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FCarseland&year=2015-2016&crop=Canola#province-ledger"
+      },
+      {
+        "label": "2024–25 · Rycroft",
+        "value": "1 of 52 · 273,992.397 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FMorinville&year=2024-2025&crop=Canola#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-barley-streak",
+    "topic": "Prairie grain",
+    "title": "Norman led Manitoba for barley across 18 crop years",
+    "fact": "Norman ranked first for reported barley deliveries in Manitoba every crop year from 2007–08 through 2024–25. In the last year shown it handled 59,319 tonnes.",
+    "method": "Rank this crop’s published shipping points separately for every crop year. Count backwards from 2024–25 while the same point is the sole leader and at least two points have records. The evidence shows the first, middle and latest years of that run.",
+    "question": "For how many consecutive crop years through 2024–25 did Norman rank first for reported deliveries of barley in Manitoba?",
+    "options": [
+      "9",
+      "19",
+      "16",
+      "18"
+    ],
+    "answer": "18",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FNorman&b=Manitoba%2FCulross&year=2024-2025&crop=Barley#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2007–08 · Norman",
+        "value": "1 of 45 · 74,294.99 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FNorman&b=Manitoba%2FBrandon&year=2007-2008&crop=Barley#province-ledger"
+      },
+      {
+        "label": "2016–17 · Norman",
+        "value": "1 of 34 · 27,449.13 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FNorman&b=Manitoba%2FLetellier&year=2016-2017&crop=Barley#province-ledger"
+      },
+      {
+        "label": "2024–25 · Norman",
+        "value": "1 of 27 · 59,318.76 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FNorman&b=Manitoba%2FCulross&year=2024-2025&crop=Barley#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-oat-streak",
+    "topic": "Prairie grain",
+    "title": "Camrose led Alberta for oats across 15 crop years",
+    "fact": "Camrose ranked first for reported oats deliveries in Alberta every crop year from 2010–11 through 2024–25. In the last year shown it handled 71,003 tonnes.",
+    "method": "Rank this crop’s published shipping points separately for every crop year. Count backwards from 2024–25 while the same point is the sole leader and at least two points have records. The evidence shows the first, middle and latest years of that run.",
+    "question": "For how many consecutive crop years through 2024–25 did Camrose rank first for reported deliveries of oats in Alberta?",
+    "options": [
+      "13",
+      "15",
+      "19",
+      "7"
+    ],
+    "answer": "15",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FCamrose&b=Alberta%2FRycroft&year=2024-2025&crop=Oat#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2010–11 · Camrose",
+        "value": "1 of 16 · 68,288.32 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FCamrose&b=Alberta%2FLamont&year=2010-2011&crop=Oat#province-ledger"
+      },
+      {
+        "label": "2017–18 · Camrose",
+        "value": "1 of 8 · 95,878.309 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FCamrose&b=Alberta%2FStony+Plain&year=2017-2018&crop=Oat#province-ledger"
+      },
+      {
+        "label": "2024–25 · Camrose",
+        "value": "1 of 22 · 71,003.49 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FCamrose&b=Alberta%2FRycroft&year=2024-2025&crop=Oat#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-chick-peas-streak",
+    "topic": "Prairie grain",
+    "title": "Regina led Saskatchewan for chickpeas across 15 crop years",
+    "fact": "Regina ranked first for reported chickpeas deliveries in Saskatchewan every crop year from 2010–11 through 2024–25. In the last year shown it handled 23,123 tonnes.",
+    "method": "Rank this crop’s published shipping points separately for every crop year. Count backwards from 2024–25 while the same point is the sole leader and at least two points have records. The evidence shows the first, middle and latest years of that run.",
+    "question": "For how many consecutive crop years through 2024–25 did Regina rank first for reported deliveries of chickpeas in Saskatchewan?",
+    "options": [
+      "19",
+      "13",
+      "7",
+      "15"
+    ],
+    "answer": "15",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FRegina&b=Saskatchewan%2FVanguard&year=2024-2025&crop=Chick+Peas#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2010–11 · Regina",
+        "value": "1 of 6 · 15,519.127 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FRegina&b=Saskatchewan%2FBethune&year=2010-2011&crop=Chick+Peas#province-ledger"
+      },
+      {
+        "label": "2017–18 · Regina",
+        "value": "1 of 14 · 9,011.45 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FRegina&b=Saskatchewan%2FRosetown&year=2017-2018&crop=Chick+Peas#province-ledger"
+      },
+      {
+        "label": "2024–25 · Regina",
+        "value": "1 of 14 · 23,122.609 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FRegina&b=Saskatchewan%2FVanguard&year=2024-2025&crop=Chick+Peas#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-lentil-streak",
+    "topic": "Prairie grain",
+    "title": "Tempest led Alberta for lentils across 10 crop years",
+    "fact": "Tempest ranked first for reported lentils deliveries in Alberta every crop year from 2015–16 through 2024–25. In the last year shown it handled 82,257 tonnes.",
+    "method": "Rank this crop’s published shipping points separately for every crop year. Count backwards from 2024–25 while the same point is the sole leader and at least two points have records. The evidence shows the first, middle and latest years of that run.",
+    "question": "For how many consecutive crop years through 2024–25 did Tempest rank first for reported deliveries of lentils in Alberta?",
+    "options": [
+      "19",
+      "8",
+      "5",
+      "10"
+    ],
+    "answer": "10",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FTempest&b=Alberta%2FFort+Macleod&year=2024-2025&crop=Lentil#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2015–16 · Tempest",
+        "value": "1 of 9 · 50,966.77 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FTempest&b=Alberta%2FDunmore&year=2015-2016&crop=Lentil#province-ledger"
+      },
+      {
+        "label": "2020–21 · Tempest",
+        "value": "1 of 10 · 99,244.022 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FTempest&b=Alberta%2FRedcoat&year=2020-2021&crop=Lentil#province-ledger"
+      },
+      {
+        "label": "2024–25 · Tempest",
+        "value": "1 of 12 · 82,257.223 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FTempest&b=Alberta%2FFort+Macleod&year=2024-2025&crop=Lentil#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-soybeans-streak",
+    "topic": "Prairie grain",
+    "title": "Carnduff led Saskatchewan for soybeans across 5 crop years",
+    "fact": "Carnduff ranked first for reported soybeans deliveries in Saskatchewan every crop year from 2020–21 through 2024–25. In the last year shown it handled 9,950 tonnes.",
+    "method": "Rank this crop’s published shipping points separately for every crop year. Count backwards from 2024–25 while the same point is the sole leader and at least two points have records. The evidence shows the first, middle and latest years of that run.",
+    "question": "For how many consecutive crop years through 2024–25 did Carnduff rank first for reported deliveries of soybeans in Saskatchewan?",
+    "options": [
+      "5",
+      "19",
+      "2",
+      "3"
+    ],
+    "answer": "5",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FCarnduff&b=Saskatchewan%2FEstevan&year=2024-2025&crop=Soybeans#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2020–21 · Carnduff",
+        "value": "1 of 16 · 22,269.098 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FCarnduff&b=Saskatchewan%2FGrenfell&year=2020-2021&crop=Soybeans#province-ledger"
+      },
+      {
+        "label": "2022–23 · Carnduff",
+        "value": "1 of 6 · 11,737.753 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FCarnduff&b=Saskatchewan%2FGrenfell&year=2022-2023&crop=Soybeans#province-ledger"
+      },
+      {
+        "label": "2024–25 · Carnduff",
+        "value": "1 of 9 · 9,949.927 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FCarnduff&b=Saskatchewan%2FEstevan&year=2024-2025&crop=Soybeans#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-2024-2025-close-finish",
+    "topic": "Prairie grain",
+    "title": "Vermilion edged Rycroft by 723 tonnes of wheat",
+    "fact": "In 2024–25, wheat had Alberta’s closest first-to-second finish among 7 qualifying crops. Vermilion and Rycroft were separated by 0.14% of the leader’s deliveries.",
+    "method": "For crops with at least four published shipping points and at least 10,000 tonnes at the runner-up, subtract second-place tonnes from first-place tonnes and divide by the first-place total. Rank these proportions.",
+    "question": "At Alberta shipping points in 2024–25, which crop had the closest top two by percentage among crops with four or more reporting points and a runner-up at 10,000 tonnes or more?",
+    "options": [
+      "Amber durum",
+      "Canola",
+      "Wheat",
+      "Barley"
+    ],
+    "answer": "Wheat",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FVermilion&b=Alberta%2FRycroft&year=2024-2025&crop=Wheat#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Vermilion",
+        "value": "533,967.066 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FVermilion&b=Alberta%2FRycroft&year=2024-2025&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Rycroft",
+        "value": "533,244.375 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FVermilion&b=Alberta%2FRycroft&year=2024-2025&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Wheat · first-to-second gap",
+        "value": "0.14%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FVermilion&b=Alberta%2FRycroft&year=2024-2025&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Amber durum · first-to-second gap",
+        "value": "3.11%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2024-2025&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Canola · first-to-second gap",
+        "value": "7.43%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FMorinville&year=2024-2025&crop=Canola#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-2019-2020-close-finish",
+    "topic": "Prairie grain",
+    "title": "Gladstone edged Brandon by 2,727 tonnes of wheat",
+    "fact": "In 2019–20, wheat had Manitoba’s closest first-to-second finish among 9 qualifying crops. Gladstone and Brandon were separated by 0.99% of the leader’s deliveries.",
+    "method": "For crops with at least four published shipping points and at least 10,000 tonnes at the runner-up, subtract second-place tonnes from first-place tonnes and divide by the first-place total. Rank these proportions.",
+    "question": "At Manitoba shipping points in 2019–20, which crop had the closest top two by percentage among crops with four or more reporting points and a runner-up at 10,000 tonnes or more?",
+    "options": [
+      "Canola",
+      "Wheat",
+      "Beans",
+      "Soybeans"
+    ],
+    "answer": "Wheat",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FGladstone&b=Manitoba%2FBrandon&year=2019-2020&crop=Wheat#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Gladstone",
+        "value": "274,678.183 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FGladstone&b=Manitoba%2FBrandon&year=2019-2020&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Brandon",
+        "value": "271,951.534 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FGladstone&b=Manitoba%2FBrandon&year=2019-2020&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Wheat · first-to-second gap",
+        "value": "0.99%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FGladstone&b=Manitoba%2FBrandon&year=2019-2020&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Soybeans · first-to-second gap",
+        "value": "4.59%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FGlenlea&year=2019-2020&crop=Soybeans#province-ledger"
+      },
+      {
+        "label": "Beans · first-to-second gap",
+        "value": "5.09%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FPlum+Coulee&b=Manitoba%2FSt+Joseph&year=2019-2020&crop=Beans#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-2013-2014-close-finish",
+    "topic": "Prairie grain",
+    "title": "Swift Current edged Moose Jaw by 12,136 tonnes of amber durum",
+    "fact": "In 2013–14, amber durum had Saskatchewan’s closest first-to-second finish among 9 qualifying crops. Swift Current and Moose Jaw were separated by 2.15% of the leader’s deliveries.",
+    "method": "For crops with at least four published shipping points and at least 10,000 tonnes at the runner-up, subtract second-place tonnes from first-place tonnes and divide by the first-place total. Rank these proportions.",
+    "question": "At Saskatchewan shipping points in 2013–14, which crop had the closest top two by percentage among crops with four or more reporting points and a runner-up at 10,000 tonnes or more?",
+    "options": [
+      "Amber durum",
+      "Lentils",
+      "Oats",
+      "Barley"
+    ],
+    "answer": "Amber durum",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2013-2014&crop=Amber+Durum#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Swift Current",
+        "value": "565,113.812 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2013-2014&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Moose Jaw",
+        "value": "552,977.48 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2013-2014&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Amber durum · first-to-second gap",
+        "value": "2.15%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2013-2014&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Barley · first-to-second gap",
+        "value": "3.83%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FClavet&b=Saskatchewan%2FWatrous&year=2013-2014&crop=Barley#province-ledger"
+      },
+      {
+        "label": "Lentils · first-to-second gap",
+        "value": "8.49%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FRegina&b=Saskatchewan%2FRosetown&year=2013-2014&crop=Lentil#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-2013-2014-close-finish",
+    "topic": "Prairie grain",
+    "title": "Redcoat edged Dunmore by 1,067 tonnes of amber durum",
+    "fact": "In 2013–14, amber durum had Alberta’s closest first-to-second finish among 5 qualifying crops. Redcoat and Dunmore were separated by 0.87% of the leader’s deliveries.",
+    "method": "For crops with at least four published shipping points and at least 10,000 tonnes at the runner-up, subtract second-place tonnes from first-place tonnes and divide by the first-place total. Rank these proportions.",
+    "question": "At Alberta shipping points in 2013–14, which crop had the closest top two by percentage among crops with four or more reporting points and a runner-up at 10,000 tonnes or more?",
+    "options": [
+      "Amber durum",
+      "Barley",
+      "Wheat",
+      "Peas"
+    ],
+    "answer": "Amber durum",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRedcoat&b=Alberta%2FDunmore&year=2013-2014&crop=Amber+Durum#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Redcoat",
+        "value": "121,911.773 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRedcoat&b=Alberta%2FDunmore&year=2013-2014&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Dunmore",
+        "value": "120,845.2 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRedcoat&b=Alberta%2FDunmore&year=2013-2014&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Amber durum · first-to-second gap",
+        "value": "0.87%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRedcoat&b=Alberta%2FDunmore&year=2013-2014&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Wheat · first-to-second gap",
+        "value": "6.09%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FCarseland&b=Alberta%2FRycroft&year=2013-2014&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Peas · first-to-second gap",
+        "value": "7.69%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRedcoat&b=Alberta%2FVulcan&year=2013-2014&crop=Peas#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-2024-2025-close-finish",
+    "topic": "Prairie grain",
+    "title": "Swift Current edged Weyburn by 3,730 tonnes of peas",
+    "fact": "In 2024–25, peas had Saskatchewan’s closest first-to-second finish among 10 qualifying crops. Swift Current and Weyburn were separated by 5.67% of the leader’s deliveries.",
+    "method": "For crops with at least four published shipping points and at least 10,000 tonnes at the runner-up, subtract second-place tonnes from first-place tonnes and divide by the first-place total. Rank these proportions.",
+    "question": "At Saskatchewan shipping points in 2024–25, which crop had the closest top two by percentage among crops with four or more reporting points and a runner-up at 10,000 tonnes or more?",
+    "options": [
+      "Peas",
+      "Lentils",
+      "Flaxseed",
+      "Amber durum"
+    ],
+    "answer": "Peas",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FWeyburn&year=2024-2025&crop=Peas#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Swift Current",
+        "value": "65,786.53 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FWeyburn&year=2024-2025&crop=Peas#province-ledger"
+      },
+      {
+        "label": "Weyburn",
+        "value": "62,056.993 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FWeyburn&year=2024-2025&crop=Peas#province-ledger"
+      },
+      {
+        "label": "Peas · first-to-second gap",
+        "value": "5.67%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FWeyburn&year=2024-2025&crop=Peas#province-ledger"
+      },
+      {
+        "label": "Amber durum · first-to-second gap",
+        "value": "9.91%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2024-2025&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Lentils · first-to-second gap",
+        "value": "11.30%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2024-2025&crop=Lentil#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-2013-2014-close-finish",
+    "topic": "Prairie grain",
+    "title": "Winnipeg edged Morris by 964 tonnes of oats",
+    "fact": "In 2013–14, oats had Manitoba’s closest first-to-second finish among 11 qualifying crops. Winnipeg and Morris were separated by 2.29% of the leader’s deliveries.",
+    "method": "For crops with at least four published shipping points and at least 10,000 tonnes at the runner-up, subtract second-place tonnes from first-place tonnes and divide by the first-place total. Rank these proportions.",
+    "question": "At Manitoba shipping points in 2013–14, which crop had the closest top two by percentage among crops with four or more reporting points and a runner-up at 10,000 tonnes or more?",
+    "options": [
+      "Soybeans",
+      "Oats",
+      "Wheat",
+      "Rye"
+    ],
+    "answer": "Oats",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2013-2014&crop=Oat#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "Winnipeg",
+        "value": "42,019.883 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2013-2014&crop=Oat#province-ledger"
+      },
+      {
+        "label": "Morris",
+        "value": "41,056.378 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2013-2014&crop=Oat#province-ledger"
+      },
+      {
+        "label": "Oats · first-to-second gap",
+        "value": "2.29%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2013-2014&crop=Oat#province-ledger"
+      },
+      {
+        "label": "Wheat · first-to-second gap",
+        "value": "4.98%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinnipeg&year=2013-2014&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Soybeans · first-to-second gap",
+        "value": "6.01%",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinnipeg&year=2013-2014&crop=Soybeans#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-amber-durum-largest-rise",
+    "topic": "Prairie grain",
+    "title": "2024–25 brought Alberta’s biggest rise in deliveries of amber durum",
+    "fact": "Reported deliveries of amber durum in Alberta rose by 640,271 tonnes from 2023–24 to 2024–25. It was the largest one-year rise by tonnage in the 19-year edition.",
+    "method": "Sum all published Alberta station rows for this crop in each crop year. Compare totals only for adjacent years with entries in both (18 comparisons), using absolute tonnage changes in the stated direction.",
+    "question": "In which crop year was the largest year-over-year rise in tonnes of amber durum reported by Alberta’s shipping points? Use the 2006–07 to 2024–25 series.",
+    "options": [
+      "2024–25",
+      "2022–23",
+      "2020–21",
+      "2016–17"
+    ],
+    "answer": "2024–25",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2024-2025&crop=Amber+Durum#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2023–24 · Alberta total",
+        "value": "615,828.231 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2023-2024&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "2024–25 · Alberta total",
+        "value": "1,256,098.762 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2024-2025&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "Year-over-year rise",
+        "value": "640,270.531 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2024-2025&crop=Amber+Durum#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-soybeans-largest-fall",
+    "topic": "Prairie grain",
+    "title": "2019–20 brought Manitoba’s biggest fall in deliveries of soybeans",
+    "fact": "Reported deliveries of soybeans in Manitoba fell by 571,472 tonnes from 2018–19 to 2019–20. It was the largest one-year fall by tonnage in the 19-year edition.",
+    "method": "Sum all published Manitoba station rows for this crop in each crop year. Compare totals only for adjacent years with entries in both (18 comparisons), using absolute tonnage changes in the stated direction.",
+    "question": "In which crop year was the largest year-over-year fall in tonnes of soybeans reported by Manitoba’s shipping points? Use the 2006–07 to 2024–25 series.",
+    "options": [
+      "2019–20",
+      "2024–25",
+      "2018–19",
+      "2021–22"
+    ],
+    "answer": "2019–20",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FGlenlea&year=2019-2020&crop=Soybeans#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2018–19 · Manitoba total",
+        "value": "1,514,259.841 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FSte+Agathe&b=Manitoba%2FBrandon&year=2018-2019&crop=Soybeans#province-ledger"
+      },
+      {
+        "label": "2019–20 · Manitoba total",
+        "value": "942,787.608 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FGlenlea&year=2019-2020&crop=Soybeans#province-ledger"
+      },
+      {
+        "label": "Year-over-year fall",
+        "value": "571,472.233 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FGlenlea&year=2019-2020&crop=Soybeans#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-wheat-largest-fall",
+    "topic": "Prairie grain",
+    "title": "2021–22 brought Saskatchewan’s biggest fall in deliveries of wheat",
+    "fact": "Reported deliveries of wheat in Saskatchewan fell by 3,937,704 tonnes from 2020–21 to 2021–22. It was the largest one-year fall by tonnage in the 19-year edition.",
+    "method": "Sum all published Saskatchewan station rows for this crop in each crop year. Compare totals only for adjacent years with entries in both (18 comparisons), using absolute tonnage changes in the stated direction.",
+    "question": "In which crop year was the largest year-over-year fall in tonnes of wheat reported by Saskatchewan’s shipping points? Use the 2006–07 to 2024–25 series.",
+    "options": [
+      "2010–11",
+      "2021–22",
+      "2015–16",
+      "2007–08"
+    ],
+    "answer": "2021–22",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMelville&b=Saskatchewan%2FSaskatoon&year=2021-2022&crop=Wheat#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2020–21 · Saskatchewan total",
+        "value": "9,027,303.832 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&b=Saskatchewan%2FTisdale&year=2020-2021&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "2021–22 · Saskatchewan total",
+        "value": "5,089,600.042 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMelville&b=Saskatchewan%2FSaskatoon&year=2021-2022&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Year-over-year fall",
+        "value": "3,937,703.79 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMelville&b=Saskatchewan%2FSaskatoon&year=2021-2022&crop=Wheat#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-wheat-largest-rise",
+    "topic": "Prairie grain",
+    "title": "2013–14 brought Manitoba’s biggest rise in deliveries of wheat",
+    "fact": "Reported deliveries of wheat in Manitoba rose by 1,213,246 tonnes from 2012–13 to 2013–14. It was the largest one-year rise by tonnage in the 19-year edition.",
+    "method": "Sum all published Manitoba station rows for this crop in each crop year. Compare totals only for adjacent years with entries in both (18 comparisons), using absolute tonnage changes in the stated direction.",
+    "question": "In which crop year was the largest year-over-year rise in tonnes of wheat reported by Manitoba’s shipping points? Use the 2006–07 to 2024–25 series.",
+    "options": [
+      "2013–14",
+      "2022–23",
+      "2018–19",
+      "2012–13"
+    ],
+    "answer": "2013–14",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinnipeg&year=2013-2014&crop=Wheat#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2012–13 · Manitoba total",
+        "value": "3,047,696.551 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FBrandon&b=Manitoba%2FKillarney&year=2012-2013&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "2013–14 · Manitoba total",
+        "value": "4,260,942.354 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinnipeg&year=2013-2014&crop=Wheat#province-ledger"
+      },
+      {
+        "label": "Year-over-year rise",
+        "value": "1,213,245.803 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FWinnipeg&year=2013-2014&crop=Wheat#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-soybeans-largest-rise",
+    "topic": "Prairie grain",
+    "title": "2017–18 brought Saskatchewan’s biggest rise in deliveries of soybeans",
+    "fact": "Reported deliveries of soybeans in Saskatchewan rose by 186,358 tonnes from 2016–17 to 2017–18. It was the largest one-year rise by tonnage in the 19-year edition.",
+    "method": "Sum all published Saskatchewan station rows for this crop in each crop year. Compare totals only for adjacent years with entries in both (17 comparisons), using absolute tonnage changes in the stated direction.",
+    "question": "In which crop year was the largest year-over-year rise in tonnes of soybeans reported by Saskatchewan’s shipping points? Use the 2006–07 to 2024–25 series.",
+    "options": [
+      "2016–17",
+      "2017–18",
+      "2015–16",
+      "2014–15"
+    ],
+    "answer": "2017–18",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMoose+Jaw&b=Saskatchewan%2FCarnduff&year=2017-2018&crop=Soybeans#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2016–17 · Saskatchewan total",
+        "value": "164,721.021 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FCarnduff&b=Saskatchewan%2FMoose+Jaw&year=2016-2017&crop=Soybeans#province-ledger"
+      },
+      {
+        "label": "2017–18 · Saskatchewan total",
+        "value": "351,078.649 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMoose+Jaw&b=Saskatchewan%2FCarnduff&year=2017-2018&crop=Soybeans#province-ledger"
+      },
+      {
+        "label": "Year-over-year rise",
+        "value": "186,357.628 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMoose+Jaw&b=Saskatchewan%2FCarnduff&year=2017-2018&crop=Soybeans#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-canola-largest-fall",
+    "topic": "Prairie grain",
+    "title": "2018–19 brought Alberta’s biggest fall in deliveries of canola",
+    "fact": "Reported deliveries of canola in Alberta fell by 791,846 tonnes from 2017–18 to 2018–19. It was the largest one-year fall by tonnage in the 19-year edition.",
+    "method": "Sum all published Alberta station rows for this crop in each crop year. Compare totals only for adjacent years with entries in both (18 comparisons), using absolute tonnage changes in the stated direction.",
+    "question": "In which crop year was the largest year-over-year fall in tonnes of canola reported by Alberta’s shipping points? Use the 2006–07 to 2024–25 series.",
+    "options": [
+      "2012–13",
+      "2021–22",
+      "2009–10",
+      "2018–19"
+    ],
+    "answer": "2018–19",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FCarseland&year=2018-2019&crop=Canola#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2017–18 · Alberta total",
+        "value": "3,992,921.742 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FCarseland&year=2017-2018&crop=Canola#province-ledger"
+      },
+      {
+        "label": "2018–19 · Alberta total",
+        "value": "3,201,075.768 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FCarseland&year=2018-2019&crop=Canola#province-ledger"
+      },
+      {
+        "label": "Year-over-year fall",
+        "value": "791,845.974 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FRycroft&b=Alberta%2FCarseland&year=2018-2019&crop=Canola#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-lentil-largest-rise",
+    "topic": "Prairie grain",
+    "title": "2019–20 brought Saskatchewan’s biggest rise in deliveries of lentils",
+    "fact": "Reported deliveries of lentils in Saskatchewan rose by 773,726 tonnes from 2018–19 to 2019–20. It was the largest one-year rise by tonnage in the 19-year edition.",
+    "method": "Sum all published Saskatchewan station rows for this crop in each crop year. Compare totals only for adjacent years with entries in both (18 comparisons), using absolute tonnage changes in the stated direction.",
+    "question": "In which crop year was the largest year-over-year rise in tonnes of lentils reported by Saskatchewan’s shipping points? Use the 2006–07 to 2024–25 series.",
+    "options": [
+      "2019–20",
+      "2014–15",
+      "2010–11",
+      "2018–19"
+    ],
+    "answer": "2019–20",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FRosetown&year=2019-2020&crop=Lentil#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2018–19 · Saskatchewan total",
+        "value": "1,609,842.09 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FMoose+Jaw&b=Saskatchewan%2FSwift+Current&year=2018-2019&crop=Lentil#province-ledger"
+      },
+      {
+        "label": "2019–20 · Saskatchewan total",
+        "value": "2,383,568.562 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FRosetown&year=2019-2020&crop=Lentil#province-ledger"
+      },
+      {
+        "label": "Year-over-year rise",
+        "value": "773,726.472 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FRosetown&year=2019-2020&crop=Lentil#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-canola-new-leader",
+    "topic": "Prairie grain",
+    "title": "Elva overtook Brandon for the largest reported deliveries of canola in Manitoba",
+    "fact": "Brandon led Manitoba’s reporting points for canola in 2023–24. In 2024–25, Elva ranked first among 41 reporting points with 165,790 tonnes.",
+    "method": "Rank published station quantities separately for each year. A missing station row is labelled as such.",
+    "question": "Brandon led Manitoba in reported deliveries of canola in 2023–24. Which shipping point ranked first in 2024–25?",
+    "options": [
+      "Bloom",
+      "Elva",
+      "Killarney",
+      "Brandon"
+    ],
+    "answer": "Elva",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FElva&b=Manitoba%2FBrandon&year=2024-2025&crop=Canola#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2023–24 · Brandon",
+        "value": "173,885.227 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FElva&b=Manitoba%2FBrandon&year=2023-2024&crop=Canola#province-ledger"
+      },
+      {
+        "label": "2023–24 · Elva",
+        "value": "101,746.091 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FElva&b=Manitoba%2FBrandon&year=2023-2024&crop=Canola#province-ledger"
+      },
+      {
+        "label": "2024–25 · Brandon",
+        "value": "125,177.442 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FElva&b=Manitoba%2FBrandon&year=2024-2025&crop=Canola#province-ledger"
+      },
+      {
+        "label": "2024–25 · Elva",
+        "value": "165,790.1 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FElva&b=Manitoba%2FBrandon&year=2024-2025&crop=Canola#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-amber-durum-new-leader",
+    "topic": "Prairie grain",
+    "title": "Swift Current overtook Moose Jaw for the largest reported deliveries of amber durum in Saskatchewan",
+    "fact": "Moose Jaw led Saskatchewan’s reporting points for amber durum in 2023–24. In 2024–25, Swift Current ranked first among 54 reporting points with 529,482 tonnes.",
+    "method": "Rank published station quantities separately for each year. A missing station row is labelled as such.",
+    "question": "Moose Jaw led Saskatchewan in reported deliveries of amber durum in 2023–24. Which shipping point ranked first in 2024–25?",
+    "options": [
+      "Moose Jaw",
+      "Kindersley",
+      "Swift Current",
+      "Weyburn"
+    ],
+    "answer": "Swift Current",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2024-2025&crop=Amber+Durum#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2023–24 · Moose Jaw",
+        "value": "345,267.845 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2023-2024&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "2023–24 · Swift Current",
+        "value": "310,403.677 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2023-2024&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "2024–25 · Moose Jaw",
+        "value": "477,015.451 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2024-2025&crop=Amber+Durum#province-ledger"
+      },
+      {
+        "label": "2024–25 · Swift Current",
+        "value": "529,481.655 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSwift+Current&b=Saskatchewan%2FMoose+Jaw&year=2024-2025&crop=Amber+Durum#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-barley-new-leader",
+    "topic": "Prairie grain",
+    "title": "Fort Macleod overtook Rycroft for the largest reported deliveries of barley in Alberta",
+    "fact": "Rycroft led Alberta’s reporting points for barley in 2023–24. In 2024–25, Fort Macleod ranked first among 56 reporting points with 86,024 tonnes.",
+    "method": "Rank published station quantities separately for each year. A missing station row is labelled as such.",
+    "question": "Rycroft led Alberta in reported deliveries of barley in 2023–24. Which shipping point ranked first in 2024–25?",
+    "options": [
+      "Morinville",
+      "Niobe",
+      "Fort Macleod",
+      "Rycroft"
+    ],
+    "answer": "Fort Macleod",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FRycroft&year=2024-2025&crop=Barley#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2023–24 · Rycroft",
+        "value": "118,658.693 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FRycroft&year=2023-2024&crop=Barley#province-ledger"
+      },
+      {
+        "label": "2023–24 · Fort Macleod",
+        "value": "6,636.871 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FRycroft&year=2023-2024&crop=Barley#province-ledger"
+      },
+      {
+        "label": "2024–25 · Rycroft",
+        "value": "65,388.103 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FRycroft&year=2024-2025&crop=Barley#province-ledger"
+      },
+      {
+        "label": "2024–25 · Fort Macleod",
+        "value": "86,023.648 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FFort+Macleod&b=Alberta%2FRycroft&year=2024-2025&crop=Barley#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-canaryseed-new-leader",
+    "topic": "Prairie grain",
+    "title": "St Gregor overtook Lajord for the largest reported deliveries of canaryseed in Saskatchewan",
+    "fact": "Lajord led Saskatchewan’s reporting points for canaryseed in 2023–24. In 2024–25, St Gregor ranked first among 11 reporting points with 36,094 tonnes.",
+    "method": "Rank published station quantities separately for each year. A missing station row is labelled as such.",
+    "question": "Lajord led Saskatchewan in reported deliveries of canaryseed in 2023–24. Which shipping point ranked first in 2024–25?",
+    "options": [
+      "Lajord",
+      "Belle Plaine",
+      "St Gregor",
+      "Eston"
+    ],
+    "answer": "St Gregor",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSt+Gregor&b=Saskatchewan%2FLajord&year=2024-2025&crop=Canaryseed#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2023–24 · Lajord",
+        "value": "23,460.472 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSt+Gregor&b=Saskatchewan%2FLajord&year=2023-2024&crop=Canaryseed#province-ledger"
+      },
+      {
+        "label": "2023–24 · St Gregor",
+        "value": "10,468.743 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSt+Gregor&b=Saskatchewan%2FLajord&year=2023-2024&crop=Canaryseed#province-ledger"
+      },
+      {
+        "label": "2024–25 · Lajord",
+        "value": "No published row",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSt+Gregor&b=Saskatchewan%2FLajord&year=2024-2025&crop=Canaryseed#province-ledger"
+      },
+      {
+        "label": "2024–25 · St Gregor",
+        "value": "36,093.874 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSt+Gregor&b=Saskatchewan%2FLajord&year=2024-2025&crop=Canaryseed#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-oat-new-leader",
+    "topic": "Prairie grain",
+    "title": "Morris overtook Killarney for the largest reported deliveries of oats in Manitoba",
+    "fact": "Killarney led Manitoba’s reporting points for oats in 2023–24. In 2024–25, Morris ranked first among 34 reporting points with 88,147 tonnes.",
+    "method": "Rank published station quantities separately for each year. A missing station row is labelled as such.",
+    "question": "Killarney led Manitoba in reported deliveries of oats in 2023–24. Which shipping point ranked first in 2024–25?",
+    "options": [
+      "Killarney",
+      "Mollard",
+      "Morris",
+      "Winnipeg"
+    ],
+    "answer": "Morris",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FKillarney&year=2024-2025&crop=Oat#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2023–24 · Killarney",
+        "value": "56,261.505 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FKillarney&year=2023-2024&crop=Oat#province-ledger"
+      },
+      {
+        "label": "2023–24 · Morris",
+        "value": "46,889.117 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FKillarney&year=2023-2024&crop=Oat#province-ledger"
+      },
+      {
+        "label": "2024–25 · Killarney",
+        "value": "58,838.308 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FKillarney&year=2024-2025&crop=Oat#province-ledger"
+      },
+      {
+        "label": "2024–25 · Morris",
+        "value": "88,147.362 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FMorris&b=Manitoba%2FKillarney&year=2024-2025&crop=Oat#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-peas-new-leader",
+    "topic": "Prairie grain",
+    "title": "Dunmore overtook Rycroft for the largest reported deliveries of peas in Alberta",
+    "fact": "Rycroft led Alberta’s reporting points for peas in 2023–24. In 2024–25, Dunmore ranked first among 51 reporting points with 81,116 tonnes.",
+    "method": "Rank published station quantities separately for each year. A missing station row is labelled as such.",
+    "question": "Rycroft led Alberta in reported deliveries of peas in 2023–24. Which shipping point ranked first in 2024–25?",
+    "options": [
+      "Grimshaw",
+      "Rycroft",
+      "Lethbridge",
+      "Dunmore"
+    ],
+    "answer": "Dunmore",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FDunmore&b=Alberta%2FRycroft&year=2024-2025&crop=Peas#province-ledger",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2023–24 · Rycroft",
+        "value": "68,430.255 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FDunmore&b=Alberta%2FRycroft&year=2023-2024&crop=Peas#province-ledger"
+      },
+      {
+        "label": "2023–24 · Dunmore",
+        "value": "29,526.926 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FDunmore&b=Alberta%2FRycroft&year=2023-2024&crop=Peas#province-ledger"
+      },
+      {
+        "label": "2024–25 · Rycroft",
+        "value": "47,469.028 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FDunmore&b=Alberta%2FRycroft&year=2024-2025&crop=Peas#province-ledger"
+      },
+      {
+        "label": "2024–25 · Dunmore",
+        "value": "81,116.372 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FDunmore&b=Alberta%2FRycroft&year=2024-2025&crop=Peas#province-ledger"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-winnipeg-crop-switch",
+    "topic": "Prairie grain",
+    "title": "Winnipeg’s leading crop changed from wheat to soybeans",
+    "fact": "At Winnipeg in Manitoba, wheat led in 2006–07 with 207,723 tonnes. By 2024–25, soybeans led with 82,083 tonnes.",
+    "method": "Compare this station’s highest published crop quantity in the earliest and latest years of the edition, keeping wheat and amber durum in their separate source categories.",
+    "question": "Wheat led deliveries at Winnipeg, Manitoba, in 2006–07. Which crop ranked first there in 2024–25?",
+    "options": [
+      "Oats",
+      "Canola",
+      "Soybeans",
+      "Wheat"
+    ],
+    "answer": "Soybeans",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2024-2025#comparison",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2006–07 · wheat",
+        "value": "207,723.206 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2006-2007#comparison"
+      },
+      {
+        "label": "2006–07 · soybeans",
+        "value": "No published row",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2006-2007#comparison"
+      },
+      {
+        "label": "2024–25 · wheat",
+        "value": "73,785.566 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2024-2025#comparison"
+      },
+      {
+        "label": "2024–25 · soybeans",
+        "value": "82,082.577 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FWinnipeg&b=Manitoba%2FMorris&year=2024-2025#comparison"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-lethbridge-crop-switch",
+    "topic": "Prairie grain",
+    "title": "Lethbridge’s leading crop changed from wheat to amber durum",
+    "fact": "At Lethbridge in Alberta, wheat led in 2006–07 with 239,988 tonnes. By 2024–25, amber durum led with 232,820 tonnes.",
+    "method": "Compare this station’s highest published crop quantity in the earliest and latest years of the edition, keeping wheat and amber durum in their separate source categories.",
+    "question": "Wheat led deliveries at Lethbridge, Alberta, in 2006–07. Which crop ranked first there in 2024–25?",
+    "options": [
+      "Corn",
+      "Wheat",
+      "Amber durum",
+      "Peas"
+    ],
+    "answer": "Amber durum",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2024-2025#comparison",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2006–07 · wheat",
+        "value": "239,987.668 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2006-2007#comparison"
+      },
+      {
+        "label": "2006–07 · amber durum",
+        "value": "98,655.99 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2006-2007#comparison"
+      },
+      {
+        "label": "2024–25 · wheat",
+        "value": "130,698.923 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2024-2025#comparison"
+      },
+      {
+        "label": "2024–25 · amber durum",
+        "value": "232,820.17 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FLethbridge&b=Alberta%2FDunmore&year=2024-2025#comparison"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-wilkie-crop-switch",
+    "topic": "Prairie grain",
+    "title": "Wilkie’s leading crop changed from wheat to lentils",
+    "fact": "At Wilkie in Saskatchewan, wheat led in 2006–07 with 41,671 tonnes. By 2024–25, lentils led with 31,352 tonnes.",
+    "method": "Compare this station’s highest published crop quantity in the earliest and latest years of the edition, keeping wheat and amber durum in their separate source categories.",
+    "question": "Wheat led deliveries at Wilkie, Saskatchewan, in 2006–07. Which crop ranked first there in 2024–25?",
+    "options": [
+      "Peas",
+      "Flaxseed",
+      "Wheat",
+      "Lentils"
+    ],
+    "answer": "Lentils",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FWilkie&b=Saskatchewan%2FSwift+Current&year=2024-2025#comparison",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2006–07 · wheat",
+        "value": "41,670.583 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FWilkie&b=Saskatchewan%2FSwift+Current&year=2006-2007#comparison"
+      },
+      {
+        "label": "2006–07 · lentils",
+        "value": "No published row",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FWilkie&b=Saskatchewan%2FSwift+Current&year=2006-2007#comparison"
+      },
+      {
+        "label": "2024–25 · wheat",
+        "value": "No published row",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FWilkie&b=Saskatchewan%2FSwift+Current&year=2024-2025#comparison"
+      },
+      {
+        "label": "2024–25 · lentils",
+        "value": "31,351.891 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FWilkie&b=Saskatchewan%2FSwift+Current&year=2024-2025#comparison"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-saskatchewan-valparaiso-crop-switch",
+    "topic": "Prairie grain",
+    "title": "Valparaiso’s leading crop changed from wheat to barley",
+    "fact": "At Valparaiso in Saskatchewan, wheat led in 2006–07 with 115,819 tonnes. By 2024–25, barley led with 46,136 tonnes.",
+    "method": "Compare this station’s highest published crop quantity in the earliest and latest years of the edition, keeping wheat and amber durum in their separate source categories.",
+    "question": "Wheat led deliveries at Valparaiso, Saskatchewan, in 2006–07. Which crop ranked first there in 2024–25?",
+    "options": [
+      "Barley",
+      "Canola",
+      "Oats",
+      "Wheat"
+    ],
+    "answer": "Barley",
+    "record": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FValparaiso&b=Saskatchewan%2FMelfort&year=2024-2025#comparison",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2006–07 · wheat",
+        "value": "115,818.993 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FValparaiso&b=Saskatchewan%2FMelfort&year=2006-2007#comparison"
+      },
+      {
+        "label": "2006–07 · barley",
+        "value": "25,942.745 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FValparaiso&b=Saskatchewan%2FMelfort&year=2006-2007#comparison"
+      },
+      {
+        "label": "2024–25 · wheat",
+        "value": "62.161 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FValparaiso&b=Saskatchewan%2FMelfort&year=2024-2025#comparison"
+      },
+      {
+        "label": "2024–25 · barley",
+        "value": "46,136.187 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FValparaiso&b=Saskatchewan%2FMelfort&year=2024-2025#comparison"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-manitoba-rosser-crop-switch",
+    "topic": "Prairie grain",
+    "title": "Rosser’s leading crop changed from flaxseed to wheat",
+    "fact": "At Rosser in Manitoba, flaxseed led in 2006–07 with 3,408 tonnes. By 2024–25, wheat led with 83,238 tonnes.",
+    "method": "Compare this station’s highest published crop quantity in the earliest and latest years of the edition, keeping wheat and amber durum in their separate source categories.",
+    "question": "Flaxseed led deliveries at Rosser, Manitoba, in 2006–07. Which crop ranked first there in 2024–25?",
+    "options": [
+      "Oats",
+      "Flaxseed",
+      "Soybeans",
+      "Wheat"
+    ],
+    "answer": "Wheat",
+    "record": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FRosser&b=Manitoba%2FBloom&year=2024-2025#comparison",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2006–07 · flaxseed",
+        "value": "3,407.836 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FRosser&b=Manitoba%2FBloom&year=2006-2007#comparison"
+      },
+      {
+        "label": "2006–07 · wheat",
+        "value": "196.101 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FRosser&b=Manitoba%2FBloom&year=2006-2007#comparison"
+      },
+      {
+        "label": "2024–25 · flaxseed",
+        "value": "No published row",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FRosser&b=Manitoba%2FBloom&year=2024-2025#comparison"
+      },
+      {
+        "label": "2024–25 · wheat",
+        "value": "83,238.023 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Manitoba%2FRosser&b=Manitoba%2FBloom&year=2024-2025#comparison"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  },
+  {
+    "id": "grain-alberta-nampa-crop-switch",
+    "topic": "Prairie grain",
+    "title": "Nampa’s leading crop changed from wheat to canola",
+    "fact": "At Nampa in Alberta, wheat led in 2006–07 with 66,871 tonnes. By 2024–25, canola led with 176,088 tonnes.",
+    "method": "Compare this station’s highest published crop quantity in the earliest and latest years of the edition, keeping wheat and amber durum in their separate source categories.",
+    "question": "Wheat led deliveries at Nampa, Alberta, in 2006–07. Which crop ranked first there in 2024–25?",
+    "options": [
+      "Wheat",
+      "Oats",
+      "Canola",
+      "Barley"
+    ],
+    "answer": "Canola",
+    "record": "https://coolcode.ca/prairiegrain/?a=Alberta%2FNampa&b=Alberta%2FRycroft&year=2024-2025#comparison",
+    "source": "https://www.canada.ca/content/dam/cgc-ccg/documents/statistiques-statistics/grain-deliveries-prairie-points/2024-25-grain-deliv-prairie-points.csv",
+    "publisher": "Canadian Grain Commission",
+    "evidence": [
+      {
+        "label": "2006–07 · wheat",
+        "value": "66,871.178 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FNampa&b=Alberta%2FRycroft&year=2006-2007#comparison"
+      },
+      {
+        "label": "2006–07 · canola",
+        "value": "36,946.248 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FNampa&b=Alberta%2FRycroft&year=2006-2007#comparison"
+      },
+      {
+        "label": "2024–25 · wheat",
+        "value": "167,129.09 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FNampa&b=Alberta%2FRycroft&year=2024-2025#comparison"
+      },
+      {
+        "label": "2024–25 · canola",
+        "value": "176,088.43 t",
+        "url": "https://coolcode.ca/prairiegrain/?a=Alberta%2FNampa&b=Alberta%2FRycroft&year=2024-2025#comparison"
+      }
+    ],
+    "snapshot": "Grain Deliveries at Prairie Points, 2024–25 edition (2006–07 to 2024–25)",
+    "input": "https://raw.githubusercontent.com/jsdyer/prairiegrain/efa356d7f11d7085c2c890d58d7d7137067a48e4/web/data/grain.json"
+  }
+]

@@ -1,0 +1,579 @@
+[
+  {
+    "id": "locks-longest-gap",
+    "topic": "Canal engineering",
+    "title": "A 60.5 km gap between stations",
+    "fact": "On the main Trent–Severn route, Hastings and Scotts Mills are 60.5 km apart. That is the largest gap between consecutive station entries on the Parks Canada chart.",
+    "method": "Order main-route stations by distance from Trenton. Subtract each station’s kilometre mark from the next one and compare all adjacent pairs.",
+    "question": "Which consecutive Trent–Severn stations are farthest apart on the main route?",
+    "options": [
+      "Gamebridge and Couchiching",
+      "Couchiching and Swift Rapids",
+      "Buckhorn and Bobcaygeon",
+      "Hastings and Scotts Mills"
+    ],
+    "answer": "Hastings and Scotts Mills",
+    "record": "https://coolcode.ca/lockprofile/?station=18#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Hastings (18)",
+        "value": "82.3 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=18#explorer"
+      },
+      {
+        "label": "Scotts Mills (19)",
+        "value": "142.8 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=19#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-closest-stations",
+    "topic": "Canal engineering",
+    "title": "Two lock stations half a kilometre apart",
+    "fact": "Ashburnham and Peterborough Lift Lock sit just 0.5 km apart, the shortest gap between consecutive main-route Trent–Severn station entries.",
+    "method": "Compare differences in charted kilometre marks for each adjacent main-route pair. Each two-lock flight occupies one chart row.",
+    "question": "How far apart are the Ashburnham and Peterborough stations on the Trent–Severn chart?",
+    "options": [
+      "0.8 km",
+      "2.3 km",
+      "1.5 km",
+      "0.5 km"
+    ],
+    "answer": "0.5 km",
+    "record": "https://coolcode.ca/lockprofile/?station=20#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Ashburnham (20)",
+        "value": "144.5 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=20#explorer"
+      },
+      {
+        "label": "Peterborough Lift Lock (21)",
+        "value": "145.0 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=21#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-five-station-run",
+    "topic": "Canal engineering",
+    "title": "Five stations in six kilometres",
+    "fact": "From Bolsover to Gamebridge, the Trent–Severn packs five consecutive station entries into 6.0 km, its shortest main-route stretch containing five.",
+    "method": "Slide a window of five station rows along the main route. Subtract the first kilometre mark from the fifth in every window.",
+    "question": "How much of the Trent–Severn route do the five consecutive stations from Bolsover through Gamebridge span?",
+    "options": [
+      "3.0 km",
+      "12.0 km",
+      "6.0 km",
+      "18.0 km"
+    ],
+    "answer": "6.0 km",
+    "record": "https://coolcode.ca/lockprofile/?station=37#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Bolsover (37)",
+        "value": "284.9 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=37#explorer"
+      },
+      {
+        "label": "Talbot (38)",
+        "value": "286.5 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=38#explorer"
+      },
+      {
+        "label": "Portage (39)",
+        "value": "289.1 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=39#explorer"
+      },
+      {
+        "label": "Thorah (40)",
+        "value": "289.8 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=40#explorer"
+      },
+      {
+        "label": "Gamebridge (41)",
+        "value": "290.9 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=41#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-two-lock-flights",
+    "topic": "Canal engineering",
+    "title": "A taller flight at Healey Falls",
+    "fact": "The combined average lift of Healey Falls Locks 16/17 is 16.5 m, 1.9 m more than the 14.6 m at Ranney Falls Locks 11/12.",
+    "method": "Compare the two chart entries that each combine a pair of locks. Use each published flight measurement once.",
+    "question": "How much greater is the combined average lift at Healey Falls Locks 16/17 than at Ranney Falls Locks 11/12?",
+    "options": [
+      "0.6 m",
+      "3.3 m",
+      "6.6 m",
+      "1.9 m"
+    ],
+    "answer": "1.9 m",
+    "record": "https://coolcode.ca/lockprofile/?station=16-17#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Healey Falls (16/17)",
+        "value": "16.5 m combined average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=16-17#explorer"
+      },
+      {
+        "label": "Ranney Falls (11/12)",
+        "value": "14.6 m combined average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=11-12#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-healey-three-locks",
+    "topic": "Canal engineering",
+    "title": "Three locks at Healey Falls",
+    "fact": "Trent–Severn Lock 15 and the combined flight at Locks 16/17 stand 0.6 km apart. Their published average lifts together total 23.1 m.",
+    "method": "Add the separate row for Lock 15 to the single combined row for Locks 16/17. Subtract their distances from Trenton to get the spacing.",
+    "question": "What is the sum of the published average lifts for Lock 15 and the 16/17 flight at Healey Falls?",
+    "options": [
+      "39.6 m",
+      "23.1 m",
+      "16.5 m",
+      "29.7 m"
+    ],
+    "answer": "23.1 m",
+    "record": "https://coolcode.ca/lockprofile/?station=15#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Healey Falls (15)",
+        "value": "58.2 km from Trenton, 6.6 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=15#explorer"
+      },
+      {
+        "label": "Healey Falls (16/17)",
+        "value": "58.8 km from Trenton, 16.5 m combined average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=16-17#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-hydraulic-pair",
+    "topic": "Canal engineering",
+    "title": "Equal length, different lifts",
+    "fact": "The Peterborough and Kirkfield hydraulic lift locks each list 42.4 m of usable length. Peterborough’s 19.8 m average lift exceeds Kirkfield’s 14.9 m by 4.9 m.",
+    "method": "Select the two hydraulic lift-lock rows, compare usable lengths, and subtract the smaller average lift from the larger.",
+    "question": "Peterborough and Kirkfield have equally long chambers. By how much do their published average lifts differ?",
+    "options": [
+      "0.4 m",
+      "4.9 m",
+      "7.3 m",
+      "1.9 m"
+    ],
+    "answer": "4.9 m",
+    "record": "https://coolcode.ca/lockprofile/?station=21#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Peterborough Lift Lock (21)",
+        "value": "42.4 m usable length, 19.8 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=21#explorer"
+      },
+      {
+        "label": "Kirkfield Lift Lock (36)",
+        "value": "42.4 m usable length, 14.9 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=36#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-single-lock-lift",
+    "topic": "Canal engineering",
+    "title": "Swift Rapids leads the conventional locks",
+    "fact": "At 14.3 m, Swift Rapids has the largest average lift among the 36 conventional single-lock entries on the main Trent–Severn route. Next is Glen Miller at 8.2 m.",
+    "method": "Rank main-route entries classed as conventional locks by average lift, excluding combined flights, hydraulic lift locks and the marine railway.",
+    "question": "Which conventional single lock on the main Trent–Severn route has the largest published average lift?",
+    "options": [
+      "Hagues Reach",
+      "Crowe Bay",
+      "Swift Rapids",
+      "Glen Miller"
+    ],
+    "answer": "Swift Rapids",
+    "record": "https://coolcode.ca/lockprofile/?station=43#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Swift Rapids (43)",
+        "value": "14.3 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=43#explorer"
+      },
+      {
+        "label": "Glen Miller (3)",
+        "value": "8.2 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=3#explorer"
+      },
+      {
+        "label": "Crowe Bay (14)",
+        "value": "7.6 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=14#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-vertical-transfers",
+    "topic": "Canal engineering",
+    "title": "A lock, another lock and a railway",
+    "fact": "At Couchiching, Swift Rapids and Big Chute, the listed vertical transfers total 38.2 m. That is the largest sum for three consecutive main-route Trent–Severn station entries.",
+    "method": "Add the magnitudes of the listed lifts or railway transfer for each consecutive trio. This measures total vertical movement in either direction.",
+    "question": "How much vertical movement do Couchiching, Swift Rapids and the Big Chute Marine Railway add up to?",
+    "options": [
+      "26.7 m",
+      "45.4 m",
+      "38.2 m",
+      "32.0 m"
+    ],
+    "answer": "38.2 m",
+    "record": "https://coolcode.ca/lockprofile/?station=42#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Couchiching (42)",
+        "value": "6.2 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=42#explorer"
+      },
+      {
+        "label": "Swift Rapids (43)",
+        "value": "14.3 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=43#explorer"
+      },
+      {
+        "label": "Big Chute Marine Railway (44)",
+        "value": "17.7 m vertical railway transfer",
+        "url": "https://coolcode.ca/lockprofile/?station=44#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-lift-ratio",
+    "topic": "Canal engineering",
+    "title": "Eighteen Lovesick lifts fit into Peterborough’s",
+    "fact": "The chart gives Lovesick an average lift of 1.1 m. At 19.8 m, Peterborough’s average lift is 18 times as large, comparing the smallest and largest main-route lock entries.",
+    "method": "Find the smallest and largest reported average lifts among main-route lock entries, then divide the larger published value by the smaller.",
+    "question": "How many average lifts at Lovesick equal one at Peterborough using Parks Canada’s charted figures?",
+    "options": [
+      "9",
+      "24",
+      "12",
+      "18"
+    ],
+    "answer": "18",
+    "record": "https://coolcode.ca/lockprofile/?station=30#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Lovesick (30)",
+        "value": "1.1 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=30#explorer"
+      },
+      {
+        "label": "Peterborough Lift Lock (21)",
+        "value": "19.8 m average lift",
+        "url": "https://coolcode.ca/lockprofile/?station=21#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-usable-length-range",
+    "topic": "Canal engineering",
+    "title": "Two stations share the longest usable length",
+    "fact": "Bobcaygeon and Couchiching both list 47.2 m of usable lock length. That is 21.6 m longer than Port Severn, the shortest main-route Trent–Severn lock at 25.6 m.",
+    "method": "Compare usable lengths of every main-route lock row and retain both stations tied at the maximum. Subtract the minimum from the maximum.",
+    "question": "Which two main-route Trent–Severn locks are tied for the greatest usable length?",
+    "options": [
+      "Peterborough and Kirkfield",
+      "Bobcaygeon and Couchiching",
+      "Trenton and Hastings",
+      "Rosedale and Youngs Point"
+    ],
+    "answer": "Bobcaygeon and Couchiching",
+    "record": "https://coolcode.ca/lockprofile/?station=32#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Bobcaygeon (32)",
+        "value": "47.2 m usable length",
+        "url": "https://coolcode.ca/lockprofile/?station=32#explorer"
+      },
+      {
+        "label": "Couchiching (42)",
+        "value": "47.2 m usable length",
+        "url": "https://coolcode.ca/lockprofile/?station=42#explorer"
+      },
+      {
+        "label": "Port Severn (45)",
+        "value": "25.6 m usable length",
+        "url": "https://coolcode.ca/lockprofile/?station=45#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-chamber-length-run",
+    "topic": "Canal engineering",
+    "title": "A chamber length that holds through Hastings",
+    "fact": "From Trenton through Hastings, 16 successive main-route station entries list the same 46.9 m usable length. The next entry, Scotts Mills, lists 37.2 m.",
+    "method": "Group consecutive main-route rows with equal usable length and take the longest run. Count each combined flight once.",
+    "question": "Starting at Trenton, how many consecutive station entries have a usable length of 46.9 metres?",
+    "options": [
+      "16",
+      "18",
+      "8",
+      "12"
+    ],
+    "answer": "16",
+    "record": "https://coolcode.ca/lockprofile/?station=1#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Trenton (1)",
+        "value": "46.9 m usable length, 2.9 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=1#explorer"
+      },
+      {
+        "label": "Hastings (18)",
+        "value": "46.9 m usable length, 82.3 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=18#explorer"
+      },
+      {
+        "label": "Scotts Mills (19)",
+        "value": "37.2 m usable length, 142.8 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=19#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-common-width",
+    "topic": "Canal engineering",
+    "title": "Three exceptions to the usual width",
+    "fact": "On the Trent–Severn main route, 38 of 41 station entries list a width of 9.7 m. Kirkfield Lift Lock, the Big Chute railway carriage and Port Severn are the three exceptions.",
+    "method": "Count the published minimum width in each main-route row, including the railway carriage. Retain every exception to the most common width.",
+    "question": "What width appears in 38 of the 41 main-route Trent–Severn station entries?",
+    "options": [
+      "7.0 m",
+      "10.1 m",
+      "9.7 m",
+      "7.3 m"
+    ],
+    "answer": "9.7 m",
+    "record": "https://coolcode.ca/lockprofile/?station=1#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Trenton (1)",
+        "value": "9.7 m minimum width",
+        "url": "https://coolcode.ca/lockprofile/?station=1#explorer"
+      },
+      {
+        "label": "Kirkfield Lift Lock (36)",
+        "value": "10.1 m minimum width",
+        "url": "https://coolcode.ca/lockprofile/?station=36#explorer"
+      },
+      {
+        "label": "Big Chute Marine Railway (44)",
+        "value": "7.3 m carriage width",
+        "url": "https://coolcode.ca/lockprofile/?station=44#explorer"
+      },
+      {
+        "label": "Port Severn (45)",
+        "value": "7.0 m minimum width",
+        "url": "https://coolcode.ca/lockprofile/?station=45#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-midpoint",
+    "topic": "Canal engineering",
+    "title": "Buckhorn sits near the station-to-station midpoint",
+    "fact": "The halfway mark between the charted positions of Trenton and Port Severn stations is 195.0 km from Trenton. Buckhorn, at 194.2 km, is the closest main-route station.",
+    "method": "Average the first and last station kilometre marks, then pick the main-route station with the smallest absolute difference from that midpoint.",
+    "question": "Which main-route Trent–Severn station sits closest to halfway between the Trenton and Port Severn station markers?",
+    "options": [
+      "Buckhorn",
+      "Burleigh Falls",
+      "Lakefield",
+      "Bobcaygeon"
+    ],
+    "answer": "Buckhorn",
+    "record": "https://coolcode.ca/lockprofile/?station=31#explorer",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Buckhorn (31)",
+        "value": "194.2 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=31#explorer"
+      },
+      {
+        "label": "Trenton (1)",
+        "value": "2.9 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=1#explorer"
+      },
+      {
+        "label": "Port Severn (45)",
+        "value": "387.1 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=45#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-branch-clearance",
+    "topic": "Canal engineering",
+    "title": "The Port Perry branch has the lower charted clearance",
+    "fact": "The lowest numeric bridge clearance listed for normal navigation-season water levels is 3.7 m on the Port Perry branch, shared by Rainbow Foot Bridge and Scugog Bridge (Hwy. 7). That is 3.0 m below the main-route minimum of 6.7 m.",
+    "method": "Compare the minimum of the 6 numeric branch entries with the minimum of the 38 numeric main-route entries. Bridges without numeric clearance are excluded.",
+    "question": "By how much does the lowest listed Port Perry branch clearance fall below the lowest numeric main-route clearance?",
+    "options": [
+      "0.7 m",
+      "4.5 m",
+      "1.8 m",
+      "3.0 m"
+    ],
+    "answer": "3.0 m",
+    "record": "https://coolcode.ca/lockprofile/#records",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Rainbow Foot Bridge",
+        "value": "3.7 m clearance at km 252.4",
+        "url": "https://coolcode.ca/lockprofile/#records"
+      },
+      {
+        "label": "Scugog Bridge (Hwy. 7)",
+        "value": "3.7 m clearance at km 256.0",
+        "url": "https://coolcode.ca/lockprofile/#records"
+      },
+      {
+        "label": "Glen Miller Bridge",
+        "value": "6.7 m clearance at km 6.0",
+        "url": "https://coolcode.ca/lockprofile/#records"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-highest-bridge-clearance",
+    "topic": "Canal engineering",
+    "title": "The bridge at km 1.4 stands apart",
+    "fact": "Parks Canada lists 13.2 m of clearance at normal navigation-season water levels for the C.P.R. Bridge at km 1.4. It is 3.8 m above the next-highest numeric main-route clearance, shared by two bridges.",
+    "method": "Rank all main-route bridges with published numeric clearances and subtract the second-highest distinct value from the highest.",
+    "question": "What clearance does the main-route C.P.R. Bridge at km 1.4 have at normal navigation-season water levels?",
+    "options": [
+      "13.2 m",
+      "8.5 m",
+      "9.4 m",
+      "6.7 m"
+    ],
+    "answer": "13.2 m",
+    "record": "https://coolcode.ca/lockprofile/#records",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "C.P.R. Bridge",
+        "value": "13.2 m clearance at km 1.4",
+        "url": "https://coolcode.ca/lockprofile/#records"
+      },
+      {
+        "label": "Burleigh Falls Bridge",
+        "value": "9.4 m clearance at km 181.7",
+        "url": "https://coolcode.ca/lockprofile/#records"
+      },
+      {
+        "label": "Couchiching Lock Bridge",
+        "value": "9.4 m clearance at km 337.8",
+        "url": "https://coolcode.ca/lockprofile/#records"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  },
+  {
+    "id": "locks-fenelon-crossings",
+    "topic": "Canal engineering",
+    "title": "Two bridges, one kilometre mark",
+    "fact": "At Fenelon Falls station’s km 247.2, Parks Canada lists the Lock #34 Foot Bridge at 7.3 m clearance and Fenelon Falls Bridge at 7.8 m. Their normal navigation-season clearances differ by 0.5 m.",
+    "method": "Match main-route bridge rows to Lock 34 by their published distance from Trenton, then subtract their clearances.",
+    "question": "At Fenelon Falls, how much do the listed clearances of the two bridges at km 247.2 differ?",
+    "options": [
+      "1.0 m",
+      "0.2 m",
+      "0.5 m",
+      "1.5 m"
+    ],
+    "answer": "0.5 m",
+    "record": "https://coolcode.ca/lockprofile/#records",
+    "source": "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data",
+    "publisher": "Parks Canada",
+    "evidence": [
+      {
+        "label": "Lock #34 Foot Bridge",
+        "value": "7.3 m clearance at km 247.2",
+        "url": "https://coolcode.ca/lockprofile/#records"
+      },
+      {
+        "label": "Fenelon Falls Bridge",
+        "value": "7.8 m clearance at km 247.2",
+        "url": "https://coolcode.ca/lockprofile/#records"
+      },
+      {
+        "label": "Fenelon Falls (34)",
+        "value": "247.2 km from Trenton",
+        "url": "https://coolcode.ca/lockprofile/?station=34#explorer"
+      }
+    ],
+    "snapshot": "Trent–Severn navigation chart · 2026-06-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/lockprofile/3cbfc5ca171d1c343b1b128f88e1fcb9affb1dea/web/data/route.json"
+  }
+]
