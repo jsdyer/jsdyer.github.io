@@ -7,6 +7,10 @@ import threading
 from playwright.sync_api import sync_playwright
 from archive_shelf_browser import check_archive_shelf
 from community_browser import check_community
+from print_browser import check_print
+from webring_browser import check_webring
+from modes_browser import check_modes
+from retro_browser import check_retro
 from facts_browser import check_facts
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
@@ -160,6 +164,10 @@ def main():
             check_featured(browser, url)
             check_home_preview(browser, url)
             check_community(browser, url)
+            check_webring(browser, url)
+            check_modes(browser, url)
+            check_retro(browser, url)
+            check_print(browser, url)
             check_new_home_exhibits(browser, url)
             check_selected_exhibits(browser, url)
             check_home_sources(browser, url)

@@ -27,6 +27,11 @@
   {{EXHIBIT_STYLES}}
 {{VISUAL_STYLE}}
   <link rel="stylesheet" href="./assets/catalogue.css">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode updates" href="https://coolcode.ca/v2/news/feed.xml">
+  <link rel="stylesheet" href="./assets/retro.css">
+  <link rel="stylesheet" href="./assets/polls.css">
+  <script defer src="./assets/retro.js"></script>
+  <script defer src="./assets/polls.js"></script>
   <script defer src="./assets/exhibits.js"></script>
   <script defer src="./assets/desk.js"></script>
   {{EXHIBIT_SCRIPTS}}
@@ -38,10 +43,12 @@
   <div class="frame">
     <header class="mast">
       <a class="brand" href="#top" aria-label="CoolCode.ca homepage preview"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/v2/community/">Community</a><a class="nav-notes" href="https://coolcode.ca/field-notes/">Field Notes</a></nav>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/v2/community/">Community</a><a href="#around">Around the site</a><a href="/v2/site-map/">Site map</a></nav>
       <span class="visibility">Unlisted preview</span>
     </header>
     <main id="main">
+      <div class="trial-strip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture>
+        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/webring/">Webring</a><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a></nav></div>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
@@ -191,15 +198,46 @@
       </section>
       <div class="conversation"><span>Have a question or an idea?</span>
         <a id="discuss-view" href="/v2/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a>
-        <small>Community preview · Saved in this browser</small></div>
+        <button type="button" data-print>Print visual</button><small>Community preview · Saved in this browser</small></div>
       <section id="visual-tools" class="shelf" aria-labelledby="shelf-title">
         <div class="shelf-heading"><h2 id="shelf-title">A closer look</h2><a href="https://coolcode.ca/topics/visual-data-tools/">View the gallery</a></div>
         <div class="visual-row"><a class="visual-card" href="https://coolcode.ca/torontofireplates/results/front-street-rail-yards/"><img src="./assets/photos/torontofireplates.webp" alt="" width="480" height="270"><span class="visual-text"><small>Toronto · Fire insurance maps</small><h3>Toronto’s rail yards, 1884 and 1890</h3></span></a>
 <a class="visual-card" href="https://coolcode.ca/weatherarchive/weather-loom/"><img src="./assets/photos/weatherarchive.webp" alt="" width="480" height="270"><span class="visual-text"><small>Halifax Stanfield · Weather</small><h3>25 winters at one station</h3></span></a>
 <a class="visual-card" href="https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&amp;b=Saskatchewan%2FMoose+Jaw&amp;year=2024-2025"><img src="./assets/photos/prairiegrain.webp" alt="" width="480" height="270"><span class="visual-text"><small>Saskatchewan · Grain deliveries</small><h3>Saskatoon vs. Moose Jaw</h3></span></a></div>
       </section>
+      <section class="retro-desk" id="around" aria-labelledby="around-title">
+        <h2 id="around-title">Around CoolCode</h2>
+        <div class="retro-grid">
+          <section class="retro-card"><h3>What’s new</h3>{{NEWS}}
+            <div class="retro-links"><a href="/v2/news/">All updates →</a><a class="rss-chip" href="/v2/news/feed.xml">RSS</a></div>
+          </section>
+          <section class="retro-card weekly"><h3>Site of the week</h3><small id="week-date">A new pick every Monday</small>
+            <h4><a id="week-site" href="/directory/">Canadian Data &amp; Community Directory</a></h4>
+            <p id="week-copy">Explore independent projects, archives and public resources.</p>
+            <div class="retro-links"><a id="week-record" href="/directory/">Directory entry →</a><a href="/directory/">All {{SITE_COUNT}} sites</a></div>
+          </section>
+          <section class="retro-card poll-card" id="poll"><h3>Community poll</h3><div data-featured-poll></div><noscript>Enable JavaScript to try a browser-local vote.</noscript></section>
+          <section class="retro-card stats" id="site-stats"><h3>Site stats</h3>
+            <a class="digits" id="counter" href="#count-note" aria-label="1,730 recorded page views">001730</a>
+            <p id="count-note">Recorded page views · 19 Nov – 2 Dec 2026 UTC (saved total)</p>
+            <small>Includes repeat views on participating pages. This preview adds no hits. <a href="/about/">How counting works</a>.</small>
+            <div class="totals"><a href="#directory"><b>{{COUNT}}</b> tools</a><a href="/facts/"><b>{{FACT_COUNT}}</b> facts</a><a href="#top"><b>{{VISUAL_COUNT}}</b> visuals here</a></div>
+          </section>
+          <section class="retro-card badge-card"><h3>Link to us</h3>
+            <p>Put a little piece of CoolCode on your homepage.</p>
+            <a class="badge-row" href="/v2/link/"><img width="88" height="31" src="/v2/link/buttons/canada.png" alt="Made in Canada"><img width="88" height="31" src="/v2/link/buttons/no-ads.png" alt="No ads"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/curiosity.png"><img width="88" height="31" src="/v2/link/buttons/curiosity.gif" alt="Best viewed with curiosity"></picture></a>
+            <a href="/v2/link/">Get the buttons and HTML →</a>
+          </section>
+          <section class="retro-card ring-card"><h3>Canadian Webring</h3>
+            <p>Take a trip around six CoolCode projects. Try the ring before we invite other Canadian sites.</p>
+            <div class="retro-links"><a href="/v2/webring/">Take a spin →</a><a href="/v2/webring/#join">How to join</a></div>
+          </section>
+        </div>
+        <script type="application/json" id="weekly-sites">{{SITES}}</script>
+      </section>
       <section id="directory" class="dir" aria-labelledby="directory-heading">
   <div class="dir-heading"><h2 id="directory-heading" tabindex="-1">Tool directory</h2>
+    <button type="button" data-print="directory">Print these tools</button>
     <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{COUNT}} tools</p>
   </div>
   <div class="dir-controls" id="directory-controls" hidden>

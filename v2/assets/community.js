@@ -15,6 +15,8 @@
     ['lake', 'Tool idea', 'Put two lake profiles side by side',
       'Could we line up oxygen readings by depth and flag samples taken in different months? That would help when comparing Lake Banook with Kearney Lake.', 'view:lakes'],
   ].map(([id, kind, title, body, attachment]) => ({id, kind, title, body, attachment, example:true}));
+  const polls = window.coolCodePolls;
+  examples.unshift(polls.featured);
   const empty = () => ({posts:[], replies:{}, saved:[], votes:[], nickname:""});
   let state = empty(), snapshot = null;
   const warn = () => {
@@ -85,14 +87,29 @@
   }
   $('lookup').oninput = () => fillChoices(attachment.value);
   attachment.onchange = hint;
-  function compose(post = null, link = '') {
+  const choicesInput = $('poll-options');
+  function setKind() {
+    const poll = $('kind').value === 'Poll';
+    $('subject-label').textContent = poll ? 'Poll question' : 'Title';
+    $('message-label').textContent = poll ? 'Add context (optional)' : 'What would you like to discuss?';
+    $('message').required = !poll;
+    $('message').setCustomValidity('');
+    $('poll-options-label').hidden = choicesInput.disabled = !poll;
+    choicesInput.required = poll;
+    choicesInput.setCustomValidity('');
+  }
+  $('kind').onchange = setKind;
+  choicesInput.oninput = () => choicesInput.setCustomValidity('');
+  function compose(post = null, link = '', kind = 'Question') {
     $('compose').reset();
     for (const id of ['subject','message']) $(id).setCustomValidity('');
     $('compose').dataset.edit = post?.id || '';
     $('compose-title').textContent = post ? 'Edit discussion' : 'Start a discussion';
     $('author').value = post ? post.author || '' : state.nickname;
     $('subject').value = post?.title || '';
-    $('kind').value = post?.kind || 'Question';
+    $('kind').value = post?.kind || kind;
+    choicesInput.value = (post?.options || []).join('\n');
+    setKind();
     $('message').value = post?.body || '';
     fillChoices(post?.attachment || link);
     dialog.showModal();
@@ -100,6 +117,7 @@
   }
   $('cancel').onclick = () => dialog.close();
   $('start').onclick = () => compose();
+  $('start-poll').onclick = () => compose(null, '', 'Poll');
   function required(input) {
     input.setCustomValidity(input.value.trim() ? '' : 'Enter some text.');
     input.oninput = () => input.setCustomValidity('');
@@ -107,9 +125,22 @@
   }
   $('compose').onsubmit = event => {
     event.preventDefault();
-    if (!required($('subject')) || !required($('message'))) return;
+    const poll = $('kind').value === 'Poll';
+    if (!required($('subject')) || (!poll && !required($('message')))) return;
+    const options = poll ? choicesInput.value.split('\n').map(s => s.trim()).filter(Boolean) : [];
+    if (poll) {
+      const unique = new Set(options.map(s => s.normalize('NFC').toLowerCase()));
+      if (options.length < 2 || options.length > 6 || options.some(s => s.length > 80) || unique.size !== options.length) {
+        choicesInput.setCustomValidity('Enter 2 to 6 different choices, each up to 80 characters.');
+        choicesInput.reportValidity();
+        return;
+      }
+    }
     const old = state.posts.find(p => p.id === $('compose').dataset.edit);
     const post = old || {id:crypto.randomUUID(), created:new Date().toISOString()};
+    if (old?.options?.length && (old.title !== $('subject').value.trim() ||
+        JSON.stringify(old.options) !== JSON.stringify(options))) polls.reset([old.id]);
+    post.options = options;
     post.author = $('author').value.trim();
     if (!old) state.nickname = post.author;
     Object.assign(post, {title:$('subject').value.trim(), body:$('message').value.trim(),
@@ -165,7 +196,8 @@
     if (!post.example) summary.append(byline(post));
     summary.append(count);
     const content = el('div', '', 'content-body');
-    content.append(el('p', post.body, 'message'));
+    if (post.body) content.append(el('p', post.body, 'message'));
+    if (post.options?.length) content.append(polls.ballot(post));
     if (item) {
       const source = el('div', '', 'source');
       const link = el('a', item[0] + ' →');
@@ -182,6 +214,7 @@
         if (!confirm('Delete this discussion and its replies from this preview?')) return;
         state.posts = state.posts.filter(p => p !== post);
         delete state.replies[post.id];
+        if (post.options?.length) polls.reset([post.id]);
         for (const field of ['saved','votes']) state[field] = state[field].filter(id => id !== post.id);
         persist();
         render();
@@ -251,7 +284,7 @@
         (kind === 'Mine' && !post.example);
       const replies = (state.replies[post.id] || []).flatMap(reply => [reply.author || 'Guest', reply.body]);
       const text = [post.title,post.body,post.kind,post.example ? '' : post.author || 'Guest',
-        ...(items[post.attachment] || []),...replies];
+        ...(post.options || []),...(items[post.attachment] || []),...replies];
       const visible = include && matches(text.join(' '), query);
       $('thread-' + post.id).hidden = !visible;
       if (visible) count++;
@@ -275,6 +308,7 @@
   $('join').onclick = () => openPost('ice');
   $('clear').onclick = () => {
     if (!confirm('Remove your remembered name, preview discussions, replies, saved threads and votes from this browser?')) return;
+    polls.reset(posts().filter(post => post.options?.length).map(post => post.id));
     state = empty();
     $('compose').reset();
     try { localStorage.removeItem(key); snapshot = null; } catch { warn(); }
@@ -283,7 +317,12 @@
     $('heading').focus();
   };
   render();
-  for (const id of ['start','join','board']) $(id).hidden = false;
+  for (const id of ['start','start-poll','join','board']) $(id).hidden = false;
+  const openFeatured = () => {
+    if (location.hash === '#thread-poll') openPost(polls.featured.id);
+  };
+  addEventListener('hashchange', openFeatured);
+  openFeatured();
   const view = 'view:' + new URLSearchParams(location.search).get('view');
   if (items[view]) {
     history.replaceState(null, '', location.pathname);

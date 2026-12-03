@@ -29,7 +29,7 @@ def write_community(preview, root, tools, exhibits, save_versioned):
                    f'<meter aria-label="{escape(label)}, days" min="0" max="{peak}" value="{days}"></meter></div>'
                    for label, days in spans)
     html = (root / "templates/community-preview.html").read_text()
-    for name in ("home.css", "community.css", "community.js"):
+    for name in ("home.css", "community.css", "community.js", "polls.css", "polls.js"):
         asset = save_versioned(name, (root / "v2/assets" / name).read_bytes())
         html = html.replace("../assets/" + name, "../assets/" + asset)
     data = json.dumps(items, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")

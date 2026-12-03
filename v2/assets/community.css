@@ -66,3 +66,5 @@ fieldset{min-width:0;border:1px solid var(--rule);border-radius:.5rem;padding:0 
 .byline time,.name-help,#name-help{font-size:.85rem;color:var(--muted)}
 .name-help,#name-help{margin:.3rem 0 .9rem}
 .reply-name{max-width:24rem}
+#start-poll{margin-top:.6rem}
+#poll-help{display:block;margin-top:.35rem;color:var(--muted);font-size:.86rem;font-weight:400}

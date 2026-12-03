@@ -1,0 +1,24 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../services/preview-counter/worker.mjs';
+
+test('counter exposes only the aggregate, caches it and accepts no query or writes', async () => {
+  let cached, reads = 0;
+  globalThis.caches = {default:{match:async () => cached?.clone(), put:async (_,r) => {cached=r;}}};
+  const totals = {first:'2026-11-19',last:'2026-12-02',views:1730};
+  const env = {COUNTS:{prepare(sql){
+    assert.match(sql,/^SELECT MIN\(day\).*SUM\(total\).*FROM counts WHERE type='pageview'$/);
+    reads++;
+    return {first:async () => ({...totals,other:'must stay private'})};
+  }}};
+  const get = (path,method='GET') => worker.fetch(new Request('https://example.org'+path,{method}),env,{waitUntil(){}});
+  for (const path of ['/','/total?day=1','/admin/stats']) assert.equal((await get(path)).status,404);
+  assert.equal((await get('/total','POST')).status,404);
+  assert.equal(reads,0);
+  for (let i=0;i<2;i++) assert.deepEqual(await (await get('/total')).json(),totals);
+  assert.equal(reads,1);
+  cached = null;
+  env.COUNTS = null;
+  assert.equal((await get('/total')).status,503);
+  delete globalThis.caches;
+});

@@ -1,0 +1,150 @@
+/* Keep the dark sky, map plates, shallow water and other colour-coded
+   graphics intact. Surrounding text and evidence print on white paper. */
+@page { margin: 13mm 14mm; }
+@media print {
+  :root, body, .frame, main {
+    color-scheme: light !important;
+    background: white !important;
+    color: #172921 !important;
+    font: 10.5pt/1.42 Arial, sans-serif !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  /* Keep buttons that encode data, such as licence years and gift ribbons. */
+  .skip, .mast, body footer, nav, dialog, dialog::backdrop, form, textarea,
+  .trial-strip, .finder, .dd-nav, .conversation, #visual-tools, .retro-desk, .dir-controls,
+  #directory-pager, #board .toolbar label, #board .bottom, #board #status,
+  [data-no-print], [data-print], [hidden]:not([data-paper-label]),
+  button:not(.data-desk button,.cc-poll-choices button,#gallery button),
+  #dd-play, #lh-play, #sf-prev, #sf-next, #pb-back, #pb-next, #dd-map-help,
+  input, [data-print-scope] select, .dd-proof details:not([open]) {
+    display: none !important;
+  }
+  /* The native print command also works without any script. */
+  html:not([data-print-scope=both],[data-print-scope=directory]) #directory,
+  html[data-print-scope=directory] .hero { display: none !important; }
+  html[data-print-scope=both] #directory { break-before: page; }
+  .hero, .dir-results, .welcome, .toolbar, .dir-heading, .shelf, #board {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+  }
+  main::before {
+    content: 'CoolCode.ca';
+    display: block;
+    font: bold 15pt Arial, sans-serif;
+    letter-spacing: -.035em;
+    border-bottom: .7pt solid #86978d;
+    margin-bottom: .2rem;
+  }
+  html [data-paper-label][hidden] { display: block !important; }
+  .paper-stamp { font-size: 9pt; color: #405448; margin-bottom: .9rem; }
+  .paper-choice { margin: .2rem 0; font-weight: bold; overflow-wrap: anywhere; }
+  h1, h2, h3, summary { break-after: avoid; }
+  .hero h1, main h1, .dir-heading h2 {
+    font: bold 22pt/1.12 Arial, sans-serif !important;
+    letter-spacing: -.035em !important;
+    margin: .5rem 0 .8rem !important;
+    color: #172921 !important;
+  }
+  main h1 em { font: inherit !important; color: inherit !important; }
+  .hero-copy .intro { display: none; }
+  .data-desk {
+    isolation: auto;
+    overflow: visible !important;
+    border-radius: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .data-desk :is(figure,svg,.dd-face,.sf-street), .dir-card, .reply, .source, .spotlight {
+    break-inside: avoid;
+  }
+  .data-desk .dd-proof {
+    padding: .75rem 0 0 !important;
+    break-inside: avoid;
+    font-size: 10pt;
+  }
+  .data-desk .dd-proof, .data-desk .dd-proof :is(h3,h4,p,a,summary,span,b,strong,li,details) {
+    color: #172921 !important;
+    background: white !important;
+  }
+  .data-desk .dd-proof-links { display: block; }
+  .data-desk .dd-proof-links a:not([hidden]) { display: block; margin: .35rem 0; }
+  /* A paper copy still has traceable evidence when scripts are off. */
+  html:not([data-print-scope]) .dd-proof a[href]::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+    font-size: 8.5pt;
+  }
+  a[data-paper-url] { overflow-wrap: anywhere; }
+  a[data-paper-url]::after {
+    content: attr(data-paper-url);
+    display: block;
+    color: inherit;
+    font: 8.5pt/1.35 Arial, sans-serif;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+  }
+  p a[data-paper-url]::after, .wander a[data-paper-url]::after {
+    content: " (" attr(data-paper-url) ")";
+    display: inline;
+  }
+  .ring-intro, .ring-intro ~ .section { padding: .8rem 0; }
+  .ring-intro ~ .section p { max-width: none; }
+  .ring-intro ~ #stops #list { margin: .4rem 0; }
+  .ring-intro ~ #stops #list li { padding: .25rem 0; }
+  .ring-intro ~ #stops #list p { margin: 0; }
+  .ring-intro ~ #stops #list li::before { float: left; margin-right: .75rem; line-height: 1.9; }
+  #list a[data-paper-url]::after { content: " (" attr(data-paper-url) ")"; display: inline; }
+  #rg-bars { margin-bottom: .3rem; }
+  .paper-years { font-size: 9pt; }
+  .data-desk .dd-proof :is(table,th,td) { color: inherit !important; background: white !important; }
+  .data-desk .dd-proof-links a { break-inside: avoid; }
+  .data-desk .dd-proof:has(details[open]) { break-inside: auto; }
+  #directory { margin: 0; padding: 0; border: 0; }
+  article { break-inside: avoid; }
+  .cc-map #map-label, .cc-map a[href="#top"] { display: none !important; }
+  .cc-map section { padding: .35rem 0; margin: 0; }
+  .cc-map section h2 { font: bold 14pt/1.2 Arial, sans-serif; margin: .3rem 0; }
+  .cc-map section ul {
+    display: block !important;
+    columns: 2;
+    column-gap: 2rem;
+    margin: .3rem 0;
+    list-style: none;
+    padding: 0;
+  }
+  .cc-map section li { break-inside: avoid; padding: 0; margin: 0 0 .32rem; line-height: 1.2; }
+  .data-desk .dd-proof table { width: 100%; font-size: 9.5pt; line-height: 1.24; }
+  .data-desk .dd-proof :is(th,td) { padding: .13rem .35rem; }
+  .data-desk .dd-proof tr { break-inside: avoid; }
+  .welcome:has(+ #board details[open]:not([hidden])) .spotlight { display: none; }
+  .welcome .privacy { font-size: 9pt; }
+  #directory .dir-card { padding: .55rem 0; }
+  #directory .dir-card h3 { font-size: 13pt; }
+  #directory :is(h2,h3,p,a,span,li), #board :is(h2,p,a,span,details,summary,.source,.reply) {
+    color: #172921 !important; background: white !important;
+  }
+  .spotlight { margin: 1rem 0; print-color-adjust: exact; }
+  #board:has(details[open]:not([hidden])) details:not([open]) { display:none !important; }
+  #board details { border: none; border-top: .7pt solid #86978d; }
+  #board[hidden] { display: none !important; }
+  #board summary { padding: .38rem 0; break-inside: avoid; }
+  #board summary strong { font-size: 12pt; margin: .15rem 0; }
+  #board summary::after { display: none; }
+  #board .content-body { max-width: none; }
+  body:has(dialog[open]) { overflow: visible !important; }
+  dialog::backdrop { background: transparent !important; }
+}

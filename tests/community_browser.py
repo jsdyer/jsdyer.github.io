@@ -5,6 +5,7 @@ from playwright.sync_api import expect
 
 
 def check_community(browser, base):
+    check_polls(browser, base)
     context = browser.new_context(viewport={"width": 320, "height": 800})
     page = context.new_page()
     errors, requests = [], []
@@ -122,5 +123,58 @@ def check_community(browser, base):
             assert "CommunityPreviewTest" not in url and "MyLocalReplyTest" not in url, url
             assert author not in url and responder not in url, url
         assert not errors, errors
+    finally:
+        context.close()
+
+
+def check_polls(browser, base):
+    context = browser.new_context(viewport={"width": 320, "height": 820})
+    page = context.new_page()
+    writes, errors = [], []
+    context.on("request", lambda r: writes.append(r.url) if r.method != "GET" else None)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    try:
+        page.goto(base + "/v2/")
+        featured = page.locator("[data-featured-poll]")
+        expect(featured.locator(".cc-poll-status")).to_contain_text("0 local votes")
+        featured.get_by_role("button", name="Personal homepages").click()
+        expect(featured.locator(".cc-poll-status")).to_contain_text("1 local vote")
+        href = featured.get_by_role("link", name="Discuss this poll").get_attribute("href")
+        board = context.new_page()
+        board.goto(base + href)
+        board.on("pageerror", lambda e: errors.append(str(e)))
+        poll = board.locator("#thread-poll[open]")
+        expect(poll.locator('.cc-poll [aria-pressed=true]')).to_have_count(1)
+        expect(poll.locator(".cc-poll [aria-pressed=true]")).to_contain_text("Personal homepages")
+        poll.get_by_role("button", name="Message boards").click()
+        expect(featured.locator('.cc-poll [aria-pressed=true]')).to_contain_text("Message boards")
+        poll.get_by_role("button", name="Withdraw vote").click()
+        expect(featured.locator(".cc-poll-status")).to_contain_text("0 local votes")
+        poll.get_by_role("button", name="Webrings and link pages").click()
+
+        board.get_by_role("button", name="Start a poll", exact=True).click()
+        board.locator("#subject").fill("Where should we look next?")
+        board.locator("#poll-options").fill("Yukon\nyukon")
+        board.get_by_role("button", name="Save discussion").click()
+        assert not board.locator("#poll-options").evaluate("(x) => x.checkValidity()")
+        board.locator("#poll-options").fill("Yukon\nNova Scotia\nNunavut")
+        board.get_by_role("button", name="Save discussion").click()
+        mine = board.locator("details[open]:not(#thread-poll)")
+        mine.get_by_role("button", name="Nunavut").click()
+        assert board.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        board.reload()
+        board.locator("#filter").select_option("Poll")
+        board.locator("#search").fill("Nunavut")
+        board.get_by_text("Where should we look next?", exact=True).click()
+        expect(mine.locator(".cc-poll [aria-pressed=true]")).to_contain_text("Nunavut")
+        mine.get_by_role("button", name="Edit", exact=True).click()
+        board.locator("#poll-options").fill("Yukon\nNova Scotia\nManitoba")
+        board.get_by_role("button", name="Save discussion").click()
+        expect(mine.locator(".cc-poll-status")).to_contain_text("0 local votes")
+        board.once("dialog", lambda d: d.accept())
+        board.get_by_role("button", name="Clear preview data").click()
+        expect(featured.locator(".cc-poll-status")).to_contain_text("0 local votes")
+        assert not errors, errors
+        assert not writes, writes
     finally:
         context.close()

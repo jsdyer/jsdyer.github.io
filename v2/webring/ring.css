@@ -1,0 +1,66 @@
+[hidden]{display:none!important}
+.frame{max-width:1130px}
+.mast,.mast nav{flex-wrap:wrap}
+.mast{padding-block:1rem}
+h1,h2,h3,p{margin:0}
+p+p{margin-top:.9rem}
+.eyebrow{font:650 .78rem/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ring-intro,.pair,.console{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,4vw,3.2rem)}
+.ring-intro{padding:clamp(1.8rem,4vw,3.2rem) 0;align-items:center}
+h1{margin-top:.6rem;font-size:clamp(2.5rem,5vw,4.5rem);line-height:1;letter-spacing:-.028em}
+h1 em{font:italic 400 1.1em/1 var(--display);letter-spacing:-.02em}
+h2{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.15;letter-spacing:-.02em;margin:.25rem 0 .75rem}
+.console{grid-template-columns:minmax(215px,.85fr) minmax(0,1.15fr);align-items:center;background:#123e35;color:#f7f7e7;border-radius:1rem;padding:clamp(.95rem,3vw,2.2rem);margin-bottom:2rem}
+.dial{width:min(100%,320px);aspect-ratio:1;position:relative;margin:auto}
+.dial svg{width:100%;height:100%}
+button,select,textarea{font:inherit;color:inherit;background:var(--card,var(--paper));border:1px solid var(--muted);border-radius:.35rem;min-height:42px;padding:.5rem .75rem}
+button{cursor:pointer;font-weight:650}
+button:hover{box-shadow:inset 0 0 0 1px currentColor}
+#nodes button{position:absolute;transform:translate(-50%,-50%);width:clamp(42px,5vw,56px);aspect-ratio:1;border:2px solid #aac8b8;border-radius:50%;background:#174c40;color:#f7f7e7;padding:0;font:700 1rem var(--mono)}
+#nodes [aria-current=true]{color:#153d37;background:#ddf698;border-color:#ddf698;box-shadow:0 0 0 4px #123e35,0 0 0 6px #ddf698}
+.console :focus-visible{outline-color:#ffb498}
+.screen{max-width:30rem}
+.screen h2{font-size:clamp(2rem,4vw,3rem);margin-top:.6rem}
+.screen .eyebrow,#visit{color:#ddf698}
+#visit,.invite{display:inline-block;margin-top:1rem;font-weight:700}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.4rem}
+.controls button{background:#f7f7e7;color:#153d37;border:2px outset #dbe2d6;border-radius:2px}
+.controls button:active{border-style:inset}
+.section{border-top:1px solid var(--rule);padding-block:2rem;scroll-margin-top:1rem}
+.section p{max-width:68ch}
+#list,.wander{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem 1rem;padding:0;list-style:none;margin:1.2rem 0 0}
+#list{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:stop}
+#list li,.builder{border:1px solid var(--rule);border-radius:.65rem;padding:1.1rem;background:var(--card,var(--paper))}
+#list li{display:flex;flex-direction:column;align-items:start;gap:.55rem;counter-increment:stop}
+#list li:before{content:'STOP ' counter(stop,decimal-leading-zero);font:650 .8rem var(--mono);color:var(--muted)}
+#list p{font-size:.94rem;margin-bottom:.5rem}
+#list button{margin-top:auto}
+#list li.current{outline:2px solid var(--accent,var(--ink));outline-offset:-2px}
+.builder{min-width:0}
+.builder label{font-weight:650}
+select,textarea{width:100%;margin:.35rem 0 .75rem}
+textarea{font: .84rem/1.5 var(--mono);resize:vertical}
+#sample{margin:.5rem 0 1rem}
+#status{font-size:.9rem}
+html[data-mode=classic] :is(.console,#list li,.builder){border-radius:0}
+@media(max-width:860px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:710px){
+ .ring-intro,.pair,.console,.wander{grid-template-columns:minmax(0,1fr)}
+ .dial{width:min(100%,233px)}
+ .controls{gap:.35rem}
+ .controls button{padding:.45rem;font-size:.91rem;flex:auto}
+ .mast{gap:.9rem}.mast nav{margin-left:0}
+}
+@media(max-width:500px){#list{grid-template-columns:minmax(0,1fr)}.invite{overflow-wrap:anywhere}}
+@media print{
+ #tour,#badge,.mast nav,footer,#list button,.skip{display:none!important}
+ .ring-intro,.pair,#list,.wander{display:block}
+ #list li{display:block;break-inside:avoid;padding:.45rem 0;border:none}
+ #list li.current{outline:none}
+ #list a:after,.wander a:after{content:' (coolcode.ca' attr(href) ')';font-size:9pt;overflow-wrap:anywhere}
+}
+.other-rings{margin-top:1.4rem}
+html[data-mode=classic] .console{border:4px inset #ddd;background:#0b2e32}
+html[data-mode=classic] :is(.controls,#list,.builder) button{color:#15152a;background:var(--chrome,#ddd);border:2px outset white;border-radius:0}
+html[data-mode=classic] :is(.controls,#list,.builder) button:active{border-style:inset}
+html[data-mode=classic] .builder :is(textarea,select){border:2px inset white;border-radius:0;color:#15152a;background:white}

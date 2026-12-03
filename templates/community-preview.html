@@ -10,6 +10,8 @@
   <link rel="icon" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/home.css">
   <link rel="stylesheet" href="../assets/community.css">
+  <link rel="stylesheet" href="../assets/polls.css">
+  <script defer src="../assets/polls.js"></script>
   <script defer src="../assets/community.js"></script>
 </head>
 <body>
@@ -26,6 +28,7 @@
         <h1>What did you <em>find?</em></h1>
         <p>Pick a name and join the conversation. No account or email needed. Ask a question, suggest a tool or share a discovery with a link to the data.</p>
         <button class="primary" id="start" hidden>Start a discussion</button>
+        <button id="start-poll" hidden>Start a poll</button>
         <p class="privacy" id="privacy" role="status">Practice space. Your changes stay in this browser profile. Nothing is posted publicly. Leave out personal or sensitive information.</p>
       </section>
       <aside class="spotlight" aria-labelledby="ice">
@@ -42,13 +45,13 @@
       <div class="toolbar"><h2 id="heading" tabindex="-1">Discussions</h2>
         <label>Search<input type="search" id="search" placeholder="Name, topic or tool" autocomplete="off"></label>
         <label>Show<select id="filter">
-          <option value="">All discussions</option><option>Question</option><option>Discovery</option>
+          <option value="">All discussions</option><option>Question</option><option>Poll</option><option>Discovery</option>
           <option>Tool idea</option><option>Data correction</option><option>Saved</option><option>Mine</option>
         </select></label>
       </div>
       <p id="status" role="status"></p>
       <div id="threads"></div>
-      <div class="bottom"><p>Examples are written for this preview. Replies, votes and corrections stay here. For a real correction, <a href="/report/">use the issue form</a>.</p>
+      <div class="bottom"><p>The featured poll shares your local vote with the V2 homepage. Examples are written for this preview. Replies, votes and corrections stay here. For a real correction, <a href="/report/">use the issue form</a>.</p>
         <button id="clear">Clear preview data</button></div>
     </section>
   </main>
@@ -58,9 +61,12 @@
     <div class="actions"><h2 id="compose-title">Start a discussion</h2><button id="cancel" type="button">Cancel</button></div>
     <label>Display name (optional)<input id="author" maxlength="40" autocomplete="off" placeholder="Guest" aria-describedby="name-help"></label>
     <p id="name-help">Use any nickname or leave this blank to post as Guest. Other people can use the same name. This browser remembers your latest choice.</p>
-    <label>Category<select id="kind"><option>Question</option><option>Discovery</option><option>Tool idea</option><option>Data correction</option></select></label>
-    <label>Title<input id="subject" required maxlength="120" autofocus></label>
-    <label>What would you like to discuss?<textarea id="message" required maxlength="3000" rows="4"></textarea></label>
+    <label>Category<select id="kind"><option>Question</option><option>Poll</option><option>Discovery</option><option>Tool idea</option><option>Data correction</option></select></label>
+    <label><span id="subject-label">Title</span><input id="subject" required maxlength="120" autofocus></label>
+    <label id="poll-options-label" hidden>Poll choices<textarea id="poll-options" rows="4" maxlength="600" placeholder="One answer per line" aria-describedby="poll-help" disabled></textarea>
+      <span id="poll-help">Enter 2 to 6 different answers, one per line. Each can have up to 80 characters. Editing the question or choices clears its local vote.</span>
+    </label>
+    <label><span id="message-label">What would you like to discuss?</span><textarea id="message" required maxlength="3000" rows="4"></textarea></label>
     <fieldset><legend>Attach something from CoolCode (optional)</legend>
       <label>Find a visual, tool or fact<input id="lookup" type="search" autocomplete="off" placeholder="Try Halifax or Planet Papers"></label>
       <label>Attachment<select id="attachment"></select></label><p id="hint"></p>

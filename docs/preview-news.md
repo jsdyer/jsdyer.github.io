@@ -1,0 +1,35 @@
+# Editing V2 news and RSS
+
+The [preview bulletin](https://coolcode.ca/v2/news/) and its three latest homepage
+headlines are built from two sources.
+
+* Add product announcements to [data/preview-news.json](../data/preview-news.json).
+  Give each release a short unique lowercase ID using letters, digits and hyphens,
+  the actual publication timestamp with a UTC offset, a headline, a plain-text
+  summary and a site path beginning with one slash. Use the public destination
+  readers should open. Keep the ID and timestamp when correcting a typo. Two
+  announcements can point to the same tool if each has its own ID.
+* Continue publishing new guides in [the existing Field Notes feed](../field-notes/feed.xml).
+  The next site build picks them up automatically with their original dates,
+  links and identifiers. There is no extra scheduler or database.
+
+The initial announcements use the timestamps of the catalogue changes
+10ca520, 3df53ac, 42424e3, 22b770c and 09e6850. Regenerating the site preserves
+those dates. Routine dataset checks never create announcements.
+
+| Subscription | URL |
+| --- | --- |
+| Everything | <https://coolcode.ca/v2/news/feed.xml> |
+| Product announcements | <https://coolcode.ca/v2/news/releases.xml> |
+| Field Notes | <https://coolcode.ca/field-notes/feed.xml> |
+
+Run `python3 -m unittest discover -s tests -p test_news_preview.py`, then
+`python3 scripts/build.py` and `python3 -m http.server 8000 --directory dist`.
+Open `/v2/news/` locally. Check the latest dates, destinations and both generated
+XML files under `dist/v2/news/`. Subscription links use the live domain so a
+reader can fetch them from another device.
+
+Publish source changes through the regular catalogue Pages workflow. Keep
+preview links inside V2 while testing. Anyone with a feed URL can read it.
+If the page moves, preserve both subscription URLs or redirect them to the
+new feeds, and keep item identifiers stable.

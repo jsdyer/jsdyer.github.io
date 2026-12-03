@@ -4,6 +4,7 @@ import json
 import re
 from html import escape
 from urllib.parse import urljoin, urlsplit
+from retro_preview import extras, add_preview_controls
 from community_preview import write_community
 from import_preview_register_dates import tobique_year_split
 
@@ -120,6 +121,7 @@ def write_home_preview(stage, root, categories, catalogue):
         raw = (root / "data" / filename).read_text(encoding="utf-8")
         tokens[key] = raw.replace("<", "\\u003c").replace(">", "\\u003e")
     tokens["TOBIQUE_YEAR_SPLIT"] = tobique_year_split(json.loads(tokens["REGISTER_DATA"])["tobique"])
+    tokens.update(extras(stage, root, categories, tools, EXHIBITS))
     for key, value in tokens.items():
         page = page.replace("{{" + key + "}}", value)
     preview = stage / "v2"
@@ -200,3 +202,4 @@ def write_home_preview(stage, root, categories, catalogue):
         html = re.sub(r'(<section id="dd-([a-z]+)" role="tabpanel" aria-labelledby="dd-tab-\2")(?: hidden)?>',
                       show_route, html)
         (folder / "index.html").write_text(html, encoding="utf-8")
+    add_preview_controls(preview, root, save_versioned)

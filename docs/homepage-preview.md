@@ -6,6 +6,29 @@ Anyone with a preview address can open it. Each preview route carries `noindex,n
 
 The [community preview](community-preview.md) lets readers try discussions linked to the current visual.
 
+## Early web features
+
+Open [Classic mode](https://coolcode.ca/v2/?mode=classic) to try the desktop styling.
+Light, Dark and Classic share one browser preference across V2. Print visual
+keeps the active selection and its sources. Print these tools prints the
+current directory page. The searchable [site map](https://coolcode.ca/v2/site-map/)
+lists the full catalogue by subject and can print a filtered list. The public
+homepage stays at its original address during the trial.
+
+* [News and RSS](preview-news.md) covers the combined feed and release announcements.
+* [Canadian Webring](webring.md) uses sample stops until external sites opt in.
+* [Link to us](https://coolcode.ca/v2/link/) offers 88×31 artwork. See
+  `scripts/button_art.py` to regenerate it. Keep existing badge URLs working
+  if the gallery moves.
+* The weekly pick cycles through the community directory one entry per subject
+  at a time. The browser advances the selection on Monday at midnight UTC.
+  Editing the directory can change the order. No scheduled job is needed.
+* Polls share votes between V2 and its forum in one browser profile. The totals
+  are local. Clear preview data in the forum to reset them.
+* [Counter setup](../services/preview-counter/README.md) describes the cached
+  aggregate and dated offline fallback. Catalogue and fact totals come from
+  each build.
+
 ## What the twelve new exhibits cover
 
 | Route under `/v2/` | Source and scope |

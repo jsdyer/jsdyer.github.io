@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>What’s new · CoolCode.ca preview</title>
+  <meta name="description" content="Follow new CoolCode tools, site updates and Field Notes. Subscribe to everything or choose a smaller RSS feed.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode updates and Field Notes" href="https://coolcode.ca/v2/news/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode site updates" href="https://coolcode.ca/v2/news/releases.xml">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="https://coolcode.ca/field-notes/feed.xml">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="./news.css">
+  <script defer src="./news.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to updates</a>
+<div class="frame">
+  <header class="mast">
+    <a class="brand" href="../"><span class="shell-mark" aria-hidden="true">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+    <nav aria-label="Preview"><a href="../">V2 home</a><a href="/field-notes/">Field Notes</a><a href="#subscribe">RSS feeds</a></nav>
+  </header>
+  <main id="main">
+    <div class="news-lead">
+      <div>
+        <p class="news-kicker">The CoolCode bulletin · Unlisted preview</p>
+        <h1>What’s <em>new?</em></h1>
+        <p>Catch up on new tools and changes around the site. Field Notes take one question and walk you through the records behind the answer.</p>
+      </div>
+      <aside id="subscribe" aria-labelledby="rss-title">
+        <h2 id="rss-title"><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30"><rect fill="#aa440b" width="32" height="32" rx="5"/><circle cx="8" cy="24" r="2.5" fill="white"/><path d="M6 15a11 11 0 0 1 11 11M6 7a19 19 0 0 1 19 19" fill="none" stroke="white" stroke-width="3.5"/></svg> Follow by RSS</h2>
+        <p>Paste a feed address into your favourite reader. Choose how much you want to hear from us.</p>
+        <ul>
+          <li><a href="https://coolcode.ca/v2/news/feed.xml">Everything</a></li>
+          <li><a href="https://coolcode.ca/v2/news/releases.xml">Site updates only</a></li>
+          <li><a href="https://coolcode.ca/field-notes/feed.xml">Field Notes only</a></li>
+        </ul>
+        <p id="copy-status" role="status"></p>
+        <input id="feed-url" aria-label="Selected feed address" readonly hidden>
+      </aside>
+    </div>
+    <section aria-labelledby="archive-title">
+      <div class="news-tools"><h2 id="archive-title">From the archive</h2>
+        <div id="news-filters" role="group" aria-label="Show entries" hidden>
+          <button type="button" data-kind="" aria-pressed="true">All</button>
+          <button type="button" data-kind="Update" aria-pressed="false">Site updates</button>
+          <button type="button" data-kind="Field Note" aria-pressed="false">Field Notes</button>
+        </div>
+      </div>
+      <p id="news-count" role="status"></p>
+      {{NEWS_ITEMS}}
+    </section>
+  </main>
+  <footer><a href="#main">Back to the top</a><a href="../">Return to the preview</a></footer>
+</div>
+</body>
+</html>
