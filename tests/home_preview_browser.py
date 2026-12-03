@@ -31,6 +31,7 @@ def check_orbit_bookmarks(browser, base):
     context.close()
 
 def check_home_preview(browser, base):
+    check_explorer_window(browser, base)
     check_orbit_bookmarks(browser, base)
     check_home_orbit(browser, base)
     page = browser.new_page(viewport={"width": 1440, "height": 900})
@@ -100,3 +101,53 @@ def check_home_preview(browser, base):
     assert static.locator("#dd-sky").is_visible()
     assert "somewhere else?" in static.locator("h1").inner_text()
     offline_controls.close()
+
+
+def check_explorer_window(browser, base):
+    """Hold the lazy request open and check the same frame before, during and after."""
+    for mode, width in (("classic", 1440), ("dark", 390), ("light", 320)):
+        page = browser.new_page(viewport={"width": width, "height": 800})
+        try:
+            page.goto(f"{base}/v2/?mode={mode}")
+            page.wait_for_selector("#data-desk[data-route-ready]")
+            page.evaluate("document.fonts.ready")
+            frame = page.locator(".instrument-slot")
+
+            def bounds():
+                # Choosing a tab can scroll the document to its control.
+                return frame.evaluate("""el => {
+                    const r = el.getBoundingClientRect();
+                    return [r.top + scrollY, r.left, r.width, r.height].map(Math.round);
+                }""")
+
+            original = bounds()
+            held = []
+            page.route("**/*compass*panel*.json", lambda route: held.append(route))
+            picker = page.locator("#visual-choice")
+            with page.expect_request("**/*compass*panel*.json"):
+                picker.select_option("compass")
+            page.wait_for_selector("#dd-compass[data-pending-panel]")
+            assert bounds() == original, (mode, "loading", bounds(), original)
+            picker.select_option("orbit")
+            assert bounds() == original, (mode, "second selection")
+            held.pop().continue_()
+            page.wait_for_selector("#dd-compass .dd-proof", state="attached")
+            assert page.locator("#dd-orbit").is_visible()
+            page.go_back()
+            panel = page.locator("#dd-compass")
+            panel.wait_for()
+            assert bounds() == original, (mode, "back")
+            page.get_by_role("button", name="Jump to sources").click()
+            assert panel.evaluate("el => el.scrollTop > 0")
+            page.get_by_role("button", name="Show full height").click()
+            assert panel.evaluate("el => el.scrollHeight <= el.clientHeight + 1")
+            page.get_by_role("button", name="Restore window size").click()
+            assert bounds() == original, (mode, "restored")
+            page.go_forward()
+            assert bounds() == original, (mode, "forward", bounds(), original)
+            page.go_back()
+            page.emulate_media(media="print")
+            assert panel.evaluate("el => getComputedStyle(el).overflow === 'visible'")
+            assert not page.locator(".dd-window-controls").is_visible()
+        finally:
+            page.close()

@@ -1,7 +1,9 @@
 """Build the unlisted homepage extras and a compact map of the existing catalogue."""
+from hashlib import sha256
 from html import escape
 from itertools import zip_longest
 import json
+import xml.etree.ElementTree as ET
 from community_directory import entry_anchor
 from fact_pages import read_collections
 from news_preview import write_news_preview
@@ -48,6 +50,19 @@ def add_preview_controls(preview, root, save_versioned):
         html = page.read_text()
         if 'class="mast"' not in html:
             continue
+        if page.parent == preview / "webring":
+            # The copied badge works offline and never fetches an image from
+            # CoolCode on a member’s site. Use the same artwork as the buttons.
+            leaf = ET.parse(root / "v2/assets/maple-leaf.svg").find("{http://www.w3.org/2000/svg}path")
+            path = f'<path fill="{leaf.attrib["fill"]}" d="{leaf.attrib["d"]}"/>'
+            html = html.replace('<image href="../assets/maple-leaf.svg" width="960" height="960"/>', path)
+        # Keep public embed URLs stable while refreshing the picker and dial
+        # together with their markup after a release.
+        for asset in (*page.parent.glob("*.css"), *page.parent.glob("*.js")):
+            ref = f'"./{asset.name}"'
+            if ref in html:
+                digest = sha256(asset.read_bytes()).hexdigest()[:12]
+                html = html.replace(ref, f'"./{asset.name}?v={digest}"')
         prefix = '../' * len(page.parent.relative_to(preview).parts) or './'
         paths = {key:prefix+'assets/'+name for key,name in assets.items()}
         tags = f'''<link rel="stylesheet" href="{paths['modes.css']}">

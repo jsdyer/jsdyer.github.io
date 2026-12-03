@@ -1,6 +1,6 @@
 .trial-strip,.trial-strip nav,.retro-links,.badge-row,.totals,.map-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem}
 .trial-strip{padding:.65rem 0;border-bottom:1px solid var(--rule);font-size:.9rem}
-.trial-strip img,.badge-row img{display:block;image-rendering:pixelated}
+.trial-strip img,.badge-row img{display:block}
 .trial-strip nav{margin-left:auto}
 .rss-chip{display:inline-block;background:#a93c08;color:white!important;padding:.15rem .45rem;font:700 .8rem/1.4 var(--mono);text-decoration:none;border-radius:.2rem}
 [data-print]{border:1px solid var(--rule);border-radius:.35rem;padding:.45rem .75rem;background:var(--card);color:var(--ink);cursor:pointer;font:600 .9rem var(--body)}

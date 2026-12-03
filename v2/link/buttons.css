@@ -16,11 +16,15 @@ h2{font-size:clamp(1.45rem,3vw,1.9rem);letter-spacing:-.028em;line-height:1.18}
 button{cursor:pointer}
 #gallery>*:hover,#gallery>[aria-pressed=true]{border-color:var(--ink)}
 #gallery>[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
-img{image-rendering:pixelated}
+#play-option{margin:0 0 1rem;width:fit-content;cursor:pointer}
+#gallery>[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-3px}
+#gallery>:focus-visible{outline:3px solid #b04b1d;outline-offset:3px}
+#instructions{overflow-wrap:anywhere}
 #maker{min-width:0;border:1px solid var(--rule);border-radius:.75rem;background:var(--card,#fffef9);padding:clamp(1rem,2.4vw,1.65rem);scroll-margin-top:.8rem}
-.stage{display:grid;justify-items:center;gap:.65rem;background-color:#123b34;background-image:radial-gradient(#537367 1px,transparent 1px);background-size:13px 13px;padding:1.5rem .5rem .7rem;color:white;margin:1rem 0;border-radius:.35rem}
-.stage small{background:#123b34;padding:.1rem .5rem;font: .8rem var(--mono)}
-#large{width:min(264px,100%);height:auto}
+.stage{display:flex;align-items:end;justify-content:space-evenly;flex-wrap:wrap;gap:1rem;background:#163b35;padding:1.2rem .6rem .8rem;color:white;margin:1rem 0;border-radius:.35rem}
+.stage figure{margin:0;text-align:center;max-width:100%}
+.stage figcaption{margin-top:.55rem;font:.8rem var(--mono)}
+.stage img{display:block;margin:auto;max-width:100%;height:auto}
 label{display:flex;gap:.45rem;align-items:center;font-weight:600}
 input{width:1.14rem;height:1.14rem;accent-color:#305b43}
 .files,.actions{display:flex;gap:.6rem 1.1rem;align-items:center;flex-wrap:wrap}
@@ -31,6 +35,8 @@ textarea{resize:vertical}
 #result:not(:empty){margin-top:.55rem}
 .plain{margin-top:1.8rem;max-width:74ch}
 .plain p{margin-top:.65rem}
+@media screen and (min-width:851px) and (min-height:780px){#maker{position:sticky;top:1rem}}
+@media(min-width:1060px){#gallery{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:850px){.workbench{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:450px){#gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media print{.mast nav,.actions,.files,.stage,label,textarea,#maker,.skip{display:none}.workbench{display:block}.plain,#gallery{break-inside:avoid}}
+@media print{.mast nav,.actions,.files,.stage,label,textarea,#maker,.skip{display:none}.workbench{display:block}.plain,#gallery>*{break-inside:avoid}#gallery{grid-template-columns:repeat(4,1fr)}}

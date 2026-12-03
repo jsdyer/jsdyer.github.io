@@ -6,6 +6,13 @@ Anyone with a preview address can open it. Each preview route carries `noindex,n
 
 The [community preview](community-preview.md) lets readers try discussions linked to the current visual.
 
+## Explorer sizing
+
+Keep the interactive window steady while a new exhibit loads. Check a short
+and a long exhibit with a delayed response, then use the full-height control,
+keyboard navigation and print preview. All source links must remain reachable.
+The fixed window applies only to the interactive screen layout.
+
 ## Early web features
 
 Open [Classic mode](https://coolcode.ca/v2/?mode=classic) to try the desktop styling.
@@ -18,8 +25,12 @@ homepage stays at its original address during the trial.
 * [News and RSS](preview-news.md) covers the combined feed and release announcements.
 * [Canadian Webring](webring.md) uses sample stops until external sites opt in.
 * [Link to us](https://coolcode.ca/v2/link/) offers 88×31 artwork. See
-  `scripts/button_art.py` to regenerate it. Keep existing badge URLs working
-  if the gallery moves.
+  `scripts/button_art.py` to regenerate it with Inkscape, Pillow and the Liberation fonts.
+  The normal site build uses the checked-in files. Keep existing badge URLs working
+  if the gallery moves. Use the shared vector leaf in `v2/assets/maple-leaf.svg`
+  for Canadian artwork. Check the downloads at their actual display size,
+  including the still fallback with reduced motion enabled. The webring build
+  includes the leaf directly in the copied HTML.
 * The weekly pick cycles through the community directory one entry per subject
   at a time. The browser advances the selection on Monday at midnight UTC.
   Editing the directory can change the order. No scheduled job is needed.

@@ -84,7 +84,7 @@
     const id = $('origin').value;
     const nav = document.createElement('nav');
     nav.setAttribute('aria-label', 'Canadian Webring demo');
-    nav.setAttribute('style','display:inline-block;max-width:100%;text-align:center;border:3px outset #d7d7ce;background:#153d37;color:#ddf698;padding:6px 9px;font:bold 14px/1.7 monospace');
+    nav.setAttribute('style','display:inline-block;max-width:100%;text-align:center;box-sizing:border-box;border:1px solid #547e6c;border-radius:8px;background:#153d37;color:#ddf698;padding:8px 12px;font:600 14px/1.7 system-ui,sans-serif');
     const addLink = (label,hash) => {
       const a = document.createElement('a');
       a.href = base + hash;
@@ -92,8 +92,21 @@
       a.setAttribute('style','color:inherit;text-decoration:underline;display:inline-block;padding:1px 3px');
       a.textContent = label;
       nav.append(a);
+      return a;
     };
-    addLink('✦ Canadian Webring · Demo', '');
+    const heading = addLink('Canadian Webring · Demo', '');
+    heading.style.color = '#fffaf1';
+    const path = $('ring-leaf').querySelector('path');
+    if (path) {
+      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      icon.setAttribute('viewBox', '0 0 960 960');
+      icon.setAttribute('width', '18');
+      icon.setAttribute('height', '18');
+      icon.setAttribute('aria-hidden', 'true');
+      icon.setAttribute('style', 'vertical-align:middle;margin-right:6px;background:#fffaf1;border-radius:50%;padding:4px;box-sizing:content-box');
+      icon.append(path.cloneNode(true));
+      heading.prepend(icon);
+    }
     nav.append(document.createElement('br'));
     addLink('← Prev', '#go/' + id + '/prev');
     nav.append(' · ');

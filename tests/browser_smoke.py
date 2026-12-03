@@ -9,6 +9,7 @@ from archive_shelf_browser import check_archive_shelf
 from community_browser import check_community
 from print_browser import check_print
 from webring_browser import check_webring
+from buttons_browser import check_buttons
 from modes_browser import check_modes
 from retro_browser import check_retro
 from facts_browser import check_facts
@@ -165,6 +166,7 @@ def main():
             check_home_preview(browser, url)
             check_community(browser, url)
             check_webring(browser, url)
+            check_buttons(browser, url)
             check_modes(browser, url)
             check_retro(browser, url)
             check_print(browser, url)

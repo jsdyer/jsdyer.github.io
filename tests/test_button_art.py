@@ -16,6 +16,7 @@ class Gallery(HTMLParser):
         self.files = set()
         self.thumbnails = set()
         self.animated = set()
+        self.retina = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -25,6 +26,7 @@ class Gallery(HTMLParser):
             if 'data-gif' in attrs:
                 self.animated.add(name.replace('.png', '.gif'))
         if tag == 'img' and attrs.get('src'):
+            self.retina.add(attrs.get('srcset', ''))
             self.thumbnails.add((attrs['src'], attrs['width'], attrs['height']))
 
 
@@ -36,15 +38,19 @@ class ButtonArtTests(unittest.TestCase):
         self.assertIn('noindex,nofollow,noarchive', markup)
         png = {'buttons/' + f.name for f in (BOARD / 'buttons').glob('*.png')}
         gif = {'buttons/' + f.name for f in (BOARD / 'buttons').glob('*.gif')}
-        self.assertGreaterEqual(len(png), 7)
-        self.assertTrue(gif)
+        regular = {p for p in png if '@2x' not in p}
+        self.assertGreaterEqual(len(regular), 18)
+        self.assertGreaterEqual(len(gif), 11)
+        self.assertEqual(png - regular, {p.replace('.png', '@2x.png') for p in regular})
+        self.assertEqual(gallery.retina, {p + ' 2x' for p in png - regular})
         self.assertEqual(gallery.files, png | gif)
         self.assertEqual(gallery.animated, gif)
-        self.assertEqual(gallery.thumbnails, {(p, '88', '31') for p in png})
+        self.assertEqual(gallery.thumbnails, {(p, '88', '31') for p in regular})
         for name in png:
             data = (BOARD / name).read_bytes()
             self.assertTrue(data.startswith(b'\x89PNG\r\n\x1a\n'))
-            self.assertEqual(struct.unpack('>II', data[16:24]), (88,31))
+            size = (176, 62) if '@2x' in name else (88, 31)
+            self.assertEqual(struct.unpack('>II', data[16:24]), size)
         for name in gif:
             self.assertIn(name.replace('.gif', '.png'), png)
             data = (BOARD / name).read_bytes()
@@ -53,18 +59,26 @@ class ButtonArtTests(unittest.TestCase):
             self.assertIn(b'NETSCAPE2.0', data)
 
     @unittest.skipUnless(importlib.util.find_spec('PIL'), 'Optional Pillow artwork comparison')
-    def test_saved_pixels_match_the_drawings(self):
+    def test_animation_matches_still_and_timing(self):
+        # Decoding the exported files works without the artist's fonts or Inkscape.
         sys.path.insert(0, str(ROOT / 'scripts'))
-        from button_art import BUTTONS, draw
-        from PIL import Image, ImageSequence
+        from button_art import TIMINGS
+        from PIL import Image, ImageChops, ImageSequence, ImageStat
 
-        for name, _, durations in BUTTONS:
-            with Image.open(BOARD / 'buttons' / (name + '.png')) as png:
-                self.assertEqual(png.convert('RGB').tobytes(), draw(name).tobytes(), name)
-            if durations:
-                with Image.open(BOARD / 'buttons' / (name + '.gif')) as gif:
-                    self.assertEqual(gif.info['loop'], 0)
-                    self.assertEqual(gif.n_frames, len(durations))
-                    for i, frame in enumerate(ImageSequence.Iterator(gif)):
-                        self.assertEqual(frame.info['duration'], durations[i])
-                        self.assertEqual(frame.convert('RGB').tobytes(), draw(name,i).tobytes(), name)
+        folder = BOARD / 'buttons'
+        self.assertEqual(set(TIMINGS), {p.stem for p in folder.glob('*.png') if '@' not in p.name})
+        for name, durations in TIMINGS.items():
+            if not durations:
+                continue
+            with Image.open(folder / (name + '.png')) as png, Image.open(folder / (name + '.gif')) as gif:
+                self.assertEqual(gif.info['loop'], 0)
+                self.assertEqual(gif.n_frames, len(durations), name)
+                # The GIF has a limited palette. Its first frame should still
+                # read like the matching PNG when visitors pause the animation.
+                diff = ImageChops.difference(png.convert('RGB'), gif.convert('RGB'))
+                self.assertLess(max(ImageStat.Stat(diff).mean), 5, name)
+                frames = set()
+                for i, frame in enumerate(ImageSequence.Iterator(gif)):
+                    self.assertEqual(frame.info['duration'], durations[i])
+                    frames.add(frame.convert('RGB').tobytes())
+                self.assertGreater(len(frames), 1, name)

@@ -83,3 +83,24 @@
   .visual-picker label { margin-right:auto; }
   .visual-picker button { display:grid; place-items:center; width:38px; height:36px; padding:0; border:1px solid #56736a; border-radius:5px; background:#163c36; color:#f3f8ef; font:1.4rem/1 system-ui,sans-serif; cursor:pointer; }
 }
+
+/* Only the interactive screen view uses a window. Static pages, print and
+   the full-height option keep the complete record in normal reading order. */
+@media screen {
+  .hero .instrument-slot { align-self:start; }
+  .hero-copy { min-height:var(--question-height,0); }
+  .dd-measure { position:absolute; inset:0 auto auto 0; height:0; overflow:hidden; visibility:hidden; pointer-events:none; }
+  .data-desk[data-route-ready]:not([data-full-height]) > [role=tabpanel] {
+    block-size:clamp(32rem,71svh,41rem);
+    overflow:auto;
+    scrollbar-color:#8fb6a8 #143433;
+    align-content:safe center;
+  }
+  .data-desk[data-full-height] > [data-pending-panel] { min-height:var(--previous-height,32rem); align-content:center; }
+  .data-desk > [role=tabpanel]:focus-visible { outline:2px solid #ffce96; outline-offset:-3px; }
+  .data-desk [data-pending-panel] .visual-noscript { text-align:center; font-size:1rem; color:var(--dd-muted); }
+  .dd-window-controls { display:flex; align-items:center; justify-content:space-between; gap:.25rem; padding:0 .5rem; background:#0a2727; border-top:1px solid #42645b; }
+  .data-desk .dd-window-controls button { font-size:.8rem; line-height:1.2; min-height:42px; color:#d6f2cd; background:transparent; border:0; padding:.3rem; text-decoration:underline; text-underline-offset:.2em; cursor:pointer; }
+  .dd-window-controls button:disabled { visibility:hidden; }
+  .data-desk .dd-window-controls button:focus-visible { outline-offset:-2px; }
+}

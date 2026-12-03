@@ -25,27 +25,45 @@
     <div class="workbench">
       <section aria-labelledby="pick">
         <h2 id="pick">Pick a button</h2>
-        <p class="muted">Shown at actual size. A GIF label means there’s an animated version too.</p>
-        <noscript>Choose an image to download its PNG. Link the image to https://coolcode.ca/. Animated files are available below.</noscript>
+        <p class="muted">Try them at the size they’ll appear on your site. Pick one for a closer look and the HTML. Buttons marked GIF also come in motion.</p>
+        <label id="play-option" hidden><input type="checkbox" id="play"> Play all GIFs in the gallery</label>
+        <noscript>Choose a button to download the PNG. Link it to https://coolcode.ca/. More sizes and GIFs are below.</noscript>
         <div id="gallery">
-          <a href="buttons/canada.png" download><img src="buttons/canada.png" alt="" width="88" height="31"><span>Made in Canada</span></a>
-          <a href="buttons/curiosity.png" download data-gif><img src="buttons/curiosity.png" alt="" width="88" height="31"><span>Best viewed with curiosity</span></a>
-          <a href="buttons/no-ads.png" download><img src="buttons/no-ads.png" alt="" width="88" height="31"><span>No ads</span></a>
-          <a href="buttons/terminal.png" download data-gif><img src="buttons/terminal.png" alt="" width="88" height="31"><span>CoolCode terminal</span></a>
-          <a href="buttons/dialup.png" download data-gif><img src="buttons/dialup.png" alt="" width="88" height="31"><span>56K and a dream</span></a>
-          <a href="buttons/floppy.png" download data-gif><img src="buttons/floppy.png" alt="" width="88" height="31"><span>Save the web</span></a>
-          <a href="buttons/eyes.png" download data-gif><img src="buttons/eyes.png" alt="" width="88" height="31"><span>Best viewed with eyes</span></a>
-          <a href="buttons/facts.png" download><img src="buttons/facts.png" alt="" width="88" height="31"><span>Facts inside</span></a>
-          <a href="buttons/work.png" download data-gif><img src="buttons/work.png" alt="" width="88" height="31"><span>Under construction</span></a>
+          <a href="buttons/canada.png" download><img src="buttons/canada.png" srcset="buttons/canada@2x.png 2x" alt="" width="88" height="31"><span>Made in Canada</span></a>
+          <a href="buttons/harbour.png" download data-gif><img src="buttons/harbour.png" srcset="buttons/harbour@2x.png 2x" alt="" width="88" height="31"><span>Harbour Lights</span></a>
+          <a href="buttons/orbit.png" download data-gif><img src="buttons/orbit.png" srcset="buttons/orbit@2x.png 2x" alt="" width="88" height="31"><span>Explore the planets</span></a>
+          <a href="buttons/curiosity.png" download data-gif><img src="buttons/curiosity.png" srcset="buttons/curiosity@2x.png 2x" alt="" width="88" height="31"><span>Best viewed with curiosity</span></a>
+          <a href="buttons/no-ads.png" download><img src="buttons/no-ads.png" srcset="buttons/no-ads@2x.png 2x" alt="" width="88" height="31"><span>No ads</span></a>
+          <a href="buttons/aurora.png" download data-gif><img src="buttons/aurora.png" srcset="buttons/aurora@2x.png 2x" alt="" width="88" height="31"><span>Northern lights</span></a>
+          <a href="buttons/news.png" download><img src="buttons/news.png" srcset="buttons/news@2x.png 2x" alt="" width="88" height="31"><span>The CoolCode Gazette</span></a>
+          <a href="buttons/coffee.png" download><img src="buttons/coffee.png" srcset="buttons/coffee@2x.png 2x" alt="" width="88" height="31"><span>Best viewed with coffee</span></a>
+          <a href="buttons/wave.png" download data-gif><img src="buttons/wave.png" srcset="buttons/wave@2x.png 2x" alt="" width="88" height="31"><span>Surf the data</span></a>
+          <a href="buttons/terminal.png" download data-gif><img src="buttons/terminal.png" srcset="buttons/terminal@2x.png 2x" alt="" width="88" height="31"><span>CoolCode terminal</span></a>
+          <a href="buttons/atlas.png" download><img src="buttons/atlas.png" srcset="buttons/atlas@2x.png 2x" alt="" width="88" height="31"><span>Explore Canada</span></a>
+          <a href="buttons/floppy.png" download data-gif><img src="buttons/floppy.png" srcset="buttons/floppy@2x.png 2x" alt="" width="88" height="31"><span>Save the web</span></a>
+          <a href="buttons/maple.png" download><img src="buttons/maple.png" srcset="buttons/maple@2x.png 2x" alt="" width="88" height="31"><span>CoolCode.ca</span></a>
+          <a href="buttons/radar.png" download data-gif><img src="buttons/radar.png" srcset="buttons/radar@2x.png 2x" alt="" width="88" height="31"><span>On the radar</span></a>
+          <a href="buttons/eyes.png" download data-gif><img src="buttons/eyes.png" srcset="buttons/eyes@2x.png 2x" alt="" width="88" height="31"><span>Best viewed with eyes</span></a>
+          <a href="buttons/facts.png" download><img src="buttons/facts.png" srcset="buttons/facts@2x.png 2x" alt="" width="88" height="31"><span>Facts inside</span></a>
+          <a href="buttons/dialup.png" download data-gif><img src="buttons/dialup.png" srcset="buttons/dialup@2x.png 2x" alt="" width="88" height="31"><span>56K and a dream</span></a>
+          <a href="buttons/work.png" download data-gif><img src="buttons/work.png" srcset="buttons/work@2x.png 2x" alt="" width="88" height="31"><span>Under construction</span></a>
         </div>
-        <noscript><p>Download a GIF</p><a download href="buttons/curiosity.gif">Curiosity</a> · <a download href="buttons/terminal.gif">Terminal</a> · <a download href="buttons/dialup.gif">56K</a> · <a download href="buttons/floppy.gif">Save the web</a> · <a download href="buttons/eyes.gif">Eyes</a> · <a download href="buttons/work.gif">Construction</a></noscript>
+        <noscript>
+          <h3>Download a double-size PNG</h3>
+          <p><a download href="buttons/canada@2x.png">Made in Canada</a> · <a download href="buttons/harbour@2x.png">Harbour Lights</a> · <a download href="buttons/orbit@2x.png">Explore the planets</a> · <a download href="buttons/curiosity@2x.png">Best viewed with curiosity</a> · <a download href="buttons/no-ads@2x.png">No ads</a> · <a download href="buttons/aurora@2x.png">Northern lights</a> · <a download href="buttons/news@2x.png">The CoolCode Gazette</a> · <a download href="buttons/coffee@2x.png">Best viewed with coffee</a> · <a download href="buttons/wave@2x.png">Surf the data</a> · <a download href="buttons/terminal@2x.png">CoolCode terminal</a> · <a download href="buttons/atlas@2x.png">Explore Canada</a> · <a download href="buttons/floppy@2x.png">Save the web</a> · <a download href="buttons/maple@2x.png">CoolCode.ca</a> · <a download href="buttons/radar@2x.png">On the radar</a> · <a download href="buttons/eyes@2x.png">Best viewed with eyes</a> · <a download href="buttons/facts@2x.png">Facts inside</a> · <a download href="buttons/dialup@2x.png">56K and a dream</a> · <a download href="buttons/work@2x.png">Under construction</a></p>
+          <h3>Download an animated GIF</h3>
+          <p><a download href="buttons/harbour.gif">Harbour Lights</a> · <a download href="buttons/orbit.gif">Explore the planets</a> · <a download href="buttons/curiosity.gif">Best viewed with curiosity</a> · <a download href="buttons/aurora.gif">Northern lights</a> · <a download href="buttons/wave.gif">Surf the data</a> · <a download href="buttons/terminal.gif">CoolCode terminal</a> · <a download href="buttons/floppy.gif">Save the web</a> · <a download href="buttons/radar.gif">On the radar</a> · <a download href="buttons/eyes.gif">Best viewed with eyes</a> · <a download href="buttons/dialup.gif">56K and a dream</a> · <a download href="buttons/work.gif">Under construction</a></p>
+        </noscript>
       </section>
       <section id="maker" hidden aria-labelledby="chosen">
         <h2 id="chosen" tabindex="-1"></h2>
-        <div class="stage"><img id="large" width="264" height="93" alt=""><small>3× detail</small></div>
+        <div class="stage">
+          <figure><img id="large" width="176" height="62" alt=""><figcaption>2× artwork</figcaption></figure>
+          <figure><img id="sample" width="88" height="31" alt=""><figcaption>On your site</figcaption></figure>
+        </div>
         <label id="motion-option" hidden><input id="motion" type="checkbox"> Use the animated GIF</label>
-        <p id="motion-hint" class="muted" hidden>Visitors who prefer reduced motion get the still PNG. Uncheck the box to stop the preview.</p>
-        <div class="files"><a id="png" download>Download PNG</a><a id="gif" download hidden>Download GIF</a></div>
+        <p id="motion-hint" class="muted" hidden>The HTML shows a still image to visitors who prefer reduced motion.</p>
+        <div class="files"><span>Download</span><a id="png" download>PNG</a><a id="retina" download>2× PNG</a><a id="gif" download hidden>GIF</a></div>
         <label><input type="checkbox" id="local"> Host the files on my own site</label>
         <p id="instructions" class="muted"></p>
         <label for="snippet">HTML for your page</label>

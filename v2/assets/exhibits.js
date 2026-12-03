@@ -24,8 +24,12 @@
     const style = document.createElement('link');
     style.rel = 'stylesheet';
     style.href = new URL(files.css, assets);
-    document.head.append(style);
-    const response = await fetch(new URL(files.panel, assets));
+    const styled = new Promise((resolve, reject) => {
+      style.onload = resolve;
+      style.onerror = reject;
+      document.head.append(style);
+    });
+    const [response] = await Promise.all([fetch(new URL(files.panel, assets)), styled]);
     if (!response.ok) throw new Error('Visual unavailable');
     const fragment = document.createElement('template');
     fragment.innerHTML = await response.json();
@@ -35,7 +39,9 @@
       node.src = new URL(node.getAttribute('src'), home);
     }
     panel.hidden = placeholder.hidden;
+    panel.tabIndex = 0;
     placeholder.replaceWith(panel);
+    updateControls();
     const script = document.createElement('script');
     script.src = new URL(files.js, assets);
     await new Promise((resolve, reject) => {
@@ -58,7 +64,9 @@
       const message = document.createElement('p');
       message.className = 'visual-noscript';
       message.append('The interactive controls could not load. ', link);
+      delete panel.dataset.pendingPanel;
       panel.replaceChildren(message);
+      updateControls();
     });
   }
 
@@ -75,8 +83,84 @@
     else if (tab.right > strip.right) tablist.scrollLeft += tab.right - strip.right;
   }
 
+  // Keep the window independent of the current panel, including the tiny
+  // loading placeholder. Readers can still follow the sources immediately
+  // or switch to the full document flow for long entries.
+  function activePanel() {
+    return document.getElementById(active.getAttribute('aria-controls'));
+  }
+  const controls = document.createElement('div');
+  controls.className = 'dd-window-controls';
+  controls.dataset.noPrint = '';
+  const sources = document.createElement('button');
+  sources.type = 'button';
+  sources.textContent = 'Jump to sources ↓';
+  sources.addEventListener('click', () => {
+    const proof = activePanel().querySelector('.dd-proof');
+    if (!proof) return;
+    proof.tabIndex = -1;
+    proof.focus({preventScroll:true});
+    proof.scrollIntoView({block:'nearest'});
+  });
+  const size = document.createElement('button');
+  size.type = 'button';
+  size.textContent = 'Show full height';
+  size.setAttribute('aria-pressed', 'false');
+  size.addEventListener('click', () => {
+    const full = desk.toggleAttribute('data-full-height');
+    size.setAttribute('aria-pressed', String(full));
+    size.textContent = full ? 'Restore window size' : 'Show full height';
+    if (!full) size.scrollIntoView({block:'nearest'});
+  });
+  controls.append(sources, size);
+  desk.append(controls);
+  function updateControls() {
+    const panel = activePanel();
+    sources.disabled = !panel.querySelector('.dd-proof');
+    size.setAttribute('aria-controls', panel.id);
+  }
+
+  // On phones the changing question sits above the window. Measure the
+  // actual wrapping in this font and width, without downloading other panels.
+  const copy = document.querySelector('.hero-copy');
+  const stacked = matchMedia('(max-width:720px)');
+  function reserveHeading() {
+    if (!matchMedia('screen').matches) return;
+    copy.style.removeProperty('--question-height');
+    if (!stacked.matches) return;
+    const samples = document.createElement('div');
+    samples.className = 'dd-measure';
+    samples.inert = true;
+    samples.style.width = copy.getBoundingClientRect().width + 'px';
+    for (const {dataset} of tabs) {
+      const sample = copy.cloneNode(true);
+      for (const node of sample.querySelectorAll('[id]')) node.removeAttribute('id');
+      sample.querySelector('span').textContent = dataset.lead;
+      sample.querySelector('em').textContent = dataset.accent;
+      sample.querySelector('.intro').textContent = dataset.intro;
+      samples.append(sample);
+    }
+    copy.after(samples);
+    const height = Math.max(...Array.from(samples.children, item => item.getBoundingClientRect().height));
+    samples.remove();
+    copy.style.setProperty('--question-height', Math.ceil(height) + 'px');
+  }
+  let measuredWidth;
+  new ResizeObserver(([entry]) => {
+    if (entry.contentRect.width === measuredWidth) return;
+    measuredWidth = entry.contentRect.width;
+    reserveHeading();
+  }).observe(copy);
+  stacked.addEventListener('change', reserveHeading);
+  document.fonts.ready.then(reserveHeading);
+  new MutationObserver(reserveHeading).observe(document.documentElement, {attributeFilter:['data-mode']});
+
   function display(tab) {
-    if (tab !== active) desk.dispatchEvent(new Event('exhibitchange'));
+    // Even in full-height mode hold the last reading's space while loading.
+    if (tab !== active) {
+      desk.style.setProperty('--previous-height', activePanel().offsetHeight + 'px');
+      desk.dispatchEvent(new Event('exhibitchange'));
+    }
     active = tab;
     for (const item of tabs) {
       const selected = item === tab;
@@ -84,6 +168,9 @@
       item.tabIndex = selected ? 0 : -1;
       document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
     }
+    activePanel().tabIndex = 0;
+    activePanel().scrollTop = 0;
+    updateControls();
     chooser.value = tab.dataset.deskTab;
     document.getElementById('discuss-view').href = new URL('community/?view=' + tab.dataset.deskTab, home);
     openVisual(tab);

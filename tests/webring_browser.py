@@ -30,6 +30,9 @@ def check_webring(browser, base):
         assert page.url == url + '#stop/' + ids[1]
         page.locator('#origin').select_option(ids[0])
         code = page.locator('#code').input_value()
+        leaf = page.locator('#ring-leaf path').get_attribute('d')
+        assert page.locator('#sample svg path').get_attribute('d') == leaf
+        assert leaf in code and '<image' not in code and '<img' not in code
         links = re.findall('href="([^"]+)"', code)
         assert len(links) == 4 and all(link.startswith('https://coolcode.ca/v2/webring/') for link in links)
         assert '<script' not in code and 'Demo' in code
