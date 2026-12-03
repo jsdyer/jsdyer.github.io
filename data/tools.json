@@ -9235,7 +9235,7 @@
       "cadence": "Hourly Halifax receipts; Canadian feed directory refreshed manually",
       "probes": [
         {
-          "url": "https://coolcode.ca/transitreceipt/data/index.json",
+          "url": "https://coolcode.ca/transitreceipt/data/status.json",
           "path": [
             "collection",
             "checked_at"
@@ -9248,9 +9248,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-01 21:09 UTC",
-          "count": 15799,
-          "unavailable": true
+          "value": "2026-12-03 02:01 UTC",
+          "count": 18061
         }
       ]
     },

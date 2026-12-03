@@ -289,7 +289,10 @@
       "crons": [
         "17 15 * * 1"
       ],
-      "inputs": {}
+      "inputs": {},
+      "collection_steps": [
+        "Run python3 scripts/check_stations.py"
+      ]
     },
     {
       "repo": "jsdyer/atlas-canada",
@@ -4301,6 +4304,9 @@
           "precision": "date",
           "max_age_seconds": 345600
         }
+      ],
+      "collection_steps": [
+        "Fetch and validate"
       ]
     },
     {
@@ -4535,6 +4541,9 @@
           "label": "Atlassian ranges retrieved",
           "max_age_seconds": 259200
         }
+      ],
+      "collection_steps": [
+        "Take today's snapshot"
       ]
     },
     {
@@ -5838,7 +5847,7 @@
       "inputs": {},
       "freshness": [
         {
-          "url": "https://coolcode.ca/transitreceipt/data/index.json",
+          "url": "https://coolcode.ca/transitreceipt/data/status.json",
           "json_path": [
             "collection",
             "checked_at"
@@ -5846,6 +5855,9 @@
           "label": "Sources checked",
           "precision": "timestamp"
         }
+      ],
+      "collection_steps": [
+        "Collect and preserve source receipts"
       ]
     },
     {

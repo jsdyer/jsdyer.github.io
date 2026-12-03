@@ -55,8 +55,8 @@ export function renderOutcome(row) {
   for (const step of row.execution.failed_steps || []) execution.append(node('p','Failed step: '+step));
   addRun(execution,'Latest run',row.execution.latest,row.repo);
   addRun(execution,'Scheduled/manual run',row.execution.latest_refresh,row.repo);
-  if(row.execution.latest_step_check)execution.append(node('p','Source collection in latest run: '+readable(row.execution.latest_step_check.status)));
-  if(row.execution.latest_collection && row.execution.latest_collection.id !== row.execution.latest_refresh?.id)addRun(execution,'Verified collection steps',row.execution.latest_collection,row.repo);
+  if(row.execution.latest_step_check)execution.append(node('p',(row.output.status==='not_configured'?'Check steps in latest run: ':'Source collection in latest run: ')+readable(row.execution.latest_step_check.status)));
+  if(row.execution.latest_collection && row.execution.latest_collection.id !== row.execution.latest_refresh?.id)addRun(execution,row.output.status==='not_configured'?'Verified check steps':'Verified collection steps',row.execution.latest_collection,row.repo);
   if(row.observed_at)execution.append(node('p','Workflow checked '+time(row.observed_at)));
   if (row.execution.due_unobserved) execution.append(node('p','No '+(row.output.status==='not_configured'?'':'scheduled/manual ')+'run observed after due time ' + time(row.execution.due_at)));
   const output=node('td'); output.append(node('strong',outputs[row.output.status]));
@@ -72,6 +72,7 @@ export function renderOutcome(row) {
   }
   for(const source of row.output.sources || [])if(source.status!=='ok')output.append(node('p','Source '+source.name+': '+source.detail));
   if (row.output.run_alignment==='permitted_cache') output.append(node('p','The saved snapshot was within the permitted '+Math.round(row.output.cache_max_age_seconds/3600*10)/10+'-hour cache window when the run started. This does not claim a new download.'));
+  else if (row.output.run_alignment==='mixed') output.append(node('p','These source checks still carry an earlier timestamp: '+(row.output.older_checks || []).join(', ')+'. Other timestamped checks aligned with the run or its permitted cache.'));
   else if (row.output.run_alignment==='predates_success') output.append(node('p','Published timestamp predates the successful scheduled/manual run. Its output is not confirmed.'));
   else if (row.output.run_alignment==='date_only') output.append(node('p','Date-only evidence cannot identify the individual run that produced it.'));
   else if (row.output.run_alignment==='at_or_after_start') output.append(node('p','Published check is at or after the '+(row.execution.collection_started_at?'verified collection step’s':'successful run’s')+' start; this is timestamp evidence, not a download receipt.'));

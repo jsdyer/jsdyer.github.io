@@ -131,11 +131,20 @@ class SearchFilesTests(unittest.TestCase):
         hostname = prefix + "www.wikipedia.org/"
         self.assertEqual(result_urls(document(hostname), prefix), [prefix, hostname])
         self.assertEqual(result_urls(document(prefix + "jasper/"), prefix), [prefix, prefix + "jasper/"])
+        self.assertEqual(result_urls(document(prefix + "truncated--abcd/"), prefix), [prefix, prefix + "truncated--abcd/"])
         home = "https://coolcode.ca/parks/"
         with_home = document(prefix + "jasper/").replace("</urlset>", f"<url><loc>{home}</loc></url></urlset>")
         self.assertEqual(result_urls(with_home, prefix), [home, prefix, prefix + "jasper/"])
         with self.assertRaises(ValueError):
             result_urls(document(home), prefix)
+        fee = home + "fees.html"
+        with_fee = document(prefix + "jasper/").replace("</urlset>", f"<url><loc>{fee}</loc></url></urlset>")
+        self.assertEqual(result_urls(with_fee, prefix, use_cases=["fees.html"]), sorted([prefix, prefix + "jasper/", fee]))
+        for case in ([], ["other.html"], ["../fees.html"], ["https://example.org/fees.html"]):
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                result_urls(with_fee, prefix, use_cases=case)
+        with self.assertRaises(ValueError):
+            result_urls(document(fee), prefix, use_cases=["fees.html"])
         for invalid in ("https://other.example/parks/", prefix + "?q=me", prefix + "../private/", prefix):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 result_urls(document(invalid), prefix)

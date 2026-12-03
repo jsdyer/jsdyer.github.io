@@ -51,12 +51,21 @@ def collection_check(http, repo, run, names):
         jobs = http.request('GET', f"/repos/{repo}/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
         steps = [step for job in jobs.get('jobs', []) for step in (job.get('steps') or [])
                  if step.get('name') in names]
-        if len(steps) != len(names) or {step['name'] for step in steps} != set(names):
-            return {'status': 'unavailable'}
+        missing = sorted(set(names) - {step['name'] for step in steps})
         results = {step.get('conclusion') for step in steps}
-        status = ('success' if results == {'success'} else 'failure' if results & FAILED
-                  else 'skipped' if results == {'skipped'} else 'unavailable')
+        if results & FAILED:
+            status = 'failure'
+        elif missing or len(steps) != len(names):
+            status = 'unavailable'
+        elif results == {'success'}:
+            status = 'success'
+        elif results == {'skipped'}:
+            status = 'skipped'
+        else:
+            status = 'unavailable'
         result = {'status': status, 'steps': [{'name': s['name'], 'conclusion': s.get('conclusion')} for s in steps]}
+        if missing:
+            result['missing_steps'] = missing
         if status in ('success', 'failure') and all(s.get('started_at') for s in steps):
             result['started_at'] = wd.stamp(min(wd.timestamp(s['started_at']) for s in steps))
         return result
@@ -104,10 +113,17 @@ def classify(row):
         return 'limited', ['A successful latest execution was not observed']
     if output['status'] == 'not_configured':
         return 'workflow_only', ['This registered check does not publish a dataset; inspect its run for check details']
-    if execution.get('collection_unconfirmed') or execution.get('latest_step_check', {}).get('status') == 'unavailable':
-        return 'limited', ['Source collection was skipped or its steps could not be verified; build success alone does not confirm a refresh']
+    latest_check = execution.get('latest_step_check', {})
+    if execution.get('collection_unconfirmed') or latest_check.get('status') == 'unavailable':
+        if latest_check.get('missing_steps'):
+            return 'limited', ['Latest run has no result for: ' + ', '.join(latest_check['missing_steps'])]
+        if latest_check.get('status') == 'skipped':
+            return 'limited', ['Latest build skipped source collection. No run with all current collection steps was verified in the inspected history.']
+        return 'limited', ['Could not verify all configured collection steps from GitHub']
+    if output.get('run_alignment') == 'mixed':
+        return 'limited', ['Some published source checks predate the collection run: ' + ', '.join(output['older_checks'])]
     if output.get('run_alignment') == 'predates_success':
-        return 'limited', ['Published evidence predates the successful scheduled/manual run']
+        return 'limited', ['Published source check predates the collection run']
     if not refresh:
         return 'limited', ['No scheduled/manual execution found in the latest 20 runs']
     return 'checked', ['Workflow and configured published checks are available']
@@ -205,17 +221,20 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     row['output'] = {'status': status, 'checks': checks}
     refresh = row['execution'].get('latest_collection', row['execution'].get('latest_refresh'))
     collected = row['execution'].get('collection_result', refresh and refresh.get('conclusion')) == 'success'
-    if refresh and collected and checks:
+    if refresh and collected and checks and all(c.get('timestamp') for c in checks):
         collection_start = wd.timestamp(row['execution'].get('collection_started_at') or refresh['at'])
         precise = [c for c in checks if c['precision'] != 'date' and c.get('timestamp')]
         early = [(c, p) for c, p in zip(checks, probes) if c in precise and
                  wd.timestamp(c['timestamp']) < collection_start - dt.timedelta(minutes=5)]
         if early:
-            permitted = all(isinstance(p.get('cache_max_age_seconds'), (int, float)) and
-                            0 <= (collection_start - wd.timestamp(c['timestamp'])).total_seconds()
-                            <= p['cache_max_age_seconds'] for c, p in early)
-            row['output']['run_alignment'] = 'permitted_cache' if permitted else 'predates_success'
-            if permitted:
+            older = [c['label'] for c, p in early
+                     if not isinstance(p.get('cache_max_age_seconds'), (int, float))
+                     or (collection_start - wd.timestamp(c['timestamp'])).total_seconds() > p['cache_max_age_seconds']]
+            if older:
+                row['output']['older_checks'] = older
+                row['output']['run_alignment'] = 'mixed' if len(older) < len(precise) else 'predates_success'
+            else:
+                row['output']['run_alignment'] = 'permitted_cache'
                 row['output']['cache_max_age_seconds'] = min(p['cache_max_age_seconds'] for c, p in early)
         elif any(c['precision'] == 'date' for c in checks):
             row['output']['run_alignment'] = 'date_only'
@@ -282,6 +301,7 @@ def observation_signature(row):
             'state': row['execution'].get('state'), 'error': row['execution'].get('error'),
             'due_unobserved': row['execution'].get('due_unobserved'),
             'run_alignment': row['output'].get('run_alignment'),
+            'older_checks': row['output'].get('older_checks', []),
             'sources': row['output'].get('sources', []),
             'source_status_error': row['output'].get('source_status_error'),
             'collection_result': row['execution'].get('collection_result'),

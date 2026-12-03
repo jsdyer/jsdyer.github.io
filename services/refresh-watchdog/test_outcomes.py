@@ -282,6 +282,45 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertEqual(recent['status'],'checked')
         old=observe(target,TOOLS,NOW,HTTP(stamp='2026-11-20T11:00:00Z'))
         self.assertEqual(old['status'],'attention')
+    def test_recent_and_retained_sources_are_named_separately(self):
+        class SourceTimes(HTTP):
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if kwargs.get('public'):
+                    result['retained'] = '2026-11-24T09:30:00Z'
+                return result
+        target = copy.deepcopy(TARGET)
+        target['freshness'].append(dict(target['freshness'][0], label='Retained provider', json_path=['retained'], max_age_seconds=86400))
+        row = observe(target, TOOLS, NOW, SourceTimes())
+        self.assertEqual(row['output']['run_alignment'], 'mixed')
+        self.assertEqual(row['output']['older_checks'], ['Retained provider'])
+        self.assertEqual(row['status'], 'limited')
+
+    def test_unreadable_output_has_no_run_alignment(self):
+        row = observe(TARGET, TOOLS, NOW, HTTP(stamp='invalid'))
+        self.assertEqual(row['output']['status'], 'unavailable')
+        self.assertNotIn('run_alignment', row['output'])
+
+    def test_missing_reviewed_steps_are_named_and_cannot_hide_a_failure(self):
+        target = copy.deepcopy(TARGET)
+        target['collection_steps'] = ['Download source', 'Download second source']
+        target['crons'] = ['0 0 * * *']
+        row = observe(target, TOOLS, NOW, StepEvidence(latest_step='success', refresh_step='skipped'))
+        self.assertEqual(row['execution']['latest_step_check']['missing_steps'], ['Download second source'])
+        self.assertNotEqual(row['status'], 'checked')
+        self.assertIsNone(row['execution']['latest_collection'])
+        failed = observe(target, TOOLS, NOW, StepEvidence(latest_step='failure', refresh_step='skipped'))
+        self.assertEqual(failed['execution']['collection_result'], 'failure')
+        self.assertEqual(failed['status'], 'attention')
+
+    def test_workflow_only_verification_on_push_supersedes_old_failed_dispatch(self):
+        target = self.target()
+        target.pop('freshness')
+        row = observe(target, [], NOW, StepEvidence(latest_step='success', refresh_step='failure'))
+        self.assertEqual(row['execution']['latest_collection']['id'], 43)
+        self.assertEqual(row['execution']['latest_refresh']['conclusion'], 'failure')
+        self.assertEqual(row['status'], 'workflow_only')
+
     def test_partial_source_failure_is_visible_with_successful_workflow(self):
         class Partial(HTTP):
             def request(self,method,path,**kwargs):

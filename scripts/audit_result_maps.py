@@ -3,7 +3,7 @@ from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 import re
 
-from build import RESULT_SEGMENT
+from build import RESULT_PATH, RESULT_SEGMENT
 
 
 ORIGIN = "https://coolcode.ca"
@@ -17,7 +17,7 @@ def result_prefixes(directory_url, additional_paths=()):
     return (directory_url, *(project + path for path in additional_paths))
 
 
-def result_urls(xml, prefix, additional_paths=()):
+def result_urls(xml, prefix, additional_paths=(), use_cases=()):
     root = ElementTree.fromstring(xml)
     if root.tag != NS + "urlset":
         raise ValueError("Expected a result URL set")
@@ -27,14 +27,20 @@ def result_urls(xml, prefix, additional_paths=()):
     scopes = result_prefixes(prefix, additional_paths)
     project_root = prefix.rstrip("/").rsplit("/", 1)[0] + "/"
     directories = {project_root, *scopes}
-    if not any(url not in directories for url in urls):
-        raise ValueError("Result sitemap contains directories without any result pages")
+    if any(not re.fullmatch(RESULT_PATH, path) for path in use_cases):
+        raise ValueError("Expected a relative public use case inside the same project")
+    registered = {project_root + path for path in use_cases}
+    has_result = False
     for url in urls:
         if url in directories:
             continue
-        if not any(url.startswith(scope) and re.fullmatch(rf"(?:{RESULT_SEGMENT}/)+", url[len(scope):])
-                   for scope in scopes):
-            raise ValueError("Unexpected URL in result sitemap")
+        if any(url.startswith(scope) and re.fullmatch(rf"(?:{RESULT_SEGMENT}/)+", url[len(scope):])
+               for scope in scopes):
+            has_result = True
+        elif url not in registered:
+            raise ValueError(f"Unexpected URL in result sitemap: {url}")
+    if not has_result:
+        raise ValueError("Result sitemap contains no result pages under a configured directory")
     return sorted(urls)
 
 
@@ -50,9 +56,10 @@ def audit(tool, check):
         directory = tool["result_directory"]
         directory_url = root + directory["path"]
         additional_paths = directory.get("additional_paths", ())
-        urls = result_urls(xml, directory_url, additional_paths)
+        use_cases = [case["path"] for case in tool.get("use_cases", [])]
+        urls = result_urls(xml, directory_url, additional_paths, use_cases)
         scopes = result_prefixes(directory_url, additional_paths)
-        pages = [page for page in urls if page != root and page not in scopes]
+        pages = [page for page in urls if page not in scopes and any(page.startswith(scope) for scope in scopes)]
         selected = {pages[0], pages[-1], *(directory for directory in (root, *scopes) if directory in urls)}
         for scope in scopes:
             sample = next((page for page in pages if page.startswith(scope)), None)
