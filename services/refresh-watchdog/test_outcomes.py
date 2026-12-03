@@ -282,6 +282,24 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertEqual(recent['status'],'checked')
         old=observe(target,TOOLS,NOW,HTTP(stamp='2026-11-20T11:00:00Z'))
         self.assertEqual(old['status'],'attention')
+    def test_unreadable_intervening_job_cannot_be_replaced_by_an_older_success(self):
+        class MissingJobs(StepEvidence):
+            def request(self, method, path, **kwargs):
+                if '/42/jobs?' in path:
+                    raise wd.SafeError('rate_limited')
+                result = super().request(method, path, **kwargs)
+                if '/runs?' in path:
+                    result['workflow_runs'].append(dict(result['workflow_runs'][-1], id=41, created_at='2026-11-24T11:15:00Z'))
+                return result
+        http = MissingJobs(refresh_step='success')
+        row = observe(self.target(), TOOLS, NOW, http)
+        self.assertEqual(row['execution']['unreadable_step_run']['id'], 42)
+        self.assertIsNone(row['execution']['latest_collection'])
+        self.assertFalse(row['execution']['due_unobserved'])
+        self.assertEqual(row['status'], 'limited')
+        self.assertIn('rate limited', row['reasons'][0])
+        self.assertFalse(any('/41/jobs?' in c[1] for c in http.calls))
+
     def test_recent_and_retained_sources_are_named_separately(self):
         class SourceTimes(HTTP):
             def request(self, method, path, **kwargs):

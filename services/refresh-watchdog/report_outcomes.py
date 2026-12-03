@@ -49,7 +49,9 @@ def collection_check(http, repo, run, names):
         return {'status': 'pending'}
     try:
         jobs = http.request('GET', f"/repos/{repo}/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
-        steps = [step for job in jobs.get('jobs', []) for step in (job.get('steps') or [])
+        if not isinstance(jobs, dict) or not isinstance(jobs.get('jobs'), list):
+            return {'status': 'unavailable', 'error': 'invalid_job_response'}
+        steps = [step for job in jobs['jobs'] for step in (job.get('steps') or [])
                  if step.get('name') in names]
         missing = sorted(set(names) - {step['name'] for step in steps})
         results = {step.get('conclusion') for step in steps}
@@ -69,8 +71,10 @@ def collection_check(http, repo, run, names):
         if status in ('success', 'failure') and all(s.get('started_at') for s in steps):
             result['started_at'] = wd.stamp(min(wd.timestamp(s['started_at']) for s in steps))
         return result
-    except (wd.SafeError, KeyError, TypeError, ValueError):
-        return {'status': 'unavailable'}
+    except wd.SafeError as error:
+        return {'status': 'unavailable', 'error': error.kind}
+    except (AttributeError, KeyError, TypeError, ValueError):
+        return {'status': 'unavailable', 'error': 'invalid_job_response'}
 
 
 def classify(row):
@@ -111,6 +115,8 @@ def classify(row):
         return 'running', ['Workflow is queued or running; output result is independent']
     if not latest or latest.get('conclusion') != 'success':
         return 'limited', ['A successful latest execution was not observed']
+    if unreadable := execution.get('unreadable_step_run'):
+        return 'limited', [f"Could not verify the check steps for run {unreadable['id']}: " + execution['step_read_error'].replace('_', ' ')]
     if output['status'] == 'not_configured':
         return 'workflow_only', ['This registered check does not publish a dataset; inspect its run for check details']
     latest_check = execution.get('latest_step_check', {})
@@ -176,6 +182,12 @@ def observe(target, tools, now, http, previous=None, fresh=False):
                 evidence = collection_check(http, repo, candidate, names)
                 if index == 0:
                     latest_evidence = evidence
+                if evidence.get('error'):
+                    # The run may have executed its source steps. An older
+                    # success cannot establish what happened in this one.
+                    row['execution']['unreadable_step_run'] = candidate
+                    row['execution']['step_read_error'] = evidence['error']
+                    break
                 if evidence['status'] in ('success', 'failure'):
                     collection, collection_result = candidate, evidence['status']
                     if evidence.get('started_at'):
@@ -190,7 +202,9 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             observed_attempt = collection and wd.timestamp(row['execution'].get('collection_started_at') or collection['at']) >= due
             pending_refresh = any(r.get('event') in wd.REFRESH_EVENTS and r.get('status') in ACTIVE
                                   and wd.timestamp(r['created_at']) >= due for r in runs)
-            row['execution']['due_unobserved'] = schedule_due and not (observed_attempt or pending_refresh)
+            unreadable = row['execution'].get('unreadable_step_run')
+            unknown_attempt = unreadable and wd.timestamp(unreadable['at']) >= due
+            row['execution']['due_unobserved'] = schedule_due and not (observed_attempt or pending_refresh or unknown_attempt)
         if latest and latest.get('conclusion') in FAILED:
             try:
                 jobs = http.request('GET', f"/repos/{repo}/actions/runs/{latest['id']}/jobs?filter=latest&per_page=100")
@@ -305,6 +319,7 @@ def observation_signature(row):
             'sources': row['output'].get('sources', []),
             'source_status_error': row['output'].get('source_status_error'),
             'collection_result': row['execution'].get('collection_result'),
+            'step_read_error': row['execution'].get('step_read_error'),
             'counts': [{k: c[k] for k in ('label', 'value', 'error') if k in c} for c in row.get('counts', [])]}
 
 

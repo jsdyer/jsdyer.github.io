@@ -3,6 +3,13 @@ name: Catalogue · Link audit
 on:
   schedule:
     - cron: '17 15 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/catalogue-audit.yml'
+      - 'scripts/audit_links.py'
+      - 'scripts/audit_result_maps.py'
+      - 'data/operations/cloudflare-deployment.json'
   workflow_dispatch:
     inputs:
       search_inventory:

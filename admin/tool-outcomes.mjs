@@ -12,7 +12,7 @@ export function validateReport(data) {
     if (!/^jsdyer\/[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(row.repo) || !/^[\w.-]+\.ya?ml$/.test(row.workflow) || !Object.hasOwn(statuses, row.status) || !Object.hasOwn(outputs, row.output?.status) || !Array.isArray(row.output.checks) || !row.execution || !Array.isArray(row.counts) || !Array.isArray(row.titles) || !row.titles.every(x=>typeof x==='string') || !Array.isArray(row.reasons)) throw Error('The outcome report contains an invalid tool result.');
     for(const check of row.output.checks)if(typeof check.label!=='string'||typeof check.url!=='string'||(check.timestamp&&!Number.isFinite(Date.parse(check.timestamp))))throw Error('The outcome report contains invalid published evidence.');
     for(const count of row.counts)if(typeof count.label!=='string'||(!count.error&&(!Number.isSafeInteger(count.value)||count.value<0||typeof count.unit!=='string')))throw Error('The outcome report contains an invalid record count.');
-    for(const run of [row.execution.latest,row.execution.latest_refresh,row.execution.latest_collection])if(run&&(!Number.isSafeInteger(run.id)||run.id<1||!Number.isFinite(Date.parse(run.at))))throw Error('The outcome report contains an invalid workflow run.');
+    for(const run of [row.execution.latest,row.execution.latest_refresh,row.execution.latest_collection,row.execution.unreadable_step_run])if(run&&(!Number.isSafeInteger(run.id)||run.id<1||!Number.isFinite(Date.parse(run.at))))throw Error('The outcome report contains an invalid workflow run.');
     if (row.output.sources && (!Array.isArray(row.output.sources) || row.output.sources.length > 50 || !row.output.sources.every(x => typeof x.name === 'string' && ['ok','failed'].includes(x.status) && typeof x.detail === 'string'))) throw Error('The outcome report contains invalid source results.');
     const key = row.repo + '/' + row.workflow;
     if (keys.has(key)) throw Error('The outcome report repeats a workflow.');
@@ -57,6 +57,8 @@ export function renderOutcome(row) {
   addRun(execution,'Scheduled/manual run',row.execution.latest_refresh,row.repo);
   if(row.execution.latest_step_check)execution.append(node('p',(row.output.status==='not_configured'?'Check steps in latest run: ':'Source collection in latest run: ')+readable(row.execution.latest_step_check.status)));
   if(row.execution.latest_collection && row.execution.latest_collection.id !== row.execution.latest_refresh?.id)addRun(execution,row.output.status==='not_configured'?'Verified check steps':'Verified collection steps',row.execution.latest_collection,row.repo);
+  const unreadable=row.execution.unreadable_step_run;
+  if(unreadable && unreadable.id!==row.execution.latest?.id && unreadable.id!==row.execution.latest_refresh?.id)addRun(execution,'Run with unreadable check steps',unreadable,row.repo);
   if(row.observed_at)execution.append(node('p','Workflow checked '+time(row.observed_at)));
   if (row.execution.due_unobserved) execution.append(node('p','No '+(row.output.status==='not_configured'?'':'scheduled/manual ')+'run observed after due time ' + time(row.execution.due_at)));
   const output=node('td'); output.append(node('strong',outputs[row.output.status]));
