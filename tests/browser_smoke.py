@@ -51,6 +51,17 @@ def main():
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
+            plain = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 780})
+            plain.goto(url + "/rackrecipes/")
+            plain.wait_for_url(url + "/rack-recipes/")
+            assert plain.locator('link[rel=canonical]').get_attribute("href") == "https://coolcode.ca/rack-recipes/"
+            coast = "/topics/canadian-coasts-and-water/"
+            plain.goto(url + coast)
+            assert plain.locator('a[href="/lightkeeper/records/nl-353-d-91/"]').count() == 1
+            assert plain.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            routes = (ROOT / "dist/sitemap-pages.xml").read_text()
+            assert coast in routes and "/rack-recipes/" in routes and "/rackrecipes/" not in routes
+            plain.context.close()
             page = browser.new_page(viewport={"width": 1440, "height": 1000})
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))

@@ -166,6 +166,11 @@
         "help": "Look up MX, SPF and DMARC. If you have a DKIM selector from a message or mail administrator, enter it to check its published key."
       },
       {
+        "tool": "hosted-where",
+        "label": "What does an organization disclose about where it stores data?",
+        "help": "Compare published storage regions with provider office locations and observed mail gateways. A gateway alone cannot establish where messages are stored."
+      },
+      {
         "tool": "mailpath",
         "label": "Read the authentication results on an email",
         "help": "Paste the original message headers locally to inspect the receiving server's reported results and delivery hops."
@@ -242,6 +247,16 @@
         "tool": "shopfrontdiary",
         "label": "Look up an old Halifax or Vancouver street address",
         "help": "Compare two directory editions side by side and follow the citation to the printed listing. Street numbers and business names can change between editions."
+      },
+      {
+        "tool": "bcplacenames",
+        "label": "What other names appear in the provincial record for a BC place?",
+        "help": "Compare recorded names and naming decisions, then check nearby places against the location in your source."
+      },
+      {
+        "tool": "ghostlinks",
+        "label": "Can I still read a page cited by an old article?",
+        "help": "Look for dated archive captures of the original address and compare their dates with the article."
       },
       {
         "tool": "ephemeraatlas",
@@ -333,6 +348,12 @@
           "slug": "halifax-titanic-burial-records",
           "label": "Find an individual entry in the archival burial list"
         }
+      },
+      {
+        "tool": "census-lens",
+        "label": "How has the Halifax metropolitan area aged?",
+        "help": "Compare the annual counts and population shares for children and seniors. Download the estimates behind the chart.",
+        "record": "2021s0503205"
       },
       {
         "tool": "stormtracks",
@@ -481,6 +502,11 @@
         "help": "Open a direction to see scheduled crossings and the next departure. The separate historical counts describe seasonal ridership."
       },
       {
+        "tool": "transferwindow",
+        "label": "How much time is there to change buses at Carvolth?",
+        "help": "Adjust the delay on the 555 and see which scheduled connections remain at Carvolth or Lougheed."
+      },
+      {
         "tool": "shopfrontdiary",
         "label": "Who occupied a downtown Vancouver storefront?",
         "help": "Start with Hastings or Granville and compare the trade and occupant printed in each edition."
@@ -612,6 +638,16 @@
         "tool": "governmentmemory",
         "label": "Which institution describes this kind of record?",
         "help": "Search federal record classes and personal information banks for the responsible organization and terminology used in its descriptions."
+      },
+      {
+        "tool": "opendatagraveyard",
+        "label": "What happened to a missing federal dataset?",
+        "help": "Check the earlier catalogue entry and its identifiers before looking for a replacement or requesting a copy."
+      },
+      {
+        "tool": "pipeda-findings",
+        "label": "What did the Privacy Commissioner find in a published investigation?",
+        "help": "Search the published findings and check the outcome for each issue in the original decision."
       },
       {
         "tool": "atipmetrics",
@@ -806,6 +842,21 @@
         "label": "Which licensed Halifax child-care programs serve my child’s age?",
         "help": "Review the services each facility reports and open the local directory to shortlist providers and confirm spaces.",
         "record": "ns-halifax"
+      },
+      {
+        "tool": "census-lens",
+        "label": "How has the age mix changed in the area?",
+        "help": "Compare the shares of children and seniors over time, then open the annual counts. Check the metropolitan boundary before comparing it with a municipality."
+      },
+      {
+        "tool": "welllayers",
+        "label": "What do nearby well records show at the same depth?",
+        "help": "Explore the available samples in BC, Nova Scotia and Ontario. Check each well’s drilling record and location before drawing conclusions about a property."
+      },
+      {
+        "tool": "waternotice",
+        "label": "Where can I check a drinking water advisory record?",
+        "help": "Choose the source covering your community. Check its scope and update date, then consult the issuing authority for the current notice."
       },
       {
         "tool": "carecompass",
@@ -1097,6 +1148,26 @@
         "record": "ontario"
       },
       {
+        "tool": "charityflows",
+        "label": "Which organizations received gifts from a registered charity?",
+        "help": "Choose a filing year and follow the reported gifts to named recipients. Check the original return for the period covered."
+      },
+      {
+        "tool": "committeereceipt",
+        "label": "Did officials answer a question after a committee hearing?",
+        "help": "Follow the question to the page of the published response and compare the wording."
+      },
+      {
+        "tool": "ministersays",
+        "label": "How did a department describe the same issue over time?",
+        "help": "Compare dated Question Period briefing notes. These are prepared notes and may differ from what was said in the House."
+      },
+      {
+        "tool": "paperchequetrail",
+        "label": "Which federal programs still issue paper cheques?",
+        "help": "Compare monthly counts with the share of payments made by cheque. Switch to dollar amounts to see how the picture changes."
+      },
+      {
         "tool": "hansardlines",
         "label": "Who used the word “housing” in recent House debates?",
         "help": "Compare occurrences by sitting and open the original paragraph to read the speaker in context.",
@@ -1208,6 +1279,53 @@
         "tool": "malwarelineage",
         "label": "How often did a malware family label appear in the saved records?",
         "help": "Look up a family label and compare its daily observations with the number of distinct file fingerprints. Follow the provider attribution and the dates in the saved sample."
+      }
+    ]
+  },
+  "canadian-coasts-and-water": {
+    "title": "Canadian lighthouses, tides, ice and beach records",
+    "intro": "Play a Newfoundland light signal, compare a Halifax tide prediction with a gauge reading or follow individual beach sampling stations in Toronto. Each example leads back to the published observations.",
+    "tasks": [
+      {
+        "tool": "lightkeeper",
+        "label": "What does Loon Bay Breakwater Light look like at night?",
+        "help": "Play one cycle and compare the time lit with the time dark. Open the section chart to see which nearby records share its published signal. Use official navigation publications for travel.",
+        "record": "nl-353-d-91"
+      },
+      {
+        "tool": "tidereceipt",
+        "label": "How closely did the water follow the tide prediction in Halifax?",
+        "help": "Choose a saved prediction and check whether the station has a corresponding gauge reading. Keep the prediction time and observation time together.",
+        "record": "halifax",
+        "field_note": {
+          "slug": "dorian-fiona-bedford-water-levels",
+          "label": "Compare Bedford Basin water levels during Dorian and Fiona"
+        }
+      },
+      {
+        "tool": "iceweeks",
+        "label": "How much of the Gulf of St. Lawrence was covered by ice?",
+        "help": "Choose the same winter week in two years. Read the concentration legend beside each Canadian Ice Service chart and check the dates before comparing the extent."
+      },
+      {
+        "tool": "ferrycountss",
+        "label": "When are the harbour ferries busiest?",
+        "help": "Compare hourly passenger patterns in Halifax and on Vancouver’s SeaBus. Check the dates covered by each count."
+      },
+      {
+        "tool": "beachsheet",
+        "label": "Why are there five readings for one Toronto beach on the same day?",
+        "help": "Open the record for Marie Curtis Park East Beach. Match the station identifiers across dates and check for missing results. Follow current local postings for swimming conditions.",
+        "record": "marie-curtis-park-east-beach-water-quality",
+        "field_note": {
+          "slug": "reading-toronto-beach-samples",
+          "label": "Follow all five sampling stations across two dates"
+        }
+      },
+      {
+        "tool": "spillledger",
+        "label": "How much of a marine pollution claim was recovered?",
+        "help": "Choose a British Columbia or Nova Scotia incident. Trace the claim, offer and recovery amounts separately and open the report behind each figure."
       }
     ]
   }

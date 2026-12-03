@@ -87,3 +87,16 @@ After verifying a collection on the public site, register its directory in that 
 A project with standalone guides or sections can use `"project_sitemap": true` after its deployed sitemap and canonical pages have been verified. This includes its sitemap in the hub index without requiring a separate directory. Register the most useful examples in `use_cases` for the homepage.
 
 When the directory links to results in sibling folders, list those folders in its `additional_paths` array, for example `["places/", "investigations/"]`. Each path is a single folder under the same project. The link audit checks the directory and samples pages from each populated folder.
+
+## Alternate spellings and topic links
+
+GitHub Pages serves `/rackrecipes/` as a minimal, immediate HTML redirect
+to `/rack-recipes/`. Keep the canonical and fallback link aligned with the
+catalogue URL. Only the destination belongs in the sitemap. The browser check
+follows the redirect with JavaScript disabled. This static redirect does not
+change the HTTP status to 301.
+
+Maintain the coastal guide and other task links in `data/topics.json`.
+Use a named record when the question concerns one observation or place.
+Check external project destinations after a build because the hub only
+validates the local catalogue, path format and Field Note references.
