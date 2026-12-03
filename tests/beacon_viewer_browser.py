@@ -35,6 +35,7 @@ def check_beacon_viewer(browser, base):
             assert page.locator("[data-beacon-light]").get_attribute("visibility") == ("visible" if state == "Lit" else "hidden")
         page.locator('#play').press('Enter')
         assert page.locator('#play').inner_text() == 'Pause'
+        assert page.locator('#details').inner_text() == 'CoolCode Coast'
         page.locator('#details').click()
         assert page.locator('dialog').is_visible()
         assert page.locator('#play').inner_text() == 'Play'
@@ -45,6 +46,8 @@ def check_beacon_viewer(browser, base):
         assert page.locator('#copy').evaluate('a=>a.href') == base + '/v2/beacons/?copy=' + public_id
         page.set_viewport_size({'width': 1200, 'height': 900})
         assert page.locator('#summary').is_visible()
+        assert page.locator('header .label').text_content() == 'CoolCode Coast'
+        assert page.locator('#name').text_content() == design['name']
         assert page.locator('#byline').is_visible()
         page.goto(url + 'invalid')
         page.get_by_text('Use the complete link', exact=False).wait_for()

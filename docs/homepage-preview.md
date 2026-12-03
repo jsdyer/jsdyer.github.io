@@ -174,7 +174,7 @@ of opt-in feeds. A webring stamp can link to a member’s site independently
 of their participation in a particular challenge. If Webmention is added
 later, review incoming links before displaying them.
 
-## Personal lighthouses
+## CoolCode Coast
 
 The unlisted designer lives at `/v2/beacons/`. Keep its invented lights separate
 from the published Canadian light records in the garden and Lightkeeper.

@@ -16,7 +16,7 @@ async function openLight() {
   const tint = colours[lamp];
   const intervals = times.map((t,i) => (t / 10) + ' s ' + (i % 2 ? 'dark' : 'lit')).join(', ');
   const pattern = 'The ' + lamp + ' light repeats every ' + total/10 + ' seconds. ' + intervals + '.';
-  document.title = name + ' · CoolCode lighthouses';
+  document.title = name + ' · CoolCode Coast';
   $('name').textContent = $('full-name').textContent = name;
   $('name').title = name;
   $('keeper').textContent = $('byline').textContent = keeper ? 'Keeper · ' + keeper : '';

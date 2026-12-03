@@ -115,7 +115,7 @@ function select(id,key,name) {
     const url = 'https://coolcode.ca/v2/beacons/light/?id='+id;
     $('saved-title').textContent = name + ' · ' + id.slice(0,6);
     $('public-link').value = $('open-light').href = url;
-    $('embed-light').value = '<iframe src="'+url+'" width="250" height="250" title="Fictional lighthouse" loading="lazy" referrerpolicy="no-referrer" style="border:0"></iframe>\n<a href="'+url+'">Visit my lighthouse</a>';
+    $('embed-light').value = '<iframe src="'+url+'" width="250" height="250" title="CoolCode Coast lighthouse" loading="lazy" referrerpolicy="no-referrer" style="border:0"></iframe>\n<a href="'+url+'">Visit my lighthouse</a>';
   }
   shelf();
 }
