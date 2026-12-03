@@ -3805,8 +3805,20 @@
             "capturedAt"
           ],
           "precision": "timestamp",
-          "label": "Source checked"
+          "label": "Oldest newspaper source response",
+          "cache_max_age_seconds": 3600
+        },
+        {
+          "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
+          "json_path": [
+            "collectionCheckedAt"
+          ],
+          "precision": "timestamp",
+          "label": "All newspaper shelf responses checked"
         }
+      ],
+      "collection_steps": [
+        "Collect and verify newspaper shelf sources"
       ]
     },
     {
