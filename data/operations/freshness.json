@@ -1426,7 +1426,15 @@
         "json_path": [
           "retrieved"
         ],
-        "label": "Data retrieved",
+        "label": "Vancouver data retrieved",
+        "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/lastrefill/toronto-status.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "label": "Toronto data retrieved",
         "precision": "date"
       }
     ]

@@ -233,6 +233,30 @@ Use this check when comparing how a request sent by Cloudflare arrives at a diag
 | `target` | Fixed HTTPS receiver that records the test request |
 | `userAgent` | Identity sent with that test request |
 
+### Checking the binding from Linux
+
+With Node.js and npm installed, run these commands as your regular Linux user. Device login lets you approve the connection in a browser on another computer.
+
+```sh
+npx wrangler@latest login --device
+npx wrangler@latest whoami
+npx wrangler@latest secret list --name coolcode-visitor-api
+```
+
+These commands leave the deployment unchanged. The last command lists binding names and types. A Worker binding exists in Cloudflare’s runtime. Logging in does not populate your shell environment. An empty local environment variable tells you nothing about the deployed value.
+
+Cloudflare [hides saved Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Wrangler has no command to export their plaintext. To preserve the exact original, use a private copy saved when the setting was created. Leave the live binding unchanged if you only want a backup. A new secret value replaces the whole setting and can trigger a deployment.
+
+If you already have a private copy, keep it in a password manager or a file readable only by your Linux account. For example, these commands check an existing local file without printing its contents or changing Cloudflare.
+
+```sh
+file="$HOME/.config/coolcode/loc-diagnostic.json"
+chmod 600 "$file" &&
+  jq -e 'type == "object" and ([.path, .target, .userAgent] | all(type == "string" and length > 0))' "$file" >/dev/null
+```
+
+This checks the shape only. To review your own copy in a private terminal, use `less "$file"`. Keep the original before editing. Avoid pasting private values into shell commands, logs or Git.
+
 ### Editing the check
 
 The following template shows the format only. Replace every placeholder before saving a new configuration.

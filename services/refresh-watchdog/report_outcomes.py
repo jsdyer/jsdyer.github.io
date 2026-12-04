@@ -362,7 +362,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             slug = repo.split('/')[1]
             status_doc = documents.request('GET', f'https://coolcode.ca/{slug}/data/status.json', public=True)
             if slug == 'waitatlas':
-                areas = {'nb': 'New Brunswick', 'nl': 'Newfoundland and Labrador',
+                areas = {'ab': 'Alberta', 'sk': 'Saskatchewan', 'on': 'Ontario',
+                         'nb': 'New Brunswick', 'nl': 'Newfoundland and Labrador',
                          'qc': 'Québec', 'ns': 'Nova Scotia', 'bc-historical': 'BC historical',
                          'bc-interim': 'BC interim', 'mb-cataract': 'Manitoba cataracts',
                          'mb-hipknee': 'Manitoba hip and knee', 'mb-cardiac': 'Manitoba cardiac'}

@@ -231,7 +231,7 @@
   },
   "newspapers-and-local-history": {
     "title": "Historical newspapers, maps and city directories",
-    "intro": "Look up an event, an address or a neighbourhood. Open a dated newspaper scan, compare Halifax aerial photos, or see which businesses a Halifax or Vancouver directory listed on a street.",
+    "intro": "Look up an event, an address or a neighbourhood. Open a dated newspaper scan, compare Halifax aerial photos, or look for a shop in selected street directories from Halifax, Montréal, Toronto, Vancouver and Winnipeg.",
     "tasks": [
       {
         "tool": "headlinevault",
@@ -245,7 +245,7 @@
       },
       {
         "tool": "shopfrontdiary",
-        "label": "Look up an old Halifax or Vancouver street address",
+        "label": "Look up a street address in five Canadian cities’ historical directories",
         "help": "Compare two directory editions side by side and follow the citation to the printed listing. Street numbers and business names can change between editions."
       },
       {

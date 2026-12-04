@@ -13,7 +13,7 @@ These standalone browser applications keep private inputs in the browser and col
 | [Dawn Chorus](https://coolcode.ca/dawnchorus/) | Mondays 08:23 UTC | Six shared bird species across BC and four Atlantic provinces, with original source audio, recording dates, recordists and individual licences. A bounded listening collection, not proof of regional dialect. |
 | [Radar Scope](https://coolcode.ca/radarscope/) | Daily 09:37 UTC | Seven-day hourly Cloudflare HTTP observations for Canada/US/UK, IPv4/IPv6 shares and Canadian 30-day outage annotations. Each traffic curve has its own normalized scale; it cannot compare absolute country traffic volume. |
 | [Museum Drawer](https://coolcode.ca/museumdrawer/) | Monthly, 5th at 09:43 UTC | Dated, capped GBIF samples of historical specimens and modern observations around Langley/Halifax, with exact source cohort totals, dataset attribution and sampling limitations. |
-| [Hotspot Ledger](https://coolcode.ca/hotspotledger/) | Daily 10:23 UTC | Latest reports within 30 days at the specific Iona Island beach hotspot and Hartlen Point, plus separately sourced notable flags. Iona's broader parent hotspot group is excluded; repeated daily captures are not independent bird counts. |
+| [Hotspot Ledger](https://coolcode.ca/hotspotledger/) | Daily 10:23 UTC | Choose two of 13 public eBird hotspots, one per province and territory. Each site shows the latest report per species within 30 days. Notable flags come from a separate feed. Daily captures overlap. |
 
 ## Credentials
 

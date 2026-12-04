@@ -202,11 +202,11 @@ class OutcomeTests(unittest.TestCase):
                 if path.endswith('/coverage/status.json'):
                     return dict(sk_retained=False, sk_checked_at=stamp, nb_retained=self.retained, nb_checked_at=stamp)
                 if path.endswith('/waitatlas/data/status.json'):
-                    return dict(retained_sources=['nb','nl'] if self.retained else [],
-                                sources=[dict(id=k, retained=self.retained, checked_at=stamp) for k in ('nb','nl')])
+                    return dict(retained_sources=['ab','nb','nl','on','sk'] if self.retained else [],
+                                sources=[dict(id=k, retained=self.retained, checked_at=stamp) for k in ('ab','nb','nl','on','sk')])
                 return super().request(method, path, **kwargs)
         for repo, expected in [('dincompare',['New Brunswick']), ('inspectiontrail',['Québec food convictions']),
-                               ('waitatlas',['New Brunswick','Newfoundland and Labrador'])]:
+                               ('waitatlas',['Alberta','New Brunswick','Newfoundland and Labrador','Ontario','Saskatchewan'])]:
             http = Sources()
             target = dict(TARGET, repo='jsdyer/'+repo)
             row = observe(target, TOOLS, NOW, http)
