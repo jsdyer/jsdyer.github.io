@@ -16,7 +16,7 @@ class Connections(unittest.TestCase):
     def test_public_guides_are_linked_indexable_and_offline_buildable(self):
         tools = json.loads((ROOT / 'data/tools.json').read_text())
         items = connections.guides(ROOT)
-        self.assertGreaterEqual(len(items), 8)
+        self.assertGreaterEqual(len(items), 9)
         with tempfile.TemporaryDirectory() as folder:
             stage = Path(folder)
             (stage / 'CNAME').write_text('coolcode.ca')

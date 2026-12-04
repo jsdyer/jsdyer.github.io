@@ -57,6 +57,8 @@
     }
     function render(update) {
       const pair = [matches.get(left.value),matches.get(right.value)];
+      showComparison(pair.map(m=>m.name+' · '+m.dates.size+' distinct issue date'+(m.dates.size===1?'':'s')).join(' versus '),
+        'These are dates in the selected lists. Multiple systems can share a date, and undated records are excluded. A count of zero means no usable dates. The census covers the wider community.');
       const row = (label,fn) => '<tr><th scope="row">'+esc(label)+'</th>'+pair.map(m=>'<td>'+esc(fn(m))+'</td>').join('')+'</tr>';
       const query = new URLSearchParams({left:left.value,right:right.value});
       root.querySelector('#profiles').innerHTML = `

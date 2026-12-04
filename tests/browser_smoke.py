@@ -25,6 +25,7 @@ from discovery_browser import check_discovery
 from personal_browser import check_personal
 from detours_browser import check_detours
 from postcards_maker_browser import check_fact_postcards
+from result_picker_browser import check_picker
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
@@ -251,6 +252,7 @@ def main():
             check_quick_lookups(browser, url)
             check_outcomes(browser, url, screenshots)
             check_report(browser, url)
+            check_picker(browser, url)
             check_tool_commitments(browser, ROOT / "dist")
             check_page_views(browser, ROOT / "dist")
             check_starlink(browser, url)

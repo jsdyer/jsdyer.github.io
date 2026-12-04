@@ -4,7 +4,7 @@ from hashlib import sha256
 import json
 import re
 import shutil
-from urllib.parse import urlsplit
+from urllib.parse import quote, urlsplit
 
 ORIGIN = 'https://coolcode.ca'
 BASE = '/connections/'
@@ -99,7 +99,7 @@ def write_connections(stage, root, tools):
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(asset, dest)
         version = sha256((target / 'app.js').read_bytes()).hexdigest()[:12]
-        script = f'<script defer src="app.js?v={version}"></script>'
+        script = f'<script defer src="/assets/connection-answer.js"></script><script defer src="app.js?v={version}"></script>'
         links = ' · '.join(f'<a href="{e(path)}">{e(name)}</a>' for name, path in pairs)
         names = ' + '.join(e(name) for name, _ in pairs)
         kind = f'<p class="kind">{e(item["type"])}</p>'
@@ -108,8 +108,15 @@ def write_connections(stage, root, tools):
                      f'<p>{e(item["description"])}</p><small>{names}</small></article>')
         body = f'''{kind}<h1>{question}</h1><p class="lead">{e(item["intro"])}</p>
 <nav class="sources" aria-label="Participating tools">{links}</nav>
+<div id="comparison-answer" role="status" aria-atomic="true" hidden></div>
 <div id="explorer"><noscript>Enable JavaScript for the interactive comparison, or open the linked tools above.</noscript></div>
 <aside class="method"><h2>How to read the records</h2><p>{e(item["method"])}</p></aside>'''
+        if item.get('contract_examples'):
+            body += '<section><h2>Three Adobe disclosures under reseller names</h2><p>These fixed examples come from the December 2026 review. They stay here when you change the website search. Older records can move outside the rolling Contract Patterns window.</p>'
+            for label, note, department, reference in item['contract_examples']:
+                url = 'https://search.open.canada.ca/contracts/record/' + quote(department + ',' + reference, safe='')
+                body += f'<h3>{e(label)}</h3><p>{e(note)} <a href="{url}">Federal disclosure {e(reference)}</a></p>'
+            body += '</section>'
         (target / 'index.html').write_text(page(item['title'], item['description'], item['href'],
                                                 body, listing(pairs), script))
     body = ('<p class="kind">Public data connections</p><h1>What can two records tell you?</h1>'

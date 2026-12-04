@@ -22,8 +22,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="/field-notes/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/coolcode.css?v=9">
+  <link rel="stylesheet" href="assets/coolcode.css?v=10">
   <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script>
+  <script defer src="assets/fraud-feature.js"></script>
   <script src="assets/featured.js" defer></script>
   <script src="assets/tool-index.js?v=2" defer></script>
 </head>
@@ -57,6 +58,8 @@
           </form>
           <noscript><p><a href="#workbench">Browse the full tool catalogue</a></p></noscript>
           <nav class="start-examples" aria-label="Explore tools and worked examples">
+            <a href="/results/#discover">Surprise me with a public record</a>
+            <a href="#fraud-heading">Compare Canadian fraud losses</a>
             <a href="/topics/visual-data-tools/">Explore visual data tools</a>
             <a href="/tuitiontrail/records/education/ontario/">Education tuition in Ontario</a>
             <a href="/businessbench/records/7225/">Canadian restaurant counts</a>
@@ -97,6 +100,8 @@
         </figure>
       </div>
     </section>
+
+    {{FRAUD_FEATURE}}
 
     <section class="projects" id="homelab" aria-labelledby="homelab-heading">
       <div class="wrap">

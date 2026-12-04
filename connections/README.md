@@ -1,9 +1,9 @@
 # Public data connections
 
 These are editorial comparisons across existing tools. Each subdirectory supplies
-`info.json` (title, question, description, intro, method, type and pairs of tool
+`info.json` (title, question, description, intro, method, type, short link label and pairs of tool
 names and catalogue paths) and a deferred `app.js` that enhances #explorer.
-Keep source dates, units, match rules and missing coverage visible. Use public
+Call showComparison(headline, detail) when the selection changes. Clear stale answers while loading. Keep source dates, units, match rules and missing coverage visible. Use public
 aggregate records and keep visitor inputs in the browser. A linked search is
 a lead until someone verifies the entity, period and geography.
 

@@ -1776,7 +1776,8 @@
       "extensions",
       "statistics",
       "processing",
-      "times"
+      "times",
+      "overdue"
     ],
     "icon": "activity",
     "url": "/atipmetrics/",
@@ -1807,7 +1808,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Select an institution and keep Access to Information Act and Privacy Act results separate when comparing years. Use its research workspace to collect public disclosure citations and edit a request draft; a missing publisher match does not prove that no relevant records exist."
+      "note": "Try the overdue workload example without IRCC. Select a name in the ranking to chart incoming requests and closures, year-end carryovers or the share closed within the legal timeline. Open its profile to compare both Acts and collect public disclosure citations for a request draft."
     },
     "sync_manifest": true,
     "task_label": "Federal ATIP Request Statistics",
@@ -3079,13 +3080,20 @@
   {
     "id": "shipwrecks",
     "title": "Shipwreck Explorer",
-    "description": "Search Nova Scotia shipwreck reports and explore documented wreck sites near Tobermory, Ontario.",
+    "description": "Explore Canadian shipwreck records by vessel, place and year, with maps for Nova Scotia, Tobermory and Vancouver Island.",
     "category": "places",
     "tags": [
       "halifax",
       "marine",
       "atlantic",
-      "shipwrecks"
+      "shipwrecks",
+      "Vancouver Island",
+      "West Coast Trail",
+      "Newfoundland",
+      "Quebec",
+      "New Brunswick",
+      "Prince Edward Island",
+      "Nunavut"
     ],
     "icon": "anchor",
     "url": "/shipwrecks/",
@@ -3094,7 +3102,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Nova Scotia’s marine heritage register and Parks Canada’s Fathom Five guides supply two regional collections.",
+      "detail": "Nova Scotia’s marine archive, Parks Canada guides and selected heritage records cover seven provinces and Nunavut.",
       "probes": [
         {
           "url": "https://coolcode.ca/shipwrecks/data/nearby.json",
@@ -3126,10 +3134,14 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose Ontario · Tobermory to map 18 Parks Canada sites. Open Arabia to see its recorded loss and the original site guide, or return to the Nova Scotia archive to compare wrecks around Sable Island."
+      "note": "Choose British Columbia to trace 26 general wreck areas between Bamfield and Port Renfrew. Search for Valencia, then open the Parks Canada trail map behind its marker. The regional guide also includes the Empress of Ireland near Rimouski, the Marco Polo at Cavendish and the Franklin expedition. Entries without reliable positions remain searchable. Choose Ontario · Tobermory to map 18 Parks Canada sites. Open Arabia to see its recorded loss and the original site guide, or return to the Nova Scotia archive to compare wrecks around Sable Island."
     },
     "sync_manifest": true,
-    "task_label": "Nova Scotia and Tobermory Shipwreck Map"
+    "task_label": "Canadian Shipwreck Map and Historical Records",
+    "result_directory": {
+      "path": "regions/",
+      "title": "Canadian shipwreck stories by province and territory"
+    }
   },
   {
     "id": "forgottenplaces",
@@ -4681,14 +4693,16 @@
   {
     "id": "mediaechoes",
     "title": "Media Echoes",
-    "description": "Find old digital media and explore curated public-domain-labelled films with shuffle and private playlists.",
+    "description": "Browse historical films by decade and topic, save a playlist and search for vintage software, games and Canadian footage.",
     "category": "media",
     "tags": [
       "software",
       "archival",
       "cd-rom",
       "web",
-      "games"
+      "games",
+      "Prelinger",
+      "films"
     ],
     "icon": "disc-3",
     "url": "/mediaechoes/",
@@ -4696,11 +4710,11 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "live",
-      "detail": "Internet Archive returns catalogue records, previews and file lists when you search."
+      "mode": "mixed",
+      "detail": "A dated Prelinger film selection sits alongside live Internet Archive search, previews and file lists."
     },
     "readme": {
-      "note": "Use Encarta software · 1995 to narrow the search to software records with Encarta in the title and a catalogue date in 1995. The source search included Microsoft Encarta ’95 (1995 MPEG Edition), identifier encarta95. Inspect its files or refine the search by creator. The Myst software · 1993 and Homestar Runner · Flash shortcuts also combine title and collection or year filters. Public Reels presents a dated, curated Prelinger selection: Cold War PSAs, industrial films, educational shorts and historical travel. Filter the collection, play or shuffle a film, and save a local playlist with JSON import/export. Only films with an explicit public-domain designation in Archive metadata enter this shelf; the source designation does not guarantee rights in every jurisdiction. Playback loads Internet Archive only after you choose a film. The wider software/media search remains available below."
+      "note": "Use Encarta software · 1995 to narrow the search to software records with Encarta in the title and a catalogue date in 1995. The source search included Microsoft Encarta ’95 (1995 MPEG Edition), identifier encarta95. Inspect its files or refine the search by creator. The Myst software · 1993 and Homestar Runner · Flash shortcuts also combine title and collection or year filters. In Public Reels, try City life and the 1900s to find San Francisco earthquake footage, or explore railways, television and home movies across decades. Search catalogue descriptions, load optional stills or continue into the full Archive with shortcuts for Halifax, Vancouver and vintage software. Filter the collection, play or shuffle a film, and save a local playlist with JSON import/export. Only films with an explicit public-domain designation in Archive metadata enter this shelf; the source designation does not guarantee rights in every jurisdiction. Playback loads Internet Archive only after you choose a film. The wider software/media search remains available below."
     },
     "sync_manifest": true,
     "task_label": "Historical Film and Digital Media Finder"
@@ -9421,7 +9435,9 @@
       "employment",
       "unemployment",
       "Halifax",
-      "Vancouver"
+      "Vancouver",
+      "participation rate",
+      "population growth"
     ],
     "icon": "chart-candlestick",
     "url": "/metroeconomy/",
@@ -9468,7 +9484,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax with Vancouver or Abbotsford–Mission. Pick a month to see how many people were working or looking for work and how their share of the labour force changed. Share the selected comparison or download the underlying monthly estimates."
+      "note": "Compare Halifax with Vancouver or Abbotsford–Mission. Select employment minus population growth to see whether employment kept pace with the survey population aged 15 and older. Compare annual growth in employment, population and the labour force, or chart how many people were outside the labour force. Share a comparison or download its monthly values."
     },
     "task_label": "Canadian City Employment and Unemployment Comparison",
     "result_directory": {
@@ -9524,7 +9540,7 @@
       ]
     },
     "readme": {
-      "note": "Choose Halifax or TransLink at Carvolth Exchange in Langley. Negative minutes mean earlier and positive minutes mean later. Compare a sighting to the timetable and to each prediction separately. Without a sighting, the graph compares estimates to the timetable and leaves the outcome unknown. The stop directory groups comparisons by local date. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
+      "note": "Open a sampled Halifax or Carvolth Exchange stop. The graph separates the first sighting from the prediction. Blue means early, orange means late and zero means an exact timetable match for that row. Without a sighting the arrival stays unknown. Expand saved predictions for individual times or choose a sighting in the daily graph. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
     },
     "sync_manifest": true,
     "task_label": "How Early or Late Was the Bus in Halifax or Langley?",
@@ -9682,7 +9698,10 @@
       "govtrackercensus",
       "security",
       "public data",
-      "history"
+      "history",
+      "Adobe",
+      "Google Analytics",
+      "tag manager"
     ],
     "icon": "history",
     "url": "/govtrackercensus/",
@@ -9714,7 +9733,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a jurisdiction and open an institution row to inspect its request destinations and cookie names. A third-party request is not proof of tracking. Unavailable scans stay visibly unavailable."
+      "note": "Try Adobe or Google Analytics to see matching homepages in the selected snapshot. Select a service bar to filter institutions, then open a homepage to inspect hosts, requests and cookies. Choose a domain to see which other pages requested it. A third-party request is not proof of tracking. Unavailable scans stay visibly unavailable."
     },
     "sync_manifest": true,
     "task_label": "Government Homepage Cookie and Request Comparison"
@@ -9728,7 +9747,12 @@
       "contractpatterns",
       "disclosures",
       "public data",
-      "history"
+      "history",
+      "Adobe",
+      "Microsoft",
+      "reseller",
+      "software licences",
+      "contract comments"
     ],
     "icon": "history",
     "url": "/contractpatterns/",
@@ -9761,7 +9785,7 @@
       ]
     },
     "readme": {
-      "note": "Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements."
+      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Contract Awards and Amendments"
@@ -9961,7 +9985,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a province and submitted or reviewed 2023 annual returns. Ordinary and directed contributions remain separate. A reported name is not a resolved identity; similar names must not be combined as one person."
+      "note": "Try a party or amount shortcut from the selected province’s submitted or reviewed 2023 annual returns. Ordinary and directed contributions remain separate. A reported name is not a resolved identity; similar names must not be combined as one person."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Political Contribution Records"
@@ -10891,7 +10915,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the rows marked unclear or missing. Compare the last eight checks, then open a dated record to inspect the individual URLs or save an evidence note. Follow federal awards into Contract Patterns or access requests into ATIP Records Explorer. A failed sample alone cannot establish deletion."
+      "note": "Filter the board to CoolCode sources or related topics. Grant Trail uses the federal grants dataset, while Terminal Pulse uses different airport statistics. Weekly samples may check different files from a tool’s imports. Start with rows marked unclear or missing. Compare the last eight checks, then open a dated record to inspect the individual URLs or save an evidence note. Follow federal awards into Contract Patterns or access requests into ATIP Records Explorer. A failed sample alone cannot establish deletion."
     },
     "task_label": "Check Federal Dataset Downloads and Changes",
     "project_sitemap": true,
@@ -11030,7 +11054,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a provider, component, incident or maintenance state, or event date range, then inspect a report’s original update timeline. The two provider cards show the different feed windows; their incident counts are not a reliability ranking. Choose two retained captures to find newly observed records, changed text and records no longer present. The first capture establishes a baseline: earlier dates in an incident timeline are provider-supplied history, not earlier CoolCode captures. Download a filtered CSV or the complete selected capture JSON. Daily collection keeps the latest 90 successful captures; disappearance from a feed never implies resolution."
+      "note": "Open either provider’s latest incident, select a component bar to read the reports behind its count, or compare the two newest captures with one click. Each incident counts once per named component. A saved report link identifies the capture and expires when it leaves the archive. The two provider cards show the different feed windows; their incident counts are not a reliability ranking. Choose two retained captures to find newly observed records, changed text and records no longer present. The first capture establishes a baseline: earlier dates in an incident timeline are provider-supplied history, not earlier CoolCode captures. Download a filtered CSV or the complete selected capture JSON. Daily collection keeps the latest 90 successful captures; disappearance from a feed never implies resolution."
     },
     "task_label": "Cloud Service Incident and Maintenance History"
   },
@@ -11508,14 +11532,16 @@
   {
     "id": "bookgraveyard",
     "title": "Book Graveyard",
-    "description": "Explore Canadian-author shelves, compare editions, estimate reading time and save books for later.",
+    "description": "Read and share passages from Canadian classics, sort by reading time and compare editions in the wider catalogue.",
     "category": "media",
     "tags": [
       "books",
       "archives",
       "editions",
       "literature",
-      "technology history"
+      "technology history",
+      "Canadian literature",
+      "Gutenberg"
     ],
     "icon": "library-big",
     "url": "/bookgraveyard/",
@@ -11524,11 +11550,11 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Searches Open Library book and edition metadata, with a dated opening selection and reading links."
+      "detail": "Selected Gutenberg texts mirrored by Internet Archive supply reading samples alongside live Open Library and HathiTrust lookups."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. This tool needs no API key; Open Library asks the owner to register the application/use case using the form linked in its API documentation. Canadian reading shelves add Montgomery, Leacock, Haliburton and Cameron, with British Columbia and Nova Scotia subject shortcuts into the wider catalogue. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved."
+      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. This tool needs no API key; Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved."
     },
     "task_label": "Canadian Author and Public Domain Book Finder"
   },
@@ -12879,14 +12905,15 @@
   {
     "id": "takedown-watcher",
     "title": "Takedown Watcher",
-    "description": "Track DNS, registration and HTTP changes for watched domains, with dated evidence and cautious takedown indicators.",
+    "description": "Explore documented domain seizures alongside later DNS, registration and website checks. Follow changes over time or check a domain yourself.",
     "category": "security",
     "tags": [
       "phishing",
       "abuse reports",
       "takedown",
       "dns",
-      "rdap"
+      "rdap",
+      "domain seizures"
     ],
     "icon": "shield-alert",
     "url": "/takedown-watcher/",
@@ -12895,7 +12922,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Checks of each watched domain run every six hours on GitHub; the instant check asks Cloudflare DNS and RDAP from your browser.",
+      "detail": "U.S. Justice Department announcements provide case dates. GitHub checks watched names every six hours. Instant checks use Cloudflare DNS and RDAP.",
       "cadence": "Every six hours at :23 UTC",
       "probes": [
         {
@@ -12917,7 +12944,7 @@
       ]
     },
     "readme": {
-      "note": "Inspect each target's DNS, registration and HTTP evidence and timeline. Ordinary HTTP errors, missing DNS answers, TLS failures and a missing RDAP record do not prove a takedown or identify who acted. Registry hold statuses identify a registrar/registry role but not its reason. “First indicator after report” appears only after an observed live state and a later hold, suspension message or CDN warning; it is an approximate observation interval, not a confirmed response time. Failed DNS checks retain the previous observation and show the error."
+      "note": "Open a seizure announcement, then inspect the later DNS, registration and HTTP timeline without visiting the watched site. A live response may be a seizure notice. Announcement dates never start the abuse-report timer. Failed checks retain the previous observation."
     },
     "sync_manifest": true,
     "dataset": {
@@ -16907,7 +16934,7 @@
     "task_label": "Express Entry Invitation Rounds and CRS Cut-offs",
     "sync_manifest": true,
     "readme": {
-      "note": "Compare cut-offs for rounds with the same IRCC program or category version, then open a draw to see its invitation count, published tie-break and ministerial instructions. Search a round number such as 91a to find decisions made on the same date."
+      "note": "Start with the latest invitation explained in plain language, the largest draw or the first published round. Filter by an exact IRCC category to compare scores and invitation counts. The chart shows up to eight recent matches. Totals cover all matching rounds. Open any draw for its tie-break and ministerial instructions. Search a round number such as 91a to find decisions made on the same date."
     }
   },
   {

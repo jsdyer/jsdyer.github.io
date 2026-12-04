@@ -19,6 +19,7 @@ from fact_pages import write_fact_pages
 from home_preview import write_home_preview
 from tool_layout import write_layout
 import connections
+import fraud_feature
 import update_display
 from measurement import unlisted_tools
 
@@ -478,6 +479,7 @@ def render(categories, tools, template, *, featured=None, root=ROOT):
     replacements = {"{{CATEGORY_NAV}}": "\n".join(nav), "{{TOOL_GROUPS}}": "\n".join(groups),
                     "{{INSTALL_TOOLS}}": "\n".join(render_entry(tool, "install", changes) for tool in install_tools),
                     "{{BROWSER_COUNT}}": str(len(browser_tools)), "{{INSTALL_COUNT}}": str(len(install_tools))}
+    replacements["{{FRAUD_FEATURE}}"] = fraud_feature.feature(root)
     replacements["{{FEATURED_GRID}}"] = render_featured(featured, categories, tools)
     template = template.replace("{{TOOL_TOTAL}}", str(len(tools)))
     for token, value in replacements.items():
@@ -690,6 +692,9 @@ def build(root=ROOT):
         result_dir.mkdir()
         result_template = (root / "templates/results.html").read_text(encoding="utf-8")
         repositories = json.loads((root / "data/operations/repositories.json").read_text(encoding="utf-8"))
+        comparison_links = ''.join(f'<li><a href="{item["href"]}">{escape(item["question"])}</a></li>'
+                                   for item in connections.guides(root))
+        result_template = result_template.replace("{{CONNECTION_LINKS}}", comparison_links)
         result_template = result_template.replace("{{RESULT_SCHEDULES}}", render_result_schedules(tools, repositories))
         (result_dir / "index.html").write_text(result_template.replace("{{RESULTS}}", "\n".join(result_sections)), encoding="utf-8")
         write_community_directory(stage, root)

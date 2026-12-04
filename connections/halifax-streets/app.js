@@ -73,7 +73,11 @@
         else url.searchParams.delete('address');
         history.replaceState(history.state, '', url);
       }
-      if (!address) return;
+      if (!address) { showComparison('No matching listing in these sampled pages.','Try a street name or clear the search.'); return; }
+      const entries = rows.filter(r=>r.address===address);
+      const years = editions.filter(y=>entries.some(r=>r.edition===y));
+      showComparison(address+' · '+years.length+' of '+editions.length+' directory editions have a listing here',
+        years.map(y=>y+' — '+entries.filter(r=>r.edition===y).map(r=>r.name).join(', ')).join(' · ')+'. The aerial slider stays on the wider district.');
       for (const year of editions) {
         add('h3', year);
         const matches = rows.filter(r => r.address === address && r.edition === year);

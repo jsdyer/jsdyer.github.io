@@ -1,0 +1,15 @@
+{
+  "link": "Compare Adobe requests and contracts",
+  "title": "Adobe on Canadian government websites and in federal contracts",
+  "question": "Where does Adobe appear on government websites and in contracts?",
+  "description": "Inspect requests from public homepages and see why an Adobe licence can appear under a reseller such as Softchoice or CDW.",
+  "intro": "A browser can show which services a homepage tried to reach. A contract can name software and the supplier that sold it. Start with Adobe, then try another service or product.",
+  "type": "Website and contract evidence",
+  "method": "The website count uses successful visits in Gov Tracker Census. It searches recorded request hosts and recognized service labels, including failed requests. It excludes unavailable visits. A request alone cannot establish what information was collected. The sample includes provincial pages, while Contract Patterns covers a rolling federal disclosure period. A shared brand does not identify the contract behind a request. The dated examples below include desktop software. They cannot establish an Adobe Analytics purchase.",
+  "tools": [["Gov Tracker Census", "/govtrackercensus/"], ["Contract Patterns", "/contractpatterns/#q=Adobe"]],
+  "contract_examples": [
+    ["Treasury Board of Canada Secretariat · Softchoice · September 14, 2026", "The disclosure describes an annual renewal of Adobe software licences. It leaves the individual products unspecified.", "tbs-sct", "C-2026-2027-Q2-00026"],
+    ["Global Affairs Canada · CDW Canada · August 30, 2026", "The comments identify Adobe Suite. Searching only the supplier name would miss it.", "dfatd-maecd", "C-2026-2027-Q2-01109"],
+    ["CRTC · Softchoice · March 19, 2026", "The comments specify Creative Cloud for Teams. This is a useful example of why a brand match alone cannot explain a website request.", "crtc", "C-2025-2026-Q4-00035"]
+  ]
+}

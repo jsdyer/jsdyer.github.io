@@ -30,6 +30,7 @@
     <p><a id="isp-share" hidden>Link to these providers and complaint filters (excludes prices)</a></p>
     <h2>What you would pay</h2>
     <p>Enter your own quotes in Canadian dollars before tax. Include recurring equipment costs in both monthly prices. Leave optional fields blank if they do not apply. Prices stay in this tab unless you download them.</p>
+    <details><summary>Try a worked example with fictional prices</summary><p>Over 24 months, offer A costs $40 for the first 12 months, then $85, plus $50 setup. Offer B costs $70 throughout. A totals $1,550 and B totals $1,680, so A saves $130 before tax. Enter these amounts below or use your own quotes.</p></details>
     <label>Months to compare <input type="number" id="isp-months" min="1" max="120" value="24" required></label>
     <div class="grid">${sides.map(s => `<section class="panel"><h3 id="isp-name-${s}"></h3>
       <label>Regular monthly price ($) <input id="isp-monthly-${s}" type="number" min="0" max="100000" step=".01" required></label>
@@ -81,10 +82,13 @@
     if (!edition) return;
     const out = $('issues');
     out.replaceChildren();
+    const headlines=[];
     for (const s of sides) {
       const r = selected(s);
       if (!r) {out.textContent='Select a network to see matching issues.'; return;}
       const result = summarize(edition,r.asn,$('place').value);
+      const top=result?.rows?.[0];
+      headlines.push(r.provider+' · '+(top && result.issues ? top.label+' ('+(100*top.share).toFixed(1)+'%)' : 'no comparable issue breakdown'));
       const box = card(out,r.provider);
       if (!result) { box.append('No unique retail label matched in this edition.'); continue; }
       box.append(el('p',result.ip+' · '+(result.issues ?
@@ -96,6 +100,7 @@
       }
       box.append(link('All topics in CCTS Ledger',result.url));
     }
+    showComparison(headlines.join(' / '),'Leading internet issue for each matched label, '+$('year').selectedOptions[0].text+' · '+($('place').value || 'all locations')+'. Percentages are shares of reported issues. They cannot measure your chance of having a problem.');
     const q = new URLSearchParams();
     for (const key of ['a','b','year','place']) if ($(key).value) q.set(key,$(key).value);
     $('share').href = '?'+q;
@@ -103,6 +108,7 @@
   }
   async function loadEdition(place) {
     const token = ++serial, year = $('year').value;
+    showComparison('');
     edition = null;
     $('place').disabled = $('share').hidden = true;
     $('issues').textContent = 'Opening complaint records…';

@@ -39,6 +39,7 @@
   }
   async function show() {
     const id=++version;
+    showComparison('');
     $('wx-result').replaceChildren();
     const station=$('wx-id').value.trim().toUpperCase();
     if (!/^[A-Z0-9]{7}$/.test(station)) {
@@ -89,17 +90,25 @@
       }
       return `<tr><th scope="row"><a href="${link}">${d.day}</a></th><td>${value??'—'}${value!==null&&p?.[field+'_FLAG']==='E'?' (est.)':''}</td><td>${s?.compared??'—'} / ${s?.visits??'—'}</td><td>${s?.compared?s.early+' / '+s.equal+' / '+s.late:'—'}</td><td>${delta}</td></tr>`;
     });
+    const [wet,dry]=groups;
+    const total=groups.reduce((n,g)=>n+g.n,0);
+    const describe=g=>g.name+' · '+(g.n?rate(g.late,g.n)+' late ('+g.late+'/'+g.n+' visits on '+g.days+' date'+(g.days===1?'':'s')+')':'no comparable visits');
+    showComparison(!total?'Arrival timing is unknown for this stop and period.':
+      wet.n && dry.n ? describe(wet)+' / '+describe(dry) : 'There is no two-way weather comparison for this selection.',
+      !total?'No visits have both a timetable and a matching sighting. Predictions alone cannot tell us when a bus arrived. Try a Halifax stop.':
+      (wet.n && dry.n?'Compare the number of visits and days before drawing conclusions. ':describe(wet)+'. '+describe(dry)+'. ')+
+      'Late means a sighting after the scheduled time, even by seconds. '+(groups[2].n+groups[3].n)+' visits with trace or unknown weather stay separate.');
     $('wx-result').innerHTML=`<p><a href="${archive}">Open these dates in Weather Archive</a> · <a href="${api}">Station records (JSON)</a></p>
       <h3>Share of matched visits running late</h3>
-      <div class="grid">${groups.map(g=>`<div class="panel"><strong>${g.name} · ${rate(g.late,g.n)}</strong>
+      <div class="grid">${groups.filter((g,i)=>i<2||g.n).map(g=>`<div class="panel"><strong>${g.name}${g.n?' · '+rate(g.late,g.n):''}</strong>
         ${g.n?`<progress style="width:100%" aria-label="${g.name}, share late" max="${g.n}" value="${g.late}"></progress><div>${g.late} of ${g.n} late across ${g.days} date${g.days===1?'':'s'}</div>`:'<div>No matched visits</div>'}</div>`).join('')}</div>
       <p>${groups.slice(0,2).every(g=>g.n)?'Check the sample sizes before comparing percentages.':'There are too few matched records to compare measured and zero days here. Try a different stop, station or measure.'} Trace and unknown readings stay separate. A zero applies only to the selected measure.</p>
       ${bars.length?`<h3>How many minutes early or late?</h3>
       <p>Each bar shows the median difference for one day at this stop. Early is left of zero and late is right. Both sides span ${(limit/60).toFixed(2)} minutes. The last reading is daily ${label.toLowerCase()}. Dates without a median appear only in the table.</p>
       <div class="panel">${bars.join('')}</div>`:''}
-      <h3>Open a date in Transit Receipt</h3>
+      <details ${total?'open':''}><summary>All sampled dates and links to Transit Receipt</summary>
       <p>Negative minutes mean early and positive minutes mean late. A dash means the value is unavailable. Estimated weather totals are included and marked.</p>
-      <div style="overflow:auto" tabindex="0" role="region" aria-label="Daily bus and weather records"><table><thead><tr><th>Local date</th><th>${label} (${unit})</th><th>Matched / predicted visits</th><th>Early / exact / late</th><th>Median minutes</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+      <div style="overflow:auto" tabindex="0" role="region" aria-label="Daily bus and weather records"><table><thead><tr><th>Local date</th><th>${label} (${unit})</th><th>Matched / predicted visits</th><th>Early / exact / late</th><th>Median minutes</th></tr></thead><tbody>${rows.join('')}</tbody></table></div></details>`;
   }
   async function init() {
     root.textContent='Loading sampled bus stops…';
@@ -118,7 +127,7 @@
     choose('bus-stop',params.get('stop')); choose('wx-metric',params.get('metric')); stations(params.get('station'));
     $('bus-stop').onchange=()=>{stations();show();};
     $('wx-metric').onchange=show;
-    $('wx-id').oninput=()=>{version++;$('wx-result').replaceChildren();$('wx-status').textContent='Select Compare dates to use this station.';};
+    $('wx-id').oninput=()=>{version++;showComparison('');$('wx-result').replaceChildren();$('wx-status').textContent='Select Compare dates to use this station.';};
     $('wx-form').onsubmit=e=>{e.preventDefault();show();};
     await show();
   }

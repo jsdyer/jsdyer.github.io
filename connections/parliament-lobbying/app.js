@@ -43,6 +43,7 @@
     async function compare() {
       const token=++serial, id=org.value, q=phrase.value.trim(), normalized=unit.value==='rate';
       chart.replaceChildren();
+      showComparison('');
       if (!id || !model.words(q).length) {status.textContent='Enter a phrase and choose a matching registry entry.';return;}
       const name=entries.find(r=>r.id===id).name;
       history.replaceState(null,'','#'+new URLSearchParams({q,org:id,unit:unit.value}));
@@ -65,6 +66,10 @@
         const maxHits=Math.max(...rows.map(w=>w.value || 0)), maxReports=Math.max(...rows.map(w=>w.reports.length));
         const total=rows.reduce((s,w)=>s+w.reports.length,0);
         status.textContent=start+' to '+end+' · '+result.count+' mentions of “'+q+'” in '+result.days.length+' sittings · '+total+' published reports for '+name+'.';
+        const comparable=rows.slice(1).map((w,i)=>[rows[i],w]).filter(([a,b])=>a.value!==null && b.value!==null);
+        const rises=comparable.filter(([a,b])=>b.value>a.value && b.reports.length>a.reports.length);
+        showComparison(comparable.length ? 'Both measures rose together in '+rises.length+' of '+comparable.length+' comparable week-to-week changes.' : 'No consecutive weeks with debate text to compare.',
+          'Comparing '+(normalized?'mentions per 10,000 words':'mentions')+' of “'+q+'” with all reported communications for '+name+'. Weeks without sitting text are skipped. Partial weeks and late filings can affect the counts. The reports may concern other topics.');
         const links=el('p');
         links.append(link('Read debates in Hansard Lines','/hansardlines/#q='+encodeURIComponent(q)),' · ',link('Inspect the registry entry in Lobby Trail','/lobbytrail/#org='+id));
         chart.append(links,el('p','House snapshot '+dates[0]+' to '+dates.at(-1)+'. Registry edition '+index.sourceDate+' through '+index.to+'. Recent reports may be incomplete. Each colour scales to its own busiest week. Compare changes within a colour.'));
@@ -100,6 +105,7 @@
     $('pl-form').oninput=()=>{
       ++serial;
       chart.replaceChildren();
+      showComparison('');
       status.textContent=org.value ? 'Choose Compare by week to update the results.' : 'No registry entries match. Try fewer words.';
     };
     $('pl-form').onsubmit=e=>{e.preventDefault();compare();};

@@ -55,7 +55,7 @@
     }
     const recipients = [...groups.values()];
     for (const r of recipients) r.key = fold([r.name,r.province,...r.rows.flatMap(x=>[x.city,x.alias])].join(' '));
-    root.innerHTML = `<h2>1. Find a charity</h2>
+    root.innerHTML = `<h2>1. Find a charity</h2><div id="cf-examples" class="actions"></div>
       <label>Charity name, registration number or place <input id="cf-search" type="search"></label>
       <p id="cf-count" role="status"></p><label>CRA account <select id="cf-list"></select></label>
       <div class="panel" id="cf-profile"></div>
@@ -74,12 +74,19 @@
       const term = encodeURIComponent(query.value || charity.name);
       $('cf-links').replaceChildren(link('Search Grant Trail','/granttrail/#q='+term),' · ',
         link('Search the wider federal register','https://search.open.canada.ca/grants/?search_text='+term));
-      if (!r) return;
+      if (!r) {
+        showComparison('No matching recipient in the selected federal programs.',
+          'This does not establish zero funding. Try a shorter recipient name or check the wider register.');
+        return;
+      }
       const groups = agreements(r.rows), included = groups.filter(g=>g.cents!==null);
+      const total = fmt.format(included.reduce((sum,g)=>sum+g.cents,0)/100);
+      showComparison(included.length ? r.name+' · '+total+' CAD in possible agreements' : 'No reliable agreement value for '+r.name,
+        'Checking '+charity.name+' against '+r.name+'. '+r.rows.length+' disclosures, '+included.length+' of '+groups.length+' agreement groups counted across all years. Verify the recipient. The total describes agreements and cannot confirm payments.');
       const cities = [...new Set(r.rows.map(x=>x.city).filter(Boolean))];
       out.append(el('h3',r.name),el('p',cities.join(' · ') || 'City unavailable'),
         el('p',fold(r.name)===fold(charity.name) ? 'Names match after punctuation, accents and case are ignored. Verify the identity.' : 'Different names. Check whether this is the same organization.'),
-        el('h3',included.length ? fmt.format(included.reduce((sum,g)=>sum+g.cents,0)/100)+' CAD in listed agreement values' : 'No reliable subtotal available'),
+        el('h3',included.length ? total+' CAD in listed agreement values' : 'No reliable subtotal available'),
         el('p',included.length+' of '+groups.length+' groups included across all years. This is a possible recipient subtotal. Payments and the share of annual revenue cannot be inferred.'));
       for (const {rows,cents} of groups) {
         const first = rows[0], box = el('details','');
@@ -112,6 +119,7 @@
       profile.replaceChildren();
       query.disabled=!charity;
       if (!charity) {
+        showComparison('No charity matches this search.', 'Try a shorter name, city or registration number.');
         options.replaceChildren(); options.disabled=true;
         for (const id of ['cf-status','cf-links','cf-results']) $(id).replaceChildren();
         query.value=''; history.replaceState(null,'',location.pathname+location.search); return;
@@ -131,6 +139,12 @@
     }
     input.value=p.get('charity') || 'Simon Fraser University';
     input.oninput=()=>search(); list.onchange=()=>select(); query.oninput=()=>lookup(); options.onchange=draw;
+    for (const term of ['Simon Fraser University','Dalhousie University','University of British Columbia']) {
+      if (!find(term,charities).length || !find(term,recipients).length) continue;
+      const button=el('button',term);
+      button.onclick=()=>{input.value=term;search();};
+      $('cf-examples').append(button);
+    }
     search(p);
   }).catch(()=>{root.textContent='The charity directory or grant records could not load. Reload to retry or use the source tools above.';});
 })();

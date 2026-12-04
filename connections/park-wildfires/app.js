@@ -41,6 +41,11 @@
         const pct = (a[y]/a[prior]-1)*100;
         return (pct>0?'+':'')+pct.toFixed(1)+'%';
       }
+      const after = visits.years.find(y=>parseInt(y)===r.year+1);
+      const pct = change(anchor);
+      showComparison(pct==='Unavailable' ? 'No comparable pair of Jasper attendance totals for this fire.' :
+        'Jasper visits '+(pct.startsWith('-')?'fell '+pct.slice(1):pct.startsWith('+')?'rose '+pct.slice(1):'were unchanged at the displayed precision')+' in '+anchor+' compared with '+prior+'.',
+        [prior,anchor,after].filter(Boolean).map(y=>y+' · '+display(a[y])).join('   /   ')+'. These are full fiscal years. The fire is one of several possible influences.');
       const query = new URLSearchParams({first:jasper,second:park.value,year:anchor});
       root.querySelector('#attendance').innerHTML = `
         <p><a href="/firefootprints/places/jasper-ab/#record-${Number(r.index)}">${esc(r.name || r.ref)} on the fire map</a> · ${r.year} · ${esc(r.cause)} · ${r.inside?'Includes the Jasper reference point':fmt(Math.round(r.m))+' m from the Jasper reference point'}.</p>

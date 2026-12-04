@@ -100,3 +100,20 @@ Maintain the coastal guide and other task links in `data/topics.json`.
 Use a named record when the question concerns one observation or place.
 Check external project destinations after a build because the hub only
 validates the local catalogue, path format and Field Note references.
+
+## Exploring results
+
+The homepage FraudPulse chart uses the dated 2025 CAFC edition in
+`data/fraud-feature.json`. To check a revision, run
+`python3 scripts/fraud_feature.py ../fraudpulse/web/data` against a reviewed
+FraudPulse checkout. Check the headline, period, ranks, rounding, original
+publication and both deep links before publishing. Change the edition and
+copy together when featuring a different year. The partial 2026 summary
+has a separate link. The homepage build makes no external requests.
+
+The picker at /results/#discover draws from the existing crawlable example
+links and comparison questions. It rotates through matching tools and
+does not repeat a link until the selection is exhausted. Add maintained
+examples to the catalogue or follow connections/README.md. Test a keyword,
+an empty result and reset at phone width. The normal Pages build publishes
+both features, including static links for visitors without JavaScript.

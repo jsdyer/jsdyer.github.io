@@ -44,7 +44,7 @@
       <p>Counts stay in this tab and are excluded from the page link.</p><p role="status" id="count-message"></p></details>
       <h3>Hourly readings at Bedford Institute</h3><p id="coverage"></p>
       <p>Blue bars extend right for water above predicted tide. Orange bars extend left for water below. Follow a reading to inspect its exact time. Each row begins at the hour shown.</p>
-      <div style="overflow:auto" tabindex="0" role="region" aria-label="Hourly water and vessel records"><table><thead><tr><th>Halifax time</th><th>UTC</th><th>Hourly peak (m)</th><th>Readings</th><th>Crossings supplied</th></tr></thead><tbody id="storm-rows"></tbody></table></div>`;
+      <div style="overflow:auto" tabindex="0" role="region" aria-label="Hourly water and vessel records"><table><thead><tr><th>Halifax time</th><th>UTC</th><th>Hourly peak (m)</th><th>Readings</th><th id="crossing-heading">Crossings supplied</th></tr></thead><tbody id="storm-rows"></tbody></table></div>`;
     const select=$('storm-choice');
     for(const [id,e] of Object.entries(data.storms)) if(e.stations.some(s=>s.code==='00491')) select.add(new Option(e.label+' · '+e.start.slice(0,4),id));
     const requested=new URLSearchParams(location.search).get('storm');
@@ -54,11 +54,16 @@
     function render() {
       const supplied=[...counts.values()].filter(Number.isFinite);
       const max=Math.max(0.001,...rows.map(r=>Math.abs(r.peak)));
+      const best=rows.filter(r=>r.n).sort((a,b)=>b.peak-a.peak)[0];
+      showComparison(best ? select.selectedOptions[0].text+' · peak difference from predicted tide '+metres(best.peak)+' m' : 'No gauge readings for this storm.',
+        supplied.length ? supplied.length+' of '+rows.length+' hours have crossing counts you supplied. Missing hours are unknown.' :
+        'The chart shows water levels. Historical vessel traffic is unknown. Add hourly crossing counts below to compare the two.');
+      $('crossing-heading').hidden=!supplied.length;
       $('coverage').textContent=supplied.length+' of '+rows.length+' hours have visitor-supplied crossing counts. A dash means unknown. Harbour Now’s recent vessel observations cannot fill historical gaps.';
       $('storm-rows').innerHTML=rows.map(r=>{
         const v=r.peak, count=counts.get(utc(r.t)), width=Math.abs(v)*50/max;
         const bar=`<span aria-hidden="true" style="display:block;position:relative;min-width:7rem;height:.65rem;background:linear-gradient(90deg,transparent 49.6%,#708090 49.6% 50.4%,transparent 50.4%)"><span style="position:absolute;left:${v<0?50-width:50}%;width:${width}%;height:100%;background:${v<0?'#bd6226':'#2788bc'}"></span></span>`;
-        return `<tr><th scope="row">${local.format(r.t)}</th><td>${stamp(r.t)}</td><td>${v===null?'—':'<a href="'+link(r.instant)+'">'+metres(v)+'</a>'+bar}</td><td>${r.n} / 4</td><td>${count??'—'}${count==null?'':'<progress style="width:100%" aria-label="Crossings" value="'+count+'" max="'+Math.max(1,...supplied)+'"></progress>'}</td></tr>`;
+        return `<tr><th scope="row">${local.format(r.t)}</th><td>${stamp(r.t)}</td><td>${v===null?'—':'<a href="'+link(r.instant)+'">'+metres(v)+'</a>'+bar}</td><td>${r.n} / 4</td><td ${supplied.length?'':'hidden'}>${count??'Unknown'}${count==null?'':'<progress style="width:100%" aria-label="Crossings" value="'+count+'" max="'+Math.max(1,...supplied)+'"></progress>'}</td></tr>`;
       }).join('');
     }
     function clear() {
