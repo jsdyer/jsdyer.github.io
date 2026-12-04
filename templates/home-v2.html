@@ -58,11 +58,11 @@
     </header>
     {{FACT_BAR}}
     <main id="main">
-      <div class="trial-strip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png 1x, /v2/link/buttons/work@2x.png 2x"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture>
+      <div class="trial-strip"><a href="/v2/link/#button-work" aria-label="Get the Under construction button" title="Get the Under construction button"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png 1x, /v2/link/buttons/work@2x.png 2x"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture></a>
         <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
       <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <a class="byline" href="#jeffrey">{{TAGLINE}}</a>
+          <a class="byline" href="#jeffrey">By Jeffrey Dyer</a>
           <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
           <p class="intro" id="experiment-intro">{{INTRO}}</p>
         </div>
@@ -414,7 +414,7 @@ python3 tape_index.py verify "$work/photos" "$work/index.json"</code></pre>
       </section>
     </main>
     <footer>
-      <p><b>CoolCode.ca</b> · An independent Canadian project by Jeffrey Dyer</p>
+      <p><b>CoolCode.ca</b> · {{TAGLINE}}</p>
       <nav aria-label="Project information"><a href="/v2/workbench/">Workbench</a><a href="/v2/thanks/">Thanks</a><a href="/directory/">Community directory</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="/v1/">Original homepage (V1)</a></nav>
     </footer>
   </div>

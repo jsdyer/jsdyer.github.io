@@ -64,6 +64,8 @@ def collection_check(http, repo, run, names):
             status = 'success'
         elif results == {'skipped'}:
             status = 'skipped'
+        elif results == {'success', 'skipped'}:
+            status = 'partial'
         else:
             status = 'unavailable'
         result = {'status': status, 'steps': [{'name': s['name'], 'conclusion': s.get('conclusion')} for s in steps]}
@@ -78,6 +80,24 @@ def collection_check(http, repo, run, names):
         return {'status': 'unavailable', 'error': error.kind}
     except (AttributeError, KeyError, TypeError, ValueError):
         return {'status': 'unavailable', 'error': 'invalid_job_response'}
+
+
+def port_coverage(document):
+    """Separate unavailable and retained schedules from ports awaiting publication."""
+    names = dict(VAN='Vancouver', VIC='Victoria', JNU='Juneau', HAL='Halifax',
+                 CHT='Charlottetown', SJN='Saint John', SYD='Sydney', LOU='Louisbourg')
+    ports = document['ports']
+    if not isinstance(ports, list) or not ports or len(ports) != document['configured_port_count']:
+        raise ValueError('Incomplete port status')
+    coverage = {status: [] for status in ('ok', 'retained', 'unavailable', 'pending')}
+    seen = set()
+    for port in ports:
+        code = port['code']
+        if not re.fullmatch(r'[A-Z0-9_-]{1,32}', code) or code in seen:
+            raise ValueError('Invalid port code')
+        seen.add(code)
+        coverage[port['status']].append(names.get(code, code))
+    return coverage
 
 
 def classify(row):
@@ -96,6 +116,9 @@ def classify(row):
         issues.append('Latest workflow run ' + latest['conclusion'].replace('_', ' '))
     if output.get('retained_areas'):
         issues.append('Using earlier records for ' + ', '.join(output['retained_areas']))
+    ports = output.get('port_coverage', {})
+    if ports.get('retained'):
+        issues.append('Using earlier schedules for ' + ', '.join(ports['retained']))
     if output['status'] in ('stale', 'unavailable', 'invalid'):
         issues.append('Published check ' + output['status'])
     if any(x.get('error') for x in row.get('counts', [])):
@@ -129,18 +152,28 @@ def classify(row):
     if output['status'] == 'not_configured':
         return 'workflow_only', ['This registered check does not publish a dataset; inspect its run for check details']
     latest_check = execution.get('latest_step_check', {})
-    if execution.get('collection_unconfirmed') or latest_check.get('status') == 'unavailable':
+    if execution.get('collection_unconfirmed') or latest_check.get('status') in ('unavailable', 'partial'):
         if latest_check.get('missing_steps'):
-            return 'limited', ['Latest run has no result for: ' + ', '.join(latest_check['missing_steps'])]
+            return 'limited', ['No matching step in the latest run for ' + ', '.join(latest_check['missing_steps']) +
+                               '. Check whether the workflow has run since those steps were added or renamed.']
+        if latest_check.get('status') == 'partial':
+            skipped = [s['name'] for s in latest_check['steps'] if s['conclusion'] == 'skipped']
+            reason = 'The latest run skipped ' + ', '.join(skipped) + '. The other reviewed steps passed.'
+            if collection_result == 'success' and refresh:
+                day = wd.timestamp(refresh['at']).strftime('%Y-%m-%d')
+                reason += f' All reviewed steps passed together in the {day} UTC run.'
+            return 'limited', [reason]
         if latest_check.get('status') == 'skipped':
-            return 'limited', ['Latest build skipped source collection. No run with all current collection steps was verified in the inspected history.']
+            return 'limited', ['The latest build skipped collection. None of the inspected runs confirmed all current steps. Check the next collection run.']
         return 'limited', ['Could not verify all configured collection steps from GitHub']
     if output.get('run_alignment') == 'mixed':
         return 'limited', ['Some published source checks predate the collection run: ' + ', '.join(output['older_checks'])]
     if output.get('run_alignment') == 'predates_success':
-        return 'limited', ['Published source check predates the collection run']
+        return 'limited', ['The published check is earlier than the collection run. Compare the dates below to see whether an older capture is still in use.']
     if not refresh:
         return 'limited', ['No scheduled/manual execution found in the latest 20 runs']
+    if ports.get('unavailable'):
+        return 'limited', ['The collector could not read the schedule for ' + ', '.join(ports['unavailable']) + '.']
     return 'checked', ['Workflow and configured published checks are available']
 
 
@@ -235,7 +268,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
         'counts': [{k: p.get(k) for k in ('url', 'label', 'count_at')} for p in count_specs]}, sort_keys=True).encode()).hexdigest()
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
-    reread = fresh or (previous or {}).get('status') in ('attention', 'limited')
+    # Read Port Window's timestamp and coverage from the same small status document.
+    reread = fresh or repo == 'jsdyer/portwindow' or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
     checks = wd.freshness_checks(target, documents, now, cadence, cache=row['probe_cache'], refresh_marker=marker, due=row['execution']['due_at'])
     for result, probe in zip(checks, probes):
@@ -244,6 +278,11 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     status = ('not_configured' if not checks else 'invalid' if 'future_timestamp' in states
               else 'unavailable' if 'error' in states else 'stale' if 'stale' in states else 'recent')
     row['output'] = {'status': status, 'checks': checks}
+    if repo == 'jsdyer/portwindow' and checks:
+        try:
+            row['output']['port_coverage'] = port_coverage(documents.documents['https://coolcode.ca/portwindow/data/status.json'])
+        except (KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
     if repo == 'jsdyer/carecompass' and checks:
         # Explain which directories need a new check, without publishing
         # download diagnostics or treating the other provinces as stale.
@@ -344,6 +383,7 @@ def observation_signature(row):
             'run_alignment': row['output'].get('run_alignment'),
             'older_checks': row['output'].get('older_checks', []),
             'sources': row['output'].get('sources', []),
+            **({'port_coverage':row['output']['port_coverage']} if row['output'].get('port_coverage') else {}),
             **({'retained_areas':row['output']['retained_areas']} if row['output'].get('retained_areas') else {}),
             'source_status_error': row['output'].get('source_status_error'),
             'federal_export_receipt': row['output'].get('federal_export_receipt'),

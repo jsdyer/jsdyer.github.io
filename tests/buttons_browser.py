@@ -15,21 +15,29 @@ def check_buttons(browser, base):
             return page.locator(selector).evaluate("async img => { await img.decode(); return img.currentSrc }")
 
         assert gallery.locator("button[data-gif]").count() >= 8
+        assert page.locator("#play").is_checked()
+        assert image_url('#gallery [data-slug="work"] img').endswith('work.gif')
         assert gallery.locator("img").evaluate_all("""async images => {
             await Promise.all(images.map(img => img.decode()))
             return images.every(img => img.width === 88 && img.height === 31 &&
-                img.currentSrc.endsWith('@2x.png') && getComputedStyle(img).imageRendering !== 'pixelated')
+                img.currentSrc.endsWith(img.closest('[data-gif]') ? '.gif' : '@2x.png') && getComputedStyle(img).imageRendering !== 'pixelated')
         }""")
         assert 'srcset="https://coolcode.ca/v2/link/buttons/canada@2x.png 2x"' in snippet.input_value()
         assert page.locator("#gif").is_hidden()
         orbit = '#gallery [data-slug="orbit"]'
-        page.locator("#play").check()
         assert image_url(orbit + " img").endswith("orbit.gif")
         page.locator(orbit).click()
         assert image_url("#sample").endswith("orbit.gif")
         assert image_url("#large").endswith("orbit@2x.png")
         assert page.locator("#gif").is_visible()
         assert "prefers-reduced-motion: no-preference" in snippet.input_value()
+        original = snippet.input_value()
+        page.locator("#play").uncheck()
+        assert image_url(orbit + " img").endswith("orbit@2x.png")
+        assert image_url("#sample").endswith("orbit@2x.png")
+        assert snippet.input_value() == original
+        page.locator("#play").check()
+        assert image_url("#sample").endswith("orbit.gif")
         page.emulate_media(reduced_motion="reduce")
         page.wait_for_function("!document.querySelector('#play').checked")
         assert image_url(orbit + " img").endswith("orbit@2x.png")
@@ -90,6 +98,14 @@ def check_buttons(browser, base):
         gallery.locator('[data-slug="send-curiosity"]').click()
         assert image_url("#sample").endswith("send-curiosity@2x.png")
         assert "send-curiosity.gif" in snippet.input_value()
+        page.reload()
+        page.wait_for_selector("#play")
+        assert not page.locator("#play").is_checked()
+        assert image_url(orbit + " img").endswith("orbit@2x.png")
+        page.goto(base + "/v2/link/#button-work")
+        page.wait_for_selector('#gallery [data-slug="work"][aria-pressed=true]')
+        assert "work.gif" in snippet.input_value()
+        assert image_url("#sample").endswith("work@2x.png")
         assert not errors, errors
     finally:
         context.close()

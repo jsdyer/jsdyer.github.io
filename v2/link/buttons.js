@@ -50,7 +50,7 @@
     byId('gif').href = 'buttons/' + gif;
     byId('gif').hidden = !animated;
     byId('large').src = 'buttons/' + retina;
-    preview(byId('sample'), slug, useGif && !reduce.matches);
+    preview(byId('sample'), slug, useGif && play.checked);
     byId('instructions').textContent = local.checked
       ? 'Save ' + retina + (useGif ? ' and ' + gif : '') + ' beside your HTML page. The code displays the larger PNG at 88 × 31.'
       : 'Paste the HTML as it is. CoolCode hosts the files and supplies a sharper PNG for high-density displays.';
@@ -159,12 +159,18 @@
   window.addEventListener('hashchange', restore);
   motion.addEventListener('change', update);
   local.addEventListener('change', update);
-  play.addEventListener('change', playGallery);
+  // Keep preview playback separate from the visitor’s choice of embed format.
+  let paused = false;
+  play.checked = !reduce.matches;
+  playGallery();
+  play.addEventListener('change', () => {
+    paused = !play.checked;
+    playGallery();
+    update();
+  });
   reduce.addEventListener('change', () => {
-    if (reduce.matches) {
-      play.checked = false;
-      playGallery();
-    }
+    play.checked = !reduce.matches && !paused;
+    playGallery();
     update();
   });
   byId('permalink').addEventListener('click', async event => {

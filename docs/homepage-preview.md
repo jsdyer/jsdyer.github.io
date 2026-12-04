@@ -49,7 +49,9 @@ homepage stays at its original address during the trial.
   The normal site build uses the checked-in files. Keep existing badge URLs working
   if the gallery moves. Use the shared vector leaf in `v2/assets/maple-leaf.svg`
   for Canadian artwork. Check the downloads at their actual display size,
-  including the still fallback with reduced motion enabled. The webring build
+  including the still fallback with reduced motion enabled. The wall plays GIFs
+  by default unless the visitor prefers reduced motion. Clearing Play all GIFs
+  pauses previews without changing the HTML visitors copy. The webring build
   includes the leaf directly in the copied HTML.
 * The weekly pick cycles through the community directory one entry per subject
   at a time. The browser advances the selection on Monday at midnight UTC.

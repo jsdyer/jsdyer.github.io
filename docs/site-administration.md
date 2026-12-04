@@ -89,6 +89,19 @@ A successful collection step on a push
 can confirm recovery; a green push by itself cannot. Missing step evidence stays
 unconfirmed. Both run results remain visible.
 
+Expand **Run details** to distinguish a skipped step from a missing one. A
+partial run shows which steps passed, which were skipped and, when known,
+the date of the earlier run that passed all reviewed collection steps.
+The report keeps partial runs under **Limited verification** unless there
+is a stronger warning. For a missing step, compare the workflow revision
+used by that run with the current step names before retrying.
+
+For Port Window the timestamp belongs to the oldest available schedule.
+**Dates, counts and evidence** groups the ports by status. An earlier
+schedule retained after a failed collection needs attention. A schedule
+the collector cannot read limits coverage. A port awaiting publication
+alone does not trigger a failure.
+
 Border Pulse and Status Ledger have reviewed collection steps too. When only a
 failed deployment is retried, the observer compares published evidence with the
 original collection step's start, not the later deployment retry. Reusing that

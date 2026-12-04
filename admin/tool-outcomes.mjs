@@ -90,7 +90,14 @@ export function renderOutcome(row) {
   addRun(execution,'Latest run',row.execution.latest,row.repo);
   const extra=node('details');extra.append(node('summary','Run details'));
   addRun(extra,'Scheduled/manual run',row.execution.latest_refresh,row.repo);
-  if(row.execution.latest_step_check)extra.append(node('p',(row.output.status==='not_configured'?'Check steps in latest run: ':'Source collection in latest run: ')+readable(row.execution.latest_step_check.status)));
+  const reviewed=row.execution.latest_step_check;
+  if(reviewed) {
+    extra.append(node('p','Reviewed steps in the latest run · '+readable(reviewed.status)));
+    const steps=node('ul');
+    for(const step of reviewed.steps || [])steps.append(node('li',step.name+' · '+readable(step.conclusion)));
+    for(const name of reviewed.missing_steps || [])steps.append(node('li',name+' · no matching step'));
+    if(steps.children.length)extra.append(steps);
+  }
   if(row.execution.latest_collection && row.execution.latest_collection.id !== row.execution.latest_refresh?.id)addRun(extra,row.output.status==='not_configured'?'Verified check steps':'Verified collection steps',row.execution.latest_collection,row.repo);
   const unreadable=row.execution.unreadable_step_run;
   if(unreadable && unreadable.id!==row.execution.latest?.id && unreadable.id!==row.execution.latest_refresh?.id)addRun(extra,'Run with unreadable check steps',unreadable,row.repo);
@@ -111,9 +118,20 @@ export function renderOutcome(row) {
   for(const source of row.output.sources || [])if(source.status!=='ok')output.append(node('p','Source '+source.name+': '+source.detail));
   if (row.output.run_alignment==='permitted_cache') output.append(node('p','The saved snapshot was within the permitted '+Math.round(row.output.cache_max_age_seconds/3600*10)/10+'-hour cache window when the run started. This does not claim a new download.'));
   else if (row.output.run_alignment==='mixed') output.append(node('p','These source checks still carry an earlier timestamp: '+(row.output.older_checks || []).join(', ')+'. Other timestamped checks aligned with the run or its permitted cache.'));
-  else if (row.output.run_alignment==='predates_success') output.append(node('p','Published timestamp predates the successful scheduled/manual run. Its output is not confirmed.'));
+  else if (row.output.run_alignment==='predates_success') {
+    const start=row.execution.collection_started_at || row.execution.latest_collection?.at || row.execution.latest_refresh?.at;
+    output.append(node('p','The published check is earlier than the '+(row.execution.collection_started_at?'collection step':'run')+
+      (start?' that started '+time(start):'')+'. The timestamp cannot confirm publication from this run.'));
+  }
   else if (row.output.run_alignment==='date_only') output.append(node('p','Date-only evidence cannot identify the individual run that produced it.'));
-  else if (row.output.run_alignment==='at_or_after_start') output.append(node('p','Published check is at or after the '+(row.execution.collection_started_at?'verified collection step’s':'successful run’s')+' start; this is timestamp evidence, not a download receipt.'));
+  else if (row.output.run_alignment==='at_or_after_start') output.append(node('p','The published check falls within the five-minute timing tolerance or later. A timestamp alone cannot confirm a new download.'));
+  if(row.output.port_coverage) {
+    output.append(node('p','The published check uses the oldest available schedule. Ports awaiting publication are listed separately.'));
+    for(const [key,label] of [['ok','Updated'],['retained','Earlier schedules'],['unavailable','Unavailable to the collector'],['pending','Awaiting publication']]) {
+      const ports=row.output.port_coverage[key];
+      if(ports?.length)output.append(node('p',label+' · '+ports.join(', ')));
+    }
+  }
   for (const count of row.counts) output.append(node('p',count.error ? count.label + ': count unavailable' : count.label + ': ' + count.value.toLocaleString('en-CA') + ' ' + count.unit + (count.read_at ? ' · read ' + time(count.read_at) : '')));
   addFederalReceipt(output,row);
   if(output.children.length>1) {

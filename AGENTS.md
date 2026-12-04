@@ -1,5 +1,7 @@
 # Working on CoolCode
 
+Use “By Jeffrey Dyer” for CoolCode author credits. Keep prescribed third-party licence notices verbatim and label them separately. Preserve source and contributor credits.
+
 - For human-authored commits by jsdyer, use 911357+jsdyer@users.noreply.github.com for both the author and the committer. Verify both raw emails on outgoing commits before publishing. Preserve the existing noreply identity for bot-authored data updates.
 - Push completed code changes yourself to the authorized GitHub repositories, with
   setup, refresh and publication instructions committed alongside the code. Never

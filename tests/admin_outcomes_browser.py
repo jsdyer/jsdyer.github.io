@@ -111,6 +111,26 @@ def check_outcomes(browser, base, screenshots):
         expect(page.locator('#outcomes-body tbody tr')).to_contain_text('Needs attention')
         expect(page.locator('#outcomes-body tbody tr')).to_contain_text('Retrieve and check source files')
         expect(page.locator('#outcomes-body tbody tr a[href="https://github.com/jsdyer/census-lens/actions/runs/45441466838"]')).to_have_count(2)
+        census.update(status='limited', reasons=['The latest run skipped the population estimates.'])
+        census['execution'].update(failed_steps=[], latest_step_check={'status':'partial','steps':[
+            {'name':'Retrieve profile','conclusion':'success'},
+            {'name':'Retrieve age estimates','conclusion':'skipped'}]})
+        census['execution']['latest'].update(conclusion='success', event='push')
+        page.get_by_role('button',name='Load saved report').click()
+        expect(page.locator('#outcomes-body')).to_contain_text('The latest run skipped the population estimates.')
+        page.get_by_text('Run details',exact=True).click()
+        expect(page.get_by_text('Retrieve profile · success',exact=True)).to_be_visible()
+        expect(page.get_by_text('Retrieve age estimates · skipped',exact=True)).to_be_visible()
+        census.update(repo='jsdyer/portwindow',titles=['Port Window'],reasons=['Some schedules are unavailable.'])
+        census['execution'].update(collection_started_at=at, latest_step_check={'status':'success'})
+        census['output'].update(run_alignment='predates_success',
+            port_coverage={'ok':['Vancouver'],'unavailable':['Halifax'],'pending':['Charlottetown'],'retained':[]})
+        page.get_by_role('button',name='Load saved report').click()
+        page.get_by_label('Find tool outcome').fill('Port Window')
+        page.get_by_text('Dates, counts and evidence',exact=True).click()
+        expect(page.get_by_text('Unavailable to the collector · Halifax',exact=True)).to_be_visible()
+        expect(page.get_by_text('Awaiting publication · Charlottetown',exact=True)).to_be_visible()
+        expect(page.locator('#outcomes-body')).to_contain_text('collection step that started 2026-11-25 12:00:00 UTC')
         assert raw_reads==[], 'The cached branch download must not hide the failed Census run'
         report['checked_at']=(now-timedelta(hours=5)).isoformat().replace('+00:00','Z')
         page.get_by_role('button',name='Load saved report').click()

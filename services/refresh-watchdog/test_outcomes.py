@@ -355,6 +355,57 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertEqual(failed['execution']['collection_result'], 'failure')
         self.assertEqual(failed['status'], 'attention')
 
+    def test_partial_build_names_skipped_step_and_preserves_earlier_result(self):
+        class Partial(StepEvidence):
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if '/jobs?' in path:
+                    result['jobs'][0]['steps'].append({
+                        'name': 'Retrieve age estimates',
+                        'conclusion': 'skipped' if '/43/' in path else 'success'})
+                return result
+        target = self.target()
+        target['collection_steps'].append('Retrieve age estimates')
+        row = observe(target, TOOLS, NOW, Partial(latest_step='success', refresh_step='success'))
+        self.assertEqual(row['status'], 'limited')
+        self.assertEqual(row['execution']['latest_step_check']['status'], 'partial')
+        self.assertEqual(row['execution']['latest_collection']['id'], 42)
+        self.assertIn('skipped Retrieve age estimates', row['reasons'][0])
+        self.assertIn('2026-11-24 UTC', row['reasons'][0])
+        failed = observe(target, TOOLS, NOW, Partial(latest_step='success', refresh_step='failure'))
+        self.assertEqual(failed['status'], 'attention')
+        self.assertEqual(failed['execution']['collection_result'], 'failure')
+
+    def test_port_coverage_distinguishes_pending_missing_and_retained(self):
+        class Ports(HTTP):
+            state = 'pending'
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if kwargs.get('public'):
+                    result.update(configured_port_count=3, ports=[
+                        dict(code='VAN', status='ok'), dict(code='CHT', status='pending'),
+                        dict(code='HAL', status=self.state)])
+                return result
+        target = copy.deepcopy(TARGET)
+        target['repo'] = 'jsdyer/portwindow'
+        target['freshness'][0]['url'] = 'https://coolcode.ca/portwindow/data/status.json'
+        http = Ports()
+        pending = observe(target, [], NOW, http)
+        self.assertEqual(pending['status'], 'checked')
+        self.assertIn('Charlottetown', pending['output']['port_coverage']['pending'])
+        http.state = 'unavailable'
+        missing = observe(target, [], NOW, http, pending)
+        self.assertEqual(missing['status'], 'limited')
+        self.assertIn('Halifax', missing['reasons'][0])
+        http.state = 'retained'
+        retained = observe(target, [], NOW, http, missing)
+        self.assertEqual(retained['status'], 'attention')
+        self.assertIn('earlier schedules for Halifax', retained['reasons'][0])
+        http.state = 'unexpected'
+        invalid = observe(target, [], NOW, http, retained)
+        self.assertTrue(invalid['output']['source_status_error'])
+        self.assertEqual(invalid['status'], 'attention')
+
     def test_workflow_only_verification_on_push_supersedes_old_failed_dispatch(self):
         target = self.target()
         target.pop('freshness')
