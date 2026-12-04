@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
-    "quakeecho",
-    "borderpulse",
-    "nightfinder"
+    "lmiatrail",
+    "restroomreach",
+    "researchgrants"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,54 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "lmiatrail",
+      "group": "public-records",
+      "href": "/lmiatrail/places/trends/",
+      "project": "LMIA Trail · Canada",
+      "title": "Why do approved positions outnumber positive assessments?",
+      "description": "One assessment can cover several positions. Compare the two counts by quarter, then choose a quarter to rank employers, occupations and business locations. A position approval cannot confirm a hire.",
+      "action": "Compare quarterly approvals",
+      "alt": "Paired bars compare approved positions and positive Labour Market Impact Assessments. In 2025 Q4, ESDC listed 47,487 positions and 12,230 positive assessments.",
+      "image": "lmiatrail.webp",
+      "kind": "time"
+    },
+    {
+      "id": "researchgrants",
+      "group": "public-records",
+      "href": "/researchgrants/results/zhizhang-chen-modelling/",
+      "project": "Research Grants · Dalhousie University",
+      "title": "Why are there two amounts for one grant?",
+      "description": "Follow Zhizhang Chen’s modelling project across fiscal years. Select a year to read the NSERC award record, then explore three other Dalhousie engineering projects.",
+      "action": "Follow the research funding",
+      "alt": "Two fiscal payments on the same file. The second bar reaches $110,000, twice the $55,000 in the first year.",
+      "image": "researchgrants.webp",
+      "kind": "time"
+    },
+    {
+      "id": "restroomreach",
+      "group": "maps",
+      "href": "/restroomreach/?region=metro-vancouver#explore",
+      "project": "Restroom Reach · Metro Vancouver",
+      "title": "Where can I find a washroom near my route?",
+      "description": "Zoom in from the regional map, choose a point and check what the listing says about access, fees and facilities.",
+      "action": "Explore Metro Vancouver",
+      "alt": "Washroom locations across Metro Vancouver on a regional map with roads and water. Map data © OpenStreetMap contributors, OpenFreeMap and OpenMapTiles.",
+      "image": "restroomreach.webp",
+      "kind": "map"
+    },
+    {
+      "id": "violationsheet",
+      "group": "public-records",
+      "href": "/violationsheet/#region=BC&service=54&offence=64",
+      "project": "Violation Sheet · Langley Township",
+      "title": "When did Langley Township’s property crime rate cross the BC rate?",
+      "description": "Follow both lines from 1998 to 2025. Open the annual figures to compare police-reported incidents per 100,000 residents, then try another offence or reporting area.",
+      "action": "Compare Langley Township and BC",
+      "alt": "The local and provincial property crime rates cross several times. The Langley Township line ends below the BC line in 2025.",
+      "image": "violationsheet.webp",
+      "kind": "time"
+    },
     {
       "id": "quakeecho",
       "group": "sky",

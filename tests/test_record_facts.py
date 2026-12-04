@@ -1,5 +1,6 @@
 """Exercise the reviewed comparisons without needing the upstream repositories."""
 
+import gzip
 import json
 from pathlib import Path
 import runpy
@@ -17,6 +18,33 @@ def miner(name):
 
 
 class RecordFactsTest(unittest.TestCase):
+    def test_registration_status_is_scoped_to_the_number(self):
+        mine = miner("msb.py")["mine"]
+        data = dict(fields=["legal", "number", "status", "operating", "initial"], rows=[
+            ["PAYPAL CANADA CO.", "M19890412", "Ceased", "PAYPAL", "2019-10-18"],
+            ["PAYPAL CANADA CO.", "N300001939", "Registered",
+             "PAYPAL, HYPERWALLET, XOOM, BRAINTREE", "2026-09-16"]])
+        raw = lambda: gzip.compress(json.dumps(data).encode())
+        cards = mine(raw())
+        self.assertEqual(cards[0]["answer"], "Ceased and Registered")
+        self.assertTrue(cards[1]["record"].endswith("#msb=N300001939"))
+        data["rows"][0][0] = "DIFFERENT COMPANY"
+        with self.assertRaises(AssertionError):
+            mine(raw())
+
+    def test_lmia_peaks_use_separate_measures(self):
+        mine = miner("lmia.py")["mine"]
+        data = dict(dataset="https://example.org/quarters", quarters=[
+            dict(quarter="2025Q3", lmias=13516, positions=29818),
+            dict(quarter="2025Q4", lmias=12230, positions=47487),
+            dict(quarter="2026Q1", lmias=10832, positions=33216),
+            dict(quarter="2026Q2", lmias=9066, positions=21515)])
+        cards = mine(json.dumps(data))
+        self.assertEqual([r["answer"] for r in cards], ["Q4 2025", "3.88"])
+        data["quarters"][0]["positions"] = 50000
+        with self.assertRaises(AssertionError):
+            mine(json.dumps(data))
+
     def test_contract_notes_and_invalid_prices(self):
         amount = miner("land.py")["amount"]
         self.assertEqual(amount("$ 1.00\n(Funds Deemed Paid)"), Decimal("1"))

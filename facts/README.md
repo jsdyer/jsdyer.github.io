@@ -24,6 +24,11 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Canadian music | `python3 facts/miners/music.py --check` with optional `--checkout PATH` to CanCon Atlas. |
 | Earthquakes | `python3 facts/miners/quakes.py --check` with optional `--checkout PATH` to Quake Echo. |
 | Solar energy | `python3 facts/miners/sunlight.py --check` with optional `--checkout PATH` to Sun Ledger. |
+| Dalhousie engineering grants | `python3 facts/miners/research-awards.py --check` with optional `--checkout PATH` to Research Grants. Verify each award link against its fiscal year and application ID. |
+| Canadian labour assessments | `python3 facts/miners/lmia.py --check` with optional `--checkout PATH` to LMIA Trail. |
+| Money services registrations | `python3 facts/miners/msb.py --check` with optional `--checkout PATH` to Registration Check. |
+| Langley business licences | `python3 facts/miners/langley.py --check` with optional `--checkout PATH` to Langley Trades. |
+| Nova Scotia police reports | `python3 facts/miners/police-reports.py --check` with optional `--checkout PATH` to Violation Sheet. |
 | Population by age | `python3 facts/miners/ages.py --check` with optional `--checkout PATH` to Census Lens. |
 | Airport traffic | `python3 facts/miners/airports.py --check` with optional `--checkout PATH` to Terminal Pulse. |
 | Canada.ca traffic | Run `python3 facts/miners/canada-ca.py --check`. The saved input contains the group, label and raw monthly counts for selected rows from the December 4 Canada.ca Pulse edition. For a new period, save a new dated extract from `/canadaanalytics/data/pulse.json`, retain the original source fields and review the periods, wording, links and quiz choices. |

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "police-reports-halifax",
+    "topic": "Nova Scotia police reports",
+    "title": "Halifax and the provincial rate",
+    "fact": "In 2025 the Halifax Metropolitan Area municipal police service recorded a property crime rate about 10% above the Nova Scotia rate.",
+    "method": "Divide the local rate by the provincial rate, subtract one and convert to a percentage. Police reports depend on reporting practices and boundaries. These rates count recorded incidents per 100,000 people. They cannot measure an individual’s risk.",
+    "question": "How did the 2025 Halifax municipal property crime rate compare with Nova Scotia overall?",
+    "answer": "About 10% higher",
+    "options": [
+      "About 10% higher",
+      "The rates were identical",
+      "About 10% lower",
+      "About twice as high"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax municipal incidents",
+        "value": "20,256"
+      },
+      {
+        "label": "Local rate per 100,000",
+        "value": "3,917.12"
+      },
+      {
+        "label": "Provincial rate per 100,000",
+        "value": "3,564.71"
+      }
+    ],
+    "record": "https://coolcode.ca/violationsheet/#region=NS&service=94&offence=64",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510017801",
+    "publisher": "Statistics Canada",
+    "snapshot": "35-10-0178-01 · released 2026-07-22",
+    "input": "https://raw.githubusercontent.com/jsdyer/violationsheet/ff945e0fdba471884660825eb52a715ec3ad1171/web/data/NS.json.gz"
+  },
+  {
+    "id": "police-reports-province",
+    "topic": "Nova Scotia police reports",
+    "title": "Two ends of the provincial series",
+    "fact": "Nova Scotia’s police-reported property crime rate was about 34% lower in 2025 than in 1998.",
+    "method": "Follow the provincial series. Divide the difference between the two endpoint rates by the 1998 rate. The intervening years can move in either direction. Police reports depend on reporting practices and boundaries. These rates count recorded incidents per 100,000 people. They cannot measure an individual’s risk.",
+    "question": "How did Nova Scotia’s police-reported property crime rate in 2025 compare with 1998?",
+    "answer": "About a third lower",
+    "options": [
+      "Almost unchanged",
+      "About a third lower",
+      "About a third higher",
+      "About double"
+    ],
+    "evidence": [
+      {
+        "label": "1998 per 100,000",
+        "value": "5,400.54"
+      },
+      {
+        "label": "2025 per 100,000",
+        "value": "3,564.71"
+      }
+    ],
+    "record": "https://coolcode.ca/violationsheet/#region=NS&service=94&offence=64",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3510017801",
+    "publisher": "Statistics Canada",
+    "snapshot": "35-10-0178-01 · released 2026-07-22",
+    "input": "https://raw.githubusercontent.com/jsdyer/violationsheet/ff945e0fdba471884660825eb52a715ec3ad1171/web/data/NS.json.gz"
+  }
+]

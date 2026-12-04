@@ -3768,7 +3768,7 @@
   {
     "id": "langleytrades",
     "title": "Langley Trades",
-    "description": "Search the Township of Langley business-licence file by trade, name or street, and see which names arrived or left since the previous file.",
+    "description": "Search Township of Langley business licences by trade, name or street. Choose among businesses sharing a map point, find published phone numbers and compare saved editions.",
     "category": "places",
     "tags": [
       "canada",
@@ -3791,7 +3791,7 @@
           "label": "Licence file",
           "url": "https://coolcode.ca/langleytrades/data/status.json",
           "path": [
-            "retrieved"
+            "retrieved_at"
           ],
           "count_at": {
             "path": [
@@ -3799,19 +3799,20 @@
             ],
             "unit": "licences"
           },
-          "unavailable": true
+          "value": "2026-12-04",
+          "count": 6205
         }
       ]
     },
     "readme": {
-      "note": "Type any trade, not only the buttons. A name that is missing from a partial extract is not treated as closed. Phone numbers and streets are only the ones the Township already published."
+      "note": "Try 19705 Fraser Hwy to explore the licences at one location. Where licences share a dot, use the list to switch between them. Complete numbers open your dialler. A missing entry in a partial file cannot establish a closure."
     },
     "task_label": "Township of Langley Business Licence Search"
   },
   {
     "id": "highwayframe",
     "title": "Highway Frame",
-    "description": "Look up a B.C. highway camera and see the latest still DriveBC is serving, without the rest of the DriveBC site.",
+    "description": "Pick a BC highway camera on the map to open its latest DriveBC image. Search by road, camera name or location.",
     "category": "places",
     "tags": [
       "canada",
@@ -3848,21 +3849,28 @@
       ]
     },
     "readme": {
-      "note": "A highway number matches that highway only, so 1 does not include 10. The buttons are shortcuts. Any place name in the camera list works. The still is requested from DriveBC when the frame opens, and it is the current picture, not one from the day the list was saved."
+      "note": "Try Langley or a highway number. Select a dot and choose View camera to jump to the latest DriveBC pictures for that site. Highway 1 excludes Highway 10. The saved date applies to the camera list."
     },
     "task_label": "BC Highway Camera Lookup"
   },
   {
     "id": "violationsheet",
     "title": "Violation Sheet",
-    "description": "Compare police-reported crime rates for a B.C. police service with the previous published year and with the provincial rate.",
+    "description": "Explore police-reported crime across Canada. Compare local trends with provincial or territorial rates, or compare all 13 regions in one year.",
     "category": "places",
     "tags": [
       "canada",
       "british columbia",
       "crime",
       "statcan",
-      "public data"
+      "public data",
+      "police",
+      "Nova Scotia",
+      "Ontario",
+      "territories",
+      "crime rates",
+      "property crime",
+      "vehicle theft"
     ],
     "icon": "gavel",
     "url": "/violationsheet/",
@@ -3872,7 +3880,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Annual",
-      "detail": "Statistics Canada table 35-10-0184 supplies annual police-reported incidents and rates per 100,000 for British Columbia police services.",
+      "detail": "Statistics Canada tables 35-10-0178 through 35-10-0185 supply annual incident counts and rates per 100,000 for 12 offence groups, including historical reporting areas.",
       "probes": [
         {
           "label": "Extract",
@@ -3884,17 +3892,39 @@
             "path": [
               "services"
             ],
-            "unit": "police services"
+            "unit": "local reporting entries"
           },
-          "value": "2026-12-03",
-          "count": 239
+          "value": "2026-12-04",
+          "count": 1945
         }
       ]
     },
     "readme": {
-      "note": "Pick any police service in the extract, not only the buttons. A year StatCan left blank is shown as not published and is not counted as zero. The rate is incidents per 100,000 population."
+      "note": "Try Halifax property crime or Toronto vehicle theft. The solid line follows your selection and the dashed line shows its province or territory. Open the annual table for exact counts. Compare all 13 regions for any year further down. Gaps mean a rate was unavailable."
     },
-    "task_label": "BC Police-Reported Crime Rate Comparison"
+    "task_label": "Canadian Police-Reported Crime Rates by Province, Territory and Local Service",
+    "result_directory": {
+      "path": "areas/",
+      "title": "Police-reported crime by province and territory"
+    },
+    "use_cases": [
+      {
+        "path": "areas/ns/",
+        "title": "Nova Scotia police-reported crime rates"
+      },
+      {
+        "path": "areas/bc/",
+        "title": "British Columbia police-reported crime rates"
+      },
+      {
+        "path": "areas/on/",
+        "title": "Ontario police-reported crime rates"
+      },
+      {
+        "path": "areas/yt/",
+        "title": "Yukon police-reported crime rates"
+      }
+    ]
   },
   {
     "id": "strangeskies",
@@ -13275,7 +13305,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a mapped city area in any of the ten provinces, including Charlottetown, Fredericton, Regina and St. John’s. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. Distance sorting and the optional street map are available in the finder. A weekly refresh collects all configured regions before publishing. A failed or incomplete region keeps the last good capture available."
+      "note": "Choose a mapped city area in any of the ten provinces, including Charlottetown, Fredericton, Regina and St. John’s. See its mapped washrooms, compare wheelchair-access, changing-table and fee tags, and open the matching results on the map. Each guide shows its coverage rectangle and source date. Blank tags are unknown. The map starts with local roads, water and place names. Select a washroom to zoom in, choose Add detailed streets for finer street detail, or use Fit area to return to the region. A weekly refresh collects all configured regions before publishing. A failed or incomplete region keeps the last good capture available."
     },
     "task_label": "Mapped Washrooms and Accessibility by Area",
     "result_directory": {
@@ -13283,6 +13313,14 @@
       "title": "Mapped washroom guides by Canadian area"
     },
     "use_cases": [
+      {
+        "path": "areas/halifax/",
+        "title": "Mapped Halifax washrooms"
+      },
+      {
+        "path": "areas/metro-vancouver/",
+        "title": "Mapped Metro Vancouver washrooms"
+      },
       {
         "path": "areas/charlottetown/",
         "title": "Mapped washrooms in Charlottetown, Prince Edward Island"
@@ -14982,14 +15020,16 @@
   {
     "id": "weatherwindow",
     "title": "Weather Window",
-    "description": "Find your next outdoor window with Canadian weather, hourly forecasts, air quality and official alert areas.",
+    "description": "Check Canadian forecasts, air quality and alerts, then find past weather at nearby stations and compare saved airport forecasts.",
     "category": "places",
     "tags": [
       "weather",
       "air quality",
       "Canada",
       "alerts",
-      "outdoors"
+      "outdoors",
+      "weather history",
+      "forecast accuracy"
     ],
     "icon": "map",
     "url": "/weatherwindow/",
@@ -14998,7 +15038,7 @@
     "access": "browser",
     "data_info": {
       "mode": "live",
-      "detail": "Official ECCC current weather, hourly and text forecasts, AQHI and alert polygons for Canadian places.",
+      "detail": "ECCC supplies current reports and the historical station directory. Weather Archive and Forecast Receipt open separately.",
       "cadence": "Live on demand; daily source checks",
       "probes": [
         {
@@ -15014,9 +15054,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any listed Canadian forecast place, an ECCC place ID, or latitude, longitude; save places on this browser and set your temperature, wind and precipitation-probability limits. Matching hours are weather preferences, not an all-clear: read the separately dated official alerts and AQHI observations/forecast periods, and check the named station's distance. Missing inputs never count as a matching window."
+      "note": "Choose a Canadian place or coordinates and set outdoor limits. Check the separate alerts and air quality reports. Saving a place bookmarks it. Under Past weather, choose a month and open a nearby station in Weather Archive. Compare saved airport predictions with later measurements in Forecast Receipt. These archives cannot replay the city board."
     },
-    "task_label": "Canadian Weather, Air Quality and Alert Lookup"
+    "task_label": "Canadian Weather, Alerts and Nearby Station History"
   },
   {
     "id": "fuelwindow",
@@ -17446,7 +17486,7 @@
   {
     "id": "lmiatrail",
     "title": "LMIA Trail",
-    "description": "Find Canadian employers approved to recruit temporary foreign workers. Search by trade, city or company and see how many positions were approved each quarter.",
+    "description": "Chart positive Canadian LMIA decisions and approved positions by quarter. Rank employers, occupations, business locations and program streams within any search.",
     "category": "disclosures",
     "tags": [
       "LMIA",
@@ -17456,7 +17496,9 @@
       "Canada",
       "employer compliance",
       "International Mobility Program",
-      "IRCC"
+      "IRCC",
+      "quarterly charts",
+      "approved positions"
     ],
     "icon": "file-check-2",
     "url": "/lmiatrail/",
@@ -17502,17 +17544,21 @@
     },
     "result_directory": {
       "path": "places/",
-      "title": "LMIA records by place, occupation and quarter",
       "additional_paths": [
         "compliance/"
-      ]
+      ],
+      "title": "LMIA records by place, occupation and quarter"
     },
-    "task_label": "Canadian LMIA employer search and IRCC compliance decisions",
+    "task_label": "Chart Canadian LMIA Approvals, Search Employers and Check Compliance Decisions",
     "sync_manifest": true,
     "readme": {
-      "note": "A Labour Market Impact Assessment (LMIA) considers how hiring a foreign worker could affect jobs in Canada. Try Halifax cooks or BC carpenters to see which businesses received positive decisions and how many positions were approved for each. The address may be a head office. Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit. Use the separate IRCC lookup to search employer inspection findings under both the TFWP and the LMIA-exempt International Mobility Program. Results use the published legal and operating names."
+      "note": "A Labour Market Impact Assessment (LMIA) considers how hiring a foreign worker could affect jobs in Canada. Open the quarterly chart to see how one positive assessment can cover several positions. Try Halifax cooks, BC carpenters or Langley. Choose a quarter, then rank matching positions by occupation, employer name, business location or program stream. Select any bar to see the underlying records. The address may be a head office. Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit. Use the separate IRCC lookup to search employer inspection findings under both the TFWP and the LMIA-exempt International Mobility Program. Results use the published legal and operating names."
     },
     "use_cases": [
+      {
+        "path": "places/trends/",
+        "title": "Compare quarterly positive LMIAs and approved positions"
+      },
       {
         "path": "compliance/decisions-by-year/",
         "title": "Published employer compliance decisions by year"
@@ -19951,7 +19997,7 @@
   {
     "id": "researchgrants",
     "title": "Research Grants",
-    "description": "Search NSERC expenditures, SSHRC payments and CIHR fiscal funding by agency, institution, province, researcher and project.",
+    "description": "Trace Canadian research funding by project, researcher and university. Compare fiscal payments and open NSERC award summaries or SSHRC and CIHR source files.",
     "category": "disclosures",
     "icon": "file-check-2",
     "tags": [
@@ -19960,7 +20006,12 @@
       "university",
       "research",
       "funding",
-      "grants"
+      "grants",
+      "SSHRC",
+      "CIHR",
+      "Dalhousie University",
+      "award summaries",
+      "researchers"
     ],
     "url": "/researchgrants/",
     "source": "https://github.com/jsdyer/researchgrants",
@@ -19993,6 +20044,26 @@
     },
     "use_cases": [
       {
+        "path": "results/dalhousie-engineering/",
+        "title": "Follow four Dalhousie engineering grants across fiscal years"
+      },
+      {
+        "path": "results/jason-gu-marine-engineering/",
+        "title": "Jason Gu · Marine engineering training"
+      },
+      {
+        "path": "results/ezz-el-masry-analog-circuits/",
+        "title": "Ezz El-Masry · Smaller analog circuits"
+      },
+      {
+        "path": "results/michael-cada-photonics/",
+        "title": "Michael Cada · Amplifying light on a chip"
+      },
+      {
+        "path": "results/zhizhang-chen-modelling/",
+        "title": "Zhizhang Chen · Modelling electronic systems"
+      },
+      {
         "path": "results/ubc-research-funding/",
         "title": "NSERC research funding at the University of British Columbia"
       },
@@ -20011,12 +20082,13 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Amounts are in Canadian dollars for the fiscal period printed by each agency. NSERC reports expenditures, SSHRC reports payments and CIHR reports the amount paid in the fiscal year. One project can receive several payments. Geography follows the institution administering the funds. Each agency’s coverage is shown above."
+      "note": "Compare four Dalhousie engineering projects. Select a year to read the NSERC award summary or see who else worked on the project. Jason Gu’s training grant appears under two versions of his name. The application number connects four annual amounts of $300,000. For any result, open Funding by year to combine saved rows with the same agency and file number across locations. Totals cover the available fiscal years only. Select a recipient to search the same name locally. A name can refer to several people."
     },
     "dataset": {
       "title": "Canadian research grant fiscal payments by agency",
       "section": "sources"
-    }
+    },
+    "task_label": "Trace Canadian Research Grants by Project, Researcher and Fiscal Year"
   },
   {
     "id": "canopycensus",
@@ -21723,7 +21795,11 @@
       "foreign exchange",
       "virtual currency",
       "registered business",
-      "Canada"
+      "Canada",
+      "PayPal",
+      "Wise",
+      "money services business",
+      "bank transfer"
     ],
     "icon": "badge-check",
     "url": "/registrationcheck/",
@@ -21762,13 +21838,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search a money services business by MSB number, legal or operating name, or submitted website hostname. Compare all the rows listed under a number and use the printed status alongside the dates. FINTRAC may keep a registration active while a renewal is being processed. Registration does not mean FINTRAC licenses or endorses the business."
+      "note": "Try PayPal to compare registration numbers under the same legal name. Each status applies to its own record. The withdrawal guide explains where to look for the sender of a bank deposit. FINTRAC lists businesses and services without identifying individual payments or endorsing a provider."
     },
     "task_label": "Check a Canadian Money Services Business",
     "use_cases": [
       {
         "path": "guide/",
-        "title": "How to read a Canadian money services business registration"
+        "title": "Compare PayPal registrations and trace a bank withdrawal"
       }
     ],
     "project_sitemap": true

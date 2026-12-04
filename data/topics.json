@@ -100,12 +100,14 @@
       },
       {
         "tool": "registrationcheck",
-        "label": "Which FINTRAC status is listed for a money transfer business?",
-        "help": "Match the registration number, legal name, website and the status published in the latest edition.",
+        "label": "Who sent a PayPal withdrawal to my bank?",
+        "help": "Compare two PayPal registration numbers. Learn what FINTRAC records and where to look for the originator of an individual deposit.",
         "field_note": {
           "slug": "fintrac-registration-expiry-date",
           "label": "Read the December 1 Wise registry example"
-        }
+        },
+        "example": "guide/",
+        "selection": "#withdrawal"
       },
       {
         "tool": "paygrid",
@@ -362,6 +364,24 @@
     "intro": "Follow a Halifax address from an old directory to an aerial photograph, compare posted restaurant prices, or look up what the municipality measured in a nearby lake.",
     "tasks": [
       {
+        "tool": "researchgrants",
+        "label": "What did four Dalhousie engineering professors work on?",
+        "help": "Start with a project about marine engineering, circuits, photonics or modelling. Select a fiscal year to read NSERC’s description and see who else worked on it.",
+        "example": "results/dalhousie-engineering/"
+      },
+      {
+        "tool": "violationsheet",
+        "label": "How do local police reports compare with Nova Scotia?",
+        "help": "Choose a reporting area and offence. Compare incidents per 100,000 with the provincial rate for the same year. A police boundary can differ from a municipal boundary.",
+        "example": "areas/ns/"
+      },
+      {
+        "tool": "restroomreach",
+        "label": "Where are the mapped Halifax washrooms?",
+        "help": "Check the available access and opening details before visiting.",
+        "example": "areas/halifax/"
+      },
+      {
         "tool": "bridgeledger",
         "label": "Find the two Halifax Harbour crossings",
         "help": "Start with the MacKay Bridge. The Barrington Street structure and exit ramp have their own inspection records. Neither rating applies to the harbour span.",
@@ -529,6 +549,24 @@
     "title": "Metro Vancouver transit, history and local data",
     "intro": "Check a SeaBus crossing, trace an address in a Vancouver directory, or compare observations for Langley and neighbouring communities.",
     "tasks": [
+      {
+        "tool": "lmiatrail",
+        "selection": "#quarter=all&province=British+Columbia&q=Langley",
+        "label": "Which occupations appear in BC employer records mentioning Langley?",
+        "help": "Select an occupation bar to see the employer records. A business address can differ from the work location. Approved positions do not establish how many people started work."
+      },
+      {
+        "tool": "violationsheet",
+        "label": "How do police-reported rates vary across BC?",
+        "help": "Choose a service such as Langley Township. Compare the local rate and the provincial rate over the years with published data.",
+        "example": "areas/bc/"
+      },
+      {
+        "tool": "restroomreach",
+        "label": "Where are the mapped Metro Vancouver washrooms?",
+        "help": "Compare mapped locations and inspect the accessibility tags supplied for each one.",
+        "example": "areas/metro-vancouver/"
+      },
       {
         "tool": "borderpulse",
         "label": "When did the Peace Arch queue peak?",
@@ -795,6 +833,12 @@
     "intro": "Choose an industry, a place, a product or a trademark. Each example shows what the source counted and when.",
     "tasks": [
       {
+        "tool": "lmiatrail",
+        "label": "When did employers receive the most position approvals?",
+        "help": "Compare the two quarterly charts. One positive Labour Market Impact Assessment can cover several positions. Pick a quarter to see the employers and occupations behind it.",
+        "example": "places/trends/"
+      },
+      {
         "tool": "mainstreetcensus",
         "record": "langley-restaurant-locations",
         "label": "How many restaurant locations are in each Langley?",
@@ -827,7 +871,8 @@
       {
         "tool": "langleytrades",
         "label": "Which businesses appear in the Township licence file?",
-        "help": "Find a named business or street in the municipal licence file and check the date of the observation."
+        "help": "Try 19705 Fraser Hwy. One dot can hold many licences. Select a business to see its published contact details.",
+        "selection": "?q=19705+Fraser+Hwy#map"
       },
       {
         "tool": "exportneighbours",
@@ -1175,6 +1220,12 @@
     "intro": "Start with a recipient, an employer or something said in Parliament. Each tool links the published record and identifies what its count represents.",
     "tasks": [
       {
+        "tool": "researchgrants",
+        "label": "What did four Dalhousie engineering professors work on?",
+        "help": "Start with a project about marine engineering, circuits, photonics or modelling. Select a fiscal year to read NSERC’s description and see who else worked on it.",
+        "example": "results/dalhousie-engineering/"
+      },
+      {
         "tool": "sameflight",
         "label": "What did the agency order for passengers on AC186?",
         "help": "Read the three decisions for the same Vancouver departure. One decision appears twice in the public export.",
@@ -1432,6 +1483,82 @@
         "label": "Do two publishers use the same name?",
         "help": "Check the recorded aliases before comparing timelines. Similar names alone cannot establish that two samples belong to the same family.",
         "example": "names/"
+      }
+    ]
+  },
+  "university-research": {
+    "title": "Follow Canadian university research funding",
+    "intro": "Start with a professor, a project or a university. Follow annual payments into award descriptions, then look for publications that cite the funding.",
+    "tasks": [
+      {
+        "tool": "researchgrants",
+        "label": "What did four Dalhousie engineering professors work on?",
+        "help": "Start with a project about marine engineering, circuits, photonics or modelling. Select a fiscal year to read NSERC’s description and see who else worked on it.",
+        "example": "results/dalhousie-engineering/"
+      },
+      {
+        "tool": "researchgrants",
+        "label": "How does one grant appear across several years?",
+        "help": "Follow Jason Gu’s marine engineering training project by its application ID. The name changes slightly across years. A fiscal amount covers one reporting year and may be one of several payments.",
+        "example": "results/jason-gu-marine-engineering/"
+      },
+      {
+        "tool": "researchgrants",
+        "label": "What else did NSERC fund at Dalhousie?",
+        "help": "Browse the university summary and open the underlying records. Keep the fiscal year and the original competition year separate.",
+        "example": "results/dalhousie-research-funding/"
+      },
+      {
+        "tool": "researchledger",
+        "label": "Which papers acknowledge a grant?",
+        "help": "Explore funding records attached to papers. Check the funder and award number before linking two records. Many publications lack a grant identifier.",
+        "example": "funding-records/"
+      },
+      {
+        "tool": "researchledger",
+        "label": "Where can I read a paper?",
+        "help": "Explore open copies and check the publication record for corrections or newer versions.",
+        "example": "open-copies/"
+      }
+    ]
+  },
+  "weather-history": {
+    "title": "Find past Canadian weather and compare forecasts",
+    "intro": "Choose the question first. A weather station records what happened at one place. A saved forecast records what a model expected before the day arrived.",
+    "tasks": [
+      {
+        "tool": "weatherwindow",
+        "label": "What did stations near Halifax record in November 2024?",
+        "help": "Select Find stations and open Halifax Windsor Park. Change the place and month to explore another location. Saving a place in Weather Window bookmarks the location.",
+        "selection": "?place=ns-19&month=2024-11#history"
+      },
+      {
+        "tool": "weatherarchive",
+        "label": "What did the station measure?",
+        "help": "Look up daily Environment and Climate Change Canada records by station and date. Check for missing readings when comparing years."
+      },
+      {
+        "tool": "weatherarchive",
+        "label": "Which coast had more rain?",
+        "help": "Compare rainfall at Halifax and St. John’s in the same saved example. Change the dates to explore a different season.",
+        "example": "comparisons/halifax-st-johns-rainfall/"
+      },
+      {
+        "tool": "forecastreceipt",
+        "label": "How close was the Halifax forecast?",
+        "help": "Compare saved forecasts with airport observations. Choose how many days ahead the forecast was made and inspect the daily errors. Coverage begins when collection started.",
+        "example": "airports/halifax/"
+      },
+      {
+        "tool": "forecastreceipt",
+        "label": "Did forecasts near Langley run warm or cold?",
+        "help": "Open the local example, check the observing station and compare available lead times.",
+        "example": "airports/langley/"
+      },
+      {
+        "tool": "flightweather",
+        "label": "What did pilots see in recent airport reports?",
+        "help": "Browse saved aviation weather observations. The rolling archive is useful for recent conditions. Check the available dates at each airport."
       }
     ]
   }

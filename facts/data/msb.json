@@ -1,0 +1,62 @@
+[
+  {
+    "id": "msb-numbers",
+    "topic": "Money services registrations",
+    "title": "One legal name, two statuses",
+    "fact": "In the December 1, 2026 FINTRAC file, PayPal Canada Co. appears under two numbers. One is marked Ceased and the other Registered.",
+    "method": "Compare the legal name, operating names and status on each numbered row. The registry cannot identify the processor for an individual payment. Check FINTRAC for current status.",
+    "question": "Which pair of statuses appeared for PayPal Canada Co. in the December 1, 2026 file?",
+    "answer": "Ceased and Registered",
+    "options": [
+      "Expired and Revoked",
+      "Both Ceased",
+      "Both Registered",
+      "Ceased and Registered"
+    ],
+    "evidence": [
+      {
+        "label": "M19890412",
+        "value": "Ceased · initial registration 2019-10-18"
+      },
+      {
+        "label": "N300001939",
+        "value": "Registered · initial registration 2026-09-16"
+      }
+    ],
+    "record": "https://coolcode.ca/registrationcheck/guide/#withdrawal",
+    "source": "https://fintrac-canafe.canada.ca/msb-esm/reg-eng",
+    "publisher": "FINTRAC",
+    "snapshot": "FINTRAC registry · file dated December 1, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/registrationcheck/1f3ba9c58c6b35f5512664acb44c75e84fb55776/web/data/registry.json.gz"
+  },
+  {
+    "id": "msb-brands",
+    "topic": "Money services registrations",
+    "title": "Four names under one number",
+    "fact": "PayPal, Hyperwallet, Xoom and Braintree appear together under one PayPal Canada Co. registration in FINTRAC’s December 1, 2026 file.",
+    "method": "Compare the legal name, operating names and status on each numbered row. The registry cannot identify the processor for an individual payment. Check FINTRAC for current status.",
+    "question": "Which name appears alongside PayPal, Hyperwallet and Braintree on registration N300001939 in the December 1, 2026 file?",
+    "answer": "Xoom",
+    "options": [
+      "Wise",
+      "Xoom",
+      "Stripe",
+      "Interac"
+    ],
+    "evidence": [
+      {
+        "label": "Registration",
+        "value": "N300001939"
+      },
+      {
+        "label": "Operating names",
+        "value": "PAYPAL, HYPERWALLET, XOOM, BRAINTREE"
+      }
+    ],
+    "record": "https://coolcode.ca/registrationcheck/#msb=N300001939",
+    "source": "https://fintrac-canafe.canada.ca/msb-esm/reg-eng",
+    "publisher": "FINTRAC",
+    "snapshot": "FINTRAC registry · file dated December 1, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/registrationcheck/1f3ba9c58c6b35f5512664acb44c75e84fb55776/web/data/registry.json.gz"
+  }
+]

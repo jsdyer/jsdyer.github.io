@@ -1,0 +1,150 @@
+[
+  {
+    "id": "research-awards-jason-gu-marine-engineering",
+    "topic": "Dalhousie engineering grants",
+    "title": "Four fiscal years under one application",
+    "fact": "Jason Gu’s marine engineering training file at Dalhousie shows four $300,000 payments from 2021 through 2024, totalling $1.2 million.",
+    "method": "Group Jason Gu’s records by NSERC file 528099-2019, even when the recipient name varies. Read each fiscal amount in Canadian dollars. These rows describe project funding. Personal pay and lifetime funding cannot be inferred.",
+    "question": "How much appears across the four saved years of Jason Gu’s marine engineering file?",
+    "answer": "$1.2 million",
+    "options": [
+      "$300,000",
+      "$600,000",
+      "$900,000",
+      "$1.2 million"
+    ],
+    "evidence": [
+      {
+        "label": "Fiscal 2021 · competition 2019",
+        "value": "$300,000"
+      },
+      {
+        "label": "Fiscal 2022 · competition 2019",
+        "value": "$300,000"
+      },
+      {
+        "label": "Fiscal 2023 · competition 2019",
+        "value": "$300,000"
+      },
+      {
+        "label": "Fiscal 2024 · competition 2019",
+        "value": "$300,000",
+        "url": "https://nserc-crsng.canada.ca/en/awards-database/788921"
+      }
+    ],
+    "record": "https://coolcode.ca/researchgrants/results/jason-gu-marine-engineering/",
+    "source": "https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e",
+    "publisher": "NSERC",
+    "snapshot": "Nova Scotia · selected NSERC files · fiscal years 2021–2025",
+    "input": "https://raw.githubusercontent.com/jsdyer/researchgrants/ca4bf3316774ec68a41daf39dbb1fe3f70a09199/web/data/group-49.json"
+  },
+  {
+    "id": "research-awards-ezz-el-masry-analog-circuits",
+    "topic": "Dalhousie engineering grants",
+    "title": "A competition year can precede payment by years",
+    "fact": "Ezz El-Masry’s analog circuits grant at Dalhousie lists a 2016 competition and $31,000 in each of fiscal 2021, 2022 and 2023.",
+    "method": "Group Ezz El-Masry’s records by NSERC file RGPIN-2016-05681, even when the recipient name varies. Read each fiscal amount in Canadian dollars. These rows describe project funding. Personal pay and lifetime funding cannot be inferred.",
+    "question": "Which competition year appears on the 2023 payment for Ezz El-Masry’s analog circuits project?",
+    "answer": "2016",
+    "options": [
+      "2023",
+      "2016",
+      "2022",
+      "2021"
+    ],
+    "evidence": [
+      {
+        "label": "Fiscal 2021 · competition 2016",
+        "value": "$31,000"
+      },
+      {
+        "label": "Fiscal 2022 · competition 2016",
+        "value": "$31,000",
+        "url": "https://nserc-crsng.canada.ca/en/awards-database/751583"
+      },
+      {
+        "label": "Fiscal 2023 · competition 2016",
+        "value": "$31,000"
+      }
+    ],
+    "record": "https://coolcode.ca/researchgrants/results/ezz-el-masry-analog-circuits/",
+    "source": "https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e",
+    "publisher": "NSERC",
+    "snapshot": "Nova Scotia · selected NSERC files · fiscal years 2021–2025",
+    "input": "https://raw.githubusercontent.com/jsdyer/researchgrants/ca4bf3316774ec68a41daf39dbb1fe3f70a09199/web/data/group-49.json"
+  },
+  {
+    "id": "research-awards-michael-cada-photonics",
+    "topic": "Dalhousie engineering grants",
+    "title": "Five years at the same amount",
+    "fact": "Michael Cada’s Dalhousie photonics project shows $28,000 in each of five fiscal years from 2021 through 2025, totalling $140,000.",
+    "method": "Group Michael Cada’s records by NSERC file RGPIN-2020-03960, even when the recipient name varies. Read each fiscal amount in Canadian dollars. These rows describe project funding. Personal pay and lifetime funding cannot be inferred.",
+    "question": "What was the annual amount on Michael Cada’s photonics file from 2021 through 2025?",
+    "answer": "$28,000",
+    "options": [
+      "$28,000",
+      "$31,000",
+      "$14,000",
+      "$140,000"
+    ],
+    "evidence": [
+      {
+        "label": "Fiscal 2021 · competition 2020",
+        "value": "$28,000"
+      },
+      {
+        "label": "Fiscal 2022 · competition 2020",
+        "value": "$28,000",
+        "url": "https://nserc-crsng.canada.ca/en/awards-database/751572"
+      },
+      {
+        "label": "Fiscal 2023 · competition 2020",
+        "value": "$28,000"
+      },
+      {
+        "label": "Fiscal 2024 · competition 2020",
+        "value": "$28,000"
+      },
+      {
+        "label": "Fiscal 2025 · competition 2020",
+        "value": "$28,000"
+      }
+    ],
+    "record": "https://coolcode.ca/researchgrants/results/michael-cada-photonics/",
+    "source": "https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e",
+    "publisher": "NSERC",
+    "snapshot": "Nova Scotia · selected NSERC files · fiscal years 2021–2025",
+    "input": "https://raw.githubusercontent.com/jsdyer/researchgrants/ca4bf3316774ec68a41daf39dbb1fe3f70a09199/web/data/group-49.json"
+  },
+  {
+    "id": "research-awards-zhizhang-chen-modelling",
+    "topic": "Dalhousie engineering grants",
+    "title": "Two different payments on one file",
+    "fact": "NSERC recorded $55,000 in 2021 and $110,000 in 2022 for Zhizhang Chen’s modelling project at Dalhousie. Both rows share the same application ID.",
+    "method": "Group Zhizhang Chen’s records by NSERC file RGPIN-2018-05364, even when the recipient name varies. Read each fiscal amount in Canadian dollars. These rows describe project funding. Personal pay and lifetime funding cannot be inferred.",
+    "question": "How did the recorded amount on Zhizhang Chen’s modelling file change from 2021 to 2022?",
+    "answer": "It doubled",
+    "options": [
+      "It tripled",
+      "It doubled",
+      "It stayed the same",
+      "It halved"
+    ],
+    "evidence": [
+      {
+        "label": "Fiscal 2021 · competition 2018",
+        "value": "$55,000"
+      },
+      {
+        "label": "Fiscal 2022 · competition 2018",
+        "value": "$110,000",
+        "url": "https://nserc-crsng.canada.ca/en/awards-database/751574"
+      }
+    ],
+    "record": "https://coolcode.ca/researchgrants/results/zhizhang-chen-modelling/",
+    "source": "https://open.canada.ca/data/en/dataset/c1b0f627-8c29-427c-ab73-33968ad9176e",
+    "publisher": "NSERC",
+    "snapshot": "Nova Scotia · selected NSERC files · fiscal years 2021–2025",
+    "input": "https://raw.githubusercontent.com/jsdyer/researchgrants/ca4bf3316774ec68a41daf39dbb1fe3f70a09199/web/data/group-49.json"
+  }
+]

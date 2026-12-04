@@ -59,3 +59,12 @@ For each selector, add the indicated x and y offsets to the rounded document coo
 | [fraudpulse](https://coolcode.ca/fraudpulse/?start=2024-01-01&end=2024-12-31) | `fraud/web` at `7586f87325` | 626 | `h2:has-text("Reporting calendar")` | -22, -25 | 576 × 360 |
 
 ATIP shows the last two fiscal years of the received and closed series. Metro Economy shows the unemployment indicator, both city labels and the complete five-year plot. Nightfinder uses the default Andromeda Galaxy target. Drive Cohort shows all six bars with Q2 2026 selected. Shipwreck Explorer uses the initial Nova Scotia map with no zoom or pan. FraudPulse uses Canada for the full 2024 calendar year. Its calendar appears near the bottom of the reports view.
+
+## Grant payments and labour assessments
+
+Capture both cards from the linked pages in Chromium at double device resolution.
+
+- For LMIA Trail use a 790 CSS pixel viewport, capture `.chart`, resize to 720 pixels wide and centre crop to 450 pixels tall.
+- For Research Grants use a 550 CSS pixel viewport and capture the first `.card` on the Chen project page. Fit the whole card inside 720 × 450 on white so both years remain visible.
+- For Restroom Reach select Metro Vancouver and capture the regional map at 738 × 430. Fit the entire map into 720 × 450 on white. Keep the scale and the attribution to OpenStreetMap contributors, OpenFreeMap and OpenMapTiles.
+- For Violation Sheet open the linked Langley Township property crime chart at 760 × 1700 CSS pixels in light mode. Scroll to the top and capture 712 × 445 starting 24 pixels from the left and 12 pixels above `#measure`. Resize to 720 × 450.

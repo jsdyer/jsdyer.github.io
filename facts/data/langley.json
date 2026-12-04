@@ -1,0 +1,70 @@
+[
+  {
+    "id": "langley-one-dot",
+    "topic": "Langley business licences",
+    "title": "How many licences fit under one dot?",
+    "fact": "In the December 4, 2026 Township of Langley file, 114 business licences at 19705 Fraser Highway shared a single map point.",
+    "method": "Group mapped licence rows by their published latitude and longitude. A shared point can cover several units. Unmapped rows are excluded. Search 19705 Fraser Hwy in Langley Trades to see an example. Later captures can change.",
+    "question": "How many licences shared the busiest map point in the December 4 Langley capture?",
+    "answer": "114",
+    "options": [
+      "214",
+      "14",
+      "41",
+      "114"
+    ],
+    "evidence": [
+      {
+        "label": "Street address",
+        "value": "19705 Fraser Highway"
+      },
+      {
+        "label": "Licence rows at this point",
+        "value": "114"
+      },
+      {
+        "label": "Published coordinates",
+        "value": "(49.11495, -122.67571)"
+      }
+    ],
+    "record": "https://coolcode.ca/langleytrades/?q=19705+Fraser+Hwy#map",
+    "source": "https://data-tol.opendata.arcgis.com/datasets/c80ce8a03364426aa301ca888f149272",
+    "publisher": "Township of Langley",
+    "snapshot": "Business licences · December 4, 2026 capture",
+    "input": "https://raw.githubusercontent.com/jsdyer/langleytrades/4a436e4797ff67003554ad09d661f78b0405921f/web/data/captures/20261204T084458Z.json"
+  },
+  {
+    "id": "langley-shared",
+    "topic": "Langley business licences",
+    "title": "Counting dots misses licences",
+    "fact": "On December 4, 2026, 3,358 of 4,967 mapped Township of Langley business licences shared their coordinates with another licence.",
+    "method": "Group mapped licence rows by their published latitude and longitude. A shared point can cover several units. Unmapped rows are excluded. Search 19705 Fraser Hwy in Langley Trades to see an example. Later captures can change.",
+    "question": "Roughly what share of mapped Township of Langley licences shared a point on December 4, 2026?",
+    "answer": "68%",
+    "options": [
+      "94%",
+      "8%",
+      "32%",
+      "68%"
+    ],
+    "evidence": [
+      {
+        "label": "Mapped licences",
+        "value": "4967"
+      },
+      {
+        "label": "Distinct points",
+        "value": "2181"
+      },
+      {
+        "label": "Licence rows on shared points",
+        "value": "3358"
+      }
+    ],
+    "record": "https://coolcode.ca/langleytrades/?q=19705+Fraser+Hwy#map",
+    "source": "https://data-tol.opendata.arcgis.com/datasets/c80ce8a03364426aa301ca888f149272",
+    "publisher": "Township of Langley",
+    "snapshot": "Business licences · December 4, 2026 capture",
+    "input": "https://raw.githubusercontent.com/jsdyer/langleytrades/4a436e4797ff67003554ad09d661f78b0405921f/web/data/captures/20261204T084458Z.json"
+  }
+]

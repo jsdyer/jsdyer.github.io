@@ -127,3 +127,5 @@ For a project with `project_sitemap: true`, publish a standard XML URL set at th
 If all records share one directory page and open as interactive selections, set `single_page: true` inside `result_directory`. The audit requires the project home, that directory and any registered examples. It checks every canonical and flags unexpected pages. Remove the flag when separate record pages become available. For multiple collections such as Law Delta, register additional top-level directories in `additional_paths`.
 
 Other projects with `result_directory` keep their separate rules for named records and additional directories. Their audit samples the declared scopes. Both checks cover selected HTML pages and cannot establish search engine indexing. Run `python3 -m unittest discover -s tests -p 'test_project_sitemaps.py'` for offline fixtures.
+
+For a topic task that opens an interactive example, an optional `selection` appends the reviewed query or fragment to the tool or example URL. Verify the selected state in the browser. Keep the canonical page in the sitemap and leave the filter variants out.

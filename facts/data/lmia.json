@@ -1,0 +1,78 @@
+[
+  {
+    "id": "lmia-peaks",
+    "topic": "Canadian labour assessments",
+    "title": "Two measures peak in different quarters",
+    "fact": "Across four Canadian quarters from Q3 2025 to Q2 2026, positive LMIA counts peaked in Q3 2025. Approved positions peaked one quarter later.",
+    "method": "Compare the published quarterly totals. One positive Labour Market Impact Assessment (LMIA) can cover several positions. These counts cannot tell us how many people were hired.",
+    "question": "Which quarter had the most approved positions in the four employer lists ending in Q2 2026?",
+    "answer": "Q4 2025",
+    "options": [
+      "Q3 2025",
+      "Q1 2026",
+      "Q2 2026",
+      "Q4 2025"
+    ],
+    "evidence": [
+      {
+        "label": "2025Q3",
+        "value": "13,516 positive assessments · 29,818 positions"
+      },
+      {
+        "label": "2025Q4",
+        "value": "12,230 positive assessments · 47,487 positions"
+      },
+      {
+        "label": "2026Q1",
+        "value": "10,832 positive assessments · 33,216 positions"
+      },
+      {
+        "label": "2026Q2",
+        "value": "9,066 positive assessments · 21,515 positions"
+      }
+    ],
+    "record": "https://coolcode.ca/lmiatrail/places/trends/",
+    "source": "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Positive LMIA employer lists · Q3 2025 to Q2 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lmiatrail/78f1f5925cb7c0224cef3c6f7dca6c02612ad18e/web/data/index.json"
+  },
+  {
+    "id": "lmia-positions",
+    "topic": "Canadian labour assessments",
+    "title": "How many positions can one assessment cover?",
+    "fact": "Canada’s Q4 2025 employer list shows 47,487 approved positions and 12,230 positive labour assessments. That averages 3.88 positions per assessment.",
+    "method": "Compare the published quarterly totals. One positive Labour Market Impact Assessment (LMIA) can cover several positions. These counts cannot tell us how many people were hired. Divide positions by positive assessments and round to two decimals.",
+    "question": "About how many positions per positive LMIA did Canada’s Q4 2025 employer list report?",
+    "answer": "3.88",
+    "options": [
+      "8.30",
+      "3.88",
+      "1.88",
+      "1.00"
+    ],
+    "evidence": [
+      {
+        "label": "2025Q3",
+        "value": "13,516 positive assessments · 29,818 positions"
+      },
+      {
+        "label": "2025Q4",
+        "value": "12,230 positive assessments · 47,487 positions"
+      },
+      {
+        "label": "2026Q1",
+        "value": "10,832 positive assessments · 33,216 positions"
+      },
+      {
+        "label": "2026Q2",
+        "value": "9,066 positive assessments · 21,515 positions"
+      }
+    ],
+    "record": "https://coolcode.ca/lmiatrail/places/trends/",
+    "source": "https://open.canada.ca/data/en/dataset/90fed587-1364-4f33-a9ee-208181dc0b97",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Positive LMIA employer lists · Q3 2025 to Q2 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/lmiatrail/78f1f5925cb7c0224cef3c6f7dca6c02612ad18e/web/data/index.json"
+  }
+]

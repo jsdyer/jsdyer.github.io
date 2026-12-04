@@ -46,6 +46,17 @@ class SearchFilesTests(unittest.TestCase):
             page = (root / "topics/local/index.html").read_text()
             self.assertIn('<a href="/example/records/sample/">Read the record</a>', page)
             self.assertIn('<a href="/example/records/">All records</a>', page)
+            item["selection"] = "?place=ns-19&month=2024-11#history"
+            config.write_text(json.dumps(topics))
+            write_topics(root / "preset", [tool], root)
+            self.assertIn('/records/sample/?place=ns-19&amp;month=2024-11#history"',
+                          (root / "preset/topics/local/index.html").read_text())
+            for bad in ('//another.example/', '../escape', '#x" onclick="alert(1)', None):
+                item["selection"] = bad
+                config.write_text(json.dumps(topics))
+                with self.subTest(selection=bad), self.assertRaises(ValueError):
+                    write_topics(root, [tool], root)
+            del item["selection"]
             item["record"] = "offices/dartmouth"
             config.write_text(json.dumps(topics))
             write_topics(root / "nested", [tool], root)

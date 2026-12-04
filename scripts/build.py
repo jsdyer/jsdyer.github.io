@@ -534,6 +534,12 @@ def write_topics(stage, tools, root):
                         and all(SLUG.fullmatch(part) for part in record.split("/")),
                         f"{slug}: expected a record path inside the result collection for {tool['id']}")
                 destination += tool["result_directory"]["path"] + record + "/"
+            if "selection" in item:
+                # Keep interactive selections on the existing canonical tool page.
+                selection = item["selection"]
+                require(isinstance(selection, str) and re.fullmatch(r"[?#][a-zA-Z0-9_=&+.#-]+", selection),
+                        f"{slug}: invalid preset for {tool['id']}")
+                destination += selection
             reading = ""
             if "field_note" in item:
                 note = item["field_note"]
