@@ -28,6 +28,9 @@
   {{EXHIBIT_STYLES}}
 {{VISUAL_STYLE}}
   <link rel="stylesheet" href="./assets/catalogue.css">
+  <link rel="stylesheet" href="./assets/shelves.css">
+  <link rel="stylesheet" href="./assets/discovery.css">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="/field-notes/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="CoolCode updates" href="https://coolcode.ca/v2/news/feed.xml">
   <link rel="stylesheet" href="./assets/retro.css">
   <link rel="stylesheet" href="./assets/polls.css">
@@ -38,6 +41,8 @@
   {{EXHIBIT_SCRIPTS}}
 {{VISUAL_SCRIPT}}
   <script defer src="./assets/catalogue.js"></script>
+  <script defer src="./assets/discovery.js"></script>
+  <script defer src="./assets/shelves.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -50,7 +55,7 @@
     <main id="main">
       <div class="trial-strip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png 1x, /v2/link/buttons/work@2x.png 2x"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture>
         <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">Picture club</a><a href="/v2/webring/">Webring</a><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a></nav></div>
-      <section class="hero" aria-labelledby="hero-title">
+      <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <a class="byline" href="#jeffrey">{{TAGLINE}}</a>
           <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
@@ -191,17 +196,22 @@
 </section>
 </div>
         <div class="finder">
-          <form id="home-search" role="search" aria-label="Search CoolCode tools" action="#directory">
-            <label for="tool-search">Find a tool</label>
-            <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
+          <form id="home-search" role="search" aria-label="Search CoolCode" action="#directory">
+            <label for="tool-search">Search CoolCode</label>
+            <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" aria-describedby="search-hint" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
+            <p id="search-hint" class="finder-note">Search tools, facts, Field Notes and the community directory.</p>
           </form>
-          <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
+          <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> · <a class="full-index" href="#install">Install yourself</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
       </section>
       <div class="conversation"><span>Have a question or an idea?</span>
         <a id="discuss-view" href="/v2/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a>
         <button type="button" data-print>Print visual</button><small>Community preview · Saved in this browser</small></div>
+      <section id="homelab" class="home-shelf" aria-labelledby="questions-title" data-no-print>
+        <header><h2 id="questions-title">Start with a question</h2><button type="button" id="more-questions" aria-controls="example-questions" hidden>Four more questions ↻</button></header>
+        <ul id="example-questions" aria-live="polite" aria-atomic="true">{{QUESTIONS}}</ul>
+      </section>
       {{PERSONAL}}
       <section class="shelf cabinet-preview" aria-labelledby="cabinet-title">
         <div class="shelf-heading"><h2 id="cabinet-title">The Curiosity Cabinet</h2><a href="https://coolcode.ca/facts/try/">Explore →</a></div>
@@ -212,6 +222,10 @@
         <div class="visual-row"><a class="visual-card" href="https://coolcode.ca/torontofireplates/results/front-street-rail-yards/"><img src="./assets/photos/torontofireplates.webp" alt="" width="480" height="270"><span class="visual-text"><small>Toronto · Fire insurance maps</small><h3>Toronto’s rail yards, 1884 and 1890</h3></span></a>
 <a class="visual-card" href="https://coolcode.ca/weatherarchive/weather-loom/"><img src="./assets/photos/weatherarchive.webp" alt="" width="480" height="270"><span class="visual-text"><small>Halifax Stanfield · Weather</small><h3>25 winters at one station</h3></span></a>
 <a class="visual-card" href="https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&amp;b=Saskatchewan%2FMoose+Jaw&amp;year=2024-2025"><img src="./assets/photos/prairiegrain.webp" alt="" width="480" height="270"><span class="visual-text"><small>Saskatchewan · Grain deliveries</small><h3>Saskatoon vs. Moose Jaw</h3></span></a></div>
+      </section>
+      <section class="home-shelf" id="field-notes" aria-labelledby="latest-title" data-no-print>
+        <header><h2 id="latest-title"><a href="/field-notes/">Latest Field Notes</a></h2><a href="/field-notes/feed.xml">Field Notes RSS</a></header>
+        <div class="latest-stories">{{LATEST_NOTES}}</div>
       </section>
       {{BENCH}}
       <section class="retro-desk" id="around" aria-labelledby="around-title">
@@ -268,12 +282,13 @@
         </section>
         <script type="application/json" id="weekly-sites">{{SITES}}</script>
       </section>
+      <div id="workbench"></div>
       <section id="directory" class="dir" aria-labelledby="directory-heading">
   <div class="dir-heading"><h2 id="directory-heading" tabindex="-1">Tool directory</h2>
     <button type="button" data-print="directory">Print these tools</button>
     <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{COUNT}} tools</p>
   </div>
-  <nav class="guide-links" aria-label="Ways to explore the catalogue">
+  <nav id="browser-tools" class="guide-links" aria-label="Ways to explore the catalogue">
     <a href="/ask/">Ask the Record</a><a href="/results/">Worked examples</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a>
   </nav>
   <details class="topic-guides">
@@ -299,14 +314,30 @@
     <label>Page <select id="directory-page" aria-label="Go to results page"></select> <span id="directory-total-pages"></span></label>
     <button type="button" id="directory-next">Next</button>
   </nav>
-  <noscript><p><a href="https://coolcode.ca/#workbench">Browse the complete public tool catalogue</a></p></noscript>
+  <section id="discovery" data-index="./assets/{{DISCOVERY_INDEX}}" aria-label="More matches across CoolCode" data-no-print hidden></section>
+  <noscript><p><a href="/v1/#workbench">Browse the complete public tool catalogue</a></p></noscript>
   <script type="application/json" id="directory-data">{{DATA}}</script>
 </section>
 
+      <section id="install" class="home-shelf" aria-labelledby="install-title" data-no-print>
+        <header><h2 id="install-title">Run it on your own machine</h2><a href="https://github.com/jsdyer/jsdyer.github.io#find-a-tool">GitHub tool guides ↗</a></header>
+        <p>These {{INSTALL_TOTAL}} projects include installation instructions and source code. Each lists what you’ll need.</p>
+        <ul class="install-grid" id="install-list">{{INSTALL_LIST}}</ul>
+        <details id="run">
+          <summary>Try Tape Index in a Linux terminal</summary>
+          <p id="get-started">Can you tell whether a file changed after you copied it? This example uses Python 3.8 or later and a temporary folder. Run it from <code>tools/tape-index</code> in a <a href="https://github.com/jsdyer/jsdyer.github.io/tree/main/tools/tape-index">CoolCode checkout</a>.</p>
+          <pre tabindex="0" aria-label="Tape Index example"><code>work=$(mktemp -d) &amp;&amp;
+mkdir "$work/photos" &amp;&amp;
+printf 'Halifax waterfront\n' &gt; "$work/photos/caption.txt" &amp;&amp;
+python3 tape_index.py create "$work/photos" "$work/index.json" &amp;&amp;
+python3 tape_index.py verify "$work/photos" "$work/index.json"</code></pre>
+          <p>You should see <code>Verified 1 file(s).</code> Edit the caption and run the last line again to see how Tape Index reports the change.</p>
+        </details>
+      </section>
     </main>
     <footer>
       <p><b>CoolCode.ca</b> · An independent Canadian project by Jeffrey Dyer</p>
-      <nav aria-label="Project information"><a href="/v2/workbench/">Workbench</a><a href="/v2/thanks/">Thanks</a><a href="/directory/">Community directory</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="https://coolcode.ca/">Current homepage</a></nav>
+      <nav aria-label="Project information"><a href="/v2/workbench/">Workbench</a><a href="/v2/thanks/">Thanks</a><a href="/directory/">Community directory</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="/v1/">Original homepage (V1)</a></nav>
     </footer>
   </div>
 </body>

@@ -8,6 +8,14 @@ The [community preview](community-preview.md) lets readers try discussions linke
 
 The Community directory opens the public directory. Forum opens the separate discussion preview. The expandable topic guides use the titles and routes from `data/topics.json`. Light is the first-visit default. A visitor’s saved choice takes precedence.
 
+## Features shared with the original homepage
+
+* [The original layout](/v1/) keeps the Slackware monitor and full catalogue. See [maintenance notes](original-homepage.md) before switching the root page. The preview already reserves `#workbench` for the directory, `#install` for installation links and `#run` for the terminal example. Old category fragments select the corresponding browser tools.
+* Edit `data/preview-questions.json` for the four rotating links. Each entry uses a catalogue ID, an existing example path and a short question. The first four work without scripts. With scripts, the selection advances daily in UTC or when a reader asks for more.
+* The two latest Field Notes come from the existing public feed. Installable projects and their requirements come from the catalogue.
+* Both search boxes also search facts, Field Notes and community listings. The browser downloads the shared index on demand and matches locally. The tool filters and printed tool results remain independent.
+* Run the normal hub build, integration checks and browser suite before publishing. No additional refresh job is needed.
+
 ## Explorer sizing
 
 Keep the interactive window steady while a new exhibit loads. Check a short

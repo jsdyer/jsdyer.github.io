@@ -3790,7 +3790,7 @@
       "cadence": "Every 4 hours"
     },
     "readme": {
-      "note": "Calculate passes for your location and chosen minimum elevation, filter to likely visible windows, and download the shown passes as CSV or an ICS calendar. The calendar is a dated export, not a live subscription; refresh orbital elements and recalculate before observing."
+      "note": "Plan up to 14 days ahead. The planner starts with sunlit sightings lasting at least one minute in a dark enough sky. Change the duration or show all passes, then export a CSV or calendar. Recheck longer forecasts before observing."
     },
     "sync_manifest": true,
     "task_label": "ISS and Satellite Pass Calculator",

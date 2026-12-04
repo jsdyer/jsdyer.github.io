@@ -1,0 +1,27 @@
+"""Reuse catalogue examples, installation links and the Field Notes feed in V2."""
+from html import escape
+import json
+from urllib.parse import urljoin
+
+import news_preview
+
+
+def shelves(root, catalogue, tools):
+    by_id = {t["id"]: t for t in catalogue}
+    questions = []
+    for key, path, question in json.loads((root / "data/preview-questions.json").read_text()):
+        tool = by_id[key]
+        if path not in {example["path"] for example in tool.get("use_cases", [])}:
+            raise ValueError(f"Missing featured example for {key}: {path}")
+        href = escape(urljoin(tool["url"], path))
+        hidden = " hidden" if len(questions) >= 4 else ""
+        questions.append(f'<li{hidden}><a href="{href}"><small>{escape(tool["title"])}</small>'
+                         f'<strong>{escape(question)}</strong></a></li>')
+    notes = [r for r in news_preview.entries(root) if r["kind"] == "Field Note"]
+    articles = [f'<article>{news_preview.stamp(r)}<h3>{news_preview.link(r, relative=True)}</h3>'
+                f'<p>{escape(r["summary"])}</p></article>' for r in notes[:2]]
+    installs = [f'<li><a href="{escape(t["install"])}">{escape(t["name"])}</a>'
+                f'<small>{escape(t["requires"])}</small></li>'
+                for t in sorted(tools, key=lambda t: t["name"].casefold()) if t.get("install")]
+    return {"QUESTIONS": "".join(questions), "LATEST_NOTES": "".join(articles),
+            "INSTALL_LIST": "".join(installs), "INSTALL_TOTAL": str(len(installs))}

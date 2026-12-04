@@ -53,7 +53,7 @@ def build(root, preview, catalogue, save_versioned):
     </nav>'''
     latest = date.fromisoformat(notes[0]["date"])
     teaser = escape(notes[0].get("teaser", ""))
-    bench = f'''<section class="bench-card" id="workbench" data-no-print>
+    bench = f'''<section class="bench-card" id="workbench-notes" data-no-print>
       <div><h2><a href="/v2/workbench/">From the workbench</a></h2>
       <time datetime="{notes[0]['date']}">{latest.strftime("%B")} {latest.day}, {latest.year}</time>
       <p>{escape(notes[0]["heading"])} {teaser} {link("Read the notebook →", "/v2/workbench/")}</p></div>

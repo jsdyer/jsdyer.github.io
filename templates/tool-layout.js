@@ -10,7 +10,7 @@
   const path = location.pathname;
   const tool = path.split('/')[1];
   const isTool = tools.includes(tool);
-  const home = path === '/' || path === '/index.html';
+  const home = ['/', '/index.html', '/v1/', '/v1/index.html'].includes(path);
   const editorial = /^\/(about|directory|field-notes|topics|datasets|results)(\/|$)/.test(path);
   const body = document.body;
   if (!body || (!home && !isTool && !editorial) || settings.excludeTools.includes(tool) ||

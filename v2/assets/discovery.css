@@ -1,0 +1,12 @@
+#discovery-jump { margin:.75rem 0; font-size:.94rem; line-height:1.6 }
+#discovery { margin-top:1.5rem; border-top:1px solid var(--dir-line); padding-top:1rem; scroll-margin-top:1rem }
+#discovery>h3 { margin:0 0 1rem; font-size:1.35rem }
+#discovery>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:1rem 2rem; margin-bottom:1.25rem }
+#discovery section { min-width:0; overflow-wrap:anywhere }
+#discovery h4 { margin:0; font-size:1rem }
+#discovery ul { margin:0; padding:0; list-style:none }
+#discovery li { margin:.7rem 0; line-height:1.4 }
+#discovery small { display:block; margin-top:.12rem; color:var(--dir-muted) }
+#discovery summary { cursor:pointer; width:fit-content; padding:.35rem 0; font-weight:600 }
+#discovery a,#discovery-jump a { text-decoration:underline; text-underline-offset:.18em }
+[data-mode=classic] #discovery section { padding:.8rem; background:var(--card); box-shadow:var(--inset) }

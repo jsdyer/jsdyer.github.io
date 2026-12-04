@@ -1,7 +1,7 @@
 """Build the portable preview directory from CoolCode's existing public catalogue."""
 from hashlib import sha256
 from directory_notes import context, read_notes, static_details
-import curiosity
+import curiosity, preview_shelves, preview_discovery
 import personal_preview, personal_thanks, personal_detours, personal_postcards
 import json
 import re
@@ -131,6 +131,7 @@ def write_home_preview(stage, root, categories, catalogue):
         raw = (root / "data" / filename).read_text(encoding="utf-8")
         tokens[key] = raw.replace("<", "\\u003c").replace(">", "\\u003e")
     tokens["TOBIQUE_YEAR_SPLIT"] = tobique_year_split(json.loads(tokens["REGISTER_DATA"])["tobique"])
+    tokens.update(preview_shelves.shelves(root, catalogue, tools))
     tokens.update(extras(stage, root, categories, tools, EXHIBITS))
     for key, value in tokens.items():
         page = page.replace("{{" + key + "}}", value)
@@ -144,6 +145,7 @@ def write_home_preview(stage, root, categories, catalogue):
         (asset_dir / filename).write_bytes(contents)
         return filename
 
+    page = page.replace("{{DISCOVERY_INDEX}}", save_versioned("discovery.json", preview_discovery.build(root)))
     covers = []
     for key, item in curiosity.EXHIBITS.items():
         name = f"cab-{key}.svg"

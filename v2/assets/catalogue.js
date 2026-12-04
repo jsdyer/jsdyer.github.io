@@ -140,4 +140,17 @@
   pageSelect.addEventListener("change", () => { page=Number(pageSelect.value); render(); });
   render();
   dir.querySelector("#directory-controls").hidden = false;
+
+  // Old homepage bookmarks used the category slug itself as the fragment.
+  function openCategory() {
+    const key = location.hash.slice(1);
+    if (!Object.hasOwn(topics, key)) return;
+    subject.value = key;
+    search.value = directorySearch.value = "";
+    mode = "browser";
+    search.dispatchEvent(new Event("input"));
+    dir.scrollIntoView({block:"start"});
+  }
+  addEventListener("hashchange", openCategory);
+  openCategory();
 })();

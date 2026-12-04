@@ -22,6 +22,10 @@ def check_modes(browser, base):
         page.goto(base + "/v2/")
         expect(root).to_have_attribute("data-mode", "light")
         choose("Classic")
+        # Small screens intentionally give the picker its own row beside the arrows.
+        mobile = page.locator(".visual-picker label").bounding_box()
+        arrow = page.locator("#next-visual").bounding_box()
+        assert abs(mobile["y"] - arrow["y"]) < 1 and mobile["height"] == arrow["height"]
         page.locator("#visual-choice").select_option("maps")
         expect(root).to_have_attribute("data-mode", "classic")
         expect(page.locator("#dd-maps")).to_be_visible()
@@ -30,6 +34,19 @@ def check_modes(browser, base):
         choose("Dark")
         assert page.evaluate("getComputedStyle(document.documentElement).colorScheme") == "dark"
         page.set_viewport_size({"width": 1280, "height": 850})
+        page.evaluate("document.fonts.ready")
+        rail = page.locator(".dd-top")
+        assert rail.evaluate("el => el.scrollWidth > el.clientWidth")
+        for mode in ("Light", "Classic", "Dark"):
+            choose(mode)
+            # Headless browsers often hide scrollbars. Reserve space below the
+            # tabs as well, to exercise the Windows layout on those runners.
+            for gutter in ("0px", "12px"):
+                rail.evaluate("(el, gap) => el.style.paddingBottom = gap", gutter)
+                tab = rail.locator('[aria-selected="true"]').bounding_box()
+                menu = page.locator(".visual-picker label").bounding_box()
+                assert abs(tab["y"] - menu["y"]) < 1, (mode, gutter, tab, menu)
+                assert abs(tab["height"] - menu["height"]) < 1, (mode, gutter, tab, menu)
         for path in ("community", "news", "link", "webring", "site-map"):
             page.goto(f"{base}/v2/{path}/")
             expect(root).to_have_attribute("data-mode", "dark")

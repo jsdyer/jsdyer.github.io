@@ -32,7 +32,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
 PUBLIC_PATHS = {"rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
-RESERVED = PUBLIC_PATHS | {"datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
+RESERVED = PUBLIC_PATHS | {"v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
 
 def require(condition, message):
@@ -595,6 +595,18 @@ def write_search_files(stage, tools):
     (stage / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {origin}/sitemap.xml\n", encoding="utf-8")
 
 
+def write_original_home(stage, page):
+    """Keep the original design on the current catalogue, including local fragment links."""
+    # A <base> pointing at / would send every #category jump back to the new homepage.
+    page = re.sub(r'( (?:href|src)=")(?=assets/|favicon[.]svg")', r'\1/', page)
+    page = page.replace('<title>', '<meta name="robots" content="noindex,follow">\n  <title>Original layout · ', 1)
+    page = page.replace('<form class="hero-search"',
+                        '<p>Original layout · <a href="/">Current homepage</a></p>\n          <form class="hero-search"', 1)
+    folder = stage / "v1"
+    folder.mkdir()
+    (folder / "index.html").write_text(page, encoding="utf-8")
+
+
 def build(root=ROOT):
     categories, tools = load_catalogue(root)
     page = render(categories, tools, (root / "templates/index.html").read_text(encoding="utf-8"), root=root)
@@ -617,6 +629,7 @@ def build(root=ROOT):
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
         (stage / "index.html").write_text(page, encoding="utf-8")
+        write_original_home(stage, page)
         category_titles = {category["id"]: category["title"] for category in categories}
         catalog = [{**{key: tool[key] for key in ("id", "title", "access", "source")},
                     "genre": category_titles[tool["category"]]} for tool in tools]
