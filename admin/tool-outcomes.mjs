@@ -26,9 +26,16 @@ export function reportAge(report, now=Date.now()) {
   return seconds < -300 ? 'future' : seconds > 10800 ? 'stale' : 'recent';
 }
 
+// A missed run still needs checking, but a current capture gives readers
+// useful data. Keep these rows below confirmed failures in the review queue.
+export function lateOnly(row) {
+  return row.status==='attention' && row.output?.status==='recent' && row.execution?.due_unobserved===true &&
+    row.reasons?.length===1 && row.reasons[0].startsWith('No scheduled/manual run observed');
+}
+
 export function matchingOutcomes(rows, filter, query) {
   const q = query.trim().toLocaleLowerCase('en-CA');
-  return rows.filter(row => (!filter || (filter==='review' ? ['attention','limited'].includes(row.status) : row.status === filter)) &&
+  return rows.filter(row => (!filter || (filter==='late' ? lateOnly(row) : filter==='issues' ? row.status==='attention' && !lateOnly(row) : filter==='review' ? ['attention','limited'].includes(row.status) : row.status === filter)) &&
     [row.repo, row.workflow, ...row.titles].join(' ').toLocaleLowerCase('en-CA').includes(q))
     .sort((a,b) => a.repo.localeCompare(b.repo) || a.workflow.localeCompare(b.workflow));
 }
@@ -115,7 +122,8 @@ export function renderOutcome(row) {
     output.append(evidence);
   }
   const result=node('td'); result.append(node('strong',statuses[row.status]));
-  for (const reason of row.reasons) result.append(node('p',reason));
+  if(lateOnly(row)) result.append(node('p','Run overdue. The published check is still within its expected age. Next look for a delayed run or watchdog retry.'));
+  else for (const reason of row.reasons) result.append(node('p',reason));
   const receipt=row.output.federal_export_receipt;
   if(row.repo==='jsdyer/lobbytrail' && receipt?.status==='verified' && receipt.method==='independent-https' && Number.isFinite(Date.parse(receipt.checked_at))) {
     result.append(node('p','Independent download verified '+time(receipt.checked_at)+'. The GitHub runner is checked separately.'));
@@ -201,7 +209,7 @@ export function initializeOutcomes(session,notify=()=>{}) {
   function setup() {
     const toolbar=node('div');toolbar.className='stats-toolbar';
     const label=node('label','Results '), filter=node('select');filter.setAttribute('aria-label','Outcome results');
-    for(const [value,text] of [['review','Needs review'],['attention','Failed, overdue or unreadable'],['','All workflows'],['limited','Limited verification'],['running','Running'],['workflow_only','Workflow-only checks'],['checked','Checks passed']])filter.add(new Option(text,value));
+    for(const [value,text] of [['review','Needs review'],['issues','Problems beyond a late run'],['late','Late run, recent published check'],['attention','Failed, overdue or unreadable'],['','All workflows'],['limited','Limited verification'],['running','Running'],['workflow_only','Workflow-only checks'],['checked','Checks passed']])filter.add(new Option(text,value));
     label.append(filter);
     const searchLabel=node('label','Find tool '),search=node('input');search.type='search';search.setAttribute('aria-label','Find tool outcome');searchLabel.append(search);
     const refresh=node('button','Load saved report');refresh.type='button';
@@ -226,7 +234,8 @@ export function initializeOutcomes(session,notify=()=>{}) {
       if(!report)return;
       describeReport();
       const rows=matchingOutcomes(report.rows,filter.value,search.value);
-      if(filter.value==='review')rows.sort((a,b)=>Number(b.status==='attention')-Number(a.status==='attention'));
+      const rank=row=>lateOnly(row)?1:row.status==='attention'?0:2;
+      if(['review','attention'].includes(filter.value))rows.sort((a,b)=>rank(a)-rank(b));
       content.replaceChildren();
       if(!rows.length){content.append(node('p','No workflows match this filter.'));return;}
       const table=node('table');table.tabIndex=0;table.setAttribute('aria-label','Workflow and published-output comparison');table.append(node('caption',rows.length+(rows.length===1?' workflow':' workflows')+' · Results observed at the report time'));

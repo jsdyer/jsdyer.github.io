@@ -109,14 +109,14 @@ def classify(row):
         issues.append('Reviewed source collection steps failed, despite the workflow result')
     if refresh and refresh != latest and collection_result == 'failure':
         if latest and latest.get('conclusion') == 'success' and execution.get('latest_step_check', {}).get('status') == 'skipped':
-            issues.append('Latest download attempt failed. Website successfully published using previously saved data; collection was skipped in that build')
+            issues.append('The last GitHub download failed. The later site build passed, but collection was skipped. Check the published dates for separate updates.')
         else:
             issues.append('Latest source refresh attempt failed; the later successful build does not confirm recovery')
     # A successful push also executes the reviewed workflow-only checks.
     # Preserve the older manual attempt in history. A dataset build still needs
     # evidence that collection ran before it can clear an earlier failure.
     elif (refresh and refresh != latest and collection_result is None and refresh.get('conclusion') in FAILED
-          and not (output['status'] == 'not_configured' and latest and latest.get('conclusion') == 'success')):
+          and not (output['status'] == 'not_configured' and latest and (latest.get('conclusion') == 'success' or latest.get('status') in ACTIVE))):
         issues.append('Latest scheduled or manual refresh workflow failed')
     if issues:
         return 'attention', issues

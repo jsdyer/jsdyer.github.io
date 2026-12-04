@@ -1,4 +1,4 @@
-import {reportAge} from './tool-outcomes.mjs';
+import {lateOnly,reportAge} from './tool-outcomes.mjs';
 
 const names = {
   samples:['Hourly lookups','errors','Check samples'],
@@ -39,14 +39,15 @@ export function describe(key,data,now=Date.now()) {
   }
   if (key==='outcomes') {
     const bad=data.rows.filter(x=>x.status==='attention');
+    const issues=bad.filter(x=>!lateOnly(x)), late=bad.length-issues.length;
     const limited=data.rows.filter(x=>x.status==='limited').length;
     const running=data.rows.filter(x=>x.status==='running').length;
     const age=reportAge(data,now);
-    const note=['Observed '+when(data.checked_at),running && running+' running',limited && limited+' with limited evidence'].filter(Boolean).join(' · ');
-    const detail=bad.length ? examples(bad.map(x=>(x.titles[0] || x.repo.split('/')[1])+(x.reasons[0]?' — '+x.reasons[0]:''))) :
-      'No updates flagged among '+data.rows.length+' workflows.';
+    const note=['Observed '+when(data.checked_at),late && count(late,'late run')+' with recent published checks',running && running+' running',limited && limited+' with limited evidence'].filter(Boolean).join(' · ');
+    const detail=issues.length ? examples(issues.map(x=>(x.titles[0] || x.repo.split('/')[1])+(x.reasons[0]?' — '+x.reasons[0]:''))) :
+      late ? 'Check delayed runs and watchdog retries. Published checks are still within their expected age.' : 'No updates flagged among '+data.rows.length+' workflows.';
     if (age!=='recent') return result('review',age==='future'?'Check clock':'Overdue','Current status unknown. Last report · '+detail,note);
-    return result(bad.length?'urgent':limited?'review':'quiet',bad.length?bad.length+' flagged':limited?'Verify':'Quiet',detail,note);
+    return result(issues.length?'urgent':late||limited?'review':'quiet',bad.length?bad.length+' flagged':limited?'Verify':'Quiet',detail,note);
   }
   const open=data.filter(x=>x.status!=='resolved');
   return result(open.length?'review':'quiet',open.length?open.length+' open':'Quiet',

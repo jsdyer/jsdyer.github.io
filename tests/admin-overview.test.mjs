@@ -40,3 +40,15 @@ test('distinguish limited evidence from failures and keep private feedback text 
   assert.equal(inbox.label,'1 open');
   assert.doesNotMatch(JSON.stringify(inbox),/private/);
 });
+
+test('late runs with recent data stay visible without displacing a failed download',()=>{
+  const delayed={status:'attention',titles:['Border Pulse'],execution:{due_unobserved:true},
+    output:{status:'recent'},reasons:['No scheduled/manual run observed for the latest due time']};
+  const report={checked_at:at,rows:[delayed]};
+  assert.equal(describe('outcomes',report,now).level,'review');
+  report.rows.push({status:'attention',titles:['Lobby Trail'],reasons:['Download failed']});
+  const summary=describe('outcomes',report,now);
+  assert.equal(summary.level,'urgent');
+  assert.match(summary.text,/Lobby Trail/);
+  assert.match(summary.note,/1 late run/);
+});

@@ -46,6 +46,13 @@ class OutcomeTests(unittest.TestCase):
         audit=observe(check_only,[],NOW,PushAfterFailure())
         self.assertEqual(audit['status'],'workflow_only')
         self.assertEqual(audit['execution']['latest_refresh']['conclusion'],'failure')
+        class NewAudit(PushAfterFailure):
+            def request(self,method,path,**kwargs):
+                result=super().request(method,path,**kwargs)
+                if '/runs?' in path:
+                    result['workflow_runs'][0].update(status='in_progress',conclusion=None)
+                return result
+        self.assertEqual(observe(check_only,[],NOW,NewAudit())['status'],'running')
 
     def test_missing_due_run_is_visible_even_if_a_push_has_succeeded(self):
         class PushOnly(HTTP):
