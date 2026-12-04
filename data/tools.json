@@ -747,7 +747,7 @@
             "unit": "calendar days"
           },
           "value": "2026-12-04",
-          "count": 2160
+          "count": 2162
         }
       ]
     },
@@ -802,7 +802,7 @@
           ],
           "label": "Oldest rolling case retrieval",
           "precision": "minute",
-          "value": "2026-12-04 20:01 UTC"
+          "value": "2026-12-04 19:57 UTC"
         },
         {
           "url": "https://coolcode.ca/blockedorgone/snapshots.json",
@@ -1779,7 +1779,7 @@
             ],
             "unit": "briefing notes"
           },
-          "value": "2026-12-03",
+          "value": "2026-12-04",
           "count": 163490
         },
         {
@@ -2631,8 +2631,8 @@
             ],
             "unit": "dated communication entries"
           },
-          "value": "2026-12-02",
-          "count": 128333
+          "value": "2026-12-03",
+          "count": 128366
         }
       ],
       "cadence": "Federal weekly; Toronto daily"
@@ -3351,7 +3351,7 @@
             "unit": "shipwreck records"
           },
           "value": "2026-12-04",
-          "count": 4957
+          "count": 4992
         },
         {
           "url": "https://coolcode.ca/shipwrecks/data/nearby.json",
@@ -3705,7 +3705,7 @@
             "unit": "listed permit folders"
           },
           "value": "2026-12-04",
-          "count": 2045
+          "count": 2035
         },
         {
           "url": "https://coolcode.ca/langleychanges/data/west-kelowna-status.json",
@@ -4158,7 +4158,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-04 13:52 UTC",
+          "value": "2026-12-04 18:25 UTC",
           "precision": "minute",
           "count_at": {
             "path": [
@@ -4219,7 +4219,7 @@
             "updated"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-02",
+          "value": "2026-12-04",
           "count_at": {
             "path": [
               "records"
@@ -4284,7 +4284,7 @@
             "unit": "daily captures",
             "measure": "length"
           },
-          "value": "2026-12-04 15:23 UTC",
+          "value": "2026-12-04 21:28 UTC",
           "count": 12
         }
       ]
@@ -4771,7 +4771,7 @@
             "unit": "municipal calendar entries"
           },
           "value": "2026-12-04",
-          "count": 17
+          "count": 36
         }
       ]
     },
@@ -5277,7 +5277,7 @@
             ],
             "unit": "sampled Ontario logs"
           },
-          "value": "2026-12-04 12:43 UTC",
+          "value": "2026-12-04 19:24 UTC",
           "count": 160
         }
       ]
@@ -5497,7 +5497,7 @@
             ],
             "unit": "IP registration records"
           },
-          "value": "2026-12-03",
+          "value": "2026-12-04",
           "count": 10285
         }
       ]
@@ -6817,8 +6817,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-04 14:42 UTC",
-          "count": 117
+          "value": "2026-12-04 20:24 UTC",
+          "count": 130
         },
         {
           "url": "https://coolcode.ca/forecastreceipt/data/index.json",
@@ -6833,7 +6833,7 @@
             "unit": "forecast points"
           },
           "value": "2026-11-19",
-          "count": 4680
+          "count": 5200
         }
       ]
     },
@@ -8495,8 +8495,8 @@
             ],
             "unit": "published prefixes"
           },
-          "value": "2026-12-03 16:51 UTC",
-          "count": 14422
+          "value": "2026-12-04 16:51 UTC",
+          "count": 14432
         }
       ]
     },
@@ -9542,7 +9542,7 @@
             "unit": "predicted tide events"
           },
           "precision": "minute",
-          "value": "2026-12-04 10:52 UTC",
+          "value": "2026-12-04 17:26 UTC",
           "count": 410
         },
         {
@@ -9629,7 +9629,7 @@
             "measure": "length",
             "unit": "release bulletins"
           },
-          "value": "2026-12-03",
+          "value": "2026-12-04",
           "count": 14
         },
         {
@@ -9638,7 +9638,7 @@
             "checked_at"
           ],
           "label": "Watchlist checked",
-          "value": "2026-12-03"
+          "value": "2026-12-04"
         }
       ]
     },
@@ -9838,7 +9838,7 @@
             ],
             "unit": "metro areas"
           },
-          "value": "2026-11-22",
+          "value": "2026-12-04",
           "count": 41
         },
         {
@@ -9850,7 +9850,7 @@
           "end_path": [
             "through"
           ],
-          "value": "2011-01–2026-10"
+          "value": "2011-01–2026-11"
         }
       ]
     },
@@ -9911,8 +9911,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-04 17:56 UTC",
-          "count": 21312
+          "value": "2026-12-04 20:59 UTC",
+          "count": 21647
         }
       ]
     },
@@ -9994,8 +9994,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-04 14:39 UTC",
-          "count": 419
+          "value": "2026-12-04 21:02 UTC",
+          "count": 445
         }
       ]
     },
@@ -10045,8 +10045,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-04 15:17 UTC",
-          "count": 366
+          "value": "2026-12-04 20:17 UTC",
+          "count": 371
         }
       ]
     },
@@ -10366,7 +10366,7 @@
             ],
             "unit": "contribution records"
           },
-          "value": "2026-12-04 09:42 UTC",
+          "value": "2026-12-04 16:24 UTC",
           "count": 800929
         }
       ]
@@ -10412,8 +10412,8 @@
             "unit": "observations",
             "measure": "length"
           },
-          "value": "2026-12-04 14:48 UTC",
-          "count": 7802
+          "value": "2026-12-04 21:13 UTC",
+          "count": 7605
         }
       ]
     },
@@ -10465,7 +10465,7 @@
             "unit": "list entries",
             "measure": "length"
           },
-          "value": "2026-12-04 12:24 UTC",
+          "value": "2026-12-04 18:58 UTC",
           "count": 5823
         }
       ]
@@ -10512,7 +10512,7 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-04 15:27 UTC",
+          "value": "2026-12-04 21:28 UTC",
           "count": 29
         }
       ]
@@ -10638,7 +10638,7 @@
             ],
             "unit": "aggregate cohorts"
           },
-          "value": "2026-12-03 16:42 UTC",
+          "value": "2026-12-04 16:29 UTC",
           "count": 12
         }
       ]
@@ -10689,8 +10689,8 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-04 14:30 UTC",
-          "count": 1945
+          "value": "2026-12-04 21:00 UTC",
+          "count": 1957
         }
       ]
     },
@@ -11187,8 +11187,8 @@
             ],
             "unit": "hourly traffic points"
           },
-          "value": "2026-12-04 11:49 UTC",
-          "count": 504
+          "value": "2026-12-04 18:18 UTC",
+          "count": 501
         }
       ],
       "cadence": "Daily"
@@ -11322,7 +11322,7 @@
             ],
             "unit": "reported species"
           },
-          "value": "2026-12-04 15:11 UTC",
+          "value": "2026-12-04 19:14 UTC",
           "count": 172
         }
       ],
@@ -11620,7 +11620,7 @@
             "label"
           ],
           "precision": "minute",
-          "value": "2026-12-04 13:49 UTC"
+          "value": "2026-12-04 17:26 UTC"
         }
       ]
     },
@@ -12234,7 +12234,7 @@
   {
     "id": "roadpulse",
     "title": "Road Pulse",
-    "description": "Follow BC road incidents, construction and reopening estimates through dated DriveBC captures.",
+    "description": "Map dated road reports in British Columbia, Manitoba and Ontario. Compare incidents and construction across saved provincial captures.",
     "category": "places",
     "tags": [
       "roads",
@@ -12250,7 +12250,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated DriveBC Open511 events, collected every six hours. Compare event IDs, source schedules and timing notes without treating disappearance as reopening.",
+      "detail": "DriveBC supplies British Columbia reports. Esri Canada republishes Manitoba and Ontario 511 layers. Each province has its own capture dates and coverage.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -12262,13 +12262,13 @@
             "capturedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-04 14:22 UTC"
+          "value": "2026-12-04 20:57 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any road, town or event ID in the captured BC feed, choose an area/severity/type, and explore the matching events on the interactive map. Lines retain the source's reported road geometry; dots show source points. Click either a map feature or a list entry to select the same event receipt. **Fit results** frames every mapped result, **Zoom to selected** focuses one event, and **Show on this map** returns from a receipt to its location. The keyboard-accessible event list stays available, including records without usable coordinates. The initial capture contains real DriveBC records; history grows after subsequent successful collections. The source's **ACTIVE** status includes future planned work. **ARCHIVED** does not necessarily mean reopened. An absent event is labelled **no longer in capture**, never reopened. The map and list follow the same dated capture and filters. Grey dashed geometry represents an absent event's last known position; it does not mean the road reopened. Hide the map at any time. Background tiles load only while the map is visible; a tile-service failure leaves road geometry and receipts usable. Choose a dated capture and an earlier one to compare description, road state, schedule and other source fields by event ID. Timing notes quote relevant sentences from the source; no reopening date is invented. Open **Load last … captures** for an event's recent observation history. The observed timestamp and the source's last-update timestamp are separate. Schedule end times are planned, not verified actual outcomes. Use **Save capture JSON** for a portable receipt, **Export results CSV** for the filtered list, and **Import capture** to inspect a prior download locally. Imports are not uploaded or persisted. Saved filter views use only this browser's local storage. **Check latest saved capture** reloads published data; **Collect now** opens the GitHub workflow for the owner to run a fresh collection. Consult DriveBC for live travel decisions."
+      "note": "Choose British Columbia, Manitoba or Ontario. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-10 in Manitoba or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Manitoba and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately."
     },
     "task_label": "BC Road Closures, Construction and Reopening History"
   },
@@ -12355,7 +12355,7 @@
   {
     "id": "dockdiary",
     "title": "Dock Diary",
-    "description": "Find bikes and return spaces in Vancouver, Toronto and Montréal, then compare a station’s saved readings by day and hour.",
+    "description": "Find bike-share stations in Vancouver, Toronto, Montréal and Hamilton. Sort by bikes or return spaces and explore a station’s saved history by local hour.",
     "category": "places",
     "tags": [
       "bike share",
@@ -12374,7 +12374,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "CityBikes station availability with retained hourly captures and optional current network lookups.",
+      "detail": "CityBikes readings for four Canadian networks, with optional manual lookups for other cities.",
       "cadence": "Hourly",
       "probes": [
         {
@@ -12392,14 +12392,14 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-04 14:51 UTC",
-          "count": 1602
+          "value": "2026-12-04 20:53 UTC",
+          "count": 1804
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups."
+      "note": "Start with a Canadian city guide. Search a street or sort by most bikes or return spaces. The diary shows six stations per page. Choose one, then select a six-hour period or all 24 hours to inspect samples. Hamilton’s saved history starts December 4, 2026. Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups."
     },
     "task_label": "Canadian Bike Share Station Availability",
     "result_directory": {
@@ -12444,8 +12444,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-04 14:18 UTC",
-          "count": 1208
+          "value": "2026-12-04 20:52 UTC",
+          "count": 1232
         }
       ]
     },
@@ -12571,8 +12571,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-04 17:49 UTC",
-          "count": 2464
+          "value": "2026-12-04 20:55 UTC",
+          "count": 2606
         }
       ]
     },
@@ -13373,8 +13373,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-04 14:57 UTC",
-          "count": 1190
+          "value": "2026-12-04 20:59 UTC",
+          "count": 887
         },
         {
           "label": "Network",
@@ -13428,7 +13428,7 @@
             ],
             "unit": "traces"
           },
-          "value": "2026-12-04 11:42 UTC",
+          "value": "2026-12-04 18:21 UTC",
           "count": 90
         }
       ]
@@ -13480,8 +13480,8 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-04 14:31 UTC",
-          "count": 4
+          "value": "2026-12-04 21:00 UTC",
+          "count": 8
         }
       ]
     },
@@ -13729,7 +13729,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-04 14:55 UTC",
+          "value": "2026-12-04 20:58 UTC",
           "count": 1037
         },
         {
@@ -14166,7 +14166,7 @@
             ],
             "unit": "projects"
           },
-          "value": "2026-12-04 10:34 UTC",
+          "value": "2026-12-04 17:15 UTC",
           "count": 64
         }
       ]
@@ -14343,7 +14343,7 @@
             ],
             "unit": "ASNs"
           },
-          "value": "2026-12-04 12:50 UTC",
+          "value": "2026-12-04 17:28 UTC",
           "count": 12
         }
       ]
@@ -14439,7 +14439,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-04 15:14 UTC",
+          "value": "2026-12-04 21:11 UTC",
           "count": 230
         },
         {
@@ -14518,7 +14518,7 @@
             ],
             "unit": "stops"
           },
-          "value": "2026-12-04 10:22 UTC",
+          "value": "2026-12-04 17:03 UTC",
           "count": 2360
         }
       ]
@@ -14741,7 +14741,7 @@
           ],
           "label": "ECCC APIs and place directory checked",
           "precision": "minute",
-          "value": "2026-12-04 11:31 UTC"
+          "value": "2026-12-04 18:07 UTC"
         }
       ]
     },
@@ -14786,7 +14786,7 @@
           ],
           "label": "Nova Scotia fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-04 09:56 UTC"
+          "value": "2026-12-04 21:23 UTC"
         },
         {
           "url": "https://coolcode.ca/fuelwindow/data/prices.json",
@@ -14797,7 +14797,7 @@
           ],
           "label": "PEI fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-04 09:56 UTC"
+          "value": "2026-12-04 21:23 UTC"
         },
         {
           "label": "Monthly city gasoline prices checked",
@@ -14812,7 +14812,7 @@
             ],
             "unit": "cities and urban areas"
           },
-          "value": "2026-12-04 09:56 UTC",
+          "value": "2026-12-04 21:23 UTC",
           "count": 18
         },
         {
@@ -14826,7 +14826,7 @@
           ],
           "label": "New Brunswick fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-04 09:56 UTC"
+          "value": "2026-12-04 21:23 UTC"
         }
       ],
       "cadence": "Twice daily"
@@ -14967,7 +14967,7 @@
             "unit": "facilities"
           },
           "value": "2026-11-29 11:44 UTC",
-          "count": 22971
+          "count": 22973
         }
       ],
       "cadence": "Daily checks; PEI manual review"
@@ -15086,7 +15086,7 @@
             "equals": "unavailable",
             "text": "The schedule source could not be verified."
           },
-          "value": "2026-12-04 12:55 UTC",
+          "value": "2026-12-04 19:27 UTC",
           "count": 369
         }
       ]
@@ -15395,8 +15395,8 @@
             ],
             "unit": "archived days"
           },
-          "value": "2026-12-03 18:19 UTC",
-          "count": 4173
+          "value": "2026-12-04 18:28 UTC",
+          "count": 4174
         },
         {
           "label": "Archive coverage",
@@ -15407,7 +15407,7 @@
           "end_path": [
             "archive_latest"
           ],
-          "value": "2015-07-01–2026-12-02"
+          "value": "2015-07-01–2026-12-03"
         }
       ]
     },
@@ -15541,7 +15541,7 @@
             ],
             "unit": "saved revisions"
           },
-          "value": "2026-12-04 14:41 UTC",
+          "value": "2026-12-04 21:08 UTC",
           "count": 140
         }
       ]
@@ -15595,7 +15595,7 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-04 18:38 UTC",
+          "value": "2026-12-04 19:11 UTC",
           "count": 82
         }
       ]
@@ -16356,7 +16356,7 @@
           "path": [
             "checkedAt"
           ],
-          "value": "2026-12-03",
+          "value": "2026-12-04",
           "count_at": {
             "path": [
               "seriesCount"
@@ -16446,7 +16446,7 @@
             "unit": "named entities"
           },
           "value": "2026-12-04",
-          "count": 4345
+          "count": 4346
         }
       ]
     },
@@ -17287,7 +17287,7 @@
             ],
             "unit": "disclosure records"
           },
-          "value": "2026-11-28",
+          "value": "2026-12-04",
           "count": 6530
         }
       ]
@@ -17480,7 +17480,7 @@
             ],
             "unit": "rounds"
           },
-          "value": "2026-12-03",
+          "value": "2026-12-04",
           "count": 457
         },
         {
@@ -17877,8 +17877,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-04 20:55 UTC",
-          "count": 10
+          "value": "2026-12-04 21:10 UTC",
+          "count": 11
         },
         {
           "label": "PEI gauge archive",
@@ -18102,7 +18102,7 @@
             ],
             "unit": "school directory records"
           },
-          "value": "2026-12-04 15:04 UTC",
+          "value": "2026-12-04 19:03 UTC",
           "count": 12482
         },
         {
@@ -18118,7 +18118,7 @@
             ],
             "unit": "boundary records"
           },
-          "value": "2026-12-04 15:05 UTC",
+          "value": "2026-12-04 19:03 UTC",
           "count": 212
         }
       ]
@@ -18219,7 +18219,7 @@
             ],
             "unit": "care records"
           },
-          "value": "2026-12-04 15:10 UTC",
+          "value": "2026-12-04 19:15 UTC",
           "count": 3034
         },
         {
@@ -18235,7 +18235,7 @@
             ],
             "unit": "matched care homes"
           },
-          "value": "2026-12-04 15:11 UTC",
+          "value": "2026-12-04 19:16 UTC",
           "count": 116
         }
       ]
@@ -18326,7 +18326,7 @@
             ],
             "unit": "active licences"
           },
-          "value": "2026-12-04 12:41 UTC",
+          "value": "2026-12-04 19:18 UTC",
           "count": 54650
         }
       ]
@@ -20299,7 +20299,7 @@
             ],
             "unit": "regional observations"
           },
-          "value": "2026-11-30",
+          "value": "2026-12-04",
           "count": 5500
         }
       ]
@@ -20742,7 +20742,7 @@
   {
     "id": "expensereceipt",
     "title": "Expense Receipt",
-    "description": "Search Canadian federal travel and hospitality disclosures by official, institution, destination or reference and compare reported expense totals.",
+    "description": "Explore Canadian federal travel and hospitality expenses. Open a trip cost breakdown, see event vendors and attendance, or search by official, destination or department.",
     "category": "disclosures",
     "tags": [
       "expenses",
@@ -20784,7 +20784,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select travel or hospitality and the trip or event’s start year. Search a name, destination or disclosure reference, or choose an institution to see its records and their reported total. Open a row to verify the costs in the federal disclosure. A single trip can generate multiple disclosures for different officials."
+      "note": "Open the Canadian Space Agency example to see the largest travel disclosure for a trip starting in 2025. Compare airfare with lodging, then follow the official reference. Switch to Global Affairs hospitality to see vendors and attendance. Annual totals add individual disclosures, so one trip can appear more than once."
     },
     "task_label": "Federal travel and hospitality expense disclosures",
     "use_cases": [
@@ -21206,7 +21206,7 @@
     "id": "bidwindow",
     "url": "/bidwindow/",
     "title": "Bid Window",
-    "description": "Search federal tender notices by delivery region, category, reference and closing date. Check amendments and open the original opportunity.",
+    "description": "Explore CanadaBuys notices by buyer, delivery region and type. Find recent postings, upcoming closing dates and deadlines that moved earlier or later.",
     "category": "disclosures",
     "tags": [
       "tenders",
@@ -21220,7 +21220,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CanadaBuys daily open federal tender notices, with source closing times, delivery regions and amendments.",
+      "detail": "The daily CanadaBuys open file supplies notices and closing times. Matching references across the last two distinct files reveal deadline changes.",
       "cadence": "Daily",
       "probes": [
         {
@@ -21236,8 +21236,8 @@
             ],
             "unit": "notices"
           },
-          "value": "2026-12-03 17:22 UTC",
-          "count": 951
+          "value": "2026-12-04 17:28 UTC",
+          "count": 972
         },
         {
           "label": "CanadaBuys source file modified",
@@ -21246,12 +21246,12 @@
             "source_modified_at"
           ],
           "precision": "minute",
-          "value": "2026-12-03 11:20 UTC"
+          "value": "2026-12-04 11:20 UTC"
         }
       ]
     },
     "readme": {
-      "note": "Choose a delivery region or an exact reference to find a federal tender, then check its closing time, amendment number and original notice. Results use the CanadaBuys open file. National and unspecified delivery labels remain separate. Seven-day windows include the selected calendar date and use the source’s fixed UTC−05:00 time."
+      "note": "Open Deadlines that moved to see the earlier and later closing times for the same notice reference. Browse buyers, request types or delivery regions without typing. The publication filter looks backward from the selected date and the closing window looks forward. Both include the selected day in the file’s fixed UTC−05:00 time. Check the buyer’s latest posting before submitting."
     },
     "sync_manifest": true,
     "task_label": "Search Open Federal Tenders in Canada",
@@ -21310,8 +21310,8 @@
             ],
             "unit": "listed addresses"
           },
-          "value": "2026-12-04 13:20 UTC",
-          "count": 207
+          "value": "2026-12-04 19:43 UTC",
+          "count": 205
         },
         {
           "label": "Halifax records retrieved",
@@ -21328,7 +21328,7 @@
             ],
             "unit": "listed addresses"
           },
-          "value": "2026-12-04 13:20 UTC",
+          "value": "2026-12-04 19:43 UTC",
           "count": 50
         }
       ]
@@ -21559,7 +21559,7 @@
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-12-04 11:49 UTC"
+          "value": "2026-12-04 18:20 UTC"
         }
       ]
     },
@@ -21616,7 +21616,7 @@
             ],
             "unit": "in-window entries"
           },
-          "value": "2026-12-04 14:51 UTC",
+          "value": "2026-12-04 21:13 UTC",
           "count": 55
         }
       ]
