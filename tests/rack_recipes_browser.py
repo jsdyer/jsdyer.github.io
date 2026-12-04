@@ -14,6 +14,7 @@ def check_rack_recipes(page, url):
     page.locator("#linkding").check()
     page.locator("#freshrss-port").fill("9090")
     assert page.locator("#download").is_disabled()
+    assert page.locator("#share").is_hidden()
     assert "both use host port 9090" in page.locator("#config-error").inner_text()
     page.locator("#freshrss-port").fill("8181")
     page.select_option("#freshrss-storage", "folder")
@@ -31,6 +32,15 @@ def check_rack_recipes(page, url):
         assert '"127.0.0.1:8181:80"' in yaml
         assert "./data/freshrss/feeds:/var/www/FreshRSS/data" in yaml
         assert "bookmarks: {}" in yaml and "feeds: {}" not in yaml
+        with page.expect_popup() as opened:
+            page.locator("#share").click()
+        shared = opened.value
+        shared.get_by_text("Opened a shared plan.", exact=False).wait_for()
+        assert shared.locator("#preview").text_content() == yaml
+        shared.goto(url + "/rack-recipes/#plan=%7B%7D")
+        shared.get_by_text("Could not open this shared plan.", exact=False).wait_for()
+        assert shared.locator("#preview").text_content() == yaml
+        shared.close()
         page.reload()
         page.locator("#recipe-file").set_input_files(path)
         page.get_by_text("Opened the saved Rack Recipes settings.").wait_for()

@@ -110,6 +110,9 @@ function render() {
   warning.hidden = !error && !(recipe && balance < 0);
   warning.textContent = error || (warning.hidden ? "" : "This file exceeds your RAM estimate by " + memoryLabel(-balance) + ". Review the memory budget before starting it.");
   preview.textContent = recipe || (error ? "# Resolve the port or storage setting above." : "# Select a service to generate your recipe.");
+  byId("share-row").hidden = !recipe;
+  if (recipe) byId("share").href = location.pathname + "#plan=" + encodeURIComponent(JSON.stringify(plan));
+  else byId("share").removeAttribute("href");
   byId("download").disabled = !recipe;
   byId("copy").disabled = !recipe;
   byId("instructions").hidden = !recipe;
@@ -147,23 +150,28 @@ for (const group of ["Library", "Operations", "Personal"]) {
     addSettings(service);
   }
 }
+function restorePlan(plan) {
+  for (const service of services) {
+    const choice = plan.services.find((s) => s.id === service.id);
+    byId(service.id).checked = Boolean(choice);
+    byId(service.id + "-port").value = choice?.port ?? service.port;
+    byId(service.id + "-storage").value = choice?.storage ?? "volume";
+  }
+  ram.value = plan.ram;
+  render();
+  byId("example-note").textContent = "";
+}
+
 byId("settings").addEventListener("input", render);
 byId("open-recipe").addEventListener("click", () => byId("recipe-file").click());
 byId("recipe-file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
+  byId("import-note").textContent = "";
   byId("import-error").textContent = "";
   try {
     const { plan, legacy, differs } = readRecipe(await file.text(), Number(ram.value));
-    for (const service of services) {
-      const choice = plan.services.find((s) => s.id === service.id);
-      byId(service.id).checked = Boolean(choice);
-      byId(service.id + "-port").value = choice?.port ?? service.port;
-      byId(service.id + "-storage").value = choice?.storage ?? "volume";
-    }
-    ram.value = plan.ram;
-    render();
-    byId("example-note").textContent = "";
+    restorePlan(plan);
     byId("import-note").textContent = differs ?
       "This file differs from what the planner generates. Only saved settings were restored. Keep your original file and compare it before replacing any manual edits." : legacy ? "Opened an earlier recipe. It uses the current host RAM setting." :
       "Opened the saved Rack Recipes settings.";
@@ -223,7 +231,24 @@ for (const example of examples) {
 }
 const requested = new URLSearchParams(location.search).get("setup");
 const example = examples.find(item => item.id === requested);
-if (example) selectExample(example);
+function openSharedPlan() {
+  try {
+    const plan = JSON.parse(decodeURIComponent(location.hash.slice(6)));
+    materialize(plan);
+    restorePlan(plan);
+    byId("import-error").textContent = "";
+    byId("example-note").textContent = "Opened a shared plan. Check the memory budget and host ports before using it.";
+  } catch {
+    byId("example-note").textContent = "Could not open this shared plan. Check the full link. The current settings are unchanged.";
+  }
+}
+window.addEventListener("hashchange", () => {
+  if (location.hash.startsWith("#plan=")) openSharedPlan();
+});
+if (location.hash.startsWith("#plan=")) {
+  render();
+  openSharedPlan();
+} else if (example) selectExample(example);
 else {
   render();
   if (requested) byId("example-note").textContent = "Unknown setup. Choose an example above.";

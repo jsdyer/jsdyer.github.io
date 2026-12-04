@@ -1,6 +1,6 @@
 # Rack Recipes
 
-A browser-based Compose planner for a small Linux homelab. Choose among twelve services for a media library, monitoring, development and personal records, budget RAM, assign host ports and choose where each service stores its data. Copy or download the generated YAML. Recipe files and selections stay on your device.
+A browser-based Compose planner for a small Linux homelab. Choose among twelve services for a media library, monitoring, development and personal records, budget RAM, assign host ports and choose where each service stores its data. Copy or download the generated YAML. Recipe files stay on your device. You can share selected settings by link.
 
 <!-- coolcode:guide -->
 Plan a media server or monitoring stack from 12 services, change ports and storage, and reopen the exported Compose file later.
@@ -8,7 +8,7 @@ Plan a media server or monitoring stack from 12 services, change ports and stora
 
 ## Try it
 
-Start with a [reading room](https://coolcode.ca/rack-recipes/?setup=reading), [music and audiobooks](https://coolcode.ca/rack-recipes/?setup=media), [monitoring](https://coolcode.ca/rack-recipes/?setup=monitoring) or [home organizer](https://coolcode.ca/rack-recipes/?setup=home). Starter links load defaults. Switching examples in the planner keeps your port, storage and RAM choices. Save the YAML to keep custom settings.
+Start with a [reading room](https://coolcode.ca/rack-recipes/?setup=reading), [music and audiobooks](https://coolcode.ca/rack-recipes/?setup=media), [monitoring](https://coolcode.ca/rack-recipes/?setup=monitoring) or [home organizer](https://coolcode.ca/rack-recipes/?setup=home). Starter links load defaults. Switching examples in the planner keeps your port, storage and RAM choices. For a custom example, open the exact plan link below the YAML and copy the new tab’s address. The URL fragment contains service IDs, RAM, host ports and storage choices. Anyone with that URL can read the settings. Recipients regenerate YAML using the current service definitions. Save the YAML to preserve the exact output.
 
 The upper meter divides host RAM between a 1 GiB reserve, services and spare capacity. The smaller bars divide the service total by app. These estimates come from the editable definitions in `recipe.js`. Add starter combinations to its `examples` array using service IDs.
 

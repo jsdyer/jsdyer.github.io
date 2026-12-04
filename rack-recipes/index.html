@@ -14,7 +14,7 @@
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="rack.css?v=13">
   <script src="recipe.js?v=13" defer></script>
-  <script src="rack.js?v=13" defer></script>
+  <script src="rack.js?v=14" defer></script>
 <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body>
   <header class="masthead">
@@ -85,6 +85,8 @@
           <p id="export-warning" class="notice" role="status" hidden></p><div class="actions"><button type="button" id="download">Download YAML <span aria-hidden="true">↓</span></button><button type="button" id="copy">Copy YAML</button></div>
         </section>
         <div class="panel reopen">
+          <p id="share-row" hidden><a id="share" target="_blank" rel="noopener">Open this exact plan in a new tab</a> and copy its address to share it.</p>
+          <p class="hint">Anyone with the link can see your services, RAM, ports and storage choices. The link omits file contents and manual edits.</p>
           <button type="button" id="open-recipe">Open a saved recipe</button>
           <p id="import-note" role="status"></p>
           <p id="import-error" role="alert"></p>
