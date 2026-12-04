@@ -1292,7 +1292,7 @@
   {
     "id": "registrarwatch",
     "title": "RegistrarWatch",
-    "description": "Compare domain registrars such as Tucows, GoDaddy and Cloudflare. See how many domains were reported for phishing each quarter and how that changes per 10,000 managed domains.",
+    "description": "Compare registrars by quarterly phishing reports per 10,000 domains. Explore how many .com, .org and other names each manages, then compare sale prices by ending.",
     "category": "security",
     "tags": [
       "phishing",
@@ -1303,7 +1303,10 @@
       "Tucows",
       "GoDaddy",
       "Cloudflare",
-      "Porkbun"
+      "Porkbun",
+      "ICANN",
+      "domain extensions",
+      "domain sales"
     ],
     "icon": "scan-search",
     "url": "/registrarwatch/",
@@ -1334,10 +1337,10 @@
       "cadence": "Twice monthly"
     },
     "readme": {
-      "note": "Try Tucows and easyDNS to compare reported phishing domains per 10,000 managed domains on one scale. Choose any two of 40 tracked registrar IDs, or open an original Interisle CSV locally for more names. The reports cover generic domains worldwide and exclude .ca."
+      "note": "Try Tucows and easyDNS to compare reported phishing domains per 10,000 managed domains on one scale. Choose any two of 40 tracked registrar IDs, or open an original Interisle CSV locally for more names. Open the domain endings to compare registration counts or each company’s share of an ending. Follow an ending into Domain Sales or Domain Market Almanac. The registrar reports exclude .ca."
     },
     "sync_manifest": true,
-    "task_label": "Phishing Reports by Domain Registrar"
+    "task_label": "Compare Domain Registrars, Extensions and Phishing Reports"
   },
   {
     "id": "scamtrace",
@@ -8679,7 +8682,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try wireless complaints in British Columbia. Pick TELUS and see which issues account for a larger share than across all providers. Then check how long complaints took to conclude nationwide or compare leading providers across years."
+      "note": "Try wireless complaints in British Columbia. Pick TELUS and see which issues account for a larger share than across all providers. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to one related network in ISP Report Card. Its measurements cover a separate period."
     },
     "task_label": "Canadian Telecom Complaint Statistics by Provider"
   },
@@ -9444,14 +9447,16 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Compare saved bus predictions with vehicle sightings and explore Canadian transit feed providers.",
+    "description": "Follow a Halifax or TransLink bus estimate minute by minute and compare it with a stop sighting when available.",
     "category": "places",
     "tags": [
       "transit",
       "Halifax",
       "TransLink",
       "arrivals",
-      "forecasts"
+      "forecasts",
+      "Langley",
+      "Carvolth Exchange"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -9460,8 +9465,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Saved Halifax bus predictions and vehicle sightings, plus a separately dated MobilityData directory of Canadian transit feeds.",
-      "cadence": "Hourly Halifax receipts; Canadian feed directory refreshed manually",
+      "detail": "Saved predictions for selected Halifax stops and Carvolth Exchange, plus a separate Canadian feed directory from MobilityData.",
+      "cadence": "Hourly sampling windows. The Canadian feed directory is refreshed manually.",
       "probes": [
         {
           "url": "https://coolcode.ca/transitreceipt/data/status.json",
@@ -9477,16 +9482,16 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-04 15:07 UTC",
-          "count": 20966
+          "value": "2026-12-04 17:56 UTC",
+          "count": 21312
         }
       ]
     },
     "readme": {
-      "note": "Start with a Halifax stop, then choose a saved prediction receipt. A positive difference means the first retained vehicle sighting was later than the estimate. A missing sighting stays unmatched; it never becomes an on-time arrival. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
+      "note": "Choose Halifax or TransLink at Carvolth Exchange in Langley, then a stop, local date and time. Follow one trip to see how its predicted arrival moved across saved receipts that day. Choose Latest with a sighting to find a comparison where available. Missing sightings leave the outcome unknown. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
     },
     "sync_manifest": true,
-    "task_label": "Bus Arrival Prediction and Sighting Comparison",
+    "task_label": "Halifax and TransLink Bus Arrival Predictions and Sightings",
     "result_directory": {
       "path": "feeds/",
       "title": "Canadian transit data feeds by provider"
@@ -9495,6 +9500,10 @@
       {
         "title": "Halifax Transit data feeds",
         "path": "feeds/cdc14d6d49a3bde3/"
+      },
+      {
+        "title": "TransLink Vancouver transit feeds",
+        "path": "feeds/86d2ac869ddc2945/"
       }
     ]
   },
@@ -9816,13 +9825,15 @@
   {
     "id": "ispreportcard",
     "title": "ISP Report Card",
-    "description": "Compare measured internet capabilities, one indicator at a time. See the dates, samples and routing evidence behind each number.",
+    "description": "Compare seven Canadian internet networks, then explore the most common CCTS internet complaints by provider, province and year.",
     "category": "liminal-tools",
     "tags": [
       "ispreportcard",
       "liminal-tools",
       "public data",
-      "history"
+      "history",
+      "internet providers",
+      "CCTS complaints"
     ],
     "icon": "history",
     "url": "/ispreportcard/",
@@ -9854,10 +9865,10 @@
       ]
     },
     "readme": {
-      "note": "Compare IPv6 capability, DNSSEC validation and RPKI route authorization separately. Open a provider for dated histories, experiment counts and prefix evidence. There is no composite grade."
+      "note": "Compare IPv6 capability, DNSSEC validation and RPKI route authorization separately. Open a provider for dated histories, experiment counts and prefix evidence. Follow a provider into CCTS Ledger to compare common internet issues by province and reporting year. A retail brand can cover several networks. There is no composite grade."
     },
     "sync_manifest": true,
-    "task_label": "Canadian ISP IPv6, DNSSEC and Routing Comparison"
+    "task_label": "Compare Canadian ISP Networks and Explore CCTS Complaints"
   },
   {
     "id": "donationradar",
@@ -11307,7 +11318,7 @@
   {
     "id": "civiclookup",
     "title": "Civic Lookup",
-    "description": "Find Canadian elected representatives and office contacts by postal code. See how your riding voted in 2025, or look up any riding by name.",
+    "description": "Find Canadian elected representatives and contacts by postal code or look up a riding by name. See 2025 election results and follow your MP’s House votes.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -11320,7 +11331,9 @@
       "ridings",
       "candidates",
       "Parliament",
-      "census"
+      "census",
+      "how my MP voted",
+      "House of Commons"
     ],
     "icon": "landmark",
     "url": "/civiclookup/",
@@ -11333,9 +11346,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Follow an MP into Vote Record where available, or copy a riding link. The opening Ottawa example is a saved lookup."
+      "note": "Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup."
     },
-    "task_label": "Find Representatives and Federal Riding Results",
+    "task_label": "Find Representatives, Riding Results and MP Votes",
     "use_cases": [
       {
         "path": "federal-riding-profiles/",
@@ -15479,14 +15492,16 @@
   {
     "id": "plancost",
     "title": "Internet & Mobile Plan Cost Calculator",
-    "description": "Compare the full cost of internet and mobile offers over the same term, including promotions, bill credits, equipment and fees.",
+    "description": "See when internet or mobile bills change, which offer costs less over time and what flat monthly price would match it.",
     "category": "money",
     "tags": [
       "internet",
       "mobile plans",
       "promotions",
       "Canada",
-      "calculator"
+      "calculator",
+      "bill credits",
+      "break-even"
     ],
     "icon": "wallet",
     "url": "/plancost/",
@@ -15499,7 +15514,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the internet promotion or mobile financing example, replace both offers and read the total and the month when switching starts saving money. Expand each offer for installation, device payments, end-of-term buyouts, credits and taxes. Compare up to ten offers and see the cheapest alternative against your baseline. Monthly costs export as CSV. JSON export/import preserves the entered offer terms. Saving is optional and stays in your browser."
+      "note": "Replace the sample internet or mobile prices, including any example fees and credits. Try 12, 24 or 36 months to see when bills change and which offer costs less overall. The flat monthly target rounds the lowest total divided by the term down to a whole cent. Keep taxes consistent and adjust any final buyout when changing the term. Expand each offer for installation, device payments, end-of-term buyouts, credits and taxes. Compare up to ten offers and see the cheapest alternative against your baseline. Monthly costs export as CSV. JSON export/import preserves the entered offer terms. Saving is optional and stays in your browser."
     },
     "use_cases": [
       {
@@ -18223,7 +18238,7 @@
   {
     "id": "publicartatlas",
     "title": "Public Art Atlas",
-    "description": "Map public art in Calgary, Fredericton, Montréal, Saskatoon, Toronto and Vancouver. Search by artist, street or area.",
+    "description": "Explore public art maps for ten Canadian cities. Find sculptures, murals and installations by artist, title, street or site.",
     "category": "places",
     "tags": [
       "art",
@@ -18242,7 +18257,13 @@
       "Saskatoon",
       "New Brunswick",
       "Saskatchewan",
-      "map"
+      "map",
+      "Edmonton",
+      "Ottawa",
+      "Surrey",
+      "Victoria",
+      "British Columbia",
+      "murals"
     ],
     "icon": "map",
     "url": "/publicartatlas/",
@@ -18251,7 +18272,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Municipal art catalogues and public-art tours from Calgary, Fredericton, Montréal, Saskatoon, Toronto and Vancouver."
+      "detail": "Municipal art catalogues and tours from Calgary, Edmonton, Fredericton, Montréal, Ottawa, Saskatoon, Surrey, Toronto, Vancouver and Victoria, including Ottawa’s historical inventory."
     },
     "result_directory": {
       "path": "places/",
@@ -18281,11 +18302,27 @@
       {
         "path": "places/saskatoon-river-landing-public-art/",
         "title": "River Landing public art in Saskatoon"
+      },
+      {
+        "title": "Public art at Edmonton City Hall",
+        "path": "places/edmonton-city-hall-art/"
+      },
+      {
+        "title": "Art you can lock a bike to on Bank Street in Ottawa",
+        "path": "places/ottawa-bank-street-bicycle-racks/"
+      },
+      {
+        "title": "Art at Clayton Community Centre in Surrey",
+        "path": "places/surrey-clayton-community-centre/"
+      },
+      {
+        "title": "Find the Hands of Time sculptures in Victoria",
+        "path": "places/victoria-hands-of-time/"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Choose a city within a province. Filter by Calgary city area, Fredericton tour location, Montréal borough, Saskatoon tour area, Toronto ward or Vancouver neighbourhood. The city guides show record counts for each published area. Search for an artist, street, title or material when supplied. Each record links to its municipal source or the publisher’s artwork link. OpenStreetMap links use the published coordinates. Use “Link to this search” to share the city, area and search text."
+      "note": "Choose a city to see its collection size, retrieval date and a suggested search. Try Hands of Time in Victoria, Bank Street bicycle racks in Ottawa’s historical inventory or City Hall in Edmonton. Filters follow the source and may group works by site, art type, ward or neighbourhood. Choose Load street map to see every match with coordinates. Select a numbered pin to explore nearby works. Use Fit results to return to the full set and Link to this search to share the filters. Check the municipal source for current access."
     }
   },
   {
@@ -19809,7 +19846,7 @@
   {
     "id": "voterecord",
     "title": "Vote Record",
-    "description": "Search Canadian House of Commons recorded votes by MP, riding, bill or motion. See the division totals and how each participating member voted.",
+    "description": "See how your MP voted in Canada’s House of Commons. Pick a riding or member, search a bill or issue and open the official roll call.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -19818,7 +19855,9 @@
       "MP",
       "votes",
       "bills",
-      "ridings"
+      "ridings",
+      "recorded votes",
+      "how my MP voted"
     ],
     "icon": "landmark",
     "url": "/voterecord/",
@@ -19849,7 +19888,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select an MP by name or riding, then search a bill such as C-5 to see how the MP voted on its amendments and reading stages. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP."
+      "note": "Pick an MP by name or riding. Try Housing or C-5, then select Yea, Nay or Paired to open the matching decisions. Check the motion before interpreting an amendment as a vote on the whole bill. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP."
     },
     "task_label": "How Canadian MPs voted in the House of Commons",
     "result_directory": {
