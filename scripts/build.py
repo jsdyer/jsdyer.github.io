@@ -516,10 +516,18 @@ def write_topics(stage, tools, root):
     topics = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
     template = (root / "templates/topic.html").read_text(encoding="utf-8")
     by_id = {tool["id"]: tool for tool in tools}
+    shared_guides = [(guide, {url.strip("/") for _, url in guide["tools"]})
+                     for guide in connections.guides(root)]
     for slug, topic in topics.items():
         require(SLUG.fullmatch(slug) and nonempty(topic["title"]) and nonempty(topic["intro"]),
                 "Invalid topic definition")
         entries = []
+        examples = {}
+        for task in topic["tasks"]:
+            examples.setdefault(task["tool"], set()).add(task.get("example"))
+        participants = set(examples)
+        shown = set()
+        linked = set()
         for item in topic["tasks"]:
             tool = by_id.get(item["tool"])
             require(tool and tool["access"] == "browser", f"{slug}: topic refers to unknown browser tool")
@@ -549,9 +557,19 @@ def write_topics(stage, tools, root):
                 require((root / "field-notes" / note["slug"] / "index.html").is_file(),
                         f"{slug}: field note {note['slug']} is missing")
                 reading = f'<p><a href="/field-notes/{note["slug"]}/">{escape(note["label"])}</a></p>'
-            other = dict(tool, use_cases=[c for c in tool.get("use_cases", []) if c["path"] != item.get("example")])
+            # Offer the shared explorer once when the topic covers both sides.
+            for guide, members in shared_guides:
+                href = guide["href"]
+                if tool["id"] in members and members <= participants and href not in linked:
+                    reading += f'<p><a href="{escape(href)}">{escape(guide["question"])}</a></p>'
+                    linked.add(href)
+            more = ""
+            if tool["id"] not in shown:
+                remaining = [c for c in tool.get("use_cases", []) if c["path"] not in examples[tool["id"]]]
+                more = use_case_links(dict(tool, use_cases=remaining))
+                shown.add(tool["id"])
             entries.append(f'<section><h2><a href="{escape(destination, quote=True)}">{escape(item["label"])}</a></h2>'
-                           f'<p>{escape(item["help"])}</p>{reading}{use_case_links(other)}</section>')
+                           f'<p>{escape(item["help"])}</p>{reading}{more}</section>')
         route = f"/topics/{slug}/"
         content = template.replace("{{TITLE}}", escape(topic["title"])).replace("{{INTRO}}", escape(topic["intro"], quote=True))
         content = content.replace("{{ROUTE}}", route).replace("{{TASKS}}", "\n".join(entries))

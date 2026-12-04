@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import connections
-from build import write_search_files
+from build import write_search_files, write_topics
 
 
 class Connections(unittest.TestCase):
@@ -39,6 +39,11 @@ class Connections(unittest.TestCase):
                 folder = stage / item['href'].strip('/')
                 self.assertTrue((folder / 'app.js').is_file())
                 self.assertFalse((folder / 'info.json').exists())
+                if item['slug'] == 'bill-votes':
+                    page = (folder / 'index.html').read_text()
+                    self.assertIn('/votes/45/1/33', page)
+                    self.assertIn('/votes/45/1/34', page)
+                    self.assertFalse((folder / 'example.html').exists())
                 for _, path in item['tools']:
                     self.assertIn(item['href'], [a['href'] for a in incoming[path.split('/')[1]]])
 
@@ -60,6 +65,20 @@ class Connections(unittest.TestCase):
                     self.assertIn(href, [a['href'] for a in related[path.strip('/')]])
                     if href.startswith(path):
                         self.assertIn(href, [path+c['path'] for c in by_url[path]['use_cases']])
+
+    def test_topics_offer_a_shared_explorer_once_when_both_tools_appear(self):
+        tools = json.loads((ROOT / 'data/tools.json').read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            stage = Path(folder)
+            write_topics(stage, tools, ROOT)
+            def links(slug):
+                return (stage / 'topics' / slug / 'index.html').read_text().count(
+                    'href="/connections/bill-votes/"')
+            self.assertEqual(links('canadian-public-disclosures'), 1)
+            self.assertEqual(links('canadian-health-records'), 0)
+            health = (stage / 'topics/canadian-health-records/index.html').read_text()
+            for path in ('care-types/', 'inspections/ns-care-wllg/', 'communities/'):
+                self.assertEqual(health.count(f'href="/carehomeatlas/{path}"'), 1)
 
     def test_unknown_tool_cannot_be_published(self):
         with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(ValueError, 'catalogue paths'):

@@ -1,0 +1,118 @@
+[
+  {
+    "id": "virus-peaks-order",
+    "topic": "Flu and RSV test results",
+    "title": "Flu and RSV switched places",
+    "fact": "In Canada, RSV test positivity peaked eight weeks before flu in 2024–25. The next season, flu peaked seven weeks before RSV.",
+    "method": "For each virus, place and season, find the week with the highest unrounded share of tested specimens that were positive. Testing and reporting can change. These percentages describe specimens and cannot tell us the share of residents infected. Compare the week ending dates in each pair.",
+    "question": "Which virus reached its Canadian test positivity peak first in 2025–26, and by how much?",
+    "answer": "Flu by seven weeks",
+    "options": [
+      "Flu by seven weeks",
+      "RSV by eight weeks",
+      "Flu by eight weeks",
+      "RSV by seven weeks"
+    ],
+    "evidence": [
+      {
+        "label": "Canada · 2024–25 · RSV",
+        "value": "Week ending 2024-12-28 · 3,720 positive out of 31,674 tested (11.7%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2025-09-12/index.html"
+      },
+      {
+        "label": "Canada · 2024–25 · Influenza",
+        "value": "Week ending 2025-02-22 · 12,834 positive out of 46,466 tested (27.6%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2025-09-12/index.html"
+      },
+      {
+        "label": "Canada · 2025–26 · Influenza",
+        "value": "Week ending 2025-12-27 · 20,727 positive out of 59,729 tested (34.7%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2026-10-02/index.html"
+      },
+      {
+        "label": "Canada · 2025–26 · RSV",
+        "value": "Week ending 2026-02-14 · 2,893 positive out of 32,501 tested (8.9%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2026-10-02/index.html"
+      }
+    ],
+    "record": "https://coolcode.ca/respiratoryseasons/?mode=virus&season=2025-26&area=Canada&virus=flu&otherVirus=rsv",
+    "source": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/",
+    "publisher": "Public Health Agency of Canada · FluWatch+",
+    "snapshot": "Season-ending reports for 2024–25 and 2025–26 · November 30, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/respiratoryseasons/e13c9bf1024c21737c9b22fea59989fbdc689632/web/data/index.json"
+  },
+  {
+    "id": "virus-peaks-coasts",
+    "topic": "Flu and RSV test results",
+    "title": "Two coasts shared both peak weeks",
+    "fact": "BC and Nova Scotia had the same peak weeks for test positivity in 2025–26. Flu peaked the week ending December 27 and RSV the week ending February 14.",
+    "method": "For each virus, place and season, find the week with the highest unrounded share of tested specimens that were positive. Testing and reporting can change. These percentages describe specimens and cannot tell us the share of residents infected.",
+    "question": "BC and Nova Scotia both reached their 2025–26 flu positivity peak in late December. When did RSV positivity peak in both?",
+    "answer": "Week ending February 14",
+    "options": [
+      "Week ending December 27",
+      "Week ending February 14",
+      "Week ending January 17",
+      "Week ending March 14"
+    ],
+    "evidence": [
+      {
+        "label": "British Columbia · 2025–26 · Influenza",
+        "value": "Week ending 2025-12-27 · 1,244 positive out of 4,855 tested (25.6%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2026-10-02/index.html"
+      },
+      {
+        "label": "Nova Scotia · 2025–26 · Influenza",
+        "value": "Week ending 2025-12-27 · 428 positive out of 1,741 tested (24.6%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2026-10-02/index.html"
+      },
+      {
+        "label": "British Columbia · 2025–26 · RSV",
+        "value": "Week ending 2026-02-14 · 346 positive out of 3,707 tested (9.3%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2026-10-02/index.html"
+      },
+      {
+        "label": "Nova Scotia · 2025–26 · RSV",
+        "value": "Week ending 2026-02-14 · 97 positive out of 1,429 tested (6.8%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2026-10-02/index.html"
+      }
+    ],
+    "record": "https://coolcode.ca/respiratoryseasons/results/peak-calendar/#s2025-26",
+    "source": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/",
+    "publisher": "Public Health Agency of Canada · FluWatch+",
+    "snapshot": "Season-ending reports for 2024–25 and 2025–26 · November 30, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/respiratoryseasons/e13c9bf1024c21737c9b22fea59989fbdc689632/web/data/index.json"
+  },
+  {
+    "id": "virus-peaks-march",
+    "topic": "Flu and RSV test results",
+    "title": "Nova Scotia’s March flu peak",
+    "fact": "Nova Scotia’s flu test positivity peaked at 35.3% in the week ending March 15, 2025, three weeks after BC’s peak in the same season.",
+    "method": "For each virus, place and season, find the week with the highest unrounded share of tested specimens that were positive. Testing and reporting can change. These percentages describe specimens and cannot tell us the share of residents infected.",
+    "question": "How far apart were the BC and Nova Scotia flu test positivity peaks in 2024–25?",
+    "answer": "Three weeks",
+    "options": [
+      "One week",
+      "Three weeks",
+      "Five weeks",
+      "Seven weeks"
+    ],
+    "evidence": [
+      {
+        "label": "British Columbia · 2024–25 · Influenza",
+        "value": "Week ending 2025-02-22 · 2,543 positive out of 7,447 tested (34.1%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2025-09-12/index.html"
+      },
+      {
+        "label": "Nova Scotia · 2024–25 · Influenza",
+        "value": "Week ending 2025-03-15 · 837 positive out of 2,372 tested (35.3%)",
+        "url": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/crvsr/2025-09-12/index.html"
+      }
+    ],
+    "record": "https://coolcode.ca/respiratoryseasons/?mode=area&season=2024-25&area=British+Columbia&otherArea=Nova+Scotia&virus=flu",
+    "source": "https://health-infobase.canada.ca/respiratory-virus-surveillance/archive/",
+    "publisher": "Public Health Agency of Canada · FluWatch+",
+    "snapshot": "Season-ending reports for 2024–25 and 2025–26 · November 30, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/respiratoryseasons/e13c9bf1024c21737c9b22fea59989fbdc689632/web/data/index.json"
+  }
+]

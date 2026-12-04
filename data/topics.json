@@ -377,6 +377,13 @@
         "example": "results/dalhousie-engineering/"
       },
       {
+        "tool": "carehomeatlas",
+        "label": "Which Halifax retirement residences appear in care directories?",
+        "help": "Check what Nova Scotia includes before looking for a particular building. Compare nursing homes with residential care and independent retirement apartments.",
+        "example": "care-types/",
+        "selection": "#halifax"
+      },
+      {
         "tool": "violationsheet",
         "label": "How do local police reports compare with Nova Scotia?",
         "help": "Choose a reporting area and offence. Compare incidents per 100,000 with the provincial rate for the same year. A police boundary can differ from a municipal boundary.",
@@ -1118,7 +1125,7 @@
       {
         "tool": "carehomeatlas",
         "label": "Find care homes by community and care type",
-        "help": "Filter Manitoba’s personal care homes by health region, or open inspection reports linked to Ontario and Nova Scotia homes. The directories identify the date and source for each record.",
+        "help": "Start with the care types guide. Each province lists different kinds of accommodation. Search a community, compare homes and follow available inspection links in Ontario and Nova Scotia.",
         "field_note": {
           "slug": "schools-care-homes-and-trade-licences",
           "label": "Work through the school, care-home and licence examples"
@@ -1231,6 +1238,12 @@
         "label": "What did four Dalhousie engineering professors work on?",
         "help": "Start with a project about marine engineering, circuits, photonics or modelling. Select a fiscal year to read NSERC’s description and see who else worked on it.",
         "example": "results/dalhousie-engineering/"
+      },
+      {
+        "tool": "billclock",
+        "label": "Why did one federal bill take more than three years?",
+        "help": "Follow the bill on whale and dolphin captivity through Parliament. Compare the gaps between stages with the Cannabis Act and other familiar laws.",
+        "example": "results/compare-laws/"
       },
       {
         "tool": "govtrackercensus",
@@ -1580,6 +1593,83 @@
         "tool": "flightweather",
         "label": "What did pilots see in recent airport reports?",
         "help": "Browse saved aviation weather observations. The rolling archive is useful for recent conditions. Check the available dates at each airport."
+      }
+    ]
+  },
+  "impact-craters-and-asteroids": {
+    "title": "Impact craters, fireballs and asteroid flybys",
+    "intro": "Compare the size of two Canadian craters, look up a fireball near a provincial capital or see how close an asteroid came to Earth before anyone spotted it.",
+    "tasks": [
+      {
+        "tool": "cratershelf",
+        "label": "How big is a 200 km crater?",
+        "help": "Put Sudbury beside Manicouagan. One has twice the published diameter, so its circle covers four times the area. Switch to a smaller structure and watch the scale change.",
+        "example": "compare/",
+        "selection": "#a=sudbury&b=manicouagan"
+      },
+      {
+        "tool": "cratershelf",
+        "label": "Is there an impact structure off Nova Scotia?",
+        "help": "Explore Montagnais, a 45 km structure beneath the Atlantic seabed. Check the published age and the uncertainty in that estimate.",
+        "example": "results/montagnais/"
+      },
+      {
+        "tool": "fireballledger",
+        "label": "Where was the nearest recorded fireball?",
+        "help": "Choose a Canadian capital and inspect the date, location and energy of a reported event. A fireball can break up in the atmosphere without leaving a crater.",
+        "example": "canadian-fireball-distances/"
+      },
+      {
+        "tool": "flybyfiles",
+        "label": "Can an asteroid pass Earth before anyone discovers it?",
+        "help": "Try 2020 QG. Compare the closest approach with the time of the discovery image. Then try 2024 MK to see how older images can extend an orbit record."
+      },
+      {
+        "tool": "nasa",
+        "label": "How close are this week’s asteroid flybys?",
+        "help": "Use the Moon as a ruler. One lunar distance is roughly 384,400 km. Open an earlier capture to see another week."
+      },
+      {
+        "tool": "otherworldnames",
+        "label": "When will shadows bring out the rim of a lunar crater?",
+        "help": "Pick a crater and an observing location. Look for times when sunlight reaches the surface at a low angle.",
+        "example": "crater-light/"
+      }
+    ]
+  },
+  "canadian-health-records": {
+    "title": "Canadian health data and care homes",
+    "intro": "Compare flu and RSV seasons, check which kinds of seniors’ housing appear in provincial directories and read the numbers behind surgery waits and drug listings.",
+    "tasks": [
+      {
+        "tool": "respiratoryseasons",
+        "label": "Which peaked first, flu or RSV?",
+        "help": "Compare the weeks when the largest share of tested specimens came back positive. Start with Canada, then look for provinces where the order changed between seasons.",
+        "example": "results/peak-calendar/"
+      },
+      {
+        "tool": "carehomeatlas",
+        "label": "Is a retirement residence the same as a nursing home?",
+        "help": "See which types of housing each provincial directory includes. In Nova Scotia, independent retirement apartments can be absent even when residents can arrange extra support.",
+        "example": "care-types/"
+      },
+      {
+        "tool": "carehomeatlas",
+        "label": "What does a care home inspection look like?",
+        "help": "Open Willow Lodge in Tatamagouche, Nova Scotia. Check the inspection dates and follow the links to the provincial reports.",
+        "example": "inspections/ns-care-wllg/"
+      },
+      {
+        "tool": "waitatlas",
+        "label": "How have hip replacement waits changed in Alberta?",
+        "help": "Compare the published fiscal years. Check what starts and ends the clock before comparing two wait measures.",
+        "example": "procedures/ab-hip-replacement/"
+      },
+      {
+        "tool": "dincompare",
+        "label": "Does the same medicine appear in different provincial formularies?",
+        "help": "Follow one eight-digit Drug Identification Number across provincial listings. Open the source to check the conditions attached to each entry.",
+        "example": "formulary/ozempic-02471469/"
       }
     ]
   }

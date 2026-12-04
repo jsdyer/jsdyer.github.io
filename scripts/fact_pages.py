@@ -9,6 +9,9 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "impact-structures": "Draw Canadian impact structures at one scale, compare crater widths and see how far apart the Clearwater impacts occurred in time.",
+    "bill-times": "Follow Canadian bills from first reading to royal assent, compare two online laws and count successful private members’ bills.",
+    "virus-peaks": "Compare the weeks when flu and RSV test positivity peaked in Canada, British Columbia and Nova Scotia across two completed seasons.",
     "homepage-requests": "See which Canadian government homepages contacted Adobe and why Google tag and Analytics counts differ.",
     "land-listings": "Compare housing land records by province and follow a Brandon property number across two federal files.",
     "police-reports": "Compare the Halifax municipal property crime rate with Nova Scotia and follow the provincial series back to 1998.",

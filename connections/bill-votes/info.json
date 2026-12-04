@@ -1,0 +1,10 @@
+{
+  "link": "Follow a bill through its House votes",
+  "title": "Canadian bill timelines and House of Commons votes",
+  "description": "See when MPs voted on a Canadian bill, what each vote decided and whether the bill became law. Follow the dates from first reading to royal assent.",
+  "question": "How many times did MPs vote on one bill?",
+  "intro": "A bill can survive several lost votes. MPs might reject an amendment and later pass the bill. Pick a bill to see what happened and open a voting day to read the questions.",
+  "method": "A division is a recorded House vote. We match the bill number and parliamentary session printed in both files. We leave out votes with no matching bill code, voice votes and Senate votes. The timeline starts with the recorded first reading. Later reading dates use Bill Clock’s consecutive calendar-day intervals, stopping at the first missing interval. Royal assent has its own recorded date. The date a law takes effect can differ. The two tools update separately.",
+  "tools": [["Bill Clock", "/billclock/"], ["Vote Record", "/voterecord/"]],
+  "type": "Parliament · Bill stages and recorded votes"
+}

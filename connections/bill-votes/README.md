@@ -1,0 +1,7 @@
+# Bill Clock and Vote Record
+
+Open `/connections/bill-votes/#session=45-1&bill=C-5` to compare the first reading and assent dates with Commons divisions. Add `&day=2025-06-20` to select a voting day or `&day=all` to show every division on that bill.
+
+The browser reads the two published tools directly. Vote Record supplies division totals, explicit bill codes, sessions and a check date. Bill Clock supplies the session index, check date, bill status, first reading, assent and the number of days between stages. Only sessions present in both files are requested. A missing matching division gives no evidence about an unrecorded vote. Reading dates after first reading are reconstructed only through consecutive available intervals. The last dot is the last displayed event, which may precede the latest source check.
+
+No collector or refresh job runs here. Add or change shortcuts in `starters` in `app.js`, using the session and bill number together. The selector also picks up all matching records automatically. Keep `info.json` and the two tests aligned with source format changes. Run `node --test tests/bill-votes.test.mjs` from the catalogue root and follow the build and publication checks in the parent README. The browser smoke test uses local fixtures for both tools. After deployment check the two date labels, the official bill link, an individual roll call and sharing the selected voting day.

@@ -29,6 +29,9 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Money services registrations | `python3 facts/miners/msb.py --check` with optional `--checkout PATH` to Registration Check. |
 | Langley business licences | `python3 facts/miners/langley.py --check` with optional `--checkout PATH` to Langley Trades. |
 | Nova Scotia police reports | `python3 facts/miners/police-reports.py --check` with optional `--checkout PATH` to Violation Sheet. |
+| Canadian impact structures | `python3 facts/miners/impact-structures.py --check` with optional `--checkout PATH` to Crater Shelf. |
+| Federal bill timelines | `python3 facts/miners/bill-times.py --check` with optional `--checkout PATH` to Bill Clock. |
+| Flu and RSV test results | `python3 facts/miners/virus-peaks.py --check` with optional `--checkout PATH` to Respiratory Seasons. |
 | Government homepage requests | `python3 facts/miners/homepage-requests.py --check` with optional `--checkout PATH` to Gov Tracker Census. |
 | Federal land listings | `python3 facts/miners/land-listings.py --check` with optional `--checkout PATH` to Surplus Crown. |
 | Population by age | `python3 facts/miners/ages.py --check` with optional `--checkout PATH` to Census Lens. |

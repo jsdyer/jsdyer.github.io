@@ -28,6 +28,7 @@ from postcards_maker_browser import check_fact_postcards
 from result_picker_browser import check_picker
 from featured_browser import check_featured
 from gallery_browser import check_gallery
+from bill_votes_browser import check_bill_votes
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
 from holidays_browser import check_holidays
@@ -230,6 +231,7 @@ def main():
             context.close()
             check_featured(browser, url)
             check_gallery(browser, url)
+            check_bill_votes(browser, url)
             check_home_preview(browser, url)
             check_personal(browser, url)
             check_discovery(browser, url)

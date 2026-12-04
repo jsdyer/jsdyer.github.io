@@ -1,0 +1,107 @@
+[
+  {
+    "id": "bill-times-repair",
+    "topic": "Federal bill timelines",
+    "title": "More than a thousand days for a repair bill",
+    "fact": "Canada’s copyright bill on diagnosis, maintenance and repair (C-244) took 1,003 days from first reading in 2022 to royal assent in 2024.",
+    "method": "Subtract the first reading date from the royal assent date. The total includes weekends and parliamentary breaks.",
+    "question": "How many calendar days elapsed between first reading and royal assent for Canada’s repair bill C-244 in the 44th Parliament?",
+    "answer": "1,003",
+    "options": [
+      "1,003",
+      "103",
+      "303",
+      "703"
+    ],
+    "evidence": [
+      {
+        "label": "First reading",
+        "value": "2022-02-08"
+      },
+      {
+        "label": "Royal assent",
+        "value": "2024-11-07"
+      },
+      {
+        "label": "Elapsed days",
+        "value": "1,003"
+      }
+    ],
+    "record": "https://coolcode.ca/billclock/?group=44-1&q=C-244#matches",
+    "source": "https://www.parl.ca/legisinfo/en/bill/44-1/c-244",
+    "publisher": "Parliament of Canada · LEGISinfo",
+    "snapshot": "44th Parliament, first session · December 4, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/billclock/9e9ace61b7786b906a5763fdf29c7b098af1d776/web/data/group-15.json"
+  },
+  {
+    "id": "bill-times-online",
+    "topic": "Federal bill timelines",
+    "title": "Which online law took longer?",
+    "fact": "Canada’s Online Streaming Act took 449 days from first reading to royal assent. The Online News Act took 443 days.",
+    "method": "For each bill in the 44th Parliament, count calendar days between its own first reading and royal assent. Subtract the shorter duration from the longer one.",
+    "question": "How much longer did the Online Streaming Act take than the Online News Act, measuring first reading to royal assent?",
+    "answer": "6 days",
+    "options": [
+      "106 days",
+      "60 days",
+      "16 days",
+      "6 days"
+    ],
+    "evidence": [
+      {
+        "label": "C-11 · Online Streaming Act",
+        "value": "2022-02-02 to 2023-04-27 · 449 days",
+        "url": "https://www.parl.ca/legisinfo/en/bill/44-1/c-11"
+      },
+      {
+        "label": "C-18 · Online News Act",
+        "value": "2022-04-05 to 2023-06-22 · 443 days",
+        "url": "https://www.parl.ca/legisinfo/en/bill/44-1/c-18"
+      }
+    ],
+    "record": "https://coolcode.ca/billclock/results/compare-laws/",
+    "source": "https://www.parl.ca/legisinfo/en/bills",
+    "publisher": "Parliament of Canada · LEGISinfo",
+    "snapshot": "44th Parliament, first session · December 4, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/billclock/9e9ace61b7786b906a5763fdf29c7b098af1d776/web/data/group-15.json"
+  },
+  {
+    "id": "bill-times-private",
+    "topic": "Federal bill timelines",
+    "title": "How often did private members’ bills become law?",
+    "fact": "In Canada’s 44th Parliament, 12 of 224 private members’ bills received royal assent. That includes C-244 on diagnosis, maintenance and repair.",
+    "method": "Select the LEGISinfo private member’s bill category and count records with a royal assent date. Senate public bills have their own category.",
+    "question": "How many of the 224 private members’ bills in Canada’s 44th Parliament received royal assent?",
+    "answer": "12",
+    "options": [
+      "4",
+      "12",
+      "112",
+      "60"
+    ],
+    "evidence": [
+      {
+        "label": "Private members’ bills",
+        "value": "224"
+      },
+      {
+        "label": "Received royal assent",
+        "value": "12"
+      },
+      {
+        "label": "Share receiving assent",
+        "value": "5.4%"
+      },
+      {
+        "label": "One of the 12",
+        "value": "C-244 · An Act to amend the Copyright Act (diagnosis, maintenance and repair)",
+        "url": "https://www.parl.ca/legisinfo/en/bill/44-1/c-244"
+      }
+    ],
+    "record": "https://coolcode.ca/billclock/results/private-members-bills-44th-parliament/",
+    "source": "https://www.parl.ca/legisinfo/en/bills",
+    "publisher": "Parliament of Canada · LEGISinfo",
+    "snapshot": "44th Parliament, first session · December 4, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/billclock/9e9ace61b7786b906a5763fdf29c7b098af1d776/web/data/group-15.json"
+  }
+]

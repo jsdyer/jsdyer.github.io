@@ -72,3 +72,11 @@ Capture both cards from the linked pages in Chromium at double device resolution
 ### Government homepage requests
 
 Open the linked Google Analytics comparison. Use the November 22 through December 2, 2026 visits in UTC. Capture the top of `#matrix` in light mode with all six dates visible. Keep the caption, the successful visit counts and the question mark for the Nova Scotia Legislature. Resize to 720 pixels wide and crop the first 450 pixels.
+
+### Crater diameters, time to royal assent and respiratory seasons
+
+Use the linked examples in Chromium in light mode at double device resolution.
+
+- For Crater Shelf capture `.plate` at 750 CSS pixels wide. Fit inside 720 × 450 with a #faf5ea background.
+- For Bill Clock capture the whole `.chart` at a 1050 × 1100 viewport and fit it inside 720 × 450 on white.
+- For Respiratory Seasons capture `.plot` at 810 CSS pixels wide. Resize to 720 pixels wide, keep the top 434 pixels and pad below with white to 450 pixels.

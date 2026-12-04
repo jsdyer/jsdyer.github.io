@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
-    "govtrackercensus",
-    "lmiatrail",
-    "restroomreach"
+    "cratershelf",
+    "billclock",
+    "respiratoryseasons"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,42 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "cratershelf",
+      "group": "sky",
+      "href": "/cratershelf/compare/",
+      "project": "Crater Shelf · Canada",
+      "title": "How much bigger is Sudbury than Manicouagan?",
+      "description": "Double the width of a circle and its area quadruples. Compare any two Canadian impact structures at the same scale, from 200 km across down to 36 metres.",
+      "action": "Compare crater sizes",
+      "alt": "Two circles show Sudbury at 200 km across and Manicouagan at 100 km. The larger circle covers four times the area.",
+      "image": "cratershelf.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "billclock",
+      "group": "public-records",
+      "href": "/billclock/results/compare-laws/",
+      "project": "Bill Clock · Parliament of Canada",
+      "title": "How can one law take a day and another take years?",
+      "description": "Compare eight laws from first reading to royal assent. Select a bar to see the bill’s stages, or follow its number into another session.",
+      "action": "Compare time to assent",
+      "alt": "The second COVID-19 emergency response bill received assent on introduction day. The bill on captive whales and dolphins took 1,291 calendar days.",
+      "image": "billclock.webp",
+      "kind": "time"
+    },
+    {
+      "id": "respiratoryseasons",
+      "group": "public-records",
+      "href": "/respiratoryseasons/?mode=virus&season=2025-26&area=Canada&virus=flu&otherVirus=rsv#results",
+      "project": "Respiratory Seasons · Canada",
+      "title": "Which peaked first, flu or RSV?",
+      "description": "The order changed between two Canadian seasons. Follow each curve, inspect the weekly tests behind each percentage or compare the timing in two provinces.",
+      "action": "Compare flu and RSV",
+      "alt": "Canadian test positivity in 2025–26. Influenza peaked at 34.70% on December 27, seven weeks before RSV reached 8.90% on February 14.",
+      "image": "respiratoryseasons.webp",
+      "kind": "time"
+    },
     {
       "id": "govtrackercensus",
       "group": "internet",

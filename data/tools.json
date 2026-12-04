@@ -18500,7 +18500,7 @@
   {
     "id": "carehomeatlas",
     "title": "CareHomeAtlas",
-    "description": "Find and compare care homes in BC, Manitoba, Ontario, Québec, New Brunswick, Nova Scotia and PEI. Check dated directories and selected inspection reports.",
+    "description": "Compare care homes and selected inspection reports across seven provinces. See which directories include retirement residences, assisted living and nursing homes.",
     "category": "places",
     "tags": [
       "care homes",
@@ -18517,7 +18517,9 @@
       "Québec",
       "Prince Edward Island",
       "CHSLD",
-      "nursing homes"
+      "nursing homes",
+      "independent living",
+      "residential care facilities"
     ],
     "icon": "landmark",
     "url": "/carehomeatlas/",
@@ -18565,7 +18567,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. In BC, use the directory filter to open newer Seniors Advocate profiles or browse the separate historical 2022 registry. Counts include separate records for overlapping homes. Try Montréal for Québec facilities with a CHSLD long-term care mission, Moncton for licensed nursing homes or Charlottetown for public nursing homes. PEI excludes private homes. Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews. Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately."
+      "note": "Open the care types guide to see why a Halifax retirement residence such as The Berkeley can fall outside the Nova Scotia directory. Choose a province and care category to see the matching records. Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. In BC, use the directory filter to open newer Seniors Advocate profiles or browse the separate historical 2022 registry. Counts include separate records for overlapping homes. Try Montréal for Québec facilities with a CHSLD long-term care mission, Moncton for licensed nursing homes or Charlottetown for public nursing homes. PEI excludes private homes. Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews. Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately."
     },
     "result_directory": {
       "path": "communities/",
@@ -18578,8 +18580,12 @@
       "title": "Care-home source directories and their editions",
       "section": "sources"
     },
-    "task_label": "Find care homes and provincial inspection reports",
+    "task_label": "Find Care Homes and Compare Provincial Directories",
     "use_cases": [
+      {
+        "path": "care-types/",
+        "title": "Compare retirement homes, residential care and nursing homes by province"
+      },
       {
         "path": "inspections/",
         "title": "Care home inspection reports in Nova Scotia and Ontario"
@@ -18593,8 +18599,8 @@
         "title": "Willow Lodge inspection reports in Tatamagouche, NS"
       },
       {
-        "title": "Manitoba personal care homes by health region",
-        "path": "communities/mb/"
+        "path": "communities/mb/",
+        "title": "Manitoba personal care homes by health region"
       },
       {
         "path": "communities/bc/",
@@ -19876,7 +19882,7 @@
   {
     "id": "billclock",
     "title": "Bill Clock",
-    "description": "Follow bills through Parliament and compare elapsed days between readings and royal assent by session and bill type.",
+    "description": "Which Canadian bills became law in a day? Which took years? Compare familiar laws, look up a bill and follow its progress through Parliament since 2001.",
     "category": "explorers",
     "icon": "landmark",
     "tags": [
@@ -19884,7 +19890,12 @@
       "Parliament",
       "bills",
       "legislation",
-      "history"
+      "history",
+      "royal assent",
+      "House of Commons",
+      "Senate",
+      "readings",
+      "law"
     ],
     "url": "/billclock/",
     "source": "https://github.com/jsdyer/billclock",
@@ -19917,6 +19928,18 @@
     },
     "use_cases": [
       {
+        "path": "results/compare-laws/",
+        "title": "Compare how long familiar Canadian bills took to become law"
+      },
+      {
+        "path": "results/pharmacare-bills/",
+        "title": "Which pharmacare bills became law?"
+      },
+      {
+        "path": "results/privacy-bills/",
+        "title": "Explore bills mentioning privacy"
+      },
+      {
         "path": "results/44th-parliament-time-to-assent/",
         "title": "Time to royal assent in the 44th Parliament"
       },
@@ -19931,8 +19954,9 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Coverage starts in 2001. Each reintroduced bill has a separate record in its parliamentary session. Elapsed times use calendar days and require both stage dates. For completed sessions, the share receiving royal assent uses all bills in the selected group as its denominator."
-    }
+      "note": "Try the whale captivity bill and the same-day COVID-19 response bill on the comparison chart. Search C-11 to see how Parliament reuses numbers, or choose a session to follow one bill. Open the reading intervals and Parliament’s original history from the result."
+    },
+    "task_label": "Follow Canadian Bills from First Reading to Royal Assent"
   },
   {
     "id": "saraatlas",
@@ -20252,13 +20276,17 @@
   {
     "id": "cratershelf",
     "title": "Crater Shelf",
-    "description": "Compare confirmed Canadian impact structures by diameter, published age, target rock and distance from a location.",
+    "description": "See Canadian impact craters side by side at the same scale. Compare their diameters, ages, target rocks and distances from a location.",
     "category": "places",
     "tags": [
       "Canada",
       "geology",
       "craters",
-      "deep time"
+      "deep time",
+      "diameter",
+      "impact structures",
+      "Sudbury",
+      "Manicouagan"
     ],
     "icon": "map",
     "url": "/cratershelf/",
@@ -20281,9 +20309,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Montagnais to see a 45 km impact structure off Nova Scotia and its published age of 51.1 ± 1.6 million years. Choose a city or enter your own coordinates to rank the Canadian structures by their approximate centre-to-point distance."
+      "note": "Start with Sudbury and Manicouagan. One has twice the diameter and four times the circular area. Try Montagnais beside Whitecourt to see a 45 km structure against one just 36 metres across. Open either circle for its age, or choose a city to rank structures by distance in the main search."
     },
     "use_cases": [
+      {
+        "path": "compare/",
+        "title": "Compare Canadian crater diameters at the same scale"
+      },
       {
         "path": "results/montagnais/",
         "title": "Montagnais impact structure"
@@ -20296,7 +20328,8 @@
         "path": "results/sudbury/",
         "title": "Sudbury impact structure"
       }
-    ]
+    ],
+    "task_label": "Compare Canadian Impact Craters by Size"
   },
   {
     "id": "burstboard",
@@ -20551,14 +20584,18 @@
   {
     "id": "respiratoryseasons",
     "title": "Respiratory Seasons",
-    "description": "Compare weekly influenza and RSV test positivity across completed Canadian surveillance seasons, with the tests, detections and dates behind each peak.",
+    "description": "Compare weekly flu and RSV test positivity across Canada. Follow two seasons, viruses or places on one chart, or see when each province and territory peaked.",
     "category": "explorers",
     "tags": [
       "health",
       "influenza",
       "RSV",
       "FluWatch",
-      "Canada"
+      "Canada",
+      "test positivity",
+      "peak weeks",
+      "surveillance",
+      "flu"
     ],
     "icon": "activity",
     "url": "/respiratoryseasons/",
@@ -20597,9 +20634,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Find the week when the highest share of tested specimens was positive for influenza or RSV in Canada, a province or a territory. Compare two completed seasons, open the weekly table for counts and denominators, or share the URL after changing the filters. A blank count or zero tests leaves a gap. Testing eligibility, participating laboratories and reporting methods can change between seasons."
+      "note": "Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons."
     },
     "use_cases": [
+      {
+        "path": "results/peak-calendar/",
+        "title": "Compare influenza and RSV peak weeks across Canada"
+      },
       {
         "path": "results/canada-influenza-peaks/",
         "title": "When did Influenza peak in Canada?"
@@ -20612,7 +20653,8 @@
         "path": "results/british-columbia-influenza-peaks/",
         "title": "When did Influenza peak in British Columbia?"
       }
-    ]
+    ],
+    "task_label": "Compare Flu and RSV Peaks by Season and Province"
   },
   {
     "id": "vacancywindow",

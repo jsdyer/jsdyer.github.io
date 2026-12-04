@@ -131,6 +131,9 @@ def write_connections(stage, root, tools):
 <div id="comparison-answer" role="status" aria-atomic="true" hidden></div>
 <div id="explorer"><noscript>Enable JavaScript for the interactive comparison, or open the linked tools above.</noscript></div>
 <aside class="method"><h2>How to read the records</h2><p>{e(item["method"])}</p></aside>'''
+        example = source / 'example.html'
+        if example.is_file():
+            body += example.read_text(encoding='utf-8')
         if item.get('contract_examples'):
             body += '<section><h2>Three Adobe disclosures under reseller names</h2><p>These fixed examples come from the December 2026 review. They stay here when you change the website search. Older records can move outside the rolling Contract Patterns window.</p>'
             for label, note, department, reference in item['contract_examples']:
