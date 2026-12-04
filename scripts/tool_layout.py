@@ -71,6 +71,19 @@ def write_layout(stage, root, tools):
                                 [ids.index(path.split("/")[1]) for _, path in item["tools"]]]
                                for item in connections.guides(root)]
     settings["dates"] = [packed_date(by_id[key]) for key in ids]
+    # Send only the current tool's examples. Never include visitor input in the URL.
+    examples = stage / "assets/examples"
+    examples.mkdir(exist_ok=True)
+    settings["examples"] = []
+    for index, key in enumerate(ids):
+        tool = by_id[key]
+        cases = list(tool.get("use_cases", []))
+        if tool.get("result_directory"):
+            cases.append(tool["result_directory"])
+        links = {tool["url"] + case["path"]: case["title"] for case in cases}
+        if links:
+            settings["examples"].append(index)
+            (examples / (key + ".json")).write_text(json.dumps(list(links.items()), ensure_ascii=False))
     payload = json.dumps(dict(settings=settings, tools=ids, stories=stories, groups=groups), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:

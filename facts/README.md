@@ -26,6 +26,7 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Solar energy | `python3 facts/miners/sunlight.py --check` with optional `--checkout PATH` to Sun Ledger. |
 | Population by age | `python3 facts/miners/ages.py --check` with optional `--checkout PATH` to Census Lens. |
 | Airport traffic | `python3 facts/miners/airports.py --check` with optional `--checkout PATH` to Terminal Pulse. |
+| Canada.ca traffic | Run `python3 facts/miners/canada-ca.py --check`. The saved input contains the group, label and raw monthly counts for selected rows from the December 4 Canada.ca Pulse edition. For a new period, save a new dated extract from `/canadaanalytics/data/pulse.json`, retain the original source fields and review the periods, wording, links and quiz choices. |
 | Federal paper cheques | `python3 facts/miners/cheques.py --check` with optional `--checkout PATH` to Paper Cheque Trail. |
 | Fireballs | `python3 facts/miners/fireballs.py --check` with optional `--checkout PATH` to Fireball Ledger. |
 | Given names | `python3 facts/miners/names.py --check` with optional `--checkout PATH` to Name Waves. |

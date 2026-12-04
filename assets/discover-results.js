@@ -14,9 +14,31 @@
   });
   if (!entries.length) return;
   for (const name of [...new Set(entries.map(e=>e.topic))].sort()) group.add(new Option(name,name));
-  let remaining=[], matches=[], previous=null;
+  const back = document.querySelector('#discover-back');
+  const surprise = document.querySelector('#discover-random');
+  const presets = [...form.querySelectorAll('[data-query]')];
+  let remaining=[], matches=[], previous=null, sets=[], position=-1;
+  function display() {
+    const {shown, left, random}=sets[position];
+    back.disabled=position===0;
+    surprise.hidden=!random;
+    if (random) surprise.href=random.a.getAttribute("href");
+    results.replaceChildren(...shown.map(e=>{
+      const li=document.createElement('li'), label=document.createElement('small');
+      label.textContent=e.topic==='Places to start' ? e.a.pathname.split('/')[1] : e.tool;
+      li.append(label,e.a.cloneNode(true));
+      return li;
+    }));
+    status.textContent=matches.length ?
+      matches.length+' examples · Set '+(position+1)+(left?'':' · End of this selection') :
+      'No matching examples. Try Everything or clear a filter.';
+    const more=form.querySelector('button[type=submit]');
+    more.hidden=back.hidden=matches.length<=4;
+    more.textContent=left?'Next examples':'Shuffle again';
+  }
   function deal() {
-    if (!remaining.length) remaining=matches.slice();
+    if (position+1<sets.length) { position++; display(); return; }
+    if (!remaining.length) { remaining=matches.slice(); sets=[]; }
     const shown=[];
     while (remaining.length && shown.length<4) {
       // Rotate tools so large result collections do not fill every suggestion.
@@ -31,23 +53,21 @@
       shown.push(item);
     }
     previous=shown[0];
-    results.replaceChildren(...shown.map(e=>{
-      const li=document.createElement('li'), label=document.createElement('small');
-      label.textContent=e.topic==='Places to start' ? e.a.pathname : e.tool;
-      li.append(e.a.cloneNode(true),document.createElement('br'),label);
-      return li;
-    }));
-    status.textContent=matches.length ?
-      'Showing '+shown.length+' of '+matches.length+' matching links. '+(remaining.length?'':'You’ve reached the end of this selection.') :
-      'No matching links. Try a shorter search or choose all subjects.';
-    form.querySelector('button[type=submit]').disabled=matches.length<=4;
+    const pool=remaining.length ? remaining : shown;
+    sets.push({shown,left:remaining.length,random:pool[Math.floor(Math.random()*pool.length)]});
+    position=sets.length-1;
+    display();
   }
   function filter() {
-    const words=norm(query.value.trim()).split(/\s+/);
+    const term=norm(query.value.trim());
+    const words=term.split(/\s+/);
     matches=entries.filter(e=>(!group.value||group.value===e.topic)&&words.every(w=>e.terms.includes(w)));
-    remaining=[];
+    for (const button of presets) button.setAttribute('aria-pressed',String(!group.value&&norm(button.dataset.query)===term));
+    remaining=[]; sets=[]; position=-1;
     deal();
   }
+  back.onclick=()=>{if(position>0){position--;display();}};
+  for (const button of presets) button.onclick=()=>{group.value='';query.value=button.dataset.query;filter();};
   form.onsubmit=e=>{e.preventDefault();deal();};
   form.onreset=e=>{e.preventDefault();group.value='';query.value='';filter();};
   group.onchange=query.oninput=filter;

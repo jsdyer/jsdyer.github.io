@@ -5,18 +5,35 @@
 <body><a class="skip" href="#main">Skip to results</a><header><div class="bar"><a class="brand" href="/">CoolCode.ca</a>
 <nav><a href="/#workbench">All tools</a><a href="/connections/">Public data connections</a> <a href="/ask/">Ask the Record</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a></nav></div></header>
 <main id="main"><h1>Data results and worked examples</h1>
-<p>Look up a place, a record or a published measurement. Each collection links its results to the underlying sources.</p>
-<section id="discover"><h2>Try a result</h2>
-<p>Open a real example, then change the place, date or subject. Try Halifax, internet, astronomy or any other keyword.</p>
+<p>Pick a question or open a record. Each example gives you a place to start and a source to check.</p>
+<section id="discover"><h2>What are you curious about?</h2>
 <form id="discover-controls" hidden>
+<div class="actions" id="discover-topics" aria-label="Quick searches" role="group">
+<button type="button" data-query="">Everything</button>
+<button type="button" data-query="Halifax">Halifax</button>
+<button type="button" data-query="Langley">Langley</button>
+<button type="button" data-query="internet">Internet</button>
+<button type="button" data-query="salmon">Salmon</button>
+<button type="button" data-query="federal">Federal records</button>
+<button type="button" data-query="planet">Planets</button>
+<button type="button" data-query="weather">Weather</button>
+</div>
 <div class="lineups"><label>Subject <select id="discover-group"><option value="">All subjects</option></select></label>
 <label>Search examples <input type="search" id="discover-query" style="width:100%"></label></div>
-<div class="actions"><button type="submit">Show another set</button><button type="reset">Start over</button></div>
+<div class="actions"><button type="submit">Show four more</button><button type="button" id="discover-back" disabled>Previous set</button><a id="discover-random">Open a surprise</a></div>
 <p id="discover-status" role="status"></p><ul id="discover-results"></ul>
+<div class="actions"><button type="reset">Clear filters</button></div>
 </form>
 <noscript>Browse the examples by subject below.</noscript></section>
 <section id="guided-starts"><h2>Places to start</h2>
 <ul>
+<li><a href="/salmonlines/rankings/">Which rivers recorded the most spawning salmon?</a></li>
+<li><a href="/canadaanalytics/trends/linux/">How quickly is Linux traffic growing on Canada.ca?</a></li>
+<li><a href="/oicdiary/examples/">Read six decisions by the Canadian cabinet</a></li>
+<li><a href="/researchledger/browse/">Follow a Canadian study from a paper to its funder</a></li>
+<li><a href="/masspeaks/?view=z">Find the Z boson peak in CERN collision data</a></li>
+<li><a href="/cancon-atlas/mixed-decisions/">Why can two recordings with the same artist and title have different Canadian content labels?</a></li>
+<li><a href="/pipeda-findings/cases/loyalty-cards/">Explore privacy complaints about loyalty cards</a></li>
 <li><a href="/contractpatterns/#q=Adobe">Find Adobe licences sold under other suppliers’ names</a></li>
 <li><a href="/govtrackercensus/">See which services government homepages contacted</a></li>
 <li><a href="/govdatagaps/">Check which watched federal downloads supply CoolCode tools</a></li>

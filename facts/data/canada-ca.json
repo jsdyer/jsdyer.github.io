@@ -1,0 +1,298 @@
+[
+  {
+    "id": "canada-ca-linux",
+    "topic": "Canada.ca traffic",
+    "title": "Linux traffic more than doubled",
+    "fact": "Canada.ca visits classified as GNU/Linux rose from 1,238,232 in November 2025 to 2,748,923 in November 2026. All visits rose 8.2%.",
+    "question": "How much did Canada.ca visits classified as GNU/Linux grow between November 2025 and November 2026?",
+    "answer": "122%",
+    "options": [
+      "22%",
+      "8%",
+      "122%",
+      "36%"
+    ],
+    "method": "Divide each November change by its 2025 count. GNU/Linux accounted for 1.41% of visits in the first month and 2.88% in the second. This describes traffic to these sites. The same person can visit repeatedly. Traffic classifications can include automated requests.",
+    "evidence": [
+      {
+        "label": "GNU/Linux · 2025-11",
+        "value": "1,238,232 · Operating System Type - Top 15 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux#chart-title"
+      },
+      {
+        "label": "GNU/Linux · 2026-11",
+        "value": "2,748,923 · Operating System Type - Top 15 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux#chart-title"
+      },
+      {
+        "label": "Visits · 2025-11",
+        "value": "88,128,269 · Monthly metrics",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Monthly+metrics&label=Visits#chart-title"
+      },
+      {
+        "label": "Visits · 2026-11",
+        "value": "95,367,279 · Monthly metrics",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Monthly+metrics&label=Visits#chart-title"
+      }
+    ],
+    "record": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&index=1&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux&group2=Monthly+metrics&label2=Visits#chart-title",
+    "source": "https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Canada.ca monthly report, December 2023 to November 2026. Source updated 2026-12-02. The saved extract preserves these rows as the live window moves.",
+    "input": "/facts/inputs/canada-ca-2026-11.json"
+  },
+  {
+    "id": "canada-ca-linux-year",
+    "topic": "Canada.ca traffic",
+    "title": "Does the increase hold over a whole year?",
+    "fact": "Canada.ca recorded 20,280,889 GNU/Linux visits in the year ending November 2026, up 36.1% from the preceding 12 months.",
+    "question": "How many GNU/Linux visits did Canada.ca record from December 2025 through November 2026?",
+    "answer": "20.3 million",
+    "options": [
+      "2.7 million",
+      "40.6 million",
+      "14.9 million",
+      "20.3 million"
+    ],
+    "method": "Sum the twelve monthly counts on each side of December 2025. The annual increase is smaller than the November-to-November increase. The same person can visit repeatedly. Traffic classifications can include automated requests.",
+    "evidence": [
+      {
+        "label": "GNU/Linux · Dec 2024 to Nov 2025",
+        "value": "14,896,982 · Operating System Type - Top 15 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux#chart-title"
+      },
+      {
+        "label": "GNU/Linux · Dec 2025 to Nov 2026",
+        "value": "20,280,889 · Operating System Type - Top 15 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux#chart-title"
+      }
+    ],
+    "record": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux#chart-title",
+    "source": "https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Canada.ca monthly report, December 2023 to November 2026. Source updated 2026-12-02. The saved extract preserves these rows as the live window moves.",
+    "input": "/facts/inputs/canada-ca-2026-11.json"
+  },
+  {
+    "id": "canada-ca-devices",
+    "topic": "Canada.ca traffic",
+    "title": "A close finish for mobile and desktop",
+    "fact": "Canada.ca logged over 615 million visits each for mobile and desktop in the year ending November 2026. Mobile led by just 356,998.",
+    "question": "Which device category led Canada.ca visits over the year ending November 2026, and by roughly how much?",
+    "answer": "Mobile by 357,000",
+    "options": [
+      "Mobile by 12 million",
+      "Mobile by 357,000",
+      "Desktop by 357,000",
+      "Desktop by 12 million"
+    ],
+    "method": "Add the twelve monthly mobile counts and subtract the corresponding desktop total. Other device classifications can fall outside these two rows. The same person can visit repeatedly. Traffic classifications can include automated requests.",
+    "evidence": [
+      {
+        "label": "mobile · Dec 2024 to Nov 2025",
+        "value": "628,614,416 · Device Type · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Device+Type+%C2%B7+Visits&label=mobile#chart-title"
+      },
+      {
+        "label": "mobile · Dec 2025 to Nov 2026",
+        "value": "616,046,156 · Device Type · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Device+Type+%C2%B7+Visits&label=mobile#chart-title"
+      },
+      {
+        "label": "desktop · Dec 2024 to Nov 2025",
+        "value": "613,208,279 · Device Type · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Device+Type+%C2%B7+Visits&label=desktop#chart-title"
+      },
+      {
+        "label": "desktop · Dec 2025 to Nov 2026",
+        "value": "615,689,158 · Device Type · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Device+Type+%C2%B7+Visits&label=desktop#chart-title"
+      }
+    ],
+    "record": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Device+Type+%C2%B7+Visits&label=mobile&group2=Device+Type+%C2%B7+Visits&label2=desktop#chart-title",
+    "source": "https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Canada.ca monthly report, December 2023 to November 2026. Source updated 2026-12-02. The saved extract preserves these rows as the live window moves.",
+    "input": "/facts/inputs/canada-ca-2026-11.json"
+  },
+  {
+    "id": "canada-ca-peak",
+    "topic": "Canada.ca traffic",
+    "title": "The busiest month",
+    "fact": "April 2025 brought 156,356,638 visits to Canada.ca, the most in any month from December 2023 through November 2026.",
+    "question": "Which month had the most Canada.ca visits between December 2023 and November 2026?",
+    "answer": "April 2025",
+    "options": [
+      "March 2024",
+      "July 2025",
+      "November 2026",
+      "April 2025"
+    ],
+    "method": "Rank the 36 monthly counts. The two largest are shown here. The report alone cannot explain the peak. The same person can visit repeatedly. Traffic classifications can include automated requests.",
+    "evidence": [
+      {
+        "label": "Visits · 2025-04",
+        "value": "156,356,638 · Monthly metrics",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2023-12&to=2026-11&group=Monthly+metrics&label=Visits#chart-title"
+      },
+      {
+        "label": "Visits · 2024-04",
+        "value": "141,449,209 · Monthly metrics",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2023-12&to=2026-11&group=Monthly+metrics&label=Visits#chart-title"
+      }
+    ],
+    "record": "https://coolcode.ca/canadaanalytics/?from=2023-12&to=2026-11&group=Monthly+metrics&label=Visits#chart-title",
+    "source": "https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Canada.ca monthly report, December 2023 to November 2026. Source updated 2026-12-02. The saved extract preserves these rows as the live window moves.",
+    "input": "/facts/inputs/canada-ca-2026-11.json"
+  },
+  {
+    "id": "canada-ca-netscape",
+    "topic": "Canada.ca traffic",
+    "title": "An old browser name still appears",
+    "fact": "Canada.ca classified 113 visits as Netscape in the year ending November 2026. A browser label alone cannot confirm which software made a request.",
+    "question": "Which legacy browser label accounted for 113 Canada.ca visits in the year ending November 2026?",
+    "answer": "Netscape",
+    "options": [
+      "Lynx",
+      "Netscape",
+      "Mosaic",
+      "Camino"
+    ],
+    "method": "Sum the monthly Netscape row. Browser identifiers can be imitated or misclassified. The same person can visit repeatedly. Traffic classifications can include automated requests.",
+    "evidence": [
+      {
+        "label": "Netscape · Dec 2024 to Nov 2025",
+        "value": "94 · Browser Type - Top 25 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Browser+Type+-+Top+25+%C2%B7+Visits&label=Netscape#chart-title"
+      },
+      {
+        "label": "Netscape · Dec 2025 to Nov 2026",
+        "value": "113 · Browser Type - Top 25 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Browser+Type+-+Top+25+%C2%B7+Visits&label=Netscape#chart-title"
+      }
+    ],
+    "record": "https://coolcode.ca/canadaanalytics/?from=2024-12&to=2026-11&group=Browser+Type+-+Top+25+%C2%B7+Visits&label=Netscape#chart-title",
+    "source": "https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Canada.ca monthly report, December 2023 to November 2026. Source updated 2026-12-02. The saved extract preserves these rows as the live window moves.",
+    "input": "/facts/inputs/canada-ca-2026-11.json"
+  },
+  {
+    "id": "canada-ca-chrome",
+    "topic": "Canada.ca traffic",
+    "title": "Linux and Chrome OS",
+    "fact": "In November 2026, Canada.ca recorded 3.1 GNU/Linux visits for every Chrome OS visit.",
+    "question": "In November 2026, roughly how many GNU/Linux visits did Canada.ca record per Chrome OS visit?",
+    "answer": "3.1",
+    "options": [
+      "1.0",
+      "3.1",
+      "0.3",
+      "8.2"
+    ],
+    "method": "Divide the two operating system counts for the same month. The publisher lists these categories separately. The same person can visit repeatedly. Traffic classifications can include automated requests.",
+    "evidence": [
+      {
+        "label": "GNU/Linux · 2025-11",
+        "value": "1,238,232 · Operating System Type - Top 15 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux#chart-title"
+      },
+      {
+        "label": "GNU/Linux · 2026-11",
+        "value": "2,748,923 · Operating System Type - Top 15 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux#chart-title"
+      },
+      {
+        "label": "Chrome OS · 2025-11",
+        "value": "944,635 · Operating System Type - Top 15 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=Chrome+OS#chart-title"
+      },
+      {
+        "label": "Chrome OS · 2026-11",
+        "value": "897,895 · Operating System Type - Top 15 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=Chrome+OS#chart-title"
+      }
+    ],
+    "record": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Operating+System+Type+-+Top+15+%C2%B7+Visits&label=GNU%2FLinux&group2=Operating+System+Type+-+Top+15+%C2%B7+Visits&label2=Chrome+OS#chart-title",
+    "source": "https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Canada.ca monthly report, December 2023 to November 2026. Source updated 2026-12-02. The saved extract preserves these rows as the live window moves.",
+    "input": "/facts/inputs/canada-ca-2026-11.json"
+  },
+  {
+    "id": "canada-ca-search",
+    "topic": "Canada.ca traffic",
+    "title": "More visits, fewer searches",
+    "fact": "Canada.ca visits rose between November 2025 and November 2026 while recorded site searches fell by 305,990.",
+    "question": "As Canada.ca visits grew between November 2025 and November 2026, what happened to recorded site searches?",
+    "answer": "Fell by about 306,000",
+    "options": [
+      "Rose by about 306,000",
+      "Fell by about 306,000",
+      "Doubled",
+      "Stayed unchanged"
+    ],
+    "method": "Subtract November 2026 search events from November 2025 search events. A single visit can contain several searches. The same person can visit repeatedly. Traffic classifications can include automated requests.",
+    "evidence": [
+      {
+        "label": "Site Search (e50) · 2025-11",
+        "value": "2,266,620 · Monthly metrics",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Monthly+metrics&label=Site+Search+%28e50%29#chart-title"
+      },
+      {
+        "label": "Site Search (e50) · 2026-11",
+        "value": "1,960,630 · Monthly metrics",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Monthly+metrics&label=Site+Search+%28e50%29#chart-title"
+      },
+      {
+        "label": "Visits · 2025-11",
+        "value": "88,128,269 · Monthly metrics",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Monthly+metrics&label=Visits#chart-title"
+      },
+      {
+        "label": "Visits · 2026-11",
+        "value": "95,367,279 · Monthly metrics",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Monthly+metrics&label=Visits#chart-title"
+      }
+    ],
+    "record": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&index=1&group=Monthly+metrics&label=Site+Search+%28e50%29&group2=Monthly+metrics&label2=Visits#chart-title",
+    "source": "https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Canada.ca monthly report, December 2023 to November 2026. Source updated 2026-12-02. The saved extract preserves these rows as the live window moves.",
+    "input": "/facts/inputs/canada-ca-2026-11.json"
+  },
+  {
+    "id": "canada-ca-reddit",
+    "topic": "Canada.ca traffic",
+    "title": "Arriving from Reddit",
+    "fact": "Canada.ca visits attributed to reddit.com rose from 13,680 in November 2025 to 56,706 in November 2026.",
+    "question": "By what factor did Canada.ca visits attributed to reddit.com change from November 2025 to November 2026?",
+    "answer": "4.1 times as many",
+    "options": [
+      "Half as many",
+      "Ten times as many",
+      "Twice as many",
+      "4.1 times as many"
+    ],
+    "method": "Divide the later count by the earlier count in the referring domain table. Referrer information can be missing. The same person can visit repeatedly. Traffic classifications can include automated requests.",
+    "evidence": [
+      {
+        "label": "reddit.com · 2025-11",
+        "value": "13,680 · Referring Domain - Top 100 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Referring+Domain+-+Top+100+%C2%B7+Visits&label=reddit.com#chart-title"
+      },
+      {
+        "label": "reddit.com · 2026-11",
+        "value": "56,706 · Referring Domain - Top 100 · Visits",
+        "url": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Referring+Domain+-+Top+100+%C2%B7+Visits&label=reddit.com#chart-title"
+      }
+    ],
+    "record": "https://coolcode.ca/canadaanalytics/?from=2025-11&to=2026-11&group=Referring+Domain+-+Top+100+%C2%B7+Visits&label=reddit.com#chart-title",
+    "source": "https://open.canada.ca/data/en/dataset/477da0bc-a3f8-4054-b7be-3a27a575f413",
+    "publisher": "Employment and Social Development Canada",
+    "snapshot": "Canada.ca monthly report, December 2023 to November 2026. Source updated 2026-12-02. The saved extract preserves these rows as the live window moves.",
+    "input": "/facts/inputs/canada-ca-2026-11.json"
+  }
+]

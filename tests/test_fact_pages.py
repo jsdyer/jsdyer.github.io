@@ -2,6 +2,7 @@ from html import escape
 import gzip
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -70,6 +71,16 @@ class FactPagesTest(unittest.TestCase):
             with self.subTest(ids=ids), self.assertRaisesRegex(ValueError, error):
                 self.selection.write_text(json.dumps(ids))
                 discovery_feed(self.root, bank)
+
+    def test_canada_traffic_facts_reproduce_from_dated_extract(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, root / "facts/miners/canada-ca.py", "--check"], check=True)
+        rows = json.loads((root / "facts/data/canada-ca.json").read_text())
+        linux = next(row for row in rows if row["id"] == "canada-ca-linux")
+        self.assertEqual(linux["answer"], "122%")
+        self.assertIn("label=GNU%2FLinux", linux["record"])
+        self.assertIn("from=2025-11", linux["record"])
+        self.assertIn("to=2026-11", linux["record"])
 
     def test_published_discovery_feed_is_small_and_links_to_exact_evidence(self):
         root = Path(__file__).resolve().parents[1]

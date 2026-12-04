@@ -16,6 +16,17 @@ empty footer list to hide that navigation, or add a catalogue ID to excludeTools
 to leave that tool's layout alone. Existing tool-specific headers, footers and
 handwritten commitments remain under their own repositories' control.
 
+## Give a tool a starting example
+
+Put a concrete worked record first in the tool’s `use_cases` in `data/tools.json`.
+Choose a title that tells someone what they will see. The build writes each tool’s
+links to its own small `/assets/examples/TOOL.json`, appending its result directory
+when present. On a plain tool landing page the shared notice shows a direct link
+and cycles through additional choices. The request stays on CoolCode, omits
+credentials and the referrer, and carries no visitor input. Deep links and record
+pages keep their own context. Where a connection policy prevents the file from
+loading, the tool still works and its examples remain available in `/results/`.
+
 ## Choose discoveries
 
 Edit [the reviewed IDs](../facts/discovery-ids.json) to add or retire a card.

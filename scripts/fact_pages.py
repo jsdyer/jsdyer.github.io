@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "canada-ca": "Follow Linux traffic, compare mobile and desktop visits and find old browser names in Canada.ca’s monthly reports.",
     "hansard": "Count words in the English House of Commons debates across the 2025 federal election.",
     "forecast": "Compare saved temperature predictions with airport thermometers by time of day and hours ahead.",
     "wrecks": "Read Nova Scotia marine heritage records for clues about cargo, destinations and vessels that ran into trouble on the same day.",
@@ -49,6 +50,7 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 TOPIC_STARTERS = {
+    "canada-ca": "canada-ca-linux",
     "hansard": "hansard-tariffs",
     "forecast": "forecast-halifax-lead",
     "bridges": "bridges-dillmans",

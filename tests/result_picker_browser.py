@@ -27,6 +27,15 @@ def check_picker(browser, url):
     assert len(first) == 4
     page.locator('#discover-controls button[type=submit]').click()
     assert first.isdisjoint(links.all_inner_texts())
+    second = links.all_inner_texts()
+    page.click('#discover-back')
+    assert set(links.all_inner_texts()) == first
+    page.click('#discover-controls button[type=submit]')
+    assert links.all_inner_texts() == second
+    for preset in page.locator('#discover-topics button').all():
+        preset.click()
+        assert links.count() and page.locator('#discover-random').get_attribute('href').startswith('/')
+        assert page.locator('#discover-back').is_disabled()
     page.fill('#discover-query','Adobe contracts')
     assert links.first.get_attribute('href') == '/connections/government-software/'
     page.fill('#discover-query','noresult12345678')

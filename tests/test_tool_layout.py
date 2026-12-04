@@ -50,6 +50,16 @@ class SharedLayout(unittest.TestCase):
         for folder in ("v2", "facts"):
             self.assertNotIn("tool-layout", (self.root / folder / "index.html").read_text())
 
+    def test_examples_are_scoped_to_one_tool_and_keep_catalogue_order(self):
+        (self.root / "data/tool-layout.json").write_text(json.dumps(self.settings))
+        tool = dict(id="sample", access="browser", url="/sample/",
+                    use_cases=[dict(title="A record", path="records/one/")],
+                    result_directory=dict(title="All records", path="records/"))
+        write_layout(self.root, self.root, [tool])
+        choices = json.loads((self.root / "assets/examples/sample.json").read_text())
+        self.assertEqual(choices, [["/sample/records/one/", "A record"], ["/sample/records/", "All records"]])
+        self.assertNotIn("A record", (self.root / "assets/tool-layout.js").read_text())
+
     def test_refuse_external_announcement(self):
         self.settings["announcement"] = {"label": "Example", "href": "//example.com"}
         with self.assertRaisesRegex(ValueError, "CoolCode path"):

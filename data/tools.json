@@ -2164,13 +2164,19 @@
   {
     "id": "canadaanalytics",
     "title": "Canada.ca Pulse",
-    "description": "Explore recent patterns in federal government website usage.",
+    "description": "Explore Canada.ca traffic trends, compare Linux and other operating systems, and rank changes in referrals, locations and page views.",
     "category": "explorers",
     "tags": [
       "government",
       "canada",
       "traffic",
-      "analytics"
+      "analytics",
+      "Linux",
+      "operating systems",
+      "referrals",
+      "website usage",
+      "devices",
+      "ChatGPT"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/canadaanalytics/",
@@ -2222,15 +2228,33 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose series and a date range, inspect monthly values, and optionally index each series to its first positive observation. Locally saved annotations can mark a service change; matching timing does not establish why traffic changed."
+      "note": "Start with a trend such as GNU/Linux visits. Compare the same month a year apart, then check whether the two full years tell a similar story. Open the chart to compare with total traffic, or rank changes by device, referral or location. Share a comparison link or download the monthly values. Counts describe recorded activity on Canada.ca. A visit can repeat, and the report cannot tell us why a number changed."
     },
     "sync_manifest": true,
-    "task_label": "Government of Canada Website Traffic"
+    "task_label": "Government of Canada Website Traffic",
+    "result_directory": {
+      "path": "trends/",
+      "title": "Monthly Canada.ca traffic trends and full-year comparisons"
+    },
+    "use_cases": [
+      {
+        "path": "trends/linux/",
+        "title": "How did GNU/Linux visits change compared with overall Canada.ca traffic?"
+      },
+      {
+        "path": "trends/chatgpt/",
+        "title": "How many Canada.ca visits came from chatgpt.com?"
+      },
+      {
+        "path": "trends/mobile/",
+        "title": "How do mobile and desktop visits compare?"
+      }
+    ]
   },
   {
     "id": "salmonlines",
     "title": "Salmon Lines",
-    "description": "Explore Pacific salmon returns by river and population. Compare four DFO spawning measures year by year and inspect the survey behind an estimate.",
+    "description": "Rank Pacific salmon returns by river, species and year. Compare peak or recent DFO estimates and open the survey behind each number.",
     "category": "explorers",
     "tags": [
       "British Columbia",
@@ -2240,7 +2264,8 @@
       "NuSEDS",
       "escapement",
       "spawning",
-      "Fraser"
+      "Fraser",
+      "salmon rankings"
     ],
     "icon": "activity",
     "url": "/salmonlines/",
@@ -2293,7 +2318,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Read the latest and preceding estimates for one river, population and measure. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
+      "note": "Rank salmon returns by species, subdistrict and year. Open a peak to inspect the survey, or sort a river’s seasons by estimate. Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Read the latest and preceding estimates for one river, population and measure. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
     },
     "data_date_badge": true,
     "dataset": {
@@ -2306,6 +2331,10 @@
       "title": "Pacific salmon returns by waterbody and population"
     },
     "use_cases": [
+      {
+        "path": "rankings/",
+        "title": "Which Pacific salmon populations had the largest recorded spawning estimates?"
+      },
       {
         "path": "series/46239-220/",
         "title": "Compare four DFO spawning measures for Adams River late sockeye"
@@ -6989,13 +7018,16 @@
   {
     "id": "masspeaks",
     "title": "Mass Peaks",
-    "description": "Find particle peaks by comparing pairs of muons with opposite and matching charges.",
+    "description": "Spot short-lived particles in 100,000 CERN collisions. Explore the J/ψ, Upsilon and Z peaks by comparing the masses of muon pairs.",
     "category": "explorers",
     "tags": [
       "CERN",
       "particle physics",
       "muons",
-      "science"
+      "science",
+      "CMS",
+      "invariant mass",
+      "histogram"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/masspeaks/",
@@ -7026,9 +7058,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select the J/ψ window, 0.10 GeV/c² bins and both charge selections. In the 3.00 to under 3.10 interval there are 4,512 opposite-charge and 558 same-charge pairs. Switch to percentages to compare each bin with its full charge sample."
+      "note": "Open the J/ψ peak and tap a neighbouring bar. From 2.90 to under 3.00 GeV/c² there are 1,081 opposite-charge pairs. The next interval jumps to 4,512 while same-charge pairs fall from 594 to 558. Try Upsilon or the Z boson to see subtler peaks. The chart link preserves the selected interval and scale."
     },
-    "task_label": "Muon Pair Mass Spectrum Explorer"
+    "task_label": "Find Particle Peaks in CERN Collision Data"
   },
   {
     "id": "airpair",
@@ -8364,14 +8396,17 @@
   {
     "id": "cancon-atlas",
     "title": "CanCon Atlas",
-    "description": "Find a recording in the CRTC music database and inspect its Canadian-content decision, language and release details.",
+    "description": "Explore Canadian music by decade, language or artist. Compare CRTC decisions for recordings with the same title, or open a random match.",
     "category": "media",
     "tags": [
       "Canada",
       "music",
       "MAPL",
       "radio",
-      "CRTC"
+      "CRTC",
+      "ISRC",
+      "recordings",
+      "Canadian content"
     ],
     "icon": "disc-3",
     "url": "/cancon-atlas/",
@@ -8410,9 +8445,16 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the October 2026 edition for Gord Bamford or paste an ISRC. The count shows matching selection rows. Browse different recordings of the same song and check each row’s Canadian-content status."
+      "note": "Choose Different decisions to find identical artist and title labels with both Yes and No CanCon rows. The comparison page groups recording codes, release dates and durations. Try French-language selections, narrow by decade and open a random match."
     },
-    "task_label": "Canadian Content Music Recording Lookup"
+    "task_label": "Canadian Content Music Recording Lookup",
+    "use_cases": [
+      {
+        "path": "mixed-decisions/",
+        "title": "Compare Canadian content decisions for the same artist and title"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "census-lens",
@@ -8875,7 +8917,7 @@
   {
     "id": "pipeda-findings",
     "title": "PIPEDA Findings",
-    "description": "Search published Canadian privacy investigations, compare issue-level findings and save citations to the original records.",
+    "description": "Explore Canadian privacy investigations about loyalty cards, tracking, AI and data breaches. Compare findings and save citations to original decisions.",
     "category": "explorers",
     "tags": [
       "privacy",
@@ -8883,7 +8925,11 @@
       "PIPEDA",
       "access",
       "consent",
-      "retention"
+      "retention",
+      "Privacy Commissioner",
+      "data breaches",
+      "surveillance",
+      "AI"
     ],
     "icon": "gavel",
     "url": "/pipeda-findings/",
@@ -8925,9 +8971,36 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search for Bell and open report 2026-003. Its access-response deadline, cellphone-log procedures and openness issue have separate conclusions. The record gives both the findings date and the publication date."
+      "note": "Start with Closing a loyalty account to read the Loblaw investigation alongside its later compliance letter. Each of six collections has a reading guide and opens a filtered set of original documents. Add a set to your reading list and export its citations."
     },
-    "task_label": "Canadian Privacy Investigation Search"
+    "task_label": "Canadian Privacy Investigation Search",
+    "use_cases": [
+      {
+        "path": "cases/loyalty-cards/",
+        "title": "What happened when a shopper tried to close a loyalty account?"
+      },
+      {
+        "path": "cases/tracking/",
+        "title": "Read privacy findings about tracking"
+      },
+      {
+        "path": "cases/images-and-voices/",
+        "title": "Explore complaints involving images and voices"
+      },
+      {
+        "path": "cases/breaches/",
+        "title": "Follow privacy breach investigations"
+      },
+      {
+        "path": "cases/ai/",
+        "title": "Explore artificial intelligence cases"
+      },
+      {
+        "path": "cases/different-outcomes/",
+        "title": "Compare investigations with different outcomes"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "title": "Grid Dark",
@@ -10302,13 +10375,19 @@
   {
     "id": "oicdiary",
     "title": "Order in Council Diary",
-    "description": "Search Canadian cabinet orders and explore Canada Gazette proposals, notices and published regulations by issue and part.",
+    "description": "Browse Canadian Orders in Council by topic, approval date, department or legal authority. Read real cabinet decisions and open the original orders.",
     "category": "explorers",
     "tags": [
       "oicdiary",
       "explorers",
       "public data",
-      "history"
+      "history",
+      "cabinet",
+      "Orders in Council",
+      "appointments",
+      "Canada Gazette",
+      "regulations",
+      "Privy Council"
     ],
     "icon": "history",
     "url": "/oicdiary/",
@@ -10317,7 +10396,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The weekly collection preserves current-year Orders in Council and indexes recent issues from the two official Gazette feeds.",
+      "detail": "Weekly Privy Council Office captures cover public orders approved in the collection year. A separate Canada Gazette index covers recent issues.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -10348,11 +10427,15 @@
       ]
     },
     "readme": {
-      "note": "Search a department, statute or subject and open the original order. The weekly diary identifies newly observed and changed entries. Approval date is separate from the date the order first appeared in our archive. Gazette Watch indexes the latest issues in each official RSS feed and selected tables of contents. Publication, consultation and effective dates have different meanings."
+      "note": "Open the Yukon cold wave example. The January event and the November approval have different dates. Choose the same legal authority to browse other emergencies. For a second route, open the railway repeal in the worked examples, then choose the same approval date to find the replacement rules. Topic shortcuts show counts within the selected capture. Choose a bar to narrow the list, or open a title for its summary, documents and a link to that order. The separate Gazette finder covers recent issues and selected tables of contents."
     },
     "sync_manifest": true,
     "task_label": "Canadian Orders in Council Search",
     "use_cases": [
+      {
+        "path": "examples/",
+        "title": "Explore six cabinet decisions, from disaster assistance to railway rules"
+      },
       {
         "path": "gazette/",
         "title": "Search Canada Gazette proposals and published instruments"
@@ -11102,7 +11185,7 @@
   {
     "id": "researchledger",
     "title": "Research Ledger",
-    "description": "Find a research paper by title, author or DOI. See who funded it, check for corrections and look for a free copy. Try a saved Canadian study.",
+    "description": "Browse Canadian research by topic or university. Follow shared awards and related papers, check for corrections and open copies, or search Crossref by title, author or DOI.",
     "category": "explorers",
     "tags": [
       "research",
@@ -11156,10 +11239,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the saved example to see a paper, its reported funders and an award number. For your own question, choose Find a paper in Crossref. Search by topic, title, author or DOI (the paper’s identifier). Select a result to check for a correction, look for a free copy or save a citation. A missing entry leaves the funding or correction history unknown. Citation counts are incomplete. Filter by recorded author affiliation for Dalhousie, Saint Mary’s Halifax, UBC or SFU; keep private saved searches and subscribe to the institution’s weekly sample RSS. Missing affiliation metadata remains unknown. Choose a recorded funder, then enter award text to find works with both on the same entry. Each work DOI counts once per funder. Funding amounts and undisclosed support remain unknown. Open a paper from the results to check its DOI in OpenAlex. Where available, follow the reported open location and see its version, host and licence. The five worked examples retain their own check date."
+      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Only a live search sends those terms to Crossref."
     },
     "task_label": "Research Paper, Funding and Update Search",
     "use_cases": [
+      {
+        "path": "browse/",
+        "title": "Browse Canadian research by topic, evidence and university"
+      },
       {
         "path": "funding-records/",
         "title": "Trace a research funder and award in Crossref"

@@ -45,3 +45,11 @@ small a:focus-visible { outline-color: #174724 }
 .updated { display: block; font: 13px/1.6 ui-monospace, monospace; text-decoration-thickness: 1px; }
 .updated:hover { color: #174724; }
 .updated:focus-visible { outline-color: #174724; }
+
+.examples { display:flex; align-items:center; gap:6px 12px; flex-wrap:wrap; padding:6px 0; margin-bottom:4px; border-bottom:1px solid #c7d1c4 }
+.examples a { flex:1 1 14rem; min-width:0; font-weight:600; color:#075745; padding:5px 0 }
+.examples button { border-color:#567267; min-height:40px }
+.examples button:hover { background:#dbe7d8 }
+.examples :focus-visible { outline-color:#174724 }
+.examples a:hover { color:#142f28 }
+@media (max-width:500px) { .examples a { flex-basis:100%; order:2 } .examples button { margin-left:auto } }

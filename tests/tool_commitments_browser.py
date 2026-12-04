@@ -15,6 +15,9 @@ def check_tool_commitments(browser, built):
         requests.append(path)
         if path in ("/", "/directory/"):
             return route.fulfill(path=built / path.lstrip("/") / "index.html", content_type="text/html")
+        if path == "/assets/examples/bankrates.json":
+            assert "referer" not in route.request.headers
+            return route.fulfill(path=built / path.lstrip("/"), content_type="application/json")
         if path == "/assets/tool-layout.js":
             return route.fulfill(path=built / "assets/tool-layout.js", content_type="text/javascript")
         if path == "/assets/tool-layout.css":
@@ -49,7 +52,18 @@ def check_tool_commitments(browser, built):
                 assert date_link.is_visible()
             else:
                 assert not date_link.count(), "A tool date must not look like a record update"
-            assert set(requests) == {path, "/assets/tool-metrics.js", "/assets/tool-layout.css"}
+            expected = {path, "/assets/tool-metrics.js", "/assets/tool-layout.css"}
+            example = page.locator('cc-notice .examples a')
+            if path == "/bankrates/":
+                expected.add("/assets/examples/bankrates.json")
+                example.wait_for()
+                first = example.get_attribute("href")
+                assert first.startswith("https://coolcode.ca/bankrates/")
+                page.get_by_role("button", name="Next example").press("Enter")
+                assert example.get_attribute("href") != first
+            else:
+                assert not example.count()
+            assert set(requests) == expected
         strip = page.locator("cc-discovery")
         if path == "/report/":
             assert not strip.count() and not page.locator("cc-links").count()

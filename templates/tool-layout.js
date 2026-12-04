@@ -75,6 +75,38 @@
       }
     }
   }
+  // Offer a concrete starting point on an unconfigured tool. A restrictive
+  // connection policy or a cached script must never interfere with the tool.
+  if (heading && settings.examples.includes(tools.indexOf(tool)) &&
+      [`/${tool}/`, `/${tool}/index.html`].includes(path) && !location.search && !location.hash) {
+    fetch('/assets/examples/' + tool + '.json', {credentials:'omit', referrerPolicy:'no-referrer'})
+      .then(r => r.ok ? r.json() : [])
+      .then(rows => {
+        const choices = rows.filter(([url, title]) => url.startsWith('/' + tool + '/') && title);
+        if (!choices.length || location.search || location.hash) return;
+        const holder = document.querySelector('cc-notice') || panel('cc-notice');
+        const box = element('div');
+        box.className = 'examples';
+        const example = element('a');
+        example.setAttribute('aria-live','polite');
+        let i = 0;
+        function show() {
+          const [url, title] = choices[i];
+          example.href = location.origin + url;
+          example.textContent = title + ' →';
+        }
+        show();
+        box.append(element('strong','Explore'), example);
+        if (choices.length > 1) {
+          const next = element('button','Next example');
+          next.type = 'button';
+          next.onclick = () => { i = (i + 1) % choices.length; show(); };
+          box.append(next);
+        }
+        holder.shadowRoot.prepend(box);
+        if (!holder.isConnected) heading.after(holder);
+      }).catch(() => {});
+  }
   if (isTool && settings.footer.length) {
     const bottom = panel('cc-links');
     const nav = element('nav');
