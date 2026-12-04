@@ -2500,7 +2500,7 @@
   {
     "id": "charityflows",
     "title": "Charity Flows",
-    "description": "Search Canadian charity filings from 2003 to 2025. Compare revenue, spending and assets, then follow gifts to other charities.",
+    "description": "Compare Canadian charity chapters or build your own group. Explore CRA filings from 2003 to 2025 and follow gifts between charities.",
     "category": "disclosures",
     "tags": [
       "cra",
@@ -2517,7 +2517,13 @@
       "historical filings",
       "foundation",
       "grants",
-      "T3010"
+      "T3010",
+      "RASC",
+      "astronomy",
+      "Ronald McDonald House",
+      "Alzheimer",
+      "food banks",
+      "chapter comparison"
     ],
     "icon": "hand-heart",
     "url": "/charityflows/",
@@ -2569,10 +2575,16 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Try CanadaHelps or a local foundation. Choose a bar to open that filing, then jump to gifts. The table and CSV show up to 40 entries per filing. Totals include all matched gifts."
+      "note": "Compare RASC centres or build a group of up to 40 charities. Choose a year and open any amount to see the filing. Individual gift tables show up to 40 entries per return. Totals include all matched gifts."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Charity Filings and Grant Search"
+    "task_label": "Canadian Charity Filings and Grant Search",
+    "use_cases": [
+      {
+        "title": "Compare RASC centres and other Canadian charity chapters",
+        "path": "groups/"
+      }
+    ]
   },
   {
     "id": "tariffxray",
@@ -8575,7 +8587,7 @@
   {
     "id": "ccts-ledger",
     "title": "CCTS Ledger",
-    "description": "Compare telecom providers across CCTS annual reports and examine the issues raised in an official workbook privately.",
+    "description": "See what Canadian telecom customers complained about by provider, province and service. Compare common issues, time to closure and resolution rates.",
     "category": "explorers",
     "tags": [
       "telecom",
@@ -8583,7 +8595,11 @@
       "CCTS",
       "provider",
       "Bell",
-      "TELUS"
+      "TELUS",
+      "wireless",
+      "billing",
+      "resolution time",
+      "telecom complaints"
     ],
     "icon": "messages-square",
     "url": "/ccts-ledger/",
@@ -8592,7 +8608,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "CCTS annual reports supply provider counts and outcome rates. Local files add the issue detail from its downloadable workbooks.",
+      "detail": "Annual CCTS workbooks supply issue and timing summaries. Compare ten leading providers per report or explore city records privately in your browser.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8607,7 +8623,7 @@
             ],
             "unit": "provider-year entries"
           },
-          "value": "2026-11-19",
+          "value": "2026-12-04",
           "count": 30
         },
         {
@@ -8625,7 +8641,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the separate Rogers and Shaw entries in 2023–24 with the combined Rogers/Shaw entry in 2024–25. Open a complaint issues workbook to filter by provider, province and service and count distinct complaints separately from issue rows."
+      "note": "Try wireless complaints in British Columbia. Pick TELUS and see which issues account for a larger share than across all providers. Then check how long complaints took to conclude nationwide or compare leading providers across years."
     },
     "task_label": "Canadian Telecom Complaint Statistics by Provider"
   },

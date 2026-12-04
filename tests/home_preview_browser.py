@@ -241,6 +241,8 @@ def check_tide_link(browser, base):
         notice = page.locator("#dd-tides .chs-notice")
         assert not guide.evaluate("el => el.open")
         assert notice.is_visible() and "His Majesty" in notice.inner_text()
+        assert "By Jeffrey Dyer" in page.locator("#dd-tides .dd-proof-links").inner_text()
+        assert "made by or for the User Jeffrey Dyer and contains" in notice.locator("q").inner_text()
         assert notice.locator("a").first.get_attribute("href").endswith("/licence-agreement")
         guide.locator("summary").click()
         assert guide.locator("p").first.is_visible()
