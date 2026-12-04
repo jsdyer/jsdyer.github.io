@@ -1,0 +1,128 @@
+[
+  {
+    "id": "hansard-tariffs",
+    "title": "Tariffs across two Parliaments",
+    "fact": "Canada’s English Hansard used “tariff” or “tariffs” 396 times in the 50 House sittings before March 4, 2025 and 1,214 times in the next 50.",
+    "method": "Count exact matches in the English edition, including translations. Divide the total by all indexed words in each window and multiply by 10,000. The 50 Canadian House sittings before March 4, 2025 end December 17, 2024. The next 50 start May 26, 2025, after an election. Mentions can repeat in one speech and the counts cannot establish a cause.",
+    "question": "How often did “tariff” or “tariffs” appear in the English debates of Canada’s first 50 House sittings after March 4, 2025?",
+    "answer": "1,214",
+    "options": [
+      "2,428",
+      "794",
+      "396",
+      "1,214"
+    ],
+    "evidence": [
+      {
+        "label": "2024-09-24 to 2024-12-17",
+        "value": "396 mentions in 2,955,670 words · 1.34 per 10,000",
+        "url": "https://coolcode.ca/hansardlines/history/tariffs/"
+      },
+      {
+        "label": "Read an example",
+        "value": "2024-09-24",
+        "url": "https://www.ourcommons.ca/DocumentViewer/en/44-1/house/sitting-342/hansard#Int-12875068"
+      },
+      {
+        "label": "2025-05-26 to 2025-11-04",
+        "value": "1,214 mentions in 2,934,688 words · 4.14 per 10,000",
+        "url": "https://coolcode.ca/hansardlines/history/tariffs/"
+      },
+      {
+        "label": "Read an example",
+        "value": "2025-05-27",
+        "url": "https://www.ourcommons.ca/DocumentViewer/en/45-1/house/sitting-2/hansard#Int-13077979"
+      }
+    ],
+    "topic": "House of Commons debates",
+    "record": "https://coolcode.ca/hansardlines/history/tariffs/",
+    "source": "https://www.ourcommons.ca/en/parliamentary-business",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "Hansard Lines · English debates · December 4, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/hansardlines/fd50458e1cbab2df561ec24747e6f71185f44326/web/data/history.json"
+  },
+  {
+    "id": "hansard-trade-war",
+    "title": "Two words in the Commons",
+    "fact": "“Trade war” appeared 4 times in Canada’s English Hansard in the 50 House sittings before March 4, 2025 and 92 times in the next 50.",
+    "method": "Count exact matches in the English edition, including translations. Divide the total by all indexed words in each window and multiply by 10,000. The 50 Canadian House sittings before March 4, 2025 end December 17, 2024. The next 50 start May 26, 2025, after an election. Mentions can repeat in one speech and the counts cannot establish a cause.",
+    "question": "How often did “trade war” appear in Canada’s English Hansard in the first 50 House sittings after March 4, 2025?",
+    "answer": "92",
+    "options": [
+      "184",
+      "92",
+      "4",
+      "23"
+    ],
+    "evidence": [
+      {
+        "label": "2024-09-24 to 2024-12-17",
+        "value": "4 mentions in 2,955,670 words · 0.01 per 10,000",
+        "url": "https://coolcode.ca/hansardlines/history/trade-war/"
+      },
+      {
+        "label": "Read an example",
+        "value": "2024-11-26",
+        "url": "https://www.ourcommons.ca/DocumentViewer/en/44-1/house/sitting-376/hansard#Int-13017270"
+      },
+      {
+        "label": "2025-05-26 to 2025-11-04",
+        "value": "92 mentions in 2,934,688 words · 0.31 per 10,000",
+        "url": "https://coolcode.ca/hansardlines/history/trade-war/"
+      },
+      {
+        "label": "Read an example",
+        "value": "2025-05-26",
+        "url": "https://www.ourcommons.ca/DocumentViewer/en/45-1/house/sitting-1/hansard#Int-13077740"
+      }
+    ],
+    "topic": "House of Commons debates",
+    "record": "https://coolcode.ca/hansardlines/history/trade-war/",
+    "source": "https://www.ourcommons.ca/en/parliamentary-business",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "Hansard Lines · English debates · December 4, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/hansardlines/fd50458e1cbab2df561ec24747e6f71185f44326/web/data/history.json"
+  },
+  {
+    "id": "hansard-ferries",
+    "title": "Ferries in the parliamentary record",
+    "fact": "Canada’s English Hansard used the word “ferries” 2 times in the last 50 House sittings of 2024 and 84 times in the first 50 of 2025.",
+    "method": "Count exact matches in the English edition, including translations. Divide the total by all indexed words in each window and multiply by 10,000. The 50 Canadian House sittings before March 4, 2025 end December 17, 2024. The next 50 start May 26, 2025, after an election. Mentions can repeat in one speech and the counts cannot establish a cause.",
+    "question": "How many times did the plural “ferries” appear in Canada’s English Hansard in the first 50 House sittings of 2025?",
+    "answer": "84",
+    "options": [
+      "16",
+      "42",
+      "84",
+      "2"
+    ],
+    "evidence": [
+      {
+        "label": "2024-09-24 to 2024-12-17",
+        "value": "2 mentions in 2,955,670 words · 0.01 per 10,000",
+        "url": "https://coolcode.ca/hansardlines/history/ferries/"
+      },
+      {
+        "label": "Read an example",
+        "value": "2024-10-11",
+        "url": "https://www.ourcommons.ca/DocumentViewer/en/44-1/house/sitting-354/hansard#Int-12927293"
+      },
+      {
+        "label": "2025-05-26 to 2025-11-04",
+        "value": "84 mentions in 2,934,688 words · 0.29 per 10,000",
+        "url": "https://coolcode.ca/hansardlines/history/ferries/"
+      },
+      {
+        "label": "Read an example",
+        "value": "2025-06-02",
+        "url": "https://www.ourcommons.ca/DocumentViewer/en/45-1/house/sitting-6/hansard#Int-13080609"
+      }
+    ],
+    "topic": "House of Commons debates",
+    "record": "https://coolcode.ca/hansardlines/history/ferries/",
+    "source": "https://www.ourcommons.ca/en/parliamentary-business",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "Hansard Lines · English debates · December 4, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/hansardlines/fd50458e1cbab2df561ec24747e6f71185f44326/web/data/history.json"
+  }
+]

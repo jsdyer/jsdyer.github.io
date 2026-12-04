@@ -29,7 +29,7 @@
     "source": "https://open.toronto.ca/dataset/public-art/",
     "publisher": "City of Toronto · Open Government Licence – Toronto",
     "snapshot": "Public Art Atlas · Toronto municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
-    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/toronto.json"
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/toronto.json"
   },
   {
     "id": "publicart-royal-fountains",
@@ -61,7 +61,7 @@
     "source": "https://opendata.vancouver.ca/explore/dataset/public-art/",
     "publisher": "City of Vancouver",
     "snapshot": "Public Art Atlas · Vancouver municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
-    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/vancouver.json"
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/vancouver.json"
   },
   {
     "id": "publicart-epp",
@@ -93,7 +93,7 @@
     "source": "https://www.saskatoon.ca/community-culture-heritage/arts-grants/public-art",
     "publisher": "City of Saskatoon",
     "snapshot": "Public Art Atlas · Saskatoon municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
-    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/saskatoon.json"
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/saskatoon.json"
   },
   {
     "id": "publicart-borduas",
@@ -145,7 +145,7 @@
     "source": "https://www.donneesquebec.ca/recherche/fr/dataset/vmtl-art-public-information-sur-les-oeuvres-de-la-collection-municipale",
     "publisher": "City of Montréal",
     "snapshot": "Public Art Atlas · Montréal municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
-    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/montreal.json"
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/montreal.json"
   },
   {
     "id": "publicart-beaverbrook",
@@ -182,6 +182,159 @@
     "source": "https://fredericton.maps.arcgis.com/home/item.html?id=74aaf7d94ab046aab94294a0096b2c50",
     "publisher": "City of Fredericton",
     "snapshot": "Public Art Atlas · Fredericton municipal catalogue retrieved 2026-12-02. Locations, credits and dates follow the city’s records for this edition.",
-    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/01c6d2832cae7313271b72082f751d0cfc0f54dc/web/data/fredericton.json"
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/fredericton.json"
+  },
+  {
+    "id": "publicart-victoria-hands",
+    "title": "A clock’s worth of sculptures",
+    "fact": "A canoe paddle, a railway spike and a tea cup turn up in Crystal Przybille’s Hands of Time, a series of 12 bronze sculptures in Victoria.",
+    "method": "Count records by project. Two titles omit the project name, so a search confined to titles would miss them.",
+    "question": "How many sculptures does Victoria list in the Hands of Time anniversary project?",
+    "answer": "12",
+    "options": [
+      "24",
+      "150",
+      "6",
+      "12"
+    ],
+    "evidence": [
+      {
+        "label": "Project records",
+        "value": "12",
+        "url": "https://coolcode.ca/publicartatlas/?area=Victoria&q=Hands+of+Time"
+      },
+      {
+        "label": "Carving a Canoe Paddle",
+        "value": "Crystal Przybille",
+        "url": "https://coolcode.ca/publicartatlas/?area=Victoria&q=Carving+a+Canoe+Paddle"
+      },
+      {
+        "label": "Hands of Time: Holding a Railway Spike",
+        "value": "Crystal Przybille",
+        "url": "https://coolcode.ca/publicartatlas/?area=Victoria&q=Hands+of+Time%3A+Holding+a+Railway+Spike"
+      },
+      {
+        "label": "Hands of Time: Raising a Tea Cup",
+        "value": "Crystal Przybille",
+        "url": "https://coolcode.ca/publicartatlas/?area=Victoria&q=Hands+of+Time%3A+Raising+a+Tea+Cup"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Victoria&q=Hands+of+Time",
+    "source": "https://www.arcgis.com/home/item.html?id=12f130943db54a67a97530270e5e4836",
+    "publisher": "City of Victoria",
+    "snapshot": "Public Art Atlas · Victoria municipal catalogue retrieved 2026-12-04. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/victoria.json"
+  },
+  {
+    "id": "publicart-ottawa-racks",
+    "title": "Art you could lock a bike to",
+    "fact": "Ottawa’s historical inventory lists 30 public art bike rack records on Bank Street North. 28 say Untitled. The others are Re-cycle and Rideau Canal Skaters.",
+    "method": "Keep the Bank Street North bicycle rack records and count each title suffix. These are historical entries. Current sites may differ.",
+    "question": "Alongside Re-cycle, which named work appears among Ottawa’s Bank Street North public art bicycle racks?",
+    "answer": "Rideau Canal Skaters",
+    "options": [
+      "Capital Wheels",
+      "Rideau Canal Skaters",
+      "Parliament Hill",
+      "Changing of the Guard"
+    ],
+    "evidence": [
+      {
+        "label": "Re-cycle",
+        "value": "1 records",
+        "url": "https://coolcode.ca/publicartatlas/?area=Ottawa&q=Bank+Street+North%2C+Public+Art+Bicycle+Racks%3A+Re-cycle"
+      },
+      {
+        "label": "Rideau Canal Skaters",
+        "value": "1 records",
+        "url": "https://coolcode.ca/publicartatlas/?area=Ottawa&q=Bank+Street+North%2C+Public+Art+Bicycle+Racks%3A+Rideau+Canal+Skaters"
+      },
+      {
+        "label": "Untitled",
+        "value": "28 records",
+        "url": "https://coolcode.ca/publicartatlas/?area=Ottawa&q=Bank+Street+North%2C+Public+Art+Bicycle+Racks%3A+Untitled"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Ottawa&q=Bank+Street",
+    "source": "https://www.arcgis.com/home/item.html?id=aa10265146544486afff07961ee95356",
+    "publisher": "City of Ottawa",
+    "snapshot": "Public Art Atlas · Ottawa municipal catalogue retrieved 2026-12-04. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/ottawa.json"
+  },
+  {
+    "id": "publicart-surrey-harmony",
+    "title": "Two places to find Harmony",
+    "fact": "Surrey lists two artworks called Harmony. Jay Panesar’s is at City Hall and Jasmine Mingjie Weng’s is in Chimney Heights Park.",
+    "method": "Match the exact title Harmony, then compare the artist credits and locations in the Surrey inventory.",
+    "question": "Which Surrey park shares an artwork title with Jay Panesar’s Harmony at City Hall?",
+    "answer": "Chimney Heights Park",
+    "options": [
+      "Chimney Heights Park",
+      "Crescent Park",
+      "Holland Park",
+      "Bear Creek Park"
+    ],
+    "evidence": [
+      {
+        "label": "Jasmine Mingjie Weng (2021)",
+        "value": "Chimney Heights Park · 14677 74 Ave",
+        "url": "https://coolcode.ca/publicartatlas/?area=Surrey&q=Harmony"
+      },
+      {
+        "label": "Jay Panesar (2015)",
+        "value": "6th Floor Reception - City Hall · 13450 104 Ave",
+        "url": "https://coolcode.ca/publicartatlas/?area=Surrey&q=Harmony"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Surrey&q=Harmony",
+    "source": "https://www.arcgis.com/home/item.html?id=ec27b49273754e9296ee5f86326e8a4a",
+    "publisher": "City of Surrey",
+    "snapshot": "Public Art Atlas · Surrey municipal catalogue retrieved 2026-12-04. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/surrey.json"
+  },
+  {
+    "id": "publicart-edmonton-mosaics",
+    "title": "Two years of mosaics at City Hall",
+    "fact": "Edmonton lists 4 Wayne Ashley mosaics at City Hall. 3 date to 2009. Honour and The Ultimate Sacrifice followed 8 years later.",
+    "method": "Look up Wayne Ashley and check the Year fields. Both City Hall and Edmonton City Hall refer to the same street address in these records.",
+    "question": "How many years separate Wayne Ashley’s The Dwelling and Honour and The Ultimate Sacrifice at Edmonton City Hall?",
+    "answer": "8 years",
+    "options": [
+      "20 years",
+      "8 years",
+      "12 years",
+      "3 years"
+    ],
+    "evidence": [
+      {
+        "label": "The Dwelling",
+        "value": "2009",
+        "url": "https://www.edmontonarts.ca/public-art/the-dwelling"
+      },
+      {
+        "label": "The Prophecy",
+        "value": "2009",
+        "url": "https://www.edmontonarts.ca/public-art/the-prophecy"
+      },
+      {
+        "label": "The Six Winged Eagle & Centurion",
+        "value": "2009",
+        "url": "https://www.edmontonarts.ca/public-art/the-six-winged-eagle-centurion"
+      },
+      {
+        "label": "Honour and The Ultimate Sacrifice",
+        "value": "2017",
+        "url": "https://www.edmontonarts.ca/public-art/honour-and-the-ultimate-sacrifice"
+      }
+    ],
+    "topic": "Municipal public art",
+    "record": "https://coolcode.ca/publicartatlas/?area=Edmonton&q=Wayne+Ashley",
+    "source": "https://data.edmonton.ca/d/3j8x-xkfh",
+    "publisher": "Edmonton Arts Council",
+    "snapshot": "Public Art Atlas · Edmonton municipal catalogue retrieved 2026-12-04. Locations, credits and dates follow the city’s records for this edition.",
+    "input": "https://raw.githubusercontent.com/jsdyer/publicartatlas/dae9d4626d23b073561323a10a57f87d428100b5/web/data/edmonton.json"
   }
 ]

@@ -6533,14 +6533,19 @@
   {
     "id": "forecastreceipt",
     "title": "Forecast Receipt",
-    "description": "How close was the forecast? Pick an airport in any Canadian province or territory and compare saved temperature forecasts with the actual reading.",
+    "description": "How far off was the temperature forecast? Graph daily errors at Canadian airports, compare one to five days ahead and see whether forecasts ran warm or cold.",
     "category": "places",
     "tags": [
       "weather",
       "forecasts",
       "stations",
       "temperature",
-      "science"
+      "science",
+      "forecast accuracy",
+      "Halifax",
+      "Langley",
+      "forecast error",
+      "weather bias"
     ],
     "icon": "history",
     "url": "/forecastreceipt/",
@@ -6588,9 +6593,36 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick an airport and a forecast source to see when its history begins. Choose a receipt and a station-local hour. The hour history links every available prediction for that hour, its lead time and its error when ECCC has an unflagged reading. The first Langley GFS receipt predicted 3.8 °C for 06:00 UTC on November 19, 2026."
+      "note": "Try Halifax Stanfield and compare one to five days ahead. Switch from the average size of a miss to warm or cold bias. Compare two seven-day windows or look for a particular time of day. Follow the same airport into Flight Weather where available."
     },
-    "task_label": "Canadian Airport Weather Forecast Accuracy"
+    "task_label": "Compare Airport Forecast Errors Over Time",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "title": "Halifax airport forecast accuracy",
+        "path": "airports/halifax/"
+      },
+      {
+        "title": "Langley airport forecast accuracy",
+        "path": "airports/langley/"
+      },
+      {
+        "title": "Toronto airport forecast accuracy",
+        "path": "airports/toronto/"
+      },
+      {
+        "title": "Iqaluit airport forecast accuracy",
+        "path": "airports/iqaluit/"
+      },
+      {
+        "title": "Whitehorse airport forecast accuracy",
+        "path": "airports/whitehorse/"
+      },
+      {
+        "title": "Yellowknife airport forecast accuracy",
+        "path": "airports/yellowknife/"
+      }
+    ]
   },
   {
     "id": "auroratrace",
@@ -9447,7 +9479,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Follow a Halifax or TransLink bus estimate minute by minute and compare it with a stop sighting when available.",
+    "description": "Was the bus early or late? Compare Halifax and TransLink timetables, changing arrival estimates and recorded vehicle sightings by stop.",
     "category": "places",
     "tags": [
       "transit",
@@ -9456,7 +9488,11 @@
       "arrivals",
       "forecasts",
       "Langley",
-      "Carvolth Exchange"
+      "Carvolth Exchange",
+      "timetable",
+      "early or late",
+      "schedule",
+      "bus stop"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -9465,7 +9501,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Saved predictions for selected Halifax stops and Carvolth Exchange, plus a separate Canadian feed directory from MobilityData.",
+      "detail": "Sampled bus predictions, available vehicle sightings and dated GTFS timetables for Halifax and Carvolth Exchange, plus a Canadian feed directory.",
       "cadence": "Hourly sampling windows. The Canadian feed directory is refreshed manually.",
       "probes": [
         {
@@ -9488,13 +9524,16 @@
       ]
     },
     "readme": {
-      "note": "Choose Halifax or TransLink at Carvolth Exchange in Langley, then a stop, local date and time. Follow one trip to see how its predicted arrival moved across saved receipts that day. Choose Latest with a sighting to find a comparison where available. Missing sightings leave the outcome unknown. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
+      "note": "Choose Halifax or TransLink at Carvolth Exchange in Langley. Negative minutes mean earlier and positive minutes mean later. Compare a sighting to the timetable and to each prediction separately. Without a sighting, the graph compares estimates to the timetable and leaves the outcome unknown. The stop directory groups comparisons by local date. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
     },
     "sync_manifest": true,
-    "task_label": "Halifax and TransLink Bus Arrival Predictions and Sightings",
+    "task_label": "How Early or Late Was the Bus in Halifax or Langley?",
     "result_directory": {
       "path": "feeds/",
-      "title": "Canadian transit data feeds by provider"
+      "title": "Canadian transit data feeds by provider",
+      "additional_paths": [
+        "stops/"
+      ]
     },
     "use_cases": [
       {
@@ -9504,6 +9543,18 @@
       {
         "title": "TransLink Vancouver transit feeds",
         "path": "feeds/86d2ac869ddc2945/"
+      },
+      {
+        "title": "Bus stops with saved estimates and timetable comparisons",
+        "path": "stops/"
+      },
+      {
+        "title": "Halifax bus timing on Barrington Street before Duke Street",
+        "path": "stops/halifax-6107/"
+      },
+      {
+        "title": "TransLink arrival estimates at Carvolth Exchange Bay 6",
+        "path": "stops/translink-11810/"
       }
     ]
   },
@@ -10796,14 +10847,17 @@
   {
     "id": "govdatagaps",
     "title": "Government Data Gap Detector",
-    "description": "Follow changes, publication gaps and download availability in a curated federal dataset watchlist.",
+    "description": "Which federal downloads still work? Compare weekly checks, follow changed links and save dated evidence for an access request.",
     "category": "explorers",
     "tags": [
       "open-data",
       "government",
       "changes",
       "metadata",
-      "atip"
+      "atip",
+      "download history",
+      "federal contracts",
+      "border waits"
     ],
     "icon": "database",
     "url": "/govdatagaps/",
@@ -10812,7 +10866,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly observations of eight federal CKAN records retain metadata changes and sampled resource responses; network errors are not treated as deleted data.",
+      "detail": "Weekly samples of selected federal catalogue records track metadata changes and download responses. A failed request alone cannot establish deletion.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -10822,15 +10876,51 @@
             "captured_at"
           ],
           "precision": "minute",
-          "value": "2026-11-30 20:11 UTC"
+          "value": "2026-12-04 18:42 UTC",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "dataset_count"
+            ],
+            "unit": "watched datasets"
+          },
+          "count": 11
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a dataset to inspect its declared update frequency, metadata dates and sampled download responses. Set an optional metadata-age threshold for your own review, then save an evidence note with source links and timestamps. The first capture is a baseline: a blocked request does not mean a missing file, and an old metadata date does not prove the underlying data is overdue."
+      "note": "Start with the rows marked unclear or missing. Compare the last eight checks, then open a dated record to inspect the individual URLs or save an evidence note. Follow federal awards into Contract Patterns or access requests into ATIP Records Explorer. A failed sample alone cannot establish deletion."
     },
-    "task_label": "Canadian Federal Dataset Availability Tracker"
+    "task_label": "Check Federal Dataset Downloads and Changes",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "title": "Canadian sanctions download history",
+        "path": "records/sanctions/"
+      },
+      {
+        "title": "Federal grants download history",
+        "path": "records/grants/"
+      },
+      {
+        "title": "2025 charity returns download history",
+        "path": "records/charities-2025/"
+      },
+      {
+        "title": "Positive LMIA employer records download history",
+        "path": "records/employers/"
+      },
+      {
+        "title": "Federal contracts download history",
+        "path": "records/contracts/"
+      },
+      {
+        "title": "Historical border wait times download history",
+        "path": "records/historical-border-waits/"
+      }
+    ]
   },
   {
     "id": "researchledger",
@@ -12878,7 +12968,7 @@
   {
     "id": "edge-map",
     "title": "Edge Map",
-    "description": "Map the Cloudflare centres that answer over IPv4 and IPv6. Zoom in by city, see which are in Canada and compare checks over time.",
+    "description": "Did the closest Cloudflare centre answer? Compare IPv4 and IPv6 on a world map, measure distances from your town and decode Canadian airport codes.",
     "category": "liminal-tools",
     "tags": [
       "cloudflare",
@@ -12901,10 +12991,17 @@
       "detail": "Your browser asks Cloudflare's public /cdn-cgi/trace endpoints which data centre answered."
     },
     "readme": {
-      "note": "The large labelled dots show which Cloudflare centres answered your browser over IPv4 or IPv6. Choose World or North America, then select a dot or a city for a closer look. Locations use nearby airports. Turn on “Remember my results in this browser” to compare checks over time and download a CSV. Saved history excludes your IP address."
+      "note": "Measure from Langley, another city or coordinates you enter locally. Compare the nearest airport points with the centres that answered, then follow a Canadian code to its airport record. The large labelled dots show which Cloudflare centres answered your browser over IPv4 or IPv6. Choose World or North America, then select a dot or a city for a closer look. Locations use nearby airports. Turn on “Remember my results in this browser” to compare checks over time and download a CSV. Saved history excludes your IP address."
     },
     "sync_manifest": true,
-    "task_label": "Map the Cloudflare Locations That Answer Your Browser"
+    "task_label": "Map Cloudflare Centres and Compare Distances",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "title": "Canadian Cloudflare centre codes and their airports",
+        "path": "canadian-codes/"
+      }
+    ]
   },
   {
     "id": "backupledger",
@@ -14862,14 +14959,21 @@
   {
     "id": "openseed",
     "title": "Open Seed",
-    "description": "Find official Linux torrents, openly licensed archive media and research datasets with dated download checks.",
+    "description": "Download Canadian tables behind CoolCode charts, official Linux torrents, archive films and open research files. Check sizes, licences and estimated transfer times.",
     "category": "projects",
     "tags": [
       "Linux",
       "torrent",
       "open data",
       "archive",
-      "downloads"
+      "downloads",
+      "Statistics Canada",
+      "public art",
+      "Debian",
+      "Ubuntu",
+      "Zenodo",
+      "Internet Archive",
+      "dial-up"
     ],
     "icon": "package-open",
     "url": "/openseed/",
@@ -14878,14 +14982,52 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Official Ubuntu, Debian and Arch torrents, openly licensed Internet Archive media and Zenodo datasets with bounded download checks.",
-      "cadence": "Daily"
+      "detail": "Publisher files from Statistics Canada and municipal art inventories, Linux release pages, Internet Archive films and Zenodo datasets. Dated checks sample files or parse torrent metadata.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/openseed/data/catalogue.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Catalogue checked",
+          "count_at": {
+            "path": [
+              "items"
+            ],
+            "unit": "downloads",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-12-04 18:38 UTC",
+          "count": 82
+        }
+      ]
     },
     "readme": {
-      "note": "Search Debian and choose Linux to find official installer torrents, or browse Archive media and Research data. “Available” means the small torrent was parsed or the first byte of the selected data file responded at the shown time. It does not mean the whole payload was downloaded or that seeders are currently online. Check the licence and publisher’s checksum before use."
+      "note": "Try Price Atlas to get the original grocery table and open the price charts side by side. Browse Debian live desktops or vintage films, then pick a connection speed to estimate how long a download could take. Torrent checks cover metadata. Actual transfer time depends on the connection and available peers."
     },
     "sync_manifest": true,
-    "task_label": "Openly Licensed Torrent and Dataset Finder"
+    "task_label": "Openly Licensed Torrent and Dataset Finder",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "title": "Download Canadian public datasets",
+        "path": "canadian-data/"
+      },
+      {
+        "title": "Linux installer torrents",
+        "path": "linux-torrents/"
+      },
+      {
+        "title": "Internet Archive film downloads",
+        "path": "archive-films/"
+      },
+      {
+        "title": "Download research datasets",
+        "path": "research-data/"
+      }
+    ]
   },
   {
     "id": "noticeguide",
@@ -15733,7 +15875,7 @@
   {
     "id": "offshorerecords",
     "title": "Offshore Records Atlas",
-    "description": "Explore five offshore investigations, trace documented company roles and compare Canadian direct investment and tax-transparency reviews by destination.",
+    "description": "Compare where entities in the Panama Papers and other offshore files were incorporated. Chart Canadian direct investment abroad by destination in a separate annual series.",
     "category": "explorers",
     "tags": [
       "offshore records",
@@ -15741,7 +15883,12 @@
       "Panama Papers",
       "Canada",
       "corporate ownership",
-      "tax transparency"
+      "tax transparency",
+      "Paradise Papers",
+      "Pandora Papers",
+      "British Virgin Islands",
+      "Canadian direct investment abroad",
+      "incorporation"
     ],
     "icon": "landmark",
     "url": "/offshorerecords/",
@@ -15796,8 +15943,18 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Start with Canada in the Pandora Papers. Compare the number of directly tagged entities, officers and addresses. Follow a recorded company relationship to its ICIJ source, then check the jurisdiction of incorporation and the years covered. The OECD panel dates its separate review of how the jurisdiction exchanges tax information on request. Compare the latest five annual Canadian direct investment positions on destination pages, with Statistics Canada’s source series and units."
-    }
+      "note": "Compare incorporation shares in the Panama and Paradise Papers, then open a jurisdiction to see its source records. For country links, try Canada in the Pandora Papers. Compare the number of directly tagged entities, officers and addresses. Follow a recorded company relationship to its ICIJ source, then check the jurisdiction of incorporation and the years covered. The OECD panel dates its separate review of how the jurisdiction exchanges tax information on request. Chart Canadian investment in Barbados and the Netherlands. Follow the same destination into provincial goods exports. The annual investment positions and monthly trade flows measure different things."
+    },
+    "use_cases": [
+      {
+        "title": "Compare incorporation jurisdictions across offshore investigations",
+        "path": "records/incorporation-patterns/"
+      },
+      {
+        "title": "Canadian direct investment by destination",
+        "path": "records/investment/"
+      }
+    ]
   },
   {
     "id": "fedifootprint",
@@ -16552,7 +16709,7 @@
   {
     "id": "hansardlines",
     "title": "Hansard Lines",
-    "description": "Compare two phrases in Canada’s House of Commons. Pick a date to read what MPs said.",
+    "description": "Track how often MPs mentioned tariffs, housing and other topics since 2021. Search recent House debates by phrase, speaker or party.",
     "category": "disclosures",
     "tags": [
       "Hansard",
@@ -16567,7 +16724,11 @@
       "housing",
       "tariffs",
       "debates",
-      "MP speeches"
+      "MP speeches",
+      "trade war",
+      "Trump tariffs",
+      "parliamentary history",
+      "before and after"
     ],
     "icon": "mic-vocal",
     "url": "/hansardlines/",
@@ -16576,7 +16737,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "House of Commons English Hansard XML supplies the speakers, debate text and links to the official transcript for each sitting.",
+      "detail": "Weekly English House of Commons Hansard updates extend historical phrase counts and a rolling index of the latest 20 sittings for full-text searches.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -16595,7 +16756,7 @@
           "count": 6469
         },
         {
-          "label": "Sitting dates",
+          "label": "Full-text sitting dates",
           "url": "https://coolcode.ca/hansardlines/data/status.json",
           "path": [
             "start"
@@ -16604,17 +16765,43 @@
             "end"
           ],
           "value": "2026-10-30–2026-12-03"
+        },
+        {
+          "url": "https://coolcode.ca/hansardlines/data/history.json",
+          "path": [
+            "rows",
+            0,
+            0
+          ],
+          "label": "Topic history",
+          "count_at": {
+            "path": [
+              "rows"
+            ],
+            "unit": "sittings",
+            "measure": "length"
+          },
+          "end_path": [
+            "rows",
+            -1,
+            0
+          ],
+          "value": "2021-11-22–2026-12-03",
+          "count": 569
         }
       ]
     },
     "result_directory": {
       "path": "phrases/",
-      "title": "Phrases in recent Canadian House debates"
+      "title": "Phrases in recent Canadian House debates",
+      "additional_paths": [
+        "history/"
+      ]
     },
-    "task_label": "Compare Phrases in House of Commons Debates",
+    "task_label": "Track Topics in Canadian House Debates Since 2021",
     "sync_manifest": true,
     "readme": {
-      "note": "Start with housing and groceries, or compare Halifax and Vancouver. Each group of bars represents a House of Commons sitting. Choose a date for links to the exact remarks. Switch to mentions per 10,000 words to account for debates of different lengths. Search your own phrases to rank speakers and read excerpts. The English edition includes translations."
+      "note": "Try tariff and tariffs together around March 4, 2025. Compare equal numbers of House sittings on each side, change the cutoff, or switch the trend from years to months. Expand a year to read the official debates. The historical topics span all speakers in the English edition, including translations. Search any wording by speaker or party in the latest 20 sittings."
     },
     "use_cases": [
       {
@@ -16640,6 +16827,26 @@
       {
         "title": "Tariffs in House of Commons debates",
         "path": "phrases/tariffs/"
+      },
+      {
+        "title": "Compare topics across parliamentary sittings",
+        "path": "history/"
+      },
+      {
+        "title": "Tariff mentions before and after March 2025",
+        "path": "history/tariffs/"
+      },
+      {
+        "title": "Housing in House debates",
+        "path": "history/housing/"
+      },
+      {
+        "title": "Donald Trump mentions in Canadian debates",
+        "path": "history/donald-trump/"
+      },
+      {
+        "title": "Softwood lumber in House debates",
+        "path": "history/softwood-lumber/"
       }
     ]
   },
@@ -16766,7 +16973,7 @@
   {
     "id": "firefootprints",
     "title": "Fire Footprints",
-    "description": "Find historical wildfire perimeters within 25 km of a Canadian community. See when they were mapped, their closest distance and the cause recorded by the fire agency.",
+    "description": "Compare historical Canadian wildfire maps side by side. Choose a year and distance to see which fire perimeters came closest to two communities.",
     "category": "places",
     "tags": [
       "wildfire history",
@@ -16775,7 +16982,13 @@
       "Canadian National Fire Database",
       "wildland fire",
       "fire causes",
-      "Natural Resources Canada"
+      "Natural Resources Canada",
+      "wildfire maps",
+      "Jasper",
+      "Fort McMurray",
+      "Upper Tantallon",
+      "Kelowna",
+      "Halifax"
     ],
     "icon": "map-pin",
     "url": "/firefootprints/",
@@ -16806,13 +17019,30 @@
     },
     "result_directory": {
       "path": "places/",
-      "title": "Wildfire history by Canadian community"
+      "title": "Wildfire history by Canadian community",
+      "additional_paths": [
+        "compare/"
+      ]
     },
-    "task_label": "Explore Wildfire History Near Canadian Communities",
+    "task_label": "Compare Wildfire History Near Two Canadian Communities",
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a Canadian community to see which mapped fire perimeters reached within 25 km of its federal place-name point since 2000. Compare the nearest distances, agency cause codes and whole-polygon areas, or filter the footprint diagram by year. Source submissions and size thresholds vary by agency. Missing records cannot establish that no fires occurred. Each place page links its reference point, the national archive and the agency coverage notes."
-    }
+      "note": "Compare Halifax and Upper Tantallon to see how the same mapped fire can appear near two communities. Choose a year, change the distance or highlight a shared perimeter on both maps. Open either community for the individual records and agency causes. Census Lens links lead to the relevant municipalities. Coverage varies by agency and year and includes prescribed burns."
+    },
+    "use_cases": [
+      {
+        "title": "Halifax and Upper Tantallon wildfire comparison",
+        "path": "compare/halifax-and-upper-tantallon/"
+      },
+      {
+        "title": "Jasper and Fort McMurray wildfire comparison",
+        "path": "compare/jasper-and-fort-mcmurray/"
+      },
+      {
+        "title": "Kelowna and Kamloops wildfire comparison",
+        "path": "compare/kelowna-and-kamloops/"
+      }
+    ]
   },
   {
     "id": "subscriptionaudit",

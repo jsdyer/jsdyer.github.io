@@ -5,7 +5,7 @@ from urllib.parse import urlencode
 from culture_snapshot import card, evidence, run
 
 BASE = "https://coolcode.ca/publicartatlas/"
-REVISION = "01c6d2832cae7313271b72082f751d0cfc0f54dc"
+REVISION = "dae9d4626d23b073561323a10a57f87d428100b5"
 
 
 def field(row, name):
@@ -14,13 +14,11 @@ def field(row, name):
 
 def mine(read):
     index, _ = read("web/data/index.json")
-    date = index["retrieved"]
-    if date != "2026-12-02":
-        raise ValueError("Review publication dates and record claims for this edition")
     groups = {g["name"]: g for g in index["groups"]}
 
     def city(name):
         group = groups[name]
+        date = group["retrieved"]
         rows, url = read("web/data/" + group["file"])
         if len(rows) != group["count"]:
             raise ValueError(name)
@@ -30,6 +28,8 @@ def mine(read):
 
         def add(slug, query, *args):
             credit = "City of " + name
+            if name == "Edmonton":
+                credit = "Edmonton Arts Council"
             if name == "Toronto":
                 credit += " · Open Government Licence – Toronto"
             return dict(card("publicart-" + slug, *args), topic="Municipal public art",
@@ -113,6 +113,61 @@ def mine(read):
               "Sorel Etrog", ["André Lapointe", "Elizabeth Frink", "John Greer"],
               [evidence("Garden records", len(garden), BASE + "places/fredericton-beaverbrook-sculpture-garden/"),
                *[evidence(r["t"], r["s"], search(r["t"])) for r in works]])
+
+
+    rows, search, add = city("Victoria")
+    pieces = [r for r in rows if "Hands of Time" in dict(r["d"]).get("Project", "")]
+    artist, = {r["s"] for r in pieces}
+    if len(pieces)!=12 or sum("Hands of Time" not in r["t"] for r in pieces)!=2:
+        raise ValueError("Review the Victoria project titles")
+    if not all("bronze" in field(r, "Materials").lower() for r in pieces):
+        raise ValueError("Review Victoria materials")
+    titles = [next(r["t"] for r in pieces if fragment in r["t"]) for fragment in ["Canoe Paddle", "Railway Spike", "Tea Cup"]]
+    yield add("victoria-hands", "Hands of Time", "A clock’s worth of sculptures",
+              f"A canoe paddle, a railway spike and a tea cup turn up in {artist}’s Hands of Time, a series of {len(pieces)} bronze sculptures in Victoria.",
+              "Count records by project. Two titles omit the project name, so a search confined to titles would miss them.",
+              "How many sculptures does Victoria list in the Hands of Time anniversary project?",
+              len(pieces), [6, 24, 150],
+              [evidence("Project records", len(pieces), search("Hands of Time")),
+               *[evidence(title, artist, search(title)) for title in titles]])
+
+    rows, search, add = city("Ottawa")
+    prefix = "Bank Street North, Public Art Bicycle Racks: "
+    titles = Counter(r["t"].removeprefix(prefix) for r in rows if r["t"].startswith(prefix))
+    if set(titles) != {"Untitled", "Re-cycle", "Rideau Canal Skaters"}:
+        raise ValueError("Review Ottawa rack titles")
+    yield add("ottawa-racks", "Bank Street", "Art you could lock a bike to",
+              f"Ottawa’s historical inventory lists {sum(titles.values())} public art bike rack records on Bank Street North. {titles['Untitled']} say Untitled. The others are Re-cycle and Rideau Canal Skaters.",
+              "Keep the Bank Street North bicycle rack records and count each title suffix. These are historical entries. Current sites may differ.",
+              "Alongside Re-cycle, which named work appears among Ottawa’s Bank Street North public art bicycle racks?",
+              "Rideau Canal Skaters", ["Changing of the Guard", "Capital Wheels", "Parliament Hill"],
+              [evidence(title, f"{n} records", search(prefix+title)) for title,n in titles.items()])
+
+    rows, search, add = city("Surrey")
+    pair = sorted((r for r in rows if r["t"]=="Harmony"),key=lambda r:r["s"])
+    park, hall = pair
+    if park["s"] != "Jasmine Mingjie Weng (2021)" or "Chimney Heights Park" not in park["a"] or hall["s"] != "Jay Panesar (2015)" or "City Hall" not in hall["a"]:
+        raise ValueError("Review the two Surrey locations")
+    yield add("surrey-harmony", "Harmony", "Two places to find Harmony",
+              "Surrey lists two artworks called Harmony. Jay Panesar’s is at City Hall and Jasmine Mingjie Weng’s is in Chimney Heights Park.",
+              "Match the exact title Harmony, then compare the artist credits and locations in the Surrey inventory.",
+              "Which Surrey park shares an artwork title with Jay Panesar’s Harmony at City Hall?",
+              park["a"].split(" · ")[0], ["Bear Creek Park", "Holland Park", "Crescent Park"],
+              [evidence(r["s"],r["a"].strip(" ·"),search("Harmony")) for r in pair])
+
+    rows, search, add = city("Edmonton")
+    works = sorted((r for r in rows if r["s"]=="Wayne Ashley" and "City Hall" in r["a"]
+                    and "Mosaic" in field(r,"Categories")),key=lambda r:field(r,"Year"))
+    years = [int(field(r,"Year")) for r in works]
+    if len({field(r,"Address") for r in works}) != 1 or years.count(min(years)) != len(works)-1 or works[-1]["t"] != "Honour and The Ultimate Sacrifice" or "The Dwelling" not in [r["t"] for r in works[:-1]]:
+        raise ValueError("Review the City Hall works")
+    gap = max(years)-min(years)
+    yield add("edmonton-mosaics", "Wayne Ashley", "Two years of mosaics at City Hall",
+              f"Edmonton lists {len(works)} Wayne Ashley mosaics at City Hall. {years.count(min(years))} date to {min(years)}. {works[-1]['t']} followed {gap} years later.",
+              "Look up Wayne Ashley and check the Year fields. Both City Hall and Edmonton City Hall refer to the same street address in these records.",
+              "How many years separate Wayne Ashley’s The Dwelling and Honour and The Ultimate Sacrifice at Edmonton City Hall?",
+              f"{gap} years", ["3 years", "12 years", "20 years"],
+              [evidence(r["t"],field(r,"Year"),r["l"]) for r in works])
 
 
 if __name__ == "__main__":

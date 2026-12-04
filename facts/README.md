@@ -46,6 +46,8 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Canal engineering | `python3 facts/miners/locks.py --check`. Use `--snapshot FILE` with Lock Profile’s pinned `web/data/route.json` for an offline check. |
 | Pacific salmon | `python3 facts/miners/salmon.py --check`. Use `--checkout PATH` with the Salmon Lines repository containing its pinned snapshot for an offline check. |
 | Exoplanets | `python3 facts/miners/space.py --check`. Use `--checkout PATH` with a Planet Papers repository containing the pinned revisions for an offline check. |
+| House of Commons debates | `python3 facts/miners/hansard.py --check` with optional `--checkout PATH` to Hansard Lines. |
+| Airport forecast accuracy | `python3 facts/miners/forecast.py --check` with optional `--checkout PATH` to Forecast Receipt. |
 | Weather | `python3 facts/miners/weather.py --check`. Use `--checkout PATH` with a Weather Archive repository containing the pinned revision for an offline check. |
 | Grocery prices | `python3 facts/miners/prices.py --check` uses the saved month in `facts/inputs/`. Add `--verify-source` to compare its cells with Statistics Canada. |
 

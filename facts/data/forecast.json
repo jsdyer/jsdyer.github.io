@@ -1,0 +1,128 @@
+[
+  {
+    "id": "forecast-halifax-lead",
+    "title": "Looking five days ahead in Halifax",
+    "fact": "At Halifax Stanfield in the November 2026 sample, GFS temperatures missed by 0.82 °C on average within 24 hours and 1.84 °C four to five days ahead.",
+    "method": "Sum absolute errors and divide by matches. Each group covers 24 hours from capture and includes its upper boundary. The archive began November 19. Each forecast with an unflagged hourly reading counts, including repeated predictions. The groups may cover different hours or dates.",
+    "question": "How large was the average absolute GFS temperature error four to five days ahead at Halifax Stanfield in the November 2026 sample?",
+    "answer": "1.84 °C",
+    "options": [
+      "1.84 °C",
+      "3.90 °C",
+      "0.82 °C",
+      "4.12 °C"
+    ],
+    "evidence": [
+      {
+        "label": "0 to 24 hours ahead",
+        "value": "0.82 °C · 296 matches",
+        "url": "https://coolcode.ca/forecastreceipt/?station=halifax&provider=noaa-gfs&group=lead&metric=mae&day=&month=2026-11#accuracy"
+      },
+      {
+        "label": "96 to 120 hours ahead",
+        "value": "1.84 °C · 168 matches",
+        "url": "https://coolcode.ca/forecastreceipt/?station=halifax&provider=noaa-gfs&group=lead&metric=mae&day=&month=2026-11#accuracy"
+      },
+      {
+        "label": "Model",
+        "value": "NOAA GFS via Open-Meteo · CC BY 4.0",
+        "url": "https://open-meteo.com/en/docs/single-runs-api"
+      },
+      {
+        "label": "Station temperatures",
+        "value": "ECCC Data Services licence",
+        "url": "https://eccc-msc.github.io/open-data/licence/readme_en/"
+      }
+    ],
+    "topic": "Forecast accuracy",
+    "record": "https://coolcode.ca/forecastreceipt/?station=halifax&provider=noaa-gfs&group=lead&metric=mae&day=&month=2026-11#accuracy",
+    "publisher": "Environment and Climate Change Canada hourly observations and NOAA GFS via Open-Meteo",
+    "source": "https://api.weather.gc.ca/collections/climate-hourly",
+    "snapshot": "Forecast Receipt · November 2026 local hours · edition checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/forecastreceipt/175951c07712b6608ecd5a732a3c29556da7c362/web/data/scores/halifax-noaa-gfs.json"
+  },
+  {
+    "id": "forecast-langley-night",
+    "title": "Langley after midnight",
+    "fact": "At Langley Regional in the November 2026 sample, first-day GFS temperatures missed by 1.15 °C on average in the afternoon and 2.04 °C overnight.",
+    "method": "Sum absolute errors and divide by matches. Use the first 24 hours from capture. Overnight starts at local midnight and afternoon at noon. Each lasts six hours. The archive began November 19. Each forecast with an unflagged hourly reading counts, including repeated predictions. The groups may cover different hours or dates.",
+    "question": "How far off were overnight temperatures on average in the first 24 hours of saved GFS forecasts at Langley Regional in the November 2026 sample?",
+    "answer": "2.04 °C",
+    "options": [
+      "3.12 °C",
+      "2.04 °C",
+      "0.45 °C",
+      "1.15 °C"
+    ],
+    "evidence": [
+      {
+        "label": "Afternoon",
+        "value": "1.15 °C · 76 matches",
+        "url": "https://coolcode.ca/forecastreceipt/?station=langley&provider=noaa-gfs&group=period&metric=mae&day=1&month=2026-11#accuracy"
+      },
+      {
+        "label": "Overnight",
+        "value": "2.04 °C · 72 matches",
+        "url": "https://coolcode.ca/forecastreceipt/?station=langley&provider=noaa-gfs&group=period&metric=mae&day=1&month=2026-11#accuracy"
+      },
+      {
+        "label": "Model",
+        "value": "NOAA GFS via Open-Meteo · CC BY 4.0",
+        "url": "https://open-meteo.com/en/docs/single-runs-api"
+      },
+      {
+        "label": "Station temperatures",
+        "value": "ECCC Data Services licence",
+        "url": "https://eccc-msc.github.io/open-data/licence/readme_en/"
+      }
+    ],
+    "topic": "Forecast accuracy",
+    "record": "https://coolcode.ca/forecastreceipt/?station=langley&provider=noaa-gfs&group=period&metric=mae&day=1&month=2026-11#accuracy",
+    "publisher": "Environment and Climate Change Canada hourly observations and NOAA GFS via Open-Meteo",
+    "source": "https://api.weather.gc.ca/collections/climate-hourly",
+    "snapshot": "Forecast Receipt · November 2026 local hours · edition checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/forecastreceipt/175951c07712b6608ecd5a732a3c29556da7c362/web/data/scores/langley-noaa-gfs.json"
+  },
+  {
+    "id": "forecast-halifax-bias",
+    "title": "Warm overnight, cool by afternoon",
+    "fact": "First-day GFS forecasts at Halifax Stanfield ran warm overnight (+0.38 °C) and cool in the afternoon (-0.47 °C) on average in the November 2026 sample.",
+    "method": "Sum forecast minus observation and divide by matches. Positive means too warm. Use the first 24 hours from capture. Overnight starts at local midnight and afternoon at noon. Each lasts six hours. The archive began November 19. Each forecast with an unflagged hourly reading counts, including repeated predictions. The groups may cover different hours or dates.",
+    "question": "What was the average signed afternoon error (forecast minus reading) within 24 hours at Halifax Stanfield in the November 2026 GFS sample?",
+    "answer": "-0.47 °C",
+    "options": [
+      "-1.50 °C",
+      "+0.47 °C",
+      "+0.38 °C",
+      "-0.47 °C"
+    ],
+    "evidence": [
+      {
+        "label": "Overnight",
+        "value": "+0.38 °C · 71 matches",
+        "url": "https://coolcode.ca/forecastreceipt/?station=halifax&provider=noaa-gfs&group=period&metric=bias&day=1&month=2026-11#accuracy"
+      },
+      {
+        "label": "Afternoon",
+        "value": "-0.47 °C · 75 matches",
+        "url": "https://coolcode.ca/forecastreceipt/?station=halifax&provider=noaa-gfs&group=period&metric=bias&day=1&month=2026-11#accuracy"
+      },
+      {
+        "label": "Model",
+        "value": "NOAA GFS via Open-Meteo · CC BY 4.0",
+        "url": "https://open-meteo.com/en/docs/single-runs-api"
+      },
+      {
+        "label": "Station temperatures",
+        "value": "ECCC Data Services licence",
+        "url": "https://eccc-msc.github.io/open-data/licence/readme_en/"
+      }
+    ],
+    "topic": "Forecast accuracy",
+    "record": "https://coolcode.ca/forecastreceipt/?station=halifax&provider=noaa-gfs&group=period&metric=bias&day=1&month=2026-11#accuracy",
+    "publisher": "Environment and Climate Change Canada hourly observations and NOAA GFS via Open-Meteo",
+    "source": "https://api.weather.gc.ca/collections/climate-hourly",
+    "snapshot": "Forecast Receipt · November 2026 local hours · edition checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/forecastreceipt/175951c07712b6608ecd5a732a3c29556da7c362/web/data/scores/halifax-noaa-gfs.json"
+  }
+]
