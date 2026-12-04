@@ -2500,7 +2500,7 @@
   {
     "id": "charityflows",
     "title": "Charity Flows",
-    "description": "Compare Canadian charity chapters or build your own group. Explore CRA filings from 2003 to 2025 and follow gifts between charities.",
+    "description": "Find Canadian charities by familiar or registered names. Map charity groups, compare annual filings and follow gifts from 2003 to 2025.",
     "category": "disclosures",
     "tags": [
       "cra",
@@ -2523,7 +2523,27 @@
       "Ronald McDonald House",
       "Alzheimer",
       "food banks",
-      "chapter comparison"
+      "chapter comparison",
+      "Habitat for Humanity",
+      "YMCA",
+      "United Way",
+      "Centraide",
+      "SPCA",
+      "Humane Canada",
+      "CMHA",
+      "community foundations",
+      "children’s hospitals",
+      "U15",
+      "McGill",
+      "charity map",
+      "SickKids",
+      "IWK",
+      "Humane societies",
+      "YMCA Canada",
+      "Canadian Mental Health Association",
+      "United Way Centraide",
+      "hospital foundations",
+      "SRAC"
     ],
     "icon": "hand-heart",
     "url": "/charityflows/",
@@ -2575,7 +2595,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Compare RASC centres or build a group of up to 40 charities. Choose a year and open any amount to see the filing. Individual gift tables show up to 40 entries per return. Totals include all matched gifts."
+      "note": "Try McGill or RASC. Open a group report, choose a province on the map and sort either year to compare filings. Build and share your own group of up to 250 charities."
     },
     "sync_manifest": true,
     "task_label": "Canadian Charity Filings and Grant Search",
@@ -2583,8 +2603,13 @@
       {
         "title": "Compare RASC centres and other Canadian charity chapters",
         "path": "groups/"
+      },
+      {
+        "title": "Canadian charity group reports and maps",
+        "path": "groups/reports/"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "tariffxray",
@@ -9242,7 +9267,7 @@
   {
     "id": "exportneighbours",
     "title": "Export Neighbours",
-    "description": "Explore where Canadian provinces send lobster, lumber and other domestic exports, and see which destinations gain or lose share.",
+    "description": "Track trade between Canadian provinces and territories, or see where Canada sells products from lobster and maple syrup to cars and natural gas.",
     "category": "money",
     "tags": [
       "exports",
@@ -9251,7 +9276,15 @@
       "Nova Scotia",
       "British Columbia",
       "lobster",
-      "softwood lumber"
+      "softwood lumber",
+      "interprovincial trade",
+      "internal trade",
+      "trade barriers",
+      "maple syrup",
+      "canola",
+      "potash",
+      "cars",
+      "merchandise"
     ],
     "icon": "chart-candlestick",
     "url": "/exportneighbours/",
@@ -9261,7 +9294,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "Statistics Canada customs records show monthly domestic export value by province of origin, product and destination.",
+      "detail": "Statistics Canada reports monthly merchandise exports abroad, annual interprovincial totals and older province-to-province flows by product.",
       "probes": [
         {
           "label": "Trade data retrieved",
@@ -9269,14 +9302,14 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-02",
+          "value": "2026-12-04",
           "count_at": {
             "path": [
               "count"
             ],
             "unit": "published trade cells"
           },
-          "count": 85828
+          "count": 588248
         },
         {
           "label": "Trade months",
@@ -9288,6 +9321,22 @@
             "end"
           ],
           "value": "2023-01–2026-09"
+        },
+        {
+          "label": "Latest interprovincial totals",
+          "url": "https://coolcode.ca/exportneighbours/interprovincial/annual.json",
+          "path": [
+            "latest"
+          ],
+          "value": "2025"
+        },
+        {
+          "label": "Latest province pairs",
+          "url": "https://coolcode.ca/exportneighbours/interprovincial/annual.json",
+          "path": [
+            "routeLatest"
+          ],
+          "value": "2023"
         }
       ]
     },
@@ -9298,13 +9347,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a province, product and month to see where its domestic exports went. Compare a single month or January through the selected month with the same period one year earlier. Follow one destination’s share across months, inspect the CAD values behind the chart, or download every destination in your comparison. The Nova Scotia preset covers live, fresh or chilled lobster. The British Columbia preset covers five softwood lumber codes. Destination guides rank each place’s year-to-date markets and reopen the same product and period in the explorer."
+      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals."
     },
     "task_label": "Canadian Provincial Exports by Destination",
     "result_directory": {
       "path": "markets/",
       "title": "Canadian export destinations by province and product"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Trade between Canadian provinces and territories",
+        "path": "interprovincial/"
+      }
+    ]
   },
   {
     "id": "metroeconomy",
@@ -10496,13 +10551,15 @@
   {
     "id": "radarscope",
     "title": "Canadian Internet Traffic & Outage History",
-    "description": "Read Canadian internet traffic and disruption signals through Cloudflare Radar observations.",
+    "description": "Compare hourly web requests with each country’s busiest hour in Canada, the US and the UK. Explore IPv6 use and reported Canadian outages.",
     "category": "liminal-tools",
     "tags": [
       "internet",
       "Canada",
       "Cloudflare Radar",
-      "traffic"
+      "traffic",
+      "HTTP requests",
+      "IPv6"
     ],
     "icon": "radar",
     "url": "/radarscope/",
@@ -10533,7 +10590,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose a dated capture to compare hourly traffic patterns and IPv4/IPv6 shares across Canada, the US and the UK. Use the provider outage check to investigate a specific Canadian network."
+      "note": "Move the slider to compare an hour in Canada, the US and the UK. At 50% a country saw half its peak hourly request count. The second chart splits requests that hour between IPv4 and IPv6."
     },
     "sync_manifest": true,
     "task_label": "Canadian Internet Traffic and Disruption History",
@@ -11667,14 +11724,19 @@
   {
     "id": "orbitalcensus",
     "title": "Orbital Census",
-    "description": "Compare satellite launch groups by payloads, rocket bodies and debris, browse object records and track changes between catalogue captures.",
+    "description": "Look up a satellite by name to see what shared its launch. Compare spacecraft, rocket parts and debris, or track changes in the satellite catalogue.",
     "category": "field-kit",
     "tags": [
       "satellites",
       "space",
       "catalogue",
       "CelesTrak",
-      "history"
+      "history",
+      "Alouette",
+      "RADARSAT",
+      "Hubble",
+      "James Webb",
+      "ISS"
     ],
     "icon": "telescope",
     "url": "/orbitalcensus/",
@@ -11719,7 +11781,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter a launch ID such as 1962-049, a full international designator or a NORAD number. Compare two groups to see their payloads, rocket bodies, debris, owner codes and decay records. Browse a group to inspect or export its members. The Alouette I and II comparison lists both launches and their companion records. You can also filter by owner or type, compare dated captures and import saved JSON locally. A blank decay date leaves an object's fate undetermined."
+      "note": "Try Alouette I and II, Hubble and Webb, or the first ISS module. Choose Browse to inspect the other objects associated with a launch. The catalogue also lets you filter by year, owner and object type or compare dated captures."
     },
     "task_label": "Satellite Catalogue by Launch and Owner",
     "use_cases": [

@@ -775,6 +775,14 @@
         ],
         "label": "Trade data retrieved",
         "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/exportneighbours/interprovincial/annual.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "label": "Interprovincial data retrieved",
+        "precision": "date"
       }
     ],
     "collection_steps": [
