@@ -100,6 +100,28 @@ def port_coverage(document):
     return coverage
 
 
+def retained_checks(document, areas, now):
+    """Keep full checks distinct from reviews of indexed copies. Omit diagnostics."""
+    retained = document['retained_sources']
+    sources = {}
+    for source in document.get('sources', []):
+        key = source['id']
+        if key not in retained:
+            continue
+        if key in sources:
+            raise ValueError('Duplicate retained directory')
+        item = {'area': areas[key]}
+        for field in ('checked_at', 'independent_checked_at', 'indexed_review_at'):
+            if field != 'checked_at' and source.get(field) is None:
+                continue
+            stamp = wd.timestamp(source[field])
+            if stamp > now + dt.timedelta(minutes=5):
+                raise ValueError('Future directory review')
+            item[field] = wd.stamp(stamp)
+        sources[key] = item
+    return [sources[key] for key in retained]
+
+
 def classify(row):
     execution, output = row['execution'], row['output']
     issues = []
@@ -133,8 +155,10 @@ def classify(row):
     if refresh and refresh != latest and collection_result == 'failure':
         if latest and latest.get('conclusion') == 'success' and execution.get('latest_step_check', {}).get('status') == 'skipped':
             issues.append('The last GitHub download failed. The later site build passed, but collection was skipped. Check the published dates for separate updates.')
+        elif latest and latest.get('status') in ACTIVE:
+            issues.append('The previous collection failed. A new run is queued or in progress.')
         else:
-            issues.append('Latest source refresh attempt failed; the later successful build does not confirm recovery')
+            issues.append('The last verified collection failed. A later run has not confirmed recovery.')
     # A successful push also executes the reviewed workflow-only checks.
     # Preserve the older manual attempt in history. A dataset build still needs
     # evidence that collection ran before it can clear an earlier failure.
@@ -268,8 +292,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
         'counts': [{k: p.get(k) for k in ('url', 'label', 'count_at')} for p in count_specs]}, sort_keys=True).encode()).hexdigest()
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
-    # Read Port Window's timestamp and coverage from the same small status document.
-    reread = fresh or repo == 'jsdyer/portwindow' or (previous or {}).get('status') in ('attention', 'limited')
+    # Read timestamps and coverage from the same edition of each small status document.
+    reread = fresh or repo in ('jsdyer/portwindow', 'jsdyer/carecompass') or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
     checks = wd.freshness_checks(target, documents, now, cadence, cache=row['probe_cache'], refresh_marker=marker, due=row['execution']['due_at'])
     for result, probe in zip(checks, probes):
@@ -295,6 +319,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             if not isinstance(retained, list) or not all(key in areas for key in retained):
                 raise ValueError
             row['output']['retained_areas'] = [areas[key] for key in retained]
+            if retained and 'sources' in status_doc:
+                row['output']['retained_checks'] = retained_checks(status_doc, areas, now)
         except (wd.SafeError, KeyError, TypeError, ValueError):
             row['output']['source_status_error'] = True
     if (repo, workflow) == ('jsdyer/lobbytrail', 'refresh.yml'):
@@ -385,6 +411,7 @@ def observation_signature(row):
             'sources': row['output'].get('sources', []),
             **({'port_coverage':row['output']['port_coverage']} if row['output'].get('port_coverage') else {}),
             **({'retained_areas':row['output']['retained_areas']} if row['output'].get('retained_areas') else {}),
+            **({'retained_checks':row['output']['retained_checks']} if row['output'].get('retained_checks') else {}),
             'source_status_error': row['output'].get('source_status_error'),
             'federal_export_receipt': row['output'].get('federal_export_receipt'),
             'collection_result': row['execution'].get('collection_result'),

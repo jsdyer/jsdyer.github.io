@@ -1,0 +1,195 @@
+[
+  {
+    "id": "wrecks-strandings",
+    "topic": "Shipwrecks",
+    "title": "One Sunday in the register",
+    "fact": "Nova Scotia’s shipwreck register has 54 entries dated August 24, 1873. It describes 40 of them as strandings.",
+    "method": "Count the entries on that date, then count those marked Stranded. Some vessels in the register survived. Mary Jane is one of the strandings.",
+    "question": "How many Nova Scotia marine heritage entries carry the date August 24, 1873?",
+    "options": [
+      "54",
+      "14",
+      "27",
+      "108"
+    ],
+    "answer": "54",
+    "record": "https://coolcode.ca/shipwrecks/#wreck=faf17034ac3eccff",
+    "source": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk",
+    "publisher": "Maritime Museum of the Atlantic",
+    "evidence": [
+      {
+        "label": "Stranded",
+        "value": "40"
+      },
+      {
+        "label": "Other entries",
+        "value": "14"
+      }
+    ],
+    "snapshot": "Nova Scotia marine heritage register, updated 2024-07-05, checked 2026-12-03. Contains information licensed under the Open Government Licence – Nova Scotia.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-wrecks.json"
+  },
+  {
+    "id": "wrecks-ruby",
+    "topic": "Shipwrecks",
+    "title": "Salt and flour for the islands",
+    "fact": "The schooner Ruby was carrying salt and flour from Halifax to the Magdalen Islands when it wrecked in Port Hood Harbour on August 24, 1873.",
+    "method": "Read the Ruby entry’s voyage, cargo and location fields together.",
+    "question": "What was the schooner Ruby carrying when it wrecked in Port Hood Harbour in 1873?",
+    "options": [
+      "Salt and flour",
+      "Coal",
+      "Shingles",
+      "Horses and grain"
+    ],
+    "answer": "Salt and flour",
+    "record": "https://coolcode.ca/shipwrecks/#wreck=dcf3b767e96a83f6",
+    "source": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk",
+    "publisher": "Maritime Museum of the Atlantic",
+    "evidence": [
+      {
+        "label": "From",
+        "value": "Halifax, Nova Scotia, Canada"
+      },
+      {
+        "label": "Bound for",
+        "value": "Magdalen Islands"
+      },
+      {
+        "label": "Cargo",
+        "value": "Salt and flour"
+      }
+    ],
+    "snapshot": "Nova Scotia marine heritage register, updated 2024-07-05, checked 2026-12-03. Contains information licensed under the Open Government Licence – Nova Scotia.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-wrecks.json"
+  },
+  {
+    "id": "wrecks-boilers",
+    "topic": "Shipwrecks",
+    "title": "A mill in the making",
+    "fact": "When the schooner Allen W. Woodward grounded in the Annapolis River in 1873, its cargo included two boilers for a new mill.",
+    "method": "Read the cargo description in the August 24 entry. The register calls this grounding an incident.",
+    "question": "Which river appears in the register for the schooner carrying two mill boilers in August 1873?",
+    "options": [
+      "Annapolis",
+      "Miramichi",
+      "Fraser",
+      "Saint John"
+    ],
+    "answer": "Annapolis",
+    "record": "https://coolcode.ca/shipwrecks/#wreck=b74029cae906c133",
+    "source": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk",
+    "publisher": "Maritime Museum of the Atlantic",
+    "evidence": [
+      {
+        "label": "Location",
+        "value": "Annapolis River"
+      },
+      {
+        "label": "Cargo",
+        "value": "Machinery and two boilers equal to 75 horsepower for the new mill recently erected in the shipyard of Delap & Co."
+      }
+    ],
+    "snapshot": "Nova Scotia marine heritage register, updated 2024-07-05, checked 2026-12-03. Contains information licensed under the Open Government Licence – Nova Scotia.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-wrecks.json"
+  },
+  {
+    "id": "wrecks-lockeport",
+    "topic": "Shipwrecks",
+    "title": "Three names in one harbour",
+    "fact": "Nova Scotia’s register lists three vessels stranded in Lockeport Harbour on December 16, 1916, including the Nellie J. Banks.",
+    "method": "Match the exact location Lockeport Harbour. A fourth stranding, Dawson, lists only Lockeport and is left out.",
+    "question": "Which harbour appears on three Nova Scotia stranding entries dated December 16, 1916?",
+    "options": [
+      "Lockeport Harbour",
+      "Halifax Harbour",
+      "Port Hood Harbour",
+      "Yarmouth Harbour"
+    ],
+    "answer": "Lockeport Harbour",
+    "record": "https://coolcode.ca/shipwrecks/#wreck=2ab69cb47f206245",
+    "source": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk",
+    "publisher": "Maritime Museum of the Atlantic",
+    "evidence": [
+      {
+        "label": "Lily M. Hodge",
+        "value": "Stranded",
+        "url": "https://coolcode.ca/shipwrecks/#wreck=08eec835345564f9"
+      },
+      {
+        "label": "Mariana",
+        "value": "Stranded",
+        "url": "https://coolcode.ca/shipwrecks/#wreck=d95d7abf72a4cb7c"
+      },
+      {
+        "label": "Nellie J. Banks",
+        "value": "Stranded",
+        "url": "https://coolcode.ca/shipwrecks/#wreck=2ab69cb47f206245"
+      }
+    ],
+    "snapshot": "Nova Scotia marine heritage register, updated 2024-07-05, checked 2026-12-03. Contains information licensed under the Open Government Licence – Nova Scotia.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-wrecks.json"
+  },
+  {
+    "id": "wrecks-curaca",
+    "topic": "Shipwrecks",
+    "title": "A cargo from Saint John",
+    "fact": "The Curaca carried horses and grain when it sank in Halifax Harbour on December 6, 1917. Its voyage began in Saint John, New Brunswick.",
+    "method": "Read the voyage origin and cargo fields on the Curaca entry.",
+    "question": "What cargo does the register list for the Curaca in Halifax Harbour on December 6, 1917?",
+    "options": [
+      "Horses and grain",
+      "Salt and flour",
+      "Fish and ice",
+      "Coal and lumber"
+    ],
+    "answer": "Horses and grain",
+    "record": "https://coolcode.ca/shipwrecks/#wreck=e306ad18dc44cfc8",
+    "source": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk",
+    "publisher": "Maritime Museum of the Atlantic",
+    "evidence": [
+      {
+        "label": "Origin",
+        "value": "Saint John, New Brunswick, Canada"
+      },
+      {
+        "label": "Cargo",
+        "value": "Horses and grain"
+      }
+    ],
+    "snapshot": "Nova Scotia marine heritage register, updated 2024-07-05, checked 2026-12-03. Contains information licensed under the Open Government Licence – Nova Scotia.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-wrecks.json"
+  },
+  {
+    "id": "wrecks-yarmouth",
+    "topic": "Shipwrecks",
+    "title": "Two entries on Groundhog Day",
+    "fact": "On Groundhog Day in 1976, two vessels sank in Yarmouth Harbour, Nova Scotia. The register names them Don Lew and Spitfire.",
+    "method": "Match February 2, Yarmouth Harbour and the event Sank in the provincial register.",
+    "question": "Which harbour appears on the sinking records for both Don Lew and Spitfire on February 2, 1976?",
+    "options": [
+      "Yarmouth Harbour",
+      "Sydney Harbour",
+      "Halifax Harbour",
+      "Lockeport Harbour"
+    ],
+    "answer": "Yarmouth Harbour",
+    "record": "https://coolcode.ca/shipwrecks/#wreck=180c082778f81119",
+    "source": "https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk",
+    "publisher": "Maritime Museum of the Atlantic",
+    "evidence": [
+      {
+        "label": "Don Lew",
+        "value": "Yarmouth Harbour",
+        "url": "https://coolcode.ca/shipwrecks/#wreck=180c082778f81119"
+      },
+      {
+        "label": "Spitfire",
+        "value": "Yarmouth Harbour",
+        "url": "https://coolcode.ca/shipwrecks/#wreck=95e7c6cd88343f7c"
+      }
+    ],
+    "snapshot": "Nova Scotia marine heritage register, updated 2024-07-05, checked 2026-12-03. Contains information licensed under the Open Government Licence – Nova Scotia.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-wrecks.json"
+  }
+]

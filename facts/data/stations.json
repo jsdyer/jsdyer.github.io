@@ -1,0 +1,224 @@
+[
+  {
+    "id": "stations-stanfield",
+    "topic": "Weather stations",
+    "title": "One airport name, three records",
+    "fact": "Three Canadian climate IDs share the Halifax Stanfield airport station name. Their daily records begin in 1953, 2012 and 2019.",
+    "method": "Search the federal station inventory by name and compare climate IDs, provinces and first and last daily dates. Records can have gaps. Two IDs can cover overlapping dates at one airport.",
+    "question": "How many climate IDs share the Halifax Stanfield airport station name in the December 2026 daily inventory?",
+    "options": [
+      "Three",
+      "Two",
+      "Four",
+      "Seven"
+    ],
+    "answer": "Three",
+    "record": "https://coolcode.ca/weatherarchive/#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-stations",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "HALIFAX STANFIELD INT'L A · NS · 8202250",
+        "value": "1953-01-01 to 2012-09-13",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=8202250"
+      },
+      {
+        "label": "HALIFAX STANFIELD INT'L A · NS · 8202251",
+        "value": "2012-09-10 to 2026-12-02",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=8202251"
+      },
+      {
+        "label": "HALIFAX STANFIELD INT'L A · NS · 8202249",
+        "value": "2019-03-19 to 2026-12-02",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=8202249"
+      }
+    ],
+    "snapshot": "Weather Archive daily station inventory saved 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/271dd4733ff4e84f8c4cddf992fa7f7e96580af5/data/stations.json"
+  },
+  {
+    "id": "stations-vancouver",
+    "topic": "Weather stations",
+    "title": "Consecutive dates at Vancouver airport",
+    "fact": "One Vancouver airport climate ID ends its daily record on June 12, 2013. Another starts the very next day.",
+    "method": "Search the federal station inventory by name and compare climate IDs, provinces and first and last daily dates. Records can have gaps. Two IDs can cover overlapping dates at one airport.",
+    "question": "In which year do Vancouver airport climate IDs 1108447 and 1108395 meet on consecutive June dates?",
+    "options": [
+      "2013",
+      "2001",
+      "1998",
+      "2020"
+    ],
+    "answer": "2013",
+    "record": "https://coolcode.ca/weatherarchive/#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-stations",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "VANCOUVER INT'L A · BC · 1108447",
+        "value": "1937-01-01 to 2013-06-12",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=1108447"
+      },
+      {
+        "label": "VANCOUVER INTL A · BC · 1108395",
+        "value": "2013-06-13 to 2026-12-02",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=1108395"
+      }
+    ],
+    "snapshot": "Weather Archive daily station inventory saved 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/271dd4733ff4e84f8c4cddf992fa7f7e96580af5/data/stations.json"
+  },
+  {
+    "id": "stations-cornwall",
+    "topic": "Weather stations",
+    "title": "Five Cornwalls in the index",
+    "fact": "Five daily climate records carry the exact station name Cornwall in Canada’s December 2026 inventory. Four are in Ontario and one is in Nova Scotia.",
+    "method": "Search the federal station inventory by name and compare climate IDs, provinces and first and last daily dates. Records can have gaps. Two IDs can cover overlapping dates at one airport.",
+    "question": "Four daily records named Cornwall are in Ontario. Where is the fifth in the December 2026 inventory?",
+    "options": [
+      "Nova Scotia",
+      "Alberta",
+      "Québec",
+      "Prince Edward Island"
+    ],
+    "answer": "Nova Scotia",
+    "record": "https://coolcode.ca/weatherarchive/#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-stations",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "CORNWALL · ON · 6101872",
+        "value": "1867-01-01 to 1887-12-31",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=6101872"
+      },
+      {
+        "label": "CORNWALL · ON · 6101873",
+        "value": "1948-04-01 to 1950-05-31",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=6101873"
+      },
+      {
+        "label": "CORNWALL · ON · 6101874",
+        "value": "1950-11-01 to 2026-12-02",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=6101874"
+      },
+      {
+        "label": "CORNWALL · ON · 6101875",
+        "value": "2003-10-07 to 2007-06-14",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=6101875"
+      },
+      {
+        "label": "CORNWALL · NS · 8201200",
+        "value": "1950-02-01 to 1957-01-31",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=8201200"
+      }
+    ],
+    "snapshot": "Weather Archive daily station inventory saved 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/271dd4733ff4e84f8c4cddf992fa7f7e96580af5/data/stations.json"
+  },
+  {
+    "id": "stations-langley",
+    "topic": "Weather stations",
+    "title": "Langley before 1900",
+    "fact": "The daily climate record named Langley, B.C., starts on New Year’s Day 1878. The one named Langley Regional starts 145 years later, in 2023.",
+    "method": "Search the federal station inventory by name and compare climate IDs, provinces and first and last daily dates. Records can have gaps. Two IDs can cover overlapping dates at one airport.",
+    "question": "Which year opens the daily record for the B.C. station named simply Langley?",
+    "options": [
+      "1878",
+      "1900",
+      "1953",
+      "1987"
+    ],
+    "answer": "1878",
+    "record": "https://coolcode.ca/weatherarchive/#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-stations",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "LANGLEY · BC · 1104550",
+        "value": "1878-01-01 to 1900-10-31",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=1104550"
+      },
+      {
+        "label": "LANGLEY REGIONAL · BC · 1104570",
+        "value": "2023-04-24 to 2026-12-02",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=1104570"
+      }
+    ],
+    "snapshot": "Weather Archive daily station inventory saved 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/271dd4733ff4e84f8c4cddf992fa7f7e96580af5/data/stations.json"
+  },
+  {
+    "id": "stations-chipman",
+    "topic": "Weather stations",
+    "title": "A name on two sides of Canada",
+    "fact": "Search Canada’s daily climate records for the station name Chipman and you’ll find it in both Alberta and New Brunswick.",
+    "method": "Search the federal station inventory by name and compare climate IDs, provinces and first and last daily dates. Records can have gaps. Two IDs can cover overlapping dates at one airport.",
+    "question": "Which western province shares the weather station name Chipman with New Brunswick?",
+    "options": [
+      "Alberta",
+      "British Columbia",
+      "Manitoba",
+      "Saskatchewan"
+    ],
+    "answer": "Alberta",
+    "record": "https://coolcode.ca/weatherarchive/#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-stations",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "CHIPMAN · AB · 3011560",
+        "value": "1954-08-01 to 1960-04-30",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=3011560"
+      },
+      {
+        "label": "CHIPMAN · NB · 8101098",
+        "value": "1919-10-01 to 1932-01-31",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=8101098"
+      },
+      {
+        "label": "CHIPMAN · NB · 8101100",
+        "value": "1931-05-01 to 1967-06-30",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=8101100"
+      },
+      {
+        "label": "CHIPMAN · NB · 8101101",
+        "value": "1968-07-01 to 1968-09-30",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=8101101"
+      }
+    ],
+    "snapshot": "Weather Archive daily station inventory saved 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/271dd4733ff4e84f8c4cddf992fa7f7e96580af5/data/stations.json"
+  },
+  {
+    "id": "stations-toronto",
+    "topic": "Weather stations",
+    "title": "An 1840 start",
+    "fact": "Toronto has the earliest daily start date in Weather Archive’s December 2026 station inventory. Its record begins on March 1, 1840.",
+    "method": "Search the federal station inventory by name and compare climate IDs, provinces and first and last daily dates. Records can have gaps. Two IDs can cover overlapping dates at one airport.",
+    "question": "Which station has the earliest daily start date in Weather Archive’s December 2026 inventory?",
+    "options": [
+      "Toronto",
+      "Stratford",
+      "Halifax Stanfield",
+      "Langley"
+    ],
+    "answer": "Toronto",
+    "record": "https://coolcode.ca/weatherarchive/#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-stations",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "TORONTO · ON · 6158350",
+        "value": "1840-03-01 to 2017-04-27",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=6158350"
+      },
+      {
+        "label": "STRATFORD · ON · 6148100",
+        "value": "1865-01-01 to 1959-08-31",
+        "url": "https://api.weather.gc.ca/collections/climate-stations/items?f=json&CLIMATE_IDENTIFIER=6148100"
+      }
+    ],
+    "snapshot": "Weather Archive daily station inventory saved 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/weatherarchive/271dd4733ff4e84f8c4cddf992fa7f7e96580af5/data/stations.json"
+  }
+]

@@ -9,6 +9,11 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "wrecks": "Read Nova Scotia marine heritage records for clues about cargo, destinations and vessels that ran into trouble on the same day.",
+    "holidays": "Compare names and dates in the 2026 provincial and territorial holiday calendars. Eligibility and closures depend on local rules.",
+    "harbour": "Compare scheduled cruise calls on both Canadian coasts. The saved timetables show what ports planned, including visits that overlap.",
+    "snow": "See how quickly snow depth changed at Canadian airport stations, from a white Christmas in Vancouver to a metre of snow in St. John’s.",
+    "stations": "Look up weather stations that share a name, compare dates across climate IDs and find the oldest daily record in a saved Canadian inventory.",
     "bridges": "Compare Nova Scotia bridge inspections across years and see how general grades and detailed scores differ.",
     "elections": "Explore close races, matching vote counts and turnout across Canada’s 343 ridings in the 2025 federal election.",
     "lakes": "Follow temperature and dissolved oxygen down through Halifax lakes, including Kearney, Bayers, Banook and Chocolate Lake.",
@@ -158,6 +163,10 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "wrecks":
+        return ('<p>Maritime Museum of the Atlantic records contain information licensed under the '
+                '<a href="https://support.novascotia.ca/services/open-data-portal-licence">'
+                'Open Government Licence – Nova Scotia</a>.</p>')
     return COAST_GUARD_CREDIT if slug == "lights" else ""
 
 

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "harbour-victoria",
+    "topic": "Cruise schedules",
+    "title": "Four ships in the evening",
+    "fact": "Victoria’s May 7, 2027 cruise schedule puts four ships in port together from 9 to 11 p.m. The last of the four is due at 9 p.m.",
+    "method": "Use the saved schedule in port local time. A call is a planned visit. Ships can change times or cancel. For overlap, start at the latest arrival and stop at the earliest departure among the named ships.",
+    "question": "For how long do all four scheduled Victoria cruise calls overlap on May 7, 2027?",
+    "options": [
+      "Two hours",
+      "One hour",
+      "Four hours",
+      "Six hours"
+    ],
+    "answer": "Two hours",
+    "record": "https://coolcode.ca/portwindow/?port=VIC&date=2027-05-07#timeline",
+    "source": "https://claalaska.com/?page_id=1250",
+    "publisher": "Cruise Line Agencies of Alaska",
+    "evidence": [
+      {
+        "label": "NIEUW AMSTERDAM",
+        "value": "15:00–23:00"
+      },
+      {
+        "label": "EURODAM",
+        "value": "20:00–24:00"
+      },
+      {
+        "label": "NORWEGIAN BLISS",
+        "value": "20:00–24:00"
+      },
+      {
+        "label": "ROYAL PRINCESS",
+        "value": "21:00–24:00"
+      }
+    ],
+    "snapshot": "Victoria schedule, checked 2026-12-04. Edition 2026-10-02 12:03 (source-local).",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-harbour.json"
+  },
+  {
+    "id": "harbour-sydney",
+    "topic": "Cruise schedules",
+    "title": "A lunch hour in Sydney",
+    "fact": "Sydney, Nova Scotia, scheduled three cruise ships together from noon to 2 p.m. on September 10, 2026. Their arrival times spanned five hours.",
+    "method": "Use the saved schedule in port local time. A call is a planned visit. Ships can change times or cancel. For overlap, start at the latest arrival and stop at the earliest departure among the named ships.",
+    "question": "When did all three scheduled Sydney cruise calls overlap on September 10, 2026?",
+    "options": [
+      "Noon to 2 p.m.",
+      "7 to 9 a.m.",
+      "2 to 4 p.m.",
+      "6 to 8 p.m."
+    ],
+    "answer": "Noon to 2 p.m.",
+    "record": "https://coolcode.ca/portwindow/?port=SYD&date=2026-09-10#timeline",
+    "source": "https://www.sydneyport.ca/cruiseschedule",
+    "publisher": "Port of Sydney",
+    "evidence": [
+      {
+        "label": "CARNIVAL SUNSHINE",
+        "value": "10:00–18:00"
+      },
+      {
+        "label": "SEVEN SEAS SPLENDOR",
+        "value": "12:00–20:00"
+      },
+      {
+        "label": "INDEPENDENCE OF THE SEAS*",
+        "value": "07:00–14:00"
+      }
+    ],
+    "snapshot": "Sydney schedule, checked 2026-12-03. Edition 2026-04-29.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-harbour.json"
+  },
+  {
+    "id": "harbour-twins",
+    "topic": "Cruise schedules",
+    "title": "Matching timetables",
+    "fact": "Vancouver’s April 24, 2027 schedule gives Zaandam and Koningsdam identical calls. Both are due at 7 a.m. and scheduled to leave at 4 p.m.",
+    "method": "Use the saved schedule in port local time. A call is a planned visit. Ships can change times or cancel. For overlap, start at the latest arrival and stop at the earliest departure among the named ships.",
+    "question": "How long is each scheduled Vancouver call for Zaandam and Koningsdam on April 24, 2027?",
+    "options": [
+      "Nine hours",
+      "Seven hours",
+      "Ten hours",
+      "Twelve hours"
+    ],
+    "answer": "Nine hours",
+    "record": "https://coolcode.ca/portwindow/?port=VAN&date=2027-04-24#timeline",
+    "source": "https://claalaska.com/?page_id=1250",
+    "publisher": "Cruise Line Agencies of Alaska",
+    "evidence": [
+      {
+        "label": "ZAANDAM",
+        "value": "07:00–16:00"
+      },
+      {
+        "label": "KONINGSDAM",
+        "value": "07:00–16:00"
+      }
+    ],
+    "snapshot": "Vancouver schedule, checked 2026-12-04. Edition 2026-10-02 12:02 (source-local).",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-harbour.json"
+  },
+  {
+    "id": "harbour-vancouver",
+    "topic": "Cruise schedules",
+    "title": "A full working day together",
+    "fact": "Vancouver’s May 14, 2027 schedule gives Celebrity Edge, Seabourn Encore and Anthem of the Seas eight and a half hours together in port.",
+    "method": "Use the saved schedule in port local time. A call is a planned visit. Ships can change times or cancel. For overlap, start at the latest arrival and stop at the earliest departure among the named ships.",
+    "question": "When does the scheduled overlap of Celebrity Edge, Seabourn Encore and Anthem of the Seas begin in Vancouver on May 14, 2027?",
+    "options": [
+      "7:30 a.m.",
+      "6 a.m.",
+      "7 a.m.",
+      "4 p.m."
+    ],
+    "answer": "7:30 a.m.",
+    "record": "https://coolcode.ca/portwindow/?port=VAN&date=2027-05-14#timeline",
+    "source": "https://claalaska.com/?page_id=1250",
+    "publisher": "Cruise Line Agencies of Alaska",
+    "evidence": [
+      {
+        "label": "CELEBRITY EDGE",
+        "value": "06:00–16:00"
+      },
+      {
+        "label": "SEABOURN ENCORE",
+        "value": "07:00–17:00"
+      },
+      {
+        "label": "ANTHEM OF THE SEAS",
+        "value": "07:30–18:00"
+      }
+    ],
+    "snapshot": "Vancouver schedule, checked 2026-12-04. Edition 2026-10-02 12:02 (source-local).",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-harbour.json"
+  },
+  {
+    "id": "harbour-louisbourg",
+    "topic": "Cruise schedules",
+    "title": "Two noons in Louisbourg",
+    "fact": "Scenic Eclipse was due in Louisbourg, Nova Scotia, at noon on both September 9 and 17, 2026. The second scheduled visit was 90 minutes longer.",
+    "method": "Use the saved schedule in port local time. A call is a planned visit. Ships can change times or cancel. For overlap, start at the latest arrival and stop at the earliest departure among the named ships.",
+    "question": "Which ship had two noon arrivals on the September 2026 Louisbourg schedule?",
+    "options": [
+      "Scenic Eclipse",
+      "Viking Polaris",
+      "Zuiderdam",
+      "Celebrity Edge"
+    ],
+    "answer": "Scenic Eclipse",
+    "record": "https://coolcode.ca/portwindow/?port=LOU&date=2026-09-09#timeline",
+    "source": "https://www.sydneyport.ca/cruiseschedule",
+    "publisher": "Port of Sydney",
+    "evidence": [
+      {
+        "label": "2026-09-09",
+        "value": "300 minutes"
+      },
+      {
+        "label": "2026-09-17",
+        "value": "390 minutes"
+      }
+    ],
+    "snapshot": "Louisbourg schedule, checked 2026-12-03. Edition undated.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-harbour.json"
+  },
+  {
+    "id": "harbour-return",
+    "topic": "Cruise schedules",
+    "title": "A regular visitor to Cape Breton",
+    "fact": "The Port of Sydney’s April 2026 schedule put Zuiderdam on the calendar for 19 different dates that season, starting April 28.",
+    "method": "Use the saved schedule in port local time. A call is a planned visit. Ships can change times or cancel. For overlap, start at the latest arrival and stop at the earliest departure among the named ships.",
+    "question": "How many dates listed Zuiderdam in Sydney, Nova Scotia’s April 2026 edition of the season schedule?",
+    "options": [
+      "19",
+      "6",
+      "11",
+      "28"
+    ],
+    "answer": "19",
+    "record": "https://coolcode.ca/portwindow/?port=SYD&date=2026-04-28#timeline",
+    "source": "https://www.sydneyport.ca/cruiseschedule",
+    "publisher": "Port of Sydney",
+    "evidence": [
+      {
+        "label": "Dates listing Zuiderdam",
+        "value": "19"
+      },
+      {
+        "label": "First date",
+        "value": "2026-04-28"
+      },
+      {
+        "label": "Last date",
+        "value": "2026-10-22"
+      }
+    ],
+    "snapshot": "Sydney schedule, checked 2026-12-03. Edition 2026-04-29.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-harbour.json"
+  }
+]

@@ -2,7 +2,7 @@ import copy
 import datetime as dt
 import unittest
 import watchdog as wd
-from report_outcomes import assemble, observe
+from report_outcomes import assemble, classify, observe
 
 NOW = dt.datetime(2026, 11, 24, 12, tzinfo=wd.UTC)
 TARGET = {'repo':'jsdyer/example','branch':'main','workflow':'refresh.yml','crons':['0 * * * *'],
@@ -53,6 +53,17 @@ class OutcomeTests(unittest.TestCase):
                     result['workflow_runs'][0].update(status='in_progress',conclusion=None)
                 return result
         self.assertEqual(observe(check_only,[],NOW,NewAudit())['status'],'running')
+
+    def test_pending_retry_is_not_described_as_a_successful_build(self):
+        row = observe(TARGET, TOOLS, NOW, HTTP(result='failure'))
+        execution = row['execution']
+        execution['latest_collection'] = execution['latest']
+        execution['collection_result'] = 'failure'
+        execution['latest'] = dict(id=43, status='in_progress', conclusion=None)
+        status, reasons = classify(row)
+        self.assertEqual(status, 'attention')
+        self.assertIn('in progress', ' '.join(reasons))
+        self.assertNotIn('successful', ' '.join(reasons))
 
     def test_missing_due_run_is_visible_even_if_a_push_has_succeeded(self):
         class PushOnly(HTTP):
@@ -170,6 +181,38 @@ class OutcomeTests(unittest.TestCase):
         self.assertEqual(row['status'],'attention')
         self.assertIn('Yukon, Nunavut',row['reasons'][0])
         self.assertNotIn('private diagnostic',str(row))
+
+    def test_care_review_dates_do_not_clear_retention_or_staleness(self):
+        class Directories(HTTP):
+            review = '2026-11-24T04:15:00-07:00'
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if kwargs.get('public'):
+                    result.update(retained_sources=['yt','nu'], sources=[
+                        dict(id='nu', checked_at=self.stamp, indexed_review_at=self.review,
+                             check_error='private diagnostic'),
+                        dict(id='yt', checked_at='2026-11-24T10:00:00Z',
+                             independent_checked_at='2026-11-24T10:00:00+00:00'),
+                        dict(id='bc', checked_at='2026-11-24T11:00:00Z')])
+                return result
+        target = dict(TARGET, repo='jsdyer/carecompass')
+        http = Directories(stamp='2026-11-20T11:00:00Z')
+        row = observe(target, TOOLS, NOW, http)
+        self.assertEqual(row['status'], 'attention')
+        self.assertEqual(row['output']['status'], 'stale')
+        self.assertEqual(row['output']['retained_checks'], [
+            dict(area='Yukon', checked_at='2026-11-24T10:00:00Z', independent_checked_at='2026-11-24T10:00:00Z'),
+            dict(area='Nunavut', checked_at=http.stamp, indexed_review_at='2026-11-24T11:15:00Z')])
+        self.assertNotIn('private diagnostic', str(row))
+        http.review = '2026-11-24T11:30:00Z'
+        newer = observe(target, TOOLS, NOW, http, row)
+        report = assemble([newer], NOW, assemble([row], NOW))
+        self.assertEqual(report['changes'][0]['after']['retained_checks'][1]['indexed_review_at'], http.review)
+        http.review = '2027-01-01T00:00:00Z'
+        invalid = observe(target, TOOLS, NOW, http)
+        self.assertTrue(invalid['output']['source_status_error'])
+        self.assertIn('Yukon, Nunavut', invalid['reasons'][0])
+        self.assertNotIn('retained_checks', invalid['output'])
 
     def test_cached_counts_keep_their_read_time_and_new_runs_force_recheck(self):
         target=copy.deepcopy(TARGET);target['crons']=['0 0 * * *']

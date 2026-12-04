@@ -16,6 +16,7 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 
 | Collection | Check the saved facts |
 | --- | --- |
+| Shipwrecks, cruise schedules, Canadian holidays, snow depth and weather stations | `python3 facts/miners/coasts.py --check`. This reads a pinned hub revision with Git and downloads the pinned Weather Archive inventory. For an offline check, pass `--checkout PATH` for that hub revision and `--weather PATH` for that Weather Archive revision. |
 | Nova Scotia bridge inspections | `python3 facts/miners/bridges.py --check` with optional `--checkout PATH` to Bridge Ledger. |
 | Federal elections | `python3 facts/miners/elections.py --check` with optional `--checkout PATH` to Ballot History. |
 | Halifax lakes | `python3 facts/miners/lakes.py --check` with optional `--checkout PATH` to Lake Profiles. |
@@ -51,6 +52,8 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 To review a new edition, update that miner’s input reference, run it without `--check` and inspect the changed facts and answer choices together. Keep existing fact IDs when the identity and scope of a finding are the same. Give a different period or comparison a new ID if an earlier quiz or citation would otherwise change meaning. The generator in `scripts/fact_pages.py` validates the bank and builds its public pages, permalink targets and quiz data with `python3 scripts/build.py`.
 
 ## What an answer proves
+
+The coastal collections keep their December 2026 input links pinned even when the linked tools refresh. For a new edition, review the two revision constants in `coasts.py`. Check the original schedule editions, names, dates, calculations and quiz wording before replacing the reviewed files. Cruise times describe plans, shipwreck entries include vessels that survived, and each weather station’s date range can contain gaps.
 
 The grain comparisons use reported shipping-point deliveries, with the province, commodity and crop year specified in the finding. The weather comparisons use the station dates and measurement coverage stated on the card. The exoplanet comparisons refer to measurements in the named Planet Papers snapshot. A coastal-light cycle sums the published on/off intervals, while a geographic ranking uses only entries that have the requested measurement. The price comparisons use the same reference month and item sizes. Wherever a tool can show newer data, the saved edition is the reference for the answer.
 

@@ -1,0 +1,238 @@
+[
+  {
+    "id": "snow-christmas",
+    "topic": "Snow depth",
+    "title": "A white Christmas in Vancouver",
+    "fact": "Vancouver airport recorded no snow on the ground for the first 13 days of December 2008. On Christmas Day the depth was 41 cm.",
+    "method": "Read the daily snow depth at VANCOUVER INT'L A (1108447). Each reading measures snow already on the ground. Settling and melting can change depth as well as fresh snowfall.",
+    "question": "How deep was the snow at Vancouver airport on Christmas Day 2008?",
+    "options": [
+      "41 cm",
+      "11 cm",
+      "29 cm",
+      "No snow"
+    ],
+    "answer": "41 cm",
+    "record": "https://coolcode.ca/weatherarchive/?a=1108447&from=2008-12-01&through=2008-12-31&metric=SNOW_ON_GROUND#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=1108447&datetime=2008-12-01/2008-12-31&limit=31&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2008-12-01",
+        "value": "0 cm"
+      },
+      {
+        "label": "2008-12-13",
+        "value": "0 cm"
+      },
+      {
+        "label": "2008-12-14",
+        "value": "11 cm"
+      },
+      {
+        "label": "2008-12-25",
+        "value": "41 cm"
+      }
+    ],
+    "snapshot": "Daily climate records in the December 4, 2026 extract.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-snow.json"
+  },
+  {
+    "id": "snow-halifax",
+    "topic": "Snow depth",
+    "title": "Two days at Stanfield",
+    "fact": "Halifax Stanfield recorded 10 cm of snow on the ground on February 18, 2004. Two days later the reading was 75 cm.",
+    "method": "Read the daily snow depth at HALIFAX STANFIELD INT'L A (8202250). Each reading measures snow already on the ground. Settling and melting can change depth as well as fresh snowfall.",
+    "question": "How much did the snow depth increase at Halifax Stanfield from February 18 to 20, 2004?",
+    "options": [
+      "65 cm",
+      "24 cm",
+      "41 cm",
+      "75 cm"
+    ],
+    "answer": "65 cm",
+    "record": "https://coolcode.ca/weatherarchive/?a=8202250&from=2004-02-01&through=2004-02-29&metric=SNOW_ON_GROUND#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2004-02-01/2004-02-29&limit=31&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2004-02-18",
+        "value": "10 cm"
+      },
+      {
+        "label": "2004-02-19",
+        "value": "34 cm"
+      },
+      {
+        "label": "2004-02-20",
+        "value": "75 cm"
+      }
+    ],
+    "snapshot": "Daily climate records in the December 4, 2026 extract.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-snow.json"
+  },
+  {
+    "id": "snow-metre",
+    "topic": "Snow depth",
+    "title": "Ten days above a metre",
+    "fact": "St. John’s airport recorded more than a metre of snow on the ground for ten straight days in January 2020, including one estimated reading.",
+    "method": "Read the daily snow depth at ST. JOHN'S INTL A (8403505). Each reading measures snow already on the ground. Settling and melting can change depth as well as fresh snowfall.",
+    "question": "How long was the January 2020 run above a metre at St. John’s airport, including the estimated reading?",
+    "options": [
+      "Ten days",
+      "Three days",
+      "Six days",
+      "Twelve days"
+    ],
+    "answer": "Ten days",
+    "record": "https://coolcode.ca/weatherarchive/?a=8403505&from=2020-01-01&through=2020-01-31&metric=SNOW_ON_GROUND#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8403505&datetime=2020-01-01/2020-01-31&limit=31&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2020-01-17",
+        "value": "45 cm"
+      },
+      {
+        "label": "2020-01-18",
+        "value": "115 cm (estimate)"
+      },
+      {
+        "label": "2020-01-20",
+        "value": "125 cm"
+      },
+      {
+        "label": "2020-01-26",
+        "value": "115 cm"
+      },
+      {
+        "label": "2020-01-27",
+        "value": "107 cm"
+      },
+      {
+        "label": "2020-01-28",
+        "value": "84 cm"
+      }
+    ],
+    "snapshot": "Daily climate records in the December 4, 2026 extract.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-snow.json"
+  },
+  {
+    "id": "snow-montreal",
+    "topic": "Snow depth",
+    "title": "One centimetre short",
+    "fact": "Montréal’s airport station recorded exactly 99 cm of snow on the ground four days running in March 1971. The next reading was 102 cm.",
+    "method": "Read the daily snow depth at MONTREAL/PIERRE ELLIOTT TRUDEAU INTL A (7025250). Each reading measures snow already on the ground. Settling and melting can change depth as well as fresh snowfall.",
+    "question": "Which depth did the Montréal airport station report four days running from March 8 to 11, 1971?",
+    "options": [
+      "99 cm",
+      "58 cm",
+      "89 cm",
+      "102 cm"
+    ],
+    "answer": "99 cm",
+    "record": "https://coolcode.ca/weatherarchive/?a=7025250&from=1971-03-01&through=1971-03-31&metric=SNOW_ON_GROUND#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=7025250&datetime=1971-03-01/1971-03-31&limit=31&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "1971-03-08",
+        "value": "99 cm"
+      },
+      {
+        "label": "1971-03-09",
+        "value": "99 cm"
+      },
+      {
+        "label": "1971-03-10",
+        "value": "99 cm"
+      },
+      {
+        "label": "1971-03-11",
+        "value": "99 cm"
+      },
+      {
+        "label": "1971-03-12",
+        "value": "102 cm"
+      }
+    ],
+    "snapshot": "Daily climate records in the December 4, 2026 extract.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-snow.json"
+  },
+  {
+    "id": "snow-pearson",
+    "topic": "Snow depth",
+    "title": "Two matching peaks at Pearson",
+    "fact": "Toronto Pearson’s snow depth reached 67 cm on January 15 and 16, 1999. By January 19 the station recorded 28 cm.",
+    "method": "Read the daily snow depth at TORONTO LESTER B. PEARSON INT'L A (6158733). Each reading measures snow already on the ground. Settling and melting can change depth as well as fresh snowfall.",
+    "question": "How much lower was Toronto Pearson’s snow depth on January 19 than on January 16, 1999?",
+    "options": [
+      "39 cm",
+      "12 cm",
+      "28 cm",
+      "67 cm"
+    ],
+    "answer": "39 cm",
+    "record": "https://coolcode.ca/weatherarchive/?a=6158733&from=1999-01-01&through=1999-01-31&metric=SNOW_ON_GROUND#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=6158733&datetime=1999-01-01/1999-01-31&limit=31&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "1999-01-15",
+        "value": "67 cm"
+      },
+      {
+        "label": "1999-01-16",
+        "value": "67 cm"
+      },
+      {
+        "label": "1999-01-17",
+        "value": "55 cm"
+      },
+      {
+        "label": "1999-01-18",
+        "value": "40 cm"
+      },
+      {
+        "label": "1999-01-19",
+        "value": "28 cm"
+      }
+    ],
+    "snapshot": "Daily climate records in the December 4, 2026 extract.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-snow.json"
+  },
+  {
+    "id": "snow-leap",
+    "topic": "Snow depth",
+    "title": "Back to the same depth on leap day",
+    "fact": "Halifax Stanfield recorded 25 cm of snow on the ground on February 2 and 29, 2004. In between, the depth reached 81 cm.",
+    "method": "Read the daily snow depth at HALIFAX STANFIELD INT'L A (8202250). Each reading measures snow already on the ground. Settling and melting can change depth as well as fresh snowfall.",
+    "question": "Which date between February 2 and leap day in 2004 had the 81 cm snow depth reading at Halifax Stanfield?",
+    "options": [
+      "February 23",
+      "February 12",
+      "February 18",
+      "February 28"
+    ],
+    "answer": "February 23",
+    "record": "https://coolcode.ca/weatherarchive/?a=8202250&from=2004-02-01&through=2004-02-29&metric=SNOW_ON_GROUND#station-comparison",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202250&datetime=2004-02-01/2004-02-29&limit=31&f=json",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "2004-02-02",
+        "value": "25 cm"
+      },
+      {
+        "label": "2004-02-23",
+        "value": "81 cm"
+      },
+      {
+        "label": "2004-02-29",
+        "value": "25 cm"
+      }
+    ],
+    "snapshot": "Daily climate records in the December 4, 2026 extract.",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-snow.json"
+  }
+]

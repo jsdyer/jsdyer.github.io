@@ -1,0 +1,218 @@
+[
+  {
+    "id": "holidays-two-coasts",
+    "topic": "Canadian holidays",
+    "title": "Six dates in common",
+    "fact": "All six dates on Nova Scotia’s 2026 general paid holiday list also appear on B.C.’s statutory list. B.C. has five more.",
+    "method": "Compare the dated entries in the 2026 Canada Holidays calendars. These lists vary in scope. Check the provincial or territorial rules for closures, pay and substitute days.",
+    "question": "How many of Nova Scotia’s six general paid holiday dates also appear on B.C.’s 2026 statutory list?",
+    "options": [
+      "All six",
+      "Five",
+      "Four",
+      "Three"
+    ],
+    "answer": "All six",
+    "record": "https://coolcode.ca/holidayclock/canadian-holiday-map.html?year=2026&day=2026-02-16",
+    "source": "https://canada-holidays.ca/api/v1/holidays?year=2026",
+    "publisher": "Canada Holidays",
+    "evidence": [
+      {
+        "label": "Nova Scotia",
+        "value": "6",
+        "url": "https://novascotia.ca/lae/employmentrights/holidaychart.asp"
+      },
+      {
+        "label": "British Columbia",
+        "value": "11",
+        "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays"
+      },
+      {
+        "label": "Extra B.C. dates",
+        "value": "2026-05-18, 2026-08-03, 2026-09-30, 2026-10-12, 2026-11-11"
+      }
+    ],
+    "snapshot": "Holiday Clock calendar extract saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-holidays.json"
+  },
+  {
+    "id": "holidays-february",
+    "topic": "Canadian holidays",
+    "title": "Four names for one Monday",
+    "fact": "Eight provinces share a holiday date on February 16, 2026. The names are Family Day, Louis Riel Day, Islander Day and Heritage Day.",
+    "method": "Compare the dated entries in the 2026 Canada Holidays calendars. These lists vary in scope. Check the provincial or territorial rules for closures, pay and substitute days.",
+    "question": "Which province calls its February 16, 2026 holiday Islander Day?",
+    "options": [
+      "Prince Edward Island",
+      "Nova Scotia",
+      "Manitoba",
+      "New Brunswick"
+    ],
+    "answer": "Prince Edward Island",
+    "record": "https://coolcode.ca/holidayclock/canadian-holiday-map.html?year=2026&day=2026-02-16",
+    "source": "https://canada-holidays.ca/api/v1/holidays?year=2026",
+    "publisher": "Canada Holidays",
+    "evidence": [
+      {
+        "label": "Louis Riel Day",
+        "value": "MB",
+        "url": "https://www.gov.mb.ca/labour/standards/doc,gen-holidays-after-april-30-07,factsheet.html#q12"
+      },
+      {
+        "label": "Islander Day",
+        "value": "PE",
+        "url": "https://www.princeedwardisland.ca/en/information/workforce-and-advanced-learning/paid-holidays"
+      },
+      {
+        "label": "Family Day",
+        "value": "AB, BC, NB, ON, SK",
+        "url": "https://www.alberta.ca/alberta-general-holidays#jumplinks-2"
+      },
+      {
+        "label": "Heritage Day",
+        "value": "NS",
+        "url": "https://novascotia.ca/lae/employmentrights/holidaychart.asp"
+      }
+    ],
+    "snapshot": "Holiday Clock calendar extract saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-holidays.json"
+  },
+  {
+    "id": "holidays-may",
+    "topic": "Canadian holidays",
+    "title": "Two names in May",
+    "fact": "On May 18, 2026, Québec’s National Patriots’ Day falls on the same Monday as Victoria Day in Ontario.",
+    "method": "Compare the dated entries in the 2026 Canada Holidays calendars. These lists vary in scope. Check the provincial or territorial rules for closures, pay and substitute days.",
+    "question": "Which Québec holiday shares a date with Ontario’s Victoria Day in 2026?",
+    "options": [
+      "National Patriots’ Day",
+      "Saint-Jean-Baptiste Day",
+      "Heritage Day",
+      "Discovery Day"
+    ],
+    "answer": "National Patriots’ Day",
+    "record": "https://coolcode.ca/holidayclock/canadian-holiday-map.html?year=2026&day=2026-05-18",
+    "source": "https://canada-holidays.ca/api/v1/holidays?year=2026",
+    "publisher": "Canada Holidays",
+    "evidence": [
+      {
+        "label": "Quebec",
+        "value": "National Patriots’ Day",
+        "url": "https://www.cnesst.gouv.qc.ca/en/working-conditions/leave/statutory-holidays/statutory-holidays"
+      },
+      {
+        "label": "Ontario",
+        "value": "Victoria Day",
+        "url": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/public-holidays"
+      }
+    ],
+    "snapshot": "Holiday Clock calendar extract saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-holidays.json"
+  },
+  {
+    "id": "holidays-north",
+    "topic": "Canadian holidays",
+    "title": "A June Sunday in the North",
+    "fact": "June 21, 2026 falls on a Sunday. Both Yukon and the Northwest Territories list National Indigenous Peoples Day on that date.",
+    "method": "Compare the dated entries in the 2026 Canada Holidays calendars. These lists vary in scope. Check the provincial or territorial rules for closures, pay and substitute days.",
+    "question": "Which June date appears for National Indigenous Peoples Day in both Yukon and the Northwest Territories in 2026?",
+    "options": [
+      "June 21",
+      "June 1",
+      "June 24",
+      "June 30"
+    ],
+    "answer": "June 21",
+    "record": "https://coolcode.ca/holidayclock/canadian-holiday-map.html?year=2026&day=2026-06-21",
+    "source": "https://canada-holidays.ca/api/v1/holidays?year=2026",
+    "publisher": "Canada Holidays",
+    "evidence": [
+      {
+        "label": "Northwest Territories",
+        "value": "National Indigenous Peoples Day",
+        "url": "https://www.ece.gov.nt.ca/en/services/employment-standards/frequently-asked-questions#Statutory%20Holidays"
+      },
+      {
+        "label": "Yukon",
+        "value": "National Indigenous Peoples Day",
+        "url": "https://yukon.ca/en/doing-business/employer-responsibilities/find-yukon-statutory-holiday"
+      }
+    ],
+    "snapshot": "Holiday Clock calendar extract saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-holidays.json"
+  },
+  {
+    "id": "holidays-august",
+    "topic": "Canadian holidays",
+    "title": "A holiday named for home",
+    "fact": "Three provinces give August 3, 2026 their own names in Holiday Clock. It’s British Columbia Day, New Brunswick Day and Saskatchewan Day.",
+    "method": "Compare the dated entries in the 2026 Canada Holidays calendars. These lists vary in scope. Check the provincial or territorial rules for closures, pay and substitute days.",
+    "question": "Which province joins B.C. and New Brunswick in naming its August 3, 2026 holiday after itself in Holiday Clock?",
+    "options": [
+      "Saskatchewan",
+      "Alberta",
+      "Manitoba",
+      "Ontario"
+    ],
+    "answer": "Saskatchewan",
+    "record": "https://coolcode.ca/holidayclock/canadian-holiday-map.html?year=2026&day=2026-08-03",
+    "source": "https://canada-holidays.ca/api/v1/holidays?year=2026",
+    "publisher": "Canada Holidays",
+    "evidence": [
+      {
+        "label": "Civic Holiday",
+        "value": "NT, NU",
+        "url": "https://www.ece.gov.nt.ca/en/services/employment-standards/frequently-asked-questions#Statutory%20Holidays"
+      },
+      {
+        "label": "British Columbia Day",
+        "value": "BC",
+        "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays"
+      },
+      {
+        "label": "New Brunswick Day",
+        "value": "NB",
+        "url": "https://www2.gnb.ca/content/gnb/en/departments/elg/local_government/content/governance/content/days_of_rest_act/faq.html#2"
+      },
+      {
+        "label": "Saskatchewan Day",
+        "value": "SK",
+        "url": "https://www.saskatchewan.ca/business/employment-standards/public-statutory-holidays/list-of-saskatchewan-public-holidays"
+      }
+    ],
+    "snapshot": "Holiday Clock calendar extract saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-holidays.json"
+  },
+  {
+    "id": "holidays-september",
+    "topic": "Canadian holidays",
+    "title": "Two names for September 30",
+    "fact": "Holiday Clock lists Orange Shirt Day in Manitoba and the National Day for Truth and Reconciliation in B.C. on September 30, 2026.",
+    "method": "Compare the dated entries in the 2026 Canada Holidays calendars. These lists vary in scope. Check the provincial or territorial rules for closures, pay and substitute days.",
+    "question": "What name appears on Holiday Clock’s Manitoba calendar for September 30, 2026?",
+    "options": [
+      "Orange Shirt Day",
+      "Heritage Day",
+      "Discovery Day",
+      "Louis Riel Day"
+    ],
+    "answer": "Orange Shirt Day",
+    "record": "https://coolcode.ca/holidayclock/canadian-holiday-map.html?year=2026&day=2026-09-30",
+    "source": "https://canada-holidays.ca/api/v1/holidays?year=2026",
+    "publisher": "Canada Holidays",
+    "evidence": [
+      {
+        "label": "National Day for Truth and Reconciliation",
+        "value": "BC, NT, PE, YT",
+        "url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays"
+      },
+      {
+        "label": "Orange Shirt Day",
+        "value": "MB",
+        "url": "https://www.gov.mb.ca/labour/standards/doc,gen-holidays-after-april-30-07,factsheet.html#q12"
+      }
+    ],
+    "snapshot": "Holiday Clock calendar extract saved 2026-12-02",
+    "input": "https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/a8d193a690a1f8e785990a52efc38ad67584306e/data/v2-holidays.json"
+  }
+]

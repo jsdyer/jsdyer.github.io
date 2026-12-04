@@ -102,6 +102,13 @@ schedule retained after a failed collection needs attention. A schedule
 the collector cannot read limits coverage. A port awaiting publication
 alone does not trigger a failure.
 
+For retained Care Compass directories, the result shows the last full
+check for each affected region when available. An independent direct check
+can verify the same records while the scheduled collector still has trouble
+reaching the source. A manual review of indexed copies has a separate date
+and cannot advance the full check date. The report keeps retention and
+overdue warnings until their underlying conditions clear.
+
 Border Pulse and Status Ledger have reviewed collection steps too. When only a
 failed deployment is retried, the observer compares published evidence with the
 original collection step's start, not the later deployment retry. Reusing that

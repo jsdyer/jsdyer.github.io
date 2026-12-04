@@ -131,6 +131,18 @@ def check_outcomes(browser, base, screenshots):
         expect(page.get_by_text('Unavailable to the collector · Halifax',exact=True)).to_be_visible()
         expect(page.get_by_text('Awaiting publication · Charlottetown',exact=True)).to_be_visible()
         expect(page.locator('#outcomes-body')).to_contain_text('collection step that started 2026-11-25 12:00:00 UTC')
+        care=json.loads(json.dumps(row))
+        care.update(repo='jsdyer/carecompass',titles=['Care Compass'],reasons=['Using earlier records for Yukon, Nunavut'])
+        care['output'].update(status='stale',retained_checks=[
+            dict(area='Yukon',checked_at=at,independent_checked_at=at),
+            dict(area='Nunavut',checked_at='2026-11-20T10:00:00Z',indexed_review_at=at)])
+        report['rows'].append(care)
+        page.get_by_role('button',name='Load saved report').click()
+        page.get_by_label('Find tool outcome').fill('Care Compass')
+        expect(page.locator('#outcomes-body')).to_contain_text('Published check is overdue')
+        expect(page.locator('#outcomes-body')).to_contain_text('Yukon · Independent full check 2026-11-25 12:00:00 UTC')
+        expect(page.locator('#outcomes-body')).to_contain_text('Nunavut · Last full check 2026-11-20 10:00:00 UTC')
+        expect(page.locator('#outcomes-body')).to_contain_text('Manual review of indexed copies · 2026-11-25 12:00:00 UTC')
         assert raw_reads==[], 'The cached branch download must not hide the failed Census run'
         report['checked_at']=(now-timedelta(hours=5)).isoformat().replace('+00:00','Z')
         page.get_by_role('button',name='Load saved report').click()

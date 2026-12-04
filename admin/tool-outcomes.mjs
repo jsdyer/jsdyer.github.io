@@ -142,6 +142,16 @@ export function renderOutcome(row) {
   const result=node('td'); result.append(node('strong',statuses[row.status]));
   if(lateOnly(row)) result.append(node('p','Run overdue. The published check is still within its expected age. Next look for a delayed run or watchdog retry.'));
   else for (const reason of row.reasons) result.append(node('p',reason));
+  if(row.repo==='jsdyer/carecompass') {
+    for(const check of row.output.retained_checks || []) {
+      const direct=check.independent_checked_at;
+      const label=direct===check.checked_at?'Independent full check':'Last full check';
+      const note=node('p',check.area+' · '+label+' '+time(check.checked_at)+'.');
+      if(direct && direct!==check.checked_at)note.append(' Independent check '+time(direct)+'.');
+      if(check.indexed_review_at)note.append(' Manual review of indexed copies · '+time(check.indexed_review_at)+'. The full check date stays unchanged.');
+      result.append(note);
+    }
+  }
   const receipt=row.output.federal_export_receipt;
   if(row.repo==='jsdyer/lobbytrail' && receipt?.status==='verified' && receipt.method==='independent-https' && Number.isFinite(Date.parse(receipt.checked_at))) {
     result.append(node('p','Independent download verified '+time(receipt.checked_at)+'. The GitHub runner is checked separately.'));
