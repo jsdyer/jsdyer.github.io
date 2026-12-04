@@ -65,6 +65,14 @@
     "observed": "2026-11-30",
     "source": "https://kansspelautoriteit.nl/kansspelwijzer",
     "original": "https://kansspelautoriteit.nl/api/gambling-providers",
+    "lastExample": {
+      "entity": "Game Activities V.O.F.",
+      "licence_id": "12810",
+      "start_date": "2018-10-30",
+      "end_date": "2038-10-30",
+      "scope": "Speelautomaat of speelcasino; Exploitatie speelautomaat",
+      "url": "https://kansspelautoriteit.nl/kansspelwijzer/game-activities-v-o-f"
+    },
     "archive": "https://raw.githubusercontent.com/jsdyer/gamblingregulatorwatch/a10b06e4c98c25bbf26c34c8d0ac2b1a1c2cbf19/sources/ksa.json"
   }
 }

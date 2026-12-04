@@ -2,8 +2,9 @@
   const panel = document.getElementById('dd-fountains');
   if (!panel) return;
   const get = key => panel.querySelector('#ft-' + key);
-  const {line, stops, visits, bikewayDate} = JSON.parse(get('data').textContent);
+  const {line, stops, visits, bikewayDate, edition} = JSON.parse(get('data').textContent);
   const slider = get('position'), radius = get('radius'), season = get('season');
+  const speed = get('speed'), times = get('times');
   const rider = get('rider'), map = get('map');
   const dots = [...map.querySelectorAll('[data-ft-stop]')];
   const metres = number => Math.round(number).toLocaleString('en-CA') + ' m';
@@ -13,6 +14,31 @@
     if (i < 1) return (i < 0 ? line.at(-1) : line[0]).slice(0, 2);
     const a = line[i-1], b = line[i], t = (distance-a[2])/(b[2]-a[2]);
     return [a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1])];
+  }
+
+  function minutes(distance, kmh) {
+    if (distance === null) return '—';
+    if (Math.round(distance) <= 0) return 'Here';
+    const duration = distance * .06 / kmh;
+    return duration < 1 ? '<1 min' : Math.round(duration) + ' min';
+  }
+
+  function compare(ahead, remaining) {
+    const kmh = speed.valueAsNumber;
+    const seconds = Math.round(3600 / kmh);
+    const pace = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+    get('pace').textContent = kmh + ' km/h · ' + pace + ' min/km';
+    get('remaining').textContent = metres(remaining);
+    for (const row of times.rows) {
+      const rate = row.dataset.speed === 'custom' ? kmh : Number(row.dataset.speed);
+      row.querySelector('span').textContent = rate + ' km/h';
+      row.cells[1].textContent = minutes(ahead, rate);
+      row.cells[2].textContent = minutes(remaining, rate);
+    }
+    const custom = times.rows[times.rows.length - 1];
+    speed.setAttribute('aria-valuetext', kmh + ' kilometres per hour. ' +
+      (ahead === null ? 'No matching fountain ahead.' : 'Fountain passing point ' + custom.cells[1].textContent + '.') +
+      ' Route end ' + custom.cells[2].textContent + '.');
   }
 
   function draw() {
@@ -32,16 +58,21 @@
     get('distance').textContent = metres(d);
     slider.setAttribute('aria-valuetext', metres(d) + ' from English Bay');
     get('lead').style.display = next ? '' : 'none';
+    const remaining = Math.max(0, line.at(-1)[2] - d);
+    compare(next ? Math.max(0, next[1] - d) : null, remaining);
+    get('leg').style.display = next ? '' : 'none';
     if (next) {
       const [index, at, offset] = next, f = stops[index];
+      const leg = [pointAt(d), ...line.filter(p => p[2] > d && p[2] < at), pointAt(at)];
+      get('leg').setAttribute('d', 'M' + leg.map(([x,y]) => x + ' ' + y).join('L'));
       get('lead').setAttribute('d', 'M' + pointAt(at).join(' ') + 'L' + f.xy.join(' '));
       get('ahead').textContent = metres(Math.max(0, at-d));
       get('next').textContent = f.name;
-      get('offset').textContent = metres(offset) + ' off track · ' + (f.season || 'season unlisted');
-      get('description').textContent = 'The rider is ' + metres(d) + ' along the track. ' + f.name +
-        ' is ' + get('ahead').textContent + ' ahead and ' + metres(offset) + ' off the track.';
-      get('proof').textContent = 'City fountain '+f.id+' is mapped '+metres(at)+' along the English Bay route. Subtract the rider’s '+
-        metres(d)+' to get '+get('ahead').textContent+' ahead. Last Refill computes the offset from the City’s bikeway geometry ('+bikewayDate+').';
+      get('offset').textContent = metres(offset) + ' off route · ' + (f.season || 'season unlisted') + ' (' + edition.slice(0,4) + ' listing)';
+      get('description').textContent = 'You are ' + metres(d) + ' from English Bay. ' + f.name +
+        ' is ' + get('ahead').textContent + ' ahead and ' + metres(offset) + ' off the route.';
+      get('proof').textContent = 'City fountain '+f.id+' lies closest to the route at '+metres(at)+' from English Bay. Subtract your '+
+        metres(d)+' to get '+get('ahead').textContent+' ahead. Last Refill uses the City’s bikeway geometry ('+bikewayDate+'). Divide the distance in kilometres by your speed and multiply by 60 for minutes.';
       const url = new URL('https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/drinking-fountains/records');
       url.search = new URLSearchParams({where:'mapid="'+f.id+'"',limit:'1'});
       get('official').href=url.href;
@@ -49,7 +80,7 @@
     } else {
       get('ahead').textContent = '—';
       get('next').textContent = 'No further matching fountain';
-      get('offset').textContent = metres(Math.max(0, line.at(-1)[2]-d)) + ' to the end of the ride';
+      get('offset').textContent = Math.round(remaining) ? 'Try a wider search or include seasonal fountains.' : 'You’ve reached Second Beach.';
       get('description').textContent = 'No further mapped fountain matches the selected season and offset.';
       get('proof').textContent = 'Last Refill compares the City’s mapped fountains with the bikeway segments ('+bikewayDate+
         '). Check the remaining route from '+metres(d)+' using '+metres(Number(radius.value))+
@@ -82,8 +113,9 @@
     if (rider.hasPointerCapture(event.pointerId)) drag(event);
   });
   get('track').addEventListener('click', drag);
-  [slider,radius,season].forEach(el => { el.disabled = false; });
+  [slider,radius,season,speed].forEach(el => { el.disabled = false; });
   slider.addEventListener('input', draw);
+  speed.addEventListener('input', draw);
   radius.addEventListener('change', draw);
   season.addEventListener('change', draw);
   draw();

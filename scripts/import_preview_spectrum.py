@@ -1,4 +1,4 @@
-"""Extract the contiguous 50–500 MHz window from a reviewed Spectrum Explorer checkout."""
+"""Extract the contiguous 50 MHz–300 GHz window from a reviewed Spectrum Explorer checkout."""
 import argparse
 import json
 from pathlib import Path
@@ -13,10 +13,10 @@ def main():
     bands = [
         [row["low"] / 1000, row["high"] / 1000, row["services"]]
         for row in json.loads((source / "bands.json").read_text(encoding="utf-8"))
-        if row["high"] > 50_000 and row["low"] <= 500_000
+        if row["high"] > 50_000 and row["low"] < 300_000_000
     ]
-    if not bands or not bands[0][0] <= 50 or not bands[-1][1] > 500:
-        raise ValueError("The allocation snapshot does not cover 50–500 MHz")
+    if not bands or not bands[0][0] <= 50 or not bands[-1][1] >= 300_000:
+        raise ValueError("The allocation snapshot does not cover 50 MHz–300 GHz")
     for i, (low, high, services) in enumerate(bands):
         if low >= high or not services or (i and bands[i - 1][1] != low):
             raise ValueError(f"Incomplete allocation coverage near {low} MHz")

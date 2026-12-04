@@ -63,13 +63,13 @@ def patchbay(ledger):
     counts = {'both': sum(both(mask) for _, _, mask in rack),
               'new': sum(not mask & first and bool(mask & last) for _, _, mask in rack),
               'gone': sum(bool(mask & first) and not mask & last for _, _, mask in rack)}
-    status = {'both':'Both editions', 'new':'Later only', 'gone':'Earlier only', 'off':'Other edition'}
+    status = {'both':'Both dates', 'new':'Selected only', 'gone':'2018 only', 'off':'Neither date'}
     items = []
     for i, (asn, name, mask) in enumerate(rack[:8]):
         state = 'both' if both(mask) else 'new' if mask & last else 'gone' if mask & first else 'off'
         items.append(f'<button type="button" class="pb-port" data-state="{state}" data-asn="{asn}" '
                      f'aria-label="AS{asn} · {escape(name,quote=True)} · {status[state]}" aria-pressed="{str(i==0).lower()}" disabled>'
-                     f'<i aria-hidden="true"></i><span>AS{asn}</span></button>')
+                     f'<i aria-hidden="true"></i><span>{escape(name)}</span><small>{status[state]}</small></button>')
     asn, name, mask = rack[0]
     state = 'both' if both(mask) else 'new' if mask & last else 'gone' if mask & first else 'off'
     snapshot = {'ports': ''.join(items), 'title': escape(exchanges['906']['names'][-1]),

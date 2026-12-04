@@ -28,15 +28,7 @@
     <noscript><p>The postcard maker needs JavaScript. Here’s one discovery you can share.</p>
       <p>{{EXAMPLE}} <a href="{{PROOF}}">Check the evidence</a></p></noscript>
     <div class="pc-desk" id="pc-desk" hidden>
-      <div class="pc-view">
-        <canvas id="pc-card" role="img" width="1800" height="1200" aria-label="Fact postcard"></canvas>
-        <div class="pc-actions">
-          <button id="pc-save" type="button">Save PNG</button>
-          <button type="button" data-print>Print 6 × 4 in</button>
-          <small>1,800 × 1,200 pixels</small>
-        </div>
-        <p id="pc-status" role="status"></p>
-      </div>
+      <canvas id="pc-card" role="img" width="1800" height="1200" aria-label="Fact postcard"></canvas>
       <section class="pc-controls" aria-label="Design your postcard">
         <div class="pc-row"><label for="pc-topic">Subject</label><button id="pc-random" type="button">Surprise me</button></div>
         <select id="pc-topic"></select>
@@ -44,9 +36,34 @@
         <fieldset id="pc-scene"><legend>Illustration</legend></fieldset>
         <label for="pc-note">Your note <small>Optional · 96 characters</small></label>
         <input id="pc-note" maxlength="96" autocomplete="off" placeholder="Thought you’d enjoy this! — J.">
-        <p>Your note stays in this tab until you save or print. Send the finished card yourself.</p>
+        <p>Your note appears on the picture and print only. Anyone with the picture can read it.</p>
         <a id="pc-blank">Link to this design without your note</a>
       </section>
+      <div class="pc-view">
+        <div class="pc-actions">
+          <button id="pc-share" type="button" hidden>Share card</button>
+          <button id="pc-image" type="button" hidden>Copy image</button>
+          <button id="pc-save" type="button">Save PNG</button>
+          <button type="button" data-print>Print 6 × 4 in</button>
+          <small>1,800 × 1,200 pixels</small>
+        </div>
+        <div class="pc-send">
+          <p><strong>Send the picture</strong> with your note included. You can also attach the saved PNG to a message or post.</p>
+          <h2>Pass along the discovery</h2>
+          <p>These links open the card without your note. Add a greeting in the app before sending.</p>
+          <div class="pc-actions">
+            <button id="pc-link" type="button">Copy card link</button>
+            <button id="pc-message" type="button">Copy fact and link</button>
+            <a id="pc-email">Email</a>
+            <a id="pc-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a id="pc-bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a>
+            <a id="pc-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="pc-x" target="_blank" rel="noopener noreferrer">X</a>
+          </div>
+          <textarea id="pc-manual" aria-label="Select and copy this message" readonly hidden></textarea>
+        </div>
+        <p id="pc-status" role="status"></p>
+      </div>
       <section class="pc-proof" aria-labelledby="pc-title">
         <h2 id="pc-title">On this card</h2>
         <p id="pc-copy" aria-live="polite"></p>

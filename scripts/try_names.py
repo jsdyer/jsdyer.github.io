@@ -28,6 +28,10 @@ def render(root):
     # The non-script example uses the same scale, gaps and highlighted peak as the slider.
     bars = ''.join(f'<i class="{"nw-selected" if y == year else "nw-gap" if y not in series else ""}" '
                    f'style="height:{100 * series.get(y, 0) / count:.4f}%"></i>' for y in range(start, end + 1))
+    coverage = (f'{esc(name)} has a comparable count in {len(series)} of {end - start + 1} years. '
+                f'The latest is {series[max(series)]:,} in {max(series)}.')
+    if area == 'nova-scotia':
+        coverage = 'Nova Scotia publishes the top 20 names each year for each sex. ' + coverage
     embedded = raw.replace("<", r"\u003c")
     return f"""
     <section id="nw" aria-labelledby="nw-heading">
@@ -52,15 +56,20 @@ def render(root):
             <p id="nw-number">{count:,} registrations in {year}</p>
             <p id="nw-comparison">This was a peak year.</p>
           </div>
+          <p id="nw-coverage">{coverage}</p>
+          <p class="nw-caption" id="nw-key">Bars show annual counts. The arrow marks your year. A blank year means the exact count is unavailable. It could be higher than zero.</p>
           <div id="nw-chart" aria-hidden="true">{bars}</div>
           <div class="nw-axis"><span id="nw-start">{start}</span><span>Annual count</span><span id="nw-end">{end}</span></div>
           <div class="nw-controls" hidden>
             <label for="nw-year">Move through the years</label>
-            <input type="range" id="nw-year" step="1">
+            <input type="range" id="nw-year" step="1" aria-describedby="nw-coverage nw-key">
+          </div>
+          <div class="nw-controls" hidden>
+            <button type="button" id="nw-prev">Previous count</button>
+            <button type="button" id="nw-next">Next count</button>
             <button type="button" id="nw-peak">Jump to peak</button>
           </div>
           <p id="nw-summary">Highest published count · {count:,} in {', '.join(peaks)}</p>
-          <p class="nw-caption">Gold marks your year. A dash means no comparable count. Missing years may include small or unlisted counts.</p>
           <p id="nw-credit">{esc(source['creator'])} · Name Waves checked {data['checked']}</p>
           <p id="nw-print-url">{esc('https://coolcode.ca' + record)}</p>
         </article>
@@ -73,6 +82,7 @@ def render(root):
           <p id="nw-note">{esc(source['note'])}</p>
           <p>Each bar compares one year with this name’s highest published count in the selected series. Several years can tie for the highest count. Rank compares names within one year and series. The size of each year’s population can change.</p>
           <p class="nw-links"><a id="nw-record" href="{esc(record)}">Check the years in Name Waves</a>
+          <a id="nw-national" hidden>Compare this name across Canada</a>
           <a id="nw-source" href="{esc(publisher)}">{esc(source['source'])}</a>
           <a id="nw-input" href="{esc(pinned)}">Saved input</a>
           <a id="nw-license" href="{esc(source['licenseUrl'])}">{esc(source['license'])}</a></p>

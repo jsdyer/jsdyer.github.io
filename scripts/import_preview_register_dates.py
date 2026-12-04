@@ -47,6 +47,12 @@ def export(sources):
             "https://kansspelautoriteit.nl/api/gambling-providers" if slug == "ksa" else source["register_url"])
         if archive := saved_edition(path):
             data["archive"] = archive
+        # Explain the right edge with a real example from the same saved edition.
+        if slug == "ksa":
+            last = max(dates).isoformat()
+            row = next(r for r in source["licences"] if r.get(field) == last)
+            data["lastExample"] = {key: row.get(key) for key in
+                                   ("entity", "licence_id", "start_date", "end_date", "scope", "url")}
         if slug == "tobique":
             data["months"] = dict(sorted(Counter(d.isoformat()[:7] for d in dates).items()))
         if version.get("as_of"):

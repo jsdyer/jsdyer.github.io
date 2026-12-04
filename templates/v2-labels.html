@@ -4,7 +4,16 @@
     <div class="ml-studio">
       <button type="button" id="ml-tag" disabled aria-label="Peel to the next evidence layer">
         <span class="ml-packet"><span class="ml-under"></span><span class="ml-paper">
-          <span class="ml-stamp" aria-hidden="true">◇</span><span class="ml-pack-name" id="ml-name"><!-- ml:name -->OKA Original<!-- /ml:name --></span>
+          <span class="ml-stamp" aria-hidden="true">
+            <svg viewBox="0 0 90 50" fill="#e3a74c" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <g id="ml-art-oka-original"><path d="M14 22 55 6Q74 12 76 23v19H14z"/><path d="M14 22h62v20H14z" fill="#ffda78"/><path d="M16 39h58"/><path d="M31 30h28" stroke-dasharray="2 5"/></g>
+              <g id="ml-art-balanced-espresso" hidden><path d="M59 21q22-4 9 9l-10 2M13 42h61" fill="none"/><path d="M22 19h40q0 22-20 22T22 19" fill="#fbedd0"/><ellipse cx="42" cy="19" rx="20" ry="4" fill="#744630"/><path d="M36 13q-5-4 0-9m10 8q-5-5 0-10" fill="none"/></g>
+              <g id="ml-art-salish-apple-juice" hidden><path d="M45 16C15 0 20 47 39 44q6-2 12 0c20 3 22-44-6-28z" fill="#c8573e"/><path d="M45 17 41 4m3 8Q50 0 61 5q-6 9-17 7" fill="#62925b"/><path d="M32 22q-2 5 0 8" stroke="#ffdd9a" fill="none"/></g>
+              <g id="ml-art-maple-leaf-bottle" hidden><path d="M44 48V37l-15 3 3-6-13-11 7-1-2-9 11 6-1-13 6 4 5-9 5 9 6-4-1 13 11-6-2 9 7 1-13 11 3 6-15-3v11" fill="#d57933"/></g>
+              <g id="ml-art-veritas-block-plane" hidden><path d="M12 31h67l-6 10H17z" fill="#547879"/><path d="m31 31 23-20 6 6-15 14z" fill="#9aa599"/><path d="M18 31v-6q-8-10 4-10t4 10v6zm31 0q12-23 19-12l6 12z"/></g>
+              <g id="ml-art-default" hidden><path d="M45 4 68 25 45 46 22 25z"/></g>
+            </svg>
+          </span><span class="ml-pack-name" id="ml-name"><!-- ml:name -->OKA Original<!-- /ml:name --></span>
           <span class="ml-claim" id="ml-claim"><!-- ml:claim -->Aliments du Québec<!-- /ml:claim --></span><span id="ml-sheet">Ingredients or materials</span>
         </span></span>
         <span id="ml-peel-hint"></span>
@@ -15,6 +24,18 @@
       <button type="button" data-ml-layer="inputs" aria-pressed="true" disabled>Ingredients or materials</button>
       <button type="button" data-ml-layer="processing" aria-pressed="false" disabled>Processing</button>
       <button type="button" data-ml-layer="ownership" aria-pressed="false" disabled>Ownership</button>
+    </div>
+    <div id="ml-compare" hidden>
+      <h3>What do the sources cover?</h3>
+      <p>Pick a square to read the evidence. A check means a source discusses the question, even if the answer is partial. A dash means we have no finding.</p>
+      <table aria-label="Compare the published evidence for each product">
+        <thead><tr><th scope="col">Product</th><th scope="col">Inputs</th><th scope="col">Process</th><th scope="col">Owner</th></tr></thead>
+        <tbody id="ml-grid"></tbody>
+      </table>
+      <details id="ml-side">
+        <summary id="ml-side-title">Read this layer across products</summary>
+        <dl id="ml-side-rows"></dl>
+      </details>
     </div>
   </div>
   <section class="dd-proof" aria-label="Canadian product evidence">

@@ -29,3 +29,9 @@
   .sp-controls .dd-range { flex-basis: 100%; }
   .sp-scope figcaption, .sp-bounds { font-size: .76rem; }
 }
+.sp-exact { display:grid; gap:.25rem; font-size:.8rem; }
+.sp-exact input { width:9rem; padding:.4rem; color:var(--dd-ink); background:#102f2f; border:1px solid #658379; border-radius:4px; font:inherit; }
+.sp-exact input:invalid { border-color:var(--dd-amber); }
+.sp-presets { flex-basis:100%; }
+#sp-compare { font-size:.88rem; margin:.6rem 0; line-height:1.4; }
+.sp-readouts strong { overflow-wrap:anywhere; }

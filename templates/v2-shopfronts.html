@@ -6,7 +6,8 @@
   <svg class="sf-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
     <pattern id="sf-brick" width="16" height="7" patternUnits="userSpaceOnUse"><path d="M0 .5h16M4 .5v3.2M0 3.8h16M12 3.8V7" fill="none" stroke="#3d3e36" stroke-width=".6" opacity=".35"/></pattern>
     <pattern id="sf-shutter-slat" width="6" height="5" patternUnits="userSpaceOnUse"><rect width="6" height="5" fill="#635b4c"/><path d="M0 1h6" stroke="#343d39"/></pattern>
-    <pattern id="sf-awning" width="14" height="8" patternUnits="userSpaceOnUse" patternTransform="skewX(-13)"><rect width="14" height="8" fill="#e9d8aa"/><rect width="7" height="8" fill="var(--sf-awning,#995944)"/></pattern>
+    <clipPath id="sf-canopy"><path d="m0 106 7-10h136l7 10v5H0z"/></clipPath>
+    <linearGradient id="sf-glass" x2="0" y2="1"><stop stop-color="#536a64"/><stop offset=".5" stop-color="#f3ce80"/><stop offset="1" stop-color="#e9b374"/></linearGradient>
     <g id="sf-upstairs">
       <path d="M1 0h26v39H1z" fill="#5a5046"/><path d="M4 4h20v30H4z" fill="#b4c7b6"/>
       <path d="m5 31 12-26h6L10 31z" fill="#e6e3c6" opacity=".55"/>
@@ -17,28 +18,62 @@
       <path d="M1 16h148v147H1z" fill="var(--sf-wall,#b68165)"/><path d="M1 16h148v147H1z" fill="url(#sf-brick)"/>
       <path d="M0 12h150v5H0zm4 7h142v3H4z" fill="var(--sf-trim,#3d564d)"/>
       <use href="#sf-upstairs" x="14" y="27"/><use href="#sf-upstairs" x="61" y="27"/><use href="#sf-upstairs" x="108" y="27"/>
+      <path d="M1 18h148v3H1zM6 24h138" fill="#302c24" opacity=".25" stroke="#523d30"/>
+      <path d="M5 16h140M10 20h131" stroke="#eccf96" stroke-dasharray="3 4" stroke-width="2"/>
+      <path class="sf-gable" d="M42 12 75 0l33 12z" fill="var(--sf-trim)" stroke="#423d36"/>
+      <circle class="sf-gable" cx="75" cy="8" r="2" fill="#f5d189"/>
+      <g class="sf-flowers"><path d="M13 63h30l-3 6H16zM107 63h30l-3 6h-24z" fill="#76462e"/>
+        <path d="M16 62q2-10 8-3 4-12 8 0 7-9 8 3zm94 0q2-10 8-3 4-12 8 0 7-9 8 3z" fill="#476849"/>
+        <path d="M18 60h20m74 0h20" stroke="#ffbb91" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></g>
       <path d="M0 73h150v29H0z" fill="var(--sf-trim,#3d564d)"/><path d="M3 76h144v21H3z" fill="none" stroke="#e3c78e"/>
-      <path d="M4 162v-58h142v58" fill="#304b47"/><path d="M10 109h79v45H10zm87 0h36v56H97z" fill="#a8bcb0"/>
+      <path d="M4 162v-58h142v58" fill="#304b47"/><path d="M10 109h79v45H10zm87 0h36v56H97z" fill="var(--sf-glazing,url(#sf-glass))"/>
       <path d="m15 152 33-43h12l-34 43zm29 0 34-43h6l-31 43z" fill="#d9d4b4" opacity=".7"/>
       <path d="M38 110v44m23-44v44M9 123h82M98 128h34" stroke="#48615a" stroke-width="2.5"/>
       <g class="sf-hats" fill="#353d37"><path d="M14 147h20v3H14zm4 0-1-12h12l1 12zm25 0q1-10 8-10t8 10l2 2H41zm24 0q1-9 13-8l4 7 3 2H67z"/><path d="M18 143h12m14 2h14" stroke="#b88965" stroke-width="2"/></g>
       <g class="sf-boots" fill="#58483c"><path d="M15 136h9l-1 7q2 4 9 4v3H14zm27-5h9l-1 13q2 3 10 4v3H40zm23 7h9v6q3 3 10 4v3H64z"/><path d="M13 151h19m8 1h20m4 0h20" stroke="#34382f" stroke-width="2"/></g>
       <g class="sf-crates" fill="#ad8965" stroke="#68533e"><path d="M13 139h20v14H13zm27-6h19v20H40zm24 7h21v13H64z"/><path d="m14 140 18 12m9-18 17 17m7-10 19 11"/></g>
+      <g class="sf-books" fill="#633b2e"><path d="M15 135h5v17h-5zm6-3h6v20h-6zm7 6h5v14h-5zm14 9h15v5H42zm1-6h13v5H43zM65 130h6v22h-6zm7 5h6v17h-6zm7 4h5v13h-5z"/><path d="M15 140h18m32 3h19" stroke="#f1ca78"/></g>
+      <g class="sf-dining" fill="#5a4736"><path d="M14 145h21v2H14zm9 2h3v6h-3zm44-2h19v2H67zm8 2h3v6h-3zM45 151q6-14 13 0z"/><path d="M19 139h8q0 6-4 6t-4-6m48 1h10q0 5-5 5t-5-5" fill="#fff3cf"/></g>
       <g class="sf-shutters"><path d="M8 108h82v48H8z" fill="url(#sf-shutter-slat)"/><path d="m13 112 71 39m-70 0 70-39" stroke="#56483e" stroke-width="3"/></g>
-      <path d="m0 106 7-10h136l7 10v5H0z" fill="url(#sf-awning)"/>
+      <path d="m0 106 7-10h136l7 10v5H0z" fill="#f8dfaf"/>
+      <g clip-path="url(#sf-canopy)"><path d="M0 104h150" stroke="var(--sf-awning,#995944)" stroke-width="16" stroke-dasharray="7 7"/><path d="M0 108h150" stroke="#422f22" stroke-opacity=".2" stroke-width="6"/></g>
       <path d="M4 155h88v9H4zm94-17h34v24H98z" fill="var(--sf-trim,#3d564d)"/>
+      <circle cx="128" cy="143" r="1.5" fill="#efc47d"/>
+      <path d="M97 133h36m-31 9h20v15h-20z" fill="none" stroke="#efd29b" stroke-width=".7"/>
       <path d="M0 165h150v5H0z" fill="#c3ae89"/><path d="M0 170h150v7H0" fill="#8b8778"/><path d="m25 170-6 7m99-7-6 7" stroke="#766f61"/>
     </symbol>
   </defs></svg>
   <div class="sf-street">
+    <svg class="sf-sky" aria-hidden="true" viewBox="0 0 450 30">
+      <path fill="#f6eed3" d="M3 23q6-8 20-6 10-13 22-6 20-20 38 3 12-1 17 5l32 4zm275-5q9-7 18-6 16-16 31 0 10-4 23 6z"/>
+      <path d="M161 14q6-2 10 4 4-7 12-7m11-5q4 0 7 3 3-4 8-4m157 12q4-1 8 3 2-5 8-5" stroke="#364c50" stroke-width="1.6" fill="none"/>
+    </svg>
     <div id="sf-shops" class="sf-shops"><!-- sf:shops --><button type="button" class="sf-shop" disabled data-state="occupied" data-display="crates" aria-pressed="false"><svg viewBox="0 0 150 177" aria-hidden="true"><use href="#sf-facade"/></svg><span class="sf-sign">Robert Taylor</span><span class="sf-number">72</span></button><button type="button" class="sf-shop" disabled data-state="occupied" data-display="hats" aria-pressed="true"><svg viewBox="0 0 150 177" aria-hidden="true"><use href="#sf-facade"/></svg><span class="sf-sign">G J Hiseler</span><span class="sf-number">80</span></button><button type="button" class="sf-shop" disabled data-state="occupied" data-display="boots" aria-pressed="false"><svg viewBox="0 0 150 177" aria-hidden="true"><use href="#sf-facade"/></svg><span class="sf-sign">W Fitzgerald &amp; Co</span><span class="sf-number">100–102</span></button><!-- /sf:shops --></div>
+    <svg class="sf-pavement" aria-hidden="true" viewBox="0 0 450 72">
+      <g fill="#454238" opacity=".38"><ellipse cx="147" cy="63" rx="22" ry="2"/><ellipse cx="319" cy="66" rx="24" ry="2"/><ellipse cx="22" cy="64" rx="11" ry="2"/></g>
+      <g fill="#243e3b"><path d="M16 63v-4h3l2-38h2l2 38h3v4zM17 22l-3-14h16l-3 14zM12 7l9-5V0h2v2l9 5z"/><path d="M17 10h4v10h-2zm6 0h4l-2 10h-2z" fill="#ffe299"/></g>
+      <g transform="translate(133 22)">
+        <path d="M6 10h7v7H6z" fill="#b77552"/><circle cx="9" cy="7" r="5" fill="#b77552"/>
+        <path d="M2 6h15V4h-3L12 0H5L4 4H2zm1 24h13l-2 9h3v2H10l-1-8-3 8H0v-2h3z" fill="#232d32"/>
+        <path d="M5 12h8l5 20H0z" fill="#3b5362"/><path d="m8 13 3 8 9-1" fill="none" stroke="#263941" stroke-width="3"/>
+        <path d="M13 21h11v9H13z" fill="#a76239" stroke="#4b3526"/><path d="M14 24h9" stroke="#f2bb64"/>
+      </g>
+      <g transform="translate(300 22)">
+        <circle cx="8" cy="7" r="5" fill="#deb083"/><path d="M0 6h16V4h-3Q8-4 4 4H0zm10 0h4v6h-4zM4 39h10v4H1v-2z" fill="#392e2c"/>
+        <path d="M5 12h7l1 12 9 16H-3l8-17z" fill="#893d35"/><path d="M2 35h17M5 23h8" stroke="#e0ae6c" stroke-width="2"/>
+        <path d="M10 14 6 22l-9 1" fill="none" stroke="#542d2a" stroke-width="3"/><path d="M-8 23H3l-2 7h-7z" fill="#d19a55"/>
+      </g>
+      <path d="M344 66q-5-1-5-8t-4-7q7-1 6 7l4 1 4-5v-4l3 2 4-2-1 7-3 2v7h-2l-1-4-1 4z" fill="#593d31"/>
+    </svg>
   </div>
+  <p class="sf-note">Pick a shop to compare both years. This illustrated street skips some addresses.</p>
   <div class="sf-walk">
     <button type="button" id="sf-prev" aria-label="Previous address" disabled>‹</button>
     <label>Walk the street<select id="sf-address" disabled><!-- sf:options --><option value="0">26–28 Upper Water</option><option value="1">32–34 Upper Water</option><option value="2">38 Upper Water</option><option value="3">38–42 Upper Water</option><option value="4">40–42 Upper Water</option><option value="5">44–46 Upper Water</option><option value="6">48 Upper Water</option><option value="7">50 Upper Water</option><option value="8">50–52 Upper Water</option><option value="9">54 Upper Water</option><option value="10">54–56 Upper Water</option><option value="11">56 Upper Water</option><option value="12">58–62 Upper Water</option><option value="13">64 Upper Water</option><option value="14">66 Upper Water</option><option value="15">68 Upper Water</option><option value="16">70 Upper Water</option><option value="17">72 Upper Water</option><option value="18" selected>80 Upper Water</option><option value="19">100–102 Upper Water</option><!-- /sf:options --></select></label>
     <button type="button" id="sf-next" aria-label="Next address" disabled>›</button>
   </div>
   <div class="sf-details" aria-live="polite"><span id="sf-detail-address">80 Upper Water · 1890–91</span><div id="sf-detail-record"><!-- sf:detail --><p><strong>G J Hiseler</strong> · Hats, caps and furs · <a href="https://data2.archives.ca/obj/001075/f2/nlc008229.pdf#page=485">PDF page 485</a></p><!-- /sf:detail --></div></div>
+  <div id="sf-stops" class="sf-stops" hidden></div>
   <section class="dd-proof" aria-label="Halifax directory sources">
     <h3>Check this address</h3>
     <p>Shopfront Diary transcribes McAlpine’s Halifax directories from Library and Archives Canada scans. The names and trades follow the listings. The storefront drawings are illustrations.</p>

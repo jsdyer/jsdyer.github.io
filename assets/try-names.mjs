@@ -47,13 +47,20 @@ function currentLink() {
   return url.href;
 }
 
+function missingLabel(row, area) {
+  if (row?.[3] === '<5') return 'Fewer than 5';
+  if (Array.isArray(row?.[3])) return 'Conflicting counts';
+  return area === 'nova-scotia' ? 'No top 20 listing' : 'No published count';
+}
+
 function showYear() {
   resetShare();
-  const {rows, peak, kind, start, peaks} = active;
+  const {rows, peak, kind, start, peaks, years, area} = active;
   const year = Number(el('year').value);
   const [, count, rank, detail] = rows.get(year) || [];
   el('stamp').textContent = year;
-  el('year').setAttribute('aria-valuetext', String(year));
+  el('prev').disabled = year <= years[0];
+  el('next').disabled = year >= years.at(-1);
   el('chart').querySelector('.nw-selected')?.classList.remove('nw-selected');
   el('chart').children[year - start].classList.add('nw-selected');
   let line, comparison;
@@ -66,10 +73,13 @@ function showYear() {
       (distance === 1 ? ' year ' : ' years ') + (closest < year ? 'earlier' : 'later') + ', in ' + closest + '.';
     if (Number.isInteger(rank)) comparison += ' Rank ' + format(rank) + ' in this series that year.';
   } else {
-    line = detail === '<5' ? 'Fewer than 5 in ' + year :
-      Array.isArray(detail) ? 'Conflicting counts in ' + year : 'No published count for ' + year;
-    comparison = 'This year is a gap. Check the source notes below or move to a bar.';
+    line = missingLabel(rows.get(year), area) + ' in ' + year;
+    comparison = Array.isArray(detail) ? 'The source gives ' + detail.join(' and ') + '. This year is excluded from the peak.' :
+      detail === '<5' ? 'The exact count is withheld.' :
+      area === 'nova-scotia' ? 'Babies could still have received this name. The province gives no count for names missing from its list.' :
+      'The source gives no exact count for this spelling. See the publication rules below.';
   }
+  el('year').setAttribute('aria-valuetext', line);
   el('number').textContent = line;
   el('comparison').textContent = comparison;
   el('print-url').textContent = currentLink().replace(location.origin, 'https://coolcode.ca');
@@ -82,7 +92,7 @@ function draw(state, year) {
   for (let y = start; y <= end; y++) {
     const bar = document.createElement('i');
     const count = rows.get(y)?.[1];
-    bar.title = y + ' · ' + (Number.isInteger(count) ? format(count) : 'No comparable count');
+    bar.title = y + ' · ' + (Number.isInteger(count) ? format(count) : missingLabel(rows.get(y), area));
     if (Number.isInteger(count)) bar.style.height = (100 * count / peak) + '%';
     else bar.className = 'nw-gap';
     chart.append(bar);
@@ -92,6 +102,15 @@ function draw(state, year) {
   el('period').textContent = start + '–' + end;
   el('start').textContent = start;
   el('end').textContent = end;
+  const n = state.years.length, last = state.years.at(-1);
+  const latest = 'The latest ' + (area === 'nova-scotia' ? 'listing' : 'count') + ' was ' + format(rows.get(last)[1]) + ' in ' + last + '.';
+  el('coverage').textContent = (area === 'nova-scotia' ?
+    'Nova Scotia publishes the top 20 names each year for each sex. ' + name + ' appears on ' + n + ' of ' + (end - start + 1) + ' annual lists. ' :
+    name + ' has a comparable count in ' + n + ' of ' + (end - start + 1) + ' years. ') + latest;
+  const nationalName = state.lookup.normalize('NFD').replace(/\p{M}/gu, '');
+  el('national').hidden = area === 'canada' || (nationalName === state.lookup &&
+    !state.series['canada/' + sex]?.some(row => Number.isInteger(row[1])));
+  el('national').href = recordURL({name: nationalName, area: 'canada', sex});
   el('summary').textContent = 'Highest published count · ' + format(peak) + ' in ' + peaks.join(', ');
   el('credit').textContent = source.creator + ' · Name Waves checked ' + checked + (state.lookup !== name.toUpperCase() ? ' · Listed as ' + state.lookup : '');
   el('note').textContent = source.note;
@@ -133,7 +152,9 @@ async function search(shared = null) {
     if (!counts.length) {
       const places = Object.keys(data.series).filter(k => data.series[k].some(row => Number.isInteger(row[1])))
         .map(k => data.sources.find(s => s.id === k.split('/')[0])?.label + (k.endsWith('/F') ? ' (female)' : ' (male)'));
-      problem('No comparable count for that spelling in this series. ' +
+      problem((query.area === 'nova-scotia' ?
+        'This spelling does not appear on the annual Nova Scotia top 20 lists for this series. Other names can still have registrations. ' :
+        'No comparable count for that spelling in this series. ') +
         (places.length ? 'Try ' + places.join(', ') + '.' : 'Check accents, initials or another spelling.'), query);
       return;
     }
@@ -143,7 +164,8 @@ async function search(shared = null) {
     const year = Number(shared?.get('year'));
     const source = data.sources.find(s => s.id === query.area);
     const kind = query.area === 'quebec' ? ['eligible child', 'eligible children'] : ['registration', 'registrations'];
-    draw({...query, lookup: key, ...data, rows: new Map(list.map(row => [row[0], row])), peak, peaks, start, end, source, kind},
+    draw({...query, lookup: key, ...data, rows: new Map(list.map(row => [row[0], row])), peak, peaks, start, end, source, kind,
+      years: counts.map(row => row[0]).sort((a, b) => a - b)},
       Number.isInteger(year) && year >= start && year <= end ? year : peaks[0]);
     const notes = [];
     if (query.name.toUpperCase() !== key) notes.push('Canada groups accented spellings under ' + key + '.');
@@ -197,6 +219,15 @@ el('chart').addEventListener('click', event => {
   clearFragment();
   showYear();
 });
+for (const direction of ['prev', 'next']) {
+  el(direction).addEventListener('click', () => {
+    const year = Number(el('year').value);
+    el('year').value = direction === 'prev' ? active.years.filter(y => y < year).at(-1) : active.years.find(y => y > year);
+    clearFragment();
+    showYear();
+    if (el(direction).disabled) el('year').focus();
+  });
+}
 el('peak').addEventListener('click', () => {
   const current = Number(el('year').value);
   el('year').value = active.peaks.find(y => y > current) ?? active.peaks[0];
@@ -217,6 +248,6 @@ el('share').addEventListener('click', async () => {
     el('message').textContent = 'Copy the selected link.';
   }
 });
-for (const node of [el('form'), el('examples'), el('actions'), document.querySelector('#nw .nw-controls')]) node.hidden = false;
+for (const node of [el('form'), el('examples'), el('actions'), ...document.querySelectorAll('#nw .nw-controls')]) node.hidden = false;
 window.addEventListener('hashchange', openShared);
 openShared();

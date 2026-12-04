@@ -6,7 +6,8 @@
   const next = document.getElementById('sf-next');
   const shops = Array.from(document.querySelectorAll('#sf-shops .sf-shop'));
   const details = document.getElementById('sf-detail-record');
-  const displays = {'Hats, caps and furs':'hats', 'Boots and shoes':'boots', 'Warehouse':'crates', 'Goods entrance':'crates'};
+  const displays = {'Hats, caps and furs':'hats', 'Boots and shoes':'boots', 'Warehouse':'crates', 'Goods entrance':'crates',
+    'Stationers':'books', 'Lunch rooms':'dining', 'Restaurant':'dining', 'Refreshment and oyster saloon':'dining'};
   let first = 0;
 
   function draw() {
@@ -18,7 +19,7 @@
       const entries = row.editions[edition] || [];
       const vacant = entries.some(entry => entry.trade === 'Explicit vacancy');
       const text = vacant ? 'Shop unoccupied' : entries.length
-        ? entries[0].name.split(' · ')[0] + (entries.length > 1 ? ' + more' : '') : 'No listing';
+        ? entries[0].name.split(' · ')[0] + (entries.length > 1 ? ' + more' : '') : 'No exact entry';
       button.dataset.display = displays[entries[0]?.trade] || '';
       button.dataset.state = vacant ? 'vacant' : entries.length ? 'occupied' : 'unknown';
       button.querySelector('.sf-sign').textContent = text;
@@ -32,9 +33,7 @@
     document.getElementById('sf-detail-address').textContent = row.number + ' Upper Water · ' + edition;
     details.replaceChildren();
     const entries = row.editions[edition] || [];
-    if (!entries.length) {
-      details.textContent = 'No listing transcribed for this exact address in this edition.';
-    }
+
     const tool = new URL('https://coolcode.ca/shopfrontdiary/');
     tool.search = new URLSearchParams({city:'Halifax', address:row.number+' Upper Water', edition});
     tool.hash = 'history';
@@ -48,16 +47,60 @@
       original.href = example.editions[edition][0].source.split('#')[0];
       original.textContent = 'Browse the '+edition+' directory scan';
     }
-    entries.forEach(entry => {
-      const line = document.createElement('p');
-      const who = document.createElement('strong');
-      who.textContent = entry.name;
-      const scan = document.createElement('a');
-      scan.href = entry.source;
-      scan.textContent = entry.page;
-      line.append(who, ' · ' + entry.trade + ' · ', scan);
-      details.append(line);
-    });
+    for (const option of year.options) {
+      const date = option.value;
+      const column = document.createElement('div');
+      column.className = 'sf-edition';
+      column.dataset.current = String(date === edition);
+      const jump = document.createElement('button');
+      jump.type = 'button';
+      jump.textContent = date;
+      jump.disabled = date === edition;
+      jump.setAttribute('aria-label', (jump.disabled ? 'Street shown in ' : 'Show the street in ') + date);
+      jump.addEventListener('click', () => {
+        year.value = date;
+        draw();
+        year.focus({preventScroll:true});
+      });
+      column.append(jump);
+      const listings = row.editions[date] || [];
+      if (!listings.length) {
+        const note = document.createElement('p');
+        note.textContent = 'No exact entry in this transcription. Occupancy is unknown.';
+        column.append(note);
+        // A directory can group several numbers under one listing. Offer the
+        // overlapping range without assuming the premises were identical.
+        const [lo, hi = lo] = row.number.split('–').map(Number);
+        rows.forEach((other, i) => {
+          const [a, b = a] = other.number.split('–').map(Number);
+          if (a <= hi && b >= lo && other.editions[date]?.length) {
+            const related = document.createElement('button');
+            related.type = 'button';
+            related.className = 'sf-related';
+            related.textContent = 'See listing for ' + other.number;
+            related.addEventListener('click', () => {
+              year.value = date;
+              select(i);
+              address.focus({preventScroll:true});
+            });
+            column.append(related);
+          }
+        });
+      }
+      listings.forEach(entry => {
+        const line = document.createElement('p');
+        const who = document.createElement('strong');
+        who.textContent = entry.name;
+        const scan = document.createElement('a');
+        scan.href = entry.source;
+        scan.textContent = entry.page;
+        scan.setAttribute('aria-label', date + ' directory, ' + entry.page);
+        line.append(who, entry.trade === 'Explicit vacancy' ? 'The directory marks this shop as vacant.' : entry.trade,
+          document.createElement('br'), scan);
+        column.append(line);
+      });
+      details.append(column);
+    }
     back.disabled = index === 0;
     next.disabled = index === rows.length - 1;
   }
@@ -69,8 +112,28 @@
   next.addEventListener('click', () => select(address.selectedIndex + 1));
   shops.forEach((button, slot) => {
     button.disabled = false;
-    button.addEventListener('click', () => select(first + slot));
+    button.addEventListener('click', () => {
+      select(first + slot);
+      // The selected doorway may have moved to the centre of the street.
+      shops[address.selectedIndex - first].focus({preventScroll:true});
+    });
   });
+  const stops = document.getElementById('sf-stops');
+  stops.append('Visit');
+  for (const [number, label] of [['80','Hat shop'],['44–46','Oyster saloon'],['26–28','Hotel'],['64','Stationers']]) {
+    const index = rows.findIndex(row => row.number === number);
+    if (index < 0) continue;
+    const link = document.createElement('button');
+    link.type = 'button';
+    link.textContent = label;
+    link.addEventListener('click', () => {
+      year.selectedIndex = 0;
+      select(index);
+      shops.find(button => button.getAttribute('aria-pressed') === 'true').focus();
+    });
+    stops.append(link);
+  }
+  stops.hidden = false;
   year.disabled = address.disabled = false;
   year.addEventListener('change', draw);
   address.addEventListener('change', draw);

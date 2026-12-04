@@ -24,7 +24,11 @@
 #nw-comparison {min-height:2.8em;font-size:.98rem;margin:.35rem 0 .7rem}
 #nw-chart {display:flex;height:clamp(6rem,15vw,10rem);align-items:end;border-bottom:1px solid var(--sea);background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#8c80672e calc(25% - 1px) 25%);cursor:crosshair}
 #nw-chart i {position:relative;display:block;flex:1;min-height:2px;background:#266079;box-shadow:inset -.9px 0 #fff7e6}
-#nw-chart .nw-gap {height:3px!important;min-height:0;background:#716e64;box-shadow:inset -1px 0 #fff7e6}
+#nw-chart .nw-gap {height:100%!important;min-height:0;background:transparent;box-shadow:none}
+#nw-chart .nw-gap.nw-selected {background:transparent;outline:1px dashed #834300}
+#nw-coverage {margin:.4rem 0;font-weight:600}
+#nw #nw-key {margin-bottom:1.25rem}
+#nw button:disabled {opacity:.55;cursor:default;text-decoration:none}
 #nw-chart .nw-selected {background:#d17a02;outline:1px solid #834300;z-index:1}
 #nw-chart .nw-selected:before {content:"";position:absolute;left:50%;top:-.8rem;transform:translateX(-50%);border:.32rem solid transparent;border-top:.48rem solid #834300}
 #nw .nw-axis {margin:.32rem 0 .6rem;font:600 .83rem/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}

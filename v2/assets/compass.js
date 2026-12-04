@@ -16,7 +16,7 @@
     const reading = Number(bearing.value), km = Number(distance.value);
     const reference = vector(reading, 5.4 * km);
     const summary = [];
-    const ends = [];
+    const misses = [];
     for (const dial of dials) {
       const key = dial.dataset.coPlace;
       const heading = wrap(reading + field[key]);
@@ -28,13 +28,18 @@
       marker.setAttribute('cy', tip.y);
       panel.querySelector('#co-' + key).textContent = heading.toFixed(2) + '°';
       summary.push((key === 'langley' ? 'Langley ' : 'Halifax ') + heading.toFixed(2) + '° true');
-      ends.push(vector(heading, km));
+      // Straight-line distance from the intended endpoint to the actual endpoint.
+      misses.push((2 * km * Math.sin(Math.abs(field[key]) * rad / 2)).toFixed(2));
     }
-    const apart = Math.hypot(ends[0].x - ends[1].x, ends[0].y - ends[1].y);
-    panel.querySelector('#co-proof').textContent = 'At '+reading+'° magnetic, add '+field.langley.toFixed(2)+
-      '° in Langley or subtract '+Math.abs(field.halifax).toFixed(2)+'° in Halifax, then wrap to 0–360°. In either calculator, choose “Magnetic north → true north”. The '+
-      apart.toFixed(2)+' km separation is calculated between two '+km+' km courses drawn from one starting point.';
-    panel.querySelector('#co-summary').textContent = 'If both grids shared a start, the endpoints would be ' + apart.toFixed(2) + ' km apart.';
+    const target = reading === 0 ? 'true north' : reading + '° true';
+    panel.querySelector('#co-proof').textContent = 'The angle between magnetic and true north is called declination. Add ' +
+      field.langley.toFixed(2) + '° in Langley or subtract ' + Math.abs(field.halifax).toFixed(2) +
+      '° in Halifax to convert a compass reading to a true bearing. Reverse that adjustment to set a compass from a map. ' +
+      'The distances assume straight paths and constant declination. Each outer ring is 10 km from the start.';
+    panel.querySelector('#co-summary').textContent = 'After ' + km + ' km you would miss your target by ' +
+      misses[0] + ' km in Langley and ' + misses[1] + ' km in Halifax.';
+    panel.querySelector('#co-correct').textContent = 'To go ' + target + ', set your compass to ' +
+      wrap(reading - field.langley).toFixed(2) + '° in Langley or ' + wrap(reading - field.halifax).toFixed(2) + '° in Halifax.';
     panel.querySelector('#co-desc').textContent = 'At ' + reading + '° magnetic and ' + km + ' km, the true bearings are ' + summary.join(' and ') + '.';
     panel.querySelector('#co-az').textContent = reading + '°';
     panel.querySelector('#co-km').textContent = km + ' km';
@@ -59,7 +64,13 @@
   }
   const caption = panel.querySelector('#co-caption');
   caption.textContent = 'Drag either course to steer. ' + caption.textContent;
-  bearing.disabled = distance.disabled = false;
+  const reset = panel.querySelector('#co-reset');
+  reset.disabled = bearing.disabled = distance.disabled = false;
+  reset.addEventListener('click', () => {
+    bearing.value = 0;
+    distance.value = 8;
+    plot();
+  });
   bearing.addEventListener('input', plot);
   distance.addEventListener('input', plot);
   plot();

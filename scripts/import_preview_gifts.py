@@ -12,6 +12,22 @@ TEMPLATE = Path(__file__).resolve().parents[1] / 'templates/v2-gifts.html'
 DONORS = {
     '118950898RR0001': 'Halifax Foundation', '119281640RR0001': 'Vancouver Foundation',
     '870389368RR0001': 'Community Foundation of Nova Scotia', '858635675RR0001': 'Mental Health Foundation of Nova Scotia',
+    '108074436RR0001': 'Calgary Foundation',
+    '896568417RR0001': 'CanadaHelps',
+    '817729346RR0001': 'Canadian Olympic Foundation',
+    '137929451RR0002': 'Canadian Tire Jumpstart Charities',
+    '118837483RR0001': 'Canucks for Kids Fund',
+    '853376531RR0001': 'Community Foundation of Newfoundland and Labrador',
+    '890011190RR0001': 'Community Foundation of Prince Edward Island',
+    '122437072RR0001': 'Edmonton Community Foundation',
+    '881979124RR0001': 'Fondation du Grand Montréal',
+    '784055915RR0001': 'Gord Downie & Chanie Wenjack Fund',
+    '890847189RR0001': 'Jays Care Foundation',
+    '817387277RR0001': 'Mastercard Foundation',
+    '108099979RR0001': 'Terry Fox Foundation',
+    '136491875RR0001': 'Toronto Foundation',
+    '119300960RR0001': 'Winnipeg Foundation',
+    '889101978RR0001': 'Yellowknife Community Foundation',
 }
 # CRA qualified-donee resource IDs, as indexed by the annual Charity Flows import.
 GIFT_RESOURCES = {
@@ -31,9 +47,15 @@ def snapshot(location):
     registered = {r[0] for r in read('index.json.gz')}
     output = {}
     for bn, label in DONORS.items():
-        source = read('data/' + str(int(bn[:9]) % manifest['buckets']) + '.json')[bn]
+        rows = read('data/' + str(int(bn[:9]) % manifest['buckets']) + '.json')[bn]
         periods = []
-        for index, row in enumerate(source):
+        seen = {}
+        for row in rows:
+            # Mirror Charity Flows filingKey so links survive a newer return.
+            key = f'{row[0]}_{row[1]}'
+            occurrence = seen.get(key, 0)
+            seen[key] = occurrence + 1
+            filing = key if not occurrence else f'{key}_{occurrence}'
             if len(row) != 9 or len(row[8]) > manifest['grantLimit'] or sum(g[2] for g in row[8]) > row[7]:
                 raise ValueError(f'Review the source filing {bn}, {row[0]}')
             entries = [[person, name or person or 'Unnamed recipient', amount, person in registered] for person,name,amount in row[8]]
@@ -41,7 +63,7 @@ def snapshot(location):
             source = manifest['sources'][year]
             resource = GIFT_RESOURCES[year]
             csv_url = f'{source}/resource/{resource}/download/qualified_donees_{year}_updated.csv'
-            periods.append(dict(day=row[0], source=source, csv=csv_url, count=row[6], total=row[7], index=index, entries=entries))
+            periods.append(dict(day=row[0], source=source, csv=csv_url, count=row[6], total=row[7], filing=filing, entries=entries))
         output[bn] = dict(name=label, periods=periods)
     return output
 
@@ -78,9 +100,11 @@ def main():
     period = data[bn]['periods'][0]
     first = period['entries'][0]
     source = 'https://coolcode.ca/charityflows/'
-    share = source + '#charity=' + bn + '&amp;period=0'
+    share = source + '#charity=' + bn + '&amp;period=' + period['filing']
     values = {
-        'donors': ''.join(f'<option value="{key}">{escape(name)}</option>' for key,name in DONORS.items()),
+        'number': f'· {len(data)} charities',
+        'donors': ''.join(f'<option value="{key}">{escape(DONORS[key])}</option>'
+                          for key in sorted(DONORS, key=lambda k: (k != bn, DONORS[k]))),
         'periods': ''.join(f'<option value="{i}">{p["day"]}</option>' for i,p in enumerate(data[bn]['periods'])),
         'recipients': ''.join(f'<option value="{i}">{escape(g[1])}</option>' for i,g in enumerate(period['entries'])),
         'chart': initial_chart(period['entries'], period['total']),

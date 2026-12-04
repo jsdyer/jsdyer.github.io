@@ -23,6 +23,7 @@ if (bar) {
     function show() {
       const card = another();
       proof.href = card.href;
+      bar.querySelector('.factbar-card').href = '/v2/fact-postcards/?fact=' + encodeURIComponent(card.id);
       proof.querySelector('strong').textContent = card.topic;
       proof.querySelector('span').textContent = card.fact;
       source.href = card.source;

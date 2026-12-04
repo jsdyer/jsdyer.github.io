@@ -40,3 +40,8 @@
   .wr-sections a { grid-row: span 2; align-self: center; }
   .wr-sections .wr-status, .wr-sections .wr-dates { grid-column: 2; text-align: right; }
 }
+#dd-winterroads #wr-jump{
+  background:#183d37;color:#eff9ef;border:1px solid #75978c;border-radius:5px;
+  min-height:40px;padding:.35rem .55rem;font:inherit;font-size:.82rem;max-width:100%;color-scheme:dark
+}
+#dd-winterroads #wr-jump{cursor:pointer;margin:.1rem 0 .7rem}

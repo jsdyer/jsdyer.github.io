@@ -3,7 +3,7 @@
 .pb-top .dd-field{min-width:43%}
 .pb-count{display:grid;justify-items:end;line-height:1.1}
 .pb-count strong{font:500 2.35rem/1 Georgia,serif;color:#ffcc8d}
-.pb-count span,.pb-key,.pb-method,.pb-note{font-size:.78rem;color:#c3d6cd}
+.pb-count span,.pb-method,.pb-note{font-size:.78rem;color:#c3d6cd}
 .pb-rack{padding:0 8px;border:1px solid #698484;border-radius:9px;background:linear-gradient(100deg,#324c51,#1c3137 55%,#2e444b);box-shadow:inset 0 1px #a1b7ad}
 .pb-rail{display:flex;align-items:center;gap:7px;min-height:29px;color:#dfeddb;font:600 .71rem/1.2 ui-monospace,monospace}
 .pb-rail>i{width:8px;height:8px;flex:none;border-radius:100%;background:linear-gradient(130deg,#869b97 40%,#31484c 43% 58%,#adc1b8 61%)}
@@ -23,10 +23,15 @@
 .pb-rail-foot p{flex:1;text-align:center;line-height:1.35;margin:0;overflow-wrap:anywhere}
 .pb-rail-foot button{cursor:pointer;border:1px solid #72908a;width:32px;min-height:32px;padding:0;color:#f1f4e2;background:#243c3e;border-radius:4px;font:700 1.15rem/1 system-ui}
 .pb-rail-foot button:disabled{opacity:.45}
-.pb-key{display:flex;flex-wrap:wrap;gap:.22rem .8rem;margin:.5rem 0 .75rem;line-height:1.25}
-.pb-key span{display:flex;align-items:center;gap:.27rem}
-.pb-key i{width:.55rem;height:.55rem;border-radius:1px}
-.pb-both{background:#99ddcf}.pb-new{background:#ffc078}.pb-gone{border:2px dashed #a5b1e2}.pb-off{border:1px dashed #a3b3b3}
 .pb-note,.pb-method{line-height:1.33;margin:.45rem 0 0}
 .pb-note strong{color:#f0f5eb}
 @media(max-width:370px){.pb-ports{padding:4px;gap:2px}.pb-rail{gap:4px}.pb-rail-foot>i{display:none}.pb-port{font-size:.62rem}}
+.pb-find { margin:.8rem 0 .4rem; }
+.pb-find select { width:100%; min-width:0; max-width:100%; }
+.pb-find[hidden], .pb-note[hidden] { display:none; }
+.pb-port span { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.pb-port small { font:400 .7rem/1.2 system-ui,sans-serif; color:#d1dfdb; }
+#pb-history { margin:.5rem 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:.35rem; font-size:.78rem; }
+#pb-history span { padding:.35rem; border-top:2px dashed #93aaa1; color:var(--dd-muted); }
+#pb-history [data-listed=true] { border-top:2px solid #99ddcf; color:var(--dd-mint); }
+@container (max-width:420px) { .pb-ports { grid-template-columns:repeat(2,minmax(0,1fr)); } }

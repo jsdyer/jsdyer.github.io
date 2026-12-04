@@ -6,7 +6,13 @@
   const exchange = el('exchange'), slider = el('date'), ports = el('ports');
   const size = 8;
   let page = 0, selected = 0;
-  const labels = {both:'Both editions', new:'Later only', gone:'Earlier only', off:'Other edition'};
+  const labels = {both:'Both dates', new:'Selected only', gone:'2018 only', off:'Neither date'};
+  const network = el('network');
+  network.parentElement.hidden = false;
+  function listNetworks() {
+    const options = data.exchanges[exchange.value].ports.map(([asn,name],i) => new Option(name.includes('AS'+asn) ? name : name+' · AS'+asn, i));
+    network.replaceChildren(...options.sort((a,b) => a.text.localeCompare(b.text)));
+  }
   const state = (mask, bit) => (mask & 1) ? (mask & bit ? 'both' : 'gone') : (mask & bit ? 'new' : 'off');
   const snapshot = day => 'https://data.caida.org/datasets/peeringdb-v2/'+
     day.slice(0,7).replace('-','/')+'/peeringdb_2_dump_'+day.replaceAll('-','_')+'.json';
@@ -23,11 +29,14 @@
       button.dataset.state = state(mask,bit);
       button.dataset.asn = String(asn);
       button.dataset.index = String(start+i);
-      button.setAttribute('aria-label', 'AS'+asn+' · '+name+' · '+labels[button.dataset.state]);
       button.setAttribute('aria-pressed', String(start+i===selected));
       socket.setAttribute('aria-hidden','true');
-      number.textContent = 'AS'+asn;
-      button.append(socket,number);
+      number.textContent = name;
+      const status = document.createElement('small');
+      status.textContent = dateIndex ? labels[button.dataset.state] : mask & 1 ? 'Listed' : 'Unlisted';
+      button.setAttribute('aria-label', name+' · AS'+asn+' · '+status.textContent);
+      button.title = button.getAttribute('aria-label');
+      button.append(socket,number,status);
       return button;
     });
     ports.replaceChildren(...buttons);
@@ -40,7 +49,17 @@
     el('join').textContent = totals.new;
     el('leave').textContent = totals.gone;
     const record = board.ports[selected];
-    el('detail').textContent = record[1]+' · AS'+record[0]+' · '+labels[state(record[2],bit)];
+    network.value = String(selected);
+    panel.querySelector('.pb-note').hidden = dateIndex === 0;
+    el('detail').textContent = network.selectedOptions[0].text;
+    el('history').replaceChildren(...data.dates.map((day,i) => {
+      const item = document.createElement('span');
+      const listed = Boolean(record[2] & (1 << i));
+      item.dataset.listed = String(listed);
+      item.textContent = day.slice(0,4) + (listed ? ' · Listed' : ' · Absent');
+      item.title = day;
+      return item;
+    }));
     el('back').disabled = page===0;
     el('next').disabled = page===bounds-1;
     const link = new URL('https://coolcode.ca/ix-ledger/');
@@ -74,7 +93,13 @@
     draw();
     ports.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
   });
-  exchange.addEventListener('change',() => {page=0; selected=0; draw();});
+  network.addEventListener('change', () => {
+    selected = Number(network.value);
+    page = Math.floor(selected / size);
+    draw();
+  });
+  listNetworks();
+  exchange.addEventListener('change',() => {page=0; selected=0; listNetworks(); draw();});
   slider.addEventListener('input',draw);
   for (const [key,delta] of [['back',-1],['next',1]]) {
     el(key).addEventListener('click',() => {page+=delta; selected=page*size; draw();});

@@ -49,23 +49,31 @@ function pointAt(d) {
   return [a[0]+f*(b[0]-a[0]), a[1]+f*(b[1]-a[1])].map(n=>+n.toFixed(2));
 }
 const defaultM = 800, next = visits[100].find(([i, at]) => at >= defaultM && stops[i].year);
-if (!next) throw new Error('Review the initial rider position');
+if (!next) throw new Error('Review the initial position');
 const [id,at,offset]=next, s=stops[id], hit=pointAt(at);
 const circles=stops.map((s,i) => {
   const visible=visits[100].some(([k])=>i===k) && s.year;
   return '<circle data-ft-stop="'+i+'" cx="'+s.xy[0]+'" cy="'+s.xy[1]+'" r="'+(i===id?5:3.6)+'" class="'+(i===id?'ft-chosen':'ft-station')+'"'+(visible?'':' style="display:none"')+'/>';
 }).join('');
 const scene='<path id="ft-track" d="M'+line.map(([x,y])=>x+' '+y).join('L')+'" fill="none" stroke="#8bd2b9" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'+
+  '<path id="ft-leg" d="M'+[pointAt(defaultM), ...line.filter(p=>p[2]>defaultM && p[2]<at), hit].map(([x,y])=>x+' '+y).join('L')+'" fill="none" stroke="#ffcf90" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>'+
   '<path id="ft-lead" d="M'+hit.slice(0,2).join(' ')+'L'+s.xy.join(' ')+'" stroke="#ffd499" stroke-dasharray="3 2" fill="none"/>'+circles+
-  '<g id="ft-rider" transform="translate('+pointAt(defaultM).join(' ')+')"><circle r="16" fill="transparent"/><circle r="10.5" fill="#173a38" stroke="#ffcf90" stroke-width="1.5"/><g fill="none" stroke="#ffd496" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"><circle cx="-4.4" cy="3" r="2.5"/><circle cx="4.4" cy="3" r="2.5"/><path d="M-4.4 3L-1.2 -2l3 5h-6.2M1.8 3l2.6-4.8M0 -5l-2 3 2.8 1.5M0 -5l2.2 2 2-.3"/></g><circle cy="-6.4" cx=".7" r="1.3" fill="#ffd496"/></g>'+
-  '<g fill="#d2e1d7" font-size="14" font-family="system-ui"><text x="14" y="158">English Bay</text><text x="486" y="158" text-anchor="end">Second Beach</text></g>';
+  '<g id="ft-rider" transform="translate('+pointAt(defaultM).join(' ')+')"><circle r="17" fill="transparent"/><circle r="10.5" fill="#173a38" stroke="#ffcf90" stroke-width="1.5"/><path d="M-4 -5L6 0L-4 5L-2 0Z" fill="#ffcf90"/></g>'+
+  '<g fill="#d2e1d7" font-size="14" font-family="system-ui"><text x="14" y="143">English Bay</text><text x="486" y="143" text-anchor="end">Second Beach</text></g>';
 const path=new URL('../templates/v2-fountains.html',import.meta.url);
 let html=readFileSync(path,'utf8');
 const distanceText = n=>Math.round(n).toLocaleString('en-CA')+' m';
-const proof = 'City fountain '+s.id+' is mapped '+distanceText(at)+' along the English Bay route. Subtract the rider’s '+
-  distanceText(defaultM)+' to get '+distanceText(at-defaultM)+' ahead. Last Refill computes the offset from the City’s bikeway geometry ('+dates.bikeways+').';
-for (const [tag,v] of Object.entries({scene,ahead:distanceText(at-defaultM),name:s.name,offset:Math.round(offset)+' m off track · '+s.season,date:edition,proof})) {
-  const safe=tag==='scene'?v:v.replaceAll('&','&amp;').replaceAll('<','&lt;');
+const remaining = distanceText(metres-defaultM);
+const description = 'You are '+distanceText(defaultM)+' from English Bay. '+s.name+' is '+distanceText(at-defaultM)+' ahead and '+distanceText(offset)+' off the route.';
+const proof = 'City fountain '+s.id+' lies closest to the route at '+distanceText(at)+' from English Bay. Subtract your '+distanceText(defaultM)+' to get '+distanceText(at-defaultM)+' ahead. Last Refill uses the City’s bikeway geometry ('+dates.bikeways+'). Divide the distance in kilometres by your speed and multiply by 60 for minutes.';
+function minutes(m, speed) {
+  if (Math.round(m) <= 0) return 'Here';
+  return m * .06 / speed < 1 ? '&lt;1 min' : Math.round(m * .06 / speed)+' min';
+}
+const times = [['Walk',5],['Run',10],['Cycle',15],['You',6]].map(([label,speed]) =>
+  '<tr data-speed="'+(label==='You'?'custom':speed)+'"><th scope="row">'+label+' <span>'+speed+' km/h</span></th><td>'+minutes(at-defaultM,speed)+'</td><td>'+minutes(metres-defaultM,speed)+'</td></tr>').join('');
+for (const [tag,v] of Object.entries({scene,description,remaining,times,ahead:distanceText(at-defaultM),name:s.name,offset:distanceText(offset)+' off route · '+(s.season || 'season unlisted')+' ('+edition.slice(0,4)+' listing)',date:edition,proof})) {
+  const safe=['scene','times'].includes(tag)?v:v.replaceAll('&','&amp;').replaceAll('<','&lt;');
   html=html.replace(new RegExp('(<!-- ft:'+tag+' -->)[\\s\\S]*?(<!-- /ft:'+tag+' -->)'),(_m,a,b)=>a+safe+b);
 }
 html=html.replace(/(<input id="ft-position" type="range" min="0" max=")[^"]+/, '$1'+Math.round(metres));

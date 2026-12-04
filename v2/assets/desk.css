@@ -105,3 +105,4 @@
   .dd-window-controls button:disabled { visibility:hidden; }
   .data-desk .dd-window-controls button:focus-visible { outline-offset:-2px; }
 }
+#dd-gap{margin-top:.5rem}

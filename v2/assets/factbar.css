@@ -5,7 +5,7 @@
 }
 .factbar-home,.factbar strong { color:#d3efa6; font-weight:700 }
 .factbar-proof { text-decoration:none }
-.factbar-proof u,.factbar-source { display:inline-block; margin-left:.35rem; text-underline-offset:.18em; font-weight:600 }
+.factbar-proof u,.factbar-source,.factbar-card { display:inline-block; margin-left:.35rem; text-underline-offset:.18em; font-weight:600 }
 .factbar a:hover { text-decoration:underline }
 .factbar button {
   background:transparent; color:inherit; border:1px solid #98b7a7; border-radius:1.4rem;
@@ -16,7 +16,7 @@
 .factbar :focus-visible { outline:3px solid #ffcc68; outline-offset:2px }
 [data-mode=dark] .factbar { background:#1b332e; border-bottom:1px solid var(--rule) }
 [data-mode=classic] .factbar { background:#ffffe4; color:#141426; box-shadow:var(--inset) }
-[data-mode=classic] .factbar :is(.factbar-home,strong,.factbar-source,u) { color:#000078 }
+[data-mode=classic] .factbar :is(.factbar-home,strong,.factbar-source,.factbar-card,u) { color:#000078 }
 [data-mode=classic] .factbar button { background:var(--chrome); border:1px solid; border-color:white #333 #333 white; box-shadow:var(--outset); border-radius:0 }
 [data-mode=classic] .factbar button:active { box-shadow:var(--inset) }
 [data-mode=classic] .factbar :focus-visible { outline-color:#000078 }

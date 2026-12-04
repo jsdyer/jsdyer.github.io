@@ -16,6 +16,7 @@ def check_factbar(browser, base):
             button.press("Enter")
             proof = bar.locator(".factbar-proof")
             row = bank[proof.get_attribute("href")]
+            assert bar.locator(".factbar-card").get_attribute("href").endswith("fact=" + row["id"])
             assert row["topic"] not in seen
             seen.add(row["topic"])
             expect(proof).to_contain_text(row["fact"])

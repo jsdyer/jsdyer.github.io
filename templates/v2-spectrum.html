@@ -6,7 +6,7 @@
     </div>
     <figure class="sp-scope">
       <svg id="sp-screen" viewBox="0 0 520 136" role="img" aria-labelledby="sp-title sp-desc">
-        <title id="sp-title">Radio wavelength across six metres</title>
+        <title id="sp-title">Radio wavelength on a changing distance scale</title>
         <desc id="sp-desc">At 100 MHz, neighbouring crests are 3.00 metres apart in free space. The amber bracket spans one wavelength.</desc>
         <defs>
           <pattern id="sp-fine-grid" patternUnits="userSpaceOnUse" x="20" y="16" width="20" height="16"><path d="M0 16V0H20" fill="none" stroke="#235351" stroke-width="1"/></pattern>
@@ -19,22 +19,28 @@
         <path id="sp-bracket" d="M20 30V20H259.83V30" stroke="#ffc18d" stroke-width="1.8" fill="none"/>
         <g fill="#ffc18d"><circle cx="20" cy="35" r="3.1"/><circle id="sp-crest" cx="259.83" cy="35" r="4.5" stroke="#402f20" stroke-width="1.2"/></g>
         <circle id="sp-grip" cx="259.83" cy="35" r="18" fill="transparent" aria-hidden="true"/>
-        <g fill="#c3dcce" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
-          <text x="20" y="122">0</text><text x="180" y="122">2 m</text><text x="340" y="122">4 m</text><text x="498" y="122">6 m</text>
+        <g id="sp-ruler" fill="#c3dcce" font-family="system-ui,sans-serif" font-size="16" text-anchor="middle">
+          <text x="20" y="122">0</text><text x="180" y="122">2 m</text><text x="340" y="122">4 m</text><text x="500" y="122" text-anchor="end">6 m</text>
         </g>
       </svg>
-      <figcaption>Six metres in free space. <span id="sp-tip"></span></figcaption>
+      <figcaption>The amber bracket spans one wave in free space. The ruler zooms as you tune. <span id="sp-tip"></span></figcaption>
     </figure>
     <div class="sp-controls">
-      <label class="dd-range" for="sp-frequency"><span>Tune the frequency <span class="sp-bounds">50–500 MHz</span></span>
-        <input id="sp-frequency" type="range" min="50" max="500" step=".01" value="100" aria-valuetext="100 megahertz, wavelength 3.00 metres" disabled>
+      <label class="dd-range" for="sp-frequency"><span>Tune frequency <span class="sp-bounds">50 MHz to 300 GHz</span></span>
+        <input id="sp-frequency" type="range" min="0" max="1000" step="1" value="80" aria-valuetext="100 megahertz, wavelength 3.00 metres" disabled>
       </label>
+      <label class="sp-exact">Exact MHz <input id="sp-exact" type="number" inputmode="decimal" min="50" max="300000" step="any" value="100" disabled></label>
       <div class="sp-presets" aria-label="Example frequencies" role="group">
         <button data-sp-mhz="52" type="button" aria-pressed="false" disabled>52 MHz</button>
-        <button data-sp-mhz="100" type="button" aria-pressed="true" disabled>100 MHz</button>
+        <button data-sp-mhz="100" type="button" aria-pressed="true" disabled>FM · 100 MHz</button>
         <button data-sp-mhz="405" type="button" aria-pressed="false" disabled>405 MHz</button>
+        <button data-sp-mhz="1575.42" type="button" aria-pressed="false" disabled>GPS · 1.57542 GHz</button>
+        <button data-sp-mhz="2412" type="button" aria-pressed="false" disabled>Wi-Fi · 2.412 GHz</button>
+        <button data-sp-mhz="5180" type="button" aria-pressed="false" disabled>Wi-Fi · 5.18 GHz</button>
+        <button data-sp-mhz="60000" type="button" aria-pressed="false" disabled>60 GHz</button>
       </div>
     </div>
+    <p id="sp-compare">Double the frequency and the distance between crests halves.</p>
     <details class="sp-allocation">
       <summary><span>Canadian allocation</span><strong id="sp-band">76–108 MHz</strong><span id="sp-services">Broadcasting</span></summary>
       <div><p>Listed services and footnotes in ISED’s <span id="sp-edition">2026</span> allocation table</p><p id="sp-original">BROADCASTING</p></div>
@@ -43,8 +49,9 @@
   <div class="dd-proof">
     <h3>Check the wavelength and band</h3>
     <p id="sp-equation">299,792,458 m/s ÷ 100,000,000 Hz ≈ 3.00 m. The wave uses the speed of light in vacuum.</p>
+    <p>Equal steps on the dial multiply frequency by the same factor. Enter MHz for an exact value. The dial ends at the edge of the saved Canadian table. Allocations describe uses of a band and cannot identify a signal.</p>
     <p id="sp-row">ISED’s 2026 table lists the band from 76,000 to 108,000 kHz. The allocation above uses its English services column.</p>
-    <div class="dd-proof-links"><a id="sp-record" href="https://coolcode.ca/spectrum-explorer/?mhz=100#freq">Check 100 MHz in Spectrum Explorer</a><a id="sp-source" href="https://ised-isde.canada.ca/site/spectrum-management-telecommunications/sites/default/files/documents/ctfa_table_2026.json?open">ISED allocation rows (JSON)</a><a href="https://www.nist.gov/si-redefinition/definitions-si-base-units">SI speed of light</a></div>
+    <div class="dd-proof-links"><a id="sp-record" href="https://coolcode.ca/spectrum-explorer/?mhz=100#freq">Check 100 MHz in Spectrum Explorer</a><a href="https://physics.nist.gov/cuu/Constants/Value/c.html">Speed of light at NIST</a><a id="sp-source" href="https://ised-isde.canada.ca/site/spectrum-management-telecommunications/sites/default/files/documents/ctfa_table_2026.json?open">ISED allocation rows (JSON)</a><a href="https://www.nist.gov/si-redefinition/definitions-si-base-units">SI speed of light</a></div>
   </div>
   <script type="application/json" id="sp-data">{{SPECTRUM_DATA}}</script>
 </section>

@@ -63,6 +63,8 @@ Observation counts describe what people recorded. Survey coverage, dates and pla
 
 The public index at `/facts/try/` leads to four short experiences. Each has a canonical HTML page, a worked example without JavaScript, a link to the underlying tool and a way to check the source. The covers are illustrations. Each experience loads only its own script and measurements. The four Name Waves examples are saved locally. Other spellings load published files from Name Waves when requested. Shared name links include the selected name and year in the fragment.
 
+The name print leaves years without comparable counts blank, including suppressed and conflicting records. The slider can inspect every year. Previous and next count skip gaps. Nova Scotia publishes annual top 20 lists by sex, so the print gives the number of appearances and the latest listed count. When refreshing this source, check that the top 20 rule still applies and verify the Jeffrey example in `tests/curiosity_browser.py`.
+
 Edit titles, introductions, topic connections and tool routes in `scripts/curiosity.py`. That list drives the facts shelf, the unlisted V2 shelf and the matching tool landing links in the shared header. Keep V2 out of the sitemap. The public stories enter the ordinary facts sitemap automatically. The four individual renderers live in `scripts/try_*.py`, with controls and styles under `assets/try-*`.
 
 To reproduce the saved editions, run these from the hub root. Omit the checkout option to read the pinned GitHub edition directly.

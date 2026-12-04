@@ -20,7 +20,7 @@
 @container(max-width:380px) {
   .gf-recipients button { display:block; }
   .gf-recipients button span { -webkit-line-clamp:1; }
-  .gf-controls { grid-template-columns:minmax(0,1.2fr) minmax(7rem,1fr); gap:.35rem; }
+  .gf-controls { grid-template-columns:minmax(0,1fr); gap:.35rem; }
   #gf-chart { grid-template-columns: minmax(56px,.47fr) minmax(0,1.53fr); }
   .data-desk .gf-picker { display:block; } .data-desk .gf-picker select { width:100%; margin-top:3px; }
 }

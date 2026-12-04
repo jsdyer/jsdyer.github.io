@@ -28,3 +28,15 @@
   #dd-weather .wx-header select{width:100%}
   #dd-weather .wx-measure strong{font-size:.76rem}
 }
+#dd-weather .wx-header label{min-width:0}
+#dd-weather .wx-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.4rem}
+#dd-weather .wx-controls :is(input,button){
+  background:#183d37;color:#eff9ef;border:1px solid #75978c;border-radius:5px;
+  min-height:40px;padding:.35rem .55rem;font:inherit;font-size:.82rem;max-width:100%;color-scheme:dark
+}
+#dd-weather .wx-controls input{display:block}
+#dd-weather .wx-controls button{cursor:pointer}
+#dd-weather .wx-controls button:disabled{opacity:.65;cursor:wait}
+#dd-weather #wx-picker p{font-size:.8rem;line-height:1.4;margin:.5rem 0;color:var(--dd-muted)}
+#dd-weather #wx-picker #wx-status{color:var(--dd-ink)}
+#dd-weather .wx-key{flex-wrap:wrap}

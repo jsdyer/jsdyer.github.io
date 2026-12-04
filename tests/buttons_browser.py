@@ -81,6 +81,15 @@ def check_buttons(browser, base):
         assert page.locator("#visit").get_attribute("href") == "https://coolcode.ca/planetpapers/"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert 0 <= page.locator("#chosen").bounding_box()["y"] < 150
+        page.locator("#groups").get_by_role("button", name="Small web").click()
+        small = gallery.locator("button:visible")
+        assert small.count() >= 12
+        assert small.evaluate_all("buttons => buttons.every(b => b.dataset.target === 'https://coolcode.ca/')")
+        page.locator("#animated-only").check()
+        assert small.count() >= 6
+        gallery.locator('[data-slug="send-curiosity"]').click()
+        assert image_url("#sample").endswith("send-curiosity@2x.png")
+        assert "send-curiosity.gif" in snippet.input_value()
         assert not errors, errors
     finally:
         context.close()

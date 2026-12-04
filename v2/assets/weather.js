@@ -6,7 +6,8 @@
   const chart = find('chart');
   const day = find('day');
   const choice = find('choice');
-  const examples = JSON.parse(find('data').textContent).examples;
+  const saved = JSON.parse(find('data').textContent);
+  const examples = saved.examples;
   const monthFormat = new Intl.DateTimeFormat('en-CA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
   const dayFormat = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
   const tickFormat = new Intl.DateTimeFormat('en-CA', { month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -68,6 +69,7 @@
     const x = left + index * width;
     find('date').textContent = label;
     const record = find('record');
+    record.hidden = !examples.includes(example);
     record.href = 'https://coolcode.ca/weatherarchive/comparisons/' + example.slug + '/#:~:text=' + date;
     record.textContent = 'Weather Archive · ' + label;
     find('band').setAttribute('x', x);
@@ -76,7 +78,11 @@
     const descriptions = example.stations.map((station, i) => {
       const value = readingLabel(station.readings[date]);
       const source = find('source-' + i);
-      source.href = 'https://api.weather.gc.ca/collections/climate-daily/items/' + station.id + '.' + date.replaceAll('-', '.') + '?f=json';
+      source.href = 'https://api.weather.gc.ca/collections/climate-daily/items/' + station.id + '.' + date.split('-').map(Number).join('.') + '?f=json';
+      if (!Object.hasOwn(station.readings, date)) {
+        const query = new URLSearchParams({ CLIMATE_IDENTIFIER: station.id, datetime: date, f: 'json' });
+        source.href = 'https://api.weather.gc.ca/collections/climate-daily/items?' + query;
+      }
       source.textContent = station.city + ' · ECCC ' + station.id;
       const labelGroup = chart.querySelector('[data-wx-label="' + i + '"]');
       labelGroup.firstElementChild.textContent = station.city + ' · ' + station.region;
@@ -88,8 +94,8 @@
     day.setAttribute('aria-valuetext', summary);
   }
 
-  function selectPair() {
-    example = examples.find(item => item.slug === choice.value);
+  function display(pair) {
+    example = pair;
     dates = [];
     for (let stamp = Date.parse(example.start); stamp <= Date.parse(example.end); stamp += 86400000) {
       dates.push(new Date(stamp).toISOString().slice(0, 10));
@@ -129,6 +135,110 @@
   chart.addEventListener('pointermove', event => {
     if (event.buttons === 1 && event.pointerType === 'mouse') pickFromChart(event);
   });
+  const target = find('target');
+  const message = find('status');
+  const recent = JSON.parse(find('recent').textContent);
+  const pairs = [...examples, ...recent.filter(pair => !examples.some(old => old.slug === pair.slug))]
+    .sort((a, b) => Number(Boolean(a.stations[0].last)) - Number(Boolean(b.stations[0].last)));
+  const today = () => new Date().toISOString().slice(0, 10);
+  let request;
+
+  function cancel() {
+    request?.abort();
+    request = null;
+    find('load').disabled = false;
+    find('current').disabled = false;
+  }
+
+  function showSaved(pair) {
+    cancel();
+    target.value = pair.start.slice(0, 7);
+    display(pair);
+    message.textContent = 'Saved example · retrieved ' + (pair.retrieved || saved.retrieved) + '.';
+  }
+
+  function selectPair() {
+    const pair = pairs.find(item => item.slug === choice.value);
+    const newer = recent.find(item => item.slug === pair.slug);
+    target.min = pair.stations.map(s => s.first).sort().at(-1).slice(0, 7);
+    target.max = pair.stations.map(s => s.last || today()).sort()[0].slice(0, 7);
+    find('current').hidden = pair.stations.some(s => s.last);
+    find('snapshot').hidden = !newer || newer === pair;
+    if (newer) {
+      find('snapshot').textContent = 'Saved ' + monthFormat.format(new Date(newer.start));
+      find('snapshot').onclick = () => showSaved(newer);
+    }
+    find('reset').textContent = 'Saved ' + monthFormat.format(new Date(pair.start));
+    find('reset').onclick = () => showSaved(pair);
+    find('coverage').textContent = 'Daily station records can have gaps. ' + pair.stations.map(s =>
+      s.name + ' (' + s.id + ') from ' + s.first + (s.last ? ' to ' + s.last : '') + '.').join(' ') +
+      (pair.stations.some(s => s.last) ? ' Choose the newer station pair for recent months.' : '');
+    showSaved(pair);
+  }
+
+  async function loadStation(station, field, start, end, signal) {
+    const url = new URL('https://api.weather.gc.ca/collections/climate-daily/items');
+    url.search = new URLSearchParams({ CLIMATE_IDENTIFIER: station.id, datetime: start + '/' + end, limit: 31, f: 'json' });
+    const response = await fetch(url, { signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+    if (!response.ok) throw new Error('Archive unavailable');
+    const data = await response.json();
+    if (!Array.isArray(data.features) || data.links?.some(link => link.rel === 'next')) throw new Error('Incomplete month');
+    const readings = {};
+    for (const { properties: row } of data.features) {
+      const date = row.LOCAL_DATE.slice(0, 10);
+      if (row.CLIMATE_IDENTIFIER !== station.id || date < start || date > end || readings[date] ||
+          !(field in row) || !(row[field] === null || Number.isFinite(row[field]))) throw new Error('Unexpected record');
+      readings[date] = [row[field], row[field + '_FLAG'] || ''];
+    }
+    return { ...station, readings };
+  }
+
+  async function loadMonth() {
+    cancel();
+    const month = target.value;
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(month) || month < target.min || month > target.max) {
+      message.textContent = 'Choose a month from ' + target.min + ' to ' + target.max + '.';
+      return;
+    }
+    const start = month + '-01';
+    const last = new Date(Date.UTC(+month.slice(0, 4), +month.slice(5), 0)).toISOString().slice(0, 10);
+    const end = last < today() ? last : today();
+    const pair = pairs.find(item => item.slug === choice.value);
+    const controller = request = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 20000);
+    find('load').disabled = find('current').disabled = true;
+    message.textContent = 'Looking up ' + month + ' at both stations…';
+    try {
+      const stations = await Promise.all(pair.stations.map(s => loadStation(s, pair.field, start, end, controller.signal)));
+      if (request !== controller) return;
+      const latest = stations.map(s => Object.keys(s.readings)
+        .filter(date => ['trace', 'numeric'].includes(status(s.readings[date]))).sort().at(-1));
+      const lastReading = latest.filter(Boolean).sort().at(-1);
+      const coverage = stations.map((s, i) => s.city + (latest[i] ?
+        ' through ' + dayFormat.format(new Date(latest[i])) : ' has no plottable readings')).join('. ');
+      display({ ...pair, stations, start, end, focus: lastReading ? +lastReading.slice(-2) : 1 });
+      message.textContent = 'Latest readings in this month · ' + coverage + '.';
+    } catch {
+      if (request === controller) message.textContent = 'Couldn’t load both ECCC records. The chart is unchanged. Try again or use a saved example.';
+    } finally {
+      clearTimeout(timer);
+      if (request === controller) cancel();
+    }
+  }
+
+  choice.replaceChildren(...pairs.map(pair => new Option(pair.choice, pair.slug)));
+  find('load').addEventListener('click', loadMonth);
+  find('current').addEventListener('click', () => {
+    target.value = today().slice(0, 7);
+    loadMonth();
+  });
+  target.addEventListener('input', () => {
+    if (request) {
+      cancel();
+      message.textContent = 'Month changed. Select Load month to update the chart.';
+    }
+  });
+  find('picker').hidden = false;
   choice.addEventListener('change', selectPair);
   day.addEventListener('input', showDay);
   selectPair();

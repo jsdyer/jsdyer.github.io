@@ -12,11 +12,24 @@
 #rg-year { color:var(--dd-muted); font:1rem ui-monospace,monospace; }
 #dd-licences #rg-count { color:var(--dd-amber); font:clamp(1.5rem,4.6cqw,2.1rem) Georgia,serif; }
 .rg-chart { margin-block:1.1rem .6rem; }
-.rg-chart figcaption { font-size:.85rem; margin-bottom:.45rem; color:var(--dd-muted); }
+.rg-chart figcaption { font-size:.85rem; margin-bottom:1.8rem; color:var(--dd-muted); }
 #rg-bars { display:flex; align-items:stretch; gap:3px; height:clamp(5rem,18cqw,8rem); border-bottom:1px solid #89aaaa; background:repeating-linear-gradient(to top,transparent 0 calc(33.33% - 1px),#355852 calc(33.33% - 1px) 33.33%); }
 #rg-bars button { position:relative; flex:1; min-width:0; padding:0; border:0; background:transparent; cursor:pointer; }
 #rg-bars button::after { content:""; position:absolute; bottom:0; left:10%; width:80%; height:max(2px,var(--height)); border-radius:3px 3px 0 0; background:var(--dd-mint); }
 #rg-bars button[aria-pressed=true]::after { background:var(--dd-amber); }
 #rg-bars button:focus-visible { outline-offset:0; }
-.rg-axis { display:flex; justify-content:space-between; font: .77rem ui-monospace,monospace; margin-top:.25rem; }
+#rg-bars { margin-bottom:2rem; }
+#rg-bars .rg-empty::after { display:none; }
+#rg-bars span { position:absolute; left:50%; transform:translateX(-50%); color:var(--dd-ink); font:.78rem ui-monospace,monospace; }
+#rg-bars .rg-value { bottom:calc(var(--height) + .2rem); }
+#rg-bars .rg-label { top:calc(100% + .35rem); }
+#rg-bars [aria-pressed=true] span { color:var(--dd-amber); font-weight:bold; }
+#rg-reading, #rg-edge { margin:.55rem clamp(.85rem,4cqw,1.85rem); font-size:.94rem; line-height:1.4; }
+#rg-edge a { color:var(--dd-mint); }
+@container(max-width:550px) {
+  #rg-bars.rg-many button:not(:nth-child(3n+1)):not(:last-child) .rg-label { display:none; }
+  #rg-bars.rg-many .rg-value { font-size:.67rem; }
+  #rg-bars.rg-many button:first-child .rg-label { left:0; transform:none; }
+  #rg-bars.rg-many button:last-child .rg-label { left:auto; right:0; transform:none; }
+}
 #rg-coverage { font-size:.84rem; color:var(--dd-muted); margin-block:.8rem 1.1rem; }

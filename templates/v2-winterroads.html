@@ -6,6 +6,8 @@
         <select id="wr-season" disabled><option value="2024" selected>2024–25</option></select>
       </label>
     </div>
+    <p class="wr-overlap" id="wr-overlap">The three sections shared a 101-day season, from Dec 23, 2024 through Apr 2, 2025. The first closure was Apr 3, 2025.</p>
+    <p class="wr-method" id="wr-compare">That’s 4 days longer than the median of 97 days across 31 winters with complete dates.</p>
     <figure class="wr-route">
       <div class="wr-terrain">
         <svg id="wr-diagram" viewBox="0 0 320 120" preserveAspectRatio="none" role="img" aria-labelledby="wr-chart-title wr-chart-desc">
@@ -27,24 +29,25 @@
         </svg>
         <div class="wr-places" aria-hidden="true"><span>Wrigley</span><span>Tulita</span><span>Norman Wells</span><span>Fort Good Hope</span></div>
       </div>
-      <figcaption><span><i class="wr-key-in"></i>Within dates</span><span><i class="wr-key-out"></i>Outside dates</span><span>Route schematic</span></figcaption>
+      <figcaption><span><i class="wr-key-in"></i>In season</span><span><i class="wr-key-out"></i>Out of season</span><span>NWT · diagram only</span></figcaption>
     </figure>
     <div class="wr-control">
-      <label class="dd-range" for="wr-day"><span>Travel through the winter <output id="wr-date" for="wr-day">Dec 20, 2024</output></span>
-        <input id="wr-day" type="range" min="0" max="180" value="49" step="1" aria-valuetext="Dec 20, 2024, 2 of 3 sections within dates" disabled>
+      <label class="dd-range" for="wr-day"><span>Move through the winter <output id="wr-date" for="wr-day">Dec 20, 2024</output></span>
+        <input id="wr-day" type="range" min="0" max="180" value="49" step="1" aria-valuetext="Dec 20, 2024, 2 of 3 sections in season" disabled>
       </label>
       <div class="wr-months" aria-hidden="true"><span style="left:0">Nov</span><span style="left:16.7%">Dec</span><span style="left:33.9%">Jan</span><span style="left:51.1%">Feb</span><span style="left:66.7%">Mar</span><span style="left:83.9%">Apr</span></div>
     </div>
-    <p class="wr-count"><strong id="wr-count">2 of 3</strong> sections within dates</p>
+    <p class="wr-count"><strong id="wr-count">2 of 3</strong> sections in season. <span id="wr-gap">Tulita to Norman Wells had yet to open.</span></p>
+    <button id="wr-jump" type="button" hidden>Jump to the first shared day</button>
     <ul class="wr-sections">
-      <li id="wr-section-0" data-state="within"><a href="https://coolcode.ca/winterroadcalendar/?season=2024&amp;type=Winter+Roads&amp;entry=wrigley-to-tulita-winter-road-highway-1">Wrigley to Tulita</a><span class="wr-status">Within dates</span><span class="wr-dates">Dec 14 – Apr 3</span></li>
+      <li id="wr-section-0" data-state="within"><a href="https://coolcode.ca/winterroadcalendar/?season=2024&amp;type=Winter+Roads&amp;entry=wrigley-to-tulita-winter-road-highway-1">Wrigley to Tulita</a><span class="wr-status">In season</span><span class="wr-dates">Dec 14 – Apr 3</span></li>
       <li id="wr-section-1" data-state="before"><a href="https://coolcode.ca/winterroadcalendar/?season=2024&amp;type=Winter+Roads&amp;entry=tulita-to-norman-wells-winter-road-highway-1">Tulita to Norman Wells</a><span class="wr-status">Before opening</span><span class="wr-dates">Dec 23 – Apr 3</span></li>
-      <li id="wr-section-2" data-state="within"><a href="https://coolcode.ca/winterroadcalendar/?season=2024&amp;type=Winter+Roads&amp;entry=norman-wells-to-fort-good-hope-winter-road-highway-1">Norman Wells to Fort Good Hope</a><span class="wr-status">Within dates</span><span class="wr-dates">Dec 20 – Apr 7</span></li>
+      <li id="wr-section-2" data-state="within"><a href="https://coolcode.ca/winterroadcalendar/?season=2024&amp;type=Winter+Roads&amp;entry=norman-wells-to-fort-good-hope-winter-road-highway-1">Norman Wells to Fort Good Hope</a><span class="wr-status">In season</span><span class="wr-dates">Dec 20 – Apr 7</span></li>
     </ul>
-    <p class="wr-overlap" id="wr-overlap">All three intervals overlapped for 101 days, from Dec 23, 2024 to Apr 3, 2025.</p>
   </div>
   <div class="dd-proof">
-    <p>GNWT Department of Infrastructure dates from Table 108, published by the NWT Bureau of Statistics. Use the <strong>Winter Roads</strong> sheet, <strong id="wr-source-season">2024/25</strong> row. The overlap counts days from the latest opening up to the earliest closing. Temporary interruptions are unavailable.</p>
+    <p>These are historical opening and closing dates. Temporary closures may have interrupted travel. For travel today, check <a href="https://drivenwt.ca/">NWT road conditions</a>.</p>
+    <p>GNWT Department of Infrastructure dates from Table 108, published by the NWT Bureau of Statistics. Use the <strong>Winter Roads</strong> sheet, <strong id="wr-source-season">2024/25</strong> row. The overlap counts days from the latest opening up to but excluding the earliest closing date.</p>
     <div class="dd-proof-links"><a id="wr-calendar" href="https://coolcode.ca/winterroadcalendar/?season=2024&amp;type=Winter+Roads&amp;entry=wrigley-to-tulita-winter-road-highway-1">Winter Road Calendar · selected winter</a>
       <a id="wr-workbook" href="https://www.statsnwt.ca/sites/default/files/documents/Table%20108-Winter%20Road%20Opening%20and%20Closing%20Dates%2C%201993_94%20to%202024.xlsx">Download Table 108 (XLSX)</a>
       <a href="https://www.statsnwt.ca/en/node/1073">NWT Bureau of Statistics workbook</a></div>

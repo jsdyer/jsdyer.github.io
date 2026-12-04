@@ -24,3 +24,5 @@
   .co-results span,.co-results small { font-size:.75rem; }
   .co-cities { font-size:15px; }
 }
+#co-reset { border:1px solid #658379; border-radius:5px; background:#163d38; color:var(--dd-ink); padding:.4rem .7rem; margin-top:.55rem; cursor:pointer; }
+#co-correct { color:var(--dd-mint); }

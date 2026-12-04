@@ -24,6 +24,15 @@ def check_selected_exhibits(browser, base):
         page.locator("#data-desk[data-route-ready]").wait_for()
         assert not lake_requests
         open_exhibit("shopfronts")
+        assert "Hiseler" in page.locator("#sf-detail-record").inner_text()
+        page.locator(".sf-edition button:enabled").click()
+        assert page.locator('.sf-shop[aria-pressed="true"]').get_attribute("data-state") == "vacant"
+        page.locator("#sf-address").select_option(label="38 Upper Water")
+        assert "Occupancy is unknown" in page.locator("#sf-detail-record").inner_text()
+        page.locator(".sf-related").click()
+        assert "John Coleman" in page.locator("#sf-detail-record").inner_text()
+        page.locator("#sf-stops button", has_text="Oyster saloon").click()
+        assert "Rialto Restaurant" in page.locator("#sf-detail-record").inner_text()
         page.locator("#sf-address").select_option("0")
         page.locator("#sf-year").select_option("1899–1900")
         assert "26–28 Upper Water · 1899–1900" in page.locator("#sf-detail-address").inner_text()
@@ -51,7 +60,21 @@ def check_selected_exhibits(browser, base):
 
         open_exhibit("fountains")
         assert "lake" not in parse_qs(urlsplit(page.url).query)
+        page.locator("#ft-speed:enabled").wait_for()
+        times = page.locator("#ft-times tr")
+        assert times.nth(0).locator("td").all_text_contents() == ["13 min", "14 min"]
+        assert times.nth(2).locator("td").all_text_contents() == ["4 min", "5 min"]
+        page.locator("#ft-speed").press("Home")
+        assert times.last.locator("td").all_text_contents() == ["64 min", "72 min"]
+        page.select_option("#ft-radius", "50")
+        assert times.last.locator("td").all_text_contents() == ["—", "72 min"]
+        assert page.locator("#ft-leg").is_hidden()
+        page.select_option("#ft-season", "all")
+        assert page.locator("#ft-leg").is_visible()
         page.locator("#ft-position:enabled").press("End")
+        assert times.last.locator("td").all_text_contents() == ["Here", "Here"]
+        page.select_option("#ft-season", "year")
+        assert times.last.locator("td").all_text_contents() == ["—", "Here"]
         assert "No further matching fountain" in page.locator("#ft-next").inner_text()
 
         open_exhibit("moonshadow")
@@ -62,6 +85,13 @@ def check_selected_exhibits(browser, base):
         assert record_query("#ms-record")["date"] == ["2024-03-19"]
 
         open_exhibit("labels")
+        page.locator('#ml-grid button[data-id="balanced-espresso"][data-key="processing"]').click()
+        assert "Laval" in page.locator("#ml-evidence").inner_text()
+        assert page.locator("#ml-art-balanced-espresso").is_visible()
+        page.locator("#ml-side-title").click()
+        assert "Laval" in page.locator("#ml-side-rows").inner_text()
+        page.locator("#ml-tag").click()
+        assert "undocumented" in page.locator("#ml-evidence").inner_text()
         page.locator('[data-ml-layer="ownership"]').click()
         assert page.locator("#ml-heading").inner_text() == "Ownership"
         page.locator("#ml-product").select_option("veritas-block-plane")
@@ -69,6 +99,10 @@ def check_selected_exhibits(browser, base):
         assert page.locator("#ml-record").get_attribute("href").endswith("/veritas-block-plane/")
 
         open_exhibit("patchbay")
+        page.locator("#pb-network").select_option(index=10)
+        chosen = page.locator("#pb-network").input_value()
+        assert page.locator('.pb-port[aria-pressed="true"]').get_attribute("data-index") == chosen
+        assert page.locator("#pb-history span").count() == 4
         page.locator("#pb-exchange").select_option("703")
         page.locator("#pb-date").press("Home")
         assert page.locator("#pb-join").inner_text() == page.locator("#pb-leave").inner_text() == "0"
@@ -91,6 +125,10 @@ def check_selected_exhibits(browser, base):
         open_exhibit("compass")
         page.locator("#co-bearing:enabled").press("Home")
         assert page.locator("#co-halifax").inner_text() == "343.92°"
+        page.locator("#co-reset").click()
+        assert "2.12 km" in page.locator("#co-summary").inner_text()
+        assert "2.24 km" in page.locator("#co-summary").inner_text()
+        assert "344.76°" in page.locator("#co-correct").inner_text()
         page.locator("#co-distance").press("Home")
         assert "0.00 km" in page.locator("#co-summary").inner_text()
         assert len(waiting) == 1

@@ -10,7 +10,18 @@
   const fullDate = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC'});
   const shortDate = new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', timeZone: 'UTC'});
   const day = 86400000;
-  const states = {before: 'Before opening', within: 'Within dates', after: 'Closed'};
+  const states = {before: 'Before opening', within: 'In season', after: 'Closed'};
+  const jump = panel.querySelector('#wr-jump');
+  function windowFor(rows) {
+    if (!rows.every(row => row[2] === 'recorded')) return null;
+    const start = Math.max(...rows.map(row => Date.parse(row[0])));
+    const finish = Math.min(...rows.map(row => Date.parse(row[1])));
+    return { start, finish, days: Math.max(0, (finish - start) / day) };
+  }
+  const lengths = Object.values(snapshot.seasons).map(windowFor).filter(Boolean)
+    .map(value => value.days).sort((a, b) => a - b);
+  const middle = Math.floor(lengths.length / 2);
+  const median = (lengths[middle] + lengths[Math.floor((lengths.length - 1) / 2)]) / 2;
   let origin;
   let records;
 
@@ -34,8 +45,15 @@
     panel.querySelector('#wr-date').textContent = date;
     const tally = unknown ? count + ' of ' + (3 - unknown) + ' dated' : count + ' of 3';
     panel.querySelector('#wr-count').textContent = tally;
-    slider.setAttribute('aria-valuetext', date + ', ' + tally + ' sections within dates' +
-      (unknown ? ', ' + unknown + ' without usable dates' : ''));
+    const gaps = sections.filter(section => section.dataset.state !== 'within');
+    let explanation = 'All three seasons lined up.';
+    if (unknown) explanation = 'Some dates are uncertain this winter.';
+    else if (gaps.length === 1) explanation = gaps[0].querySelector('a').textContent +
+      (gaps[0].dataset.state === 'before' ? ' had yet to open.' : ' had already closed.');
+    else if (gaps.length) explanation = 'The full route was outside its shared season.';
+    panel.querySelector('#wr-gap').textContent = explanation;
+    slider.setAttribute('aria-valuetext', date + ', ' + tally + ' sections in season. ' + explanation +
+      (unknown ? ' ' + unknown + ' without usable dates' : ''));
     panel.querySelector('#wr-chart-desc').textContent = date + '. ' + descriptions.join('. ') + '.';
   }
 
@@ -65,12 +83,26 @@
         status === 'outside-season' ? opening + ' – ' + closing : 'Unreported';
     });
     let overlap;
-    if (records.every(record => record[2] === 'recorded')) {
-      const start = Math.max(...records.map(record => Date.parse(record[0])));
-      const finish = Math.min(...records.map(record => Date.parse(record[1])));
-      overlap = finish > start ? 'All three intervals overlapped for ' + (finish - start) / day +
-        ' days, from ' + fullDate.format(start) + ' to ' + fullDate.format(finish) + '.' :
-        'The three recorded intervals did not overlap this winter.';
+    const season = windowFor(records);
+    const compare = panel.querySelector('#wr-compare');
+    compare.hidden = !season;
+    jump.hidden = !season?.days;
+    if (season) {
+      const {start, finish, days} = season;
+      overlap = days ? 'The three sections shared a ' + days + '-day season, from ' +
+        fullDate.format(start) + ' through ' + fullDate.format(finish - day) +
+        '. The first closure was ' + fullDate.format(finish) + '.' :
+        'There was no day when all three recorded seasons lined up.';
+      const delta = days - median;
+      const difference = delta === 0 ? 'That matches' : 'That’s ' + Math.abs(delta) +
+        (Math.abs(delta) === 1 ? ' day ' : ' days ') + (delta > 0 ? 'longer' : 'shorter') + ' than';
+      compare.textContent = difference + ' the median of ' + median + ' days across ' +
+        lengths.length + ' winters with complete dates.';
+      jump.onclick = () => {
+        slider.value = (start - origin) / day;
+        updateDate();
+        slider.focus();
+      };
     } else {
       overlap = records.some(record => record[2] === 'outside-season') ?
         'A source date conflict leaves the three-way overlap unknown this winter.' :

@@ -299,8 +299,9 @@ SPECIAL = {'harbour':'/lightkeeper/play/', 'orbit':'/planetpapers/', 'facts':'/f
 
 
 def collections():
-    import buttons_sky, buttons_city, buttons_nature
-    return [('Sky & sea', buttons_sky), ('Places & history', buttons_city), ('Nature', buttons_nature)]
+    import buttons_sky, buttons_city, buttons_nature, buttons_web
+    return [('Sky & sea', buttons_sky), ('Places & history', buttons_city),
+            ('Nature', buttons_nature), ('Small web', buttons_web)]
 
 
 def wall():
@@ -309,7 +310,7 @@ def wall():
     urls = {t['id']: t['url'] for t in catalogue if t['access'] == 'browser'}
     groups = [[(k, label, SPECIAL.get(k, '/'), 'CoolCode') for k, label in LABELS.items()]]
     for group, module in collections():
-        groups.append([(k, label, urls[tool] if tool else '/', group if tool else 'CoolCode')
+        groups.append([(k, label, urls[tool] if tool else '/', group if tool or group == 'Small web' else 'CoolCode')
                        for k, (tool, label, _) in module.DESIGNS.items()])
     # Mix subjects so the first row also works as a sampler on a phone.
     entries = [item for row in zip_longest(*groups) for item in row if item]

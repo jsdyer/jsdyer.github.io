@@ -10,14 +10,23 @@ def check_spectrum(page):
     assert "3.00" in panel.locator("#sp-wavelength").inner_text()
     original_wave = wave.get_attribute("d")
     panel.locator('[data-sp-mhz="52"]').click()
-    assert float(frequency.input_value()) == 52
+    assert panel.locator("#sp-exact").input_value() == "52"
     assert panel.locator("#sp-band").inner_text() == "50–54 MHz"
     assert "5.77" in panel.locator("#sp-wavelength").inner_text()
     assert "amateur" in panel.locator("#sp-services").inner_text().lower()
     assert wave.get_attribute("d") != original_wave
+    panel.locator('[data-sp-mhz="2412"]').click()
+    assert panel.locator("#sp-wavelength").inner_text() == "12.43 cm"
+    assert panel.locator("#sp-ruler text").last.text_content() == "30 cm"
     frequency.press("End")
-    assert float(frequency.input_value()) == 500
-    assert "0.60" in panel.locator("#sp-wavelength").inner_text()
+    assert panel.locator("#sp-wavelength").inner_text() == "1.00 mm"
+    assert panel.locator("#sp-band").inner_text() == "Table boundary"
+    assert panel.locator("#sp-record").is_hidden()
+    panel.locator("#sp-exact").fill("60000")
+    assert panel.locator("#sp-wavelength").inner_text() == "5.00 mm"
+    assert panel.locator("#sp-band").inner_text() != "Table boundary"
+    panel.locator("#sp-exact").fill("500")
+    assert "59.96 cm" in panel.locator("#sp-wavelength").inner_text()
     assert "broadcasting" in panel.locator("#sp-services").inner_text().lower()
     assert panel.locator('a[href*="ised-isde.canada.ca"]').is_visible()
     destination = urlsplit(panel.locator('a[href*="/spectrum-explorer/"]').get_attribute("href"))

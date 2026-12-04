@@ -32,24 +32,25 @@
           <circle r="2.4" fill="#f3ead6"/>
         </g>
       </svg>
-      <figcaption id="co-caption">Both grids face true north. The outer rings are 10 km from the start.</figcaption>
+      <figcaption id="co-caption">True north is up. The dashed line is your intended route on a map. The coloured line shows where the same number on an uncorrected compass takes you.</figcaption>
     </figure>
     <div class="co-results">
-      <div><span>Langley true bearing</span><strong id="co-langley">15.24°</strong><small>15.24° east declination</small></div>
-      <div><span>Halifax true bearing</span><strong id="co-halifax">343.92°</strong><small>16.08° west declination</small></div>
+      <div><span>Langley true bearing</span><strong id="co-langley">15.24°</strong><small>15.24° clockwise of your target</small></div>
+      <div><span>Halifax true bearing</span><strong id="co-halifax">343.92°</strong><small>16.08° counterclockwise of your target</small></div>
     </div>
     <div class="co-controls">
-      <label class="dd-range" for="co-bearing"><span>Magnetic bearing <output for="co-bearing" id="co-az">0°</output></span><input type="range" id="co-bearing" min="0" max="359" value="0" step="1" disabled></label>
+      <label class="dd-range" for="co-bearing"><span>Compass reading <output for="co-bearing" id="co-az">0°</output></span><input type="range" id="co-bearing" min="0" max="359" value="0" step="1" disabled></label>
       <label class="dd-range" for="co-distance"><span>Distance <output for="co-distance" id="co-km">8 km</output></span><input type="range" id="co-distance" min="0" max="10" value="8" step=".25" disabled></label>
     </div>
-    <p class="co-summary" id="co-summary">If both grids shared a start, the endpoints would be 4.32 km apart.</p>
-    <p class="co-note">The dashed course uses the dial reading as a true bearing. The coloured courses include local magnetic declination.</p>
+    <p class="co-summary" id="co-summary">After 8 km you would miss your target by 2.12 km in Langley and 2.24 km in Halifax.</p>
+    <p class="co-note" id="co-correct">To go true north, set your compass to 344.76° in Langley or 16.08° in Halifax.</p>
+    <button type="button" id="co-reset" disabled>Try due north again</button>
   </div>
   <section class="dd-proof" aria-label="Compass calculation sources">
     <h3>Check the two bearings</h3>
     <p>Magnetic North calculated the declinations with NOAA and BGS’s WMM2025 for November 28, 2026 at 0 m above the WGS84 ellipsoid. The model inputs are Langley (49.1044° N, 122.6608° W) and Halifax (44.6488° N, 63.5752° W).</p>
     <p id="co-proof">At 0° magnetic, add 15.24° in Langley or subtract 16.08° in Halifax, then wrap to 0–360°. In either calculator, choose “Magnetic north → true north”. The 4.32 km separation is calculated between two 8 km courses drawn from one starting point.</p>
-    <div class="dd-proof-links"><a href="https://coolcode.ca/magneticnorth/langley-magnetic-declination/#calculator">Langley in Magnetic North</a><a href="https://coolcode.ca/magneticnorth/halifax-magnetic-declination/#calculator">Halifax in Magnetic North</a><a href="https://www.ncei.noaa.gov/products/world-magnetic-model/wmm-coefficients">NOAA model coefficients</a></div>
+    <div class="dd-proof-links"><a href="https://www.ncei.noaa.gov/products/magnetic-declination">Why magnetic north varies</a><a href="https://coolcode.ca/magneticnorth/langley-magnetic-declination/#calculator">Langley in Magnetic North</a><a href="https://coolcode.ca/magneticnorth/halifax-magnetic-declination/#calculator">Halifax in Magnetic North</a><a href="https://www.ncei.noaa.gov/products/world-magnetic-model/wmm-coefficients">NOAA model coefficients</a></div>
   </section>
   <script type="application/json" id="cc-field-data">{"langley":15.237673,"halifax":-16.076385}</script>
 </section>

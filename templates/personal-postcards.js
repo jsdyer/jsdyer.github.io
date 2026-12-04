@@ -174,6 +174,15 @@
     const url=new URL(location.pathname,location.origin);
     url.search=new URLSearchParams({fact:current.id,scene});
     el('blank').href=url.href;
+    el('manual').hidden=true;
+    const text=encodeURIComponent(message());
+    el('email').href='mailto:?subject='+encodeURIComponent(current.title)+'&body='+text;
+    el('whatsapp').href='https://wa.me/?text='+text;
+    el('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url.href);
+    // Leave room for the design URL even when a discovery is long.
+    const post=encodeURIComponent(message().length<=275 ? message() : current.title+' '+url.href);
+    el('bluesky').href='https://bsky.app/intent/compose?text='+post;
+    el('x').href='https://twitter.com/intent/tweet?text='+post;
     el('status').textContent='';
     draw();
   }
@@ -215,6 +224,53 @@
       el('status').textContent='PNG ready. Check your downloads.';
     },'image/png');
   };
+  function message() { return current.fact+'\n\n'+el('blank').href; }
+  const status=text=>{el('status').textContent=text;};
+  async function copy(text) {
+    el('manual').hidden=true;
+    try {
+      await navigator.clipboard.writeText(text);
+      status('Copied. Paste it into your message or post.');
+    } catch {
+      const field=el('manual');
+      field.value=text;field.hidden=false;field.focus();field.select();
+      status('Copy the selected text, then paste it into your message.');
+    }
+  }
+  el('link').onclick=()=>copy(el('blank').href);
+  el('message').onclick=()=>copy(message());
+  const png=()=>new Promise((resolve,reject)=>card.toBlob(blob=>blob?resolve(blob):reject(Error('PNG unavailable')),'image/png'));
+  const filename=()=>'coolcode-'+current.id+'-'+scene+'.png';
+  if(navigator.clipboard?.write && window.ClipboardItem && (ClipboardItem.supports?.('image/png') ?? true)) {
+    el('image').hidden=false;
+    el('image').onclick=async()=>{
+      try {
+        await navigator.clipboard.write([new ClipboardItem({'image/png':png()})]);
+        status('Picture copied with any note. Paste it into your message or post.');
+      } catch {status('Could not copy the picture. Save the PNG and attach it instead.');}
+    };
+  }
+  if(navigator.share) {
+    let files=false;
+    try {files=!!navigator.canShare?.({files:[new File(['test'],'card.png',{type:'image/png'})]});} catch {}
+    const button=el('share');
+    button.hidden=false;
+    if(!files) {
+      button.textContent='Share link';
+      el('link').before(button);
+    }
+    button.onclick=async()=>{
+      status('');
+      try {
+        const name=filename();
+        const payload=files ? {files:[new File([await png()],name,{type:'image/png'})]} :
+          {title:current.title,text:current.fact,url:el('blank').href};
+        await navigator.share(payload);
+      } catch(error) {
+        if(error.name!=='AbortError') status(files?'Save the PNG and attach it in your app.':'Copy the card link and paste it into your app.');
+      }
+    };
+  }
   choose(current);
   el('desk').hidden=false;
 })();

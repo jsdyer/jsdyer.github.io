@@ -1,6 +1,7 @@
 """Exercise the unlisted preview and its source-specific comparisons at both layouts."""
 import json
 
+from home_weather_browser import check_weather
 from home_orbit_browser import check_home_orbit
 
 
@@ -31,6 +32,7 @@ def check_orbit_bookmarks(browser, base):
     context.close()
 
 def check_home_preview(browser, base):
+    check_weather(browser, base)
     check_explorer_window(browser, base)
     check_orbit_bookmarks(browser, base)
     check_home_orbit(browser, base)
@@ -77,6 +79,16 @@ def check_home_preview(browser, base):
         page.locator("#visual-choice").select_option(key)
         assert page.locator("#dd-" + key).is_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), key
+    page.locator("#visual-choice").select_option("prices")
+    assert page.locator("#dd-product option").count() >= 100
+    assert "$0.31 less" in page.inner_text("#dd-difference")
+    page.select_option("#dd-product", label="Roasted or ground coffee, 340 grams")
+    assert "coffee" in page.inner_text("#dd-difference")
+    page.locator("#dd-month").press("Home")
+    assert "2025-11-01" in page.get_attribute("#dd-price-source", "href")
+    page.click("#dd-gap")
+    assert "Nov 2025" in page.inner_text("#dd-difference")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.locator("#tool-search").fill("Halifax")
     page.locator("#home-search").get_by_role("button").click()
     assert "Halifax" in page.locator("#directory-results").inner_text()

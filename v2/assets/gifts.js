@@ -6,7 +6,7 @@
   const base = 'https://coolcode.ca/charityflows/';
   const currency = new Intl.NumberFormat('en-CA', {style:'currency', currency:'CAD', minimumFractionDigits:0, maximumFractionDigits:2});
   const money = cents => currency.format(cents / 100);
-  const share = (amount, total) => (100 * amount / total).toLocaleString('en-CA', {maximumFractionDigits:1}) + '%';
+  const share = (amount, total) => amount > 0 && amount / total < 0.001 ? '<0.1%' : (100 * amount / total).toLocaleString('en-CA', {maximumFractionDigits:1}) + '%';
   let filing, chosen = 0, extra = -1;
   function svgElement(tag, attrs) {
     const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
@@ -21,7 +21,7 @@
     const record = isRemainder ? 'Filing total less the displayed named gifts' :
       name + (number ? ' · Donee BN ' + number : ' · filed without a recognized donee number');
     get('equation').textContent = record + '. ' + money(amount) + ' ÷ ' +
-      money(filing.total) + ' CAD × 100 = ' + share(amount, filing.total) + ' of matched gifts.';
+      money(filing.total) + ' CAD × 100 gives ' + share(amount, filing.total) + ' of matched gifts.';
     const donee = get('donee');
     donee.hidden = !indexed;
     if (indexed) donee.href = base + '#charity=' + encodeURIComponent(number);
@@ -32,7 +32,7 @@
     chart.replaceChildren();
     get('donee').hidden = true;
     if (!filing.entries.length) {
-      get('detail').textContent = 'The filing has no matched positive gift entries.';
+      get('detail').textContent = 'Charity Flows could not match any positive gift entries to this return.';
       get('equation').textContent = 'The matched total is zero for this return. No share can be calculated.';
       return;
     }
@@ -85,10 +85,17 @@
     const large = document.createElement('strong');
     large.textContent = money(filing.total);
     end.replaceChildren(large, ' across ' + filing.count.toLocaleString('en-CA') + ' grouped gift ' + (filing.count===1?'entry':'entries'));
+    if (!filing.entries.length) end.textContent = 'No matched gifts to display for this period.';
     recipient.replaceChildren(...filing.entries.map((entry,index) => new Option(entry[1],index)));
     if (filing.entries.length > 3) recipient.add(new Option('Other matched gifts combined', '-1'));
     recipient.disabled = !filing.entries.length;
-    get('record').href = base + '#charity=' + donor.value + '&period=' + filing.index;
+    get('note').textContent = !filing.entries.length
+      ? 'Try another period. Missing matches alone cannot tell us whether the charity gave anything.'
+      : filing.entries.length <= 3
+        ? 'Each ribbon leads to a reported recipient. Its width shows the share of matched gift dollars. Select a name to see the calculation.'
+        : 'Wider ribbons mean larger gifts. The three largest appear first. Pick another recipient from the top ' +
+          filing.entries.length + ' to see it separately. Grey combines all remaining gifts.';
+    get('record').href = base + '#charity=' + donor.value + '&period=' + filing.filing;
     get('keys').textContent = 'Donor BN ' + donor.value + ' · Fiscal period ending ' + filing.day + '.';
     get('cra').href = filing.csv;
     draw();

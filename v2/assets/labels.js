@@ -13,6 +13,25 @@
     const item = records.find(record => record.id === product.value);
     const key = layers[index].dataset.mlLayer;
     panel.dataset.mlFace = key;
+    for (const button of field('grid').querySelectorAll('button')) {
+      button.setAttribute('aria-pressed', String(button.dataset.id === product.value && button.dataset.key === key));
+    }
+    field('side-title').textContent = 'Compare ' + titles[index].toLowerCase() + ' across products';
+    field('side-rows').replaceChildren(...records.flatMap(record => {
+      const name = document.createElement('dt');
+      name.textContent = record.name;
+      const finding = document.createElement('dd');
+      finding.textContent = record[key] || 'No finding in the reviewed sources.';
+      for (const i of record.citations[key] || []) {
+        const link = document.createElement('a');
+        link.href = record.sources[i][1];
+        link.textContent = record.sources[i][0] +
+          (record.needsReview.includes(i) ? ' (needs review)' : '');
+        finding.append(' ', link);
+        if (record.reviewNotes[i]) finding.append(' ' + record.reviewNotes[i]);
+      }
+      return [name, finding];
+    }));
     field('counter').textContent = 'Layer ' + (index + 1) + ' of ' + layers.length;
     field('heading').textContent = titles[index];
     field('evidence').textContent = item[key] || 'The product sources leave this layer undocumented.';
@@ -39,6 +58,10 @@
 
   function showProduct() {
     const item = records.find(record => record.id === product.value);
+    const art = field('art-' + item.id) || field('art-default');
+    for (const image of tag.querySelectorAll('.ml-stamp g')) {
+      image.toggleAttribute('hidden', image !== art);
+    }
     field('name').textContent = item.name;
     field('claim').textContent = item.claim;
     field('record').href = 'https://coolcode.ca/maplelabel/records/' + item.id + '/';
@@ -84,5 +107,33 @@
   });
   tag.disabled = product.disabled = false;
   field('peel-hint').textContent = 'Tap or drag to peel';
+  for (const item of records) {
+    const row = field('grid').insertRow();
+    const name = document.createElement('th');
+    name.scope = 'row';
+    name.textContent = item.name;
+    row.append(name);
+    layers.forEach((button, index) => {
+      const key = button.dataset.mlLayer;
+      const choice = document.createElement('button');
+      const known = Boolean(item[key] && item.citations[key]?.length);
+      choice.type = 'button';
+      choice.dataset.id = item.id;
+      choice.dataset.key = key;
+      choice.dataset.known = String(known);
+      choice.textContent = known ? '✓' : '–';
+      choice.setAttribute('aria-label', item.name + ', ' + titles[index] + ', ' +
+        (known ? 'source available' : 'no finding'));
+      choice.addEventListener('click', () => {
+        product.value = item.id;
+        layer = index;
+        showProduct();
+        product.focus({preventScroll:true});
+        product.scrollIntoView({block:'center',behavior:'instant'});
+      });
+      row.insertCell().append(choice);
+    });
+  }
+  field('compare').hidden = false;
   showProduct();
 })();
