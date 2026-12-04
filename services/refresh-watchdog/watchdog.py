@@ -5,6 +5,7 @@ import argparse
 import datetime as dt
 import fcntl
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -23,7 +24,9 @@ UTC = dt.timezone.utc
 API = 'https://api.github.com'
 ACTIVE = {'queued', 'in_progress', 'requested', 'waiting', 'pending'}
 REFRESH_EVENTS = {'schedule', 'workflow_dispatch'}
-RUNTIME_VERSION = '2026-11-26-service-health-v2'
+RUNTIME_VERSION = '2026-12-04-service-samples'
+SERVICE_TARGET = 'jsdyer/jsdyer.github.io|main|service-monitor.yml'
+SERVICE_REPORT = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json'
 REQUEST_BUDGET_SECONDS = 600  # Leave time to persist/report before systemd's 15-minute limit.
 
 
@@ -406,10 +409,58 @@ def get_runs(http, prefix, branch, due):
     return collected,True
 
 
+def observe_services(client, now):
+    """Read only the public summary. No request details or arbitrary text enter the journal."""
+    try:
+        data = client.request('GET', SERVICE_REPORT, public=True)
+        if not isinstance(data, dict) or type(data.get('schema')) is not int or data['schema'] != 1:
+            raise ValueError
+        checked = timestamp(data['checked_at'])
+        age = (now - checked).total_seconds()
+        rows = data['checks']
+        run_id = str(data['run_id'])
+        if age < -300 or not re.fullmatch('[0-9]{1,24}', run_id) or not isinstance(rows, list) or not rows:
+            raise ValueError
+        failed, seen = [], set()
+        for row in rows:
+            key, ok, status, streak = row['id'], row['ok'], row['status'], row['consecutive']
+            if not re.fullmatch('[a-z0-9_-]{1,80}', key) or key in seen or type(ok) is not bool:
+                raise ValueError
+            if type(streak) is not int or streak < 1:
+                raise ValueError
+            if status is not None and (type(status) is not int or not 100 <= status <= 599):
+                raise ValueError
+            if ok and (status is None or not 200 <= status < 300):
+                raise ValueError
+            seen.add(key)
+            if not ok:
+                failed.append({'id':key, 'http_status':status, 'consecutive':streak})
+        if data['ok'] is not (len(failed) == 0):
+            raise ValueError
+        return {'status':'stale' if age > 7200 else 'failed' if failed else 'passed',
+                'checked_at':stamp(checked), 'run_id':run_id, 'total':len(rows), 'failed':failed}
+    except SafeError as error:
+        reason = 'public_access_denied' if error.status in (401,403) else error.kind
+        return {'status':'unavailable', 'reason':reason, 'http_status':error.status}
+    except (OSError, http.client.HTTPException):
+        return {'status':'unavailable', 'reason':'network_error'}
+    except (ValueError, KeyError, TypeError, OverflowError, RecursionError):
+        return {'status':'invalid'}
+
+
 def run(config, state, http, now, apply=False, persist=None, progress=None):
     report={'version':1,'runtime_version':RUNTIME_VERSION,'checked_at':stamp(now),'mode':'apply' if apply else 'dry-run',
             'health':'unknown','dispatches':0,'dispatch_attempts':0,'targets':[]}
     state.setdefault('version',1)
+    # Read separately from GitHub workflow decisions. This result cannot trigger
+    # a dispatch, alter the GitHub API cooldown or fail the execution heartbeat.
+    report['service_errors'] = 0
+    if any(target_key(t) == SERVICE_TARGET for t in config['targets']):
+        samples = observe_services(http, now)
+        report['service_checks'] = samples
+        report['service_errors'] = int(samples['status'] != 'passed')
+        if progress:
+            progress('service_checks', **samples)
     records=state.setdefault('targets',{})
     blocked=state.get('blocked_until')
     stop_reason=None
@@ -593,7 +644,7 @@ def run(config, state, http, now, apply=False, persist=None, progress=None):
             # systemd ends the pass. The next pass resumes with older targets.
             if persist:persist(state)
             notify('target_finished')
-    report['errors']=sum(r['severity']=='error' for r in report['targets'])
+    report['errors']=report['service_errors']+sum(r['severity']=='error' for r in report['targets'])
     if config.get('_registry'):
         report['registry']=config['_registry']
     if config.get('_registry_warning'):
@@ -719,7 +770,7 @@ def main(argv=None):
         report=run(config,state,HTTP(token,budget_seconds=REQUEST_BUDGET_SECONDS),now,args.apply,persist=lambda value:atomic_json(args.state,value),progress=log_progress)
         # Dry runs may cache reads but never write dispatch attempt or enable state.
         atomic_json(args.state,state)
-        log_progress('saving_report',watchdog_errors=report['watchdog_errors'],collector_errors=report['collector_errors'],target_errors=report['target_errors'],dispatches=report['dispatches'])
+        log_progress('saving_report',watchdog_errors=report['watchdog_errors'],collector_errors=report['collector_errors'],target_errors=report['target_errors'],service_errors=report['service_errors'],dispatches=report['dispatches'])
         # A successful heartbeat also means the completed findings reached disk.
         if heartbeat:report['heartbeat']='pending'
         atomic_json(args.report,report)
@@ -733,7 +784,7 @@ def main(argv=None):
             atomic_json(args.report,report)
         print(json.dumps({'watchdog_health':report['watchdog_health'],'mode':report['mode'],'targets':len(report['targets']),
                           'watchdog_errors':report['watchdog_errors'],'collector_errors':report['collector_errors'],'target_errors':report['target_errors'],
-                          'attention':report['attention'],'dispatches':report['dispatches']}))
+                          'service_errors':report['service_errors'],'attention':report['attention'],'dispatches':report['dispatches']}))
         return 1 if (report['watchdog_errors'] if args.apply else report['errors']) else 0
     except SafeError as error:
         return fail_service(args,now,heartbeat,error.kind,error.status)

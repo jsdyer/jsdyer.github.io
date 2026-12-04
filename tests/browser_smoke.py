@@ -28,6 +28,8 @@ from postcards_maker_browser import check_fact_postcards
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
+from windows_browser import check_windows
+from disks_browser import check_disks
 from home_selected_browser import check_selected_exhibits
 from home_source_browser import check_home_sources
 from report_browser import check_report
@@ -207,6 +209,8 @@ def main():
             check_print(browser, url)
             check_new_home_exhibits(browser, url)
             check_selected_exhibits(browser, url)
+            check_windows(browser, url)
+            check_disks(browser, url)
             check_home_sources(browser, url)
             check_outcomes(browser, url, screenshots)
             check_report(browser, url)

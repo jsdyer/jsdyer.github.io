@@ -1,6 +1,7 @@
 """Check the unlisted illustrated card, its source trail and private note."""
+import base64
 import struct
-from urllib.parse import urljoin
+from urllib.parse import parse_qs, urljoin, urlsplit
 
 
 def check_fact_postcards(browser, base):
@@ -9,7 +10,7 @@ def check_fact_postcards(browser, base):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("request", lambda request: requests.append(request.url))
     try:
-        page.add_init_script("""navigator.canShare=()=>!location.search.includes("scene=");
+        page.add_init_script("""navigator.canShare=p=>p.files[0].size>1000 && !location.search.includes("scene=");
             navigator.share=async p=>{window.sent=p;document.body.dataset.shared="yes"};
             Object.defineProperty(navigator,'clipboard',{value:{
                 writeText:async t=>{window.copied=t},
@@ -41,18 +42,48 @@ def check_fact_postcards(browser, base):
         for channel in ("email", "whatsapp", "facebook", "bluesky", "x"):
             link = page.get_attribute("#pc-" + channel, "href")
             assert "lakes-chocolate-august" in link and "north" in link and "Private" not in link
+        assert parse_qs(urlsplit(page.get_attribute("#pc-facebook","href")).query)["u"] == [blank]
+        previews = page.locator('meta[name=coolcode-postcard-previews]').count()
+        if previews:
+            assert blank.endswith("/share/lakes-chocolate-august/north/")
+            assert page.get_attribute('meta[property="og:image"]','content').endswith('.jpg')
         page.click("#pc-message")
         assert page.evaluate("copied.includes('11.6') && !copied.includes('Private')")
         page.click("#pc-share")
         page.wait_for_selector("body[data-shared]")
         assert page.evaluate("sent.files[0].size") > 1000
         assert page.evaluate("sent.files[0].type") == "image/png"
+        assert page.evaluate("Object.keys(sent)") == ["files"]
+        assert page.evaluate("sent.files[0].name") == "coolcode-lakes-chocolate-august-north.png"
+        shared = page.evaluate("""async () => {
+            const reader = new FileReader();
+            return new Promise(resolve => {
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.readAsDataURL(sent.files[0]);
+            });
+        }""")
+        assert base64.b64decode(shared) == data
+        page.evaluate("() => {navigator.share=async()=>{throw Error('no recipient')}}")
+        page.click("#pc-share")
+        assert 'Save the PNG' in page.inner_text('#pc-status')
         if page.is_visible("#pc-image"):
             page.click("#pc-image")
             page.wait_for_selector("body[data-copied]")
             assert page.evaluate("image.size") > 1000
         page.goto(blank)
-        page.click("#pc-share")
+        if previews:
+            assert 'Private souvenir' not in page.content()
+            assert page.get_attribute('meta[property="og:url"]','content') == blank.replace(base,'https://coolcode.ca')
+            assert '11.6' in page.get_attribute('meta[property="og:description"]','content')
+            image = page.get_attribute('meta[property="og:image"]','content')
+            assert image.startswith(blank.replace(base,'https://coolcode.ca')) and image.endswith('.jpg')
+            assert image == page.get_attribute('meta[name="twitter:image"]','content')
+            assert page.eval_on_selector('img', 'i=>[i.naturalWidth,i.naturalHeight]') == [1200,630]
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.get_by_role("link",name="Add a note, save or send this card").click()
+        page.wait_for_selector('#pc-save')
+        assert page.is_hidden('#pc-share')
+        page.click("#pc-share-link")
         assert page.evaluate("sent.url") == blank
         assert page.evaluate("sent.text.includes('11.6') && !sent.files")
         page.evaluate("() => {navigator.clipboard.writeText=async()=>{throw Error('denied')}}")

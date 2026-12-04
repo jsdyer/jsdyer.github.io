@@ -18,6 +18,8 @@ EXHIBITS = (
      "Start at 80 Upper Water Street. Choose a doorway to compare two Halifax directories, or jump ahead nine years to see what changed."),
     ("prices", "Grocery prices", "Which coast pays more", "at the checkout?",
      "Pick a product and slide through a year of average prices in British Columbia and Nova Scotia. Try coffee, salmon or a dozen eggs."),
+    ("windows", "Two windows", "Is it still light", "on the other coast?",
+     "Look out two Canadian windows at the same moment. Slide through a day, or jump to sunset in one city and see how much daylight the other has left."),
     ("lights", "Lighthouse signals", "When do two lights", "blink together?",
      "Put two coastal lights on the horizon. Start their published patterns together, then move the clock to see when each one shines."),
     ("moonshadow", "Moon shadows", "How long is a shadow", "on the Moon?",
@@ -30,6 +32,8 @@ EXHIBITS = (
      "Follow gifts from 20 Canadian charities. Choose a recipient to see its share, then change years to see where the money went."),
     ("desktop", "Desktop 2003", "What did Canadians", "do online in 2003?",
      "Open an activity on a 2003 desktop. Compare how often internet users in two parts of Canada reported doing it."),
+    ("disks", "Floppy disks", "How many floppies", "for one photo?",
+     "Pack a file onto 3½-inch disks, then see how long the same file would take to download over dial-up, cable or fibre."),
     ("compass", "Compass north", "Why does a compass", "miss true north?",
      "Imagine walking north by compass. In Langley you veer east. In Halifax you veer west. Change the distance to see how far you miss your mark."),
     ("spectrum", "Radio waves", "How long is", "a radio wave?",
@@ -62,10 +66,10 @@ EXHIBITS = (
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS}
 PICKER_GROUPS = {
-    "Places & journeys": ("shopfronts", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
+    "Places & journeys": ("shopfronts", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
     "Water, wildlife & weather": ("lakes", "salmon", "weather"),
     "Space & science": ("moonshadow", "orbit", "spectrum"),
-    "Internet & culture": ("patchbay", "desktop", "wikipedia"),
+    "Internet & culture": ("patchbay", "desktop", "disks", "wikipedia"),
     "Markets & public records": ("labels", "grain", "gifts", "prices", "licences"),
 }
 

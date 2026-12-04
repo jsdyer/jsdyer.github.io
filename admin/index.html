@@ -37,12 +37,17 @@
 </fieldset></form>
 <p id="save-status" role="status"></p></section>
 <section id="errors"><h2>Live errors</h2>
-<details id="errors-panel"><summary>Review failed requests to the CoolCode Worker</summary>
+<details id="errors-panel"><summary>Review scheduled checks and Worker failures</summary>
+<button type="button" id="errors-refresh">Refresh errors</button>
+<h3>Hourly checks across CoolCode and external sources</h3>
+<p>GitHub tries fixed public examples, including services that tools contact directly. These checks can catch broken or stale answers even when a request succeeds. They cannot see individual visitors’ direct requests.</p>
+<div id="errors-samples" aria-live="polite"></div>
+<p><a href="#services">All samples and up to 100 recent changes</a></p>
+<h3>Requests through the shared Worker</h3>
 <p>Monitored tool routes include visitor requests and scheduled samples. This log groups server errors (5xx), shared limits (429) and newspaper source denials (401 or 403) by route, status and code. Times are rounded down to the UTC minute.</p>
 <div class="stats-toolbar">
-<label>Time range
+<label>Worker log period
 <select id="errors-days"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select></label>
-<button type="button" id="errors-refresh">Refresh errors</button>
 </div>
 <p id="errors-status" role="status"></p>
 <div id="errors-filters" class="stats-toolbar" hidden>
@@ -53,7 +58,7 @@
 <p id="errors-count" aria-live="polite"></p>
 <div id="errors-list"></div>
 <p>A later success can be a cached answer or a different search. Repeat the affected lookup to confirm it works. The log omits search terms, response bodies, invalid input and individual visitor limits. It covers selected tool routes and excludes visits, feedback, admin and infrastructure endpoints.</p>
-<p>Recording began when monitoring was enabled. Entries are best effort and cover up to 30 UTC calendar days including today. Browser requests sent directly to other sites and outages that prevent logging can be missed. <a href="#services">See scheduled checks and recoveries</a>.</p>
+<p>Recording began when monitoring was enabled. Entries are best effort and cover up to 30 UTC calendar days including today. Outages that prevent logging can leave gaps. A scheduled request through the Worker can appear in both sections. <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/inspection-trail-replay.md">See an example of a 502 and recovery</a>.</p>
 </details>
 </section>
 <section id="services"><h2>Service status</h2><details id="service-panel"><summary>View service checks</summary>

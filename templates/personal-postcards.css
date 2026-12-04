@@ -40,8 +40,10 @@
  .pc-desk{display:block;margin:0}
  #pc-card{width:6in;max-width:100%;height:auto;outline:.2mm solid #999;break-inside:avoid}
 }
-.pc-send h2{font-size:1.15rem;margin:1.2rem 0 .35rem}
+.pc-view h2{font-size:1.15rem;margin:1.2rem 0 .35rem}
+.pc-view > h2{margin-top:0}
+.pc-view > .pc-actions{margin:.8rem 0}
 .pc-send .pc-actions a{display:inline-flex;align-items:center;min-height:44px;padding-inline:.2rem}
 .pc-send textarea{box-sizing:border-box;width:100%;min-height:7rem;font:inherit}
 #pc-share{background:var(--ink);color:var(--paper)}
-@media print{.pc-send{display:none}}
+@media print{.pc-view{display:none}}

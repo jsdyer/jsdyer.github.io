@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {validateErrors} from '../admin/errors.mjs';
-import {validateScheduled} from '../admin/scheduled-checks.mjs';
+import {SERVICE} from '../assets/service.mjs';
+import {sampleRoute,validateScheduled} from '../admin/scheduled-checks.mjs';
 
 const now='2026-12-04T04:00:00Z';
 const error={route:'/api/inspectiontrail/search',status:502,code:'inspection_source_changed',count:2,first_at:now,last_at:now,last_ok_at:null};
@@ -26,4 +27,11 @@ test('scheduled checks require a real sample and allow network failures without 
   for (const change of [{checks:[]},{events:[{}]},{checked_at:null},{schema:2}]) {
     assert.throws(()=>validateScheduled({...data,...change}));
   }
+});
+
+test('hourly examples distinguish external lookups from Worker routes and site checks',()=>{
+  assert.equal(sampleRoute({tool:'inspectiontrail',url:SERVICE+'/api/inspectiontrail/search'}),'Via shared Worker');
+  assert.equal(sampleRoute({tool:'nightfinder',url:'https://api.open-meteo.com/'}),'Outside shared Worker');
+  assert.equal(sampleRoute({tool:null,url:SERVICE+'/health'}),'Site check');
+  assert.equal(sampleRoute({tool:'unknown'}),'Tool check');
 });

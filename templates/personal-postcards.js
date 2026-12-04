@@ -161,6 +161,7 @@
     const proof='coolcode.ca'+current.permalink;
     block('Source · '+current.publisher,'SIZE Arial',17,527,554,ink);
     block(proof,'bold SIZE Arial',19,554,582,ink);
+    prepareShare();
     card.setAttribute('aria-label',[scenes[scene][0]+' illustration',current.topic,current.fact,note,current.publisher,proof].filter(Boolean).join('. '));
   }
 
@@ -172,7 +173,9 @@
     el('source').href=current.source;
     el('source').textContent=current.publisher;
     const url=new URL(location.pathname,location.origin);
-    url.search=new URLSearchParams({fact:current.id,scene});
+    if(document.querySelector('meta[name=coolcode-postcard-previews]')) {
+      url.pathname=url.pathname.replace(/(index\.html)?$/, '')+'share/'+current.id+'/'+scene+'/';
+    } else url.search=new URLSearchParams({fact:current.id,scene});
     el('blank').href=url.href;
     el('manual').hidden=true;
     const text=encodeURIComponent(message());
@@ -215,13 +218,13 @@
   ctx=card.getContext('2d');ctx.scale(2,2);
   el('note').oninput=()=>{el('status').textContent='';draw();};
   el('save').onclick=()=>{
-    const filename='coolcode-'+current.id+'-'+scene+'.png';
+    const name=filename();
     card.toBlob(blob=>{
       if(!blob) {el('status').textContent='Could not make a PNG. Try printing instead.';return;}
       const url=URL.createObjectURL(blob);
-      const a=document.createElement('a');a.href=url;a.download=filename;a.click();
+      const a=document.createElement('a');a.href=url;a.download=name;a.click();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
-      el('status').textContent='PNG ready. Check your downloads.';
+      el('status').textContent='Look for '+name+' in Downloads. You can drag it into Quick Share or attach it to a post.';
     },'image/png');
   };
   function message() { return current.fact+'\n\n'+el('blank').href; }
@@ -250,25 +253,46 @@
       } catch {status('Could not copy the picture. Save the PNG and attach it instead.');}
     };
   }
-  if(navigator.share) {
-    let files=false;
-    try {files=!!navigator.canShare?.({files:[new File(['test'],'card.png',{type:'image/png'})]});} catch {}
-    const button=el('share');
-    button.hidden=false;
-    if(!files) {
-      button.textContent='Share link';
-      el('link').before(button);
-    }
-    button.onclick=async()=>{
-      status('');
+  // Encode before the click so native sharing runs during the user gesture.
+  // Never replace a requested image with a text link. Some Windows targets
+  // accept a share but drop the attachment, so keep the download visible.
+  const button=el('share');
+  let prepared=null, revision=0;
+  function prepareShare() {
+    if(!navigator.share || !navigator.canShare) return;
+    const version=++revision, name=filename();
+    prepared=null;
+    button.disabled=true;
+    card.toBlob(blob=>{
+      if(version!==revision) return;
       try {
-        const name=filename();
-        const payload=files ? {files:[new File([await png()],name,{type:'image/png'})]} :
-          {title:current.title,text:current.fact,url:el('blank').href};
-        await navigator.share(payload);
-      } catch(error) {
-        if(error.name!=='AbortError') status(files?'Save the PNG and attach it in your app.':'Copy the card link and paste it into your app.');
-      }
+        if(!blob) throw Error('PNG unavailable');
+        const file=new File([blob],name,{type:'image/png'});
+        if(!navigator.canShare({files:[file]})) throw Error('File sharing unavailable');
+        prepared=file;
+        button.hidden=false;
+        button.disabled=false;
+      } catch {button.hidden=true;}
+    },'image/png');
+  }
+  button.onclick=async()=>{
+    if(!prepared) return;
+    const version=revision, file=prepared;
+    try {
+      status('Choose an app to send '+file.name+'.');
+      await navigator.share({files:[file]});
+      if(version===revision) status('Check that your app received the picture. If it opened empty, save the PNG and attach the file.');
+    } catch(error) {
+      if(version===revision) status(error.name==='AbortError' ? 'Sharing closed. You can still save the PNG.' : 'Could not share the picture. Save the PNG and attach it in your app.');
+    }
+  };
+  if(navigator.share) {
+    const link=document.createElement('button');
+    link.type='button';link.id='pc-share-link';link.textContent='Share link';
+    el('link').before(link);
+    link.onclick=async()=>{
+      try {await navigator.share({title:current.title,text:current.fact,url:el('blank').href});}
+      catch(error) {if(error.name!=='AbortError') status('Copy the card link and paste it into your app.');}
     };
   }
   choose(current);

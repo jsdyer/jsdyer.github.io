@@ -15,7 +15,9 @@ function storage(t) {
   const db={
     prepare(query) {
       return {args:[],bind(...args){this.args=args;return this;},
-        exec(){return {results:sql.prepare(query).all(...this.args)}}};
+        exec(){return {results:sql.prepare(query).all(...this.args)}},
+        async run(){return this.exec()},
+        async first(column){const row=this.exec().results[0];return (column?row?.[column]:row) ?? null}};
     },
     async batch(statements){return statements.map(s=>s.exec());}
   };
@@ -101,4 +103,48 @@ test('logging failure leaves the tool response intact and emits only a fixed war
   assert.equal((await response.json()).error.code,'not_configured');
   await Promise.all(pending);
   assert.deepEqual(messages,[['CoolCode API outcome storage unavailable']]);
+});
+
+test('Inspection Trail food returns a logged 502 on incomplete listings, then accepts shared IDs',async t=>{
+  const {db,sql}=storage(t),pending=[];
+  sql.exec('CREATE TABLE salts(day TEXT PRIMARY KEY,secret TEXT); CREATE TABLE limits(bucket INTEGER,kind TEXT,client TEXT,hits INTEGER,expiry INTEGER,PRIMARY KEY(bucket,kind,client))');
+  const original=globalThis.fetch;
+  t.after(()=>{globalThis.fetch=original});
+  let complete=false;
+  const listing=name=>'<tr class="ResultsTableRow1"><td><a href="Details.aspx?Id1=123">'+name+'</a></td><td class="ResultsTableAddress">Main Street</td></tr>';
+  globalThis.fetch=async (target,options)=>{
+    if(target==='https://api.github.com/user')return Response.json({id:911357});
+    assert.equal(new URL(target).hostname,'novascotia.ca');
+    if(options.method==='GET')return new Response('<input type="hidden" name="__VIEWSTATE" value="fixture"><input type="hidden" name="__EVENTVALIDATION" value="fixture">');
+    assert.equal(new URLSearchParams(options.body).get('TxtEstablishmentName'),'food');
+    return new Response('<span id="lblLastUploadDateTime">4 Dec 2026</span><span id="LblResultsCount">2</span>'+listing('Cafe')+(complete?listing('Other listing'):''));
+  };
+  const ctx={waitUntil:p=>pending.push(p)};
+  async function call(path,headers={}) {
+    const response=await worker.fetch(new Request(url(path),{headers:{Origin:origin,...headers}}),{DB:db},ctx);
+    await Promise.all(pending.splice(0));
+    return [response.status,await response.json()];
+  }
+  const path=route+'?q=food&mode=search';
+  const report=async()=> (await call('/admin/errors?days=7',{Authorization:'Bearer fixture-owner'}))[1].rows;
+  assert.deepEqual(await report(),[]);
+  const [status,body]=await call(path);
+  assert.equal(status,502);
+  assert.equal(body.error.code,'inspection_source_changed');
+  assert.match(body.error.message,/provincial search could not be read/);
+  const [incident]=await report();
+  assert.equal(incident.route,route);
+  assert.equal(incident.status,502);
+  assert.equal(incident.code,body.error.code);
+  assert.equal(incident.count,1);
+  assert.equal(incident.last_ok_at,null);
+  complete=true;
+  const [ok,answer]=await call(path);
+  assert.equal(ok,200);
+  assert.equal(answer.data.total,2);
+  assert.ok(answer.data.establishments.every(row=>row.shared_report));
+  const [after]=await report();
+  assert.equal(after.count,1);
+  assert.ok(after.last_ok_at>=incident.last_at);
+  assert.doesNotMatch(JSON.stringify(sql.prepare('SELECT * FROM api_outcomes').all()),/food|Cafe/);
 });

@@ -7,6 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f7f7f1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <!-- POSTCARD_PREVIEWS -->
   <title>Make a fact postcard · CoolCode.ca</title>
   <link rel="icon" href="../assets/favicon.svg">
   <link rel="stylesheet" href="../assets/home.css">
@@ -36,33 +37,36 @@
         <fieldset id="pc-scene"><legend>Illustration</legend></fieldset>
         <label for="pc-note">Your note <small>Optional · 96 characters</small></label>
         <input id="pc-note" maxlength="96" autocomplete="off" placeholder="Thought you’d enjoy this! — J.">
-        <p>Your note appears on the picture and print only. Anyone with the picture can read it.</p>
+        <p>Your note stays on this device until you share the picture or print it.</p>
         <a id="pc-blank">Link to this design without your note</a>
       </section>
       <div class="pc-view">
+        <h2>Send the picture</h2>
+        <p>The PNG includes your note. Anyone who gets the image can read it.</p>
         <div class="pc-actions">
-          <button id="pc-share" type="button" hidden>Share card</button>
+          <button id="pc-share" type="button" hidden disabled>Share PNG</button>
           <button id="pc-image" type="button" hidden>Copy image</button>
           <button id="pc-save" type="button">Save PNG</button>
           <button type="button" data-print>Print 6 × 4 in</button>
           <small>1,800 × 1,200 pixels</small>
         </div>
+        <p id="pc-status" role="status"></p>
         <div class="pc-send">
-          <p><strong>Send the picture</strong> with your note included. You can also attach the saved PNG to a message or post.</p>
-          <h2>Pass along the discovery</h2>
-          <p>These links open the card without your note. Add a greeting in the app before sending.</p>
+          <p><strong>Facebook photo</strong> · Save the PNG, then choose Photo/video in your post and attach it from Downloads.</p>
+          <p><strong>Quick Share on Windows</strong> · If the app opens empty, drag the saved PNG from Downloads into Quick Share and choose your phone.</p>
+          <h2>Share a link instead</h2>
+          <p>Links leave out your note. Apps decide whether to show a preview. To post the picture itself, use the PNG above.</p>
           <div class="pc-actions">
             <button id="pc-link" type="button">Copy card link</button>
             <button id="pc-message" type="button">Copy fact and link</button>
             <a id="pc-email">Email</a>
             <a id="pc-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a id="pc-bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a>
-            <a id="pc-facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a id="pc-facebook" target="_blank" rel="noopener noreferrer">Facebook link</a>
             <a id="pc-x" target="_blank" rel="noopener noreferrer">X</a>
           </div>
           <textarea id="pc-manual" aria-label="Select and copy this message" readonly hidden></textarea>
         </div>
-        <p id="pc-status" role="status"></p>
       </div>
       <section class="pc-proof" aria-labelledby="pc-title">
         <h2 id="pc-title">On this card</h2>

@@ -100,8 +100,9 @@ def check_admin_traffic(browser, url):
         unlock.click()
         page.get_by_text("Private reports loaded.").wait_for()
         from admin_errors_browser import exercise_errors, mock_samples
-        exercise_errors(page, requests)
-        samples = mock_samples(page)
+        sample_requests = []
+        samples = mock_samples(page, sample_requests)
+        exercise_errors(page, requests, sample_requests)
         # Monitor requests are public. Only the normal owner routes receive a key.
         public_headers = {"Access-Control-Allow-Origin": "*"}
         def public_probe(route):
@@ -146,9 +147,12 @@ def check_admin_traffic(browser, url):
         scheduled.get_by_text("Recent failures and recoveries",exact=False).click()
         assert "Recovered" in scheduled.inner_text()
         assert not scheduled.locator("img").count()
+        assert len(sample_requests) == 2
         samples.clear()
         page.get_by_role("button",name="Check again",exact=True).click()
-        page.get_by_text("Scheduled sample results unavailable",exact=False).wait_for()
+        scheduled.get_by_text("Scheduled sample results unavailable",exact=False).wait_for()
+        assert "Scheduled sample results unavailable" in page.locator("#errors-samples").inner_text()
+        assert len(sample_requests) == 3
         assert "1 of 2 checks failed" not in scheduled.inner_text()
         history_urls = []
         def runs(route):

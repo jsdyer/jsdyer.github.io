@@ -1,0 +1,29 @@
+<section id="dd-windows" role="tabpanel" aria-labelledby="dd-tab-windows" hidden>
+  <div class="tw-body">
+    <p id="tw-example">On December 4, 2026, at 5 p.m. in Halifax, the Sun has already set. At that same moment it’s 2 p.m. in Vancouver and still daylight.</p>
+    <div id="tw-interactive" hidden>
+      <div class="tw-pair">
+        <article><label>First window<select id="tw-left"></select></label><div class="tw-art" aria-hidden="true"></div>
+          <h2></h2><p class="tw-day"></p><p class="tw-state"></p><p class="tw-events"></p></article>
+        <article><label>Second window<select id="tw-right"></select></label><div class="tw-art" aria-hidden="true"></div>
+          <h2></h2><p class="tw-day"></p><p class="tw-state"></p><p class="tw-events"></p></article>
+      </div>
+      <label id="tw-label" for="tw-time">Move through the day</label>
+      <input type="range" id="tw-time" min="0" max="1439" value="1020">
+      <p id="tw-compare"></p>
+      <div class="tw-actions">
+        <label>Date in the first city <input id="tw-date" type="date" min="2020-01-01" max="2040-12-31"></label>
+        <button type="button" id="tw-sunset">Jump to sunset</button>
+        <button type="button" id="tw-now">Now</button>
+      </div>
+    </div>
+  </div>
+  <section class="dd-proof" aria-label="Two windows sources">
+    <h3>How the windows work</h3>
+    <p>Both clocks show the same instant. Move through the first city’s local day, including any clock change. Each window lists sunrise and sunset for its own date. “Now” takes a snapshot.</p>
+    <p>The scenes are drawings. The light follows the Sun’s estimated height. Its position in the drawing is illustrative. Weather, mountains and buildings can change what you see.</p>
+    <p>Times use an unobstructed horizon and the standard sunrise and sunset angle of −0.833°. Expect differences of a few minutes, especially in the north. The twilight labels change as the Sun crosses 6°, 12° and 18° below the horizon. The clocks use your browser’s time zone rules with <a href="https://news.gov.bc.ca/releases/2026AG0013-000209">Vancouver on UTC−7 from March 8, 2026</a>.</p>
+    <p id="tw-coordinates"></p>
+    <div class="dd-proof-links"><a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA solar calculations</a> <a href="https://www.geonames.org/">City centres adapted from GeoNames</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <a href="https://coolcode.ca/nightfinder/">Plan a night of stargazing</a></div>
+  </section>
+</section>

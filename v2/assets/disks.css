@@ -1,0 +1,38 @@
+#dd-disks .fd-bench { padding:clamp(12px,3cqw,24px); font-variant-numeric:tabular-nums; overflow-wrap:anywhere }
+.fd-controls { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr) auto; align-items:end; gap:.65rem }
+#dd-disks .dd-field select { max-width:none }
+#dd-disks :is(input[type=number],#fd-after) { color-scheme:dark; background:#183d37; color:var(--dd-ink); border:1px solid #648278; border-radius:5px; padding:.4rem .55rem; min-height:38px; font-size:.9rem; font-weight:600 }
+#dd-disks input[type=number] { display:block; width:100%; min-width:0; margin-top:6px }
+#dd-disks input::placeholder { color:#b8cfc4; opacity:1 }
+#dd-disks .dd-field { min-width:0 }
+#fd-pick { min-height:38px }
+#fd-after { cursor:pointer }
+#dd-disks [role=alert] { color:var(--dd-amber) }
+.fd-stage { display:grid; grid-template-columns:minmax(0,46fr) minmax(0,54fr); align-items:center; gap:1rem; margin:.7rem 0 1rem }
+.fd-stage svg { display:block; width:100%; max-height:228px; filter:drop-shadow(2px 5px 3px #06181580) }
+#dd-disks .fd-size-caption { color:var(--dd-mint); font:600 .85rem/1.4 ui-monospace,monospace; margin:0 }
+#dd-disks #fd-count { margin:.28rem 0 .42rem; color:var(--dd-amber); font:500 clamp(1.65rem,5.7cqw,3.2rem)/1.05 Georgia,serif; letter-spacing:-.035em }
+#fd-note { font-size:.95rem; line-height:1.42; margin:0 }
+.fd-race { border-top:1px solid #50736b; padding-top:.65rem }
+#dd-disks .fd-race h3 { color:var(--dd-ink); margin:0; font:650 1rem/1.6 system-ui,sans-serif }
+#fd-lines { list-style:none; padding:0; margin:.7rem 0 .8rem; display:grid; gap:.5rem }
+#fd-lines li { display:grid; grid-template-columns:10rem minmax(0,1fr) 3.1rem 6.6rem; align-items:center; gap:.35rem; font-size:.86rem; line-height:1.3 }
+#fd-lines strong { color:var(--dd-amber); text-align:right }
+.fd-meter { display:block; height:.72rem; background:#071f20; outline:1px solid #54716a; border-radius:2px; overflow:hidden }
+.fd-meter i { background:repeating-linear-gradient(to right,#98e7c0 0 7px,#318b79 7px 8px); display:block; height:100% }
+#dd-disks .fd-custom { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem }
+#dd-disks .fd-custom input { margin:0; width:min(10rem,100%) }
+@container(max-width:535px) {
+  .fd-controls { grid-template-columns:minmax(0,3fr) minmax(0,2fr) }
+  #fd-pick { grid-column:1/-1; justify-self:start }
+  #dd-disks :is(input[type=number],select) { font-size:1rem }
+  #fd-lines li { grid-template-columns:minmax(0,1fr) 3rem 6.65rem; row-gap:.25rem }
+  #fd-lines li > span:first-child { grid-column:1/-1; font-weight:600 }
+  .fd-stage { gap:.55rem }
+}
+@container(max-width:405px) {
+  .fd-stage { grid-template-columns:minmax(0,1fr) }
+  .fd-stage svg { max-height:178px }
+  .fd-controls { grid-template-columns:minmax(0,1fr) }
+  #fd-pick { justify-self:stretch }
+}

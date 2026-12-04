@@ -7,8 +7,9 @@ BEFORE = "2020-11-20T01:00:00Z"
 AFTER = "2020-11-20T04:00:00Z"
 
 
-def exercise_errors(page, requests):
+def exercise_errors(page, requests, sample_requests):
     assert not any("/admin/errors" in url for url in requests)
+    assert not sample_requests
     calls = []
     row = dict(route="/api/inspectiontrail/search", status=502, code="inspection_source_changed",
                count=3, first_at=BEFORE, last_at=AT, last_ok_at=AFTER)
@@ -34,6 +35,11 @@ def exercise_errors(page, requests):
     expect(panel).to_contain_text("5 recorded failures")
     assert "Inspection Trail" in panel.inner_text() and "Later success recorded" in panel.inner_text()
     assert "Order unknown" in panel.inner_text()
+    samples = page.locator("#errors-samples")
+    expect(samples).to_contain_text("Outside shared Worker")
+    assert "Overdue" in samples.inner_text() and "1 of 2 checks failed" in samples.inner_text()
+    assert "Failed sample" in samples.inner_text() and "Recovered" in samples.inner_text()
+    assert not samples.locator("img").count() and "Passing samples" not in samples.inner_text()
     large_type = page.add_style_tag(content="#errors { font-size: 120% }")
     for width in (320,375,1280):
         page.set_viewport_size({"width":width, "height":900})
@@ -55,14 +61,17 @@ def exercise_errors(page, requests):
     expect(panel).to_contain_text("No failures recorded")
     page.select_option("#errors-days","30")
     expect(panel).to_contain_text("At least 5 recorded failures")
+    assert len(sample_requests) == 1
     page.click("#errors-refresh")
     expect(panel).to_contain_text("Error log unavailable")
     assert not page.locator("#errors-list article").count()
+    expect(samples).to_contain_text("Failed sample")
+    assert len(sample_requests) == 2
     assert calls == [7,1,30,30]
 
 
-def mock_samples(page):
-    failed = dict(id="test", name="Failed sample", tool=None, url="https://coolcode.ca/",
+def mock_samples(page, sample_requests):
+    failed = dict(id="test", name="Failed sample", tool="nightfinder", url="https://example.org/forecast",
                   ok=False,status=502,detail="Missing results",ms=123,since=BEFORE,last_ok=None,
                   last_failure=AT,consecutive=2)
     passed = dict(failed,id="ok",name="Recovery sample",url="javascript:bad()",ok=True,status=200,
@@ -71,6 +80,7 @@ def mock_samples(page):
                   events=[dict(passed,at=AT,run_id="123",detail="<img>")])
 
     def read(route):
+        sample_requests.append(route.request.url)
         assert "authorization" not in route.request.headers
         route.fulfill(json=report, headers={"Access-Control-Allow-Origin":"*"})
 

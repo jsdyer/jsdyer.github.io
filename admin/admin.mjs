@@ -1,5 +1,6 @@
 import {sameSettings, makeSettings} from './lineup.mjs';
 import {initializeStats} from './stats.mjs';
+import {initializeScheduledChecks} from './scheduled-checks.mjs';
 import {initializeServiceStatus} from './service-status.mjs';
 import {initializeActivity} from './activity.mjs';
 import {initializeCanadaChecks} from './canada-panel.mjs';
@@ -75,8 +76,9 @@ export async function openDashboard(session, initialMetrics) {
   initializeStats(catalog, session, initialMetrics, loaded[2]);
   initializeActivity(session.signal);
   initializeOutcomes(session);
-  initializeErrors(session, catalog);
-  initializeServiceStatus(session.signal);
+  const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'));
+  initializeErrors(session, catalog, samples);
+  initializeServiceStatus(session.signal, samples);
   initializeCanadaChecks(session.signal);
   initializeCloudflareUsage(session);
 }

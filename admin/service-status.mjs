@@ -1,4 +1,3 @@
-import { loadScheduledChecks } from './scheduled-checks.mjs';
 import { runChecks } from './service-checks.mjs';
 
 const workflow = 'https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml';
@@ -158,14 +157,14 @@ async function renderHistory(target, signal) {
   }
 }
 
-export function initializeServiceStatus(signal) {
+export function initializeServiceStatus(signal, samples) {
   const panel = document.getElementById('service-panel');
   const button = document.getElementById('run-service-checks');
   const message = document.getElementById('service-message');
   const results = document.getElementById('service-results');
   const history = document.getElementById('service-history');
   const providerStatus = document.getElementById('provider-status');
-  async function check() {
+  async function check(refresh = false) {
     if (button.disabled || signal.aborted) return;
     button.disabled = true;
     message.textContent = 'Checking from this browser…';
@@ -173,7 +172,7 @@ export function initializeServiceStatus(signal) {
     history.textContent = 'Loading external history…';
     providerStatus.textContent = 'Loading provider status…';
     const external = Promise.allSettled([
-      loadScheduledChecks(document.getElementById('scheduled-checks'), signal),
+      samples(refresh),
       renderHistory(history, signal),
       loadProviderStatus(signal).then(rows => {
         if (!signal.aborted) renderProviderStatus(providerStatus, rows);
@@ -194,9 +193,11 @@ export function initializeServiceStatus(signal) {
   }
   let started = false;
   panel.addEventListener('toggle', () => {
-    if (panel.open && !started) { started = true; check(); }
+    if (!panel.open) return;
+    if (started) samples();
+    else { started = true; check(); }
   });
-  button.addEventListener('click', check);
+  button.addEventListener('click', () => check(true));
   document.querySelectorAll('a[href="#services"]').forEach(link => link.addEventListener('click', () => { panel.open = true; }));
   if (location.hash === '#services') panel.open = true;
 }

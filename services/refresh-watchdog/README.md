@@ -24,12 +24,24 @@ A newly added repository must also be accessible to the existing GitHub App inst
 | A browser-only calculator or private installable tool is added | No target or server change; there is no public collector to dispatch. |
 | The watchdog program, dependencies or systemd service changes | Pull the reviewed update and rerun the installer using the runtime-upgrade instructions below. Automatic target updates do not install new program code. |
 
-## Current release: service health and new collectors
+## December 4 update for hourly service checks
 
-This release **does require the runtime reinstall below**, because it fixes which
-failures can fail the watchdog heartbeat. The expected runtime is
-`2026-11-26-service-health-v2`. Download errors, individual workflow/API errors and
-stale outputs remain admin findings; service faults still fail the heartbeat.
+**Upgrade the VPS runtime once** using [the installer steps below](#install-this-runtime-update). The expected version is `2026-12-04-service-samples`. The existing timer and credentials are sufficient.
+
+Older installations already monitor `service-monitor.yml` as a scheduled workflow when it appears in the registry. A failed sample fails that run. The normal due time, grace period, active-run checks and recovery cooldown apply. A successful run in the same due window can still satisfy the scheduler. A workflow verdict alone cannot identify the failing lookup.
+
+With this update, each pass that includes the CoolCode service workflow also reads its [public report](https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json) without credentials. Look for `service_checks` in the private report and systemd journal. It gives the sample time, run ID, total checks and failed IDs with HTTP status and consecutive failed **samples**. Repeated five-minute reads of the same hourly sample leave that streak unchanged. An HTTP 200 can still fail content validation. A missing HTTP response has a null status.
+
+- `passed` means the latest readable sample passed and is at most two hours old.
+- `failed` identifies failures in a recent sample.
+- `stale` means the report is over two hours old. Any failures shown belong to that old sample.
+- `invalid` or `unavailable` means the report could not be validated or retrieved. Check the runner and publication step.
+
+For details, visit [Service status](https://coolcode.ca/admin/#services) or open the [workflow history](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml). The public file can lag publication by several minutes. The VPS reads the latest sample only. GitHub retains the history. Individual visitor requests outside the shared Worker remain outside its private log.
+
+A sample finding contributes one error to overall report health. Reading the summary never dispatches anything or changes the execution heartbeat. A green Healthchecks ping can therefore coexist with failed lookups. This update adds no notification destination. For independent alerts see the [monitoring guide](../../docs/external-checks.md).
+
+## Earlier service health and collector changes
 
 The generated registry adds Canada Board (weekdays), Selfhost Finder (weekly),
 Car Bench and Signal Relics (monthly), and the new monthly Tariff Bench appliance
@@ -170,9 +182,10 @@ The next pass prioritizes the oldest targets. Successful timestamps are never fa
 
 | Report field | Meaning |
 | --- | --- |
-| `runtime_version` | Installed program identifier; this edition is `2026-11-26-service-health-v2` (UTC release date). |
+| `runtime_version` | Installed program identifier; this edition is `2026-12-04-service-samples` (UTC release date). |
 | `completed` | Whether the main target-processing pass completed. A completed pass can still detect rejected shared credentials. |
 | `watchdog_health`, `watchdog_errors` | Service health. Controls Healthchecks and the exit status in `--apply` mode. |
+| `service_checks`, `service_errors` | Latest public service summary when configured. One overall error for a failed, stale, invalid or unavailable summary. |
 | `collector_errors` | Error-level collector/output findings. |
 | `target_errors` | Handled target API/recovery/history errors. These do not control the heartbeat. |
 | `health`, `errors`, `attention` | Overall findings, retained for compatibility. **Not the heartbeat decision.** |
@@ -208,10 +221,10 @@ The installer preserves credentials, heartbeat URL and retry history. It restart
 the timer and starts a pass. After that pass completes, verify the installed policy:
 
 ```bash
-sudo python3 -c 'import json; r=json.load(open("/var/lib/coolcode-watchdog/report.json")); print({k:r.get(k) for k in ("runtime_version","checked_at","completed","watchdog_health","watchdog_errors","collector_errors","target_errors","attention","heartbeat")})'
+sudo python3 -c 'import json; r=json.load(open("/var/lib/coolcode-watchdog/report.json")); print({k:r.get(k) for k in ("runtime_version","checked_at","completed","watchdog_health","watchdog_errors","collector_errors","target_errors","service_errors","service_checks","attention","heartbeat")})'
 ```
 
-Expect `runtime_version: 2026-11-26-service-health-v2` and a newer `checked_at`.
+Expect `runtime_version: 2026-12-04-service-samples`, a newer `checked_at` and a `service_checks` result.
 Keep the existing five-minute Healthchecks period and twenty-minute grace.
 No new key, port, monitor, database or Cloudflare deployment is required.
 If installation fails, correct it and rerun the installer; do not leave the timer

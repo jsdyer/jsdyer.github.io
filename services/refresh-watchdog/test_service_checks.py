@@ -1,0 +1,97 @@
+"""The public hourly report is evidence only. Recovery still uses workflow history."""
+import datetime as dt
+import json
+import unittest
+
+import watchdog as w
+from test_watchdog import Fake, NOW, completed, config
+
+
+def feed(age=0, ok=True, status=200):
+    return dict(schema=1, checked_at=w.stamp(NOW-dt.timedelta(seconds=age)), run_id='123',
+                ok=ok, checks=[dict(id='inspection', ok=ok, status=status, consecutive=2,
+                                    detail='DO_NOT_COPY', url='https://example.invalid/DO_NOT_COPY')])
+
+
+def monitored():
+    return config(repo='jsdyer/jsdyer.github.io', workflow='service-monitor.yml', crons=['37 * * * *'])
+
+
+class ServiceChecks(unittest.TestCase):
+    def test_current_failures_are_visible_without_dispatch_or_heartbeat_failure(self):
+        for status in (200, 502, None):
+            with self.subTest(status=status):
+                http = Fake(runs=[completed(created=w.stamp(NOW))], public=feed(ok=False, status=status))
+                journal = []
+                report = w.run(monitored(), {}, http, NOW, apply=True,
+                               progress=lambda event, **fields: journal.append((event, fields)))
+                samples = report['service_checks']
+                self.assertEqual(samples['status'], 'failed')
+                self.assertEqual(samples['failed'], [dict(id='inspection', http_status=status, consecutive=2)])
+                self.assertEqual(samples['run_id'], '123')
+                self.assertEqual(journal[0], ('service_checks', samples))
+                self.assertNotIn('DO_NOT_COPY', json.dumps([report, journal]))
+                self.assertEqual([c for c in http.calls if c[3]], [('GET',w.SERVICE_REPORT,None,True)])
+                self.assertEqual(report['errors'], 1)
+                self.assertEqual(report['service_errors'], 1)
+                self.assertEqual(report['health'], 'unhealthy')
+                self.assertEqual(report['watchdog_health'], 'healthy')
+                self.assertEqual(report['watchdog_errors'], 0)
+                self.assertEqual(report['targets'][0]['status'], 'current')
+                self.assertEqual(http.writes, [])
+
+    def test_freshness_boundary_and_recovery(self):
+        state = {}
+        for age, expected in ((7201, 'stale'), (7200, 'passed'), (-301, 'invalid'), (0, 'passed')):
+            http = Fake(runs=[completed(created=w.stamp(NOW))], public=feed(age))
+            report = w.run(monitored(), state, http, NOW, apply=True)
+            self.assertEqual(report['service_checks']['status'], expected)
+            self.assertEqual(report['errors'], int(expected != 'passed'))
+            self.assertFalse(http.writes)
+        stale = w.observe_services(Fake(public=feed(7201,False,502)), NOW)
+        self.assertEqual(stale['status'], 'stale')
+        self.assertEqual(stale['failed'][0]['http_status'], 502)
+
+    def test_bad_or_inconsistent_data_never_reports_green(self):
+        row = feed()['checks'][0]
+        for value in (None, {}, dict(feed(),schema=True), dict(feed(),checked_at='yesterday'),
+                      dict(feed(),ok=1), dict(feed(),ok=False), dict(feed(),checks=[]),
+                      dict(feed(),checks=[row,row]), dict(feed(),run_id='?DO_NOT_COPY'),
+                      *[dict(feed(),checks=[dict(row,**bad)]) for bad in
+                        (dict(id='?DO_NOT_COPY'),dict(status=502),dict(consecutive=0),dict(ok=1))]):
+            self.assertEqual(w.observe_services(Fake(public=value), NOW), {'status':'invalid'})
+
+    def test_public_denial_does_not_block_or_authenticate_workflow_requests(self):
+        class Denied(Fake):
+            def request(self, method, path, payload=None, public=False):
+                if public:
+                    raise w.SafeError('rate_limited',429,NOW+dt.timedelta(hours=1))
+                return super().request(method,path,payload,public)
+        state = {}
+        http = Denied(runs=[completed(created=w.stamp(NOW))])
+        report = w.run(monitored(), state, http, NOW, apply=True)
+        self.assertEqual(report['service_checks']['status'], 'unavailable')
+        self.assertEqual(report['service_checks']['http_status'], 429)
+        self.assertEqual(report['targets'][0]['status'], 'current')
+        self.assertNotIn('blocked_until',state)
+        self.assertEqual(report['watchdog_health'], 'healthy')
+        self.assertFalse(http.writes)
+
+    def test_independent_during_api_backoff_and_ignored_for_other_registries(self):
+        http = Fake(public=feed())
+        state = {'blocked_until':w.stamp(NOW+dt.timedelta(hours=1))}
+        report = w.run(monitored(), state, http, NOW)
+        self.assertEqual(report['service_checks']['status'], 'passed')
+        self.assertEqual(report['targets'][0]['status'], 'not_checked')
+        self.assertEqual(http.calls, [('GET',w.SERVICE_REPORT,None,True)])
+        http = Fake()
+        self.assertNotIn('service_checks', w.run(config(), state, http, NOW))
+        self.assertFalse(http.calls)
+
+    def test_green_sample_does_not_hide_missed_workflow(self):
+        http = Fake(public=feed())
+        report = w.run(monitored(), {}, http, NOW, apply=True)
+        self.assertEqual(report['service_errors'], 0)
+        self.assertEqual(report['targets'][0]['status'], 'dispatch_requested')
+        self.assertEqual(len(http.writes), 1)
+        self.assertTrue(http.writes[0][1].endswith('/service-monitor.yml/dispatches'))

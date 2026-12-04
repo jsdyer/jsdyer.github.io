@@ -30,7 +30,7 @@ export function validateErrors(data, days) {
 function failure(row, title) {
   const card = node('article', undefined, 'error-row');
   const description = node('div');
-  description.append(node('h3', title), node('code', row.route),
+  description.append(node('h4', title), node('code', row.route),
     node('p', 'HTTP ' + row.status + ' · ' + number(row.count) + (row.count === 1 ? ' failure' : ' failures')),
     node('code', row.code));
   const dates = node('dl');
@@ -51,7 +51,7 @@ function failure(row, title) {
   return card;
 }
 
-export function initializeErrors(session, catalog) {
+export function initializeErrors(session, catalog, samples) {
   const panel = el('errors-panel'), days = el('errors-days'), button = el('errors-refresh');
   const status = el('errors-status'), filters = el('errors-filters'), find = el('errors-find');
   const show = el('errors-show'), count = el('errors-count'), list = el('errors-list');
@@ -100,9 +100,13 @@ export function initializeErrors(session, catalog) {
   }
   find.addEventListener('input', render);
   show.addEventListener('change', render);
-  button.addEventListener('click', load);
+  button.addEventListener('click', () => { samples(true); load(); });
   days.addEventListener('change', load);
-  panel.addEventListener('toggle', () => { if (panel.open && !started) load(); });
+  panel.addEventListener('toggle', () => {
+    if (!panel.open) return;
+    samples();
+    if (!started) load();
+  });
   document.querySelectorAll('a[href="#errors"]').forEach(link => link.addEventListener('click', () => { panel.open = true; }));
   if (location.hash === '#errors') panel.open = true;
 }

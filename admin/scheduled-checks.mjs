@@ -1,3 +1,5 @@
+import { SERVICE } from '../assets/service.mjs';
+
 const feed = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json';
 const runs = 'https://github.com/jsdyer/jsdyer.github.io/actions/runs/';
 const validTime = date => typeof date === 'string' && Number.isFinite(Date.parse(date));
@@ -42,12 +44,22 @@ function source(row) {
 
 const detail = row => (row.status !== null ? 'HTTP ' + row.status : 'No HTTP response') + ' · ' + row.detail;
 
+export function sampleRoute(row) {
+  if (!row.tool) return 'Site check';
+  try {
+    const url = new URL(row.url);
+    if (url.protocol === 'https:') return url.origin === new URL(SERVICE).origin ?
+      'Via shared Worker' : 'Outside shared Worker';
+  } catch { /* Older reports may omit the source URL. */ }
+  return 'Tool check';
+}
+
 function current(row) {
   const item = node('li');
   const title = node('strong', row.ok ? 'Passed · ' : 'Failed · ');
   title.append(source(row));
   const count = row.consecutive + (row.consecutive === 1 ? ' check' : ' consecutive checks');
-  item.append(title, node('br'), detail(row) + ' · ' + Math.round(row.ms) + ' ms',
+  item.append(title, ' · ' + sampleRoute(row), node('br'), detail(row) + ' · ' + Math.round(row.ms) + ' ms',
     node('br'), count + ' since ' + time(row.since),
     node('br'), row.ok ? 'Latest failure · ' + time(row.last_failure) : 'Latest success · ' + time(row.last_ok));
   return item;
@@ -65,7 +77,7 @@ function fold(title, items) {
   return details;
 }
 
-function render(target, report) {
+function render(target, report, compact) {
   const failed = report.checks.filter(row => !row.ok), passed = report.checks.filter(row => row.ok);
   const heading = node('p');
   const age = Date.now() - Date.parse(report.checked_at);
@@ -74,28 +86,47 @@ function render(target, report) {
     ' · ' + failed.length + ' of ' + report.checks.length + ' checks failed.');
   target.replaceChildren(heading);
   if (failed.length) target.append(list(failed.map(current)));
-  if (passed.length) target.append(fold('Passing samples (' + passed.length + ')',passed.map(current)));
-  const history = report.events.map(event => {
+  if (!compact && passed.length) target.append(fold('Passing samples (' + passed.length + ')',passed.map(current)));
+  const history = (compact ? report.events.slice(0,3) : report.events).map(event => {
     const item = node('li');
+    const check = event.id && report.checks.find(row => row.id === event.id);
     item.append(link(time(event.at),runs + event.run_id), ' · ',
-      node('strong',event.ok ? 'Recovered' : 'Failed'), ' · ' + event.name + ' · ' + detail(event));
+      node('strong',event.ok ? 'Recovered' : 'Failed'), ' · ' + event.name + (check ? ' · ' + sampleRoute(check) : '') + ' · ' + detail(event));
     return item;
   });
-  target.append(history.length ? fold('Recent failures and recoveries (' + history.length + ')',history) :
-    node('p','No changes to report in the saved history.'));
+  if (!history.length) target.append(node('p','No changes to report in the saved history.'));
+  else if (compact) target.append(node('h4','Latest failures and recoveries'), list(history));
+  else target.append(fold('Recent failures and recoveries (' + history.length + ')',history));
 }
 
-export async function loadScheduledChecks(target, signal) {
-  target.textContent = 'Loading scheduled samples…';
-  try {
-    const response = await fetch(feed,{
-      credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', cache:'no-store',
-      signal:AbortSignal.any([signal,AbortSignal.timeout(15000)]),
-    });
-    if (!response.ok) throw Error();
-    const report = validateScheduled(await response.json());
-    if (!signal.aborted) render(target,report);
-  } catch {
-    if (!signal.aborted) target.textContent = 'Scheduled sample results unavailable. Check the workflow history below.';
+// Both panels show the same public observation. Share requests within this
+// sign-in, including overlapping opens, and let either refresh update both.
+export function initializeScheduledChecks(signal, full, compact) {
+  let pending, loaded = 0;
+  async function fetchReport() {
+    full.textContent = compact.textContent = 'Loading scheduled samples…';
+    try {
+      const response = await fetch(feed,{
+        credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', cache:'no-store',
+        signal:AbortSignal.any([signal,AbortSignal.timeout(15000)]),
+      });
+      if (!response.ok) throw Error();
+      const report = validateScheduled(await response.json());
+      if (signal.aborted) return;
+      render(full,report,false);
+      render(compact,report,true);
+      loaded = Date.now();
+    } catch {
+      loaded = 0;
+      if (!signal.aborted) full.textContent = compact.textContent =
+        'Scheduled sample results unavailable. See workflow history in Service status.';
+    }
   }
+  return function load(refresh = false) {
+    if (signal.aborted) return;
+    if (pending) return pending;
+    if (!refresh && Date.now() - loaded < 60000) return;
+    pending = fetchReport().finally(() => { pending = null; });
+    return pending;
+  };
 }
