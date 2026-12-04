@@ -1,0 +1,35 @@
+<section id="dd-freeze" role="tabpanel" aria-labelledby="dd-tab-freeze" hidden>
+  <div class="fz-almanac">
+    <div id="fz-play" hidden>
+      <div class="fz-controls">
+        <label>Weather station<select id="fz-place"></select></label>
+        <label>Year<select id="fz-year"></select></label>
+        <label>Look for a low<select id="fz-limit"><option value="0">At or below 0 °C</option><option value="-2">At or below −2 °C</option><option value="-5">At or below −5 °C</option></select></label>
+      </div>
+      <div class="fz-leaf">
+        <svg viewBox="0 0 150 135" aria-hidden="true">
+          <path d="M74 119l2-23-34 6 6-11L12 65l12-4-6-20 23 6 3-9 17 17-6-37 13 7L79 4l11 21 13-7-7 37 17-17 3 9 23-6-6 20 12 4-36 26 6 11-34-6 2 32-8 2z" fill="var(--leaf)"/>
+          <path d="M79 118V31M79 88L33 60m46 19 38-24M79 61l-10-21m10 15 11-19m-33 39-5-17m43 11 18-2" fill="none" stroke="#773e2f" stroke-width="2"/>
+          <g id="fz-ice" fill="none" stroke="#fbffff" stroke-width="3" stroke-linecap="round">
+            <path d="M110 78v48m-21-36 42 24m0-24-42 24m15-31 6 6 6-6m-12 38 6-6 6 6m-26-24 9-2-2-9m26 32-2-9 9-2m-40 0 9 2-2 9m26-32-2 9 9 2"/>
+          </g>
+        </svg>
+        <div aria-live="polite"><span id="fz-date"></span><strong id="fz-temp"></strong><span id="fz-result"></span></div>
+      </div>
+      <svg id="fz-chart" viewBox="0 0 364 144" role="img" aria-label="Daily minimum temperatures from July to December"></svg>
+      <div class="fz-key"><span>Above threshold</span><span>At or below</span><span>Unavailable</span></div>
+      <label for="fz-day">Move through the local dates</label>
+      <input id="fz-day" type="range" min="0" max="183">
+      <div class="fz-controls"><button id="fz-prev" type="button">Day before</button><button id="fz-hit" type="button">First recorded match</button><button id="fz-next" type="button">Day after</button></div>
+      <p id="fz-note"></p>
+    </div>
+    <p id="fz-static">At Halifax Stanfield in 2025, the daily minimum fell from 1.6 °C on November 2 to −0.1 °C on November 3. That was the first reading at or below zero since July 1.</p>
+  </div>
+  <section class="dd-proof" aria-label="First freeze sources">
+    <h3>What counts as a freeze here?</h3>
+    <p>Each square is one local date at one weather station. Read across a month from day one. The outline follows your selected date. Blue marks a daily minimum at or below your chosen temperature.</p>
+    <p>The search begins July 1 every year. An earlier missing day could hide an earlier freeze. We include estimates marked E and leave other flagged or absent values blank. A station measures air temperature. Frost on the ground or in your garden can arrive on a different date.</p>
+    <div class="dd-proof-links"><a id="fz-source" href="https://api.weather.gc.ca/collections/climate-daily/items?CLIMATE_IDENTIFIER=8202251&amp;datetime=2025-07-01/2025-12-31&amp;limit=200&amp;f=json">Environment and Climate Change Canada daily records</a><a href="https://coolcode.ca/weatherarchive/">Explore Weather Archive</a><a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence</a></div>
+  </section>
+  <script type="application/json" id="fz-data">{{EXAMPLE_DATA}}</script>
+</section>

@@ -79,7 +79,32 @@ def check_snow_names(browser, base):
         page.select_option("#hc-port","SYD")
         assert page.input_value("#hc-day") == "2026-09-10"
         assert "earlier copy" in page.inner_text("#hc-date")
-        for slug, control in [("snow","#sn-day"),("classroom","#cr-slider"),
+        page.select_option("#visual-choice","tides")
+        page.locator("#tc-play").wait_for()
+        assert "14.5" in page.inner_text("#tc-story")
+        page.get_by_role("button",name="Lowest sample at Burntcoat Head").click()
+        assert page.input_value("#tc-slider") == "15"
+        assert page.locator(".tc-card strong").first.inner_text().startswith("0.0")
+        page.locator("#tc-picks select").last.select_option("07735")
+        page.select_option("#tc-day","2026-06-21")
+        assert "2026-06-21" in page.get_attribute("#tc-source-b","href")
+        page.fill("#tc-slider","96")
+        assert "June 22 · 00:00" in page.locator(".tc-local").last.inner_text()
+        page.select_option("#visual-choice","freeze")
+        page.locator("#fz-play").wait_for()
+        assert page.input_value("#fz-day") == "125"
+        assert "−0.1" in page.inner_text("#fz-temp")
+        page.click("#fz-prev")
+        assert "1.6" in page.inner_text("#fz-temp")
+        page.select_option("#fz-place","1108395")
+        assert "missing" in page.inner_text("#fz-note")
+        page.fill("#fz-day","8")
+        assert page.inner_text("#fz-temp") == "No reading"
+        page.select_option("#fz-limit","-5")
+        assert page.locator("#fz-hit").is_disabled()
+        page.select_option("#fz-year","2021")
+        assert "2021-07" in page.get_attribute("#fz-source","href")
+        for slug, control in [("tides","#tc-slider"),("freeze","#fz-day"),("snow","#sn-day"),("classroom","#cr-slider"),
                               ("mail","#mr-office"),("harbour","#hc-time")]:
             page.goto(base + "/v2/"+slug+"/")
             page.locator(control).wait_for()

@@ -1,0 +1,19 @@
+.tc-port {background:#112f3f;color:#f4f9ef;padding:clamp(.75rem,2vw,1.4rem);overflow-wrap:anywhere;container-type:inline-size}
+.tc-controls,.tc-jump {display:flex;gap:.5rem;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.tc-port label {display:grid;gap:.25rem;font-weight:650;min-width:0;max-width:100%}
+#dd-tides .tc-port :is(select,button) {font:inherit;min-width:0;width:100%;min-height:44px;padding:.35rem .45rem;cursor:pointer;border-radius:.2rem;color:#153342;background:#fff7de;border:1px solid #7fb8bc}
+#dd-tides .tc-port :focus-visible {outline:3px solid #ffca78;outline-offset:2px}
+.tc-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.45rem,2vw,1.6rem);max-width:44rem;margin:.75rem auto}
+.tc-card svg {display:block;width:100%;margin:.4rem 0}
+.tc-card svg:nth-of-type(2){height:3.1rem;background:#183c4b}
+.tc-card strong {display:block;color:#ffd17a;font-size:clamp(1rem,3cqw,1.4rem)}
+.tc-jump {margin-top:.45rem}
+#dd-tides .tc-jump button {flex:1 1 5.3rem}
+.tc-port .tc-time {display:block}
+#tc-slider {width:100%;margin:0;min-height:44px;accent-color:#ffc66a;cursor:pointer}
+#tc-story {margin:.15rem 0}
+#dd-tides .chs-notice {margin-top:1rem;padding:.8rem;border:1px solid currentColor}
+#tc-picks {margin-top:.6rem}
+#tc-picks label {flex:1 1 13rem}
+.tc-name {display:block}
+@container(max-width:26rem){.tc-card {font-size:.91rem}.tc-card select {font-size:1rem!important}.tc-range,.tc-local,.tc-name,.tc-card strong{display:block;min-height:3em}}

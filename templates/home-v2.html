@@ -31,6 +31,8 @@
 {{VISUAL_STYLE}}
   <link rel="stylesheet" href="./assets/catalogue.css">
   <link rel="stylesheet" href="./assets/shelves.css">
+  <link rel="stylesheet" href="./assets/quick-lookups.css">
+  <script defer src="./assets/quick-lookups.js"></script>
   <link rel="stylesheet" href="./assets/discovery.css">
   <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="/field-notes/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="CoolCode updates" href="https://coolcode.ca/v2/news/feed.xml">
@@ -51,13 +53,13 @@
   <div class="frame">
     <header class="mast">
       <a class="brand" href="#top" aria-label="CoolCode.ca homepage preview"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/v2/community/">Forum</a><!-- endoptional --><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a><a href="/v2/site-map/">Site map</a></nav>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#quick-lookups">Quick lookups</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/v2/community/">Forum</a><!-- endoptional --><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a></nav>
       <span class="visibility">Unlisted preview</span>
     </header>
     {{FACT_BAR}}
     <main id="main">
       <div class="trial-strip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png 1x, /v2/link/buttons/work@2x.png 2x"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture>
-        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a></nav></div>
+        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
       <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <a class="byline" href="#jeffrey">{{TAGLINE}}</a>
@@ -243,6 +245,44 @@
         <!-- optional:forum --><span>Have a question or an idea?</span>
         <a id="discuss-view" href="/v2/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a><!-- otherwise --><a href="/report/">Suggest an idea or correction</a><!-- endoptional -->
         <button type="button" data-print>Print visual</button><!-- optional:forum --><small>Community preview · Saved in this browser</small><!-- endoptional --></div>
+      <section class="quick-lookups" id="quick-lookups" aria-labelledby="quick-title" data-no-print>
+        <h2 id="quick-title">Quick lookups</h2>
+        <p>Start here. Your results open in the full tool.</p>
+        <div class="quick-grid">
+          <section>
+            <h3><a href="https://coolcode.ca/businessbench/records/">Business Bench</a></h3>
+            <form action="https://coolcode.ca/businessbench/records/" data-fragment hidden>
+              <label for="quick-industry">Industry or NAICS code</label>
+              <div><input type="search" id="quick-industry" name="q" placeholder="Try 7225" required enterkeyhint="search">
+                <button aria-label="Find industry benchmarks">Find →</button></div>
+            </form>
+          </section>
+          <section>
+            <div class="quick-heading">
+              <h3><a href="https://coolcode.ca/inspectiontrail/">Inspection Trail</a></h3>
+              <select form="quick-inspect" name="jurisdiction" aria-label="Inspection records" hidden>
+                <option value="NS">Nova Scotia</option><option value="TO">Toronto</option>
+              </select>
+            </div>
+            <form id="quick-inspect" action="https://coolcode.ca/inspectiontrail/" hidden>
+              <input type="hidden" name="lookup" value="1">
+              <label for="quick-facility">Restaurant or facility name</label>
+              <div><input type="search" id="quick-facility" name="q" placeholder="Try pizza" minlength="2" maxlength="120" required enterkeyhint="search">
+                <button aria-label="Find inspection reports">Find →</button></div>
+            </form>
+          </section>
+          <section>
+            <h3><a href="https://coolcode.ca/atip/">ATIP Records Explorer</a></h3>
+            <form action="https://coolcode.ca/atip/" data-fragment hidden>
+              <label for="quick-request">Federal request number or topic</label>
+              <div><input type="search" id="quick-request" name="q" placeholder="Shag Harbour" maxlength="240" required enterkeyhint="search">
+                <button aria-label="Find federal requests">Find →</button></div>
+            </form>
+          </section>
+        </div>
+        <small>Search words appear in the results address. Inspection Trail sends Nova Scotia searches to the provincial directory.</small>
+        <noscript>Open a tool above to explore its records. Quick lookups need JavaScript.</noscript>
+      </section>
       <section id="homelab" class="home-shelf" aria-labelledby="questions-title" data-no-print>
         <header><h2 id="questions-title">Start with a question</h2><button type="button" id="more-questions" aria-controls="example-questions" hidden>Four more questions ↻</button></header>
         <ul id="example-questions" aria-live="polite" aria-atomic="true">{{QUESTIONS}}</ul>

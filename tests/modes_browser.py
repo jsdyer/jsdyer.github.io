@@ -39,14 +39,15 @@ def check_modes(browser, base):
         assert rail.evaluate("el => el.scrollWidth > el.clientWidth")
         for mode in ("Light", "Classic", "Dark"):
             choose(mode)
-            # Headless browsers often hide scrollbars. Reserve space below the
-            # tabs as well, to exercise the Windows layout on those runners.
-            for gutter in ("0px", "12px"):
-                rail.evaluate("(el, gap) => el.style.paddingBottom = gap", gutter)
-                tab = rail.locator('[aria-selected="true"]').bounding_box()
-                menu = page.locator(".visual-picker label").bounding_box()
-                assert abs(tab["y"] - menu["y"]) < 1, (mode, gutter, tab, menu)
-                assert abs(tab["height"] - menu["height"]) < 1, (mode, gutter, tab, menu)
+            assert rail.evaluate("el => getComputedStyle(el).scrollbarWidth === 'none'")
+            page.locator("#next-visual").click()
+            tab = rail.locator('[aria-selected="true"]').bounding_box()
+            menu = page.locator(".visual-picker label").bounding_box()
+            strip = rail.bounding_box()
+            assert abs(tab["y"] - menu["y"]) < 1, (mode, tab, menu)
+            assert abs(tab["height"] - menu["height"]) < 1, (mode, tab, menu)
+            assert strip["x"] - 1 <= tab["x"] <= strip["x"] + strip["width"] - tab["width"] + 1
+            page.locator("#previous-visual").click()
         paths = ["news", "link", "site-map"]
         if page.locator("#discuss-view").count():
             paths.append("community")

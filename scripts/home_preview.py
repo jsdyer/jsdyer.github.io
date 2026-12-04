@@ -15,7 +15,7 @@ ORIGIN = "https://coolcode.ca/"
 FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
-     "Start at 80 Upper Water Street. Choose a doorway to compare two Halifax directories, or jump ahead nine years to see what changed."),
+     "G. J. Hiseler sold hats at 80 Upper Water Street. By 1899–1900, number 80 was vacant, but his firm still sold hats at 90. Switch editions to see the signs change."),
     ("prices", "Grocery prices", "Which coast pays more", "at the checkout?",
      "Pick a product and slide through a year of average prices in British Columbia and Nova Scotia. Try coffee, salmon or a dozen eggs."),
     ("snow", "Snow at the door", "How high would the snow", "come up your front door?",
@@ -26,6 +26,10 @@ EXHIBITS = (
      "Move the clock through a day in a saved port schedule. Watch ships arrive and leave, or jump to the busiest moment on the timetable."),
     ("mail", "Mail room 1874", "Which Springfield", "gets this letter?",
      "Canada’s 1874 postal directory lists six Springfields. Use the clue on the envelope to sort a letter, then try another place with more than one office."),
+    ("tides", "Tide clock", "How far can the tide", "lift a boat?",
+     "Move two boats through the same 24 hours. Compare the Bay of Fundy with Halifax or the Pacific coast using Canadian tide predictions."),
+    ("freeze", "First freeze", "When did the temperature", "first reach freezing?",
+     "Pick a weather station and a year. Follow the daily lows from July to December and find the first recorded dip to zero."),
     ("windows", "Two windows", "Is it still light", "on the other coast?",
      "Look out two Canadian windows at the same moment. Slide through a day, or jump to sunset in one city and see how much daylight the other has left."),
     ("lights", "Lighthouse signals", "When do two lights", "blink together?",
@@ -75,7 +79,7 @@ EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", 
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS}
 PICKER_GROUPS = {
     "Places & journeys": ("shopfronts", "harbour", "mail", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
-    "Water, wildlife & weather": ("snow", "lakes", "salmon", "weather"),
+    "Water, wildlife & weather": ("tides", "freeze", "snow", "lakes", "salmon", "weather"),
     "Space & science": ("moonshadow", "orbit", "spectrum"),
     "Internet & culture": ("classroom", "patchbay", "desktop", "disks", "wikipedia"),
     "Markets & public records": ("labels", "grain", "gifts", "prices", "licences"),

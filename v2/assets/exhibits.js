@@ -83,9 +83,6 @@
     else if (tab.right > strip.right) tablist.scrollLeft += tab.right - strip.right;
   }
 
-  // Keep the window independent of the current panel, including the tiny
-  // loading placeholder. Readers can still follow the sources immediately
-  // or switch to the full document flow for long entries.
   function activePanel() {
     return document.getElementById(active.getAttribute('aria-controls'));
   }
@@ -94,29 +91,30 @@
   controls.dataset.noPrint = '';
   const sources = document.createElement('button');
   sources.type = 'button';
-  sources.textContent = 'Jump to sources ↓';
   sources.addEventListener('click', () => {
-    const proof = activePanel().querySelector('.dd-proof');
-    if (!proof) return;
-    proof.tabIndex = -1;
-    proof.focus({preventScroll:true});
-    proof.scrollIntoView({block:'nearest'});
+    const target = desk.hasAttribute('data-compact') ? activePanel().querySelector('.dd-proof') : active;
+    if (!target) return;
+    if (target !== active) target.tabIndex = -1;
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:target === active ? 'start' : 'nearest', inline:'nearest'});
   });
   const size = document.createElement('button');
   size.type = 'button';
-  size.textContent = 'Show full height';
-  size.setAttribute('aria-pressed', 'false');
   size.addEventListener('click', () => {
-    const full = desk.toggleAttribute('data-full-height');
-    size.setAttribute('aria-pressed', String(full));
-    size.textContent = full ? 'Restore window size' : 'Show full height';
-    if (!full) size.scrollIntoView({block:'nearest'});
+    desk.toggleAttribute('data-compact');
+    activePanel().scrollTop = 0;
+    updateControls();
+    active.focus({preventScroll:true});
+    active.scrollIntoView({block:'nearest', inline:'nearest'});
   });
   controls.append(sources, size);
   desk.append(controls);
   function updateControls() {
     const panel = activePanel();
-    sources.disabled = !panel.querySelector('.dd-proof');
+    const compact = desk.hasAttribute('data-compact');
+    sources.textContent = compact ? 'Jump to sources ↓' : 'Back to visuals ↑';
+    sources.disabled = compact && !panel.querySelector('.dd-proof');
+    size.textContent = compact ? 'Show full height' : 'Use compact window';
     size.setAttribute('aria-controls', panel.id);
   }
 
@@ -158,7 +156,7 @@
   function display(tab) {
     // Even in full-height mode hold the last reading's space while loading.
     if (tab !== active) {
-      desk.style.setProperty('--previous-height', activePanel().offsetHeight + 'px');
+      desk.style.setProperty('--previous-height', activePanel().getBoundingClientRect().height + 'px');
       desk.dispatchEvent(new Event('exhibitchange'));
     }
     active = tab;

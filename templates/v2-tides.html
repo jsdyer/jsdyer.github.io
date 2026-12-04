@@ -1,0 +1,54 @@
+<section id="dd-tides" role="tabpanel" aria-labelledby="dd-tab-tides" hidden>
+  <div class="tc-port">
+    <div id="tc-play" hidden>
+      <div class="tc-controls"><label>24 hours starting<select id="tc-day"></select></label><span>Predictions · Do not use for navigation</span></div>
+      <div id="tc-picks" class="tc-controls"></div>
+      <div class="tc-pair" id="tc-pair"></div>
+      <template id="tc-scene">
+        <div class="tc-card">
+          <label><span></span><select></select></label>
+          <b class="tc-name"></b>
+          <svg viewBox="0 0 240 210" aria-hidden="true">
+            <rect class="tc-sky" width="240" height="210" fill="#fee2b5"/>
+            <g class="tc-shore">
+            <circle cx="179" cy="55" r="16" fill="#fff9d3"/>
+            <path d="M0 124l64-22 47 9 64-25 65 9v115H0" fill="#8fa390"/>
+            <path d="M0 124l55-7 74 12 66-12 45-22v115H0" fill="#5a7874"/>
+            <path d="M187 114l4-35h10l4 33" fill="#fff5da"/><path d="M185 81h22l-11-10zM190 86h12l1 8h-14" fill="#af412d"/>
+            </g>
+            <path d="M0 182h240v28H0" fill="#15384a"/>
+            <g class="tc-boat">
+              <path d="M0 0h240v190H0" fill="#23768a"/>
+              <path d="M67 13h26m5 3h39m-9-8h26m19 11h38m-17 15h39M63 51h49m8 18h22m13-22h37m-15 49h30M60 123h48" stroke="#acd9cf" stroke-width="2"/>
+              <path d="M68-17l42 3h52l12-7-15 21H82Z" fill="#a93528"/>
+              <path d="M72-12l36 3h54" stroke="#ffebbf" stroke-width="3" fill="none"/>
+              <path d="M102-14v-22h31l8 22" fill="#fff5d5"/>
+              <path d="M107-31h9v9h-9zm14 0h9l3 9h-12z" fill="#183b4b"/>
+              <path d="M97-36h39m-20 0v-13" stroke="#183b4b" stroke-width="3"/>
+              <path d="M118-49l16 4-16 4z" fill="#aa3625"/>
+            </g>
+            <rect x="0" width="51" height="210" fill="#15384a"/>
+            <path d="M50 182V54m-9 0h9m-9 32h9m-9 32h9m-9 32h9m-9 32h9" fill="none" stroke="#fff4d4" stroke-width="2"/>
+            <g fill="#fff4d4" font-size="15" text-anchor="end"><text x="37" y="59">16</text><text x="37" y="91">12</text><text x="37" y="123">8</text><text x="37" y="155">4</text><text x="37" y="187">0</text><text x="37" y="32">m</text></g>
+          </svg>
+          <strong></strong><span class="tc-local"></span>
+          <svg viewBox="0 0 288 70" preserveAspectRatio="none" aria-hidden="true"><path class="tc-line" fill="none" stroke="#91ddda" stroke-width="3"/><path class="tc-marker" stroke="#ffcd73" stroke-width="3"/></svg>
+          <span class="tc-range"></span>
+          <div class="tc-jump"><button type="button">Lowest</button><button type="button">Highest</button></div>
+        </div>
+      </template>
+      <label class="tc-time" for="tc-slider">Move both boats · <span id="tc-time"></span></label>
+      <input type="range" min="0" max="96" value="88" id="tc-slider">
+      <p id="tc-story" aria-live="polite"></p>
+    </div>
+    <p id="tc-static">In the 24 hours starting June 15, 2026 at 07:00 UTC, the predicted water level varied by about 14.5 metres at Burntcoat Head and 2.1 metres in Halifax.</p>
+  </div>
+  <section class="dd-proof" aria-label="Tide sources">
+    <h3>Why both rulers start at zero</h3>
+    <p>Zero marks each station’s lowest prediction in these 24 hours. Both boats use the same vertical scale. The lines trace the same window in 15-minute steps, with the gold mark at your chosen instant. The buttons jump to the first lowest or highest sample. Heights are rounded to a tenth of a metre. Peaks between samples can differ.</p>
+    <p>The boats, sky colours and distant shorelines are illustrative. These saved Canadian Hydrographic Service predictions describe tidal change. Weather can shift actual water levels. The numbers cannot tell you water depth.</p>
+    <div class="dd-proof-links"><a id="tc-source-a" href="https://www.tides.gc.ca/en/stations/00270">Burntcoat Head predictions</a><a id="tc-source-b" href="https://www.tides.gc.ca/en/stations/00490">Halifax predictions</a><a href="https://coolcode.ca/tide-and-dark/">Explore Tide &amp; Dark</a></div>
+<section class="chs-notice"><h2>CHS data notice</h2><p><strong>This product is not to be used for navigation.</strong></p><p>This product was made by or for the User Jeffrey Dyer (CoolCode.ca) and contains intellectual property (Data) of the Canadian Hydrographic Service of the Department of Fisheries and Oceans.</p><p>The copyrights in the Data are and remain the property of His Majesty the King in Right of Canada and shall not be sold, licensed, leased, assigned or given to a third party.</p><p>The incorporation of the Data in this product does not constitute an endorsement or an approval of this product by the Canadian Hydrographic Service, the Department of Fisheries and Oceans or His Majesty the King in Right of Canada.</p><p><a href="https://tides.gc.ca/en/licence-agreement">CHS licence agreement</a> · <a href="https://tides.gc.ca/en/web-services-offered-canadian-hydrographic-service">Source and limits</a></p></section>
+  </section>
+  <script type="application/json" id="tc-data">{{EXAMPLE_DATA}}</script>
+</section>

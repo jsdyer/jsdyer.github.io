@@ -18,7 +18,7 @@ def sign(entries):
 
 
 def window_display(entries):
-    displays = {'Hats, caps and furs': 'hats', 'Boots and shoes': 'boots', 'Warehouse': 'crates', 'Goods entrance': 'crates'}
+    displays = {'Hats, caps and furs': 'hats', 'Hats and caps': 'hats', 'Boots and shoes': 'boots', 'Warehouse': 'crates', 'Goods entrance': 'crates'}
     return displays.get(entries[0]['trade'], '') if entries else ''
 
 

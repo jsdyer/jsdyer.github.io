@@ -143,10 +143,26 @@ def check_explorer_window(browser, base):
                     return [r.top + scrollY, r.left, r.width, r.height].map(Math.round);
                 }""")
 
+            opening = page.locator("#dd-shopfronts")
+            assert opening.evaluate("el => el.scrollHeight <= el.clientHeight + 1")
+            page.get_by_role("button", name="Back to visuals").click()
+            assert page.locator('[data-desk-tab="shopfronts"]').evaluate("el => el === document.activeElement")
+            # The page stays in place during a slow switch in the default view.
+            waiting = []
+            page.route("**/*classroom*panel*.json", lambda route: waiting.append(route))
+            picker = page.locator("#visual-choice")
+            original = bounds()
+            with page.expect_request("**/*classroom*panel*.json"):
+                picker.select_option("classroom")
+            assert bounds() == original, (mode, "full height loading", bounds(), original)
+            waiting.pop().continue_()
+            page.locator("#cr-play").wait_for()
+            assert page.locator("#dd-classroom").evaluate("el => el.scrollHeight <= el.clientHeight + 1")
+            picker.select_option("shopfronts")
+            page.get_by_role("button", name="Use compact window").click()
             original = bounds()
             held = []
             page.route("**/*compass*panel*.json", lambda route: held.append(route))
-            picker = page.locator("#visual-choice")
             with page.expect_request("**/*compass*panel*.json"):
                 picker.select_option("compass")
             page.wait_for_selector("#dd-compass[data-pending-panel]")
@@ -164,7 +180,7 @@ def check_explorer_window(browser, base):
             assert panel.evaluate("el => el.scrollTop > 0")
             page.get_by_role("button", name="Show full height").click()
             assert panel.evaluate("el => el.scrollHeight <= el.clientHeight + 1")
-            page.get_by_role("button", name="Restore window size").click()
+            page.get_by_role("button", name="Use compact window").click()
             assert bounds() == original, (mode, "restored")
             page.go_forward()
             assert bounds() == original, (mode, "forward", bounds(), original)

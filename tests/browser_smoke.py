@@ -33,6 +33,7 @@ from windows_browser import check_windows
 from disks_browser import check_disks
 from home_selected_browser import check_selected_exhibits
 from home_source_browser import check_home_sources
+from quick_lookups_browser import check_quick_lookups
 from report_browser import check_report
 from tool_commitments_browser import check_tool_commitments, check_page_views
 from packet_detour_starlink_browser import check_starlink
@@ -214,6 +215,7 @@ def main():
             check_windows(browser, url)
             check_disks(browser, url)
             check_home_sources(browser, url)
+            check_quick_lookups(browser, url)
             check_outcomes(browser, url, screenshots)
             check_report(browser, url)
             check_tool_commitments(browser, ROOT / "dist")

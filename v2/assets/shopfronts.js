@@ -6,7 +6,7 @@
   const next = document.getElementById('sf-next');
   const shops = Array.from(document.querySelectorAll('#sf-shops .sf-shop'));
   const details = document.getElementById('sf-detail-record');
-  const displays = {'Hats, caps and furs':'hats', 'Boots and shoes':'boots', 'Warehouse':'crates', 'Goods entrance':'crates',
+  const displays = {'Hats, caps and furs':'hats', 'Hats and caps':'hats', 'Boots and shoes':'boots', 'Warehouse':'crates', 'Goods entrance':'crates',
     'Stationers':'books', 'Lunch rooms':'dining', 'Restaurant':'dining', 'Refreshment and oyster saloon':'dining'};
   let first = 0;
 
@@ -117,6 +117,19 @@
       // The selected doorway may have moved to the centre of the street.
       shops[address.selectedIndex - first].focus({preventScroll:true});
     });
+  });
+  // Include the evidence on paper and restore the reader’s choice afterwards.
+  const story = document.getElementById('sf-story');
+  let openedForPrint = false;
+  window.addEventListener('beforeprint', () => {
+    if (!story.open && !document.getElementById('dd-shopfronts').hidden) {
+      openedForPrint = true;
+      story.open = true;
+    }
+  });
+  window.addEventListener('afterprint', () => {
+    if (openedForPrint) story.open = false;
+    openedForPrint = false;
   });
   const stops = document.getElementById('sf-stops');
   stops.append('Visit');

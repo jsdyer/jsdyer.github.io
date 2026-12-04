@@ -23,10 +23,11 @@ The Community directory opens the public directory. The expandable topic guides 
 
 ## Explorer sizing
 
-Keep the interactive window steady while a new exhibit loads. Check a short
-and a long exhibit with a delayed response, then use the full-height control,
-keyboard navigation and print preview. All source links must remain reachable.
-The fixed window applies only to the interactive screen layout.
+The full exhibit opens in normal page flow. Reserve the previous height while
+a new panel loads. Readers can choose **Use compact window** to keep a fixed
+height across exhibits. Test both sizes with a delayed panel, keyboard navigation,
+the arrows, the full picker and print preview. Keep native tab scrolling available
+when JavaScript is disabled.
 
 ## Early web features
 
@@ -74,7 +75,7 @@ test the return to the wall. Use the normal build and preview checks below.
 
 | Route under `/v2/` | Source and scope |
 | --- | --- |
-| `shopfronts/` | Shopfront Diary transcriptions of McAlpine’s Halifax directories. Twenty printed Upper Water Street addresses or address ranges appear across the 1890–91 and 1899–1900 editions. A documented vacancy and an address missing from an edition have separate labels. The opening illustration centres on the hat shop at number 80. Compare both directory transcriptions and open their scan pages. The street is an illustration in printed address order. |
+| `shopfronts/` | Shopfront Diary transcriptions of McAlpine’s Halifax directories. Twenty-one printed Upper Water Street addresses or address ranges appear across the 1890–91 and 1899–1900 editions. A documented vacancy and an address missing from an edition have separate labels. The opening illustration centres on the hat shop at number 80 with number 90 beside it. Keep both doors visible. The expandable story also links three intermediate editions reviewed separately in the scans. Recheck PDF pages 534 (1891–92), 120 (1895–96), 624 and 83 (1898–99), and 274 and 102 (1899–1900) when updating that story. Compare both directory transcriptions and open their scan pages. The street is an illustration in printed address order. |
 | `lakes/` | Lake Profiles uses HRM LakeWatchers dissolved oxygen and temperature readings at measured depths. The saved edition covers 77 stations with at least two visits, including Lake Banook (five), Kearney Lake (six) and Bayers Lake (six). Each comparison uses two actual visits to the same station. |
 | `moonshadow/` | Otherworld Names combines lunar crater coordinates with JPL Horizons ephemerides. A one-metre post stands on level ground at Copernicus, Plato or Tycho. The 14 evenings run from March 18–31, 2024, at 9 p.m. Pacific in Langley. |
 | `lights/` | Lightkeeper supplies Canadian Coast Guard List of Lights signal colours and flash intervals for six Atlantic and Pacific lights. A shared starting time lets readers compare the published patterns over 30 seconds. Actual lights run on independent clocks. |
@@ -258,3 +259,30 @@ These are Explorer panels in the unlisted preview. Halifax shopfronts stays firs
 - Harbour clock uses a saved Port Window capture, initially from revision `628fc945cbc9b331327b7945ffbc53289ccae54f`. Run `python3 scripts/import_preview_harbour_mail.py harbour ../portwindow/web/data/index.json` after reviewing a newer capture. Change `PORTS` in that script to include another published port. Check the local date, actual source check time, retained status, complete and partial calls, and any changes to overnight handling. The first minute of maximum overlap wins ties. The illustration uses a generic shoreline and clock colours.
 - Mail room uses Postmark Places revision `c619e08e068d26d3fa75523e6611085d25baddb1`. Run `python3 scripts/import_preview_harbour_mail.py mail ../postmarkplaces/web/postal-directory-1874/edition.json` after reviewing transcription corrections. Repeated names qualify when every entry has a district, a distinct named postmaster and a distinct slot. Way offices share a group with the plain name. Review the Springfield opening letter, page link, province labels and non-script example if the source changes.
 - Commit reviewed JSON with any related template changes. The normal offline build embeds it in the requested panel. Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` before publishing through the usual Pages workflow. Check both the Explorer menu and the direct routes `/v2/harbour/`, `/v2/mail/` and `/v2/classroom/`.
+
+### Quick lookups
+
+The homepage and exhibit routes link to `#quick-lookups` from the masthead.
+These small forms load no tool index and make no request while typing.
+The destination opens in the same tab. Without JavaScript the headings
+still link to each tool. The supported address formats are:
+
+- Business Bench reads `/businessbench/records/#q=7225`.
+- ATIP Records Explorer reads `/atip/#q=Shag+Harbour`.
+- Inspection Trail reads `/inspectiontrail/?jurisdiction=NS&lookup=1&q=pizza`.
+  Nova Scotia starts a public lookup. Toronto (`TO`) reads its saved edition.
+
+Add a form and direct heading link in `templates/home-v2.html`. Use
+`data-fragment` for tools that read the part after the hash. Match lengths,
+field names and allowed choices to the receiving tool. Keep private inputs
+out of these shareable addresses. Extend `tests/quick_lookups_browser.py`,
+build and run the normal browser checks, then try a real search at phone
+width against each changed destination. Publish through the usual Pages workflow.
+
+### Tide clock and First freeze
+
+Both panels load their own small historical extracts on selection. The site build stays offline.
+
+- Run `python3 scripts/import_preview_coasts.py tides` to rebuild the three June 2026 comparisons. Review the [CHS licence](https://tides.gc.ca/en/licence-agreement) and service notices before updates. Keep the complete notice visible, preserve CHS rights and limit this illustration to noncommercial, non-navigation use. The extract stores rounded changes above each series minimum. The first actual sampled minimum and maximum set the jump buttons before rounding. If changing dates or ports, review the fixed summer offsets, June labels, 16 m scale and fallback example.
+- Run `python3 scripts/import_preview_coasts.py freeze` for July through December station minima from Environment and Climate Change Canada. The selector uses the newest included year. Missing dates stay empty. Keep the Halifax fallback and tests aligned when changing the historical range.
+- Review the JSON and source links, commit the selected extracts with the templates and run the normal build and browser checks. Publish through the existing Pages workflow. Neither view downloads a live forecast.

@@ -27,6 +27,20 @@ def check_selected_exhibits(browser, base):
         assert "Hiseler" in page.locator("#sf-detail-record").inner_text()
         page.locator(".sf-edition button:enabled").click()
         assert page.locator('.sf-shop[aria-pressed="true"]').get_attribute("data-state") == "vacant"
+        later = page.locator('.sf-shop').filter(has_text='Heisler')
+        assert later.get_attribute("data-display") == "hats"
+        later.click()
+        assert "90 Upper Water" in page.locator("#sf-detail-address").inner_text()
+        assert "Cunningham" in page.locator("#sf-detail-record").inner_text()
+        assert page.locator("#sf-official").get_attribute("href").endswith("238.pdf#page=274")
+        page.locator("#sf-story summary").click()
+        assert page.locator("#sf-story li").count() == 5
+        assert "both 80 and 90" in page.locator("#sf-story").inner_text()
+        page.locator("#sf-story summary").click()
+        page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+        assert page.locator("#sf-story").evaluate("node=>node.open")
+        page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+        assert not page.locator("#sf-story").evaluate("node=>node.open")
         page.locator("#sf-address").select_option(label="38 Upper Water")
         assert "Occupancy is unknown" in page.locator("#sf-detail-record").inner_text()
         page.locator(".sf-related").click()
