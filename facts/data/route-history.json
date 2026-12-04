@@ -1,0 +1,62 @@
+[
+  {
+    "id": "route-history-block",
+    "topic": "Internet routing history",
+    "title": "One quarter of an address range",
+    "fact": "In the 2008 YouTube routing incident, a competing announcement covered 256 addresses inside a block of 1,024.",
+    "method": "Compare the size of the two advertised IPv4 ranges. Networks that accepted both routes could select the more specific match.",
+    "question": "How many addresses were in the competing /24 range?",
+    "answer": "256",
+    "options": [
+      "128",
+      "512",
+      "256",
+      "1,024"
+    ],
+    "evidence": [
+      {
+        "label": "208.65.152.0/22",
+        "value": "1,024 addresses"
+      },
+      {
+        "label": "208.65.153.0/24",
+        "value": "256 addresses"
+      }
+    ],
+    "record": "https://coolcode.ca/routearchaeologist/youtube-2008/#step-2",
+    "source": "https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/",
+    "publisher": "RIPE NCC",
+    "snapshot": "YouTube routing incident · February 24, 2008",
+    "input": "https://raw.githubusercontent.com/jsdyer/routearchaeologist/1a55acf8f40496510055d2cb0cb0cd7962b9a344/web/youtube.json"
+  },
+  {
+    "id": "route-history-clock",
+    "topic": "Internet routing history",
+    "title": "The clock on a routing incident",
+    "fact": "The 2008 YouTube routing case spans about 134 minutes from the unauthorized announcement to the withdrawal recorded in the replay.",
+    "method": "Subtract the two UTC times rounded to minutes. Individual viewers could regain access at different times.",
+    "question": "How much time separates the two events in the YouTube replay?",
+    "answer": "2 hours 14 minutes",
+    "options": [
+      "54 minutes",
+      "14 minutes",
+      "2 hours 14 minutes",
+      "4 hours"
+    ],
+    "evidence": [
+      {
+        "label": "Announcement",
+        "value": "18:47 UTC"
+      },
+      {
+        "label": "Withdrawal",
+        "value": "21:01 UTC"
+      }
+    ],
+    "record": "https://coolcode.ca/routearchaeologist/youtube-2008/#step-6",
+    "source": "https://www.ripe.net/about-us/news/youtube-hijacking-a-ripe-ncc-ris-case-study/",
+    "publisher": "RIPE NCC",
+    "snapshot": "YouTube routing incident · February 24, 2008",
+    "input": "https://raw.githubusercontent.com/jsdyer/routearchaeologist/1a55acf8f40496510055d2cb0cb0cd7962b9a344/web/youtube.json"
+  }
+]

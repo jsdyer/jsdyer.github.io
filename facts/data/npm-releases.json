@@ -1,0 +1,63 @@
+[
+  {
+    "id": "npm-releases-race",
+    "topic": "JavaScript package releases",
+    "title": "Which package published more often?",
+    "fact": "The npm histories show 86 Preact versions published in 2016 and 72 Vue versions, a difference of 14.",
+    "method": "Count dated versions by UTC publication year, including prereleases. Version counts alone say little about adoption.",
+    "question": "Which of these packages had more versions published in 2016?",
+    "answer": "Preact",
+    "options": [
+      "Vue",
+      "Neither published a version",
+      "Preact",
+      "They tied"
+    ],
+    "evidence": [
+      {
+        "label": "Preact",
+        "value": "86",
+        "url": "https://registry.npmjs.org/preact"
+      },
+      {
+        "label": "Vue",
+        "value": "72"
+      }
+    ],
+    "record": "https://coolcode.ca/packagepulse/#year=2016",
+    "source": "https://registry.npmjs.org/vue",
+    "publisher": "npm registry",
+    "snapshot": "Registry snapshot · December 2, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/packagepulse/2976b4df35c0692df38ec15045b1e22a7dbf5f9b/web/data/defaults.json"
+  },
+  {
+    "id": "npm-releases-vue",
+    "topic": "JavaScript package releases",
+    "title": "What changed inside Vue?",
+    "fact": "Vue 2.0.0 listed no direct runtime dependencies on npm. Vue 3.0.0 listed three, all published under @vue.",
+    "method": "Compare the dependencies field for those exact releases. Development dependencies and packages pulled in indirectly fall outside this count.",
+    "question": "How many direct runtime dependencies did Vue 3.0.0 list?",
+    "answer": "3",
+    "options": [
+      "12",
+      "3",
+      "0",
+      "1"
+    ],
+    "evidence": [
+      {
+        "label": "Vue 2.0.0",
+        "value": "None listed"
+      },
+      {
+        "label": "Vue 3.0.0",
+        "value": "@vue/compiler-dom, @vue/runtime-dom, @vue/shared"
+      }
+    ],
+    "record": "https://coolcode.ca/packagepulse/#package=vue&from=2.0.0&to=3.0.0",
+    "source": "https://registry.npmjs.org/vue",
+    "publisher": "npm registry",
+    "snapshot": "Registry snapshot · December 2, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/packagepulse/2976b4df35c0692df38ec15045b1e22a7dbf5f9b/web/data/defaults.json"
+  }
+]

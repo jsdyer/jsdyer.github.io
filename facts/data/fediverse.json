@@ -1,0 +1,66 @@
+[
+  {
+    "id": "fediverse-photos",
+    "topic": "Fediverse networks",
+    "title": "A small share of servers",
+    "fact": "Pixelfed accounted for 2.0% of servers and 18.2% of monthly active accounts in FediDB’s November 29, 2026 hosting export.",
+    "method": "Sum Pixelfed across hosting countries. Divide each count by the corresponding total across all software. One person can use several accounts.",
+    "question": "What share of monthly active accounts used Pixelfed in this hosting export?",
+    "answer": "18.2%",
+    "options": [
+      "18.2%",
+      "2.0%",
+      "9.1%",
+      "36.4%"
+    ],
+    "evidence": [
+      {
+        "label": "Pixelfed servers",
+        "value": "459 of 22,395"
+      },
+      {
+        "label": "Monthly active accounts",
+        "value": "147,125 of 806,400"
+      }
+    ],
+    "record": "https://coolcode.ca/fedifootprint/?view=software&week=2026-11-29#rankings",
+    "source": "https://fedidb.com/datasets",
+    "publisher": "FediDB",
+    "snapshot": "November 29, 2026 weekly exports",
+    "input": "https://raw.githubusercontent.com/jsdyer/fedifootprint/b8393dcbdffe534f97ad19be50db8f0fe5b139f4/web/data/archive.json"
+  },
+  {
+    "id": "fediverse-canada",
+    "topic": "Fediverse networks",
+    "title": "One domain in the Canadian hosting list",
+    "fact": "On November 29, 2026, techhub.social accounted for nearly a quarter of monthly active accounts reported by Canadian-hosted domains in FediDB.",
+    "method": "Divide 3,509 by 14,217 in the separate server directory. Only 326 of 375 domains reported activity. Hosting country cannot identify where account holders live.",
+    "question": "Which Canadian-hosted domain reported 3,509 monthly active accounts in this edition?",
+    "answer": "techhub.social",
+    "options": [
+      "techhub.social",
+      "lemmy.blahaj.zone",
+      "humano.social",
+      "lemmy.ca"
+    ],
+    "evidence": [
+      {
+        "label": "Domain",
+        "value": "3,509"
+      },
+      {
+        "label": "Reporting domains together",
+        "value": "14,217"
+      },
+      {
+        "label": "Share",
+        "value": "24.7%"
+      }
+    ],
+    "record": "https://coolcode.ca/fedifootprint/?view=domains&scope=country&focus=Canada&week=2026-11-29#rankings",
+    "source": "https://fedidb.com/datasets",
+    "publisher": "FediDB",
+    "snapshot": "November 29, 2026 weekly exports",
+    "input": "https://raw.githubusercontent.com/jsdyer/fedifootprint/b8393dcbdffe534f97ad19be50db8f0fe5b139f4/web/data/archive.json"
+  }
+]

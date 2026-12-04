@@ -9,6 +9,12 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "route-history": "Replay the 2008 YouTube routing incident and compare the sizes of the address ranges involved.",
+    "oil-exports": "Compare how Canadian crude leaves the country and how rail volumes changed between two Septembers.",
+    "recycling": "Count recycling listings that accept two materials in Winnipeg and Nova Scotia.",
+    "beach-stations": "Compare five measurements taken at different stations on the same Halifax beach in one day.",
+    "npm-releases": "Compare Preact and Vue release histories and inspect the dependencies behind two versions.",
+    "fediverse": "Compare Pixelfed’s share of servers with its share of active accounts and explore Canadian hosting.",
     "release-records": "Explore the release histories of a Cape Breton generating station and a Nova Scotia pulp mill.",
     "product-origins": "Check what a regional coffee listing and a Canadian sock label tell you about ingredients, fibres and manufacturing.",
     "internet-paths": "Follow Canadian internet tests through unanswered hops and surprising IP location labels.",
@@ -194,6 +200,16 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "fediverse":
+        return ('<p>Counts grouped and shares calculated from <a href="https://fedidb.com/datasets">'
+                'FediDB weekly datasets</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>')
+    if slug == "beach-stations":
+        return ('<p>Contains information from Halifax Regional Municipality under the '
+                '<a href="https://data-hrm.hub.arcgis.com/pages/open-data-licence">Halifax Open Data Licence</a>.</p>')
+    if slug == "recycling":
+        return ('<p>Nova Scotia listings come from Divert NS. Contains information from the Government of Manitoba, '
+                'licensed under the <a href="https://www.gov.mb.ca/legal/copyright.html">'
+                'OpenMB Information and Data Use License (Manitoba.ca/OpenMB)</a>.</p>')
     if slug == "mark-histories":
         return ('<p>Contains data licensed by Her Majesty the Queen in right of Canada, as represented by '
                 'the Minister of Industry, the minister responsible for the administration of the '
@@ -208,7 +224,7 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    return "".join(credits(slug) for slug in ("lights", "mark-histories") if slug in collections)
+    return "".join(credits(slug) for slug in ("lights", "mark-histories", "fediverse", "beach-stations", "recycling") if slug in collections)
 
 
 def evidence_list(row, *, featured=False):

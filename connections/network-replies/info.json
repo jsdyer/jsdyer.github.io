@@ -1,0 +1,10 @@
+{
+  "link": "Find Canadian networks in traceroute replies",
+  "title": "Canadian networks in RIPE Atlas traceroutes and BGP history",
+  "description": "See which Canadian network numbers appear in saved internet tests. Pick a reply, check its address range and trace the routing announcements over time.",
+  "question": "Which Canadian networks answered along the way?",
+  "intro": "An internet test can hear from several networks on the way to its destination. Pick a network below to see its replies, the addresses it advertises and who announced a particular range over time.",
+  "method": "Atlas Canada records replies from selected RIPE Atlas tests between Canadian endpoints. We match each reply’s IPinfo Lite network label to the same autonomous system number (ASN) in ASN Canada. Each eligible test counts once per matching network, even if it heard from several of that network’s addresses. A test can appear under several networks. Registration tells you where a network is registered. It cannot locate a router. Missing replies, missing labels and networks outside the directory all limit coverage. The address check uses the most specific covering IPv4 range listed for that ASN in a separate RIPE RIS snapshot. A missing match can reflect dates, labels or the visibility threshold. Route Archaeologist opens a live RIPEstat lookup for the seven days ending on the test date.",
+  "tools": [["Atlas Canada", "/atlas-canada/"], ["ASN Canada", "/asn-canada/"], ["Route Archaeologist", "/routearchaeologist/"]],
+  "type": "Internet · Match by network number"
+}

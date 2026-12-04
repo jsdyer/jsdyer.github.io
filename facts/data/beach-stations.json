@@ -1,0 +1,44 @@
+[
+  {
+    "id": "beach-stations-campbell",
+    "topic": "Halifax beach sampling",
+    "title": "Five stations on one beach",
+    "fact": "On July 25, 2024, five stations at Campbell Point Beach in Halifax recorded E. coli counts ranging from 22 to 54 colony-forming units per 100 mL.",
+    "method": "Compare the individual stations from that day. Conditions change. Check current municipal swimming notices before visiting.",
+    "question": "How many stations reported E. coli results at Campbell Point Beach on July 25, 2024?",
+    "answer": "5",
+    "options": [
+      "5",
+      "10",
+      "1",
+      "2"
+    ],
+    "evidence": [
+      {
+        "label": "CAMPBELL A",
+        "value": "54 CFU/100 mL"
+      },
+      {
+        "label": "CAMPBELL B",
+        "value": "42 CFU/100 mL"
+      },
+      {
+        "label": "CAMPBELL C",
+        "value": "34 CFU/100 mL"
+      },
+      {
+        "label": "CAMPBELL D",
+        "value": "38 CFU/100 mL"
+      },
+      {
+        "label": "CAMPBELL E",
+        "value": "22 CFU/100 mL"
+      }
+    ],
+    "record": "https://coolcode.ca/beachsheet/?beach=halifax-campbell-point-beach&year=2024&date=2024-07-25#scale",
+    "source": "https://www.arcgis.com/home/item.html?id=68567ac8da7f49eea4af051d23ce18d7",
+    "publisher": "Halifax Regional Municipality",
+    "snapshot": "Campbell Point Beach · July 25, 2024",
+    "input": "https://raw.githubusercontent.com/jsdyer/beachsheet/d0942907ce3a0735eb7f0838e49ec1767ed44811/web/data/halifax-campbell-point-beach/2024.json"
+  }
+]

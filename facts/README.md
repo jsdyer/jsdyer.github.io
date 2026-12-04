@@ -23,6 +23,12 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Canadian internet paths | `python3 facts/miners/internet-paths.py --check` with optional `--checkout PATH` for `atlas-canada`. |
 | Canadian product labels | `python3 facts/miners/product-origins.py --check` with optional `--checkout PATH` for `maplelabel`. |
 | Industrial release reports | `python3 facts/miners/release-records.py --check` with optional `--checkout PATH` for `pollutantledger`. |
+| Fediverse networks | `python3 facts/miners/fediverse.py --check` with optional `--checkout PATH` for `fedifootprint`. |
+| JavaScript package releases | `python3 facts/miners/npm-releases.py --check` with optional `--checkout PATH` for `packagepulse`. |
+| Halifax beach sampling | `python3 facts/miners/beach-stations.py --check` with optional `--checkout PATH` for `beachsheet`. |
+| Recycling drop-offs | `python3 facts/miners/recycling.py --check` with optional `--checkout PATH` for `depotfinder`. |
+| Canadian crude oil exports | `python3 facts/miners/oil-exports.py --check` with optional `--checkout PATH` for `pipepulse`. |
+| Internet routing history | `python3 facts/miners/route-history.py --check` with optional `--checkout PATH` for `routearchaeologist`. |
 | Federal elections | `python3 facts/miners/elections.py --check` with optional `--checkout PATH` to Ballot History. |
 | Halifax lakes | `python3 facts/miners/lakes.py --check` with optional `--checkout PATH` to Lake Profiles. |
 | Museums and heritage | `python3 facts/miners/museums.py --check` with optional `--checkout PATH` to Museum Atlas. |

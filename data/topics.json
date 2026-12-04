@@ -127,6 +127,12 @@
         "example": "internet-promotion/"
       },
       {
+        "tool": "routearchaeologist",
+        "label": "How did a smaller range divert YouTube traffic?",
+        "help": "Step through six moments on February 24, 2008. Watch which announcement covers the example address most precisely and see why different networks could choose different paths.",
+        "example": "youtube-2008/"
+      },
+      {
         "tool": "atlas-canada",
         "label": "Did a Canadian internet test really go through Japan?",
         "help": "Follow the replies on a route to Mississauga. Inspect the network names around the surprising country label and see what a missing reply means.",
@@ -383,6 +389,12 @@
         "example": "results/dalhousie-engineering/"
       },
       {
+        "tool": "beachsheet",
+        "label": "How much can counts vary across one beach?",
+        "help": "Compare the five July 25 samples at Campbell Point. These historical readings cannot tell you whether to swim today.",
+        "selection": "?beach=halifax-campbell-point-beach&year=2024&date=2024-07-25#scale"
+      },
+      {
         "tool": "trademarktrail",
         "label": "What happened to the Mr. Donair design?",
         "help": "Follow Canadian application 0602758 from filing through registration and check its later status. The record applies to this particular mark.",
@@ -580,6 +592,12 @@
         "selection": "#quarter=all&province=British+Columbia&q=Langley",
         "label": "Which occupations appear in BC employer records mentioning Langley?",
         "help": "Select an occupation bar to see the employer records. A business address can differ from the work location. Approved positions do not establish how many people started work."
+      },
+      {
+        "tool": "depotfinder",
+        "label": "Where near Langley can I take paint and electronics together?",
+        "help": "Check which items each selected Return-It location lists. Confirm today’s hours and any limits before leaving.",
+        "example": "results/langley-electronics-and-paint/"
       },
       {
         "tool": "terminalpulse",
@@ -1385,6 +1403,18 @@
     "intro": "Inspect a configuration or response before changing your setup. Start with a completed example, then replace its inputs with your own files or values.",
     "tasks": [
       {
+        "tool": "packagepulse",
+        "label": "What changed between Vue 2 and Vue 3?",
+        "help": "Compare two releases side by side. Check which direct dependencies appeared, then try another npm package.",
+        "selection": "#package=vue&from=2.0.0&to=3.0.0"
+      },
+      {
+        "tool": "fedifootprint",
+        "label": "Which platforms have a larger share of accounts than servers?",
+        "help": "Compare both shares for Pixelfed, then pick another platform or hosting country. A person can have several accounts.",
+        "example": "records/rankings/"
+      },
+      {
         "tool": "composediff",
         "label": "Compare Docker Compose configurations",
         "help": "Review an example with six structural changes, or compare equivalent environment list and map forms.",
@@ -1435,6 +1465,12 @@
     "title": "Canadian lighthouses, tides, ice and beach records",
     "intro": "Play a Newfoundland light signal, compare a Halifax tide prediction with a gauge reading or follow individual beach sampling stations in Toronto. Each example leads back to the published observations.",
     "tasks": [
+      {
+        "tool": "beachsheet",
+        "label": "What does a beach reading of 54 mean?",
+        "help": "Compare five stations at Campbell Point on the same day. Check the indicator and units, then follow the local swimming notices for current conditions.",
+        "example": "results/reading-beach-samples/"
+      },
       {
         "tool": "lightkeeper",
         "label": "What does Loon Bay Breakwater Light look like at night?",
@@ -1752,6 +1788,24 @@
         "selection": "?year=2025&province=NS"
       },
       {
+        "tool": "pipepulse",
+        "label": "How does Canadian crude oil leave the country?",
+        "help": "Compare rail, ship and pipeline shares of national exports. Then follow the September rail figures alongside one Manitoba pipeline crossing.",
+        "example": "oil-by-rail/"
+      },
+      {
+        "tool": "depotfinder",
+        "label": "Which depots take more than one material?",
+        "help": "Start with electronics and used paint in Nova Scotia. Try another pair and see which listings accept both.",
+        "example": "results/nova-scotia-electronics-and-paint/"
+      },
+      {
+        "tool": "beachsheet",
+        "label": "Where can I check beach water reports?",
+        "help": "Find the public reporting service for your province and check the sampling date. A station reading and a rolling average need different comparisons.",
+        "example": "results/beach-reports-by-province/"
+      },
+      {
         "tool": "pollutantledger",
         "label": "Where did facilities report sulphur dioxide releases to air?",
         "help": "Start with the 2025 reports in tonnes. Change the year or province to narrow the map. Check coverage before interpreting a missing marker.",
@@ -1786,6 +1840,47 @@
         "label": "What do actual population estimates look like?",
         "help": "Compare the annual spawning estimates for Adams River late sockeye and inspect the survey method behind a count.",
         "example": "series/46239-220/"
+      }
+    ]
+  },
+  "canadian-internet-routes": {
+    "title": "Canadian internet routes and network history",
+    "intro": "Follow a reply from a Canadian internet test. Find the network number attached to the address, look up its advertised ranges and see how routing can change over time.",
+    "tasks": [
+      {
+        "tool": "atlas-canada",
+        "label": "Where did the test hear back from?",
+        "help": "Start with a saved traceroute. Each reply gives a clue about the path. A country label can be wrong, and a router may forward traffic without answering.",
+        "example": "routes/"
+      },
+      {
+        "tool": "asn-canada",
+        "label": "How many addresses does TELUS announce?",
+        "help": "Open AS852 and compare its distinct IPv4 address count with the list of ranges. A smaller range can sit inside a larger one. Counting both in full would count some addresses twice.",
+        "selection": "?network=852"
+      },
+      {
+        "tool": "routearchaeologist",
+        "label": "How did a smaller range divert YouTube traffic?",
+        "help": "Step through six moments on February 24, 2008. Watch which announcement covers the example address most precisely and see why different networks could choose different paths.",
+        "example": "youtube-2008/"
+      },
+      {
+        "tool": "routearchaeologist",
+        "label": "Which ranges did TELUS announce?",
+        "help": "Open a week of routing history for AS852. Choose a range to see which networks reported the announcement. Change the dates to explore another week.",
+        "selection": "#q=AS852&from=2026-11-28&to=2026-12-04&peers=10"
+      },
+      {
+        "tool": "rpkiguard",
+        "label": "Was a network authorized to announce a range?",
+        "help": "Try the examples to check a network number and prefix against current routing authorizations. A present-day check cannot settle an old incident."
+      },
+      {
+        "tool": "packet-detour",
+        "label": "Do two starting points give the same path?",
+        "help": "Compare saved routes towards the same root DNS service. You can explore the examples without running a command.",
+        "example": "canadian-k-root-routes/"
       }
     ]
   }

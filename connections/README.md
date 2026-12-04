@@ -27,3 +27,13 @@ repository, service registration or watchdog schedule for these guides.
 ## Comparisons hosted by a participating tool
 
 Add a record in `projects.json` with the canonical project URL, the participating catalogue paths and a short explanation of the evidence that connects them. Register that destination in the owning project's sitemap and catalogue examples. The hub lists it alongside the local guides, links both tools to it and leaves the page and refresh in its home repository. Use a shared identifier where available. Label geographic or wording comparisons explicitly.
+
+## Network replies
+
+The comparison reads Atlas Canada’s capture index and one run, then ASN Canada’s
+network, route and status files in the visitor’s browser. It makes no independent
+collection requests. Review the positional network fields and prefix format if
+the directory changes. The fixed example uses Atlas Canada run 2026-12-04T1821Z
+and ASN Canada revision 6f2186d7. To change it, run compare() on the corresponding
+three arrays or maps, check the linked address and dates, and edit example.html.
+Run node --test tests/network-replies.test.mjs and the browser smoke suite.

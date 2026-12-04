@@ -1,0 +1,70 @@
+[
+  {
+    "id": "recycling-paint",
+    "topic": "Recycling drop-offs",
+    "title": "Two items in one trip",
+    "fact": "Of 47 Nova Scotia depot listings that accepted electronics, 44 also listed used paint in the December 3, 2026 directory.",
+    "method": "Count listings that explicitly name both materials. Several listings may share a site. Confirm accepted items and hours with the depot.",
+    "question": "How many of those 47 Nova Scotia electronics listings also included used paint?",
+    "answer": "44",
+    "options": [
+      "12",
+      "47",
+      "29",
+      "44"
+    ],
+    "evidence": [
+      {
+        "label": "Electronics",
+        "value": "47"
+      },
+      {
+        "label": "Used paint",
+        "value": "65"
+      },
+      {
+        "label": "Both",
+        "value": "44"
+      }
+    ],
+    "record": "https://coolcode.ca/depotfinder/results/nova-scotia-electronics-and-paint/",
+    "source": "https://divertns.ca/find-depot",
+    "publisher": "Divert NS",
+    "snapshot": "Directory checked December 3, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/depotfinder/022cccf1b31e4e584816ece2d8cacd2768f62054/web/data/depots.json"
+  },
+  {
+    "id": "recycling-batteries",
+    "topic": "Recycling drop-offs",
+    "title": "Rechargeable batteries in Winnipeg",
+    "fact": "In the December 3, 2026 Manitoba directory, eight Winnipeg listings accepted both rechargeable batteries and electronics.",
+    "method": "Count listings that explicitly name both materials. Several listings may share a site. Confirm accepted items and hours with the depot.",
+    "question": "How many Winnipeg listings named both rechargeable batteries and electronics?",
+    "answer": "8",
+    "options": [
+      "8",
+      "46",
+      "25",
+      "71"
+    ],
+    "evidence": [
+      {
+        "label": "Rechargeable batteries",
+        "value": "46"
+      },
+      {
+        "label": "Electronics",
+        "value": "25"
+      },
+      {
+        "label": "Both",
+        "value": "8"
+      }
+    ],
+    "record": "https://coolcode.ca/depotfinder/results/winnipeg-batteries-and-electronics/",
+    "source": "https://geoportal.gov.mb.ca/datasets/manitoba::recycling-depot-locations/about",
+    "publisher": "Government of Manitoba",
+    "snapshot": "Directory checked December 3, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/depotfinder/022cccf1b31e4e584816ece2d8cacd2768f62054/web/data/depots.json"
+  }
+]

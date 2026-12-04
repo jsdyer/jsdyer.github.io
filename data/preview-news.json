@@ -1,5 +1,54 @@
 [
   {
+    "id": "oil-by-rail",
+    "published": "2026-12-04T16:54:24-07:00",
+    "title": "How did 100 barrels of crude leave Canada?",
+    "summary": "Compare the shares exported by train, pipeline and ship in three years. Explore September rail volumes from 2019 to 2026.",
+    "path": "/pipepulse/oil-by-rail/"
+  },
+  {
+    "id": "network-replies",
+    "published": "2026-12-04T16:54:24-07:00",
+    "title": "Follow a TELUS address from a real internet test",
+    "summary": "Pick a reply, find its Canadian network number and inspect the routing history for the address range.",
+    "path": "/connections/network-replies/?capture=2026-12-04T1821Z&asn=AS852&ip=154.11.15.194"
+  },
+  {
+    "id": "beach-sample-scale",
+    "published": "2026-12-04T16:54:24-07:00",
+    "title": "What does a beach reading of 54 mean?",
+    "summary": "Compare five Halifax stations on one sampling day. See the units, the reference line and where to check current swimming notices.",
+    "path": "/beachsheet/results/reading-beach-samples/"
+  },
+  {
+    "id": "depot-pairs",
+    "published": "2026-12-04T16:54:24-07:00",
+    "title": "Can you drop off paint and electronics together?",
+    "summary": "Try selected Lower Mainland depots or compare the materials listed at depots in Nova Scotia, Manitoba and Calgary.",
+    "path": "/depotfinder/results/langley-electronics-and-paint/"
+  },
+  {
+    "id": "youtube-route-replay",
+    "published": "2026-12-04T16:54:24-07:00",
+    "title": "Replay the 2008 YouTube routing incident",
+    "summary": "Follow one address over six steps. See how a smaller range changed where networks sent traffic.",
+    "path": "/routearchaeologist/youtube-2008/"
+  },
+  {
+    "id": "fediverse-rankings",
+    "published": "2026-12-04T16:54:24-07:00",
+    "title": "Which networks have the most active accounts?",
+    "summary": "Rank fediverse platforms by active accounts or servers. Compare weekly snapshots and explore individual domains by hosting country.",
+    "path": "/fedifootprint/records/rankings/"
+  },
+  {
+    "id": "npm-history",
+    "published": "2026-12-04T16:54:24-07:00",
+    "title": "What changed between two npm releases?",
+    "summary": "Explore the release calendar for Vue and Preact, compare dependencies or look up another public npm package.",
+    "path": "/packagepulse/release-history/"
+  },
+  {
     "id": "airport-traffic-graphs",
     "published": "2026-12-04T16:36:13-07:00",
     "title": "Graph passenger traffic at two airports",

@@ -2,6 +2,7 @@
 from datetime import date
 from hashlib import sha256
 from html import escape as h
+import connections
 import json
 import re
 from urllib.parse import urlsplit
@@ -35,6 +36,7 @@ def build(stage, root, tools):
     groups = data['groups']
     known = {t['url'] + suffix for t in tools if t['access']=='browser'
              for suffix in ['', *(case['path'] for case in t.get('use_cases', []))]}
+    known.update(guide['href'] for guide in connections.guides(root))
     cards = {}
     destinations = set()
     for r in data['cards']:

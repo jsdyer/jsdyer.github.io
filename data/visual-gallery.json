@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
-    "terminalpulse",
-    "pollutantledger",
-    "maplelabel"
+    "pipepulse",
+    "network-replies",
+    "beachsheet"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,90 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "pipepulse",
+      "group": "money",
+      "href": "/pipepulse/oil-by-rail/#barrels",
+      "project": "Pipe Pulse · Canada",
+      "title": "How did 100 barrels of crude oil leave Canada?",
+      "description": "Highlight trains, ships or pipelines in three national snapshots. Then compare a single pipeline crossing in Manitoba with all Canadian crude exports by rail in the same month.",
+      "action": "Compare oil exports",
+      "alt": "Each grid shows 100 exported barrels. From 2021 to 2025, the rounded rail share fell from four barrels to two, the pipeline share fell from 89 to 85 and the ship share rose from seven to 13.",
+      "image": "pipepulse.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "network-replies",
+      "group": "internet",
+      "href": "/connections/network-replies/?capture=2026-12-04T1821Z&asn=AS852&ip=154.11.15.194",
+      "project": "Atlas Canada · ASN Canada · Route Archaeologist",
+      "title": "Which internet tests heard from TELUS?",
+      "description": "Pick a Canadian network, inspect the addresses that replied and open the routing history for a matching range. Change the capture to explore a different set of tests.",
+      "action": "Follow a reply address",
+      "alt": "On December 4 at 18:21 UTC, 20 of 90 tests had a reply labelled AS852. The selected address falls within a TELUS range in the December 4 directory.",
+      "image": "network-replies.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "beachsheet",
+      "group": "coasts",
+      "href": "/beachsheet/?beach=halifax-campbell-point-beach&year=2024&date=2024-07-25#scale",
+      "project": "Beach Sheet · Canada",
+      "title": "Is 54 a high E. coli reading?",
+      "description": "Compare five Halifax beach samples with the national single-sample reference. Step through the season or jump to the highest exact reading. Check local notices before swimming.",
+      "action": "Read a beach test",
+      "alt": "At Campbell Point Beach on July 25, 2024, five stations measured 54, 42, 34, 38 and 22 CFU per 100 mL. All were below the single-sample E. coli reference of 235.",
+      "image": "beachsheet.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "routearchaeologist",
+      "group": "internet",
+      "href": "/routearchaeologist/youtube-2008/#step-3",
+      "project": "Route Archaeologist · RIPE RIS",
+      "title": "Why did some YouTube traffic go to Pakistan?",
+      "description": "Replay six moments on February 24, 2008. Follow one web address, switch to another or filter out the smallest announcements to see which network has the closest match.",
+      "action": "Replay the routing incident",
+      "alt": "At 20:07 UTC YouTube and Pakistan Telecom both announced the same 256 addresses inside YouTube’s original block of 1,024. The vertical marker falls inside both smaller bars.",
+      "image": "routearchaeologist.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "depotfinder",
+      "group": "maps",
+      "href": "/depotfinder/?example=nova-scotia-electronics#overlap",
+      "project": "Depot Finder · Nova Scotia",
+      "title": "Can you drop off electronics and paint in one trip?",
+      "description": "Start with Nova Scotia electronics depots. Choose the used paint bar to keep only listings that take both, then open a depot for directions and hours.",
+      "action": "Plan a recycling trip",
+      "alt": "Of 47 Nova Scotia Enviro-Depot listings for electronics, 44 also listed used paint, 34 automotive batteries and seven household batteries when checked December 3, 2026.",
+      "image": "depotfinder.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "fediverse-rankings",
+      "group": "internet",
+      "href": "/fedifootprint/?view=software&week=2026-11-29#rankings",
+      "project": "FediFootprint · FediDB",
+      "title": "Which fediverse platforms draw the most activity?",
+      "description": "Pixelfed accounted for 2% of servers and 18.2% of monthly active accounts in this export. Open a platform’s weekly history or follow it to its hosting countries and largest domains.",
+      "action": "Compare fediverse platforms",
+      "alt": "FediDB worldwide export on November 29, 2026. Paired bars show Mastodon with 30.2% of servers and 69.6% of monthly active accounts. Pixelfed has 2.0% and 18.2% respectively.",
+      "image": "fediverse-rankings.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "packagepulse",
+      "group": "internet",
+      "href": "/packagepulse/#year=2016",
+      "project": "Package Pulse · npm",
+      "title": "Who published more releases in 2016, Vue or Preact?",
+      "description": "Pick a year to see what shipped. Compare two releases to see which dependencies changed, or switch to daily requests on the jsDelivr content delivery network.",
+      "action": "Explore npm releases",
+      "alt": "Annual release counts in the saved npm records. In 2016 Vue published 72 versions and Preact published 86. The bars include prereleases.",
+      "image": "packagepulse.webp",
+      "kind": "time"
+    },
     {
       "id": "terminalpulse",
       "group": "travel",

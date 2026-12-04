@@ -29,6 +29,7 @@ from result_picker_browser import check_picker
 from featured_browser import check_featured
 from gallery_browser import check_gallery
 from bill_votes_browser import check_bill_votes
+from network_replies_browser import check_network_replies
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
 from holidays_browser import check_holidays
@@ -205,6 +206,9 @@ def main():
             gallery = nojs.locator(".instruments a.instrument")
             registered = {tool["url"] + case["path"] for tool in tools for case in tool.get("use_cases", [])}
             registered.update(tool["url"] for tool in tools if tool["access"] == "browser")
+            for guide in (ROOT / "connections").glob("*/info.json"):
+                assert (ROOT / "dist/connections" / guide.parent.name / "index.html").is_file()
+                registered.add("/connections/" + guide.parent.name + "/")
             examples = json.loads((ROOT / "data/visual-gallery.json").read_text())["cards"]
             assert {link.get_attribute("href") for link in gallery.all()} == {r["href"] for r in examples}
             presets = {"/recallradar/?issuer=CFIA#charts", "/masspeaks/?view=psi",
@@ -232,6 +236,7 @@ def main():
             check_featured(browser, url)
             check_gallery(browser, url)
             check_bill_votes(browser, url)
+            check_network_replies(browser, url)
             check_home_preview(browser, url)
             check_personal(browser, url)
             check_discovery(browser, url)

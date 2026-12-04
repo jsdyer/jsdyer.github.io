@@ -440,7 +440,7 @@
   {
     "id": "routearchaeologist",
     "title": "Route Archaeologist",
-    "description": "Trace observed BGP origins by IP prefix or ASN.",
+    "description": "Replay the 2008 YouTube routing incident and explore which networks announced an address. Compare observed BGP paths and follow changes over time.",
     "category": "liminal-tools",
     "tags": [
       "bgp",
@@ -448,7 +448,11 @@
       "routing",
       "carrier",
       "peering",
-      "internet"
+      "internet",
+      "route history",
+      "YouTube outage",
+      "IP prefixes",
+      "RIPE RIS"
     ],
     "icon": "route",
     "url": "/routearchaeologist/",
@@ -460,10 +464,17 @@
       "detail": "RIPEstat supplies historical route observations for your selected dates."
     },
     "readme": {
-      "note": "Enter an IP, prefix or ASN with a UTC date range, select a returned prefix and inspect its observed origins or AS paths. The RPKI link checks current authorization even when the routing observation you selected is historical."
+      "note": "Replay the 2008 YouTube incident and watch two networks announce the same address block. Switch off the smallest routes to see why the answer can differ across networks. For a live example, select a public DNS address and compare two paths. ASN Canada lists Canadian registrations and counts their addresses. Route Archaeologist follows routing announcements worldwide."
     },
     "sync_manifest": true,
-    "task_label": "BGP Route Origin History"
+    "task_label": "Trace Internet Routing History and Replay the YouTube Outage",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "youtube-2008/",
+        "title": "Replay the 2008 YouTube routing incident"
+      }
+    ]
   },
   {
     "id": "rpkiguard",
@@ -11916,14 +11927,19 @@
   {
     "id": "packagepulse",
     "title": "Package Pulse",
-    "description": "Compare npm release histories and dependencies, track installed versions, and follow public release feeds.",
+    "description": "Graph npm releases by year, compare dependencies and sizes between versions, explore daily CDN requests and check your installed versions.",
     "category": "projects",
     "tags": [
       "npm",
       "packages",
       "releases",
       "dependencies",
-      "cdn"
+      "cdn",
+      "version comparison",
+      "Vue",
+      "Preact",
+      "JavaScript",
+      "release history"
     ],
     "icon": "package-search",
     "url": "/packagepulse/",
@@ -11937,9 +11953,16 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter any public npm package, optionally add a second, and choose Look up live. The latest publisher tag can differ from the newest release; CDN requests are not npm downloads or unique users. Installed-version watchlists are temporary until explicitly saved in this browser; public package checks never send installed versions. The weekly public RSS feed follows configured defaults, not visitors’ private watchlists. Comparisons use exact SemVer precedence and the publisher’s latest tag; ranges remain unclassified."
+      "note": "Pick a year to see what shipped, compare two versions of one package or graph daily jsDelivr requests. The saved examples work immediately. Look up any other public npm package to use the same charts. One person can make many CDN requests. A watchlist stays temporary until you save it in your browser."
     },
-    "task_label": "npm Package Releases and Dependency Tracker"
+    "task_label": "Compare npm Releases and Dependencies",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "release-history/",
+        "title": "Compare Vue and Preact release histories"
+      }
+    ]
   },
   {
     "id": "arttimeline",
@@ -16883,14 +16906,18 @@
   {
     "id": "fedifootprint",
     "title": "FediFootprint",
-    "description": "Compare where fediverse servers are hosted, which software runs there, and how monthly active account shares change between weekly FediDB exports.",
+    "description": "Rank fediverse software, hosting countries and server domains. Compare weekly Mastodon, Pixelfed and other communities by servers and monthly active accounts.",
     "category": "liminal-tools",
     "tags": [
       "fediverse",
       "hosting",
       "Mastodon",
       "FediDB",
-      "open data"
+      "open data",
+      "Pixelfed",
+      "Lemmy",
+      "server rankings",
+      "social networks"
     ],
     "icon": "network",
     "url": "/fedifootprint/",
@@ -16933,9 +16960,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Mastodon in Canada and Germany. Compare its share of hosted servers with its share of monthly active accounts in each country. Open the Pixelfed hosting mix to compare the country shares of servers and monthly active accounts across exports. Select a strip for its country counts and source file."
+      "note": "Try Rank software, then switch between servers and monthly active accounts. Open Pixelfed’s weekly history, follow its hosting countries or explore the largest domains in Canada. The directory and country exports cover different sets of servers, so each chart uses only its own file."
     },
     "use_cases": [
+      {
+        "path": "records/rankings/",
+        "title": "Rank fediverse software, hosting countries and server domains"
+      },
       {
         "path": "records/software/pixelfed/",
         "title": "Compare where Pixelfed servers and active accounts were reported"
@@ -16944,7 +16975,8 @@
         "path": "records/software/yojo-art/",
         "title": "See which weeks include yojo-art in the software export"
       }
-    ]
+    ],
+    "task_label": "Explore Fediverse Servers and Active Accounts"
   },
   {
     "id": "maplelabel",
@@ -20986,7 +21018,7 @@
   {
     "id": "beachsheet",
     "title": "Beach Sheet",
-    "description": "Look up historical beach water samples in Toronto and Halifax and 30-day E. coli means at Vancouver beaches.",
+    "description": "Compare beach bacteria counts with single-sample references in Toronto and Halifax, explore Vancouver’s rolling means and find provincial reports.",
     "category": "places",
     "tags": [
       "beach water quality",
@@ -20995,7 +21027,12 @@
       "E. coli",
       "enterococci",
       "Metro Vancouver beaches",
-      "Kitsilano"
+      "Kitsilano",
+      "Vancouver beaches",
+      "beach samples",
+      "New Brunswick beaches",
+      "Manitoba beaches",
+      "swimming advisories"
     ],
     "icon": "map-pin",
     "url": "/beachsheet/",
@@ -21004,11 +21041,11 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "City of Toronto and Halifax Regional Municipality beach sampling records, with reporting dates, units and station identifiers. Metro Vancouver supplies separate 30-day E. coli geometric means.",
+      "detail": "Toronto and Halifax station samples and Metro Vancouver 30-day E. coli means are checked weekly. New Brunswick and Manitoba examples are dated excerpts.",
       "cadence": "Weekly",
       "probes": [
         {
-          "label": "Toronto and Halifax samples checked",
+          "label": "Municipal records checked",
           "url": "https://coolcode.ca/beachsheet/data/status.json",
           "path": [
             "checked_at"
@@ -21046,31 +21083,43 @@
     },
     "use_cases": [
       {
-        "title": "Marie Curtis Park East Beach water quality history",
-        "path": "results/marie-curtis-park-east-beach-water-quality/"
+        "path": "results/reading-beach-samples/",
+        "title": "What does an E. coli reading of 54 mean?"
       },
       {
-        "title": "Chocolate Lake Beach water quality history",
-        "path": "results/chocolate-lake-beach-water-quality/"
+        "path": "results/beach-reports-by-province/",
+        "title": "Canadian beach reports by province"
       },
       {
-        "title": "Kew Balmy Beach water quality history",
-        "path": "results/kew-balmy-beach-water-quality/"
+        "path": "results/campbell-point-beach-water-quality/",
+        "title": "Campbell Point Beach water quality history"
       },
       {
-        "title": "Kinap Beach water quality history",
-        "path": "results/kinap-beach-water-quality/"
+        "path": "results/marie-curtis-park-east-beach-water-quality/",
+        "title": "Marie Curtis Park East Beach water quality history"
       },
       {
-        "title": "Kitsilano Beach 30-day E. coli history",
-        "path": "results/kitsilano-beach-water-quality/"
+        "path": "results/chocolate-lake-beach-water-quality/",
+        "title": "Chocolate Lake Beach water quality history"
+      },
+      {
+        "path": "results/kew-balmy-beach-water-quality/",
+        "title": "Kew Balmy Beach water quality history"
+      },
+      {
+        "path": "results/kinap-beach-water-quality/",
+        "title": "Kinap Beach water quality history"
+      },
+      {
+        "path": "results/kitsilano-beach-water-quality/",
+        "title": "Kitsilano Beach 30-day E. coli history"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a beach and season to see the original sampling dates and station labels. “All dates” shows every row from that season. A beach may have multiple station results on the same day. Toronto measures E. coli. Halifax records E. coli and enterococci in separate sample rows. CFU/100 mL means colony-forming units per 100 millilitres. An empty measurement stays blank, ND retains the source’s non-detect code and reporting limit where available, and a value such as >500 remains a lower bound. Halifax stations with no recorded beach name remain searchable in their own group. Each municipality has its own coverage dates. Check the linked municipality for current swimming notices. Metro Vancouver beach histories list dated 30-day E. coli geometric means, with a link to current Vancouver Coastal Health notices."
+      "note": "Try Campbell Point Beach to compare five stations with Health Canada’s single-sample reference. Step between dates or jump to the highest exact result for your season and station selection. Missing, non-detect and bounded readings keep their labels. Vancouver histories use a separate 30-day mean reference. The provincial guide includes dated New Brunswick and Manitoba examples. Check local notices before swimming."
     },
-    "task_label": "Beach water quality history in Toronto, Halifax and Metro Vancouver"
+    "task_label": "Read Beach Water Samples and Find Local Swimming Notices"
   },
   {
     "id": "backgrounddose",
@@ -21360,7 +21409,7 @@
   {
     "id": "depotfinder",
     "title": "Depot Finder",
-    "description": "Find recycling drop-offs across Manitoba, Calgary and Nova Scotia by material, place or postal code, with depot-specific details and source links.",
+    "description": "Find one recycling depot for several items. Compare listings in Manitoba, Calgary, Nova Scotia and selected Lower Mainland locations in B.C.",
     "category": "places",
     "tags": [
       "Canada",
@@ -21376,7 +21425,13 @@
       "Halifax",
       "Enviro-Depot",
       "beverage containers",
-      "electronics"
+      "electronics",
+      "British Columbia",
+      "Langley",
+      "Walnut Grove",
+      "Surrey",
+      "Return-It",
+      "appliances"
     ],
     "icon": "map",
     "url": "/depotfinder/",
@@ -21385,7 +21440,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Manitoba and Divert NS publish depot-specific acceptance. Calgary lists household community depots with common bin rules.",
+      "detail": "Weekly directory checks cover Manitoba, Calgary and Nova Scotia. Selected B.C. Return-It listings have a separate manual review date. Material categories follow each program.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -21393,7 +21448,7 @@
           "path": [
             "checked_at"
           ],
-          "label": "Depot directories checked",
+          "label": "Weekly directories checked (excludes selected B.C. listings)",
           "count_at": {
             "path": [
               "location_count"
@@ -21410,6 +21465,26 @@
       "title": "Recycling drop-off guides by city and material"
     },
     "use_cases": [
+      {
+        "path": "results/langley-electronics-and-paint/",
+        "title": "Where to take electronics and paint together in Langley, B.C."
+      },
+      {
+        "path": "results/nova-scotia-electronics-and-paint/",
+        "title": "Which Nova Scotia depots take electronics and used paint together?"
+      },
+      {
+        "path": "results/winnipeg-batteries-and-electronics/",
+        "title": "Where to recycle rechargeable batteries and electronics together in Winnipeg"
+      },
+      {
+        "path": "results/lower-mainland-electronics/",
+        "title": "Selected electronics recycling depots in the Lower Mainland, B.C."
+      },
+      {
+        "path": "results/nova-scotia-electronics/",
+        "title": "Electronics recycling across Nova Scotia"
+      },
       {
         "path": "results/calgary-cardboard-recycling/",
         "title": "Where to recycle cardboard in Calgary"
@@ -21436,16 +21511,16 @@
       }
     ],
     "dataset": {
-      "title": "Manitoba, Calgary and Nova Scotia recycling depot listings",
+      "title": "Manitoba, Calgary, Nova Scotia and selected B.C. recycling depot listings",
       "file": "data/depots.json",
       "format": "JSON",
       "section": "sources"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Tap a listed number to call or an email address to write. A contact field with several numbers stays readable as published. Choose rechargeable batteries in Winnipeg or paint in Brandon to see the province’s site-specific material flags, address and listed contact details. Calgary’s cardboard guide uses the City’s operational address list. In Nova Scotia, search the exact material listed at each Enviro-Depot, then open its official record and map. Halifax and Dartmouth have separate place filters. Check with the depot about hours, item condition and quantities before travelling."
+      "note": "Try electronics across Nova Scotia and choose the used paint bar to find places that list both. Remove a material to see other combinations. B.C. includes a manually reviewed selection of Lower Mainland Return-It locations, including Langley and Walnut Grove. Check the operator’s listing before travelling."
     },
-    "task_label": "Find recycling depots by material in Manitoba, Calgary and Nova Scotia"
+    "task_label": "Find Recycling Depots That Take Several Items"
   },
   {
     "id": "programshelf",
@@ -21857,14 +21932,19 @@
     "id": "pipepulse",
     "url": "/pipepulse/",
     "title": "Pipe Pulse",
-    "description": "Compare monthly Canadian oil pipeline throughput, product mix and reported capacity for Trans Mountain and Keystone.",
+    "description": "See how Canadian crude oil leaves by pipeline, rail and ship. Compare monthly Trans Mountain and Keystone flows, products and capacity.",
     "category": "explorers",
     "tags": [
       "pipelines",
       "energy",
       "oil",
       "Canada",
-      "historical data"
+      "historical data",
+      "crude oil exports",
+      "oil by rail",
+      "marine exports",
+      "Keystone",
+      "Trans Mountain"
     ],
     "icon": "activity",
     "source": "https://github.com/jsdyer/pipepulse",
@@ -21872,7 +21952,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Historical Canada Energy Regulator oil pipeline CSVs report monthly flows by point and product and capacity at specific scopes.",
+      "detail": "Weekly checks cover CER pipeline CSVs. Selected national export shares and September rail figures come from separately dated CER publications.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -21896,15 +21976,19 @@
       ]
     },
     "readme": {
-      "note": "Choose two reporting points and compare the same month and product. September 2026 has a reported zero for Burnaby heavy oil and a missing refined-product row at Sumas. Keystone utilization uses a complete point-wide flow and a single reported available capacity. Download the matching source rows or select a retained edition to revisit a comparison."
+      "note": "Start with 100 exported barrels. Highlight rail, ship or pipeline to see how the national mix changed in three selected years. Open a September to compare all Canadian rail exports with one Keystone crossing in Manitoba. For other months, use the pipeline explorer to inspect flows, capacity and individual product rows."
     },
     "sync_manifest": true,
-    "task_label": "Compare Historical Canadian Oil Pipeline Throughput",
+    "task_label": "Compare Canadian Oil Exports by Pipeline, Rail and Ship",
     "project_sitemap": true,
     "use_cases": [
       {
-        "title": "Compare Trans Mountain deliveries by product in September 2026",
-        "path": "trans-mountain-deliveries/"
+        "path": "oil-by-rail/",
+        "title": "Compare Canadian crude oil exports by pipeline, rail and ship"
+      },
+      {
+        "path": "trans-mountain-deliveries/",
+        "title": "Compare Trans Mountain deliveries by product in September 2026"
       }
     ],
     "dataset": {

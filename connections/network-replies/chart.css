@@ -1,0 +1,17 @@
+#nr-grid {display:grid;grid-template-columns:minmax(15rem,2fr) minmax(0,3fr);gap:1.2rem;align-items:start}
+#nr-grid h2 {font-size:1.35rem;margin:.25rem 0}
+#nr-grid p {margin:.5rem 0 1rem}
+#nr-list {max-height:31rem;overflow:auto;padding:.25rem}
+#nr-list button {display:block;width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;background:#fffefa;color:#162e2c;border:1px solid #b3c4bd;border-radius:.3rem;margin-bottom:.4rem;padding:.65rem}
+#nr-list button[aria-pressed=true] {background:#e0f1eb;border-color:#175647;box-shadow:inset 4px 0 #175647}
+#nr-list strong {float:right;margin-left:.5rem}
+#nr-list span {display:block;background:#d5dfdc;margin-top:.4rem}
+#nr-list i {display:block;height:.55rem;background:#217469}
+#nr-detail {background:#fffefa;color:#182e28;border-top:4px solid #246959;padding:1rem;min-width:0}
+#nr-detail a {color:#105c56;text-decoration:underline}
+#nr-detail select,#nr-date {width:100%;max-width:100%;padding:.55rem}
+#nr-detail label,#nr-date-label {display:block;font-weight:bold;margin:.8rem 0 .3rem}
+#nr-detail ol {padding-left:1.5rem}
+#nr-detail li {margin:.45rem 0}
+#nr-date {max-width:27rem}
+@media(max-width:44rem){#nr-grid{grid-template-columns:1fr}#nr-list{max-height:12rem}}

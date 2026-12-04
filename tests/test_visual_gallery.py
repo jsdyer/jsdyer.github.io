@@ -36,6 +36,7 @@ class GalleryTests(unittest.TestCase):
             tree = ET.parse(stage/'sitemap-pages.xml')
             pages = {e.findtext('s:loc', namespaces=ns):e for e in tree.findall('s:url', ns)}
             self.assertIn(gallery.ORIGIN+'/topics/', pages)
+            self.assertTrue(any(i['item']['url'].startswith(gallery.ORIGIN+'/connections/network-replies/') for i in items))
             page = pages[schema['url']]
             self.assertEqual(page.findtext('s:lastmod', namespaces=ns), schema['dateModified'])
             self.assertEqual([e.text for e in page.findall('i:image/i:loc', ns)], info['images'])

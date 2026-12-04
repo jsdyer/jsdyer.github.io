@@ -1,6 +1,6 @@
 # Visual gallery
 
-Edit `data/visual-gallery.json` and update its editorial date when the collection changes. Choose three distinct featured cards. Link each preview to a registered browser tool and open the illustrated selection whenever possible. Check links after source changes. The build renders all cards as ordinary links. Filters share a canonical page.
+Edit `data/visual-gallery.json` and update its editorial date when the collection changes. Choose three distinct featured cards. Link each preview to a registered browser tool or public data connection and open the illustrated selection whenever possible. Check links after source changes. The build renders all cards as ordinary links. Filters share a canonical page.
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
@@ -90,3 +90,15 @@ Use the linked examples in Chromium in light mode at double device resolution. F
 - For Maple Label open the drinks question at 880 CSS pixels wide. Capture from the top of the question through 14 pixels below `.choices` and pad with #fffdf7.
 - For SARA Atlas capture `.comparison` at 800 CSS pixels wide. Resize to 720 pixels wide and keep the top 450 pixels.
 - For Atlas Canada capture `#route-card` at 1040 CSS pixels wide and pad with #faf9ed.
+
+### Oil transport, internet networks, beach samples and recycling
+
+Use Chromium in light mode at double device resolution. Open the linked selections. Fit each capture inside 720 × 450 on white unless specified below.
+
+- For Pipe Pulse use a 1100 × 1000 viewport and capture the barrel comparison with all modes visible.
+- For the network comparison capture `#nr-grid` at 1100 CSS pixels wide and pad with #f7f6ef. The example uses the December 4, 2026 directory.
+- For Beach Sheet capture the Campbell Point `.panel` at 830 CSS pixels wide and pad with #fffdf7.
+- For Route Archaeologist capture `.replay` at 840 CSS pixels wide. Resize to 720 pixels wide and keep the first 450 pixels.
+- For Depot Finder capture `#overlap` at 835 CSS pixels wide and pad with #f6f7f2.
+- For FediFootprint capture the worldwide software rankings in `.board` at 860 CSS pixels wide. Resize to 720 pixels wide and keep the first 450 pixels.
+- For Package Pulse capture `#history` at 940 CSS pixels wide with 2016 selected.

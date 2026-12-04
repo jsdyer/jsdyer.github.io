@@ -1,0 +1,66 @@
+[
+  {
+    "id": "oil-exports-modes",
+    "topic": "Canadian crude oil exports",
+    "title": "Where would 100 barrels go?",
+    "fact": "For every 100 barrels of Canadian crude oil exported in 2025, roughly 85 went by pipeline, 13 by ship and two by rail.",
+    "method": "Read the rounded national export shares in Figure 5. A pipeline can also carry oil to a marine terminal before export.",
+    "question": "About how many of every 100 barrels of Canadian crude exports went by rail in 2025?",
+    "answer": "2",
+    "options": [
+      "85",
+      "15",
+      "13",
+      "2"
+    ],
+    "evidence": [
+      {
+        "label": "Pipeline",
+        "value": "85%"
+      },
+      {
+        "label": "Marine",
+        "value": "13%"
+      },
+      {
+        "label": "Rail",
+        "value": "2%"
+      }
+    ],
+    "record": "https://coolcode.ca/pipepulse/oil-by-rail/#barrels",
+    "source": "https://www.cer-rec.gc.ca/en/data-analysis/facilities-we-regulate/canadas-pipeline-system/2026/crude-oil/",
+    "publisher": "Canada Energy Regulator",
+    "snapshot": "Reviewed December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/pipepulse/d17c4a9ccc0cab4a4f03cd501c45aac7de54a787/web/export-examples.json"
+  },
+  {
+    "id": "oil-exports-september",
+    "topic": "Canadian crude oil exports",
+    "title": "Two Septembers on the railway",
+    "fact": "Canada exported 92,018 barrels of crude oil per day by rail in September 2026, down about 71% from September 2019.",
+    "method": "Divide the change in the two September daily averages by the September 2019 average. The two months alone cannot explain the change.",
+    "question": "How much lower was the September daily average for Canadian crude exports by rail in 2026 than in 2019?",
+    "answer": "About 71%",
+    "options": [
+      "About 90%",
+      "About 71%",
+      "About 29%",
+      "About 7%"
+    ],
+    "evidence": [
+      {
+        "label": "September 2019",
+        "value": "319,594 barrels/day"
+      },
+      {
+        "label": "September 2026",
+        "value": "92,018 barrels/day"
+      }
+    ],
+    "record": "https://coolcode.ca/pipepulse/oil-by-rail/#sep-2026",
+    "source": "https://www.cer-rec.gc.ca/en/data-analysis/energy-commodities/crude-oil-petroleum-products/statistics/canadian-crude-oil-exports-rail-monthly-data.html",
+    "publisher": "Canada Energy Regulator",
+    "snapshot": "Reviewed December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/pipepulse/d17c4a9ccc0cab4a4f03cd501c45aac7de54a787/web/export-examples.json"
+  }
+]
