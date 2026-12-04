@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
+    "govtrackercensus",
     "lmiatrail",
-    "restroomreach",
-    "researchgrants"
+    "restroomreach"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,18 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "govtrackercensus",
+      "group": "internet",
+      "href": "/govtrackercensus/history/#kind=service&value=Google+Analytics&from=2026-11-22T13:48:07Z&to=2026-12-02T07:02:36Z&site=ns-legislature",
+      "project": "Gov Tracker Census · Canada",
+      "title": "Did a homepage stop contacting Google Analytics?",
+      "description": "Compare the same homepages across visits. A question mark means the visit was unavailable. Open a cell to inspect the evidence.",
+      "action": "Compare homepage visits",
+      "alt": "Google Analytics appeared on three homepages on December 1 and two on December 2. The Nova Scotia Legislature visit was unavailable on the second date.",
+      "image": "govtrackercensus.webp",
+      "kind": "time"
+    },
     {
       "id": "lmiatrail",
       "group": "public-records",

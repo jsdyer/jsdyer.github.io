@@ -8294,7 +8294,7 @@
   {
     "id": "federal-property-atlas",
     "title": "Federal Property Atlas",
-    "description": "Explore federal parcels, buildings and custodians in BC and Nova Scotia. Compare property numbers with housing and sale files, heritage designations and contaminated sites.",
+    "description": "Explore BC and Nova Scotia federal parcels, buildings and custodians. Browse Canadian housing and sale listings by province or territory and compare shared property numbers.",
     "category": "places",
     "tags": [
       "property",
@@ -8335,9 +8335,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454."
+      "note": "Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454."
     },
-    "task_label": "Federal Land and Buildings Map",
+    "task_label": "Explore Federal Land, Buildings and Housing Listings",
     "project_sitemap": true,
     "use_cases": [
       {
@@ -9097,7 +9097,7 @@
   {
     "id": "surplus-crown",
     "title": "Surplus Crown",
-    "description": "Track federal sale listings and housing sites, compare them with federal parcels, and chart Nova Scotia land disposals and contract prices by fiscal year.",
+    "description": "Browse federal housing sites and sale listings by province or territory. Compare BC and Nova Scotia parcels and chart Nova Scotia disposal prices by fiscal year.",
     "category": "places",
     "tags": [
       "surplus",
@@ -9141,7 +9141,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Port Moody Postal Station with its federal directory parcel to inspect the buildings alongside the housing stage. Open Public land over time to inspect Nova Scotia disposal counts, median prices and $1 entries by fiscal year. A missing listing has no confirmed sale outcome."
+      "note": "Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Compare Port Moody Postal Station with its federal directory parcel to inspect the buildings alongside the housing stage. Open Public land over time to inspect Nova Scotia disposal counts, median prices and $1 entries by fiscal year. A missing listing has no confirmed sale outcome."
     },
     "task_label": "Public Land Sales, Listings and Price History",
     "use_cases": [
@@ -10263,7 +10263,7 @@
   {
     "id": "govtrackercensus",
     "title": "Gov Tracker Census",
-    "description": "Who else does a government homepage contact? Compare observed requests, scripts and cookies across a fixed public website sample.",
+    "description": "Compare Adobe, Google, other domains and cookies across saved Canadian government homepage visits. Open individual requests and see how missing scans affect the comparison.",
     "category": "security",
     "tags": [
       "govtrackercensus",
@@ -10272,7 +10272,10 @@
       "history",
       "Adobe",
       "Google Analytics",
-      "tag manager"
+      "tag manager",
+      "cookies",
+      "government websites",
+      "privacy"
     ],
     "icon": "history",
     "url": "/govtrackercensus/",
@@ -10304,10 +10307,17 @@
       ]
     },
     "readme": {
-      "note": "Try Adobe or Google Analytics to see matching homepages in the selected snapshot. Select a service bar to filter institutions, then open a homepage to inspect hosts, requests and cookies. Choose a domain to see which other pages requested it. A third-party request is not proof of tracking. Unavailable scans stay visibly unavailable."
+      "note": "Open Compare dates to follow Google Analytics, Adobe, a domain or a cookie across saved visits. Check how many homepages were available both times. Choose an institution to compare what appeared on each date, or open a chart cell for the recorded requests. A request alone cannot establish tracking."
     },
     "sync_manifest": true,
-    "task_label": "Government Homepage Cookie and Request Comparison"
+    "task_label": "Compare Government Website Cookies and Requests Over Time",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "history/",
+        "title": "Compare government homepage requests across two checks"
+      }
+    ]
   },
   {
     "id": "contractpatterns",

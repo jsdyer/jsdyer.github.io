@@ -1,0 +1,70 @@
+[
+  {
+    "id": "homepage-requests-tags",
+    "topic": "Government homepage requests",
+    "title": "Two ways to count Google requests",
+    "fact": "On December 2, 2026, six of 12 observed government homepages matched a Google tag signature. Two matched the separate Google Analytics signature.",
+    "method": "Count each successfully observed homepage once per matching service signature. Three of the 15 pages could not be observed. Matches include attempted requests. They cannot establish what a provider retained or what happens after signing in.",
+    "question": "How many of the 12 observed homepages matched the Google Analytics signature on December 2?",
+    "answer": "2",
+    "options": [
+      "6",
+      "15",
+      "12",
+      "2"
+    ],
+    "evidence": [
+      {
+        "label": "Successful observations",
+        "value": "12"
+      },
+      {
+        "label": "Google tag matches",
+        "value": "6"
+      },
+      {
+        "label": "Google Analytics matches",
+        "value": "Nova Scotia Archives, Nova Scotia Museum"
+      }
+    ],
+    "record": "https://coolcode.ca/govtrackercensus/history/#kind=service&value=Google+Analytics&from=2026-12-01T11%3A32%3A41Z&to=2026-12-02T07%3A02%3A36Z&site=ns-archives",
+    "source": "https://coolcode.ca/govtrackercensus/history/",
+    "publisher": "CoolCode browser observations",
+    "snapshot": "Public homepages · December 2, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/govtrackercensus/f5a716871efed3f5ea914d59b05653c1ffbc4b62/data/current.json"
+  },
+  {
+    "id": "homepage-requests-adobe",
+    "topic": "Government homepage requests",
+    "title": "Adobe requests on three public homepages",
+    "fact": "The December 2, 2026 check matched Adobe data collection requests on Canada.ca, Statistics Canada and the Canada Border Services Agency homepage.",
+    "method": "Count each successfully observed homepage once per matching service signature. Three of the 15 pages could not be observed. Matches include attempted requests. They cannot establish what a provider retained or what happens after signing in.",
+    "question": "Which homepage matched the Adobe data collection signature alongside Canada.ca and Statistics Canada?",
+    "answer": "Canada Border Services Agency",
+    "options": [
+      "BC Parks",
+      "Nova Scotia Archives",
+      "Canada Border Services Agency",
+      "Bank of Canada"
+    ],
+    "evidence": [
+      {
+        "label": "Canada.ca",
+        "value": "Adobe data collection request observed"
+      },
+      {
+        "label": "Statistics Canada",
+        "value": "Adobe data collection request observed"
+      },
+      {
+        "label": "Canada Border Services Agency",
+        "value": "Adobe data collection request observed"
+      }
+    ],
+    "record": "https://coolcode.ca/govtrackercensus/history/#kind=service&value=Adobe+data+collection&from=2026-12-01T11%3A32%3A41Z&to=2026-12-02T07%3A02%3A36Z&site=canada",
+    "source": "https://coolcode.ca/govtrackercensus/history/",
+    "publisher": "CoolCode browser observations",
+    "snapshot": "Public homepages · December 2, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/govtrackercensus/f5a716871efed3f5ea914d59b05653c1ffbc4b62/data/current.json"
+  }
+]

@@ -46,10 +46,10 @@ class SearchFilesTests(unittest.TestCase):
             page = (root / "topics/local/index.html").read_text()
             self.assertIn('<a href="/example/records/sample/">Read the record</a>', page)
             self.assertIn('<a href="/example/records/">All records</a>', page)
-            item["selection"] = "?place=ns-19&month=2024-11#history"
+            item["selection"] = "?place=ns-19&time=12:30#history"
             config.write_text(json.dumps(topics))
             write_topics(root / "preset", [tool], root)
-            self.assertIn('/records/sample/?place=ns-19&amp;month=2024-11#history"',
+            self.assertIn('/records/sample/?place=ns-19&amp;time=12:30#history"',
                           (root / "preset/topics/local/index.html").read_text())
             for bad in ('//another.example/', '../escape', '#x" onclick="alert(1)', None):
                 item["selection"] = bad

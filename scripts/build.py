@@ -537,7 +537,7 @@ def write_topics(stage, tools, root):
             if "selection" in item:
                 # Keep interactive selections on the existing canonical tool page.
                 selection = item["selection"]
-                require(isinstance(selection, str) and re.fullmatch(r"[?#][a-zA-Z0-9_=&+.#-]+", selection),
+                require(isinstance(selection, str) and re.fullmatch(r"[?#][a-zA-Z0-9_=&+.#:-]+", selection),
                         f"{slug}: invalid preset for {tool['id']}")
                 destination += selection
             reading = ""

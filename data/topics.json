@@ -127,6 +127,13 @@
         "example": "internet-promotion/"
       },
       {
+        "tool": "govtrackercensus",
+        "label": "Did a government page stop contacting Google Analytics?",
+        "help": "The count fell from three pages to two. Open the question mark for the Nova Scotia Legislature and compare the pages that loaded on both dates.",
+        "example": "history/",
+        "selection": "#kind=service&value=Google+Analytics&from=2026-12-01T11:32:41Z&to=2026-12-02T07:02:36Z&site=ns-legislature"
+      },
+      {
         "tool": "tariffxray",
         "label": "What does the TELUS 3 Gbps wholesale rate mean?",
         "help": "Read the published speed band for BC and Alberta. The access charge is one input for a wholesale customer. Your retail bill covers a different service.",
@@ -1226,6 +1233,13 @@
         "example": "results/dalhousie-engineering/"
       },
       {
+        "tool": "govtrackercensus",
+        "label": "Which public homepages contacted Adobe?",
+        "help": "Compare two browser checks and open Canada.ca to inspect the requests. The checks cover public pages without signing in.",
+        "example": "history/",
+        "selection": "#kind=service&value=Adobe+data+collection&from=2026-12-01T11:32:41Z&to=2026-12-02T07:02:36Z&site=canada"
+      },
+      {
         "tool": "sameflight",
         "label": "What did the agency order for passengers on AC186?",
         "help": "Read the three decisions for the same Vancouver departure. One decision appears twice in the public export.",
@@ -1435,6 +1449,13 @@
         "label": "Which properties also appear in housing listings?",
         "help": "Try Port Moody Postal Station. Compare the federal property number, land area and housing proposal. A proposal can cover only part of a larger holding.",
         "example": "compare/"
+      },
+      {
+        "tool": "federal-property-atlas",
+        "label": "Why does this Brandon property have two names?",
+        "help": "Compare a housing proposal and a sale listing under federal property number 12455. The $2.9 million figure is an asking price.",
+        "example": "compare/",
+        "selection": "?region=MB&property=12455"
       },
       {
         "tool": "surplus-crown",

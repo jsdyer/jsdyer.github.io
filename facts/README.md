@@ -29,6 +29,8 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Money services registrations | `python3 facts/miners/msb.py --check` with optional `--checkout PATH` to Registration Check. |
 | Langley business licences | `python3 facts/miners/langley.py --check` with optional `--checkout PATH` to Langley Trades. |
 | Nova Scotia police reports | `python3 facts/miners/police-reports.py --check` with optional `--checkout PATH` to Violation Sheet. |
+| Government homepage requests | `python3 facts/miners/homepage-requests.py --check` with optional `--checkout PATH` to Gov Tracker Census. |
+| Federal land listings | `python3 facts/miners/land-listings.py --check` with optional `--checkout PATH` to Surplus Crown. |
 | Population by age | `python3 facts/miners/ages.py --check` with optional `--checkout PATH` to Census Lens. |
 | Airport traffic | `python3 facts/miners/airports.py --check` with optional `--checkout PATH` to Terminal Pulse. |
 | Canada.ca traffic | Run `python3 facts/miners/canada-ca.py --check`. The saved input contains the group, label and raw monthly counts for selected rows from the December 4 Canada.ca Pulse edition. For a new period, save a new dated extract from `/canadaanalytics/data/pulse.json`, retain the original source fields and review the periods, wording, links and quiz choices. |

@@ -68,3 +68,7 @@ Capture both cards from the linked pages in Chromium at double device resolution
 - For Research Grants use a 550 CSS pixel viewport and capture the first `.card` on the Chen project page. Fit the whole card inside 720 × 450 on white so both years remain visible.
 - For Restroom Reach select Metro Vancouver and capture the regional map at 738 × 430. Fit the entire map into 720 × 450 on white. Keep the scale and the attribution to OpenStreetMap contributors, OpenFreeMap and OpenMapTiles.
 - For Violation Sheet open the linked Langley Township property crime chart at 760 × 1700 CSS pixels in light mode. Scroll to the top and capture 712 × 445 starting 24 pixels from the left and 12 pixels above `#measure`. Resize to 720 × 450.
+
+### Government homepage requests
+
+Open the linked Google Analytics comparison. Use the November 22 through December 2, 2026 visits in UTC. Capture the top of `#matrix` in light mode with all six dates visible. Keep the caption, the successful visit counts and the question mark for the Nova Scotia Legislature. Resize to 720 pixels wide and crop the first 450 pixels.

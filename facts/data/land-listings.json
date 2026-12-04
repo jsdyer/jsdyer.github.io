@@ -1,0 +1,125 @@
+[
+  {
+    "id": "land-listings-ontario",
+    "topic": "Federal land listings",
+    "title": "Where were the housing listings?",
+    "fact": "Ontario accounted for 46 of the 89 federal housing land records in the December 2, 2026 Surplus Crown file.",
+    "method": "Count land bank rows by province. Exclude federal sale listings and Nova Scotia disposals. A record can describe land for a proposal. It does not count homes built.",
+    "question": "Which province accounted for more than half of the 89 housing land records in this edition?",
+    "answer": "Ontario",
+    "options": [
+      "Quebec",
+      "Alberta",
+      "Nova Scotia",
+      "Ontario"
+    ],
+    "evidence": [
+      {
+        "label": "All housing records",
+        "value": "89"
+      },
+      {
+        "label": "Ontario",
+        "value": "46"
+      },
+      {
+        "label": "Nova Scotia",
+        "value": "12"
+      },
+      {
+        "label": "Quebec",
+        "value": "11"
+      },
+      {
+        "label": "Alberta",
+        "value": "9"
+      }
+    ],
+    "record": "https://coolcode.ca/surplus-crown/?province=Ontario",
+    "source": "https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/public-lands-homes/bank-mapping-tool.html",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Surplus Crown · December 2, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/surplus-crown/496cd6e39b2e50d0e3383043d463c55b23c78e77/data/CA.json.gz"
+  },
+  {
+    "id": "land-listings-brandon",
+    "topic": "Federal land listings",
+    "title": "Two names for a Brandon property",
+    "fact": "Federal property 12455 in Brandon appeared in both a housing land file and a $2.9 million sale listing in the December 2, 2026 snapshot.",
+    "method": "Match the province and federal property number. The asking price does not establish a sale. The housing proposal may cover only part of the property.",
+    "question": "In which city did property 12455 appear in both the housing and sale files?",
+    "answer": "Brandon",
+    "options": [
+      "Saskatoon",
+      "Brandon",
+      "Regina",
+      "Winnipeg"
+    ],
+    "evidence": [
+      {
+        "label": "Sale listing",
+        "value": "1039 Princess Avenue",
+        "url": "https://open.canada.ca/data/en/dataset/e7a3accb-d419-4d8a-b612-0a601ba4540c"
+      },
+      {
+        "label": "Land bank",
+        "value": "GC Site - Brandon"
+      },
+      {
+        "label": "Property number",
+        "value": "12455"
+      }
+    ],
+    "record": "https://coolcode.ca/federal-property-atlas/compare/?region=MB&property=12455",
+    "source": "https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/public-lands-homes/bank-mapping-tool.html",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Surplus Crown · December 2, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/surplus-crown/496cd6e39b2e50d0e3383043d463c55b23c78e77/data/CA.json.gz"
+  },
+  {
+    "id": "land-listings-tremblay",
+    "topic": "Federal land listings",
+    "title": "Six Ottawa listings share one property number",
+    "fact": "Six housing land listings on Tremblay Road in Ottawa shared federal property number 16686 in the December 2, 2026 file.",
+    "method": "Group housing records by province and published federal property number. A single property can contain several proposed sites.",
+    "question": "How many Ottawa housing listings shared property number 16686 in this edition?",
+    "answer": "6",
+    "options": [
+      "12",
+      "2",
+      "6",
+      "1"
+    ],
+    "evidence": [
+      {
+        "label": "470 Tremblay Road, Site 1",
+        "value": "16686"
+      },
+      {
+        "label": "470 Tremblay Road, Site 2",
+        "value": "16686"
+      },
+      {
+        "label": "470 Tremblay Road, Site 3",
+        "value": "16686"
+      },
+      {
+        "label": "470 Tremblay Road, Site 4",
+        "value": "16686"
+      },
+      {
+        "label": "470 Tremblay Road, Site 6",
+        "value": "16686"
+      },
+      {
+        "label": "599 Tremblay Road",
+        "value": "16686"
+      }
+    ],
+    "record": "https://coolcode.ca/federal-property-atlas/compare/?region=ON&property=16686",
+    "source": "https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/public-lands-homes/bank-mapping-tool.html",
+    "publisher": "Public Services and Procurement Canada",
+    "snapshot": "Surplus Crown · December 2, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/surplus-crown/496cd6e39b2e50d0e3383043d463c55b23c78e77/data/CA.json.gz"
+  }
+]
