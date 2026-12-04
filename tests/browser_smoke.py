@@ -20,6 +20,7 @@ from retro_browser import check_retro
 from facts_browser import check_facts
 from curiosity_browser import check_curiosity
 from shelves_browser import check_shelves
+from factbar_browser import check_factbar
 from discovery_browser import check_discovery
 from personal_browser import check_personal
 from detours_browser import check_detours
@@ -188,11 +189,13 @@ def main():
             check_home_preview(browser, url)
             check_personal(browser, url)
             check_discovery(browser, url)
+            check_factbar(browser, url)
             check_shelves(browser, url)
             check_detours(browser, url)
             check_fact_postcards(browser, url)
             check_community(browser, url)
-            check_webring(browser, url)
+            if (ROOT / "dist/v2/webring/index.html").exists():
+                check_webring(browser, url)
             check_indie(browser, url)
             check_beacon_storage(browser, url)
             check_beacon_viewer(browser, url)

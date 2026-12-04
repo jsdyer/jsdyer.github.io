@@ -4,15 +4,20 @@ The hub build publishes the alternate landing page at `/v2/`. It opens on **Hali
 
 Anyone with a preview address can open it. Each preview route carries `noindex,nofollow,noarchive`. Keep those routes out of the public homepage, navigation, directory listings and sitemaps. Older links such as `/v2/?view=orbit` open the corresponding exhibit in browsers with JavaScript.
 
-The [community preview](community-preview.md) lets readers try discussions linked to the current visual.
+## Optional community features
 
-The Community directory opens the public directory. Forum opens the separate discussion preview. The expandable topic guides use the titles and routes from `data/topics.json`. Light is the first-visit default. A visitor’s saved choice takes precedence.
+The forum and webring are paused independently in `data/preview-features.json`. To restore either preview, set its boolean to `true`, rebuild, run the browser checks and publish through the normal hub workflow. The build omits disabled routes, navigation and related prompts. Source files and any previous browser-local choices remain intact. Enabling the forum restores a local demonstration. Public posting would require a separate moderation decision.
+
+Keep optional HTML inside matching `<!-- optional:forum -->` or `<!-- optional:webring -->` and `<!-- endoptional -->` comments. An optional `<!-- otherwise -->` separates fallback content. Do not nest these blocks.
+
+The Community directory opens the public directory. The expandable topic guides use the titles and routes from `data/topics.json`. Light is the first-visit default. A visitor’s saved choice takes precedence.
 
 ## Features shared with the original homepage
 
 * [The original layout](/v1/) keeps the Slackware monitor and full catalogue. See [maintenance notes](original-homepage.md) before switching the root page. The preview already reserves `#workbench` for the directory, `#install` for installation links and `#run` for the terminal example. Old category fragments select the corresponding browser tools.
 * Edit `data/preview-questions.json` for the four rotating links. Each entry uses a catalogue ID, an existing example path and a short question. The first four work without scripts. With scripts, the selection advances daily in UTC or when a reader asks for more.
 * The two latest Field Notes come from the existing public feed. Installable projects and their requirements come from the catalogue.
+* The top fact bar on the homepage and exhibits shares the original curated selection from `facts/discovery-ids.json`, evidence in `facts/data/` and settings in `data/tool-layout.json`. It changes on load or on request. Dismissing it lasts for the current page.
 * Both search boxes also search facts, Field Notes and community listings. The browser downloads the shared index on demand and matches locally. The tool filters and printed tool results remain independent.
 * Run the normal hub build, integration checks and browser suite before publishing. No additional refresh job is needed.
 
@@ -44,8 +49,7 @@ homepage stays at its original address during the trial.
 * The weekly pick cycles through the community directory one entry per subject
   at a time. The browser advances the selection on Monday at midnight UTC.
   Editing the directory can change the order. No scheduled job is needed.
-* Polls share votes between V2 and its forum in one browser profile. The totals
-  are local. Clear preview data in the forum to reset them.
+* Poll choices stay in the current browser. Visitors may open a prefilled email and decide whether to send it. There is no shared vote count.
 * [Counter setup](../services/preview-counter/README.md) describes the cached
   aggregate and dated offline fallback. Catalogue and fact totals come from
   each build.

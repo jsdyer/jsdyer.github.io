@@ -5,7 +5,8 @@ from playwright.sync_api import expect
 
 
 def check_community(browser, base):
-    check_polls(browser, base)
+    if not check_polls(browser, base):
+        return
     context = browser.new_context(viewport={"width": 320, "height": 800})
     page = context.new_page()
     errors, requests = [], []
@@ -139,6 +140,18 @@ def check_polls(browser, base):
         expect(featured.locator(".cc-poll-status")).to_contain_text("0 local votes")
         featured.get_by_role("button", name="Personal homepages").click()
         expect(featured.locator(".cc-poll-status")).to_contain_text("1 local vote")
+        email = featured.get_by_role("link", name="Share my pick by email")
+        assert "Personal%20homepages" in email.get_attribute("href")
+        if not page.locator("#discuss-view").count():
+            expect(page.locator('a[href*="/v2/community/"]')).to_have_count(0)
+            featured.get_by_role("button", name="Message boards").click()
+            assert "Message%20boards" in email.get_attribute("href")
+            page.reload()
+            expect(featured.locator('[aria-pressed=true]')).to_contain_text("Message boards")
+            featured.get_by_role("button", name="Withdraw vote").click()
+            expect(email).to_have_count(0)
+            assert not writes and not errors
+            return False
         href = featured.get_by_role("link", name="Discuss this poll").get_attribute("href")
         board = context.new_page()
         board.goto(base + href)
@@ -176,5 +189,6 @@ def check_polls(browser, base):
         expect(featured.locator(".cc-poll-status")).to_contain_text("0 local votes")
         assert not errors, errors
         assert not writes, writes
+        return True
     finally:
         context.close()

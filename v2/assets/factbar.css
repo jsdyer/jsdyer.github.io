@@ -1,0 +1,33 @@
+.factbar {
+  display:grid; grid-template-columns:auto 1fr auto auto; gap:.6rem .9rem;
+  align-items:center; padding:.6rem .85rem; overflow-wrap:anywhere;
+  background:#17382f; color:#f9fbf4; font:.91rem/1.45 var(--body);
+}
+.factbar-home,.factbar strong { color:#d3efa6; font-weight:700 }
+.factbar-proof { text-decoration:none }
+.factbar-proof u,.factbar-source { display:inline-block; margin-left:.35rem; text-underline-offset:.18em; font-weight:600 }
+.factbar a:hover { text-decoration:underline }
+.factbar button {
+  background:transparent; color:inherit; border:1px solid #98b7a7; border-radius:1.4rem;
+  padding:.4rem .8rem; min-height:38px; font:600 .87rem/1 var(--body); cursor:pointer;
+}
+.factbar button:hover { background:#35594a }
+.factbar .factbar-hide { grid-column:4; border:0; padding:0; width:38px; font-size:1.35rem }
+.factbar :focus-visible { outline:3px solid #ffcc68; outline-offset:2px }
+[data-mode=dark] .factbar { background:#1b332e; border-bottom:1px solid var(--rule) }
+[data-mode=classic] .factbar { background:#ffffe4; color:#141426; box-shadow:var(--inset) }
+[data-mode=classic] .factbar :is(.factbar-home,strong,.factbar-source,u) { color:#000078 }
+[data-mode=classic] .factbar button { background:var(--chrome); border:1px solid; border-color:white #333 #333 white; box-shadow:var(--outset); border-radius:0 }
+[data-mode=classic] .factbar button:active { box-shadow:var(--inset) }
+[data-mode=classic] .factbar :focus-visible { outline-color:#000078 }
+@media(max-width:740px) {
+  .factbar { grid-template-columns:minmax(0,1fr) auto auto; gap:.35rem; padding:.45rem .65rem .65rem }
+  .factbar-story { grid-row:2; grid-column:1 / -1 }
+  .factbar .factbar-hide { grid-column:3 }
+}
+@media(max-width:380px) {
+  .factbar-home { font-size:.82rem }
+  .factbar-home span { display:none }
+  .factbar .factbar-next { padding-inline:.5rem }
+}
+@media print { .factbar { display:none } }

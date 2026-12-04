@@ -14,6 +14,7 @@
 .cc-poll button:focus-visible{outline:3px solid var(--accent,#a65016);outline-offset:2px}
 .cc-poll .cc-poll-undo{border:0;padding:0 .1rem;min-height:32px;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:.2em;font:inherit;font-size:.87rem;cursor:pointer}
 .cc-poll .cc-poll-undo[hidden]{display:none}
+.cc-poll-email:not([hidden]){display:block;width:fit-content;margin:.35rem 0;font-weight:650}
 .cc-poll-discuss{display:inline-block;font-weight:650;text-decoration:underline;text-underline-offset:.2em}
 @media print{
   .cc-poll .cc-poll-choices button{display:flex!important;background:white!important;color:black!important;border:1px solid #888}

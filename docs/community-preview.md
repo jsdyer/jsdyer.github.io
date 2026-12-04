@@ -1,5 +1,7 @@
 # Trying the community board
 
+This preview is optional. Enable `forum` in `data/preview-features.json` and rebuild before following these instructions. See [homepage settings](homepage-preview.md).
+
 Open [the board](https://coolcode.ca/v2/community/) from the [V2 preview](homepage-preview.md).
 Anyone with the address can open the demo. Keep its links inside V2, retain
 `noindex,nofollow,noarchive`, and leave it out of the public catalogue and sitemaps.

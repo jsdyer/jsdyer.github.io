@@ -56,6 +56,10 @@
       previous?.focus();
     };
     box.append(note, choices, status, undo);
+    if (poll.id === featured.id) {
+      note.textContent = 'Your choice stays in this browser. To let Jeffrey know, you can email it after voting.';
+      box.append(el('a', 'Share my pick by email', 'cc-poll-email'));
+    }
     paint(box);
     return box;
   }
@@ -72,6 +76,13 @@
       (picked ? '1 local vote. Pick another to change it.' : '0 local votes. Pick an answer.') +
       (memory.has(id) ? ' Storage unavailable. This change lasts only on this page.' : '');
     box.querySelector('.cc-poll-undo').hidden = !picked;
+    const email = box.querySelector('.cc-poll-email');
+    if (email) {
+      email.hidden = !picked;
+      if (picked) email.href = 'mailto:jeffrey@coolcode.ca?subject=CoolCode%20poll&body=' +
+        encodeURIComponent('My pick for CoolCode is ' + choice + '.');
+      else email.removeAttribute('href');
+    }
   }
   function refresh(id) {
     for (const box of document.querySelectorAll('[data-ballot]')) {
@@ -84,8 +95,11 @@
   addEventListener('pageshow', () => refresh());
   window.coolCodePolls = {featured, ballot, reset};
   for (const mount of document.querySelectorAll('[data-featured-poll]')) {
-    const link = el('a', 'Discuss this poll →', 'cc-poll-discuss');
-    link.href = '/v2/community/#thread-poll';
-    mount.append(el('p', featured.title, 'cc-poll-title'), ballot(featured), link);
+    mount.append(el('p', featured.title, 'cc-poll-title'), ballot(featured));
+    if (document.getElementById('discuss-view')) {
+      const link = el('a', 'Discuss this poll →', 'cc-poll-discuss');
+      link.href = '/v2/community/#thread-poll';
+      mount.append(link);
+    }
   }
 })();

@@ -40,6 +40,8 @@ def check_print(browser, base):
         assert page.pdf(format="Letter").startswith(b"%PDF")
         assert not page.locator("[data-paper-label]").count()
 
+        if not page.locator("#discuss-view").count():
+            return
         page.goto(base + "/v2/community/")
         page.locator("#join").click()
         draft = page.locator("details[open] textarea").first

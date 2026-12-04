@@ -1,7 +1,7 @@
 """Build the portable preview directory from CoolCode's existing public catalogue."""
 from hashlib import sha256
 from directory_notes import context, read_notes, static_details
-import curiosity, preview_shelves, preview_discovery
+import curiosity, preview_shelves, preview_discovery, preview_features, preview_factbar
 import personal_preview, personal_thanks, personal_detours, personal_postcards
 import json
 import re
@@ -101,7 +101,8 @@ def initial_card(item, topics):
 <p>{escape(item["intro"])}</p>{static_details(item)}</li>'''
 
 
-def write_home_preview(stage, root, categories, catalogue):
+def write_home_preview(stage, root, categories, catalogue, *, features=None):
+    flags = preview_features.settings(root) if features is None else features
     notes = read_notes(root, catalogue)
     tools = [extract(item, notes.get(item["id"])) for item in catalogue]
     topics = {item["id"]: item["title"] for item in categories}
@@ -146,6 +147,7 @@ def write_home_preview(stage, root, categories, catalogue):
         return filename
 
     page = page.replace("{{DISCOVERY_INDEX}}", save_versioned("discovery.json", preview_discovery.build(root)))
+    page = page.replace("{{FACT_BAR}}", preview_factbar.build(root, save_versioned))
     covers = []
     for key, item in curiosity.EXHIBITS.items():
         name = f"cab-{key}.svg"
@@ -159,7 +161,8 @@ def write_home_preview(stage, root, categories, catalogue):
     for key, value in personal_preview.build(root, preview, catalogue, save_versioned).items():
         page = page.replace("{{" + key + "}}", value)
 
-    write_community(preview, root, tools, EXHIBITS, save_versioned)
+    if flags["forum"]:
+        write_community(preview, root, tools, EXHIBITS, save_versioned)
 
     def version_asset(match):
         name = match.group("name")
@@ -229,4 +232,5 @@ def write_home_preview(stage, root, categories, catalogue):
         (folder / "index.html").write_text(html, encoding="utf-8")
     for section in (personal_thanks, personal_detours, personal_postcards):
         section.write(stage, root)
+    preview_features.apply(preview, flags)
     add_preview_controls(preview, root, save_versioned)

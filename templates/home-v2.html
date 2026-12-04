@@ -24,6 +24,8 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/home.css">
   <link rel="stylesheet" href="./assets/personal.css">
+  <link rel="stylesheet" href="./assets/factbar.css">
+  <script type="module" src="./assets/factbar.js"></script>
   <link rel="stylesheet" href="./assets/desk.css">
   {{EXHIBIT_STYLES}}
 {{VISUAL_STYLE}}
@@ -49,12 +51,13 @@
   <div class="frame">
     <header class="mast">
       <a class="brand" href="#top" aria-label="CoolCode.ca homepage preview"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><a href="/v2/community/">Forum</a><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a><a href="/v2/site-map/">Site map</a></nav>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/v2/community/">Forum</a><!-- endoptional --><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a><a href="/v2/site-map/">Site map</a></nav>
       <span class="visibility">Unlisted preview</span>
     </header>
+    {{FACT_BAR}}
     <main id="main">
       <div class="trial-strip"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png 1x, /v2/link/buttons/work@2x.png 2x"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture>
-        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">Picture club</a><a href="/v2/webring/">Webring</a><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a></nav></div>
+        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">Picture club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a></nav></div>
       <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <a class="byline" href="#jeffrey">{{TAGLINE}}</a>
@@ -205,9 +208,9 @@
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
       </section>
-      <div class="conversation"><span>Have a question or an idea?</span>
-        <a id="discuss-view" href="/v2/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a>
-        <button type="button" data-print>Print visual</button><small>Community preview · Saved in this browser</small></div>
+      <div class="conversation"><!-- optional:forum --><span>Have a question or an idea?</span>
+        <a id="discuss-view" href="/v2/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a><!-- otherwise --><a href="/report/">Suggest an idea or correction</a><!-- endoptional -->
+        <button type="button" data-print>Print visual</button><!-- optional:forum --><small>Community preview · Saved in this browser</small><!-- endoptional --></div>
       <section id="homelab" class="home-shelf" aria-labelledby="questions-title" data-no-print>
         <header><h2 id="questions-title">Start with a question</h2><button type="button" id="more-questions" aria-controls="example-questions" hidden>Four more questions ↻</button></header>
         <ul id="example-questions" aria-live="polite" aria-atomic="true">{{QUESTIONS}}</ul>
@@ -261,10 +264,13 @@
             </div>
             <a href="/v2/link/">Browse the full 88 × 31 wall →</a>
           </section>
-          <section class="retro-card ring-card"><h3>Canadian Webring</h3>
+          <!-- optional:webring --><section class="retro-card ring-card"><h3>Canadian Webring</h3>
             <p>Take a trip around six CoolCode projects. Try the ring before we invite other Canadian sites.</p>
             <div class="retro-links"><a href="/v2/webring/">Take a spin →</a><a href="/v2/webring/#join">How to join</a></div>
-          </section>
+          </section><!-- otherwise --><section class="retro-card"><h3>The original homepage</h3>
+            <p>Miss the big Slackware monitor? The original layout still has it, along with the full, up-to-date tool list.</p>
+            <div class="retro-links"><a href="/v1/">Visit V1 →</a><a href="/v2/?mode=classic">Try Classic mode</a></div>
+          </section><!-- endoptional -->
         </div>
         <section class="picture-strip" aria-label="Lighthouse workshop">
           <a href="/v2/beacons/"><img loading="lazy" width="640" height="400" src="/v2/beacons/sample.svg" alt="A striped lighthouse overlooking a sailboat at sunset"></a>

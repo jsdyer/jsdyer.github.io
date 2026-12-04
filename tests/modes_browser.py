@@ -47,7 +47,12 @@ def check_modes(browser, base):
                 menu = page.locator(".visual-picker label").bounding_box()
                 assert abs(tab["y"] - menu["y"]) < 1, (mode, gutter, tab, menu)
                 assert abs(tab["height"] - menu["height"]) < 1, (mode, gutter, tab, menu)
-        for path in ("community", "news", "link", "webring", "site-map"):
+        paths = ["news", "link", "site-map"]
+        if page.locator("#discuss-view").count():
+            paths.append("community")
+        if page.locator('.ring-card').count():
+            paths.append("webring")
+        for path in paths:
             page.goto(f"{base}/v2/{path}/")
             expect(root).to_have_attribute("data-mode", "dark")
             choose("Classic")
