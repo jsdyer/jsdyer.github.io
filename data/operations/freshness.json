@@ -1453,6 +1453,30 @@
         ],
         "label": "Toronto data retrieved",
         "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/lastrefill/hamilton-status.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "label": "Hamilton retrieved",
+        "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/lastrefill/ottawa-status.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "label": "Ottawa retrieved",
+        "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/lastrefill/toronto-washrooms-status.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "label": "Toronto washrooms retrieved",
+        "precision": "date"
       }
     ]
   },

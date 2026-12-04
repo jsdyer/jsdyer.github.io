@@ -1951,7 +1951,7 @@
   {
     "id": "ministersays",
     "title": "What the Minister Was Prepared to Say",
-    "description": "Compare Question Period notes and the issues they address.",
+    "description": "Track phrases in Canadian Question Period briefing notes by date and institution. Compare prepared answers side by side and follow the same words into House debates.",
     "category": "explorers",
     "tags": [
       "question",
@@ -1959,7 +1959,15 @@
       "minister",
       "cabinet",
       "talking",
-      "points"
+      "points",
+      "Question Period notes",
+      "prepared responses",
+      "briefing notes",
+      "Hansard",
+      "phrase trends",
+      "tariffs",
+      "housing",
+      "French"
     ],
     "icon": "mic-vocal",
     "url": "/ministersays/",
@@ -1968,7 +1976,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Federal departments publish bilingual Question Period notes with prepared ministerial responses.",
+      "detail": "Daily builds use the federal bilingual Question Period notes export. Trends group notes by date received. Departments can redact material and coverage varies.",
       "probes": [
         {
           "url": "https://coolcode.ca/ministersays/data/manifest.json",
@@ -1997,10 +2005,28 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Select two notes to compare their prepared questions, responses and background, including the source’s redactions. These are briefing preparations, so do not read the comparison as a transcript of what a minister actually said."
+      "note": "Try tariffs and trade around March 4, 2025, or enter your own phrases in English or French. Pick a year, month or institution to read the matching notes. Compare the earliest and latest wording side by side, then follow the same English words into Hansard Lines to check what MPs said. A prepared response alone cannot tell you what was said in the House."
     },
     "sync_manifest": true,
-    "task_label": "Question Period Briefing Note Comparison"
+    "task_label": "Track Phrases in Question Period Briefing Notes",
+    "result_directory": {
+      "path": "phrases/",
+      "title": "Phrase comparisons in ministerial briefing notes"
+    },
+    "use_cases": [
+      {
+        "path": "phrases/tariffs/",
+        "title": "Compare tariffs and trade in briefing notes and House debates"
+      },
+      {
+        "path": "phrases/housing/",
+        "title": "Trace housing language in prepared responses"
+      },
+      {
+        "path": "phrases/logement/",
+        "title": "Explore French briefing notes about housing"
+      }
+    ]
   },
   {
     "id": "wrongdoings",
@@ -5821,7 +5847,7 @@
   {
     "id": "spillledger",
     "title": "Spill Ledger",
-    "description": "Follow marine pollution incidents across six provinces and Nunavut through claims, offers and recoveries.",
+    "description": "Follow marine pollution claims, offers and recoveries across six provinces and Nunavut. Compare reported places with federal inventory sites.",
     "category": "disclosures",
     "tags": [
       "coast",
@@ -5835,7 +5861,9 @@
       "New Brunswick",
       "Quebec",
       "Ontario",
-      "Nunavut"
+      "Nunavut",
+      "contaminated sites",
+      "marine pollution"
     ],
     "icon": "file-check-2",
     "url": "/spillledger/",
@@ -5874,7 +5902,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The June 2015 Farley Mowat incident in Shelburne has separate claims by the town and the Canadian Coast Guard. Open its incident record to compare each claimant’s submission and offer alongside the shared recovery entry. Browse the other multi-claimant incidents or compare recoveries across cases."
+      "note": "Open Shared places to compare marine incidents with federal inventory sites. In Lunenburg, the Fund describes the 2021 Primo case as “No spill”, while Railway Wharf already has a fiscal entry in 2005–06. A shared name cannot identify the source of contamination. The June 2015 Farley Mowat incident in Shelburne has separate claims by the town and the Canadian Coast Guard. Open its incident record to compare each claimant’s submission and offer alongside the shared recovery entry. Browse the other multi-claimant incidents or compare recoveries across cases."
     },
     "task_label": "Canadian Marine Pollution Claims",
     "result_directory": {
@@ -5885,7 +5913,13 @@
       "title": "Canadian marine pollution claims in the 2023–24 report",
       "file": "data/edition.json",
       "format": "JSON"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "shared-places/",
+        "title": "Compare marine claims and contaminated sites in the same place"
+      }
+    ]
   },
   {
     "id": "pantryprices",
@@ -5983,7 +6017,7 @@
   {
     "id": "bridgeledger",
     "title": "Bridge Ledger",
-    "description": "Look up historical Nova Scotia bridge inspections and compare dated ratings on the same scale.",
+    "description": "Find the MacKay and Macdonald bridges in Halifax, distinguish nearby ramps and compare historical Nova Scotia road structure inspections.",
     "category": "disclosures",
     "tags": [
       "Nova Scotia",
@@ -5992,7 +6026,11 @@
       "bridges",
       "inspections",
       "FOIPOP",
-      "public works"
+      "public works",
+      "MacKay Bridge",
+      "Macdonald Bridge",
+      "Halifax Harbour",
+      "Dartmouth"
     ],
     "icon": "landmark",
     "url": "/bridgeledger/",
@@ -6001,7 +6039,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Two provincial information releases record bridge inspection dates, types and ratings. The NS Structures Database supplies locations by structure ID.",
+      "detail": "Public Works releases supply dated inspections in Halifax and Annapolis counties. The provincial registry supplies locations. Two separate Halifax Harbour Bridges profiles have histories without ratings.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6016,8 +6054,8 @@
             ],
             "unit": "inspection records"
           },
-          "value": "2026-11-24",
-          "count": 1619
+          "value": "2026-12-04",
+          "count": 1654
         },
         {
           "label": "Release years",
@@ -6034,13 +6072,27 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Anderson Brook Bridge in Annapolis County received a general rating of Good on April 22, 2020 and Fair on April 26, 2023. Its detailed inspections use a separate scale. The place link comes from a unique match on the provincial structure ID."
+      "note": "Search MacKay to see the harbour crossing alongside two distinct road structures. Only the Barrington Street structure and the exit ramp have ratings here. Search Macdonald or Old Bridge for the other harbour crossing. For a comparison, Anderson Brook Bridge in Annapolis County received a general rating of Good on April 22, 2020 and Fair on April 26, 2023. Its detailed inspections use a separate scale. The place link comes from a unique match on the provincial structure ID."
     },
-    "task_label": "Nova Scotia Bridge Inspection History",
+    "task_label": "Nova Scotia Bridge Inspections and Halifax Harbour Crossings",
     "result_directory": {
       "path": "bridges/",
       "title": "Nova Scotia bridge inspection histories by structure"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "bridges/mackay/",
+        "title": "A. Murray MacKay Bridge and its approaches"
+      },
+      {
+        "path": "bridges/macdonald/",
+        "title": "Angus L. Macdonald Bridge across Halifax Harbour"
+      },
+      {
+        "path": "bridges/hfx451/",
+        "title": "Barrington Street structure HFX451"
+      }
+    ]
   },
   {
     "id": "libraryworkbench",
@@ -7700,7 +7752,7 @@
   {
     "id": "sameflight",
     "title": "Same Flight",
-    "description": "Search Canadian air complaint decisions by flight, route and year. Compare orders on the same departure and see when decisions were completed.",
+    "description": "See what happened to air travel complaints on the same flight. Compare dismissals, compensation, expense reimbursement and refund orders by decision number.",
     "category": "explorers",
     "tags": [
       "airlines",
@@ -7754,18 +7806,32 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the newest reported flight or the newest departure with several decisions. For example, Air Canada AC186 from Vancouver to Toronto on May 1, 2025 has three decisions and four order rows. Compare the flight date with the decision completion dates, then filter by issue or remedy."
+      "note": "Open Air Canada AC186 from Vancouver to Toronto on May 1, 2025. All three decisions show dismissals. The agency lists one decision twice with the same public details, giving four rows. Try WestJet WS1877 to see how one decision can order payment and also dismiss an item."
     },
-    "task_label": "Air Passenger Decisions by Flight",
+    "task_label": "Air Complaint Outcomes by Flight",
     "result_directory": {
       "path": "departures/",
-      "title": "Air complaint departures and decision dates by flight year"
-    }
+      "title": "Air travel complaint decisions by departure year"
+    },
+    "use_cases": [
+      {
+        "path": "departures/ac186-2025-05-01/",
+        "title": "AC186 from Vancouver to Toronto · three dismissals"
+      },
+      {
+        "path": "departures/ws1877-2024-01-27/",
+        "title": "WS1877 · decisions with payment orders"
+      },
+      {
+        "path": "departures/f81100-2024-01-27/",
+        "title": "F81100 · compare different decisions on one departure"
+      }
+    ]
   },
   {
     "id": "lastrefill",
     "title": "Last Refill",
-    "description": "Find gaps between mapped water stops along a private GPX route in Vancouver or Toronto. Check city boundaries, seasonal operation and posted closures.",
+    "description": "Search drinking fountains and washrooms in Vancouver, Toronto, Hamilton and Ottawa. Compare refill gaps along a private GPX track or try a city example.",
     "category": "places",
     "tags": [
       "Vancouver",
@@ -7776,7 +7842,10 @@
       "Toronto",
       "Ontario",
       "drinking fountains",
-      "bottle filling"
+      "bottle filling",
+      "Hamilton",
+      "Ottawa",
+      "refill gaps"
     ],
     "icon": "route",
     "url": "/lastrefill/",
@@ -7785,7 +7854,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Vancouver supplies fountains, washrooms and bikeways. Toronto supplies seasonal park fountains and bottle fillers with dated status reports. Each city has a separate coverage boundary.",
+      "detail": "Municipal inventories include Vancouver seasons, Toronto park water and washroom postings, Hamilton bottle fillers and Ottawa indoor and outdoor fountains. Ottawa has no washroom layer. Check source dates and local access.",
       "cadence": "Daily",
       "probes": [
         {
@@ -7800,7 +7869,7 @@
             ],
             "unit": "mapped facilities"
           },
-          "value": "2026-12-03",
+          "value": "2026-12-04",
           "count": 439
         },
         {
@@ -7857,15 +7926,82 @@
             "dates",
             "fountains"
           ],
-          "value": "2026-12-03"
+          "value": "2026-12-04"
+        },
+        {
+          "label": "Hamilton retrieved",
+          "url": "https://coolcode.ca/lastrefill/hamilton-status.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "fountains"
+            ],
+            "unit": "fountains"
+          },
+          "value": "2026-12-04",
+          "count": 157
+        },
+        {
+          "label": "Ottawa retrieved",
+          "url": "https://coolcode.ca/lastrefill/ottawa-status.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "fountains"
+            ],
+            "unit": "fountains"
+          },
+          "value": "2026-12-04",
+          "count": 112
+        },
+        {
+          "label": "Toronto washrooms retrieved",
+          "url": "https://coolcode.ca/lastrefill/toronto-washrooms-status.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "washrooms"
+            ],
+            "unit": "washrooms"
+          },
+          "value": "2026-12-04",
+          "count": 355
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose the city before opening a GPX. Toronto has seasonal park fountains and bottle fillers. Compare the dated open flags with the full inventory along the illustrative Esplanade line. A summer status can persist into winter. On the Vancouver English Bay ride, compare posted year-round fountains with all mapped seasons. The Second Beach pool-deck fountain appears in the second view. Open a GPX to see distances along your own track, washroom hours and the kilometres where Vancouver’s municipal coverage ends."
+      "note": "Try Hamilton’s Bayfront Park example at 200 metres. Open the ranked refill gaps, then switch to reported bottle fillers and see which stretch grows. In Ottawa compare year-round stops with outdoor fountains. Many indoor stops depend on building hours. Toronto pairs seasonal park water postings with washrooms, and Vancouver’s English Bay example shows how winter schedules change the options. Browse each city by street or park without a file, or open a private GPX to measure covered sections. Washrooms never shorten a refill gap."
     },
-    "task_label": "Vancouver and Toronto Drinking Fountains Along a GPX Route"
+    "task_label": "Drinking Fountains and Washrooms Along Canadian City Routes",
+    "result_directory": {
+      "path": "cities/",
+      "title": "Municipal drinking fountains and washrooms"
+    },
+    "use_cases": [
+      {
+        "path": "cities/hamilton/",
+        "title": "Hamilton municipal water stops"
+      },
+      {
+        "path": "cities/ottawa/",
+        "title": "Ottawa municipal water stops"
+      },
+      {
+        "path": "cities/toronto/",
+        "title": "Toronto municipal water stops"
+      },
+      {
+        "path": "cities/vancouver/",
+        "title": "Vancouver municipal water stops"
+      }
+    ]
   },
   {
     "id": "metermath",
@@ -8113,7 +8249,7 @@
   {
     "id": "federal-property-atlas",
     "title": "Federal Property Atlas",
-    "description": "Locate federal parcels by community, custodian and legal interest. Inspect building area and follow a property into the federal heritage and contaminated-sites records.",
+    "description": "Explore federal parcels, buildings and custodians in BC and Nova Scotia. Compare property numbers with housing and sale files, heritage designations and contaminated sites.",
     "category": "places",
     "tags": [
       "property",
@@ -8121,7 +8257,9 @@
       "real estate",
       "heritage",
       "BC",
-      "Nova Scotia"
+      "Nova Scotia",
+      "federal property number",
+      "housing sites"
     ],
     "icon": "map",
     "url": "/federal-property-atlas/",
@@ -8152,9 +8290,16 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Fisgard in British Columbia and open property 17454. The March 2026 heritage directory links this property to a national historic site, a classified federal heritage building and a heritage lighthouse."
+      "note": "Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454."
     },
-    "task_label": "Federal Land and Buildings Map"
+    "task_label": "Federal Land and Buildings Map",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "compare/",
+        "title": "Match federal property numbers to housing land listings"
+      }
+    ]
   },
   {
     "id": "inflation-basket",
@@ -8844,7 +8989,9 @@
       "Canada",
       "remediation",
       "groundwater",
-      "federal inventory"
+      "federal inventory",
+      "marine claims",
+      "shared places"
     ],
     "icon": "layers",
     "url": "/toxic-ground/",
@@ -8875,7 +9022,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Port Hope to see how spending changed while the reported management step stayed the same. At Giant Mine in Yellowknife, compare the recorded contaminants by medium. Choose a regional guide for local examples or search all of Canada. The annual chart combines reporting organizations and the table preserves their individual rows."
+      "note": "Use the marine claims comparison to see where Spill Ledger and the federal inventory name the same place. A matching site links back to the relevant cases, with partial location matches labelled separately. The records do not establish a common cause. Open Port Hope to see how spending changed while the reported management step stayed the same. At Giant Mine in Yellowknife, compare the recorded contaminants by medium. Choose a regional guide for local examples or search all of Canada. The annual chart combines reporting organizations and the table preserves their individual rows."
     },
     "task_label": "Federal Contaminated Site Spending and Cleanup History",
     "use_cases": [
@@ -8905,7 +9052,7 @@
   {
     "id": "surplus-crown",
     "title": "Surplus Crown",
-    "description": "Chart Nova Scotia land disposals and contract prices by fiscal year. Track federal sale listings and housing land-bank stages across saved checks, then open individual records.",
+    "description": "Track federal sale listings and housing sites, compare them with federal parcels, and chart Nova Scotia land disposals and contract prices by fiscal year.",
     "category": "places",
     "tags": [
       "surplus",
@@ -8916,7 +9063,9 @@
       "contract prices",
       "land sales",
       "fiscal year",
-      "public land"
+      "public land",
+      "federal property number",
+      "housing sites"
     ],
     "icon": "building-2",
     "url": "/surplus-crown/",
@@ -8947,7 +9096,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Public land over time and select a Nova Scotia fiscal year to inspect the files behind each bar. Compare disposal counts, median prices and $1 entries, or narrow the chart to a location such as Halifax. Federal charts use dates when we checked the files. A listing that disappears has no confirmed sale outcome."
+      "note": "Compare Port Moody Postal Station with its federal directory parcel to inspect the buildings alongside the housing stage. Open Public land over time to inspect Nova Scotia disposal counts, median prices and $1 entries by fiscal year. A missing listing has no confirmed sale outcome."
     },
     "task_label": "Public Land Sales, Listings and Price History",
     "use_cases": [
@@ -9165,7 +9314,7 @@
   },
   {
     "title": "Grid Dark",
-    "description": "Compare storm power updates with internet measurements in Nova Scotia and BC. Inspect hourly counts, changes from the previous week and gaps in coverage.",
+    "description": "See how internet measurements changed during storms in Nova Scotia and BC. Compare each hour with a typical hour the week before and inspect utility reports.",
     "category": "liminal-tools",
     "icon": "activity",
     "tags": [
@@ -9208,9 +9357,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the November 2026 Nova Scotia example to see why 88 hours are shaded. Choose an hour to inspect its source coverage and reproduce the percentage. Switch to raw block counts or compare routing visibility. During Fiona, the lowest measured probing hour reached 46.0% of its reference median."
+      "note": "Choose the Nova Scotia 97.7% example. A typical hour the week before had 1,669 groups of internet addresses replying to tests. The selected hour had 1,630. That is 39 fewer groups, a 2.3% drop. Compare this with Hurricane Fiona or inspect a grey gap to see why an hour has no reading."
     },
-    "task_label": "Storm Power Restoration and Internet Disruptions"
+    "task_label": "Compare Hourly Internet Reachability and Storm Power Reports"
   },
   {
     "id": "gc-subdomain-watch",

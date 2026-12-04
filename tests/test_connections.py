@@ -42,6 +42,25 @@ class Connections(unittest.TestCase):
                 for _, path in item['tools']:
                     self.assertIn(item['href'], [a['href'] for a in incoming[path.split('/')[1]]])
 
+    def test_project_comparisons_link_both_tools_without_copying_pages(self):
+        tools = json.loads((ROOT / 'data/tools.json').read_text())
+        by_url = {t['url']: t for t in tools}
+        related = connections.related(ROOT)
+        with tempfile.TemporaryDirectory() as folder:
+            stage = Path(folder)
+            connections.write_connections(stage, ROOT, tools)
+            hub = (stage / 'connections/index.html').read_text()
+            for item in connections.comparisons(ROOT):
+                if 'slug' in item:
+                    continue
+                href = item['href']
+                self.assertIn(f'href="{href}"', hub)
+                self.assertFalse((stage / href.strip('/')).exists())
+                for _, path in item['tools']:
+                    self.assertIn(href, [a['href'] for a in related[path.strip('/')]])
+                    if href.startswith(path):
+                        self.assertIn(href, [path+c['path'] for c in by_url[path]['use_cases']])
+
     def test_unknown_tool_cannot_be_published(self):
         with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(ValueError, 'catalogue paths'):
             connections.write_connections(Path(folder), ROOT, [])

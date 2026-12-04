@@ -9,8 +9,9 @@ from urllib.parse import quote, urlsplit
 ORIGIN = 'https://coolcode.ca'
 BASE = '/connections/'
 TITLE = 'Explore Canadian public data across tools'
-INTRO = ('Follow a charity from its tax return to federal awards, compare bus timing with rain, '
-         'or trace a Halifax street through maps and directories. Each guide explains which records line up.')
+INTRO = ('Trace a federal property by number, explore marine claims and cleanup sites in the same town, '
+         'or compare briefing notes with House debates. Each guide explains what connects the records '
+         'and what you can conclude from the match.')
 
 
 def guides(root):
@@ -26,9 +27,26 @@ def guides(root):
     return items
 
 
+def comparisons(root):
+    """Include comparisons published in the participating projects, at their canonical URLs."""
+    path = root / 'connections/projects.json'
+    projects = json.loads(path.read_text()) if path.exists() else []
+    seen = set()
+    for item in projects:
+        href = item['href']
+        if (href in seen or 'slug' in item or not all(isinstance(item.get(k), str) and item[k].strip()
+                for k in ('type', 'question', 'description', 'link'))):
+            raise ValueError(f'Invalid or duplicate project comparison {href}')
+        seen.add(href)
+        if (not re.fullmatch(r'/[a-z0-9-]+/(?:[a-z0-9-]+/)+', href)
+                or not any(href.startswith(url) for _, url in item['tools'])):
+            raise ValueError(f'Invalid project comparison path {href}')
+    return projects + guides(root)
+
+
 def related(root):
     links = {}
-    for item in guides(root):
+    for item in comparisons(root):
         for _, path in item['tools']:
             links.setdefault(urlsplit(path).path.strip('/'), []).append(dict(label=item['question'], href=item['href']))
     return links
@@ -76,7 +94,7 @@ def listing(pairs):
 
 def write_connections(stage, root, tools):
     valid = {t['url'] for t in tools if t['access'] == 'browser'}
-    items = guides(root)
+    items = comparisons(root)
     if not items:
         return
     folder = stage / 'connections'
@@ -86,7 +104,14 @@ def write_connections(stage, root, tools):
         pairs = item['tools']
         paths = {urlsplit(path).path for _, path in pairs if path.startswith('/') and not path.startswith('//')}
         if len(paths) != len(pairs) or len(paths) < 2 or not paths <= valid:
-            raise ValueError(f'Check catalogue paths for {item["slug"]}: {paths - valid}')
+            raise ValueError(f'Check catalogue paths for {item["href"]}: {paths - valid}')
+        names = ' + '.join(e(name) for name, _ in pairs)
+        kind = f'<p class="kind">{e(item["type"])}</p>'
+        question = e(item['question'])
+        cards.append(f'<article>{kind}<h2><a href="{item["href"]}">{question}</a></h2>'
+                     f'<p>{e(item["description"])}</p><small>{names}</small></article>')
+        if 'slug' not in item:
+            continue  # The project owns its page, data, refresh and sitemap.
         source = root / 'connections' / item['slug']
         target = folder / item['slug']
         target.mkdir()
@@ -101,11 +126,6 @@ def write_connections(stage, root, tools):
         version = sha256((target / 'app.js').read_bytes()).hexdigest()[:12]
         script = f'<script defer src="/assets/connection-answer.js"></script><script defer src="app.js?v={version}"></script>'
         links = ' · '.join(f'<a href="{e(path)}">{e(name)}</a>' for name, path in pairs)
-        names = ' + '.join(e(name) for name, _ in pairs)
-        kind = f'<p class="kind">{e(item["type"])}</p>'
-        question = e(item['question'])
-        cards.append(f'<article>{kind}<h2><a href="{item["href"]}">{question}</a></h2>'
-                     f'<p>{e(item["description"])}</p><small>{names}</small></article>')
         body = f'''{kind}<h1>{question}</h1><p class="lead">{e(item["intro"])}</p>
 <nav class="sources" aria-label="Participating tools">{links}</nav>
 <div id="comparison-answer" role="status" aria-atomic="true" hidden></div>

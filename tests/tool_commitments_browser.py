@@ -28,7 +28,7 @@ def check_tool_commitments(browser, built):
             return route.fulfill(path=built / "archive-shelf/index.html", content_type="text/html")
         if path == "/bankrates/?saved=1":
             return route.fulfill(body='<script src="/assets/tool-metrics.js"></script><h1>Saved</h1>', content_type="text/html")
-        if path in ("/bankrates/", "/bankrates/example/", "/report/", "/sunledger/", "/sunledger/cities/", "/granttrail/"):
+        if path in ("/bankrates/", "/bankrates/example/", "/report/", "/sunledger/", "/sunledger/cities/", "/granttrail/", "/surplus-crown/"):
             return route.fulfill(body=(
                 '<!doctype html><meta charset="utf-8"><script src="/assets/tool-metrics.js"></script>'
                 '<script>if(location.pathname==="/bankrates/")history.replaceState(null,"","?default=1")</script>'
@@ -89,6 +89,8 @@ def check_tool_commitments(browser, built):
     page.goto("https://coolcode.ca/bankrates/?saved=1")
     assert page.locator('cc-notice').is_visible()
     assert "/assets/examples/bankrates.json" not in requests
+    page.goto("https://coolcode.ca/surplus-crown/")
+    assert page.locator('cc-discovery a[href="/federal-property-atlas/compare/"]').is_visible()
     page.goto("https://coolcode.ca/granttrail/")
     guide = page.locator('cc-discovery a[href="/connections/charity-funding/"]')
     assert guide.is_visible()

@@ -1,0 +1,26 @@
+[
+  {
+    "type": "Match by federal property number",
+    "question": "Which federal properties also appear in the housing land bank?",
+    "description": "Open the same property in both inventories. Compare the building or land record with its housing listing. A listing alone does not establish a sale.",
+    "link": "Compare federal property and housing records",
+    "href": "/federal-property-atlas/compare/",
+    "tools": [["Federal Property Atlas", "/federal-property-atlas/"], ["Surplus Crown", "/surplus-crown/"]]
+  },
+  {
+    "type": "Explore the same place",
+    "question": "Where do marine pollution claims and contaminated sites appear together?",
+    "description": "Pick a place and inspect both sets of records. A shared place name gives you somewhere to look. Establishing a link to a specific incident requires separate evidence.",
+    "link": "Explore spills and contaminated sites by place",
+    "href": "/spillledger/shared-places/",
+    "tools": [["Spill Ledger", "/spillledger/"], ["Toxic Ground", "/toxic-ground/"]]
+  },
+  {
+    "type": "Compare language",
+    "question": "Did the same words appear in briefing notes and House debates?",
+    "description": "Start with tariffs and trade. Trace the wording officials prepared for Question Period, then follow the phrases into Hansard to see what MPs actually said. A prepared response may never have been spoken.",
+    "link": "Compare prepared wording with House debates",
+    "href": "/ministersays/phrases/tariffs/",
+    "tools": [["Minister Says", "/ministersays/"], ["Hansard Lines", "/hansardlines/"]]
+  }
+]

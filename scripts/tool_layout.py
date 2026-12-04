@@ -67,9 +67,9 @@ def write_layout(stage, root, tools):
         return code + "+"
 
     by_id = {t["id"]: t for t in tools}
-    settings["connections"] = [[item["slug"], item["link"],
+    settings["connections"] = [[item["href"], item["link"],
                                 [ids.index(path.split("/")[1]) for _, path in item["tools"]]]
-                               for item in connections.guides(root)]
+                               for item in connections.comparisons(root)]
     settings["dates"] = [packed_date(by_id[key]) for key in ids]
     # Send only the current tool's examples. Never include visitor input in the URL.
     examples = stage / "assets/examples"

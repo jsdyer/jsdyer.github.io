@@ -132,8 +132,8 @@
     story.textContent = 'Try it · ' + story.textContent + ' →';
     bar.append(story);
   }
-  for (const [slug, label] of guides) {
-    const guide = link({label:label + ' →', href:'/connections/' + slug + '/'});
+  for (const [href, label] of guides) {
+    const guide = link({label:label + ' →', href});
     guide.className = 'announcement';
     bar.append(guide);
   }

@@ -396,7 +396,9 @@ def render_entry(tool, access, changes=None, related=()):
     brand_name = escape(tool.get("brand_name", tool["title"]))
     brand = f'<small class="tool-brand">{brand_name}</small>' if label != brand_name else ""
     cases = use_case_links(tool) if access == "browser" else ""
-    cases += "".join(f'<p><a href="{escape(link["href"])}">{escape(link["label"])}</a></p>' for link in related)
+    listed = {tool["url"] + case["path"] for case in tool.get("use_cases", [])}
+    cases += "".join(f'<p><a href="{escape(link["href"])}">{escape(link["label"])}</a></p>'
+                     for link in related if link["href"] not in listed)
     arrow = "↗" if destination.startswith("https:") else "→"
     return (f'                <li data-tool data-tool-id="{tid}" data-access="{access}" data-keywords="{tags}">'
             f'<span class="tool-icon" data-icon="{icon}" aria-hidden="true"></span><div class="tool-entry">'
@@ -691,7 +693,7 @@ def build(root=ROOT):
         result_template = (root / "templates/results.html").read_text(encoding="utf-8")
         repositories = json.loads((root / "data/operations/repositories.json").read_text(encoding="utf-8"))
         comparison_links = ''.join(f'<li><a href="{item["href"]}">{escape(item["question"])}</a></li>'
-                                   for item in connections.guides(root))
+                                   for item in connections.comparisons(root))
         result_template = result_template.replace("{{CONNECTION_LINKS}}", comparison_links)
         result_template = result_template.replace("{{RESULT_SCHEDULES}}", render_result_schedules(tools, repositories))
         (result_dir / "index.html").write_text(result_template.replace("{{RESULTS}}", "\n".join(result_sections)), encoding="utf-8")

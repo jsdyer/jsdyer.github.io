@@ -23,3 +23,7 @@ test on the deployed domain or proxy the existing public paths locally.
 Push to main for the normal Pages deployment. Check /connections/, the relevant
 tool links and /sitemap-pages.xml after deployment. There is no separate
 repository, service registration or watchdog schedule for these guides.
+
+## Comparisons hosted by a participating tool
+
+Add a record in `projects.json` with the canonical project URL, the participating catalogue paths and a short explanation of the evidence that connects them. Register that destination in the owning project's sitemap and catalogue examples. The hub lists it alongside the local guides, links both tools to it and leaves the page and refresh in its home repository. Use a shared identifier where available. Label geographic or wording comparisons explicitly.
