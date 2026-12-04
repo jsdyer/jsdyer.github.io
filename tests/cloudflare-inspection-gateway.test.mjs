@@ -13,3 +13,24 @@ test('report replay verifies ID membership and preserves issued/removed chronolo
 test('arbitrary report IDs cannot trigger a direct source detail request',async t=>{let calls=0;mock(t,async()=>new Response(calls++===0?initial:search));await assert.rejects(()=>upstream(plan('report?q=Any&id=999')),e=>e.status===404);assert.equal(calls,2);});
 test('changed source markup and source redirects fail closed',async t=>{mock(t,async()=>new Response('captcha'));await assert.rejects(()=>upstream(plan('search?q=Any')),e=>e.code==='inspection_source_changed');mock(t,async()=>new Response('',{status:302,headers:{Location:'https://elsewhere.example/'}}));await assert.rejects(()=>upstream(plan('search?q=Any')),e=>e.code==='inspection_source_unavailable');});
 test('a missing remedy cannot silently drop a finding',()=>assert.throws(()=>parse(report.replace('<span class="LabelInspectionHeader">Remedy</span>',''),'123')));
+
+test('shared report IDs preserve listings, count before the cap and still allow report lookup',async t=>{
+  const row=search.slice(search.indexOf('<tr'));
+  const header=search.slice(0,search.indexOf('<tr')).replace('>1</span>','>201</span>');
+  const many=header+row+Array.from({length:199},(_,i)=>row.replace('Id1=123','Id1='+(1000+i))).join('')+
+    row.replace('Main Street','Other town');
+  let calls=0;
+  mock(t,async()=>new Response([initial,many,initial,many,report][calls++]));
+  const data=await upstream(plan('search?q=food'));
+  assert.equal(data.total,201);
+  assert.equal(data.establishments.length,200);
+  assert.equal(data.truncated,true);
+  assert.equal(data.establishments[0].shared_report,true);
+  assert.equal(data.establishments[1].shared_report,undefined);
+  assert.equal((await upstream(plan('report?q=food&id=123'))).report.address,'Main Street');
+});
+test('a missing listing still fails even when other listings share a report',async t=>{
+  let calls=0;
+  mock(t,async()=>new Response(calls++===0?initial:search.replace('>1</span>','>3</span>')+search.slice(search.indexOf('<tr'))));
+  await assert.rejects(()=>upstream(plan('search?q=food')),e=>e.code==='inspection_source_changed');
+});

@@ -12,10 +12,25 @@ const checks = [
   {name: 'Visitor API and D1', url: SERVICE + '/health', valid: body => JSON.parse(body)?.ok === true},
 ];
 
-export async function runChecks(signal, request = fetch) {
-  return Promise.all(checks.map(async ({name, url, valid}) => {
+// Only the scheduled runner should spend the provincial lookup budget.
+const inspection = {
+  name: 'Inspection Trail provincial search',
+  url: SERVICE + '/api/inspectiontrail/search?q=food&mode=search',
+  seconds: 40,
+  valid(body) {
+    const data = JSON.parse(body)?.data;
+    return Number.isInteger(data?.total) && data.total > 0 && !!data.source_updated &&
+      Array.isArray(data.establishments) && data.establishments.length === Math.min(200, data.total) &&
+      data.truncated === (data.total > 200) &&
+      data.establishments.every(row => /^\d+$/.test(row.id) && !!row.name && typeof row.address === 'string');
+  },
+};
+
+export async function runChecks(signal, request = fetch, {includeInspection = false} = {}) {
+  const selected = includeInspection ? [...checks, inspection] : checks;
+  return Promise.all(selected.map(async ({name, url, valid, seconds = 12}) => {
     const start = performance.now();
-    const timeout = AbortSignal.timeout(12000);
+    const timeout = AbortSignal.timeout(seconds * 1000);
     let status = null, detail;
     try {
       const response = await request(url, {signal: AbortSignal.any([timeout, signal]), method: 'GET',
@@ -29,7 +44,7 @@ export async function runChecks(signal, request = fetch) {
       }
     } catch {
       if (signal.aborted) throw signal.reason;
-      detail = timeout.aborted ? 'Timed out after 12 s' : 'Request could not finish';
+      detail = timeout.aborted ? 'Timed out after ' + seconds + ' s' : 'Request could not finish';
     }
     return {name, url, ok: !detail, status, detail: detail || 'Passed', ms: Math.round(performance.now() - start)};
   }));

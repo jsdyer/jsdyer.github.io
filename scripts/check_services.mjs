@@ -3,7 +3,7 @@ import { appendFileSync } from 'node:fs';
 import { runChecks } from '../admin/service-checks.mjs';
 
 const checkedAt = new Date().toISOString();
-const results = await runChecks(new AbortController().signal);
+const results = await runChecks(new AbortController().signal, fetch, {includeInspection: true});
 const summary = [
   '## CoolCode service checks',
   '',

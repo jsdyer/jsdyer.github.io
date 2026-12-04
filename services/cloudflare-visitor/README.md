@@ -200,3 +200,9 @@ To check the live route, search **halifax** from **1800** through **1930** in Ol
 The Worker requests the fixed HTTPS Chronicling America collection with `fo=json`, `Accept: */*`, an uncompressed response and the approved server-side User-Agent. The two apps use the same validated query order. To verify pagination, wait at least five seconds after a successful search before opening the next page. Check for a different source-linked page in the results.
 
 An error such as `loc_http_403` or `loc_http_503` gives the HTTP status LOC returned to the Worker. `loc_connection` identifies a failed connection or body read, and `loc_timeout` identifies a timed-out request. LOC rate limits continue to use `source_cooldown`. The public error omits the raw upstream body and headers.
+
+### Nova Scotia shared inspection reports
+
+The province can list several names or addresses with one detail ID. Validate the number of listing rows against the provincial total. Keep their order and flag shared IDs before limiting the response to 200 listings. The official detail page identifies the premises covered by its findings. Keep the parser in Inspection Trail’s `web/source.mjs` aligned with this adapter.
+
+The existing hourly service workflow now requests `/api/inspectiontrail/search?q=food&mode=search` and checks the returned rows and count. A broken response fails that workflow even if the generic health endpoint succeeds. This uses at most one live lookup per scheduled run. The interactive admin checks skip that request. Run `node --test tests/cloudflare-inspection-gateway.test.mjs tests/service-checks.test.mjs` after building the hub. Regenerate, deploy and verify as described above. Test a shared listing against its detail page after deployment.

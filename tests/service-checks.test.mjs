@@ -27,3 +27,15 @@ test('separates incorrect content, HTTP failures and an unreachable observer', a
     [200, 'Unexpected content'], [200, 'Unexpected content'], [503, 'HTTP 503'], [null, 'Request could not finish'],
   ]);
 });
+
+test('scheduled checks exercise the broad provincial lookup and reject empty or incomplete success bodies', async () => {
+  const row = {id:'42', name:'Food truck', address:'Main', shared_report:true};
+  const data = {source_updated:'3 Dec', total:2, truncated:false, establishments:[row,{...row,address:'Second'}]};
+  for (const [status, body, expected] of [[200,data,true],[502,{},false],[200,{...data,total:3},false],
+    [200,{...data,total:0,establishments:[]},false],[200,{...data,total:239,truncated:true,establishments:Array(200).fill(row)},true]]) {
+    const result = await runChecks(new AbortController().signal, async url =>
+      url.endsWith('/api/inspectiontrail/search?q=food&mode=search') ?
+        Response.json({data:body},{status}) : new Response(''), {includeInspection:true});
+    assert.equal(result.at(-1).ok, expected);
+  }
+});

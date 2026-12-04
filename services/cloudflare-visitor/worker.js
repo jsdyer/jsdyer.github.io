@@ -768,7 +768,12 @@ function inspectionParseSearch(html){
   const date=inspectionSpan(html,'lblLastUploadDateTime'),countText=inspectionSpan(html,'LblResultsCount');
   if(!date || !/^\d+$/.test(countText))throw new Error('Unrecognized inspection search response');
   const rows=[...html.matchAll(/<tr\b[^>]*class="ResultsTableRow[^"]*"[^>]*>([\s\S]*?)<\/tr>/gi)].map(m=>{const link=m[1].match(/href="Details\.aspx\?Id1=(\d+)"[^>]*>([\s\S]*?)<\/a>/i);const address=m[1].match(/<td\b[^>]*class="ResultsTableAddress"[^>]*>([\s\S]*?)<\/td>/i);if(!link||!address)throw new Error('Unrecognized establishment row');return {id:link[1],name:inspectionText(link[2]),address:inspectionText(address[1])};});
-  if(rows.length!==Number(countText)||new Set(rows.map(x=>x.id)).size!==rows.length)throw new Error('Incomplete inspection results');
+  if(rows.length!==Number(countText))throw new Error('Incomplete inspection results');
+  // Nova Scotia sometimes links different names or addresses to the same report.
+  // Count listings before the display cap so even a later alias flags the first row.
+  const counts=new Map();
+  for(const row of rows)counts.set(row.id,(counts.get(row.id)||0)+1);
+  for(const row of rows)if(counts.get(row.id)>1)row.shared_report=true;
   return {source_updated:date,total:rows.length,truncated:rows.length>200,establishments:rows.slice(0,200)};
 }
 function inspectionParseReport(html,id){
@@ -795,7 +800,7 @@ function inspectionRoute(url) {
   if(query.mode==='search' && Math.max(query.q.length,query.town.length,query.address.length)<2)apiThrow(400,'invalid_parameter','Enter at least two characters of a name, community or street.');
   const report=url.pathname.endsWith('/report');
   if(report)query.id=p('id',/^\d{1,12}$/);else if(url.searchParams.has('id'))apiThrow(400,'invalid_parameter','Search does not accept an ID.');
-  return {target:new URL('https://novascotia.ca/nse/food-protection/reports/Request.aspx'),cacheKey:'inspection-v1|'+JSON.stringify(query),group:'inspection',window:86400000,maximum:1500,ttl:300,limit:2000000,timeout:30000,inspection:true,inspectionQuery:query};
+  return {target:new URL('https://novascotia.ca/nse/food-protection/reports/Request.aspx'),cacheKey:'inspection-v2|'+JSON.stringify(query),group:'inspection',window:86400000,maximum:1500,ttl:300,limit:2000000,timeout:30000,inspection:true,inspectionQuery:query};
 }
 async function inspectionUpstream(plan) {
   const signal=AbortSignal.timeout(plan.timeout),jar=new Map();
