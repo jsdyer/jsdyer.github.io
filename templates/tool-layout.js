@@ -77,13 +77,16 @@
   }
   // Offer a concrete starting point on an unconfigured tool. A restrictive
   // connection policy or a cached script must never interfere with the tool.
+  // Some tools write their default filters into the address before this runs.
+  // Use the incoming navigation to distinguish a saved query from those defaults.
+  const arrival = performance.getEntriesByType('navigation')[0]?.name || location.href;
   if (heading && settings.examples.includes(tools.indexOf(tool)) &&
-      [`/${tool}/`, `/${tool}/index.html`].includes(path) && !location.search && !location.hash) {
+      [`/${tool}/`, `/${tool}/index.html`].includes(path) && !new URL(arrival).search && !location.hash) {
     fetch('/assets/examples/' + tool + '.json', {credentials:'omit', referrerPolicy:'no-referrer'})
       .then(r => r.ok ? r.json() : [])
       .then(rows => {
         const choices = rows.filter(([url, title]) => url.startsWith('/' + tool + '/') && title);
-        if (!choices.length || location.search || location.hash) return;
+        if (!choices.length || location.hash) return;
         const holder = document.querySelector('cc-notice') || panel('cc-notice');
         const box = element('div');
         box.className = 'examples';

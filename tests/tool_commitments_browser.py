@@ -26,9 +26,12 @@ def check_tool_commitments(browser, built):
             return route.fulfill(path=built / "assets/tool-metrics.js", content_type="text/javascript")
         if path == "/archive-shelf/":
             return route.fulfill(path=built / "archive-shelf/index.html", content_type="text/html")
+        if path == "/bankrates/?saved=1":
+            return route.fulfill(body='<script src="/assets/tool-metrics.js"></script><h1>Saved</h1>', content_type="text/html")
         if path in ("/bankrates/", "/bankrates/example/", "/report/", "/sunledger/", "/sunledger/cities/", "/granttrail/"):
             return route.fulfill(body=(
                 '<!doctype html><meta charset="utf-8"><script src="/assets/tool-metrics.js"></script>'
+                '<script>if(location.pathname==="/bankrates/")history.replaceState(null,"","?default=1")</script>'
                 '<h1>Example</h1><p>Look up a record.</p><button>Look up</button>'
             ), content_type="text/html")
         route.abort()
@@ -82,6 +85,10 @@ def check_tool_commitments(browser, built):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         strip.get_by_role("button", name="Hide this fact").click()
         assert not strip.count() and notice.is_visible()
+    requests.clear()
+    page.goto("https://coolcode.ca/bankrates/?saved=1")
+    assert page.locator('cc-notice').is_visible()
+    assert "/assets/examples/bankrates.json" not in requests
     page.goto("https://coolcode.ca/granttrail/")
     guide = page.locator('cc-discovery a[href="/connections/charity-funding/"]')
     assert guide.is_visible()
