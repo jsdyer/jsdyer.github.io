@@ -4,6 +4,8 @@ Open [Admin → Service status](https://coolcode.ca/admin/#services) for the lat
 
 [CoolCode service checks](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml) requests one public example per check at minute 37 each hour, on relevant changes to main and on manual runs. GitHub can delay or skip a run. Loading Admin reads the saved report. Its separate browser check repeats only the four site checks, so opening the dashboard does not spend third-party lookup quotas.
 
+If a scheduled request fails before receiving an HTTP response, the runner waits two seconds and retries once. The result shows both attempts and uses the final outcome for the streak. HTTP failures, rate limits and invalid data are reported immediately. A connection failure is specific to the runner’s network until independently confirmed.
+
 ## What the runner tests
 
 The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1. The twelve lookups below also send the production origin and check whether the response permits an anonymous read from `https://coolcode.ca`. A successful HTTP status alone is insufficient.

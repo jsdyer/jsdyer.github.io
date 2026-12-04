@@ -160,9 +160,23 @@ async function boundedBytes(response) {
   return bytes;
 }
 
-export async function runChecks(signal, request = fetch, {includeExternal = false} = {}) {
+function networkReason(error) {
+  const cause = error?.cause;
+  const codes = [cause?.code, ...(Array.isArray(cause?.errors) ? cause.errors.map(e => e?.code) : [])];
+  const reasons = new Map([
+    ['ENOTFOUND','DNS lookup failed'], ['EAI_AGAIN','Temporary DNS failure'],
+    ['ETIMEDOUT','Connection timed out'], ['UND_ERR_CONNECT_TIMEOUT','Connection timed out'],
+    ['ECONNRESET','Connection reset'], ['ECONNREFUSED','Connection refused'],
+    ['ENETUNREACH','Network unreachable'], ['EHOSTUNREACH','Host unreachable'],
+    ['CERT_HAS_EXPIRED','Expired TLS certificate'], ['ERR_TLS_CERT_ALTNAME_INVALID','TLS hostname mismatch'],
+    ['UND_ERR_SOCKET','Connection closed']
+  ]);
+  return codes.map(code => reasons.get(code)).find(Boolean) || 'Request could not finish';
+}
+
+export async function runChecks(signal, request = fetch, {includeExternal = false, retryDelay = 2000} = {}) {
   const selected = includeExternal ? [...checks, ...lookupChecks] : checks;
-  return Promise.all(selected.map(async ({id, tool = null, name, url, valid, expected, binary, seconds = 25}) => {
+  async function attempt({id, tool = null, name, url, valid, expected, binary, seconds = 25}) {
     const start = performance.now();
     const timeout = AbortSignal.timeout((tool ? seconds : 12) * 1000);
     let status = null, detail;
@@ -197,10 +211,21 @@ export async function runChecks(signal, request = fetch, {includeExternal = fals
           }
         }
       }
-    } catch {
+    } catch (error) {
       if (signal.aborted) throw signal.reason;
-      detail = timeout.aborted ? 'Timed out after ' + (tool ? seconds : 12) + ' s' : 'Request could not finish';
+      detail = timeout.aborted ? 'Timed out after ' + (tool ? seconds : 12) + ' s' : networkReason(error);
     }
     return {id, tool, name, url, ok:!detail, status, detail:detail || 'Passed', ms:Math.round(performance.now() - start)};
+  }
+  return Promise.all(selected.map(async check => {
+    const first = await attempt(check);
+    // Retry only scheduled transport failures before an HTTP response. Respect
+    // refusals, quotas and bad payloads. Preserve the first reason in the report.
+    if (!includeExternal || first.status !== null || first.ok) return first;
+    await new Promise(resolve => setTimeout(resolve,retryDelay));
+    signal.throwIfAborted();
+    const second = await attempt(check);
+    return {...second, ms:first.ms + retryDelay + second.ms,
+      detail:first.detail + ' on first attempt. Retry · ' + second.detail};
   }));
 }

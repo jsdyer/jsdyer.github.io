@@ -158,3 +158,22 @@ test('a failed runner still produces a publishable report without response bodie
   assert.equal(report.events[0].run_id,'1234');
   assert.doesNotMatch(raw + result.stdout + result.stderr,/PRIVATE_/);
 });
+
+test('scheduled transport failures retry once with a safe reason, HTTP limits never retry', async () => {
+  const calls = new Map();
+  const rows = await runChecks(new AbortController().signal, async url => {
+    const count = (calls.get(url) || 0) + 1;
+    calls.set(url,count);
+    if (url.includes('/v1/forecast')) {
+      if (count === 1) throw new Error('PRIVATE', {cause:{code:'UND_ERR_CONNECT_TIMEOUT'}});
+      return Response.json(examples()['/v1/forecast'],{headers:cors});
+    }
+    if (url.includes('/works?')) throw new Error('PRIVATE',{cause:{code:'PRIVATE'}});
+    return new Response('',{status:429});
+  }, {includeExternal:true,retryDelay:0});
+  const clouds = rows.find(r => r.id === 'clouds');
+  assert.equal(clouds.ok,true);
+  assert.match(clouds.detail,/Connection timed out.*Retry.*Passed/);
+  assert.doesNotMatch(JSON.stringify(rows),/PRIVATE/);
+  for (const row of rows) assert.equal(calls.get(row.url),row.status === 429 ? 1 : 2);
+});
