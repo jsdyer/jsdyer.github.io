@@ -2855,7 +2855,7 @@
       "detail": "ECCC supplies live station queries and historical comparisons. Nova Scotia’s 1999–2023 groundhog predictions are paired with 42 archived days each."
     },
     "readme": {
-      "note": "Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions."
+      "note": "Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
@@ -13285,7 +13285,7 @@
       ]
     },
     "readme": {
-      "note": "Find providers by name, alias or ASN, including Eastlink (AS11260 / Bragg Communications), then compare RIPE RIS neighbours and PeeringDB exchange/facility listings. Use the family breakdown to distinguish a shared identifier with IPv4 and IPv6 on both networks from an ID with no common address family shown. Select a count to inspect the records, and see observation dates separately from fetch dates. Save named private pairs with notes, export JSON/CSV, or import earlier evidence. Uncertain RIS observations are excluded by default. Shared directory listings and AS-path adjacency do not prove physical route diversity, direct peering or a contractual transit relationship."
+      "note": "Type a provider name, alias or ASN into either comparison box. Try Bragg for Eastlink or Bell to choose among matches. Network names appear beside their ASNs wherever a label is available. Compare RIPE RIS neighbours and PeeringDB exchange and facility listings. Use the family breakdown to distinguish a shared identifier with IPv4 and IPv6 on both networks from an ID with no common address family shown. Select a count to inspect the records, and see observation dates separately from fetch dates. Save named private pairs with notes, export JSON/CSV, or import earlier evidence. Uncertain RIS observations are excluded by default. Shared directory listings and AS-path adjacency do not prove physical route diversity, direct peering or a contractual transit relationship."
     },
     "sync_manifest": true,
     "task_label": "ISP and Network Backbone Comparison",
