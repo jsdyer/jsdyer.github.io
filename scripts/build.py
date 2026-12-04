@@ -121,10 +121,13 @@ def validate(categories, tools, root=ROOT):
             directory = tool["result_directory"]
             require(tool["access"] == "browser" and tool["hosting"] == "project"
                     and isinstance(directory, dict)
-                    and {"path", "title"} <= set(directory) <= {"path", "title", "additional_paths"}
+                    and {"path", "title"} <= set(directory) <= {"path", "title", "additional_paths", "single_page"}
                     and nonempty(directory["title"]) and nonempty(directory["path"])
                     and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*/", directory["path"]),
                     f"{tid}: invalid public result directory")
+            if "single_page" in directory:
+                require(directory["single_page"] is True and "additional_paths" not in directory,
+                        f"{tid}: a single-page directory cannot specify additional result paths")
             if "additional_paths" in directory:
                 paths = directory["additional_paths"]
                 require(isinstance(paths, list) and paths

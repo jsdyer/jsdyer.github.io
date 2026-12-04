@@ -72,6 +72,12 @@ def project_urls(xml, root, use_cases=()):
 
 def result_sample(xml, root, directory, use_cases):
     directory_url = root + directory["path"]
+    if directory.get("single_page"):
+        # Interactive selections share one canonical directory. Check every listed page.
+        urls = project_urls(xml, root, [directory["path"], *use_cases])
+        if set(urls) != {root, directory_url, *(root + path for path in use_cases)}:
+            raise ValueError("Register new pages or switch to a multi-page result directory")
+        return urls, set(urls)
     additional_paths = directory.get("additional_paths", ())
     urls = result_urls(xml, directory_url, additional_paths, use_cases)
     scopes = result_prefixes(directory_url, additional_paths)

@@ -1,4 +1,4 @@
-"""Offline checks for project-owned sitemaps without a result directory."""
+"""Offline checks for project-owned sitemaps and directory shapes."""
 from contextlib import redirect_stdout
 from io import BytesIO, StringIO
 import json
@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import audit_links
-from audit_result_maps import audit, project_urls
+from audit_result_maps import audit, project_urls, result_sample
 
 
 HOME = "https://coolcode.ca/example/"
@@ -30,6 +30,19 @@ def response(xml, url=HOME + "sitemap.xml"):
 
 
 class ProjectSitemapTests(unittest.TestCase):
+    def test_single_page_directory_requires_explicit_registration(self):
+        directory = dict(path="models/", single_page=True)
+        pages = [HOME, HOME+"models/"]
+        xml = document(*pages)
+        self.assertEqual(result_sample(xml, HOME, directory, []), (pages, set(pages)))
+        with self.assertRaises(ValueError):
+            result_sample(xml, HOME, dict(path="models/"), [])
+        for bad in (document(HOME), document(HOME, HOME+"other/"),
+                    document(*pages, HOME+"models/?choice=one"),
+                    document(*pages, HOME+"models/one/")):
+            with self.assertRaises(ValueError):
+                result_sample(bad, HOME, directory, [])
+
     def test_nested_and_html_pages_allow_dates_and_arbitrary_order(self):
         pages = [HOME, HOME+"guide.html", HOME+"regions/ab/"]
         xml = document(*reversed(pages)).replace(b"</url>", b"<lastmod>2026-12-04</lastmod></url>")

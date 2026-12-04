@@ -758,7 +758,8 @@
     "task_label": "Tor Usage Trends",
     "result_directory": {
       "title": "Compare monthly Tor client estimates by country",
-      "path": "countries/"
+      "path": "countries/",
+      "single_page": true
     }
   },
   {
@@ -3398,7 +3399,8 @@
     "task_label": "Canadian Shipwreck Map and Historical Records",
     "result_directory": {
       "path": "regions/",
-      "title": "Canadian shipwreck stories by province and territory"
+      "title": "Canadian shipwreck stories by province and territory",
+      "single_page": true
     }
   },
   {
@@ -8255,7 +8257,8 @@
     "task_label": "Hard Drive Reliability by Model and SMART Comparison",
     "result_directory": {
       "title": "Browse Backblaze drive models and fleet coverage",
-      "path": "models/"
+      "path": "models/",
+      "single_page": true
     }
   },
   {
@@ -11275,7 +11278,10 @@
     ],
     "result_directory": {
       "title": "Explore legislation in all ten provinces",
-      "path": "provinces/"
+      "path": "provinces/",
+      "additional_paths": [
+        "federal/"
+      ]
     }
   },
   {
