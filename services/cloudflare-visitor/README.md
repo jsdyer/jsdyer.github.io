@@ -54,6 +54,8 @@ Owner-only POST `/admin/errors` runs the Inspection Trail parser against a fixed
 
 For a new public adapter, review the fixed path in `monitoredRoutes` and safe reasons in the template. Update the [inventory](../../docs/live-dependency-inventory.md), add a [scheduled example](../../docs/external-checks.md) where useful, regenerate and deploy as above. Run `node --test tests/cloudflare-outcomes.test.mjs` from the repository root. Verify an ordinary public lookup and the private panel. Never trigger a real outage to test logging.
 
+For Library of Congress newspaper searches, the Worker forwards validated Retry-After guidance on HTTP 502, 503 and 504. Both newspaper tools skip their single delayed retry when that header is present. Each attempt passes through normal pacing and error logging. The existing shared cooldown for HTTP 429 still applies.
+
 ## Deployment history
 
 The owner deployed the seven-tool release with 257 catalogue IDs and new Halifax

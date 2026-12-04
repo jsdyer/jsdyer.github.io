@@ -231,7 +231,12 @@ async function apiUpstream(plan,env) {
       console.warn(JSON.stringify({event:'newspaper-source-http',status,reference,challenged}));
       const reason=challenged ? 'The Library of Congress requested browser verification for the server request.'
         : 'The Library of Congress returned HTTP '+status+' for this search.';
-      apiThrow(status,'loc_http_'+status,reason+(reference?' Library request ID '+reference+'.':''));
+      // Only expose a validated delay or a standard HTTP date. Keep the original
+      // failure status and code so the first attempt remains visible in Live errors.
+      const raw=response.headers.get('Retry-After') || '';
+      const valid=/^\d{1,10}$/.test(raw) || (Number.isFinite(Date.parse(raw)) && new Date(raw).toUTCString()===raw);
+      const retry=[502,503,504].includes(status) && valid ? raw : undefined;
+      apiThrow(status,'loc_http_'+status,reason+(reference?' Library request ID '+reference+'.':''),retry);
     }
     apiThrow(status===429?429:502,'source_unavailable','The upstream source could not complete this request.',status===429?60:undefined);
   }

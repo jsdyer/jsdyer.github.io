@@ -300,6 +300,24 @@ test('LOC reports the HTTP status without leaking the upstream error body or res
   assert.equal(env.sql.prepare('SELECT count(*) n FROM gateway_cache').get().n,0);
 });
 
+test('LOC temporary failures expose only validated retry guidance and remain recorded',async t=>{
+  const env=locEnvironment(), date='Fri, 04 Dec 2026 13:20:00 GMT';
+  let status, delay;
+  stub(t,async()=>new Response('',{status,headers:{'Retry-After':delay}}));
+  for(const [code,value,expected] of [[503,'60','60'],[504,date,date],[502,'0','0'],[503,'private-note',null],[403,'60',null]]){
+    status=code;delay=value;
+    const writes=[];
+    const response=await worker.fetch(request(newspaperPath),env,{waitUntil:promise=>writes.push(promise)});
+    await Promise.all(writes);
+    assert.equal(response.status,status);
+    assert.equal(response.headers.get('Retry-After'),expected);
+    assert.match(response.headers.get('Access-Control-Expose-Headers'),/Retry-After/);
+    assert.equal((await response.json()).error.code,'loc_http_'+status);
+    env.sql.prepare("UPDATE gateway_budget SET expiry=0 WHERE id='loc-newspapers-lease'").run();
+  }
+  assert.equal(env.sql.prepare("SELECT sum(hits) n FROM api_outcomes WHERE code='loc_http_503'").get().n,2);
+});
+
 test('LOC distinguishes a connection failure from its request deadline and omits private transport details',async t=>{
   const env=locEnvironment();
   const timeout=AbortSignal.timeout;

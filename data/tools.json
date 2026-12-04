@@ -8102,7 +8102,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The release calendar identifies the first scheduled 2026 Census counts."
+      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lists dates by topic and offers all seven 2027 dates as an iCalendar download."
     },
     "task_label": "Canadian Community Census Comparison",
     "result_directory": {
@@ -10533,7 +10533,7 @@
   {
     "id": "researchledger",
     "title": "Research Ledger",
-    "description": "Trace research papers by funder and award, inspect updates, and find open copies by exact DOI.",
+    "description": "Find a research paper by title, author or DOI. See who funded it, check for corrections and look for a free copy. Try a saved Canadian study.",
     "category": "explorers",
     "tags": [
       "research",
@@ -10587,7 +10587,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the saved wildfire, water or open-government collection, then inspect a paper's authors, funding and recorded update links. Search Crossref by topic, title, author or DOI for other work; export a CSV or save a timestamped receipt. Missing funding or correction metadata means unknown, and citation counts are incomplete—not a measure of quality. Filter by recorded author affiliation for Dalhousie, Saint Mary’s Halifax, UBC or SFU; keep private saved searches and subscribe to the institution’s weekly sample RSS. Missing affiliation metadata remains unknown. Choose a recorded funder, then enter award text to find works with both on the same entry. Each work DOI counts once per funder. Funding amounts and undisclosed support remain unknown. Open a paper from the results to check its DOI in OpenAlex. Where available, follow the reported open location and see its version, host and licence. The five worked examples retain their own check date."
+      "note": "Open the saved example to see a paper, its reported funders and an award number. For your own question, choose Find a paper in Crossref. Search by topic, title, author or DOI (the paper’s identifier). Select a result to check for a correction, look for a free copy or save a citation. A missing entry leaves the funding or correction history unknown. Citation counts are incomplete. Filter by recorded author affiliation for Dalhousie, Saint Mary’s Halifax, UBC or SFU; keep private saved searches and subscribe to the institution’s weekly sample RSS. Missing affiliation metadata remains unknown. Choose a recorded funder, then enter award text to find works with both on the same entry. Each work DOI counts once per funder. Funding amounts and undisclosed support remain unknown. Open a paper from the results to check its DOI in OpenAlex. Where available, follow the reported open location and see its version, host and licence. The five worked examples retain their own check date."
     },
     "task_label": "Research Paper, Funding and Update Search",
     "use_cases": [
@@ -10678,7 +10678,7 @@
   {
     "id": "filingdelta",
     "title": "Filing Delta",
-    "description": "Compare reported financial periods and trace changed values back to SEC filings.",
+    "description": "Search Canadian and US companies by name or ticker. Compare revenue, profit and assets across years and trace changes to the original SEC filings.",
     "category": "money",
     "tags": [
       "sec",
@@ -10712,7 +10712,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a company from the watchlist, then select a financial concept, currency and period basis. The ledger compares exact reported periods and links each value to its SEC filing; a changed value may reflect a recast or context difference, not necessarily a restatement. Daily captures retain selected standard financial facts from 2018 onward, not a complete company or filing universe."
+      "note": "Search Canadian and US companies by name, ticker or SEC company number. Try RBC, select annual revenue in Canadian dollars and compare two years. Under “When the same figure changes”, open a year to see how different filings described that same period. A changed amount can reflect an accounting change or a correction. Coverage varies by company and collection date."
     },
     "task_label": "Financial Statement Period Comparison"
   },
@@ -10758,7 +10758,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up a Bank of Canada daily rate for a purchase or select a calendar year to see its published annual average in Canadian dollars. Compare a daily conversion with a posted charge and export the dated receipt."
+      "note": "Choose two currencies and a date. For a pair such as EUR and JPY, FX Receipt uses both Bank of Canada rates from the same business day. Compare a purchase with your posted charge, or use the annual tables to see how one currency changed across years."
     },
     "task_label": "Daily and Annual Exchange Rates and Card Charge Comparison",
     "brand_name": "FX Receipt",
@@ -15421,7 +15421,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare OKA Original cheese with Hortus espresso roasted in Laval. One Québec mark documents where the main ingredients come from and the other documents processing. Each product record separates ingredient or material origin, manufacturing and company ownership, with a link to the original evidence. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
+      "note": "Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
     },
     "use_cases": [
       {
@@ -15919,7 +15919,7 @@
   {
     "id": "lmiatrail",
     "title": "LMIA Trail",
-    "description": "Search positive LMIA approvals by employer or occupation, and look up IRCC’s separate list of employer non-compliance decisions.",
+    "description": "Find Canadian employers approved to recruit temporary foreign workers. Search by trade, city or company and see how many positions were approved each quarter.",
     "category": "disclosures",
     "tags": [
       "LMIA",
@@ -15983,7 +15983,7 @@
     "task_label": "Canadian LMIA employer search and IRCC compliance decisions",
     "sync_manifest": true,
     "readme": {
-      "note": "Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit. Use the separate IRCC lookup to search employer inspection findings under both the TFWP and the LMIA-exempt International Mobility Program. Results use the published legal and operating names."
+      "note": "A Labour Market Impact Assessment (LMIA) considers how hiring a foreign worker could affect jobs in Canada. Try Halifax cooks or BC carpenters to see which businesses received positive decisions and how many positions were approved for each. The address may be a head office. Enter a legal or operating name, an occupation, a five-digit NOC code or a business location. Choose one decision quarter or search across the available archive from 2025 Q3 onward. Compare approved position counts, open the original workbook, or follow an occupation to Job Bank wages in Wage Window. An approval can be cancelled and does not establish a hire, an open job or a work permit. Use the separate IRCC lookup to search employer inspection findings under both the TFWP and the LMIA-exempt International Mobility Program. Results use the published legal and operating names."
     },
     "use_cases": [
       {
@@ -16039,7 +16039,7 @@
     "task_label": "Search Federal Grants and Contributions",
     "sync_manifest": true,
     "readme": {
-      "note": "Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding."
+      "note": "Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. Try Halifax for local matches, Judo Canada for a recipient or solar for a topic. Each example starts a fresh search. Narrow the results by collection or province. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding."
     }
   },
   {
