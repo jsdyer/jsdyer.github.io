@@ -175,7 +175,7 @@ class OutcomeTests(unittest.TestCase):
             retained = True
             def request(self, method, path, **kwargs):
                 if path.endswith('/regional.json'):
-                    return dict(alberta=dict(retained=False), quebec=dict(retained=self.retained),
+                    return dict(alberta=dict(retained=False), quebec=dict(retained=self.retained, checked='2026-11-20'),
                                 money=dict(retained=False), diagnostic='private detail')
                 return super().request(method, path, **kwargs)
         target = dict(TARGET, repo='jsdyer/corporateghosts', workflow='pages.yml')
@@ -183,6 +183,7 @@ class OutcomeTests(unittest.TestCase):
         row = observe(target, TOOLS, NOW, http)
         self.assertEqual(row['status'], 'attention')
         self.assertIn('Using earlier records for Québec co-operatives', row['reasons'])
+        self.assertEqual(row['output']['retained_checks'], [dict(area='Québec co-operatives', checked_at='2026-11-20')])
         self.assertNotIn('private detail', str(row))
         http.retained = False
         recovered = observe(target, TOOLS, NOW, http, row)
@@ -190,6 +191,45 @@ class OutcomeTests(unittest.TestCase):
         self.assertNotEqual(recovered['status'], 'attention')
         http.retained = 'false'
         self.assertTrue(observe(target, TOOLS, NOW, http, recovered)['output']['source_status_error'])
+
+    def test_new_regional_sources_report_retention_then_recovery(self):
+        class Sources(HTTP):
+            retained = True
+            def request(self, method, path, **kwargs):
+                stamp = '2026-11-20T12:00:00Z'
+                if path.endswith('/quebec-status.json'):
+                    return dict(retained=self.retained, checked_at=stamp)
+                if path.endswith('/coverage/status.json'):
+                    return dict(sk_retained=False, sk_checked_at=stamp, nb_retained=self.retained, nb_checked_at=stamp)
+                if path.endswith('/waitatlas/data/status.json'):
+                    return dict(retained_sources=['nb','nl'] if self.retained else [],
+                                sources=[dict(id=k, retained=self.retained, checked_at=stamp) for k in ('nb','nl')])
+                return super().request(method, path, **kwargs)
+        for repo, expected in [('dincompare',['New Brunswick']), ('inspectiontrail',['Québec food convictions']),
+                               ('waitatlas',['New Brunswick','Newfoundland and Labrador'])]:
+            http = Sources()
+            target = dict(TARGET, repo='jsdyer/'+repo)
+            row = observe(target, TOOLS, NOW, http)
+            self.assertEqual(row['status'], 'attention')
+            self.assertEqual([item['area'] for item in row['output']['retained_checks']], expected)
+            http.retained = False
+            recovered = observe(target, TOOLS, NOW, http, row)
+            self.assertEqual(recovered['output']['retained_areas'], [])
+            self.assertNotEqual(recovered['status'], 'attention')
+            http.retained = 'false'
+            self.assertTrue(observe(target, TOOLS, NOW, http, recovered)['output']['source_status_error'])
+
+    def test_independent_check_must_match_saved_file(self):
+        import report_outcomes
+        source = dict(id='qc', checked_at='2026-11-20T12:00:00Z', url='https://example.org/data', sha256='a'*64)
+        receipt = dict(at='2026-11-21T12:00:00Z', url=source['url'], sha256=source['sha256'])
+        source['independent_check'] = receipt
+        doc = dict(retained_sources=['qc'], sources=[source])
+        def check():
+            return report_outcomes.retained_checks(doc, {'qc':'Québec'}, NOW)[0]
+        self.assertEqual(check()['independent_checked_at'], receipt['at'])
+        receipt['sha256'] = 'b'*64
+        self.assertNotIn('independent_checked_at', check())
 
     def test_wait_atlas_keeps_the_actual_quebec_check_date(self):
         class Waits(HTTP):

@@ -380,7 +380,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare dated registry events, archived homepage captures and certificate history for a website. Start with the Canadian domain example or enter a hostname. Follow the TrueNorth.bet timeline from archived pages to Kahnawà:ke’s decisions, or compare CIRA.ca’s registration with a preserved homepage. Each case cites dated evidence and links back to the editable lookup."
+      "note": "CIRA.ca was registered in 1998. What did its homepage look like in 2005? Open the preserved page in the CIRA.ca timeline, then try another hostname to compare registry events, archived pages and certificate history. A capture tells you what the archive saw that day. The site may have been online much earlier."
     },
     "task_label": "Website History and Domain Check",
     "brand_name": "Domain Biography",
@@ -4979,7 +4979,7 @@
   {
     "id": "campcalendar",
     "title": "Camp Calendar",
-    "description": "Explore booking seasons at Nova Scotia provincial parks by arrival month and equipment, or compare how far ahead campers reserved at two parks.",
+    "description": "Find Parks Canada reservation opening dates by campground, or compare how early tent and RV campers booked Nova Scotia provincial parks.",
     "category": "places",
     "tags": [
       "Nova Scotia",
@@ -4987,7 +4987,10 @@
       "camping",
       "reservations",
       "tent",
-      "RV"
+      "RV",
+      "Parks Canada",
+      "booking dates",
+      "national parks"
     ],
     "icon": "map",
     "url": "/campcalendar/",
@@ -4996,7 +4999,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Overnight reservations from Nova Scotia’s provincial parks show how far ahead campers booked their trips.",
+      "detail": "Nova Scotia reservation history refreshes monthly. The separate Parks Canada opening calendar uses a dated, manually reviewed seasonal schedule.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -5011,7 +5014,7 @@
             ],
             "unit": "reservations"
           },
-          "value": "2026-11-24",
+          "value": "2026-12-04",
           "count": 506927
         },
         {
@@ -5031,9 +5034,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit."
+      "note": "Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit."
     },
-    "task_label": "Nova Scotia Campsite Booking History",
+    "task_label": "Parks Canada Booking Dates and Nova Scotia Campsite History",
     "result_directory": {
       "path": "parks/",
       "title": "Nova Scotia campground booking histories by park and arrival month"
@@ -5046,6 +5049,10 @@
       {
         "path": "parks/rissers-beach/july/",
         "title": "How far ahead were July stays booked at Rissers Beach?"
+      },
+      {
+        "path": "booking-dates/",
+        "title": "When do Parks Canada reservations open?"
       }
     ]
   },
@@ -5494,7 +5501,7 @@
   {
     "id": "spillledger",
     "title": "Spill Ledger",
-    "description": "Follow marine pollution incidents in BC and Nova Scotia through claims, offers and recoveries.",
+    "description": "Follow marine pollution incidents across six provinces and Nunavut through claims, offers and recoveries.",
     "category": "disclosures",
     "tags": [
       "coast",
@@ -5503,7 +5510,12 @@
       "oil",
       "harbours",
       "Nova Scotia",
-      "British Columbia"
+      "British Columbia",
+      "Newfoundland and Labrador",
+      "New Brunswick",
+      "Quebec",
+      "Ontario",
+      "Nunavut"
     ],
     "icon": "file-check-2",
     "url": "/spillledger/",
@@ -5527,8 +5539,8 @@
             ],
             "unit": "incidents"
           },
-          "value": "2026-11-24",
-          "count": 81
+          "value": "2026-12-04",
+          "count": 121
         },
         {
           "label": "Report fiscal year ending",
@@ -5544,13 +5556,13 @@
     "readme": {
       "note": "The June 2015 Farley Mowat incident in Shelburne has separate claims by the town and the Canadian Coast Guard. Open its incident record to compare each claimant’s submission and offer alongside the shared recovery entry. Browse the other multi-claimant incidents or compare recoveries across cases."
     },
-    "task_label": "BC and Nova Scotia Marine Pollution Claims",
+    "task_label": "Canadian Marine Pollution Claims",
     "result_directory": {
       "path": "records/",
       "title": "Marine pollution claims by incident, place and financial stage"
     },
     "dataset": {
-      "title": "BC and Nova Scotia marine pollution claims in the 2023–24 report",
+      "title": "Canadian marine pollution claims in the 2023–24 report",
       "file": "data/edition.json",
       "format": "JSON"
     }
@@ -6432,7 +6444,7 @@
   {
     "id": "forecastreceipt",
     "title": "Forecast Receipt",
-    "description": "Follow one weather hour at Langley or Halifax from its first saved temperature forecast through later revisions to the airport reading.",
+    "description": "How close was the forecast? Pick an airport in any Canadian province or territory and compare saved temperature forecasts with the actual reading.",
     "category": "places",
     "tags": [
       "weather",
@@ -6448,7 +6460,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Six-hourly forecast receipts are matched to hourly temperatures from Environment and Climate Change Canada at two airports.",
+      "detail": "One airport per province and territory. Forecasts are saved every six hours and matched to hourly Environment and Climate Change Canada readings. Start dates vary by airport and source.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -6465,8 +6477,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-04 07:52 UTC",
-          "count": 104
+          "value": "2026-12-04 14:42 UTC",
+          "count": 117
         },
         {
           "url": "https://coolcode.ca/forecastreceipt/data/index.json",
@@ -6481,15 +6493,15 @@
             "unit": "forecast points"
           },
           "value": "2026-11-19",
-          "count": 4160
+          "count": 4680
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a receipt and a station-local hour. The hour history links every available prediction for that hour, its lead time and its error when ECCC has an unflagged reading. The first Langley GFS receipt predicted 3.8 °C for 06:00 UTC on November 19, 2026."
+      "note": "Pick an airport and a forecast source to see when its history begins. Choose a receipt and a station-local hour. The hour history links every available prediction for that hour, its lead time and its error when ECCC has an unflagged reading. The first Langley GFS receipt predicted 3.8 °C for 06:00 UTC on November 19, 2026."
     },
-    "task_label": "Langley and Halifax Weather Forecast Accuracy"
+    "task_label": "Canadian Airport Weather Forecast Accuracy"
   },
   {
     "id": "auroratrace",
@@ -10432,14 +10444,22 @@
   {
     "id": "museumdrawer",
     "title": "Museum Drawer",
-    "description": "Open a local cabinet of historic specimens and modern biodiversity records around Langley and Halifax.",
+    "description": "Open a local cabinet of historic specimens and modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax.",
     "category": "places",
     "tags": [
       "biodiversity",
       "GBIF",
       "museum",
       "Langley",
-      "Halifax"
+      "Halifax",
+      "Edmonton",
+      "Alberta",
+      "Winnipeg",
+      "Manitoba",
+      "Toronto",
+      "Ontario",
+      "Montréal",
+      "Québec"
     ],
     "icon": "library-big",
     "url": "/museumdrawer/",
@@ -10448,7 +10468,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated GBIF samples compare historic preserved specimens with modern biodiversity records around Langley and Halifax; source totals, licences and sampling limits stay visible.",
+      "detail": "Dated GBIF samples compare historic preserved specimens with modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax; source totals, licences and sampling limits stay visible.",
       "probes": [
         {
           "url": "https://coolcode.ca/museumdrawer/data/index.json",
@@ -10470,18 +10490,18 @@
             "equals": "sampled",
             "text": "Capped samples; see source totals"
           },
-          "value": "2026-11-22 15:13 UTC",
+          "value": "2026-12-04 14:44 UTC",
           "notice": "Capped samples; see source totals",
-          "count": 3187
+          "count": 10267
         }
       ],
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose Langley or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend."
+      "note": "Choose Langley, Edmonton, Winnipeg, Toronto, Montréal or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend."
     },
     "sync_manifest": true,
-    "task_label": "Historical Specimens Around Langley and Halifax"
+    "task_label": "Canadian Museum Specimens and Biodiversity Records"
   },
   {
     "id": "hotspotledger",
@@ -13582,7 +13602,7 @@
   {
     "id": "inspectiontrail",
     "title": "Inspection Trail",
-    "description": "Find Nova Scotia restaurant inspection reports and Toronto DineSafe records by name or address, then read dated findings and required remedies.",
+    "description": "Search Nova Scotia and Toronto restaurant inspections by name or address, or look up Québec food convictions, dates and fines.",
     "category": "places",
     "tags": [
       "food",
@@ -13592,7 +13612,12 @@
       "DineSafe",
       "Ontario",
       "food recalls",
-      "allergens"
+      "allergens",
+      "restaurant inspection reports",
+      "food establishment lookup",
+      "Québec",
+      "MAPAQ",
+      "food convictions"
     ],
     "icon": "file-check-2",
     "url": "/inspectiontrail/",
@@ -13601,8 +13626,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Nova Scotia reports plus daily Toronto DineSafe downloads; original dates, findings, remedies and enforcement wording.",
-      "cadence": "Daily starter checks; live on demand",
+      "detail": "Live Nova Scotia inspection reports, Toronto DineSafe downloads and Québec Food Products Act convictions from MAPAQ.",
+      "cadence": "Daily downloads and starter checks, live Nova Scotia searches on demand",
       "probes": [
         {
           "url": "https://coolcode.ca/inspectiontrail/data/status.json",
@@ -13617,7 +13642,7 @@
             ],
             "unit": "starter histories"
           },
-          "value": "2026-12-04 07:43 UTC",
+          "value": "2026-12-04 14:46 UTC",
           "count": 7
         },
         {
@@ -13633,16 +13658,39 @@
             ],
             "unit": "establishments"
           },
-          "value": "2026-12-04 07:43 UTC",
-          "count": 20567
+          "value": "2026-12-04 14:45 UTC",
+          "count": 20589
+        },
+        {
+          "label": "Québec food convictions checked",
+          "url": "https://coolcode.ca/inspectiontrail/data/quebec-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "record_count"
+            ],
+            "unit": "conviction records"
+          },
+          "notice_if": {
+            "path": [
+              "retained"
+            ],
+            "equals": true,
+            "text": "Last verified copy kept after a failed source check"
+          },
+          "value": "2026-12-04 14:46 UTC",
+          "count": 2439
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In the Nova Scotia restaurant inspection guide, choose a captured establishment and month to open its source-dated entry. The calendar counts published report entries per month and retains separate entries on the same date. Use the provincial lookup to search beyond the selected histories. Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall. Search any establishment name, community or street, or use the province’s current closures, past-year closures or past-year warnings searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 listings. Several listings can share a report. Check the address on the report before interpreting its findings. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
+      "note": "Choose Québec food convictions to search MAPAQ by business or operator and address. Try Montréal with or without the accent. Compare the offence, judgment and publication dates, and read the operator note. Each row is one published Food Products Act conviction. Several rows can describe the same business. Routine inspections are outside this file, and a match says nothing about current conditions. In the Nova Scotia restaurant inspection guide, choose a captured establishment and month to open its source-dated entry. The calendar counts published report entries per month and retains separate entries on the same date. Use the provincial lookup to search beyond the selected histories. Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall. In Nova Scotia, search any establishment name, community or street, or use the province’s current closures, past-year closures or past-year warnings searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 listings. Several listings can share a report. Check the address on the report before interpreting its findings. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Nova Scotia search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
     },
-    "task_label": "Nova Scotia and Toronto Food Inspection History",
+    "task_label": "Nova Scotia and Toronto Food Inspections and Québec Convictions",
     "result_directory": {
       "path": "guides/",
       "title": "Nova Scotia and Toronto food inspection guides"
@@ -14292,7 +14340,7 @@
       "detail": "Your moving budget alongside Statistics Canada spending context and a dated comparison of official vehicle renewal fees."
     },
     "readme": {
-      "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. All salary comparisons are before income tax and payroll deductions; provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations. The vehicle-fee guide compares renewal bills and monthly allowances for the same car in five jurisdictions."
+      "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. All salary comparisons are before income tax and payroll deductions; provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations. The vehicle-fee guide compares registration costs for the same car across all ten provinces and three territories. It separates insurance, shows both Newfoundland and Labrador payment rates and distinguishes Nunavut communities by highway access."
     },
     "sync_manifest": true,
     "task_label": "Moving Cost and Job Offer Comparison",
@@ -14717,7 +14765,7 @@
   {
     "id": "dincompare",
     "title": "DIN Compare",
-    "description": "Look up a Canadian medicine by name or Drug Identification Number (DIN). Compare Health Canada records and public drug plan listings in BC, Ontario and Nova Scotia.",
+    "description": "Look up a Canadian medicine by name or Drug Identification Number (DIN). Compare Health Canada records and public drug plan listings in BC, Saskatchewan, Ontario, New Brunswick and Nova Scotia.",
     "category": "field-kit",
     "tags": [
       "health",
@@ -14733,7 +14781,9 @@
       "Drug Identification Number",
       "medication",
       "prescription",
-      "Ozempic"
+      "Ozempic",
+      "Saskatchewan",
+      "New Brunswick"
     ],
     "icon": "hand-heart",
     "url": "/dincompare/",
@@ -14742,8 +14792,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "cadence": "Weekly BC and Nova Scotia checks, retained Ontario snapshot, live federal lookups",
-      "detail": "BC, Ontario and Nova Scotia publish separate formulary records. Compare dated plan codes and restrictions by DIN, or check live Health Canada drug and natural health product records.",
+      "cadence": "Weekly BC, Saskatchewan, New Brunswick and Nova Scotia checks, retained Ontario snapshot, live federal lookups",
+      "detail": "BC, Saskatchewan, Ontario, New Brunswick and Nova Scotia publish separate formulary records. Compare dated plan codes and restrictions by DIN, or check live Health Canada drug and natural health product records.",
       "probes": [
         {
           "label": "BC formulary retrieved",
@@ -14758,7 +14808,7 @@
             ],
             "unit": "BC DINs"
           },
-          "value": "2026-12-02 08:06 UTC",
+          "value": "2026-12-04 14:43 UTC",
           "count": 39763
         },
         {
@@ -14790,7 +14840,7 @@
             ],
             "unit": "Nova Scotia DINs"
           },
-          "value": "2026-12-02 08:06 UTC",
+          "value": "2026-12-04 14:43 UTC",
           "count": 8030
         },
         {
@@ -14800,11 +14850,57 @@
             "ns_edition"
           ],
           "value": "2026-11"
+        },
+        {
+          "label": "Saskatchewan formulary retrieved",
+          "url": "https://coolcode.ca/dincompare/data/coverage/status.json",
+          "path": [
+            "sk_checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "sk_dins"
+            ],
+            "unit": "DINs"
+          },
+          "notice_if": {
+            "path": [
+              "sk_retained"
+            ],
+            "equals": true,
+            "text": "Last verified copy kept after a failed source check"
+          },
+          "value": "2026-12-04 14:43 UTC",
+          "count": 6329
+        },
+        {
+          "label": "New Brunswick formulary retrieved",
+          "url": "https://coolcode.ca/dincompare/data/coverage/status.json",
+          "path": [
+            "nb_checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "nb_dins"
+            ],
+            "unit": "DINs"
+          },
+          "notice_if": {
+            "path": [
+              "nb_retained"
+            ],
+            "equals": true,
+            "text": "Last verified copy kept after a failed source check"
+          },
+          "value": "2026-12-04 14:43 UTC",
+          "count": 6918
         }
       ]
     },
     "readme": {
-      "note": "A Drug Identification Number (DIN) is the eight-digit number beside DIN on a Canadian medicine package. Try Ozempic to see how one name can match several products. Pick the number on your package to compare BC, Ontario and Nova Scotia listings. Use the same number in the Health Canada search, then submit to compare product details. Each result shows the provincial source edition and retrieval date. BC preserves active plan rows and Special Authority flags. Ontario retains its October 30, 2026 search edition and links its restriction criteria. Nova Scotia shows the vendor workbook’s benefit codes, combined program letters, exception status and blank fields for matched DINs. A missing DIN supplies no provincial decision. Download the exact result or share its URL. The provincial guide walks through the same DIN for Ozempic, Eliquis, Peridex and Myalepta. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts."
+      "note": "A Drug Identification Number (DIN) is the eight-digit number beside DIN on a Canadian medicine package. Try Ozempic to see how one name can match several products. Pick the number on your package to compare BC, Saskatchewan, Ontario, New Brunswick and Nova Scotia listings. Use the same number in the Health Canada search, then submit to compare product details. Each result shows the provincial source edition and retrieval date. BC preserves active plan rows and Special Authority flags. Ontario retains its October 30, 2026 search edition and links its restriction criteria. Nova Scotia shows the vendor workbook’s benefit codes, combined program letters, exception status and blank fields for matched DINs. Saskatchewan identifies Exception Drug Status. New Brunswick shows plan letters, special authorization markers and the PDF page to check. A missing DIN supplies no provincial decision. Download the exact result or share its URL. The provincial guide walks through the same DIN for Ozempic, Eliquis, Peridex and Myalepta. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts."
     },
     "sync_manifest": true,
     "task_label": "Drug Identification Number and Provincial Formulary Search",
@@ -15891,8 +15987,8 @@
             ],
             "unit": "trademark records"
           },
-          "value": "2026-11-27",
-          "count": 11
+          "value": "2026-12-04",
+          "count": 24
         }
       ]
     },
@@ -15908,7 +16004,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with TrueNorth.bet to see its filing, advertisement and registration, then open the original Trademarks Journal. Compare the two CANADARM applications to see how the same name can have separate numbers, histories and outcomes. Filing and registration dates come from the register. Each profile dates the status observation."
+      "note": "Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation."
     }
   },
   {
@@ -17017,7 +17113,7 @@
   {
     "id": "waitatlas",
     "title": "Wait Atlas",
-    "description": "Look up surgical waits in BC, Manitoba and Nova Scotia, or see how many cases are waiting by specialty and region in Québec.",
+    "description": "Explore published surgery waits in BC, Manitoba, New Brunswick and Nova Scotia, historical Newfoundland and Labrador zone reports, and Québec waiting lists.",
     "category": "places",
     "tags": [
       "health",
@@ -17027,7 +17123,9 @@
       "Nova Scotia",
       "Manitoba",
       "Québec",
-      "waiting lists"
+      "waiting lists",
+      "New Brunswick",
+      "Newfoundland and Labrador"
     ],
     "icon": "activity",
     "url": "/waitatlas/",
@@ -17037,7 +17135,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Monthly source checks; source reporting periods vary",
-      "detail": "Provincial reports give historical surgery waits for BC, Manitoba and Nova Scotia. Québec reports counts by time already waiting. Definitions and reporting periods vary.",
+      "detail": "Provincial sources report completed waits in five provinces, including historical Newfoundland and Labrador figures. Québec reports cases still waiting. Periods and definitions vary.",
       "probes": [
         {
           "label": "Overall wait-time check",
@@ -17052,8 +17150,8 @@
             ],
             "unit": "published rows"
           },
-          "value": "2026-12-04 14:09 UTC",
-          "count": 226049
+          "value": "2026-12-04 14:43 UTC",
+          "count": 226093
         },
         {
           "url": "https://coolcode.ca/waitatlas/data/status.json",
@@ -17077,13 +17175,95 @@
             "unit": "regional and specialty rows"
           },
           "value": "2026-12-04 14:09 UTC",
+          "notice_if": {
+            "path": [
+              "sources",
+              {
+                "id": "qc"
+              },
+              "retained"
+            ],
+            "equals": true,
+            "text": "Last verified copy kept after a failed source check"
+          },
+          "notice": "Last verified copy kept after a failed source check",
           "count": 15411
+        },
+        {
+          "label": "New Brunswick surgery waits retrieved",
+          "url": "https://coolcode.ca/waitatlas/data/status.json",
+          "path": [
+            "sources",
+            {
+              "id": "nb"
+            },
+            "retrieved_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "sources",
+              {
+                "id": "nb"
+              },
+              "rows"
+            ],
+            "unit": "procedure results"
+          },
+          "notice_if": {
+            "path": [
+              "sources",
+              {
+                "id": "nb"
+              },
+              "retained"
+            ],
+            "equals": true,
+            "text": "Last verified copy kept after a failed source check"
+          },
+          "value": "2026-12-04 14:43 UTC",
+          "count": 8
+        },
+        {
+          "label": "Historical Newfoundland and Labrador reports retrieved",
+          "url": "https://coolcode.ca/waitatlas/data/status.json",
+          "path": [
+            "sources",
+            {
+              "id": "nl"
+            },
+            "retrieved_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "sources",
+              {
+                "id": "nl"
+              },
+              "rows"
+            ],
+            "unit": "historical results"
+          },
+          "notice_if": {
+            "path": [
+              "sources",
+              {
+                "id": "nl"
+              },
+              "retained"
+            ],
+            "equals": true,
+            "text": "Last verified copy kept after a failed source check"
+          },
+          "value": "2026-12-04 14:43 UTC",
+          "count": 36
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try cataract surgery in Manitoba and change hospitals to see monthly median waits in weeks. In Québec, select Montréal and a specialty to see how many cases were still waiting after a year. BC publishes quarterly results. Nova Scotia separates consult and surgery waits. Export the selected history or copy a link to a specific period. Sources use different measures and cannot predict an appointment."
+      "note": "Try cataract surgery in Manitoba and change hospitals to see monthly median waits in weeks. In Québec, select Montréal and a specialty to see how many cases were still waiting after a year. New Brunswick shows province-wide waits with a link to hospital results. Newfoundland and Labrador has historical zone reports, including first-eye cataract surgery. BC publishes quarterly results. Nova Scotia separates consult and surgery waits. Export the selected history or copy a link to a specific period. Sources use different measures and cannot predict an appointment."
     },
     "task_label": "Surgical Wait Times and Waiting Lists by Province",
     "result_directory": {
@@ -19299,14 +19479,28 @@
   {
     "id": "foodaccessatlas",
     "title": "Food Access Atlas",
-    "description": "Find a B.C. food bank by community, call a listed provider and check its contact details before visiting.",
+    "description": "Find a food bank, meal program or referral number in the B.C. directory and selected communities across Canada. Check the source and call before visiting.",
     "category": "places",
     "tags": [
       "food banks",
       "British Columbia",
       "food assistance",
       "community services",
-      "Canada"
+      "Canada",
+      "food support",
+      "referrals",
+      "Nova Scotia",
+      "Ontario",
+      "Alberta",
+      "Manitoba",
+      "Quebec",
+      "Saskatchewan",
+      "New Brunswick",
+      "Newfoundland and Labrador",
+      "Prince Edward Island",
+      "Yukon",
+      "Northwest Territories",
+      "Nunavut"
     ],
     "icon": "map",
     "url": "/foodaccessatlas/",
@@ -19315,7 +19509,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "GeoBC’s food bank directory provides community, phone, record date and any listed street address or website.",
+      "detail": "GeoBC supplies the weekly B.C. directory. Selected contacts elsewhere have individually dated reviews of provider and referral pages.",
       "cadence": "Checked weekly.",
       "probes": [
         {
@@ -19337,9 +19531,13 @@
     },
     "result_directory": {
       "path": "places/",
-      "title": "Food bank contacts by B.C. region"
+      "title": "Food support contacts by region"
     },
     "use_cases": [
+      {
+        "path": "places/across-canada/",
+        "title": "Selected food support contacts outside British Columbia"
+      },
       {
         "path": "places/lower-mainland/",
         "title": "Lower Mainland food bank contacts"
@@ -19361,9 +19559,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Find a B.C. food bank by community or organization. In the Lower Mainland guide, search Surrey to see the provincial listings and their phone numbers. Check the source record’s date and call to confirm intake and the pickup address. For another province or a missing listing, use the Food Banks Canada locator."
+      "note": "Choose a province or territory and search by community. Try Halifax for a food bank and a province-wide referral, or Surrey for B.C. listings. The weekly provincial feed covers British Columbia. Selected numbers elsewhere include meal programs and referral lines, each with a dated source. Call before visiting and use the national locator for communities missing from the list."
     },
-    "task_label": "Find a food bank phone number in British Columbia"
+    "task_label": "Canadian Food Banks, Meal Programs and Referrals"
   },
   {
     "id": "pickupday",

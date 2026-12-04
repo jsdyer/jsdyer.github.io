@@ -1309,6 +1309,15 @@
         "precision": "timestamp",
         "label": "Toronto DineSafe retrieved",
         "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/inspectiontrail/data/quebec-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Québec food convictions checked",
+        "max_age_seconds": 259200
       }
     ],
     "collection_steps": [
@@ -3267,6 +3276,24 @@
         ],
         "precision": "timestamp",
         "label": "Nova Scotia formulary retrieved",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/dincompare/data/coverage/status.json",
+        "json_path": [
+          "sk_checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Saskatchewan formulary retrieved",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/dincompare/data/coverage/status.json",
+        "json_path": [
+          "nb_checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "New Brunswick formulary retrieved",
         "max_age_seconds": 864000
       }
     ],

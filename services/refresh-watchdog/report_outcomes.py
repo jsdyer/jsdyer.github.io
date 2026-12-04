@@ -118,6 +118,13 @@ def retained_checks(document, areas, now):
             if stamp > now + dt.timedelta(minutes=5):
                 raise ValueError('Future directory review')
             item[field] = wd.stamp(stamp)
+        receipt = source.get('independent_check')
+        if (isinstance(receipt, dict) and re.fullmatch(r'[0-9a-f]{64}', str(source.get('sha256')))
+                and receipt.get('sha256') == source['sha256'] and receipt.get('url') == source.get('url')
+                and source.get('url')):
+            stamp = wd.timestamp(receipt['at'])
+            if wd.timestamp(source['checked_at']) <= stamp <= now + dt.timedelta(minutes=5):
+                item['independent_checked_at'] = wd.stamp(stamp)
         sources[key] = item
     return [sources[key] for key in retained]
 
@@ -293,7 +300,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    reread = fresh or repo in ('jsdyer/portwindow', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas') or (previous or {}).get('status') in ('attention', 'limited')
+    reread = fresh or repo in ('jsdyer/portwindow', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
     checks = wd.freshness_checks(target, documents, now, cadence, cache=row['probe_cache'], refresh_marker=marker, due=row['execution']['due_at'])
     for result, probe in zip(checks, probes):
@@ -307,6 +314,28 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             row['output']['port_coverage'] = port_coverage(documents.documents['https://coolcode.ca/portwindow/data/status.json'])
         except (KeyError, TypeError, ValueError):
             row['output']['source_status_error'] = True
+    if repo in ('jsdyer/dincompare', 'jsdyer/inspectiontrail') and checks:
+        try:
+            if repo == 'jsdyer/dincompare':
+                doc = documents.request('GET', 'https://coolcode.ca/dincompare/data/coverage/status.json', public=True)
+                flags = [(name, doc[key + '_retained'], doc[key + '_checked_at'])
+                         for key, name in [('sk', 'Saskatchewan'), ('nb', 'New Brunswick')]]
+            else:
+                doc = documents.request('GET', 'https://coolcode.ca/inspectiontrail/data/quebec-status.json', public=True)
+                flags = [('Québec food convictions', doc['retained'], doc['checked_at'])]
+            if any(type(flag) is not bool for _, flag, _ in flags):
+                raise ValueError
+            row['output']['retained_areas'] = [name for name, flag, _ in flags if flag]
+            kept = []
+            for name, flag, checked in flags:
+                if flag:
+                    stamp = wd.timestamp(checked)
+                    if stamp > now + dt.timedelta(minutes=5):
+                        raise ValueError
+                    kept.append(dict(area=name, checked_at=wd.stamp(stamp)))
+            row['output']['retained_checks'] = kept
+        except (wd.SafeError, KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
     if repo == 'jsdyer/corporateghosts' and checks:
         # A successful federal build can still carry an older regional extract.
         names = {'alberta': 'Alberta non-profits', 'quebec': 'Québec co-operatives',
@@ -316,6 +345,11 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             if any(type(regional[key]['retained']) is not bool for key in names):
                 raise ValueError
             row['output']['retained_areas'] = [name for key, name in names.items() if regional[key]['retained']]
+            dates = [(name, dt.date.fromisoformat(regional[key]['checked'])) for key, name in names.items()
+                     if regional[key]['retained']]
+            if any(day > now.date() for _, day in dates):
+                raise ValueError
+            row['output']['retained_checks'] = [dict(area=name, checked_at=day.isoformat()) for name, day in dates]
         except (wd.SafeError, KeyError, TypeError, ValueError):
             row['output']['source_status_error'] = True
     if repo in ('jsdyer/carecompass', 'jsdyer/waitatlas') and checks:
@@ -328,7 +362,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             slug = repo.split('/')[1]
             status_doc = documents.request('GET', f'https://coolcode.ca/{slug}/data/status.json', public=True)
             if slug == 'waitatlas':
-                areas = {'qc': 'Québec', 'ns': 'Nova Scotia', 'bc-historical': 'BC historical',
+                areas = {'nb': 'New Brunswick', 'nl': 'Newfoundland and Labrador',
+                         'qc': 'Québec', 'ns': 'Nova Scotia', 'bc-historical': 'BC historical',
                          'bc-interim': 'BC interim', 'mb-cataract': 'Manitoba cataracts',
                          'mb-hipknee': 'Manitoba hip and knee', 'mb-cardiac': 'Manitoba cardiac'}
                 flagged = []

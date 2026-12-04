@@ -146,12 +146,14 @@ def check_outcomes(browser, base, screenshots):
         waits=json.loads(json.dumps(row))
         waits.update(repo='jsdyer/waitatlas',titles=['Wait Atlas'],reasons=['Using earlier records for Québec'])
         waits['output'].update(status='recent',retained_checks=[
-            dict(area='Québec',checked_at='2026-11-20T11:30:00Z')])
+            dict(area='Québec',checked_at='2026-11-20T11:30:00Z',independent_checked_at=at)])
         report['rows'].append(waits)
         page.get_by_role('button',name='Load saved report').click()
         page.get_by_label('Find tool outcome').fill('Wait Atlas')
         expect(page.locator('#outcomes-body')).to_contain_text('Using earlier records for Québec')
-        expect(page.locator('#outcomes-body')).to_contain_text('Québec · Last full check 2026-11-20 11:30:00 UTC')
+        expect(page.locator('#outcomes-body')).to_contain_text('Québec · Last successful collector check 2026-11-20 11:30:00 UTC')
+        expect(page.locator('#outcomes-body')).to_contain_text('The last verified copy stayed online.')
+        expect(page.locator('#outcomes-body')).to_contain_text('An independent download matched the saved file on 2026-11-25 12:00:00 UTC.')
         assert raw_reads==[], 'The cached branch download must not hide the failed Census run'
         report['checked_at']=(now-timedelta(hours=5)).isoformat().replace('+00:00','Z')
         page.get_by_role('button',name='Load saved report').click()

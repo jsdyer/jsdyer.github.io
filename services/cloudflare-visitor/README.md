@@ -233,6 +233,22 @@ Use this check when comparing how a request sent by Cloudflare arrives at a diag
 | `target` | Fixed HTTPS receiver that records the test request |
 | `userAgent` | Identity sent with that test request |
 
+### Editing the check
+
+The following template shows the format only. Replace every placeholder before saving a new configuration.
+
+```json
+{
+  "path": "/<private-check-path>",
+  "target": "https://<receiver>/<capture-path>?<valid-newspaper-search-parameters>",
+  "userAgent": "<test request identity>"
+}
+```
+
+Keep a private editable copy outside the repository. Cloudflare replaces the entire value on edit. Its dashboard cannot show the previous JSON. If you lack a copy, leave the binding alone until you have all three replacement settings. Changing the example in this guide has no effect on the Worker.
+
+The path controls which requests trigger the check. Keep it private. The receiver must be one you trust and its query must pass the same parameter validation as a newspaper search. The test identity can differ from the normal search identity. It can contain contact information.
+
 A matching manual POST makes the Worker send the configured test request. The response reports the receiver’s HTTP status and its capture ID if supplied. The ID lets the receiver operator match the test to a capture. A successful receiver check tells you the receiver answered. Test an actual newspaper search separately to confirm the archive is responding.
 
 Headline Vault and Old News Oddities use `LOC_USER_AGENT` for ordinary searches. Leave that separate binding in place. The optional check does not run on a schedule, retry public searches or populate Live Errors. Removing only `LOC_DIAGNOSTIC_CONFIG` disables the manual check. Keep the original settings privately if you may want to restore it. Never publish the values in this repository, screenshots or issue reports.
