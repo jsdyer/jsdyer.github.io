@@ -19,7 +19,6 @@ from fact_pages import write_fact_pages
 from home_preview import write_home_preview
 from tool_layout import write_layout
 import connections
-import fraud_feature
 import update_display
 from measurement import unlisted_tools
 
@@ -479,7 +478,6 @@ def render(categories, tools, template, *, featured=None, root=ROOT):
     replacements = {"{{CATEGORY_NAV}}": "\n".join(nav), "{{TOOL_GROUPS}}": "\n".join(groups),
                     "{{INSTALL_TOOLS}}": "\n".join(render_entry(tool, "install", changes) for tool in install_tools),
                     "{{BROWSER_COUNT}}": str(len(browser_tools)), "{{INSTALL_COUNT}}": str(len(install_tools))}
-    replacements["{{FRAUD_FEATURE}}"] = fraud_feature.feature(root)
     replacements["{{FEATURED_GRID}}"] = render_featured(featured, categories, tools)
     template = template.replace("{{TOOL_TOTAL}}", str(len(tools)))
     for token, value in replacements.items():

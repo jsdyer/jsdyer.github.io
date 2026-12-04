@@ -6,7 +6,7 @@ All ten tools are standalone GitHub Pages applications. Their workflows collect 
 | --- | --- | --- |
 | [Gov Tracker Census](https://coolcode.ca/govtrackercensus/) | Weekly | 15 curated federal, BC and Nova Scotia homepages; blocked scans remain unavailable. |
 | [Contract Patterns](https://coolcode.ca/contractpatterns/) | Weekly | Rolling 365-day contract-date cohort; awards and reported amendments remain separate. |
-| [Maple Hosting Index](https://coolcode.ca/maplehosting/) | Monthly | First 100 .ca domains in a dated Tranco ranking; DNS, ASN and DB-IP country observations. |
+| [Maple Hosting Index](https://coolcode.ca/maplehosting/) | Monthly | The original 100 ranked .ca names have expanded to a larger Tranco sample and separate Canadian institution groups. DNS, ASN and DB-IP observations describe public endpoints. |
 | [ATIP Decision Lens](https://coolcode.ca/atipdecisions/) | Weekly | 1,344 distinct published decisions at launch; the source reports 1,346 and the gap is visible. |
 | [ISP Report Card](https://coolcode.ca/ispreportcard/) | Weekly | Seven provider ASNs; dated APNIC IPv6/DNSSEC experiments and full visible-prefix RPKI checks. |
 | [Donation Radar](https://coolcode.ca/donationradar/) | Weekly | Submitted and reviewed 2023 registered-party annual returns, split into province/version files. Newer reviewed cohorts were incomplete at launch. |

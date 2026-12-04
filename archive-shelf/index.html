@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1d2922">
-  <meta name="description" content="Search the original pages of Statistics Canada's The Daily on Canadian internet adoption from 2001 to 2010, or search your own documents privately.">
-  <title>Canadian Internet Survey Archive Search · CoolCode</title>
+  <meta name="description" content="Search Statistics Canada’s historical releases on prices, housing, jobs, travel, population and internet use. Compare original pages or search your own files privately.">
+  <title>Canadian Statistics Archive Search · CoolCode</title>
   <link rel="canonical" href="https://coolcode.ca/archive-shelf/">
-  <meta property="og:title" content="Canadian Internet Survey Archive Search · CoolCode">
+  <meta property="og:title" content="Canadian Statistics Archive Search · CoolCode">
   <meta property="og:url" content="https://coolcode.ca/archive-shelf/">
-  <meta property="og:description" content="Find early Canadian internet survey results by page or search your own collection.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian Internet Survey Archive Search", "alternateName": "Archive Shelf", "url": "https://coolcode.ca/archive-shelf/", "description": "Find early Canadian internet survey results by page or search your own collection.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
+  <meta property="og:description" content="Search selected issues of The Daily from 2001 to 2013 and compare Canadian census, employment, price and internet reports by page.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian Statistics Archive Search", "alternateName": "Archive Shelf", "url": "https://coolcode.ca/archive-shelf/", "description": "Search selected issues of The Daily from 2001 to 2013 and compare Canadian census, employment, price and internet reports by page.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="shelf.css?v=20261130">
-  <script src="archive-pages.js?v=20261130" defer></script>
-  <script src="shelf.js?v=20261119" defer></script>
+  <link rel="stylesheet" href="shelf.css?v=20261204">
+  <script src="archive-pages.js?v=20261204" defer></script>
+  <script src="shelf.js?v=20261204" defer></script>
 <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body>
   <a class="skip" href="#main">Skip to search</a>
@@ -26,13 +26,13 @@
     <div class="hero"><div class="wrap hero-grid">
       <div class="intro">
         <a class="back" href="../#projects">← Project directory</a>
-        <h1>Canadian Internet Survey Archive Search</h1>
-        <p>How did Canadians get online? Follow the transition from dial-up to broadband in the original pages of Statistics Canada’s <cite>The Daily</cite>.</p>
+        <h1>Archive <span>Shelf</span></h1>
+        <p>What did the numbers look like at the time? Search 295 pages of Statistics Canada’s <cite>The Daily</cite>, from the shift away from dial-up to the jobs lost in January 2009.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
       </div>
       <aside class="issue" aria-label="Public collection">
-        <p class="serial">Statistics Canada <span>2001–2010</span></p>
-        <h2>The Daily</h2><p class="press">Canadian internet use</p>
+        <p class="serial">Statistics Canada <span>2001–2013</span></p>
+        <h2>The Daily</h2><p class="press">28 complete issues</p>
         <div class="issue-foot"><span>Selected issues</span><a href="#issues" id="browse">Browse originals ↓</a></div>
       </aside>
     </div></div>
@@ -42,6 +42,7 @@
         <form id="search-form" role="search" hidden>
           <div class="filters">
             <label>Collection<select id="collection"><option value="public">The Daily · Statistics Canada</option><option value="local">Your files · this tab</option></select></label>
+            <label id="topic-filter">Main topic<select id="subject"><option value="">All topics</option></select></label>
             <label id="issue-filter">Issue<select id="issue"><option value="">All issues</option></select></label>
           </div>
           <label id="catalogue-option"><input id="skip-catalogue" type="checkbox"> Exclude printed catalogue labels from search</label>
@@ -54,18 +55,36 @@
           </div>
           <label for="query">Word or phrase</label>
           <div class="search-row"><input id="query" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. broadband" maxlength="200"><button type="submit">Search</button></div>
-          <div class="examples" id="examples" aria-label="Example searches"><span>Try</span><button type="button" data-term="dial-up">dial-up</button><button type="button" data-term="broadband">broadband</button><button type="button" data-term="online shopping">online shopping</button></div>
+          <div class="examples" id="examples" aria-label="Example searches"><span>Try</span><button type="button" data-term="dial-up">dial-up</button><button type="button" data-term="broadband">broadband</button><button type="button" data-term="online shopping">online shopping</button><button type="button" data-term="gasoline">gasoline</button><button type="button" data-term="commuters">commuters</button><button type="button" data-term="shelter costs">shelter costs</button></div>
         </form>
+        <section id="discover">
+          <h3>Start with a question</h3>
+          <div class="trails">
+            <a href="records/reading-room/#home"><strong>Who lived with their parents?</strong><span>Follow Canadians aged 20 to 29 across two censuses.</span></a>
+            <a href="records/reading-room/#jobs"><strong>How fast did jobs disappear?</strong><span>Read two consecutive reports from the 2008–09 downturn.</span></a>
+            <a href="records/reading-room/#prices"><strong>What pushed prices up?</strong><span>Compare two inflation reports and their reference months.</span></a>
+            <a href="records/reading-room/#internet"><strong>When did cable take off?</strong><span>Go back to the years when dial-up still dominated.</span></a>
+          </div>
+          <p><a href="records/reading-room/">Browse all paired readings →</a></p>
+        </section>
+        <section id="reader" hidden aria-labelledby="reader-title">
+          <h3 id="reader-title" tabindex="-1">Read two pages together</h3>
+          <p>Choose any two pages. The text can mix columns or flatten tables. Open the PDF to check the printed layout.</p>
+          <div class="pair" id="pair"></div>
+          <p><a id="pair-link">Link to these pages</a> · <button class="reset" id="close-pair" type="button">Close reader</button></p>
+        </section>
+        <button class="reset" id="open-pair" type="button" hidden>Compare any two pages</button>
         <noscript><p>Browse the complete issues below. Each PDF contains searchable text.</p></noscript>
         <div id="result-panel" hidden>
           <div class="results-head"><h3 id="summary" aria-live="polite" aria-atomic="true"></h3><button class="reset" id="clear" type="button" hidden>Clear search</button></div>
           <p id="scope-note"></p>
+          <div id="distribution"></div>
           <ol class="results" id="results"></ol>
           <div class="actions"><button type="button" id="more" class="reset" hidden>Show more pages</button><button type="button" id="export" class="reset" hidden>Download results (JSON)</button></div>
         </div>
         <section id="issues" aria-labelledby="issues-heading">
           <h3 id="issues-heading">Original issues</h3>
-          <p>The topics below identify the internet coverage in each issue. Search covers every physical page, including other releases published that day.</p>
+          <p>Each issue contains several releases. Topic filters select whole issues by their main subjects. Search all topics to catch passing mentions. Dates are publication dates. The quantities often refer to an earlier month or census.</p>
           <ul class="issue-list">
 <!-- issue list -->
 <li><div><strong>26 July 2001</strong><span>Household internet use in 2000</span></div><div><a href="issues/the-daily-2001-07-26.pdf">PDF · 11 pages</a> <a href="https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2001-7-26-eng.pdf">Government archive</a></div></li>
@@ -74,16 +93,36 @@
 <li><div><strong>11 December 2003</strong><span>Online shopping by households in 2002</span></div><div><a href="issues/the-daily-2003-12-11.pdf">PDF · 10 pages</a> <a href="https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2003-12-11-eng.pdf">Government archive</a></div></li>
 <li><div><strong>2 August 2006</strong><span>Internet use and time use in 2005</span></div><div><a href="issues/the-daily-2006-08-02.pdf">PDF · 5 pages</a> <a href="https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2006-8-2-eng.pdf">Government archive</a></div></li>
 <li><div><strong>15 August 2006</strong><span>Canadian Internet Use Survey, 2005</span></div><div><a href="issues/the-daily-2006-08-15.pdf">PDF · 10 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/060815/dq060815-eng.pdf">Government archive</a></div></li>
+<li><div><strong>13 March 2007</strong><span>Population and dwelling counts, 2006 Census</span></div><div><a href="issues/the-daily-2007-03-13.pdf">PDF · 6 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/070313/dq070313-eng.pdf">Government archive</a></div></li>
+<li><div><strong>17 July 2007</strong><span>Age and sex, 2006 Census</span></div><div><a href="issues/the-daily-2007-07-17.pdf">PDF · 7 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/070717/dq070717-eng.pdf">Government archive</a></div></li>
+<li><div><strong>12 September 2007</strong><span>Families, households and dwellings, 2006 Census</span></div><div><a href="issues/the-daily-2007-09-12.pdf">PDF · 11 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/070912/dq070912-eng.pdf">Government archive</a></div></li>
+<li><div><strong>4 December 2007</strong><span>Immigration, citizenship and language, 2006 Census</span></div><div><a href="issues/the-daily-2007-12-04.pdf">PDF · 12 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/071204/dq071204-eng.pdf">Government archive</a></div></li>
+<li><div><strong>4 March 2008</strong><span>Education, work and transportation, 2006 Census</span></div><div><a href="issues/the-daily-2008-03-04.pdf">PDF · 15 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/080304/dq080304-eng.pdf">Government archive</a></div></li>
+<li><div><strong>1 May 2008</strong><span>Income and shelter costs, 2006 Census</span></div><div><a href="issues/the-daily-2008-05-01.pdf">PDF · 12 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/080501/dq080501-eng.pdf">Government archive</a></div></li>
 <li><div><strong>12 June 2008</strong><span>Canadian Internet Use Survey, 2007</span></div><div><a href="issues/the-daily-2008-06-12.pdf">PDF · 11 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/080612/dq080612-eng.pdf">Government archive</a></div></li>
+<li><div><strong>18 September 2008</strong><span>International travel in July 2008 and wholesale trade</span></div><div><a href="issues/the-daily-2008-09-18.pdf">PDF · 11 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/080918/dq080918-eng.pdf">Government archive</a></div></li>
+<li><div><strong>9 January 2009</strong><span>Labour Force Survey, December 2008</span></div><div><a href="issues/the-daily-2009-01-09.pdf">PDF · 17 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/090109/dq090109-eng.pdf">Government archive</a></div></li>
+<li><div><strong>6 February 2009</strong><span>Labour Force Survey, January 2009</span></div><div><a href="issues/the-daily-2009-02-06.pdf">PDF · 12 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/090206/dq090206-eng.pdf">Government archive</a></div></li>
+<li><div><strong>19 June 2009</strong><span>Urban transit in April 2009 and international investment</span></div><div><a href="issues/the-daily-2009-06-19.pdf">PDF · 10 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/090619/dq090619-eng.pdf">Government archive</a></div></li>
 <li><div><strong>10 May 2010</strong><span>Canadian Internet Use Survey, 2009</span></div><div><a href="issues/the-daily-2010-05-10.pdf">PDF · 6 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/100510/dq100510-eng.pdf">Government archive</a></div></li>
+<li><div><strong>20 August 2010</strong><span>Consumer Price Index, July 2010</span></div><div><a href="issues/the-daily-2010-08-20.pdf">PDF · 12 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/100820/dq100820-eng.pdf">Government archive</a></div></li>
 <li><div><strong>27 September 2010</strong><span>Online shopping in 2009</span></div><div><a href="issues/the-daily-2010-09-27.pdf">PDF · 7 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/100927/dq100927-eng.pdf">Government archive</a></div></li>
+<li><div><strong>8 February 2012</strong><span>Population and dwelling counts, 2011 Census</span></div><div><a href="issues/the-daily-2012-02-08.pdf">PDF · 6 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/120208/dq120208-eng.pdf">Government archive</a></div></li>
+<li><div><strong>17 February 2012</strong><span>Consumer Price Index, January 2012</span></div><div><a href="issues/the-daily-2012-02-17.pdf">PDF · 17 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/120217/dq120217-eng.pdf">Government archive</a></div></li>
+<li><div><strong>29 May 2012</strong><span>Age and sex, 2011 Census</span></div><div><a href="issues/the-daily-2012-05-29.pdf">PDF · 8 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/120529/dq120529-eng.pdf">Government archive</a></div></li>
+<li><div><strong>19 September 2012</strong><span>Families and living arrangements, 2011 Census</span></div><div><a href="issues/the-daily-2012-09-19.pdf">PDF · 10 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/120919/dq120919-eng.pdf">Government archive</a></div></li>
+<li><div><strong>24 October 2012</strong><span>Languages spoken in Canada, 2011 Census</span></div><div><a href="issues/the-daily-2012-10-24.pdf">PDF · 11 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/121024/dq121024-eng.pdf">Government archive</a></div></li>
+<li><div><strong>8 May 2013</strong><span>Indigenous identity, immigration and diversity, 2011 National Household Survey</span></div><div><a href="issues/the-daily-2013-05-08.pdf">PDF · 14 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/130508/dq130508-eng.pdf">Government archive</a></div></li>
+<li><div><strong>26 June 2013</strong><span>Education, work and commuting, 2011 National Household Survey</span></div><div><a href="issues/the-daily-2013-06-26.pdf">PDF · 16 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/130626/dq130626-eng.pdf">Government archive</a></div></li>
+<li><div><strong>11 September 2013</strong><span>Income, homeownership and shelter costs, 2011 National Household Survey</span></div><div><a href="issues/the-daily-2013-09-11.pdf">PDF · 13 pages</a> <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/130911/dq130911-eng.pdf">Government archive</a></div></li>
 <!-- /issue list -->
           </ul>
         </section>
       </section>
       <aside class="guide" aria-label="Working with the archive">
+        <h2>Reading room</h2><a href="records/reading-room/">Compare eight pairs of historical reports</a><p>These are selected issues. A gap between dates or a change in the number of matching pages can reflect which issues were collected.</p>
         <h2>Where the pages come from</h2>
-        <p>Adapted from Statistics Canada, <cite>The Daily</cite>, catalogue 11-001, selected issues from July 2001 to September 2010. This does not constitute an endorsement by Statistics Canada of this product.</p>
+        <p>Adapted from Statistics Canada, <cite>The Daily</cite>, catalogue 11-001, selected issues from July 2001 to September 2013. This does not constitute an endorsement by Statistics Canada of this product.</p>
         <p>Source PDFs are reproduced and distributed on an “as is” basis with the permission of Statistics Canada. Search excerpts come from the PDFs. Use the originals to read tables in their printed layout.</p>
         <a href="https://publications.gc.ca/site/eng/9.827951/publication.html">Government catalogue ↗</a>
         <a href="https://www.statcan.gc.ca/en/terms-conditions/open-licence">Statistics Canada Open Licence ↗</a>

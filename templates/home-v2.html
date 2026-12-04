@@ -23,6 +23,8 @@
   <meta name="description" content="{{META_DESCRIPTION}}">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/home.css">
+  <link rel="stylesheet" href="./assets/fraud-feature.css">
+  <script defer src="./assets/fraud-feature.js"></script>
   <link rel="stylesheet" href="./assets/personal.css">
   <link rel="stylesheet" href="./assets/factbar.css">
   <script type="module" src="./assets/factbar.js"></script>
@@ -236,6 +238,7 @@
             <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" aria-describedby="search-hint" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
             <p id="search-hint" class="finder-note">Search tools, facts, Field Notes and the community directory.</p>
           </form>
+          <p><a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#fraud-heading">Compare Canadian fraud losses</a></p>
           <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> · <a class="full-index" href="#install">Install yourself</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
@@ -283,6 +286,7 @@
         <small>Search words appear in the results address. Inspection Trail sends Nova Scotia searches to the provincial directory.</small>
         <noscript>Open a tool above to explore its records. Quick lookups need JavaScript.</noscript>
       </section>
+      {{FRAUD_FEATURE}}
       <section id="homelab" class="home-shelf" aria-labelledby="questions-title" data-no-print>
         <header><h2 id="questions-title">Start with a question</h2><button type="button" id="more-questions" aria-controls="example-questions" hidden>Four more questions ↻</button></header>
         <ul id="example-questions" aria-live="polite" aria-atomic="true">{{QUESTIONS}}</ul>

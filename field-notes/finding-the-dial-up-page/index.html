@@ -27,20 +27,21 @@
         <div class="prose">
           <p>How did Statistics Canada describe connecting to the internet by telephone? Two issues of <cite>The Daily</cite> put “dial-up” in different contexts. In 2001 it was the point of comparison for cable access. By 2003 the publication used it to explain the origins of household internet access.</p>
           <h2>Find the original passages</h2>
-          <p><a href="/archive-shelf/?q=dial-up">Search the nine issues for “dial-up”</a>. Open <a href="/archive-shelf/issues/the-daily-2001-07-26.pdf#page=2">page 2 of July 26, 2001</a>. Under <cite>Strong growth in Internet connection by cable</cite>, the survey distinguishes cable access from using a telephone line.</p>
+          <p><a href="/archive-shelf/?q=dial-up">Search the archive for “dial-up”</a>. Open <a href="/archive-shelf/issues/the-daily-2001-07-26.pdf#page=2">page 2 of July 26, 2001</a>. Under <cite>Strong growth in Internet connection by cable</cite>, the survey distinguishes cable access from using a telephone line.</p>
           <p>Next open <a href="/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5">page 5 of September 23, 2003</a>. The broadband article looks back at dial-up during the 1990s. Keep the issue date and physical page number together if you cite either account.</p>
+          <p><a href="/archive-shelf/?pair=2001-07-26.2,2003-09-23.5#reader">Read the 2001 and 2003 pages side by side</a>, or choose another comparison in the <a href="/archive-shelf/records/reading-room/">reading room</a>.</p>
           <h2>Repeat it on Linux</h2>
           <p>You’ll need Git, Python 3 with SQLite FTS5 support, and Poppler’s <code>pdftotext</code>. If this is your first time using the CoolCode repository, clone it and enter the checkout.</p>
           <pre tabindex="0" aria-label="Clone CoolCode"><code>git clone https://github.com/jsdyer/jsdyer.github.io.git
 cd jsdyer.github.io</code></pre>
-          <p>From the repository root, create a temporary directory for the search index, index the nine original PDFs, and run the same search.</p>
+          <p>From the repository root, create a temporary directory for the search index, index the original PDFs, and run the same search.</p>
           <pre tabindex="0" aria-label="Index and search the archived issues"><code>work=$(mktemp -d)
 tool=tools/archive-shelf/archive_shelf.py
 python3 "$tool" index archive-shelf/issues --db "$work/shelf.sqlite"
 python3 "$tool" search 'dial-up' --db "$work/shelf.sqlite"</code></pre>
-          <p>The Linux search returns three physical pages across three issues. The July 2001 result has this filename and page number.</p>
+          <p>The July 2001 result has this filename and page number.</p>
           <pre class="result" tabindex="0" aria-label="Citation from the search"><code>the-daily-2001-07-26.pdf  (page 2)</code></pre>
-          <p>The third issue in this set is <a href="/archive-shelf/issues/the-daily-2006-08-15.pdf#page=7">August 15, 2006, page 7</a>, where the survey explains how it defined high-speed access. You can download the search results as JSON to keep all three citations and links.</p>
+          <p>A later example appears on <a href="/archive-shelf/issues/the-daily-2006-08-15.pdf#page=7">August 15, 2006, page 7</a>, where the survey explains how it defined high-speed access. You can download the search results as JSON to keep the citations and links.</p>
           <h2>Try a box of your own</h2>
           <p>Point the <code>index</code> command at a folder of local minutes or newsletters and use a fresh database path for that collection. For an image-only scan, text extraction can return an empty page. Archive Shelf flags pages with no extractable text so you can decide which scans to OCR and reindex.</p>
         </div>

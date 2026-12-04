@@ -7,7 +7,14 @@ def check_picker(browser, url):
     page = browser.new_page(viewport={'width': 340, 'height': 820})
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    page.goto(url + '/')
+    for original in ('/', '/v1/'):
+        page.goto(url + original)
+        assert not page.locator('#fraud-heading, a[href="/results/#discover"]').count()
+    page.goto(url + '/v2/')
+    assert page.locator('a[href="/results/#discover"]').is_visible()
+    page.locator('a[href="#fraud-heading"]').click()
+    assert page.locator('[data-fraud-view=loss]').is_visible()
+    page.locator('[data-rank=reports]').click()
     assert '8,403' in page.locator('[data-fraud-view=reports]').inner_text()
     page.locator('[data-rank=loss]').click()
     assert '$351M' in page.locator('[data-fraud-view=loss]').inner_text()

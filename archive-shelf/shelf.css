@@ -127,3 +127,33 @@ select:focus-visible, summary:focus-visible { outline: 3px solid #b65814; outlin
   #compared-activities { font-size: .88rem; }
   #compared-activities :is(th, td) { padding-inline: .25rem; }
 }
+.workspace > section,.filters label,.pair > article{min-width:0}
+.trails,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.trails a,.pair article,.reading{padding:1rem;border:1px solid var(--line);background:#fffef7;border-top:3px solid #50634a}
+.trails a{text-decoration:none}
+.trails a:hover{background:#e5e8d7}
+.trails strong{display:block;font:700 1.3rem/1.15 var(--serif);text-decoration:underline;text-underline-offset:3px}
+.trails span{display:block;margin-top:.6rem;color:var(--muted)}
+#reader,.reading{margin-block:1.4rem}
+#reader h4,.reading h2{margin:0}
+.pair select{margin-bottom:.65rem}
+.pair .transcript{max-height:27rem;overflow:auto;overflow-wrap:anywhere;padding-right:.6rem;scrollbar-gutter:stable}
+.pair .transcript:focus{outline:2px solid #50634a}
+#distribution summary{cursor:pointer;font-weight:bold}
+.issue-bar{display:grid;grid-template-columns:7.5rem 1fr 2.5rem;align-items:center;width:100%;border:0;background:transparent;text-align:left;color:inherit;padding:.32rem}
+.issue-bar:hover{background:#e5e8d7}
+.issue-bar span:nth-child(2){background:#477756;height:.85rem}
+.issue-bar strong{text-align:right}
+.reading .pair article{border:0;background:#ecefdf}
+.reading h3{margin:0;font:700 1.65rem/1.15 var(--serif)}
+.reading-room{padding-block:1.8rem}
+.reading-room nav{flex-wrap:wrap;gap:.6rem 1.5rem}
+.reading-room nav a{text-decoration:underline}
+.reading-room .compare{display:inline-block;padding:.6rem .85rem;margin-top:1rem;background:var(--dark);color:var(--green)}
+#reader,.reading{scroll-margin-top:1rem}
+@media(max-width:830px){.workspace .pair,.workspace .trails{grid-template-columns:1fr}}
+@media(max-width:600px){.pair{grid-template-columns:1fr}.pair .transcript{max-height:15rem}}
+
+.workspace:has(#reader:not([hidden])){grid-template-columns:minmax(0,1fr)}
+.workspace:has(#reader:not([hidden])) .guide{max-width:52rem}
+.pair article>p:not(.transcript){font-size:.88rem;color:var(--muted)}

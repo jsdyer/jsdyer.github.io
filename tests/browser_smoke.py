@@ -218,7 +218,9 @@ def main():
             assert nojs.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             nojs.goto(url + "/archive-shelf/")
             assert nojs.locator("#issues").is_visible()
-            assert nojs.locator(".issue-list li a").count() == 18
+            issues = nojs.locator(".issue-list li")
+            assert issues.count() > 0
+            assert all(issue.locator("a").count() == 2 for issue in issues.all())
             context.close()
             check_featured(browser, url)
             check_home_preview(browser, url)

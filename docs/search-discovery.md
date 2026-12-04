@@ -103,7 +103,7 @@ validates the local catalogue, path format and Field Note references.
 
 ## Exploring results
 
-The homepage FraudPulse chart uses the dated 2025 CAFC edition in
+The V2 preview homepage links to the public record picker and hosts the comparison at /v2/#fraud-heading. Keep these features off the original homepage and /v1/. The FraudPulse chart uses the dated 2025 CAFC edition in
 `data/fraud-feature.json`. To check a revision, run
 `python3 scripts/fraud_feature.py ../fraudpulse/web/data` against a reviewed
 FraudPulse checkout. Check the headline, period, ranks, rounding, original

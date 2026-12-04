@@ -116,7 +116,7 @@
   {
     "id": "archive-shelf",
     "title": "Archive Shelf",
-    "description": "Compare what Canadians did online in 2003, search early internet surveys by page or search your own collection.",
+    "description": "Search historical Canadian statistics on jobs, housing, travel, prices, population and internet use. Compare original pages or search your own files privately.",
     "category": "projects",
     "tags": [
       "books",
@@ -130,7 +130,13 @@
       "The Daily",
       "internet history",
       "online activities",
-      "territories"
+      "territories",
+      "housing",
+      "jobs",
+      "prices",
+      "travel",
+      "population",
+      "reading room"
     ],
     "icon": "library-big",
     "url": "/archive-shelf/",
@@ -141,14 +147,18 @@
     "requirements": "Python 3, SQLite FTS5 and Poppler for PDFs",
     "data_info": {
       "mode": "reference",
-      "detail": "A Statistics Canada table covers internet activities in all provinces and territories in 2003. Nine issues of The Daily provide 75 searchable pages from 2001 to 2010.",
+      "detail": "Selected issues of Statistics Canada’s The Daily supply 295 searchable pages from 2001 to 2013. A separate 2003 table compares internet activities by province and territory.",
       "install_detail": "The Linux edition indexes your own PDF newsletters in a local SQLite database."
     },
     "readme": {
-      "note": "Search “dial-up” to compare page 2 of the July 26, 2001 issue with page 5 of the September 23, 2003 issue. Open either original PDF by page. In the 2003 activity table, compare weather searches in the Northwest Territories with Canada or choose any two areas. Asterisks identify estimates Statistics Canada flagged for their smaller samples."
+      "note": "Open the reading room to compare how many young adults lived with their parents in 2006 and 2011. Choose any two public pages, read the original reports side by side and share the pair. Filter whole issues by topic or select a date in the matching-page chart. Search “dial-up” to compare page 2 of the July 26, 2001 issue with page 5 of the September 23, 2003 issue. Open either original PDF by page. In the 2003 activity table, compare weather searches in the Northwest Territories with Canada or choose any two areas. Asterisks identify estimates Statistics Canada flagged for their smaller samples."
     },
-    "task_label": "Canadian Internet Survey Archive Search",
+    "task_label": "Canadian Statistics Archive Search",
     "use_cases": [
+      {
+        "title": "Canadian statistics reading room",
+        "path": "records/reading-room/"
+      },
       {
         "title": "Internet activities by province and territory in 2003",
         "path": "records/internet-activities-2003/"
@@ -279,7 +289,7 @@
       "detail": "Choose Google or Cloudflare for current DNS replies. Full reports include registration data, and saved JSON comparisons run in your browser."
     },
     "readme": {
-      "note": "Check MX, SPF, DMARC and supplied DKIM selectors for a domain. Save the report before changing DNS to compare the answers later."
+      "note": "Enter one name in Compare resolvers and select Compare both. Google and Cloudflare receive the same queries. Open a row to inspect addresses, aliases and authentication flags. Use the repeat link for fresh replies or save JSON before changing DNS. The mail lookup checks MX, SPF, DMARC and supplied DKIM selectors."
     },
     "sync_manifest": true,
     "task_label": "DNS Records and Email Setup Checker",
@@ -423,7 +433,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Paste your domains, one per line, and choose \"Check renewals\". Rows are sorted by urgency. \"Act now\" means a registration expires within 30 days (or already has), the domain is in redemption or on hold, or its certificate expires within a week. \"Soon\" means a registration within 90 days or a certificate within three weeks. \"Check\" covers a missing transfer lock or unsigned DNSSEC. Download the .ics file to put every expiry in your calendar with reminders 30 and 7 days before. The list is kept only if you tick \"Remember this list\"."
+      "note": "Try the public examples without changing a saved list, or choose “Show my saved list” to edit names stored in this browser. Paste your domains, one per line, and choose \"Check renewals\". Rows are sorted by urgency. \"Act now\" means a registration expires within 30 days (or already has), the domain is in redemption or on hold, or its certificate expires within a week. \"Soon\" means a registration within 90 days or a certificate within three weeks. \"Check\" covers a missing transfer lock or unsigned DNSSEC. Download the .ics file to put every expiry in your calendar with reminders 30 and 7 days before. The list is kept only if you tick \"Remember this list\"."
     },
     "task_label": "Domain and Certificate Expiry Tracker"
   },
@@ -3884,7 +3894,7 @@
       "detail": "Sun, Moon and target positions are calculated locally. Optional cloud forecasts come from Open-Meteo only when requested."
     },
     "readme": {
-      "note": "Read the opening summary for your site’s dark hours and Moon phase, then change the community or date. Save a local horizon to find when a target clears your balcony, set a minimum Moon separation or check a week of golden and blue light. Cloud forecasts are optional and send the selected coordinates to Open-Meteo."
+      "note": "Choose a photography preset for a suggested observation anywhere from Peggy’s Cove to Cambridge Bay. Compare northern summer and winter, or open a coastal station to match blue light with tides. The summary gives local dark hours and Moon phase. Save a local horizon to find when a target clears your balcony, set a minimum Moon separation or check a week of golden and blue light. Cloud forecasts are optional and send the selected coordinates to Open-Meteo."
     },
     "sync_manifest": true,
     "task_label": "Stargazing and Night Photography Planner",
@@ -7782,7 +7792,7 @@
   {
     "id": "drivecohort",
     "title": "Drive Cohort",
-    "description": "Look up an exact drive model in Backblaze’s quarterly fleet history and compare two local SMART reports.",
+    "description": "Browse drive models by capacity, inspect Backblaze quarterly failure rates and daily inventory counts, or compare local SMART reports.",
     "category": "projects",
     "tags": [
       "hard drives",
@@ -7790,7 +7800,11 @@
       "NAS",
       "SMART",
       "failure rates",
-      "storage"
+      "storage",
+      "SSD",
+      "HDD",
+      "drive inventory",
+      "16 TB"
     ],
     "icon": "database",
     "url": "/drivecohort/",
@@ -7799,7 +7813,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Backblaze’s quarterly production fleet tables supply model counts, drive-days and failures. Optional smartctl reports stay on your device.",
+      "detail": "Backblaze supplies quarterly production tables and a separately dated daily archive snapshot. Optional smartctl reports stay on your device.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7832,9 +7846,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up ST12000NM0007 and compare Q1 and Q2 2025. Backblaze recorded 24 failures across 92,483 drive-days in Q1 and nine across 91,801 in Q2. Bring two smartctl JSON files from the same disk to see what changed on your own device."
+      "note": "Filter the model directory to 16 TB and switch between published quarterly rates and daily inventory only. For example, ST16000NM002H appears in the wider Q2 2026 archive. Look up ST12000NM0007 for a quarterly history, or compare two smartctl JSON reports locally."
     },
-    "task_label": "Hard Drive Reliability by Model and SMART Comparison"
+    "task_label": "Hard Drive Reliability by Model and SMART Comparison",
+    "result_directory": {
+      "title": "Browse Backblaze drive models and fleet coverage",
+      "path": "models/"
+    }
   },
   {
     "id": "federal-property-atlas",
@@ -9793,13 +9811,23 @@
   {
     "id": "maplehosting",
     "title": "Maple Hosting Index",
-    "description": "A dated sample of .ca domains, observed through DNS. Explore the networks and estimated countries behind their public addresses.",
+    "description": "Compare the networks behind ranked .ca names, universities and public services. Inspect DNS answers and see which addresses, networks and country estimates changed.",
     "category": "liminal-tools",
     "tags": [
       "maplehosting",
       "liminal-tools",
       "public data",
-      "history"
+      "history",
+      "universities",
+      "municipalities",
+      "IPv4",
+      "network changes",
+      "Canadian public services",
+      "Canadian hosting",
+      "IPv6",
+      "DNS",
+      "ASN",
+      "data residency"
     ],
     "icon": "history",
     "url": "/maplehosting/",
@@ -9808,7 +9836,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Monthly DNS, ASN and IP-country observations for 100 .ca domains from a dated Tranco list.",
+      "detail": "Monthly Google DNS, RIPE RIS and DB-IP Country Lite observations for ranked Tranco names and selected Canadian hosts.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -9825,13 +9853,13 @@
             "unit": ".ca domains",
             "measure": "length"
           },
-          "value": "2026-12-04 07:12 UTC",
-          "count": 100
+          "value": "2026-12-04 19:43 UTC",
+          "count": 375
         }
       ]
     },
     "readme": {
-      "note": "Compare the first 100 .ca domains in a dated Tranco ranking. Open a domain for A/AAAA answers, origin ASNs and DB-IP Country Lite country estimates. Multiple networks can serve one domain, so shares may overlap."
+      "note": "Start with the university group or inspect canada.ca. Compare two captures, separate rank changes from address and origin-network changes, and trace a name through earlier samples. Open DNS Lens to check current answers. A country estimate cannot establish data residency."
     },
     "sync_manifest": true,
     "task_label": "Hosting Networks Behind Sampled .ca Domains"

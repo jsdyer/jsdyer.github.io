@@ -1,0 +1,17 @@
+/* Dated FraudPulse comparison. Both rankings remain readable without scripts. */
+.fraud-story {scroll-margin-top:1rem;padding:2rem 0;border-bottom:1px solid var(--rule);background:var(--paper)}
+.fraud-story .fraud-columns {display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,5vw,5rem);align-items:center}
+.fraud-story .category {font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.fraud-story h2 {margin:0;font-size:clamp(1.65rem,3.2vw,2.7rem);line-height:1.08;letter-spacing:-.04em}
+.fraud-story p {margin:.8rem 0}
+.fraud-story small {display:block;color:var(--muted)}
+.fraud-story a {text-decoration:underline;text-underline-offset:.18em;font-weight:600}
+.fraud-chart {padding:1.15rem;border:1px solid var(--rule);background:var(--paper)}
+.fraud-chart button {cursor:pointer;font:inherit;padding:.45rem .85rem;color:var(--ink);background:var(--paper);border:1px solid var(--muted)}
+.fraud-chart button[aria-pressed=true] {background:var(--ink);color:var(--paper);text-decoration:underline;text-underline-offset:.2em}
+.fraud-chart h3 {margin:1rem 0 .5rem;font-size:1.05rem}
+.fraud-chart ol {padding:0;list-style:none;margin:.5rem 0 1rem}
+.fraud-chart li {display:grid;grid-template-columns:1fr auto;gap:.15rem .6rem;margin:.5rem 0;font-variant-numeric:tabular-nums}
+.fraud-chart i {grid-column:1/-1;height:.48rem;background:#378a72}
+.fraud-chart [data-fraud-view=loss] i {background:#c16b34}
+@media(max-width:720px){.fraud-story .fraud-columns{grid-template-columns:1fr}}

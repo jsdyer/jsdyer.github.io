@@ -11,7 +11,10 @@ def shelves(root, catalogue, tools):
     questions = []
     for key, path, question in json.loads((root / "data/preview-questions.json").read_text()):
         tool = by_id[key]
-        if path not in {example["path"] for example in tool.get("use_cases", [])}:
+        paths = {example["path"] for example in tool.get("use_cases", [])}
+        if tool.get("result_directory"):
+            paths.add(tool["result_directory"]["path"])
+        if path not in paths:
             raise ValueError(f"Missing featured example for {key}: {path}")
         href = escape(urljoin(tool["url"], path))
         hidden = " hidden" if len(questions) >= 4 else ""

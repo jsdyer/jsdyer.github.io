@@ -15,7 +15,7 @@ The Community directory opens the public directory. The expandable topic guides 
 ## Features shared with the original homepage
 
 * [The original layout](/v1/) keeps the Slackware monitor and full catalogue. See [maintenance notes](original-homepage.md) before switching the root page. The preview already reserves `#workbench` for the directory, `#install` for installation links and `#run` for the terminal example. Old category fragments select the corresponding browser tools.
-* Edit `data/preview-questions.json` for the four rotating links. Each entry uses a catalogue ID, an existing example path and a short question. The first four work without scripts. With scripts, the selection advances daily in UTC or when a reader asks for more.
+* Edit `data/preview-questions.json` for the four rotating links. Each entry uses a catalogue ID, an existing example or result directory path and a short question. The first four work without scripts. With scripts, the selection advances daily in UTC or when a reader asks for more.
 * The two latest Field Notes come from the existing public feed. Installable projects and their requirements come from the catalogue.
 * The top fact bar on the homepage and exhibits shares the original curated selection from `facts/discovery-ids.json`, evidence in `facts/data/` and settings in `data/tool-layout.json`. It changes on load or on request. Dismissing it lasts for the current page.
 * Both search boxes also search facts, Field Notes and community listings. The browser downloads the shared index on demand and matches locally. The tool filters and printed tool results remain independent.

@@ -8,7 +8,33 @@ def check_archive_shelf(browser, base, screenshots):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base + "/archive-shelf/")
-    assert page.locator(".issue-list li").count() == 9
+    issue_count = page.evaluate("archiveIssues.length")
+    assert issue_count > 9 and page.locator(".issue-list li").count() == issue_count
+    page.goto(base + "/archive-shelf/records/reading-room/#home")
+    assert page.locator(".reading .compare").count() == 8
+    page.locator("#home .compare").click()
+    page.set_viewport_size({"width": 360, "height": 800})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.set_viewport_size({"width": 1280, "height": 900})
+    assert "43.5%" in page.locator("#pair article").first.inner_text()
+    assert "42.3%" in page.locator("#pair article").last.inner_text()
+    page.get_by_label("Second page", exact=True).select_option("2012-09-19.4")
+    page.reload()
+    assert page.get_by_label("Second page", exact=True).input_value() == "2012-09-19.4"
+    page.locator("#close-pair").click()
+    page.locator("#subject").select_option("Jobs and education")
+    page.fill("#query","employment")
+    page.locator("#query").press("Enter")
+    page.reload()
+    assert page.locator("#subject").input_value() == "Jobs and education"
+    page.locator("#distribution summary").click()
+    page.locator(".issue-bar").first.click()
+    assert page.locator("#issue").input_value()
+    page.get_by_role("button",name="Use as first page").first.click()
+    assert page.locator("#pair mark").count() > 0
+    page.locator("#collection").select_option("local")
+    assert page.locator("#reader").is_hidden() and "pair=" not in page.url
+    page.goto(base + "/archive-shelf/")
     page.get_by_role("button", name="dial-up", exact=True).click()
     assert page.locator("#summary").inner_text() == '3 pages matching “dial-up”'
     links = page.locator("#results h4 a").all()
@@ -39,15 +65,17 @@ def check_archive_shelf(browser, base, screenshots):
     assert page.locator("#issues").is_visible()
 
     page.goto(base + "/archive-shelf/?q=cat")
-    assert "66 pages matching" in page.locator("#summary").inner_text()
-    assert "75 pages" in page.locator("#scope-note").inner_text()
+    label_hits = page.locator("#summary").inner_text()
+    assert int(label_hits.split()[0]) > 65
+    total = page.evaluate("archiveIssues.reduce((n,r)=>n+r.pages.length,0)")
+    assert f"{total} pages" in page.locator("#scope-note").inner_text()
     page.get_by_role("button", name="Hide catalogue labels").click()
     assert "0 pages matching" in page.locator("#summary").inner_text()
     assert "body=1" in page.url
     page.reload()
     assert page.locator("#skip-catalogue").is_checked()
     page.get_by_role("button", name="Include catalogue labels").click()
-    assert "66 pages matching" in page.locator("#summary").inner_text()
+    assert page.locator("#summary").inner_text() == label_hits
     page.select_option("#collection", "local")
     assert page.locator("#catalogue-option").is_hidden()
     requests = []
@@ -93,6 +121,9 @@ def check_archive_shelf(browser, base, screenshots):
 
     without_js = browser.new_context(java_script_enabled=False, viewport={"width": 360, "height": 800})
     static = without_js.new_page()
+    static.goto(base + "/archive-shelf/records/reading-room/")
+    assert static.locator('.reading a[href*=".pdf#page="]').count() == 16
+    assert static.evaluate("document.documentElement.scrollWidth <= innerWidth")
     static.goto(base + "/archive-shelf/records/internet-activities-2003/")
     full = static.locator("#survey-activities")
     assert full.is_visible() and full.locator("tbody td").count() == 13 * 14

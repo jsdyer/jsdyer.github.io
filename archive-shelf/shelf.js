@@ -5,15 +5,30 @@ const form = byId('search-form');
 const query = byId('query');
 const collection = byId('collection');
 const issue = byId('issue');
+const subject = byId('subject');
+for (const label of [...new Set(archiveIssues.flatMap(r => r.subjects || []))].sort()) {
+  subject.add(new Option(label, label));
+}
+function scopeIssues() {
+  const selected = issue.value;
+  issue.replaceChildren(new Option('All issues', ''));
+  for (const record of archiveIssues) {
+    if (!subject.value || record.subjects?.includes(subject.value)) {
+      issue.add(new Option(record.label + ' · ' + record.topic, record.date));
+    }
+  }
+  issue.value = [...issue.options].some(o => o.value === selected) ? selected : '';
+}
 const skipCatalogue = byId('skip-catalogue');
 const results = byId('results');
 const pageSize = 12;
 const byteLimit = 12 * 1024 * 1024;
 const publicPages = archiveIssues.flatMap(record => {
-  issue.add(new Option(record.label, record.date));
+
   return record.pages.map((body, index) => ({
     title: 'The Daily · ' + record.label,
     date: record.date,
+    key: record.date + '.' + (index + 1), subjects: record.subjects || [], topic: record.topic,
     number: index + 1,
     body,
     article: body.replace(/Statistics Canada\s*[-–—]\s*Cat\.\s*no\.\s*11-001[-A-Z]*/gi, ' '),
@@ -21,6 +36,8 @@ const publicPages = archiveIssues.flatMap(record => {
     original: record.original
   }));
 });
+const pageByKey = new Map(publicPages.map(p => [p.key,p]));
+let pair = [];
 let localPages = [];
 let localFiles = 0;
 let localBytes = 0;
@@ -60,6 +77,91 @@ function searchableText(page) {
   return page.pdf && skipCatalogue.checked ? page.article : page.body;
 }
 
+function transcript(page) {
+  const box = el('p', undefined, 'transcript');
+  const text = page.body || 'This page has no text.';
+  if (!pattern) { box.textContent = text; return box; }
+  let offset = 0, marked = 0;
+  for (const match of text.matchAll(new RegExp(pattern.source,'giu'))) {
+    box.append(text.slice(offset,match.index),el('mark',match[0]));
+    offset = match.index + match[0].length;
+    if (++marked >= 500) break;
+  }
+  box.append(text.slice(offset));
+  return box;
+}
+
+function showPair() {
+  const active = collection.value === 'public' && pair.length === 2;
+  byId('reader').hidden = !active;
+  byId('open-pair').hidden = active || collection.value !== 'public';
+  const target = byId('pair');
+  target.replaceChildren();
+  if (!active) return;
+  for (const [index,key] of pair.entries()) {
+    const page = pageByKey.get(key);
+    const side = index ? 'Second' : 'First';
+    const card = el('article');
+    const editions = el('select');
+    editions.setAttribute('aria-label',side+' issue');
+    for (const r of archiveIssues) editions.add(new Option(r.label+' · '+r.topic,r.date));
+    editions.value = page.date;
+    const pages = el('select');
+    pages.setAttribute('aria-label',side+' page');
+    for (const p of publicPages.filter(p => p.date === page.date)) pages.add(new Option('Page '+p.number,p.key));
+    pages.value = key;
+    const change = (next,control) => {
+      pair[index] = next;
+      showPair();
+      updateAddress();
+      target.children[index].querySelectorAll('select')[control].focus();
+    };
+    editions.onchange = () => change(editions.value+'.1',0);
+    pages.onchange = () => change(pages.value,1);
+    const link = el('a','Open original PDF · page '+page.number);
+    link.href = page.pdf;
+    const text = transcript(page);
+    text.tabIndex = 0;
+    text.setAttribute('aria-label',side+' transcript');
+    card.append(el('h4',side+' issue and page'),editions,pages,el('p',page.topic),link,text);
+    target.append(card);
+  }
+  const url = new URL(location.pathname,location.origin);
+  url.searchParams.set('pair',pair.join(','));
+  if (term) url.searchParams.set('q',term);
+  url.hash = 'reader';
+  byId('pair-link').href = url;
+}
+
+function compare(keys) {
+  pair = keys;
+  render();
+  updateAddress();
+  byId('reader-title').focus();
+}
+
+function distribution(local) {
+  const box = byId('distribution');
+  box.replaceChildren();
+  if (local || !term || issue.value || !hits.length) return;
+  const groups = new Map();
+  for (const page of hits) groups.set(page.date,(groups.get(page.date)||0)+1);
+  const max = Math.max(...groups.values());
+  const details = el('details');
+  details.append(el('summary','Matching pages by issue ('+groups.size+')'));
+  details.append(el('p','Choose a date to narrow the search. Longer issues have more pages. These selected dates cannot establish a trend.'));
+  for (const [date,count] of groups) {
+    const button = el('button',undefined,'issue-bar');
+    button.type='button';
+    const bar=el('span');
+    bar.style.width=(100*count/max)+'%';
+    button.append(el('span',date),bar,el('strong',String(count)));
+    button.onclick=()=>{issue.value=date;search(term);issue.focus();};
+    details.append(button);
+  }
+  box.append(details);
+}
+
 function rowFor(page) {
   const row = el('li');
   const body = el('div');
@@ -83,10 +185,28 @@ function rowFor(page) {
   details.append(el('summary', 'Read page text'));
   details.addEventListener('toggle', () => {
     if (details.open && !details.querySelector('.transcript')) {
-      details.append(el('p', page.body || 'This page has no text.', 'transcript'));
+      details.append(transcript(page));
     }
   });
   body.append(details);
+  if (page.pdf) {
+    const actions=el('div',undefined,'actions');
+    const original=el('a','Government PDF');
+    original.href=page.original+'#page='+page.number;
+    actions.append(original);
+    for (const [index,label] of ['Use as first page','Use as second page'].entries()) {
+      const button=el('button',label,'reset');
+      button.type='button';
+      button.onclick=()=>{
+        const next=pair.length ? [...pair] : [page.key, (hits.find(p=>p.key!==page.key)||page).key];
+        if (!pair.length && index===1) next.reverse();
+        next[index]=page.key;
+        compare(next);
+      };
+      actions.append(button);
+    }
+    body.append(actions);
+  }
   row.append(el('span', 'Page ' + page.number, 'folio'), body);
   return row;
 }
@@ -102,8 +222,11 @@ function render() {
   const local = collection.value === 'local';
   term = query.value.trim().slice(0, 200);
   pattern = phrasePattern(term);
-  const browse = !local && !term && !issue.value;
+  const browse = !local && !term && !issue.value && !subject.value;
   byId('issue-filter').hidden = local;
+  byId('topic-filter').hidden = local;
+  byId('discover').hidden = !browse || pair.length > 0;
+  showPair();
   byId('catalogue-option').hidden = local;
   byId('import-panel').hidden = !local;
   byId('examples').hidden = local;
@@ -111,13 +234,17 @@ function render() {
   byId('result-panel').hidden = browse;
   byId('clear').hidden = !term;
   const pages = local ? localPages : publicPages;
-  const scope = pages.filter(page => local || !issue.value || page.date === issue.value);
+  const scope = pages.filter(page => local || ((!subject.value || page.subjects.includes(subject.value)) && (!issue.value || page.date === issue.value)));
   hits = scope.filter(page => !term || (pattern && pattern.test(searchableText(page))));
+  distribution(local);
   const footerOnly = !local && pattern ? scope.filter(page => pattern.test(page.body) && !pattern.test(page.article)).length : 0;
   const note = byId('scope-note');
   note.textContent = '';
+  if (!term && subject.value && !issue.value) {
+    note.textContent = 'Showing every page from issues selected for this topic. A page can cover other releases.';
+  }
   if (term) {
-    note.append('Searched ' + scope.length + ' pages in ' + (local ? 'your files.' : issue.value ? 'this issue of The Daily.' : 'nine issues of The Daily.'));
+    note.append('Searched ' + scope.length + ' pages in ' + (local ? 'your files.' : issue.value ? 'this issue of The Daily.' : new Set(scope.map(p=>p.date)).size + ' selected issues of The Daily.'));
     if (footerOnly) {
       note.append(' ' + footerOnly + (footerOnly === 1 ? ' page matches' : ' pages match') + ' only in the printed catalogue label. ');
       const toggle = el('button', skipCatalogue.checked ? 'Include catalogue labels' : 'Hide catalogue labels', 'reset');
@@ -151,10 +278,11 @@ function render() {
 function updateAddress() {
   const url = new URL(location.href);
   const isPublic = collection.value === 'public';
-  for (const [name, value] of [['q', term], ['issue', issue.value], ['body', skipCatalogue.checked ? '1' : '']]) {
+  for (const [name, value] of [['q', term], ['topic',subject.value], ['pair',pair.join(',')], ['issue', issue.value], ['body', skipCatalogue.checked ? '1' : '']]) {
     if (isPublic && value) url.searchParams.set(name, value);
     else url.searchParams.delete(name);
   }
+  if ((!pair.length && url.hash === '#reader') || (!isPublic && url.hash)) url.hash='';
   if (url.href !== location.href) history.pushState(null, '', url);
 }
 
@@ -168,8 +296,12 @@ function readAddress() {
   const params = new URLSearchParams(location.search);
   collection.value = 'public';
   skipCatalogue.checked = params.get('body') === '1';
+  subject.value = [...subject.options].some(o=>o.value===params.get('topic')) ? params.get('topic') : '';
+  scopeIssues();
+  const keys=(params.get('pair')||'').split(',');
+  pair=keys.length===2 && keys.every(k=>pageByKey.has(k)) ? keys : [];
   const date = params.get('issue');
-  issue.value = archiveIssues.some(record => record.date === date) ? date : '';
+  issue.value = [...issue.options].some(o=>o.value===date) ? date : '';
   query.value = (params.get('q') || '').trim().slice(0, 200);
   render();
 }
@@ -187,6 +319,7 @@ byId('clear').addEventListener('click', () => {
 });
 byId('browse').addEventListener('click', () => {
   collection.value = 'public';
+  subject.value = ''; scopeIssues(); pair = [];
   issue.value = '';
   search('');
 });
@@ -196,7 +329,11 @@ byId('more').addEventListener('click', () => {
   const target = results.children[firstNew]?.querySelector('a, summary');
   if (target) target.focus();
 });
+byId('open-pair').onclick=()=>compare(hits.length>=2 ? hits.slice(0,2).map(p=>p.key) : ['2001-07-26.2','2003-09-23.5']);
+byId('close-pair').onclick=()=>{pair=[];render();updateAddress();byId('open-pair').focus();};
+subject.onchange=()=>{issue.value='';scopeIssues();search(query.value);};
 collection.addEventListener('change', () => {
+  subject.value='';scopeIssues();pair=[];
   issue.value = '';
   search('');
 });
@@ -272,6 +409,8 @@ byId('export').addEventListener('click', () => {
   });
   const output = {query: term, results: records};
   if (collection.value === 'public') {
+    output.topic = subject.value;
+    output.issue = issue.value;
     output.include_catalogue_labels = !skipCatalogue.checked;
     output.attribution = 'Adapted from Statistics Canada, The Daily, issue dates cited in each result. This does not constitute an endorsement by Statistics Canada of this product.';
     output.licence = 'https://www.statcan.gc.ca/en/terms-conditions/open-licence';

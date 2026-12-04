@@ -4,62 +4,286 @@
     "topic": "Household internet use in 2000",
     "file": "issues/the-daily-2001-07-26.pdf",
     "original": "https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2001-7-26-eng.pdf",
-    "sha256": "10b8ffde4d75a6fa77d73f12e885b1f80bb4faa201cbe9d83401e21b6e443636"
+    "sha256": "10b8ffde4d75a6fa77d73f12e885b1f80bb4faa201cbe9d83401e21b6e443636",
+    "subjects": [
+      "Internet and shopping"
+    ]
   },
   {
     "date": "2002-07-25",
     "topic": "Household internet use in 2001",
     "file": "issues/the-daily-2002-07-25.pdf",
     "original": "https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2002-7-25-eng.pdf",
-    "sha256": "a3fc9831c3735243109d781d195b09bf7e4a33f57ec077e26e042a3a39f7a45b"
+    "sha256": "a3fc9831c3735243109d781d195b09bf7e4a33f57ec077e26e042a3a39f7a45b",
+    "subjects": [
+      "Internet and shopping"
+    ]
   },
   {
     "date": "2003-09-23",
     "topic": "Broadband adoption, 1999–2002",
     "file": "issues/the-daily-2003-09-23.pdf",
     "original": "https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2003-9-23-eng.pdf",
-    "sha256": "0f8663b25e794ae6d7f397329095be103e1a2a00b75b2f98f5f1181b8a391342"
+    "sha256": "0f8663b25e794ae6d7f397329095be103e1a2a00b75b2f98f5f1181b8a391342",
+    "subjects": [
+      "Internet and shopping",
+      "Prices and spending"
+    ]
   },
   {
     "date": "2003-12-11",
     "topic": "Online shopping by households in 2002",
     "file": "issues/the-daily-2003-12-11.pdf",
     "original": "https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2003-12-11-eng.pdf",
-    "sha256": "55b821fe128d050c80256ad4b4ac1bb1847c20812f5a6a56e5da1b2e1c484cd8"
+    "sha256": "55b821fe128d050c80256ad4b4ac1bb1847c20812f5a6a56e5da1b2e1c484cd8",
+    "subjects": [
+      "Internet and shopping"
+    ]
   },
   {
     "date": "2006-08-02",
     "topic": "Internet use and time use in 2005",
     "file": "issues/the-daily-2006-08-02.pdf",
     "original": "https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2006-8-2-eng.pdf",
-    "sha256": "89fce3b7415cb937e2d8cb734f3c5a077cdbe6c2cae00eb1ea30257f05a76a40"
+    "sha256": "89fce3b7415cb937e2d8cb734f3c5a077cdbe6c2cae00eb1ea30257f05a76a40",
+    "subjects": [
+      "Internet and shopping"
+    ]
   },
   {
     "date": "2006-08-15",
     "topic": "Canadian Internet Use Survey, 2005",
     "file": "issues/the-daily-2006-08-15.pdf",
     "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/060815/dq060815-eng.pdf",
-    "sha256": "0024c2b77b0afc6890809083ba80a4efe94d228c56e0a7dd95f7022cbb3d6b9e"
+    "sha256": "0024c2b77b0afc6890809083ba80a4efe94d228c56e0a7dd95f7022cbb3d6b9e",
+    "subjects": [
+      "Internet and shopping"
+    ]
+  },
+  {
+    "date": "2007-03-13",
+    "topic": "Population and dwelling counts, 2006 Census",
+    "file": "issues/the-daily-2007-03-13.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/070313/dq070313-eng.pdf",
+    "sha256": "42925095c91b56fadeaef10ee8f6125973a9e3a20e40137dc369098b53580b05",
+    "subjects": [
+      "Population and age"
+    ]
+  },
+  {
+    "date": "2007-07-17",
+    "topic": "Age and sex, 2006 Census",
+    "file": "issues/the-daily-2007-07-17.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/070717/dq070717-eng.pdf",
+    "sha256": "39dae136dc83004f9ff232784c7ae8af6b114c0d7990941fae948f7e53ee0c9c",
+    "subjects": [
+      "Population and age"
+    ]
+  },
+  {
+    "date": "2007-09-12",
+    "topic": "Families, households and dwellings, 2006 Census",
+    "file": "issues/the-daily-2007-09-12.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/070912/dq070912-eng.pdf",
+    "sha256": "1c95ee77b51d6ebbf5c045f69348b2e4c00c5acef5f71dcefcfaefcdbdd31475",
+    "subjects": [
+      "Housing and families"
+    ]
+  },
+  {
+    "date": "2007-12-04",
+    "topic": "Immigration, citizenship and language, 2006 Census",
+    "file": "issues/the-daily-2007-12-04.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/071204/dq071204-eng.pdf",
+    "sha256": "31a0f982c194c620b552ab1e5dce36d6032592abf2f258c7fa4b3728aaa3f297",
+    "subjects": [
+      "Language and migration"
+    ]
+  },
+  {
+    "date": "2008-03-04",
+    "topic": "Education, work and transportation, 2006 Census",
+    "file": "issues/the-daily-2008-03-04.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/080304/dq080304-eng.pdf",
+    "sha256": "79da530246936477261d12950d0940eb5a7ab7088625d46e1c187567501a0ded",
+    "subjects": [
+      "Jobs and education",
+      "Travel and transit"
+    ]
+  },
+  {
+    "date": "2008-05-01",
+    "topic": "Income and shelter costs, 2006 Census",
+    "file": "issues/the-daily-2008-05-01.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/080501/dq080501-eng.pdf",
+    "sha256": "a21fcb0745783877f8196455b48264464b21775a175cdc7235c51d8b91f35774",
+    "subjects": [
+      "Housing and families",
+      "Jobs and education"
+    ]
   },
   {
     "date": "2008-06-12",
     "topic": "Canadian Internet Use Survey, 2007",
     "file": "issues/the-daily-2008-06-12.pdf",
     "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/080612/dq080612-eng.pdf",
-    "sha256": "10878f9d90dfc087d066147f10b1dc7b69b236f4211de1fcf44937017315210d"
+    "sha256": "10878f9d90dfc087d066147f10b1dc7b69b236f4211de1fcf44937017315210d",
+    "subjects": [
+      "Internet and shopping",
+      "Prices and spending"
+    ]
+  },
+  {
+    "date": "2008-09-18",
+    "topic": "International travel in July 2008 and wholesale trade",
+    "file": "issues/the-daily-2008-09-18.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/080918/dq080918-eng.pdf",
+    "sha256": "179cb5f711e1e2401e1446ba386cd0d2a6f8344349a7f3e7e540b3d3c537bfee",
+    "subjects": [
+      "Travel and transit"
+    ]
+  },
+  {
+    "date": "2009-01-09",
+    "topic": "Labour Force Survey, December 2008",
+    "file": "issues/the-daily-2009-01-09.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/090109/dq090109-eng.pdf",
+    "sha256": "e5e5957a540cf2a18e0e279710908edcbd62852cb8113ca0ab1f613feccdfc8a",
+    "subjects": [
+      "Jobs and education"
+    ]
+  },
+  {
+    "date": "2009-02-06",
+    "topic": "Labour Force Survey, January 2009",
+    "file": "issues/the-daily-2009-02-06.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/090206/dq090206-eng.pdf",
+    "sha256": "83330e3974f0c3c65568124396a194d10d8cad6afe7a752815491a7bd77ae6bb",
+    "subjects": [
+      "Jobs and education"
+    ]
+  },
+  {
+    "date": "2009-06-19",
+    "topic": "Urban transit in April 2009 and international investment",
+    "file": "issues/the-daily-2009-06-19.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/090619/dq090619-eng.pdf",
+    "sha256": "18dcb185ca75f5578e75a0949e86866c244c172bc7334b3b8474be0ee97830c0",
+    "subjects": [
+      "Travel and transit"
+    ]
   },
   {
     "date": "2010-05-10",
     "topic": "Canadian Internet Use Survey, 2009",
     "file": "issues/the-daily-2010-05-10.pdf",
     "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/100510/dq100510-eng.pdf",
-    "sha256": "7af7443894ee0c85ea32d8bc3fcb8dfd4f110dbe9a4eda67cc32964d25371de7"
+    "sha256": "7af7443894ee0c85ea32d8bc3fcb8dfd4f110dbe9a4eda67cc32964d25371de7",
+    "subjects": [
+      "Internet and shopping"
+    ]
+  },
+  {
+    "date": "2010-08-20",
+    "topic": "Consumer Price Index, July 2010",
+    "file": "issues/the-daily-2010-08-20.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/100820/dq100820-eng.pdf",
+    "sha256": "f942f0f4bdd1d39189d0da792819aa14d56c2a1d980f9d17b42eca59cf23f2aa",
+    "subjects": [
+      "Prices and spending"
+    ]
   },
   {
     "date": "2010-09-27",
     "topic": "Online shopping in 2009",
     "file": "issues/the-daily-2010-09-27.pdf",
     "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/100927/dq100927-eng.pdf",
-    "sha256": "d8dda4e3c297c2c473cee99ec251746243cdb59e5c0a9c5cd39c433cb133923a"
+    "sha256": "d8dda4e3c297c2c473cee99ec251746243cdb59e5c0a9c5cd39c433cb133923a",
+    "subjects": [
+      "Internet and shopping"
+    ]
+  },
+  {
+    "date": "2012-02-08",
+    "topic": "Population and dwelling counts, 2011 Census",
+    "file": "issues/the-daily-2012-02-08.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/120208/dq120208-eng.pdf",
+    "sha256": "4736e05da244725dce47b5ba1f69a6c1b765deeb68f5f5618b4693a1b62c24f1",
+    "subjects": [
+      "Population and age"
+    ]
+  },
+  {
+    "date": "2012-02-17",
+    "topic": "Consumer Price Index, January 2012",
+    "file": "issues/the-daily-2012-02-17.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/120217/dq120217-eng.pdf",
+    "sha256": "69d36bd0e3cf365b210807b10b84568ae8ffa3281868aa198efa1c3c40a9b244",
+    "subjects": [
+      "Prices and spending"
+    ]
+  },
+  {
+    "date": "2012-05-29",
+    "topic": "Age and sex, 2011 Census",
+    "file": "issues/the-daily-2012-05-29.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/120529/dq120529-eng.pdf",
+    "sha256": "c0479205fe599cac97fa71815410cd29afa54962e7c67d023c8ed6168a046c67",
+    "subjects": [
+      "Population and age"
+    ]
+  },
+  {
+    "date": "2012-09-19",
+    "topic": "Families and living arrangements, 2011 Census",
+    "file": "issues/the-daily-2012-09-19.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/120919/dq120919-eng.pdf",
+    "sha256": "14dfde0bd1360673b70163b831fcd6fd635029e2067388b8f2941b785799a68c",
+    "subjects": [
+      "Housing and families"
+    ]
+  },
+  {
+    "date": "2012-10-24",
+    "topic": "Languages spoken in Canada, 2011 Census",
+    "file": "issues/the-daily-2012-10-24.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/121024/dq121024-eng.pdf",
+    "sha256": "7f299bcf5af09ec3a3fb2b11377542899b259d26ff5b5d78711c42c32dea1d95",
+    "subjects": [
+      "Language and migration"
+    ]
+  },
+  {
+    "date": "2013-05-08",
+    "topic": "Indigenous identity, immigration and diversity, 2011 National Household Survey",
+    "file": "issues/the-daily-2013-05-08.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/130508/dq130508-eng.pdf",
+    "sha256": "0ac061e25460fd2234f807b0a1022a5309c33c6364f453a76aa3d471ee7624ef",
+    "subjects": [
+      "Population and age",
+      "Language and migration"
+    ]
+  },
+  {
+    "date": "2013-06-26",
+    "topic": "Education, work and commuting, 2011 National Household Survey",
+    "file": "issues/the-daily-2013-06-26.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/130626/dq130626-eng.pdf",
+    "sha256": "0cab9df5d94b58af9fa51a96b0551cd5dcc2beac9268675deeaba2e96804cde3",
+    "subjects": [
+      "Jobs and education",
+      "Travel and transit"
+    ]
+  },
+  {
+    "date": "2013-09-11",
+    "topic": "Income, homeownership and shelter costs, 2011 National Household Survey",
+    "file": "issues/the-daily-2013-09-11.pdf",
+    "original": "https://www150.statcan.gc.ca/n1/daily-quotidien/130911/dq130911-eng.pdf",
+    "sha256": "de6a3be785302ca9f5400073025508409990e718be36a7450bf8b0e59b3e7645",
+    "subjects": [
+      "Housing and families",
+      "Jobs and education"
+    ]
   }
 ]
