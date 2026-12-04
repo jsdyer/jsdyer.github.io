@@ -32,6 +32,8 @@ def check_orbit_bookmarks(browser, base):
     context.close()
 
 def check_home_preview(browser, base):
+    check_visual_wheel(browser, base)
+    check_tide_link(browser, base)
     check_weather(browser, base)
     check_explorer_window(browser, base)
     check_orbit_bookmarks(browser, base)
@@ -190,3 +192,77 @@ def check_explorer_window(browser, base):
             assert not page.locator(".dd-window-controls").is_visible()
         finally:
             page.close()
+
+
+def check_visual_wheel(browser, base):
+    """Use real wheel input, including release to page scrolling at the last tab."""
+    page = browser.new_page(viewport={"width": 1280, "height": 800})
+    try:
+        page.goto(base + "/v2/")
+        page.wait_for_selector("#data-desk[data-route-ready]")
+        page.evaluate("document.fonts.ready")
+        rail = page.locator(".dd-top")
+        rail.hover()
+        top = page.evaluate("scrollY")
+        page.mouse.wheel(0, 100)
+        page.wait_for_function("document.querySelector('.dd-top').scrollLeft > 10")
+        assert page.evaluate("scrollY") == top
+        assert page.locator("#dd-shopfronts").is_visible()
+        page.mouse.wheel(0, -100)
+        page.wait_for_function("document.querySelector('.dd-top').scrollLeft < 1")
+        # Leave zoom and horizontal wheel input to the browser.
+        for args in ({"deltaY": 100, "ctrlKey": True}, {"deltaX": 90, "deltaY": 2}):
+            assert rail.evaluate("""(el, args) => el.dispatchEvent(new WheelEvent('wheel',
+                {bubbles:true, cancelable:true, ...args}))""", args)
+        arrow = page.locator("#next-visual")
+        arrow.hover()
+        second = rail.locator('[role="tab"]').nth(1).get_attribute("aria-controls")
+        page.mouse.wheel(0, 100)
+        page.locator("#" + second).wait_for()
+        arrow.hover()
+        page.mouse.wheel(0, -100)
+        page.locator("#dd-shopfronts").wait_for()
+        rail.evaluate("el => el.scrollLeft = el.scrollWidth")
+        rail.hover()
+        top = page.evaluate("scrollY")
+        page.mouse.wheel(0, 100)
+        page.wait_for_function(f"scrollY > {top}")
+    finally:
+        page.close()
+
+
+def check_tide_link(browser, base):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    try:
+        page.goto(base + "/v2/")
+        page.select_option("#visual-choice", "tides")
+        page.locator("#tc-coasts").click()
+        assert "Vancouver" in page.inner_text("#tc-story")
+        assert "4.9" in page.inner_text("#tc-story")
+        assert page.locator("#tc-link").get_attribute("href").endswith("?tide=00270.07735.2026-06-15.88")
+        run = page.locator("#tc-run")
+        run.click()
+        page.wait_for_function("Number(document.querySelector('#tc-slider').value) >= 2")
+        run.click()
+        assert run.inner_text() == "Resume tides"
+        page.fill("#tc-slider", "95")
+        run.click()
+        page.wait_for_function("document.querySelector('#tc-slider').value === '96'")
+        assert run.inner_text() == "Play 24 hours"
+        page.select_option("#tc-day", "2026-06-21")
+        page.fill("#tc-slider", "37")
+        page.locator("#tc-link").click()
+        page.wait_for_url("**/v2/tides/?tide=00270.07735.2026-06-21.37")
+        page.locator("#tc-play").wait_for()
+        assert page.input_value("#tc-slider") == "37"
+        assert page.input_value("#tc-day") == "2026-06-21"
+        assert page.locator("#tc-picks select").last.input_value() == "07735"
+        run.click()
+        page.select_option("#visual-choice", "shopfronts")
+        assert run.text_content() == "Resume tides"
+        assert "tide=" not in page.url
+        page.goto(base + "/v2/tides/?tide=bad.07735.2026-06-15.200")
+        page.locator("#tc-play").wait_for()
+        assert "Halifax" in page.inner_text("#tc-story")
+    finally:
+        page.close()

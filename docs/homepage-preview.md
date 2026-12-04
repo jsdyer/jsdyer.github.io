@@ -29,6 +29,10 @@ height across exhibits. Test both sizes with a delayed panel, keyboard navigatio
 the arrows, the full picker and print preview. Keep native tab scrolling available
 when JavaScript is disabled.
 
+Roll down over the titles to browse right, or up to browse left. Roll over
+the arrow buttons to change the open exhibit. At either end, the wheel scrolls
+the page again. Keep horizontal gestures, browser zoom and the picker native.
+
 ## Early web features
 
 Open [Classic mode](https://coolcode.ca/v2/?mode=classic) to try the desktop styling.
@@ -75,7 +79,7 @@ test the return to the wall. Use the normal build and preview checks below.
 
 | Route under `/v2/` | Source and scope |
 | --- | --- |
-| `shopfronts/` | Shopfront Diary transcriptions of McAlpine’s Halifax directories. Twenty-one printed Upper Water Street addresses or address ranges appear across the 1890–91 and 1899–1900 editions. A documented vacancy and an address missing from an edition have separate labels. The opening illustration centres on the hat shop at number 80 with number 90 beside it. Keep both doors visible. The expandable story also links three intermediate editions reviewed separately in the scans. Recheck PDF pages 534 (1891–92), 120 (1895–96), 624 and 83 (1898–99), and 274 and 102 (1899–1900) when updating that story. Compare both directory transcriptions and open their scan pages. The street is an illustration in printed address order. |
+| `shopfronts/` | Shopfront Diary transcriptions of McAlpine’s Halifax directories. Twenty-one printed Upper Water Street addresses or address ranges appear across the 1890–91 and 1899–1900 editions. A documented vacancy and an address missing from an edition have separate labels. Start at 70, 72 and 80 with the hat shop selected. Changing editions keeps the same doors in view. Let readers walk to the next listing themselves. Keep the hint and answer optional, including in print. The Hat shop stop resets the puzzle. The expandable story also links three intermediate editions reviewed separately in the scans. Recheck PDF pages 534 (1891–92), 120 (1895–96), 624 and 83 (1898–99), and 274 and 102 (1899–1900) when updating that story. Compare both directory transcriptions and open their scan pages. The street is an illustration in printed address order. |
 | `lakes/` | Lake Profiles uses HRM LakeWatchers dissolved oxygen and temperature readings at measured depths. The saved edition covers 77 stations with at least two visits, including Lake Banook (five), Kearney Lake (six) and Bayers Lake (six). Each comparison uses two actual visits to the same station. |
 | `moonshadow/` | Otherworld Names combines lunar crater coordinates with JPL Horizons ephemerides. A one-metre post stands on level ground at Copernicus, Plato or Tycho. The 14 evenings run from March 18–31, 2024, at 9 p.m. Pacific in Langley. |
 | `lights/` | Lightkeeper supplies Canadian Coast Guard List of Lights signal colours and flash intervals for six Atlantic and Pacific lights. A shared starting time lets readers compare the published patterns over 30 seconds. Actual lights run on independent clocks. |
@@ -281,8 +285,33 @@ width against each changed destination. Publish through the usual Pages workflow
 
 ### Tide clock and First freeze
 
+The Tide clock comparison link saves two station codes, the window date and
+the quarter-hour sample in `?tide=00270.07735.2026-06-15.88`. Keep previous
+windows available when adding new dates so saved links still work. The two-coast
+shortcut keeps the selected date and jumps to Burntcoat Head’s highest sample.
+Playback advances one saved sample every 200 ms and stops at the end. Check
+pause, resume, manual positioning and leaving the panel during playback.
+
 Both panels load their own small historical extracts on selection. The site build stays offline.
 
 - Run `python3 scripts/import_preview_coasts.py tides` to rebuild the three June 2026 comparisons. Review the [CHS licence](https://tides.gc.ca/en/licence-agreement) and service notices before updates. Keep the complete notice visible, preserve CHS rights and limit this illustration to noncommercial, non-navigation use. The extract stores rounded changes above each series minimum. The first actual sampled minimum and maximum set the jump buttons before rounding. If changing dates or ports, review the fixed summer offsets, June labels, 16 m scale and fallback example.
 - Run `python3 scripts/import_preview_coasts.py freeze` for July through December station minima from Environment and Climate Change Canada. The selector uses the newest included year. Missing dates stay empty. Keep the Halifax fallback and tests aligned when changing the historical range.
 - Review the JSON and source links, commit the selected extracts with the templates and run the normal build and browser checks. Publish through the existing Pages workflow. Neither view downloads a live forecast.
+
+### Sunset race
+
+The homepage loads the same exhibit as `/v2/sunset/` on demand. It compares sunset at two city centres on one local date in 2026. The plane tracks elapsed distance while the illustrated sky follows the destination. The solver uses the NOAA equations from Two windows, a descending crossing at −0.833°, adapted GeoNames coordinates and a constant speed along a great circle. Source links and assumptions appear below the controls. No external requests are needed for the calculation.
+
+To extend the routes, edit `cities` and `routes` in `v2/assets/sunset.js`. Check the local clock rules and confirm a sunset occurs each day between solar noon and solar midnight, with the destination setting later. The current solver assumes those conditions. Run `python scripts/build.py` to regenerate the preview. The browser smoke suite calls `tests/sunset_browser.py` for seasonal timing, midnight rollover, keyboard-compatible controls, layout and the static fallback.
+
+### Shipwreck days
+
+The chart at `/v2/wrecks/` uses 12 selected dates from the Nova Scotia Marine Heritage Shipwrecks Database. Each date includes all matching NS rows in the saved Shipwreck Explorer snapshot, including records without a chart position. A numbered marker groups nearby positions for selection. The ring follows the individual recorded position. Dates and positions alone cannot establish a common cause.
+
+To refresh, download [the Shipwreck Explorer snapshot](https://coolcode.ca/shipwrecks/data/wrecks.json) and [its Natural Earth shoreline](https://github.com/jsdyer/shipwrecks/blob/f4178c4fe00900ca6867841c5df6c8f8acf4a39f/web/shoreline.json). Run `python scripts/import_preview_wrecks.py wrecks.json shoreline.json`. Repeat `--day YYYY-MM-DD` to choose different dates, starting with the opening example. Review source dates, the saved CSV digest, licence notices, static Napier example and browser expectations. Run `python -m unittest discover -s tests -p test_preview_wrecks.py`, `python scripts/build.py` and `python tests/browser_smoke.py`. The preview uses its saved extract offline.
+
+### Holiday calendars
+
+At `/v2/holidays/`, each total counts distinct dates in a provincial or territorial list. A shared date counts once even when the names differ. The observed option uses the collection’s supplied dates. Coverage and workplace rules vary. The opening February example and Nova Scotia note refer specifically to 2026.
+
+To refresh the 2025–28 extract, run `python3 scripts/import_preview_holidays.py ../holidayclock/web/data/canada.json` against a reviewed [Holiday Clock snapshot](https://github.com/jsdyer/holidayclock/blob/38484c5d0fe275db59d13888ba6456a0864e1a51/web/data/canada.json). Check provincial links and recheck the 2026 example against the official lists. Update the opening year, fallback and browser checks together if coverage moves. Commit the regenerated extract and publish with the normal site build. Visitors compare the saved calendars locally.

@@ -1,0 +1,27 @@
+.hy-desk {background:#193532;color:#fff9e8;padding:clamp(12px,3vw,32px);container-type:inline-size}
+.hy-controls {display:flex;gap:12px;flex-wrap:wrap}
+.hy-controls label {flex:1 1 9rem;min-width:0}
+.hy-desk label {display:block;font-weight:650}
+.hy-desk select {display:block;max-width:100%;width:100%;margin-top:.3rem;border:1px solid #9cbcb3;border-radius:5px;background:#203e3b;color:white;padding:.5rem;font:inherit}
+.hy-desk #hy-filter {width:auto}
+.hy-desk #hy-total {font-weight:bold;text-align:center;color:#ffe19a;margin:1.1rem 0 1.6rem}
+.hy-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4%;max-width:43rem;margin:0 auto 1.7rem}
+.hy-page {text-align:center;background:#fff9eb;color:#243444;box-shadow:0 3px #c8bfa8,0 5px #fff9eb,0 9px 14px #0005;border-radius:5px;overflow-wrap:anywhere;padding-bottom:.85rem}
+.hy-page > * {display:block;padding:0 .45rem}
+.hy-page b {position:relative;background:#a73a31;color:white;border-radius:5px 5px 0 0;padding:1.15rem .45rem .65rem;margin-bottom:.65rem}
+.hy-page + .hy-page b {background:#167069}
+.hy-page b::before,.hy-page b::after {content:"";position:absolute;top:-.55rem;left:18%;width:.42rem;height:1.1rem;border-radius:9px;background:#dddbcb;box-shadow:0 2px 0 2px #162724}
+.hy-page b::after {left:auto;right:18%}
+.hy-page strong {font:bold clamp(3rem,13cqw,5rem)/1 Georgia,serif}
+.hy-page em {font:bold clamp(1rem,4cqw,1.45rem)/1.25 Georgia,serif;border-top:1px dashed #c5b798;padding-top:.55rem;margin-top:.55rem}
+.hy-desk .hy-key {font-size:.93rem;margin:.6rem 0}
+#hy-days {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(5rem,100%),1fr));gap:6px}
+#hy-days button {font:inherit;font-weight:700;color:#fff;background:#244842;border:1px solid #9cbcb3;border-radius:4px;padding:.42rem .15rem;cursor:pointer}
+#hy-days span {display:block;font-size:.85rem;font-weight:500}
+#hy-days button[aria-pressed=true] {color:#1b2928;background:#ffe19a;text-decoration:underline}
+#hy-days button:hover {border-color:#ffe19a;text-decoration:underline}
+.hy-desk :focus-visible {outline:3px solid white;outline-offset:2px}
+@container (max-width:24rem) {
+  .hy-pair {gap:8px}
+  .hy-page b {font-size:.92rem;min-height:5rem}
+}

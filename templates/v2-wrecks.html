@@ -1,0 +1,56 @@
+<section id="dd-wrecks" role="tabpanel" aria-labelledby="dd-tab-wrecks" hidden>
+  <div class="wr-log">
+    <div id="wr-live" hidden>
+      <label class="wr-day">Date in the register<select id="wr-day"></select></label>
+      <div class="wr-chart">
+        <svg viewBox="0 0 560 410" aria-hidden="true">
+          <defs>
+            <pattern id="wr-grid" width="56" height="41" patternUnits="userSpaceOnUse"><path d="M56 0H0V41" fill="none" stroke="#6eaaa8" opacity=".36"/></pattern>
+            <pattern id="wr-paper" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#ecddba"/><path d="M0 6L6 0" stroke="#d6c598" opacity=".55"/></pattern>
+          </defs>
+          <rect width="560" height="410" fill="#154550"/>
+          <rect width="560" height="410" fill="url(#wr-grid)"/>
+          <g id="wr-land" fill="url(#wr-paper)" fill-rule="evenodd" stroke="#bca877" stroke-width=".9"/>
+          <g class="wr-labels" text-anchor="middle">
+            <text transform="translate(208 208) rotate(-27)">Nova Scotia</text>
+            <text x="107" y="78">New Brunswick</text>
+            <text x="270" y="98">P.E.I.</text>
+            <text x="376" y="349" class="wr-water">Atlantic Ocean</text>
+          </g>
+          <g transform="translate(505 319)" stroke="#f7e3b9" fill="none">
+            <circle r="19"/><path d="M0 -28V28M-28 0H28"/><path d="M0 -28L6 6L0 2L-6 6Z" fill="#f7e3b9"/>
+            <text y="-35" text-anchor="middle" fill="#f7e3b9" stroke="none" font-size="17">N</text>
+          </g>
+          <g id="wr-marks"></g>
+          <g id="wr-pin" pointer-events="none" fill="none" stroke="#fff" stroke-width="2">
+            <circle r="15" stroke="#112f38" stroke-width="5"/><circle r="15"/>
+            <path d="M0 -16v-8M0 16v8M-16 0h-8M16 0h8"/>
+          </g>
+        </svg>
+        <p id="wr-coverage"></p>
+      </div>
+      <p class="wr-help">Pick a dot to read a vessel’s entry. A number groups nearby reports. Pick it again to cycle through them.</p>
+      <div class="wr-controls">
+        <button id="wr-prev" type="button" aria-label="Previous vessel">‹</button>
+        <label>Vessel<select id="wr-vessel"></select></label>
+        <button id="wr-next" type="button" aria-label="Next vessel">›</button>
+      </div>
+      <div class="wr-card">
+        <div aria-live="polite" aria-atomic="true"><small id="wr-number"></small><h3 id="wr-name"></h3>
+          <p id="wr-event"></p><p id="wr-position"></p><dl id="wr-fields"></dl>
+        </div>
+        <a id="wr-record" href="https://coolcode.ca/shipwrecks/">Open this vessel in Shipwreck Explorer →</a>
+      </div>
+    </div>
+    <p id="wr-static">The Nova Scotia register dates 54 reports to August 24, 1873. One describes the <a href="https://coolcode.ca/shipwrecks/#wreck=1eefe593902b0de9">schooner Napier</a>, carrying coal from Cow Bay to Halifax. The entry says it foundered in a gale.</p>
+  </div>
+  <section class="dd-proof" aria-label="Shipwreck sources">
+    <h3>How to read the chart</h3>
+    <p>Each selected date includes every matching Nova Scotia entry in this saved register. Some vessels survived. A shared date alone cannot tell us whether the same storm was responsible. The register covers only part of the province’s maritime history.</p>
+    <p>Positions are approximate. The vessel list includes reports without a matching map position and those beyond this chart. A white ring marks the selected position. Use the chart for historical context only.</p>
+    <p id="wr-edition"></p>
+    <p>Contains information licensed under the <a href="https://support.novascotia.ca/services/open-data-portal-licence">Open Government Licence – Nova Scotia</a>. Records from the Maritime Museum of the Atlantic. Shoreline adapted from <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>.</p>
+    <div class="dd-proof-links"><a href="https://coolcode.ca/shipwrecks/">Explore the full register</a><a href="https://data.novascotia.ca/Arts-Culture-and-History/Marine-Heritage-Shipwrecks-Database/rq3a-h5hk">Provincial data</a><a href="https://www.arcgis.com/home/item.html?id=b98081aed2db421eb35cc962068feb3a">Map source</a><a href="https://archives.novascotia.ca/shipwrecks/">Nova Scotia Archives</a></div>
+  </section>
+  <script type="application/json" id="wr-data">{{EXAMPLE_DATA}}</script>
+</section>

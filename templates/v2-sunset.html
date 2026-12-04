@@ -1,0 +1,63 @@
+<section id="dd-sunset" role="tabpanel" aria-labelledby="dd-tab-sunset" hidden>
+  <div class="sr-body">
+    <p id="sr-static">Leave Halifax at sunset on June 21. Vancouver still has more than four hours until its own sunset. Could you get there in time to see it?</p>
+    <div id="sr-play" hidden>
+      <div class="sr-fields">
+        <label>Fly west<select id="sr-route"></select></label>
+        <label>Departure date<input type="date" id="sr-date" min="2026-01-01" max="2026-12-31" value="2026-06-21"></label>
+      </div>
+      <p id="sr-error" role="alert" hidden>Choose a date in 2026.</p>
+      <div class="sr-seasons"><button type="button" id="sr-june">June 21</button><button type="button" id="sr-dec">December 21</button></div>
+      <div id="sr-results">
+        <div class="sr-scene">
+          <svg viewBox="0 0 420 202" aria-hidden="true">
+            <defs>
+              <linearGradient id="sr-sky" x2="0" y2="1"><stop id="sr-zenith"/><stop id="sr-glow" offset="1"/></linearGradient>
+              <radialGradient id="sr-halo"><stop stop-color="#fff39d" stop-opacity=".8"/><stop offset="1" stop-color="#ff8857" stop-opacity="0"/></radialGradient>
+              <path id="sr-pine" d="M0 0l8-19H4l6-15H7l6-16 6 16h-3l6 15h-4l8 19Z"/>
+            </defs>
+            <path d="M0 0H420V146H0Z" fill="url(#sr-sky)"/>
+            <path id="sr-stars" d="M16 22h2m54 12h2m41-20h2m23 43h2m60 20h2m43-51h2m63 61h2m11-71h2m57 37h2m-152-3h2m45 45h2m68-55h2" stroke="#fff6da" stroke-width="2"/>
+            <g id="sr-sun"><circle r="74" fill="url(#sr-halo)"/><circle r="15" fill="#fff7b3"/></g>
+            <path d="M0 146h420v56H0Z" fill="#234358"/>
+            <path id="sr-glint" d="M68 147h48m-41 4h34m-42 4h39m-16 4h24m-51 5h34m-16 5h27m-53 6h24m7 0h18m-40 8h25m11 7h17m-42 0h8" stroke="#ffd083" stroke-width="2"/>
+            <path d="M0 119l18 6 28 21H0Zm137 27 48-18 12 3 42-39 13 14 12-2 35 26 47-43 16 17 16-14 42 16v40Z" fill="#515170"/>
+            <path d="M218 111l21-19 13 14 12-2 9 7-12-4-11 4-10-10-5 9-4-5Zm104-2 24-22 16 17-15-8-4 9-4-5Z" fill="#e8d4cf"/>
+            <path d="M164 151l63-25 43 10 39-24 33 8 30-12 48 10v33Z" fill="#343951"/>
+            <g fill="#162b33">
+              <path d="M0 156l37 10 17 16 45 20H0Zm190 46 47-16 57-8-21-10 22-9 125-19v62Z"/>
+              <use href="#sr-pine" transform="translate(-6 165) scale(1.3)"/><use href="#sr-pine" transform="translate(15 166) scale(.6)"/>
+              <use href="#sr-pine" transform="translate(27 171) scale(.45)"/><use href="#sr-pine" transform="translate(335 154) scale(.6)"/>
+              <use href="#sr-pine" transform="translate(347 156) scale(.85)"/><use href="#sr-pine" transform="translate(366 162) scale(1.65)"/>
+              <use href="#sr-pine" transform="translate(393 161) scale(1.3)"/>
+            </g>
+            <path d="M308 158l5-27h11l5 27Z" fill="#ffedd2"/><path d="M311 143h15l1 6h-17Zm0-12v-7l7-5 8 5v7Z" fill="#bf5b44"/>
+            <path d="M313 126h11v4h-11Z" fill="#ffef8b"/>
+            <path d="M384 68Q210 -4 36 68" fill="none" stroke="#fff9dd" stroke-opacity=".8" stroke-dasharray="4 5"/>
+            <g id="sr-plane" stroke="#172735" stroke-width="1.6" stroke-linejoin="round" fill="#fff5df">
+              <path d="M-27 2q3-6 13-6h9l18-15h6L8-4h9l7-7h4l-3 13-19 2 13 14h-6L-5 5h-12q-8 0-10-3Z"/>
+              <path d="M-17 0h4m2 0h2m2 0h2m2 0h2M20-5l5-5" stroke-width="2"/>
+            </g>
+          </svg>
+          <div class="sr-caption"><span id="sr-sky-label"></span><strong id="sr-clock"></strong></div>
+        </div>
+        <label for="sr-trip">Move through the flight <output id="sr-travel"></output></label>
+        <input type="range" id="sr-trip" min="0" max="1000" value="1000">
+        <div class="sr-steps"><button type="button" id="sr-start">Take off</button><button type="button" id="sr-set">At sunset there</button><button type="button" id="sr-end">Land</button></div>
+        <label for="sr-speed">Ground speed <output id="sr-rate"></output></label>
+        <input type="range" id="sr-speed" min="400" max="2200" value="900">
+        <div class="sr-result" aria-live="polite" aria-atomic="true"><strong id="sr-verdict"></strong><p id="sr-explain"></p></div>
+        <button type="button" id="sr-tie">Match sunset</button>
+        <dl id="sr-times"></dl>
+      </div>
+    </div>
+  </div>
+  <section class="dd-proof" aria-label="Sunset race sources">
+    <h3>How the race works</h3>
+    <p>The plane leaves at sunset. Its position shows the fraction of the trip completed. Read the sky at the destination throughout the flight. The landscape and the Sun’s height on screen are illustrative.</p>
+    <p>We compare the two sunsets on the chosen local date. Both use a clear, level horizon at ground level and a solar centre 0.833° below it. Times and differences are rounded separately. Allow a few minutes for the estimate, especially in the north. Mountains, weather and the higher view from an aircraft can change what you see.</p>
+    <p>Travel follows the shortest arc between city centres on a sphere of radius 6,371 km, at constant ground speed. There is no taxi time, climb or stop. Clocks use local rules, including Vancouver’s March 2026 change.</p>
+    <p id="sr-coordinates"></p>
+    <div class="dd-proof-links"><a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA solar calculations</a> <a href="https://www.geonames.org/">City centres adapted from GeoNames</a> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> <a href="https://news.gov.bc.ca/releases/2026AG0013-000209">B.C. clocks</a> <a href="https://coolcode.ca/v2/windows/">Compare two windows</a></div>
+  </section>
+</section>

@@ -1,0 +1,31 @@
+<section id="dd-holidays" role="tabpanel" aria-labelledby="dd-tab-holidays" hidden>
+  <div class="hy-desk">
+    <p id="hy-example">Monday, February 16, 2026 was Family Day in British Columbia and Heritage Day in Nova Scotia. All six dates on Nova Scotia’s list also appear among B.C.’s eleven.</p>
+    <div id="hy-play" hidden>
+      <div class="hy-controls">
+        <label>First calendar<select id="hy-a"></select></label>
+        <label>Second calendar<select id="hy-b"></select></label>
+        <label>Year<select id="hy-year"></select></label>
+        <label>Compare<select id="hy-mode"><option value="day">Holiday dates</option><option value="observed">Observed dates</option></select></label>
+      </div>
+      <p id="hy-total" role="status"></p>
+      <div id="hy-sheet" aria-live="polite" aria-atomic="true">
+        <div class="hy-pair">
+          <div class="hy-page"><b></b><span></span><strong></strong><span></span><em></em></div>
+          <div class="hy-page"><b></b><span></span><strong></strong><span></span><em></em></div>
+        </div>
+      </div>
+      <label>Pick a date<select id="hy-filter"><option value="all">All listed dates</option><option value="one">Only one calendar</option><option value="different">Shared date, different names</option><option value="both">All shared dates</option></select></label>
+      <p class="hy-key">Each date shows which calendars list it. A dash means no entry.</p>
+      <div id="hy-days" role="group" aria-label="Dates to compare"></div>
+      <p id="hy-empty" role="status" hidden>No dates match. Try another filter or pair of calendars.</p>
+    </div>
+  </div>
+  <section class="dd-proof" aria-label="Holiday sources">
+    <h3>What counts as a holiday here?</h3>
+    <p id="hy-ns">Nova Scotia’s six dates in 2026 follow its general paid holidays. Thanksgiving has retail closing rules and Remembrance Day has its own Act. Those two days fall outside the six.</p>
+    <p>Each calendar counts distinct dates in the <a href="https://canada-holidays.ca/">Canada Holidays</a> collection<span id="hy-saved"></span>. Coverage varies by province and territory. Observed dates can shift when a holiday falls on a weekend. Check local rules for closures, substitute days and eligibility for pay.</p>
+    <div class="dd-proof-links"><a id="hy-source-a" href="https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/statutory-holidays">British Columbia rules</a><a id="hy-source-b" href="https://novascotia.ca/lae/employmentrights/holidaychart.asp">Nova Scotia rules</a><a href="https://coolcode.ca/holidayclock/">Plan working days in Holiday Clock</a></div>
+  </section>
+  <script type="application/json" id="hy-data">{{EXAMPLE_DATA}}</script>
+</section>

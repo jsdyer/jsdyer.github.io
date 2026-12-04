@@ -28,8 +28,11 @@ from postcards_maker_browser import check_fact_postcards
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
+from holidays_browser import check_holidays
 from snow_names_browser import check_snow_names
+from wrecks_browser import check_wrecks
 from windows_browser import check_windows
+from sunset_browser import check_sunset
 from disks_browser import check_disks
 from home_selected_browser import check_selected_exhibits
 from home_source_browser import check_home_sources
@@ -211,8 +214,11 @@ def main():
             check_print(browser, url)
             check_new_home_exhibits(browser, url)
             check_selected_exhibits(browser, url)
+            check_holidays(browser, url)
             check_snow_names(browser, url)
+            check_wrecks(browser, url)
             check_windows(browser, url)
+            check_sunset(browser, url)
             check_disks(browser, url)
             check_home_sources(browser, url)
             check_quick_lookups(browser, url)

@@ -8,12 +8,16 @@
   const details = document.getElementById('sf-detail-record');
   const displays = {'Hats, caps and furs':'hats', 'Hats and caps':'hats', 'Boots and shoes':'boots', 'Warehouse':'crates', 'Goods entrance':'crates',
     'Stationers':'books', 'Lunch rooms':'dining', 'Restaurant':'dining', 'Refreshment and oyster saloon':'dining'};
-  let first = 0;
+  const opening = rows.findIndex(row => row.number === '70');
+  let first = opening;
+  let visitedLaterEdition = false;
 
   function draw() {
     const index = address.selectedIndex;
     const edition = year.value;
-    first = Math.max(0, Math.min(index - 1, rows.length - shops.length));
+    if (year.selectedIndex === 1) visitedLaterEdition = true;
+    // Keep the same doors in view across editions. Pan only when walking off an edge.
+    first = Math.min(index, Math.max(first, index - shops.length + 1));
     shops.forEach((button, slot) => {
       const row = rows[first + slot];
       const entries = row.editions[edition] || [];
@@ -63,6 +67,13 @@
         year.focus({preventScroll:true});
       });
       column.append(jump);
+      if (!visitedLaterEdition && date !== edition && ['80', '90'].includes(row.number)) {
+        const prompt = document.createElement('p');
+        prompt.textContent = 'Choose this edition to read the later entry.';
+        column.append(prompt);
+        details.append(column);
+        continue;
+      }
       const listings = row.editions[date] || [];
       if (!listings.length) {
         const note = document.createElement('p');
@@ -112,25 +123,26 @@
   next.addEventListener('click', () => select(address.selectedIndex + 1));
   shops.forEach((button, slot) => {
     button.disabled = false;
-    button.addEventListener('click', () => {
-      select(first + slot);
-      // The selected doorway may have moved to the centre of the street.
-      shops[address.selectedIndex - first].focus({preventScroll:true});
-    });
+    button.addEventListener('click', () => select(first + slot));
   });
-  // Include the evidence on paper and restore the reader’s choice afterwards.
-  const story = document.getElementById('sf-story');
-  let openedForPrint = false;
-  window.addEventListener('beforeprint', () => {
-    if (!story.open && !document.getElementById('dd-shopfronts').hidden) {
-      openedForPrint = true;
-      story.open = true;
-    }
-  });
-  window.addEventListener('afterprint', () => {
-    if (openedForPrint) story.open = false;
-    openedForPrint = false;
-  });
+  // A horizontal swipe reveals one more doorway. Leave taps, zoom and page scrolling alone.
+  const street = document.getElementById('sf-shops');
+  let start;
+  street.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  street.addEventListener('touchcancel', () => { start = null; });
+  street.addEventListener('touchend', event => {
+    const origin = start;
+    start = null;
+    if (!origin || event.touches.length) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - origin.clientX;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < 1.5 * Math.abs(end.clientY - origin.clientY)) return;
+    if (event.cancelable) event.preventDefault();
+    const index = dx < 0 ? first + shops.length : first - 1;
+    if (index >= 0 && index < rows.length) select(index);
+  }, {passive:false});
   const stops = document.getElementById('sf-stops');
   stops.append('Visit');
   for (const [number, label] of [['80','Hat shop'],['44–46','Oyster saloon'],['26–28','Hotel'],['64','Stationers']]) {
@@ -140,6 +152,12 @@
     link.type = 'button';
     link.textContent = label;
     link.addEventListener('click', () => {
+      if (number === '80') {
+        first = opening;
+        visitedLaterEdition = false;
+        document.getElementById('sf-hint').open = false;
+        document.getElementById('sf-story').open = false;
+      }
       year.selectedIndex = 0;
       select(index);
       shops.find(button => button.getAttribute('aria-pressed') === 'true').focus();

@@ -15,7 +15,9 @@ ORIGIN = "https://coolcode.ca/"
 FIRST = ["halifaxtimelens", "renewalbench", "atip", "fedifootprint"]
 EXHIBITS = (
     ("shopfronts", "Halifax shopfronts", "What happened to", "the Halifax hat shop?",
-     "G. J. Hiseler sold hats at 80 Upper Water Street. By 1899–1900, number 80 was vacant, but his firm still sold hats at 90. Switch editions to see the signs change."),
+     "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),
+    ("holidays", "Holiday calendars", "Same Monday,", "different holiday?",
+     "Flip between two Canadian calendars. Find the days they share, the ones only one lists and the holidays that change names across a border."),
     ("prices", "Grocery prices", "Which coast pays more", "at the checkout?",
      "Pick a product and slide through a year of average prices in British Columbia and Nova Scotia. Try coffee, salmon or a dozen eggs."),
     ("snow", "Snow at the door", "How high would the snow", "come up your front door?",
@@ -24,12 +26,16 @@ EXHIBITS = (
      "Pick your birth year. Each desk in this imaginary classroom holds a popular baby name. Choose one to follow it through the years."),
     ("harbour", "Harbour clock", "How many cruise ships", "share the harbour?",
      "Move the clock through a day in a saved port schedule. Watch ships arrive and leave, or jump to the busiest moment on the timetable."),
+    ("wrecks", "Shipwreck days", "How many wrecks", "on one day?",
+     "Open the Nova Scotia shipwreck register on August 24, 1873. Pick a dot on the chart to meet a vessel, then change dates to see where the reports gather."),
     ("mail", "Mail room 1874", "Which Springfield", "gets this letter?",
      "Canada’s 1874 postal directory lists six Springfields. Use the clue on the envelope to sort a letter, then try another place with more than one office."),
     ("tides", "Tide clock", "How far can the tide", "lift a boat?",
      "Move two boats through the same 24 hours. Compare the Bay of Fundy with Halifax or the Pacific coast using Canadian tide predictions."),
     ("freeze", "First freeze", "When did the temperature", "first reach freezing?",
      "Pick a weather station and a year. Follow the daily lows from July to December and find the first recorded dip to zero."),
+    ("sunset", "Sunset race", "Can you fly fast enough", "to see sunset twice?",
+     "Take off from Halifax just as the Sun sets. Change your speed or the season and see if you can reach Vancouver in time for a second sunset."),
     ("windows", "Two windows", "Is it still light", "on the other coast?",
      "Look out two Canadian windows at the same moment. Slide through a day, or jump to sunset in one city and see how much daylight the other has left."),
     ("lights", "Lighthouse signals", "When do two lights", "blink together?",
@@ -78,11 +84,11 @@ EXHIBITS = (
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS}
 PICKER_GROUPS = {
-    "Places & journeys": ("shopfronts", "harbour", "mail", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
+    "Places & journeys": ("shopfronts", "harbour", "wrecks", "mail", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
     "Water, wildlife & weather": ("tides", "freeze", "snow", "lakes", "salmon", "weather"),
-    "Space & science": ("moonshadow", "orbit", "spectrum"),
+    "Space & science": ("sunset", "moonshadow", "orbit", "spectrum"),
     "Internet & culture": ("classroom", "patchbay", "desktop", "disks", "wikipedia"),
-    "Markets & public records": ("labels", "grain", "gifts", "prices", "licences"),
+    "Markets & public records": ("labels", "grain", "gifts", "prices", "holidays", "licences"),
 }
 
 

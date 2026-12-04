@@ -1,0 +1,25 @@
+.wr-log { padding:clamp(.7rem,3cqw,1.3rem); color:var(--dd-ink); background:#103739; }
+.wr-log label { display:grid; gap:.25rem; min-width:0; font-weight:650; font-size:.88rem; }
+.wr-log :is(button,select) { min-height:42px; border:1px solid #8eb7ab; border-radius:.3rem; background:#163f42; color:#fff; padding:.4rem; min-width:0; max-width:100%; cursor:pointer; }
+.wr-log select { width:100%; font-size:1rem; }
+.wr-chart { margin-top:.8rem; border:2px solid #cfbf96; outline:1px solid #cfbf96; outline-offset:2px; background:#154550; }
+.wr-chart svg { display:block; width:100%; height:auto; }
+.wr-labels text { font:italic 19px Georgia,serif; fill:#152f32; stroke:#ecddba; stroke-width:4; paint-order:stroke; }
+.wr-labels .wr-water { fill:#bee3dc; stroke:#154550; font-size:21px; letter-spacing:2px; }
+#wr-marks g { cursor:pointer; }
+#wr-marks text { fill:white; font:bold 16px system-ui,sans-serif; text-anchor:middle; pointer-events:none; }
+#wr-marks g:hover circle { fill:#ab3621; stroke:#fff; }
+#wr-coverage { margin:0; padding:.55rem .7rem; background:#f2e4c5; color:#172e30; font-weight:650; font-size:.9rem; }
+.wr-help { font-size:.85rem; color:#cce0d7; margin:.85rem 0 .65rem; }
+.wr-controls { display:grid; grid-template-columns:44px minmax(0,1fr) 44px; gap:.5rem; align-items:end; }
+.wr-log .wr-controls button { font-size:1.5rem; line-height:1; }
+.wr-card { margin-top:.75rem; padding:clamp(.8rem,3cqw,1.3rem); color:#172e30; background:repeating-linear-gradient(#fff6df,#fff6df 27px,#ede4cd 28px); border-left:5px solid #c55e37; overflow-wrap:anywhere; }
+.wr-card small { color:#814326; font-weight:bold; }
+.wr-card h3 { margin:.3rem 0; font:italic bold 1.85rem Georgia,serif; color:#172e30; }
+.wr-card p { margin:.35rem 0; }
+.wr-card dl { display:grid; grid-template-columns:auto 1fr; gap:.2rem .7rem; font-size:.88rem; }
+.wr-card dt { font-weight:bold; }
+.wr-card dd { margin:0; }
+#dd-wrecks .wr-card a { color:#15565c; font-weight:650; }
+.wr-card a:focus-visible { outline:3px solid #824621; }
+@media print { .wr-controls,.wr-help { display:none; } .wr-chart,.wr-card { break-inside:avoid; } }

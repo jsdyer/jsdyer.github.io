@@ -187,6 +187,7 @@
       target.search = location.search;
       target.searchParams.delete('view');
       target.searchParams.delete('lake');
+      if (tab.dataset.deskTab !== 'tides') target.searchParams.delete('tide');
       if (lake && tab.dataset.deskTab === 'lakes') target.searchParams.set('lake', lake);
       history.pushState(null, '', target);
     }
@@ -218,8 +219,41 @@
   function advance(step) {
     navigate(tabs[(tabs.indexOf(active) + step + tabs.length) % tabs.length]);
   }
-  document.getElementById('previous-visual').addEventListener('click', () => advance(-1));
-  document.getElementById('next-visual').addEventListener('click', () => advance(1));
+  const previous = document.getElementById('previous-visual');
+  const next = document.getElementById('next-visual');
+  previous.addEventListener('click', () => advance(-1));
+  next.addEventListener('click', () => advance(1));
+
+  // Browse titles without fetching a panel. Over the arrows, open each visual.
+  // One discrete wheel notch should move a whole tab despite CSS scroll snapping.
+  tablist.title = 'Roll the wheel to browse titles. Select a title to open it.';
+  previous.title = next.title = 'Roll the wheel here to open the previous or next visual.';
+  let lastWheel = -Infinity, lastDirection = 0, lastArea, distance = 0;
+  desk.querySelector('.dd-nav').addEventListener('wheel', event => {
+    if (event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
+        event.altKey || event.shiftKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+    const browse = tablist.contains(event.target);
+    if (!browse && !previous.contains(event.target) && !next.contains(event.target)) return;
+    const direction = Math.sign(event.deltaY);
+    const limit = browse ? tablist.scrollWidth - tablist.clientWidth : tabs.length - 1;
+    const position = browse ? tablist.scrollLeft : tabs.indexOf(active);
+    if (direction > 0 ? position >= limit - 0.5 : position <= 0.5) return;
+    event.preventDefault();
+    const fresh = event.timeStamp - lastWheel > 180 || lastDirection !== direction || lastArea !== browse;
+    lastWheel = event.timeStamp;
+    lastDirection = direction;
+    lastArea = browse;
+    // Group small, high-frequency trackpad deltas while responding to the first tick.
+    distance = fresh ? 0 : distance + Math.abs(event.deltaY);
+    if (!fresh && event.deltaMode === 0 && distance < 40) return;
+    distance = 0;
+    if (browse) {
+      const stride = tabs[1].getBoundingClientRect().left - tabs[0].getBoundingClientRect().left;
+      tablist.scrollLeft = (Math.round(position / stride) + direction) * stride;
+    } else {
+      advance(direction);
+    }
+  }, {passive:false});
   window.addEventListener('popstate', fromAddress);
   desk.dataset.routeReady = '';
   display(active);

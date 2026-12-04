@@ -3,6 +3,12 @@
     <div id="tc-play" hidden>
       <div class="tc-controls"><label>24 hours starting<select id="tc-day"></select></label><span>Predictions · Do not use for navigation</span></div>
       <div id="tc-picks" class="tc-controls"></div>
+      <div class="tc-shortcuts">
+        <button type="button" id="tc-coasts">Burntcoat Head and Vancouver</button>
+        <a id="tc-link">Link to this comparison</a>
+        <button type="button" id="tc-copy" hidden>Copy link</button>
+      </div>
+      <span id="tc-status" role="status"></span>
       <div class="tc-pair" id="tc-pair"></div>
       <template id="tc-scene">
         <div class="tc-card">
@@ -37,7 +43,10 @@
           <div class="tc-jump"><button type="button">Lowest</button><button type="button">Highest</button></div>
         </div>
       </template>
-      <label class="tc-time" for="tc-slider">Move both boats · <span id="tc-time"></span></label>
+      <div class="tc-controls tc-playback">
+        <button type="button" id="tc-run">Play 24 hours</button>
+        <label class="tc-time" for="tc-slider">Move both boats · <span id="tc-time"></span></label>
+      </div>
       <input type="range" min="0" max="96" value="88" id="tc-slider">
       <p id="tc-story" aria-live="polite"></p>
     </div>

@@ -48,7 +48,9 @@ def main():
     rows = [dict(number=n, editions=by_number[n]) for n in numbers]
     year = YEARS[0]
     i = numbers.index('80')
-    start = max(0, min(i - 1, len(rows) - 3))
+    start = numbers.index('70')
+    if numbers[start:start + 3] != ['70', '72', '80']:
+        raise ValueError('Review the opening street view after this address change')
     entries = rows[i]['editions'][year]
     values = {
         'options': ''.join(f'<option value="{j}"' + (' selected' if j == i else '') + f'>{n} Upper Water</option>' for j,n in enumerate(numbers)),

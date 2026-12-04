@@ -3,6 +3,16 @@ from urllib.parse import parse_qs, urlsplit
 
 
 def check_selected_exhibits(browser, base):
+    static = browser.new_page(java_script_enabled=False)
+    try:
+        static.goto(base + "/v2/shopfronts/")
+        assert static.locator(".sf-number").all_text_contents() == ["70", "72", "80"]
+        assert "vacant" not in static.locator("#dd-shopfronts").inner_text().lower()
+        static.locator("#sf-story summary").click()
+        assert static.locator("#sf-story ol").is_visible()
+    finally:
+        static.close()
+
     page = browser.new_page(viewport={"width": 360, "height": 800}, reduced_motion="reduce")
     errors, lake_requests = [], []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -24,11 +34,31 @@ def check_selected_exhibits(browser, base):
         page.locator("#data-desk[data-route-ready]").wait_for()
         assert not lake_requests
         open_exhibit("shopfronts")
+        doors = page.locator(".sf-number")
+        assert doors.all_text_contents() == ["70", "72", "80"]
         assert "Hiseler" in page.locator("#sf-detail-record").inner_text()
+        assert "vacant" not in page.locator("#dd-shopfronts").inner_text().lower()
         page.locator(".sf-edition button:enabled").click()
         assert page.locator('.sf-shop[aria-pressed="true"]').get_attribute("data-state") == "vacant"
+        assert doors.all_text_contents() == ["70", "72", "80"]
+        assert "Heisler" not in page.locator("#dd-shopfronts").inner_text()
+        page.locator("#sf-hint summary").click()
+        page.locator("#sf-next").press("Enter")
+        assert doors.all_text_contents() == ["72", "80", "90"]
         later = page.locator('.sf-shop').filter(has_text='Heisler')
         assert later.get_attribute("data-display") == "hats"
+        def swipe(dx, dy):
+            page.locator("#sf-shops").evaluate("""(node, [dx, dy]) => {
+              const point = (x, y) => new Touch({identifier:1, target:node, clientX:x, clientY:y});
+              node.dispatchEvent(new TouchEvent('touchstart', {touches:[point(150,150)]}));
+              node.dispatchEvent(new TouchEvent('touchend', {changedTouches:[point(150+dx,150+dy)]}));
+            }""", [dx, dy])
+        swipe(100, 5)
+        assert doors.all_text_contents() == ["70", "72", "80"]
+        swipe(-45, 100)
+        assert doors.all_text_contents() == ["70", "72", "80"]
+        swipe(-100, 5)
+        assert doors.all_text_contents() == ["72", "80", "90"]
         later.click()
         assert "90 Upper Water" in page.locator("#sf-detail-address").inner_text()
         assert "Cunningham" in page.locator("#sf-detail-record").inner_text()
@@ -36,11 +66,16 @@ def check_selected_exhibits(browser, base):
         page.locator("#sf-story summary").click()
         assert page.locator("#sf-story li").count() == 5
         assert "both 80 and 90" in page.locator("#sf-story").inner_text()
-        page.locator("#sf-story summary").click()
-        page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
-        assert page.locator("#sf-story").evaluate("node=>node.open")
-        page.evaluate("window.dispatchEvent(new Event('afterprint'))")
-        assert not page.locator("#sf-story").evaluate("node=>node.open")
+        for revealed in (True, False):
+            page.evaluate("window.dispatchEvent(new Event('beforeprint'))")
+            assert page.locator("#sf-story").evaluate("node=>node.open") == revealed
+            page.evaluate("window.dispatchEvent(new Event('afterprint'))")
+            if revealed:
+                page.locator("#sf-stops button", has_text="Hat shop").click()
+        assert not page.locator("#sf-hint").evaluate("node=>node.open")
+        assert doors.all_text_contents() == ["70", "72", "80"]
+        assert "vacant" not in page.locator("#dd-shopfronts").inner_text().lower()
+        page.locator("#sf-year").select_option("1899–1900")
         page.locator("#sf-address").select_option(label="38 Upper Water")
         assert "Occupancy is unknown" in page.locator("#sf-detail-record").inner_text()
         page.locator(".sf-related").click()

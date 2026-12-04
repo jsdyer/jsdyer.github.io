@@ -16,7 +16,33 @@
     el('pair').append(card);
     return {get,select,source:el(i?'source-b':'source-a')};
   });
+  let timer=null, resume=false;
+  function stop(keepPosition=false) {
+    clearInterval(timer);
+    timer=null;
+    resume=keepPosition && Number(slider.value)<Number(slider.max);
+    el('run').textContent=resume?'Resume tides':'Play 24 hours';
+  }
+  el('run').onclick=()=>{
+    if (timer!==null) {stop(true);return;}
+    if (!resume) slider.value=0;
+    draw();
+    el('run').textContent='Pause tides';
+    timer=setInterval(()=>{
+      slider.stepUp();
+      draw();
+      if (slider.value===slider.max) stop();
+    },200);
+  };
+  const pause=()=>{if (timer!==null) stop(true);};
+  document.getElementById('data-desk').addEventListener('exhibitchange',pause);
+  document.addEventListener('visibilitychange',()=>{if (document.hidden) pause();});
+  window.addEventListener('pagehide',pause);
+  window.addEventListener('beforeprint',pause);
+  el('link').addEventListener('pointerdown',pause);
+  el('link').addEventListener('focus',pause);
   function configure() {
+    stop();
     for (const card of pair) {
       const {get,select,source}=card;
       const port=ports[select.value], w=port.windows[day.value];
@@ -30,16 +56,24 @@
       for (const [key,selector] of [['low','button:first-child'],['high','button:last-child']]) {
         const button=get(selector);
         button.setAttribute('aria-label',button.textContent+' sample at '+port.name);
-        button.onclick=()=>{slider.value=w[key];draw();};
+        button.onclick=()=>{slider.value=w[key];stop(true);draw();};
       }
     }
+    const lines=pair.map(({port,w})=>port.name+' spans '+metres(w.levels[w.high]));
+    const [a,b]=pair.map(c=>c.w.levels[c.w.high]);
+    el('story').textContent=a===b?'Both selections have the same rounded range. Try another station or date.':
+      'Over these 24 hours, '+lines.join(' and ')+'. The difference is '+metres(Math.abs(a-b))+' on the rounded scale.';
     draw();
   }
   function draw() {
     const i=Number(slider.value), time=Date.parse(day.value+'T07:00:00Z')+i*900000;
+    const link = new URL('/v2/tides/', location.origin);
+    link.searchParams.set('tide', [pair[0].select.value, pair[1].select.value, day.value, i].join('.'));
+    el('link').href = link.href;
+    el('status').textContent = '';
     el('time').textContent=stamp(time)+' UTC';
     slider.setAttribute('aria-valuetext',el('time').textContent);
-    const lines=pair.map(({get,port,w})=>{
+    pair.forEach(({get,port,w})=>{
       const n=w.levels[i];
       const local=time+port.offset*3600000, hour=new Date(local).getUTCHours();
       get('.tc-sky').setAttribute('fill',hour<6||hour>=21?'#37486a':'#fee2b5');
@@ -48,14 +82,41 @@
       get('.tc-marker').setAttribute('d','M'+Math.max(1,Math.min(287,3*i))+' 0v70');
       get('strong').textContent=metres(n)+' above low';
       get('.tc-local').textContent=stamp(local)+' local';
-      return port.name+' spans '+metres(w.levels[w.high]);
     });
-    const [a,b]=pair.map(c=>c.w.levels[c.w.high]);
-    el('story').textContent=a===b?'Both selections have the same rounded range. Try another station or date.':
-      'Over these 24 hours, '+lines.join(' and ')+'. The difference is '+metres(Math.abs(a-b))+' on the rounded scale.';
+  }
+  // A saved comparison always identifies the same two stations, window and instant.
+  const saved = new URL(location.href).searchParams.get('tide')?.split('.');
+  if (saved?.length === 4 && Object.hasOwn(ports,saved[0]) && Object.hasOwn(ports,saved[1]) &&
+      Object.hasOwn(ports[saved[0]].windows,saved[2]) && Object.hasOwn(ports[saved[1]].windows,saved[2]) &&
+      /^\d{1,2}$/.test(saved[3]) && Number(saved[3]) <= Number(slider.max)) {
+    pair[0].select.value=saved[0];
+    pair[1].select.value=saved[1];
+    day.value=saved[2];
+    slider.value=saved[3];
+  }
+  el('coasts').onclick=()=>{
+    pair[0].select.value='00270';
+    pair[1].select.value='07735';
+    slider.value=ports['00270'].windows[day.value].high;
+    configure();
+  };
+  if (navigator.clipboard?.writeText) {
+    el('copy').hidden=false;
+    el('copy').onclick=async()=>{
+      pause();
+      const href=el('link').href;
+      let message;
+      try {
+        await navigator.clipboard.writeText(href);
+        message='Copied both stations, the date and the time.';
+      } catch {
+        message='Use “Link to this comparison” to open or copy the address.';
+      }
+      if (el('link').href===href) el('status').textContent=message;
+    };
   }
   day.onchange=configure;
-  slider.oninput=draw;
+  slider.oninput=()=>{stop(true);draw();};
   configure();
   el('play').hidden=false;
   el('static').hidden=true;
