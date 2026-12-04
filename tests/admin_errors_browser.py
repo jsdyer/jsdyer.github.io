@@ -34,9 +34,15 @@ def exercise_errors(page, requests):
     expect(panel).to_contain_text("5 recorded failures")
     assert "Inspection Trail" in panel.inner_text() and "Later success recorded" in panel.inner_text()
     assert "Order unknown" in panel.inner_text()
-    for width in (320,1280):
+    large_type = page.add_style_tag(content="#errors { font-size: 120% }")
+    for width in (320,375,1280):
         page.set_viewport_size({"width":width, "height":900})
-        assert panel.evaluate("el => el.scrollWidth <= el.clientWidth")
+        overflow = panel.evaluate("""el => [...el.querySelectorAll('*')].filter(node =>
+            node.getBoundingClientRect().right > el.getBoundingClientRect().right + 1
+        ).map(node => node.id || node.tagName)""")
+        assert not overflow, (width, overflow)
+        assert panel.evaluate("el => el.scrollWidth <= el.clientWidth"), width
+    large_type.evaluate("el => el.remove()")
     page.fill("#errors-find","Inspection Trail")
     assert page.locator("#errors-list article").count() == 1
     page.select_option("#errors-show","open")

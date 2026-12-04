@@ -99,6 +99,13 @@ data or blocking an otherwise valid offline homepage build. `--refresh --check`
 reads current workflow sources but does not write. `--refresh` writes only after
 the complete source scan and validation succeed.
 
+The refresh reads paginated public repository metadata and one workflow directory
+per external repository. It downloads public YAML without credentials and verifies
+each Git blob ID against that directory. A missing or stale raw copy falls back to
+the exact API blob. Transient requests get at most two retries, with waits capped
+at 60 seconds. If GitHub asks for longer, rerun the failed coverage job after the
+reported cooldown or quota reset. The log omits credentials and response bodies.
+
 For an existing app-only change, steps with no impact can be recorded as unchanged;
 they must still be considered. Ordinary code changes do not require a Worker redeploy
 when the accepted IDs and Worker source are identical. Local semantic/behaviour checks

@@ -7,9 +7,14 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
+import time
+from datetime import datetime, timezone
+from http.client import IncompleteRead
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import Request, build_opener
+from audit_repositories import NoRedirect, fetch_repositories
 from measurement import measurement_ids
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,23 +40,84 @@ def source_repositories(tools):
     return repos
 
 
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
+def read_bytes(url, headers):
+    """Only log public paths, status and numeric quota fields. Never print request headers or bodies."""
+    location = urlsplit(url).netloc + urlsplit(url).path
+    request = Request(url, headers=headers)
+    for attempt in range(3):
+        delay = 2 ** attempt
+        try:
+            with build_opener(NoRedirect()).open(request, timeout=30) as response:
+                body = response.read(8_000_001)
+            if len(body) > 8_000_000:
+                raise ValueError(f'{location}: workflow response too large')
+            return body
+        except HTTPError as error:
+            with error:
+                if error.code == 404:
+                    raise
+                def number(name):
+                    value = error.headers.get(name, '')
+                    return int(value) if re.fullmatch(r'[0-9]{1,10}', value) else None
+                remaining = number('X-RateLimit-Remaining')
+                reset = number('X-RateLimit-Reset')
+                retry = number('Retry-After')
+                limited = error.code == 429 or (error.code == 403 and (
+                    remaining == 0 or retry is not None or b'rate limit' in error.read(4096).lower()))
+                message = f'{location}: HTTP {error.code}'
+                if remaining is not None:
+                    message += f', API requests remaining {remaining}'
+                if reset is not None:
+                    message += f', quota resets {datetime.fromtimestamp(reset, timezone.utc).isoformat()}'
+                if retry is not None:
+                    message += f', Retry-After {retry}s'
+                    delay = max(delay, retry)
+                if limited:
+                    message += ' (rate limited, rerun after cooldown)'
+                    if remaining == 0 and reset is not None:
+                        delay = max(delay, reset - int(time.time()) + 1)
+                    elif retry is None:
+                        delay = 60 * (2 ** attempt)
+                elif error.code not in (408, 500, 502, 503, 504):
+                    raise OSError(message) from None
+        except (OSError, IncompleteRead) as error:
+            message = f'{location}: connection failed ({type(error).__name__})'
+        if attempt == 2 or delay > 60:
+            raise OSError(message) from None
+        print(f'{message}. Retrying in {delay}s.', file=sys.stderr)
+        time.sleep(delay)
 
 
 def read_api(path):
-    if not path.startswith('/repos/jsdyer/'):
+    if not (path.startswith('/repos/jsdyer/') or path.startswith('/users/jsdyer/repos?')):
         raise ValueError('Only owned catalogue repositories may be inspected')
     headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'CoolCode operations audit'}
     if os.environ.get('GH_TOKEN'):
         headers['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
-    request = Request('https://api.github.com' + path, headers=headers)
-    with build_opener(NoRedirect()).open(request, timeout=30) as response:
-        body = response.read(8_000_001)
-    if len(body) > 8_000_000:
-        raise ValueError('Workflow API response too large')
-    return json.loads(body)
+    return json.loads(read_bytes('https://api.github.com' + path, headers))
+
+
+def read_workflow(repo, branch, path, sha, fetch):
+    """A branch URL may be stale. Only accept bytes matching the directory's Git blob ID."""
+    if not re.fullmatch(r'\.github/workflows/[^/]+\.ya?ml', path) or not re.fullmatch('[0-9a-f]{40}', sha):
+        raise ValueError(f'{repo}: invalid workflow directory entry')
+
+    def matches(content):
+        return hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest() == sha
+
+    raw = f'https://raw.githubusercontent.com/{repo}/refs/heads/{quote(branch)}/{quote(path)}'
+    try:
+        content = read_bytes(raw, {'User-Agent': 'CoolCode operations audit'})
+    except OSError:
+        content = None
+    if content is None or not matches(content):
+        blob = fetch('/repos/' + repo + '/git/blobs/' + sha)
+        if blob.get('encoding') != 'base64':
+            raise ValueError(f'{repo}: unexpected workflow encoding')
+        content = base64.b64decode(blob['content'], validate=False)
+        if not matches(content):
+            raise ValueError(f'{repo}/{path}: workflow blob did not match the listed revision')
+    return content.decode()
 
 
 def parse_repository(repo, branch, files):
@@ -95,15 +161,20 @@ def parse_repository(repo, branch, files):
 def refresh_registry(tools, previous, fetch=read_api, root=ROOT):
     """All-or-nothing source refresh; explicit empty schedules account for static tools."""
     from concurrent.futures import ThreadPoolExecutor
+    wanted = sorted(source_repositories(tools))
+    # Reuse the public inventory pagination instead of one metadata request per tool.
+    inventory = fetch_repositories('jsdyer', lambda url: fetch(url.removeprefix('https://api.github.com')))
+    metadata_by_repo = {item['full_name']: item for item in inventory}
+
     def inspect(repo):
         if repo == HUB:
             files = {p.relative_to(root).as_posix(): p.read_text()
                      for p in (root / '.github/workflows').glob('*') if p.suffix in {'.yml', '.yaml'}}
             return parse_repository(repo, 'main', files)
-        metadata = fetch('/repos/' + repo)
-        if metadata.get('full_name') != repo:
-            raise ValueError(f'{repo}: source repository was renamed; reconcile catalogue identity first')
-        if metadata.get('private'):
+        metadata = metadata_by_repo.get(repo)
+        if metadata is None:
+            raise ValueError(f'{repo}: missing from public inventory, check repository identity and visibility')
+        if metadata.get('private') or metadata.get('visibility') == 'private':
             raise ValueError(f'{repo}: public catalogue source unexpectedly private')
         branch = metadata['default_branch']
         try:
@@ -118,17 +189,10 @@ def refresh_registry(tools, previous, fetch=read_api, root=ROOT):
         for item in listing:
             if item.get('type') != 'file' or Path(item['path']).suffix not in {'.yml', '.yaml'}:
                 continue
-            blob = fetch('/repos/' + repo + '/git/blobs/' + item['sha'])
-            if blob.get('encoding') != 'base64':
-                raise ValueError(f'{repo}: unexpected workflow encoding')
-            content = base64.b64decode(blob['content'], validate=False)
-            actual = hashlib.sha1(b'blob ' + str(len(content)).encode() + b'\0' + content).hexdigest()
-            if actual != item['sha']:
-                raise ValueError(f'{repo}: workflow blob did not match the listed revision')
-            files[item['path']] = content.decode()
+            files[item['path']] = read_workflow(repo, branch, item['path'], item['sha'], fetch)
         return parse_repository(repo, branch, files)
     with ThreadPoolExecutor(max_workers=4) as pool:
-        return list(pool.map(inspect, sorted(source_repositories(tools))))
+        return list(pool.map(inspect, wanted))
 
 
 def outputs(root, tools, registry, overrides):

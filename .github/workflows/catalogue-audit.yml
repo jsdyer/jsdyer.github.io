@@ -8,6 +8,7 @@ on:
     paths:
       - '.github/workflows/catalogue-audit.yml'
       - 'scripts/audit_links.py'
+      - 'scripts/sync_operations.py'
       - 'scripts/audit_result_maps.py'
       - 'data/operations/cloudflare-deployment.json'
   workflow_dispatch:

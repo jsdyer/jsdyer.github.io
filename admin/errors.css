@@ -1,7 +1,8 @@
 #errors { overflow-wrap:anywhere }
-#errors .stats-toolbar label { margin:0 }
-#errors .stats-toolbar :is(input,select) { display:block; margin-top:.25rem }
+#errors .stats-toolbar label { margin:0; min-width:0; max-width:100% }
+#errors .stats-toolbar :is(input,select) { display:block; width:100%; min-width:0; margin-top:.25rem }
 #errors .error-row { border-top:1px solid #bdcbbf; padding:1rem 0; display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)) }
+#errors .error-row > * { min-width:0 }
 #errors .error-row :is(h3,p,dl) { margin:0 }
 #errors .error-row p + p { margin-top:.25rem }
 #errors .error-row dt { font-size:.9rem; color:#395448 }
