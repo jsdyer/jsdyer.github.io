@@ -5,6 +5,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Site administration · CoolCode</title>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/desk.css">
+<link rel="stylesheet" href="./errors.css">
 <script type="module" src="./sign-in.mjs"></script>
 </head><body>
 <a class="skip" href="#main">Skip to administration</a>
@@ -23,7 +24,7 @@
 </section>
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
-<nav aria-label="Admin navigation"><a href="#featured">Featured tools</a><a href="#statistics">Stats &amp; reports</a><a href="#outcomes">Tool outcomes</a><a href="#activity">Update log</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><button type="button" id="sign-out">Lock admin</button></nav>
+<nav aria-label="Admin navigation"><a href="#featured">Featured tools</a><a href="#statistics">Stats &amp; reports</a><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#activity">Update log</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><button type="button" id="sign-out">Lock admin</button></nav>
 <p id="health" aria-live="polite">Loading the published catalogue…</p>
 <section id="featured"><h2>Featured tools</h2>
 <form id="lineup"><fieldset disabled id="controls">
@@ -35,12 +36,34 @@
 <pre id="copy-fallback" hidden tabindex="0"></pre>
 </fieldset></form>
 <p id="save-status" role="status"></p></section>
+<section id="errors"><h2>Live errors</h2>
+<details id="errors-panel"><summary>Review failed requests to the CoolCode Worker</summary>
+<p>Monitored tool routes include visitor requests and scheduled samples. This log groups server errors (5xx), shared limits (429) and newspaper source denials (401 or 403) by route, status and code. Times are rounded down to the UTC minute.</p>
+<div class="stats-toolbar">
+<label>Time range
+<select id="errors-days"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select></label>
+<button type="button" id="errors-refresh">Refresh errors</button>
+</div>
+<p id="errors-status" role="status"></p>
+<div id="errors-filters" class="stats-toolbar" hidden>
+<label>Filter by tool, route or error <input type="search" id="errors-find" autocomplete="off"></label>
+<label>Show failures
+<select id="errors-show"><option value="all">All groups</option><option value="open">No later success recorded</option><option value="limited">Shared limits (429)</option></select></label>
+</div>
+<p id="errors-count" aria-live="polite"></p>
+<div id="errors-list"></div>
+<p>A later success can be a cached answer or a different search. Repeat the affected lookup to confirm it works. The log omits search terms, response bodies, invalid input and individual visitor limits. It covers selected tool routes and excludes visits, feedback, admin and infrastructure endpoints.</p>
+<p>Recording began when monitoring was enabled. Entries are best effort and cover up to 30 UTC calendar days including today. Browser requests sent directly to other sites and outages that prevent logging can be missed. <a href="#services">See scheduled checks and recoveries</a>.</p>
+</details>
+</section>
 <section id="services"><h2>Service status</h2><details id="service-panel"><summary>View service checks</summary>
 <h3>From this browser</h3>
 <p>Elapsed time includes the network request and reading the response. The visitor API checks that D1 can query the expected tables.</p>
 <button type="button" id="run-service-checks">Check again</button><p id="service-message" role="status"></p><div id="service-results"></div>
-<h3>External checks</h3><p>GitHub Actions checks the same endpoints hourly, including while the admin is closed. Open a run for individual results.</p>
-<p>These checks cover the site infrastructure. <a href="#outcomes">Tool outcomes</a> separately reports workflow execution and published-data evidence. A successful observer run can report problems with individual tools.</p>
+<h3>External checks</h3><p>GitHub Actions checks site infrastructure, selected Worker lookups and selected browser data sources hourly. It checks response content and, where needed, browser access headers. These samples run while admin is closed. They cannot cover every tool, query or visitor network.</p>
+<div id="scheduled-checks"></div>
+<p>See <a href="#errors">recorded Worker failures</a> for live requests and <a href="#outcomes">Tool outcomes</a> for collector runs and published data.</p>
+<h3>Workflow history</h3>
 <div id="service-history"></div>
 <p><a href="https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml">External check history</a></p>
 <h3>How does CoolCode look from across Canada?</h3>

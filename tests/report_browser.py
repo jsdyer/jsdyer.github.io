@@ -99,6 +99,9 @@ def check_admin_traffic(browser, url):
         key.fill("test-credential")
         unlock.click()
         page.get_by_text("Private reports loaded.").wait_for()
+        from admin_errors_browser import exercise_errors, mock_samples
+        exercise_errors(page, requests)
+        samples = mock_samples(page)
         # Monitor requests are public. Only the normal owner routes receive a key.
         public_headers = {"Access-Control-Allow-Origin": "*"}
         def public_probe(route):
@@ -136,6 +139,17 @@ def check_admin_traffic(browser, url):
         page.get_by_text("3 of 4 checks need review.", exact=False).wait_for()
         page.get_by_text("No external checks recorded yet.").wait_for()
         assert "Passed" in page.locator("#service-results").inner_text()
+        page.locator("#scheduled-checks").get_by_text("Failed sample", exact=True).wait_for()
+        scheduled = page.locator("#scheduled-checks")
+        assert "Overdue" in scheduled.inner_text() and "1 of 2 checks failed" in scheduled.inner_text()
+        assert "HTTP 502" in scheduled.inner_text() and "Failed sample" in scheduled.inner_text()
+        scheduled.get_by_text("Recent failures and recoveries",exact=False).click()
+        assert "Recovered" in scheduled.inner_text()
+        assert not scheduled.locator("img").count()
+        samples.clear()
+        page.get_by_role("button",name="Check again",exact=True).click()
+        page.get_by_text("Scheduled sample results unavailable",exact=False).wait_for()
+        assert "1 of 2 checks failed" not in scheduled.inner_text()
         history_urls = []
         def runs(route):
             assert "authorization" not in route.request.headers
@@ -238,5 +252,10 @@ def check_admin_traffic(browser, url):
         page.reload()
         assert key.is_visible() and key.input_value() == ""
         assert page.locator("meter").count() == 0
+        page.goto(url + "/admin/#errors")
+        key.fill("test-credential")
+        unlock.click()
+        page.get_by_text("Please sign in again.",exact=True).wait_for()
+        assert key.is_visible() and page.locator("#errors-list").count() == 0
     finally:
         page.close()

@@ -385,7 +385,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [])
   }
 }
 
-async function privateRequest(path, session, init = {}) {
+export async function privateRequest(path, session, init = {}) {
   const { SERVICE } = await import("../assets/service.mjs");
   const base = new URL(SERVICE);
   if (base.protocol !== "https:") throw new Error("The private reporting service is unavailable.");

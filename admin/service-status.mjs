@@ -1,3 +1,4 @@
+import { loadScheduledChecks } from './scheduled-checks.mjs';
 import { runChecks } from './service-checks.mjs';
 
 const workflow = 'https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml';
@@ -172,6 +173,7 @@ export function initializeServiceStatus(signal) {
     history.textContent = 'Loading external history…';
     providerStatus.textContent = 'Loading provider status…';
     const external = Promise.allSettled([
+      loadScheduledChecks(document.getElementById('scheduled-checks'), signal),
       renderHistory(history, signal),
       loadProviderStatus(signal).then(rows => {
         if (!signal.aborted) renderProviderStatus(providerStatus, rows);
@@ -195,6 +197,6 @@ export function initializeServiceStatus(signal) {
     if (panel.open && !started) { started = true; check(); }
   });
   button.addEventListener('click', check);
-  document.querySelector('a[href="#services"]').addEventListener('click', () => { panel.open = true; });
+  document.querySelectorAll('a[href="#services"]').forEach(link => link.addEventListener('click', () => { panel.open = true; }));
   if (location.hash === '#services') panel.open = true;
 }

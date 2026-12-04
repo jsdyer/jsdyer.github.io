@@ -52,7 +52,10 @@ form.addEventListener('submit', async event => {
     signOut.addEventListener('click', () => { lock(); tokenInput.focus(); });
     gate.hidden = true;
     dashboard.hidden = false;
-    signOut.focus();
+    const target = location.hash === '#errors' ? 'errors-panel' :
+      location.hash === '#services' ? 'service-panel' : null;
+    if (target) document.getElementById(target).querySelector('summary').focus();
+    else signOut.focus();
   } catch (error) {
     if (current !== session) return;
     lock(error.message || 'Sign-in failed. Try again.');

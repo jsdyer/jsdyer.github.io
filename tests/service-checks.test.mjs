@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {readFileSync} from 'node:fs';
+import {readFileSync, mkdtempSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {updateReport} from '../scripts/check_services.mjs';
 import {runChecks} from '../admin/service-checks.mjs';
 
 test('checks the built site and health payload without event writes or credentials', async () => {
@@ -35,7 +39,122 @@ test('scheduled checks exercise the broad provincial lookup and reject empty or 
     [200,{...data,total:0,establishments:[]},false],[200,{...data,total:239,truncated:true,establishments:Array(200).fill(row)},true]]) {
     const result = await runChecks(new AbortController().signal, async url =>
       url.endsWith('/api/inspectiontrail/search?q=food&mode=search') ?
-        Response.json({data:body},{status}) : new Response(''), {includeInspection:true});
-    assert.equal(result.at(-1).ok, expected);
+        Response.json({data:body},{status,headers:cors}) : new Response(''), {includeExternal:true});
+    assert.equal(result.find(r => r.id === 'inspection').ok, expected);
   }
+});
+
+const cors = {'Access-Control-Allow-Origin':'*'};
+function vehicles(ageMinutes) {
+  let n = Math.floor(Date.now()/1000) - ageMinutes * 60;
+  const header = [10,3,50,46,48,24]; // version 2.0, then a varint UTC timestamp
+  while (n >= 128) { header.push((n % 128) + 128); n = Math.floor(n / 128); }
+  header.push(n);
+  return Uint8Array.from([10,header.length,...header]);
+}
+
+function examples() {
+  const now = new Date().toISOString();
+  return {
+    '/api/halifaxnext/realtime':vehicles(1),
+    '/api/v3/product/069000019832':{code:'0069000019832',product:{product_name:'Drink',nutriments:{energy:0}}},
+    '/search.json':{docs:[{key:'/works/OL1W',title:'Anne of Green Gables'}]},
+    '/collections/citypageweather-realtime/items/ns-19':{properties:{identifier:'ns-19',
+      currentConditions:{temperature:{value:{en:0}},timestamp:{en:now}}}},
+    '/collections/climate-daily/items':{features:Array.from({length:30}, (_,i) => ({properties:{
+      CLIMATE_IDENTIFIER:'8202251',LOCAL_DATE:'2024-11-' + String(i+1).padStart(2,'0'),TOTAL_RAIN:0}}))},
+    '/collections/hydrometric-daily-mean/items':{features:[{properties:{STATION_NUMBER:'08MF005',DATE:'2020-01-01',LEVEL:0}}]},
+    '/v1/forecast':{hourly:{time:[Date.now()/1000 + 3600],cloud_cover:[0]}},
+    '/valet/observations/FXUSDCAD/json':{observations:[{d:now,FXUSDCAD:{v:'1.3'}}]},
+    '/postcodes/K1A0A6/':{code:'K1A0A6',representatives_centroid:[{name:'Example'}]},
+    '/works':{status:'ok',message:{items:[{title:['Example'],DOI:'10.1234/example'}]}},
+    '/w/api.php':{query:{pages:{1:{title:'Example',coordinates:[{lat:44.65,lon:-63.57}]}}}},
+  };
+}
+
+async function sample(replies) {
+  const rows = await runChecks(new AbortController().signal, async (url,init) => {
+    const item = replies[new URL(url).pathname];
+    if (!item) return new Response('');
+    assert.equal(init.method,'GET');
+    assert.equal(init.credentials,'omit');
+    assert.equal(init.headers.Origin,'https://coolcode.ca');
+    if (item instanceof Response) return item;
+    if (item instanceof Uint8Array) return new Response(item,{headers:cors});
+    return Response.json(item,{headers:{'Access-Control-Allow-Origin':'https://coolcode.ca'}});
+  }, {includeExternal:true});
+  return rows.filter(r => r.tool && r.id !== 'inspection');
+}
+
+test('public samples accept usable records, including real zeroes and an overnight feed without vehicles', async () => {
+  const rows = await sample(examples());
+  assert.equal(rows.length,11);
+  assert.equal(new Set(rows.map(r => r.id)).size,rows.length);
+  for (const row of rows) assert.ok(row.ok,row.name + ' ' + row.detail);
+});
+
+test('a 200 can still fail because of browser access, damaged data, or stale observations', async () => {
+  const data = examples();
+  data['/api/halifaxnext/realtime'] = vehicles(31);
+  data['/api/v3/product/069000019832'].code = 'wrong';
+  data['/search.json'] = Response.json(data['/search.json'],{headers:{'Access-Control-Allow-Origin':'https://elsewhere.invalid'}});
+  data['/collections/citypageweather-realtime/items/ns-19'].properties.currentConditions.timestamp.en = '2000-01-01';
+  const days = data['/collections/climate-daily/items'].features;
+  days[1] = days[0];
+  data['/collections/hydrometric-daily-mean/items'].features[0].properties.LEVEL = null;
+  data['/v1/forecast'].hourly.cloud_cover.push(100);
+  data['/valet/observations/FXUSDCAD/json'].observations[0].d = '2000-01-01';
+  data['/postcodes/K1A0A6/'] = new Response('<html>PRIVATE_BODY</html>',{headers:cors});
+  data['/works'] = new Response(new Uint8Array(5_000_001),{headers:cors});
+  data['/w/api.php'] = {error:'PRIVATE_BODY'};
+  const rows = await sample(data);
+  assert.ok(rows.every(r => !r.ok && r.status === 200));
+  assert.match(rows.find(r => r.id === 'books').detail,/CORS/);
+  assert.match(rows.find(r => r.id === 'represent').detail,/JSON/);
+  assert.match(rows.find(r => r.id === 'research').detail,/5 MB/);
+  assert.doesNotMatch(JSON.stringify(rows),/PRIVATE_BODY/);
+});
+
+test('history records first failures, changes and recoveries while keeping streaks and at most 100 events', () => {
+  const at = i => new Date(Date.UTC(2026,0,1,i)).toISOString();
+  let report;
+  function check(i, status) {
+    report = updateReport(report,[{id:'example',name:'Example',ok:status===200,status,detail:String(status),ms:1}],at(i),String(i));
+    return report.checks[0];
+  }
+  check(1,200);
+  assert.equal(report.events.length,0);
+  check(2,502);
+  check(3,502);
+  const changed = check(4,503);
+  assert.equal(report.ok,false);
+  assert.equal(changed.consecutive,3);
+  assert.equal(changed.since,at(2));
+  assert.equal(changed.last_ok,at(1));
+  const recovered = check(5,200);
+  assert.equal(report.ok,true);
+  assert.equal(recovered.last_failure,at(4));
+  assert.equal(recovered.since,at(5));
+  assert.deepEqual(report.events.map(e => e.run_id),['5','4','2']);
+  for (let i=6;i<=120;i++) check(i,i%2 ? 200 : 502);
+  assert.equal(report.events.length,100);
+  assert.equal(report.events.at(-1).run_id,'21');
+  assert.throws(() => updateReport({schema:2},[],at(121),'121'));
+});
+
+test('a failed runner still produces a publishable report without response bodies or network exception text', t => {
+  const folder = mkdtempSync(join(tmpdir(),'service-checks-'));
+  t.after(() => rmSync(folder,{recursive:true,force:true}));
+  const output = join(folder,'output'), path = join(folder,'report.json');
+  const mock = "globalThis.fetch=async url=>{if(url.endsWith('/health'))throw Error('PRIVATE_ERROR');return new Response('PRIVATE_BODY',{status:502})}";
+  const result = spawnSync(process.execPath,['--import','data:text/javascript,'+encodeURIComponent(mock),
+    'scripts/check_services.mjs','--report',path],{encoding:'utf8',env:{...process.env,
+      GITHUB_RUN_ID:'1234',GITHUB_OUTPUT:output,GITHUB_STEP_SUMMARY:''}});
+  assert.equal(result.status,1,result.stderr);
+  assert.equal(readFileSync(output,'utf8'),'report=ready\n');
+  const raw = readFileSync(path,'utf8'), report = JSON.parse(raw);
+  assert.equal(report.ok,false);
+  assert.equal(report.events.length,16);
+  assert.equal(report.events[0].run_id,'1234');
+  assert.doesNotMatch(raw + result.stdout + result.stderr,/PRIVATE_/);
 });

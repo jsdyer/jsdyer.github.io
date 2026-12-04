@@ -115,12 +115,81 @@ async function reports(db,url) {
   return {body:{reports:rows,next:result.results.length>100 ? last.created+'~'+last.id : null}};
 }
 
+// Keep this list explicit. A new route must never put arbitrary path segments,
+// query strings, response bodies or provider messages in the operations log.
+const monitoredRoutes = new Set([
+  '/api/browserreceipt/connection','/api/channelqueue/channel','/api/channelqueue/playlist',
+  '/api/channelqueue/search','/api/channelqueue/videos','/api/corporateghosts/corporation',
+  '/api/distropilot/project','/api/domain-biography/archive','/api/feedharbour/feed',
+  '/api/halifaxnext/realtime','/api/inspectiontrail/report','/api/inspectiontrail/search',
+  '/api/measurebench/answer','/api/newspapers/search','/api/parcelbench/office',
+  '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
+  '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
+  '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
+  '/api/screenplaces/title','/api/screenradar/person'
+]);
+const sharedLimits = new Set(['quota_wait','source_pacing','source_cooldown','source_busy',
+  'source_wait','daily_limit','source_unavailable']);
+const failureCodes = new Set([...sharedLimits,'configuration','empty_source','inspection_source_changed',
+  'inspection_source_unavailable','invalid_feed','invalid_source','loc_timeout','loc_connection',
+  'not_configured','source','source_authentication','source_encoding','source_failure','source_network',
+  'source_redirect','source_timeout','source_too_large','stale_source','storage_unavailable',
+  'temporarily_unavailable','tracking_unavailable']);
+const outcomeSchema = `CREATE TABLE IF NOT EXISTS api_outcomes (
+  day TEXT NOT NULL, route TEXT NOT NULL, status INTEGER NOT NULL, code TEXT NOT NULL,
+  hits INTEGER NOT NULL, first_at TEXT NOT NULL, last_at TEXT NOT NULL,
+  PRIMARY KEY(day,route,status,code)) WITHOUT ROWID`;
+const outcomeStart = (now,days) => dayOf(new Date(now.getTime()-(days-1)*86400000));
+function outcomeMaintenance(db,now) {
+  return [db.prepare(outcomeSchema),
+    db.prepare('DELETE FROM api_outcomes WHERE day < ?').bind(outcomeStart(now,30))];
+}
+
+async function recordOutcome(db,route,status,reason,now) {
+  const success=status>=200 && status<300;
+  if (!monitoredRoutes.has(route)) return;
+  const archiveRefusal=route==='/api/newspapers/search' && [401,403].includes(status) && reason==='loc_http_'+status;
+  if (!success && !archiveRefusal && !(status>=500 && status<=599) && !(status===429 && sharedLimits.has(reason))) return;
+  const knownCode=failureCodes.has(reason) || (typeof reason==='string' && /^loc_http_[45][0-9]{2}$/.test(reason));
+  const code=success?'ok':knownCode?reason:'worker_failure';
+  const minute=now.toISOString().slice(0,16)+':00.000Z';
+  // Success is just a last-seen marker. Repeated successes in a minute need no write.
+  // Concurrent requests can complete in either order.
+  const upsert=db.prepare(`INSERT INTO api_outcomes(day,route,status,code,hits,first_at,last_at)
+    VALUES(?,?,?,?,?,?,?) ON CONFLICT(day,route,status,code) DO UPDATE SET
+    hits=api_outcomes.hits+excluded.hits,
+    first_at=MIN(api_outcomes.first_at,excluded.first_at),
+    last_at=MAX(api_outcomes.last_at,excluded.last_at)
+    WHERE excluded.hits>0 OR excluded.last_at>api_outcomes.last_at`)
+    .bind(dayOf(now),route,success?200:status,code,success?0:1,minute,minute);
+  await db.batch([...outcomeMaintenance(db,now),upsert]);
+}
+
+async function outcomeReport(db,url,now) {
+  const days=Number(url.searchParams.get('days') ?? 7);
+  if (![1,7,30].includes(days)) return errorResponse(400,'Choose 1, 7 or 30 days.');
+  const query=db.prepare(`WITH recent AS (
+      SELECT * FROM api_outcomes WHERE day BETWEEN ? AND ?
+    ), good AS (
+      SELECT route,MAX(last_at) AS last_ok_at FROM recent WHERE status=200 GROUP BY route
+    )
+    SELECT r.route,r.status,r.code,SUM(r.hits) AS count,MIN(r.first_at) AS first_at,
+      MAX(r.last_at) AS last_at,g.last_ok_at
+    FROM recent r LEFT JOIN good g ON g.route=r.route WHERE r.status<>200
+    GROUP BY r.route,r.status,r.code,g.last_ok_at
+    ORDER BY MAX(r.last_at) DESC,r.route,r.status,r.code LIMIT 251`)
+    .bind(outcomeStart(now,days),dayOf(now));
+  const result=await db.batch([...outcomeMaintenance(db,now),query]);
+  const rows=result[2].results;
+  return {body:{generated_at:now.toISOString(),days,rows:rows.slice(0,250),truncated:rows.length>250}};
+}
+
 async function handle(request,env,ctx) {
   const db=env.DB, url=new URL(request.url),path=url.pathname;
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report'].includes(path);
-  const adminPath=['/admin/stats','/admin/reports'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const adminPath=['/admin/stats','/admin/reports','/admin/errors'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -136,6 +205,7 @@ async function handle(request,env,ctx) {
   if (adminPath) {
     const denied=await owner(request);
     if (denied) return denied;
+    if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date());
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
     if (path.startsWith('/admin/reports/')&&request.method==='PATCH') {
@@ -184,6 +254,16 @@ export default {
       if (e instanceof RangeError) result=errorResponse(413,'Request is too large.');
       else if (e instanceof SyntaxError) result=errorResponse(400,'Invalid JSON request.');
       else result=errorResponse(503,'Service temporarily unavailable.');
+    }
+    // Schedule after the response is known. Never read a stream or pass the
+    // request, response or free-form error text to the database writer.
+    const route=new URL(request.url).pathname;
+    if (ctx?.waitUntil && request.method!=='OPTIONS' && monitoredRoutes.has(route)) {
+      const status=result.rawResponse?.status ?? result.status ?? 200;
+      const reason=result.body?.error?.code;
+      ctx.waitUntil(recordOutcome(env.DB,route,status,reason,new Date()).catch(()=>{
+        console.warn('CoolCode API outcome storage unavailable');
+      }));
     }
     if (result.rawResponse) {
       const raw=result.rawResponse;

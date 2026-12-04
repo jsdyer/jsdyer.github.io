@@ -36,6 +36,14 @@ not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
 
+## Private API error log
+
+[Live errors](https://coolcode.ca/admin/#errors) reads owner-only GET `/admin/errors?days=7`. Windows include today and span 1, 7 or 30 UTC dates. The response lists up to 250 groups, newest failure first, with a truncation flag. Each group contains the fixed route, status, safe reason, count, first and last failure minutes and latest successful response minute for that route within the window.
+
+The Worker creates D1 table `api_outcomes` on demand. It counts 5xx, recognized shared 429 limits and explicit upstream newspaper access refusals. Invalid inputs, individual throttles and ordinary misses are excluded. Successful responses update a minute marker, including cached answers. Scheduled probes also count. No queries, request bodies, client identifiers or raw provider messages enter this table. Rows older than the current 30 UTC dates are pruned on a monitored write or review. Background logging is best effort. A failure before the handler runs or while D1 is unavailable may leave no record.
+
+For a new public adapter, review the fixed path in `monitoredRoutes` and safe reasons in the template. Update the [inventory](../../docs/live-dependency-inventory.md), add a [scheduled example](../../docs/external-checks.md) where useful, regenerate and deploy as above. Run `node --test tests/cloudflare-outcomes.test.mjs` from the repository root. Verify an ordinary public lookup and the private panel. Never trigger a real outage to test logging.
+
 ## Deployment history
 
 The owner deployed the seven-tool release with 257 catalogue IDs and new Halifax

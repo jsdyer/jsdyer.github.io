@@ -843,7 +843,9 @@
         "crons": [
           "18 9 20 2,5,8,11 *"
         ],
-        "inputs": {}
+        "inputs": {
+          "full_bulk_download": "false"
+        }
       }
     ],
     "guarded_paths": [

@@ -1,0 +1,113 @@
+# Where browser tools get their answers
+
+A successful page load can hide a failed lookup. Inspection Trail can still show saved Toronto records when the Nova Scotia search fails. Label Compare can open normally when Open Food Facts fails. Only the Nova Scotia request in those examples passes through the shared visitor Worker.
+
+This review covers the main data interactions in the [catalogue](../data/tools.json), including optional lookups. On 4 December 2026 we reviewed the live and mixed entries, plus two exceptions found in other modes. Evidence comes from tool guides, public entry pages, first-party scripts and the [gateway handlers](../services/cloudflare-visitor/). This is a routing inventory. It makes no uptime claim.
+
+- **Shared Worker** names the route group under `/api/`. An incident there may come from the adapter, an upstream service or an intermediate relay. Check the actual response and whether a fallback was served.
+- **Browser lookup** names representative sources called outside that Worker, including other CoolCode services. A server check can succeed even when browsers cannot read the response. For important flows, exercise the UI from the deployed origin with a fixed public example and assert a meaningful result. Keep private inputs, uploads, visitor-selected destinations and paid operations out of routine checks.
+- **Two dashes** mean we found no primary live data lookup in the reviewed flow. Saved data can still go stale. Keep checking the published capture dates and the jobs that produce them. A tool can use both saved data and a live lookup.
+- **Unreviewed** tools appear in the JSON report. Catalogue modes describe how a tool works and can miss optional live calls. Generic visitor events, outbound links, ordinary map tiles, media playback, embeds, CDN assets and site features outside the catalogue are outside this review. Dynamically configured providers and secondary pages can be missed.
+
+See [scheduled service checks](external-checks.md) for active coverage. Adding a row here does not start traffic or send reports.
+
+## Maintain and check the inventory
+
+From the homepage repository run `python3 scripts/audit_live_dependencies.py` for totals or add `--json` for all browser tools, review status and catalogue freshness probe counts. Both run offline and fail on missing live/mixed reviews, invalid rows or disagreement with the Worker’s monitored route groups. They cannot detect an independent app changing providers by themselves.
+
+When adding a tool or changing its data sources, follow the public page’s script imports and configuration to the actual request. Check whether it reads a published file, uses the shared Worker or calls another service. Include secondary searches and fallbacks. Keep provider names here, omit queries and visitor data, and update the table between the markers. For a new shared route, review the Worker logging allowlist as well. For a browser lookup, decide whether a stable public sample, an occasional manual check or a browser test is appropriate. Recheck after deployment.
+
+<!-- routes:start -->
+| Tool ID | Shared Worker | Browser lookup | Reviewed flow |
+| --- | --- | --- | --- |
+| abuse-kit | - | DNS, RDAP, RIPEstat | Optional enrichment |
+| accessreceipt | - | - | Saved results and local imports |
+| airpair | - | Open-Meteo | Optional air quality |
+| apiarchaeology | - | - | Archived examples and local imports |
+| arttimeline | - | Met, Art Institute of Chicago, Cleveland Museum of Art | Collection searches |
+| atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
+| atlanticdial | - | - | Saved station guide, playback excluded |
+| backbonecompare | - | RIPEstat, PeeringDB | Network details |
+| bcplacenames | - | BC Geographical Names | Place search |
+| bookgraveyard | - | Open Library, HathiTrust | Books, editions and linked volumes |
+| browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
+| budgetmirror | - | - | Published spending tables |
+| ccts-ledger | - | - | Published reports and local files |
+| certtrail | - | crt.sh | Certificate records |
+| channelqueue | channelqueue | - | YouTube |
+| civiclookup | - | Open North Represent | Representative search |
+| clamcounter | - | - | Dated menu records and personal quotes |
+| colocheck | - | Cloudflare | Connection measurements |
+| commonslens | - | Wikimedia Commons | Media search |
+| corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
+| dependencyxray | - | Package metadata, OSV | Package details |
+| dincompare | - | Health Canada | Drug records |
+| distropilot | distropilot | - | Repology project lookup |
+| dnslens | - | Google, Cloudflare, RDAP | DNS and registration records |
+| dockdiary | - | CityBikes | Bike station status |
+| domain-biography | domain-biography | RDAP, crt.sh | Worker handles archive lookup |
+| drivecohort | - | - | Saved Backblaze records and local imports |
+| edge-map | - | Cloudflare | Connection measurements |
+| eventradar | - | Has Things | City feeds alongside saved listings |
+| feedharbour | feedharbour | - | Feed retrieval |
+| ferryrecord | - | Community BC Ferries API | Sailing data |
+| formatshift | - | MusicBrainz | Release search |
+| fxreceipt | - | Bank of Canada, Frankfurter | Exchange rates |
+| ghostlinks | - | Internet Archive | Archive availability and optional link checks |
+| halifaxnext | halifaxnext | - | Halifax Transit realtime |
+| halifaxtimelens | - | NRCan, Halifax ArcGIS | Historical imagery is the main result |
+| harbournow | - | Separate CoolCode harbour service | VPS collects AIS observations |
+| headlinevault | newspapers | - | Library of Congress search |
+| holidayclock | - | - | Saved holidays and local rules |
+| hosted-where | - | - | Dated hosting records |
+| inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
+| ipsnapshot | - | InternetDB | Public IP records |
+| labelcompare | - | Open Food Facts | Barcode lookup |
+| lastrefill | - | - | Saved Vancouver amenities and local routes |
+| lostcode | - | Software Heritage | Archive search |
+| manualshelf | - | Internet Archive | Manual search |
+| maplephish | - | - | Saved summaries and local imports |
+| marinenames | - | World Register of Marine Species | Species lookup |
+| measurebench | measurebench | - | Wolfram Alpha |
+| mediaechoes | - | Internet Archive | Collection search |
+| missionmedia | - | NASA | Media search |
+| movebench | - | - | Published spending tables |
+| nightfinder | - | Open-Meteo | Optional forecast |
+| oldnews-oddities | newspapers | - | Library of Congress search |
+| outagescope | - | Georgia Tech IODA | Outage observations |
+| packagepulse | - | npm, jsDelivr | Package statistics |
+| packet-detour | - | - | Saved traces and local paste |
+| parcelbench | parcelbench | - | Canada Post |
+| patchsignal | - | CVE records, FIRST EPSS | Published records |
+| planehere | planehere | - | Community ADS-B observations |
+| plantatlas | - | Canadensys, NRCan | Plant records and geography |
+| platesolvelab | - | Astrometry.net | Visitor-initiated submission |
+| podcastroute | podcastroute | - | Podcast Index |
+| protocol-cabinet | - | Visitor-selected HTTP sources, Google DNS | Also accepts local imports |
+| pwncheck-kanon | - | Have I Been Pwned | Private interactive use |
+| rackexpiry | - | - | Saved release history and local inventory |
+| recipemath | recipemath | - | USDA food records |
+| renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
+| researchledger | - | Crossref, OpenAlex | Research records |
+| riverpulse | - | Environment and Climate Change Canada | Water observations |
+| routearchaeologist | - | RIPEstat | Routing history |
+| rpkiguard | - | RIPEstat | Routing records |
+| sameflight | - | - | Saved decisions and local imports |
+| scamtrace | - | - | Saved notices and local timeline |
+| scanreceipt | - | - | Published receipts and imported reports |
+| screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
+| screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
+| shieldcheck | - | DNS resolvers | Optional comparison |
+| streamatlas | - | Radio Browser | Station search |
+| takedown-watcher | - | DNS, RDAP | Optional record checks |
+| tariffbench | - | - | Bundled utility data |
+| tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
+| trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
+| translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
+| tripbrief | - | - | Saved advisories and local itinerary |
+| weatherarchive | - | Environment and Climate Change Canada | Climate records |
+| weatherwindow | - | Environment and Climate Change Canada | Weather observations |
+| welllayers | - | Ontario well records | Well logs |
+| wikitrails | - | Wikipedia | Article search |
+| wordweave | - | Datamuse | Word search |
+<!-- routes:end -->

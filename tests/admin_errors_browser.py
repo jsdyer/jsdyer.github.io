@@ -1,0 +1,72 @@
+"""Exercise live error groups and the separate, public scheduled check history."""
+from playwright.sync_api import expect
+
+HEADERS = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Authorization"}
+AT = "2020-11-20T03:00:00Z"
+BEFORE = "2020-11-20T01:00:00Z"
+AFTER = "2020-11-20T04:00:00Z"
+
+
+def exercise_errors(page, requests):
+    assert not any("/admin/errors" in url for url in requests)
+    calls = []
+    row = dict(route="/api/inspectiontrail/search", status=502, code="inspection_source_changed",
+               count=3, first_at=BEFORE, last_at=AT, last_ok_at=AFTER)
+    rows = [row, dict(row, route="/api/parcelbench/rates",status=429,code="daily_limit",count=1,last_ok_at=None),
+            dict(row, route="/api/newspapers/search",status=403,code="loc_http_403",count=1,last_ok_at=AT)]
+
+    def read(route):
+        if route.request.method == "OPTIONS":
+            route.fulfill(status=204,headers=HEADERS)
+            return
+        assert route.request.headers.get("authorization") == "Bearer test-credential"
+        if len(calls) >= 4:
+            route.fulfill(status=401,headers=HEADERS,json={"error":"Owner sign-in required."})
+            return
+        days = int(route.request.url.split("?days=")[1])
+        calls.append(days)
+        report = dict(days=days,generated_at=AFTER,rows=rows if days != 1 else [],truncated=days == 30)
+        route.fulfill(headers=HEADERS,json=report if len(calls) < 4 else {"error":"Unexpected"})
+
+    page.route("https://collector.test/admin/errors?**", read)
+    page.get_by_role("link", name="Live errors", exact=True).click()
+    panel = page.locator("#errors")
+    expect(panel).to_contain_text("5 recorded failures")
+    assert "Inspection Trail" in panel.inner_text() and "Later success recorded" in panel.inner_text()
+    assert "Order unknown" in panel.inner_text()
+    for width in (320,1280):
+        page.set_viewport_size({"width":width, "height":900})
+        assert panel.evaluate("el => el.scrollWidth <= el.clientWidth")
+    page.fill("#errors-find","Inspection Trail")
+    assert page.locator("#errors-list article").count() == 1
+    page.select_option("#errors-show","open")
+    assert "No groups match" in panel.inner_text()
+    page.fill("#errors-find","")
+    assert page.locator("#errors-list article").count() == 2
+    page.select_option("#errors-show","limited")
+    assert page.locator("#errors-list article").count() == 1 and "HTTP 429" in panel.inner_text()
+    page.select_option("#errors-days","1")
+    expect(panel).to_contain_text("No failures recorded")
+    page.select_option("#errors-days","30")
+    expect(panel).to_contain_text("At least 5 recorded failures")
+    page.click("#errors-refresh")
+    expect(panel).to_contain_text("Error log unavailable")
+    assert not page.locator("#errors-list article").count()
+    assert calls == [7,1,30,30]
+
+
+def mock_samples(page):
+    failed = dict(id="test", name="Failed sample", tool=None, url="https://coolcode.ca/",
+                  ok=False,status=502,detail="Missing results",ms=123,since=BEFORE,last_ok=None,
+                  last_failure=AT,consecutive=2)
+    passed = dict(failed,id="ok",name="Recovery sample",url="javascript:bad()",ok=True,status=200,
+                  detail="Passed",last_ok=AT,last_failure=BEFORE)
+    report = dict(schema=1, checked_at=AT, run_id="123", checks=[failed,passed],
+                  events=[dict(passed,at=AT,run_id="123",detail="<img>")])
+
+    def read(route):
+        assert "authorization" not in route.request.headers
+        route.fulfill(json=report, headers={"Access-Control-Allow-Origin":"*"})
+
+    page.route("https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json",read)
+    return report

@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/service-monitor.yml'
       - 'admin/service-checks.mjs'
+      - 'admin/scheduled-checks.mjs'
       - 'assets/service.mjs'
       - 'scripts/check_services.mjs'
       - 'services/refresh-watchdog/report_outcomes.py'
@@ -17,36 +18,24 @@ on:
 permissions:
   contents: read
 
+# Both jobs append to the same public branch. Serialize runs as well as writers.
+concurrency:
+  group: collector-outcome-report
+  cancel-in-progress: false
+
 jobs:
   probe:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
       - uses: actions/checkout@v7
         with:
-          persist-credentials: false
-      - run: node scripts/check_services.mjs
-
-  outcomes:
-    name: Record workflow and published-data outcomes
-    if: github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency:
-      group: collector-outcome-report
-      cancel-in-progress: false
-    permissions:
-      contents: write
-      actions: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
           ref: main
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - run: python3 -m pip install -r services/refresh-watchdog/requirements.txt
-      - name: Read the previous public report
+      - &read_reports
+        name: Read the previous public report
         run: |
           folder="$RUNNER_TEMP/collector-outcomes"
           base=HEAD
@@ -58,6 +47,36 @@ jobs:
             if [ "$status" -ne 2 ]; then exit "$status"; fi
           fi
           git worktree add --detach "$folder" "$base"
+      - name: Check public services and update their incident history
+        id: check
+        run: node scripts/check_services.mjs --report "$RUNNER_TEMP/collector-outcomes/service-checks.json"
+      - name: Publish observations even when a service failed
+        if: ${{ !cancelled() && steps.check.outputs.report == 'ready' }}
+        run: |
+          folder="$RUNNER_TEMP/collector-outcomes"
+          git -C "$folder" add -- service-checks.json
+          git -C "$folder" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Record service checks $GITHUB_RUN_ID"
+          git push origin "$(git -C "$folder" rev-parse HEAD):refs/heads/collector-outcomes-log"
+
+  outcomes:
+    name: Record workflow and published-data outcomes
+    needs: probe
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install -r services/refresh-watchdog/requirements.txt
+      - *read_reports
       - name: Observe workflows and published output without dispatching
         env:
           GH_TOKEN: ${{ github.token }}
