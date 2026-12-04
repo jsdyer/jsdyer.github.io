@@ -13,8 +13,8 @@ function inspectionParseSearch(html){
   // Count listings before the display cap so even a later alias flags the first row.
   const counts=new Map();
   for(const row of rows)counts.set(row.id,(counts.get(row.id)||0)+1);
-  for(const row of rows)if(counts.get(row.id)>1)row.shared_report=true;
-  return {source_updated:date,total:rows.length,truncated:rows.length>200,establishments:rows.slice(0,200)};
+  const establishments=rows.slice(0,200).map(row=>counts.get(row.id)>1 ? {...row,shared_report:true} : row);
+  return {source_updated:date,total:rows.length,truncated:rows.length>200,establishments};
 }
 function inspectionParseReport(html,id){
   const name=inspectionSpan(html,'LblEstablishmentName'),address=inspectionSpan(html,'LblAddress');
@@ -37,6 +37,7 @@ function inspectionRoute(url) {
   if(!['/api/inspectiontrail/search','/api/inspectiontrail/report'].includes(url.pathname))apiThrow(404,'unknown_endpoint','Unknown inspection endpoint.');
   const p=apiParams(url,['q','town','address','mode','id']);
   const query={q:p('q',/^[^\x00-\x1f]{0,120}$/u,''),town:p('town',/^[^\x00-\x1f]{0,100}$/u,''),address:p('address',/^[^\x00-\x1f]{0,120}$/u,''),mode:p('mode',/^(search|current-closures|closures-year|current-warnings|warnings-year)$/,'search')};
+  if(query.mode==='current-warnings')apiThrow(410,'inspection_mode_retired','Nova Scotia no longer offers a current warnings search. Past-year warnings are historical and may no longer be active.');
   if(query.mode==='search' && Math.max(query.q.length,query.town.length,query.address.length)<2)apiThrow(400,'invalid_parameter','Enter at least two characters of a name, community or street.');
   const report=url.pathname.endsWith('/report');
   if(report)query.id=p('id',/^\d{1,12}$/);else if(url.searchParams.has('id'))apiThrow(400,'invalid_parameter','Search does not accept an ID.');
@@ -64,7 +65,7 @@ async function inspectionUpstream(plan) {
     const q=plan.inspectionQuery;
     fields.set('TxtEstablishmentName',q.q);fields.set('TxtCity',q.town);fields.set('TxtEstablishmentStreet',q.address);fields.set('TxtEstablishmentStreetNo','');
     for(const from of ['From','To'])for(const part of ['Month','Day','Year'])fields.set('Drop'+from+part,'');
-    const buttons={search:['BttnSubmit','Submit'],'current-closures':['BttnClosuresCurrent','Current Closures'],'closures-year':['BttnClosuresPastYear','Closures in Past 12 Months'],'current-warnings':['BttnWarningsCurrent','Current Warnings'],'warnings-year':['BttnWarningsPastYear','Warnings in Past 12 Months']};
+    const buttons={search:['BttnSubmit','Submit'],'current-closures':['BttnClosuresCurrent','Current Closures'],'closures-year':['BttnClosuresPastYear','Closures in Past 12 Months'],'warnings-year':['BttnWarningsPastYear','Warnings in Past 12 Months']};
     const [button,value]=buttons[q.mode];fields.set(button,value);const result=inspectionParseSearch(await read(plan.target.href,fields));
     if(q.id){
       if(!result.establishments.some(row=>row.id===q.id))apiThrow(404,'inspection_not_found','That establishment is not in this search. Refine the name or community and try again.');

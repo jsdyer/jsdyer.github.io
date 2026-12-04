@@ -34,3 +34,7 @@ test('a missing listing still fails even when other listings share a report',asy
   mock(t,async()=>new Response(calls++===0?initial:search.replace('>1</span>','>3</span>')+search.slice(search.indexOf('<tr'))));
   await assert.rejects(()=>upstream(plan('search?q=food')),e=>e.code==='inspection_source_changed');
 });
+test('retired current warnings never submits a hidden provincial action or silently substitutes a historical list',()=>{
+  assert.throws(()=>plan('search?mode=current-warnings'),e=>e.status===410 && e.code==='inspection_mode_retired');
+  assert.equal(plan('search?mode=warnings-year').inspectionQuery.mode,'warnings-year');
+});
