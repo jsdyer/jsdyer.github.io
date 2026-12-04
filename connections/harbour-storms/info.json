@@ -1,0 +1,10 @@
+{
+  "link": "Explore Halifax Harbour during storms",
+  "title":"Halifax Harbour during Fiona and Dorian",
+  "description":"Explore hourly water levels above predicted tide in Halifax Harbour during Fiona and Dorian. Compare the gauge with your own dated vessel crossing counts.",
+  "question":"How did Halifax Harbour change as the storm passed?",
+  "intro":"Replay two days of Halifax Harbour measurements and find the largest departure from predicted tide. Harbour Now has no archived vessel counts here for these storms. If you have hourly crossing counts, you can line them up with the gauge in your browser.",
+  "method":"Storm Tracks supplies Canadian Hydrographic Service readings from the Bedford Institute gauge. Each hour shows the largest observed water level minus predicted tide among the available quarter-hour readings. The final endpoint belongs to the next hour and is excluded. A positive value means higher water than predicted. This difference alone cannot tell us whether ships moved, ferries were cancelled or a port closed. To investigate traffic, count crossings of the same boundary in each hour, check receiver coverage and compare with similar non-storm days.",
+  "tools":[["Harbour Now","/harbournow/"],["Storm Tracks","/stormtracks/"]],
+  "type":"Storm timeline"
+}

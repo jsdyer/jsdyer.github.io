@@ -25,6 +25,13 @@ def check_built(root, tools):
     required = {'https://coolcode.ca' + t['url'] for t in tools
                 if t['access'] == 'browser' and t['hosting'] in {'local', 'project'}}
     required.update('https://coolcode.ca' + t['url'] + case['path'] for t in tools for case in t.get('use_cases', []))
+    definitions = list((root / 'connections').glob('*/info.json'))
+    if definitions:
+        for slug in ['', *(file.parent.name + '/' for file in definitions)]:
+            path = 'connections/' + slug
+            if not (root / 'dist' / path / 'index.html').is_file():
+                raise ValueError('Missing public comparison ' + path)
+            required.add('https://coolcode.ca/' + path)
     if not required <= locations:
         raise ValueError('Built sitemap is missing public tool routes: ' + ', '.join(sorted(required-locations)))
     published = json.loads((root / 'dist/assets/tool-catalog.json').read_text())

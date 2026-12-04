@@ -1,0 +1,3 @@
+This page reads the published Jasper map, fire archive status and Park Visits edition in the browser. When Parks Canada revises historical counts, check the three figures in info.json against /parkvisits/data/edition.json and update the introduction. Follow the build and publication steps in ../README.md.
+
+To verify the page, select the 2024 Jasper Wildfire Complex and Banff. The November 2026 attendance edition gives a 52.6% drop from 2023–24 to 2024–25. Follow the map link to the matching record. Select Chetamon and another park, reload the URL and verify both selections persist. Try a comparison park with an unavailable count and confirm it has no bar.

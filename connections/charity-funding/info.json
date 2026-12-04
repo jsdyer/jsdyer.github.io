@@ -1,0 +1,10 @@
+{
+  "link": "Check federal grants to a charity",
+  "title":"Canadian charities and federal grant agreements",
+  "description":"Look up a Canadian charity, compare its latest filing with possible federal grant records and inspect agreement values without counting each amendment as a new award.",
+  "question":"Which federal agreements might match a registered charity?",
+  "intro":"Start with a charity such as Simon Fraser University. Check the recipient name and location, then follow an agreement back to the federal disclosure. The amount agreed can span several years. Actual payments may differ.",
+  "method":"Charity Flows supplies CRA account numbers and the latest available filing revenue. Grant Trail covers selected federal programs. Its recipient names lack a shared charity identifier here, so even an exact name is a lead. Within a selected recipient name and province, agreements are grouped by department and agreement number, ignoring leading zeroes in numeric IDs. The subtotal uses the highest numbered version available. Missing numbers, uncertain versions and unavailable values are excluded. Changed names or IDs can split an agreement. Check the originals before quoting a figure. A missing match says nothing about funding elsewhere.",
+  "tools":[["Charity Flows","/charityflows/"],["Grant Trail","/granttrail/"]],
+  "type":"Recipient lookup"
+}

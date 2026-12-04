@@ -1,0 +1,3 @@
+The browser reads the published Charity Flows manifest and directory plus Grant Trail disclosures on each visit. No local extract requires refreshing. After schema changes check the index field order, cents versus dollars and the agreement version field.
+
+For a regression check, open Simon Fraser University and expand agreement 000022670. The original and two subsequent disclosures in the December 2026 edition contribute only one value. Check that 000015692 and 15692 also group together. Switch to Dalhousie University, reload the resulting URL and verify the registration number persists. Enter a nonexistent recipient and confirm the subtotal disappears.

@@ -1,0 +1,10 @@
+{
+  "link": "Compare Jasper fires and park visits",
+  "title": "Jasper wildfires and national park attendance",
+  "question": "How did visits to Jasper change after a wildfire?",
+  "description": "Compare Jasper National Park visits before and after the 2024 wildfire or an earlier mapped fire. Check the same fiscal years at Banff or another park.",
+  "intro": "Parks Canada counted 2,407,529 visits to Jasper in 2023–24, 1,142,080 in 2024–25 and 2,392,849 in 2025–26. Explore that drop and rebound alongside the Jasper Wildfire Complex, or select an earlier fire and compare another park.",
+  "method": "Fire Footprints uses Natural Resources Canada’s Canadian National Fire Database. This comparison includes mapped records within 25 km of the Jasper reference point, excluding known prescribed burns. The mapped area can extend beyond the park. Each fire’s calendar year is aligned with the Parks Canada fiscal year starting that April. A January–March incident would fall in the preceding fiscal year. Annual visits count visits across the whole park, including months before a summer fire. Closures, travel patterns and reporting changes can also affect attendance. A second park gives context and cannot isolate the effect of a fire.",
+  "tools": [["Fire Footprints", "/firefootprints/"], ["Park Visits", "/parkvisits/"]],
+  "type": "Attendance comparison"
+}

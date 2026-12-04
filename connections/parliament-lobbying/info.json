@@ -1,0 +1,10 @@
+{
+  "link": "Compare debates and lobbying by week",
+  "title":"House of Commons debates and federal lobbying by week",
+  "description":"Compare a phrase in recent Canadian House debates with one organization’s reported lobbying communications. Inspect weekly counts and open the original records.",
+  "question":"Did mentions in Parliament rise in the same weeks as lobbying activity?",
+  "intro":"Try “tariffs” alongside the Canadian Coatings Association, or choose another phrase and registry entry. Open a week to read the speeches and check which institutions appeared in the reports.",
+  "method":"The comparison uses the overlapping dates of Hansard Lines and federal Lobby Trail. Weeks begin Monday and may be partial at either end. Phrase counts follow the English Hansard transcript, including translations. Reports are grouped by communication date, including days when the House did not sit. Each report counts once regardless of participants. Reports can arrive late or lack subject labels. The phrase filters debates only. A coincident rise cannot establish what was discussed or whether lobbying influenced debate.",
+  "tools":[["Hansard Lines","/hansardlines/"],["Lobby Trail","/lobbytrail/"]],
+  "type":"Weekly comparison"
+}

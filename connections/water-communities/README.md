@@ -1,0 +1,3 @@
+The browser loads the Water Notice capture index, a single capture and the Census Lens edition. New editions appear automatically. Review the matching rule in app.js if either source changes its geography labels. Follow the build and publication steps in ../README.md.
+
+For a regression check use ?capture=09a829b1e9ffced6fae4 with the December 2026 census edition. Expect 141 matching records, 110 candidate places and 12 places with multiple issue dates. Wabana has seven rows on one date. Rocky Harbour has two dates. Alma, NB is ambiguous and should be absent. Change both selectors, reload and follow the Census Lens link to verify both subdivision identifiers survive.

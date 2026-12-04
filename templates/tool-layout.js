@@ -85,7 +85,8 @@
   }
   const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>
     cards.map(([id, fact]) => ({topic, fact, href: '/facts/' + slug + '/#' + id})));
-  if (!settings.announcement && !(settings.showFacts && facts.length)) return;
+  const guides = isTool && [`/${tool}/`, `/${tool}/index.html`].includes(path) ? settings.connections.filter(row => row[2].includes(tools.indexOf(tool))) : [];
+  if (!guides.length && !settings.announcement && !(settings.showFacts && facts.length)) return;
   const top = panel('cc-discovery');
   const bar = element('aside');
   bar.setAttribute('aria-label', 'Discover CoolCode');
@@ -95,6 +96,11 @@
     story.className = 'announcement';
     story.textContent = 'Try it · ' + story.textContent + ' →';
     bar.append(story);
+  }
+  for (const [slug, label] of guides) {
+    const guide = link({label:label + ' →', href:'/connections/' + slug + '/'});
+    guide.className = 'announcement';
+    bar.append(guide);
   }
   if (settings.announcement) {
     const note = link(settings.announcement);
@@ -136,7 +142,7 @@
         target.focus({preventScroll:true});
       }
       row.remove();
-      if (!settings.announcement) top.remove();
+      if (!bar.children.length) top.remove();
     });
     row.append(brand, fact);
     if (facts.length > 1) row.append(next);

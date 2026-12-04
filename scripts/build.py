@@ -18,6 +18,7 @@ from community_directory import write_community_directory
 from fact_pages import write_fact_pages
 from home_preview import write_home_preview
 from tool_layout import write_layout
+import connections
 import update_display
 from measurement import unlisted_tools
 
@@ -34,7 +35,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
 PUBLIC_PATHS = {"rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
-RESERVED = PUBLIC_PATHS | {"v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
+RESERVED = PUBLIC_PATHS | {"connections", "v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
 
 def require(condition, message):
@@ -384,7 +385,7 @@ def render_result_schedules(tools, repositories):
             '</tr></thead><tbody>' + "".join(rows) + '</tbody></table>')
 
 
-def render_entry(tool, access, changes=None):
+def render_entry(tool, access, changes=None, related=()):
     code, _ = update_display.stamps(tool, changes or {})
     stamp = update_display.stamp_link(tool["id"], [code])
     tags = escape(" ".join([tool["id"], *tool["tags"]]), quote=True)
@@ -395,6 +396,7 @@ def render_entry(tool, access, changes=None):
     brand_name = escape(tool.get("brand_name", tool["title"]))
     brand = f'<small class="tool-brand">{brand_name}</small>' if label != brand_name else ""
     cases = use_case_links(tool) if access == "browser" else ""
+    cases += "".join(f'<p><a href="{escape(link["href"])}">{escape(link["label"])}</a></p>' for link in related)
     arrow = "↗" if destination.startswith("https:") else "→"
     return (f'                <li data-tool data-tool-id="{tid}" data-access="{access}" data-keywords="{tags}">'
             f'<span class="tool-icon" data-icon="{icon}" aria-hidden="true"></span><div class="tool-entry">'
@@ -456,6 +458,7 @@ def render(categories, tools, template, *, featured=None, root=ROOT):
         featured = json.loads((root / "data/featured.json").read_text(encoding="utf-8"))
     browser_tools = [tool for tool in tools if tool["access"] == "browser"]
     install_tools = [tool for tool in tools if tool["access"] == "install" or "install_url" in tool]
+    related = connections.related(root)
     nav = ["            <ul>"]
     groups = []
     for category in categories:
@@ -469,7 +472,7 @@ def render(categories, tools, template, *, featured=None, root=ROOT):
             f'              <h3 id="{cid}-heading"><span class="tool-icon" data-icon="{icon}" aria-hidden="true"></span><span>{title}</span></h3>',
             '              <ul>',
         ])
-        groups.extend(render_entry(tool, "browser", changes) for tool in entries)
+        groups.extend(render_entry(tool, "browser", changes, related.get(tool["id"], ())) for tool in entries)
         groups.extend(['              </ul>', '            </section>'])
     nav.append("            </ul>")
     replacements = {"{{CATEGORY_NAV}}": "\n".join(nav), "{{TOOL_GROUPS}}": "\n".join(groups),
@@ -573,7 +576,7 @@ def write_search_files(stage, tools):
     for tool in tools:
         routes.update(tool["url"] + case["path"] for case in tool.get("use_cases", []))
     modification_dates = {}
-    for folder in ("field-notes", "topics", "facts"):
+    for folder in ("field-notes", "topics", "facts", "connections"):
         for article in (stage / folder).rglob("index.html"):
             route = "/" + quote(article.parent.relative_to(stage).as_posix()) + "/"
             routes.add(route)
@@ -692,6 +695,7 @@ def build(root=ROOT):
         write_community_directory(stage, root)
         write_fact_pages(stage, root)
         write_home_preview(stage, root, categories, tools)
+        connections.write_connections(stage, root, tools)
         write_topics(stage, tools, root)
         update_display.write_updates(stage, root, tools)
         write_layout(stage, root, tools)

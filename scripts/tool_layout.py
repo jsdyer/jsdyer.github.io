@@ -1,6 +1,7 @@
 """Bundle shared navigation for existing tool includes and UI-only pages."""
 import update_display
 import curiosity
+import connections
 import json
 import re
 
@@ -66,6 +67,9 @@ def write_layout(stage, root, tools):
         return code + "+"
 
     by_id = {t["id"]: t for t in tools}
+    settings["connections"] = [[item["slug"], item["link"],
+                                [ids.index(path.split("/")[1]) for _, path in item["tools"]]]
+                               for item in connections.guides(root)]
     settings["dates"] = [packed_date(by_id[key]) for key in ids]
     payload = json.dumps(dict(settings=settings, tools=ids, stories=stories, groups=groups), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
@@ -77,11 +81,14 @@ def write_layout(stage, root, tools):
     if not deck.startswith("export default function ") or source.count("/*FACT_DECK*/null") != 1:
         raise ValueError("Check the shared fact deck export and placeholder")
     source = source.replace("/*FACT_DECK*/null", deck.removeprefix("export default ").strip())
+    # Drop standalone explanatory comments in the two owned scripts on the
+    # critical path. Preserve block notices and the readable sources.
+    source = re.sub(r"(?m)^[ \t]*// .*$", "", source)
     layout = source.replace("/*LAYOUT*/null", payload)
     (stage / "assets/tool-layout.js").write_text(layout)
     legacy = stage / "assets/tool-metrics.js"
     routes = dict(sections=COUNT_SECTIONS, tools=sorted(set(ids) - NO_COUNTER))
-    counter = legacy.read_text()
+    counter = re.sub(r"(?m)^[ \t]*// .*$", "", legacy.read_text())
     if counter.count("/*COUNT_ROUTES*/null") != 1:
         raise ValueError("Missing coverage placeholder in tool-metrics.js")
     counter = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))

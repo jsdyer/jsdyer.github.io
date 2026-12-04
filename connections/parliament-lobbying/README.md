@@ -1,0 +1,3 @@
+This page reads the current Hansard corpus and its phrase model, plus the federal Lobby Trail index and one organization shard. No local extract requires refreshing. Check the shared search exports and report tuple fields after upstream schema changes.
+
+For a regression check, compare tariffs with the Canadian Coatings Association. Open a week and follow a speech and report. Change to mental health and Strongest Families Institute, choose the rate and compare again. Counts depend on the rolling editions. Check that partial weeks stop at the earlier end date, weeks without sitting text have no debate rate, and reloading restores the selection.

@@ -1,0 +1,10 @@
+{
+  "link": "Compare bus delays with rain and snow",
+  "title":"Bus delays and daily weather in Halifax and Langley",
+  "description":"Compare early and late bus sightings at a selected Halifax or Carvolth Exchange stop with daily rain, snowfall and precipitation at a Canadian weather station.",
+  "question":"Were buses more often late on wet or snowy days?",
+  "intro":"Pick a stop and a weather station. See the share of matched visits that ran late on days with and without measurable precipitation, then open any date to inspect the bus records.",
+  "method":"Transit Receipt groups predicted visits by stop and local capture date. Only visits with a timetable and a later vehicle sighting enter the rate. Any positive difference counts as late here. A sighting approximates arrival and the scheduled time may itself be approximate. The same trip can appear on adjacent capture dates. Each matched visit has equal weight. Daily station totals from Environment and Climate Change Canada can describe conditions far from the stop or hours away from the trip. Routes, traffic and sampling also vary. These comparisons cannot establish a weather effect.",
+  "tools":[["Transit Receipt","/transitreceipt/"],["Weather Archive","/weatherarchive/"]],
+  "type":"Daily comparison"
+}

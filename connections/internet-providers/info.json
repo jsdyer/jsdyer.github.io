@@ -1,0 +1,10 @@
+{
+  "link": "Compare ISP reports, complaints and bills",
+  "title": "Compare Canadian internet providers, complaints and plan costs",
+  "description": "Compare two Canadian ISPs by province and CCTS reporting year, check IPv6, DNSSEC and routing measurements, and calculate the cost of your own offers.",
+  "question": "Which internet offer costs less, and what issues do customers report?",
+  "intro": "Pick two networks. See the leading internet issues in CCTS complaints, check what each network supports and enter your own quotes to compare the full bill.",
+  "method": "ISP Report Card links each network number to a specific retail label in the CCTS workbook. A brand may use several networks. A complaint can raise several issues, and subscriber counts are unavailable, so issue shares cannot tell you how likely a customer is to complain. Network measurements cover separate dates and do not measure household speed or uptime.",
+  "tools": [["CCTS Ledger", "/ccts-ledger/"], ["ISP Report Card", "/ispreportcard/"], ["Plan Cost", "/plancost/"]],
+  "type": "Provider comparison"
+}

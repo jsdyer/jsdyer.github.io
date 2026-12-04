@@ -1,0 +1,10 @@
+{
+  "link": "Compare water notices and census profiles",
+  "title": "Drinking water notices and 2021 Census profiles",
+  "question": "What do communities with repeated water notices have in common?",
+  "description": "Compare Canadian drinking water notice dates with population, density, age and household income in matching 2021 Census subdivisions.",
+  "intro": "Several notices can share one issue date when a community has multiple water supplies. Compare two places by distinct issue dates, inspect individual notices and see how their 2021 Census profiles differ.",
+  "method": "This comparison uses one saved provincial edition from Water Notice. It matches a name and province to a single Statistics Canada census subdivision, ignoring case and using the locality before a Nova Scotia facility name. Ambiguous names, unmatched records and the separate First Nations series are excluded. Names suggest possible matches. Check boundaries, facilities and dates in the sources. Lists cover different periods and may include lifted orders. Dates can refer to different systems or overlapping notices. Census figures describe the entire subdivision in 2021 and cannot tell us how many people received a notice. For current guidance, consult the water supplier or local authority.",
+  "tools": [["Water Notice", "/waternotice/"], ["Census Lens", "/census-lens/"]],
+  "type": "Community comparison"
+}
