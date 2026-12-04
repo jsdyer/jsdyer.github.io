@@ -81,7 +81,7 @@ def check_snow_names(browser, base):
         assert "earlier copy" in page.inner_text("#hc-date")
         page.select_option("#visual-choice","tides")
         page.locator("#tc-play").wait_for()
-        assert "14.5" in page.inner_text("#tc-story")
+        assert "14.5" in page.locator(".tc-range").first.inner_text()
         page.get_by_role("button",name="Lowest sample at Burntcoat Head").click()
         assert page.input_value("#tc-slider") == "15"
         assert page.locator(".tc-card strong").first.inner_text().startswith("0.0")

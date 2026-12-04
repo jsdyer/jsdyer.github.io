@@ -51,7 +51,7 @@
       card.w=w;
       source.href=w.url;
       source.textContent=port.name+' predictions';
-      get('.tc-range').textContent='24-hour range · '+metres(w.levels[w.high]);
+      get('.tc-range').textContent='24 h range · '+metres(w.levels[w.high]);
       get('.tc-line').setAttribute('d',w.levels.map((n,i)=>(i?'L':'M')+(3*i)+' '+(65-n*.375)).join(''));
       for (const [key,selector] of [['low','button:first-child'],['high','button:last-child']]) {
         const button=get(selector);
@@ -59,10 +59,15 @@
         button.onclick=()=>{slider.value=w[key];stop(true);draw();};
       }
     }
-    const lines=pair.map(({port,w})=>port.name+' spans '+metres(w.levels[w.high]));
-    const [a,b]=pair.map(c=>c.w.levels[c.w.high]);
-    el('story').textContent=a===b?'Both selections have the same rounded range. Try another station or date.':
-      'Over these 24 hours, '+lines.join(' and ')+'. The difference is '+metres(Math.abs(a-b))+' on the rounded scale.';
+    const range = card => card.w.levels[card.w.high];
+    const [larger, smaller] = range(pair[0]) >= range(pair[1]) ? pair : [pair[1], pair[0]];
+    const difference = range(larger) - range(smaller);
+    const factor = range(smaller) ? Math.round(10 * range(larger) / range(smaller)) / 10 : 0;
+    const comparison = factor > 1 ? ', about ' + factor + ' times as large' : '';
+    el('story').textContent = difference
+      ? 'The range at ' + larger.port.name + ' is ' + metres(difference) + ' greater than at ' +
+        smaller.port.name + comparison + '.'
+      : 'Both selections have the same rounded range. Try another station or date.';
     draw();
   }
   function draw() {
