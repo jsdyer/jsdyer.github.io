@@ -106,3 +106,14 @@
   .data-desk .dd-window-controls button:focus-visible { outline-offset:-2px; }
 }
 #dd-gap{margin-top:.5rem}
+
+/* Keep the full route or package name and both chart axes legible on phones. */
+@container(max-width:520px){
+  :is(#dd-prices,#dd-bus) .dd-face{grid-template-columns:minmax(0,1fr);gap:.7rem;padding-top:.4rem}
+  :is(#dd-prices,#dd-bus) .dd-reading{order:-1}
+  :is(#dd-prices,#dd-bus) .dd-field select{max-width:none;font-size:.92rem}
+  :is(#dd-prices,#dd-bus) .dd-pair{grid-template-columns:1fr 1fr;gap:.7rem}
+  :is(#dd-prices,#dd-bus) .dd-pair p{display:grid;gap:.1rem}
+  :is(#dd-prices,#dd-bus) .dd-pair strong{margin:0;font-size:1.25rem}
+  #dd-cities .dd-toggle{flex-wrap:wrap}
+}

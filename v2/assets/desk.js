@@ -235,6 +235,53 @@
   }
   el('route').addEventListener('change',bus);
   desk.querySelectorAll('[data-peak]').forEach(btn=>btn.addEventListener('click',()=>{peak=Number(btn.dataset.peak);bus();}));
+  // Halifax counts boardings across trips. Keep its scale separate from peak loads.
+  const east=JSON.parse(el('hfx-data').textContent), route=el('hfx-route'), hour=el('hfx-hour');
+  const day=new Intl.DateTimeFormat('en-CA',{dateStyle:'long',timeZone:'UTC'}).format(new Date(east.day+'T12:00Z'));
+  const clock=i=>String(Math.floor(i/2)%24).padStart(2,'0')+':'+(i%2?'30':'00');
+  const counts=v=>v==null?'Unlisted':v.toLocaleString('en-CA');
+  fillOptions(route,Object.entries(east.routes).map(([n,r])=>[n,n+' · '+r.name]));
+  el('hfx-source').href=east.url;
+  el('hfx-date').textContent=day+' · One service day';
+  function boardings() {
+    const r=east.routes[route.value], s=el('hfx-chart');
+    const slots=[...Object.keys(r.Ind),...Object.keys(r.Oud)].map(Number);
+    const first=Math.min(...slots), last=Math.max(...slots);
+    const i=Math.min(last,Math.max(first,Number(hour.value)));
+    hour.min=first;hour.max=last;hour.value=i;
+    const period=clock(i)+'–'+clock(i+1)+(i>=48?' next day':'');
+    hour.setAttribute('aria-valuetext',period);
+    el('hfx-time').textContent=period;
+    el('in').textContent=counts(r.Ind[i]);el('out').textContent=counts(r.Oud[i]);
+    s.setAttribute('aria-label',r.name+' boardings, '+day+', '+period+'. Inbound '+counts(r.Ind[i])+', outbound '+counts(r.Oud[i])+'.');
+    s.replaceChildren();
+    const top=Math.max(100,100*Math.ceil(Math.max(...Object.values(r.Ind),...Object.values(r.Oud))/100));
+    const x=n=>40+(n-first)*280/Math.max(1,last-first), y=v=>161-v*122/top;
+    label(s,4,18,'Boardings per half hour',{'font-size':14});
+    for(const v of [0,top/2,top]){
+      line(s,40,y(v),322,y(v));label(s,34,y(v)+4,String(v),{'text-anchor':'end'});
+    }
+    for(let n=Math.ceil(first/8)*8;n<=last;n+=8) label(s,x(n),184,clock(n),{'text-anchor':'middle'});
+    line(s,x(i),30,x(i),166,{stroke:quiet,'stroke-dasharray':'3 3'});
+    for(const [series,col] of [[r.Ind,mint],[r.Oud,amber]]){
+      for(let n=first;n<=last;n++){
+        if(series[n]==null) continue;
+        if(series[n-1]!=null) line(s,x(n-1),y(series[n-1]),x(n),y(series[n]),{stroke:col,'stroke-width':2});
+        svg(s,'circle',{cx:x(n),cy:y(series[n]),r:n===i?5:1.7,fill:col,stroke:n===i?'#123532':'none'});
+      }
+    }
+  }
+  function city(isEast){
+    el('vancouver').hidden=el('west-proof').hidden=isEast;
+    el('halifax').hidden=el('east-proof').hidden=!isEast;
+    el('east').setAttribute('aria-pressed',String(isEast));
+    el('west').setAttribute('aria-pressed',String(!isEast));
+  }
+  el('west').onclick=()=>city(false);
+  el('east').onclick=()=>city(true);
+  route.onchange=hour.oninput=boardings;
+  hour.max=95;hour.value=16;
+  boardings();el('cities').hidden=false;
   desk.addEventListener('exhibitchange', stopClock);
   orbit();prices();bus();
 })();

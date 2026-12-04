@@ -54,8 +54,8 @@ EXHIBITS = (
      "Compare two Canadian weather stations day by day. Try a saved month or load another month from Environment and Climate Change Canada."),
     ("orbit", "Orbit clock", "How long is a year", "somewhere else?",
      "Start the clock. Watch Earth circle the Sun while a planet in another system circles its own star."),
-    ("bus", "TransLink rush hour", "Which way is busier", "at rush hour?",
-     "Compare both directions on four Metro Vancouver bus routes. Each bar shows how full the bus was at its busiest point, averaged over fall 2025 weekdays."),
+    ("bus", "Bus rush hour", "Which way is busier", "at rush hour?",
+     "See how full TransLink buses get in Metro Vancouver, or follow a day of Halifax Transit boardings. Try Spring Garden at 8 a.m. and again at 4 p.m."),
     ("licences", "Gambling licences", "When do the licences", "in each register end?",
      "Each bar counts entries with a published end date that year. Pick a register and a year to see which records explain the bar."),
 )
@@ -127,7 +127,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
                                             for slug in ("orbit", *EXTRA_PANELS)),
               "EXHIBIT_SCRIPTS": "\n  ".join(f'<script defer src="./assets/{slug}.js"></script>'
                                              for slug in EXTRA_PANELS)}
-    for key, filename in (("REGISTER_DATA", "v2-register-dates.json"), ("SPECTRUM_DATA", "v2-spectrum.json"),
+    for key, filename in (("HALIFAX_BUS", "v2-halifax-bus.json"), ("REGISTER_DATA", "v2-register-dates.json"), ("SPECTRUM_DATA", "v2-spectrum.json"),
                           ("WINTERROADS_DATA", "v2-winterroads.json")):
         raw = (root / "data" / filename).read_text(encoding="utf-8")
         tokens[key] = raw.replace("<", "\\u003c").replace(">", "\\u003e")

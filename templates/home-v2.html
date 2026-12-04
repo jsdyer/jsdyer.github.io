@@ -162,6 +162,10 @@
     </section>
   </section>
   <section id="dd-bus" role="tabpanel" aria-labelledby="dd-tab-bus" hidden>
+    <div class="dd-controls" id="dd-cities" hidden><div class="dd-toggle" role="group" aria-label="Transit system">
+      <button type="button" id="dd-west" aria-pressed="true">TransLink</button><button type="button" id="dd-east" aria-pressed="false">Halifax Transit</button>
+    </div></div>
+    <div id="dd-vancouver">
     <div class="dd-face">
       <div class="dd-chart-wrap"><svg id="dd-bus-chart" viewBox="0 0 340 200" role="img" aria-label="Route 555, fall 2025 weekdays. Morning load factors: Westbound 83.3%, Eastbound 32.7%. Afternoon: Westbound 44.7%, Eastbound 95.7%.">
           <text x="4" y="18" fill="#bcd0c6" font-size="14" font-family="system-ui, sans-serif">Average peak load factor</text>
@@ -190,12 +194,35 @@
       </div>
     </div>
     <div class="dd-controls"><span class="dd-unit">Inspect peak</span><div class="dd-toggle" role="group" aria-label="Inspect peak"><button type="button" disabled data-peak="0" aria-pressed="true">Morning</button><button type="button" disabled data-peak="1" aria-pressed="false">Afternoon</button></div></div>
+    </div>
+    <div id="dd-halifax" hidden>
+      <div class="dd-face">
+        <div class="dd-chart-wrap"><svg id="dd-hfx-chart" viewBox="0 0 340 200" role="img"></svg>
+          <div class="dd-legend"><span><i class="dd-dot mint"></i>Inbound</span><span><i class="dd-dot amber"></i>Outbound</span></div>
+        </div>
+        <div class="dd-reading">
+          <label class="dd-field">Halifax Transit route<select id="dd-hfx-route"></select></label>
+          <p class="dd-detail" id="dd-hfx-date"></p>
+          <div class="dd-pair" aria-live="polite"><p>Inbound<strong id="dd-in"></strong></p><p>Outbound<strong id="dd-out"></strong></p></div>
+          <p class="dd-detail">Each count adds up boardings across buses in that half hour. It cannot tell you how full a bus was.</p>
+        </div>
+      </div>
+      <div class="dd-controls"><label class="dd-range">Halifax time · <output id="dd-hfx-time" for="dd-hfx-hour"></output><input id="dd-hfx-hour" type="range" step="1" value="16"></label></div>
+    </div>
+    <script id="dd-hfx-data" type="application/json">{{HALIFAX_BUS}}</script>
     <section class="dd-proof" aria-label="Transit loads and sources">
+      <div id="dd-west-proof">
       <h3>Check the two directions</h3>
       <p id="dd-bus-fields">Route 555 · Fall 2025 weekdays · 06:00 time band. Westbound 83.2637% minus eastbound 32.6921% gives the 50.6 percentage-point gap.</p>
       <p>TransLink’s average peak load factor measures passengers at the busiest point of a trip as a percentage of vehicle capacity. In the CSV, select the route, day type MF and hour range 6 or 15.</p>
-      <p>Looking for Halifax? Halifax Transit reports <a href="https://cdn.halifax.ca/sites/default/files/documents/transportation/halifax-transit/attachment-a-halifax-transit-2024-25-q1-performance-measure-report.pdf#page=16">passengers per hour by route and time of day</a> and <a href="https://cdn.halifax.ca/sites/default/files/documents/city-hall/standing-committees/251208tsc1312.pdf#page=8">reported overloads</a>. Neither tells us the average percentage of capacity in each direction.</p>
       <div class="dd-proof-links"><a id="dd-bus-link" href="https://coolcode.ca/routemirror/?route=555&amp;year=2025&amp;season=Fall&amp;day=MF#chart">Route Mirror · both peaks for this route</a><a href="https://www.translink.ca/-/media/translink/documents/plans-and-projects/managing-the-transit-network/tspr/csv-data/2025/tspr2025_bus_peakload_yearlinedaytypeseasontimerangedirection.csv">TransLink · 2025 peak load CSV</a></div>
+      </div>
+      <div id="dd-east-proof" hidden>
+        <h3>One day of Halifax boardings</h3>
+        <p>Halifax Regional Municipality publishes automatic passenger counts by route, direction and half hour. We read Ind as inbound and Oud as outbound. Gaps mean no published count. The city removes some faulty readings. A single day can differ from a typical weekday.</p>
+        <div class="dd-proof-links"><a id="dd-hfx-source">Check the municipal rows (JSON)</a><a href="https://www.arcgis.com/home/item.html?id=7ed59c91a92941adb38cc9c8bfd0af80">Halifax Open Data</a><a href="https://hrm.maps.arcgis.com/sharing/rest/content/items/fae000e056b4478f9d2a482961444f56/data">Field guide (PDF)</a></div>
+      <p>Halifax Transit also reports <a href="https://cdn.halifax.ca/sites/default/files/documents/transportation/halifax-transit/attachment-a-halifax-transit-2024-25-q1-performance-measure-report.pdf#page=16">passengers per hour by route and time of day</a> and <a href="https://cdn.halifax.ca/sites/default/files/documents/city-hall/standing-committees/251208tsc1312.pdf#page=8">reported overloads</a>. Neither tells us the average percentage of capacity in each direction.</p>
+      </div>
     </section>
   </section>
   <noscript><p class="visual-noscript">The working controls use JavaScript. <a href="https://coolcode.ca/topics/visual-data-tools/">Browse the full visual tools</a>.</p></noscript>

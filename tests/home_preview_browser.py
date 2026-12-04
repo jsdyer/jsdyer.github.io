@@ -79,6 +79,17 @@ def check_home_preview(browser, base):
         page.locator("#visual-choice").select_option(key)
         assert page.locator("#dd-" + key).is_visible()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), key
+    page.locator("#visual-choice").select_option("bus")
+    page.click("#dd-east")
+    assert page.is_hidden("#dd-vancouver") and page.is_visible("#dd-east-proof")
+    assert page.inner_text("#dd-in") == "157" and page.inner_text("#dd-out") == "246"
+    page.locator("#dd-hfx-hour").fill("32")
+    assert page.inner_text("#dd-in") == "189" and page.inner_text("#dd-out") == "161"
+    page.select_option("#dd-hfx-route", "90")
+    assert "Larry Uteck" in page.get_attribute("#dd-hfx-chart", "aria-label")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.click("#dd-west")
+    assert page.is_visible("#dd-bus-chart") and page.is_hidden("#dd-east-proof")
     page.locator("#visual-choice").select_option("prices")
     assert page.locator("#dd-product option").count() >= 100
     assert "$0.31 less" in page.inner_text("#dd-difference")
