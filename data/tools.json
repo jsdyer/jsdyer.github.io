@@ -329,7 +329,7 @@
       "detail": "Shodan InternetDB returns observations for one public IP without observation dates."
     },
     "readme": {
-      "note": "Enter a public IP address and export its InternetDB observations as JSON for comparison later. The lookup never probes the target; its retrieval time is not the date Shodan scanned a reported port or vulnerability."
+      "note": "Open an address from ASN Canada or enter a public IP. Choose Look up for InternetDB observations, or open the separate DShield report for an IPv4 address. Neither missing reports nor exposed services establish whether an address is safe."
     },
     "sync_manifest": true,
     "task_label": "Public IP Exposure Lookup"
@@ -639,7 +639,7 @@
   {
     "id": "telecompulse",
     "title": "Telecom Pulse",
-    "description": "Compare local broadband coverage with the provider offers behind each provincial price average.",
+    "description": "Compare broadband and mobile coverage in two Canadian communities, rank historical plan prices across provinces and territories, and inspect the underlying offers.",
     "category": "liminal-tools",
     "tags": [
       "crtc",
@@ -649,7 +649,13 @@
       "wireless",
       "regulators",
       "statistics",
-      "canada"
+      "canada",
+      "5G",
+      "LTE",
+      "gigabit",
+      "internet prices",
+      "rural coverage",
+      "census subdivisions"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/telecompulse/",
@@ -673,16 +679,34 @@
             ],
             "unit": "coverage areas"
           },
-          "value": "2026-12-02",
+          "value": "2026-12-04",
           "count": 6634
         }
       ]
     },
     "readme": {
-      "note": "Open the Oxford example, then expand the provider offers and switch between 2024 and 2025. The province’s survey average changes with the mix of offers in Bear River, Mahone Bay and Wedgeport."
+      "note": "Compare two areas on any of 17 CRTC measures. Try rural and urban Halifax, then open the provincial price rankings for the same plan and survey year. The Oxford example shows why missing gigabit estimates and a change in surveyed offers matter. Share a comparison or download both local histories."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Broadband Availability and Plan Prices"
+    "task_label": "Canadian Broadband Availability and Plan Prices",
+    "result_directory": {
+      "path": "areas/",
+      "title": "Broadband and mobile coverage histories by Canadian census subdivision"
+    },
+    "use_cases": [
+      {
+        "path": "areas/ns/1209034/",
+        "title": "Halifax rural and urban broadband and mobile coverage"
+      },
+      {
+        "path": "areas/bc/5915001/",
+        "title": "Langley coverage by population centre and rural area"
+      },
+      {
+        "path": "areas/ns/1211012/",
+        "title": "Oxford broadband and mobile coverage history"
+      }
+    ]
   },
   {
     "id": "onionpulse",
@@ -7351,7 +7375,7 @@
   {
     "id": "committeereceipt",
     "title": "Committee Receipt",
-    "description": "Trace a question from a House of Commons hearing to the page where officials answered it.",
+    "description": "See what MPs asked and how witnesses answered, with links to the exact hearing exchange or written reply.",
     "category": "explorers",
     "tags": [
       "Parliament",
@@ -7359,7 +7383,10 @@
       "committee evidence",
       "procurement",
       "Phoenix",
-      "written answers"
+      "written answers",
+      "ArriveCAN",
+      "Canada Post",
+      "oral testimony"
     ],
     "icon": "landmark",
     "url": "/committeereceipt/",
@@ -7368,10 +7395,10 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "House of Commons transcripts and written follow-ups trace nine questions at four Government Operations hearings from March to May 2020.",
+      "detail": "Selected House Government Operations hearings in 2020 and 2022–2026 include 13 written replies, seven spoken answers and one question without a located reply.",
       "probes": [
         {
-          "label": "Collection reviewed",
+          "label": "Latest additions reviewed",
           "url": "https://coolcode.ca/committeereceipt/receipts.json",
           "path": [
             "reviewed"
@@ -7383,14 +7410,14 @@
             "measure": "length",
             "unit": "exchanges"
           },
-          "value": "2026-11-19",
-          "count": 9
+          "value": "2026-12-04",
+          "count": 21
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up the tugboat challenge to find the roughly $193,000 on page 2 of the May 22 email. The department measured costs through March 31, and the reply came 71 days after the question. Hansard Lines provides the companion search for an exact phrase in House chamber debates."
+      "note": "Choose 2026 to see how the budget officer’s staff traced $14 billion in planned spending into the estimates. Choose written follow-ups and search for the procurement ombudsman to find two recommendation counts on page 5, four days after the question. Each entry links to the MP’s words and identifies the limits of the answer."
     },
     "task_label": "House of Commons Committee Answer Search"
   },
@@ -7453,14 +7480,16 @@
   {
     "id": "paperchequetrail",
     "title": "Paper Cheque Trail",
-    "description": "Compare the number, value and share of paper cheques issued by Canadian federal programs each month.",
+    "description": "Rank Canadian federal programs by monthly cheque count, value or share and compare two payment histories.",
     "category": "explorers",
     "tags": [
       "cheques",
       "direct deposit",
       "Receiver General",
       "OAS",
-      "Canada Pension Plan"
+      "Canada Pension Plan",
+      "payment rankings",
+      "paper payments"
     ],
     "icon": "landmark",
     "url": "/paperchequetrail/",
@@ -7502,14 +7531,21 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "In October 2026, Old Age Security issued 172,555 cheques among 7,554,966 payments. Switch to count share to see 2.28%, compare it with CPP and open the monthly values for the source row behind either figure."
+      "note": "Rank programs by cheque count, value or share. Choose the top 10, top 20 or every result, then select a program to chart its history. In October 2026, Old Age Security issued 172,555 cheques among 7,554,966 payments. Switch to count share to see 2.28%, compare it with CPP and open the monthly values for the source row behind either figure."
     },
-    "task_label": "Canadian Federal Cheque Payment Statistics"
+    "task_label": "Canadian Federal Cheque Payment Statistics",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "rankings/",
+        "title": "Top 20 federal programs by cheque count, value and share"
+      }
+    ]
   },
   {
     "id": "sameflight",
     "title": "Same Flight",
-    "description": "Compare the decisions and individual orders published about passengers on the same departure.",
+    "description": "Search Canadian air complaint decisions by flight, route and year. Compare orders on the same departure and see when decisions were completed.",
     "category": "explorers",
     "tags": [
       "airlines",
@@ -7526,31 +7562,50 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "CTA summaries cover nine departures on December 23, 2023 and January 27, 2024. Compare published decisions and orders, or import a filtered agency export locally.",
+      "detail": "The Canadian Transportation Agency updates its decisions table quarterly. Same Flight groups eligible rows from a dated export by departure and shows decision completion dates separately.",
       "probes": [
         {
-          "label": "Data retrieved",
-          "url": "https://coolcode.ca/sameflight/departures.json",
+          "label": "CTA export retrieved",
+          "url": "https://coolcode.ca/sameflight/status.json",
           "path": [
             "retrieved"
           ],
           "count_at": {
             "path": [
-              "departures"
+              "groups"
             ],
-            "measure": "length",
             "unit": "departures"
           },
-          "value": "2026-11-19",
-          "count": 9
+          "value": "2026-12-04",
+          "count": 36482
+        },
+        {
+          "label": "Latest reported flight",
+          "url": "https://coolcode.ca/sameflight/status.json",
+          "path": [
+            "latestFlight"
+          ],
+          "value": "2026-06-11"
+        },
+        {
+          "label": "Latest decision completion",
+          "url": "https://coolcode.ca/sameflight/status.json",
+          "path": [
+            "latestCompletion"
+          ],
+          "value": "2026-09-29"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Flair F81100 from Montréal to Fort Lauderdale has 22 inconvenience-compensation decisions and four dismissals. On WestJet WS1877 from Kahului to Vancouver, seven decisions contain 13 order rows. Filter the issue or remedy to see how a single decision can appear in several counts."
+      "note": "Start with the newest reported flight or the newest departure with several decisions. For example, Air Canada AC186 from Vancouver to Toronto on May 1, 2025 has three decisions and four order rows. Compare the flight date with the decision completion dates, then filter by issue or remedy."
     },
-    "task_label": "Air Passenger Decisions by Flight"
+    "task_label": "Air Passenger Decisions by Flight",
+    "result_directory": {
+      "path": "departures/",
+      "title": "Air complaint departures and decision dates by flight year"
+    }
   },
   {
     "id": "lastrefill",
@@ -7713,7 +7768,7 @@
   {
     "id": "signalwalk",
     "title": "Signal Walk",
-    "description": "Align two Android cellular surveys at named checkpoints to compare signal, serving-cell changes and phone state.",
+    "description": "Explore simulated LTE and 5G walks or compare your own Android surveys. Align landmarks to see signal differences, serving-cell changes and gaps.",
     "category": "liminal-tools",
     "tags": [
       "Network Survey",
@@ -7754,7 +7809,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select each walk’s LTE, NR and phone-state CSVs together, then enter the elapsed time for the same landmark in both recordings. The report uses relative times and numeric checkpoint labels so locations and identifiers stay out of the export."
+      "note": "Explore the simulated garage, serving-cell change and tunnel gap without files. Choose a landmark and move the time slider to compare nearby readings. For your own measurements, select each walk’s LTE, NR and phone-state CSVs together, then enter the elapsed time for the same landmark in both recordings. The report uses relative times and numeric checkpoint labels so locations and identifiers stay out of the export."
     },
     "task_label": "Android Cellular Coverage Survey Comparison"
   },
@@ -8178,14 +8233,19 @@
   {
     "id": "asn-canada",
     "title": "ASN Canada",
-    "description": "Find a Canadian-registered network and compare its visible IPv4 and IPv6 announcements.",
+    "description": "Count the IP addresses covered by Canadian networks, explore advertised ranges and check individual IPs against dated firewall reports.",
     "category": "liminal-tools",
     "tags": [
       "ASN",
       "BGP",
       "RIPE",
       "internet routing",
-      "Canada"
+      "Canada",
+      "IPv4",
+      "IPv6",
+      "CIDR",
+      "DShield",
+      "IP reports"
     ],
     "icon": "network",
     "url": "/asn-canada/",
@@ -8194,7 +8254,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "RIPEstat lists Canadian ASN registrations and routing visibility. RIPE RIS supplies prefix counts by family and advertisement length.",
+      "detail": "RIPEstat and RIPE RIS supply Canadian registrations and visible routes. SANS DShield supplies daily firewall observations for individual IPv4 addresses.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -8209,8 +8269,8 @@
             ],
             "unit": "registered ASNs"
           },
-          "value": "2026-11-30",
-          "count": 2534
+          "value": "2026-12-03",
+          "count": 2537
         },
         {
           "url": "https://coolcode.ca/asn-canada/data/status.json",
@@ -8218,15 +8278,23 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-02"
+          "value": "2026-12-04"
+        },
+        {
+          "url": "https://coolcode.ca/asn-canada/data/reports.json",
+          "path": [
+            "updated"
+          ],
+          "label": "DShield file updated",
+          "value": "2026-12-04"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try AS852. The November 19, 2026 RIS tables show 683 IPv4 prefixes and 30 IPv6 prefixes for TELUS after the ten-peer threshold. Switch address family to inspect its advertised prefix lengths or open the RIPEstat source."
+      "note": "Try AS852 and compare its distinct IPv4 total with its overlapping announcements. Pick an example IP or enter your own to find covering ranges. The DShield table shows individual IPv4 addresses reported by at least ten targets for one destination port and protocol. Follow up in IP Snapshot or RPKI Guard. Reports can include ordinary traffic, and a missing match gives no assurance of safety."
     },
-    "task_label": "Canadian ASN and Network Prefix Lookup"
+    "task_label": "Canadian ASN, IP Address Counts and Reported Activity"
   },
   {
     "id": "rangeledger",
@@ -8863,7 +8931,7 @@
   },
   {
     "title": "Grid Dark",
-    "description": "Compare power restoration bulletins with regional internet measurements during two Canadian storms.",
+    "description": "Compare storm power updates with internet measurements in Nova Scotia and BC. Inspect hourly counts, changes from the previous week and gaps in coverage.",
     "category": "liminal-tools",
     "icon": "activity",
     "tags": [
@@ -8872,7 +8940,10 @@
       "IODA",
       "Fiona",
       "British Columbia",
-      "Nova Scotia"
+      "Nova Scotia",
+      "active probing",
+      "BGP",
+      "missing measurements"
     ],
     "id": "grid-dark",
     "url": "/grid-dark/",
@@ -8903,7 +8974,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "During Fiona, Nova Scotia’s lowest hourly active-probing signal was 46.0% of its reference median, while the lowest routing signal was 93.4%. Switch measurements, then select a dated utility row to inspect what each source recorded around the same hour."
+      "note": "Open the November 2026 Nova Scotia example to see why 88 hours are shaded. Choose an hour to inspect its source coverage and reproduce the percentage. Switch to raw block counts or compare routing visibility. During Fiona, the lowest measured probing hour reached 46.0% of its reference median."
     },
     "task_label": "Storm Power Restoration and Internet Disruptions"
   },
@@ -9075,7 +9146,7 @@
   {
     "id": "colocheck",
     "title": "Colo Check",
-    "description": "Compare Cloudflare response times over IPv4 and IPv6 and see which data centre answers each request.",
+    "description": "See which Cloudflare data centres answer your browser. Compare IPv4 and IPv6 timings, inspect each request and track changes between networks.",
     "category": "liminal-tools",
     "tags": [
       "cloudflare",
@@ -9100,7 +9171,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose \"Check my connection\". The large code is the data centre your browser's normal route reached. Rows highlighted in orange reached a data centre outside Canada although Cloudflare placed you in Canada. That usually means your ISP hands Cloudflare traffic over in the US (for example, Vancouver traffic served from Seattle). Compare the IPv4 and IPv6 rows: they often take different paths. Save each run with a label such as \"Home fibre\" or \"Phone on 5G\", then run it again on another network to compare. Saved runs keep only your network prefix, never your full address."
+      "note": "Try a simulated Vancouver and Seattle comparison, or check your connection and expand a timing bar to inspect each request. Save two labelled runs to compare endpoint medians. A foreign answering centre identifies the edge that replied. The intermediate route remains unknown. Full client addresses stay hidden unless revealed."
     },
     "task_label": "Cloudflare Edge Location and Latency Check"
   },
