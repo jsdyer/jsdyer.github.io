@@ -1,0 +1,71 @@
+.frame{max-width:1140px}
+main{padding-bottom:2rem;overflow-wrap:anywhere}
+.art{position:absolute;pointer-events:none}
+.detour-intro{padding:clamp(1.4rem,4vw,3rem) 0 1.3rem}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.5rem,6vw,4.9rem);line-height:1;letter-spacing:-.055em;margin:.16em 0 .2em}
+h2{font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.12;letter-spacing:-.04em}
+h3{font-size:clamp(1.25rem,2vw,1.55rem);line-height:1.22;letter-spacing:-.02em;margin:.55rem 0}
+p{max-width:65ch}
+.label{font:600 .78rem/1.5 var(--mono);color:var(--muted)}
+.jumps,.proof,.stepper,.end{display:flex;flex-wrap:wrap;gap:.8rem 1.35rem;align-items:center}
+.jumps a,.proof a,.end a{font-weight:650}
+.route,#surprise,.oddity{border:1px solid var(--rule);border-radius:.8rem;background:var(--card);overflow:hidden}
+.route,#surprise{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,2fr);margin:1.45rem 0}
+.route,#surprise,#weird{scroll-margin-block-start:1rem}
+.cover{background:#183344;color:#fff5dd}
+#travel .cover{background:#164b42}
+#day .cover{background:#262845}
+.cover svg{display:block;width:100%}
+.cover div,.journey,#surprise{padding:clamp(1rem,2.5vw,1.65rem)}
+.cover p,#weird>p,#pool{margin-top:.5rem}
+.journey ol{list-style:none;padding:0;margin:0}
+.stop+.stop{margin-top:1.4rem}
+.finding,.answer>p:first-child{margin:.9rem 0;padding-left:.85rem;border-left:.22rem solid #bc864b;font-weight:550}
+.proof{font-size:.93rem}
+.stepper{gap:.55rem;margin-top:1.4rem}
+.stepper[hidden],button[hidden]{display:none}
+button{cursor:pointer;min-height:44px}
+.stepper button,#shuffle{border-radius:.4rem;padding:.55rem .92rem;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700}
+.stepper .back{background:transparent;color:var(--ink)}
+button:disabled{opacity:.55;cursor:default}
+button:hover:not(:disabled){text-decoration:underline;text-underline-offset:.18em}
+#weird{padding-top:1.3rem}
+.oddities{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:1rem;margin-top:1.25rem}
+.oddity{padding:1.2rem}
+.oddity h3{font-size:1.12rem;margin:.3rem 0 0}
+.turn{font:inherit;letter-spacing:inherit;display:flex;justify-content:space-between;align-items:center;gap:.9rem;background:none;color:inherit;border:0;padding:0;width:100%;text-align:left}
+.turn::after{content:"+";font:400 1.6rem/1 var(--mono)}
+.turn[aria-expanded=true]::after{content:"−"}
+#surprise{gap:1.5rem;align-items:center;margin-block:2rem}
+#shuffle{margin-top:1rem}
+.end{justify-content:space-between}
+@media screen{
+ .folded{display:none}
+ .stop+.stop{margin-top:0}
+ .oddity .turn{font-size:1.12rem;line-height:1.3}
+ .stop h3:focus-visible{outline:2px solid var(--accent);outline-offset:.15rem}
+ [data-mode=classic] :is(.route,#surprise,.oddity,.stepper button,#shuffle){border-radius:0;box-shadow:var(--outset)}
+ [data-mode=classic] :is(.stepper button,#shuffle){color:#13142a;background:var(--chrome)}
+ [data-mode=classic] .cover div{background:var(--bar)}
+}
+@media screen and (max-width:680px){
+ .route,.oddities,#surprise{grid-template-columns:minmax(0,1fr)}
+ .cover{display:grid;grid-template-columns:minmax(70px,30%) minmax(0,1fr);align-items:center}
+ .cover div{padding:.9rem}
+ .cover h2{font-size:1.25rem}
+ .cover p{font-size:.9rem}
+ .jumps{gap:.65rem 1.2rem}
+}
+@media print{
+ .route,.oddities,#surprise,.cover{display:block;background:white;color:black;border:0;overflow:visible}
+ .route,.oddity,#surprise,.journey,.cover div{padding:0}
+ .cover svg,.end,.stepper{display:none}
+ .stop,.oddity,#surprise{break-inside:avoid;margin-block:1rem}
+ .cover{break-after:avoid}
+ .proof .record{display:none}
+ .proof .evidence::after{content:" · https://coolcode.ca" attr(href)}
+ h1{font-size:24pt}
+ h2{font-size:18pt}
+ h3{font-size:14pt}
+}

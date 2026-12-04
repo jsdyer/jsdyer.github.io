@@ -200,3 +200,14 @@ Test the editor and viewer with the normal browser suite, which intercepts all
 writes. Test the deployed service with a disposable design in two independent
 browser profiles, then delete that test design. Keep the preview out of public
 menus and sitemaps until launch.
+
+## Jeffrey’s desk
+
+All personal drafts, reading trails and the illustrated postcard maker live in the unlisted preview. Anyone with the URL can read them. Keep private correspondence, individual senders and internal identifiers out of the published files. The public homepage and independent tool pages retain their existing copy.
+
+- Edit the tagline, short GitHub introduction, camping story, selected tools and dated workbench notes in `data/preview-personal.json`. Give the latest note a short optional `teaser`. Pick links use catalogue IDs and existing example paths. The small portrait is a local copy of Jeffrey’s public GitHub avatar in `v2/assets/jeffrey.png`. Update that file to change it without contacting GitHub on each visit.
+- Edit the thank-you letter and technology credits in `templates/personal-thanks.html`. Describe concrete help and link to public work.
+- Add a short, specific invitation by tool ID in `data/personal-tool-notes.json`. Other V2 cards use an opening from the existing guide or description. Expand **About this tool** for more context, available source dates, code and corrections. A recorded date alone does not guarantee that a feed is currently working.
+- Choose trails and oddities in `scripts/personal_detours.py` using existing fact IDs. The random choice and `/v2/fact-postcards/` use reviewed findings from the facts library. Keep the archival photo editor at `/v2/postcards/` separate. The illustrated card maker exports locally and the visitor sends their own card.
+
+Run the usual offline build and browser checks in AGENTS.md. Inspect the V2 homepage in all three modes, follow the credits and record links, and save and print a sample card. The existing hub Pages workflow publishes these preview paths. Keep them out of public navigation, feeds and sitemaps until launch.

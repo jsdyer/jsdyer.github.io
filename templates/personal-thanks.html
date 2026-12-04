@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f7f1">
+  <title>Thanks for helping me build CoolCode · Preview</title>
+  <meta name="description" content="A few people behind the public records, the questions they helped answer, and a look at how CoolCode.ca is made.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="./thanks.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the thank-you note</a>
+<div class="frame">
+  <header class="mast">
+    <a class="brand" href="../"><span class="shell-mark" aria-hidden="true">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+    <nav aria-label="Preview"><a href="../">V2 home</a><a href="#built">How it’s made</a></nav>
+  </header>
+  <main id="main">
+    <div class="letter">
+      <div>
+        <p class="eyebrow">A note from Jeffrey · Unlisted preview</p>
+        <h1>Thanks for <em>writing back.</em></h1>
+        <p>Where does a building permit go when it disappears from a website? Sometimes the only way to find out is to ask the person who looks after the records.</p>
+        <p>To everyone who took the time to answer one of my odd questions, fix a problem or point me to a better source, thank you.</p>
+        <p class="signature">Jeffrey Dyer</p>
+      </div>
+      <svg class="post" viewBox="0 0 220 165" aria-hidden="true">
+        <g transform="rotate(-9 110 82)">
+          <rect x="20" y="41" width="164" height="109" rx="5" fill="#203e3e" opacity=".16"/>
+          <rect x="16" y="35" width="164" height="109" rx="5" fill="#f7dd9d" stroke="#2c5349" stroke-width="2"/>
+          <path d="M17 140 94 78q4-4 9 0l76 62" fill="#f4ce77" stroke="#92612c" stroke-width="2"/>
+          <path d="m18 37 74 63q6 5 12 0l74-63" fill="#fff0c7" stroke="#92612c" stroke-width="2"/>
+        </g>
+        <g transform="rotate(12 168 43)">
+          <rect x="141" y="12" width="54" height="61" fill="#fffce8" stroke="#fffce8" stroke-width="6" stroke-dasharray="4 3"/>
+          <rect x="145" y="16" width="46" height="53" fill="#23706b"/>
+          <circle cx="168" cy="42" r="16" fill="#fee8b2"/>
+          <path d="M159 41c-3-8 6-11 9-4 4-7 13-4 9 4-1 3-6 8-9 10-3-2-8-7-9-10Z" fill="#b5392d"/>
+        </g>
+      </svg>
+    </div>
+    <section aria-labelledby="replies">
+      <h2 id="replies">A few replies that helped</h2>
+      <div class="credits">
+        <article>
+          <h3>Township of Langley</h3>
+          <p>Staff explained that completed permits drop off the activity page. That’s why the date on a saved permit list matters.</p>
+          <a href="/langleychanges/">Look up a Langley permit</a>
+        </article>
+        <article>
+          <h3>Library of Congress</h3>
+          <p>A newspaper search worked from my computer and failed from the website. The Computational Data Services team updated an access rule after I sent examples.</p>
+          <a href="/oldnews-oddities/">Explore old newspaper stories</a>
+        </article>
+        <article>
+          <h3>Canada’s Open Government team</h3>
+          <p>The team explained why a search can turn up a summary of an access request even when you still have to ask the institution for the documents.</p>
+          <a href="/atip/">Find a completed request</a>
+        </article>
+        <article>
+          <h3>Measurement Lab</h3>
+          <p>The team helped me access its public internet measurements through BigQuery. Those measurements give a single speed test some local context.</p>
+          <a href="/lastmilepercentile/">Compare a connection</a>
+        </article>
+        <article>
+          <h3>Toronto Internet Exchange</h3>
+          <p>TorIX helped me understand what a participant listing can tell you. Knowing who connects at an exchange still leaves open how much traffic each network carries.</p>
+          <a href="/ix-ledger/">Explore Canadian exchanges</a>
+        </article>
+        <article>
+          <h3>Commission for Complaints for Telecom-television Services</h3>
+          <p>The CCTS team pointed me to its annual and mid-year reports and explained how to credit its data.</p>
+          <a href="/ccts-ledger/">Compare complaint reports</a>
+        </article>
+      </div>
+    </section>
+    <section class="note" aria-labelledby="records">
+      <h2 id="records">Someone had to take the reading</h2>
+      <p>The <a href="/facts/try/lake/">Chocolate Lake story</a> starts with two trips out on the water, two summers apart. Thanks to the volunteers and staff behind Halifax LakeWatchers and to everyone doing that patient work in other communities.</p>
+      <p>From <a href="/facts/try/sunlight/">NASA’s sunlight estimates</a> to <a href="/facts/try/votes/">Elections Canada’s riding totals</a>, you can follow each story back to its source. The <a href="/datasets/">dataset directory</a> lists more contributors and the records they publish.</p>
+    </section>
+    <section class="note" aria-labelledby="built">
+      <h2 id="built">How I put CoolCode together</h2>
+      <dl>
+        <dt>At the workbench</dt>
+        <dd>Python scripts collect and check records. HTML and CSS put them on the page. JavaScript lets you change a chart or even <a href="/facts/try/sunlight/">play a year of sunlight</a>.</dd>
+        <dt>Before a change goes live</dt>
+        <dd>GitHub keeps the <a href="https://github.com/jsdyer/jsdyer.github.io">site code and change history</a>. GitHub Actions runs checks, including browser tests with <a href="https://github.com/microsoft/playwright">Playwright</a>.</dd>
+        <dt>On the web</dt>
+        <dd>GitHub Pages serves the site. Cloudflare Workers handle a few jobs that need a server, including the <a href="/about/">page counter</a>. Many tools run entirely in your browser once their files load.</dd>
+      </dl>
+    </section>
+    <aside class="note">
+      <h2>Did I miss someone?</h2>
+      <p>CoolCode is independent. I’m responsible for what appears here. If a credit is missing or I’ve misunderstood a record, <a href="/report/">send me the page and what needs fixing</a>.</p>
+    </aside>
+  </main>
+  <footer><a href="../">Back to the preview</a><a href="/directory/">Canadian Data &amp; Community Directory</a><a href="#main">Back to top ↑</a></footer>
+</div>
+</body>
+</html>

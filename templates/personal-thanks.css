@@ -1,0 +1,45 @@
+main { max-width:62rem; margin:auto; padding-bottom:2rem; line-height:1.6; overflow-wrap:anywhere }
+.letter { display:grid; grid-template-columns:minmax(0,1fr) 22%; gap:4%; align-items:center; padding:clamp(1.6rem,5vw,4rem) 0 1rem }
+.letter p { max-width:62ch; font-size:1.12rem }
+.letter .eyebrow { font:650 .76rem/1.5 var(--mono); color:var(--muted); letter-spacing:.06em; text-transform:uppercase }
+.post { width:100%; height:auto }
+h1 { margin:.18em 0 .33em; font:650 clamp(2.7rem,6vw,5.2rem)/1.02 var(--body); letter-spacing:-.06em }
+h1 em,.letter .signature { font:italic 400 1.1em/1.06 var(--display); color:var(--accent,#356047); letter-spacing:-.015em }
+.letter .signature { font-size:2rem; margin:.7em 0 }
+main section,main aside { border-top:1px solid var(--rule); padding:1.7rem 0 }
+h2 { margin:0 0 .75em; font-size:clamp(1.45rem,3vw,2rem); line-height:1.15; letter-spacing:-.035em }
+.credits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.6rem 3rem }
+h3 { font-size:1.15rem; line-height:1.23; margin:0 }
+.credits p { margin:.5rem 0 }
+.credits a,dt { font-weight:650 }
+.note p { max-width:73ch; margin:.6em 0 }
+dl { display:grid; grid-template-columns:12rem minmax(0,64ch); gap:1rem 2rem; margin:0 }
+dd { margin:0 }
+footer { display:flex; flex-wrap:wrap; gap:.8rem 1.5rem; justify-content:space-between; padding:1rem 0 2rem; border-top:1px solid var(--rule) }
+@media screen {
+  [data-mode=classic] :is(h1,h1 em,.signature) { font-family:var(--body); font-style:normal; color:inherit; letter-spacing:normal }
+  [data-mode=classic] h1 { font-size:2rem }
+  [data-mode=classic] .credits article { background:white; color:#131525; padding:1rem; box-shadow:var(--inset) }
+}
+@media (max-width:700px) {
+  .credits,dl,.letter { display:block }
+  .post { display:none }
+  .credits article+article,dt:not(:first-child) { margin-top:1.5rem }
+  .mast { flex-wrap:wrap }
+}
+@media print {
+  .post,.eyebrow { display:none }
+  .letter { display:block; padding:0 }
+  .letter p,.letter .signature { font:inherit; margin:.25em 0 }
+  h1,h1 em { font:bold 18pt/1.1 Arial,sans-serif; color:inherit; letter-spacing:normal }
+  h2 { font-size:14pt; break-after:avoid }
+  h3 { font-size:11pt }
+  main section,main aside { padding:.6rem 0 }
+  .credits { display:block }
+  .credits article { break-inside:avoid; margin:.7rem 0 }
+  .credits p { margin:0 }
+  .note { break-inside:avoid }
+  dd a[data-paper-url]::after { content:" (" attr(data-paper-url) ")"; display:inline }
+  dl { display:block }
+  dt { margin-top:.5rem; break-after:avoid }
+}

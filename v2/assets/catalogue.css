@@ -49,3 +49,11 @@
   .dir-mode button { padding-inline: .66rem; }
   .dir-pager { justify-content: flex-start; }
 }
+
+.dir-notes { margin-top:.3rem; font-size:.86rem; overflow-wrap:anywhere }
+.dir-notes summary { width:fit-content; padding:.48rem .2rem .48rem 0; cursor:pointer; font-weight:600 }
+.dir-notes summary:hover { text-decoration:underline; text-underline-offset:.18em }
+.dir-card .dir-notes p { margin-bottom:.5rem; font-size:inherit }
+.dir-notes small { display:block; font-size:.82rem; color:var(--dir-muted); margin:.2rem 0 }
+.dir-notes div { display:flex; flex-wrap:wrap; gap:.2rem 1rem }
+.dir-notes a { padding:.4rem 0; color:inherit; text-decoration:underline; text-underline-offset:.2em }

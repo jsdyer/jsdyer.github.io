@@ -21,7 +21,7 @@
   const entries = tools.map((tool, order) => {
     const name = clean(tool.name);
     const task = clean(tool.task);
-    const terms = clean([tool.id, tool.tags, topics[tool.topic], tool.description,
+    const terms = clean([tool.id, tool.tags, topics[tool.topic], tool.description, tool.intro,
       tool.requires || "", ...(tool.examples || []).map(([title]) => title)].join(" "));
     return {tool, order, name, task, id: clean(tool.id), haystack: [name, task, terms].join(" ")};
   });
@@ -45,7 +45,7 @@
     if (installView) category.append(document.createTextNode(" · Install yourself"));
     const title = element("h3");
     title.append(link(tool.name, installView ? tool.install : tool.url));
-    item.append(category, title, element("p", tool.description));
+    item.append(category, title, element("p", tool.intro));
     if (installView && tool.requires) item.append(element("small", tool.requires, "dir-requires"));
     if (!installView && terms.length && tool.examples) {
       const example = tool.examples.map(([label, url]) => ({label, url,
@@ -62,6 +62,19 @@
       install.append(link("Installation guide", tool.install));
       item.append(install);
     }
+    const notes = element("details", "", "dir-notes");
+    notes.append(element("summary", "About this tool"));
+    const inputs = installView && tool.installedInputs || tool.inputs;
+    for (const line of new Set([tool.description, inputs])) {
+      if (line !== tool.intro) notes.append(element("p", line));
+    }
+    if (!installView) {
+      for (const date of tool.dates || []) notes.append(element("small", date));
+    }
+    const links = element("div");
+    links.append(link("Source code", tool.code), link("Report a problem", tool.feedback));
+    notes.append(links);
+    item.append(notes);
     return item;
   }
   function render() {

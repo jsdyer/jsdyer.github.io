@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f7f7f1">
+<title>Rabbit holes and the weird shelf · CoolCode preview</title>
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/home.css"><link rel="stylesheet" href="./detours.css">
+<script defer src="./detours.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to the trails</a>
+<div class="frame">
+<header class="mast"><a class="brand" href="../">CoolCode.ca</a>
+<nav aria-label="Preview"><a href="../">V2 home</a><a href="#weird">The weird shelf</a><a href="#surprise">Surprise me</a></nav></header>
+<main id="main">
+<svg class="art" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <g id="art-halifax">
+  <path fill="#f2b18d" d="M0 0h300v118H0z"/><circle cx="210" cy="51" r="33" fill="#fff0bd"/>
+  <path fill="#446275" d="M0 85 68 59l80 35 100-22 52-17v63H0"/>
+  <path fill="#24526a" d="M0 82h300v36H0z"/><path stroke="#fce9ba" d="M188 88h42m-34 6h37m-22 8h10m-49 6h15"/>
+  <path fill="#182f41" d="M0 79 50 71l67 16 48 31H0z"/><path fill="#fff9df" d="m58 80 9-50h23l10 50z"/>
+  <path fill="#aa3935" d="M64 41h28l2 13H62zM60 69h38l2 11H58z"/>
+  <path fill="#192e40" d="M62 28h33v5H62zM65 16h27v13H65zM61 16l18-12 17 12zM75 68h7v12h-7z"/>
+  <path fill="#ffed9c" d="M69 19h7v7h-7zm11 0h8v7h-8z"/><path fill="#fff7c4" opacity=".65" d="M90 22 300 0v28z"/>
+ </g>
+ <g id="art-travel">
+  <path fill="#99cbb6" d="M0 0h300v118H0z"/>
+  <g fill="none" stroke="#29756b" stroke-width="2" opacity=".5"><path id="curve" d="M-16 96Q62-55 101 38t95 10T330 19"/><use href="#curve" y="9"/><use href="#curve" y="18"/><use href="#curve" y="27"/><use href="#curve" y="36"/><use href="#curve" y="45"/><use href="#curve" y="54"/></g>
+  <g transform="rotate(-11 145 60)">
+   <rect x="74" y="20" width="150" height="84" fill="#10483e" opacity=".4"/><rect x="70" y="16" width="150" height="84" fill="#fff5d2"/>
+   <path stroke="#42615a" stroke-width="2" d="M105 59h72m-72 10h57m-57 10h39M81 29h34m-34 6h24"/>
+   <rect x="186" y="22" width="25" height="29" fill="#c95338" stroke="#fff" stroke-width="3" stroke-dasharray="2 2"/>
+   <circle cx="177" cy="38" r="14" fill="none" stroke="#31514b"/><path stroke="#31514b" d="M174 34h34m-34 5h34m-34 5h34"/>
+  </g>
+ </g>
+ <g id="art-day">
+  <path fill="#262845" d="M0 0h300v118H0z"/>
+  <g fill="#fff3cc"><circle cx="44" cy="26" r="2"/><circle cx="130" cy="19" r="2"/><circle cx="51" cy="101" r="1.5"/><circle cx="273" cy="45" r="2"/><circle cx="150" cy="93" r="2"/><path d="m237 67 2 10 10 2-10 2-2 10-2-10-10-2 10-2zM88 15l1 6 6 1-6 1-1 6-1-6-6-1 6-1z"/></g>
+  <circle cx="157" cy="57" r="31" fill="#ffb347"/><circle cx="157" cy="57" r="24" fill="#ffdd7f"/>
+  <ellipse cx="157" cy="57" rx="112" ry="27" transform="rotate(-23 157 57)" fill="none" stroke="#d8ccf5" stroke-width="1.6"/>
+  <circle cx="91" cy="61" r="12" fill="#8edccd"/><path fill="#438692" d="M86 50a12 12 0 0 0 9 22q-10-7-9-22"/>
+ </g>
+ </defs>
+</svg>
+<div class="detour-intro"><p class="label">A few good detours · V2 preview</p>
+<h1>Down the rabbit hole</h1><p>Start with one question. See where the next one takes you.</p></div>
+<nav class="jumps" aria-label="Choose a trail">{{JUMPS}}</nav>
+{{ROUTES}}
+<section id="weird"><h2>The weird shelf</h2><p>A place for records that make you look twice. Pick a question to turn it over.</p>
+<div class="oddities">{{SHELF}}</div></section>
+<section id="surprise" data-draw="./{{DRAW}}"><div><h2>Take me somewhere interesting</h2>
+<p id="pool">A lucky dip into {{COUNT}} findings from across CoolCode.</p>
+<button type="button" id="shuffle" hidden>Surprise me →</button></div>
+<div id="pick" aria-live="polite" aria-atomic="true">{{FIRST}}</div></section>
+<p class="end"><a href="#top">Back to the trails ↑</a><a href="/facts/">Browse the facts</a><a href="/facts/try/">The Curiosity Cabinet</a></p>
+</main>
+</div>
+</body></html>

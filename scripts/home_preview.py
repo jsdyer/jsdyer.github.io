@@ -1,6 +1,8 @@
 """Build the portable preview directory from CoolCode's existing public catalogue."""
 from hashlib import sha256
+from directory_notes import context, read_notes, static_details
 import curiosity
+import personal_preview, personal_thanks, personal_detours, personal_postcards
 import json
 import re
 from html import escape
@@ -76,13 +78,14 @@ def absolute(path, base=ORIGIN):
     return url
 
 
-def extract(item):
+def extract(item, note=None):
     page = absolute(item["url"])
     result = {
         "id": item["id"], "name": item["title"], "topic": item["category"], "url": page,
         "description": item["description"], "task": item.get("task_label", ""),
         "tags": " ".join(item["tags"]), "browser": item["access"] == "browser",
     }
+    result.update(context(item, note))
     if item["access"] == "install" or item.get("install_url"):
         result["install"] = absolute(item.get("install_url") or item["url"])
         result["requires"] = item.get("requirements", "")
@@ -95,11 +98,12 @@ def initial_card(item, topics):
     topic = topics[item["topic"]]
     return f'''<li class="dir-card"><span class="dir-topic">{escape(topic)}</span>
 <h3><a href="{escape(item["url"],quote=True)}">{escape(item["name"])}</a></h3>
-<p>{escape(item["description"])}</p></li>'''
+<p>{escape(item["intro"])}</p>{static_details(item)}</li>'''
 
 
 def write_home_preview(stage, root, categories, catalogue):
-    tools = [extract(item) for item in catalogue]
+    notes = read_notes(root, catalogue)
+    tools = [extract(item, notes.get(item["id"])) for item in catalogue]
     topics = {item["id"]: item["title"] for item in categories}
     ordered = sorted(tools, key=lambda t: (FIRST.index(t["id"]) if t["id"] in FIRST else len(FIRST),
                                            t["name"].casefold(), t["id"]))
@@ -144,6 +148,9 @@ def write_home_preview(stage, root, categories, catalogue):
                       f'<span class="visual-text"><small>{escape(item.action)}</small>'
                       f'<strong>{escape(item.title)}</strong></span></a>')
     page = page.replace("{{CABINET}}", "".join(covers))
+
+    for key, value in personal_preview.build(root, preview, catalogue, save_versioned).items():
+        page = page.replace("{{" + key + "}}", value)
 
     write_community(preview, root, tools, EXHIBITS, save_versioned)
 
@@ -213,4 +220,6 @@ def write_home_preview(stage, root, categories, catalogue):
         html = re.sub(r'(<section id="dd-([a-z]+)" role="tabpanel" aria-labelledby="dd-tab-\2")(?: hidden)?>',
                       show_route, html)
         (folder / "index.html").write_text(html, encoding="utf-8")
+    for section in (personal_thanks, personal_detours, personal_postcards):
+        section.write(stage, root)
     add_preview_controls(preview, root, save_versioned)

@@ -19,6 +19,9 @@ from modes_browser import check_modes
 from retro_browser import check_retro
 from facts_browser import check_facts
 from curiosity_browser import check_curiosity
+from personal_browser import check_personal
+from detours_browser import check_detours
+from postcards_maker_browser import check_fact_postcards
 from featured_browser import check_featured
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
@@ -181,6 +184,9 @@ def main():
             context.close()
             check_featured(browser, url)
             check_home_preview(browser, url)
+            check_personal(browser, url)
+            check_detours(browser, url)
+            check_fact_postcards(browser, url)
             check_community(browser, url)
             check_webring(browser, url)
             check_indie(browser, url)

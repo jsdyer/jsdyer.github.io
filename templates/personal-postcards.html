@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f7f7f1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Make a fact postcard · CoolCode.ca</title>
+  <link rel="icon" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/home.css">
+  <link rel="stylesheet" href="./make.css">
+  <script defer src="./make.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the postcard</a>
+<div class="frame">
+  <header class="mast">
+    <a class="brand" href="../"><span class="shell-mark" aria-hidden="true">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+    <nav aria-label="Preview"><a href="../">V2 home</a><a href="../postcards/">Picture postcards</a><a href="/facts/">All facts</a></nav>
+  </header>
+  <main id="main">
+    <div class="pc-intro"><p class="eyebrow">Unlisted preview · Fact postcards</p>
+      <h1>Send a little <em>curiosity</em></h1>
+      <p>Pick a discovery, choose a scene and sign your postcard. The source travels with it.</p>
+    </div>
+    <noscript><p>The postcard maker needs JavaScript. Here’s one discovery you can share.</p>
+      <p>{{EXAMPLE}} <a href="{{PROOF}}">Check the evidence</a></p></noscript>
+    <div class="pc-desk" id="pc-desk" hidden>
+      <div class="pc-view">
+        <canvas id="pc-card" role="img" width="1800" height="1200" aria-label="Fact postcard"></canvas>
+        <div class="pc-actions">
+          <button id="pc-save" type="button">Save PNG</button>
+          <button type="button" data-print>Print 6 × 4 in</button>
+          <small>1,800 × 1,200 pixels</small>
+        </div>
+        <p id="pc-status" role="status"></p>
+      </div>
+      <section class="pc-controls" aria-label="Design your postcard">
+        <div class="pc-row"><label for="pc-topic">Subject</label><button id="pc-random" type="button">Surprise me</button></div>
+        <select id="pc-topic"></select>
+        <label for="pc-fact">Discovery</label><select id="pc-fact"></select>
+        <fieldset id="pc-scene"><legend>Illustration</legend></fieldset>
+        <label for="pc-note">Your note <small>Optional · 96 characters</small></label>
+        <input id="pc-note" maxlength="96" autocomplete="off" placeholder="Thought you’d enjoy this! — J.">
+        <p>Your note stays in this tab until you save or print. Send the finished card yourself.</p>
+        <a id="pc-blank">Link to this design without your note</a>
+      </section>
+      <section class="pc-proof" aria-labelledby="pc-title">
+        <h2 id="pc-title">On this card</h2>
+        <p id="pc-copy" aria-live="polite"></p>
+        <p id="pc-edition"></p>
+        <p class="pc-links"><a id="pc-proof">Check the evidence</a><a id="pc-record">Open the tool record</a><a id="pc-source">Original source</a></p>
+        <p class="pc-fine">The landscapes and stamp are illustrations. They don’t depict a specific location or count as postage. For a physical card, print at actual size and trim along the edge.</p>
+      </section>
+    </div>
+    <script id="pc-data" type="application/json">{{DATA}}</script>
+  </main>
+</div>
+</body>
+</html>

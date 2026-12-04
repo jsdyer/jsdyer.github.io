@@ -23,6 +23,7 @@
   <meta name="description" content="{{META_DESCRIPTION}}">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/home.css">
+  <link rel="stylesheet" href="./assets/personal.css">
   <link rel="stylesheet" href="./assets/desk.css">
   {{EXHIBIT_STYLES}}
 {{VISUAL_STYLE}}
@@ -43,7 +44,7 @@
   <div class="frame">
     <header class="mast">
       <a class="brand" href="#top" aria-label="CoolCode.ca homepage preview"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/v2/community/">Community</a><a href="#around">Around the site</a><a href="/v2/site-map/">Site map</a></nav>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/v2/community/">Community</a><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a><a href="/v2/site-map/">Site map</a></nav>
       <span class="visibility">Unlisted preview</span>
     </header>
     <main id="main">
@@ -51,6 +52,7 @@
         <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">Picture club</a><a href="/v2/webring/">Webring</a><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a></nav></div>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
+          <a class="byline" href="#jeffrey">{{TAGLINE}}</a>
           <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
           <p class="intro" id="experiment-intro">{{INTRO}}</p>
         </div>
@@ -199,6 +201,7 @@
       <div class="conversation"><span>Have a question or an idea?</span>
         <a id="discuss-view" href="/v2/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a>
         <button type="button" data-print>Print visual</button><small>Community preview · Saved in this browser</small></div>
+      {{PERSONAL}}
       <section class="shelf cabinet-preview" aria-labelledby="cabinet-title">
         <div class="shelf-heading"><h2 id="cabinet-title">The Curiosity Cabinet</h2><a href="https://coolcode.ca/facts/try/">Explore →</a></div>
         <div class="visual-row">{{CABINET}}</div>
@@ -209,6 +212,7 @@
 <a class="visual-card" href="https://coolcode.ca/weatherarchive/weather-loom/"><img src="./assets/photos/weatherarchive.webp" alt="" width="480" height="270"><span class="visual-text"><small>Halifax Stanfield · Weather</small><h3>25 winters at one station</h3></span></a>
 <a class="visual-card" href="https://coolcode.ca/prairiegrain/?a=Saskatchewan%2FSaskatoon&amp;b=Saskatchewan%2FMoose+Jaw&amp;year=2024-2025"><img src="./assets/photos/prairiegrain.webp" alt="" width="480" height="270"><span class="visual-text"><small>Saskatchewan · Grain deliveries</small><h3>Saskatoon vs. Moose Jaw</h3></span></a></div>
       </section>
+      {{BENCH}}
       <section class="retro-desk" id="around" aria-labelledby="around-title">
         <h2 id="around-title">Around CoolCode</h2>
         <div class="retro-grid">
@@ -294,7 +298,7 @@
     </main>
     <footer>
       <p><b>CoolCode.ca</b> · An independent Canadian project by Jeffrey Dyer</p>
-      <nav aria-label="Project information"><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="https://coolcode.ca/">Current homepage</a></nav>
+      <nav aria-label="Project information"><a href="/v2/workbench/">Workbench</a><a href="/v2/thanks/">Thanks</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="https://coolcode.ca/">Current homepage</a></nav>
     </footer>
   </div>
 </body>
