@@ -1118,7 +1118,7 @@
   {
     "id": "exploitgraveyard",
     "title": "Exploit Graveyard",
-    "description": "Search Canadian Cyber Centre notices and see which cited vulnerabilities also appear in CISA KEV.",
+    "description": "Follow familiar vulnerabilities from PHP and Linux headlines to Ubuntu package notices, Canadian warnings and CISA evidence of exploitation.",
     "category": "security",
     "tags": [
       "cisa",
@@ -1130,7 +1130,15 @@
       "Canadian Centre for Cyber Security",
       "Cyber Centre",
       "CCCS",
-      "advisories"
+      "advisories",
+      "canada",
+      "cyber centre",
+      "php2shell",
+      "Ubuntu",
+      "Copy Fail",
+      "Dirty Frag",
+      "Log4Shell",
+      "Heartbleed"
     ],
     "icon": "shield-alert",
     "url": "/exploitgraveyard/",
@@ -1156,7 +1164,7 @@
             "unit": "Canadian notices"
           },
           "value": "2026-12-04",
-          "count": 6588
+          "count": 6591
         },
         {
           "url": "https://coolcode.ca/exploitgraveyard/data/kev.json",
@@ -1177,15 +1185,49 @@
       ]
     },
     "readme": {
-      "note": "Open AV25-769 to see the Cyber Centre’s November 18, 2025 Fortinet notice. Expand its cited identifier, CVE-2025-58034, to see CISA’s listing date and the Canadian notices that name the same CVE. Use Patch Signal for the affected-version record and recent FIRST EPSS estimates when reviewing a specific CVE."
+      "note": "Start with php2shell or the Ubuntu IPv4 case. Select your Ubuntu release and open a dated bar for package versions and the original notice. Each case also checks Canadian notices and CISA’s known exploitation catalogue by exact identifier. Continue to Patch Signal for a version review and probability estimates."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Cyber Alerts and Patch References"
+    "task_label": "Trace Cybersecurity Notices and Ubuntu Updates",
+    "result_directory": {
+      "path": "cases/",
+      "title": "Explore familiar vulnerabilities by name"
+    },
+    "use_cases": [
+      {
+        "path": "cases/php2shell/",
+        "title": "PHP · php2shell · notices and exploitation evidence"
+      },
+      {
+        "path": "cases/linux-ipv4/",
+        "title": "Linux · Ubuntu and the IPv4 fix · notices and exploitation evidence"
+      },
+      {
+        "path": "cases/copy-fail/",
+        "title": "Copy Fail · notices and exploitation evidence"
+      },
+      {
+        "path": "cases/dirty-frag/",
+        "title": "Dirty Frag · notices and exploitation evidence"
+      },
+      {
+        "path": "cases/log4shell/",
+        "title": "Log4Shell · notices and exploitation evidence"
+      },
+      {
+        "path": "cases/heartbleed/",
+        "title": "Heartbleed · notices and exploitation evidence"
+      },
+      {
+        "path": "cases/xz-utils/",
+        "title": "XZ Utils backdoor · notices and exploitation evidence"
+      }
+    ]
   },
   {
     "id": "patchsignal",
     "title": "Patch Signal",
-    "description": "Review a CVE shortlist against CISA KEV, track patch decisions and export a remediation worksheet.",
+    "description": "Compare familiar vulnerabilities by known exploitation and daily probability estimates, check versions and try a patch review worksheet.",
     "category": "security",
     "tags": [
       "cisa",
@@ -1198,7 +1240,11 @@
       "vulnerability",
       "remediation",
       "patch worksheet",
-      "vendor advisories"
+      "vendor advisories",
+      "php2shell",
+      "Linux",
+      "Log4Shell",
+      "Ubuntu"
     ],
     "icon": "crosshair",
     "url": "/patchsignal/",
@@ -1245,16 +1291,21 @@
       ]
     },
     "readme": {
-      "note": "Match up to 250 distinct CVEs against the saved CISA catalogue, record which updates need review and export the full worksheet as CSV. Review statuses stay in this tab. Open a CVE individually for affected-version records and FIRST EPSS estimates."
+      "note": "Pick php2shell to compare both identifiers. The saved cards show known exploitation and a dated 30-day estimate. Open a live lookup for affected versions, or follow the notice history in Exploit Graveyard. Try the sample worksheet to review several bugs and export decisions."
     },
     "sync_manifest": true,
     "task_label": "CVE Patch and Advisory Checker",
     "use_cases": [
       {
+        "path": "compare/",
+        "title": "Compare daily exploitation estimates for familiar vulnerabilities"
+      },
+      {
         "path": "patch-review/",
         "title": "CVE patch review worksheet and vendor update guides"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "fraudpulse",
@@ -3046,7 +3097,7 @@
   {
     "id": "trailglass",
     "title": "Trailglass",
-    "description": "Explore trails and cycling routes in Vancouver, the Township of Langley, Toronto and Halifax. Inspect a private GPX track or download a mapped segment.",
+    "description": "Explore nine Canadian municipal trail and cycling maps. Search a map area, compare surfaces, download a segment or inspect a private GPX track.",
     "category": "places",
     "tags": [
       "langley",
@@ -3063,7 +3114,13 @@
       "DriveBC",
       "trail conditions",
       "toronto",
-      "ontario"
+      "ontario",
+      "Surrey",
+      "Saanich",
+      "Hamilton",
+      "Kitchener",
+      "Waterloo",
+      "British Columbia"
     ],
     "icon": "bike",
     "url": "/trailglass/",
@@ -3072,7 +3129,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Municipal maps for four areas. BC riding conditions and optional terrain estimates load on request. GPX files stay in the browser.",
+      "detail": "Municipal maps for nine areas in BC, Ontario and Nova Scotia. BC riding conditions and optional terrain estimates load on request. GPX files stay in the browser.",
       "probes": [
         {
           "url": "https://coolcode.ca/trailglass/data/status.json",
@@ -3089,16 +3146,46 @@
             "measure": "sum",
             "field": "segments"
           },
-          "count": 7820
+          "count": 24689
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Try Martin Goodman in Toronto and filter to multi-use trails. Select a municipal segment or open a local GPX to inspect distance, recorded elevations and steep sections. You can explicitly send up to 100 sampled coordinates for a separate Open-Meteo terrain profile. The roughly 90 m terrain model does not replace recorded elevations and can miss bridges, tunnels and small climbs. For BC riding regions, **Before you ride** loads recent ECCC station precipitation, dated regional forecasts and DriveBC road events. Trailforks status and report widgets load separately when requested."
+      "note": "Browse nine municipal guides for example segments. Try Bear Creek Park in Surrey, Red Hill Valley in Hamilton or Iron Horse in Kitchener. In Saanich, choose a surface, zoom to a neighbourhood and select **Search this map area**. Waterloo adds cycling streets such as Keats Way. Try Martin Goodman in Toronto and filter to multi-use trails. Select a municipal segment or open a local GPX to inspect distance, recorded elevations and steep sections. You can explicitly send up to 100 sampled coordinates for a separate Open-Meteo terrain profile. The roughly 90 m terrain model does not replace recorded elevations and can miss bridges, tunnels and small climbs. For BC riding regions, **Before you ride** loads recent ECCC station precipitation, dated regional forecasts and DriveBC road events. Trailforks status and report widgets load separately when requested."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Trail and Cycling Maps and GPX Route Viewer"
+    "task_label": "Canadian Trail and Cycling Maps and GPX Route Viewer",
+    "result_directory": {
+      "path": "areas/",
+      "title": "Municipal trail and cycling maps"
+    },
+    "use_cases": [
+      {
+        "path": "areas/surrey/",
+        "title": "Explore mapped paths in Surrey"
+      },
+      {
+        "path": "areas/saanich/",
+        "title": "Explore mapped paths in Saanich"
+      },
+      {
+        "path": "areas/hamilton/",
+        "title": "Explore mapped paths in Hamilton"
+      },
+      {
+        "path": "areas/kitchener/",
+        "title": "Explore mapped paths in Kitchener"
+      },
+      {
+        "path": "areas/waterloo/",
+        "title": "Explore mapped paths in Waterloo"
+      },
+      {
+        "path": "areas/langley/",
+        "title": "Explore mapped paths in Langley"
+      }
+    ]
   },
   {
     "id": "weatherarchive",
@@ -8746,14 +8833,18 @@
   {
     "id": "toxic-ground",
     "title": "Toxic Ground",
-    "description": "Trace the investigation of a recorded site. Compare its contaminants, annual expenditures and highest completed management step across fiscal years.",
+    "description": "Explore federal contaminated sites across all ten provinces and three territories. Map records and compare reported spending, contaminants and cleanup steps by fiscal year.",
     "category": "places",
     "tags": [
       "environment",
       "contaminated sites",
       "expenditures",
       "BC",
-      "Nova Scotia"
+      "Nova Scotia",
+      "Canada",
+      "remediation",
+      "groundwater",
+      "federal inventory"
     ],
     "icon": "layers",
     "url": "/toxic-ground/",
@@ -8762,7 +8853,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The Federal Contaminated Sites Inventory reports site status, contaminants, fiscal expenditures and management steps in BC and Nova Scotia.",
+      "detail": "The Federal Contaminated Sites Inventory supplies records with a Canadian province or territory, including site status, contaminants, annual expenditures and management steps.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -8777,28 +8868,55 @@
             ],
             "unit": "sites"
           },
-          "value": "2026-12-02",
-          "count": 6670
+          "value": "2026-12-04",
+          "count": 24277
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Halifax for Willow Park (4327) - TEME North Site. Its fiscal rows let you compare remediation spending with the highest completed step. Use the federal site ID to revisit the same entry after a source update."
+      "note": "Open Port Hope to see how spending changed while the reported management step stayed the same. At Giant Mine in Yellowknife, compare the recorded contaminants by medium. Choose a regional guide for local examples or search all of Canada. The annual chart combines reporting organizations and the table preserves their individual rows."
     },
-    "task_label": "Federal Contaminated Site Spending and Cleanup History"
+    "task_label": "Federal Contaminated Site Spending and Cleanup History",
+    "use_cases": [
+      {
+        "path": "regions/bc/",
+        "title": "Explore federal contaminated sites in British Columbia"
+      },
+      {
+        "path": "regions/ns/",
+        "title": "Explore federal contaminated sites in Nova Scotia"
+      },
+      {
+        "path": "regions/nt/",
+        "title": "Explore federal contaminated sites in the Northwest Territories"
+      },
+      {
+        "path": "regions/on/",
+        "title": "Explore federal contaminated sites in Ontario"
+      },
+      {
+        "path": "regions/yt/",
+        "title": "Explore federal contaminated sites in Yukon"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "surplus-crown",
     "title": "Surplus Crown",
-    "description": "Follow federal sale listings, land identified for housing and Nova Scotia’s recorded land disposals. See which source supports each status and price.",
+    "description": "Chart Nova Scotia land disposals and contract prices by fiscal year. Track federal sale listings and housing land-bank stages across saved checks, then open individual records.",
     "category": "places",
     "tags": [
       "surplus",
       "land bank",
       "property disposal",
       "real estate",
-      "Nova Scotia"
+      "Nova Scotia",
+      "contract prices",
+      "land sales",
+      "fiscal year",
+      "public land"
     ],
     "icon": "building-2",
     "url": "/surplus-crown/",
@@ -8829,9 +8947,16 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Upper Tantallon to compare the Nova Scotia disposal files and the contract prices recorded for different parcels. Choose Federal sale listing to see asking prices separately. Provincial files have no parcel coordinates."
+      "note": "Open Public land over time and select a Nova Scotia fiscal year to inspect the files behind each bar. Compare disposal counts, median prices and $1 entries, or narrow the chart to a location such as Halifax. Federal charts use dates when we checked the files. A listing that disappears has no confirmed sale outcome."
     },
-    "task_label": "Surplus Federal Property and Land Sales"
+    "task_label": "Public Land Sales, Listings and Price History",
+    "use_cases": [
+      {
+        "path": "trends/",
+        "title": "Chart Nova Scotia land disposals and federal property listings over time"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "cloud-ledger",
@@ -11961,7 +12086,7 @@
   {
     "id": "malwarelineage",
     "title": "Malware Lineage",
-    "description": "Compare historical malware family labels, unique file fingerprints and provider observations across dated URLhaus and MalwareBazaar captures.",
+    "description": "Explore malware history from 1988 onward, compare MITRE software names and see when two provider labels share file fingerprints.",
     "category": "security",
     "tags": [
       "malware",
@@ -11971,7 +12096,10 @@
       "family labels",
       "fingerprints",
       "source attribution",
-      "MITRE ATT&CK"
+      "MITRE ATT&CK",
+      "timeline",
+      "aliases",
+      "platforms"
     ],
     "icon": "scan-search",
     "url": "/malwarelineage/",
@@ -11980,7 +12108,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Selected URLhaus and MalwareBazaar receipts provide daily family-label counts. Reviewed MITRE ATT&CK names support alternate-name searches.",
+      "detail": "Daily URLhaus and MalwareBazaar captures supply file counts. A separate timeline links institutional reports, and MITRE Enterprise ATT&CK supplies names and platforms.",
       "cadence": "Daily",
       "probes": [
         {
@@ -11992,16 +12120,28 @@
             "captured_at"
           ],
           "precision": "minute",
-          "value": "2026-12-04 09:29 UTC"
+          "value": "2026-12-04 21:13 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The family label history compares unique file fingerprints with repeated provider observations across the retained archive. Search by signature or reviewed MITRE associated name, see daily coverage by source and download aggregate CSVs. The Mozi, LummaStealer and WannaCry profiles show how counting across sources, targeted family queries and alternate names affect interpretation. The evidence explorer still supports a comparison of two individual captures and local receipt imports."
+      "note": "Follow 16 documented events from the Morris worm to the Sality disruption. Look up WCry among 747 MITRE Enterprise malware entries or compare LockBit versions. In the daily archive, pick two exact labels and change the dates or provider to see how many distinct file fingerprints they share. The historical event, catalogue creation and capture dates have different meanings."
     },
-    "task_label": "Historical Malware Metadata and Provider Reports",
+    "task_label": "Explore Malware History, Names and File Matches",
     "use_cases": [
+      {
+        "path": "history/",
+        "title": "Trace malware history from the Morris worm onward"
+      },
+      {
+        "path": "names/",
+        "title": "Compare malware names, aliases and platforms in MITRE ATT&CK"
+      },
+      {
+        "path": "compare/",
+        "title": "Do two malware labels share the same files?"
+      },
       {
         "path": "families/lummastealer/",
         "title": "LummaStealer family observations by date and provider"
@@ -12164,13 +12304,15 @@
   {
     "id": "accessreceipt",
     "title": "Access Receipt",
-    "description": "Inspect dated accessibility findings, compare changes and keep the evidence.",
+    "description": "Explore real website accessibility checks. See why text or buttons were flagged, what needs a human check and what changed between reports.",
     "category": "security",
     "tags": [
       "accessibility",
       "axe-core",
       "evidence",
-      "websites"
+      "websites",
+      "WCAG",
+      "colour contrast"
     ],
     "icon": "scan-search",
     "url": "/accessreceipt/",
@@ -12179,12 +12321,34 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Weekly axe-core checks of configured public pages, with local import of your own axe reports.",
-      "cadence": "Weekly"
+      "detail": "Weekly axe-core checks cover selected public pages, including the CoolCode catalogue. You can also inspect your own report locally.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/accessreceipt/data/index.json",
+          "path": [
+            "captures",
+            0,
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "label": "Latest accessibility check",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "checked"
+            ],
+            "unit": "pages checked"
+          },
+          "value": "2026-12-04 21:11 UTC",
+          "count": 3
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the latest published capture or import a standard axe-core JSON report. The summary counts individual flagged element locations and distinct rule types: one repeated component can produce many locations. The separate review count means human judgement is needed, not that those checks failed. Selecting an earlier capture opens **Changes** to show newly observed and no-longer-observed rule/element pairs. Comparisons require the same URL, final URL, axe version, browser, viewport, rule tags and settle time. A failed, missing or incomplete-resource page is unassessed. Raw axe imports without the full capture profile can be inspected but cannot establish changes. **Needs review** is separate from confirmed automated findings. There is no accessibility grade or conformance certificate. To expand the collection, edit the `pages` array in `web/config.json`, or run the GitHub workflow with comma-separated public URLs you are authorized to check. Imports stay in this tab; download a receipt to keep it."
+      "note": "Try the Stream Atlas examples from November 23, 2026. The earlier check flagged text contrast at 34 locations and button names at 34 more. Compare the next check to see which findings disappeared. Needs review means a person still has to decide. Import an axe-core JSON report to inspect your own site privately in this tab."
     },
     "task_label": "Website Accessibility Report Comparison"
   },
@@ -14417,7 +14581,7 @@
   {
     "id": "inspectiontrail",
     "title": "Inspection Trail",
-    "description": "Search Nova Scotia and Toronto restaurant inspections by name or address, or look up Québec food convictions, dates and fines.",
+    "description": "Search dated restaurant inspections in Surrey, Toronto and Nova Scotia, or look up Québec food convictions. Follow findings by address and inspection date.",
     "category": "places",
     "tags": [
       "food",
@@ -14432,7 +14596,10 @@
       "food establishment lookup",
       "Québec",
       "MAPAQ",
-      "food convictions"
+      "food convictions",
+      "British Columbia",
+      "Surrey",
+      "Fraser Health"
     ],
     "icon": "file-check-2",
     "url": "/inspectiontrail/",
@@ -14441,7 +14608,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Nova Scotia inspection reports, Toronto DineSafe downloads and Québec Food Products Act convictions from MAPAQ.",
+      "detail": "Live Nova Scotia reports, Toronto DineSafe, Surrey’s historical Fraser Health download and Québec MAPAQ food convictions. Source dates vary.",
       "cadence": "Daily downloads and starter checks, live Nova Scotia searches on demand",
       "probes": [
         {
@@ -14457,7 +14624,7 @@
             ],
             "unit": "starter histories"
           },
-          "value": "2026-12-04 14:46 UTC",
+          "value": "2026-12-04 21:15 UTC",
           "count": 7
         },
         {
@@ -14473,7 +14640,7 @@
             ],
             "unit": "establishments"
           },
-          "value": "2026-12-04 14:45 UTC",
+          "value": "2026-12-04 21:15 UTC",
           "count": 20589
         },
         {
@@ -14496,25 +14663,49 @@
             "equals": true,
             "text": "Last verified copy kept after a failed source check"
           },
-          "value": "2026-12-04 14:46 UTC",
+          "value": "2026-12-04 21:15 UTC",
           "count": 2439
+        },
+        {
+          "url": "https://coolcode.ca/inspectiontrail/data/surrey-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "label": "Surrey archive checked",
+          "count_at": {
+            "path": [
+              "record_count"
+            ],
+            "unit": "inspection rows"
+          },
+          "value": "2026-12-04 21:15 UTC",
+          "count": 11900
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Québec food convictions to search MAPAQ by business or operator and address. Try Montréal with or without the accent. Compare the offence, judgment and publication dates, and read the operator note. Each row is one published Food Products Act conviction. Several rows can describe the same business. Routine inspections are outside this file, and a match says nothing about current conditions. In the Nova Scotia restaurant inspection guide, choose a captured establishment and month to open its source-dated entry. The calendar counts published report entries per month and retains separate entries on the same date. Use the provincial lookup to search beyond the selected histories. Choose Toronto for local search of the dated citywide DineSafe download, including every published observation, original status, severity and enforcement outcome. Use any name or street, open a timeline, save a search or download a report. Source updates and retrieval times are shown separately. The latest recorded status is historical, not a determination of current conditions. Toronto street guides contain real captured results and are included in the project sitemap. The packaged-food guide uses a dated CFIA example to show where the UPC and best-before date appear in a federal recall. In Nova Scotia, search any establishment name, community or street, or use the province’s current closures, past-year closures or past-year warnings searches. A live lookup opens the official anonymous ASP.NET search session and reads its public results. Report lookups replay that search and retrieve only a returned establishment ID. Broad searches show up to 200 listings. Several listings can share a report. Check the address on the report before interpreting its findings. Initial examples are explicitly labelled starter captures, with their original source upload and retrieval dates. Each report retains the province’s inspection dates, status wording, findings and required remedies. Boil-water advisory issue and removal dates are displayed separately. A historical “Deficient” entry does not mean that finding remains unresolved today; no hygiene score, safety rating or present-day health conclusion is inferred. Read the original source and its definitions when interpreting a report. “Watch establishment” saves its name, address and reproducible search on this device. It survives ordinary browser refreshes, but does not automatically check for changes, send alerts or sync. A saved search can be rerun at any time; a dated report can be downloaded as text. Nova Scotia search inputs leave the browser for CoolCode’s public API and the provincial source; watchlists stay in this browser. Provincial detail URLs require a source session, so the tool links to the official search and explains how to reproduce the result."
+      "note": "Pick a saved example to open a dated history without typing. In Surrey, try King George Boulevard or filter by inspection year, follow-up and words in a finding. Open the full history to see which visits matched. The city directory can be newer than the reports. Check the operator and use Fraser Health for later visits or other communities. In Nova Scotia, choose a month in the inspection calendar or run a live provincial search. In Toronto, try a street to see the city’s DineSafe observations and outcomes. Québec lists Food Products Act convictions. Compare the offence, judgment and publication dates before interpreting a fine. An inspection describes conditions on that date. Check later entries and the official source. Watchlists stay on this device and send no alerts. Nova Scotia live terms go through CoolCode to the province. The other searches use dated downloads. Shared search links include submitted filters."
     },
-    "task_label": "Nova Scotia and Toronto Food Inspections and Québec Convictions",
+    "task_label": "Canadian Restaurant Inspections and Québec Food Convictions",
     "result_directory": {
       "path": "guides/",
-      "title": "Nova Scotia and Toronto food inspection guides"
+      "title": "Restaurant inspection guides for Surrey, Nova Scotia and Toronto"
     },
     "dataset": {
       "title": "Toronto DineSafe records and source definitions",
       "section": "toronto-sources"
     },
     "use_cases": [
+      {
+        "path": "guides/surrey/",
+        "title": "Find historical Fraser Health restaurant inspections in Surrey"
+      },
+      {
+        "path": "guides/surrey-king-george/",
+        "title": "Explore inspections along King George Boulevard in Surrey"
+      },
       {
         "path": "guides/nova-scotia/",
         "title": "Find Nova Scotia restaurant inspection reports"

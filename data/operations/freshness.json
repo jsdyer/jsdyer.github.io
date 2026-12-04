@@ -1326,6 +1326,15 @@
         "precision": "timestamp",
         "label": "Québec food convictions checked",
         "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/inspectiontrail/data/surrey-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Surrey inspection archive checked",
+        "max_age_seconds": 259200
       }
     ],
     "collection_steps": [
