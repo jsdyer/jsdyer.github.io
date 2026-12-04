@@ -92,3 +92,35 @@ dd { margin: .3rem 0 0; }
 #jump { max-width: min(80vw,40rem); }
 #notice:empty {display:none}
 #meaning,#stamp {overflow-wrap:anywhere}
+.lessons{padding:1rem 1.2rem;background:#f8f4e9;border:1px solid var(--line);border-top:4px solid var(--ink)}
+.lessons h2,.input-panel h2{margin:0;font:600 1.4rem/1.2 Georgia,serif}
+.lessons p{margin:.6rem 0;line-height:1.45}
+#choices,.sample-links{display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+#choices button,#lesson button{border:1px solid #8c866e;background:#eee9dc;padding:.55rem .75rem;border-radius:4px;cursor:pointer}
+#choices button[aria-pressed=true]{background:var(--ink);color:var(--amber)}
+#lesson{margin-top:.85rem}
+#task{font-weight:550;max-width:75ch}
+#sample-box summary{cursor:pointer;text-decoration:underline}
+#sample-box label{display:block;margin-top:1rem}
+#sample{display:block;width:100%;margin:.5rem 0;font:.87rem/1.45 var(--mono)}
+.sample-links{margin-top:.75rem;font-size:.88rem}
+#notice{font-weight:650;overflow-wrap:anywhere;scroll-margin-top:1rem}
+#interpretation{border-top:1px dashed var(--line);margin-top:.7rem}
+#interpretation h3{font-size:1rem;margin:.8rem 0 0}
+#timing{font-size:.86rem}
+#timing meter{display:block;width:100%;height:1.4rem}
+#stamp{font-family:var(--mono);font-size:.86rem;line-height:1.6}
+#own{scroll-margin-top:1rem}
+#file,.settings input{max-width:100%}
+.selector,.settings label,.annotation{min-width:0}
+#jump{max-width:min(78vw,38rem)}
+
+.walkthrough {line-height:1.55}
+.walkthrough section {border-top:1px solid var(--line);padding-bottom:1.6rem}
+.walkthrough section > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));gap:1rem}
+.walkthrough article {background:#fffdf7;border:1px solid var(--line);padding:1.15rem;overflow-wrap:anywhere}
+.walkthrough article h3 {margin:0;font-size:1.2rem}
+.walkthrough a {text-underline-offset:.18em}
+.request-times {list-style:none;padding:0}
+.request-times li {display:grid;grid-template-columns:4rem 1fr 4.2rem;align-items:center;gap:.4rem;font-variant-numeric:tabular-nums}
+.request-times meter {width:100%;height:1.3rem}

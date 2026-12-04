@@ -40,11 +40,19 @@ export function mailCapture(text) {
   const header = text.replace(/\r\n?/g,'\n').split(/\n\n/,1)[0].replace(/\n[ \t]+/g,' ');
   const hops = [...header.matchAll(/^Received:\s*(.+)$/gmi)].map(match=>match[1]).reverse();
   if (!hops.length) throw Error('Paste complete email headers containing at least one Received field.');
+  let previous=null;
   return hops.map((line,index)=>{
     const split=line.lastIndexOf(';');
     const stamp=split>=0?line.slice(split+1).trim():'';
     const by=line.match(/\bby\s+([^\s;()]+)/i)?.[1] || 'Unnamed receiver';
     const from=line.match(/\bfrom\s+([^\s;()]+)/i)?.[1];
-    return {title:'Hop '+(index+1)+' · '+by,body:'Received: '+line,field:'Recorded handoff',detail:(from || 'Origin unspecified')+' → '+by,stamp,group:'Received',host:by};
+    const parsed=/([+-]\d{4}|UT|UTC|GMT)(?:\s*\([^)]*\))?$/i.test(stamp) && !/-0000(?:\s|$)/.test(stamp)
+      ? Date.parse(stamp.replace(/\s*\([^)]*\)$/, '')) : NaN;
+    const utc=Number.isFinite(parsed) ? new Date(parsed).toISOString().replace('T',' ').replace('.000Z',' UTC') : '';
+    const gap=utc && previous!==null ? (parsed-previous)/1000 : null;
+    previous=utc ? parsed : null;
+    const interval=gap===null ? '' : gap<0 ? 'Earlier than the previous stamp by '+Math.abs(gap)+' s. Check offsets and clocks.'
+      : (gap>=60 ? Math.floor(gap/60)+' min ' : '')+(gap%60)+' s since the previous stamp';
+    return {utc,interval,title:'Hop '+(index+1)+' · '+by,body:'Received: '+line,field:'Recorded handoff',detail:(from || 'Origin unspecified')+' → '+by,stamp,group:'Received',host:by};
   });
 }

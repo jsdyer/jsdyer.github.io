@@ -3,7 +3,7 @@
 [Open the route notebook](https://coolcode.ca/packet-detour/) to compare five Canadian city anchors, explore archived Canadian Starlink routes, paste Linux/macOS traceroute or Windows tracert output, or enter your own annotated hops. The five-city measurements target K-root on October 1, 2025 UTC. The Starlink page compares two four-hour windows in November 2026.
 
 <!-- coolcode:guide -->
-Compare two four-hour windows from Canadian Starlink probes to K-root. Filter the first identifiable outside network and see whether an AS14593 reply appeared at the preceding hop. Open the five-city comparison for individual city anchors or paste a terminal trace to inspect its timings privately.
+Try Vancouver and Saskatoon. Both measured the same K-root address, but their median round trips were about 71 ms and 0.6 ms. Choose “Run my own trace” for the Windows, macOS or Linux command. Paste the numbered output to compare your time, or open the separate Canadian Starlink study to explore which networks replied.
 <!-- /coolcode:guide -->
 
 The snapshots come from RIPE Atlas built-in traceroute measurement 5001. Each result links to its exact probe and measurement time. The ledger shows the responding addresses and the median RTT among timed replies at each hop. Empty hops have no reported RTT. An IP address alone does not establish a physical location. Country labels are intentionally blank until you provide them. Adjacent-country changes require two neighbouring known labels.
@@ -15,6 +15,8 @@ Paste or edit one row per hop as `location | country | RTT`, using a two-letter 
 ## Terminal traces and the five-city comparison
 
 The [Canadian K-root comparison](https://coolcode.ca/packet-detour/canadian-k-root-routes/) links each city to a recorded probe in the notebook. Vancouver, Saskatoon, Winnipeg, Toronto and Montréal are represented by individual anchors in one half-hour window. City selection is shareable. Pasted traces and notes stay in memory and are excluded from the URL.
+
+In Windows PowerShell or Command Prompt run `tracert -d 193.0.14.129`. In macOS or Linux Terminal run `traceroute -n 193.0.14.129`. The command sends test packets from that computer. Copy the numbered output including stars into [the reader](https://coolcode.ca/packet-detour/#terminal). The Windows walkthrough is illustrative and excluded from the personal comparison. A pasted final row with the numeric K-root address alone and an exact median adds the personal comparison chart. Other targets, bounds and timeouts retain the ordinary hop table. Cross-city differences can reflect the date, protocol, network and anycast site. Keep the walkthrough and command target aligned with the recorded destination when adding captures.
 
 Paste one numbered terminal trace with timings in milliseconds. Timed replies contribute to the median. For a reply such as `<1 ms`, the reader computes the possible lower and upper medians and shows an upper bound if the median is uncertain. An unanswered final hop has no RTT. User-supplied location labels are the only country evidence.
 

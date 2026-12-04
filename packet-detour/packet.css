@@ -115,3 +115,35 @@ textarea { display: block; width: 100%; resize: vertical; min-height: 7rem; marg
 .starlink-study h3 { margin-top: 1.3rem; }
 .starlink-study details { margin-block: 1rem; }
 .starlink-study summary { cursor: pointer; }
+
+.actions {display:flex; flex-wrap:wrap; gap:.7rem}
+.actions a {padding:.65rem 1rem; border:1px solid var(--gold); border-radius:.2rem; font-weight:650}
+.actions a:first-child {background:var(--gold); color:var(--navy)}
+#notebook aside p {font-size:.92rem}
+.aside-note {margin:.1rem .7rem .7rem; color:var(--muted)}
+#samples small {display:block; font-variant-numeric:tabular-nums}
+.city-time {display:block; height:.36rem; margin-top:.4rem; background:#51718a}
+[aria-pressed=true] .city-time {background:var(--gold)}
+#reading {font-size:1.1rem; font-weight:550}
+#target-note {color:var(--muted)}
+#hop-table.unlabelled tr > :nth-child(3) {display:none}
+#hop-table .timing {width:32%}
+#hop-table .bar {margin-left:0; height:.36rem}
+.command,.worked {background:#f0f0e5; border:1px solid var(--rule); padding:1rem; margin:.7rem 0}
+.command {display:flex; flex-wrap:wrap; align-items:center; gap:.7rem; justify-content:space-between}
+.command strong {width:100%}
+.command code,.worked pre {font: .95rem/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere}
+.worked summary {cursor:pointer; font-weight:650; text-decoration:underline; text-underline-offset:.2em}
+#terminal-form {margin-top:1rem}
+@media(max-width:720px) {
+  #samples {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero h1 {font-size:clamp(2.2rem,10vw,3.3rem)}
+  .totals dd {overflow-wrap:anywhere}
+}
+#personal-comparison {margin:1.25rem 0}
+#comparison-times {padding:0; list-style:none; font-variant-numeric:tabular-nums}
+#comparison-times li {display:grid; grid-template-columns:6rem 1fr 6rem; align-items:center; gap:.4rem; text-align:right; padding:.3rem 0}
+#comparison-times span {text-align:left}
+#comparison-times i {background:#51718a; height:.65rem}
+#comparison-times .own-time {font-weight:bold; color:var(--orange)}
+#comparison-times .own-time i {background:var(--orange)}

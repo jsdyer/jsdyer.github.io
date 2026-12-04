@@ -31,3 +31,15 @@ test("invalid or ambiguous input cannot silently mix two routes", () => {
     assert.throws(() => trace.parseTerminalTrace(input));
   }
 });
+
+test("a pasted command points the reader to the numbered output", () => {
+  for (const input of ["tracert -d 193.0.14.129", "$ traceroute -n 193.0.14.129"]) {
+    assert.throws(() => trace.parseTerminalTrace(input), /run it in your terminal/i);
+  }
+});
+
+test("decimal commas in terminal timings keep their scale", () => {
+  const [hop] = trace.parseTerminalTrace("1 193.0.14.129 0,571 ms 0,570 ms 0,572 ms");
+  assert.equal(hop.rtt, 0.571);
+  assert.equal(hop.location, "193.0.14.129");
+});

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#182d3c">
-  <meta name="description" content="Read Linux traceroute or Windows tracert output privately. Compare archived Canadian city and Starlink routes to K-root by network, missing hops and destination timing.">
+  <meta name="description" content="Copy a Windows, macOS or Linux traceroute command. Read silent hops and round-trip times privately, then compare your result with five Canadian routes to K-root.">
   <title>Canadian Traceroute Analyzer · CoolCode</title>
   <link rel="canonical" href="https://coolcode.ca/packet-detour/">
   <meta property="og:title" content="Canadian Traceroute Analyzer · CoolCode">
@@ -12,10 +12,10 @@
   <meta property="og:description" content="Compare archived Canadian routes to K-root or read traceroute and tracert output locally.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian Traceroute Analyzer", "alternateName": "Packet Detour", "url": "https://coolcode.ca/packet-detour/", "description": "Compare archived Canadian routes to K-root or read traceroute and tracert output locally.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="packet.css?v=20261202">
-  <script src="measurements.js?v=20261202" defer></script>
-  <script src="trace-text.js" defer></script>
-  <script src="packet.js?v=20261202" defer></script>
+  <link rel="stylesheet" href="packet.css?v=20261204">
+  <script src="measurements.js?v=20261204" defer></script>
+  <script src="trace-text.js?v=20261204" defer></script>
+  <script src="packet.js?v=20261204" defer></script>
 <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body>
   <a class="skip" href="#notebook">Skip to route notebook</a>
@@ -27,53 +27,85 @@
     <div class="hero wrap">
       <p class="kicker">Networking / Route notebook</p>
       <h1>Canadian Traceroute Analyzer</h1>
-      <p>Read a traceroute from your terminal, compare five Canadian city anchors, or see which networks replied on routes from Canadian Starlink probes to K-root.</p>
+      <p>A traceroute shows which routers answered along the way to an internet address and how long each reply took. Try a recorded route or measure one from your own computer.</p>
+      <p class="actions"><a href="#terminal">Run my own trace →</a><a href="#notebook">Explore recorded routes ↓</a></p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
     </div>
   </header>
   <main class="wrap layout" id="notebook">
     <noscript>Enable JavaScript to open the interactive notebook. All route notes are processed in your browser.</noscript>
     <aside>
-      <h2 class="kicker">Captured routes</h2>
+      <h2 class="kicker">Same address, five cities</h2>
+      <p>Choose a city to see the route from one RIPE Atlas measuring device on October 1, 2025. Each bar shows the median round trip to the destination. Shorter means faster.</p>
       <div class="selector" id="samples" aria-label="Choose a recorded RIPE Atlas route"></div>
       <a class="paste-link" href="canadian-k-root-routes/">Compare the five Canadian routes</a>
-      <a class="paste-link" href="canadian-starlink-routes/">Compare Canadian Starlink routes to K-root</a>
-      <a class="paste-link" href="#terminal">Paste traceroute or tracert output</a>
+      <a class="paste-link" href="canadian-starlink-routes/">Compare Canadian Starlink routes to K-root</a><p class="aside-note">The Starlink study asks which network answered first beyond Starlink in two November 2026 samples.</p>
+      <a class="paste-link" href="#terminal">Get the command and paste your trace</a>
       <a class="paste-link" href="#editor">Enter annotated hop notes</a>
     </aside>
     <section class="paper" aria-labelledby="route-title">
       <div class="intro">
         <p class="kicker" id="source-label">Recorded measurement</p>
         <h2 id="route-title" tabindex="-1">Vancouver → K-root</h2>
-        <p id="reading"></p>
+        <p id="reading" aria-live="polite">In the Vancouver example, hops 2 and 3 stayed silent. The destination still replied at hop 13. Try Saskatoon to see how much faster a reply to the same address can be.</p>
         <p class="path-label" id="path"></p><a id="source" hidden>Original RIPE Atlas result ↗</a>
+        <p id="target-note">K-root is part of the internet’s domain name system. Several sites answer at the same address. Two cities can reach different sites, and a single trace tells you little about a city’s usual internet speed.</p>
+        <section id="personal-comparison" hidden aria-labelledby="comparison-title">
+          <h3 id="comparison-title">Your time alongside the five recordings</h3>
+          <ol id="comparison-times"></ol>
+        </section>
+        <p><a href="#notebook">Choose a city</a> · <a href="#terminal">Run or paste a trace</a> · <a href="#editor">Add country labels</a></p>
       </div>
       <dl class="totals">
-        <div><dt>Adjacent country changes</dt><dd id="changes">—</dd></div>
-        <div><dt>Unknown locations</dt><dd id="gaps">—</dd></div>
-        <div><dt>Final hop RTT</dt><dd id="final-rtt">—</dd></div>
+        <div><dt>Hops listed</dt><dd id="listed"></dd></div>
+        <div><dt>No time recorded</dt><dd id="silent"></dd></div>
+        <div><dt id="last-label">Last listed hop</dt><dd id="final-rtt">—</dd></div>
       </dl>
       <div class="ledger">
-        <h3>Hop ledger</h3>
-        <table>
+        <h3>How long did each reply take?</h3>
+        <p>Each numbered row is one step, or hop. The bar measures the whole trip from the starting device to that hop and back, in milliseconds (ms). Don’t add the bars together. A later hop can answer faster.</p>
+        <p class="legend">For recorded and pasted traces, open a row’s reply count for the individual times. The middle time (median) sets the bar length. The longest exact time fills the column. A dash means no time was recorded. A ≤ value gives an upper limit and has no exact bar.</p>
+        <table id="hop-table" class="unlabelled">
           <caption class="sr">Ordered hops with annotated country and round-trip time</caption>
-          <thead><tr><th scope="col">Hop</th><th scope="col">Location note</th><th scope="col">Country</th><th scope="col" class="timing">RTT (ms)</th></tr></thead>
+          <thead><tr><th scope="col">Hop</th><th scope="col">Reply address or note</th><th scope="col">Country</th><th scope="col" class="timing">Round trip (ms)</th></tr></thead>
           <tbody id="hops"></tbody>
         </table>
-        <p class="legend">Expand a hop to see its reported timings. The RTT column uses the median of its timed replies. Each bar measures the round trip from the source to that hop. A timeout can appear between two routers that replied.</p>
       </div>
       <section class="editor" id="terminal" aria-labelledby="terminal-title">
-        <h3 id="terminal-title">Paste terminal traceroute output</h3>
+        <h3 id="terminal-title">Trace a route from your computer</h3>
+        <p><strong>1. Run one command.</strong> Open the app for your system, paste its command and press Enter. It sends small test packets toward K-root, the same address as the five examples. The flags keep addresses numeric. You can replace the address with another host you want to check.</p>
+        <div class="command"><strong>Windows · PowerShell or Command Prompt</strong><code>tracert -d 193.0.14.129</code></div>
+        <div class="command"><strong>macOS or Linux · Terminal</strong><code>traceroute -n 193.0.14.129</code></div>
+        <p class="legend">If Linux says “command not found”, install your distribution’s traceroute package or explore a recorded city above.</p>
+        <p><strong>2. Wait for the command to finish.</strong> Copy the numbered lines it prints, including any stars. The headings are optional. Paste the output below and choose <strong>Read traceroute</strong>.</p>
+        <details class="worked">
+          <summary>See what to paste and how to read it</summary>
+          <p>This short Windows example uses illustrative addresses and timings.</p>
+          <pre id="example-trace">1   &lt;1 ms   &lt;1 ms   &lt;1 ms   192.168.1.1
+2     *       *       *     Request timed out.
+3    12 ms   15 ms   11 ms  193.0.14.129</pre>
+          <p>Hop 1 replied in under a millisecond. Hop 2 gave no timed reply. K-root still answered at hop 3. Sort its times (11, 12, 15) and the middle value is 12 ms.</p>
+          <button type="button" id="try-trace">See this example as a chart</button>
+        </details>
         <form id="terminal-form">
-          <label for="terminal-text">Linux or macOS traceroute, or Windows tracert</label>
-          <p class="legend" id="terminal-help">Paste the numbered hop lines, including any asterisks. The reader keeps timeouts and sub-millisecond bounds. Your trace stays in this tab.</p>
-          <textarea id="terminal-text" rows="6" maxlength="64000" spellcheck="false" aria-describedby="terminal-help terminal-error"></textarea>
+          <label for="terminal-text">Paste the command output here</label>
+          <p class="legend" id="terminal-help">The page reads your trace in this tab. Pasted addresses and names stay out of the URL. Running the command itself sends traffic over your network.</p>
+          <textarea id="terminal-text" rows="6" maxlength="64000" spellcheck="false" autocomplete="off" placeholder="1   1 ms   2 ms   1 ms   192.168.1.1&#10;2   *      *      *" aria-describedby="terminal-help terminal-error"></textarea>
           <p class="error" id="terminal-error" role="alert"></p>
           <button type="submit">Read traceroute</button>
         </form>
       </section>
+      <section class="editor" aria-labelledby="next-title">
+        <h3 id="next-title">What else can you check?</h3>
+        <p>One trace only describes one path at one moment. <a href="/outagescope/">Outage Scope</a> shows whether measurements across a provider or region fell around the same time.</p>
+        <p>Curious about a public address in a reply? Enter it in <a href="/rpkiguard/">RPKI Guard</a> to see which network announces its address range and whether that announcement has published authorization. No address is sent there automatically.</p>
+      </section>
       <div class="editor" id="editor">
-        <h3>Your route notes</h3>
+        <h3>Did the route cross a border?</h3>
+        <p>Router addresses alone can’t confirm their physical country. If you have independent location evidence, replace the middle question mark on those rows below and choose <strong>Analyze these notes</strong>.</p>
+        <p>For example, consecutive labels CA → US → CA give two changes. CA → ? → CA leaves the middle unknown.</p>
+        <p id="country-reading"></p>
+        <p>Changes between neighbouring known labels <strong id="changes">Unknown</strong> · Hops without a country <strong id="gaps">—</strong></p>
         <form id="note-form">
           <label for="notes">One hop per line, in traversal order</label>
           <p id="format">Use <code>location | country | RTT in ms</code>. Enter a two-letter country code and a time such as <code>4.2</code> or <code>&lt;1</code>. Use <code>?</code> for an unknown. Tabs also work.</p>

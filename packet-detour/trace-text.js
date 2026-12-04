@@ -23,7 +23,8 @@ function parseTerminalTrace(input) {
     if (number < 1 || number > 255 || number <= (hops.at(-1)?.number ?? 0)) {
       throw new Error("Line " + (index + 1) + " needs a hop number from 1 to 255, higher than the previous hop. Paste one trace at a time.");
     }
-    const body = match[2];
+    // Some terminal locales use a decimal comma. Normalize only timing fields.
+    const body = match[2].replace(/(\d),(\d+)(?=\s*ms\b)/gi, "$1.$2");
     const timings = Array.from(body.matchAll(/(<\s*)?(\d+(?:\.\d+)?)\s*ms\b/gi));
     if (!timings.length && !body.includes("*")) {
       throw new Error("Line " + (index + 1) + " needs a time in ms or a timeout (*).");
@@ -45,6 +46,9 @@ function parseTerminalTrace(input) {
       country: "?", rtt, time, samples: timings.map(m => (m[1] ? "<" : "") + m[2] + " ms"),
       timeouts: (body.match(/\*/g) || []).length
     });
+  }
+  if (!hops.length && /\b(?:tracert|traceroute)\s+[-\w.]+/i.test(input)) {
+    throw new Error("That looks like the command. Run it in your terminal, wait for it to finish, then paste the numbered lines it prints.");
   }
   if (!hops.length) throw new Error("No numbered hops found. Paste Linux or macOS traceroute output or Windows tracert output.");
   return hops;

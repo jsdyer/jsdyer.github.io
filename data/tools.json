@@ -468,7 +468,7 @@
   {
     "id": "rpkiguard",
     "title": "RPKI Guard",
-    "description": "Check whether a route origin ASN and prefix are authorized by published ROAs.",
+    "description": "Enter a public IP address to see which network announces its address range and whether published routing permissions allow it.",
     "category": "liminal-tools",
     "tags": [
       "bgp",
@@ -478,7 +478,9 @@
       "invalid",
       "routing",
       "max",
-      "length"
+      "length",
+      "IP address",
+      "route authorization"
     ],
     "icon": "badge-check",
     "url": "/rpkiguard/",
@@ -487,10 +489,10 @@
     "access": "browser",
     "data_info": {
       "mode": "live",
-      "detail": "RIPEstat checks the submitted prefix and origin ASN on demand."
+      "detail": "RIPEstat reports observed routes and checks the network number and address range against published authorizations."
     },
     "readme": {
-      "note": "Submit an ASN and prefix to inspect the validation result and covering authorizations. A shared link only fills the form; select Validate to send it to RIPEstat, and distinguish an unauthorized origin from a prefix that exceeds the allowed length."
+      "note": "Try 8.8.8.8. RIPEstat finds the network announcing that address range and checks its published permission. Choose a network if several appear. Open the exact route form to test a different network or a smaller range. A valid result says nothing about website safety."
     },
     "sync_manifest": true,
     "task_label": "RPKI Route Authorization Checker"
@@ -498,7 +500,7 @@
   {
     "id": "outagescope",
     "title": "Canadian Internet Outage Check",
-    "description": "Check internet connectivity measurements for nine Canadian ISP networks and all 13 provinces and territories, or compare two regions over the same UTC dates.",
+    "description": "Explore Canadian internet disruptions by network or region. Compare changes in visible routes, responsive address blocks and background traffic at the same time.",
     "category": "liminal-tools",
     "tags": [
       "ioda",
@@ -512,7 +514,10 @@
       "Vidéotron",
       "Cogeco",
       "territories",
-      "province"
+      "province",
+      "provinces",
+      "address blocks",
+      "internet outage history"
     ],
     "icon": "chart-no-axes-column-decreasing",
     "url": "/outagescope/",
@@ -524,7 +529,7 @@
       "detail": "Georgia Tech IODA supplies outage signals for a window of up to 30 days."
     },
     "readme": {
-      "note": "Choose one of nine ISP network pages, including Northwestel, SaskTel, Vidéotron and Cogeco, or open a province or territory from the regional directory. Each preloads the recent IODA window and pairs it with a separately dated, attributed daily Radar capture. Try the July 2022 Rogers AS812 example and compare routing visibility, probing and background traffic over the same UTC window. Missing samples or an empty detection list do not establish network health; follow the linked source evidence."
+      "note": "Try Rogers in July 2022. Select the low point on active probing and compare the other charts at the same time. Routing and probing count IPv4 address blocks. Background traffic counts distinct source addresses per minute. A drop cannot tell you how many customers lost service. Open a provider or region for recent readings."
     },
     "sync_manifest": true,
     "task_label": "Canadian Internet Outage Check",
@@ -682,13 +687,18 @@
   {
     "id": "onionpulse",
     "title": "Onion Pulse",
-    "description": "Explore changes in Tor use and compare spikes with documented network events.",
+    "description": "Compare Tor download times, rank countries by changes in client estimates and explore daily spikes alongside documented network events.",
     "category": "liminal-tools",
     "tags": [
       "tor",
       "privacy",
       "darknet",
-      "infrastructure"
+      "infrastructure",
+      "download times",
+      "Tor Metrics",
+      "bridges",
+      "relay users",
+      "timeouts"
     ],
     "icon": "layers",
     "url": "/onionpulse/",
@@ -697,7 +707,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Tor estimates clients from directory requests. Event notes and daily values help explain unusual counts.",
+      "detail": "Tor Metrics publishes daily client estimates, network statistics and performance tests. Monthly comparisons use the median of reported daily estimates.",
       "cadence": "Daily",
       "probes": [
         {
@@ -718,15 +728,19 @@
       ]
     },
     "readme": {
-      "note": "Open the October 2026 Canada event to compare the peak against nearby days, download the daily values, and read why older Tor clients inflated request counts."
+      "note": "Compare public and onion server download times over Tor, then switch to timeouts for the same dates. Rank countries by changes in typical daily client estimates and open a month to inspect the largest daily rise or fall. The Canadian example explains the October 2026 counting anomaly."
     },
     "sync_manifest": true,
-    "task_label": "Tor Usage Trends"
+    "task_label": "Tor Usage Trends",
+    "result_directory": {
+      "title": "Compare monthly Tor client estimates by country",
+      "path": "countries/"
+    }
   },
   {
     "id": "blockedorgone",
     "title": "Blocked or Gone?",
-    "description": "Compare OONI website measurements by domain, country and date, including Wikipedia, Instagram, Discord and independent media.",
+    "description": "Compare website access across countries and individual networks on the same days. Explore OONI findings, inspect daily evidence and export the results.",
     "category": "liminal-tools",
     "tags": [
       "censorship",
@@ -739,7 +753,13 @@
       "Twitter",
       "DW",
       "TikTok",
-      "Telegram"
+      "Telegram",
+      "Discord",
+      "website access",
+      "Internet Archive",
+      "GitHub",
+      "DuckDuckGo",
+      "network comparison"
     ],
     "icon": "wifi-off",
     "url": "/blockedorgone/",
@@ -748,7 +768,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "OONI Web Connectivity supplies historical daily counts and linked measurements. Canadian Wikipedia and Discord snapshots refresh daily.",
+      "detail": "OONI Web Connectivity supplies dated outcomes by hostname, country and network. Selected Canadian sites refresh daily.",
       "cadence": "Daily",
       "probes": [
         {
@@ -758,7 +778,7 @@
           ],
           "label": "Oldest rolling case retrieval",
           "precision": "minute",
-          "value": "2026-12-04 14:49 UTC"
+          "value": "2026-12-04 20:01 UTC"
         },
         {
           "url": "https://coolcode.ca/blockedorgone/snapshots.json",
@@ -775,20 +795,31 @@
             "measure": "length"
           },
           "value": "2026-12-04",
-          "count": 12
+          "count": 49
         }
       ]
     },
     "readme": {
-      "note": "Filter the saved OONI cases by website and country, then choose a measurement period to compare daily outcomes and gaps. Browse all websites and UTC periods in the domain directory. Each hostname has a shareable evidence page with its UTC dates, counts and original source links. The lookup form opens OONI Explorer for other domains."
+      "note": "Compare Internet Archive tests in Indonesia and Canada around May 26, 2025. Choose an individual network or compare two networks in the same case. Shared-day totals use only dates tested on both sides. Open the original OONI measurements or download the daily counts, including coverage gaps."
     },
     "sync_manifest": true,
     "task_label": "Internet Blocking Measurement Explorer",
     "result_directory": {
       "path": "domains/",
-      "title": "OONI website measurement directory"
+      "title": "OONI website measurement directory",
+      "additional_paths": [
+        "countries/"
+      ]
     },
     "use_cases": [
+      {
+        "title": "Browse OONI tests by country",
+        "path": "countries/"
+      },
+      {
+        "title": "Internet Archive access in Indonesia and Canada",
+        "path": "domains/archive.org/"
+      },
       {
         "path": "domains/www.wikipedia.org/",
         "title": "Wikipedia measurements in Pakistan and Canada"
@@ -806,7 +837,7 @@
   {
     "id": "packet-detour",
     "title": "Packet Detour",
-    "description": "Read a pasted traceroute privately, compare five Canadian routes to K-root or explore two archived Canadian Starlink measurement windows.",
+    "description": "Run a traceroute on Windows, macOS or Linux and compare your round-trip time with five Canadian recordings. Explore where replies went silent and how Starlink routes differed.",
     "category": "liminal-tools",
     "tags": [
       "traceroute",
@@ -825,7 +856,11 @@
       "round-trip time",
       "anycast",
       "Starlink",
-      "AS14593"
+      "AS14593",
+      "macOS",
+      "PowerShell",
+      "latency",
+      "timeout"
     ],
     "icon": "signpost-big",
     "url": "/packet-detour/",
@@ -837,7 +872,7 @@
       "detail": "Five Canadian K-root anchors cover a half hour on October 1, 2025. The Canadian Starlink study compares two four-hour RIPE Atlas windows in November 2026. Pasted traces stay in the browser."
     },
     "readme": {
-      "note": "Compare two four-hour windows from Canadian Starlink probes to K-root. Filter the first identifiable outside network and see whether an AS14593 reply appeared at the preceding hop. Open the five-city comparison for individual city anchors or paste a terminal trace to inspect its timings privately."
+      "note": "Try Vancouver and Saskatoon. Both measured the same K-root address, but their median round trips were about 71 ms and 0.6 ms. Choose “Run my own trace” for the Windows, macOS or Linux command. Paste the numbered output to compare your time, or open the separate Canadian Starlink study to explore which networks replied."
     },
     "task_label": "Read Traceroutes and Compare Canadian Network Paths",
     "use_cases": [
@@ -854,7 +889,7 @@
   {
     "id": "protocol-cabinet",
     "title": "Protocol Cabinet",
-    "description": "Find slow HTTP requests, read DNS answers and follow recorded email delivery hops.",
+    "description": "Try six worked examples, then inspect HTTP timings, DNS replies or email delivery gaps in your own captures.",
     "category": "liminal-tools",
     "tags": [
       "network",
@@ -866,7 +901,12 @@
       "HAR",
       "email headers",
       "DNS JSON",
-      "HTTP timing"
+      "HTTP timing",
+      "NXDOMAIN",
+      "EML",
+      "delivery delay",
+      "time zones",
+      "browser cache"
     ],
     "icon": "arrow-left-right",
     "url": "/protocol-cabinet/",
@@ -878,9 +918,15 @@
       "detail": "Inspect a local HAR, DNS JSON or email header, or request a live HTTP or DNS response."
     },
     "readme": {
-      "note": "Open a browser HAR and sort by slowest request, inspect the answer rows in a DNS Lens export, or open an email’s original headers to read its recorded handoffs in delivery order."
+      "note": "Start with six fictional captures. Sort the HTTP example to find the 900 ms request, compare three empty DNS replies, or follow a message from Halifax to Vancouver using UTC. Step through the explanations, edit the sample text or download the original to try the file reader. Your own captures stay in the tab."
     },
-    "task_label": "HTTP, DNS and Email Capture Reader"
+    "task_label": "HTTP, DNS and Email Capture Reader",
+    "use_cases": [
+      {
+        "title": "How to read HTTP timings, DNS replies and email headers",
+        "path": "examples/"
+      }
+    ]
   },
   {
     "id": "trackerxray",
@@ -7993,7 +8039,7 @@
   {
     "id": "spectrum-explorer",
     "title": "Spectrum Explorer",
-    "description": "Look up the services Canada lists for a frequency band, compare published transmitter records by province or territory, or aim a TV antenna with Channel Compass.",
+    "description": "Zoom across Canadian radio frequencies, inspect each allocation and compare terrestrial licence records by band, province and territory. Explore TV transmitters and amateur call signs.",
     "category": "liminal-tools",
     "tags": [
       "Canada",
@@ -8010,7 +8056,10 @@
       "true bearing",
       "Channel Compass",
       "antenna direction",
-      "digital TV"
+      "digital TV",
+      "frequency chart",
+      "spectrum allocation",
+      "wavelength"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -8087,10 +8136,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try 3,550 MHz to compare terrestrial licence records across its entire allocation band. At 100 MHz, even a count of zero is compatible with FM reception. The map covers one published licence file. Turn Channel Compass toward an operating digital TV station from Halifax, Vancouver or your own coordinates. Compare the physical RF channel, distance and true bearing with your chosen antenna heading. The transmitter table also includes analog assignments. Your coordinates stay in the browser. Use the allocation search and provincial licence counts for other spectrum questions."
+      "note": "Tap the full spectrum or drag across a range to zoom. The slider steps through even the narrowest allocations. Open a band to compare neighbouring services, then select a region to see how that band ranks there. Try 3,550 MHz to compare terrestrial licence records across its entire allocation band. At 100 MHz, even a count of zero is compatible with FM reception. The map covers one published licence file. Turn Channel Compass toward an operating digital TV station from Halifax, Vancouver or your own coordinates. Compare the physical RF channel, distance and true bearing with your chosen antenna heading. The transmitter table also includes analog assignments. Your coordinates stay in the browser. Use the allocation search and provincial licence counts for other spectrum questions."
     },
-    "task_label": "Canadian radio frequencies, licence records and amateur qualifications",
+    "task_label": "Canadian radio spectrum chart, frequency allocations and licence records",
     "use_cases": [
+      {
+        "path": "bands/",
+        "title": "Canadian radio frequency allocations by band and region"
+      },
       {
         "path": "channel-compass/",
         "title": "Channel Compass: turn a TV antenna toward a Canadian digital transmitter"
@@ -8117,7 +8170,8 @@
       "title": "Amateur radio calls and provincial counts",
       "additional_paths": [
         "tv-transmitters/",
-        "channel-compass/"
+        "channel-compass/",
+        "bands/"
       ]
     }
   },
@@ -12751,7 +12805,7 @@
   {
     "id": "composediff",
     "title": "Compose Diff",
-    "description": "Compare Docker Compose configurations and review exactly what changed.",
+    "description": "Compare two Docker Compose files before deploying. See which services, ports, images and mounts changed and what to check next.",
     "category": "projects",
     "tags": [
       "Docker",
@@ -12771,7 +12825,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The example homelab stack opens with a completed comparison. Worked pages show six structural changes and equivalent environment list/map forms. Replace the inputs or choose Clear to compare your own files. Compare before and after configurations, narrow the results by service or change type, and export a dated report. Values start hidden in results and exports; reveal them only after checking for secrets, and remember that comments and mapping order are not structural changes."
+      "note": "Start with the port change to see why a service could still answer locally while losing its direct LAN route. Select a review item to inspect the setting. Worked pages also cover changed storage paths and equivalent environment syntax. Replace the inputs or choose Clear to compare your own files. Compare before and after configurations, narrow the results by service or change type, and export a dated report. Private values stay hidden in reports by default. Comments and mapping order do not count as changes."
     },
     "task_label": "Docker Compose File Comparison",
     "use_cases": [
@@ -12782,8 +12836,13 @@
       {
         "title": "Docker Compose environment list versus map example",
         "path": "compose-environment-list-vs-map/"
+      },
+      {
+        "title": "Why a Docker Compose app can start with an empty data folder",
+        "path": "compose-volume-path-change/"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "mimecabinet",

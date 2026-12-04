@@ -3,19 +3,33 @@
   <link rel="canonical" href="https://coolcode.ca/protocol-cabinet/">
   <meta property="og:title" content="HTTP, DNS and Email Capture Reader · CoolCode">
   <meta property="og:url" content="https://coolcode.ca/protocol-cabinet/">
-  <meta property="og:description" content="Find slow HTTP requests, read DNS answers and follow recorded email delivery hops.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HTTP, DNS and Email Capture Reader", "alternateName": "Protocol Cabinet", "url": "https://coolcode.ca/protocol-cabinet/", "description": "Find slow HTTP requests, read DNS answers and follow recorded email delivery hops.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script><meta name="description" content="Read real web requests, DNS answers and email delivery hops from your own captures."><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="cabinet.css"><script type="module" src="cabinet.mjs"></script><script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
+  <meta property="og:description" content="Try six worked HTTP, DNS and email examples, then inspect your own HAR, DNS JSON or EML file locally.">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "HTTP, DNS and Email Capture Reader", "alternateName": "Protocol Cabinet", "url": "https://coolcode.ca/protocol-cabinet/", "description": "Try six worked HTTP, DNS and email examples, then inspect your own HAR, DNS JSON or EML file locally.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script><meta name="description" content="Learn to read HTTP timings, DNS replies and email headers with six editable examples. Inspect your own HAR, JSON or EML capture locally."><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="cabinet.css?v=examples2"><script type="module" src="cabinet.mjs?v=examples1"></script><script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body><a class="skip" href="#cabinet">Skip to protocol controls</a><div class="page"><header class="mast"><a class="brand" href="../"><span class="terminal-mark">&gt;_</span> CoolCode.ca</a><a class="back" href="https://github.com/jsdyer/jsdyer.github.io/tree/main/protocol-cabinet">Source on GitHub ↗</a></header>
-<main><div class="intro"><h1>HTTP, DNS and Email Capture Reader</h1><p>Find the slowest request in a browser capture, inspect a resolver’s actual answer or trace an email through its recorded delivery hops.</p>
+<main><div class="intro"><h1>HTTP, DNS and Email Capture Reader</h1><p>Try one of six examples, step through the entries and check the explanation beside each one. You can also <a href="#own" id="own-link">open your own capture</a>.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p></div>
 <noscript>Enable JavaScript to read a capture in this tab.</noscript>
-<section id="cabinet" aria-label="Protocol explorer"><div class="protocols" role="group" aria-label="Choose evidence">
+<section id="cabinet" tabindex="-1" aria-label="Protocol explorer"><div class="protocols" role="group" aria-label="Choose evidence">
 <button type="button" data-protocol="http"><strong>HTTP</strong><span>Browser requests</span></button><button type="button" data-protocol="dns"><strong>DNS</strong><span>Resolver answers</span></button><button type="button" data-protocol="smtp"><strong>Email</strong><span>Delivery headers</span></button></div>
-<div class="input-panel"><p id="instructions"></p><label id="file-label">Open a file <input id="file" type="file"></label>
-<details id="paste-box"><summary>Paste an export or headers</summary><label for="paste">Capture text</label><textarea id="paste" rows="5" maxlength="8388608" spellcheck="false"></textarea><button id="read">Read pasted capture</button></details>
-<button id="live" type="button">Inspect this page’s HTTP response</button><p role="status" id="notice"></p></div>
-<section id="report" hidden><div class="settings"><label>Filter entries <input id="filter" type="search" placeholder="Host, status or record type"></label><label id="sort-box">Order <select id="sort"><option value="original">Capture order</option><option value="slow">Slowest first</option></select></label></div>
+<section class="lessons" aria-labelledby="examples-title">
+<h2 id="examples-title">Try an example</h2>
+<p>These fictional captures use reserved names and addresses. No live lookup or upload is needed. <a href="examples/">Browse all six questions and answers</a>.</p>
+<div id="choices"></div>
+<div id="lesson" hidden>
+<p id="task"></p>
+<details id="sample-box"><summary>View or edit the sample text</summary>
+<label for="sample">Example capture</label><textarea id="sample" rows="10" maxlength="8388608" spellcheck="false"></textarea>
+<button type="button" id="try-edit">Read my changes</button> <button type="button" id="restore">Restore example</button>
+<p>Edits stay in this tab. Restore the original to see its worked explanations again.</p>
+</details>
+<div class="sample-links"><a id="download">Download original example</a><a id="example-link" target="_blank" rel="noopener">Link to original example</a></div>
+</div></section>
+<p role="status" id="notice"></p>
+<section id="report" tabindex="-1" hidden><div class="settings"><label>Filter entries <input id="filter" type="search" placeholder="Host, status or record type"></label><label id="sort-box">Order <select id="sort"><option value="original">Capture order</option><option value="slow">Slowest first</option></select></label></div>
 <p id="count" role="status"></p><div id="viewer"><div class="instrument"><section class="screen"><div class="screen-header"><h2>Captured entry</h2><span id="kind" class="lamp"></span></div><div class="tube"><p id="direction"></p><pre id="message" tabindex="0"></pre></div></section>
-<section class="annotation"><p class="label">Field notes</p><h2 id="field"></h2><p id="meaning"></p><p id="stamp"></p></section></div>
+<section class="annotation"><p class="label">Field notes</p><h2 id="field"></h2><p id="meaning"></p><div id="timing"></div><p id="stamp"></p><div id="interpretation" hidden><h3>How to read this entry</h3><p id="explanation"></p></div></section></div>
 <div class="playback"><div class="selector"><label for="jump">Jump to entry</label><select id="jump"></select></div><div class="step-controls"><button id="previous">← Previous</button><button id="forward">Next →</button></div></div></div></section>
+<div class="input-panel" id="own" tabindex="-1"><h2>Inspect your own capture</h2><p id="instructions"></p><label id="file-label">Open a file <input id="file" type="file"></label>
+<details id="paste-box"><summary>Paste an export or headers</summary><label for="paste">Capture text</label><textarea id="paste" rows="5" maxlength="8388608" spellcheck="false"></textarea><button id="read">Read pasted capture</button></details>
+<button id="live" type="button">Inspect this page’s HTTP response</button></div>
 <p class="local-note">Uploaded files and pasted text stay in this tab. The HTTP viewer omits query strings, cookies, authorization headers and bodies. Email delivery lines can include addresses supplied by the mail servers.</p></section></main><footer><p><a href="/report/?tool=protocol-cabinet">Report a problem</a></p></footer></div></body></html>

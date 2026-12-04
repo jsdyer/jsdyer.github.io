@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>How to read HTTP timings, DNS replies and email headers · CoolCode</title>
+  <meta name="description" content="Work through six examples of slow requests, cached files, DNS aliases, empty answers, delayed mail and time zones. Open each capture to inspect or edit it.">
+  <link rel="canonical" href="https://coolcode.ca/protocol-cabinet/examples/">
+  <link rel="stylesheet" href="../cabinet.css?v=examples2">
+  <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<div class="page">
+  <header class="mast"><a class="brand" href="/"><span class="terminal-mark">&gt;_</span> CoolCode.ca</a><a href="../">Protocol Cabinet</a></header>
+  <main class="walkthrough">
+    <div class="intro">
+      <h1>Read a network capture</h1>
+      <p>A capture is a record of an exchange between computers. Pick a question, look at the recorded values and open the example to step through the evidence. All six examples are fictional. You can edit them without contacting a server.</p>
+      <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
+    </div>
+    <section><h2>What slowed down the page?</h2>
+      <div>
+        <article><h3><a href="../#http/slow">Find the slow request →</a></h3>
+          <p>The browser recorded three requests in a HAR file. Sort by duration and look at how long the browser waited for the first response byte.</p>
+          <ul class="request-times" aria-label="Example request durations">
+            <li>Page <meter min="0" max="900" value="40">40</meter> 40 ms</li>
+            <li>Menu <meter min="0" max="900" value="900">900</meter> 900 ms</li>
+            <li>Banner <meter min="0" max="900" value="14">14</meter> 14 ms</li>
+          </ul>
+          <p>The menu spent 850 ms waiting. The banner failed with HTTP 404, yet it finished first.</p>
+        </article>
+        <article><h3><a href="../#http/cached">Why did 200 become 304? →</a></h3>
+          <p>The first stylesheet response gives the browser a version label called an ETag. After 75 seconds the browser sends the label back in <code>If-None-Match</code>.</p>
+          <p>The server replies <strong>304 Not Modified</strong>. The browser can reuse its copy. Open the sample text and compare both labels.</p>
+        </article>
+      </div>
+    </section>
+    <section><h2>What did the DNS resolver actually say?</h2>
+      <div>
+        <article><h3><a href="../#dns/alias">Follow a name to its address →</a></h3>
+          <p>The first answer points the shop name to <code>edge.example</code>. The next gives that name the address <code>192.0.2.24</code>.</p>
+          <p>Check the time to live (TTL). The alias can stay cached for 300 seconds, but the address expires after 60.</p>
+        </article>
+        <article><h3><a href="../#dns/nxdomain">Do zero answers mean the site is gone? →</a></h3>
+          <p>All three replies have empty answer sections. Read the status on each one.</p>
+          <ul><li><strong>NOERROR</strong> here means no IPv6 record came back.</li><li><strong>NXDOMAIN</strong> says the queried name does not exist.</li><li><strong>SERVFAIL</strong> leaves the question unresolved.</li></ul>
+        </article>
+      </div>
+      <p>Try a real domain in <a href="/dnslens/compare-resolvers/">DNS Lens</a> to see whether two resolvers agree.</p>
+    </section>
+    <section><h2>Where did the email spend five minutes?</h2>
+      <div>
+        <article><h3><a href="../#smtp/delay">Find the longest gap →</a></h3>
+          <p>Mail servers add <code>Received</code> lines at the top. Start at the bottom of the original headers to follow the message forward.</p>
+          <p>The first two stamps are four seconds apart. The last gap is <strong>4 minutes 56 seconds</strong>. Queueing, transit and inaccurate clocks can all affect it.</p>
+        </article>
+        <article><h3><a href="../#smtp/zones">Did the message travel backwards? →</a></h3>
+          <p>Halifax shows 08:00:00 at UTC−4. Vancouver shows 04:00:12 at UTC−8. Compare both stamps in UTC.</p>
+          <p>The recorded times become 12:00:00 and 12:00:12. The second stamp is <strong>12 seconds later</strong>.</p>
+        </article>
+      </div>
+    </section>
+    <p><a href="../">Open Protocol Cabinet</a> to try your own file. File contents stay in the tab. Check for personal addresses, cookies and other private information before sharing any capture.</p>
+  </main>
+  <footer><p>By Jeffrey Dyer · <a href="/report/?tool=protocol-cabinet">Report a problem</a></p></footer>
+</div>
+</body>
+</html>

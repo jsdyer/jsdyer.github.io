@@ -66,7 +66,25 @@ function describeRoute(hops, gapCount, changes) {
   return description + " Changes are inferred from adjacent labels. Physical locations require independent verification.";
 }
 
-function render(title, source, hops) {
+const target = "193.0.14.129";
+
+function explain(hops, destination) {
+  const last = hops.at(-1);
+  const silent = hops.find(hop => hop.time === "?");
+  const later = silent && hops.find(hop => hop.number > silent.number && hop.time !== "?");
+  let text;
+  if (destination) {
+    text = "K-root answered at hop " + last.number + ". The median round trip was " + last.time + " ms.";
+  } else if (last.time === "?") {
+    text = "Hop " + last.number + " has no recorded time. This trace alone cannot confirm whether the destination was reachable.";
+  } else {
+    text = "The last listed hop (" + last.number + ") replied in " + last.time + " ms (median). Check its address against your target before treating that as the destination time.";
+  }
+  if (later) text += " Hop " + silent.number + " gave no timed reply, but hop " + later.number + " answered. A silent hop alone does not show a broken connection.";
+  return text;
+}
+
+function render(title, source, hops, destination = false, annotated = false) {
   const gapCount = hops.filter(hop => hop.country === "?").length;
   const changes = hops.filter((hop, i) => changesCountry(hops[i - 1], hop)).length;
   const sequence = hops.filter((hop, i) => !i || hop.country !== hops[i - 1].country).map(hop => hop.country);
@@ -74,7 +92,15 @@ function render(title, source, hops) {
   const last = hops[hops.length - 1];
   byId("source-label").textContent = source;
   byId("route-title").textContent = title;
-  byId("reading").textContent = describeRoute(hops, gapCount, changes);
+  byId("country-reading").textContent = describeRoute(hops, gapCount, changes);
+  byId("reading").textContent = annotated ? byId("country-reading").textContent : explain(hops, destination);
+  byId("personal-comparison").hidden = true;
+  byId("target-note").hidden = !destination;
+  byId("hop-table").classList.toggle("unlabelled", gapCount === hops.length);
+  byId("listed").textContent = hops.length;
+  byId("silent").textContent = hops.filter(h => h.time === "?").length;
+  byId("last-label").textContent = destination ? "K-root round trip" : "Last listed hop";
+  byId("path").hidden = !annotated;
   byId("path").textContent = "Country sequence · " + sequence.join(" → ");
   const adjacentKnown = hops.some((hop,i)=>i>0 && hop.country!=='?' && hops[i-1].country!=='?');
   byId("changes").textContent = adjacentKnown ? changes : 'Unknown';
@@ -128,23 +154,34 @@ function selectMeasurement(index) {
   error.textContent='';
   notes.removeAttribute('aria-invalid');
   notes.value=hops.map(hop=>[hop.location,hop.country,hop.time].join(' | ')).join('\n');
-  render(measurement.city+' → K-root','RIPE Atlas · probe '+measurement.probe,hops);
-  byId('reading').textContent='This trace recorded '+hops.length+' hops. '+hops.filter(hop=>hop.rtt===null).length+' had no timed reply. The probe location is published by RIPE Atlas. Router countries are unverified.';
-  byId('path').textContent=new Date(measurement.timestamp*1000).toISOString()+' · Destination '+measurement.destination;
+  render(measurement.city+' → K-root','Recorded example · RIPE Atlas probe '+measurement.probe,hops,measurement.destination===target && hops.at(-1).location===target);
+  byId('path').hidden=false;
+  byId('path').textContent=new Date(measurement.timestamp*1000).toISOString().slice(0,19).replace('T',' ')+' UTC · Destination '+measurement.destination;
   const source=byId('source');source.href=measurement.source;source.hidden=false;
   byId('changes').textContent='Unknown';
   byId('notice').textContent='Loaded the recorded '+measurement.city+' measurement.';
 }
+const cityTimes = measuredRoutes.map(m => {
+  const end = m.hops.at(-1);
+  return median(end.replies.filter(r => r.from === m.destination).map(r => r.rtt));
+});
+const maxCityTime = Math.max(...cityTimes);
 for (const [i,measurement] of measuredRoutes.entries()) {
   const button=document.createElement('button');
   button.type='button';button.textContent=measurement.city;
-  const sub=document.createElement('small');sub.textContent='RIPE Atlas · '+measurement.probe;
-  button.append(sub);
+  const sub=document.createElement('small');sub.textContent=cityTimes[i]===null ? 'No destination time' : Number(cityTimes[i].toFixed(3))+' ms';
+  const bar=document.createElement('span');
+  bar.className='city-time';
+  bar.setAttribute('aria-hidden','true');
+  bar.style.width=(maxCityTime ? cityTimes[i]/maxCityTime*100 : 0)+'%';
+  button.append(sub,bar);
   button.addEventListener("click", () => {
     selectMeasurement(i);
     const url = new URL(window.location.href);
     url.searchParams.set("probe", String(measurement.probe));
+    url.hash = "";
     history.replaceState(null, "", url);
+    if (matchMedia("(max-width:720px)").matches) byId("route-title").focus();
   });
   byId('samples').append(button);measuredButtons.push(button);
 }
@@ -163,7 +200,7 @@ byId("note-form").addEventListener("submit", event => {
   error.textContent = "";
   notes.removeAttribute("aria-invalid");
   clearRecordedSelection();
-  render("Your annotated route", "Local notes", hops);
+  render("Your annotated route", "Local notes", hops, false, true);
   byId("notice").textContent = "Analyzed " + hops.length + (hops.length === 1 ? " hop." : " hops.");
   byId("route-title").focus();
 });
@@ -192,11 +229,39 @@ byId("terminal-form").addEventListener("submit", event => {
   }
   input.removeAttribute("aria-invalid");
   byId("terminal-error").textContent = "";
+  showTrace(hops, false);
+});
+
+function showTrace(hops, example) {
   clearRecordedSelection();
-  render("Your terminal traceroute", "Local terminal output", hops);
-  const timedHops = hops.filter(hop => hop.samples.length).length;
-  byId("reading").textContent = timedHops + " of " + hops.length + " listed hops reported a time. " +
-    "A ≤ value is an upper bound on the median when the terminal printed a time such as <1 ms.";
+  const last = hops.at(-1);
+  const destination = last.time !== "?" && last.location === target;
+  render(example ? "Worked example" : "Your terminal traceroute",
+    example ? "Illustrative Windows output · invented timings" : "Local terminal output", hops, destination);
+  if (example) byId("reading").textContent = "In this illustration, hop 2 timed out. Hop 3 still replied in 11, 12 and 15 ms. Its median is 12 ms. Your paste box is unchanged.";
+  else if (destination && last.rtt !== null) {
+    const comparisons = measuredRoutes.map((route, i) => [route.city, cityTimes[i]])
+      .filter(([, time]) => time !== null);
+    comparisons.push(["Your trace", last.rtt]);
+    comparisons.sort((a,b) => a[1] - b[1]);
+    const max = comparisons.at(-1)[1];
+    byId("comparison-times").replaceChildren(...comparisons.map(([name,time]) => {
+      const row = document.createElement("li");
+      const label = document.createElement("span");
+      label.textContent = name;
+      const bar = document.createElement("i");
+      bar.setAttribute("aria-hidden", "true");
+      bar.style.width = (max ? time / max * 100 : 0) + "%";
+      if (name === "Your trace") row.className = "own-time";
+      row.append(label, bar, Number(time.toFixed(3)) + " ms");
+      return row;
+    }));
+    byId("personal-comparison").hidden = false;
+    const times = cityTimes.filter(t => t !== null);
+    if (times.length) byId("reading").textContent += " For context, the recorded city examples ranged from " +
+      Number(Math.min(...times).toFixed(3)) + " to " + Number(Math.max(...times).toFixed(3)) +
+      " ms. The date, network, test method and answering site can all differ.";
+  }
   const canAnnotate = hops.at(-1).number <= 128 && hops.every(hop =>
     hop.location.length <= 100 && !/[|\t]/.test(hop.location) &&
     (hop.time === "?" || Number(hop.time.replace(/^[<≤]/, "")) <= 60000)
@@ -210,9 +275,34 @@ byId("terminal-form").addEventListener("submit", event => {
   }
   error.textContent = "";
   notes.removeAttribute("aria-invalid");
-  byId("notice").textContent = "Read " + hops.length + " hops from the pasted trace.";
+  byId("notice").textContent = example ? "Showing illustrative timings." : "Read " + hops.length + " hops from the pasted trace.";
   byId("route-title").focus();
-});
+}
+
+byId("try-trace").onclick = () => showTrace(parseTerminalTrace(byId("example-trace").textContent), true);
+for (const command of document.querySelectorAll(".command")) {
+  if (!navigator.clipboard?.writeText) continue;
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = "Copy command";
+  button.setAttribute("aria-label", "Copy command for " + command.querySelector("strong").textContent);
+  button.onclick = async () => {
+    const code = command.querySelector("code");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = "Copied";
+      byId("notice").textContent = "Command copied.";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = "Copy selected text manually";
+    }
+  };
+  command.append(button);
+}
 
 const requestedProbe = new URLSearchParams(window.location.search).get("probe");
 const initialRoute = measuredRoutes.findIndex(route => String(route.probe) === requestedProbe);

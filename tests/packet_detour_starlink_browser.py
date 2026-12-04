@@ -7,6 +7,31 @@ def check_starlink(browser, base):
     errors = []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.goto(base + '/packet-detour/')
+    assert 'K-root answered at hop 13' in page.inner_text('#reading')
+    assert page.inner_text('#silent') == '4'
+    assert page.locator('#hop-table thead th:visible').count() == 3
+    page.get_by_text('Run my own trace', exact=False).click()
+    assert page.locator('.command code').all_inner_texts() == [
+        'tracert -d 193.0.14.129', 'traceroute -n 193.0.14.129']
+    page.fill('#terminal-text', 'tracert -d 193.0.14.129')
+    page.locator('#terminal-form button').click()
+    assert 'numbered lines' in page.inner_text('#terminal-error')
+    page.locator('.worked summary').click()
+    page.locator('#try-trace').click()
+    assert page.inner_text('#final-rtt') == '12 ms'
+    assert page.input_value('#terminal-text').startswith('tracert')
+    assert page.locator('#personal-comparison').is_hidden()
+    page.fill('#terminal-text', '1 * * *\n2 193.0.14.129 14 ms 11 ms 12 ms')
+    page.locator('#terminal-form button').click()
+    assert page.locator('#comparison-times li').count() == 6
+    assert '12 ms' in page.inner_text('.own-time')
+    assert '193.0.14.129' not in page.url
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.fill('#terminal-text', '1 192.0.2.1 4 ms\n2 * * *')
+    page.locator('#terminal-form button').click()
+    assert page.locator('#personal-comparison').is_hidden()
+    assert page.inner_text('#final-rtt') == 'Unknown'
+    assert 'cannot confirm' in page.inner_text('#reading')
     page.get_by_role('link', name='Compare Canadian Starlink routes to K-root').click()
     download = page.get_by_role('link', name='Download the aggregate observations (JSON)')
     window_data = page.request.get(download.evaluate('(a) => a.href')).json()['windows']
