@@ -2,6 +2,9 @@
   const get = key => document.getElementById('gf-' + key);
   const donors = JSON.parse(get('data').textContent);
   const donor = get('donor'), period = get('period'), recipient = get('recipient');
+  const records = new URL('records/gifts/', document.currentScript.src);
+  const progress = get('load');
+  let currentDonor = Object.keys(donors)[0], request = 0;
   const colors = ['#9ee6c6', '#e8ba83', '#94c7e4', '#c9aadd', '#859c91'];
   const base = 'https://coolcode.ca/charityflows/';
   const currency = new Intl.NumberFormat('en-CA', {style:'currency', currency:'CAD', minimumFractionDigits:0, maximumFractionDigits:2});
@@ -78,7 +81,7 @@
     showDetail(current.entry,current.index === -1);
   }
   function changePeriod() {
-    filing = donors[donor.value].periods[period.selectedIndex];
+    filing = donors[currentDonor].periods[period.selectedIndex];
     chosen = 0;
     extra = -1;
     const end = get('summary');
@@ -95,13 +98,42 @@
         ? 'Each ribbon leads to a reported recipient. Its width shows the share of matched gift dollars. Select a name to see the calculation.'
         : 'Wider ribbons mean larger gifts. The three largest appear first. Pick another recipient from the top ' +
           filing.entries.length + ' to see it separately. Grey combines all remaining gifts.';
-    get('record').href = base + '#charity=' + donor.value + '&period=' + filing.filing;
-    get('keys').textContent = 'Donor BN ' + donor.value + ' · Fiscal period ending ' + filing.day + '.';
+    get('record').href = base + '#charity=' + currentDonor + '&period=' + filing.filing;
+    get('keys').textContent = 'Donor BN ' + currentDonor + ' · Fiscal period ending ' + filing.day + '.';
     get('cra').href = filing.csv;
+    get('cra').textContent = 'CRA ' + filing.filing.split('_')[1] + ' qualified-donees CSV';
     draw();
   }
-  function changeDonor() {
-    period.replaceChildren(...donors[donor.value].periods.map((row,index) => new Option(row.day,index)));
+  async function changeDonor() {
+    const id = donor.value, item = donors[id], ticket = ++request;
+    if (!item.periods) {
+      period.disabled = recipient.disabled = true;
+      progress.textContent = 'Loading ' + item.name + '. Still showing ' + donors[currentDonor].name + '.';
+      progress.hidden = false;
+      try {
+        const response = await fetch(new URL(id + '.json?v=' + item.version, records));
+        if (!response.ok) throw Error('Unavailable history');
+        const rows = await response.json();
+        if (ticket !== request) return;
+        if (!Array.isArray(rows) || !rows.length || !rows.every(row => row.entries?.length && row.total > 0)) {
+          throw Error('Invalid history');
+        }
+        item.periods = rows;
+      } catch {
+        if (ticket !== request) return;
+        donor.value = currentDonor;
+        period.disabled = recipient.disabled = false;
+        progress.textContent = 'Could not load ' + item.name + '. Still showing ' + donors[currentDonor].name + '. Choose the donor again to retry.';
+        return;
+      }
+    }
+    currentDonor = id;
+    progress.hidden = true;
+    period.disabled = false;
+    const dates = item.periods.map(row => row.day);
+    period.replaceChildren(...item.periods.map((row,index) =>
+      new Option(dates.indexOf(row.day) === dates.lastIndexOf(row.day) ? row.day :
+        row.day + ' · return ' + (index - dates.indexOf(row.day) + 1), index)));
     changePeriod();
   }
   donor.disabled = period.disabled = false;

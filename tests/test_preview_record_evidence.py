@@ -59,10 +59,7 @@ class PreviewRecordEvidenceTests(unittest.TestCase):
         self.assertIn(f'Donor BN {donor} · Fiscal period ending {filing["day"]}', page)
         self.assertIn(f'{money(amount)} ÷ {money(filing["total"])} CAD', page)
         self.assertIn(f'id="gf-cra" href="{filing["csv"]}"', page)
-        for donor in data.values():
-            for period in donor['periods']:
-                self.assertLessEqual(sum(row[2] for row in period['entries']), period['total'])
-                self.assertTrue(period['csv'].startswith(period['source'] + '/resource/'))
+        self.assertIn(f'period={filing["filing"]}', page)
 
     def test_wikimedia_source_rank_and_upper_bound_match_first_pin(self):
         page = template('wikipedia')

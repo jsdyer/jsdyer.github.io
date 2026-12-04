@@ -1,6 +1,7 @@
 """Build the portable preview directory from CoolCode's existing public catalogue."""
 from hashlib import sha256
 from directory_notes import context, read_notes, static_details
+import update_display
 import curiosity, preview_shelves, preview_discovery, preview_features, preview_factbar
 import personal_preview, personal_thanks, personal_detours, personal_postcards
 import json
@@ -120,13 +121,16 @@ def initial_card(item, topics):
     topic = topics[item["topic"]]
     return f'''<li class="dir-card"><span class="dir-topic">{escape(topic)}</span>
 <h3><a href="{escape(item["url"],quote=True)}">{escape(item["name"])}</a></h3>
-<p>{escape(item["intro"])}</p>{static_details(item)}</li>'''
+<p>{escape(item["intro"])}</p>{update_display.stamp_link(item["id"], item.get("updated", []))}{static_details(item)}</li>'''
 
 
 def write_home_preview(stage, root, categories, catalogue, *, features=None):
     flags = preview_features.settings(root) if features is None else features
     notes = read_notes(root, catalogue)
     tools = [extract(item, notes.get(item["id"])) for item in catalogue]
+    changes = update_display.load_changes(root)
+    for item, original in zip(tools, catalogue):
+        item['updated'] = update_display.stamps(original, changes)
     topics = {item["id"]: item["title"] for item in categories}
     ordered = sorted(tools, key=lambda t: (FIRST.index(t["id"]) if t["id"] in FIRST else len(FIRST),
                                            t["name"].casefold(), t["id"]))
@@ -140,7 +144,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         f'<a href="/topics/{escape(slug)}/">{escape(item["title"])}</a>'
         for slug, item in sorted(guides.items(), key=lambda pair: pair[1]["title"].casefold())
     )
-    tokens = {"GUIDES": guide_links, "TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
+    tokens = {"LAST_UPDATE": update_display.home_stamp(changes, catalogue), "GUIDES": guide_links, "TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
               "INITIAL": "".join(initial_card(t, topics) for t in ordered[:4]),
               "EXHIBIT_KEYS": json.dumps([row[0] for row in EXHIBITS]),
               "EXHIBIT_COUNT": str(len(EXHIBITS)),

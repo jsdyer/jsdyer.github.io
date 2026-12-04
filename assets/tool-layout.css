@@ -42,3 +42,6 @@ nav a { padding-block: 7px }
 small { font-size: 13px }
 small a:hover { color: #174724 }
 small a:focus-visible { outline-color: #174724 }
+.updated { display: block; font: 13px/1.6 ui-monospace, monospace; text-decoration-thickness: 1px; }
+.updated:hover { color: #174724; }
+.updated:focus-visible { outline-color: #174724; }

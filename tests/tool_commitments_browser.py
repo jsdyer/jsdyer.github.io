@@ -44,6 +44,11 @@ def check_tool_commitments(browser, built):
         assert "/metrics/bridge.html" not in requests
         assert not any("sentry.io" in request for request in requests)
         if path.startswith("/bankrates/"):
+            date_link = page.locator('cc-notice a[href="/updates/#bankrates"]')
+            if path == "/bankrates/":
+                assert date_link.is_visible()
+            else:
+                assert not date_link.count(), "A tool date must not look like a record update"
             assert set(requests) == {path, "/assets/tool-metrics.js", "/assets/tool-layout.css"}
         strip = page.locator("cc-discovery")
         if path == "/report/":

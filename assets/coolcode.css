@@ -357,3 +357,7 @@ footer a { font-weight: 500; font-size: .74rem; }
 .tool-brand {display:block; font-size:.84rem; margin-top:.2rem}
 .use-case-links {display:block; margin:.45rem 0; font-size:.95rem}
 .tool-entry .use-case-links a {display:inline; font:inherit}
+.byline { flex-wrap: wrap; }
+.byline .last-update { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.tool-entry .update-line { display: block; margin-top: .4rem; font: .79rem/1.5 var(--mono); }
+.tool-entry .update-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

@@ -111,7 +111,7 @@ python3 scripts/import_preview_grain_wikipedia.py --grain /path/to/prairiegrain 
 python3 scripts/import_preview_gifts.py /path/to/charityflows/dist
 ```
 
-The patchbay and desktop importer reads the 2003 survey from the hub’s own `archive-shelf/records/internet-activities-2003/index.html`. The grain and Wikipedia imports can run independently using the corresponding option. The charity importer accepts a directory containing the published `manifest.json`, or `https://coolcode.ca/charityflows/`.
+The patchbay and desktop importer reads the 2003 survey from the hub’s own `archive-shelf/records/internet-activities-2003/index.html`. The grain and Wikipedia imports can run independently using the corresponding option. The charity importer accepts a directory containing the published `manifest.json`, or `https://coolcode.ca/charityflows/`. Refresh both `templates/v2-gifts.html` and `v2/assets/records/gifts/` together. The panel starts with Halifax. Selecting another donor loads just that donor’s saved history. The importer uses the exact CRA gift file listed in the manifest for each annual package, preserving the original filing key even when it skips a return. Only periods with matched positive gifts appear. Gaps can reflect missing files or unmatched records. The complete filing history remains in Charity Flows.
 
 ## The ten existing exhibits
 

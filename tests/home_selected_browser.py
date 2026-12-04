@@ -203,6 +203,22 @@ def check_selected_exhibits(browser, base):
         assert selected in page.locator("#gf-detail").inner_text()
         assert page.locator('[data-gf-index="1"]').get_attribute("aria-pressed") == "true"
 
+        # Selecting a donor downloads just that history. If the download fails,
+        # the existing chart, dropdown and evidence must still agree.
+        original = page.input_value("#gf-donor")
+        route = "**/records/gifts/896568417RR0001.json*"
+        page.route(route, lambda r: r.fulfill(status=503, body="Offline"))
+        page.select_option("#gf-donor", "896568417RR0001")
+        page.wait_for_function("document.querySelector('#gf-load').textContent.includes('Could not load')")
+        assert page.input_value("#gf-donor") == original
+        assert original in page.locator("#gf-record").get_attribute("href")
+        page.unroute(route)
+        page.select_option("#gf-donor", "896568417RR0001")
+        page.locator("#gf-period:enabled").press("End")
+        assert "896568417RR0001" in page.locator("#gf-record").get_attribute("href")
+        assert page.locator("#gf-cra").get_attribute("href").startswith("https://open.canada.ca/")
+        assert page.locator("#gf-load").is_hidden()
+
         open_exhibit("lakes")
         assert page.locator("#lv-station").input_value() == "BAY_SD"
         assert len(lake_requests) == 1

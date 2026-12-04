@@ -75,6 +75,22 @@ def main():
             assert plain.evaluate("document.documentElement.scrollWidth <= innerWidth")
             routes = (ROOT / "dist/sitemap-pages.xml").read_text()
             assert coast in routes and "/rack-recipes/" in routes and "/rackrecipes/" not in routes
+            assert "/updates/" in routes
+            plain.goto(url + "/updates/#atipdecisions")
+            assert plain.locator("#dates section").count() == len(tools)
+            assert "Sources checked" in plain.locator("#atipdecisions").inner_text()
+            assert plain.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            dates = browser.new_page(viewport={"width": 320, "height": 780})
+            dates.goto(url + "/updates/")
+            dates.fill("#find", "ATIP Decision Lens")
+            assert dates.locator("#atipdecisions").is_visible()
+            assert not dates.locator("#ix-ledger").is_visible()
+            dates.fill("#find", "nonexistenttoolxyz")
+            assert "No matches" in dates.locator("output").inner_text()
+            dates.fill("#find", "")
+            assert dates.locator("#ix-ledger").is_visible()
+            assert dates.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            dates.context.close()
             plain.context.close()
             page = browser.new_page(viewport={"width": 1440, "height": 1000})
             errors = []

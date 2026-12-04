@@ -1,14 +1,17 @@
 """Refresh the V2 gift-ribbon selection from Charity Flows' published dist or live data."""
 import argparse
+from datetime import date
 import gzip
+from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
 import re
 from urllib.request import urlopen
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 TEMPLATE = Path(__file__).resolve().parents[1] / 'templates/v2-gifts.html'
+RECORDS = TEMPLATE.parents[1] / 'v2/assets/records/gifts'
 DONORS = {
     '118950898RR0001': 'Halifax Foundation', '119281640RR0001': 'Vancouver Foundation',
     '870389368RR0001': 'Community Foundation of Nova Scotia', '858635675RR0001': 'Mental Health Foundation of Nova Scotia',
@@ -29,13 +32,55 @@ DONORS = {
     '119300960RR0001': 'Winnipeg Foundation',
     '889101978RR0001': 'Yellowknife Community Foundation',
 }
-# CRA qualified-donee resource IDs, as indexed by the annual Charity Flows import.
+# Earlier three-year manifests predate the giftSources field.
 GIFT_RESOURCES = {
     "2022": "af071c2f-e88d-4d9f-9d1c-173bcb161d3e",
     "2023": "c603fe1f-cc4c-480e-b1cd-7fd949c42487",
     "2024": "8195b2cb-ce2d-4cd2-b829-6d07f4959f49",
 }
 COLORS = ['#9ee6c6', '#e8ba83', '#94c7e4', '#c9aadd', '#859c91']
+
+
+def gift_url(manifest, year):
+    source = manifest['sources'][year]
+    if 'giftSources' in manifest:
+        url = manifest['giftSources'][year]
+    else:
+        resource = GIFT_RESOURCES[year]
+        url = f'{source}/resource/{resource}/download/qualified_donees_{year}_updated.csv'
+    if not url or urlsplit(url).scheme != 'https' or urlsplit(url).hostname != 'open.canada.ca':
+        raise ValueError(f'Review the official gift file for {year}')
+    return url
+
+
+def periods_for(bn, rows, manifest, registered):
+    periods = []
+    seen = {}
+    for row in rows:
+        if len(row) != 9:
+            raise ValueError(f'Unexpected filing shape for {bn}')
+        # Count even omitted returns. The full tool uses each occurrence in its link.
+        day, year = row[0], str(row[1])
+        date.fromisoformat(day)
+        key = f'{day}_{year}'
+        occurrence = seen.get(key, 0)
+        seen[key] = occurrence + 1
+        filing = key if not occurrence else f'{key}_{occurrence}'
+        count, total, gifts = row[6:]
+        if not count or not total or not gifts:
+            continue
+        amounts = [g[2] for g in gifts]
+        if (len(gifts) != min(count, manifest['grantLimit']) or min(amounts) <= 0
+                or amounts != sorted(amounts, reverse=True) or sum(amounts) > total
+                or (len(gifts) == count and sum(amounts) != total)):
+            raise ValueError(f'Review the source filing {bn}, {day}')
+        entries = [[person, name or person or 'Unnamed recipient', amount, person in registered]
+                   for person, name, amount in gifts]
+        periods.append(dict(day=day, source=manifest['sources'][year], csv=gift_url(manifest, year),
+                            count=count, total=total, filing=filing, entries=entries))
+    if not periods:
+        raise ValueError(f'No matched gifts for selected donor {bn}')
+    return periods
 
 
 def snapshot(location):
@@ -48,24 +93,8 @@ def snapshot(location):
     output = {}
     for bn, label in DONORS.items():
         rows = read('data/' + str(int(bn[:9]) % manifest['buckets']) + '.json')[bn]
-        periods = []
-        seen = {}
-        for row in rows:
-            # Mirror Charity Flows filingKey so links survive a newer return.
-            key = f'{row[0]}_{row[1]}'
-            occurrence = seen.get(key, 0)
-            seen[key] = occurrence + 1
-            filing = key if not occurrence else f'{key}_{occurrence}'
-            if len(row) != 9 or len(row[8]) > manifest['grantLimit'] or sum(g[2] for g in row[8]) > row[7]:
-                raise ValueError(f'Review the source filing {bn}, {row[0]}')
-            entries = [[person, name or person or 'Unnamed recipient', amount, person in registered] for person,name,amount in row[8]]
-            year = str(row[1])
-            source = manifest['sources'][year]
-            resource = GIFT_RESOURCES[year]
-            csv_url = f'{source}/resource/{resource}/download/qualified_donees_{year}_updated.csv'
-            periods.append(dict(day=row[0], source=source, csv=csv_url, count=row[6], total=row[7], filing=filing, entries=entries))
-        output[bn] = dict(name=label, periods=periods)
-    return output
+        output[bn] = dict(name=label, periods=periods_for(bn, rows, manifest, registered))
+    return output, date.fromisoformat(manifest['built'])
 
 
 def money(cents):
@@ -95,13 +124,15 @@ def initial_chart(entries, total):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source', help="Charity Flows dist directory or https://coolcode.ca/charityflows/")
-    data = snapshot(parser.parse_args().source)
+    data, built = snapshot(parser.parse_args().source)
     bn = next(iter(DONORS))
     period = data[bn]['periods'][0]
     first = period['entries'][0]
     source = 'https://coolcode.ca/charityflows/'
     share = source + '#charity=' + bn + '&amp;period=' + period['filing']
+    donee = f' · Donee BN {first[0]}' if first[0] else ' · filed without a recognized donee number'
     values = {
+        'built': f'<time datetime="{built.isoformat()}">{built.day} {built:%b %Y}</time>',
         'number': f'· {len(data)} charities',
         'donors': ''.join(f'<option value="{key}">{escape(DONORS[key])}</option>'
                           for key in sorted(DONORS, key=lambda k: (k != bn, DONORS[k]))),
@@ -111,13 +142,22 @@ def main():
         'summary': f'<strong>{money(period["total"])}</strong> across {period["count"]:,} grouped gift entries',
         'detail': f'<strong>{escape(first[1])}</strong> · {money(first[2])} CAD · {first[2]/period["total"]:.1%} of matched gifts',
         'keys': f'Donor BN {bn} · Fiscal period ending {period["day"]}.',
-        'equation': f'{escape(first[1])} · Donee BN {first[0]}. {money(first[2])} ÷ {money(period["total"])} CAD × 100 = {first[2]/period["total"]:.1%} of matched gifts.',
-        'links': f'<a id="gf-record" href="{share}">Donor return in Charity Flows</a><a id="gf-cra" href="{period["csv"]}">CRA qualified-donees CSV</a>',
+        'equation': f'{escape(first[1])}{donee}. {money(first[2])} ÷ {money(period["total"])} CAD × 100 = {first[2]/period["total"]:.1%} of matched gifts.',
+        'links': f'<a id="gf-record" href="{share}">Donor return in Charity Flows</a><a id="gf-cra" href="{escape(period["csv"])}">CRA {period["filing"].split("_")[1]} qualified-donees CSV</a>',
     }
     html = TEMPLATE.read_text()
     for key, value in values.items():
         html, count = re.subn(rf'(<!-- gf:{key} -->).*?(<!-- /gf:{key} -->)',lambda m:m[1]+value+m[2],html,flags=re.S)
         assert count == 1
+    # Only the initial donor travels with the panel. Each other history loads
+    # when requested, including its exact return keys and CRA source links.
+    RECORDS.mkdir(parents=True, exist_ok=True)
+    for key, donor in data.items():
+        if key == bn:
+            continue
+        blob = json.dumps(donor.pop('periods'), ensure_ascii=False, separators=(',', ':')).encode()
+        (RECORDS / f'{key}.json').write_bytes(blob)
+        donor['version'] = sha256(blob).hexdigest()[:12]
     payload = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', r'\u003c')
     TEMPLATE.write_text(re.sub(r'(<script type="application/json" id="gf-data">).*?(</script>)',lambda m:m[1]+payload+m[2],html,flags=re.S))
 

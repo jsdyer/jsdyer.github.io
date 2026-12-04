@@ -51,6 +51,30 @@
     holder.shadowRoot.append(notice);
     (intro?.tagName === 'P' ? intro : heading).after(holder);
   }
+  // Only the landing page represents the whole tool. A record can have its own dates.
+  const dated = settings.dates[tools.indexOf(tool)];
+  if (isTool && heading && dated && [`/${tool}/`, `/${tool}/index.html`].includes(path)) {
+    const [day, source] = dated.split('+');
+    const pretty = value => new Date(value).toLocaleDateString('en-GB',
+      {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+    const code = day && 'Tool last updated ' + pretty(day);
+    let data = '';
+    if (source !== undefined && !document.querySelector('[data-coolcode-data-date]')) {
+      data = source ? settings.dateLabels[Number(source[0])] + ' ' + pretty(source.slice(1)) + ' (catalogue)' : 'Data dates';
+    }
+    const label = [code, data].filter(Boolean).join(' · ');
+    if (label) {
+      const holder = document.querySelector('cc-notice') || panel('cc-notice');
+      const stamp = link({label, href:'/updates/#' + tool});
+      stamp.className = 'updated';
+      stamp.title = 'Recorded in the CoolCode catalogue. See code changes and all source dates.';
+      holder.shadowRoot.append(stamp);
+      if (!holder.isConnected) {
+        const intro = heading.nextElementSibling;
+        (document.querySelector('[data-coolcode-commitments]') || (intro?.tagName === 'P' ? intro : heading)).after(holder);
+      }
+    }
+  }
   if (isTool && settings.footer.length) {
     const bottom = panel('cc-links');
     const nav = element('nav');

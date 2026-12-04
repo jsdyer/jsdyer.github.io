@@ -18,6 +18,7 @@ from community_directory import write_community_directory
 from fact_pages import write_fact_pages
 from home_preview import write_home_preview
 from tool_layout import write_layout
+import update_display
 from measurement import unlisted_tools
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -383,7 +384,9 @@ def render_result_schedules(tools, repositories):
             '</tr></thead><tbody>' + "".join(rows) + '</tbody></table>')
 
 
-def render_entry(tool, access):
+def render_entry(tool, access, changes=None):
+    code, _ = update_display.stamps(tool, changes or {})
+    stamp = update_display.stamp_link(tool["id"], [code])
     tags = escape(" ".join([tool["id"], *tool["tags"]]), quote=True)
     icon, title, description, tid = (escape(tool[key], quote=True) for key in ("icon", "title", "description", "id"))
     destination = tool.get("install_url", tool["url"]) if access == "install" else tool["url"]
@@ -396,7 +399,7 @@ def render_entry(tool, access):
     return (f'                <li data-tool data-tool-id="{tid}" data-access="{access}" data-keywords="{tags}">'
             f'<span class="tool-icon" data-icon="{icon}" aria-hidden="true"></span><div class="tool-entry">'
             f'<a href="{url}"><span>{label}</span><span aria-hidden="true">{arrow}</span></a>{brand}'
-            f'<p>{description}</p>{cases}{render_data(tool, access, show_access=True)}</div></li>')
+            f'<p>{description}</p>{stamp}{cases}{render_data(tool, access, show_access=True)}</div></li>')
 
 
 def validate_featured(config, tools):
@@ -447,6 +450,8 @@ def render_featured(config, categories, tools):
 
 
 def render(categories, tools, template, *, featured=None, root=ROOT):
+    changes = update_display.load_changes(root)
+    template = template.replace('{{LAST_UPDATE}}', update_display.home_stamp(changes, tools))
     if featured is None:
         featured = json.loads((root / "data/featured.json").read_text(encoding="utf-8"))
     browser_tools = [tool for tool in tools if tool["access"] == "browser"]
@@ -464,11 +469,11 @@ def render(categories, tools, template, *, featured=None, root=ROOT):
             f'              <h3 id="{cid}-heading"><span class="tool-icon" data-icon="{icon}" aria-hidden="true"></span><span>{title}</span></h3>',
             '              <ul>',
         ])
-        groups.extend(render_entry(tool, "browser") for tool in entries)
+        groups.extend(render_entry(tool, "browser", changes) for tool in entries)
         groups.extend(['              </ul>', '            </section>'])
     nav.append("            </ul>")
     replacements = {"{{CATEGORY_NAV}}": "\n".join(nav), "{{TOOL_GROUPS}}": "\n".join(groups),
-                    "{{INSTALL_TOOLS}}": "\n".join(render_entry(tool, "install") for tool in install_tools),
+                    "{{INSTALL_TOOLS}}": "\n".join(render_entry(tool, "install", changes) for tool in install_tools),
                     "{{BROWSER_COUNT}}": str(len(browser_tools)), "{{INSTALL_COUNT}}": str(len(install_tools))}
     replacements["{{FEATURED_GRID}}"] = render_featured(featured, categories, tools)
     template = template.replace("{{TOOL_TOTAL}}", str(len(tools)))
@@ -562,7 +567,7 @@ def write_search_files(stage, tools):
                       if t["access"] == "browser" and t["hosting"] in {"local", "project"}}
     if (stage / "about/index.html").is_file():
         routes.add("/about/")
-    for section in ("ask", "datasets", "directory", "results"):
+    for section in ("ask", "datasets", "directory", "results", "updates"):
         if (stage / section / "index.html").is_file():
             routes.add(f"/{section}/")
     for tool in tools:
@@ -688,6 +693,7 @@ def build(root=ROOT):
         write_fact_pages(stage, root)
         write_home_preview(stage, root, categories, tools)
         write_topics(stage, tools, root)
+        update_display.write_updates(stage, root, tools)
         write_layout(stage, root, tools)
         write_search_files(stage, tools)
         require((stage / "CNAME").read_text().strip() == "coolcode.ca", "Keep the CoolCode custom domain")

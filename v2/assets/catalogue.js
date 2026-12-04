@@ -46,6 +46,12 @@
     const title = element("h3");
     title.append(link(tool.name, installView ? tool.install : tool.url));
     item.append(category, title, element("p", tool.intro));
+    const stamp = (installView ? tool.updated?.slice(0, 1) : tool.updated || [])?.filter(Boolean).join(" · ");
+    if (stamp) {
+      const line = element("small", "", "update-line");
+      line.append(link(stamp, "https://coolcode.ca/updates/#" + tool.id));
+      item.append(line);
+    }
     if (installView && tool.requires) item.append(element("small", tool.requires, "dir-requires"));
     if (!installView && terms.length && tool.examples) {
       const example = tool.examples.map(([label, url]) => ({label, url,

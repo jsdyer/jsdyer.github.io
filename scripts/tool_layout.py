@@ -1,4 +1,5 @@
 """Bundle shared navigation for existing tool includes and UI-only pages."""
+import update_display
 import curiosity
 import json
 import re
@@ -45,6 +46,27 @@ def write_layout(stage, root, tools):
         cards.append([key, item["fact"]])
     stories = {item.tool: dict(label=item.title, href=curiosity.href(key))
                for key, item in curiosity.EXHIBITS.items() if item.tool in ids}
+    changes = update_display.load_changes(root)
+    # Keep one small entry per tool in the existing sorted ID order. The
+    # catalogue holds full precision, unusual measures, and retention notes.
+    labels = ["Data retrieved", "Snapshot generated", "Sources checked", "Source retrieved",
+              "Source checked", "Official sources checked", "Source reviewed", "Sources reviewed"]
+    settings["dateLabels"] = labels
+
+    def packed_date(tool):
+        code = changes.get(tool["id"], {}).get("date", "")
+        probes = tool.get("data_info", {}).get("probes", [])
+        if not any(update_display.evidence(p) for p in probes):
+            return code
+        first = probes[0]
+        value = first.get("value") or ""
+        if (first["label"] in labels and re.fullmatch(r"\d{4}-\d\d-\d\d(?: \d\d:\d\d UTC)?", value)
+                and not any(p.get("unavailable") or p.get("notice") for p in probes)):
+            return code + "+" + str(labels.index(first["label"])) + value[:10]
+        return code + "+"
+
+    by_id = {t["id"]: t for t in tools}
+    settings["dates"] = [packed_date(by_id[key]) for key in ids]
     payload = json.dumps(dict(settings=settings, tools=ids, stories=stories, groups=groups), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:

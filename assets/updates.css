@@ -1,0 +1,12 @@
+form { margin: 1.6rem 0; }
+input { font: inherit; padding: .55rem; max-width: 100%; }
+output { margin-inline: .5rem; }
+#dates section { scroll-margin-top: 1rem; overflow-wrap: anywhere; }
+#dates section:target { outline: 3px solid #a87520; outline-offset: 4px; }
+#dates ul { list-style: none; padding: 0; font: .93rem/1.65 ui-monospace, monospace; }
+#dates section[hidden] { display: none; }
+#dates section:not(:target) .back { display: none; }
+form:not([hidden]) { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+input { flex: 1 1 12rem; min-width: 0; max-width: 28rem; }
+output { margin: 0; white-space: nowrap; }
+@media (max-width: 32rem) { form label { flex-basis: 100%; } }
