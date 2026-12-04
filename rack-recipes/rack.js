@@ -71,6 +71,17 @@ function render() {
   }
   const capacity = Number(ram.value) * 1024;
   const used = active.reduce((sum, service) => sum + service.memory, 0);
+  const bars = byId("breakdown");
+  bars.replaceChildren();
+  for (const service of [...active].sort((a,b) => b.memory - a.memory)) {
+    const row = element("div", "", "memory-row");
+    const track = element("span", "", "track");
+    const fill = element("span");
+    fill.style.width = (100 * service.memory / used) + "%";
+    track.append(fill);
+    row.append(element("span", service.title), track, element("strong", memoryLabel(service.memory)));
+    bars.append(row);
+  }
   const balance = capacity - used - systemReserve;
   const unit = 100 / capacity;
   byId("system-bar").style.width = (systemReserve * unit) + "%";
@@ -95,6 +106,9 @@ function render() {
   }
   byId("config-error").hidden = !error;
   byId("config-error").textContent = error;
+  const warning = byId("export-warning");
+  warning.hidden = !error && !(recipe && balance < 0);
+  warning.textContent = error || (warning.hidden ? "" : "This file exceeds your RAM estimate by " + memoryLabel(-balance) + ". Review the memory budget before starting it.");
   preview.textContent = recipe || (error ? "# Resolve the port or storage setting above." : "# Select a service to generate your recipe.");
   byId("download").disabled = !recipe;
   byId("copy").disabled = !recipe;
@@ -138,8 +152,9 @@ byId("open-recipe").addEventListener("click", () => byId("recipe-file").click())
 byId("recipe-file").addEventListener("change", async (event) => {
   const file = event.target.files[0];
   if (!file) return;
+  byId("import-error").textContent = "";
   try {
-    const { plan, legacy } = readRecipe(await file.text(), Number(ram.value));
+    const { plan, legacy, differs } = readRecipe(await file.text(), Number(ram.value));
     for (const service of services) {
       const choice = plan.services.find((s) => s.id === service.id);
       byId(service.id).checked = Boolean(choice);
@@ -148,15 +163,20 @@ byId("recipe-file").addEventListener("change", async (event) => {
     }
     ram.value = plan.ram;
     render();
-    feedback.textContent = legacy ? "Opened an earlier recipe. It uses the current host RAM setting." :
+    byId("example-note").textContent = "";
+    byId("import-note").textContent = differs ?
+      "This file differs from what the planner generates. Only saved settings were restored. Keep your original file and compare it before replacing any manual edits." : legacy ? "Opened an earlier recipe. It uses the current host RAM setting." :
       "Opened the saved Rack Recipes settings.";
   } catch (error) {
-    feedback.textContent = error.message;
+    byId("import-error").textContent = error.message + " Your current plan is unchanged.";
   } finally {
     event.target.value = "";
   }
 });
-choose.addEventListener("change", render);
+choose.addEventListener("change", () => {
+  byId("example-note").textContent = "";
+  render();
+});
 ram.addEventListener("change", render);
 byId("download").addEventListener("click", () => {
   if (!recipe) return;
@@ -186,5 +206,26 @@ byId("copy").addEventListener("click", async () => {
   }
 });
 
-render();
+function selectExample(example) {
+  for (const service of services) byId(service.id).checked = example.ids.includes(service.id);
+  render();
+  byId("example-note").textContent = example.name + " · " +
+    services.filter(s => example.ids.includes(s.id)).map(s => s.title).join(", ");
+  const link = element("a", "Link to this starter with default settings");
+  link.href = "?setup=" + example.id;
+  byId("example-note").append(document.createElement("br"), link);
+}
+for (const example of examples) {
+  const button = element("button", example.name);
+  button.type = "button";
+  button.addEventListener("click", () => selectExample(example));
+  byId("examples").append(button);
+}
+const requested = new URLSearchParams(location.search).get("setup");
+const example = examples.find(item => item.id === requested);
+if (example) selectExample(example);
+else {
+  render();
+  if (requested) byId("example-note").textContent = "Unknown setup. Choose an example above.";
+}
 byId("bench").hidden = false;

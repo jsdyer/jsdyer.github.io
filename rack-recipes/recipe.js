@@ -6,20 +6,23 @@ const services = [
     memory: 512, image: "freshrss/freshrss:latest", port: 8080, internalPort: 80,
     volumes: { feeds: "/var/www/FreshRSS/data", extensions: "/var/www/FreshRSS/extensions" },
     environment: { CRON_MIN: "13,43" }, initial: true,
-    setup: "Complete the installer and choose SQLite for storage."
+    setup: "Complete the installer and choose SQLite for storage.",
+    guide: "https://github.com/FreshRSS/FreshRSS/blob/edge/Docker/README.md"
   },
   {
     id: "linkding", group: "Library", title: "linkding", purpose: "Tag, search and keep your own bookmark collection.",
     memory: 384, image: "sissbruecker/linkding:latest", port: 9090, internalPort: 9090,
     volumes: { bookmarks: "/etc/linkding/data" }, initial: false,
     setup: "Create your first user in the terminal, then sign in.",
-    command: "docker compose exec linkding python manage.py createsuperuser"
+    command: "docker compose exec linkding python manage.py createsuperuser",
+    guide: "https://linkding.link/installation/"
   },
   {
     id: "uptime-kuma", group: "Operations", title: "Uptime Kuma", purpose: "Keep a local record of service uptime.",
     memory: 512, image: "louislam/uptime-kuma:2", port: 3001, internalPort: 3001,
     volumes: { uptime: "/app/data" }, initial: true,
-    setup: "Create the admin account and add your first monitor."
+    setup: "Create the admin account and add your first monitor.",
+    guide: "https://github.com/louislam/uptime-kuma#-how-to-install"
   },
   {
     id: "gitea", group: "Operations", title: "Gitea",
@@ -137,6 +140,13 @@ function compose(active) {
 }
 
 
+const examples = [
+  { id: "reading", name: "Reading room", ids: ["freshrss", "linkding"] },
+  { id: "media", name: "Music and audiobooks", ids: ["navidrome", "audiobookshelf"] },
+  { id: "monitoring", name: "Monitoring", ids: ["uptime-kuma", "changedetection", "ntfy"] },
+  { id: "home", name: "Home organizer", ids: ["actual-budget", "mealie", "memos"] },
+];
+
 const recipeKey = "x-rack-recipes: ";
 const capacities = [1, 2, 4, 8, 16, 32, 64, 128];
 
@@ -174,8 +184,7 @@ function readRecipe(text, currentRam) {
     let plan;
     try { plan = JSON.parse(markers[0].slice(recipeKey.length)); }
     catch { throw Error("The saved planner settings could not be read."); }
-    materialize(plan);
-    return { plan, legacy: false };
+    return { plan, legacy: false, differs: exportRecipe(plan).trim() !== yaml };
   }
   // The original planner had no settings field. Recognize its exact seven exports.
   for (let mask = 1; mask < 2 ** 3; mask++) {

@@ -8,6 +8,10 @@ Plan a media server or monitoring stack from 12 services, change ports and stora
 
 ## Try it
 
+Start with a [reading room](https://coolcode.ca/rack-recipes/?setup=reading), [music and audiobooks](https://coolcode.ca/rack-recipes/?setup=media), [monitoring](https://coolcode.ca/rack-recipes/?setup=monitoring) or [home organizer](https://coolcode.ca/rack-recipes/?setup=home). Starter links load defaults. Switching examples in the planner keeps your port, storage and RAM choices. Save the YAML to keep custom settings.
+
+The upper meter divides host RAM between a 1 GiB reserve, services and spare capacity. The smaller bars divide the service total by app. These estimates come from the editable definitions in `recipe.js`. Add starter combinations to its `examples` array using service IDs.
+
 From the repository root, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the local planner](http://127.0.0.1:8000/rack-recipes/). Opening this directory’s `index.html` directly also works.
 
 ## Run the generated recipe

@@ -38,7 +38,24 @@ def check_rack_recipes(page, url):
         assert page.locator("#ram").input_value() == "128"
         assert page.locator("#freshrss-storage").input_value() == "folder"
         assert page.locator("#linkding").is_checked()
+        path.write_text(yaml + "\n# hand edit\n")
+        page.locator("#recipe-file").set_input_files(path)
+        page.get_by_text("This file differs", exact=False).wait_for()
+        assert page.locator("#preview").text_content() == yaml
         path.write_text("services: {}")
         page.locator("#recipe-file").set_input_files(path)
         page.get_by_text("Choose a Compose file exported by Rack Recipes.").wait_for()
         assert page.locator("#preview").text_content() == yaml
+
+    page.goto(url + "/rack-recipes/?setup=media")
+    assert page.locator("#navidrome").is_checked() and page.locator("#audiobookshelf").is_checked()
+    assert page.locator("#apps-memory").inner_text() == "896 MiB"
+    assert page.locator(".memory-row").count() == 2
+    page.select_option("#ram", "1")
+    assert "896 MiB" in page.locator("#export-warning").inner_text()
+    page.get_by_role("button", name="Monitoring", exact=True).click()
+    assert page.locator("#example-note a").get_attribute("href") == "?setup=monitoring"
+    assert page.locator("#ntfy").is_checked() and not page.locator("#navidrome").is_checked()
+    page.select_option("#ram", "4")
+    assert page.locator("#export-warning").is_hidden()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

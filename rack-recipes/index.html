@@ -12,9 +12,9 @@
   <meta property="og:description" content="Plan a homelab from 12 self-hosted services, choose ports and storage, and export or reopen the Compose file.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Homelab Docker Compose Planner", "alternateName": "Rack Recipes", "url": "https://coolcode.ca/rack-recipes/", "description": "Plan a homelab from 12 self-hosted services, choose ports and storage, and export or reopen the Compose file.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="rack.css?v=12">
-  <script src="recipe.js?v=12" defer></script>
-  <script src="rack.js?v=12" defer></script>
+  <link rel="stylesheet" href="rack.css?v=13">
+  <script src="recipe.js?v=13" defer></script>
+  <script src="rack.js?v=13" defer></script>
 <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body>
   <header class="masthead">
@@ -26,7 +26,7 @@
   <main class="wrap">
     <section class="intro" aria-labelledby="title">
       <div>
-        <p class="overline">Linux / Self-hosting</p>
+        <p class="overline">Rack Recipes · Linux / Self-hosting</p>
         <h1 id="title">Homelab Docker Compose Planner</h1>
         <p class="lede">Pick services for a small Linux host, budget the memory, and take the Compose file home.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
@@ -40,16 +40,12 @@
     <noscript><p class="notice">Enable JavaScript to choose services and generate your Compose file.</p></noscript>
     <div class="bench" id="bench" hidden>
       <div class="controls">
-        <fieldset class="panel">
-          <legend>Choose from 12 services</legend>
-          <div class="choices" id="services"></div>
-        </fieldset>
-        <section class="panel" aria-labelledby="ports-heading">
-          <h2 id="ports-heading">Ports and storage</h2>
-          <div id="settings"></div>
-          <p id="settings-empty" class="hint" hidden>Select a service to configure it.</p>
-          <p class="hint">Choose unused ports on the Docker host. Project folders live under <code>./data/</code> beside the Compose file.</p>
-          <p id="config-error" class="notice" role="status" hidden></p>
+        <section class="panel starters" aria-labelledby="starter-title">
+          <h2 id="starter-title">Try a setup</h2>
+          <p class="hint">Switch the selected services. Your RAM, port and storage choices stay in place.</p>
+          <div id="examples"></div>
+          <p class="hint" id="example-note" role="status"></p>
+          <a href="#services">Choose services</a> · <a href="#file-heading">See Compose file</a>
         </section>
         <section class="panel memory" aria-labelledby="memory-heading">
           <div class="panel-head"><h2 id="memory-heading">Memory budget</h2><label>Host RAM
@@ -64,18 +60,34 @@
             <li><i class="apps-dot"></i>Services <strong id="apps-memory"></strong></li>
             <li><i class="free-dot"></i><span id="balance-label">Available</span> <strong id="balance"></strong></li>
           </ul>
-          <p class="hint">Starting estimates for a lightly used host. Feed fetching, bookmark imports and frequent checks can increase memory use.</p>
+          <div id="breakdown" aria-label="Estimated service memory"></div>
+          <p class="hint">Each bar shows a share of the selected services’ estimated RAM. These are <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/rack-recipes/recipe.js">CoolCode planning estimates</a> for light use. Actual usage varies. Compose does not enforce these amounts.</p>
           <p id="shortage" class="notice" hidden>This plan exceeds your selected RAM. Try a larger host or fewer services.</p>
         </section>
+        <fieldset class="panel">
+          <legend>Choose from 12 services</legend>
+          <div class="choices" id="services"></div>
+        </fieldset>
+        <section class="panel" aria-labelledby="ports-heading">
+          <h2 id="ports-heading">Ports and storage</h2>
+          <div id="settings"></div>
+          <p class="hint"><a href="#memory-heading">Review RAM</a> · <a href="#file-heading">See Compose file</a></p>
+          <p id="settings-empty" class="hint" hidden>Select a service to configure it.</p>
+          <p class="hint">Choose unused ports on the Docker host. Project folders live under <code>./data/</code> beside the Compose file.</p>
+          <p id="config-error" class="notice" role="status" hidden></p>
+        </section>
+
       </div>
       <div class="output">
         <section class="config" aria-labelledby="file-heading">
           <div class="filebar"><h2 id="file-heading">compose.yaml</h2><span id="count"></span></div>
           <pre tabindex="0" aria-label="Generated Docker Compose file"><code id="preview"></code></pre>
-          <div class="actions"><button type="button" id="download">Download YAML <span aria-hidden="true">↓</span></button><button type="button" id="copy">Copy YAML</button></div>
+          <p id="export-warning" class="notice" role="status" hidden></p><div class="actions"><button type="button" id="download">Download YAML <span aria-hidden="true">↓</span></button><button type="button" id="copy">Copy YAML</button></div>
         </section>
         <div class="panel reopen">
           <button type="button" id="open-recipe">Open a saved recipe</button>
+          <p id="import-note" role="status"></p>
+          <p id="import-error" role="alert"></p>
           <input type="file" id="recipe-file" accept=".yaml,.yml,text/yaml,application/yaml" hidden>
           <p class="hint">Restore the planner settings from a Rack Recipes YAML file on your device. Manual YAML edits stay in the original file.</p>
         </div>
