@@ -10265,7 +10265,7 @@
   {
     "id": "govgrade",
     "title": "Gov Grade",
-    "description": "Compare dated security assessments and locally imported reports.",
+    "description": "Browse weekly website report cards for CoolCode and Jeffrey Dyer’s other domains, or compare a saved MDN report privately.",
     "category": "security",
     "tags": [
       "canada",
@@ -10280,7 +10280,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated MDN header reports for twelve owned sites, local comparisons and personal SSL Labs checks; government rows are coverage notes.",
+      "detail": "MDN Observatory reports for the developer’s domains. Government entries have no grades.",
       "probes": [
         {
           "url": "https://coolcode.ca/govgrade/data/index.json",
@@ -10300,20 +10300,20 @@
               "status"
             ],
             "equals": "partial",
-            "text": "Government targets paused"
+            "text": "Government entries are placeholders"
           },
           "value": "2026-11-29 16:30 UTC",
-          "notice": "Government targets paused",
+          "notice": "Government entries are placeholders",
           "count": 10
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Inspect the saved CoolCode header report and individual MDN findings. The owner can run Personal TLS · Check an owned site in GitHub Actions selecting any configured owned hostname and using SSLLABS_EMAIL, then open the provider report from the run Summary. Existing MDN JSON imports stay in this tab for comparison. The HTTP grade explanation lists provider point deductions and keeps it distinct from TLS. Available reports are shown first; uncollected government targets appear only when explicitly viewing coverage notes."
+      "note": "Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive."
     },
     "sync_manifest": true,
-    "task_label": "Website Security Assessment Report Comparison"
+    "task_label": "CoolCode Website Report Archive"
   },
   {
     "id": "rackexpiry",
@@ -11276,13 +11276,20 @@
   {
     "id": "civiclookup",
     "title": "Civic Lookup",
-    "description": "Find Canadian representatives and electoral districts by postal code or coordinates, with source links and downloadable lookup receipts.",
+    "description": "Find Canadian elected representatives and office contacts by postal code. See how your riding voted in 2025, or look up any riding by name.",
     "category": "explorers",
     "tags": [
       "Canada",
       "representatives",
       "postal codes",
-      "districts"
+      "districts",
+      "MP",
+      "elections",
+      "turnout",
+      "ridings",
+      "candidates",
+      "Parliament",
+      "census"
     ],
     "icon": "landmark",
     "url": "/civiclookup/",
@@ -11291,13 +11298,13 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Search Represent by Open North by postal code or coordinates, with a dated public-place example and downloadable lookup receipts."
+      "detail": "Open North supplies representatives on demand. All 343 federal ridings include April 2025 Elections Canada results and 2021 Census figures on the 2023 boundaries."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Civic Lookup accepts **any syntactically valid Canadian postal code**, or latitude/longitude entered explicitly. Search is not restricted to the city presets. It shows source-reported representative names, offices, districts, assemblies, parties and public office contacts, with official profile/source links. Filter by government level or text, inspect boundary records, and save CSV or a complete JSON lookup receipt. JSON receipts can be reopened locally without sending them to a provider. The opening Ottawa city-centre result is a dated, real saved example, not a live lookup. A submitted lookup sends only the chosen coordinates or postal code (plus normal connection information) to Open North. There is no automatic geolocation or local search history. Receipts include the location query: review them before sharing. Postal codes can overlap districts. Available **centroid** and **concordance** matches are combined, deduplicated and labelled. Open North omits representative groups with no matches; these are accepted as empty groups while the original response is preserved in exported receipts. Coordinates narrow the geographic match, but neither method guarantees current officeholders or complete municipal coverage. A retrieval date is not an election date or source-update date. Other boundary records may include historical district versions, school boards and statistical areas; records linked to a returned representative are labelled separately. Confirm contacts and electoral eligibility through the official institution or election authority. **Expand or customize:** edit `web/config.json`. Change `defaultQuery`, add/remove `presets` (any postal code or coordinates), or tune `pageSize`, `maxPages`, `timeoutMs`, `requestGapMs` and `importMaxBytes`. Presets only fill the form; pressing **Find representatives** submits it. No allowlist of places exists. To replace the saved public example, set `defaultQuery` to a public location and run `python3 scripts/refresh_example.py`, then commit `web/config.json` and `web/data/example.json`. The collector preserves the last-good file on an error and rejects truncated examples. Run the repository's **Browser tool · Check and publish** workflow after committing; main-branch changes build and publish automatically. There is no scheduled collector and no need to rerun it to search a new location. These are riding-level figures. The household income reference year is 2020. A postal code can intersect multiple ridings. The profile uses the district’s 2023 code and name, and always links to the Statistics Canada record."
+      "note": "Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Follow an MP into Vote Record where available, or copy a riding link. The opening Ottawa example is a saved lookup."
     },
-    "task_label": "Canadian Elected Representative Lookup",
+    "task_label": "Find Representatives and Federal Riding Results",
     "use_cases": [
       {
         "path": "federal-riding-profiles/",
@@ -17654,7 +17661,7 @@
   {
     "id": "waternotice",
     "title": "Water Notice",
-    "description": "Find dated drinking water notices in Newfoundland and Labrador, Saskatchewan and Manitoba. Look up First Nations water system histories separately.",
+    "description": "Search drinking water notices in Nova Scotia, New Brunswick, Newfoundland and Labrador, Manitoba and Saskatchewan. Explore First Nations histories separately.",
     "category": "places",
     "tags": [
       "water",
@@ -17667,7 +17674,14 @@
       "Rocky Harbour",
       "Gros Morne",
       "boil water",
-      "Gull Pond"
+      "Gull Pond",
+      "Nova Scotia",
+      "New Brunswick",
+      "Alma",
+      "Ingonish",
+      "Fall River",
+      "boil orders",
+      "do not drink"
     ],
     "icon": "map-pin",
     "url": "/waternotice/",
@@ -17677,7 +17691,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Daily source checks and retained captures",
-      "detail": "Selected provincial lists include Newfoundland and Labrador boil notices and recent lifting dates. ISC reports long-term advisories on supported public systems on reserves separately.",
+      "detail": "Five provincial lists cover selected supplies. Search New Brunswick past orders from 2020 and Nova Scotia facility notices. ISC reports long-term advisories on supported public systems on reserves separately.",
       "probes": [
         {
           "label": "Source lists checked",
@@ -17692,8 +17706,8 @@
             ],
             "unit": "advisory records"
           },
-          "value": "2026-12-04 16:48 UTC",
-          "count": 343
+          "value": "2026-12-04 17:20 UTC",
+          "count": 545
         },
         {
           "url": "https://coolcode.ca/waternotice/data/isc.json",
@@ -17744,6 +17758,57 @@
           },
           "value": "2026-12-03",
           "count": 26
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/status.json",
+          "path": [
+            "source_editions",
+            "ns-supplies"
+          ],
+          "label": "Nova Scotia list date",
+          "count_at": {
+            "path": [
+              "source_counts",
+              "ns-supplies"
+            ],
+            "unit": "supply records"
+          },
+          "value": "2026-12-04",
+          "count": 31
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "New Brunswick current orders checked",
+          "count_at": {
+            "path": [
+              "source_counts",
+              "nb-orders"
+            ],
+            "unit": "listed orders"
+          },
+          "precision": "minute",
+          "value": "2026-12-04 17:20 UTC",
+          "count": 2
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "New Brunswick archive checked",
+          "count_at": {
+            "path": [
+              "source_counts",
+              "nb-past"
+            ],
+            "unit": "past orders"
+          },
+          "precision": "minute",
+          "value": "2026-12-04 17:20 UTC",
+          "count": 169
         }
       ]
     },
@@ -17775,6 +17840,38 @@
       {
         "title": "Rocky Harbour drinking water notices and lifting dates",
         "path": "communities/rocky-harbour-newfoundland/"
+      },
+      {
+        "title": "Alma, New Brunswick · water orders and end dates",
+        "path": "communities/alma-new-brunswick/"
+      },
+      {
+        "title": "Beresford, New Brunswick · water orders and end dates",
+        "path": "communities/beresford-new-brunswick/"
+      },
+      {
+        "title": "Saint John, New Brunswick · water orders and end dates",
+        "path": "communities/saint-john-new-brunswick/"
+      },
+      {
+        "title": "Kerr Estates, New Brunswick · water orders and end dates",
+        "path": "communities/kerr-estates-new-brunswick/"
+      },
+      {
+        "title": "Fall River, Nova Scotia · public supply boil advisories",
+        "path": "communities/fall-river-nova-scotia/"
+      },
+      {
+        "title": "Ingonish, Nova Scotia · public supply boil advisories",
+        "path": "communities/ingonish-nova-scotia/"
+      },
+      {
+        "title": "Bridgewater, Nova Scotia · public supply boil advisories",
+        "path": "communities/bridgewater-nova-scotia/"
+      },
+      {
+        "title": "Chester, Nova Scotia · public supply boil advisories",
+        "path": "communities/chester-nova-scotia/"
       }
     ]
   },
