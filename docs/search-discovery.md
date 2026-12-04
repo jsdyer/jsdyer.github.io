@@ -60,7 +60,7 @@ Use the hub's optional `task_label` to give a card a descriptive link while keep
 
 The builder adds those URLs to the tool's catalogue card, its applicable topic guides and the public sitemap. The link audit checks them alongside tool roots. Edit `data/topics.json` for the curated task guides. Independent app repos own the working examples and their metadata. Test the generated links and the deployed page before adding a preset.
 
-The visual data gallery lives in `topics/visual-data-tools/index.html`. Link each preview to a registered use case or to a browser tool whose main page opens the instrument. Store its screenshot under `assets/visual-data-tools/`. Keep each image at 720 × 450 and capture it with the instrument’s data loaded. The build includes this page in the hub’s page sitemap.
+Maintain the [visual gallery](visual-gallery.md) in `data/visual-gallery.json`. The build generates its links, structured list and image sitemap entries together. The topic directory includes the gallery and every guide in `data/topics.json`.
 
 A topic task can also link to a worked Field Note using `field_note` with a `slug` and descriptive `label`. The build checks that the article exists. Link the article to the particular record or prefilled calculator that reproduces its example.
 
@@ -117,3 +117,11 @@ does not repeat a link until the selection is exhausted. Add maintained
 examples to the catalogue or follow connections/README.md. Test a keyword,
 an empty result and reset at phone width. The normal Pages build publishes
 both features, including static links for visitors without JavaScript.
+
+## Auditing child sitemaps
+
+The weekly catalogue link audit runs `python3 scripts/audit_links.py` independently of the offline build. Its `link-audit.json` report includes a result for each registered child sitemap. Open a failed map’s samples to identify redirects, missing pages or mismatched canonical links.
+
+For a project with `project_sitemap: true`, publish a standard XML URL set at the project’s `sitemap.xml`. Include its home, each registered example and any other public pages within that project. Use distinct absolute CoolCode URLs with directory paths or HTML filenames. The audit rejects redirected maps, files over 50 MiB and sets over 50,000 entries. It checks the home and the first and last child in URL order against their HTML canonical links. The catalogue also checks every registered example and reuses those results.
+
+Projects with `result_directory` keep their separate rules for named records and additional directories. Their audit samples the declared scopes. Both checks cover selected HTML pages and cannot establish search engine indexing. Run `python3 -m unittest discover -s tests -p 'test_project_sitemaps.py'` for offline fixtures.

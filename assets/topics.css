@@ -1,0 +1,7 @@
+main.wrap.topic-index{width:min(90%,72rem)}
+.topic-index .opening p{max-width:58ch}
+.topic-index .article-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.3rem 2rem;max-width:none;width:auto}
+.topic-index .article-body section{margin:0;padding:1rem 0;border-top:2px solid var(--line)}
+.topic-index .article-body h2{margin:0;font-size:1.8rem;line-height:1.15}
+.topic-index .article-body p{font-size:1rem;margin:.65rem 0}
+.masthead .mast-inner nav{flex-wrap:wrap}

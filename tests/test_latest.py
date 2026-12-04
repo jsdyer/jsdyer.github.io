@@ -93,10 +93,11 @@ class SelectionTests(unittest.TestCase):
 
     def test_border_ignores_ranges_and_uses_report_time(self):
         row = dict(reported_at='2026-12-04T00:00:00Z',local_time='2026-12-03 17:00',
-                   crossing_name='Example',lower=60,upper=60,status='numeric')
+                   crossing='example',crossing_name='Example',lower=60,upper=60,status='numeric')
         result, = data.borders(lambda _:[row,dict(row,lower=90,upper=120)])
         self.assertEqual(result['when'],row['reported_at'])
         self.assertIn('60-minute',result['title'])
+        self.assertEqual(result['url'],'/borderpulse/?crossing=example&day=2026-12-03#quick')
 
     def test_buoy_revisions_take_precedence_even_when_withdrawn_or_out_of_order(self):
         def reading(hour,value,revision=0):

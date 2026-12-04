@@ -1,0 +1,70 @@
+[
+  {
+    "id": "marine-claims-prevention",
+    "topic": "Marine pollution claims",
+    "title": "Why a spill ledger includes cases without spills",
+    "fact": "The Ship-source Oil Pollution Fund describes 49 of 121 general-process incidents in its 2023–24 report as “No spill”. One involved Primo in Lunenburg.",
+    "method": "Count the exact description “No spill” once per incident. The Fund can cover preventive action. Incidents may predate the report year and the table omits streamlined claims.",
+    "question": "How many of the Fund’s 121 general-process incidents in the 2023–24 report say “No spill”?",
+    "answer": "49",
+    "options": [
+      "49",
+      "12",
+      "83",
+      "0"
+    ],
+    "evidence": [
+      {
+        "label": "General-process incidents",
+        "value": "121"
+      },
+      {
+        "label": "Described as “No spill”",
+        "value": "49"
+      },
+      {
+        "label": "Primo · report page 66",
+        "value": "2021-02-08 · No spill"
+      }
+    ],
+    "record": "https://coolcode.ca/spillledger/records/incidents/primo-2021-02-08-lunenburg-nova-scotia/",
+    "source": "https://ship-rail.gc.ca/sites/default/files/2025-09/ship_fund_-_2023-2024_annual_report.pdf",
+    "publisher": "Ship-source Oil Pollution Fund",
+    "snapshot": "2023–24 annual report · general-process incidents only · checked 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/spillledger/c0f2f307acb7e7149b27a32143608d9d44d2c2c6/web/data/edition.json"
+  },
+  {
+    "id": "marine-claims-claims",
+    "topic": "Marine pollution claims",
+    "title": "Why the claim count is larger",
+    "fact": "The Ship-source Oil Pollution Fund’s 2023–24 general-process table lists 127 claim rows for 121 incidents. One incident has three claims.",
+    "method": "Group claim rows by incident. For example, Farley Mowat has two claims. Count the shared recovery entry only once when inspecting that incident.",
+    "question": "How many incidents had multiple claim rows in the Fund’s 2023–24 general-process table?",
+    "answer": "5",
+    "options": [
+      "1",
+      "5",
+      "12",
+      "6"
+    ],
+    "evidence": [
+      {
+        "label": "1 claim per incident",
+        "value": "116 incidents"
+      },
+      {
+        "label": "2 claims per incident",
+        "value": "4 incidents"
+      },
+      {
+        "label": "3 claims per incident",
+        "value": "1 incident"
+      }
+    ],
+    "record": "https://coolcode.ca/spillledger/records/incidents/farley-mowat-2015-06-24-shelburne-nova-scotia/",
+    "source": "https://ship-rail.gc.ca/sites/default/files/2025-09/ship_fund_-_2023-2024_annual_report.pdf",
+    "publisher": "Ship-source Oil Pollution Fund",
+    "snapshot": "2023–24 annual report · general-process incidents only · checked 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/spillledger/c0f2f307acb7e7149b27a32143608d9d44d2c2c6/web/data/edition.json"
+  }
+]

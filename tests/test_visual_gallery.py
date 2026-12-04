@@ -1,0 +1,44 @@
+import json
+from pathlib import Path
+import shutil
+import sys
+import tempfile
+import unittest
+from xml.etree import ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+import build
+import visual_gallery as gallery
+
+
+class GalleryTests(unittest.TestCase):
+    def test_public_collection(self):
+        tools = json.loads((ROOT/'data/tools.json').read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            for path in ('topics/visual-data-tools', 'assets/visual-data-tools'):
+                shutil.copytree(ROOT/path, stage/path)
+            build.write_topics(stage, tools, ROOT)
+            self.assertIn(gallery.ROUTE, (stage/'topics/index.html').read_text())
+            info = gallery.build(stage, ROOT, tools)
+            build.write_search_files(stage, tools, info)
+            html = (stage/gallery.ROUTE.strip('/')/'index.html').read_text()
+            self.assertNotIn('{{', html)
+            schema = json.loads(html.split('application/ld+json">')[1].split('</script>')[0])
+            listing = schema['mainEntity']
+            items = listing['itemListElement']
+            self.assertEqual(len(items), listing['numberOfItems'])
+            self.assertEqual(len(items), html.count('class="instrument"'))
+            self.assertEqual([i['item']['image'] for i in items], info['images'])
+            ns = dict(s='http://www.sitemaps.org/schemas/sitemap/0.9',
+                      i='http://www.google.com/schemas/sitemap-image/1.1')
+            tree = ET.parse(stage/'sitemap-pages.xml')
+            pages = {e.findtext('s:loc', namespaces=ns):e for e in tree.findall('s:url', ns)}
+            self.assertIn(gallery.ORIGIN+'/topics/', pages)
+            page = pages[schema['url']]
+            self.assertEqual(page.findtext('s:lastmod', namespaces=ns), schema['dateModified'])
+            self.assertEqual([e.text for e in page.findall('i:image/i:loc', ns)], info['images'])
+            self.assertTrue(set(info['images']).isdisjoint(pages))
+            with self.assertRaises(ValueError):
+                gallery.build(stage, ROOT, [])

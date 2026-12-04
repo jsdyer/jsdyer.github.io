@@ -1,4 +1,4 @@
-"""Check project-owned result sitemaps and sample their canonical HTML during the network audit."""
+"""Check project-owned sitemaps and sample their canonical HTML during the network audit."""
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 import re
@@ -44,6 +44,46 @@ def result_urls(xml, prefix, additional_paths=(), use_cases=()):
     return sorted(urls)
 
 
+def project_urls(xml, root, use_cases=()):
+    """A project map can mix guides, nested directories and standalone HTML."""
+    doc = ElementTree.fromstring(xml)
+    if doc.tag != NS + "urlset":
+        raise ValueError("Expected a project URL set")
+    entries = doc.findall(NS + "url")
+    if not 2 <= len(entries) <= 50_000 or len(entries) != len(doc):
+        raise ValueError("Expected a project home and up to 49,999 other pages")
+    urls = set()
+    for entry in entries:
+        locations = entry.findall(NS + "loc")
+        if len(locations) != 1 or len(locations[0]):
+            raise ValueError("Each sitemap entry needs one plain URL")
+        url = locations[0].text or ""
+        if len(url) >= 2048 or (url != root and not (
+                url.startswith(root) and re.fullmatch(RESULT_PATH, url[len(root):]))):
+            raise ValueError(f"Unexpected URL in project sitemap: {url[:180]}")
+        if url in urls:
+            raise ValueError(f"Duplicate project URL: {url}")
+        urls.add(url)
+    missing = {root, *(root + path for path in use_cases)} - urls
+    if missing:
+        raise ValueError("Missing project URLs: " + ", ".join(sorted(missing)))
+    return sorted(urls)
+
+
+def result_sample(xml, root, directory, use_cases):
+    directory_url = root + directory["path"]
+    additional_paths = directory.get("additional_paths", ())
+    urls = result_urls(xml, directory_url, additional_paths, use_cases)
+    scopes = result_prefixes(directory_url, additional_paths)
+    pages = [page for page in urls if page not in scopes and any(page.startswith(scope) for scope in scopes)]
+    selected = {pages[0], pages[-1], *(directory for directory in (root, *scopes) if directory in urls)}
+    for scope in scopes:
+        sample = next((page for page in pages if page.startswith(scope)), None)
+        if sample:
+            selected.add(sample)
+    return urls, selected
+
+
 def audit(tool, check):
     root = ORIGIN + tool["url"]
     url = root + "sitemap.xml"
@@ -52,20 +92,18 @@ def audit(tool, check):
         with urlopen(request, timeout=20) as response:
             xml = response.read(52_428_801)
             if response.url != url or len(xml) > 52_428_800:
-                raise ValueError("Redirected or oversized result sitemap")
-        directory = tool["result_directory"]
-        directory_url = root + directory["path"]
-        additional_paths = directory.get("additional_paths", ())
+                raise ValueError("Redirected or oversized project sitemap")
         use_cases = [case["path"] for case in tool.get("use_cases", [])]
-        urls = result_urls(xml, directory_url, additional_paths, use_cases)
-        scopes = result_prefixes(directory_url, additional_paths)
-        pages = [page for page in urls if page not in scopes and any(page.startswith(scope) for scope in scopes)]
-        selected = {pages[0], pages[-1], *(directory for directory in (root, *scopes) if directory in urls)}
-        for scope in scopes:
-            sample = next((page for page in pages if page.startswith(scope)), None)
-            if sample:
-                selected.add(sample)
+        if tool.get("result_directory"):
+            urls, selected = result_sample(xml, root, tool["result_directory"], use_cases)
+        else:
+            urls = project_urls(xml, root, use_cases)
+            selected = {root, urls[1], urls[-1]}
         samples = [check(page, True) for page in sorted(selected)]
-        return {"url": url, "ok": all(page["ok"] for page in samples), "url_count": len(urls), "samples": samples}
+        failed = [page["url"] for page in samples if not page["ok"]]
+        report = {"url": url, "ok": not failed, "url_count": len(urls), "samples": samples}
+        if failed:
+            report["error"] = "Check sampled pages: " + ", ".join(failed)
+        return report
     except (OSError, ValueError, ElementTree.ParseError) as exc:
         return {"url": url, "ok": False, "error": str(exc)}

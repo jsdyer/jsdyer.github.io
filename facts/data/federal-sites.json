@@ -1,0 +1,67 @@
+[
+  {
+    "id": "federal-sites-lunenburg",
+    "topic": "Federal site histories",
+    "title": "A place name can include closed files",
+    "fact": "Of 58 federal inventory sites labelled Lunenburg, Nova Scotia, on December 4, 2026, 56 had closed files and 2 were active.",
+    "method": "Filter the Nova Scotia inventory to the exact place label and count site IDs by status. A shared place label cannot tie any site to a marine incident. File status alone cannot establish present conditions.",
+    "question": "How many federal inventory sites labelled Lunenburg were active in the December 4, 2026 edition?",
+    "answer": "2",
+    "options": [
+      "0",
+      "29",
+      "58",
+      "2"
+    ],
+    "evidence": [
+      {
+        "label": "Closed",
+        "value": "56 sites",
+        "url": "https://coolcode.ca/toxic-ground/?region=NS&q=Lunenburg"
+      },
+      {
+        "label": "Active",
+        "value": "2 sites"
+      }
+    ],
+    "record": "https://coolcode.ca/spillledger/shared-places/?region=NS&place=Lunenburg",
+    "source": "https://open.canada.ca/data/en/dataset/1d42f7b9-1549-40aa-8ac6-0e0302ff2902",
+    "publisher": "Treasury Board of Canada Secretariat",
+    "snapshot": "Federal Contaminated Sites Inventory · Nova Scotia · December 4, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/toxic-ground/35923ceb1c9f764ba5b21625e9bf516592c15763/data/NS.json.gz"
+  },
+  {
+    "id": "federal-sites-wharf",
+    "topic": "Federal site histories",
+    "title": "Read the record back in time",
+    "fact": "The federal inventory file for Lunenburg’s Railway Wharf goes back to 2005–06. The December 2026 edition lists 19 fiscal entries.",
+    "method": "Open site 00012632 and sort its fiscal rows. The first listed year tells us how far the file goes back. It cannot date the start or identify the cause of contamination.",
+    "question": "What is the earliest fiscal year listed for Lunenburg’s Railway Wharf in the December 2026 inventory?",
+    "answer": "2005–06",
+    "options": [
+      "2005–06",
+      "1993–94",
+      "2015–16",
+      "2021–22"
+    ],
+    "evidence": [
+      {
+        "label": "First entry",
+        "value": "2005-2006"
+      },
+      {
+        "label": "Last entry",
+        "value": "2023-2024"
+      },
+      {
+        "label": "Fiscal entries",
+        "value": "19"
+      }
+    ],
+    "record": "https://coolcode.ca/toxic-ground/?region=NS&id=00012632#detail",
+    "source": "https://open.canada.ca/data/en/dataset/1d42f7b9-1549-40aa-8ac6-0e0302ff2902",
+    "publisher": "Treasury Board of Canada Secretariat",
+    "snapshot": "Federal Contaminated Sites Inventory · Nova Scotia · December 4, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/toxic-ground/35923ceb1c9f764ba5b21625e9bf516592c15763/data/NS.json.gz"
+  }
+]

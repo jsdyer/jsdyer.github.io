@@ -1,0 +1,62 @@
+[
+  {
+    "id": "flight-decisions-outcomes",
+    "topic": "Air passenger decisions",
+    "title": "One departure, different decisions",
+    "fact": "For Flair’s January 27, 2024 flight F81100 from Montréal to Fort Lauderdale, the agency recorded 22 orders to compensate for inconvenience and 4 dismissals.",
+    "method": "Count distinct case IDs for the same carrier, flight, date and airport pair. Each has one listed outcome here. The summaries do not establish identical passenger circumstances or confirm payment.",
+    "question": "How many cases tied to the January 27, 2024 Montréal departure of F81100 resulted in orders to compensate for inconvenience?",
+    "answer": "22",
+    "options": [
+      "4",
+      "22",
+      "26",
+      "13"
+    ],
+    "evidence": [
+      {
+        "label": "Order to compensate for inconvenience",
+        "value": "22"
+      },
+      {
+        "label": "Dismissed",
+        "value": "4"
+      }
+    ],
+    "record": "https://coolcode.ca/sameflight/departures/f81100-2024-01-27/",
+    "source": "https://portail-portal.otc-cta.gc.ca/en/listing-8514-decisions?flightNumber=F81100&flightDate=2024-01-27",
+    "publisher": "Canadian Transportation Agency",
+    "snapshot": "Same Flight · export ending September 30, 2026 · saved 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/sameflight/2ed2a6d8050ee9fca1479d17b5e74b29a255269a/web/archive.json.gz"
+  },
+  {
+    "id": "flight-decisions-span",
+    "topic": "Air passenger decisions",
+    "title": "How long can one flight keep appearing?",
+    "fact": "Decisions for the January 27, 2024 Montréal departure of F81100 span 858 days in the Canadian Transportation Agency archive.",
+    "method": "Subtract the earliest listed decision completion date from the latest for this departure. The archive does not give a filing date for each case here.",
+    "question": "How far apart were the first and last listed decisions for the January 27, 2024 Montréal departure of F81100?",
+    "answer": "858 days",
+    "options": [
+      "858 days",
+      "28 days",
+      "147 days",
+      "365 days"
+    ],
+    "evidence": [
+      {
+        "label": "First decision",
+        "value": "2024-05-10"
+      },
+      {
+        "label": "Last decision",
+        "value": "2026-09-15"
+      }
+    ],
+    "record": "https://coolcode.ca/sameflight/departures/f81100-2024-01-27/",
+    "source": "https://portail-portal.otc-cta.gc.ca/en/listing-8514-decisions?flightNumber=F81100&flightDate=2024-01-27",
+    "publisher": "Canadian Transportation Agency",
+    "snapshot": "Same Flight · export ending September 30, 2026 · saved 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/sameflight/2ed2a6d8050ee9fca1479d17b5e74b29a255269a/web/archive.json.gz"
+  }
+]

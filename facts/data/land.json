@@ -1,0 +1,70 @@
+[
+  {
+    "id": "land-dollar",
+    "topic": "Surplus land",
+    "title": "What can a one-dollar entry mean?",
+    "fact": "Nova Scotia filed a $1 contract price on 31 of 188 surplus land disposal records from 2019–20 through 2025–26. Some entries describe exchanges.",
+    "method": "Use only provincial disposals. Read complete dollar amounts, allowing the notes about exchanges and funds deemed paid. One unclear amount is excluded from price calculations. Filed prices need not equal cash proceeds or market value.",
+    "question": "How many Nova Scotia disposal records from 2019–20 through 2025–26 list a $1 contract price?",
+    "answer": "31",
+    "options": [
+      "1",
+      "89",
+      "14",
+      "31"
+    ],
+    "evidence": [
+      {
+        "label": "All disposal records",
+        "value": "188"
+      },
+      {
+        "label": "Filed at $1",
+        "value": "31"
+      },
+      {
+        "label": "Of those, marked as land exchanges",
+        "value": "2"
+      },
+      {
+        "label": "Unclear price",
+        "value": "1"
+      }
+    ],
+    "record": "https://coolcode.ca/surplus-crown/trends/?metric=one",
+    "source": "https://data.novascotia.ca/d/2kw3-tjdw",
+    "publisher": "Province of Nova Scotia",
+    "snapshot": "Provincial disposals · 2019–20 through 2025–26 · December 2, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/surplus-crown/496cd6e39b2e50d0e3383043d463c55b23c78e77/data/CA.json.gz"
+  },
+  {
+    "id": "land-years",
+    "topic": "Surplus land",
+    "title": "Two ways to rank a year",
+    "fact": "Nova Scotia logged its most surplus land disposals of 2019–20 to 2025–26 in 2023–24 (36). Filed prices added up to the most in 2019–20.",
+    "method": "Rank fiscal years by record count, then by the sum of readable prices in dollars of the day. Use only provincial disposals. Read complete dollar amounts, allowing the notes about exchanges and funds deemed paid. One unclear amount is excluded from price calculations. Filed prices need not equal cash proceeds or market value.",
+    "question": "Which fiscal year had the largest sum of readable Nova Scotia disposal contract prices from 2019–20 through 2025–26?",
+    "answer": "2019–20",
+    "options": [
+      "2025–26",
+      "2023–24",
+      "2019–20",
+      "2020–21"
+    ],
+    "evidence": [
+      {
+        "label": "2023-2024",
+        "value": "36 records · $76,477.06"
+      },
+      {
+        "label": "2019-2020",
+        "value": "33 records · $565,635.76"
+      }
+    ],
+    "record": "https://coolcode.ca/surplus-crown/trends/?metric=sum",
+    "source": "https://data.novascotia.ca/d/2kw3-tjdw",
+    "publisher": "Province of Nova Scotia",
+    "snapshot": "Provincial disposals · 2019–20 through 2025–26 · December 2, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/surplus-crown/496cd6e39b2e50d0e3383043d463c55b23c78e77/data/CA.json.gz"
+  }
+]

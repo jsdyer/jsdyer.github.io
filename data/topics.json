@@ -119,6 +119,33 @@
     "intro": "Compare a speed measurement with other Canadian tests, look up your public IP or investigate a possible outage. Choose the question that matches what you see.",
     "tasks": [
       {
+        "tool": "plancost",
+        "label": "What will a promotional internet plan cost over two years?",
+        "help": "Change the introductory discount and see what happens after it expires. Compare the total with a second offer.",
+        "example": "internet-promotion/"
+      },
+      {
+        "tool": "tariffxray",
+        "label": "What does the TELUS 3 Gbps wholesale rate mean?",
+        "help": "Read the published speed band for BC and Alberta. The access charge is one input for a wholesale customer. Your retail bill covers a different service.",
+        "example": "telus-3-gigabit/"
+      },
+      {
+        "tool": "ccts-ledger",
+        "label": "Which complaint issues come up most often?",
+        "help": "Choose a reporting period and compare complaint categories. Larger providers can have more complaints simply because they serve more customers."
+      },
+      {
+        "tool": "ispreportcard",
+        "label": "Compare measured internet performance",
+        "help": "Look up the providers covered by the measurements. Check the location, period and sample before comparing a result with your own connection."
+      },
+      {
+        "tool": "grid-dark",
+        "label": "Did fewer networks respond during a storm?",
+        "help": "Select Hurricane Fiona and inspect the lowest hour. Compare groups of responding addresses with a typical hour in the previous week, then read the electricity reports separately."
+      },
+      {
         "tool": "outagescope",
         "label": "Check for signs of a provider outage",
         "help": "Inspect independent measurements for the network and time in question. A stale signal leaves the present status uncertain."
@@ -335,6 +362,12 @@
     "intro": "Follow a Halifax address from an old directory to an aerial photograph, compare posted restaurant prices, or look up what the municipality measured in a nearby lake.",
     "tasks": [
       {
+        "tool": "bridgeledger",
+        "label": "Find the two Halifax Harbour crossings",
+        "help": "Start with the MacKay Bridge. The Barrington Street structure and exit ramp have their own inspection records. Neither rating applies to the harbour span.",
+        "example": "bridges/mackay/"
+      },
+      {
         "tool": "shopfrontdiary",
         "label": "Who traded on Upper Water Street?",
         "help": "Check how the printed address and occupant changed between directory editions. Each example links to the original page."
@@ -496,6 +529,12 @@
     "title": "Metro Vancouver transit, history and local data",
     "intro": "Check a SeaBus crossing, trace an address in a Vancouver directory, or compare observations for Langley and neighbouring communities.",
     "tasks": [
+      {
+        "tool": "borderpulse",
+        "label": "When did the Peace Arch queue peak?",
+        "help": "Inspect a saved day of Canada-bound reports. Compare the highest reported wait with the middle reading, then try another day.",
+        "example": "days/peace-arch-2026-11-26/"
+      },
       {
         "tool": "seabusclock",
         "label": "How long is the wait after a missed SeaBus?",
@@ -1136,6 +1175,12 @@
     "intro": "Start with a recipient, an employer or something said in Parliament. Each tool links the published record and identifies what its count represents.",
     "tasks": [
       {
+        "tool": "sameflight",
+        "label": "What did the agency order for passengers on AC186?",
+        "help": "Read the three decisions for the same Vancouver departure. One decision appears twice in the public export.",
+        "example": "departures/ac186-2025-05-01/"
+      },
+      {
         "tool": "granttrail",
         "label": "Which organizations received Sport Support Program funding?",
         "help": "Filter agreement disclosures by place and recipient. Amendments are identified on their own rows.",
@@ -1159,8 +1204,9 @@
       },
       {
         "tool": "ministersays",
-        "label": "How did a department describe the same issue over time?",
-        "help": "Compare dated Question Period briefing notes. These are prepared notes and may differ from what was said in the House."
+        "label": "Compare tariffs and trade in ministerial briefing notes",
+        "help": "Choose a year to read prepared responses. Follow the same phrases into Hansard to see what MPs said in the House.",
+        "example": "phrases/tariffs/"
       },
       {
         "tool": "paperchequetrail",
@@ -1326,6 +1372,66 @@
         "tool": "spillledger",
         "label": "How much of a marine pollution claim was recovered?",
         "help": "Choose a British Columbia or Nova Scotia incident. Trace the claim, offer and recovery amounts separately and open the report behind each figure."
+      }
+    ]
+  },
+  "public-land-and-cleanup": {
+    "title": "Federal land, property sales and cleanup records",
+    "intro": "Follow a property number across federal inventories, inspect a recorded sale or look for cleanup work in a coastal town. Each source answers a different question.",
+    "tasks": [
+      {
+        "tool": "federal-property-atlas",
+        "label": "Which properties also appear in housing listings?",
+        "help": "Try Port Moody Postal Station. Compare the federal property number, land area and housing proposal. A proposal can cover only part of a larger holding.",
+        "example": "compare/"
+      },
+      {
+        "tool": "surplus-crown",
+        "label": "How many public properties changed hands for one dollar?",
+        "help": "Select the $1 series in Nova Scotia’s disposal history. Open a fiscal year to inspect the entries behind the count. Keep completed transfers separate from current listings.",
+        "example": "trends/"
+      },
+      {
+        "tool": "toxic-ground",
+        "label": "Where was money spent on federal sites in British Columbia?",
+        "help": "Open a site and follow its annual spending, assessment and management status. A missing annual value leaves the amount unknown.",
+        "example": "regions/bc/"
+      },
+      {
+        "tool": "spillledger",
+        "label": "Does a marine claim name the same place as a cleanup site?",
+        "help": "Look up Lunenburg and compare the dates for Primo and Railway Wharf. A shared place name can lead to unrelated events.",
+        "example": "shared-places/"
+      }
+    ]
+  },
+  "security-updates": {
+    "title": "Security advisories, patches and malware history",
+    "intro": "Follow a familiar software bug from disclosure to a vendor fix, compare dated vulnerability scores and trace the names publishers use for malware families.",
+    "tasks": [
+      {
+        "tool": "exploitgraveyard",
+        "label": "When did fixes appear for the Linux kernel issue known as Copy Fail?",
+        "help": "Read the dated notices and distribution updates. A published fix date cannot tell you when an individual machine installed it.",
+        "example": "cases/copy-fail/"
+      },
+      {
+        "tool": "patchsignal",
+        "label": "How do two vulnerability scores compare?",
+        "help": "Select two identifiers and check the score dates and evidence for each. A probability estimate and a report of observed exploitation answer different questions.",
+        "example": "compare/"
+      },
+      {
+        "tool": "malwarelineage",
+        "label": "When did a familiar malware family appear in the records?",
+        "help": "Start with WannaCry and inspect the linked source history. A first observation depends on what the publisher collected.",
+        "example": "families/wannacry/"
+      },
+      {
+        "tool": "malwarelineage",
+        "label": "Do two publishers use the same name?",
+        "help": "Check the recorded aliases before comparing timelines. Similar names alone cannot establish that two samples belong to the same family.",
+        "example": "names/"
       }
     ]
   }

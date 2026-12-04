@@ -19,6 +19,7 @@ from fact_pages import write_fact_pages
 from home_preview import write_home_preview
 from tool_layout import write_layout
 import connections
+import visual_gallery
 import update_display
 from measurement import unlisted_tools
 
@@ -520,6 +521,10 @@ def write_topics(stage, tools, root):
             tool = by_id.get(item["tool"])
             require(tool and tool["access"] == "browser", f"{slug}: topic refers to unknown browser tool")
             destination = tool["url"]
+            if "example" in item:
+                require("record" not in item and item["example"] in {c["path"] for c in tool.get("use_cases", [])},
+                        f"{slug}: register the public example for {tool['id']} first")
+                destination += item["example"]
             if "record" in item:
                 record = item["record"]
                 require("result_directory" in tool and isinstance(record, str)
@@ -535,14 +540,27 @@ def write_topics(stage, tools, root):
                 require((root / "field-notes" / note["slug"] / "index.html").is_file(),
                         f"{slug}: field note {note['slug']} is missing")
                 reading = f'<p><a href="/field-notes/{note["slug"]}/">{escape(note["label"])}</a></p>'
+            other = dict(tool, use_cases=[c for c in tool.get("use_cases", []) if c["path"] != item.get("example")])
             entries.append(f'<section><h2><a href="{escape(destination, quote=True)}">{escape(item["label"])}</a></h2>'
-                           f'<p>{escape(item["help"])}</p>{reading}{use_case_links(tool)}</section>')
+                           f'<p>{escape(item["help"])}</p>{reading}{use_case_links(other)}</section>')
         route = f"/topics/{slug}/"
         content = template.replace("{{TITLE}}", escape(topic["title"])).replace("{{INTRO}}", escape(topic["intro"], quote=True))
         content = content.replace("{{ROUTE}}", route).replace("{{TASKS}}", "\n".join(entries))
         directory = stage / route.strip("/")
         directory.mkdir(parents=True)
         (directory / "index.html").write_text(content, encoding="utf-8")
+
+    # Give every guide a crawlable parent, including the standalone visual gallery.
+    guides = [("visual-data-tools", {"title": "Visual data tools", "intro": "Choose a chart, map or interactive model by preview. Search by subject or open a surprise example."})]
+    guides.extend(sorted(topics.items(), key=lambda pair: pair[1]["title"].casefold()))
+    entries = [f'<section><h2><a href="/topics/{slug}/">{escape(t["title"])}</a></h2><p>{escape(t["intro"])}</p></section>'
+               for slug, t in guides]
+    index = template.replace("{{TITLE}}", "Explore Canadian public data by topic").replace("{{ROUTE}}", "/topics/")
+    index = index.replace("{{INTRO}}", "Pick a subject to start with a question, a worked example and links to the underlying public records.")
+    index = index.replace("{{TASKS}}", "\n".join(entries)).replace('class="wrap"', 'class="wrap topic-index"')
+    index = index.replace('<a href="/topics/">All topics</a>', '<a href="/facts/">Facts</a>')
+    (stage / "topics").mkdir(exist_ok=True, parents=True)
+    (stage / "topics/index.html").write_text(index, encoding="utf-8")
 
 
 class FieldNoteHead(HTMLParser):
@@ -565,7 +583,7 @@ class FieldNoteHead(HTMLParser):
         self.lastmod = modified.isoformat() if modified.tzinfo else modified.date().isoformat()
 
 
-def write_search_files(stage, tools):
+def write_search_files(stage, tools, gallery=None):
     origin = "https://coolcode.ca"
     # Project sites deploy separately and do not have directories in the hub.
     routes = {"/"} | {t["url"] for t in tools
@@ -588,12 +606,20 @@ def write_search_files(stage, tools):
                 if head.lastmod:
                     modification_dates[route] = head.lastmod
 
+    if gallery:
+        modification_dates[visual_gallery.ROUTE] = gallery['modified']
+        ElementTree.register_namespace('image', 'http://www.google.com/schemas/sitemap-image/1.1')
     sitemap = ElementTree.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for route in sorted(routes):
         entry = ElementTree.SubElement(sitemap, "url")
         ElementTree.SubElement(entry, "loc").text = origin + route
         if route in modification_dates:
             ElementTree.SubElement(entry, "lastmod").text = modification_dates[route]
+        if gallery and route == visual_gallery.ROUTE:
+            ns = '{http://www.google.com/schemas/sitemap-image/1.1}'
+            for url in gallery['images']:
+                image = ElementTree.SubElement(entry, ns+'image')
+                ElementTree.SubElement(image, ns+'loc').text = url
     ElementTree.indent(sitemap)
     ElementTree.ElementTree(sitemap).write(stage / "sitemap-pages.xml", encoding="utf-8", xml_declaration=True)
     index = ElementTree.Element("sitemapindex", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
@@ -704,7 +730,7 @@ def build(root=ROOT):
         write_topics(stage, tools, root)
         update_display.write_updates(stage, root, tools)
         write_layout(stage, root, tools)
-        write_search_files(stage, tools)
+        write_search_files(stage, tools, visual_gallery.build(stage, root, tools))
         require((stage / "CNAME").read_text().strip() == "coolcode.ca", "Keep the CoolCode custom domain")
         for tool in tools:
             if tool["hosting"] == "local":

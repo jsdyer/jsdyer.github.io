@@ -1,0 +1,70 @@
+[
+  {
+    "id": "fountains-address",
+    "topic": "Drinking fountains",
+    "title": "One address can hide many fountains",
+    "fact": "The December 4, 2026 Toronto parks map lists 26 drinking fountains at the same address, 9 Queens Quay W.",
+    "method": "Group mapped fountain records by address after trimming and collapsing spaces. The three most frequent address labels are shown. One park address can cover several locations. Check current conditions before visiting.",
+    "question": "How many mapped drinking fountain records shared the Toronto address 9 Queens Quay W on December 4, 2026?",
+    "answer": "26",
+    "options": [
+      "7",
+      "2",
+      "26",
+      "13"
+    ],
+    "evidence": [
+      {
+        "label": "9 Queens Quay W",
+        "value": "26"
+      },
+      {
+        "label": "1873 Bloor St W",
+        "value": "13"
+      },
+      {
+        "label": "51 Commissioners St",
+        "value": "7"
+      }
+    ],
+    "record": "https://coolcode.ca/lastrefill/?city=toronto",
+    "source": "https://open.toronto.ca/dataset/parks-drinking-fountains/",
+    "publisher": "City of Toronto",
+    "snapshot": "Last Refill · mapped Toronto parks drinking fountains · 2026-12-04. Contains information licensed under the Open Government Licence – Toronto.",
+    "input": "https://raw.githubusercontent.com/jsdyer/lastrefill/70afb8e2730a763419bc06ba6dcd3df10215ee20/web/toronto.json"
+  },
+  {
+    "id": "fountains-december",
+    "topic": "Drinking fountains",
+    "title": "What does seasonal mean in December?",
+    "fact": "All 770 mapped Toronto parks fountains carried a seasonal label on December 4, 2026. The city marked 125 open that day.",
+    "method": "Group the mapped entries by saved status. Last Refill excluded 32 source rows. Season and reported status are separate fields. This snapshot cannot confirm that a tap worked or is open today.",
+    "question": "How many mapped Toronto parks drinking fountains were marked open in the December 4, 2026 snapshot?",
+    "answer": "125",
+    "options": [
+      "643",
+      "2",
+      "125",
+      "0"
+    ],
+    "evidence": [
+      {
+        "label": "Closed",
+        "value": "643"
+      },
+      {
+        "label": "Marked open",
+        "value": "125"
+      },
+      {
+        "label": "Service alert",
+        "value": "2"
+      }
+    ],
+    "record": "https://coolcode.ca/lastrefill/?city=toronto",
+    "source": "https://open.toronto.ca/dataset/parks-drinking-fountains/",
+    "publisher": "City of Toronto",
+    "snapshot": "Last Refill · mapped Toronto parks drinking fountains · 2026-12-04. Contains information licensed under the Open Government Licence – Toronto.",
+    "input": "https://raw.githubusercontent.com/jsdyer/lastrefill/70afb8e2730a763419bc06ba6dcd3df10215ee20/web/toronto.json"
+  }
+]

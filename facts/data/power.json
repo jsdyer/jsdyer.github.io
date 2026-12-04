@@ -1,0 +1,74 @@
+[
+  {
+    "id": "power-range",
+    "topic": "Electricity demand",
+    "title": "A February high and a May low",
+    "fact": "Nova Scotia’s highest reported hourly net load in 2023 was 3.4 times its lowest. The high fell on February 4 and the low on May 29.",
+    "method": "Rank the 8,759 populated hourly slots, skip blanks and divide the largest by the smallest. The operator labels each hour by its end. Megawatts measure power.",
+    "question": "In which month did Nova Scotia record its highest hourly net load of 2023?",
+    "answer": "February",
+    "options": [
+      "July",
+      "February",
+      "December",
+      "January"
+    ],
+    "evidence": [
+      {
+        "label": "2023-05-29 · hour ending 4",
+        "value": "719.93 MW"
+      },
+      {
+        "label": "2023-02-04 · hour ending 12",
+        "value": "2,467.30 MW"
+      }
+    ],
+    "record": "https://coolcode.ca/gridpulse/?series=ns&source=archive&date=2023-02-04",
+    "source": "https://www.nspower.ca/docs/default-source/monthly-reports/2023---nspi-hourly-loads-report-for-nbp-so.csv?sfvrsn=5097eaa3_27&download=true",
+    "publisher": "Nova Scotia Power",
+    "snapshot": "Hourly net in-province load · 2023 · checked 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/gridpulse/aeb9a1dc147da51ae8db0c3f9de29a6611a8f1d1/web/data/atlantic/ns-history-2023.json"
+  },
+  {
+    "id": "power-top-ten",
+    "topic": "Electricity demand",
+    "title": "How concentrated were the peaks?",
+    "fact": "Nova Scotia’s ten highest hourly net electricity demand readings of 2023 all fell on February 4.",
+    "method": "Sort populated hours by megawatts, keep ten and count the reporting dates. Several busy hours can fall on one day.",
+    "question": "How many of Nova Scotia’s ten highest reported hourly net loads in 2023 fell on February 4?",
+    "answer": "10",
+    "options": [
+      "1",
+      "5",
+      "3",
+      "10"
+    ],
+    "evidence": [
+      {
+        "label": "2023-02-04 · hour ending 12",
+        "value": "2,467.30 MW"
+      },
+      {
+        "label": "2023-02-04 · hour ending 11",
+        "value": "2,451.38 MW"
+      },
+      {
+        "label": "2023-02-04 · hour ending 13",
+        "value": "2,450.35 MW"
+      },
+      {
+        "label": "Tenth highest",
+        "value": "2,360.88 MW"
+      },
+      {
+        "label": "Top ten on February 4",
+        "value": "10"
+      }
+    ],
+    "record": "https://coolcode.ca/gridpulse/?series=ns&source=archive&date=2023-02-04",
+    "source": "https://www.nspower.ca/docs/default-source/monthly-reports/2023---nspi-hourly-loads-report-for-nbp-so.csv?sfvrsn=5097eaa3_27&download=true",
+    "publisher": "Nova Scotia Power",
+    "snapshot": "Hourly net in-province load · 2023 · checked 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/gridpulse/aeb9a1dc147da51ae8db0c3f9de29a6611a8f1d1/web/data/atlantic/ns-history-2023.json"
+  }
+]

@@ -1,0 +1,61 @@
+# Visual gallery
+
+Edit `data/visual-gallery.json` and update its editorial date when the collection changes. Choose three distinct featured cards. Link each preview to a registered browser tool and open the illustrated selection whenever possible. Check links after source changes. The build renders all cards as ordinary links. Filters share a canonical page.
+
+Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
+
+## Earthquake and crossing examples
+
+Use Chromium at double device resolution. Resize the following captures to 720 pixels wide before cropping.
+
+- At 800 CSS pixels wide, open Quake Echo, select Sechelt in the shaking chart and capture `#chart`. Keep the top 450 pixels.
+- At 900 CSS pixels wide, open Border Pulse with `?crossing=peace-arch&day=2026-11-26&compare=2026-11-27#quick`. Capture the wait chart and keep 450 pixels starting 78 pixels down. Check the dates and axes after any layout change.
+
+## Capturing eight more gallery previews
+
+Use each project’s ordinary offline build and committed municipal or archival data. Serve each build at its project path over HTTP. These previews used the December 4, 2026 snapshots. For frequently refreshed tools, keep the preview labelled as an example and check the crop again when recapturing.
+
+Use Chromium at 100% zoom, device scale 1 and viewport height 1000 CSS pixels. Load the gallery link and wait for the records and charts. The table gives viewport width, then the crop rectangle in full-page CSS pixels from the upper left. Adjust to the named visual if fonts or records have moved it.
+
+| Project | Width | x, y, width, height | View |
+| --- | ---: | --- | --- |
+| dockdiary | 1060 | 358, 2101, 664, 415 | Vancouver Mobi, Helmcken & Burrard, no bikes, morning hours in station time. Keep the legend. A star means fewer than three samples. |
+| grid-dark | 790 | 27, 1183, 736, 460 | Fiona, active probing, local time, change from previous week. Select the lowest measured hour. |
+| hansardlines | 790 | 27, 516, 736, 460 | Tariff history, March 4, 2025, 50 sittings each side. Include both rates. |
+| lastrefill | 1040 | 356, 327, 680, 425 | English Bay example, 250 m, all seasons, washrooms visible. Keep the route strip and gap. |
+| ministersays | 1200 | 49, 1300, 688, 430 | Wait for the English prepared-response comparison of tariffs and trade. Capture the five paired rows from 2022 through 2026. |
+| roadpulse | 1060 | 53, 1804, 952, 595 | Ontario, all reports, default extent. Scroll the map into view and wait for all visible tiles and markers. Keep the complete OpenStreetMap and road data attribution. Capture a full-page PNG first so the lazy map stays rendered while cropping. |
+| sunshineledger | 790 | 19, 405, 752, 470 | Alberta Crown Prosecutor result, median line with recent disclosure rows. |
+| transitreceipt | 790 | 39, 2550, 712, 445 | Halifax stop 6107, December 4, 2026, sightings compared with timetable. The gallery link opens the current sample because specific dashboard dates expire after 14 days. For a fresh capture select another day with both early and late first sightings. |
+
+For example, with Playwright Python and a loaded page, capture the rectangle directly using Chromium. For a full-page screenshot, display the unscaled PNG at the top left of a blank page with zero body margin before taking the same crop.
+
+```python
+import base64
+from pathlib import Path
+
+session = page.context.new_cdp_session(page)
+shot = session.send("Page.captureScreenshot", {
+    "format": "webp", "quality": 94, "captureBeyondViewport": True,
+    "clip": {"x": x, "y": y, "width": width, "height": height, "scale": 720 / width}
+})
+Path(f"assets/visual-data-tools/{project}.webp").write_bytes(base64.b64decode(shot["data"]))
+```
+
+Check the 720 × 450 output at card size, verify the linked controls and update the alternative text if the example changes. Preserve the original data, labels and colours.
+## Reproduce the six chart previews
+
+Use Chromium with a fresh profile, a 900 CSS pixel viewport height, device scale factor 1.5 and the widths below. Open the gallery card URL, wait for the underlying data and fonts, and leave controls at the linked settings. No data, styling or chart labels were added. The originals used the local project builds listed below, with their files served at the public paths. The same URLs also work on the deployed site. Data and labels can change between editions.
+
+For each selector, add the indicated x and y offsets to the rounded document coordinates of its top-left corner. Include the page scroll offset when converting a viewport rectangle. Capture the resulting rectangle at device resolution with Playwright's full-page screenshot and clip options. Resize the 8:5 crop proportionally to 720 × 450 and encode WebP at quality 91. Check all text and chart edges visually when updating. Use the card ID as the filename.
+
+| Card and linked selection | Local files and revision | Viewport width | Playwright selector | x, y | Crop width × height |
+| --- | --- | ---: | --- | --- | --- |
+| [atipmetrics](https://coolcode.ca/atipmetrics/#law=ati&year=2024-25&trace=Immigration+Refugees+and+Citizenship+Canada) | `atipmetrics` at `f5b7f41df4` | 1160 | `#trend` | -12, 286 | 512 × 320 |
+| [metroeconomy](https://coolcode.ca/metroeconomy/?left=205&right=933&month=2026-11&lag=12&metric=0&span=60#trend-title) | `metroeconomy/dist` at `2ba7676982` | 660 | `#chart` | -22, -191 | 608 × 380 |
+| [nightfinder](https://coolcode.ca/nightfinder/?capital=NS&date=2026-12-19#graph) | `nightfinder/dist` at `0f0ea9093e` | 720 | `#graph` | -13, -84 | 656 × 410 |
+| [drivecohort](https://coolcode.ca/drivecohort/?model=ST12000NM0007&quarter=2026-Q2#history) | `drivecohort/dist` at `70e32d676b` | 506 | `#rates` | -11, -7 | 464 × 290 |
+| [shipwrecks](https://coolcode.ca/shipwrecks/#map-heading) | `shipwrecks/dist` at `8d570a5d10` | 1080 | `#map` | 1, 24 | 544 × 340 |
+| [fraudpulse](https://coolcode.ca/fraudpulse/?start=2024-01-01&end=2024-12-31) | `fraud/web` at `7586f87325` | 626 | `h2:has-text("Reporting calendar")` | -22, -25 | 576 × 360 |
+
+ATIP shows the last two fiscal years of the received and closed series. Metro Economy shows the unemployment indicator, both city labels and the complete five-year plot. Nightfinder uses the default Andromeda Galaxy target. Drive Cohort shows all six bars with Q2 2026 selected. Shipwreck Explorer uses the initial Nova Scotia map with no zoom or pan. FraudPulse uses Canada for the full 2024 calendar year. Its calendar appears near the bottom of the reports view.

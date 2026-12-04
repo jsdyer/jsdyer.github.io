@@ -9,6 +9,16 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "border-waits": "Compare the busiest moments and the middle of a day’s reported traveller waits at Peace Arch.",
+    "felt": "Compare how strongly people felt the 2025 Sunshine Coast earthquake and how many responded in each community.",
+    "flight-decisions": "Follow one Montréal departure through more than two years of air passenger decisions.",
+    "fountains": "Count Toronto park fountains by street address and check what their seasonal labels meant on a December day.",
+    "power": "Find the highest and lowest hourly electricity demand in Nova Scotia Power’s 2023 records.",
+    "land": "Find one-dollar contracts and compare annual totals in Nova Scotia’s public land disposal records.",
+    "properties": "Look up construction years for a research farm in Kentville and a national park in Cape Breton.",
+    "marine-claims": "See why marine pollution claims can outnumber incidents and why some cases describe no spill.",
+    "federal-sites": "Explore active and closed federal inventory files in Lunenburg and trace the years recorded for Railway Wharf.",
+    "road-reports": "See how Manitoba 511 describes closures and how Road Pulse maps reports that span a stretch of road.",
     "canada-ca": "Follow Linux traffic, compare mobile and desktop visits and find old browser names in Canada.ca’s monthly reports.",
     "hansard": "Count words in the English House of Commons debates across the 2025 federal election.",
     "forecast": "Compare saved temperature predictions with airport thermometers by time of day and hours ahead.",

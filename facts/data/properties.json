@@ -1,0 +1,74 @@
+[
+  {
+    "id": "properties-kentville",
+    "topic": "Federal buildings",
+    "title": "A barn and a house share a birthday",
+    "fact": "The Red Barn and Blair House both date to 1912 in the federal directory for Kentville Research and Development Centre.",
+    "method": "Sort construction years for structures on property 02731-01. The two oldest listed buildings share a year. The directory covers structures on this property.",
+    "question": "Which building shares the Red Barn’s 1912 construction year at Kentville Research and Development Centre?",
+    "answer": "Blair House",
+    "options": [
+      "Main Complex",
+      "Greenhouse Workshop",
+      "Blair House",
+      "Weather Station"
+    ],
+    "evidence": [
+      {
+        "label": "Red Barn",
+        "value": "1912"
+      },
+      {
+        "label": "Blair House",
+        "value": "1912"
+      },
+      {
+        "label": "Garage & Storage Shed",
+        "value": "1950"
+      },
+      {
+        "label": "Greenhouse Workshop",
+        "value": "1955"
+      }
+    ],
+    "record": "https://coolcode.ca/federal-property-atlas/?region=NS&id=02731-01",
+    "source": "https://open.canada.ca/data/en/dataset/08013e71-101a-457c-af76-c7b13a08ff64",
+    "publisher": "Treasury Board of Canada Secretariat",
+    "snapshot": "Directory of Federal Real Property · Nova Scotia · December 2, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/federal-property-atlas/0823a75424ada4a2ea3fb261bd691490eade423d/data/NS.json.gz"
+  },
+  {
+    "id": "properties-highlands",
+    "topic": "Federal buildings",
+    "title": "A busy building year in Cape Breton",
+    "fact": "Of 83 structures on one Cape Breton Highlands National Park property record, 13 share the construction year 1963.",
+    "method": "Count construction years on federal property 03842-01. This is a directory snapshot. Structures removed before the snapshot may be absent.",
+    "question": "Which construction year appears most often on Cape Breton Highlands National Park property 03842-01?",
+    "answer": "1963",
+    "options": [
+      "2014",
+      "1953",
+      "1939",
+      "1963"
+    ],
+    "evidence": [
+      {
+        "label": "1963",
+        "value": "13 structures"
+      },
+      {
+        "label": "1939",
+        "value": "5 structures"
+      },
+      {
+        "label": "2014",
+        "value": "5 structures"
+      }
+    ],
+    "record": "https://coolcode.ca/federal-property-atlas/?region=NS&id=03842-01",
+    "source": "https://open.canada.ca/data/en/dataset/08013e71-101a-457c-af76-c7b13a08ff64",
+    "publisher": "Treasury Board of Canada Secretariat",
+    "snapshot": "Directory of Federal Real Property · Nova Scotia · December 2, 2026 edition",
+    "input": "https://raw.githubusercontent.com/jsdyer/federal-property-atlas/0823a75424ada4a2ea3fb261bd691490eade423d/data/NS.json.gz"
+  }
+]

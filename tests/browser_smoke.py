@@ -27,6 +27,7 @@ from detours_browser import check_detours
 from postcards_maker_browser import check_fact_postcards
 from result_picker_browser import check_picker
 from featured_browser import check_featured
+from gallery_browser import check_gallery
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
 from holidays_browser import check_holidays
@@ -203,7 +204,8 @@ def main():
             gallery = nojs.locator(".instruments a.instrument")
             registered = {tool["url"] + case["path"] for tool in tools for case in tool.get("use_cases", [])}
             registered.update(tool["url"] for tool in tools if tool["access"] == "browser")
-            assert gallery.count() >= 30
+            examples = json.loads((ROOT / "data/visual-gallery.json").read_text())["cards"]
+            assert {link.get_attribute("href") for link in gallery.all()} == {r["href"] for r in examples}
             presets = {"/recallradar/?issuer=CFIA#charts", "/masspeaks/?view=psi",
                        "/gridpulse/?series=ns&source=archive"}
             assert presets <= {link.get_attribute("href") for link in gallery.all()}
@@ -213,8 +215,6 @@ def main():
             assert jump_ids == section_ids
             for link in gallery.all():
                 href = link.get_attribute("href")
-                if "?" in href:
-                    assert href in presets
                 assert href.split("#", 1)[0].split("?", 1)[0] in registered
                 preview = link.locator("img")
                 preview.scroll_into_view_if_needed()
@@ -229,6 +229,7 @@ def main():
             assert all(issue.locator("a").count() == 2 for issue in issues.all())
             context.close()
             check_featured(browser, url)
+            check_gallery(browser, url)
             check_home_preview(browser, url)
             check_personal(browser, url)
             check_discovery(browser, url)

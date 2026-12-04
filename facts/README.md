@@ -50,6 +50,16 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | House of Commons debates | `python3 facts/miners/hansard.py --check` with optional `--checkout PATH` to Hansard Lines. |
 | Airport forecast accuracy | `python3 facts/miners/forecast.py --check` with optional `--checkout PATH` to Forecast Receipt. |
 | Weather | `python3 facts/miners/weather.py --check`. Use `--checkout PATH` with a Weather Archive repository containing the pinned revision for an offline check. |
+| Border waits | `python3 facts/miners/border-waits.py --check` with optional `--checkout PATH` to `borderpulse`. |
+| Felt | `python3 facts/miners/felt.py --check` with optional `--checkout PATH` to `quakeecho`. |
+| Flight decisions | `python3 facts/miners/flight-decisions.py --check` with optional `--checkout PATH` to `sameflight`. |
+| Fountains | `python3 facts/miners/fountains.py --check` with optional `--checkout PATH` to `lastrefill`. |
+| Power | `python3 facts/miners/power.py --check` with optional `--checkout PATH` to `gridpulse`. |
+| Land | `python3 facts/miners/land.py --check` with optional `--checkout PATH` to `surplus-crown`. |
+| Properties | `python3 facts/miners/properties.py --check` with optional `--checkout PATH` to `federal-property-atlas`. |
+| Marine claims | `python3 facts/miners/marine-claims.py --check` with optional `--checkout PATH` to `spillledger`. |
+| Federal sites | `python3 facts/miners/federal-sites.py --check` with optional `--checkout PATH` to `toxic-ground`. |
+| Road reports | `python3 facts/miners/road-reports.py --check` with optional `--checkout PATH` to `roadpulse`. |
 | Grocery prices | `python3 facts/miners/prices.py --check` uses the saved month in `facts/inputs/`. Add `--verify-source` to compare its cells with Statistics Canada. |
 
 To review a new edition, update that miner’s input reference, run it without `--check` and inspect the changed facts and answer choices together. Keep existing fact IDs when the identity and scope of a finding are the same. Give a different period or comparison a new ID if an earlier quiz or citation would otherwise change meaning. The generator in `scripts/fact_pages.py` validates the bank and builds its public pages, permalink targets and quiz data with `python3 scripts/build.py`.

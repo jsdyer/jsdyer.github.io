@@ -1,0 +1,62 @@
+[
+  {
+    "id": "border-waits-peace-arch",
+    "topic": "Border waits",
+    "title": "Two similar days until you look at the peaks",
+    "fact": "At Peace Arch, the median posted wait was five minutes on both November 26 and 27, 2026. The highest estimates were 80 and 40 minutes.",
+    "method": "Sort each day’s waits. Average the middle pair for the median and take the largest for the peak. Use the date and clock printed by CBSA. Each day has 48 numeric traveller estimates for entry into Canada. Each report counts once, regardless of how many travellers arrived.",
+    "question": "What was the highest posted traveller wait at Peace Arch on November 26, 2026?",
+    "answer": "80 minutes",
+    "options": [
+      "5 minutes",
+      "40 minutes",
+      "80 minutes",
+      "60 minutes"
+    ],
+    "evidence": [
+      {
+        "label": "2026-11-26 12:40",
+        "value": "Peak 80 min · daily median 5 min"
+      },
+      {
+        "label": "2026-11-27 14:00",
+        "value": "Peak 40 min · daily median 5 min"
+      }
+    ],
+    "record": "https://coolcode.ca/borderpulse/?crossing=peace-arch&day=2026-11-26&compare=2026-11-27",
+    "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+    "publisher": "Canada Border Services Agency",
+    "snapshot": "Border Pulse · Peace Arch (Douglas), November 26–27, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/borderpulse/d57665d0603dc5120ae758542c985c11caa4fa26/data/observations.json"
+  },
+  {
+    "id": "border-waits-five",
+    "topic": "Border waits",
+    "title": "The most familiar sign at the crossing",
+    "fact": "Exactly five minutes appeared in 73 of 96 saved Peace Arch traveller wait reports on November 26–27, 2026.",
+    "method": "Count reports that give exactly five minutes. Neither day has a report with only a range. Use the date and clock printed by CBSA. Each day has 48 numeric traveller estimates for entry into Canada. Each report counts once, regardless of how many travellers arrived.",
+    "question": "How many of the 96 Peace Arch traveller reports on November 26–27, 2026 gave exactly five minutes?",
+    "answer": "73",
+    "options": [
+      "48",
+      "60",
+      "73",
+      "91"
+    ],
+    "evidence": [
+      {
+        "label": "November 26",
+        "value": "36 of 48"
+      },
+      {
+        "label": "November 27",
+        "value": "37 of 48"
+      }
+    ],
+    "record": "https://coolcode.ca/borderpulse/?crossing=peace-arch&day=2026-11-26&compare=2026-11-27",
+    "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+    "publisher": "Canada Border Services Agency",
+    "snapshot": "Border Pulse · Peace Arch (Douglas), November 26–27, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/borderpulse/d57665d0603dc5120ae758542c985c11caa4fa26/data/observations.json"
+  }
+]

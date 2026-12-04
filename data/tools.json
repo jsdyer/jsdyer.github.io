@@ -2871,8 +2871,8 @@
     "project_sitemap": true,
     "use_cases": [
       {
-        "title": "What does the wholesale rate mean for a 3 Gbps TELUS fibre line?",
-        "path": "telus-3-gigabit/"
+        "path": "telus-3-gigabit/",
+        "title": "What does the wholesale rate mean for a 3 Gbps TELUS fibre line?"
       }
     ]
   },
@@ -7442,14 +7442,18 @@
   {
     "id": "quakeecho",
     "title": "Quake Echo",
-    "description": "Search earthquake history around Canadian communities and compare agency estimates and felt reports for the February 2025 Sunshine Coast event.",
+    "description": "Explore shaking by distance for the 2025 Sunshine Coast earthquake and chart annual earthquake counts near Canadian communities.",
     "category": "places",
     "tags": [
       "Canada",
       "earthquakes",
       "felt reports",
       "USGS",
-      "Sunshine Coast"
+      "Sunshine Coast",
+      "earthquake charts",
+      "Sechelt",
+      "Vancouver",
+      "shaking intensity"
     ],
     "icon": "activity",
     "url": "/quakeecho/",
@@ -7458,7 +7462,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "USGS supplies magnitude 3+ events since 2016 in a Canada-centred rectangle, plus public felt reports for an event documented by Earthquakes Canada.",
+      "detail": "USGS supplies community shaking reports and a regional magnitude 3+ catalogue since 2016. Compare the Sunshine Coast event with the Earthquakes Canada bulletin.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7495,14 +7499,22 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search for Sechelt, then compare its community intensity with the preferred Canadian and US magnitudes. Change the minimum response count to see which places are supported by many independent submissions. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count."
+      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count."
     },
-    "task_label": "Earthquake History Near Canadian Communities",
+    "task_label": "Compare Earthquake Shaking and Nearby Quakes by Community",
     "result_directory": {
       "path": "community/",
       "title": "Earthquake history near Canadian communities"
     },
     "use_cases": [
+      {
+        "path": "felt/",
+        "title": "Compare shaking reports in eight BC communities"
+      },
+      {
+        "path": "community/tofino/",
+        "title": "Explore earthquakes near Tofino by year"
+      },
       {
         "path": "community/langley/",
         "title": "Earthquake history near Langley, BC"
@@ -10628,7 +10640,7 @@
   {
     "id": "borderpulse",
     "title": "Border Pulse",
-    "description": "Compare Canada-bound border wait reports and look up CBSA office hours and services.",
+    "description": "Check Canada-bound border waits, compare two days at one crossing and find CBSA office hours.",
     "category": "places",
     "tags": [
       "border",
@@ -10644,7 +10656,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Current CBSA Canada-bound reports and retained four-crossing BC history, plus a separately dated national directory of office hours and services.",
+      "detail": "CBSA reports supply local wait estimates. Saved observations cover reporting crossings, with an older hourly sample for four BC crossings. Office hours have a separate retrieval date.",
       "cadence": "Border waits every 30 minutes; CBSA office directory refreshed manually",
       "probes": [
         {
@@ -10661,24 +10673,39 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-04 21:28 UTC",
+          "value": "2026-12-04 22:11 UTC",
           "count": 29
         }
       ]
     },
     "readme": {
-      "note": "Compare every currently reported Canada-bound crossing nationally, save favourites on this browser, and distinguish current reports, the 2019 Q4 hourly sample and newer monthly service-standard percentages. No delay means up to five minutes; missing and conflicting observations are excluded from wait statistics. If a crossing is absent from the current CBSA feed, its historical records remain available and its current report is explicitly unavailable. The office directory adds separately dated CBSA traveller, NEXUS, commercial and other service hours. It includes inland offices and airports as well as crossings. Confirm current schedules and holiday exceptions with CBSA."
+      "note": "Choose a crossing for its latest Canada-bound wait. Pick a local report date, then a second day to compare median and highest reported traveller waits. Open either day for individual times. At Peace Arch on November 26 and 27, 2026, both medians were five minutes, but the highest reports were 80 and 40 minutes. No delay means zero to five minutes."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Border Wait Times and History",
+    "task_label": "Explore Canadian Border Waits by Crossing and Date",
     "result_directory": {
       "path": "offices/",
-      "title": "Canadian border office hours and services"
+      "title": "Canadian border office hours and services",
+      "additional_paths": [
+        "days/"
+      ]
     },
     "use_cases": [
       {
-        "title": "Peace Bridge office hours and services",
-        "path": "offices/1003/"
+        "path": "days/",
+        "title": "Explore saved crossing days"
+      },
+      {
+        "path": "days/peace-arch-2026-11-26/",
+        "title": "Compare two days at Peace Arch"
+      },
+      {
+        "path": "days/rainbow-bridge-2026-11-28/",
+        "title": "Follow a day at Rainbow Bridge"
+      },
+      {
+        "path": "offices/1003/",
+        "title": "Peace Bridge office hours and services"
       }
     ]
   },

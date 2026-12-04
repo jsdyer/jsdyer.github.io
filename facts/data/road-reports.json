@@ -1,0 +1,66 @@
+[
+  {
+    "id": "road-reports-shapes",
+    "topic": "Road reports",
+    "title": "Some reports cover a stretch of road",
+    "fact": "At 21:30 UTC on December 4, 2026, Road Pulse drew 33 of 95 Manitoba 511 reports as lines and the rest as points.",
+    "method": "Count each event once by map shape after Road Pulse combines matching point and line entries. A line can have many vertices. Use the saved file for these historical counts. The live map changes and should be checked against provincial travel information.",
+    "question": "How many Manitoba reports did Road Pulse draw as lines at 21:30 UTC on December 4, 2026?",
+    "answer": "33",
+    "options": [
+      "16",
+      "62",
+      "95",
+      "33"
+    ],
+    "evidence": [
+      {
+        "label": "Point",
+        "value": "62"
+      },
+      {
+        "label": "Line",
+        "value": "33"
+      }
+    ],
+    "record": "https://coolcode.ca/roadpulse/manitoba/",
+    "source": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Manitoba_511/FeatureServer",
+    "publisher": "Manitoba 511 via Esri Canada",
+    "snapshot": "Road Pulse · Manitoba 511 · 2026-12-04T21:30:27Z · OpenMB Information and Data Use Licence",
+    "input": "https://raw.githubusercontent.com/jsdyer/roadpulse/093c7c74e8cccbe196abdf2cbe5f6cfa070d0b31/web/data/mb/20261204T213027Z-ce9473e5.json"
+  },
+  {
+    "id": "road-reports-flooding",
+    "topic": "Road reports",
+    "title": "A closer look at closure labels",
+    "fact": "Manitoba 511 listed flooding on 4 of 16 closure reports in Road Pulse’s December 4, 2026 snapshot at 21:30 UTC.",
+    "method": "Select the closures category first and count its subtype labels. A report can describe an ongoing condition. Use the saved file for these historical counts. The live map changes and should be checked against provincial travel information.",
+    "question": "Which subtype appeared on four Manitoba 511 closure reports at 21:30 UTC on December 4, 2026?",
+    "answer": "Flooding",
+    "options": [
+      "Snow",
+      "Flooding",
+      "Caution",
+      "Bridge Construction"
+    ],
+    "evidence": [
+      {
+        "label": "Caution",
+        "value": "11"
+      },
+      {
+        "label": "Flooding",
+        "value": "4"
+      },
+      {
+        "label": "Bridge Construction",
+        "value": "1"
+      }
+    ],
+    "record": "https://coolcode.ca/roadpulse/manitoba/",
+    "source": "https://services.arcgis.com/wjcPoefzjpzCgffS/arcgis/rest/services/Manitoba_511/FeatureServer",
+    "publisher": "Manitoba 511 via Esri Canada",
+    "snapshot": "Road Pulse · Manitoba 511 · 2026-12-04T21:30:27Z · OpenMB Information and Data Use Licence",
+    "input": "https://raw.githubusercontent.com/jsdyer/roadpulse/093c7c74e8cccbe196abdf2cbe5f6cfa070d0b31/web/data/mb/20261204T213027Z-ce9473e5.json"
+  }
+]

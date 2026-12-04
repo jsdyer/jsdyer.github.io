@@ -90,7 +90,7 @@ def borders(fetch):
         yield story(str(day),r['reported_at'],'Border wait reported',
             f'{r["crossing_name"]} reported a {r["lower"]:g}-minute traveller wait',
             f'At {r["local_time"]} local time, CBSA listed this wait entering Canada. It was the longest exact estimate among {len(rows):,} saved numeric reports for {day} UTC at the time of comparison. The CBSA link shows the latest feed.',
-            '/borderpulse/#explorer',r.get('source_url') or 'https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv','CBSA wait reports',4 if r['lower']>=60 else 2)
+            '/borderpulse/?'+urlencode(dict(crossing=r['crossing'],day=r['local_time'][:10]))+'#quick',r.get('source_url') or 'https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv','CBSA wait reports',4 if r['lower']>=60 else 2)
 
 
 def waves(fetch):

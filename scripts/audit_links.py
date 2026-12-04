@@ -9,7 +9,7 @@ import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
-from audit_result_maps import audit as audit_result_map
+from audit_result_maps import audit as audit_map
 from build import data_date_path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,7 +35,7 @@ def check(url, check_canonical=False):
                     head = PageHead()
                     head.feed(response.read(131072).decode("utf-8", errors="replace"))
                     if response.url != url or head.canonicals != [url]:
-                        return {"url": url, "ok": False, "error": "Preset resolved to a different URL or canonical"}
+                        return {"url": url, "ok": False, "error": "Page resolved to a different URL or canonical"}
                 else:
                     response.read(256)
                 return {"url": url, "ok": True, "status": response.status, "final_url": response.url}
@@ -53,11 +53,19 @@ def main():
                    for value in (tool["url"], tool["source"], tool.get("install_url"), data_date_path(tool),
                                  *(tool["url"] + case["path"] for case in tool.get("use_cases", [])))
                    if value})
-    presets = {"https://coolcode.ca" + tool["url"] + case["path"]
+    canonical_urls = {"https://coolcode.ca" + tool["url"] + case["path"]
                for tool in tools for case in tool.get("use_cases", [])}
+    publishers = [t for t in tools if t.get("result_directory") or t.get("project_sitemap")]
+    canonical_urls.update("https://coolcode.ca" + t["url"] for t in publishers if t.get("project_sitemap"))
     with ThreadPoolExecutor(max_workers=4) as pool:
-        results = list(pool.map(check, urls, (url in presets for url in urls)))
-    results.extend(audit_result_map(tool, check) for tool in tools if tool.get("result_directory"))
+        results = list(pool.map(check, urls, (url in canonical_urls for url in urls)))
+        # Reuse the canonical checks already made for examples and project roots.
+        checked = {r["url"]: r for r in results if r["url"] in canonical_urls}
+
+        def sample(url, canonical):
+            return checked[url] if url in checked else check(url, canonical)
+
+        results.extend(pool.map(lambda tool: audit_map(tool, sample), publishers))
     report = ROOT / "link-audit.json"
     report.write_text(json.dumps(results, indent=2) + "\n")
     failed = [result for result in results if not result["ok"]]
