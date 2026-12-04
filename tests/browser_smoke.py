@@ -144,7 +144,18 @@ def main():
             page.locator("#theme").click()
             assert page.locator("html").get_attribute("data-theme") == "dark"
             page.locator("#theme").click()
-            page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
+            # The catalogue exceeds 65,000 pixels. Capture every row in order
+            # without asking Chromium or image viewers to handle one huge bitmap.
+            width, height = page.evaluate(
+                "[document.documentElement.scrollWidth, document.documentElement.scrollHeight]"
+            )
+            tile_height = 6000
+            for index, top in enumerate(range(0, height, tile_height), start=1):
+                name = "desktop.png" if index == 1 else f"desktop-{index:03d}.png"
+                page.screenshot(
+                    path=str(screenshots / name), full_page=True,
+                    clip={"x": 0, "y": top, "width": width, "height": min(tile_height, height - top)},
+                )
             page.set_viewport_size({"width": 390, "height": 844})
             summary.click()
             assert storm.get_by_text("Seasons", exact=True).is_visible()
