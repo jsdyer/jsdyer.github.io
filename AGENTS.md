@@ -20,6 +20,11 @@ Use “By Jeffrey Dyer” for CoolCode author credits. Keep prescribed third-par
   Run `scripts/check_integration.py` before and after the build (`--built`).
   Do not hand-maintain duplicate tool lists or leave the watchdog only in a ZIP.
 
+- Tell Jeffrey in the release summary whenever the VPS watchdog needs manual
+  action. Include the reason, exact upgrade or permission steps and a verification
+  command. Check the installed version before recommending a reinstall when
+  possible. Registry updates arrive automatically. Never assume that a published
+  runtime change has already been installed on the VPS.
 - The homepage catalogue is maintained in `data/tools.json` and `data/categories.json`.
   Edit layout in `templates/index.html`. `dist/` is generated and must not be committed.
 - Keep existing titles, descriptions, order, category anchors, icons and URLs unless

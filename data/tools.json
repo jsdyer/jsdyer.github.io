@@ -2543,7 +2543,16 @@
       "Canadian Mental Health Association",
       "United Way Centraide",
       "hospital foundations",
-      "SRAC"
+      "SRAC",
+      "public library foundations",
+      "Special Olympics",
+      "Easter Seals",
+      "ground search and rescue",
+      "bird observatories",
+      "food banks by city",
+      "QEII",
+      "Halifax charities",
+      "Langley charities"
     ],
     "icon": "hand-heart",
     "url": "/charityflows/",
@@ -2595,10 +2604,10 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Try McGill or RASC. Open a group report, choose a province on the map and sort either year to compare filings. Build and share your own group of up to 250 charities."
+      "note": "Try Halifax in the group reports. Compare matching charities across groups, or open one report and explore its map. Sort either year and follow any amount to its filing."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Charity Filings and Grant Search",
+    "task_label": "Compare Canadian Charities, Filings and Grants",
     "use_cases": [
       {
         "title": "Compare RASC centres and other Canadian charity chapters",
@@ -2607,6 +2616,10 @@
       {
         "title": "Canadian charity group reports and maps",
         "path": "groups/reports/"
+      },
+      {
+        "title": "Bird observatories and banding societies",
+        "path": "groups/bird-observatories/"
       }
     ],
     "project_sitemap": true
@@ -10305,13 +10318,16 @@
   {
     "id": "rackexpiry",
     "title": "Rack Expiry",
-    "description": "Match your software inventory to support windows and compare installed application releases.",
+    "description": "Check when support ends for a software version, compare server deadlines and track app releases privately.",
     "category": "projects",
     "tags": [
       "software",
       "homelab",
       "support",
-      "inventory"
+      "inventory",
+      "end of life",
+      "PHP",
+      "Ubuntu"
     ],
     "icon": "server",
     "url": "/rackexpiry/",
@@ -10359,15 +10375,15 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Add an asset label, software product and installed version. Rack Expiry matches the longest numeric release cycle from a saved endoflife.date catalogue, then sorts support-ended and upcoming deadlines first. Choose an assessment date, inspect the release reference, and export results as CSV. Imports accept simple three-column CSV (asset,product,version) or a JSON array; exported CSV files include evidence columns and can be imported again using their named inventory fields. CSV prefixes formula-leading cells for spreadsheet safety, which can alter labels on reimport; choose **Save inventory JSON** for a lossless backup and exact roundtrip. Inventory stays in memory until **Save on this device**; only that explicit action writes namespaced local storage. No inventory fields are uploaded. The example stack is illustrative. Standard upstream support, active support and extended support differ: purchased entitlements and distribution backports must be checked separately. Unknown versions stay unknown. Numeric prefix matching requires an entirely numeric installed version; nonnumeric release-cycle names match exactly, ignoring case. Prerelease or malformed suffixes are not treated as stable releases. A support deadline is not proof of an exploitable vulnerability. Upstream deadline dates are the last supported day (the status changes the following day). Boolean-only statuses with no known end date are used only on the catalogue check date, so historical or future assessments remain unknown instead of inventing coverage. The API’s `isMaintained` flag can include extended support and is not used to infer standard support. The selected product catalogue refreshes Mondays at 10:43 UTC. Changed catalogues are retained as immutable compressed JSON archives with hashes, dates and a change feed; a first capture is a baseline, not retroactive history. The public app works from the last validated saved snapshot. No API key is needed. Exact installed versions are now compared with each matched branch’s recorded latest version. A separate application release watch covers configurable public GitHub projects, with local-only saved installed versions and a weekly RSS feed. Release observations do not establish support, compatibility or vulnerability status."
+      "note": "Try Ubuntu 22.04 or enter a version such as PHP 8.5.1 to see when standard support ends. Change the date to plan ahead. For several servers, load the five-system example or add your own labels. Your list stays in this browser."
     },
     "sync_manifest": true,
-    "task_label": "Software Support and Release Tracker"
+    "task_label": "Check Software Versions and Support Dates"
   },
   {
     "id": "mushroomcalendar",
     "title": "Mushroom Calendar",
-    "description": "Compare fungi observations around Langley, Edmonton, Winnipeg, London and Halifax by month, week and taxon, then inspect the source records.",
+    "description": "See which months had the most fungi sightings in five Canadian areas. Compare two places, then open a month to explore the map and individual observations.",
     "category": "places",
     "tags": [
       "fungi",
@@ -10382,7 +10398,10 @@
       "manitoba",
       "ontario",
       "british columbia",
-      "nova scotia"
+      "nova scotia",
+      "mushrooms",
+      "turkey tail",
+      "lichens"
     ],
     "icon": "calendar-days",
     "url": "/mushroomcalendar/",
@@ -10413,7 +10432,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Choose a primary region and a comparison region to see each month’s share of research-grade wild observations. Select a month to inspect records and contributor attribution for your primary region. Older captures retain the areas covered at the time. Obscured observations have month-only dates and stay off the map."
+      "note": "Try turkey tail on both coasts. Choose a month to see counts and percentages for both areas. The map, common names and source records follow the first area. Swap areas to see the other side."
     },
     "sync_manifest": true,
     "task_label": "Canadian Mushroom Observation Calendars by City",
@@ -10506,13 +10525,18 @@
   {
     "id": "dawnchorus",
     "title": "Dawn Chorus",
-    "description": "Listen to the same bird species across Atlantic and Pacific Canada, with recording-level provenance.",
+    "description": "Listen to Canadian bird songs and calls. Choose the same species in British Columbia and Atlantic Canada, then compare recordings by month and sound.",
     "category": "places",
     "tags": [
       "birds",
       "audio",
       "Canada",
-      "comparison"
+      "comparison",
+      "birdsong",
+      "Common Loon",
+      "woodpeckers",
+      "chickadees",
+      "xeno-canto"
     ],
     "icon": "mic-vocal",
     "url": "/dawnchorus/",
@@ -10521,7 +10545,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly xeno-canto API v3 snapshots of six bird species in British Columbia and Atlantic Canada, with original audio and recording-level licences.",
+      "detail": "Weekly xeno-canto searches cover 30 bird species in British Columbia and Atlantic Canada. Each recording credits its recordist and licence.",
       "probes": [
         {
           "url": "https://coolcode.ca/dawnchorus/data/index.json",
@@ -10536,17 +10560,17 @@
             ],
             "unit": "recordings"
           },
-          "value": "2026-11-30 21:35 UTC",
-          "count": 345
+          "value": "2026-12-04 16:47 UTC",
+          "count": 1113
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Choose a species to compare original xeno-canto recordings from British Columbia and Atlantic Canada. Filter by sound, recording month or quality, switch between source recordings, and export attributed metadata. Six focal species and the first 100 records per species/province query form a bounded sample; different individuals, dates, equipment and habitats mean these examples do not establish regional dialects. Cards show recording dates separately from upload dates, plus recordist, source and individual licence. The initial page honestly shows a pending state until its first authenticated collection; a previously saved Dawn Chorus JSON snapshot can also be opened locally."
+      "note": "Try the Common Loon, a Song Sparrow or a woodpecker. Pick a bird, play one recording on each coast, then change the recording or month. Clear the two-coast filter to hear birds with matches on just one side."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Bird Recording Comparison"
+    "task_label": "Listen to Canadian Bird Songs and Calls"
   },
   {
     "id": "radarscope",
@@ -11284,14 +11308,20 @@
   {
     "id": "streamatlas",
     "title": "Stream Atlas",
-    "description": "Find internet radio across countries, languages and genres, then build your own listening collection.",
+    "description": "Play live radio right on the page. Start with Canadian music or explore stations around the world by name, country, language and genre.",
     "category": "media",
     "tags": [
       "radio",
       "music",
       "canada",
       "streaming",
-      "discovery"
+      "discovery",
+      "CBC Music",
+      "internet radio",
+      "listen live",
+      "player",
+      "play music",
+      "stream radio"
     ],
     "icon": "radio-tower",
     "url": "/streamatlas/",
@@ -11304,9 +11334,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search beyond the starting shelf by station name, country, language or genre; the presets are shortcuts, not a fixed list. Playing connects directly to a station, while saved stations remain in the current tab unless you opt into device storage or export a copy."
+      "note": "Press Play on a featured station to hear live radio on the page. Switch stations with one click, pause in the player or use Stop to disconnect. Search by name, place or genre for more stations."
     },
-    "task_label": "Internet Radio Station Directory"
+    "task_label": "Listen to Live Internet Radio"
   },
   {
     "id": "pwncheck-kanon",
@@ -12755,7 +12785,7 @@
   {
     "id": "edge-map",
     "title": "Edge Map",
-    "description": "See which Cloudflare data centre serves your connection over IPv4 and IPv6, whether it is in Canada, and how it changes over time.",
+    "description": "Map the Cloudflare centres that answer over IPv4 and IPv6. Zoom in by city, see which are in Canada and compare checks over time.",
     "category": "liminal-tools",
     "tags": [
       "cloudflare",
@@ -12763,7 +12793,10 @@
       "ipv6",
       "routing",
       "edge",
-      "canada"
+      "canada",
+      "world map",
+      "data centres",
+      "airport codes"
     ],
     "icon": "radar",
     "url": "/edge-map/",
@@ -12775,10 +12808,10 @@
       "detail": "Your browser asks Cloudflare's public /cdn-cgi/trace endpoints which data centre answered."
     },
     "readme": {
-      "note": "The page asks several Cloudflare endpoints for their /cdn-cgi/trace and shows which data centre (an airport code such as YVR or SEA) answered each one, over IPv4 and IPv6. If Cloudflare locates your IP in Canada but an edge outside Canada answered, it is flagged. Turn on \"Remember my results in this browser\" and come back over days to see whether your ISP's route to Cloudflare moves; the history stores data centre codes only, never your IP, and can be downloaded as CSV."
+      "note": "The large labelled dots show which Cloudflare centres answered your browser over IPv4 or IPv6. Choose World or North America, then select a dot or a city for a closer look. Locations use nearby airports. Turn on “Remember my results in this browser” to compare checks over time and download a CSV. Saved history excludes your IP address."
     },
     "sync_manifest": true,
-    "task_label": "Cloudflare IPv4 and IPv6 Serving Location History"
+    "task_label": "Map the Cloudflare Locations That Answer Your Browser"
   },
   {
     "id": "backupledger",
@@ -17621,7 +17654,7 @@
   {
     "id": "waternotice",
     "title": "Water Notice",
-    "description": "Search Saskatchewan and Manitoba water notices and browse active and lifted long-term advisories on ISC-supported public water systems on reserves.",
+    "description": "Find dated drinking water notices in Newfoundland and Labrador, Saskatchewan and Manitoba. Look up First Nations water system histories separately.",
     "category": "places",
     "tags": [
       "water",
@@ -17629,7 +17662,12 @@
       "Saskatchewan",
       "Manitoba",
       "history",
-      "First Nations"
+      "First Nations",
+      "Newfoundland and Labrador",
+      "Rocky Harbour",
+      "Gros Morne",
+      "boil water",
+      "Gull Pond"
     ],
     "icon": "map-pin",
     "url": "/waternotice/",
@@ -17639,7 +17677,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Daily source checks and retained captures",
-      "detail": "Provincial water notices retain their source histories. ISC-supported on-reserve systems have separate records with issue, long-term and confirmed lifting dates.",
+      "detail": "Selected provincial lists include Newfoundland and Labrador boil notices and recent lifting dates. ISC reports long-term advisories on supported public systems on reserves separately.",
       "probes": [
         {
           "label": "Source lists checked",
@@ -17654,8 +17692,8 @@
             ],
             "unit": "advisory records"
           },
-          "value": "2026-12-03 16:04 UTC",
-          "count": 118
+          "value": "2026-12-04 16:48 UTC",
+          "count": 343
         },
         {
           "url": "https://coolcode.ca/waternotice/data/isc.json",
@@ -17672,12 +17710,46 @@
           },
           "value": "2026-11-30",
           "count": 198
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/status.json",
+          "path": [
+            "source_editions",
+            "nl-listed"
+          ],
+          "label": "Newfoundland and Labrador boil water list",
+          "count_at": {
+            "path": [
+              "source_counts",
+              "nl-listed"
+            ],
+            "unit": "listed notices"
+          },
+          "value": "2026-12-03",
+          "count": 205
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/status.json",
+          "path": [
+            "source_editions",
+            "nl-lifted"
+          ],
+          "label": "Newfoundland and Labrador lifting report",
+          "count_at": {
+            "path": [
+              "source_counts",
+              "nl-lifted"
+            ],
+            "unit": "recently lifted notices"
+          },
+          "value": "2026-12-03",
+          "count": 26
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search dated drinking-water advisories by community, system, reason or province. Starts with Saskatchewan WSA/Environment-regulated systems and Manitoba public-system boil-water advisories. Every result names its issue date, source edition and coverage; absence never means all clear. Change the saved capture, inspect each record's presence history, export filtered CSV, or share a reproducible selection. The separate First Nations directory links systems and communities to the ISC map and displays its issue, long-term and lifted dates. Eight provincial community pages publish actual records and retained capture histories. Use the issuing authority for current instructions."
+      "note": "Try Rocky Harbour. Two notices can cover Gull Pond at once. Match the issue date before reading a lift. Search all saved editions for earlier records and check the supplier for instructions today."
     },
     "task_label": "Provincial water notices and First Nations advisory history",
     "result_directory": {
@@ -17699,6 +17771,10 @@
       {
         "path": "isc/122/",
         "title": "Chippewas of Nawash First Nation, ON drinking water advisory history"
+      },
+      {
+        "title": "Rocky Harbour drinking water notices and lifting dates",
+        "path": "communities/rocky-harbour-newfoundland/"
       }
     ]
   },
