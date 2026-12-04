@@ -46,7 +46,9 @@ function failure(row, title) {
   const sameMinute = row.last_ok_at && Date.parse(row.last_ok_at) === Date.parse(row.last_at);
   state.append(later(row) ? node('strong','Later success recorded','later') :
     node('strong',sameMinute ? 'Success in the same minute. Order unknown.' : 'No later success recorded'));
-  state.append(node('p', row.status === 429 ? 'Check the shared quota and retry window.' :
+  state.append(node('p', row.code === 'refresh_in_progress' ?
+    'Another request was refreshing this area. Plane Here retries once. Check persistent waits if the same lookup still fails.' :
+    row.status === 429 ? 'Check the shared quota and retry window.' :
     [401,403].includes(row.status) ? 'The newspaper source denied this request. Check its availability and access terms.' :
     row.status === 504 ? 'Check how long the source takes to respond.' :
     row.status === 502 ? 'Try the source directly. Check its response format and the CoolCode parser.' :

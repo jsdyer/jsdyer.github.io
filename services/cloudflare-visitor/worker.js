@@ -1855,7 +1855,7 @@ const monitoredRoutes = new Set([
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
   '/api/screenplaces/title','/api/screenradar/person'
 ]);
-const sharedLimits = new Set(['quota_wait','source_pacing','source_cooldown','source_busy',
+const sharedLimits = new Set(['refresh_in_progress','quota_wait','source_pacing','source_cooldown','source_busy',
   'source_wait','daily_limit','source_unavailable']);
 const failureCodes = new Set([...sharedLimits,'configuration','empty_source','inspection_source_changed',
   'inspection_source_unavailable','invalid_feed','invalid_source','loc_timeout','loc_connection',

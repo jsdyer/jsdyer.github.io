@@ -42,17 +42,23 @@ test('aggregate by UTC window, group shared limits, prune old dates and never st
   await log('2026-12-04T13:13Z',429,'quota_wait');
   await log(now,502,'private query');
   await log(now,429,'client_wait');
-  await log(now,429,'refresh_in_progress');
+  await log(now,429,'refresh_in_progress','/api/planehere/nearby');
+  await log('2026-12-04T13:12Z',200,'ok','/api/planehere/nearby');
   await log(now,403,'origin_denied');
   await log(now,404,'inspection_not_found');
   await log(now,502,'source','/api/inspectiontrail/private');
   await log(now,403,'loc_http_403','/api/newspapers/search');
   const stored=sql.prepare('SELECT * FROM api_outcomes').all();
-  assert.doesNotMatch(JSON.stringify(stored),/private|client_wait|refresh_in_progress|origin_denied|inspection_not_found|2026-11-04/);
+  assert.doesNotMatch(JSON.stringify(stored),/private|client_wait|origin_denied|inspection_not_found|2026-11-04/);
   const report=days=>outcomeReport(db,url('/admin/errors?days='+days),new Date('2026-12-04T14:00Z'));
   const {body}=await report(7);
   assert.equal(body.truncated,false);
-  assert.equal(body.rows.length,4);
+  assert.equal(body.rows.length,5);
+  assert.deepEqual({...body.rows.find(r=>r.code==='refresh_in_progress')},{
+    route:'/api/planehere/nearby',status:429,code:'refresh_in_progress',count:1,
+    first_at:'2026-12-04T13:11:00.000Z',last_at:'2026-12-04T13:11:00.000Z',
+    last_ok_at:'2026-12-04T13:12:00.000Z'
+  });
   assert.equal(body.rows[0].code,'quota_wait');
   assert.deepEqual({...body.rows.find(r=>r.code==='inspection_source_changed')},{
     route,status:502,code:'inspection_source_changed',count:3,first_at:'2026-12-03T23:59:00.000Z',
@@ -61,7 +67,7 @@ test('aggregate by UTC window, group shared limits, prune old dates and never st
   assert.equal(body.rows.find(r=>r.status===403).last_ok_at,null);
   assert.ok(body.rows.some(r=>r.code==='worker_failure'));
   assert.equal((await report(1)).body.rows.find(r=>r.code==='inspection_source_changed').count,2);
-  assert.equal((await report(30)).body.rows.length,5);
+  assert.equal((await report(30)).body.rows.length,6);
   assert.equal((await report(31)).status,400);
 });
 
