@@ -2072,7 +2072,7 @@
       "inputs": {},
       "freshness": [
         {
-          "url": "https://coolcode.ca/flightweather/data/ledger.json",
+          "url": "https://coolcode.ca/flightweather/data/status.json",
           "json_path": [
             "retrievedAt"
           ],

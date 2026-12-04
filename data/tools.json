@@ -10220,7 +10220,7 @@
   {
     "id": "scanreceipt",
     "title": "Scan Receipt",
-    "description": "Inspect dated website screenshots and network requests, and compare saved receipts.",
+    "description": "Compare screenshots and page requests from Jeffrey Dyer’s websites over time. View an existing report from another site privately in your tab.",
     "category": "security",
     "tags": [
       "urlscan",
@@ -10235,7 +10235,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Daily browser captures, owner-selected public receipts and urlscan workflows for twelve owned sites; provider imports stay local.",
+      "detail": "Daily browser captures of selected pages on the developer’s sites. The archive lists its scheduled pages separately from local imports.",
       "cadence": "Daily",
       "probes": [
         {
@@ -10251,16 +10251,16 @@
             ],
             "unit": "scan receipts"
           },
-          "value": "2026-12-03 16:56 UTC",
+          "value": "2026-12-04 17:01 UTC",
           "count": 30
         }
       ]
     },
     "readme": {
-      "note": "Start with a saved CoolCode receipt, choose Inspect receipt to see its screenshot and network responses, then compare two captures of the same page. Daily first-party captures establish a baseline and build history. The owner-only urlscan workflow accepts configured owned pages and returns provider links; its output is separate from the public browser-capture archive. Use Receipts · Capture and publish with capture_url to add a permanent public browser receipt. Visitors can also import public urlscan Result JSON locally; download receipts to keep local imports."
+      "note": "The public archive follows Jeffrey Dyer’s own pages. Compare two dates for the same page to see how its screenshot and requests changed. Other domains may supply assets such as fonts. The opening list comes from the published capture schedule. Imports of saved urlscan reports stay in the current tab."
     },
     "sync_manifest": true,
-    "task_label": "Website Screenshot and Request History Comparison"
+    "task_label": "Compare CoolCode Screenshots and Saved Page Requests"
   },
   {
     "id": "govgrade",
@@ -11249,14 +11249,23 @@
   {
     "id": "marinenames",
     "title": "Marine Names",
-    "description": "Resolve marine scientific names, inspect their taxonomy and follow reported distributions and sources.",
+    "description": "Compare an octopus with a clam, discover which whales are dolphins and trace older names in the World Register of Marine Species.",
     "category": "places",
     "tags": [
       "marine",
       "taxonomy",
       "species",
       "coastal",
-      "names"
+      "names",
+      "orca",
+      "octopus",
+      "Dungeness crab",
+      "salmon",
+      "whales",
+      "marine biology",
+      "family tree",
+      "shellfish",
+      "WoRMS"
     ],
     "icon": "map",
     "url": "/marinenames/",
@@ -11265,13 +11274,35 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Look up WoRMS scientific names live or inspect dated coastal reference records."
+      "detail": "Compare dated WoRMS classifications by common name. Open either record for other names, reported places and sources, or search the register live.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/marinenames/data/index.json",
+          "path": [
+            "captures",
+            0,
+            "capturedAt"
+          ],
+          "label": "Marine reference collection",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "count"
+            ],
+            "unit": "name records"
+          },
+          "value": "2026-12-04 17:47 UTC",
+          "count": 23
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any scientific name or AphiaID; enable prefix matching to explore a genus and load additional pages. Four dated coastal examples open immediately, and are starting points rather than a search restriction. The record distinguishes accepted names from synonyms and alternative representations. It shows the source’s modification date separately from the retrieval date; synonyms are current relationships, not a historical change timeline. Distribution records are incomplete and do not establish present-day occurrence. Download the selected record as JSON or its name fields as CSV; import an earlier JSON export locally. Expand saved coverage in `web/config.json`, run `python3 scripts/refresh.py`, then commit the new capture, manifest and configuration. No registration or API key is required."
+      "note": "Pick two familiar marine names or try Surprise me. The diagram finds the most specific group that appears in both saved classifications. Try the two Dungeness crab names to see how an older name leads to the same accepted species. Copy a link to your pair, open either record or search the full register by scientific name or AphiaID. Reported places are incomplete and cannot confirm where a species lives today."
     },
-    "task_label": "Marine Species Name and Taxonomy Lookup"
+    "task_label": "Compare Marine Species and Their Family Trees"
   },
   {
     "id": "civiclookup",
@@ -11831,7 +11862,7 @@
   {
     "id": "flightweather",
     "title": "Flight Weather",
-    "description": "Compare airport forecasts with observations and look up Canadian airport codes.",
+    "description": "Compare airport forecasts with later observations across all Canadian provinces and territories. Search by city or airport code and explore related aviation reports.",
     "category": "field-kit",
     "tags": [
       "aviation",
@@ -11840,7 +11871,16 @@
       "weather",
       "forecast",
       "Vancouver",
-      "Halifax"
+      "Halifax",
+      "airport codes",
+      "IATA",
+      "ICAO",
+      "Toronto",
+      "Montréal",
+      "Iqaluit",
+      "Deer Lake",
+      "Sydney",
+      "Strange Skies"
     ],
     "icon": "plane",
     "url": "/flightweather/",
@@ -11849,33 +11889,32 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Retained NOAA/NWS airport weather and a separately dated OurAirports directory of Canadian airport codes.",
+      "detail": "NOAA/NWS airport observations and forecasts, with a separate OurAirports code directory. New airports accumulate comparison history after their first capture.",
       "cadence": "Hourly weather reports; Canadian airport directory refreshed manually",
       "probes": [
         {
-          "label": "Data retrieved",
-          "url": "https://coolcode.ca/flightweather/data/ledger.json",
+          "url": "https://coolcode.ca/flightweather/data/status.json",
           "path": [
             "retrievedAt"
           ],
+          "label": "Airport weather retrieved",
           "precision": "minute",
           "count_at": {
             "path": [
-              "observations"
+              "observationCount"
             ],
-            "measure": "length",
-            "unit": "reports"
+            "unit": "observations"
           },
-          "value": "2026-12-04 14:53 UTC",
-          "count": 1526
+          "value": "2026-12-04 17:49 UTC",
+          "count": 2464
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose an airport and a dated capture, then select a TAF edition. **Saved before observation** shows only outcomes that occurred after this tool had saved that forecast. A new collection can have no such outcomes yet; hourly captures grow the record. **Issued before observation (reconstructed)** can inspect earlier observations but is explicitly labelled retrospective. TEMPO and PROB alternatives stay separate, and BECMG transitions are excluded from deterministic pairing until the next FM period. Save receipt JSON to keep a portable copy. The airport-code directory adds a separately dated Canadian OurAirports snapshot. Search an IATA code such as YFB, an ICAO code such as CYFB, or a community name. The catalogue includes airfields, heliports and closed facilities, and its scheduled-service flag is not a live flight schedule."
+      "note": "Try YDF for Deer Lake, Halifax or Iqaluit. Search by city, province, IATA or ICAO code. Choose an airport to see its latest report. When enough history exists, use Show the latest forecast with a later observation to compare the prediction against what followed. Strange Skies searches occurrence reports mentioning the code. Terminal Pulse searches annual passenger traffic. The airport directory includes many more facilities without saved weather."
     },
-    "task_label": "Airport Forecast and Observation Comparison",
+    "task_label": "Compare Canadian Airport Forecasts and Observations",
     "result_directory": {
       "path": "airports/",
       "title": "Canadian airport codes and locations"
@@ -11884,6 +11923,30 @@
       {
         "title": "Iqaluit airport codes YFB and CYFB",
         "path": "airports/1729/"
+      },
+      {
+        "title": "Deer Lake airport codes and weather",
+        "path": "airports/1706/"
+      },
+      {
+        "title": "Halifax Stanfield airport codes and weather",
+        "path": "airports/1770/"
+      },
+      {
+        "title": "Sydney, Nova Scotia airport codes and weather",
+        "path": "airports/1882/"
+      },
+      {
+        "title": "Vancouver airport codes and weather",
+        "path": "airports/1941/"
+      },
+      {
+        "title": "Whitehorse airport codes and weather",
+        "path": "airports/1970/"
+      },
+      {
+        "title": "Toronto Pearson airport codes and weather",
+        "path": "airports/1990/"
       }
     ]
   },
@@ -12764,7 +12827,7 @@
   {
     "id": "abuse-kit",
     "title": "Abuse Kit",
-    "description": "Find who to report a phishing site, scam domain or abusive IP address to, and draft the report.",
+    "description": "Find reporting contacts and draft an abuse report. A Canadian ticket scam guide explains what to save, who to tell and how to follow up.",
     "category": "security",
     "tags": [
       "phishing",
@@ -12772,7 +12835,11 @@
       "rdap",
       "asn",
       "whois",
-      "registrar"
+      "registrar",
+      "ticket scams",
+      "fake ads",
+      "impersonation",
+      "report fraud"
     ],
     "icon": "mail",
     "url": "/abuse-kit/",
@@ -12784,10 +12851,16 @@
       "detail": "Looks up DNS, RDAP registration records and RIPEstat network data from your browser when you search."
     },
     "readme": {
-      "note": "Enter a domain, URL or public IP to find CDN, registrar and network abuse contacts and build an editable report. Contact order is a useful starting point, not a guarantee of responsibility or response speed; a CDN may conceal the origin host. “Someone else” clears the suggested recipient. Bulk mode extracts IPv4 and IPv6 from logs, skips private/reserved addresses, and exports network/contact results plus lookup failures as CSV. Nothing is sent as a report automatically, and the suspect site is never contacted."
+      "note": "For a suspicious ticket seller, the Canadian guide has a fictional example, reporting routes, an evidence checklist and a blank follow-up log. No report is sent automatically. Enter a domain, URL or public IP to find CDN, registrar and network abuse contacts and build an editable report. Contact order is a useful starting point, not a guarantee of responsibility or response speed; a CDN may conceal the origin host. “Someone else” clears the suggested recipient. Bulk mode extracts IPv4 and IPv6 from logs, skips private/reserved addresses, and exports network/contact results plus lookup failures as CSV. Nothing is sent as a report automatically, and the suspect site is never contacted."
     },
     "sync_manifest": true,
-    "task_label": "Domain and IP Abuse Contact Lookup"
+    "task_label": "Report Suspicious Sites and Ticket Scams",
+    "use_cases": [
+      {
+        "title": "How to report a suspicious ticket site or misleading ad in Canada",
+        "path": "ticket-scams/"
+      }
+    ]
   },
   {
     "id": "edge-map",
@@ -14725,13 +14798,19 @@
   {
     "id": "civicrevision",
     "title": "Civic Revision",
-    "description": "Follow Wikipedia changes to Canadian institutions and public policy, with readable revision comparisons, citation changes and topic RSS feeds.",
+    "description": "See when Canadian Wikipedia articles changed. Pick a week or article, compare the text and trace citation changes to their sources.",
     "category": "explorers",
     "tags": [
       "Wikipedia",
       "Canada",
       "revisions",
-      "RSS"
+      "RSS",
+      "edit history",
+      "citations",
+      "Halifax Regional Council",
+      "Canada Post",
+      "Bank of Canada",
+      "Supreme Court of Canada"
     ],
     "icon": "landmark",
     "url": "/civicrevision/",
@@ -14740,14 +14819,32 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Scheduled Wikimedia revision captures with original revision links, citation changes and topic feeds.",
-      "cadence": "Every six hours"
+      "detail": "Saved Wikipedia revisions for selected Canadian articles. Charts count captured edits by revision date in UTC. Earlier records and busy periods can have gaps.",
+      "cadence": "Every six hours",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/civicrevision/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Wikipedia revisions checked",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "saved revisions"
+          },
+          "value": "2026-12-04 14:41 UTC",
+          "count": 140
+        }
+      ]
     },
     "readme": {
-      "note": "Choose a topic, revision month or citation/reversion filter, then expand a revision to compare removed and added text. Original Wikipedia diff links retain the full context. Subscribe to all edits or one topic using the RSS links, including in Feed Harbour. The starter watchlist includes Canadian institutions, privacy/copyright/access-to-information policy, economic services, BC, Nova Scotia and Halifax. Revision date means when Wikipedia changed; first captured and source checked mean when this collector observed it. A changed citation can appear as one removal and one addition. Reversion signals are not judgments about intent, accuracy or vandalism."
+      "note": "Pick a week to see which Canadian Wikipedia articles changed. Select an article to see its edits across the timeline. Gold counts edits that changed citations. Try Halifax Regional Council or Canada Post, open a change and follow the original Wikipedia comparison. Copy a view link to share the selection, including any search words. Topic RSS feeds remain available."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Wikipedia Article Change Tracker"
+    "task_label": "Explore Canadian Wikipedia Edits and Citation Changes"
   },
   {
     "id": "openseed",
@@ -16440,7 +16537,7 @@
   {
     "id": "hansardlines",
     "title": "Hansard Lines",
-    "description": "Find a word or phrase in recent Canadian House of Commons debates, compare its use by sitting or speaker, and read the exchanges in the official Hansard.",
+    "description": "Compare two phrases in Canada’s House of Commons. Pick a date to read what MPs said.",
     "category": "disclosures",
     "tags": [
       "Hansard",
@@ -16448,7 +16545,14 @@
       "Canadian Parliament",
       "speeches",
       "MPs",
-      "phrase frequency"
+      "phrase frequency",
+      "Halifax",
+      "Vancouver",
+      "groceries",
+      "housing",
+      "tariffs",
+      "debates",
+      "MP speeches"
     ],
     "icon": "mic-vocal",
     "url": "/hansardlines/",
@@ -16472,8 +16576,8 @@
             ],
             "unit": "interventions"
           },
-          "value": "2026-11-28",
-          "count": 6092
+          "value": "2026-12-04",
+          "count": 6469
         },
         {
           "label": "Sitting dates",
@@ -16484,7 +16588,7 @@
           "end_path": [
             "end"
           ],
-          "value": "2026-10-26–2026-11-27"
+          "value": "2026-10-30–2026-12-03"
         }
       ]
     },
@@ -16492,11 +16596,37 @@
       "path": "phrases/",
       "title": "Phrases in recent Canadian House debates"
     },
-    "task_label": "Search Phrases in House of Commons Debates",
+    "task_label": "Compare Phrases in House of Commons Debates",
     "sync_manifest": true,
     "readme": {
-      "note": "Search consecutive words across the most recent 20 numbered sittings available in the current session of the Canadian House of Commons. Each result opens the official speaker turn. Compare mentions per 10,000 words and filter by sitting, recorded party or speaker. The English edition includes translated remarks. Published phrase reports work without JavaScript."
-    }
+      "note": "Start with housing and groceries, or compare Halifax and Vancouver. Each group of bars represents a House of Commons sitting. Choose a date for links to the exact remarks. Switch to mentions per 10,000 words to account for debates of different lengths. Search your own phrases to rank speakers and read excerpts. The English edition includes translations."
+    },
+    "use_cases": [
+      {
+        "title": "Halifax in House of Commons debates",
+        "path": "phrases/halifax/"
+      },
+      {
+        "title": "Vancouver in House of Commons debates",
+        "path": "phrases/vancouver/"
+      },
+      {
+        "title": "Housing in House of Commons debates",
+        "path": "phrases/housing/"
+      },
+      {
+        "title": "Groceries in House of Commons debates",
+        "path": "phrases/groceries/"
+      },
+      {
+        "title": "Artificial intelligence in House of Commons debates",
+        "path": "phrases/artificial-intelligence/"
+      },
+      {
+        "title": "Tariffs in House of Commons debates",
+        "path": "phrases/tariffs/"
+      }
+    ]
   },
   {
     "id": "drawledger",
