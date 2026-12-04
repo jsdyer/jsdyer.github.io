@@ -43,6 +43,19 @@ def check_fact_postcards(browser, base):
             link = page.get_attribute("#pc-" + channel, "href")
             assert "lakes-chocolate-august" in link and "north" in link and "Private" not in link
         assert parse_qs(urlsplit(page.get_attribute("#pc-facebook","href")).query)["u"] == [blank]
+        fact = page.inner_text('#pc-copy')
+        email = urlsplit(page.get_attribute('#pc-email', 'href'))
+        assert email.scheme == 'mailto'
+        assert parse_qs(email.query)['body'] == [fact + '\r\n\r\n' + blank]
+        for channel, endpoint in [('whatsapp', 'https://wa.me/'), ('bluesky', 'https://bsky.app/intent/compose'),
+                                  ('x', 'https://twitter.com/intent/tweet')]:
+            link = urlsplit(page.get_attribute('#pc-' + channel, 'href'))
+            assert link._replace(query='').geturl() == endpoint
+            assert parse_qs(link.query)['text'] == [fact + '\n\n' + blank]
+        page.get_by_text('What will Bluesky receive?').click()
+        assert page.text_content('#pc-bluesky-preview') == fact + '\n\n' + blank
+        assert page.get_attribute('#pc-preview-link', 'href') == blank
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         previews = page.locator('meta[name=coolcode-postcard-previews]').count()
         if previews:
             assert blank.endswith("/share/lakes-chocolate-august/north/")
@@ -51,6 +64,7 @@ def check_fact_postcards(browser, base):
         assert page.evaluate("copied.includes('11.6') && !copied.includes('Private')")
         page.click("#pc-share")
         page.wait_for_selector("body[data-shared]")
+        assert page.is_visible('#pc-gmail-share')
         assert page.evaluate("sent.files[0].size") > 1000
         assert page.evaluate("sent.files[0].type") == "image/png"
         assert page.evaluate("Object.keys(sent)") == ["files"]
@@ -83,6 +97,7 @@ def check_fact_postcards(browser, base):
             page.get_by_role("link",name="Add a note, save or send this card").click()
         page.wait_for_selector('#pc-save')
         assert page.is_hidden('#pc-share')
+        assert page.is_hidden('#pc-gmail-share')
         page.click("#pc-share-link")
         assert page.evaluate("sent.url") == blank
         assert page.evaluate("sent.text.includes('11.6') && !sent.files")
@@ -92,6 +107,20 @@ def check_fact_postcards(browser, base):
         assert page.get_attribute('#pc-proof', 'href') == proof
         assert page.is_checked('#pc-scene input[value=north]')
         assert page.input_value('#pc-note') == ''
+        # Check a second design after editing. Long discoveries should still
+        # include the entire card URL and match the account-free preview.
+        longest = page.eval_on_selector('#pc-data', '''node => JSON.parse(node.textContent).rows
+            .sort((a,b) => (b.fact+b.id).length - (a.fact+a.id).length)[0]''')
+        page.select_option('#pc-topic', label=longest['topic'])
+        page.select_option('#pc-fact', longest['id'])
+        updated = page.get_attribute('#pc-blank', 'href')
+        post = parse_qs(urlsplit(page.get_attribute('#pc-bluesky', 'href')).query)['text'][0]
+        assert len(post) <= 300 and post.endswith(updated)
+        assert page.text_content('#pc-bluesky-preview') == post
+        assert page.get_attribute('#pc-preview-link', 'href') == updated
+        page.get_by_text('What will Bluesky receive?').click()
+        page.click('#pc-copy-bluesky')
+        assert page.input_value('#pc-manual') == post
         page.emulate_media(media='print')
         assert page.is_visible('#pc-card') and page.is_hidden('.pc-controls')
         assert not errors, errors

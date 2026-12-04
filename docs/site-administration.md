@@ -27,7 +27,15 @@ Visitors can use Report an issue inside a tool even when that tool’s JavaScrip
 
 In **Stats & reports**, the reporting period starts at seven days. Choose today or a longer daily range up to 365 days. All include the current UTC day so far. Three months follows calendar lengths, so the displayed dates can differ from 90 days. Daily history is preserved.
 
-Choose **Last 24 hours** or **Last 48 hours** for a rolling window ending at the start of the current UTC minute. Refresh to advance it. Only counts collected since minute totals became available can contribute. A partial coverage notice gives the first available minute. Earlier daily totals cannot be split into hours. Expand **Hourly pageviews** for the 60-minute intervals. A dash in either trend marks time before the first available count. The period applies to CoolCode opens and featured cards. The issue inbox, GitHub traffic and imported Search Console reports have their own coverage.
+Choose **Last 24 hours** or **Last 48 hours** for a rolling window ending at the start of the current UTC minute. Refresh to advance it. Only counts collected since minute totals became available can contribute. While a window is filling, the table caption shows how much time is covered. The notice gives the first available minute and the time the window fills. Both rolling periods cover the same minutes during the first day. Use **Show today (UTC)** to include any earlier counts since midnight. Earlier daily totals cannot be split into hours. Expand **Hourly pageviews** for the 60-minute intervals. A dash in either trend marks time before the first available count. The period applies to CoolCode opens and featured cards. The issue inbox, GitHub traffic and imported Search Console reports have their own coverage.
+
+To check a suspected missing count, install the same browser dependencies as the Pages workflow
+(`python -m pip install -r tests/browser-requirements.txt` and `python -m playwright install chromium`).
+Run `python scripts/audit_pageviews.py inspectiontrail businessbench` with any participating catalogue IDs.
+It opens and reloads each live page, intercepts outgoing reports locally and checks the destination,
+tool ID and event shape. This leaves traffic totals unchanged. It cannot confirm delivery to D1.
+Other network requests are restricted during this check, so use normal browser tests for tool behaviour.
+
 
 **Tool traffic** ranks tools by recorded opens and shows each tool’s share of tool opens in that period. Searching narrows the rows while keeping the full-period denominator. Choose **Every tool** to include browser tools with zero opens. Expand **Daily pageviews** for the combined UTC trend. Since December 3, 2026 the homepage and public information sections share a single `site` bucket. It contributes to the combined total and daily trend, and stays outside tool rankings and genre shares. Earlier totals remain as recorded. Compare periods across the transition with care. Under **Featured lineup performance**, expand **See individual featured cards** to compare each tool’s clicks and impressions within its own experiment and lineup. A rate shown as a dash has no denominator.
 

@@ -179,13 +179,21 @@
     el('blank').href=url.href;
     el('manual').hidden=true;
     const text=encodeURIComponent(message());
-    el('email').href='mailto:?subject='+encodeURIComponent(current.title)+'&body='+text;
+    el('email').href='mailto:?subject='+encodeURIComponent(current.title)+'&body='+encodeURIComponent(message().replace(/\r?\n/g,'\r\n'));
     el('whatsapp').href='https://wa.me/?text='+text;
     el('facebook').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url.href);
-    // Leave room for the design URL even when a discovery is long.
-    const post=encodeURIComponent(message().length<=275 ? message() : current.title+' '+url.href);
-    el('bluesky').href='https://bsky.app/intent/compose?text='+post;
-    el('x').href='https://twitter.com/intent/tweet?text='+post;
+    // UTF-16 length safely overestimates Bluesky's 300 grapheme limit.
+    // Keep a long discovery intact on the linked card rather than cutting it mid-sentence.
+    const candidates=[current.fact,current.title].map(value=>value+'\n\n');
+    const socialText=fits=>(candidates.find(fits) || '')+url.href;
+    const post=socialText(prefix=>prefix.length+url.href.length<=300);
+    el('bluesky').href='https://bsky.app/intent/compose?text='+encodeURIComponent(post);
+    el('bluesky-preview').textContent=post;
+    el('preview-link').href=url.href;
+    // X counts the card URL as 23. Budget two for non-Latin characters
+    // outside the basic single-weight range, including emoji.
+    const tweet=socialText(prefix=>prefix.replace(/[^\u0000-\u10ff]/gu,'xx').length+23<=280);
+    el('x').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(tweet);
     el('status').textContent='';
     draw();
   }
@@ -242,6 +250,7 @@
   }
   el('link').onclick=()=>copy(el('blank').href);
   el('message').onclick=()=>copy(message());
+  el('copy-bluesky').onclick=()=>copy(el('bluesky-preview').textContent);
   const png=()=>new Promise((resolve,reject)=>card.toBlob(blob=>blob?resolve(blob):reject(Error('PNG unavailable')),'image/png'));
   const filename=()=>'coolcode-'+current.id+'-'+scene+'.png';
   if(navigator.clipboard?.write && window.ClipboardItem && (ClipboardItem.supports?.('image/png') ?? true)) {
@@ -271,8 +280,9 @@
         if(!navigator.canShare({files:[file]})) throw Error('File sharing unavailable');
         prepared=file;
         button.hidden=false;
+        el('gmail-share').hidden=false;
         button.disabled=false;
-      } catch {button.hidden=true;}
+      } catch {button.hidden=true;el('gmail-share').hidden=true;}
     },'image/png');
   }
   button.onclick=async()=>{

@@ -31,14 +31,31 @@ def check_periods(page):
     period = page.get_by_label("Reporting period")
     for hours in (24, 48):
         period.select_option(f"{hours}h")
-        expect(page.locator("#traffic-window")).to_contain_text(f"Last {hours} hours")
+        expect(page.locator("#traffic-window")).to_contain_text(f"full {hours}-hour window")
         expect(page.locator("#traffic-window")).to_contain_text("Partial coverage")
+        expect(page.locator("#traffic-window")).to_contain_text("both rolling reports cover the same minutes")
+        expect(page.locator("#traffic-window")).to_contain_text(f"2026-11-{18+hours//24} 18:45 UTC")
+        expect(page.get_by_role("table", name=f"Recorded tool pageviews · Partial · 18 h 30 min of {hours} h")).to_be_visible()
         page.get_by_text("Hourly pageviews ·", exact=False).click()
         chart = page.get_by_role("table", name="Hourly recorded pageviews")
         expect(chart.locator("tbody tr")).to_have_count(hours)
         assert "—" in chart.locator("tbody tr").first.inner_text()
         assert "18:15 (partial)" in chart.inner_text()
         assert chart.locator("meter").last.evaluate("bar => bar.value") == 10
+    page.get_by_role("button", name="Show today (UTC)").click()
+    expect(period).to_have_value("1")
+    expect(page.locator("#traffic-window")).to_contain_text("Since midnight UTC")
+    # At the exact boundary the warning and short-duration caption disappear.
+    def full_window(route):
+        payload = metrics_fixture(route.request.url)
+        payload["available_from"] = payload["from"]
+        route.fulfill(json=payload, headers={"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "Authorization"})
+    pattern = "https://collector.test/**stats?hours=24"
+    page.route(pattern, full_window)
+    period.select_option("24h")
+    expect(page.get_by_role("table", name="Recorded tool pageviews · Last 24 hours")).to_be_visible()
+    expect(page.locator("#traffic-window")).not_to_contain_text("Partial")
+    page.unroute(pattern, full_window)
     period.select_option("3m")
     expect(page.locator("#traffic-window")).to_contain_text("2026-08-20 through 2026-11-19")
     expect(page.locator("#traffic-window")).to_contain_text("Counts begin 2026-10-01")

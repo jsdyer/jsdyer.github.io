@@ -151,7 +151,8 @@ function searchPhrases(parent) {
   });
 }
 
-function renderTraffic(target, counts, titles) {
+function renderTraffic(target, metrics, titles) {
+  const counts = metrics.tools;
   // The shared site bucket must never become a tool, including in the
   // denominator used for each tool’s share.
   const site = counts.find(row => row.tool === "site")?.views || 0;
@@ -162,7 +163,7 @@ function renderTraffic(target, counts, titles) {
   })).sort((a, b) => b.views - a.views || a.title.localeCompare(b.title));
   const total = rows.reduce((sum, row) => sum + row.views, 0);
   target.append(el("p", `${number.format(total + site)} recorded pageviews in all. The homepage and public information pages contributed ${number.format(site)} combined.`));
-  target.append(el("p", `${number.format(total)} tool pageviews across ${number.format(rows.filter(r => r.views > 0).length)} tools with activity. A zero means this collector received no pageview for that tool in the selected period.`));
+  target.append(el("p", `${number.format(total)} tool pageviews across ${number.format(rows.filter(r => r.views > 0).length)} tools with activity. A zero means this collector received no pageview for that tool during the time covered.`));
   const search = el("input");
   search.type = "search";
   const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
@@ -173,7 +174,7 @@ function renderTraffic(target, counts, titles) {
     const q = search.value.trim().toLocaleLowerCase("en-CA");
     const filtered = all.filter(row => (display.value === "all" || row.views)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
-    if (filtered.length) output.replaceChildren(table("Recorded tool pageviews", ["Tool", "Pageviews", "Share of tool views"],
+    if (filtered.length) output.replaceChildren(table("Recorded tool pageviews · " + labelPeriod(metrics), ["Tool", "Pageviews", "Share of tool views"],
       filtered.map(r => [r.title, number.format(r.views), rate(r.views, total)])));
     else output.replaceChildren(el("p", q ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
   }
@@ -186,21 +187,48 @@ const periods = [
   ["7", "Last 7 days"], ["14", "Last 14 days"], ["28", "Last 28 days"], ["30", "Last 30 days"],
   ["90", "Last 90 days"], ["3m", "Last 3 months"], ["180", "Last 180 days"], ["365", "Last 365 days"],
 ];
-const labelPeriod = m => m.hours ? m.hours + " hours" : m.months ? m.months + " months" : m.days === 1 ? "today (UTC)" : m.days + " days";
 const utc = value => value.slice(0,16).replace("T"," ");
-function showWindow(target, m) {
+function rollingCoverage(m) {
+  if (!m.hours) return null;
+  const first = Date.parse(m.available_from);
+  const end = Date.parse(m.through);
+  if (!Number.isFinite(first)) return {label:"0 min of " + m.hours + " h"};
+  if (first <= Date.parse(m.from)) return null;
+  const minutes = Math.max(0, (end-first)/60000);
+  const duration = [Math.floor(minutes/60) + " h", minutes%60 + " min"]
+    .filter(part => !part.startsWith("0 ")).join(" ") || "0 min";
+  return {label:duration + " of " + m.hours + " h", minutes,
+    fullAt:utc(new Date(first + m.hours*3600000).toISOString())};
+}
+function labelPeriod(m) {
+  const partial = rollingCoverage(m);
+  if (partial) return "Partial · " + partial.label;
+  if (m.hours) return "Last " + m.hours + " hours";
+  const label = m.months ? m.months + " months" : m.days === 1 ? "today (UTC)" : m.days + " days";
+  return m.available_from > m.from ? label + " · partial" : label;
+}
+function showWindow(target, m, today) {
   const coverage = el("div");
   coverage.id = "traffic-window";
-  if (m.hours) {
-    coverage.append(el("p", utc(m.from) + " to " + utc(m.through) + " UTC · Last " + m.hours + " hours, ending at the start of the current minute."));
+  const partial = rollingCoverage(m);
+  if (partial) {
+    coverage.className = "partial-window";
+    coverage.append(el("strong", "Partial coverage · " + partial.label + " recorded"));
+    if (partial.fullAt) {
+      coverage.append(el("p", "Minute counts began " + utc(m.available_from) + " UTC. The full " + m.hours +
+        "-hour window will be available from " + partial.fullAt + " UTC."));
+      if (partial.minutes < 1440) coverage.append(el("p", "Until the first 24 hours have passed, both rolling reports cover the same minutes."));
+    }
+    coverage.append(el("p", "Earlier views are grouped by day. Today includes all recorded views since midnight UTC. Rolling counts exclude the minute still in progress."));
+    const jump = button("Show today (UTC)");
+    jump.addEventListener("click", today);
+    coverage.append(jump);
+  } else if (m.hours) {
+    coverage.append(el("p", "Last " + m.hours + " hours · " + utc(m.from) + " to " + utc(m.through) + " UTC. Excludes the minute still in progress."));
   } else if (m.from) {
-    coverage.append(el("p", m.from + " through " + m.through + " UTC · Includes today so far."));
-  }
-  if (m.available_from === null || (m.hours && m.available_from >= m.through)) {
-    coverage.append(el("strong", m.hours ? "No complete minutes are available yet. Try a daily period for earlier counts." : "No traffic totals are available yet."));
-  } else if (m.available_from && m.available_from > m.from) {
-    coverage.append(el("strong", "Partial coverage · Counts begin " + utc(m.available_from) + " UTC."));
-    if (m.hours) coverage.append(el("p", "Earlier totals were saved by day. Choose a daily period to see them."));
+    coverage.append(el("p", m.days === 1 ? "Today · Since midnight UTC on " + m.from + "." : m.from + " through " + m.through + " UTC · Includes today so far."));
+    if (m.available_from === null) coverage.append(el("strong", "No traffic totals are available yet."));
+    else if (m.available_from > m.from) coverage.append(el("strong", "Partial coverage · Counts begin " + utc(m.available_from) + " UTC."));
   }
   target.append(coverage);
 }
@@ -396,9 +424,15 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, period.value), getReports(session)]);
       if (serial !== request || session.signal.aborted) return;
       const traffic = section(results, "Tool traffic");
-      showWindow(traffic, metrics);
-      traffic.append(el("p", "Coverage expanded on December 3, 2026 to include the homepage, public information pages and more tool records. Some pages still omit the counter. Reloads can count again. Featured card impressions and clicks are separate."));
-      renderTraffic(traffic, metrics.tools, names);
+      showWindow(traffic, metrics, () => {
+        period.value = "1";
+        period.focus();
+        refresh();
+      });
+      const counting = el("details");
+      counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
+      traffic.append(counting);
+      renderTraffic(traffic, metrics, names);
       renderTrend(traffic, metrics);
       renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session);
       const features = section(results, "Featured lineup performance");

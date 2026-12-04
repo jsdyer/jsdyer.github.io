@@ -1,0 +1,44 @@
+<section id="dd-harbour" role="tabpanel" aria-labelledby="dd-tab-harbour" hidden>
+  <div class="hc-dock">
+    <div id="hc-play" hidden>
+      <div class="hc-controls">
+        <label>Port and season<select id="hc-port"></select></label>
+        <label>Day with scheduled calls<select id="hc-day"></select></label>
+        <button type="button" id="hc-busiest">Busiest day</button>
+      </div>
+      <div class="hc-scene" aria-hidden="true">
+        <svg viewBox="0 0 640 216" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="hc-sky" x2="0" y2="1"><stop stop-color="var(--sky)"/><stop offset="1" stop-color="var(--horizon)"/></linearGradient>
+            <pattern id="hc-ripples" width="110" height="31" patternUnits="userSpaceOnUse"><path d="M5 9h32m6 0h6m12 13h35m-14 5h17" stroke="#f5ffff" opacity=".35" stroke-width="2"/></pattern>
+          </defs>
+          <rect width="640" height="132" fill="url(#hc-sky)"/>
+          <path d="M0 90l68-36 39 28 47-13 71 31 64-30 49 14 82-47 63 45 59-19 98 34v39H0" fill="#496c78"/>
+          <path d="M0 122V93h28v-7h17v21h24V71h16v42h12V91h20v13h14V84h12v31h41l28-32v32l34-39v39l31-31v31h75v-12h17V92h14v19h47V97h22v17h30V83h13v31h40V91h28v20h17V86h27v27h33v18H0" fill="#263e4a"/>
+          <path d="M338 52q10-7 18 2 8-10 17-6m-57-10q6-4 11 1 5-6 10-4" fill="none" stroke="#faf4da" stroke-width="2"/>
+          <rect y="123" width="640" height="93" fill="var(--sea)"/><rect y="123" width="640" height="93" fill="url(#hc-ripples)"/>
+        </svg>
+        <div id="hc-ships"></div>
+      </div>
+      <div class="hc-readout"><label for="hc-time">Port time <b id="hc-clock"></b></label><strong id="hc-count"></strong></div>
+      <input id="hc-time" type="range" min="0" max="1439" value="450">
+      <div class="hc-ticks" aria-hidden="true"><span>00:00</span><span>06:00</span><span>Noon</span><span>18:00</span><span>24:00</span></div>
+      <div class="hc-controls">
+        <button type="button" id="hc-prev">Previous change</button>
+        <button type="button" id="hc-peak">Peak overlap</button>
+        <button type="button" id="hc-next">Next change</button>
+      </div>
+      <p id="hc-summary"></p>
+      <ul id="hc-board"></ul>
+      <p id="hc-date"></p>
+    </div>
+    <p id="hc-static">Vancouver’s schedule for May 14, 2027 puts Celebrity Edge, Seabourn Encore and Anthem of the Seas in port together from 07:30 until 16:00. A fourth entry has no departure time.</p>
+  </div>
+  <section class="dd-proof" aria-label="Harbour sources">
+    <h3>Reading this timetable</h3>
+    <p>Each ship appears at its scheduled arrival and disappears at departure. The drawing is illustrative. Positions, sizes, sky colours and berths are imaginary. Actual vessel movements can differ.</p>
+    <p>Only rows with both times count toward overlap. Separate overnight rows stay separate. The busiest day is the first date with the most overlapping complete calls in this saved season. Confirm plans with the port or cruise line.</p>
+    <div class="dd-proof-links"><a id="hc-record" href="https://coolcode.ca/portwindow/?port=VAN&amp;date=2027-05-14#timeline">Compare in Port Window</a><a id="hc-source" href="https://claalaska.com/?page_id=1250">Schedule source</a></div>
+  </section>
+  <script type="application/json" id="hc-data">{{EXAMPLE_DATA}}</script>
+</section>

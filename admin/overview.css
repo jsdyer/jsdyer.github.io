@@ -45,3 +45,6 @@ main:has(#dashboard) h1 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:1rem
   #outcomes-body tbody :is(th,td) { border:0; padding:.35rem 0 }
   #outcomes-body tbody th { font-size:1.1rem }
 }
+#traffic-window.partial-window { border-left:.3rem solid #ad6b10; background:#fff5db; color:#4b320a; padding:.9rem 1rem }
+#traffic-window.partial-window p { margin:.4rem 0 }
+#traffic-window.partial-window button { margin-top:.4rem }

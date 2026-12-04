@@ -1,0 +1,36 @@
+<section id="dd-mail" role="tabpanel" aria-labelledby="dd-tab-mail" hidden>
+  <div class="mr-desk">
+    <div id="mr-play" hidden>
+      <div class="mr-controls">
+        <label>Office name <select id="mr-office"></select></label>
+        <button type="button" id="mr-again">Another letter here</button>
+        <button type="button" id="mr-next">Surprise me</button>
+      </div>
+      <div class="mr-counter">
+        <div class="mr-envelope">
+          <div class="mr-stamp" aria-hidden="true"><span>JULY<br>1874</span><b>CANADA<br>✉</b></div>
+          <small>For the attention of</small>
+          <strong id="mr-master"></strong>
+          <em id="mr-town"></em>
+          <span id="mr-address">Province unknown</span>
+        </div>
+        <div class="mr-book">
+          <strong>Post office directory · July 1874</strong>
+          <p>Find the name on the envelope. Match its district to a slot below.</p>
+          <ul id="mr-key"></ul>
+        </div>
+      </div>
+      <p id="mr-result" role="status"></p>
+      <div id="mr-slots" role="group" aria-label="Choose a sorting slot"></div>
+      <a id="mr-page" hidden>Read the printed entry</a>
+    </div>
+    <p id="mr-static">A letter to Jessie Clarke in Springfield belongs with the York district mail for New Brunswick. The directory also lists another Springfield in the same province, in King’s district.</p>
+  </div>
+  <section class="dd-proof" aria-label="Postal sources">
+    <h3>One name, several destinations</h3>
+    <p>The Post Office Department’s list for July 1, 1874 gives the office, electoral district and postmaster. The letters and stamps are imaginary. The names come from the directory and retain historical spelling.</p>
+    <p>We group matching office names, including entries marked W. O. for way office. We use groups with enough detail to solve the puzzle. The full directory includes thousands of other offices.</p>
+    <div class="dd-proof-links"><a id="mr-record" href="https://coolcode.ca/postmarkplaces/postal-directory-1874/?office=Springfield">Compare the offices</a><a href="https://www.gutenberg.org/ebooks/60516">1874 directory at Project Gutenberg</a></div>
+  </section>
+  <script type="application/json" id="mr-data">{{EXAMPLE_DATA}}</script>
+</section>

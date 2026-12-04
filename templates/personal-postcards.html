@@ -52,6 +52,8 @@
         </div>
         <p id="pc-status" role="status"></p>
         <div class="pc-send">
+          <p><strong>Gmail</strong> · Use Save PNG, then attach the file with the paperclip. To put it in the message, use Copy image if available and paste it into the email.</p>
+          <p id="pc-gmail-share" hidden>On a phone, try Share PNG and choose Gmail if listed. Check that the picture appears before sending.</p>
           <p><strong>Facebook photo</strong> · Save the PNG, then choose Photo/video in your post and attach it from Downloads.</p>
           <p><strong>Quick Share on Windows</strong> · If the app opens empty, drag the saved PNG from Downloads into Quick Share and choose your phone.</p>
           <h2>Share a link instead</h2>
@@ -59,12 +61,21 @@
           <div class="pc-actions">
             <button id="pc-link" type="button">Copy card link</button>
             <button id="pc-message" type="button">Copy fact and link</button>
-            <a id="pc-email">Email</a>
+            <a id="pc-email">Email link</a>
             <a id="pc-whatsapp" target="_blank" rel="noopener noreferrer">WhatsApp</a>
             <a id="pc-bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a>
             <a id="pc-facebook" target="_blank" rel="noopener noreferrer">Facebook link</a>
             <a id="pc-x" target="_blank" rel="noopener noreferrer">X</a>
           </div>
+          <details>
+            <summary>What will Bluesky receive?</summary>
+            <p>You can check the text and public card here without an account. Bluesky chooses the preview. If signing in takes you to your feed, open the Bluesky button again or paste this text into a post.</p>
+            <p id="pc-bluesky-preview"></p>
+            <div class="pc-actions">
+              <button id="pc-copy-bluesky" type="button">Copy Bluesky text</button>
+              <a id="pc-preview-link" target="_blank" rel="noopener noreferrer">Open the public card without my note</a>
+            </div>
+          </details>
           <textarea id="pc-manual" aria-label="Select and copy this message" readonly hidden></textarea>
         </div>
       </div>

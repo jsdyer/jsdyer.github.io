@@ -84,7 +84,7 @@ class HomePreviewTests(unittest.TestCase):
                     self.assertEqual(filename.split(".")[-2], sha256(contents).hexdigest()[:12])
                     if kind == "panel":
                         expected = (ROOT / "templates" / f"v2-{slug}.html").read_text()
-                        if slug in {"snow", "classroom"}:
+                        if "{{EXAMPLE_DATA}}" in expected:
                             before, after = expected.split("{{EXAMPLE_DATA}}")
                             rendered = json.loads(contents)
                             self.assertTrue(rendered.startswith(before) and rendered.endswith(after))

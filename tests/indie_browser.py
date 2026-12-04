@@ -32,6 +32,12 @@ def check_indie(browser, base):
         static = browser.new_page(java_script_enabled=False)
         static.goto(base+'/v2/indie/')
         assert static.locator('#assignments article:visible').count()==12
+        assert static.title().startswith('The Picture Club')
+        assert static.locator('#walk h2').inner_text() == 'Photo walk'
+        for path in ('garden', 'postcards'):
+            static.goto(base+'/v2/'+path+'/')
+            static.get_by_role('link', name='The Picture Club').first.click()
+            assert static.locator('h1').inner_text().replace('\n', ' ') == 'The Picture Club'
         static.close()
     finally:
         context.close()

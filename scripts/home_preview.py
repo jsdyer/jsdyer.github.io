@@ -20,8 +20,12 @@ EXHIBITS = (
      "Pick a product and slide through a year of average prices in British Columbia and Nova Scotia. Try coffee, salmon or a dozen eggs."),
     ("snow", "Snow at the door", "How high would the snow", "come up your front door?",
      "Put a weather station’s snow depth against a two-metre door. Move through a snowy month and see when the snow reached the letter slot."),
-    ("classroom", "Classroom names", "Who would be on", "the attendance list?",
-     "Fill a classroom with popular baby names from one birth year. Pick a desk and follow that name as the years change."),
+    ("classroom", "Classroom names", "Which names were popular", "the year you were born?",
+     "Pick your birth year. Each desk in this imaginary classroom holds a popular baby name. Choose one to follow it through the years."),
+    ("harbour", "Harbour clock", "How many cruise ships", "share the harbour?",
+     "Move the clock through a day in a saved port schedule. Watch ships arrive and leave, or jump to the busiest moment on the timetable."),
+    ("mail", "Mail room 1874", "Which Springfield", "gets this letter?",
+     "Canada’s 1874 postal directory lists six Springfields. Use the clue on the envelope to sort a letter, then try another place with more than one office."),
     ("windows", "Two windows", "Is it still light", "on the other coast?",
      "Look out two Canadian windows at the same moment. Slide through a day, or jump to sunset in one city and see how much daylight the other has left."),
     ("lights", "Lighthouse signals", "When do two lights", "blink together?",
@@ -70,7 +74,7 @@ EXHIBITS = (
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS}
 PICKER_GROUPS = {
-    "Places & journeys": ("shopfronts", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
+    "Places & journeys": ("shopfronts", "harbour", "mail", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
     "Water, wildlife & weather": ("snow", "lakes", "salmon", "weather"),
     "Space & science": ("moonshadow", "orbit", "spectrum"),
     "Internet & culture": ("classroom", "patchbay", "desktop", "disks", "wikipedia"),
@@ -186,7 +190,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         if slug in INLINE_PANELS:
             continue
         source = (root / "templates" / f"v2-{slug}.html").read_text(encoding="utf-8")
-        if slug in {"snow", "classroom"}:
+        if "{{EXAMPLE_DATA}}" in source:
             raw = (root / "data" / f"v2-{slug}.json").read_text(encoding="utf-8")
             json.loads(raw)
             source = source.replace("{{EXAMPLE_DATA}}", raw.replace("<", "\\u003c").replace(">", "\\u003e"))

@@ -47,3 +47,5 @@
 .pc-send textarea{box-sizing:border-box;width:100%;min-height:7rem;font:inherit}
 #pc-share{background:var(--ink);color:var(--paper)}
 @media print{.pc-view{display:none}}
+.pc-send summary{cursor:pointer;padding:.7rem 0}
+#pc-bluesky-preview{white-space:pre-wrap;overflow-wrap:anywhere;border-inline-start:3px solid var(--rule);padding-inline-start:.8rem}

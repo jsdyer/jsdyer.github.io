@@ -28,6 +28,8 @@ def check_snow_names(browser, base):
         assert not page.locator("#sn-pointer").is_visible()
         page.select_option("#visual-choice","classroom")
         page.locator("#cr-play").wait_for()
+        assert "Born in 1985?" in page.inner_text("#cr-tip")
+        assert "no grade" in page.inner_text("#cr-tip")
         assert "283 registrations" in page.inner_text("#cr-detail")
         page.locator("#cr-F button").first.click()
         assert "Ashley" in page.get_attribute("#cr-name","href")
@@ -36,13 +38,49 @@ def check_snow_names(browser, base):
         page.click("#cr-prev")
         assert "registrations" in page.inner_text("#cr-detail")
         page.fill("#cr-slider","1971")
+        assert "Born in 1971?" in page.inner_text("#cr-tip")
         assert page.locator("#cr-F button").count() == 6
         page.fill("#cr-slider","1960")
         assert "Peter" in page.inner_text("#cr-M")
         page.select_option("#cr-area","canada")
         assert int(page.input_value("#cr-slider")) >= 1991
         assert "statcan.gc.ca" in page.get_attribute("#cr-source","href")
-        for slug, control in [("snow","#sn-day"),("classroom","#cr-slider")]:
+        page.select_option("#visual-choice","mail")
+        page.locator("#mr-play").wait_for()
+        assert page.inner_text("#mr-master") == "Jessie Clarke"
+        page.locator("#mr-slots button").first.click()
+        assert "try again" in page.inner_text("#mr-result")
+        page.locator("#mr-slots button").filter(has_text="York").click()
+        assert "New Brunswick" in page.inner_text("#mr-address")
+        assert page.get_attribute("#mr-page","href").endswith("#Page_132")
+        page.click("#mr-again")
+        assert not page.locator("#mr-page").is_visible()
+        assert page.inner_text("#mr-master") != "Jessie Clarke"
+        page.select_option("#mr-office","Victoria")
+        assert "Victoria" in page.get_attribute("#mr-record","href")
+        page.click("#mr-next")
+        assert page.input_value("#mr-office") != "Victoria"
+        page.select_option("#visual-choice","harbour")
+        page.locator("#hc-play").wait_for()
+        assert page.input_value("#hc-day") == "2027-05-30"
+        assert page.locator("#hc-board li.here").count() == 4
+        page.select_option("#hc-day","2027-05-14")
+        assert page.inner_text("#hc-clock") == "07:30"
+        assert page.locator("#hc-board li.here").count() == 3
+        assert "missing" in page.inner_text("#hc-summary")
+        page.click("#hc-next")
+        assert page.inner_text("#hc-clock") == "16:00"
+        assert page.locator("#hc-board li.here").count() == 2
+        page.fill("#hc-time","0")
+        assert page.locator("#hc-board li.here").count() == 0
+        page.click("#hc-peak")
+        assert page.input_value("#hc-time") == "450"
+        assert "date=2027-05-14" in page.get_attribute("#hc-record","href")
+        page.select_option("#hc-port","SYD")
+        assert page.input_value("#hc-day") == "2026-09-10"
+        assert "earlier copy" in page.inner_text("#hc-date")
+        for slug, control in [("snow","#sn-day"),("classroom","#cr-slider"),
+                              ("mail","#mr-office"),("harbour","#hc-time")]:
             page.goto(base + "/v2/"+slug+"/")
             page.locator(control).wait_for()
             for width in (320,720,1150):

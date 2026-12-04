@@ -1,0 +1,26 @@
+.hc-dock {background:#102f40;color:#f8f5df;padding:clamp(.8rem,2.5vw,1.7rem);container-type:inline-size;overflow-wrap:anywhere}
+.hc-controls,.hc-readout {display:flex;align-items:end;gap:.65rem;flex-wrap:wrap}
+.hc-controls label {display:grid;gap:.25rem;font-weight:650;max-width:100%}
+#dd-harbour .hc-dock :is(button,select){min-width:0;max-width:100%;min-height:44px;font:inherit;cursor:pointer;color:#153342;background:#eff7ec;border:1px solid #a3c5c2;padding:.45rem .7rem;border-radius:.2rem}
+#dd-harbour .hc-dock button:disabled {opacity:.62;cursor:default}
+#dd-harbour .hc-dock :focus-visible {outline:3px solid #ffca78;outline-offset:3px}
+.hc-scene {position:relative;margin:1rem 0;--sky:#70bdd5;--horizon:#ffefd1;--sea:#287789;overflow:hidden;min-height:10rem;height:30cqw;max-height:19rem}
+[data-sky=dusk] .hc-scene {--sky:#8479ae;--horizon:#ffbb7f;--sea:#426b80}
+[data-sky=night] .hc-scene {--sky:#0e1b37;--horizon:#445989;--sea:#183f5b}
+.hc-scene>svg {width:100%;height:100%}
+#hc-ships {position:absolute;inset:27% 2% 7%;display:flex;align-items:end;justify-content:space-around}
+#hc-ships div {min-width:0;max-width:37%;flex:1}
+#hc-ships div:nth-child(even){align-self:center}
+#hc-ships svg {display:block;width:100%;max-height:min(15cqw,9rem)}
+.hc-readout,.hc-ticks {justify-content:space-between;align-items:baseline}
+#hc-clock {font:700 clamp(1.55rem,4vw,2.15rem)/1.2 monospace;color:#ffdd90}
+#hc-time {display:block;width:100%;margin:0;min-height:44px;accent-color:#eda955;cursor:pointer}
+.hc-ticks {display:flex;font:.85rem/1.4 monospace;color:#d2e9ec;margin-bottom:1rem}
+#hc-board {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.6rem;margin:.7rem 0;padding:0;list-style:none}
+#hc-board li {border:1px solid #99b6b9;padding:.65rem;font-size:.94rem}
+#hc-board li.here {background:#ffe4a2;color:#162d3e}
+#hc-board :is(b,span) {display:block}
+#hc-board b {margin-bottom:.25rem}
+#hc-board span {font-weight:650;margin-top:.3rem}
+#hc-date {font-size:.9rem;color:#d2e9ec;margin-bottom:0}
+@container(max-width:30rem){#hc-ships{inset:41% 1% 9%}#hc-ships svg{max-height:26cqw}.hc-readout{gap:.25rem}.hc-ticks{font-size:.73rem}}

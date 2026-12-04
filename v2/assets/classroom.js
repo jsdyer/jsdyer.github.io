@@ -36,7 +36,8 @@
   function draw() {
     const y=slider.value;
     el('year').value=y;
-    el('heading').textContent='Born in '+region.label+' · '+y;
+    el('heading').textContent=region.label+' births · '+y;
+    el('tip').textContent='Born in '+y+'? This is your year. Each desk shows a baby name, its rank and its registration count across '+region.label+'. The classroom is imaginary and has no grade.';
     for(const s of ['F','M']) {
       const rows=region.years[y][s];
       el(s).replaceChildren(...rows.map(([text,n,rank])=>{
@@ -78,7 +79,6 @@
   slider.oninput=draw;
   el('first').onclick=()=>{slider.value=region.start;draw();};
   el('last').onclick=()=>{slider.value=region.end;draw();};
-  el('tip').textContent='Each desk shows a name, its rank and the number registered. Pick a name, then move through the years.';
   el('date').textContent='Name Waves checked these sources on '+checked+'. Some years have fewer than five published names.';
   choose();
   el('static').hidden=true;
