@@ -9,6 +9,11 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "release-records": "Explore the release histories of a Cape Breton generating station and a Nova Scotia pulp mill.",
+    "product-origins": "Check what a regional coffee listing and a Canadian sock label tell you about ingredients, fibres and manufacturing.",
+    "internet-paths": "Follow Canadian internet tests through unanswered hops and surprising IP location labels.",
+    "species-ranges": "Explore the monarch’s Canadian range and see why two blue whale populations appear separately on the federal list.",
+    "mark-histories": "Follow COFFEE CRISP, MR. DONAIR and BLUENOSE through their Canadian filing and registration histories.",
     "impact-structures": "Draw Canadian impact structures at one scale, compare crater widths and see how far apart the Clearwater impacts occurred in time.",
     "bill-times": "Follow Canadian bills from first reading to royal assent, compare two online laws and count successful private members’ bills.",
     "virus-peaks": "Compare the weeks when flu and RSV test positivity peaked in Canada, British Columbia and Nova Scotia across two completed seasons.",
@@ -189,11 +194,21 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "mark-histories":
+        return ('<p>Contains data licensed by Her Majesty the Queen in right of Canada, as represented by '
+                'the Minister of Industry, the minister responsible for the administration of the '
+                'Canadian Intellectual Property Office. '
+                '<a href="https://ised-isde.canada.ca/site/canadian-intellectual-property-office/en/'
+                'terms-and-conditions-use-canadian-intellectual-property-data">CIPO terms of use</a>.</p>')
     if slug == "wrecks":
         return ('<p>Maritime Museum of the Atlantic records contain information licensed under the '
                 '<a href="https://support.novascotia.ca/services/open-data-portal-licence">'
                 'Open Government Licence – Nova Scotia</a>.</p>')
     return COAST_GUARD_CREDIT if slug == "lights" else ""
+
+
+def shared_credits(collections):
+    return "".join(credits(slug) for slug in ("lights", "mark-histories") if slug in collections)
 
 
 def evidence_list(row, *, featured=False):
@@ -271,7 +286,7 @@ def landing(collections, featured, shelf=""):
     return head + '<div class="wrap content">' + search + shelf + featured_panel(featured) + (
         '<section class="collections" aria-labelledby="subject-heading"><h2 id="subject-heading">'
         'Browse by subject</h2><div class="collection-grid">' + "".join(cards) + '</div></section>'
-        + (credits("lights") if "lights" in collections else "") + '</div>')
+        + (shared_credits(collections)) + '</div>')
 
 
 def topic_page(slug, rows, related=""):
@@ -311,7 +326,7 @@ def quiz_page(collections, sample):
       <noscript><p>The interactive quiz uses JavaScript. Try this sample question or {anchor('/facts/', 'browse all the facts')}.</p></noscript>
       <details class="sample-question"><summary>Sample question and source</summary><h2>{escape(sample['question'])}</h2>
       <p>{escape(sample['fact'])}</p>{anchor(sample['permalink'], 'See the figures behind this answer')}{proof_links(sample)}</details>
-      {credits("lights") if "lights" in collections else ""}</div>'''
+      {shared_credits(collections)}</div>'''
 
 
 def discovery_feed(root, bank):

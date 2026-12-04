@@ -1,5 +1,47 @@
 [
   {
+    "id": "airport-traffic-graphs",
+    "published": "2026-12-04T16:36:13-07:00",
+    "title": "Graph passenger traffic at two airports",
+    "summary": "Vancouver’s quietest and busiest years in the 2008–2025 series were just four years apart. Follow the recovery or switch to monthly security screenings.",
+    "path": "/terminalpulse/?group=Annual+passenger+movements&q=YVR#traffic"
+  },
+  {
+    "id": "industrial-release-map",
+    "published": "2026-12-04T16:36:13-07:00",
+    "title": "Explore reported pollutant releases on a map",
+    "summary": "Select a year, place or substance. Open a facility to see what it reported and which years are available.",
+    "path": "/pollutantledger/map/"
+  },
+  {
+    "id": "label-pairs",
+    "published": "2026-12-04T16:36:13-07:00",
+    "title": "What does a Canadian label tell you about the ingredients?",
+    "summary": "Try a pair of drinks, guess where their ingredients grew and open the sources. Maple Label now covers 48 products.",
+    "path": "/maplelabel/records/label-quiz/"
+  },
+  {
+    "id": "read-internet-routes",
+    "published": "2026-12-04T16:36:13-07:00",
+    "title": "Why would Japan appear on a Canadian internet route?",
+    "summary": "Step through a saved test to Mississauga. Compare the networks behind the addresses and see why a country label can be misleading.",
+    "path": "/atlas-canada/routes/"
+  },
+  {
+    "id": "wildlife-ranges",
+    "published": "2026-12-04T16:36:13-07:00",
+    "title": "Explore species at risk by region",
+    "summary": "Choose a province, territory or ocean to see the federal entries behind the count. Compare how different populations of the same species are listed.",
+    "path": "/saraatlas/results/regions/"
+  },
+  {
+    "id": "trademark-search-scope",
+    "published": "2026-12-04T16:36:13-07:00",
+    "title": "One trademark name can have several histories",
+    "summary": "Explore selected filings in Trademark Trail or open the national register for a wider search. Try two COFFEE CRISP ice cream applications with different outcomes.",
+    "path": "/trademarktrail/?a=0871883&b=0607708#compare"
+  },
+  {
     "id": "crater-diameters",
     "published": "2026-12-04T16:13:50-07:00",
     "title": "Put two Canadian craters side by side",

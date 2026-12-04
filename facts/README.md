@@ -18,6 +18,11 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | --- | --- |
 | Shipwrecks, cruise schedules, Canadian holidays, snow depth and weather stations | `python3 facts/miners/coasts.py --check`. This reads a pinned hub revision with Git and downloads the pinned Weather Archive inventory. For an offline check, pass `--checkout PATH` for that hub revision and `--weather PATH` for that Weather Archive revision. |
 | Nova Scotia bridge inspections | `python3 facts/miners/bridges.py --check` with optional `--checkout PATH` to Bridge Ledger. |
+| Canadian trademark histories | `python3 facts/miners/mark-histories.py --check` with optional `--checkout PATH` for `trademarktrail`. |
+| Canadian species at risk | `python3 facts/miners/species-ranges.py --check` with optional `--checkout PATH` for `saraatlas`. |
+| Canadian internet paths | `python3 facts/miners/internet-paths.py --check` with optional `--checkout PATH` for `atlas-canada`. |
+| Canadian product labels | `python3 facts/miners/product-origins.py --check` with optional `--checkout PATH` for `maplelabel`. |
+| Industrial release reports | `python3 facts/miners/release-records.py --check` with optional `--checkout PATH` for `pollutantledger`. |
 | Federal elections | `python3 facts/miners/elections.py --check` with optional `--checkout PATH` to Ballot History. |
 | Halifax lakes | `python3 facts/miners/lakes.py --check` with optional `--checkout PATH` to Lake Profiles. |
 | Museums and heritage | `python3 facts/miners/museums.py --check` with optional `--checkout PATH` to Museum Atlas. |

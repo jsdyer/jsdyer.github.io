@@ -1,0 +1,70 @@
+[
+  {
+    "id": "internet-paths-labels",
+    "topic": "Canadian internet paths",
+    "title": "How often did another country appear?",
+    "fact": "In a December 4, 2026 sample, 22 of 90 internet tests between Canadian endpoints showed at least one IP address labelled outside Canada.",
+    "method": "Count each eligible traceroute once. Country labels come from IP geolocation and can be wrong. These selected tests cannot represent all Canadian traffic.",
+    "question": "How many of the 90 Canadian traceroutes at 18:21 UTC had a foreign country label?",
+    "answer": "22",
+    "options": [
+      "69",
+      "5",
+      "22",
+      "90"
+    ],
+    "evidence": [
+      {
+        "label": "Eligible tests",
+        "value": "90"
+      },
+      {
+        "label": "With a foreign label",
+        "value": "22"
+      },
+      {
+        "label": "Without a foreign label",
+        "value": "68"
+      }
+    ],
+    "record": "https://coolcode.ca/atlas-canada/#capture=2026-12-04T1821Z",
+    "source": "https://coolcode.ca/atlas-canada/#capture=2026-12-04T1821Z",
+    "publisher": "RIPE Atlas · CoolCode capture",
+    "snapshot": "December 4, 2026 · 18:21 UTC · IPv4",
+    "input": "https://raw.githubusercontent.com/jsdyer/atlas-canada/6d086d81c49ecc6ebcbd83935a3c7c6772097043/web/data/runs/2026-12-04T1821Z.json"
+  },
+  {
+    "id": "internet-paths-gaps",
+    "topic": "Canadian internet paths",
+    "title": "A reply at the end of a broken line",
+    "fact": "All 90 Canadian traceroutes in the December 4, 2026 sample reached their targets, even though 69 had at least one unanswered hop.",
+    "method": "Count traces with one or more unanswered hops. An intermediate router can forward traffic without replying to the test. Open the Mississauga example to see five gaps.",
+    "question": "Of the 90 Canadian tests at 18:21 UTC that reached their targets, how many had an unanswered hop?",
+    "answer": "69",
+    "options": [
+      "69",
+      "5",
+      "0",
+      "22"
+    ],
+    "evidence": [
+      {
+        "label": "Reached target",
+        "value": "90"
+      },
+      {
+        "label": "Had a gap",
+        "value": "69"
+      },
+      {
+        "label": "Unanswered hops in the linked example",
+        "value": "5"
+      }
+    ],
+    "record": "https://coolcode.ca/atlas-canada/#capture=2026-12-04T1821Z&measurement=248668060&probe=1010446",
+    "source": "https://atlas.ripe.net/measurements/248668060/",
+    "publisher": "RIPE Atlas · CoolCode capture",
+    "snapshot": "December 4, 2026 · 18:21 UTC · IPv4",
+    "input": "https://raw.githubusercontent.com/jsdyer/atlas-canada/6d086d81c49ecc6ebcbd83935a3c7c6772097043/web/data/runs/2026-12-04T1821Z.json"
+  }
+]

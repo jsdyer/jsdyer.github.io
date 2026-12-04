@@ -80,3 +80,13 @@ Use the linked examples in Chromium in light mode at double device resolution.
 - For Crater Shelf capture `.plate` at 750 CSS pixels wide. Fit inside 720 × 450 with a #faf5ea background.
 - For Bill Clock capture the whole `.chart` at a 1050 × 1100 viewport and fit it inside 720 × 450 on white.
 - For Respiratory Seasons capture `.plot` at 810 CSS pixels wide. Resize to 720 pixels wide, keep the top 434 pixels and pad below with white to 450 pixels.
+
+### Airport traffic, releases, labels, wildlife and internet routes
+
+Use the linked examples in Chromium in light mode at double device resolution. Fit each capture inside 720 × 450 on white unless specified below.
+
+- For Terminal Pulse select 2025 on the Vancouver annual chart and capture `.plate` at 810 CSS pixels wide.
+- For Pollutant Ledger use a 1000 × 820 viewport. Include the map key and all of `#map`, including attribution.
+- For Maple Label open the drinks question at 880 CSS pixels wide. Capture from the top of the question through 14 pixels below `.choices` and pad with #fffdf7.
+- For SARA Atlas capture `.comparison` at 800 CSS pixels wide. Resize to 720 pixels wide and keep the top 450 pixels.
+- For Atlas Canada capture `#route-card` at 1040 CSS pixels wide and pad with #faf9ed.

@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
-    "cratershelf",
-    "billclock",
-    "respiratoryseasons"
+    "terminalpulse",
+    "pollutantledger",
+    "maplelabel"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,66 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "terminalpulse",
+      "group": "travel",
+      "href": "/terminalpulse/?group=Annual+passenger+movements&q=YVR&period=2025#traffic",
+      "project": "Terminal Pulse · Canada",
+      "title": "When did Vancouver airport pass its 2019 passenger count?",
+      "description": "Follow annual passenger movements through the sharp drop in 2020 and the recovery. Select a year for exact counts, overlay another airport or switch to monthly screening.",
+      "action": "Graph airport traffic",
+      "alt": "Vancouver International recorded 26,013,167 passenger movements in 2025, 1.1% above the 2019 count. The line drops steeply in 2020 and rises after 2021.",
+      "image": "terminalpulse.webp",
+      "kind": "time"
+    },
+    {
+      "id": "pollutantledger",
+      "group": "maps",
+      "href": "/pollutantledger/map/?year=2025",
+      "project": "Pollutant Ledger · Canada",
+      "title": "Which facilities reported releases near you?",
+      "description": "Choose a year and zoom into a group of sites. Select one substance and release category to rank reported amounts in the same unit, then open a facility’s history.",
+      "action": "Map reported releases",
+      "alt": "Canadian facility locations in 2025. Orange dots mark individual sites and numbered circles group nearby facilities. The counts include reported zeros.",
+      "image": "pollutantledger.webp",
+      "kind": "map"
+    },
+    {
+      "id": "maplelabel",
+      "group": "money",
+      "href": "/maplelabel/records/label-quiz/",
+      "project": "Maple Label · Canada",
+      "title": "Can you tell where the ingredients came from?",
+      "description": "Two drinks from the same maker carry Canadian manufacturing claims. Guess where the crops grew, reveal the evidence and try nine more pairs from sea salt to Arctic fibres.",
+      "action": "Try the label quiz",
+      "alt": "Illustrated oat and almond cartons beside three possible answers about where the crops grew.",
+      "image": "maplelabel.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "saraatlas",
+      "group": "maps",
+      "href": "/saraatlas/results/regions/",
+      "project": "SARA Atlas · Canada",
+      "title": "How many listed populations have a range in your region?",
+      "description": "Compare federal listings by province, territory or ocean. Choose birds, plants or another group, then open a bar to see the names and populations behind the count.",
+      "action": "Explore wildlife ranges",
+      "alt": "Federal entries with matched 2025 ranges, split by legal status. British Columbia has 202 matches, Ontario 199 and Quebec 98. A population may appear in several regions.",
+      "image": "saraatlas.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "atlas-canada",
+      "group": "internet",
+      "href": "/atlas-canada/#capture=2026-12-04T1821Z&measurement=248668049&probe=17620",
+      "project": "Atlas Canada · RIPE Atlas",
+      "title": "Did this internet route leave Canada?",
+      "description": "Follow a test to Beauharnois. Four replies have US labels. Inspect the addresses, try another probe to the same server and see what the missing replies leave uncertain.",
+      "action": "Follow a Canadian internet route",
+      "alt": "A test to Beauharnois returned two public addresses labelled Canada, four labelled United States and three labelled Canada. Six steps gave no reply.",
+      "image": "atlas-canada.webp",
+      "kind": "compare"
+    },
     {
       "id": "cratershelf",
       "group": "sky",

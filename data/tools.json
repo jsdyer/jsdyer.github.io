@@ -13710,7 +13710,7 @@
   {
     "id": "atlas-canada",
     "title": "Atlas Canada",
-    "description": "Inspect Canadian RIPE Atlas traceroutes and possible cross-border routes, with hop locations, network breakdowns and original measurements.",
+    "description": "Follow Canadian internet tests one step at a time. Compare routes to the same destination and see why some addresses appear outside Canada.",
     "category": "liminal-tools",
     "tags": [
       "ripe atlas",
@@ -13718,7 +13718,11 @@
       "boomerang routing",
       "canada",
       "bgp",
-      "sovereignty"
+      "sovereignty",
+      "internet routes",
+      "cross-border traffic",
+      "network paths",
+      "Canada to Canada"
     ],
     "icon": "route",
     "url": "/atlas-canada/",
@@ -13749,7 +13753,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a capture to inspect possible cross-border routes by probe network or destination. The percentage includes only completed traces with known Canadian endpoints; unanswered hops, unlocated addresses and excluded traces are shown separately. IPinfo geolocation and PeeringDB exchange prefixes can place a router in the wrong country, so the result can overcount or undercount real border crossings. Expand a route and follow its RIPE Atlas measurement link to inspect the evidence."
+      "note": "Start with the US clue on the way to Beauharnois. Select the United States box to see four public replies, then try the same destination from another probe. Its replies all have Canadian labels, but eight steps were silent. The Japan example shows why an address alone cannot prove a border crossing."
     },
     "sync_manifest": true,
     "dataset": {
@@ -13757,7 +13761,14 @@
       "file": "data/index.json",
       "format": "JSON"
     },
-    "task_label": "Canadian RIPE Atlas Traceroute Viewer"
+    "task_label": "Where Does Canadian Internet Traffic Travel?",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "routes/",
+        "title": "Read three Canadian internet routes"
+      }
+    ]
   },
   {
     "id": "takedown-watcher",
@@ -16938,8 +16949,8 @@
   {
     "id": "maplelabel",
     "title": "Maple Label",
-    "description": "Compare Canadian origin claims on named products and see what the sources say about ingredients, manufacturing and ownership.",
-    "task_label": "Made in Canada Finder",
+    "description": "Trace ingredients, manufacturing and ownership on selected Canadian products. Try a label quiz, compare two brands or look up a meat inspection number.",
+    "task_label": "Compare Canadian Product Labels and Ingredient Origins",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -16947,7 +16958,13 @@
       "product origin",
       "food labels",
       "manufacturing",
-      "local products"
+      "local products",
+      "Canadian brands",
+      "retail",
+      "origin quiz",
+      "ingredients",
+      "ownership",
+      "meat inspection numbers"
     ],
     "icon": "badge-check",
     "url": "/maplelabel/",
@@ -16984,7 +17001,7 @@
             "unit": "products"
           },
           "value": "2026-12-04",
-          "count": 38
+          "count": 48
         },
         {
           "label": "Product evidence reviewed",
@@ -16998,12 +17015,20 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
+      "note": "Try the label quiz. Earth’s Own makes two drinks in Canada using Canadian oats in one and California almonds in the other. Reveal each answer, open the cited pages or choose another pair. Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
     },
     "use_cases": [
       {
-        "title": "Look up CFIA establishment number 051",
-        "path": "establishments/051/"
+        "path": "records/label-quiz/",
+        "title": "Try ten Canadian product label comparisons"
+      },
+      {
+        "path": "records/quebec-cheese-and-coffee/",
+        "title": "Compare Québec cheese and coffee"
+      },
+      {
+        "path": "establishments/051/",
+        "title": "Look up CFIA establishment number 051"
       }
     ]
   },
@@ -17367,7 +17392,7 @@
   {
     "id": "trademarktrail",
     "title": "Trademark Trail",
-    "description": "Search selected Canadian trademarks, compare two applications and follow filing, advertisement and registration dates to the official register.",
+    "description": "Explore selected Canadian trademark timelines and compare filings. Send any name to the national CIPO search or open an official application by number.",
     "category": "explorers",
     "tags": [
       "trademarks",
@@ -17375,7 +17400,10 @@
       "Canadian brands",
       "registration",
       "intellectual property",
-      "opposition"
+      "opposition",
+      "Canadian Trademarks Database",
+      "trademark search",
+      "application numbers"
     ],
     "icon": "files",
     "url": "/trademarktrail/",
@@ -17408,7 +17436,7 @@
       "path": "records/",
       "title": "Canadian trademark histories by application number"
     },
-    "task_label": "Compare Canadian trademark application histories",
+    "task_label": "Explore Selected Trademark Histories and Find the Canadian Register",
     "dataset": {
       "title": "Canadian trademark application milestones and observed status",
       "file": "data/compare.json",
@@ -17416,8 +17444,18 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation."
-    }
+      "note": "The CoolCode search covers selected applications. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation."
+    },
+    "use_cases": [
+      {
+        "path": "records/0602758/",
+        "title": "Follow the Mr. Donair design application"
+      },
+      {
+        "path": "records/0871883/",
+        "title": "Read the COFFEE CRISP ice cream registration"
+      }
+    ]
   },
   {
     "id": "tuitiontrail",
@@ -19671,7 +19709,7 @@
   {
     "id": "terminalpulse",
     "title": "Terminal Pulse",
-    "description": "Compare annual passenger movements and monthly security-screened passengers at Canadian airports with the previous year and 2019.",
+    "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -19680,7 +19718,12 @@
       "traffic",
       "flights",
       "passengers",
-      "travel"
+      "travel",
+      "airport charts",
+      "YVR",
+      "Halifax",
+      "Toronto",
+      "screening"
     ],
     "url": "/terminalpulse/",
     "source": "https://github.com/jsdyer/terminalpulse",
@@ -19713,6 +19756,14 @@
     },
     "use_cases": [
       {
+        "path": "results/toronto-pearson-passenger-traffic/",
+        "title": "Toronto Pearson airport passenger traffic"
+      },
+      {
+        "path": "results/montreal-trudeau-passenger-traffic/",
+        "title": "Montréal Trudeau airport passenger traffic"
+      },
+      {
         "path": "results/vancouver-airport-passenger-traffic/",
         "title": "Vancouver airport passenger traffic and 2019 comparison"
       },
@@ -19731,17 +19782,18 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Compare airport rankings for one calendar year or one screening month in the saved results. Equal counts share a rank, and each table includes only airports reporting that period. Annual movements count passengers boarding and leaving aircraft. Monthly counts cover passengers screened at the eight largest airports. Each percentage compares the same measure and period. Missing values stay blank. Airport activity here measures past traffic and does not estimate today’s security wait."
+      "note": "Start with Vancouver. Select 2020 on the chart, then compare its recovery with Toronto or Halifax. Switch to monthly screening and select July only to compare summers. Choose domestic, Canada–US or other international traffic. Open a passenger history for the full table. Annual movements count passengers boarding and leaving aircraft. Monthly screening counts use a separate Statistics Canada series at eight airports."
     },
     "dataset": {
       "title": "Canadian airport passenger traffic and screened passengers",
       "section": "sources"
-    }
+    },
+    "task_label": "Graph Canadian Airport Passenger Traffic"
   },
   {
     "id": "pollutantledger",
     "title": "Pollutant Ledger",
-    "description": "Search facility-reported NPRI releases, disposal and recycling routes, and Canadian greenhouse gas reports by facility and year.",
+    "description": "Map Canadian facilities by reporting year, compare releases of one pollutant to air, water or land, and explore disposal, transfer and greenhouse gas histories.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -19751,7 +19803,10 @@
       "industry",
       "NPRI",
       "emissions",
-      "environment"
+      "environment",
+      "facility map",
+      "air pollution",
+      "water pollution"
     ],
     "url": "/pollutantledger/",
     "source": "https://github.com/jsdyer/pollutantledger",
@@ -19787,6 +19842,10 @@
     },
     "use_cases": [
       {
+        "path": "map/",
+        "title": "Map Canadian pollutant releases by year, substance and facility"
+      },
+      {
         "path": "results/sarnia-industrial-pollutant-releases/",
         "title": "Industrial pollutant releases in Sarnia, Ontario"
       },
@@ -19809,13 +19868,13 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Amounts are facility-reported releases. Components are added only for the same facility, year, substance, medium and unit. All-media amounts below one tonne have their own source category. A missing report provides no zero reading. Facility release quantities do not measure personal exposure. The community and coordinates refer to the latest available facility location. Choose the facility-reports search for disposal, recycling and treatment routes or a separately reported greenhouse gas history. Open a facility and select a substance, management route or greenhouse gas indicator."
+      "note": "Try sulphur dioxide in air or ammonia in water on the annual map. Select a numbered group to zoom or browse its facilities. Choose one release category to rank comparable amounts. Open a facility’s history for its source quantities. The map uses the latest available location even for older reports. A missing report cannot establish zero releases."
     },
     "dataset": {
       "title": "Canadian facility-reported pollutant releases",
       "section": "sources"
     },
-    "task_label": "Canadian industrial pollution and greenhouse gas reports"
+    "task_label": "Map Industrial Pollutant Releases and Explore Facility Reports"
   },
   {
     "id": "ballothistory",
@@ -19961,7 +20020,7 @@
   {
     "id": "saraatlas",
     "title": "SARA Atlas",
-    "description": "Search federally listed species by legal status, taxon and population. Filter matching COSEWIC assessment ranges by province, territory or ocean.",
+    "description": "Find Canadian animals, plants and other wildlife on the federal species at risk list. Compare populations, see what each status means and explore their reported ranges.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -19970,7 +20029,13 @@
       "conservation",
       "species",
       "plants",
-      "populations"
+      "populations",
+      "endangered species",
+      "Species at Risk Act",
+      "COSEWIC",
+      "birds",
+      "mammals",
+      "orcas"
     ],
     "url": "/saraatlas/",
     "source": "https://github.com/jsdyer/saraatlas",
@@ -20003,6 +20068,18 @@
     },
     "use_cases": [
       {
+        "path": "results/regions/",
+        "title": "Compare listed wildlife by region and legal status"
+      },
+      {
+        "path": "results/british-columbia-species-at-risk/",
+        "title": "Federally listed wildlife with an assessed range in British Columbia"
+      },
+      {
+        "path": "results/killer-whale-populations/",
+        "title": "Federal status of Canadian killer whale populations"
+      },
+      {
         "path": "results/endangered-canadian-birds/",
         "title": "Birds listed as Endangered in Canada"
       },
@@ -20025,8 +20102,9 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Each entry preserves the population or subspecies named in the Act. A COSEWIC assessment is shown only for a unique scientific-name and common-name/population match in the Parks Canada export. Federal legal status and the scientific assessment have separate fields. Geographic filters use the COSEWIC 2025 national report and exclude historical ranges. A blank range means the legal entry could not be matched uniquely. Ranges use the assessment’s geography and do not describe a provincial legal designation."
-    }
+      "note": "Try the killer whale example. Canada lists populations separately, so one common name can have more than one federal status. Select a status for its entries, or try Surprise me for another name. The region chart counts each entry once per matching place. Historical and unmatched ranges remain available in the national list. A scientific assessment can differ from the status in Schedule 1 of the Species at Risk Act."
+    },
+    "task_label": "Explore Species at Risk by Region and Population"
   },
   {
     "id": "researchgrants",

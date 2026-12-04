@@ -1,0 +1,70 @@
+[
+  {
+    "id": "product-origins-coffee",
+    "topic": "Canadian product labels",
+    "title": "How can coffee from Peru appear in Buy BC?",
+    "fact": "Buy BC lists a single-origin coffee from Peru. The roaster is based in Saanichton, British Columbia.",
+    "method": "Compare the stated origin of the coffee with the roaster’s business address. The address alone cannot locate the roasting facility.",
+    "question": "Where does the single-origin coffee in this Saanichton roaster’s Buy BC listing come from?",
+    "answer": "Peru",
+    "options": [
+      "Colombia",
+      "Peru",
+      "Costa Rica",
+      "Ethiopia"
+    ],
+    "evidence": [
+      {
+        "label": "Coffee",
+        "value": "Peru Single Origin Coffee"
+      },
+      {
+        "label": "Roaster",
+        "value": "Level Ground Coffee Roasters"
+      },
+      {
+        "label": "Origin",
+        "value": "The listing identifies Peru as the single origin."
+      }
+    ],
+    "record": "https://coolcode.ca/maplelabel/records/coffee-peru-single-origin/",
+    "source": "https://buybc.gov.bc.ca/product/coffee-peru-single-origin/",
+    "publisher": "Buy BC",
+    "snapshot": "Maple Label product notes reviewed December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/maplelabel/d8b8155e3f8b9081c878b5fb53bf147b88717f70/web/data/catalogue.json"
+  },
+  {
+    "id": "product-origins-socks",
+    "topic": "Canadian product labels",
+    "title": "Where did the wool come from?",
+    "fact": "Stanfield’s describes its thermal wool blend three-pack as made in Canada. The socks are half wool and half nylon. The listing leaves the fibre origins open.",
+    "method": "Read the manufacturing claim and fibre composition separately. The listing applies to this three-pack.",
+    "question": "What percentage of the Stanfield’s thermal wool blend three-pack is wool?",
+    "answer": "50%",
+    "options": [
+      "100%",
+      "50%",
+      "25%",
+      "75%"
+    ],
+    "evidence": [
+      {
+        "label": "Product",
+        "value": "Thermal Wool Blend Socks, 3 pack"
+      },
+      {
+        "label": "Composition",
+        "value": "Half wool and half nylon. Fibre origins unspecified."
+      },
+      {
+        "label": "Manufacturing",
+        "value": "Maker states “Made in Canada”"
+      }
+    ],
+    "record": "https://coolcode.ca/maplelabel/records/stanfields-thermal-socks/",
+    "source": "https://www.stanfields.com/products/thermal-wool-blend-work-socks-3-pack",
+    "publisher": "Stanfield’s",
+    "snapshot": "Maple Label product notes reviewed December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/maplelabel/d8b8155e3f8b9081c878b5fb53bf147b88717f70/web/data/catalogue.json"
+  }
+]

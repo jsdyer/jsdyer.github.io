@@ -127,6 +127,12 @@
         "example": "internet-promotion/"
       },
       {
+        "tool": "atlas-canada",
+        "label": "Did a Canadian internet test really go through Japan?",
+        "help": "Follow the replies on a route to Mississauga. Inspect the network names around the surprising country label and see what a missing reply means.",
+        "example": "routes/"
+      },
+      {
         "tool": "govtrackercensus",
         "label": "Did a government page stop contacting Google Analytics?",
         "help": "The count fell from three pages to two. Open the question mark for the Nova Scotia Legislature and compare the pages that loaded on both dates.",
@@ -377,6 +383,12 @@
         "example": "results/dalhousie-engineering/"
       },
       {
+        "tool": "trademarktrail",
+        "label": "What happened to the Mr. Donair design?",
+        "help": "Follow Canadian application 0602758 from filing through registration and check its later status. The record applies to this particular mark.",
+        "example": "records/0602758/"
+      },
+      {
         "tool": "carehomeatlas",
         "label": "Which Halifax retirement residences appear in care directories?",
         "help": "Check what Nova Scotia includes before looking for a particular building. Compare nursing homes with residential care and independent retirement apartments.",
@@ -568,6 +580,12 @@
         "selection": "#quarter=all&province=British+Columbia&q=Langley",
         "label": "Which occupations appear in BC employer records mentioning Langley?",
         "help": "Select an occupation bar to see the employer records. A business address can differ from the work location. Approved positions do not establish how many people started work."
+      },
+      {
+        "tool": "terminalpulse",
+        "label": "How has YVR passenger traffic changed?",
+        "help": "Compare Vancouver with another airport or inspect individual years around the 2020 drop.",
+        "selection": "?group=Annual+passenger+movements&q=YVR#traffic"
       },
       {
         "tool": "violationsheet",
@@ -783,6 +801,13 @@
     "intro": "Compare what two packages cost to use, check a Canadian origin claim, or look for an official recall before buying a product.",
     "tasks": [
       {
+        "tool": "maplelabel",
+        "label": "Can you tell where the oats and almonds came from?",
+        "help": "Pick an answer, check the evidence and try another pair. The place where a drink is made can differ from the place where its ingredients grew.",
+        "example": "records/label-quiz/",
+        "selection": "#drinks"
+      },
+      {
         "tool": "basketmath",
         "label": "Which package costs less per use?",
         "help": "Use the prices on the shelf and the amounts on the labels to compare a load of laundry or a day of pet food. Change the example to match your purchases."
@@ -878,9 +903,9 @@
       },
       {
         "tool": "trademarktrail",
-        "record": "0871883",
         "label": "What happened to the two COFFEE CRISP ice cream applications?",
-        "help": "Compare application 0871883 with the earlier filing, 0607708. Look at the last action on each timeline."
+        "help": "Compare the two timelines side by side. CoolCode has a selected collection. Use the Canadian Trademarks Database for a wider search.",
+        "selection": "?a=0871883&b=0607708#compare"
       },
       {
         "tool": "langleytrades",
@@ -1464,6 +1489,12 @@
         "example": "compare/"
       },
       {
+        "tool": "pollutantledger",
+        "label": "Which facilities reported pollutant releases?",
+        "help": "Choose a year and a substance on the map. Open a facility to see its reported history. A release report and a contaminated site entry describe different things.",
+        "example": "map/"
+      },
+      {
         "tool": "federal-property-atlas",
         "label": "Why does this Brandon property have two names?",
         "help": "Compare a housing proposal and a sale listing under federal property number 12455. The $2.9 million figure is an asking price.",
@@ -1670,6 +1701,91 @@
         "label": "Does the same medicine appear in different provincial formularies?",
         "help": "Follow one eight-digit Drug Identification Number across provincial listings. Open the source to check the conditions attached to each entry.",
         "example": "formulary/ozempic-02471469/"
+      }
+    ]
+  },
+  "canadian-airport-traffic": {
+    "title": "Canadian airport traffic and flight records",
+    "intro": "Graph passenger traffic at Canadian airports, compare screening counts by month and follow an individual flight into a complaint decision or investigation.",
+    "tasks": [
+      {
+        "tool": "terminalpulse",
+        "label": "When did Vancouver pass its 2019 traffic level?",
+        "help": "Start with Vancouver’s annual passenger movements. Select a year for the exact count and add a second airport to compare recoveries. A passenger who arrives and departs can count twice.",
+        "selection": "?group=Annual+passenger+movements&q=YVR#traffic"
+      },
+      {
+        "tool": "terminalpulse",
+        "label": "Which airports screened the most passengers in a given month?",
+        "help": "Choose a month from the saved rankings. These counts cover passengers going through security. Annual airport traffic also includes arriving passengers.",
+        "example": "results/screened-passenger-rankings/"
+      },
+      {
+        "tool": "sameflight",
+        "label": "Why are there several decisions for the same flight?",
+        "help": "Follow AC186 from Vancouver to Toronto on May 1, 2025. Open the decisions to see what happened to each complaint.",
+        "example": "departures/ac186-2025-05-01/"
+      },
+      {
+        "tool": "flightweather",
+        "label": "What does the weather report at Halifax Stanfield say?",
+        "help": "Look up YHZ, also known as CYHZ, and compare what forecasters expected with conditions reported at the airport.",
+        "example": "airports/1770/"
+      },
+      {
+        "tool": "occurrenceatlas",
+        "label": "What happened on approach to Halifax in March 2015?",
+        "help": "Read the Transportation Safety Board record and follow the link to its investigation.",
+        "example": "records/a15h0002/"
+      }
+    ]
+  },
+  "canadian-environmental-records": {
+    "title": "Canadian pollution maps and wildlife records",
+    "intro": "Find a reporting facility, inspect a cleanup site or look up a species in your province. Each record answers a different question about a place. Sharing a region alone cannot establish exposure or harm.",
+    "tasks": [
+      {
+        "tool": "pollutantledger",
+        "label": "Which facilities reported releases in Nova Scotia?",
+        "help": "Open a map marker and follow the facility’s history. Compare the same substance, release medium and unit. A reported quantity cannot tell you the concentration at your home.",
+        "example": "map/",
+        "selection": "?year=2025&province=NS"
+      },
+      {
+        "tool": "pollutantledger",
+        "label": "Where did facilities report sulphur dioxide releases to air?",
+        "help": "Start with the 2025 reports in tonnes. Change the year or province to narrow the map. Check coverage before interpreting a missing marker.",
+        "example": "map/",
+        "selection": "?year=2025&substance=Sulphur+dioxide&medium=Releases+to+Air&unit=tonnes"
+      },
+      {
+        "tool": "airpair",
+        "label": "How does a local monitor reading compare with a model?",
+        "help": "Start with the saved Langley or Lake Major example. Check the measurement time, pollutant and units before comparing the readings."
+      },
+      {
+        "tool": "toxic-ground",
+        "label": "Which federal sites have cleanup records?",
+        "help": "Open a Nova Scotia site to inspect its status and recorded contaminants. An inventory entry can remain after cleanup.",
+        "example": "regions/ns/"
+      },
+      {
+        "tool": "saraatlas",
+        "label": "Which wildlife populations have a range in my region?",
+        "help": "Choose a group and open a coloured section of a bar. A population can appear in several regions. Entries without a matched range cannot be placed in this chart.",
+        "example": "results/regions/"
+      },
+      {
+        "tool": "saraatlas",
+        "label": "Why do killer whales have different legal statuses?",
+        "help": "Compare the four listed Pacific populations. Follow the federal list and the scientific assessment separately.",
+        "example": "results/killer-whale-populations/"
+      },
+      {
+        "tool": "salmonlines",
+        "label": "What do actual population estimates look like?",
+        "help": "Compare the annual spawning estimates for Adams River late sockeye and inspect the survey method behind a count.",
+        "example": "series/46239-220/"
       }
     ]
   }

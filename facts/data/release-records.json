@@ -1,0 +1,70 @@
+[
+  {
+    "id": "release-records-lingan",
+    "topic": "Industrial release reports",
+    "title": "Three decades of reports in Cape Breton",
+    "fact": "Lingan Generating Station in Nova Scotia reported releases of 45 different substances across its 1996–2025 inventory history.",
+    "method": "Read the first and last release years and the distinct substance count across the facility’s history. Reporting can have gaps. These figures do not measure neighbourhood exposure.",
+    "question": "How many different substances appear across Lingan Generating Station’s 1996–2025 release records?",
+    "answer": "45",
+    "options": [
+      "30",
+      "45",
+      "90",
+      "12"
+    ],
+    "evidence": [
+      {
+        "label": "Facility",
+        "value": "Lingan Generating Station"
+      },
+      {
+        "label": "NPRI number",
+        "value": "3992"
+      },
+      {
+        "label": "Substances across all years",
+        "value": "45"
+      }
+    ],
+    "record": "https://coolcode.ca/pollutantledger/?group=NS&npri=3992#matching",
+    "source": "https://open.canada.ca/data/en/dataset/40e01423-7728-429c-ac9d-2954385ccdfb",
+    "publisher": "Environment and Climate Change Canada",
+    "snapshot": "National Pollutant Release Inventory · 1993–2025 release records",
+    "input": "https://raw.githubusercontent.com/jsdyer/pollutantledger/8e3cdc60774554f532fb017ee6b38e7fd3f06d64/web/data/group-6.json"
+  },
+  {
+    "id": "release-records-abercrombie",
+    "topic": "Industrial release reports",
+    "title": "The last release year on the map",
+    "fact": "Northern Pulp’s Abercrombie facility appears in Nova Scotia release records as early as 1993. Its last release year in the 1993–2025 edition is 2020.",
+    "method": "Read the first and last release years and the distinct substance count across the facility’s history. Reporting can have gaps. These figures do not measure neighbourhood exposure. The last year in the file cannot establish a closing date.",
+    "question": "Which year is the last one with a Northern Pulp release record in this edition?",
+    "answer": "2020",
+    "options": [
+      "2015",
+      "1993",
+      "2025",
+      "2020"
+    ],
+    "evidence": [
+      {
+        "label": "NPRI number",
+        "value": "815"
+      },
+      {
+        "label": "First release year",
+        "value": "1993"
+      },
+      {
+        "label": "Last release year",
+        "value": "2020"
+      }
+    ],
+    "record": "https://coolcode.ca/pollutantledger/map/?year=2020&province=NS&q=815",
+    "source": "https://open.canada.ca/data/en/dataset/40e01423-7728-429c-ac9d-2954385ccdfb",
+    "publisher": "Environment and Climate Change Canada",
+    "snapshot": "National Pollutant Release Inventory · 1993–2025 release records",
+    "input": "https://raw.githubusercontent.com/jsdyer/pollutantledger/8e3cdc60774554f532fb017ee6b38e7fd3f06d64/web/data/group-6.json"
+  }
+]

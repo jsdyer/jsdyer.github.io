@@ -173,6 +173,16 @@ def mine(data):
         sector_help + "Compare Other international with Domestic for each year from 2008 to 2025. Transborder traffic is separate. Subtract Domestic in the first year it falls behind.",
         "When did Toronto Pearson first record more non-US international passenger movements than domestic ones in the 2008–2025 series?",
         str(year), ["2012", "2017", "2020"], a,b,count("YYZ",year-1,3),count("YYZ",year-1,1))
+    low = min(years, key=lambda y: count("YVR", y)[0])
+    high = max(years, key=lambda y: count("YVR", y)[0])
+    a, b = count("YVR", low), count("YVR", high)
+    assert (low, high, a[0], b[0]) == (2021, 2025, 7000547, 26013167)
+    add("vancouver-range", "Vancouver’s quietest and busiest years",
+        f"Vancouver International’s annual passenger movements ranged from a 2008–2025 low of {a[0]:,} in 2021 to a high of {b[0]:,} in 2025.",
+        "Compare annual totals at YVR. Select a year on the chart to see its count.",
+        "Which year had the fewest passenger movements at Vancouver International in the 2008–2025 series?",
+        str(low), ["2009", "2020", "2022"], a, b)
+    rows[-1]["record"] = BASE + "?group=Annual+passenger+movements&q=YVR#traffic"
     return rows
 
 

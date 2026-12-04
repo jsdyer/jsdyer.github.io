@@ -361,5 +361,37 @@
     "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
     "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
     "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
+  },
+  {
+    "id": "airports-vancouver-range",
+    "topic": "Airport traffic",
+    "title": "Vancouver’s quietest and busiest years",
+    "fact": "Vancouver International’s annual passenger movements ranged from a 2008–2025 low of 7,000,547 in 2021 to a high of 26,013,167 in 2025.",
+    "method": "Compare annual totals at YVR. Select a year on the chart to see its count. Annual movements count passengers boarding and leaving aircraft. One person can count more than once. The linked edition stores these figures in 56.json.",
+    "question": "Which year had the fewest passenger movements at Vancouver International in the 2008–2025 series?",
+    "answer": "2021",
+    "options": [
+      "2021",
+      "2009",
+      "2020",
+      "2022"
+    ],
+    "evidence": [
+      {
+        "label": "Vancouver · 2021 · total",
+        "value": "7,000,547",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2021"
+      },
+      {
+        "label": "Vancouver · 2025 · total",
+        "value": "26,013,167",
+        "url": "https://coolcode.ca/terminalpulse/results/busiest-canadian-airports/?period=2025"
+      }
+    ],
+    "record": "https://coolcode.ca/terminalpulse/?group=Annual+passenger+movements&q=YVR#traffic",
+    "publisher": "Statistics Canada",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2310025301",
+    "snapshot": "Table 23-10-0253-01 · Terminal Pulse edition checked 3 December 2026",
+    "input": "https://github.com/jsdyer/terminalpulse/tree/15c5353b8a737c8a551847977b4ac6d75fb74d61/web/data/details"
   }
 ]

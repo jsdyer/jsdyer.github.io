@@ -1,0 +1,62 @@
+[
+  {
+    "id": "species-ranges-monarch",
+    "topic": "Canadian species at risk",
+    "title": "A butterfly across nine provinces",
+    "fact": "The monarch butterfly’s 2025 Canadian assessment range lists nine provinces, from British Columbia to Prince Edward Island.",
+    "method": "Count the provinces named in the matched range. A broad assessment range cannot confirm a sighting in any particular town.",
+    "question": "How many provinces appear in the monarch’s 2025 Canadian assessment range?",
+    "answer": "9",
+    "options": [
+      "6",
+      "9",
+      "10",
+      "3"
+    ],
+    "evidence": [
+      {
+        "label": "Scientific name",
+        "value": "Danaus plexippus"
+      },
+      {
+        "label": "Listed range",
+        "value": "British Columbia, Alberta, Saskatchewan, Manitoba, Ontario, Quebec, New Brunswick, Nova Scotia, Prince Edward Island"
+      }
+    ],
+    "record": "https://coolcode.ca/saraatlas/?q=Monarch#matches",
+    "source": "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/publications/canadian-wildlife-species-risk-2025.html",
+    "publisher": "Environment and Climate Change Canada · Schedule 1 and COSEWIC",
+    "snapshot": "Schedule 1 through September 30, 2026 · 2025 assessment ranges",
+    "input": "https://raw.githubusercontent.com/jsdyer/saraatlas/8897d83a02906f83cced3dc2a0ef328eb495bae8/web/data/group-1.json"
+  },
+  {
+    "id": "species-ranges-blue",
+    "topic": "Canadian species at risk",
+    "title": "Why the blue whale appears twice",
+    "fact": "Canada’s federal species list has separate endangered entries for the Atlantic and Pacific populations of the blue whale.",
+    "method": "Read the population field beside the shared scientific name. Counting legal entries can count one species more than once.",
+    "question": "Which two blue whale populations have separate endangered entries on Canada’s federal list?",
+    "answer": "Atlantic and Pacific",
+    "options": [
+      "Atlantic and Arctic",
+      "Pacific and Arctic",
+      "Northern and southern resident",
+      "Atlantic and Pacific"
+    ],
+    "evidence": [
+      {
+        "label": "Atlantic population",
+        "value": "Balaenoptera musculus · Endangered"
+      },
+      {
+        "label": "Pacific population",
+        "value": "Balaenoptera musculus · Endangered"
+      }
+    ],
+    "record": "https://coolcode.ca/saraatlas/?q=Blue+Whale#matches",
+    "source": "https://laws-lois.justice.gc.ca/eng/acts/S-15.3/FullText.html",
+    "publisher": "Environment and Climate Change Canada · Schedule 1 and COSEWIC",
+    "snapshot": "Schedule 1 through September 30, 2026 · 2025 assessment ranges",
+    "input": "https://raw.githubusercontent.com/jsdyer/saraatlas/8897d83a02906f83cced3dc2a0ef328eb495bae8/web/data/group-1.json"
+  }
+]

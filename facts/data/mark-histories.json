@@ -1,0 +1,105 @@
+[
+  {
+    "id": "mark-histories-coffee",
+    "topic": "Canadian trademark histories",
+    "title": "One name, two ice cream applications",
+    "fact": "One Canadian COFFEE CRISP ice cream application was abandoned in 1992. Another reached registration on April 1, 1999.",
+    "method": "Follow each application number through its own action history. These two records describe separate filings.",
+    "question": "What year did COFFEE CRISP application 0871883 reach registration in Canada?",
+    "answer": "1999",
+    "options": [
+      "1998",
+      "1999",
+      "1988",
+      "1992"
+    ],
+    "evidence": [
+      {
+        "label": "0607708 abandoned",
+        "value": "1992-08-07",
+        "url": "https://ised-isde.canada.ca/cipo/trademark-search/607708?lang=eng"
+      },
+      {
+        "label": "0871883 filed",
+        "value": "1998-03-11"
+      },
+      {
+        "label": "0871883 registered",
+        "value": "1999-04-01"
+      }
+    ],
+    "record": "https://coolcode.ca/trademarktrail/?a=0871883&b=0607708#compare",
+    "source": "https://ised-isde.canada.ca/cipo/trademark-search/871883?lang=eng",
+    "publisher": "Canadian Intellectual Property Office",
+    "snapshot": "CIPO records checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/trademarktrail/976212dcf89619fd520214fb6e51c49a612812b1/data/register.json"
+  },
+  {
+    "id": "mark-histories-donair",
+    "topic": "Canadian trademark histories",
+    "title": "How long did a donair trademark take?",
+    "fact": "Canada’s MR. DONAIR THE ORIGINAL & DESIGN application took 1,264 days from filing to registration in 1991. CIPO later marked the registration expunged.",
+    "method": "Subtract the filing date from the registration date. The status belongs to this particular design application.",
+    "question": "How many calendar days elapsed between filing and registration for Canadian application 0602758?",
+    "answer": "1,264",
+    "options": [
+      "129",
+      "1,264",
+      "365",
+      "2,910"
+    ],
+    "evidence": [
+      {
+        "label": "Filed",
+        "value": "1988-03-14"
+      },
+      {
+        "label": "Registered",
+        "value": "1991-08-30"
+      },
+      {
+        "label": "Status on December 4, 2026",
+        "value": "EXPUNGED"
+      }
+    ],
+    "record": "https://coolcode.ca/trademarktrail/records/0602758/",
+    "source": "https://ised-isde.canada.ca/cipo/trademark-search/602758?lang=eng",
+    "publisher": "Canadian Intellectual Property Office",
+    "snapshot": "CIPO records checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/trademarktrail/976212dcf89619fd520214fb6e51c49a612812b1/data/register.json"
+  },
+  {
+    "id": "mark-histories-bluenose",
+    "topic": "Canadian trademark histories",
+    "title": "Two dates coincide for BLUENOSE",
+    "fact": "Canada’s BLUENOSE trademark record 0170580 gives April 14, 1937 as both the filing and registration date.",
+    "method": "Compare the two dates printed in this historical record. They do not establish how long officials spent reviewing the application.",
+    "question": "Which year appears in both date fields on Canadian BLUENOSE application 0170580?",
+    "answer": "1937",
+    "options": [
+      "1967",
+      "1949",
+      "1937",
+      "1921"
+    ],
+    "evidence": [
+      {
+        "label": "Filed",
+        "value": "1937-04-14"
+      },
+      {
+        "label": "Registered",
+        "value": "1937-04-14"
+      },
+      {
+        "label": "Registration",
+        "value": "UCA8166"
+      }
+    ],
+    "record": "https://coolcode.ca/trademarktrail/records/0170580/",
+    "source": "https://ised-isde.canada.ca/cipo/trademark-search/170580?lang=eng",
+    "publisher": "Canadian Intellectual Property Office",
+    "snapshot": "CIPO records checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/trademarktrail/976212dcf89619fd520214fb6e51c49a612812b1/data/register.json"
+  }
+]
