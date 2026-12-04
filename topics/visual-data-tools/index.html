@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Visual data tools · CoolCode</title>
-  <meta name="description" content="Explore 26 interactive public data tools. Compare Metro Vancouver bus loads, Nova Scotia camping reservations, Pacific salmon surveys, historical maps and more.">
+  <meta name="description" content="Explore 30 interactive public data views. Compare Metro Vancouver bus loads, Nova Scotia electricity demand, Pacific salmon surveys, historical maps and more.">
   <link rel="canonical" itemprop="url" href="https://coolcode.ca/topics/visual-data-tools/">
   <meta property="og:title" content="Visual data tools · CoolCode">
-  <meta property="og:description" content="Compare rush-hour bus loads, trace a post office name to its printed record or follow salmon estimates across survey years. Browse 26 interactive data tools.">
+  <meta property="og:description" content="Compare rush-hour bus loads, open the recalls behind a chart or follow salmon estimates across survey years. Browse 30 interactive charts and maps.">
   <meta property="og:url" content="https://coolcode.ca/topics/visual-data-tools/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://coolcode.ca/assets/visual-data-tools/routemirror.webp">
@@ -26,7 +26,7 @@
   <main class="wrap gallery" id="main">
     <header class="opening">
       <h1 itemprop="name">Visual data tools</h1>
-      <p itemprop="description">Compare rush-hour bus loads, trace an 1874 postmark or follow salmon returns across survey years. Explore 26 interactive tools.</p>
+      <p itemprop="description">Compare rush-hour bus loads, trace a spike in recall updates or follow salmon returns across survey years. Explore 30 interactive examples.</p>
       <nav class="gallery-jumps" aria-label="Browse tools by subject">
         <ul>
           <li><a href="#travel">Travel and planning</a></li>
@@ -34,8 +34,8 @@
           <li><a href="#public-records">Public records</a></li>
           <li><a href="#coasts">Rivers, coasts and crops</a></li>
           <li><a href="#internet">Internet and radio</a></li>
-          <li><a href="#sky">Sky and weather</a></li>
-          <li><a href="#money">Money and prices</a></li>
+          <li><a href="#sky">Sky, weather and physics</a></li>
+          <li><a href="#money">Energy, money and prices</a></li>
         </ul>
       </nav>
     </header>
@@ -134,6 +134,15 @@
       <h2 id="public-records">Public records</h2>
       <div class="instruments">
         <article>
+          <a class="instrument" href="/recallradar/?issuer=CFIA#charts" aria-labelledby="recallradar-title recallradar-action">
+            <img loading="lazy" src="/assets/visual-data-tools/recallradar.webp" alt="" width="720" height="450">
+            <span class="project">Recall Radar · Canada</span>
+            <h3 id="recallradar-title">Which recalls mention Salmonella?</h3>
+            <p>Select Salmonella in the issue chart, then pick a year and month. Open the notices behind each bar. Dates track the last update to each notice.</p>
+            <span class="action" id="recallradar-action">Explore recall updates <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+        <article>
           <a class="instrument" href="/lobbytrail/results/toronto-transit-lobbying/#office-mix" aria-labelledby="lobbytrail-title lobbytrail-action">
             <img loading="lazy" src="/assets/visual-data-tools/lobbytrail.webp" alt="" width="720" height="450">
             <span class="project">Lobby Trail · City of Toronto</span>
@@ -216,6 +225,15 @@
       <h2 id="internet">Internet and radio</h2>
       <div class="instruments">
         <article>
+          <a class="instrument" href="/canadaanalytics/trends/linux/" aria-labelledby="canadaanalytics-title canadaanalytics-action">
+            <img loading="lazy" src="/assets/visual-data-tools/canadaanalytics.webp" alt="" width="720" height="450">
+            <span class="project">Canada.ca Pulse · Web traffic</span>
+            <h3 id="canadaanalytics-title">How often do Linux visitors use Canada.ca?</h3>
+            <p>Compare monthly visits from GNU/Linux with the same month a year earlier. One visitor can make many visits.</p>
+            <span class="action" id="canadaanalytics-action">Follow Linux visits <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
+        <article>
           <a class="instrument" href="/spectrum-explorer/#spectrum" aria-labelledby="radio-title radio-action">
             <img loading="lazy" src="/assets/visual-data-tools/radio-spectrum.webp" alt="" width="720" height="450">
             <span class="project">Spectrum Explorer · Canada</span>
@@ -245,8 +263,17 @@
       </div>
     </section>
     <section class="gallery-group" aria-labelledby="sky">
-      <h2 id="sky">Sky and weather</h2>
+      <h2 id="sky">Sky, weather and physics</h2>
       <div class="instruments">
+        <article>
+          <a class="instrument" href="/masspeaks/?view=psi" aria-labelledby="masspeaks-title masspeaks-action">
+            <img loading="lazy" src="/assets/visual-data-tools/masspeaks.webp" alt="" width="720" height="450">
+            <span class="project">Mass Peaks · CERN</span>
+            <h3 id="masspeaks-title">Can you spot a particle in the collision data?</h3>
+            <p>Look for the spike near 3.1 GeV in pairs of oppositely charged muons. Pick a bar and compare it with pairs that carry the same charge.</p>
+            <span class="action" id="masspeaks-action">Find the J/ψ peak <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
         <article>
           <a class="instrument" href="/planetpapers/records/planets/kepler-1869-b/#orbit-clock" aria-labelledby="planetpapers-title planetpapers-action">
             <img loading="lazy" src="/assets/visual-data-tools/search-planetpapers.webp" alt="" width="720" height="450">
@@ -268,8 +295,17 @@
       </div>
     </section>
     <section class="gallery-group" aria-labelledby="money">
-      <h2 id="money">Money and prices</h2>
+      <h2 id="money">Energy, money and prices</h2>
       <div class="instruments">
+        <article>
+          <a class="instrument" href="/gridpulse/?series=ns&amp;source=archive" aria-labelledby="gridpulse-title gridpulse-action">
+            <img loading="lazy" src="/assets/visual-data-tools/gridpulse.webp" alt="" width="720" height="450">
+            <span class="project">Grid Pulse · Nova Scotia</span>
+            <h3 id="gridpulse-title">How much more electricity does Nova Scotia use in winter?</h3>
+            <p>Move through hourly demand in megawatts. Switch to daily peaks to find the busiest days or explore monthly wind generation.</p>
+            <span class="action" id="gridpulse-action">Trace electricity demand <span aria-hidden="true">→</span></span>
+          </a>
+        </article>
         <article>
           <a class="instrument" href="/renewalbench/#rate-scenarios" aria-labelledby="renewalbench-title renewalbench-action">
             <img loading="lazy" src="/assets/visual-data-tools/search-renewalbench.webp" alt="" width="720" height="450">

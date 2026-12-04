@@ -203,13 +203,19 @@ def main():
             gallery = nojs.locator(".instruments a.instrument")
             registered = {tool["url"] + case["path"] for tool in tools for case in tool.get("use_cases", [])}
             registered.update(tool["url"] for tool in tools if tool["access"] == "browser")
-            assert gallery.count() >= 25
+            assert gallery.count() >= 30
+            presets = {"/recallradar/?issuer=CFIA#charts", "/masspeaks/?view=psi",
+                       "/gridpulse/?series=ns&source=archive"}
+            assert presets <= {link.get_attribute("href") for link in gallery.all()}
             jump_ids = [link.get_attribute("href")[1:] for link in nojs.locator(".gallery-jumps a").all()]
             section_ids = [section.get_attribute("aria-labelledby") for section in nojs.locator(".gallery-group").all()]
             assert len(set(section_ids)) == len(section_ids)
             assert jump_ids == section_ids
             for link in gallery.all():
-                assert link.get_attribute("href").partition("#")[0] in registered
+                href = link.get_attribute("href")
+                if "?" in href:
+                    assert href in presets
+                assert href.split("#", 1)[0].split("?", 1)[0] in registered
                 preview = link.locator("img")
                 preview.scroll_into_view_if_needed()
                 preview.evaluate("(image) => image.decode()")

@@ -2070,11 +2070,19 @@
           "21 9 5 * *"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "refresh-ns.yml",
+        "crons": [
+          "17 * * * *"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/refresh-atlantic.yml",
       ".github/workflows/refresh-feature.yml",
+      ".github/workflows/refresh-ns.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },

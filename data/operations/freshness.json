@@ -1477,6 +1477,78 @@
         "precision": "timestamp",
         "label": "Federal Privacy Act checked",
         "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/lawdelta/data/provinces/mb.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Manitoba statute index checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/lawdelta/data/provinces/mb-watch.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Manitoba response provision checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/lawdelta/data/provinces/nb.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "New Brunswick statute index checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/lawdelta/data/provinces/nb-watch.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "New Brunswick response provision checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/lawdelta/data/provinces/nl.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Newfoundland and Labrador statute index checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/lawdelta/data/provinces/nl-watch.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Newfoundland and Labrador response provision checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/lawdelta/data/provinces/ns.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Nova Scotia statute index checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/lawdelta/data/provinces/ns-watch.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Nova Scotia response provision checked",
+        "max_age_seconds": 864000
       }
     ],
     "collection_steps": [
@@ -3401,15 +3473,6 @@
   "jsdyer/gridpulse/refresh-atlantic.yml": {
     "freshness": [
       {
-        "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-points-status.json",
-        "json_path": [
-          "checked_at"
-        ],
-        "precision": "timestamp",
-        "label": "Nova Scotia current report checked",
-        "max_age_seconds": 259200
-      },
-      {
         "url": "https://coolcode.ca/gridpulse/data/atlantic/pe-archive-status.json",
         "json_path": [
           "checked_at"
@@ -3420,7 +3483,6 @@
       }
     ],
     "collection_steps": [
-      "Refresh Nova Scotia current report",
       "Refresh PEI gauge archive"
     ]
   },
@@ -3458,6 +3520,22 @@
       "Refresh official collection",
       "Refresh Nova Scotia hourly load archive",
       "Refresh federal monthly electricity balances"
+    ]
+  },
+  "jsdyer/gridpulse/refresh-ns.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/gridpulse/data/atlantic/ns-points-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Nova Scotia current report checked",
+        "max_age_seconds": 10800
+      }
+    ],
+    "collection_steps": [
+      "Refresh Nova Scotia current report"
     ]
   },
   "jsdyer/harbournow/refresh-feature.yml": {
