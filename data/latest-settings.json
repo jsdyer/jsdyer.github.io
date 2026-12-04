@@ -1,0 +1,16 @@
+{
+  "bank_series": ["V39079", "FXUSDCAD", "BD.CDN.5YR.DQ.YLD"],
+  "border_minutes": 30,
+  "airport_pair": ["CYVR", "CYHZ"],
+  "airport_names": {"CYVR": "Vancouver", "CYHZ": "Halifax"},
+  "airport_gap_c": 10,
+  "bird_count": 100,
+  "bird_zones": {
+    "west": "America/Vancouver", "east": "America/Halifax", "ab": "America/Edmonton",
+    "sk": "America/Regina", "mb": "America/Winnipeg", "on": "America/Toronto",
+    "qc": "America/Toronto", "nb": "America/Moncton", "pe": "America/Halifax",
+    "nl": "America/St_Johns", "yt": "America/Whitehorse", "nt": "America/Yellowknife",
+    "nu": "America/Iqaluit"
+  },
+  "space_captures": 3
+}

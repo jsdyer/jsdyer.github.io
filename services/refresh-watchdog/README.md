@@ -117,15 +117,15 @@ outcomes. Notice Guide and Measure Bench have no scheduled collection.
 - It recovers workflows disabled specifically for inactivity. Manually disabled workflows stay disabled.
 - It dispatches missed or failed refreshes, avoiding jobs already queued or running. It attempts at most ten dispatches per pass. Unresolved refreshes keep receiving recovery attempts at least six hours apart by default (up to four per day), without a lifetime attempt limit.
 - A successful dispatch request is **not** reported as a successful refresh. Later passes check the completed run and, where configured, the actual published data timestamp.
-- Published freshness checks use reviewed collection/check timestamps from `data/operations/freshness.json` in the hub. Old upstream observations and intentionally retained captures are not silently treated as fresh. Every scheduled data-publishing workflow has a reviewed probe; the six workflow-only exceptions are listed below. The generated `targets.json` is the current inventory.
+- Published freshness checks use reviewed collection/check timestamps from `data/operations/freshness.json` in the hub. Old upstream observations and intentionally retained captures are not silently treated as fresh. Every scheduled data-publishing workflow has a reviewed probe; the five workflow-only exceptions are listed below. The generated `targets.json` is the current inventory.
 - An optional Healthchecks-compatible heartbeat monitors watchdog execution: completing checks, requesting eligible recovery and saving the report. Collector failures and stale data stay in reports without failing this heartbeat. Without that URL, reporting is local through the JSON report and systemd journal.
 
 The separate weekly GitHub schedule guards are an immediate mitigation, not a documented exemption from GitHub's inactivity policy. This server provides the independent scheduling backstop. **Execution and publication still depend on GitHub Actions**; migrating the collectors themselves to your server would be a separate step.
 
 ## Published timestamp coverage
 
-Every scheduled data-publishing workflow has a published timestamp check.
-The remaining six jobs monitor or audit existing material and do not publish a
+Every scheduled data-publishing workflow has a published timestamp check. The catalogue refresh publishes the V2 highlights check time at `/v2/latest/status.json`.
+The remaining five jobs monitor or audit existing material and do not publish a
 source-data snapshot:
 
 | Repository | Workflow | Purpose |
@@ -134,7 +134,6 @@ source-data snapshot:
 | `donairafterdark` | `watch.yml` | Check menu sources for editorial review |
 | `jsdyer.github.io` | `canada-probes.yml` | Check Canadian source access |
 | `jsdyer.github.io` | `catalogue-audit.yml` | Audit repository and deployment integration |
-| `jsdyer.github.io` | `catalogue-freshness.yml` | Check the catalogue's published metadata |
 | `jsdyer.github.io` | `service-monitor.yml` | Monitor services |
 
 Checks use the date of a successful source retrieval or validation, including an
@@ -292,7 +291,7 @@ for verified recoveries and the two remaining hosted-download restrictions.
 
 Keep the probe mapping in `data/operations/freshness.json` current when adding or
 changing a workflow. The operations test requires a probe for every scheduled job
-except these six documented non-data jobs. This update changes probe configuration;
+except these five documented non-data jobs. This update changes probe configuration;
 the installed service loads it automatically without a runtime reinstall.
 
 The admin's [Tool outcomes report](../../docs/site-administration.md#tool-outcomes)

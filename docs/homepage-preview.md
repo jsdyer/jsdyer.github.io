@@ -19,7 +19,7 @@ The Community directory opens the public directory. The expandable topic guides 
 * The two latest Field Notes come from the existing public feed. Installable projects and their requirements come from the catalogue.
 * The top fact bar on the homepage and exhibits shares the original curated selection from `facts/discovery-ids.json`, evidence in `facts/data/` and settings in `data/tool-layout.json`. It changes on load or on request. Dismissing it lasts for the current page.
 * Both search boxes also search facts, Field Notes and community listings. The browser downloads the shared index on demand and matches locally. The tool filters and printed tool results remain independent.
-* Run the normal hub build, integration checks and browser suite before publishing. No additional refresh job is needed.
+* Run the normal hub build, integration checks and browser suite before publishing.
 
 ## Explorer sizing
 
@@ -42,6 +42,7 @@ current directory page. The searchable [site map](https://coolcode.ca/v2/site-ma
 lists the full catalogue by subject and can print a filtered list. The public
 homepage stays at its original address during the trial.
 
+* [Latest in the data](latest.md) explains how the preview selects dated developments and refreshes its separate feed.
 * [News and RSS](preview-news.md) covers the combined feed and release announcements.
 * [Canadian Webring](webring.md) uses sample stops until external sites opt in.
 * [Link to us](https://coolcode.ca/v2/link/) offers 88×31 artwork. See

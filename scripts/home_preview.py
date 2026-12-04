@@ -1,6 +1,7 @@
 """Build the portable preview directory from CoolCode's existing public catalogue."""
 from hashlib import sha256
 from directory_notes import context, read_notes, static_details
+import latest_preview
 import fraud_feature
 import update_display
 import curiosity, preview_shelves, preview_discovery, preview_features, preview_factbar
@@ -167,6 +168,8 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     preview = stage / "v2"
     asset_dir = preview / "assets"
     asset_dir.mkdir(parents=True, exist_ok=True)
+
+    page = page.replace("{{LATEST}}", latest_preview.build(root, preview, catalogue))
 
     def save_versioned(name, contents):
         stem, suffix = name.rsplit(".", 1)

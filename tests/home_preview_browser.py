@@ -31,7 +31,35 @@ def check_orbit_bookmarks(browser, base):
     assert not stale_requests, stale_requests
     context.close()
 
+def check_latest(browser, base):
+    page = browser.new_page(viewport={"width": 320, "height": 780})
+    edition = page.request.get(base + "/v2/latest/items.json").json()
+    page.clock.set_fixed_time(edition["checked"])
+    page.goto(base + "/v2/#latest")
+    page.locator('.ld-controls').wait_for()
+    assert page.locator('.ld').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
+    page.locator('.ld [data-days="1"]').click()
+    assert page.locator('.ld-all').get_attribute('href').endswith('?days=1')
+    page.locator('.ld-all').click()
+    assert page.locator('[data-days="1"]').get_attribute('aria-pressed') == 'true'
+    assert page.locator('.ld-card:visible time').evaluate_all('els => els.every(e => e.dateTime.length > 10)')
+    page.locator('[data-days="30"]').click()
+    page.fill('#ld-query', 'unlikely-search-test-0000')
+    assert not page.locator('.ld-card:visible').count()
+    page.fill('#ld-query', '')
+    count = len(edition['items'])
+    assert page.locator('.ld-card:visible').count() == min(12, count)
+    if count > 12:
+        page.locator('.ld-more').click()
+        assert page.locator('.ld-card:visible').count() == min(24, count)
+        page.goto(base + '/v2/latest/#' + edition['items'][-1]['id'])
+        assert page.locator('.ld-card:target').is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    page.context.close()
+
+
 def check_home_preview(browser, base):
+    check_latest(browser, base)
     check_visual_wheel(browser, base)
     check_tide_link(browser, base)
     check_weather(browser, base)

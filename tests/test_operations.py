@@ -21,13 +21,12 @@ class OperationsTests(unittest.TestCase):
         sync(ROOT, check=True)
 
     def test_scheduled_data_workflows_have_published_timestamp_checks(self):
-        # The six non-data jobs are explained in services/refresh-watchdog/README.md.
+        # The five non-data jobs are explained in services/refresh-watchdog/README.md.
         workflow_only = {
             'jsdyer/atlanticdial/station-schedules.yml',
             'jsdyer/donairafterdark/watch.yml',
             'jsdyer/jsdyer.github.io/canada-probes.yml',
             'jsdyer/jsdyer.github.io/catalogue-audit.yml',
-            'jsdyer/jsdyer.github.io/catalogue-freshness.yml',
             'jsdyer/jsdyer.github.io/service-monitor.yml',
         }
         generated = outputs(ROOT, self.tools, self.registry, self.overrides)

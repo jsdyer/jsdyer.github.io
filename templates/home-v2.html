@@ -23,6 +23,9 @@
   <meta name="description" content="{{META_DESCRIPTION}}">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/home.css">
+  <link rel="stylesheet" href="./assets/latest.css">
+  <script defer src="./assets/latest.js"></script>
+  <link rel="alternate" type="application/rss+xml" title="Latest in the data" href="/v2/latest/feed.xml">
   <link rel="stylesheet" href="./assets/fraud-feature.css">
   <script defer src="./assets/fraud-feature.js"></script>
   <link rel="stylesheet" href="./assets/personal.css">
@@ -61,7 +64,7 @@
     {{FACT_BAR}}
     <main id="main">
       <div class="trial-strip"><a href="/v2/link/#button-work" aria-label="Get the Under construction button" title="Get the Under construction button"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png 1x, /v2/link/buttons/work@2x.png 2x"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture></a>
-        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="/v2/news/">What’s new</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
+        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="#latest">Latest</a><a href="/v2/news/">Site news</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
       <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <a class="byline" href="#jeffrey">By Jeffrey Dyer</a> {{LAST_UPDATE}}
@@ -243,6 +246,7 @@
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
       </section>
+      {{LATEST}}
       <div class="conversation">
         <span>Work at a library, archive, parks office or municipality? If you can help bring a tool like Halifax Time Lens or Camp Calendar to your area, <a href="mailto:jeffrey@coolcode.ca?subject=A%20collection%20for%20CoolCode">tell Jeffrey about your records</a> and what you can share.</span>
         <!-- optional:forum --><span>Have a question or an idea?</span>
@@ -310,7 +314,7 @@
       <section class="retro-desk" id="around" aria-labelledby="around-title">
         <h2 id="around-title">Around CoolCode</h2>
         <div class="retro-grid">
-          <section class="retro-card"><h3>What’s new</h3>{{NEWS}}
+          <section class="retro-card"><h3>Site news</h3>{{NEWS}}
             <div class="retro-links"><a href="/v2/news/">All updates →</a><a class="rss-chip" href="/v2/news/feed.xml">RSS</a></div>
           </section>
           <section class="retro-card weekly"><h3>Site of the week</h3><small id="week-date">A new pick every Monday</small>

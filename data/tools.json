@@ -12241,7 +12241,12 @@
       "DriveBC",
       "British Columbia",
       "incidents",
-      "history"
+      "history",
+      "Manitoba",
+      "Ontario",
+      "511",
+      "construction",
+      "road closures"
     ],
     "icon": "route",
     "url": "/roadpulse/",
@@ -12254,7 +12259,7 @@
       "cadence": "Every 6 hours",
       "probes": [
         {
-          "label": "Data retrieved",
+          "label": "British Columbia capture",
           "url": "https://coolcode.ca/roadpulse/data/index.json",
           "path": [
             "captures",
@@ -12262,7 +12267,56 @@
             "capturedAt"
           ],
           "precision": "minute",
-          "value": "2026-12-04 20:57 UTC"
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "count"
+            ],
+            "unit": "reports"
+          },
+          "value": "2026-12-04 21:30 UTC",
+          "count": 370
+        },
+        {
+          "label": "Manitoba capture",
+          "url": "https://coolcode.ca/roadpulse/data/mb/index.json",
+          "path": [
+            "captures",
+            0,
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "count"
+            ],
+            "unit": "reports"
+          },
+          "value": "2026-12-04 21:30 UTC",
+          "count": 95
+        },
+        {
+          "label": "Ontario capture",
+          "url": "https://coolcode.ca/roadpulse/data/on/index.json",
+          "path": [
+            "captures",
+            0,
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "count"
+            ],
+            "unit": "reports"
+          },
+          "value": "2026-12-04 21:30 UTC",
+          "count": 101
         }
       ]
     },
@@ -12270,7 +12324,18 @@
     "readme": {
       "note": "Choose British Columbia, Manitoba or Ontario. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-10 in Manitoba or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Manitoba and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately."
     },
-    "task_label": "BC Road Closures, Construction and Reopening History"
+    "task_label": "Road Reports in British Columbia, Manitoba and Ontario",
+    "use_cases": [
+      {
+        "path": "manitoba/",
+        "title": "Compare Manitoba 511 road reports"
+      },
+      {
+        "path": "ontario/",
+        "title": "Explore Ontario 511 road events and construction"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "riverpulse",
@@ -12365,7 +12430,9 @@
       "availability",
       "history",
       "Toronto",
-      "Montréal"
+      "Montréal",
+      "Hamilton",
+      "Canada"
     ],
     "icon": "bike",
     "url": "/dockdiary/",
@@ -12405,7 +12472,25 @@
     "result_directory": {
       "path": "cities/",
       "title": "Bike-share station availability by Canadian city"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "cities/hamilton/",
+        "title": "Hamilton bike-share stations and return spaces"
+      },
+      {
+        "path": "cities/montreal/",
+        "title": "Montréal bike-share stations and return spaces"
+      },
+      {
+        "path": "cities/toronto/",
+        "title": "Toronto bike-share stations and return spaces"
+      },
+      {
+        "path": "cities/vancouver/",
+        "title": "Vancouver bike-share stations and return spaces"
+      }
+    ]
   },
   {
     "id": "buoybench",
@@ -20789,6 +20874,18 @@
     "task_label": "Federal travel and hospitality expense disclosures",
     "use_cases": [
       {
+        "path": "results/space-agency-travel-2025/",
+        "title": "Canadian Space Agency travel in 2025"
+      },
+      {
+        "path": "results/parks-canada-hospitality-2025/",
+        "title": "Parks Canada hospitality in 2025"
+      },
+      {
+        "path": "results/global-affairs-travel-2025/",
+        "title": "Global Affairs travel in 2025"
+      },
+      {
         "path": "results/atlantic-agency-travel-2025/",
         "title": "Atlantic Canada Opportunities Agency travel in 2025"
       },
@@ -20801,14 +20898,17 @@
   {
     "id": "sunshineledger",
     "title": "Sunshine Ledger",
-    "description": "Explore disclosed public-sector salaries by job title in Ontario and British Columbia, or by Ontario employer.",
+    "description": "Follow public pay disclosures in Ontario, British Columbia, Alberta and Manitoba. Explore yearly medians and counts by job title, employer or ministry.",
     "category": "disclosures",
     "tags": [
       "salaries",
       "public accounts",
       "Ontario",
       "British Columbia",
-      "disclosure"
+      "disclosure",
+      "Alberta",
+      "Manitoba",
+      "compensation"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/sunshineledger/",
@@ -20817,7 +20917,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Ontario public sector salary disclosures and British Columbia’s Consolidated Revenue Fund employee salary schedules.",
+      "detail": "Ontario salary paid, B.C. provincial gross salary, Alberta government base salary and Manitoba total compensation. Thresholds and reporting periods differ.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -20832,8 +20932,8 @@
             ],
             "unit": "disclosure rows across editions"
           },
-          "value": "2026-12-01",
-          "count": 2097006
+          "value": "2026-12-04",
+          "count": 2357337
         }
       ]
     },
@@ -20843,10 +20943,22 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the exact job title across several annual disclosures, or switch to an Ontario employer. The initial example shows Ontario registered nurse titles. British Columbia’s schedule uses the fiscal year ended March 31 and a $75,000 threshold. Ontario uses the calendar year and $100,000. Counts are published rows, and median pay covers only those rows. An absent group may have fewer than five disclosures or a different published label."
+      "note": "Try an Alberta Crown Prosecutor, a Manitoba teacher, a B.C. child protection worker or an Ontario nurse. Each small chart follows one exact label across editions. Open the line for annual dollar amounts, disclosure counts and source links. Switch the chart to disclosed rows to see how much the group changed in size. Each line has its own scale. A gap means the group is unavailable or below the five-row minimum. Medians describe the disclosed rows only. Different thresholds, periods and pay definitions make provincial rankings misleading. Manitoba separates calendar and fiscal reports."
     },
-    "task_label": "Ontario and B.C. public salary disclosures",
+    "task_label": "Public Pay Disclosures in Ontario, B.C., Alberta and Manitoba",
     "use_cases": [
+      {
+        "path": "results/alberta-crown-prosecutor/",
+        "title": "Alberta Crown Prosecutor salary disclosures"
+      },
+      {
+        "path": "results/manitoba-teacher/",
+        "title": "Manitoba teacher compensation disclosures"
+      },
+      {
+        "path": "results/manitoba-hydro/",
+        "title": "Manitoba Hydro compensation disclosures"
+      },
       {
         "path": "results/ontario-registered-nurse/",
         "title": "Registered Nurse salary disclosures in Ontario"
@@ -21254,9 +21366,13 @@
       "note": "Open Deadlines that moved to see the earlier and later closing times for the same notice reference. Browse buyers, request types or delivery regions without typing. The publication filter looks backward from the selected date and the closing window looks forward. Both include the selected day in the file’s fixed UTC−05:00 time. Check the buyer’s latest posting before submitting."
     },
     "sync_manifest": true,
-    "task_label": "Search Open Federal Tenders in Canada",
+    "task_label": "Federal Tenders, Buyers and Closing Date Changes",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "explore/",
+        "title": "Browse buyers, regions and changed tender deadlines"
+      },
       {
         "path": "delivery-regions/",
         "title": "Find federal tenders by delivery region"

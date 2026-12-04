@@ -2372,9 +2372,34 @@
           0,
           "capturedAt"
         ],
-        "label": "Data retrieved",
+        "label": "British Columbia capture",
+        "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/roadpulse/data/mb/index.json",
+        "json_path": [
+          "captures",
+          0,
+          "capturedAt"
+        ],
+        "label": "Manitoba capture",
+        "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/roadpulse/data/on/index.json",
+        "json_path": [
+          "captures",
+          0,
+          "capturedAt"
+        ],
+        "label": "Ontario capture",
         "precision": "timestamp"
       }
+    ],
+    "collection_steps": [
+      "Collect complete DriveBC observations",
+      "Collect Manitoba 511 observations",
+      "Collect Ontario 511 observations"
     ]
   },
   "jsdyer/routemirror/refresh.yml": {
@@ -3960,7 +3985,7 @@
           "checked_at"
         ],
         "precision": "timestamp",
-        "label": "Ontario and British Columbia salary editions checked",
+        "label": "Ontario, British Columbia, Alberta and Manitoba salary editions checked",
         "max_age_seconds": 3888000
       }
     ]
@@ -4334,6 +4359,19 @@
   "jsdyer/atlanticdial/station-schedules.yml": {
     "collection_steps": [
       "Run python3 scripts/check_stations.py"
+    ]
+  },
+  "jsdyer/jsdyer.github.io/catalogue-freshness.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/v2/latest/status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Public highlights checked",
+        "max_age_seconds": 64800
+      }
     ]
   }
 }
