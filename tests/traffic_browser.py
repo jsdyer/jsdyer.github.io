@@ -1,0 +1,51 @@
+"""Traffic fixtures keep rolling minutes separate from earlier daily totals."""
+from datetime import date, timedelta
+from urllib.parse import parse_qs, urlsplit
+
+from playwright.sync_api import expect
+
+
+def metrics_fixture(url):
+    query = parse_qs(urlsplit(url).query)
+    lineup = {"experiment": "test", "variant": "a", "impressions": 4, "clicks": 1}
+    payload = {"tools": [{"tool": "nightfinder", "views": 3}, {"tool": "atip", "views": 1},
+                         {"tool": "site", "views": 6}], "openReports": 0,
+               "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
+    if "hours" in query:
+        hours = int(query["hours"][0])
+        return {**payload, "hours": hours, "from": f"2026-11-{19-hours//24}T13:15:00.000Z",
+                "through": "2026-11-19T13:15:00.000Z", "available_from": "2026-11-18T18:45:00.000Z",
+                "hourly": [{"slot": hours-1, "views": 10}]}
+    through = date(2026, 11, 19)
+    if "months" in query:
+        assert query == {"months": ["3"]}
+        payload["months"] = 3
+        start = date(2026, 8, 20)
+    else:
+        start = through - timedelta(days=int(query["days"][0])-1)
+    return {**payload, "days": (through-start).days+1, "from": start.isoformat(), "through": through.isoformat(),
+            "available_from": "2026-10-01", "daily": [{"day": through.isoformat(), "views": 10}]}
+
+
+def check_periods(page):
+    period = page.get_by_label("Reporting period")
+    for hours in (24, 48):
+        period.select_option(f"{hours}h")
+        expect(page.locator("#traffic-window")).to_contain_text(f"Last {hours} hours")
+        expect(page.locator("#traffic-window")).to_contain_text("Partial coverage")
+        page.get_by_text("Hourly pageviews ·", exact=False).click()
+        chart = page.get_by_role("table", name="Hourly recorded pageviews")
+        expect(chart.locator("tbody tr")).to_have_count(hours)
+        assert "—" in chart.locator("tbody tr").first.inner_text()
+        assert "18:15 (partial)" in chart.inner_text()
+        assert chart.locator("meter").last.evaluate("bar => bar.value") == 10
+    period.select_option("3m")
+    expect(page.locator("#traffic-window")).to_contain_text("2026-08-20 through 2026-11-19")
+    expect(page.locator("#traffic-window")).to_contain_text("Counts begin 2026-10-01")
+    page.get_by_text("Daily pageviews ·", exact=False).click()
+    chart = page.get_by_role("table", name="Daily recorded pageviews")
+    expect(chart.locator("tbody tr")).to_have_count(92)
+    assert "—" in chart.locator("tbody tr").first.inner_text()
+    assert chart.locator("meter").count() == 50
+    period.select_option("7")
+    expect(page.locator("#traffic-window")).to_contain_text("2026-11-13 through 2026-11-19")

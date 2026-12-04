@@ -2,7 +2,6 @@
 .byline:hover { text-decoration:underline }
 .personal,.bench-card { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.4rem,4vw,4rem); padding:1.65rem 0; border-top:1px solid var(--rule); scroll-margin-top:1rem }
 .bench-card time { font:.8rem var(--mono); color:var(--muted) }
-.notebook-by img { border-radius:50%; border:1px solid var(--rule) }
 .personal h2,.bench-card h2 { font:650 1.38rem/1.2 var(--body); letter-spacing:-.035em; margin:0 0 .55rem }
 .personal p,.bench-card p { margin:.45rem 0; max-width:60ch; line-height:1.55 }
 .personal-links,.personal summary { font-weight:620 }

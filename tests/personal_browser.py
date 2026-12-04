@@ -23,6 +23,7 @@ def check_personal(browser, base):
         for route in ("", "workbench/", "thanks/", "detours/", "fact-postcards/"):
             page.goto(base + "/v2/" + route)
             assert "noindex" in page.get_attribute('meta[name=robots]', 'content')
+            assert not page.locator('img[src*="jeffrey"], .notebook-by img').count()
             for mode in ("dark", "classic", "light"):
                 page.locator(f'.mode-picker button[value="{mode}"]').click()
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, mode)

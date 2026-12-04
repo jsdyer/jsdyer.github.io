@@ -30,7 +30,7 @@ def check_outcomes(browser, base, screenshots):
         page=context.new_page();errors=[];page.on('pageerror',lambda error:errors.append(str(error)))
         # The dispatch may fall back to the browser clock when CORS hides the Date header.
         page.clock.set_fixed_time(now)
-        context.route('**/admin/sign-in.mjs',lambda route:route.fulfill(content_type='text/javascript',body='''
+        context.route('**/admin/sign-in.mjs*',lambda route:route.fulfill(content_type='text/javascript',body='''
           import {initializeOutcomes} from './tool-outcomes.mjs';
           document.getElementById('gate').hidden=true;
           const root=document.getElementById('dashboard');
@@ -59,6 +59,7 @@ def check_outcomes(browser, base, screenshots):
         expect(page.locator('#outcomes-body')).to_contain_text('270,514')
         expect(page.locator('#outcomes-body')).to_contain_text('Independent HTTPS source check completed 2026-11-25 11:45:00 UTC')
         expect(page.locator('#outcomes-body')).to_contain_text('after the failed hosted collection step (2026-11-25 11:40:00 UTC)')
+        page.get_by_text('Dates, counts and evidence',exact=True).click()
         expect(page.get_by_role('link',name='Matching saved manifest')).to_have_attribute('href','https://github.com/jsdyer/lobbytrail/blob/'+'a'*40+'/data/seed/manifest.json')
         receipt=row['output']['federal_export_receipt']
         receipt['checked_at']='2026-11-25T11:35:00Z'

@@ -43,12 +43,12 @@ function inspectionRoute(url) {
   if(report)query.id=p('id',/^\d{1,12}$/);else if(url.searchParams.has('id'))apiThrow(400,'invalid_parameter','Search does not accept an ID.');
   return {target:new URL('https://novascotia.ca/nse/food-protection/reports/Request.aspx'),cacheKey:'inspection-v2|'+JSON.stringify(query),group:'inspection',window:86400000,maximum:1500,ttl:300,limit:2000000,timeout:30000,inspection:true,inspectionQuery:query};
 }
-async function inspectionUpstream(plan) {
+async function inspectionUpstream(plan,readSource=fetch) {
   const signal=AbortSignal.timeout(plan.timeout),jar=new Map();
   async function read(url,body){
     const headers={'Accept':'text/html','User-Agent':apiUA};if(jar.size)headers.Cookie=[...jar].map(([k,v])=>k+'='+v).join('; ');
     if(body)headers['Content-Type']='application/x-www-form-urlencoded';
-    const response=await fetch(url,{method:body?'POST':'GET',body:body?.toString(),headers,redirect:'manual',signal});
+    const response=await readSource(url,{method:body?'POST':'GET',body:body?.toString(),headers,redirect:'manual',signal});
     if(!response.ok){await response.body?.cancel();apiThrow(502,'inspection_source_unavailable','The provincial inspection search is unavailable. Open the official source or try again later.');}
     // Anonymous ASP.NET session cookies never leave this one source request chain.
     const cookie=response.headers.get('Set-Cookie')||'';

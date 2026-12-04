@@ -1,0 +1,47 @@
+/* Keep the four sources distinct. A single outage can affect more than one. */
+#dashboard { overflow-wrap:anywhere }
+main:has(#dashboard) h1 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:1rem }
+.desk-heading { display:flex; justify-content:space-between; gap:.7rem; align-items:center; flex-wrap:wrap }
+.desk-heading :is(h2,p) { margin:0 }
+#sign-out { background:transparent; color:#254b3e }
+#attention { margin:.8rem 0 1rem; padding:1rem clamp(.85rem,2vw,1.5rem) }
+#attention-status { font-weight:650 }
+#attention-list { list-style:none; padding:0; margin:.75rem 0 }
+#attention-list li { display:grid; align-items:start; grid-template-columns:8rem minmax(0,1fr) auto; gap:.15rem .9rem; padding:.75rem 0; border-top:1px solid #ced8d1 }
+#attention-list li:last-child { border-bottom:1px solid #ced8d1 }
+#attention-list strong { display:inline-block; justify-self:start; border-radius:.25rem; padding:.15rem .55rem; font-size:.9rem; background:#e5ebe8; color:#354942 }
+#attention-list [data-level="urgent"] strong { background:#f9e0d6; color:#812e15 }
+#attention-list [data-level="review"] strong { background:#ffeec6; color:#664613 }
+#attention-list [data-level="quiet"] strong { background:#e3f0e7; color:#1e5739 }
+#attention-list span { white-space:pre-line }
+#attention-list b { display:block }
+#attention-list small, .desk-note { display:block; color:#4b6157; font-size:.9rem }
+#attention-list a { font-weight:600; padding:.15rem 0 }
+#attention .desk-note { margin:0; max-width:none }
+#dashboard nav { gap:.35rem 1rem; margin-bottom:1.5rem }
+#dashboard > section:has(>details:first-child) { margin:.6rem 0; padding:0 clamp(.9rem,2vw,1.45rem) }
+#dashboard > h2 { margin-top:1.65rem; font-size:1.2rem }
+#dashboard > section > details:first-child { margin:0 }
+#dashboard > section > details:first-child > summary { padding:.95rem 0; font-size:1.08rem }
+#dashboard summary small { font-size:.95rem; font-weight:400; margin-left:.5rem; color:#4b6157 }
+#dashboard > section > details[open]:first-child { padding-bottom:1.2rem }
+#dashboard :is(section,summary,h2) { scroll-margin-top:.7rem }
+#new-build { background:#fff5d6; border-left:.25rem solid #8b6015; padding:.7rem }
+@media(max-width:44rem) {
+  #attention-list li { grid-template-columns:minmax(0,1fr); gap:.35rem }
+  #dashboard summary small { display:block; margin:.2rem 0 0 1.15rem }
+  #dashboard .stats-toolbar label { min-width:0; max-width:100% }
+  #dashboard .stats-toolbar :is(select,input) { display:block }
+}
+#outcomes-body tr[data-status="attention"] td:first-of-type strong { color:#812e15 }
+#outcomes-body tr[data-status="limited"] td:first-of-type strong { color:#664613 }
+#outcomes-body td p, #outcomes-body th p { margin:.35rem 0 }
+#outcomes-body th p { font-weight:400; font-size:.9rem }
+@media(max-width:44rem) {
+  #outcomes-body table { overflow:visible }
+  #outcomes-body thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  #outcomes-body :is(caption,tbody,tr,td,th) { display:block }
+  #outcomes-body tbody tr { border-top:1px solid #aebdb3; padding:.65rem 0 }
+  #outcomes-body tbody :is(th,td) { border:0; padding:.35rem 0 }
+  #outcomes-body tbody th { font-size:1.1rem }
+}

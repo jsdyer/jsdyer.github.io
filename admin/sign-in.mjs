@@ -1,4 +1,26 @@
 import { getMetrics } from './stats.mjs';
+import { openSection } from './overview.mjs';
+
+// A tab can stay open across releases. Offer a fresh document without
+// discarding a visitor report, imported CSV or an unsaved lineup.
+async function checkEdition() {
+  const edition=document.querySelector('meta[name="admin-build"]')?.content;
+  if (!edition || edition==='local') return;
+  try {
+    const response=await fetch('./version.json?check='+Date.now(),{
+      cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(8000)
+    });
+    if (!response.ok) return;
+    const {version}=await response.json();
+    if (!/^[a-f0-9]{16}$/.test(version) || version===edition) return;
+    const next=new URL(location.href);
+    next.search='?v='+version;
+    document.getElementById('new-build-link').href=next.href;
+    document.getElementById('new-build').hidden=false;
+  } catch { /* An unavailable edition hint must not block sign-in. */ }
+}
+checkEdition();
+window.addEventListener('pageshow', event=>{if(event.persisted)checkEdition();});
 
 const gate = document.getElementById('gate');
 const form = document.getElementById('sign-in');
@@ -52,10 +74,8 @@ form.addEventListener('submit', async event => {
     signOut.addEventListener('click', () => { lock(); tokenInput.focus(); });
     gate.hidden = true;
     dashboard.hidden = false;
-    const target = location.hash === '#errors' ? 'errors-panel' :
-      location.hash === '#services' ? 'service-panel' : null;
-    if (target) document.getElementById(target).querySelector('summary').focus();
-    else signOut.focus();
+    document.getElementById('refresh-overview').addEventListener('click',checkEdition);
+    if (!openSection(location.hash)) document.getElementById('overview').focus({preventScroll:true});
   } catch (error) {
     if (current !== session) return;
     lock(error.message || 'Sign-in failed. Try again.');

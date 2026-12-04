@@ -36,11 +36,21 @@ not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
 
+## Traffic periods
+
+Owner-only GET `/admin/stats` accepts one of `days=1|7|14|28|30|90|180|365` (default 7), `months=3` or `hours=24|48`. Daily ranges include today in UTC. The three-month start is three calendar months before tomorrow, clamped to a valid date. Daily totals keep their existing schema and history.
+
+Rolling windows cover completed UTC minutes, from the inclusive `from` timestamp up to the exclusive `through` timestamp. The trend uses 60-minute slots starting at `from`. `available_from` gives the first observed date or minute for the selected resolution, or null before counts exist. A late start means partial coverage. Never apportion earlier daily counts across hours.
+
+The first measured event or rolling report creates `count_minutes` and the single-row `count_coverage` marker in the existing D1 binding. Each accepted event increments both daily and minute aggregates in one transaction. Only minute totals within 48 hours plus the current minute are kept on the next event or rolling read. The dimensions match the daily counter. Neither table adds a visitor identifier. Deploy the generated Worker before publishing the new admin controls, then compare a rolling report and a daily report. Run `node --test tests/cloudflare-{traffic,visitor}.test.mjs` from the root.
+
 ## Private API error log
 
 [Live errors](https://coolcode.ca/admin/#errors) reads owner-only GET `/admin/errors?days=7`. Windows include today and span 1, 7 or 30 UTC dates. The response lists up to 250 groups, newest failure first, with a truncation flag. Each group contains the fixed route, status, safe reason, count, first and last failure minutes and latest successful response minute for that route within the window.
 
 The Worker creates D1 table `api_outcomes` on demand. It counts 5xx, recognized shared 429 limits and explicit upstream newspaper access refusals. Invalid inputs, individual throttles and ordinary misses are excluded. Successful responses update a minute marker, including cached answers. Scheduled probes also count. No queries, request bodies, client identifiers or raw provider messages enter this table. Rows older than the current 30 UTC dates are pruned on a monitored write or review. Background logging is best effort. A failure before the handler runs or while D1 is unavailable may leave no record.
+
+Owner-only POST `/admin/errors` runs the Inspection Trail parser against a fixed incomplete response. It contacts no external source and cannot alter the visitor cache. A successful test returns a receipt for the expected 502. The GET report includes a separate `tests` list from `api_error_tests`. Keep this history independently of the 30-day visitor window. Records contain a random test ID, environment, route, status, fixed reason and times. The first entry was imported from the [local replay](../../docs/inspection-trail-replay.md) using its actual report times. Tests never count as visitor incidents.
 
 For a new public adapter, review the fixed path in `monitoredRoutes` and safe reasons in the template. Update the [inventory](../../docs/live-dependency-inventory.md), add a [scheduled example](../../docs/external-checks.md) where useful, regenerate and deploy as above. Run `node --test tests/cloudflare-outcomes.test.mjs` from the repository root. Verify an ordinary public lookup and the private panel. Never trigger a real outage to test logging.
 

@@ -81,12 +81,14 @@ export function renderOutcome(row) {
   if (row.execution.error) execution.append(node('p','Could not inspect workflow: ' + readable(row.execution.error)));
   for (const step of row.execution.failed_steps || []) execution.append(node('p','Failed step: '+step));
   addRun(execution,'Latest run',row.execution.latest,row.repo);
-  addRun(execution,'Scheduled/manual run',row.execution.latest_refresh,row.repo);
-  if(row.execution.latest_step_check)execution.append(node('p',(row.output.status==='not_configured'?'Check steps in latest run: ':'Source collection in latest run: ')+readable(row.execution.latest_step_check.status)));
-  if(row.execution.latest_collection && row.execution.latest_collection.id !== row.execution.latest_refresh?.id)addRun(execution,row.output.status==='not_configured'?'Verified check steps':'Verified collection steps',row.execution.latest_collection,row.repo);
+  const extra=node('details');extra.append(node('summary','Run details'));
+  addRun(extra,'Scheduled/manual run',row.execution.latest_refresh,row.repo);
+  if(row.execution.latest_step_check)extra.append(node('p',(row.output.status==='not_configured'?'Check steps in latest run: ':'Source collection in latest run: ')+readable(row.execution.latest_step_check.status)));
+  if(row.execution.latest_collection && row.execution.latest_collection.id !== row.execution.latest_refresh?.id)addRun(extra,row.output.status==='not_configured'?'Verified check steps':'Verified collection steps',row.execution.latest_collection,row.repo);
   const unreadable=row.execution.unreadable_step_run;
-  if(unreadable && unreadable.id!==row.execution.latest?.id && unreadable.id!==row.execution.latest_refresh?.id)addRun(execution,'Run with unreadable check steps',unreadable,row.repo);
-  if(row.observed_at)execution.append(node('p','Workflow checked '+time(row.observed_at)));
+  if(unreadable && unreadable.id!==row.execution.latest?.id && unreadable.id!==row.execution.latest_refresh?.id)addRun(extra,'Run with unreadable check steps',unreadable,row.repo);
+  if(row.observed_at)extra.append(node('p','Workflow checked '+time(row.observed_at)));
+  if(extra.children.length>1)execution.append(extra);
   if (row.execution.due_unobserved) execution.append(node('p','No '+(row.output.status==='not_configured'?'':'scheduled/manual ')+'run observed after due time ' + time(row.execution.due_at)));
   const output=node('td'); output.append(node('strong',outputs[row.output.status]));
   if (row.output.note) output.append(node('p',row.output.note));
@@ -107,9 +109,19 @@ export function renderOutcome(row) {
   else if (row.output.run_alignment==='at_or_after_start') output.append(node('p','Published check is at or after the '+(row.execution.collection_started_at?'verified collection step’s':'successful run’s')+' start; this is timestamp evidence, not a download receipt.'));
   for (const count of row.counts) output.append(node('p',count.error ? count.label + ': count unavailable' : count.label + ': ' + count.value.toLocaleString('en-CA') + ' ' + count.unit + (count.read_at ? ' · read ' + time(count.read_at) : '')));
   addFederalReceipt(output,row);
+  if(output.children.length>1) {
+    const evidence=node('details');
+    evidence.append(node('summary','Dates, counts and evidence'),...Array.from(output.children).slice(1));
+    output.append(evidence);
+  }
   const result=node('td'); result.append(node('strong',statuses[row.status]));
   for (const reason of row.reasons) result.append(node('p',reason));
-  tr.append(tool,execution,output,result);
+  const receipt=row.output.federal_export_receipt;
+  if(row.repo==='jsdyer/lobbytrail' && receipt?.status==='verified' && receipt.method==='independent-https' && Number.isFinite(Date.parse(receipt.checked_at))) {
+    result.append(node('p','Independent download verified '+time(receipt.checked_at)+'. The GitHub runner is checked separately.'));
+  }
+  tr.dataset.status=row.status;
+  tr.append(tool,result,execution,output);
   return tr;
 }
 
@@ -179,14 +191,13 @@ export async function loadOutcomeReport(session, signal, fetcher=fetch) {
   return validateReport(await response.json());
 }
 
-export function initializeOutcomes(session) {
+export function initializeOutcomes(session,notify=()=>{}) {
   // Use the session only for fixed GitHub API URLs, including public-report reads.
   const sessionSignal=session.signal;
   const panel=document.getElementById('outcomes-panel'), root=document.getElementById('outcomes-body');
   document.querySelectorAll('a[href="#outcomes"]').forEach(a=>a.addEventListener('click',()=>{panel.open=true;}));
-  let initialized=false;
-  panel.addEventListener('toggle',()=>{if(panel.open&&!initialized){initialized=true;setup();}});
   if(location.hash==='#outcomes')panel.open=true;
+  return setup();
   function setup() {
     const toolbar=node('div');toolbar.className='stats-toolbar';
     const label=node('label','Results '), filter=node('select');filter.setAttribute('aria-label','Outcome results');
@@ -201,19 +212,25 @@ export function initializeOutcomes(session) {
     links.append(link('Download report JSON',reportUrl),' · ',link('Observation runs',observationRuns));
     const permissions=node('p','Check GitHub now needs Actions: Read and write on jsdyer/jsdyer.github.io for the token used to unlock this admin. Viewing the saved report does not. ');
     permissions.append(link('Edit fine-grained token permissions','https://github.com/settings/personal-access-tokens'),' · ',link('Run the check on GitHub',observationRuns));
-    root.replaceChildren(toolbar,permissions,status,requested,content,history,links);
+    const help=node('details');help.append(node('summary','Permissions for requesting a new check'),permissions);
+    root.replaceChildren(toolbar,status,requested,content,history,links,help);
     let report,request,timer,requestedAt,deadline,downloadUrl;
-    const ageTimer=setInterval(()=>{if(panel.open && !refresh.disabled)render();},60000);
+    const ageTimer=setInterval(()=>{if(panel.open && !refresh.disabled)describeReport();},60000);
     sessionSignal.addEventListener('abort',()=>{clearTimeout(timer);clearInterval(ageTimer);request?.abort();if(downloadUrl)URL.revokeObjectURL(downloadUrl);},{once:true});
-    function render() {
+    function describeReport() {
       if(!report)return;
       const summary=Object.entries(statuses).map(([key,label])=>report.rows.filter(r=>r.status===key).length+' '+label.toLowerCase()).join(' · ');
       status.textContent=snapshotDescription(report)+' '+summary;
+    }
+    function render() {
+      if(!report)return;
+      describeReport();
       const rows=matchingOutcomes(report.rows,filter.value,search.value);
+      if(filter.value==='review')rows.sort((a,b)=>Number(b.status==='attention')-Number(a.status==='attention'));
       content.replaceChildren();
       if(!rows.length){content.append(node('p','No workflows match this filter.'));return;}
       const table=node('table');table.tabIndex=0;table.setAttribute('aria-label','Workflow and published-output comparison');table.append(node('caption',rows.length+(rows.length===1?' workflow':' workflows')+' · Results observed at the report time'));
-      const head=node('thead'),headers=node('tr');for(const text of ['Tool','Workflow execution','Published output evidence','Result']){const th=node('th',text);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
+      const head=node('thead'),headers=node('tr');for(const text of ['Tool','Result','Workflow execution','Published output evidence']){const th=node('th',text);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
       const body=node('tbody');for(const row of rows)body.append(renderOutcome(row));table.append(body);content.append(table);
     }
     async function load() {
@@ -221,7 +238,7 @@ export function initializeOutcomes(session) {
       const signal=AbortSignal.any([request.signal,sessionSignal,AbortSignal.timeout(20000)]);
       refresh.disabled=true;status.textContent='Loading the latest saved outcome report…';
       try {
-        const next=await loadOutcomeReport(session,signal);if(signal.aborted)return;report=next;
+        const next=await loadOutcomeReport(session,signal);if(signal.aborted)return;report=next;notify(report);
         if(downloadUrl)URL.revokeObjectURL(downloadUrl);
         downloadUrl=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
         const download=links.querySelector('a');download.href=downloadUrl;download.download='coolcode-collector-outcomes.json';
@@ -230,7 +247,7 @@ export function initializeOutcomes(session) {
           requested.textContent='A fresh check has finished. The table now shows the new saved report.';
           requestedAt=undefined;clearTimeout(timer);check.disabled=false;
         }
-      } catch(error) {if(!signal.aborted || error.name==='TimeoutError'){content.replaceChildren();history.replaceChildren();report=null;status.textContent=error.name==='TimeoutError'?'Outcome report request timed out; retry or open the observation runs.':error.message;}}
+      } catch(error) {if(!signal.aborted || error.name==='TimeoutError'){content.replaceChildren();history.replaceChildren();report=null;notify(null);status.textContent=error.name==='TimeoutError'?'Outcome report request timed out; retry or open the observation runs.':error.message;}}
       finally {if(!sessionSignal.aborted)refresh.disabled=false;}
     }
     async function poll() {
@@ -247,6 +264,9 @@ export function initializeOutcomes(session) {
         timer=setTimeout(poll,20000);
       } catch(error) {if(!sessionSignal.aborted){requested.textContent=error.message;check.disabled=false;}}
     });
-    filter.addEventListener('change',render);search.addEventListener('input',render);refresh.addEventListener('click',load);load();
+    filter.addEventListener('change',render);search.addEventListener('input',render);refresh.addEventListener('click',load);
+    document.querySelector('[data-source="outcomes"]')?.addEventListener('click',()=>{filter.value='review';search.value='';render();});
+    load();
+    return load;
   }
 }

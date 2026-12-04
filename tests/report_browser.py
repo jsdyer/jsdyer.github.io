@@ -56,7 +56,7 @@ def check_report(browser, url):
 
 
 def check_admin_traffic(browser, url):
-    """Exercise both reporting periods with private statistics served locally."""
+    """Exercise daily and rolling reporting periods with private statistics served locally."""
     page = browser.new_page()
     try:
         # Use a dedicated HTTPS origin so the test never reaches the collector.
@@ -75,18 +75,19 @@ def check_admin_traffic(browser, url):
                 route.fulfill(status=401, headers=headers, json={"error": "Access denied"})
                 return
             if "/admin/stats?" in route.request.url:
-                days = 28 if route.request.url.endswith("days=28") else 7
-                lineup = {"experiment": "test", "variant": "a", "impressions": 4, "clicks": 1}
-                payload = {"days": days, "through": "2026-11-19",
-                           "tools": [{"tool": "nightfinder", "views": 3}, {"tool": "atip", "views": 1},
-                                     {"tool": "site", "views": 6}],
-                           "daily": [{"day": "2026-11-19", "views": 10}],
-                           "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
+                from traffic_browser import metrics_fixture
+                payload = metrics_fixture(route.request.url)
             else:
                 payload = {"reports": []}
             route.fulfill(json=payload, headers=headers)
 
         page.route("https://collector.test/**", collector)
+        from admin_errors_browser import exercise_errors, mock_samples, mock_errors
+        sample_requests = []
+        samples = mock_samples(page, sample_requests)
+        calls = mock_errors(page)
+        page.route("https://api.github.com/repos/jsdyer/jsdyer.github.io/contents/collector-outcomes.json?**",
+                   lambda route: route.fulfill(status=503,headers={"Access-Control-Allow-Origin":"*"}))
         page.goto(url + "/admin/")
         key = page.get_by_label("Owner GitHub token")
         unlock = page.get_by_role("button", name="Unlock admin")
@@ -98,11 +99,8 @@ def check_admin_traffic(browser, url):
         assert len(requests) == 1 and "/admin/stats?" in requests[0]
         key.fill("test-credential")
         unlock.click()
-        page.get_by_text("Private reports loaded.").wait_for()
-        from admin_errors_browser import exercise_errors, mock_samples
-        sample_requests = []
-        samples = mock_samples(page, sample_requests)
-        exercise_errors(page, requests, sample_requests)
+        page.get_by_text("Private reports loaded.").wait_for(state="attached")
+        exercise_errors(page, calls, sample_requests)
         # Monitor requests are public. Only the normal owner routes receive a key.
         public_headers = {"Access-Control-Allow-Origin": "*"}
         def public_probe(route):
@@ -193,6 +191,7 @@ def check_admin_traffic(browser, url):
             page.get_by_label("Project", exact=True).select_option("nightfinder")
         page.wait_for_function("document.querySelector('#activity-body [role=status]').textContent.startsWith('Page 1')")
         assert any("/nightfinder/actions/runs" in u for u in history_urls)
+        page.get_by_role("link", name="Stats & reports", exact=True).first.click()
         genre_table = page.get_by_role("table", name="Usage by catalogue genre · 7 days")
         assert "Nightfinder" in genre_table.inner_text()
         panel = page.get_by_text("Compare tool opens with GitHub interest", exact=True)
@@ -225,6 +224,8 @@ def check_admin_traffic(browser, url):
         assert "25%" in page.get_by_role("table", name="Featured tool performance").inner_text()
         page.get_by_label("Reporting period").select_option("28")
         page.wait_for_function("document.querySelectorAll('meter').length === 28")
+        from traffic_browser import check_periods
+        check_periods(page)
         # Publishing uses the same session. GitHub can decline writes for a read-only key.
         import base64
         from pathlib import Path
@@ -243,6 +244,7 @@ def check_admin_traffic(browser, url):
                 route.fulfill(status=403, json={}, headers=headers)
 
         page.route("https://api.github.com/repos/jsdyer/jsdyer.github.io/contents/data/featured.json*", github)
+        page.get_by_role("link", name="Featured tools", exact=True).click()
         mode = page.locator("#mode")
         mode.select_option("ab" if mode.input_value() == "fixed" else "fixed")
         page.get_by_role("button", name="Publish featured tools").click()
@@ -252,7 +254,7 @@ def check_admin_traffic(browser, url):
         assert key.is_visible() and page.locator("#lineup").count() == 0
         key.fill("test-credential")
         unlock.click()
-        page.get_by_text("Private reports loaded.").wait_for()
+        page.get_by_text("Private reports loaded.").wait_for(state="attached")
         page.reload()
         assert key.is_visible() and key.input_value() == ""
         assert page.locator("meter").count() == 0

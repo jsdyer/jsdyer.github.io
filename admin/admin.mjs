@@ -1,3 +1,4 @@
+import {initializeOverview,openSection} from './overview.mjs';
 import {sameSettings, makeSettings} from './lineup.mjs';
 import {initializeStats} from './stats.mjs';
 import {initializeScheduledChecks} from './scheduled-checks.mjs';
@@ -73,11 +74,28 @@ export async function openDashboard(session, initialMetrics) {
   const browser=catalog.filter(t=>t.access==='browser').length;
   $('health').textContent=catalog.length+' catalogue tools · '+browser+' available in the browser · '+(catalog.length-browser)+' install-only projects';
   bind();
-  initializeStats(catalog, session, initialMetrics, loaded[2]);
+  const overview=initializeOverview(session);
+  const reports=initializeStats(catalog, session, initialMetrics, loaded[2],overview.observe('inbox'));
   initializeActivity(session.signal);
-  initializeOutcomes(session);
-  const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'));
-  initializeErrors(session, catalog, samples);
+  const outcomes=initializeOutcomes(session,overview.observe('outcomes'));
+  const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
+  const errors=initializeErrors(session, catalog, samples,overview.observe('worker'));
+  errors();
+  samples();
+  overview.bind([reports,outcomes,errors,()=>samples(true)]);
+  $('dashboard').addEventListener('click',event=>{
+    const link=event.target.closest('a[href^="#"]');
+    if(!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+    if(link.dataset.source==='worker'){
+      $('errors-find').value='';
+      $('errors-show').value='all';
+      $('errors-show').dispatchEvent(new Event('change'));
+    }
+    if(!openSection(link.hash))return;
+    event.preventDefault();
+    if(location.hash!==link.hash)history.pushState(null,'',link.hash);
+  },{signal:session.signal});
+  window.addEventListener('hashchange',()=>openSection(location.hash || '#overview'),{signal:session.signal});
   initializeServiceStatus(session.signal, samples);
   initializeCanadaChecks(session.signal);
   initializeCloudflareUsage(session);

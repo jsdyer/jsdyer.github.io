@@ -5,45 +5,44 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Site administration · CoolCode</title>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/desk.css">
-<link rel="stylesheet" href="./errors.css">
+<link rel="stylesheet" href="./errors.css"><link rel="stylesheet" href="./overview.css">
+<meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
 </head><body>
 <a class="skip" href="#main">Skip to administration</a>
 <header><div class="bar"><a href="/" class="brand">CoolCode.ca</a></div></header>
 <main id="main">
 <h1>Site administration</h1>
+<p id="new-build" hidden>A newer dashboard is available. <a id="new-build-link">Reload and sign in again</a> after saving your work.</p>
 <section id="gate" aria-label="Owner sign-in">
 <form id="sign-in">
 <label for="owner-token">Owner GitHub token</label>
 <input type="password" id="owner-token" required autocomplete="off" spellcheck="false">
 <button id="unlock" type="submit" disabled>Unlock admin</button>
-<p>This tab sends your token to the CoolCode collector to verify your GitHub identity. Your read-only token opens reports. For optional write actions, use a fine-grained token that includes jsdyer/jsdyer.github.io: Contents read/write publishes lineups; Actions read/write enables Check GitHub now. The Linux watchdog’s GitHub App is a separate credential. Opening Cloudflare usage also sends the token to CoolCode’s admin metrics Worker for the same owner check. Reading tool outcome reports, publishing, Check GitHub now and optional repository traffic lookups send the token directly to GitHub. Repository traffic requires Administration read access to the selected repository.</p>
+<p>Sign in to see current problems, traffic and reports. The overview reads private reports from CoolCode and the saved public workflow report from GitHub using your token.</p>
+<details><summary>Token permissions and where it goes</summary><p>This tab sends your token to the CoolCode collector to verify your GitHub identity. Your read-only token opens reports. For optional write actions, use a fine-grained token that includes jsdyer/jsdyer.github.io: Contents read/write publishes lineups; Actions read/write enables Check GitHub now. The Linux watchdog’s GitHub App is a separate credential. Opening Cloudflare usage also sends the token to CoolCode’s admin metrics Worker for the same owner check. Reading tool outcome reports, publishing, Check GitHub now and optional repository traffic lookups send the token directly to GitHub. Repository traffic requires Administration read access to the selected repository.</p></details>
 <p id="sign-in-status" role="status"></p>
 </form>
 <noscript>Enable JavaScript to sign in.</noscript>
 </section>
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
-<nav aria-label="Admin navigation"><a href="#featured">Featured tools</a><a href="#statistics">Stats &amp; reports</a><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#activity">Update log</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><button type="button" id="sign-out">Lock admin</button></nav>
-<p id="health" aria-live="polite">Loading the published catalogue…</p>
-<section id="featured"><h2>Featured tools</h2>
-<form id="lineup"><fieldset disabled id="controls">
-<label for="mode">Homepage display</label><select id="mode"><option value="fixed">Show lineup A to everyone</option><option value="ab">Test A and B, split 50/50 by browser tab</option></select>
-<div class="lineups"><section><h3>Lineup A</h3><div id="a"></div></section><section id="b-panel"><h3>Lineup B</h3><div id="b"></div></section></div>
-<p id="edition"></p>
-<button type="submit">Publish featured tools</button>
-<div class="actions"><button id="copy" type="button">Copy lineup JSON</button><a href="https://github.com/jsdyer/jsdyer.github.io/edit/main/data/featured.json" target="_blank" rel="noopener noreferrer">Open GitHub editor</a></div>
-<pre id="copy-fallback" hidden tabindex="0"></pre>
-</fieldset></form>
-<p id="save-status" role="status"></p></section>
-<section id="errors"><h2>Live errors</h2>
-<details id="errors-panel"><summary>Review scheduled checks and Worker failures</summary>
+<div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><button type="button" id="sign-out">Lock admin</button></div>
+<section id="attention" aria-labelledby="overview">
+<div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
+<ul id="attention-list"></ul>
+<p class="desk-note">Refresh reads saved results. One incident can show up in several places. Open a row for evidence and history.</p>
+</section>
+<nav aria-label="Admin navigation"><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#featured">Featured tools</a></nav>
+<h2>Investigate</h2>
+<section id="errors">
+<details id="errors-panel"><summary>Live errors <small>Inspect failed lookups, recoveries and recorded tests</small></summary>
 <button type="button" id="errors-refresh">Refresh errors</button>
 <h3>Hourly checks across CoolCode and external sources</h3>
 <p>GitHub tries fixed public examples, including services that tools contact directly. These checks can catch broken or stale answers even when a request succeeds. They cannot see individual visitors’ direct requests.</p>
 <div id="errors-samples" aria-live="polite"></div>
 <p><a href="#services">All samples and up to 100 recent changes</a></p>
-<h3>Requests through the shared Worker</h3>
+<h3 id="worker-log">Requests through the shared Worker</h3>
 <p>Monitored tool routes include visitor requests and scheduled samples. This log groups server errors (5xx), shared limits (429) and newspaper source denials (401 or 403) by route, status and code. Times are rounded down to the UTC minute.</p>
 <div class="stats-toolbar">
 <label>Worker log period
@@ -57,11 +56,20 @@
 </div>
 <p id="errors-count" aria-live="polite"></p>
 <div id="errors-list"></div>
-<p>A later success can be a cached answer or a different search. Repeat the affected lookup to confirm it works. The log omits search terms, response bodies, invalid input and individual visitor limits. It covers selected tool routes and excludes visits, feedback, admin and infrastructure endpoints.</p>
-<p>Recording began when monitoring was enabled. Entries are best effort and cover up to 30 UTC calendar days including today. Outages that prevent logging can leave gaps. A scheduled request through the Worker can appear in both sections. <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/inspection-trail-replay.md">See an example of a 502 and recovery</a>.</p>
+<div id="errors-tests"></div>
+<details><summary>What the log covers</summary><p>A later success can be a cached answer or a different search. Repeat the affected lookup to confirm it works. The log omits search terms, response bodies, invalid input and individual visitor limits. It covers selected tool routes and excludes visits, feedback, admin and infrastructure endpoints.</p>
+<p>Recording began when monitoring was enabled. Entries are best effort and cover up to 30 UTC calendar days including today. Outages that prevent logging can leave gaps. A scheduled request through the Worker can appear in both sections. <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/inspection-trail-replay.md">See an example of a 502 and recovery</a>.</p></details>
 </details>
 </section>
-<section id="services"><h2>Service status</h2><details id="service-panel"><summary>View service checks</summary>
+<section id="outcomes"><details id="outcomes-panel"><summary>Tool outcomes <small>Find failed updates, overdue data or missing evidence</small></summary>
+<p>Load saved report reads the latest results. Check GitHub now requests a new inspection and can take several minutes. Neither retries a failed update.</p>
+
+<div id="outcomes-body"></div>
+<details><summary>What these checks verify</summary>
+<p>These results are independent of the VPS watchdog heartbeat. This report cannot see private VPS logs or retry history.</p><p>The existing hourly service-check workflow saves this report for every registered scheduled workflow. Workflow execution and published output are separate checks. The report uses the watchdog’s reviewed check timestamps and age limits, plus available record counts.</p>
+<p>An unchanged count or an old observation year can be normal. A recent published check does not prove every record is correct or that a particular run downloaded it. Source validation and browser-test details remain in the linked workflow logs. Tools without scheduled workflows are outside this report.</p>
+</details></details></section>
+<section id="services"><details id="service-panel"><summary>Service status <small>Run a browser check, compare regions or inspect hourly samples</small></summary>
 <h3>From this browser</h3>
 <p>Elapsed time includes the network request and reading the response. The visitor API checks that D1 can query the expected tables.</p>
 <button type="button" id="run-service-checks">Check again</button><p id="service-message" role="status"></p><div id="service-results"></div>
@@ -79,23 +87,30 @@
 <p><a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/site-administration.md#collector-alerts-visual-checks-and-dataset-releases">Manage collector alerts, visual checks and dataset releases</a></p>
 <h3>Provider incidents</h3><p>GitHub and Cloudflare publish service-wide status for the components CoolCode uses.</p><div id="provider-status" aria-live="polite"></div>
 </details></section>
-<section id="cloudflare"><h2>Cloudflare usage</h2><details id="cloudflare-panel"><summary>View the last 24 hours</summary>
+<h2>Traffic and publishing</h2>
+<section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Compare tool traffic, read the issue inbox or import Search Console data</small></summary>
+<div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
+<section id="featured"><details id="featured-panel"><summary>Featured tools <small>Edit the homepage lineup or compare two versions</small></summary>
+<form id="lineup"><fieldset disabled id="controls">
+<label for="mode">Homepage display</label><select id="mode"><option value="fixed">Show lineup A to everyone</option><option value="ab">Test A and B, split 50/50 by browser tab</option></select>
+<div class="lineups"><section><h3>Lineup A</h3><div id="a"></div></section><section id="b-panel"><h3>Lineup B</h3><div id="b"></div></section></div>
+<p id="edition"></p>
+<button type="submit">Publish featured tools</button>
+<div class="actions"><button id="copy" type="button">Copy lineup JSON</button><a href="https://github.com/jsdyer/jsdyer.github.io/edit/main/data/featured.json" target="_blank" rel="noopener noreferrer">Open GitHub editor</a></div>
+<pre id="copy-fallback" hidden tabindex="0"></pre>
+</fieldset></form>
+<p id="save-status" role="status"></p></details></section>
+<h2>Infrastructure and history</h2>
+<section id="cloudflare"><details id="cloudflare-panel"><summary>Cloudflare usage <small>Requests, Worker activity and database usage in the last 24 hours</small></summary>
 <p>Cloudflare measures requests to the visitor API and queries against its reporting database. For visits to individual tools, use <a href="#statistics">Stats &amp; reports</a>.</p>
 <button id="refresh-cloudflare" type="button">Refresh Cloudflare usage</button>
 <p role="status" id="cloudflare-message"></p><div id="cloudflare-results"></div>
 <p><a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Workers dashboard</a> · <a href="https://dash.cloudflare.com/?to=/:account/workers/d1">D1 dashboard</a> · <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/site-administration.md#cloudflare-usage">Connect live usage</a></p>
 </details></section>
-<section id="outcomes"><h2>Tool outcomes</h2><details id="outcomes-panel"><summary>Compare workflow results with published data</summary>
-<p>A saved report, scheduled hourly at 37 minutes past the hour. GitHub can delay it. Load saved report reads the last completed report; Check GitHub now requests a new one, which can take several minutes. Neither button retries data collectors.</p>
-<p>Individual download, workflow and published-data problems belong in this report. They do not mean the VPS watchdog service is down. Its heartbeat measures service execution; this independent report does not read private VPS logs or retry history.</p>
-<div id="outcomes-body"></div>
-<details><summary>What these checks verify</summary>
-<p>The existing hourly service-check workflow saves this report for every registered scheduled workflow. Workflow execution and published output are separate checks. The report uses the watchdog’s reviewed check timestamps and age limits, plus available record counts.</p>
-<p>An unchanged count or an old observation year can be normal. A recent published check does not prove every record is correct or that a particular run downloaded it. Source validation and browser-test details remain in the linked workflow logs. Tools without scheduled workflows are outside this report.</p>
-</details></details></section>
-<section id="activity"><h2>Update log</h2><p><a href="#outcomes">Tool outcomes</a> records problems, recoveries and count changes alongside each tool’s workflow result.</p><details id="activity-panel"><summary>Browse update history</summary><div id="activity-body"></div></details></section>
-<div id="statistics"><h2>Statistics and issue reports</h2><p>Loading the reporting dashboard…</p></div>
-
+<section id="activity"><details id="activity-panel"><summary>Update log <small>Browse past runs, refresh attempts and changes by project</small></summary>
+<p>For current problems and changes in record counts, see <a href="#outcomes">Tool outcomes</a>.</p><div id="activity-body"></div></details></section>
+<p id="health" aria-live="polite">Loading the published catalogue…</p>
+<a href="#overview">Back to overview</a>
 <footer><a href="/sitemap.xml">Sitemap</a><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="/report/">Report an issue</a></footer>
 </template>
 </main></body></html>

@@ -91,19 +91,84 @@ async function owner(request) {
   } catch { return errorResponse(503,'GitHub identity check is unavailable.'); }
 }
 
-async function stats(db,url,now) {
-  const days=Number(url.searchParams.get('days') || 7);
-  if (![7,28].includes(days)) return errorResponse(400,'Choose 7 or 28 days.');
-  const through=dayOf(now), from=dayOf(new Date(now.getTime()-(days-1)*86400000));
-  const run=sql=>db.prepare(sql).bind(from,through);
-  const [tools,daily,experiments,cards,reportCount]=await db.batch([
-    run("SELECT tool,SUM(total) views FROM counts WHERE day BETWEEN ? AND ? AND type='pageview' GROUP BY tool ORDER BY views DESC,tool"),
-    run("SELECT day,SUM(total) views FROM counts WHERE day BETWEEN ? AND ? AND type='pageview' GROUP BY day ORDER BY day"),
-    run("SELECT experiment,variant,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM counts WHERE day BETWEEN ? AND ? AND type IN ('impression','click') GROUP BY experiment,variant ORDER BY experiment,variant"),
-    run("SELECT experiment,variant,tool,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM counts WHERE day BETWEEN ? AND ? AND type IN ('impression','click') GROUP BY experiment,variant,tool ORDER BY experiment,variant,tool"),
-    db.prepare("SELECT COUNT(*) count FROM reports WHERE status='open'"),
+// Daily counts remain the historical record. Minute totals let the owner compare
+// rolling windows without keeping an event stream or any visitor identifier.
+const minuteMs=60000, dayMs=86400000;
+const recentSchema=`CREATE TABLE IF NOT EXISTS count_minutes (
+  minute INTEGER NOT NULL, tool TEXT NOT NULL, experiment TEXT NOT NULL,
+  variant TEXT NOT NULL, type TEXT NOT NULL, total INTEGER NOT NULL,
+  PRIMARY KEY(minute,tool,experiment,variant,type)) WITHOUT ROWID`;
+function recentMaintenance(db,minute) {
+  return [
+    db.prepare(recentSchema),
+    db.prepare('CREATE TABLE IF NOT EXISTS count_coverage (id INTEGER PRIMARY KEY, first_minute INTEGER NOT NULL)'),
+    db.prepare('DELETE FROM count_minutes WHERE minute < ?').bind(minute-48*60),
+  ];
+}
+
+async function countEvent(db,row,now) {
+  const minute=Math.floor(now.getTime()/minuteMs);
+  const fields=[row.tool,row.experiment,row.variant,row.type];
+  await db.batch([
+    ...recentMaintenance(db,minute),
+    db.prepare('INSERT INTO count_coverage(id,first_minute) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET first_minute=excluded.first_minute WHERE excluded.first_minute<first_minute').bind(minute),
+    db.prepare('INSERT INTO count_minutes(minute,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1) ON CONFLICT(minute,tool,experiment,variant,type) DO UPDATE SET total=total+1').bind(minute,...fields),
+    db.prepare('INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1) ON CONFLICT(day,tool,experiment,variant,type) DO UPDATE SET total=total+1').bind(dayOf(now),...fields),
   ]);
-  return {body:{days,from,through,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results,daily:daily.results,experiments:experiments.results,cards:cards.results}};
+}
+
+function trafficWindow(url,now) {
+  const params=url.searchParams;
+  const keys=['hours','months','days'].filter(k=>params.has(k));
+  if (keys.length>1 || (keys.length && params.getAll(keys[0]).length!==1)) return null;
+  const minute=Math.floor(now.getTime()/minuteMs);
+  if (params.has('hours')) {
+    const hours=Number(params.get('hours'));
+    if (![24,48].includes(hours)) return null;
+    // A half-open window of complete minutes. The current minute is still changing.
+    return {hours,from:new Date((minute-hours*60)*minuteMs).toISOString(),through:new Date(minute*minuteMs).toISOString()};
+  }
+  const through=dayOf(now);
+  if (params.has('months')) {
+    const months=Number(params.get('months'));
+    if (months!==3) return null;
+    // Include today. Subtract three calendar months from tomorrow, clamping
+    // the day of month to the last valid date in the target month.
+    const end=new Date(Date.parse(through)+dayMs);
+    const year=end.getUTCFullYear(), month=end.getUTCMonth()-months;
+    const last=new Date(Date.UTC(year,month+1,0)).getUTCDate();
+    const start=Date.UTC(year,month,Math.min(end.getUTCDate(),last));
+    return {months,days:(end.getTime()-start)/dayMs,from:dayOf(new Date(start)),through};
+  }
+  const days=Number(params.get('days') ?? 7);
+  if (![1,7,14,28,30,90,180,365].includes(days)) return null;
+  return {days,from:dayOf(new Date(now.getTime()-(days-1)*dayMs)),through};
+}
+
+async function stats(db,url,now) {
+  const range=trafficWindow(url,now);
+  if (!range) return errorResponse(400,'Choose one supported reporting period.');
+  const rolling='hours' in range;
+  const start=rolling ? Date.parse(range.from)/minuteMs : range.from;
+  const end=rolling ? Date.parse(range.through)/minuteMs : range.through;
+  const source=rolling ? 'count_minutes WHERE minute>=? AND minute<?' : 'counts WHERE day BETWEEN ? AND ?';
+  const run=sql=>db.prepare(sql).bind(start,end);
+  const maintenance=rolling ? recentMaintenance(db,end) : [];
+  const results=await db.batch([
+    ...maintenance,
+    run("SELECT tool,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY tool ORDER BY views DESC,tool"),
+    rolling ? db.prepare("SELECT CAST((minute-?)/60 AS INTEGER) AS slot,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY slot ORDER BY slot").bind(start,start,end)
+      : run("SELECT day,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY day ORDER BY day"),
+    run("SELECT experiment,variant,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM "+source+" AND type IN ('impression','click') GROUP BY experiment,variant ORDER BY experiment,variant"),
+    run("SELECT experiment,variant,tool,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM "+source+" AND type IN ('impression','click') GROUP BY experiment,variant,tool ORDER BY experiment,variant,tool"),
+    db.prepare("SELECT COUNT(*) count FROM reports WHERE status='open'"),
+    db.prepare(rolling ? "SELECT MIN(first_minute) first FROM count_coverage" : "SELECT MIN(day) first FROM counts"),
+  ]);
+  const [tools,trend,experiments,cards,reportCount,coverage]=results.slice(maintenance.length);
+  const first=coverage.results[0].first;
+  const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
+  return {body:{...range,available_from,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results,
+    ...(rolling ? {hourly:trend.results} : {daily:trend.results}),experiments:experiments.results,cards:cards.results}};
 }
 
 async function reports(db,url) {
@@ -145,13 +210,26 @@ function outcomeMaintenance(db,now) {
     db.prepare('DELETE FROM api_outcomes WHERE day < ?').bind(outcomeStart(now,30))];
 }
 
-async function recordOutcome(db,route,status,reason,now) {
+// Explicit tests are retained separately from rolling traffic. No visitor
+// can select a fixture through a public lookup or add text to this ledger.
+const testSchema = `CREATE TABLE IF NOT EXISTS api_error_tests (
+  id TEXT PRIMARY KEY, origin TEXT NOT NULL, route TEXT NOT NULL,
+  status INTEGER NOT NULL, code TEXT NOT NULL, tested_at TEXT NOT NULL,
+  recovered_at TEXT) WITHOUT ROWID`;
+
+async function recordOutcome(db,route,status,reason,now,testId=null) {
   const success=status>=200 && status<300;
   if (!monitoredRoutes.has(route)) return;
   const archiveRefusal=route==='/api/newspapers/search' && [401,403].includes(status) && reason==='loc_http_'+status;
   if (!success && !archiveRefusal && !(status>=500 && status<=599) && !(status===429 && sharedLimits.has(reason))) return;
   const knownCode=failureCodes.has(reason) || (typeof reason==='string' && /^loc_http_[45][0-9]{2}$/.test(reason));
   const code=success?'ok':knownCode?reason:'worker_failure';
+  if (testId) {
+    await db.batch([db.prepare(testSchema),db.prepare(
+      'INSERT INTO api_error_tests(id,origin,route,status,code,tested_at) VALUES(?,?,?,?,?,?)'
+    ).bind(testId,'worker',route,status,code,now.toISOString())]);
+    return;
+  }
   const minute=now.toISOString().slice(0,16)+':00.000Z';
   // Success is just a last-seen marker. Repeated successes in a minute need no write.
   // Concurrent requests can complete in either order.
@@ -163,6 +241,26 @@ async function recordOutcome(db,route,status,reason,now) {
     WHERE excluded.hits>0 OR excluded.last_at>api_outcomes.last_at`)
     .bind(dayOf(now),route,success?200:status,code,success?0:1,minute,minute);
   await db.batch([...outcomeMaintenance(db,now),upsert]);
+}
+
+// Exercise the production parser with an incomplete listing. The fixture
+// cannot contact the province, affect quotas, or replace a cached real answer.
+async function inspectionDrill(db) {
+  const route='/api/inspectiontrail/search';
+  const plan=inspectionRoute(new URL(route+'?q=food&mode=search',ORIGIN));
+  const fixture=async (_url,options)=>new Response(options.method==='GET'
+    ? '<input type="hidden" name="__VIEWSTATE" value="fixture"><input type="hidden" name="__EVENTVALIDATION" value="fixture">'
+    : '<span id="lblLastUploadDateTime">Test</span><span id="LblResultsCount">1</span>');
+  let result;
+  try {
+    await inspectionUpstream(plan,fixture);
+    throw new Error('Inspection test unexpectedly accepted an incomplete result');
+  } catch (e) {
+    if (!e.api || e.status!==502 || e.code!=='inspection_source_changed') throw e;
+    result=apiFailure(e.status,e.code,e.message,e.retry);
+  }
+  await recordOutcome(db,route,result.status,result.body.error.code,new Date(),crypto.randomUUID());
+  return result;
 }
 
 async function outcomeReport(db,url,now) {
@@ -179,9 +277,10 @@ async function outcomeReport(db,url,now) {
     GROUP BY r.route,r.status,r.code,g.last_ok_at
     ORDER BY MAX(r.last_at) DESC,r.route,r.status,r.code LIMIT 251`)
     .bind(outcomeStart(now,days),dayOf(now));
-  const result=await db.batch([...outcomeMaintenance(db,now),query]);
+  const result=await db.batch([...outcomeMaintenance(db,now),query,db.prepare(testSchema),
+    db.prepare('SELECT origin,route,status,code,tested_at,recovered_at FROM api_error_tests ORDER BY tested_at DESC')]);
   const rows=result[2].results;
-  return {body:{generated_at:now.toISOString(),days,rows:rows.slice(0,250),truncated:rows.length>250}};
+  return {body:{generated_at:now.toISOString(),days,tests:result[4].results,rows:rows.slice(0,250),truncated:rows.length>250}};
 }
 
 async function handle(request,env,ctx) {
@@ -205,6 +304,10 @@ async function handle(request,env,ctx) {
   if (adminPath) {
     const denied=await owner(request);
     if (denied) return denied;
+    if (path==='/admin/errors'&&request.method==='POST') {
+      const result=await inspectionDrill(db);
+      return {body:{recorded:true,status:result.status,code:result.body.error.code}};
+    }
     if (path==='/admin/errors'&&request.method==='GET') return outcomeReport(db,url,new Date());
     if (path==='/admin/stats'&&request.method==='GET') return stats(db,url,new Date());
     if (path==='/admin/reports'&&request.method==='GET') return reports(db,url);
@@ -230,7 +333,7 @@ async function handle(request,env,ctx) {
     await db.prepare("INSERT INTO reports(id,tool,category,description,created,status) VALUES(?,?,?,?,?,'open')").bind(id,row.tool,row.category,row.description,now.toISOString()).run();
     return {status:201,body:{ok:true,id}};
   }
-  await db.prepare('INSERT INTO counts(day,tool,experiment,variant,type,total) VALUES(?,?,?,?,?,1) ON CONFLICT(day,tool,experiment,variant,type) DO UPDATE SET total=total+1').bind(dayOf(now),row.tool,row.experiment,row.variant,row.type).run();
+  await countEvent(db,row,now);
   return {status:204};
 }
 

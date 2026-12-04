@@ -83,7 +83,16 @@ class HomePreviewTests(unittest.TestCase):
                     contents = (stage / "v2/assets" / filename).read_bytes()
                     self.assertEqual(filename.split(".")[-2], sha256(contents).hexdigest()[:12])
                     if kind == "panel":
-                        self.assertEqual(json.loads(contents), (ROOT / "templates" / f"v2-{slug}.html").read_text())
+                        expected = (ROOT / "templates" / f"v2-{slug}.html").read_text()
+                        if slug in {"snow", "classroom"}:
+                            before, after = expected.split("{{EXAMPLE_DATA}}")
+                            rendered = json.loads(contents)
+                            self.assertTrue(rendered.startswith(before) and rendered.endswith(after))
+                            embedded = rendered[len(before):-len(after)]
+                            self.assertNotIn("<", embedded)
+                            self.assertEqual(json.loads(embedded), json.loads((ROOT / "data" / f"v2-{slug}.json").read_text()))
+                        else:
+                            self.assertEqual(json.loads(contents), expected)
                     else:
                         self.assertEqual(contents, (ROOT / "v2/assets" / f"{slug}.{kind}").read_bytes())
             self.assertCountEqual([tool["id"] for tool in tools],

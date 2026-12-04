@@ -42,6 +42,11 @@ class OutcomeTests(unittest.TestCase):
         self.assertEqual(row['execution']['latest_refresh']['conclusion'],'failure')
         self.assertEqual(row['status'],'attention')
 
+        check_only={k:v for k,v in TARGET.items() if k!='freshness'}
+        audit=observe(check_only,[],NOW,PushAfterFailure())
+        self.assertEqual(audit['status'],'workflow_only')
+        self.assertEqual(audit['execution']['latest_refresh']['conclusion'],'failure')
+
     def test_missing_due_run_is_visible_even_if_a_push_has_succeeded(self):
         class PushOnly(HTTP):
             def request(self,method,path,**kwargs):
@@ -146,6 +151,18 @@ class OutcomeTests(unittest.TestCase):
         row=observe(target,TOOLS,NOW,HTTP())
         self.assertEqual(row['output']['status'],'not_configured')
         self.assertEqual(row['status'],'workflow_only')
+
+    def test_retained_child_care_sources_are_named_without_copying_provider_errors(self):
+        class Directories(HTTP):
+            def request(self,method,path,**kwargs):
+                result=super().request(method,path,**kwargs)
+                if kwargs.get('public'):
+                    result.update(retained_sources=['yt','nu'],check_error='private diagnostic')
+                return result
+        row=observe(dict(TARGET,repo='jsdyer/carecompass'),TOOLS,NOW,Directories())
+        self.assertEqual(row['status'],'attention')
+        self.assertIn('Yukon, Nunavut',row['reasons'][0])
+        self.assertNotIn('private diagnostic',str(row))
 
     def test_cached_counts_keep_their_read_time_and_new_runs_force_recheck(self):
         target=copy.deepcopy(TARGET);target['crons']=['0 0 * * *']

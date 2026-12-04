@@ -24,6 +24,10 @@ export function validateErrors(data, days) {
         Date.parse(row.first_at) > Date.parse(row.last_at) || (row.last_ok_at !== null && !validTime(row.last_ok_at)))) {
     throw Error('The Worker returned an unexpected error report. Refresh to try again.');
   }
+  if (data.tests !== undefined && (!Array.isArray(data.tests) || data.tests.some(row =>
+      !row || !['worker','local'].includes(row.origin) || row.route !== '/api/inspectiontrail/search' ||
+      row.status !== 502 || row.code !== 'inspection_source_changed' || !validTime(row.tested_at) ||
+      (row.recovered_at !== null && !validTime(row.recovered_at))))) throw Error('Invalid test history');
   return data;
 }
 
@@ -51,12 +55,57 @@ function failure(row, title) {
   return card;
 }
 
-export function initializeErrors(session, catalog, samples) {
+function testHistory(rows) {
+  const box=el('errors-tests');
+  const heading=node('h4','Recorded tests · '+number(rows.length));
+  const note=node('p','Tests stay here across all time ranges. They are excluded from visitor incident totals.');
+  const item=row=>{
+    const local=row.origin==='local';
+    const card=node('article',undefined,'error-row');
+    const what=node('div');
+    what.append(node('strong','Inspection Trail · HTTP 502 · Test'),node('p',local?'Imported local replay':'Deployed Worker test'),
+      node('code',row.route),node('p',row.code));
+    const when=node('div');
+    when.append(node('p',time(row.tested_at)));
+    if(row.recovered_at) when.append(node('p','Replay succeeded at '+time(row.recovered_at)));
+    card.append(what,when,node('p',local?'The previous parser rejected shared report IDs. The corrected parser accepted the same listings.':
+      'The live Worker rejected a deliberately incomplete sample as expected. Public searches continued normally.'));
+    return card;
+  };
+  box.replaceChildren(heading,note,...rows.slice(0,2).map(item));
+  if(rows.length>2) {
+    const older=node('details');
+    older.append(node('summary','Earlier tests ('+number(rows.length-2)+')'),...rows.slice(2).map(item));
+    box.append(older);
+  }
+}
+
+export function initializeErrors(session, catalog, samples, notify=()=>{}) {
   const panel = el('errors-panel'), days = el('errors-days'), button = el('errors-refresh');
   const status = el('errors-status'), filters = el('errors-filters'), find = el('errors-find');
   const show = el('errors-show'), count = el('errors-count'), list = el('errors-list');
   const titles = new Map(catalog.map(tool => [tool.id,tool.title]));
   const title = row => titles.get(row.route.split('/')[2]) || 'Worker route';
+  const tests=el('errors-tests');
+  const controls=node('details'), run=node('button','Run and record a 502 test'), result=node('p');
+  result.setAttribute('role','status');
+  run.type='button';
+  controls.append(node('summary','Test Inspection Trail error logging'),node('p',
+    'The Worker will read a deliberately incomplete listing and keep the resulting 502 in the test history. This does not change the public search.'),run,result);
+  tests.after(controls);
+  run.addEventListener('click',async()=>{
+    run.disabled=true;
+    result.textContent='Running the test…';
+    try {
+      const receipt=await privateRequest('/admin/errors',session,{method:'POST'});
+      if(receipt.recorded!==true || receipt.status!==502 || receipt.code!=='inspection_source_changed') throw Error();
+      result.textContent='Recorded the expected HTTP 502. See the test history above.';
+      await load();
+    } catch(error) {
+      if(error.status===401 || error.status===403) return session.lock();
+      result.textContent='Could not confirm the test. Refresh the history before trying again.';
+    } finally { run.disabled=false; }
+  });
   let rows = [], started = false;
   function render() {
     const query = find.value.trim().toLowerCase();
@@ -80,11 +129,14 @@ export function initializeErrors(session, catalog, samples) {
       const data = validateErrors(await privateRequest('/admin/errors?days=' + days.value,session), Number(days.value));
       if (session.signal.aborted) return;
       rows = data.rows;
+      testHistory(data.tests || []);
+      notify(data);
       const total = rows.reduce((sum,row) => sum + row.count,0);
       const summary = total ? (data.truncated ? 'At least ' : '') + number(total) +
         (total === 1 ? ' recorded failure.' : ' recorded failures.') :
         'No failures recorded in this period. Quiet or unmonitored routes may have no entries.';
-      status.textContent = summary + ' Checked ' + time(data.generated_at) + '.' +
+      status.textContent = (data.tests?.length && !rows.length ?
+        'No non-test Worker failures in this period. '+number(data.tests.length)+' recorded test'+(data.tests.length===1?'':'s')+' below.' : summary) + ' Checked ' + time(data.generated_at) + '.' +
         (data.truncated ? ' Only the latest groups are shown. Choose a shorter period for more detail.' : '');
       if (rows.length) {
         filters.hidden = false;
@@ -93,6 +145,8 @@ export function initializeErrors(session, catalog, samples) {
     } catch (error) {
       if (session.signal.aborted) return;
       if (error.status === 401 || error.status === 403) return session.lock();
+      notify(null);
+      tests.replaceChildren(node('p','Test history unavailable. Refresh to try again.'));
       status.textContent = 'Error log unavailable. The number of failures is unknown. Try refreshing.';
     } finally {
       if (!session.signal.aborted) button.disabled = days.disabled = false;
@@ -109,4 +163,5 @@ export function initializeErrors(session, catalog, samples) {
   });
   document.querySelectorAll('a[href="#errors"]').forEach(link => link.addEventListener('click', () => { panel.open = true; }));
   if (location.hash === '#errors') panel.open = true;
+  return load;
 }

@@ -32,7 +32,8 @@ def build(root, preview, catalogue, save_versioned):
         url = urljoin("https://coolcode.ca/", tool["url"] + path)
         picks.append(f'<li><a href="{escape(url)}"><b>{escape(title)}</b> {escape(tip)}</a></li>')
     notes = sorted(data["notes"], key=lambda n: n["date"], reverse=True)
-    portrait = save_versioned("jeffrey.png", (root / "v2/assets/jeffrey.png").read_bytes())
+    # Keep the original artwork in the checkout but omit it from public builds.
+    (preview / "assets/jeffrey.png").unlink(missing_ok=True)
     links = (link("Ask Jeffrey", MAIL + "?subject=CoolCode%20question") + " · " +
              link("GitHub", PROFILE) + " · " + link("About CoolCode", "/about/"))
     personal = f'''<section class="personal" id="jeffrey" aria-labelledby="meet-jeffrey" data-no-print>
@@ -63,7 +64,7 @@ def build(root, preview, catalogue, save_versioned):
     folder = preview / "workbench"
     folder.mkdir(exist_ok=True)
     html = (root / "templates/personal-workbench.html").read_text()
-    html = html.replace("{{NOTES}}", "".join(map(note, notes))).replace("{{PORTRAIT}}", portrait)
+    html = html.replace("{{NOTES}}", "".join(map(note, notes)))
     for name in ("home.css", "personal.css"):
         html = html.replace("../assets/" + name, "../assets/" + save_versioned(name, (root / "v2/assets" / name).read_bytes()))
     (folder / "index.html").write_text(html)

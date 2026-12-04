@@ -95,13 +95,13 @@ function render(target, report, compact) {
     return item;
   });
   if (!history.length) target.append(node('p','No changes to report in the saved history.'));
-  else if (compact) target.append(node('h4','Latest failures and recoveries'), list(history));
+  else if (compact) target.append(fold('Latest failures and recoveries ('+history.length+')',history));
   else target.append(fold('Recent failures and recoveries (' + history.length + ')',history));
 }
 
 // Both panels show the same public observation. Share requests within this
 // sign-in, including overlapping opens, and let either refresh update both.
-export function initializeScheduledChecks(signal, full, compact) {
+export function initializeScheduledChecks(signal, full, compact, notify=()=>{}) {
   let pending, loaded = 0;
   async function fetchReport() {
     full.textContent = compact.textContent = 'Loading scheduled samples…';
@@ -115,8 +115,10 @@ export function initializeScheduledChecks(signal, full, compact) {
       if (signal.aborted) return;
       render(full,report,false);
       render(compact,report,true);
+      notify(report);
       loaded = Date.now();
     } catch {
+      if (!signal.aborted) notify(null);
       loaded = 0;
       if (!signal.aborted) full.textContent = compact.textContent =
         'Scheduled sample results unavailable. See workflow history in Service status.';

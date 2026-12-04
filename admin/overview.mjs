@@ -1,0 +1,124 @@
+import {reportAge} from './tool-outcomes.mjs';
+
+const names = {
+  samples:['Hourly lookups','errors','Check samples'],
+  worker:['Worker requests','worker-log','Inspect log'],
+  outcomes:['Tool updates','outcomes','Review updates'],
+  inbox:['Visitor reports','feedback','Read inbox'],
+};
+const priority = {urgent:0,review:1,waiting:2,quiet:3};
+const count = (n,one,many=one+'s') => n+' '+(n===1?one:many);
+const when = value => new Date(value).toISOString().slice(0,16).replace('T',' ')+' UTC';
+const examples = values => values.slice(0,3).join('\n')+(values.length>3?'\n'+(values.length-3)+' more':'');
+const result = (level,label,text,note='') => ({level,label,text,note});
+
+// Summarize evidence independently. A later 200 is a clue, never proof that
+// the original search recovered. Old observations must not appear all clear.
+export function describe(key,data,now=Date.now()) {
+  if (data === undefined) return result('waiting','Checking','Reading the saved report…');
+  if (data === null) return result('review','Unknown','Could not read this report. Open the details or refresh.');
+  if (key==='samples') {
+    const bad=data.checks.filter(x=>!x.ok);
+    const age=now-Date.parse(data.checked_at);
+    const note='Sampled '+when(data.checked_at);
+    const detail=bad.length ? examples(bad.map(x=>x.name+' ('+(x.status===null?x.detail:'HTTP '+x.status+' · '+x.detail)+')')) :
+      'All '+data.checks.length+' examples passed.';
+    if (age>7200000 || age< -300000) return result('review',age>0?'Overdue':'Check clock','Current status unknown. Last sample · '+detail,note);
+    return bad.length ? result('urgent',count(bad.length,'failure'),detail,note) : result('quiet','Passed',detail,note);
+  }
+  if (key==='worker') {
+    const open=data.rows.filter(x=>!x.last_ok_at || Date.parse(x.last_ok_at)<=Date.parse(x.last_at));
+    const tests=data.tests?.length ? ' · '+count(data.tests.length,'retained test')+' in Live errors' : '';
+    const note=(data.days===1?'Today UTC':data.days+' UTC days')+' · Read '+when(data.generated_at)+tests;
+    if (open.length) return result('urgent','Verify',count(open.length,'failure group')+' without a later success.\n'+
+      examples(open.map(x=>x.route+' · HTTP '+x.status+' × '+x.count)),note);
+    if (data.truncated) return result('review','Partial','Only the latest groups are visible. Try a shorter window.',note);
+    return result('quiet',data.rows.length?'Later success':'Quiet',data.rows.length ?
+      'Each failed route answered later. Check the original query if the problem persists.' :
+      'No recorded failures on monitored routes in this period.',note);
+  }
+  if (key==='outcomes') {
+    const bad=data.rows.filter(x=>x.status==='attention');
+    const limited=data.rows.filter(x=>x.status==='limited').length;
+    const running=data.rows.filter(x=>x.status==='running').length;
+    const age=reportAge(data,now);
+    const note=['Observed '+when(data.checked_at),running && running+' running',limited && limited+' with limited evidence'].filter(Boolean).join(' · ');
+    const detail=bad.length ? examples(bad.map(x=>(x.titles[0] || x.repo.split('/')[1])+(x.reasons[0]?' — '+x.reasons[0]:''))) :
+      'No updates flagged among '+data.rows.length+' workflows.';
+    if (age!=='recent') return result('review',age==='future'?'Check clock':'Overdue','Current status unknown. Last report · '+detail,note);
+    return result(bad.length?'urgent':limited?'review':'quiet',bad.length?bad.length+' flagged':limited?'Verify':'Quiet',detail,note);
+  }
+  const open=data.filter(x=>x.status!=='resolved');
+  return result(open.length?'review':'quiet',open.length?open.length+' open':'Quiet',
+    open.length ? 'Read the open submissions and mark resolved items.' : 'No open submissions in the loaded inbox.',
+    count(data.length,'recent report')+' loaded');
+}
+
+export function initializeOverview(session) {
+  const list=document.getElementById('attention-list'), status=document.getElementById('attention-status');
+  const refresh=document.getElementById('refresh-overview');
+  const evidence={}, rows={};
+  function node(tag,text) {
+    const n=document.createElement(tag);
+    if (text) n.textContent=text;
+    return n;
+  }
+  for (const [key,[name,anchor,action]] of Object.entries(names)) {
+    const li=node('li'), body=node('div'), link=node('a',action);
+    link.href='#'+anchor;
+    link.dataset.source=key;
+    body.append(node('b',name),node('span'),node('small'));
+    li.append(node('strong'),body,link);
+    list.append(li);
+    rows[key]=li;
+  }
+  function render() {
+    if (session.signal.aborted) return;
+    const keys=Object.keys(names);
+    for (const key of keys) {
+      const {level,label,text,note}=describe(key,evidence[key]);
+      const row=rows[key];
+      if(row.dataset.level===level && row.querySelector('span').textContent===text && row.querySelector('small').textContent===note && row.querySelector('strong').textContent===label)continue;
+      row.dataset.level=level;
+      row.querySelector('strong').textContent=label;
+      row.querySelector('span').textContent=text;
+      row.querySelector('small').textContent=note;
+    }
+    keys.sort((a,b)=>priority[rows[a].dataset.level]-priority[rows[b].dataset.level]);
+    const focused=list.contains(document.activeElement) ? document.activeElement : null;
+    keys.forEach((key,i)=>{if(list.children[i]!==rows[key])list.insertBefore(rows[key],list.children[i]);});
+    if(focused && document.activeElement!==focused)focused.focus({preventScroll:true});
+    const pending=keys.filter(k=>rows[k].dataset.level==='waiting').length;
+    const issues=keys.filter(k=>priority[rows[k].dataset.level]<=1).length;
+    const message=issues ? count(issues,'area')+' to review' : pending ? 'Reading saved reports' : 'Nothing flagged in the loaded reports';
+    const summary=message+(pending?' · '+pending+' pending':'');
+    if(status.textContent!==summary)status.textContent=summary;
+  }
+  const timer=setInterval(render,60000);
+  session.signal.addEventListener('abort',()=>clearInterval(timer),{once:true});
+  render();
+  return {
+    observe:key=>data=>{evidence[key]=data;render();},
+    bind(loaders) {
+      refresh.addEventListener('click',async()=>{
+        refresh.disabled=true;
+        try { await Promise.allSettled(loaders.map(load=>Promise.resolve().then(load))); }
+        finally { refresh.disabled=false;render(); }
+      });
+    },
+  };
+}
+
+export function openSection(hash) {
+  const id=hash.slice(1);
+  const target=document.getElementById(id) || (id==='feedback' && document.getElementById('statistics'));
+  if(!target || !target.closest('#dashboard'))return false;
+  for(let parent=target;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;
+  const panel=target.querySelector(':scope > details:first-child');
+  if(panel)panel.open=true;
+  const focus=panel?.querySelector('summary') || target;
+  if(!focus.matches('summary,button,a,input,select'))focus.tabIndex=-1;
+  focus.focus({preventScroll:true});
+  focus.scrollIntoView({block:'start'});
+  return true;
+}

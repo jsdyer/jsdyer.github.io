@@ -94,6 +94,8 @@ def classify(row):
     collection_result = execution.get('collection_result')
     if latest and latest.get('conclusion') in FAILED:
         issues.append('Latest workflow run ' + latest['conclusion'].replace('_', ' '))
+    if output.get('retained_areas'):
+        issues.append('Using earlier records for ' + ', '.join(output['retained_areas']))
     if output['status'] in ('stale', 'unavailable', 'invalid'):
         issues.append('Published check ' + output['status'])
     if any(x.get('error') for x in row.get('counts', [])):
@@ -110,7 +112,11 @@ def classify(row):
             issues.append('Latest download attempt failed. Website successfully published using previously saved data; collection was skipped in that build')
         else:
             issues.append('Latest source refresh attempt failed; the later successful build does not confirm recovery')
-    elif refresh and refresh != latest and collection_result is None and refresh.get('conclusion') in FAILED:
+    # A successful push also executes the reviewed workflow-only checks.
+    # Preserve the older manual attempt in history. A dataset build still needs
+    # evidence that collection ran before it can clear an earlier failure.
+    elif (refresh and refresh != latest and collection_result is None and refresh.get('conclusion') in FAILED
+          and not (output['status'] == 'not_configured' and latest and latest.get('conclusion') == 'success')):
         issues.append('Latest scheduled or manual refresh workflow failed')
     if issues:
         return 'attention', issues
@@ -238,6 +244,20 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     status = ('not_configured' if not checks else 'invalid' if 'future_timestamp' in states
               else 'unavailable' if 'error' in states else 'stale' if 'stale' in states else 'recent')
     row['output'] = {'status': status, 'checks': checks}
+    if repo == 'jsdyer/carecompass' and checks:
+        # Explain which directories need a new check, without publishing
+        # download diagnostics or treating the other provinces as stale.
+        areas = dict(yt='Yukon', nu='Nunavut', nt='Northwest Territories', bc='British Columbia',
+                     ns='Nova Scotia', nb='New Brunswick', on='Ontario', ab='Alberta', qc='Quebec',
+                     mb='Manitoba', nl='Newfoundland and Labrador', sk='Saskatchewan', pe='Prince Edward Island')
+        try:
+            status_doc = documents.request('GET', 'https://coolcode.ca/carecompass/data/status.json', public=True)
+            retained = status_doc['retained_sources']
+            if not isinstance(retained, list) or not all(key in areas for key in retained):
+                raise ValueError
+            row['output']['retained_areas'] = [areas[key] for key in retained]
+        except (wd.SafeError, KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
     if (repo, workflow) == ('jsdyer/lobbytrail', 'refresh.yml'):
         row['output']['federal_export_receipt'] = verify_lobby_receipt(documents, now)
     refresh = row['execution'].get('latest_collection', row['execution'].get('latest_refresh'))
@@ -324,6 +344,7 @@ def observation_signature(row):
             'run_alignment': row['output'].get('run_alignment'),
             'older_checks': row['output'].get('older_checks', []),
             'sources': row['output'].get('sources', []),
+            **({'retained_areas':row['output']['retained_areas']} if row['output'].get('retained_areas') else {}),
             'source_status_error': row['output'].get('source_status_error'),
             'federal_export_receipt': row['output'].get('federal_export_receipt'),
             'collection_result': row['execution'].get('collection_result'),

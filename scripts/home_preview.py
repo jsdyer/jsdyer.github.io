@@ -18,6 +18,10 @@ EXHIBITS = (
      "Start at 80 Upper Water Street. Choose a doorway to compare two Halifax directories, or jump ahead nine years to see what changed."),
     ("prices", "Grocery prices", "Which coast pays more", "at the checkout?",
      "Pick a product and slide through a year of average prices in British Columbia and Nova Scotia. Try coffee, salmon or a dozen eggs."),
+    ("snow", "Snow at the door", "How high would the snow", "come up your front door?",
+     "Put a weather station’s snow depth against a two-metre door. Move through a snowy month and see when the snow reached the letter slot."),
+    ("classroom", "Classroom names", "Who would be on", "the attendance list?",
+     "Fill a classroom with popular baby names from one birth year. Pick a desk and follow that name as the years change."),
     ("windows", "Two windows", "Is it still light", "on the other coast?",
      "Look out two Canadian windows at the same moment. Slide through a day, or jump to sunset in one city and see how much daylight the other has left."),
     ("lights", "Lighthouse signals", "When do two lights", "blink together?",
@@ -67,9 +71,9 @@ EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", 
 INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS}
 PICKER_GROUPS = {
     "Places & journeys": ("shopfronts", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
-    "Water, wildlife & weather": ("lakes", "salmon", "weather"),
+    "Water, wildlife & weather": ("snow", "lakes", "salmon", "weather"),
     "Space & science": ("moonshadow", "orbit", "spectrum"),
-    "Internet & culture": ("patchbay", "desktop", "disks", "wikipedia"),
+    "Internet & culture": ("classroom", "patchbay", "desktop", "disks", "wikipedia"),
     "Markets & public records": ("labels", "grain", "gifts", "prices", "licences"),
 }
 
@@ -182,6 +186,10 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         if slug in INLINE_PANELS:
             continue
         source = (root / "templates" / f"v2-{slug}.html").read_text(encoding="utf-8")
+        if slug in {"snow", "classroom"}:
+            raw = (root / "data" / f"v2-{slug}.json").read_text(encoding="utf-8")
+            json.loads(raw)
+            source = source.replace("{{EXAMPLE_DATA}}", raw.replace("<", "\\u003c").replace(">", "\\u003e"))
         fragments[slug] = source
         payload = json.dumps(source, ensure_ascii=False).encode("utf-8")
         visuals[slug] = {"panel": save_versioned(f"{slug}.panel.json", payload)}

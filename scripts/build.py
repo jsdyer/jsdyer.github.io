@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from datetime import date, datetime
+from hashlib import sha256
 from html import escape
 from html.parser import HTMLParser
 import json
@@ -607,6 +608,28 @@ def write_original_home(stage, page):
     (folder / "index.html").write_text(page, encoding="utf-8")
 
 
+def version_admin(folder):
+    """Keep the admin shell and local imports on one cache key per edition."""
+    page = folder / "index.html"
+    if not page.exists():
+        return
+    assets = sorted([*folder.glob("*.mjs"), *folder.glob("*.css")])
+    digest = sha256(page.read_bytes())
+    for path in assets:
+        digest.update(path.name.encode())
+        digest.update(path.read_bytes())
+    version = digest.hexdigest()[:16]
+    names = "|".join(re.escape(path.name) for path in assets)
+    pattern = re.compile(r"""(['"])([.]/(?:%s))\1""" % names)
+    for path in [page, *folder.glob("*.mjs")]:
+        source = path.read_text(encoding="utf-8")
+        source = pattern.sub(lambda m: m[1] + m[2] + "?v=" + version + m[1], source)
+        if path == page:
+            source = source.replace('name="admin-build" content="local"', f'name="admin-build" content="{version}"')
+        path.write_text(source, encoding="utf-8")
+    (folder / "version.json").write_text(json.dumps({"version": version}), encoding="utf-8")
+
+
 def build(root=ROOT):
     categories, tools = load_catalogue(root)
     page = render(categories, tools, (root / "templates/index.html").read_text(encoding="utf-8"), root=root)
@@ -642,6 +665,7 @@ def build(root=ROOT):
         } for tool in tools]
         (stage / "admin/activity-tools.json").write_text(json.dumps(activity_tools, ensure_ascii=False), encoding="utf-8")
         shutil.copyfile(root / "data/featured.json", stage / "admin/featured.json")
+        version_admin(stage / "admin")
         (stage / "datasets").mkdir()
         dataset_template = (root / "templates/datasets.html").read_text(encoding="utf-8")
         (stage / "datasets/index.html").write_text(render_datasets(dataset_template, tools), encoding="utf-8")

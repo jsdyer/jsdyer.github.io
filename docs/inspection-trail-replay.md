@@ -1,6 +1,6 @@
 # What a failed Inspection Trail search looks like
 
-On December 4, 2026 we replayed the Nova Scotia **food** search in a local Cloudflare Worker runtime (Miniflare and workerd) with an isolated D1 database. We used the captured provincial results page, a local form fixture and a test identity. The screenshots show how the admin panel rendered the actual reports from that replay. No outage or synthetic incident was introduced on the public site.
+On December 4, 2026 we replayed the Nova Scotia **food** search in a local Cloudflare Worker runtime (Miniflare and workerd) with an isolated D1 database. We used the captured provincial results page, a local form fixture and a test identity. The screenshots show how the admin panel rendered the actual reports from that replay. Public searches continued normally.
 
 ## When the search failed
 
@@ -14,7 +14,13 @@ We kept the same local database and replayed the same response with the deployed
 
 ![The same failure with a later success recorded](inspection-drill-after.png)
 
-[Live errors](https://coolcode.ca/admin/#errors) groups requests by route, status and reason. A later success can come from another search or a cache. Check the original example before closing an investigation. The production log intentionally omits search terms and the replay.
+[Live errors](https://coolcode.ca/admin/#errors) groups requests by route, status and reason. A later success can come from another search or a cache. Check the original example before closing an investigation. The production log omits search terms. The original local replay was subsequently imported with its original UTC times and a local label.
+
+## Production verification
+
+At 10:49 UTC on December 4, a separate, temporary request to the deployed Worker supplied an incomplete listing to the real provincial parser. It returned HTTP 502 with the original error message. We verified both records in production D1, removed the temporary request path and checked the public search again. It returned 239 listings. The temporary request never changed public search behaviour.
+
+Open **Live errors → Recorded tests** to see both records. Expand **Test Inspection Trail error logging** to repeat the deployed test. Each click runs the parser against a fixed incomplete response and keeps a separate result. The test exercises the parser, error classification and storage. The hourly public search checks connectivity and actual listings. Tests stay visible independently of the ordinary traffic window.
 
 ## Repeat the automated check
 

@@ -181,27 +181,64 @@ function renderTraffic(target, counts, titles) {
   search.addEventListener("input", show);
   show();
 }
-function renderDaily(target, metrics) {
-  if (!Array.isArray(metrics.daily) || ![7, 28].includes(metrics.days)) return;
-  const through = Date.parse(metrics.through + "T00:00:00Z");
-  if (!Number.isFinite(through)) return;
-  const counts = new Map(metrics.daily.map(row => [row.day, row.views]));
-  const days = Array.from({length: metrics.days}, (_, index) => {
-    const day = new Date(through - (metrics.days - 1 - index) * 86400000).toISOString().slice(0, 10);
-    return {day, views: counts.get(day) || 0};
+const periods = [
+  ["24h", "Last 24 hours"], ["48h", "Last 48 hours"], ["1", "Today (UTC)"],
+  ["7", "Last 7 days"], ["14", "Last 14 days"], ["28", "Last 28 days"], ["30", "Last 30 days"],
+  ["90", "Last 90 days"], ["3m", "Last 3 months"], ["180", "Last 180 days"], ["365", "Last 365 days"],
+];
+const labelPeriod = m => m.hours ? m.hours + " hours" : m.months ? m.months + " months" : m.days === 1 ? "today (UTC)" : m.days + " days";
+const utc = value => value.slice(0,16).replace("T"," ");
+function showWindow(target, m) {
+  const coverage = el("div");
+  coverage.id = "traffic-window";
+  if (m.hours) {
+    coverage.append(el("p", utc(m.from) + " to " + utc(m.through) + " UTC · Last " + m.hours + " hours, ending at the start of the current minute."));
+  } else if (m.from) {
+    coverage.append(el("p", m.from + " through " + m.through + " UTC · Includes today so far."));
+  }
+  if (m.available_from === null || (m.hours && m.available_from >= m.through)) {
+    coverage.append(el("strong", m.hours ? "No complete minutes are available yet. Try a daily period for earlier counts." : "No traffic totals are available yet."));
+  } else if (m.available_from && m.available_from > m.from) {
+    coverage.append(el("strong", "Partial coverage · Counts begin " + utc(m.available_from) + " UTC."));
+    if (m.hours) coverage.append(el("p", "Earlier totals were saved by day. Choose a daily period to see them."));
+  }
+  target.append(coverage);
+}
+
+function renderTrend(target, metrics) {
+  const rolling = Boolean(metrics.hours);
+  const series = rolling ? metrics.hourly : metrics.daily;
+  if (!Array.isArray(series)) return;
+  const length = rolling ? metrics.hours : metrics.days;
+  const step = rolling ? 3600000 : 86400000;
+  const start = metrics.from ? Date.parse(metrics.from) : Date.parse(metrics.through) - (length-1)*step;
+  if (!Number.isFinite(start) || !Number.isInteger(length) || length < 1 || length > 365) return;
+  const first = metrics.available_from === null ? Infinity : metrics.available_from ? Date.parse(metrics.available_from) : -Infinity;
+  const counts = new Map(series.map(row => [rolling ? row.slot : row.day, row.views]));
+  const rows = Array.from({length}, (_, index) => {
+    const at = start + index*step;
+    const date = new Date(at).toISOString();
+    const key = rolling ? index : date.slice(0,10);
+    const partial = first > at && first < at + step;
+    return {label:(rolling ? utc(date) : key) + (partial ? " (partial)" : ""),
+      views:at+step <= first ? null : counts.get(key) || 0};
   });
-  const peak = Math.max(...days.map(row => row.views));
+  const peak = Math.max(1,...rows.map(row => row.views || 0));
   const details = el("details");
-  details.append(el("summary", "Daily pageviews · " + days[0].day + " to " + metrics.through + " (UTC)"));
-  details.append(el("p", "Includes tool views and the shared site total. The current UTC day is still accumulating. A zero means no opens were recorded that day."));
-  details.append(table("Daily recorded pageviews", ["UTC date", "Pageviews", "Relative to busiest day"], days.map(row => {
-    const bar = el("meter");
-    bar.min = 0;
-    bar.max = peak || 1;
-    bar.value = row.views;
-    bar.setAttribute("aria-label", row.day + " recorded pageviews");
-    return [row.day, number.format(row.views), bar];
-  })));
+  const title = rolling ? "Hourly pageviews" : "Daily pageviews";
+  details.append(el("summary", title + " · " + rows[0].label + " to " + utc(metrics.through) + " (UTC)"));
+  details.append(el("p", "Includes tool views and the shared site total. A dash means the interval predates the first available count. A zero means no opens were recorded." +
+    (rolling ? " Each row starts a 60-minute interval." : " The current UTC day is still accumulating.")));
+  details.append(table(rolling ? "Hourly recorded pageviews" : "Daily recorded pageviews",
+    [rolling ? "Hour starting (UTC)" : "UTC date", "Pageviews", rolling ? "Relative to busiest hour" : "Relative to busiest day"], rows.map(row => {
+      if (row.views === null) return [row.label,"—",""];
+      const bar = el("meter");
+      bar.min = 0;
+      bar.max = peak;
+      bar.value = row.views;
+      bar.setAttribute("aria-label", row.label + " recorded pageviews");
+      return [row.label,number.format(row.views),bar];
+    })));
   target.append(details);
 }
 
@@ -243,7 +280,7 @@ function renderGitHubDays(output, results) {
 
 function renderInterests(target, catalog, metrics, session) {
   const groups = genreUsage(catalog, metrics.tools);
-  target.append(table("Usage by catalogue genre · " + metrics.days + " days",
+  target.append(table("Usage by catalogue genre · " + labelPeriod(metrics),
     ["Genre", "Tool opens", "Active / listed browser tools", "Leading tool", "Leader’s share"],
     groups.map(group => [
       group.genre, number.format(group.total), group.active + " / " + group.size,
@@ -273,7 +310,7 @@ function renderInterests(target, catalog, metrics, session) {
     output.replaceChildren();
     if (!selected) { siteCount.textContent = ""; return; }
     const opens = metrics.tools.find(row => row.tool === selected.id)?.views || 0;
-    const local = selected.access === "browser" ? number.format(opens) + " recorded CoolCode opens in " + metrics.days + " days." : "Install-only project. CoolCode does not measure guide visits.";
+    const local = selected.access === "browser" ? number.format(opens) + " recorded CoolCode opens · " + labelPeriod(metrics) + "." : "Install-only project. CoolCode does not measure guide visits.";
     const shared = repo === "jsdyer.github.io" ? " Counts cover the entire shared site repository." : "";
     siteCount.textContent = local + (repo ? " GitHub source: jsdyer/" + repo + "." + shared : " No supported GitHub repository is listed.");
   }
@@ -327,12 +364,13 @@ function renderExperiments(target, rows, cards, names) {
   }
 }
 
-export function initializeStats(catalog, session, initialMetrics, unlisted = []) {
+export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}) {
   const root = document.getElementById("statistics");
   root.replaceChildren(el("h2", "Statistics and issue reports"));
   const names = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t.title]));
   const access = section(root, "Private reports");
-  const period = choice([["7", "Last 7 days"], ["28", "Last 28 days"]]);
+  const period = choice(periods);
+  period.value = "7";
   const load = button("Refresh reports");
   const controls = el("div", undefined, "stats-toolbar");
   controls.append(field("Reporting period", period), load);
@@ -347,6 +385,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [])
   period.addEventListener("change", () => refresh());
   load.addEventListener("click", () => refresh());
   refresh(initialMetrics);
+  return () => refresh();
 
   async function refresh(savedMetrics) {
     const request = ++serial;
@@ -357,13 +396,15 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [])
       const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, period.value), getReports(session)]);
       if (serial !== request || session.signal.aborted) return;
       const traffic = section(results, "Tool traffic");
+      showWindow(traffic, metrics);
       traffic.append(el("p", "Coverage expanded on December 3, 2026 to include the homepage, public information pages and more tool records. Some pages still omit the counter. Reloads can count again. Featured card impressions and clicks are separate."));
       renderTraffic(traffic, metrics.tools, names);
-      renderDaily(traffic, metrics);
+      renderTrend(traffic, metrics);
       renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session);
       const features = section(results, "Featured lineup performance");
       renderExperiments(features, metrics.experiments, metrics.cards, names);
       const inbox = section(results, "Site issue inbox");
+      inbox.id = "feedback";
       renderInbox(inbox, reports, names, async (action, id, newStatus) => {
         action.disabled = true;
         try {
@@ -374,9 +415,11 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [])
           if (serial === request) { notice.textContent = error.message; action.disabled = false; }
         }
       });
+      notify(reports);
       notice.textContent = "Private reports loaded.";
     } catch (error) {
       if (serial !== request || session.signal.aborted) return;
+      notify(null);
       if (error.status === 401 || error.status === 403) return session.lock();
       notice.textContent = error.message;
     } finally {
@@ -427,8 +470,16 @@ function renderInbox(target, reports, names, apply) {
   target.append(list);
 }
 
-export async function getMetrics(session, days) {
-  const data = await privateRequest("/admin/stats?days=" + encodeURIComponent(days), session);
+export async function getMetrics(session, period) {
+  const key = String(period);
+  if (!periods.some(([value]) => value === key)) throw new Error("Unknown reporting period.");
+  const query = key.endsWith("h") ? "hours=" + key.slice(0,-1) : key.endsWith("m") ? "months=" + key.slice(0,-1) : "days=" + key;
+  const data = await privateRequest("/admin/stats?" + query, session);
+  if ((key.endsWith("h") && data.hours !== Number(key.slice(0,-1))) ||
+      (key.endsWith("m") && data.months !== Number(key.slice(0,-1))) ||
+      (/^\d+$/.test(key) && data.days !== Number(key))) {
+    throw new Error("The service did not return the selected reporting period. Refresh and try again.");
+  }
   if (!Array.isArray(data.tools) || !Array.isArray(data.experiments)) throw new Error("The service returned an unreadable traffic report.");
   return data;
 }

@@ -1,0 +1,46 @@
+.cr-room {background:#f4e9cf;color:#242e35;padding:clamp(.7rem,2.2vw,1.7rem);overflow-wrap:anywhere}
+.cr-board {text-align:center;border:.48rem ridge #ac7144;background:radial-gradient(ellipse at 45% 70%,#325746,#153c35);color:#fffde8;position:relative;padding:.65rem 1rem 1.15rem;box-shadow:0 3px 0 #784928,0 6px 5px #50331a33}
+.cr-board::after {content:"";position:absolute;right:9%;bottom:0;width:2rem;height:.3rem;border-radius:.1rem;background:#fcf8e9;box-shadow:2.2rem 0 #f8cb83}
+.cr-alphabet {color:#d5e8d7;letter-spacing:.22em;font:italic 1rem/1.45 Georgia,serif;word-spacing:.48em}
+#cr-heading {font:italic clamp(1.5rem,4vw,2.65rem)/1.2 Georgia,serif;margin:.4rem auto}
+#cr-tip {margin:.25rem auto 0;max-width:55ch}
+.cr-controls,.cr-actions,.cr-jump {display:flex;flex-wrap:wrap;align-items:end;gap:.65rem}
+.cr-controls {margin:1.5rem 0 1rem}
+.cr-controls label {font-weight:650;display:grid;gap:.25rem;max-width:100%}
+.cr-controls label:nth-child(2) {grid-template-columns:auto 1fr;flex:1 1 12rem;min-width:0}
+#cr-slider {width:100%;min-width:0;grid-column:1/-1;margin:0;accent-color:#16574a;min-height:44px;cursor:pointer}
+#dd-classroom .cr-room :is(button,select) {color:#173c34;background:#fffdf4;min-height:44px;border:1px solid #48665e;border-radius:.28rem;padding:.5rem .75rem;cursor:pointer;font:inherit}
+#dd-classroom .cr-room button:disabled {color:#736957;cursor:default;opacity:.75}
+#dd-classroom .cr-room :is(button,select,a,input):focus-visible {outline:3px solid #07588d;outline-offset:3px}
+#dd-classroom .cr-room h3 {font:700 .85rem/1.5 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:1.25rem 0 .4rem}
+.cr-desks {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem clamp(.5rem,1.5vw,1rem)}
+.cr-desks p {grid-column:1/-1;margin:.3rem 0}
+#dd-classroom .cr-desks button {position:relative;color:#192e34;background:repeating-linear-gradient(1deg,#ffffff10 0 2px,transparent 3px 9px),linear-gradient(95deg,#c78247,#dfae72 55%,#cf9155);border:1px solid #8e582c;border-bottom:5px solid #88522b;box-shadow:0 4px 0 -1px #3d4147,0 7px 5px -2px #53311947;padding:1rem .35rem .5rem;min-width:0}
+#dd-classroom .cr-desks button::before {content:"";position:absolute;top:5px;left:16%;width:42%;height:4px;border:1px solid #945e28;background:linear-gradient(90deg,#40362d 4%,#fff3d7 5% 11%,#ffcd49 12% 83%,#bcc5c0 84% 91%,#db7057 92%);transform:rotate(-3deg)}
+#dd-classroom .cr-desks button::after {content:"";position:absolute;right:10%;top:4px;width:8px;height:8px;border:2px solid #b58b56;border-radius:50%;background:#4b3421}
+.cr-desks b {display:block;background:#fff8dc;color:#243a55;font:italic 600 clamp(1.08rem,2vw,1.38rem)/1.25 Georgia,serif;padding:.22em .1em;box-shadow:0 1px 2px #724724}
+.cr-desks small {display:block;font:650 .89rem/1.4 system-ui,sans-serif;margin-top:.4rem;color:#292114}
+#dd-classroom .cr-desks button:is(:hover,[aria-pressed=true]) b {background:#174a3d;color:white}
+#dd-classroom .cr-desks button[aria-pressed=true] {border-color:#174a3d;box-shadow:0 0 0 2px #174a3d}
+.cr-register {background:#fffcf0;border:1px solid #af9b78;padding:.9rem;margin-top:1.5rem}
+#cr-detail {margin:0 0 1rem}
+#cr-track {height:1.1rem;display:flex;gap:1px}
+#cr-track i {background:#dfdacb;flex:1;position:relative}
+#cr-track i.seen {background:#236652}
+#cr-track i.here::before {content:"";border:.34rem solid transparent;border-top:.5rem solid #993820;position:absolute;left:50%;transform:translateX(-50%);bottom:67%}
+.cr-ends {display:flex;justify-content:space-between;text-align:center;font-size:.83rem;margin:.25rem 0 .8rem}
+#dd-classroom .cr-actions a {color:#175442;align-self:center;text-decoration:underline}
+@media(max-width:730px){.cr-desks{grid-template-columns:repeat(3,minmax(0,1fr))}.cr-alphabet{display:none}}
+@media(max-width:475px){.cr-desks{grid-template-columns:repeat(2,minmax(0,1fr))}.cr-ends{gap:.45rem}.cr-room{padding:.7rem}}
+#dd-classroom #cr-year {color:#173c34;font-weight:750}
+.cr-room {container-type:inline-size}
+.cr-desks b.long {font-size:clamp(.87rem,2.7cqw,1.12rem)}
+@container (max-width:42rem) {
+  .cr-alphabet {font-size:.8rem;letter-spacing:.11em;word-spacing:.28em}
+  .cr-controls label:nth-child(2) {flex-basis:10rem}
+  .cr-jump {gap:.25rem}
+  #dd-classroom .cr-room .cr-jump button {padding-inline:.4em}
+  .cr-desks {gap:.85rem .48rem}
+}
+@container (max-width:34rem) {.cr-desks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:24rem) {.cr-desks{grid-template-columns:repeat(2,minmax(0,1fr))}}

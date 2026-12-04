@@ -7,35 +7,61 @@ BEFORE = "2020-11-20T01:00:00Z"
 AFTER = "2020-11-20T04:00:00Z"
 
 
-def exercise_errors(page, requests, sample_requests):
-    assert not any("/admin/errors" in url for url in requests)
-    assert not sample_requests
+def mock_errors(page):
     calls = []
     row = dict(route="/api/inspectiontrail/search", status=502, code="inspection_source_changed",
                count=3, first_at=BEFORE, last_at=AT, last_ok_at=AFTER)
     rows = [row, dict(row, route="/api/parcelbench/rates",status=429,code="daily_limit",count=1,last_ok_at=None),
             dict(row, route="/api/newspapers/search",status=403,code="loc_http_403",count=1,last_ok_at=AT)]
 
+    tests = [dict(origin="worker",route=row["route"],status=502,code=row["code"],tested_at=AT,recovered_at=None)]
     def read(route):
         if route.request.method == "OPTIONS":
             route.fulfill(status=204,headers=HEADERS)
             return
         assert route.request.headers.get("authorization") == "Bearer test-credential"
-        if len(calls) >= 4:
+        if route.request.method == "POST":
+            tests.append(dict(tests[0]))
+            route.fulfill(headers=HEADERS,json=dict(recorded=True,status=502,code=row["code"]))
+            return
+        if len(calls) >= 5 and page.url.endswith("#errors"):
             route.fulfill(status=401,headers=HEADERS,json={"error":"Owner sign-in required."})
             return
         days = int(route.request.url.split("?days=")[1])
         calls.append(days)
-        report = dict(days=days,generated_at=AFTER,rows=rows if days != 1 else [],truncated=days == 30)
-        route.fulfill(headers=HEADERS,json=report if len(calls) < 4 else {"error":"Unexpected"})
+        report = dict(days=days,generated_at=AFTER,rows=rows if days != 1 else [],truncated=days == 30,tests=tests)
+        route.fulfill(headers=HEADERS,json=report if len(calls) != 5 else {"error":"Unexpected"})
 
-    page.route("https://collector.test/admin/errors?**", read)
-    page.get_by_role("link", name="Live errors", exact=True).click()
+    page.route("https://collector.test/admin/errors**", read)
+    return calls
+
+
+def exercise_errors(page, calls, sample_requests):
+    expect(page.locator("#attention-list")).to_contain_text("2 failure groups without a later success")
+    expect(page.locator("#attention-list")).to_contain_text("Overdue")
+    expect(page.locator("#attention-list")).to_contain_text("Could not read this report")
+    expect(page.locator("#attention-list")).to_contain_text("No open submissions")
+    expect(page.locator("#attention-list")).to_contain_text("1 retained test in Live errors")
+    assert calls == [7] and len(sample_requests)==1
+    assert not page.locator("#dashboard > section > details[open]").count()
+    page.set_viewport_size({"width":320, "height":900})
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.get_by_role("link", name="Read inbox").click()
+    expect(page.locator("#feedback")).to_be_visible()
+    page.locator("#statistics-panel summary").first.click()
+    page.set_viewport_size({"width":1280, "height":900})
+    page.get_by_role("link", name="Inspect log", exact=True).click()
+    expect(page.locator("#worker-log")).to_be_visible()
     panel = page.locator("#errors")
     expect(panel).to_contain_text("5 recorded failures")
     assert "Inspection Trail" in panel.inner_text() and "Later success recorded" in panel.inner_text()
     assert "Order unknown" in panel.inner_text()
+    expect(page.locator("#errors-tests")).to_contain_text("Deployed Worker test")
+    page.get_by_text("Test Inspection Trail error logging",exact=True).click()
+    page.get_by_role("button",name="Run and record a 502 test").click()
+    expect(page.locator("#errors-tests")).to_contain_text("Recorded tests · 2")
     samples = page.locator("#errors-samples")
+    samples.get_by_text("Latest failures and recoveries",exact=False).click()
     expect(samples).to_contain_text("Outside shared Worker")
     assert "Overdue" in samples.inner_text() and "1 of 2 checks failed" in samples.inner_text()
     assert "Failed sample" in samples.inner_text() and "Recovered" in samples.inner_text()
@@ -58,7 +84,7 @@ def exercise_errors(page, requests, sample_requests):
     page.select_option("#errors-show","limited")
     assert page.locator("#errors-list article").count() == 1 and "HTTP 429" in panel.inner_text()
     page.select_option("#errors-days","1")
-    expect(panel).to_contain_text("No failures recorded")
+    expect(panel).to_contain_text("No non-test Worker failures")
     page.select_option("#errors-days","30")
     expect(panel).to_contain_text("At least 5 recorded failures")
     assert len(sample_requests) == 1
@@ -67,7 +93,7 @@ def exercise_errors(page, requests, sample_requests):
     assert not page.locator("#errors-list article").count()
     expect(samples).to_contain_text("Failed sample")
     assert len(sample_requests) == 2
-    assert calls == [7,1,30,30]
+    assert calls == [7,7,1,30,30]
 
 
 def mock_samples(page, sample_requests):

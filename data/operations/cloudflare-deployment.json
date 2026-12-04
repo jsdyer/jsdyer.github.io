@@ -1,8 +1,8 @@
 {
   "worker": "coolcode-visitor-api",
-  "source_sha256": "93983e743b7637220d7a7f258095a8b3b05857fcb8f2af1d724055fc5534d31c",
-  "verified_at": "2026-12-04T09:54:06.677Z",
-  "method": "Content-only deployment of private API outcome summaries. Verified downloaded module bytes, binding names and types, compatibility settings, limits, observability and 100% traffic on one version.",
-  "version_id": "ad45ff26-d31d-4f58-b588-e088314b9994",
-  "previous_version_id": "fa6b9956-172d-4391-85d5-c7a2f24150f1"
+  "source_sha256": "4a33fe93e530b6999c559df141dd66a9ca6f9345c0c9902ab6ae3ae3e61bfce5",
+  "verified_at": "2026-12-04T10:50:13.571Z",
+  "method": "Content-only update for rolling traffic and retained error tests. Verified downloaded bytes, unchanged settings and bindings, and 100% traffic. The preceding ten-second isolated replay deployment returned HTTP 502 and was replaced. The earlier stable version was ad45ff26-d31d-4f58-b588-e088314b9994.",
+  "version_id": "30de1917-f40a-461d-9381-8445d3256a57",
+  "previous_version_id": "4e96a9db-3ec0-48d1-9008-e0e14565474d"
 }

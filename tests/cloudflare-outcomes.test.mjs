@@ -148,3 +148,32 @@ test('Inspection Trail food returns a logged 502 on incomplete listings, then ac
   assert.ok(after.last_ok_at>=incident.last_at);
   assert.doesNotMatch(JSON.stringify(sql.prepare('SELECT * FROM api_outcomes').all()),/food|Cafe/);
 });
+
+test('only the owner can run a retained production drill and tests survive the traffic window',async t=>{
+  const {db,sql}=storage(t);
+  const original=globalThis.fetch;
+  t.after(()=>{globalThis.fetch=original});
+  let calls=0;
+  globalThis.fetch=async target=>{
+    assert.equal(target,'https://api.github.com/user');
+    calls++;
+    return Response.json({id:911357});
+  };
+  const call=(method,auth=true)=>worker.fetch(new Request(url('/admin/errors'),{
+    method,headers:{Origin:origin,...(auth?{Authorization:'Bearer fixture-owner'}:{})}
+  }),{DB:db},{});
+  assert.equal((await call('POST',false)).status,401);
+  for(let i=0;i<2;i++) {
+    const response=await call('POST');
+    assert.equal(response.status,200);
+    assert.deepEqual(await response.json(),{recorded:true,status:502,code:'inspection_source_changed'});
+  }
+  const report=await (await call('GET')).json();
+  assert.equal(calls,3);
+  assert.deepEqual(report.rows,[]);
+  assert.equal(report.tests.length,2);
+  assert.ok(report.tests.every(row=>row.origin==='worker' && row.status===502 && row.route===route));
+  const future=await outcomeReport(db,url('/admin/errors?days=1'),new Date('2099-01-01T00:00Z'));
+  assert.deepEqual(JSON.parse(JSON.stringify(future.body.tests)),report.tests);
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM api_outcomes').get().n,0);
+});
