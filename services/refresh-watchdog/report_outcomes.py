@@ -293,7 +293,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    reread = fresh or repo in ('jsdyer/portwindow', 'jsdyer/carecompass') or (previous or {}).get('status') in ('attention', 'limited')
+    reread = fresh or repo in ('jsdyer/portwindow', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas') or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
     checks = wd.freshness_checks(target, documents, now, cadence, cache=row['probe_cache'], refresh_marker=marker, due=row['execution']['due_at'])
     for result, probe in zip(checks, probes):
@@ -307,14 +307,38 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             row['output']['port_coverage'] = port_coverage(documents.documents['https://coolcode.ca/portwindow/data/status.json'])
         except (KeyError, TypeError, ValueError):
             row['output']['source_status_error'] = True
-    if repo == 'jsdyer/carecompass' and checks:
+    if repo == 'jsdyer/corporateghosts' and checks:
+        # A successful federal build can still carry an older regional extract.
+        names = {'alberta': 'Alberta non-profits', 'quebec': 'Québec co-operatives',
+                 'money': 'FINTRAC incorporation records'}
+        try:
+            regional = documents.request('GET', 'https://coolcode.ca/corporateghosts/data/regional.json', public=True)
+            if any(type(regional[key]['retained']) is not bool for key in names):
+                raise ValueError
+            row['output']['retained_areas'] = [name for key, name in names.items() if regional[key]['retained']]
+        except (wd.SafeError, KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
+    if repo in ('jsdyer/carecompass', 'jsdyer/waitatlas') and checks:
         # Explain which directories need a new check, without publishing
         # download diagnostics or treating the other provinces as stale.
         areas = dict(yt='Yukon', nu='Nunavut', nt='Northwest Territories', bc='British Columbia',
                      ns='Nova Scotia', nb='New Brunswick', on='Ontario', ab='Alberta', qc='Quebec',
                      mb='Manitoba', nl='Newfoundland and Labrador', sk='Saskatchewan', pe='Prince Edward Island')
         try:
-            status_doc = documents.request('GET', 'https://coolcode.ca/carecompass/data/status.json', public=True)
+            slug = repo.split('/')[1]
+            status_doc = documents.request('GET', f'https://coolcode.ca/{slug}/data/status.json', public=True)
+            if slug == 'waitatlas':
+                areas = {'qc': 'Québec', 'ns': 'Nova Scotia', 'bc-historical': 'BC historical',
+                         'bc-interim': 'BC interim', 'mb-cataract': 'Manitoba cataracts',
+                         'mb-hipknee': 'Manitoba hip and knee', 'mb-cardiac': 'Manitoba cardiac'}
+                flagged = []
+                for source in status_doc['sources']:
+                    if type(source['retained']) is not bool:
+                        raise ValueError
+                    if source['retained']:
+                        flagged.append(source['id'])
+                if sorted(flagged) != sorted(status_doc['retained_sources']):
+                    raise ValueError
             retained = status_doc['retained_sources']
             if not isinstance(retained, list) or not all(key in areas for key in retained):
                 raise ValueError

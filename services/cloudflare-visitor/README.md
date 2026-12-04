@@ -26,7 +26,7 @@ token. It refuses to overwrite unreviewed live changes, uploads through Cloudfla
 It preserves the D1 binding, secrets, settings, routes and database contents.
 Commit `data/operations/cloudflare-deployment.json` with the generated Worker.
 No token or private report belongs in Git.
-The encrypted `LOC_DIAGNOSTIC_CONFIG` binding preserves the owner’s newspaper receiver check. Its JSON fields are `path` (the private POST route), `target` (the fixed HTTPS receiver) and `userAgent` (the diagnostic request identity). A matching POST returns the receiver’s status and capture ID. The public newspaper search uses the separate `LOC_USER_AGENT` binding.
+For the optional `LOC_DIAGNOSTIC_CONFIG` secret, see [Newspaper receiver check](#newspaper-receiver-check).
 
 An equivalent connected-tool deployment must produce the same verified receipt.
 The operations audit rejects a generated Worker whose code hash differs from that
@@ -87,7 +87,7 @@ to overwrite unexpected live changes.
 
 On November 30 the public `/registry` returned all 342 expected IDs, including Vacancy Window, EI Desk, Member Ledger, Radon Regions and Beach Sheet. All five tools serve their data through their project Pages sites. At that time the deployed module included manual edits outside the tool list.
 
-On December 3 (UTC), the three existing diagnostic settings were moved from the live script into `LOC_DIAGNOSTIC_CONFIG`. A content-only deployment preserved the other bindings and runtime settings. The downloaded active module matched the generated `worker.js` byte for byte. The [verified receipt](../../data/operations/cloudflare-deployment.json) records the active version and the two earlier versions around the migration.
+On December 3 (UTC), the three existing diagnostic settings were moved from the live script into `LOC_DIAGNOSTIC_CONFIG`. A content-only deployment preserved the other bindings and runtime settings. The downloaded active module matched the generated `worker.js` byte for byte. The [deployment receipt](../../data/operations/cloudflare-deployment.json) tracks the latest verified version. Git history preserves earlier receipts.
 
 ## Public tool APIs and secrets
 
@@ -220,6 +220,22 @@ To check the live route, search **halifax** from **1800** through **1930** in Ol
 The Worker requests the fixed HTTPS Chronicling America collection with `fo=json`, `Accept: */*`, an uncompressed response and the approved server-side User-Agent. The two apps use the same validated query order. To verify pagination, wait at least five seconds after a successful search before opening the next page. Check for a different source-linked page in the results.
 
 An error such as `loc_http_403` or `loc_http_503` gives the HTTP status LOC returned to the Worker. `loc_connection` identifies a failed connection or body read, and `loc_timeout` identifies a timed-out request. LOC rate limits continue to use `source_cooldown`. The public error omits the raw upstream body and headers.
+
+### Newspaper receiver check
+
+`LOC_DIAGNOSTIC_CONFIG` preserves Jeffrey’s optional Library of Congress troubleshooting check. On December 3, 2026 (UTC), the three existing settings moved from the deployed script into one encrypted Cloudflare Workers binding. Cloudflare hides its saved value. Nothing needs to be entered for day-to-day operation.
+
+Use this check when comparing how a request sent by Cloudflare arrives at a diagnostic receiver. The JSON object has three fields.
+
+| Field | Purpose |
+| --- | --- |
+| `path` | Private Worker route for the manual check |
+| `target` | Fixed HTTPS receiver that records the test request |
+| `userAgent` | Identity sent with that test request |
+
+A matching manual POST makes the Worker send the configured test request. The response reports the receiver’s HTTP status and its capture ID if supplied. The ID lets the receiver operator match the test to a capture. A successful receiver check tells you the receiver answered. Test an actual newspaper search separately to confirm the archive is responding.
+
+Headline Vault and Old News Oddities use `LOC_USER_AGENT` for ordinary searches. Leave that separate binding in place. The optional check does not run on a schedule, retry public searches or populate Live Errors. Removing only `LOC_DIAGNOSTIC_CONFIG` disables the manual check. Keep the original settings privately if you may want to restore it. Never publish the values in this repository, screenshots or issue reports.
 
 ### Nova Scotia shared inspection reports
 

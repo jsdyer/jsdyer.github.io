@@ -170,6 +170,47 @@ class OutcomeTests(unittest.TestCase):
         self.assertEqual(row['output']['status'],'not_configured')
         self.assertEqual(row['status'],'workflow_only')
 
+    def test_corporate_regional_fallback_and_recovery_are_visible(self):
+        class Regional(HTTP):
+            retained = True
+            def request(self, method, path, **kwargs):
+                if path.endswith('/regional.json'):
+                    return dict(alberta=dict(retained=False), quebec=dict(retained=self.retained),
+                                money=dict(retained=False), diagnostic='private detail')
+                return super().request(method, path, **kwargs)
+        target = dict(TARGET, repo='jsdyer/corporateghosts', workflow='pages.yml')
+        http = Regional()
+        row = observe(target, TOOLS, NOW, http)
+        self.assertEqual(row['status'], 'attention')
+        self.assertIn('Using earlier records for Québec co-operatives', row['reasons'])
+        self.assertNotIn('private detail', str(row))
+        http.retained = False
+        recovered = observe(target, TOOLS, NOW, http, row)
+        self.assertEqual(recovered['output']['retained_areas'], [])
+        self.assertNotEqual(recovered['status'], 'attention')
+        http.retained = 'false'
+        self.assertTrue(observe(target, TOOLS, NOW, http, recovered)['output']['source_status_error'])
+
+    def test_wait_atlas_keeps_the_actual_quebec_check_date(self):
+        class Waits(HTTP):
+            retained = True
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if path.endswith('/waitatlas/data/status.json'):
+                    result.update(retained_sources=['qc'] if self.retained else [],
+                                  sources=[dict(id='qc', retained=self.retained,
+                                                checked_at='2026-11-20T12:00:00Z', warning='private detail')])
+                return result
+        target = dict(TARGET, repo='jsdyer/waitatlas')
+        http = Waits()
+        row = observe(target, TOOLS, NOW, http)
+        self.assertEqual(row['status'], 'attention')
+        self.assertEqual(row['output']['retained_checks'], [
+            dict(area='Québec', checked_at='2026-11-20T12:00:00Z')])
+        self.assertNotIn('private detail', str(row))
+        http.retained = False
+        self.assertNotEqual(observe(target, TOOLS, NOW, http, row)['status'], 'attention')
+
     def test_retained_child_care_sources_are_named_without_copying_provider_errors(self):
         class Directories(HTTP):
             def request(self,method,path,**kwargs):

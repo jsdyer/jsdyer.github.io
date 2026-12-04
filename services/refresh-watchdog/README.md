@@ -453,3 +453,11 @@ Rental Desk and Rebate Routes are manually reviewed reference catalogues and hav
 Bike Counts checks municipal bicycle counts weekly. Canopy Census, Name Waves, Street Namesakes, Burst Board and Respiratory Seasons check their named source collections monthly. Their workflow steps and public check timestamps are registered in `targets.json`. For Bike Counts, the city series and source-check dates distinguish Vancouver’s historical workbooks from the continuing Halifax and Montréal series. Crater Shelf uses the fixed September 2019 scientific compilation.
 
 Quake Echo, Coal Below and Fossil Neighbours also expose small status files for their regional data. The watchdog checks these alongside the tools’ original data probes. An unchanged source edition can still have a newer successful retrieval date.
+
+### Corporate Ghosts regional coverage
+
+The daily federal snapshot and each regional source can succeed independently. Tool outcomes reads the small public `data/regional.json` report and names any Alberta, Québec or FINTRAC extract carried over from the previous edition. A later successful regional check clears that warning. The catalogue records each check date and count. FINTRAC counts jurisdiction listings, so one business can appear in several places. These reporting checks do not trigger extra builds.
+
+### Wait Atlas regional coverage
+
+The overall monthly check can finish while Québec still uses its earlier release. Tool outcomes checks the individual retention flags against the published list, names the affected source and shows its last successful check. A mismatch is reported as unverified.

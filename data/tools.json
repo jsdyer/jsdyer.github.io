@@ -1292,14 +1292,18 @@
   {
     "id": "registrarwatch",
     "title": "RegistrarWatch",
-    "description": "Compare reported phishing domains across registrars, adjust for portfolio size and trace each registrar across quarters.",
+    "description": "Compare domain registrars such as Tucows, GoDaddy and Cloudflare. See how many domains were reported for phishing each quarter and how that changes per 10,000 managed domains.",
     "category": "security",
     "tags": [
       "phishing",
       "registrars",
       "DNS abuse",
       "domains",
-      "IANA"
+      "IANA",
+      "Tucows",
+      "GoDaddy",
+      "Cloudflare",
+      "Porkbun"
     ],
     "icon": "scan-search",
     "url": "/registrarwatch/",
@@ -1308,7 +1312,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Eight gTLD registrars are tracked in Interisle quarterly phishing data. Load a public source CSV locally for the full table.",
+      "detail": "Interisle publishes quarterly phishing counts for generic domains worldwide. Track 40 selected registrar IDs or open the full source table locally.",
       "probes": [
         {
           "label": "Snapshot updated",
@@ -1323,14 +1327,14 @@
             "measure": "length",
             "unit": "quarters"
           },
-          "value": "2026-11-22",
+          "value": "2026-12-04",
           "count": 6
         }
       ],
       "cadence": "Twice monthly"
     },
     "readme": {
-      "note": "Search a registrar name or IANA ID, then select its row to compare quarters. Rates are per 10,000 managed gTLD domains. Start with eight tracked registrars or load the publisher’s original CSV locally to explore all published registrar rows for that quarter."
+      "note": "Try Tucows and easyDNS to compare reported phishing domains per 10,000 managed domains on one scale. Choose any two of 40 tracked registrar IDs, or open an original Interisle CSV locally for more names. The reports cover generic domains worldwide and exclude .ca."
     },
     "sync_manifest": true,
     "task_label": "Phishing Reports by Domain Registrar"
@@ -1346,7 +1350,13 @@
       "takedowns",
       "timeline",
       "Canada",
-      "public records"
+      "public records",
+      "Halifax Water",
+      "parking scams",
+      "ICBC",
+      "BC Hydro",
+      "Canada Post",
+      "fraud warnings"
     ],
     "icon": "scan-search",
     "url": "/scamtrace/",
@@ -1358,7 +1368,7 @@
       "detail": "Reviewed notices from Canadian venues, regulators and public bodies, with optional timeline entries kept in the current tab.",
       "probes": [
         {
-          "label": "Sources reviewed",
+          "label": "Latest case review",
           "url": "https://coolcode.ca/scamtrace/data/cases.json",
           "path": [
             "reviewed"
@@ -1370,13 +1380,13 @@
             "measure": "length",
             "unit": "case files"
           },
-          "value": "2026-11-22",
-          "count": 7
+          "value": "2026-12-04",
+          "count": 16
         }
       ]
     },
     "readme": {
-      "note": "Compare Capilano’s warning with Manitoba’s Rotor Investments alert to see which source actually confirms a domain suspension. Add dated observations to a case in the current tab and export its timeline before leaving."
+      "note": "Try parking to compare Toronto and Vancouver, or search 2001 for an early Nova Scotia email warning. The RCMP’s Maple Disruption totals include several kinds of action. Open the dated notices to see what each source counted. Export your own observations before leaving the tab."
     },
     "sync_manifest": true,
     "task_label": "Canadian Scam Warnings and Takedown Records",
@@ -2256,7 +2266,7 @@
   {
     "id": "corporateghosts",
     "title": "Corporate Ghosts",
-    "description": "Search Canadian corporation names and CRA business numbers, check current federal records, and compare saved captures.",
+    "description": "Search federal corporations by name, business number or office province. Explore selected provincial registrations, co-ops, non-profits and money services records.",
     "category": "disclosures",
     "tags": [
       "company",
@@ -2265,7 +2275,11 @@
       "legal",
       "directors",
       "filings",
-      "business verification"
+      "business verification",
+      "co-operatives",
+      "non-profits",
+      "provincial registries",
+      "FINTRAC"
     ],
     "icon": "building-2",
     "url": "/corporateghosts/",
@@ -2274,7 +2288,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Daily federal name/BN snapshots, on-demand federal API details, live current/historical BC OrgBook search and NS co-operative records have distinct coverage.",
+      "detail": "Daily federal index and regional extracts, live federal and BC lookups, and a separately dated Nova Scotia co-operative list. Regional coverage varies by source.",
       "probes": [
         {
           "label": "Federal snapshot",
@@ -2289,7 +2303,7 @@
             "unit": "federal records"
           },
           "value": "2026-12-04",
-          "count": 1584036
+          "count": 1584324
         },
         {
           "label": "Nova Scotia register",
@@ -2305,22 +2319,73 @@
           },
           "value": "2026-06-08",
           "count": 369
+        },
+        {
+          "url": "https://coolcode.ca/corporateghosts/data/regional.json",
+          "path": [
+            "alberta",
+            "checked"
+          ],
+          "label": "Alberta non-profits checked",
+          "count_at": {
+            "path": [
+              "alberta",
+              "count"
+            ],
+            "unit": "non-profits"
+          },
+          "value": "2026-12-04",
+          "count": 70383
+        },
+        {
+          "url": "https://coolcode.ca/corporateghosts/data/regional.json",
+          "path": [
+            "quebec",
+            "checked"
+          ],
+          "label": "Québec co-operatives checked",
+          "count_at": {
+            "path": [
+              "quebec",
+              "count"
+            ],
+            "unit": "co-operatives"
+          },
+          "value": "2026-12-04",
+          "count": 8002
+        },
+        {
+          "url": "https://coolcode.ca/corporateghosts/data/regional.json",
+          "path": [
+            "money",
+            "checked"
+          ],
+          "label": "FINTRAC incorporation records checked",
+          "count_at": {
+            "path": [
+              "money",
+              "count"
+            ],
+            "unit": "jurisdiction listings"
+          },
+          "value": "2026-12-04",
+          "count": 5519
         }
       ],
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Search the dated name/number index, open a result and choose Get current federal API record. A nine-digit CRA business number (BN) is different from a corporation number: the current lookup first matches it against the federal snapshot, then requests that corporation’s API record. A missing federal match can be a provincial business; the BC link carries the BN into a current-registration search. Compare status details, annual returns, directors and dated filings; save a capture on this device to compare it with a later lookup. Legal registration does not verify a website’s ownership or honesty. BC historical search includes GLOBAL TELEGRAPH LIMITED (BC0401241); the Nova Scotia co-operative list includes ABC HOUSING CO-OPERATIVE LIMITED, registry ID 3057952."
+      "note": "Search a federal name or nine-digit CRA business number, filter by office province and open a result for current filings. Save a capture to compare later. In the regional search, try historical BC telegraph companies, Calgary curling clubs, Québec housing co-ops or Dartmouth housing. FINTRAC lists money services businesses by reported jurisdiction of incorporation. Its registration status applies only to money services. For other companies, follow the local registry link. Coverage varies by place."
     },
     "sync_manifest": true,
-    "task_label": "Federal Corporation and Business Number Lookup",
+    "task_label": "Canadian Corporation and Business Number Lookup",
     "use_cases": [
       {
         "title": "Nova Scotia housing co-operatives by community",
         "path": "ns-housing-coops.html"
       },
       {
-        "title": "BC business and Nova Scotia co-op register search",
+        "title": "Search business records by province or territory",
         "path": "provinces.html"
       }
     ]
@@ -14652,7 +14717,7 @@
   {
     "id": "dincompare",
     "title": "DIN Compare",
-    "description": "Search BC, Ontario and Nova Scotia formulary records by DIN, compare Health Canada drugs and look up natural health product licences.",
+    "description": "Look up a Canadian medicine by name or Drug Identification Number (DIN). Compare Health Canada records and public drug plan listings in BC, Ontario and Nova Scotia.",
     "category": "field-kit",
     "tags": [
       "health",
@@ -14664,7 +14729,11 @@
       "Ontario",
       "British Columbia",
       "NPN",
-      "Nova Scotia"
+      "Nova Scotia",
+      "Drug Identification Number",
+      "medication",
+      "prescription",
+      "Ozempic"
     ],
     "icon": "hand-heart",
     "url": "/dincompare/",
@@ -14735,10 +14804,10 @@
       ]
     },
     "readme": {
-      "note": "Search an eight-digit DIN or product name across BC, Ontario and Nova Scotia. Each result shows the provincial source edition and retrieval date. BC preserves active plan rows and Special Authority flags. Ontario retains its October 30, 2026 search edition and links its restriction criteria. Nova Scotia shows the vendor workbook’s benefit codes, combined program letters, exception status and blank fields for matched DINs. A missing DIN supplies no provincial decision. Download the exact result or share its URL. The provincial guide walks through the same DIN for Ozempic, Eliquis, Peridex and Myalepta. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts."
+      "note": "A Drug Identification Number (DIN) is the eight-digit number beside DIN on a Canadian medicine package. Try Ozempic to see how one name can match several products. Pick the number on your package to compare BC, Ontario and Nova Scotia listings. Use the same number in the Health Canada search, then submit to compare product details. Each result shows the provincial source edition and retrieval date. BC preserves active plan rows and Special Authority flags. Ontario retains its October 30, 2026 search edition and links its restriction criteria. Nova Scotia shows the vendor workbook’s benefit codes, combined program letters, exception status and blank fields for matched DINs. A missing DIN supplies no provincial decision. Download the exact result or share its URL. The provincial guide walks through the same DIN for Ozempic, Eliquis, Peridex and Myalepta. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts."
     },
     "sync_manifest": true,
-    "task_label": "BC and Ontario Drug Formulary Search",
+    "task_label": "Drug Identification Number and Provincial Formulary Search",
     "result_directory": {
       "path": "formulary/",
       "title": "Medication formulary record guides",
@@ -16948,14 +17017,17 @@
   {
     "id": "waitatlas",
     "title": "Wait Atlas",
-    "description": "Explore published surgical wait times by procedure, facility and reporting period, with historical trends and source definitions.",
+    "description": "Look up surgical waits in BC, Manitoba and Nova Scotia, or see how many cases are waiting by specialty and region in Québec.",
     "category": "places",
     "tags": [
       "health",
       "wait times",
       "surgery",
       "British Columbia",
-      "Nova Scotia"
+      "Nova Scotia",
+      "Manitoba",
+      "Québec",
+      "waiting lists"
     ],
     "icon": "activity",
     "url": "/waitatlas/",
@@ -16965,10 +17037,10 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Monthly source checks; source reporting periods vary",
-      "detail": "Open provincial surgical-wait aggregates from BC and Nova Scotia, with reporting periods and definitions; historical measures, not patient estimates.",
+      "detail": "Provincial reports give historical surgery waits for BC, Manitoba and Nova Scotia. Québec reports counts by time already waiting. Definitions and reporting periods vary.",
       "probes": [
         {
-          "label": "Published waits retrieved",
+          "label": "Overall wait-time check",
           "url": "https://coolcode.ca/waitatlas/data/status.json",
           "path": [
             "checked_at"
@@ -16980,16 +17052,40 @@
             ],
             "unit": "published rows"
           },
-          "value": "2026-11-29 17:32 UTC",
-          "count": 210170
+          "value": "2026-12-04 14:09 UTC",
+          "count": 226049
+        },
+        {
+          "url": "https://coolcode.ca/waitatlas/data/status.json",
+          "path": [
+            "sources",
+            {
+              "id": "qc"
+            },
+            "retrieved_at"
+          ],
+          "precision": "minute",
+          "label": "Québec waiting list retrieved",
+          "count_at": {
+            "path": [
+              "sources",
+              {
+                "id": "qc"
+              },
+              "rows"
+            ],
+            "unit": "regional and specialty rows"
+          },
+          "value": "2026-12-04 14:09 UTC",
+          "count": 15411
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with BC cataract surgery, then choose another procedure, facility and reporting period. Read the median and 90th percentile with the source’s units and definition; open all periods, export the selected facility history or copy a selection link. BC fiscal quarters and Nova Scotia source periods remain distinct. Consult and surgery waits are separate and must not be added into a personal estimate. Missing/suppressed values are never treated as zero. Eight procedure guides publish actual captured results with sources and CSV downloads."
+      "note": "Try cataract surgery in Manitoba and change hospitals to see monthly median waits in weeks. In Québec, select Montréal and a specialty to see how many cases were still waiting after a year. BC publishes quarterly results. Nova Scotia separates consult and surgery waits. Export the selected history or copy a link to a specific period. Sources use different measures and cannot predict an appointment."
     },
-    "task_label": "Surgical Wait Times by Procedure and Facility",
+    "task_label": "Surgical Wait Times and Waiting Lists by Province",
     "result_directory": {
       "path": "procedures/",
       "title": "Published surgical wait-time guides"
@@ -17235,7 +17331,7 @@
   {
     "id": "recreationatlas",
     "title": "Recreation Atlas",
-    "description": "Find sports and recreation facilities across Canada and check published Toronto drop-in swim and skate times.",
+    "description": "Map sports and recreation facilities across Canada by community and activity. Check published Toronto drop-in swim and skate times.",
     "category": "places",
     "tags": [
       "sports",
@@ -17245,7 +17341,8 @@
       "Canada",
       "Toronto",
       "drop-in swim",
-      "skating"
+      "skating",
+      "map"
     ],
     "icon": "map",
     "url": "/recreationatlas/",
@@ -17268,8 +17365,8 @@
             ],
             "unit": "dated swim and skate sessions"
           },
-          "value": "2026-12-03",
-          "count": 15409
+          "value": "2026-12-04",
+          "count": 15712
         }
       ]
     },
@@ -17293,14 +17390,14 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving."
+      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving."
     },
-    "task_label": "Canadian recreation facilities and Toronto swim and skate times"
+    "task_label": "Canadian recreation map and Toronto drop-in schedules"
   },
   {
     "id": "publicartatlas",
     "title": "Public Art Atlas",
-    "description": "Find public art by artist, street or area in Calgary, Fredericton, Montréal, Saskatoon, Toronto and Vancouver. Open published artwork locations on a map.",
+    "description": "Map public art in Calgary, Fredericton, Montréal, Saskatoon, Toronto and Vancouver. Search by artist, street or area.",
     "category": "places",
     "tags": [
       "art",
@@ -17318,7 +17415,8 @@
       "Fredericton",
       "Saskatoon",
       "New Brunswick",
-      "Saskatchewan"
+      "Saskatchewan",
+      "map"
     ],
     "icon": "map",
     "url": "/publicartatlas/",
@@ -17361,20 +17459,22 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a city within a province. Filter by Calgary city area, Fredericton tour location, Montréal borough, Saskatoon tour area, Toronto ward or Vancouver neighbourhood. The city guides show record counts for each published area. Search for an artist, street, title or material when supplied. Each record links to its municipal source or the publisher’s artwork link. OpenStreetMap links use the published coordinates. Use “Link to this search” to share the city, area and search text."
+      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Choose a city within a province. Filter by Calgary city area, Fredericton tour location, Montréal borough, Saskatoon tour area, Toronto ward or Vancouver neighbourhood. The city guides show record counts for each published area. Search for an artist, street, title or material when supplied. Each record links to its municipal source or the publisher’s artwork link. OpenStreetMap links use the published coordinates. Use “Link to this search” to share the city, area and search text."
     }
   },
   {
     "id": "railcrossings",
     "title": "Rail Crossings",
-    "description": "Search Transport Canada’s inventory of road and railway crossings.",
+    "description": "Map Canadian railway crossings by road or community. Compare reported train and vehicle traffic and check whether access was public or private.",
     "category": "places",
     "tags": [
       "rail",
       "crossings",
       "roads",
       "Canada",
-      "transport"
+      "transport",
+      "map",
+      "railway"
     ],
     "icon": "map",
     "url": "/railcrossings/",
@@ -17401,7 +17501,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Transport Canada’s 2023 inventory records reported crossing characteristics and traffic estimates. Conditions and volumes may have changed. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. Transport Canada, Grade Crossings Inventory, Open Government Licence – Canada. Traffic figures are estimates from the 2023 edition."
+      "note": "Try Langley or Halifax and choose Load street map. Select a numbered group to zoom in, then a dot to see the crossing’s reported daily train and vehicle traffic. The list also includes crossings without usable coordinates. Transport Canada’s 2023 inventory is a historical snapshot. Some crossings are private."
     }
   },
   {

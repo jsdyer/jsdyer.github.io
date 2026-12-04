@@ -142,7 +142,7 @@ export function renderOutcome(row) {
   const result=node('td'); result.append(node('strong',statuses[row.status]));
   if(lateOnly(row)) result.append(node('p','Run overdue. The published check is still within its expected age. Next look for a delayed run or watchdog retry.'));
   else for (const reason of row.reasons) result.append(node('p',reason));
-  if(row.repo==='jsdyer/carecompass') {
+  if(['jsdyer/carecompass','jsdyer/waitatlas'].includes(row.repo)) {
     for(const check of row.output.retained_checks || []) {
       const direct=check.independent_checked_at;
       const label=direct===check.checked_at?'Independent full check':'Last full check';
