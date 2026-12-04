@@ -112,7 +112,12 @@ def write_home_preview(stage, root, categories, catalogue):
     options = "".join(f'<option value="{escape(k,quote=True)}">{escape(v)}</option>' for k,v in topics.items())
     page = (root / "templates/home-v2.html").read_text(encoding="utf-8")
     panels = [(root / "templates" / f"v2-{slug}.html").read_text(encoding="utf-8") for slug in EXTRA_PANELS]
-    tokens = {"TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
+    guides = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
+    guide_links = "".join(
+        f'<a href="/topics/{escape(slug)}/">{escape(item["title"])}</a>'
+        for slug, item in sorted(guides.items(), key=lambda pair: pair[1]["title"].casefold())
+    )
+    tokens = {"GUIDES": guide_links, "TOPICS": options, "DATA": data, "COUNT": str(len(ordered)),
               "INITIAL": "".join(initial_card(t, topics) for t in ordered[:4]),
               "EXHIBIT_KEYS": json.dumps([row[0] for row in EXHIBITS]),
               "EXHIBIT_COUNT": str(len(EXHIBITS)),

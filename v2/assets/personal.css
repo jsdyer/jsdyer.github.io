@@ -1,8 +1,8 @@
 .byline { display:inline-block; margin-bottom:1rem; color:var(--muted); font-size:.94rem; font-weight:650; text-decoration:none; letter-spacing:.005em }
 .byline:hover { text-decoration:underline }
 .personal,.bench-card { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.4rem,4vw,4rem); padding:1.65rem 0; border-top:1px solid var(--rule); scroll-margin-top:1rem }
-.personal-about { display:grid; grid-template-columns:auto 1fr; align-items:start; gap:1.1rem }
-.personal-about img,.notebook-by img { border-radius:50%; border:1px solid var(--rule) }
+.bench-card time { font:.8rem var(--mono); color:var(--muted) }
+.notebook-by img { border-radius:50%; border:1px solid var(--rule) }
 .personal h2,.bench-card h2 { font:650 1.38rem/1.2 var(--body); letter-spacing:-.035em; margin:0 0 .55rem }
 .personal p,.bench-card p { margin:.45rem 0; max-width:60ch; line-height:1.55 }
 .personal-links,.personal summary { font-weight:620 }
@@ -29,13 +29,23 @@
 [data-mode=classic] .side-trips a { border-radius:0; border:2px outset #eee; color:#111; background:#ddd }
 @media(max-width:800px){
  .personal,.bench-card { grid-template-columns:1fr; gap:1rem }
- .personal-about { display:block }
- .personal-about img { float:left; width:62px; height:62px; margin:0 .9rem .35rem 0 }
  .side-trips a { font-size:.9rem; padding:.6rem .8rem }
  .byline { margin-bottom:.45rem; font-size:.86rem }
 }
 @media print { .byline { display:none } }
-@media screen and (min-width:1021px) {
-  .frame>.mast:has(.visibility,.mode-picker) nav { column-gap:clamp(.75rem,1.25vw,1.15rem) }
-  .frame>.mast:has(.visibility) { column-gap:1rem }
+@media screen and (min-width:1200px) {
+  .frame>.mast:has(.visibility) {
+    display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+    grid-template-areas:"brand nav modes" "preview nav modes";
+    gap:.2rem 1.2rem;
+  }
+  .frame>.mast:has(.visibility) .brand { grid-area:brand }
+  .frame>.mast:has(.visibility) nav { grid-area:nav; margin:0; justify-content:center; flex-wrap:wrap; gap:.5rem 1rem }
+  .frame>.mast:has(.visibility) .mode-picker { grid-area:modes }
+  .frame>.mast:has(.visibility) .visibility { grid-area:preview; display:block; border:0; padding:0 0 0 3.15rem; font-size:.75rem }
+}
+@media screen and (min-width:901px) and (max-width:1199px) {
+  .frame>.mast:has(.visibility) { flex-wrap:wrap }
+  .frame>.mast:has(.visibility) nav { order:5; flex-basis:100%; margin:0; flex-wrap:wrap }
+  .frame>.mast:has(.visibility) .mode-picker { margin-left:auto }
 }

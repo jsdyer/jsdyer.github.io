@@ -57,3 +57,10 @@
 .dir-notes small { display:block; font-size:.82rem; color:var(--dir-muted); margin:.2rem 0 }
 .dir-notes div { display:flex; flex-wrap:wrap; gap:.2rem 1rem }
 .dir-notes a { padding:.4rem 0; color:inherit; text-decoration:underline; text-underline-offset:.2em }
+
+.finder-note { margin:.7rem 0 0; font-size:.85rem; line-height:1.5 }
+.guide-links { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; margin:.85rem 0 }
+.topic-guides { margin-bottom:1.2rem }
+.topic-guides summary { width:fit-content; cursor:pointer; font-weight:650; padding:.3rem 0 }
+.topic-guides nav { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.65rem 1.4rem; padding:.8rem 0; line-height:1.4 }
+.guide-links a,.topic-guides a { text-decoration:underline; text-underline-offset:.18em }

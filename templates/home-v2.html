@@ -44,7 +44,7 @@
   <div class="frame">
     <header class="mast">
       <a class="brand" href="#top" aria-label="CoolCode.ca homepage preview"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/v2/community/">Community</a><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a><a href="/v2/site-map/">Site map</a></nav>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><a href="/v2/community/">Forum</a><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a><a href="/v2/site-map/">Site map</a></nav>
       <span class="visibility">Unlisted preview</span>
     </header>
     <main id="main">
@@ -196,6 +196,7 @@
             <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
           </form>
           <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
+          <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
       </section>
       <div class="conversation"><span>Have a question or an idea?</span>
@@ -222,7 +223,7 @@
           <section class="retro-card weekly"><h3>Site of the week</h3><small id="week-date">A new pick every Monday</small>
             <h4><a id="week-site" href="/directory/">Canadian Data &amp; Community Directory</a></h4>
             <p id="week-copy">Explore independent projects, archives and public resources.</p>
-            <div class="retro-links"><a id="week-record" href="/directory/">Directory entry →</a><a href="/directory/">All {{SITE_COUNT}} sites</a></div>
+            <div class="retro-links"><a id="week-record" href="/directory/">Directory entry →</a><a href="/directory/">Community directory · {{SITE_COUNT}} sites</a></div>
           </section>
           <section class="retro-card poll-card" id="poll"><h3>Community poll</h3><div data-featured-poll></div><noscript>Enable JavaScript to try a browser-local vote.</noscript></section>
           <section class="retro-card stats" id="site-stats"><h3>Site stats</h3>
@@ -272,6 +273,13 @@
     <button type="button" data-print="directory">Print these tools</button>
     <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{COUNT}} tools</p>
   </div>
+  <nav class="guide-links" aria-label="Ways to explore the catalogue">
+    <a href="/ask/">Ask the Record</a><a href="/results/">Worked examples</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a>
+  </nav>
+  <details class="topic-guides">
+    <summary>Browse by topic</summary>
+    <nav aria-label="Topic guides">{{GUIDES}}</nav>
+  </details>
   <div class="dir-controls" id="directory-controls" hidden>
     <label class="dir-query"><span class="dir-visually-hidden">Search the directory</span><input id="directory-query" type="search" placeholder="Search the directory" autocomplete="off"></label>
     <div class="dir-mode" role="group" aria-label="How to use the tool">
@@ -298,7 +306,7 @@
     </main>
     <footer>
       <p><b>CoolCode.ca</b> · An independent Canadian project by Jeffrey Dyer</p>
-      <nav aria-label="Project information"><a href="/v2/workbench/">Workbench</a><a href="/v2/thanks/">Thanks</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="https://coolcode.ca/">Current homepage</a></nav>
+      <nav aria-label="Project information"><a href="/v2/workbench/">Workbench</a><a href="/v2/thanks/">Thanks</a><a href="/directory/">Community directory</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="https://coolcode.ca/">Current homepage</a></nav>
     </footer>
   </div>
 </body>

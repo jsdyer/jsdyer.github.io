@@ -1,7 +1,7 @@
 {
   "tagline": "Made in Canada, out of curiosity.",
   "bio": "I’m a web developer and Linux sysadmin in Metro Vancouver with roots in Halifax. I like old maps, photography and finding everyday questions buried in Canadian records. I still use a 2003 laptop to dial into a community network.",
-  "why": "I wanted to know how early people booked July RV weekends at Rissers Beach and Graves Island. Nova Scotia had the reservation records. Once I’d worked out how to compare the two parks, I figured other campers would want to look up their own favourites. That became Camp Calendar.",
+  "why": "How much more daylight does Langley get than Halifax in June? What was on that block before they built the Cogswell Interchange? I like chasing down questions like these. If it takes me an afternoon to find the right files and put them together, I figure I might as well leave a little tool behind so you can ask your own question and see where the answer came from.",
   "picks": [
     ["halifaxtimelens", "cogswell.html", "Halifax Time Lens", "Slide back to 1947 and see what stood where the Cogswell Interchange went."],
     ["lightkeeper", "play/", "Harbour Lights", "Watch a lighthouse flash. Can you pick it out from its real signal?"],
@@ -9,6 +9,13 @@
     ["harbournow", "", "Harbour Now", "See which ships have turned up in Halifax or Vancouver."]
   ],
   "notes": [
+    {
+      "date": "2026-12-04",
+      "heading": "Where did the rest of the salmon go?",
+      "teaser": "You could only browse the first 45 matches in Salmon Lines. The rest were there all along.",
+      "body": "A search in Salmon Lines could find thousands of matches and then stop showing them after the first 45. There’s a next page now. I also fixed what happens when you open a link to a population that’s missing from the current list.",
+      "links": [["Browse Salmon Lines", "/salmonlines/"], ["Explore a sockeye run", "/v2/salmon/"]]
+    },
     {
       "date": "2026-12-03",
       "heading": "Can you hear winter?",

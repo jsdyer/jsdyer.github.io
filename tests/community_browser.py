@@ -20,7 +20,7 @@ def check_community(browser, base):
 
     try:
         page.goto(base + "/v2/")
-        community = page.get_by_role("link", name="Community", exact=True)
+        community = page.get_by_role("link", name="Forum", exact=True)
         assert community.evaluate("(a) => a.pathname === '/v2/community/'")
         for width in (768, 320):
             page.set_viewport_size({"width": width, "height": 800})
