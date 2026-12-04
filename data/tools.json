@@ -1788,7 +1788,7 @@
             "sourceUpdated"
           ],
           "label": "Source updated",
-          "value": "2026-12-02"
+          "value": "2026-12-04"
         }
       ],
       "cadence": "Daily"
@@ -2657,8 +2657,8 @@
             ],
             "unit": "dated communication entries"
           },
-          "value": "2026-12-03",
-          "count": 128366
+          "value": "2026-12-04",
+          "count": 128395
         }
       ],
       "cadence": "Federal weekly; Toronto daily"
@@ -5437,7 +5437,7 @@
             ],
             "unit": "stations"
           },
-          "value": "2026-12-03",
+          "value": "2026-12-04",
           "count": 394
         },
         {
@@ -5446,7 +5446,7 @@
           "path": [
             "latest"
           ],
-          "value": "2026-12-03"
+          "value": "2026-12-04"
         }
       ]
     },
@@ -8049,7 +8049,7 @@
             ],
             "unit": "in-service meter records"
           },
-          "value": "2026-12-03",
+          "value": "2026-12-04",
           "count": 3129
         },
         {
@@ -8652,8 +8652,8 @@
             ],
             "unit": "published prefixes"
           },
-          "value": "2026-12-04 16:51 UTC",
-          "count": 14432
+          "value": "2026-12-04 22:10 UTC",
+          "count": 14434
         }
       ]
     },
@@ -10072,8 +10072,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-04 20:59 UTC",
-          "count": 21647
+          "value": "2026-12-04 22:05 UTC",
+          "count": 21767
         }
       ]
     },
@@ -10814,7 +10814,7 @@
             ],
             "unit": "aggregate cohorts"
           },
-          "value": "2026-12-04 16:29 UTC",
+          "value": "2026-12-04 22:03 UTC",
           "count": 12
         }
       ]
@@ -10910,7 +10910,7 @@
             ],
             "unit": "scan receipts"
           },
-          "value": "2026-12-04 17:01 UTC",
+          "value": "2026-12-04 22:13 UTC",
           "count": 30
         }
       ]
@@ -12635,7 +12635,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-04 20:53 UTC",
+          "value": "2026-12-04 21:51 UTC",
           "count": 1804
         }
       ]
@@ -12832,8 +12832,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-04 20:55 UTC",
-          "count": 2606
+          "value": "2026-12-04 21:52 UTC",
+          "count": 2653
         }
       ]
     },
@@ -13634,8 +13634,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-04 20:59 UTC",
-          "count": 887
+          "value": "2026-12-04 21:55 UTC",
+          "count": 1072
         },
         {
           "label": "Network",
@@ -13990,7 +13990,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-04 20:58 UTC",
+          "value": "2026-12-04 21:54 UTC",
           "count": 1037
         },
         {
@@ -14700,7 +14700,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-04 21:11 UTC",
+          "value": "2026-12-04 22:11 UTC",
           "count": 230
         },
         {
@@ -18138,8 +18138,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-04 21:10 UTC",
-          "count": 11
+          "value": "2026-12-04 21:52 UTC",
+          "count": 12
         },
         {
           "label": "PEI gauge archive",
@@ -18941,8 +18941,8 @@
             ],
             "unit": "advisory records"
           },
-          "value": "2026-12-04 17:20 UTC",
-          "count": 545
+          "value": "2026-12-04 21:38 UTC",
+          "count": 542
         },
         {
           "url": "https://coolcode.ca/waternotice/data/isc.json",
@@ -19009,7 +19009,7 @@
             "unit": "supply records"
           },
           "value": "2026-12-04",
-          "count": 31
+          "count": 30
         },
         {
           "url": "https://coolcode.ca/waternotice/data/status.json",
@@ -19025,7 +19025,7 @@
             "unit": "listed orders"
           },
           "precision": "minute",
-          "value": "2026-12-04 17:20 UTC",
+          "value": "2026-12-04 21:38 UTC",
           "count": 2
         },
         {
@@ -19042,7 +19042,7 @@
             "unit": "past orders"
           },
           "precision": "minute",
-          "value": "2026-12-04 17:20 UTC",
+          "value": "2026-12-04 21:38 UTC",
           "count": 169
         }
       ]

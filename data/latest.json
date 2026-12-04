@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-04T21:36:15Z",
+  "checked": "2026-12-04T22:17:14Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-04T21:36:15Z",
+      "ok": "2026-12-04T22:17:14Z",
       "failed": false
     }
   },
@@ -168,8 +168,8 @@
       "when": "2026-12-04T00:00:00Z",
       "kind": "Border wait reported",
       "title": "Pacific Highway reported a 35-minute traveller wait",
-      "detail": "At 2026-12-03 17:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 220 saved numeric reports for 2026-12-04 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "detail": "At 2026-12-03 17:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 233 saved numeric reports for 2026-12-04 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=pacific-highway&day=2026-12-03#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
@@ -338,7 +338,7 @@
       "kind": "Border wait reported",
       "title": "Pacific Highway reported a 65-minute traveller wait",
       "detail": "At 2026-12-02 17:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 167 saved numeric reports for 2026-12-03 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=pacific-highway&day=2026-12-02#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 4,
@@ -468,7 +468,7 @@
       "kind": "Border wait reported",
       "title": "Pacific Highway reported a 60-minute traveller wait",
       "detail": "At 2026-12-02 15:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 180 saved numeric reports for 2026-12-02 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=pacific-highway&day=2026-12-02#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 4,
@@ -676,7 +676,7 @@
       "kind": "Border wait reported",
       "title": "Peace Arch (Douglas) reported a 45-minute traveller wait",
       "detail": "At 2026-11-30 20:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 210 saved numeric reports for 2026-12-01 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=peace-arch&day=2026-11-30#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
@@ -832,7 +832,7 @@
       "kind": "Border wait reported",
       "title": "St-Bernard-de-Lacolle reported a 45-minute traveller wait",
       "detail": "At 2026-11-29 19:45 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 219 saved numeric reports for 2026-11-30 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-11-29#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
@@ -949,7 +949,7 @@
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 75-minute traveller wait",
       "detail": "At 2026-11-29 15:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 286 saved numeric reports for 2026-11-29 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-11-29#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 4,
@@ -1040,7 +1040,7 @@
       "kind": "Border wait reported",
       "title": "Peace Arch (Douglas) reported a 40-minute traveller wait",
       "detail": "At 2026-11-28 12:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 272 saved numeric reports for 2026-11-28 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=peace-arch&day=2026-11-28#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
@@ -1131,7 +1131,7 @@
       "kind": "Border wait reported",
       "title": "Peace Arch (Douglas) reported a 40-minute traveller wait",
       "detail": "At 2026-11-27 14:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 274 saved numeric reports for 2026-11-27 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=peace-arch&day=2026-11-27#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
@@ -1287,7 +1287,7 @@
       "kind": "Border wait reported",
       "title": "Peace Arch (Douglas) reported a 80-minute traveller wait",
       "detail": "At 2026-11-26 12:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 271 saved numeric reports for 2026-11-26 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=peace-arch&day=2026-11-26#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 4,
@@ -1443,7 +1443,7 @@
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 50-minute traveller wait",
       "detail": "At 2026-11-25 16:13 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 133 saved numeric reports for 2026-11-25 UTC at the time of comparison. The CBSA link shows the latest feed.",
-      "url": "/borderpulse/#explorer",
+      "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-11-25#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
       "weight": 2,
