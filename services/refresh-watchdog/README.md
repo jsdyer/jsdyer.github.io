@@ -475,3 +475,17 @@ pass check its entry and any access error in the private report.
 ```sh
 sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 municipalballot
 ```
+
+### December scheduled source checks for published tools
+
+| Tool | UTC schedule | What the check records |
+| --- | --- | --- |
+| Plant Atlas | Day 6 at 08:17 | The check date for GeoNames, VASCAN and the NRCan sample points. The VASCAN edition has its own date. |
+| Sightlines | Day 7 at 12:23 | The retrieval date of the validated municipal map bundle. |
+| Lock Profile | Day 9 at 13:19 | The retrieval date of Parks Canada's validated Trent–Severn Waterway chart. |
+| Same Flight | Day 12 at 11:43 | The time the quarterly CTA export was checked. The saved export has a separate retrieval date. |
+| Public Art Atlas | Day 16 at 10:19 | The time all ten municipal catalogues and Vancouver’s artist register were checked. |
+| Rail Crossings | Day 20 at 09:39 | The time Transport Canada's inventory was checked. The inventory edition remains visible separately. |
+| Violation Sheet | Wednesday at 15:17 | The time the collection checked the eight Statistics Canada tables for a new edition or published correction. |
+
+These registry changes use the installed service's existing download and probe support. If the GitHub App uses selected repositories, give it access to the projects in the table. Confirm the next VPS report lists these workflows without an access error. The catalogue audit checks [the recorded project datasets outside scheduled monitoring](../../data/operations/unscheduled-sources.json) for additions or obsolete entries.

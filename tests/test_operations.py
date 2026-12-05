@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from sync_operations import outputs, sync
 from check_integration import check_built, manual_source_receipt, receipt_source, verify_source_receipt
+from check_refresh_coverage import review_coverage
 
 
 class OperationsTests(unittest.TestCase):
@@ -16,6 +17,20 @@ class OperationsTests(unittest.TestCase):
         self.tools = json.loads((ROOT / 'data/tools.json').read_text())
         self.registry = json.loads((ROOT / 'data/operations/repositories.json').read_text())
         self.overrides = json.loads((ROOT / 'data/operations/freshness.json').read_text())
+
+    def test_project_snapshot_requires_review_or_scheduled_freshness(self):
+        tool = {'id': 'example', 'source': 'https://github.com/jsdyer/example',
+                'hosting': 'project', 'data_info': {'mode': 'snapshot'}}
+        target = {'repo': 'jsdyer/example', 'workflow': 'refresh.yml'}
+        with self.assertRaisesRegex(ValueError, 'Unreviewed: example'):
+            review_coverage([tool], [target], {})
+        decisions = {'example': {'status': 'unscheduled', 'reason': 'Source issues recurring editions.'}}
+        self.assertEqual(review_coverage([tool], [target], decisions),
+                         {'example': 'Source issues recurring editions.'})
+        target['freshness'] = [{'url': 'https://coolcode.ca/example/data/status.json'}]
+        with self.assertRaisesRegex(ValueError, 'Remove obsolete reviews: example'):
+            review_coverage([tool], [target], decisions)
+        self.assertEqual(review_coverage([tool], [target], {}), {})
 
     def test_committed_outputs_are_current(self):
         sync(ROOT, check=True)

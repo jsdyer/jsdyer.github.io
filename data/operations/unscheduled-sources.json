@@ -1,0 +1,162 @@
+{
+  "abusepulse": {
+    "status": "unscheduled",
+    "reason": "The CRTC publishes recurring six-month statistics. The tool manually transcribes selected reporting periods."
+  },
+  "arttimeline": {
+    "status": "curated",
+    "reason": "Museum APIs search live. Introductory collections and Montréal selections require review of image rights and captions."
+  },
+  "bookgraveyard": {
+    "status": "curated",
+    "reason": "Open Library and HathiTrust lookups run live. The retained Gutenberg reading examples are selected and reviewed."
+  },
+  "certtrail": {
+    "status": "live",
+    "reason": "Certificate results come from the live crt.sh query or an imported local file."
+  },
+  "channelqueue": {
+    "status": "live",
+    "reason": "YouTube metadata and playback are fetched on demand. Visitor notes and queues are local."
+  },
+  "civiclookup": {
+    "status": "edition",
+    "reason": "The result and census layers refer to the 2025 federal election and 2021 census. Representative lookup uses Open North on demand."
+  },
+  "committeereceipt": {
+    "status": "curated",
+    "reason": "The selected transcripts and linked written replies need editorial matching and review."
+  },
+  "cratershelf": {
+    "status": "edition",
+    "reason": "The explorer documents the named September 2019 impact-structure compilation."
+  },
+  "dependencyxray": {
+    "status": "live",
+    "reason": "The tool compares supplied manifests and queries the OSV API on demand."
+  },
+  "disclosureatlas": {
+    "status": "curated",
+    "reason": "Inquiry and legal casefiles are selected, sourced and updated by editorial review."
+  },
+  "donairafterdark": {
+    "status": "curated",
+    "reason": "The scheduled workflow flags changing restaurant pages. Prices and portions require manual review."
+  },
+  "ephemeraatlas": {
+    "status": "edition",
+    "reason": "The main collection is the named December 2015 NYPL archive with two selected Library of Congress examples."
+  },
+  "formatshift": {
+    "status": "live",
+    "reason": "On-demand MusicBrainz searches complement the retained introductory comparison."
+  },
+  "gearautopsy": {
+    "status": "curated",
+    "reason": "FCC equipment IDs and related exhibits are selected and independently reviewed."
+  },
+  "ghostlinks": {
+    "status": "curated",
+    "reason": "Archive captures search live. Selected Canadian redirect histories require editorial review."
+  },
+  "herringshore": {
+    "status": "unscheduled",
+    "reason": "DFO publishes numbered annual Pacific herring spawn editions. The importer requires a reviewed English resource URL and edition."
+  },
+  "labelcompare": {
+    "status": "live",
+    "reason": "Open Food Facts barcode checks run on demand. Starter labels are dated examples and private comparisons use local data."
+  },
+  "marinenames": {
+    "status": "live",
+    "reason": "The dated collection gives starting examples. Visitors can query the WoRMS register live."
+  },
+  "measurebench": {
+    "status": "live",
+    "reason": "Unit calculations are local and optional Wolfram Alpha requests run on demand."
+  },
+  "mediaechoes": {
+    "status": "live",
+    "reason": "Internet Archive searches run live. The Prelinger selection is a dated introduction."
+  },
+  "missionmedia": {
+    "status": "curated",
+    "reason": "NASA media searches run live. Curated collections require review of IDs, media types and dates."
+  },
+  "museumatlas": {
+    "status": "edition",
+    "reason": "CHIN’s 2022–23 government-funded survey is a named historical cohort. Online collections are selected separately."
+  },
+  "nightfinder": {
+    "status": "live",
+    "reason": "The browser calculates positions. Visitors can request the current Open-Meteo forecast."
+  },
+  "oceanobservatory": {
+    "status": "edition",
+    "reason": "Two DOI-linked historical instrument deployments use explicit observation windows selected for comparison."
+  },
+  "phishintel": {
+    "status": "unscheduled",
+    "reason": "The publication list is curated. The Cyber Centre’s cumulative quarterly study observations also need a checked update path."
+  },
+  "platesolvelab": {
+    "status": "live",
+    "reason": "The examples are dated receipts. Visitors can import their own or submit an explicit live solve."
+  },
+  "prairiegrain": {
+    "status": "unscheduled",
+    "reason": "The Canadian Grain Commission republishes historical deliveries with annual editions. Import currently requires selecting an edition and CSV."
+  },
+  "pwncheck-kanon": {
+    "status": "live",
+    "reason": "Pwned Passwords supplies a current hash range on demand. Matching runs locally."
+  },
+  "radonregions": {
+    "status": "edition",
+    "reason": "The explorer represents Health Canada’s 2009–2011 survey and the corresponding 2012 final report."
+  },
+  "rebateroutes": {
+    "status": "curated",
+    "reason": "Program and intake changes require review of official terms, dates and application steps."
+  },
+  "rentaldesk": {
+    "status": "curated",
+    "reason": "The reference requires reading each jurisdiction’s legal and administrative sources before changing its review date."
+  },
+  "scamtrace": {
+    "status": "curated",
+    "reason": "Case timelines are manually selected and reviewed against published notices."
+  },
+  "screenradar": {
+    "status": "live",
+    "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
+  },
+  "streamatlas": {
+    "status": "live",
+    "reason": "The Radio Browser directory is searched live. A dated collection supplies starting stations."
+  },
+  "tariffxray": {
+    "status": "curated",
+    "reason": "Selected CRTC orders and tariff sheets are interpreted into comparable rate entries."
+  },
+  "torontofireplates": {
+    "status": "edition",
+    "reason": "The work compares fixed 1884 and 1890 historical map plates."
+  },
+  "translationdesk": {
+    "status": "live",
+    "reason": "Translation uses an on-device model or the server selected by the visitor."
+  },
+  "trawldeck": {
+    "status": "unscheduled",
+    "reason": "The importer validates a DFO research-vessel archive manually when DFO supplies a new edition."
+  },
+  "winterroadcalendar": {
+    "status": "unscheduled",
+    "reason": "The NWT Bureau of Statistics republishes the historical workbook. Import currently requires the reviewed workbook and issue metadata."
+  },
+  "wordweave": {
+    "status": "live",
+    "reason": "The browser handles analysis and sends optional word searches to Datamuse on demand."
+  }
+}

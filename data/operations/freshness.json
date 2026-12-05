@@ -4413,5 +4413,117 @@
     "collection_steps": [
       "Check Canadian municipal election editions"
     ]
+  },
+  "jsdyer/railcrossings/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/railcrossings/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Official grade-crossing inventory checked",
+        "max_age_seconds": 3283200
+      }
+    ],
+    "collection_steps": [
+      "Check and import the official inventory"
+    ]
+  },
+  "jsdyer/sameflight/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/sameflight/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Official CTA export checked",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Check the CTA decisions export"
+    ]
+  },
+  "jsdyer/sightlines/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/sightlines/data/refresh.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "precision": "date",
+        "label": "Municipal layers retrieved",
+        "max_age_seconds": 3283200
+      }
+    ],
+    "collection_steps": [
+      "Retrieve and validate municipal layers"
+    ]
+  },
+  "jsdyer/violationsheet/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/violationsheet/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Official tables checked",
+        "max_age_seconds": 1209600
+      }
+    ],
+    "collection_steps": [
+      "Refresh the crime extract"
+    ]
+  },
+  "jsdyer/publicartatlas/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/publicartatlas/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "All ten city catalogues checked",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Check ten municipal public art catalogues"
+    ]
+  },
+  "jsdyer/lockprofile/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/lockprofile/data/status.json",
+        "json_path": [
+          "retrieved_at"
+        ],
+        "precision": "date",
+        "label": "Parks Canada chart retrieved",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Retrieve and validate the Parks Canada chart"
+    ]
+  },
+  "jsdyer/plantatlas/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/plantatlas/data/metadata.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "date",
+        "label": "Saved plant and place data checked",
+        "max_age_seconds": 3628800
+      }
+    ],
+    "collection_steps": [
+      "Refresh plant, place and zone sources"
+    ]
   }
 }

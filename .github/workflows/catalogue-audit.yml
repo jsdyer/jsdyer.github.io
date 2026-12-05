@@ -9,6 +9,8 @@ on:
       - '.github/workflows/catalogue-audit.yml'
       - 'scripts/audit_links.py'
       - 'scripts/sync_operations.py'
+      - 'scripts/check_refresh_coverage.py'
+      - 'data/operations/unscheduled-sources.json'
       - 'scripts/audit_result_maps.py'
       - 'data/operations/cloudflare-deployment.json'
   workflow_dispatch:
@@ -40,6 +42,9 @@ jobs:
       - name: Detect changed schedules, inputs and missing guards
         if: '!cancelled()'
         run: python3 scripts/sync_operations.py --refresh --check
+      - name: Review refresh coverage of published project datasets
+        if: '!cancelled()'
+        run: python3 scripts/check_refresh_coverage.py
       - name: Check verified Worker deployment receipt
         if: '!cancelled()'
         run: python3 scripts/check_integration.py --deployment

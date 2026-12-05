@@ -2694,8 +2694,21 @@
   {
     "repo": "jsdyer/lockprofile",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "19 13 9 * *"
+        ],
+        "inputs": {
+          "refresh": "true"
+        }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/lostcode",
@@ -3517,8 +3530,19 @@
   {
     "repo": "jsdyer/plantatlas",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "17 8 6 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/platesolvelab",
@@ -3683,8 +3707,19 @@
   {
     "repo": "jsdyer/publicartatlas",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "19 10 16 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/pwncheck-kanon",
@@ -3764,8 +3799,19 @@
   {
     "repo": "jsdyer/railcrossings",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "39 9 20 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/rangeledger",
@@ -4113,8 +4159,19 @@
   {
     "repo": "jsdyer/sameflight",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "43 11 12 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/sanctionsledger",
@@ -4376,8 +4433,21 @@
   {
     "repo": "jsdyer/sightlines",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "23 12 7 * *"
+        ],
+        "inputs": {
+          "refresh": "true"
+        }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/signalrelics",
@@ -5015,8 +5085,21 @@
   {
     "repo": "jsdyer/violationsheet",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "17 15 * * 3"
+        ],
+        "inputs": {
+          "force_full": "false"
+        }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/voterecord",

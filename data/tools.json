@@ -3913,7 +3913,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "cadence": "Annual",
+      "cadence": "Weekly",
       "detail": "Statistics Canada tables 35-10-0178 through 35-10-0185 supply annual incident counts and rates per 100,000 for 12 offence groups, including historical reporting areas.",
       "probes": [
         {
@@ -3930,6 +3930,15 @@
           },
           "value": "2026-12-04",
           "count": 1945
+        },
+        {
+          "label": "Official tables checked",
+          "url": "https://coolcode.ca/violationsheet/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-05 02:30 UTC"
         }
       ]
     },
@@ -7865,7 +7874,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "The Canadian Transportation Agency updates its decisions table quarterly. Same Flight groups eligible rows from a dated export by departure and shows decision completion dates separately.",
+      "detail": "Same Flight checks the Canadian Transportation Agency’s quarterly decisions export, groups eligible rows by departure and shows decision completion dates separately.",
       "probes": [
         {
           "label": "CTA export retrieved",
@@ -7897,12 +7906,22 @@
             "latestCompletion"
           ],
           "value": "2026-09-29"
+        },
+        {
+          "label": "Official CTA export checked",
+          "url": "https://coolcode.ca/sameflight/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-05 02:28 UTC"
         }
-      ]
+      ],
+      "cadence": "Monthly"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Air Canada AC186 from Vancouver to Toronto on May 1, 2025. All three decisions show dismissals. The agency lists one decision twice with the same public details, giving four rows. Try WestJet WS1877 to see how one decision can order payment and also dismiss an item."
+      "note": "Open the archived Air Canada AC186 report for Vancouver to Toronto on May 1, 2025. All three decisions show dismissals. The agency lists one decision twice with the same public details, giving four rows. Try WestJet WS1877 to see how one decision can order payment and also dismiss an item."
     },
     "task_label": "Air Complaint Outcomes by Flight",
     "result_directory": {
@@ -19402,7 +19421,25 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canadian hardiness zones from NRCan and provincial plant status from VASCAN."
+      "detail": "Canadian hardiness zones from NRCan and provincial plant status from VASCAN.",
+      "cadence": "Monthly for saved data. NRCan map lookups on demand.",
+      "probes": [
+        {
+          "label": "Saved plant and place data checked",
+          "url": "https://coolcode.ca/plantatlas/data/metadata.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "plant_count"
+            ],
+            "unit": "accepted plant taxa"
+          },
+          "value": "2026-12-05",
+          "count": 8054
+        }
+      ]
     },
     "result_directory": {
       "path": "places/",
@@ -19603,7 +19640,26 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Municipal art catalogues and tours from Calgary, Edmonton, Fredericton, Montréal, Ottawa, Saskatoon, Surrey, Toronto, Vancouver and Victoria, including Ottawa’s historical inventory."
+      "detail": "Municipal art catalogues and tours from Calgary, Edmonton, Fredericton, Montréal, Ottawa, Saskatoon, Surrey, Toronto, Vancouver and Victoria, including Ottawa’s historical inventory.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "All ten city catalogues checked",
+          "url": "https://coolcode.ca/publicartatlas/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "art catalogue records"
+          },
+          "value": "2026-12-05 02:29 UTC",
+          "count": 2481
+        }
+      ]
     },
     "result_directory": {
       "path": "places/",
@@ -19677,7 +19733,27 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Transport Canada’s 2023 inventory records reported crossing characteristics and traffic estimates. Conditions and volumes may have changed."
+      "detail": "Transport Canada’s dated grade-crossing inventory records reported characteristics and traffic estimates. Conditions and volumes may have changed.",
+      "probes": [
+        {
+          "label": "Official grade-crossing inventory checked",
+          "url": "https://coolcode.ca/railcrossings/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "groups"
+            ],
+            "measure": "sum",
+            "field": "count",
+            "unit": "crossing records"
+          },
+          "value": "2026-12-05 02:25 UTC",
+          "count": 24852
+        }
+      ]
     },
     "result_directory": {
       "path": "places/",
@@ -19695,7 +19771,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try Langley or Halifax and choose Load street map. Select a numbered group to zoom in, then a dot to see the crossing’s reported daily train and vehicle traffic. The list also includes crossings without usable coordinates. Transport Canada’s 2023 inventory is a historical snapshot. Some crossings are private."
+      "note": "Try Langley or Halifax and choose Load street map. Select a numbered group to zoom in, then a dot to see the crossing’s reported daily train and vehicle traffic. The list also includes crossings without usable coordinates. Check the displayed inventory edition before interpreting the historical estimates. Some crossings are private."
     }
   },
   {
@@ -22569,6 +22645,14 @@
           },
           "value": "2026-06-02",
           "count": 42
+        },
+        {
+          "label": "Parks Canada chart retrieved",
+          "url": "https://coolcode.ca/lockprofile/data/status.json",
+          "path": [
+            "retrieved_at"
+          ],
+          "value": "2026-12-05"
         }
       ]
     },
@@ -22604,16 +22688,18 @@
   {
     "id": "sightlines",
     "title": "Sightlines",
-    "description": "Explore protected views in Vancouver, Halifax and Dartmouth. Pick a viewpoint to trace its mapped footprint and read the municipal source.",
+    "description": "Map protected public views in Vancouver, Ottawa, Halifax and Dartmouth. Explore sightlines to the North Shore mountains, Parliament Hill and Halifax Harbour.",
     "category": "places",
     "tags": [
       "view cones",
       "view planes",
       "Vancouver",
+      "Ottawa",
       "Halifax",
       "Dartmouth",
       "urban planning",
       "British Columbia",
+      "Ontario",
       "Nova Scotia"
     ],
     "icon": "map",
@@ -22623,31 +22709,36 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "View boundaries from the City of Vancouver and Halifax Regional Municipality, with Vancouver shoreline and Nova Scotia hydrography for context.",
+      "detail": "Official Vancouver view cones, Ottawa key views and Beechwood viewshed, and Halifax Regional Municipality view planes, with municipal and provincial map context.",
       "probes": [
         {
-          "label": "Map data retrieved",
-          "url": "https://coolcode.ca/sightlines/data/views.json",
+          "label": "Municipal layers retrieved",
+          "url": "https://coolcode.ca/sightlines/data/refresh.json",
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-02"
+          "value": "2026-12-05"
         }
-      ]
+      ],
+      "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose a city and a named or numbered view. Fit the selected footprint, rotate the map to any cardinal direction, switch off neighbouring outlines, or open the municipality’s source for the selected record. Vancouver records describe the view’s distant subject. Halifax records identify numbered planes at the Citadel and Dartmouth Common. Each result has a shareable URL and approximate horizontal area and span."
+      "note": "Choose a city and a named or numbered view. Fit the selected footprint, rotate the map to any cardinal direction, switch off neighbouring outlines, or open the municipality’s source for the selected record. See Vancouver’s view cones, Ottawa’s Parliament Hill views including the Beechwood Cemetery viewshed, and Halifax and Dartmouth’s numbered view planes. Each result has a shareable URL and approximate horizontal area and span."
     },
     "sync_manifest": true,
-    "task_label": "Vancouver and Halifax protected view maps",
+    "task_label": "Protected public view maps in Vancouver, Ottawa and Halifax",
     "result_directory": {
       "path": "results/",
-      "title": "View corridors in Vancouver, Halifax and Dartmouth"
+      "title": "View corridors in Vancouver, Ottawa, Halifax and Dartmouth"
     },
     "use_cases": [
       {
         "path": "results/vancouver/",
         "title": "Vancouver public view cones · Sightlines"
+      },
+      {
+        "path": "results/ottawa/",
+        "title": "Ottawa key views and Beechwood Cemetery viewshed · Sightlines"
       },
       {
         "path": "results/halifax-citadel/",

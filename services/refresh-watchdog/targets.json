@@ -3525,6 +3525,31 @@
       ]
     },
     {
+      "repo": "jsdyer/lockprofile",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "19 13 9 * *"
+      ],
+      "inputs": {
+        "refresh": "true"
+      },
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/lockprofile/data/status.json",
+          "json_path": [
+            "retrieved_at"
+          ],
+          "precision": "date",
+          "label": "Parks Canada chart retrieved",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Retrieve and validate the Parks Canada chart"
+      ]
+    },
+    {
       "repo": "jsdyer/lostcode",
       "branch": "main",
       "workflow": "pages.yml",
@@ -4417,6 +4442,29 @@
       ]
     },
     {
+      "repo": "jsdyer/plantatlas",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "17 8 6 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/plantatlas/data/metadata.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "date",
+          "label": "Saved plant and place data checked",
+          "max_age_seconds": 3628800
+        }
+      ],
+      "collection_steps": [
+        "Refresh plant, place and zone sources"
+      ]
+    },
+    {
       "repo": "jsdyer/plumediary",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -4589,6 +4637,29 @@
       ]
     },
     {
+      "repo": "jsdyer/publicartatlas",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "19 10 16 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/publicartatlas/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "All ten city catalogues checked",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Check ten municipal public art catalogues"
+      ]
+    },
+    {
       "repo": "jsdyer/quakeecho",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -4664,6 +4735,29 @@
           "label": "Source checked",
           "precision": "timestamp"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/railcrossings",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "39 9 20 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/railcrossings/data/index.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official grade-crossing inventory checked",
+          "max_age_seconds": 3283200
+        }
+      ],
+      "collection_steps": [
+        "Check and import the official inventory"
       ]
     },
     {
@@ -5181,6 +5275,29 @@
       ]
     },
     {
+      "repo": "jsdyer/sameflight",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "43 11 12 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/sameflight/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official CTA export checked",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Check the CTA decisions export"
+      ]
+    },
+    {
       "repo": "jsdyer/sanctionsledger",
       "branch": "main",
       "workflow": "pages.yml",
@@ -5474,6 +5591,31 @@
           "label": "Data retrieved",
           "precision": "date"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/sightlines",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 12 7 * *"
+      ],
+      "inputs": {
+        "refresh": "true"
+      },
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/sightlines/data/refresh.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "precision": "date",
+          "label": "Municipal layers retrieved",
+          "max_age_seconds": 3283200
+        }
+      ],
+      "collection_steps": [
+        "Retrieve and validate municipal layers"
       ]
     },
     {
@@ -6208,6 +6350,31 @@
           "label": "Published source snapshot checked",
           "max_age_seconds": 1382400
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/violationsheet",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "17 15 * * 3"
+      ],
+      "inputs": {
+        "force_full": "false"
+      },
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/violationsheet/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official tables checked",
+          "max_age_seconds": 1209600
+        }
+      ],
+      "collection_steps": [
+        "Refresh the crime extract"
       ]
     },
     {

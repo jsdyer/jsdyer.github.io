@@ -14,6 +14,7 @@ This applies to installable tools as well as browser tools.
 | Complete repository accounting | Full public GitHub inventory plus `data/repository-audit-exclusions.json` | `data/repository-audit.json`; no unreviewed repos |
 | Actual schedules and dispatch inputs, including explicit absence of schedules | Each source repo's `.github/workflows/`, scanned into `data/operations/repositories.json` | Generated watchdog targets; guard coverage checks |
 | Published freshness fields and tolerances | Reviewed `data/operations/freshness.json` | Generated watchdog probes; never infer check dates from source editions |
+| Project datasets without scheduled freshness probes | Reviewed `data/operations/unscheduled-sources.json` | `scripts/check_refresh_coverage.py` reports unresolved gaps and catches missing or obsolete reviews in the catalogue audit |
 | Visitor counts, issue acceptance and public tool APIs | `services/cloudflare-visitor/worker.template.js`, inlined API modules and public/unlisted measurement IDs | Generated `worker.js`, deployed Worker and verified deployment receipt |
 | Independent scheduling | `services/refresh-watchdog/` in this repository | Server timer downloads validated `targets.json` from GitHub every pass |
 | Admin outcome reporting | The same generated watchdog registry and reviewed catalogue count definitions | Hourly or explicitly requested service observer saves workflow/output results on `collector-outcomes-log`; reviewed collection step names and cache allowances live in the same freshness registry |
@@ -61,6 +62,12 @@ Application source imports still belong in the individual tool repositories.
    Refresh the operations inventory and review the diff. Static/install-only repos
    remain explicitly recorded with no schedules. Freshness probes need small public
    check metadata; observation dates and retained captures may not mean a new check.
+   For project tools with snapshot, mixed or reference data and no scheduled freshness
+   probe, record the reason in `unscheduled-sources.json`. Use `live` for on-demand
+   lookups with local processing or saved examples, `edition` for intentionally fixed
+   historical releases, `curated` for selections that require editorial judgment and
+   `unscheduled` for changing published data that still needs a reliable check.
+   Remove the review when registering a scheduled freshness probe.
 5. **Generate dependent outputs.** Synchronize guides/manifests and README, regenerate
    operations files and audit, then build the site. Review all diffs together.
    For search changes, follow `docs/search-discovery.md`: descriptive titles, truthful
