@@ -2961,8 +2961,19 @@
   {
     "repo": "jsdyer/municipalballot",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "37 11 8 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/museumatlas",

@@ -68,8 +68,11 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  const width = kind==='report' ? 3600000 : 300000;
-  const maximum = kind==='report' ? 8 : 240;
+  if(kind==='shield') return takeLimit(db,ms,kind,client,60000,30);
+  return takeLimit(db,ms,kind,client,kind==='report'?3600000:300000,kind==='report'?8:240);
+}
+
+async function takeLimit(db,ms,kind,client,width,maximum) {
   const bucket = Math.floor(ms/width);
   const record = await db.prepare(
     'INSERT INTO limits(bucket,kind,client,hits,expiry) VALUES(?,?,?,1,?) ON CONFLICT(bucket,kind,client) DO UPDATE SET hits=hits+1 WHERE hits<? RETURNING hits'
@@ -191,7 +194,7 @@ const monitoredRoutes = new Set([
   '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
   '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
-  '/api/screenplaces/title','/api/screenradar/person'
+  '/api/screenplaces/title','/api/screenradar/person','/api/shieldcheck/compare'
 ]);
 const sharedLimits = new Set(['refresh_in_progress','quota_wait','source_pacing','source_cooldown','source_busy',
   'source_wait','daily_limit','source_unavailable']);
@@ -285,6 +288,7 @@ async function outcomeReport(db,url,now) {
 
 async function handle(request,env,ctx) {
   const db=env.DB, url=new URL(request.url),path=url.pathname;
+  if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report'].includes(path);

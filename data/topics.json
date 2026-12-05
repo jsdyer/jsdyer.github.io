@@ -1290,6 +1290,12 @@
     "intro": "Start with a recipient, an employer or something said in Parliament. Each tool links the published record and identifies what its count represents.",
     "tasks": [
       {
+        "tool": "voterecord",
+        "record": "tako-van-popta-votes",
+        "label": "How did Tako Van Popta vote on Bill C-39?",
+        "help": "Open his vote history and search C-39. Compare the second and third readings, then check which motions the House adopted."
+      },
+      {
         "tool": "researchgrants",
         "label": "What did four Dalhousie engineering professors work on?",
         "help": "Start with a project about marine engineering, circuits, photonics or modelling. Select a fiscal year to read NSERC’s description and see who else worked on it.",
@@ -1362,7 +1368,7 @@
       {
         "tool": "memberledger",
         "label": "What office expenses did the member for Halifax West report?",
-        "help": "Compare quarterly spending categories and open the underlying House of Commons reports.",
+        "help": "Compare quarterly spending categories, open the House reports or follow the MP to their recorded votes. The voting record spans its own dates.",
         "record": "lena-metlege-diab-halifax-west",
         "field_note": {
           "slug": "reading-halifax-west-mp-expenses",

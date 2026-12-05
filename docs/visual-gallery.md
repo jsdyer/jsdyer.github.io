@@ -127,3 +127,16 @@ from x 20 and eight pixels below the panel top. Resize each crop to 720 × 450.
 For Import Trail use the telescope report at `#origin-chart` with a 1110 × 1100
 viewport and device scale 2. Capture 1080 × 675 CSS pixels from x 15 and 260
 pixels above the top of `.ranking`. Resize to 720 × 450.
+
+### House voting records
+
+Open the Tako Van Popta summary at 840 × 1000, device scale 1. Capture the
+full width from 138 pixels above the top of `.score` for 525 pixels. Resize
+to 720 × 450 and check the caption against the visible snapshot counts.
+
+### Langley municipal elections
+
+Open Municipal Ballot with `?area=BC%3ALangley&year=2026` at 1000 × 1000,
+device scale 1. Capture 920 × 575 from x 40 and eight pixels above the first
+`.record`. Resize to 720 × 450. Each chart uses the leading candidate in its
+own race as the maximum.

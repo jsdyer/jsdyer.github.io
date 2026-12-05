@@ -10923,7 +10923,7 @@
   {
     "id": "shieldcheck",
     "title": "Shield Check",
-    "description": "Compare dated phishing and malware blocking results for CIRA Canadian Shield, Cloudflare and Quad9. Each result shows how many test domains the DNS filter blocked.",
+    "description": "Compare dated phishing and malware blocking results for CIRA Canadian Shield, Cloudflare and Quad9. Check individual domains and inspect the DNS replies.",
     "category": "security",
     "tags": [
       "dns",
@@ -10944,7 +10944,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Six-hourly captures check fresh URLhaus and OpenPhish domains against CIRA, Cloudflare and Quad9; your own list is checked live from your browser.",
+      "detail": "Six-hourly measurements use OpenPhish and URLhaus when available. Check a hostname directly, through the optional CoolCode relay or in the selected saved sample.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -10960,14 +10960,14 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-04 21:00 UTC",
-          "count": 1957
+          "value": "2026-12-05 02:00 UTC",
+          "count": 2016
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The opening comparison includes the date, sample size and blocked-versus-live counts for the saved measurement, even before JavaScript loads. Each provider has its own denominator because its control resolver and filtered service must both supply usable results. \"Unique\" means no other security filter blocked that domain in the same capture. A control-list block is a false positive worth reporting to the provider. \"How quickly\" tracks domains that first appear in a feed after tracking began and shows how many hours passed before each filter blocked them. Use \"Check your own list\" to see the DNS responses for a domain. A successful resolution does not establish that a site is safe. That check runs from your browser, and services that don't accept browser requests show \"!\"."
+      "note": "Try the saved www.google.com example, then compare it from your browser. If CIRA or Quad9 shows Unknown, choose Check via CoolCode relay to request a separate comparison from Cloudflare’s network. Open a filter to see the replies, including any Google SafeSearch alias. Unknown means there is no usable comparison. A successful lookup cannot establish that a website is safe."
     },
     "task_label": "Phishing and Malware DNS Filter Comparison"
   },
@@ -19434,13 +19434,17 @@
   {
     "id": "municipalballot",
     "title": "Municipal Ballot",
-    "description": "Explore historical municipal election candidates, votes and winners across Canada.",
+    "description": "Find who ran, who won and how many votes they received. Compare Langley Township and Langley City or explore earlier Canadian municipal elections.",
     "category": "explorers",
     "tags": [
       "municipal elections",
       "candidates",
       "history",
-      "Canada"
+      "Canada",
+      "Langley",
+      "mayor",
+      "council",
+      "school trustee"
     ],
     "icon": "map",
     "url": "/municipalballot/",
@@ -19449,13 +19453,39 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Canadian Municipal Elections Database, version 6. Coverage differs by community and year. Candidate totals and outcomes are historical records."
+      "detail": "Monthly checks look for new Canadian Municipal Elections Database editions. Separately reviewed municipal returns add selected recent races. Coverage varies by place.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Canadian Municipal Elections Database edition checked",
+          "url": "https://coolcode.ca/municipalballot/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "races"
+          },
+          "value": "2026-12-05",
+          "count": 48750
+        }
+      ]
     },
     "result_directory": {
       "path": "places/",
       "title": "Canadian municipal election examples"
     },
     "use_cases": [
+      {
+        "path": "places/langley-township-2026/",
+        "title": "Who won the 2026 election in the Township of Langley?"
+      },
+      {
+        "path": "places/langley-city-2026/",
+        "title": "Who won the 2026 election in Langley City?"
+      },
       {
         "title": "Toronto mayoral election in 1972",
         "path": "places/toronto-mayor-1972/"
@@ -19467,7 +19497,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Canadian Municipal Elections Database, version 6. Coverage differs by community and year. Candidate totals and outcomes are historical records. Start with the prefilled example, choose another place and enter a name, topic or date. Select a result's original-source link for context. Research by the Canadian Municipal Elections Database team and contributing archives. Dataset released under CC0 1.0."
+      "note": "Try **Langley Township** and **Langley City** side by side. Compare their 2026 mayors, select 2022 or open the Township’s 2025 council by-election. The year menu shows the elections saved for the area. Monthly checks follow the national research archive. Separately reviewed local results can cover newer elections. Each card links to its source."
     }
   },
   {
@@ -20968,13 +20998,16 @@
   {
     "id": "memberledger",
     "title": "Member Ledger",
-    "description": "Compare quarterly House of Commons expenses by MP and riding, or look up sponsors and disclosed benefits for MPs’ 2025 travel.",
+    "description": "Compare quarterly expenses by MP and riding, follow an MP’s recorded House votes, or look up sponsors and disclosed benefits for 2025 travel.",
     "category": "explorers",
     "tags": [
       "Canada",
       "Parliament",
       "expenses",
-      "MPs"
+      "MPs",
+      "House votes",
+      "ridings",
+      "sponsored travel"
     ],
     "icon": "landmark",
     "url": "/memberledger/",
@@ -21015,10 +21048,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up an MP or constituency to compare quarterly salaries, travel, hospitality and contracts. Select two quarters for the difference in each category, or expand the history to open the original House reports. The timeline keeps a member’s riding as published and lists vacant seats separately. A missing quarter means the House supplied no row for that name and riding. The 2025 sponsored travel table has a separate annual source. Search all 19 trips by member, sponsor or destination and open the original report page for each figure."
+      "note": "Look up an MP or constituency to compare quarterly salaries, travel, hospitality and contracts. Select two quarters for the difference in each category, or expand the history to open the original House reports. The timeline keeps a member’s riding as published and lists vacant seats separately. A missing quarter means the House supplied no row for that name and riding. Select **See how this MP voted** when Vote Record can match the published name and riding. Its House roll calls cover a separate date range. The 2025 sponsored travel table has a separate annual source. Search all 19 trips by member, sponsor or destination and open the original report page for each figure."
     },
     "task_label": "Canadian MP expenses by quarter",
     "use_cases": [
+      {
+        "path": "results/tako-van-popta-langley-township-fraser-heights/",
+        "title": "What expenses did Tako Van Popta report for Langley Township—Fraser Heights?"
+      },
       {
         "path": "results/lena-metlege-diab-halifax-west/",
         "title": "Lena Metlege Diab expenses in Halifax West"
@@ -21308,7 +21345,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick an MP by name or riding. Try Housing or C-5, then select Yea, Nay or Paired to open the matching decisions. Check the motion before interpreting an amendment as a vote on the whole bill. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP."
+      "note": "Try **Tako Van Popta** or browse MPs by province and riding. Follow the expense link to search Member Ledger for the same name and riding. Try Housing or C-5, then select Yea, Nay or Paired to open the matching decisions. Check the motion before interpreting an amendment as a vote on the whole bill. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP."
     },
     "task_label": "How Canadian MPs voted in the House of Commons",
     "result_directory": {
@@ -21316,6 +21353,10 @@
       "title": "Recorded House votes by bill, MP and riding"
     },
     "use_cases": [
+      {
+        "path": "results/tako-van-popta-votes/",
+        "title": "How did Tako Van Popta vote in the House of Commons?"
+      },
       {
         "path": "results/bill-c5-building-canada-act-votes/",
         "title": "House votes on Bill C-5, the One Canadian Economy Act"

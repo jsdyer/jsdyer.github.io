@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
-    "orion",
-    "importtrail",
-    "shipwrecks"
+    "municipalballot",
+    "voterecord",
+    "orion"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,30 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "municipalballot",
+      "group": "public-records",
+      "href": "/municipalballot/",
+      "project": "Municipal Ballot · British Columbia",
+      "title": "Who won in each Langley?",
+      "description": "Compare the City and Township mayoral races in 2026. Each chart scales to its own winner. Read the vote counts, then switch to 2022 to see who ran again.",
+      "action": "Compare both elections",
+      "alt": "Delaney Mack won the City race by 1,342 votes. Jay Lundgren won the Township race by 2,843 votes.",
+      "image": "municipalballot.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "voterecord",
+      "group": "public-records",
+      "href": "/voterecord/results/tako-van-popta-votes/",
+      "project": "Vote Record · House of Commons",
+      "title": "Which motions did Tako Van Popta vote against?",
+      "description": "Select Nay on the chart to read each motion. Compare the MP’s choice with the House result, or open the roll call to see how other MPs voted.",
+      "action": "Explore the votes",
+      "alt": "The December 3 snapshot shows 128 yea, 108 nay and three paired entries for Tako Van Popta.",
+      "image": "voterecord.webp",
+      "kind": "compare"
+    },
     {
       "id": "orion",
       "group": "sky",

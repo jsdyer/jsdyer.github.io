@@ -1,0 +1,106 @@
+[
+  {
+    "id": "langley-votes-readings",
+    "topic": "Langley MPs in the House of Commons",
+    "title": "One bill, two answers",
+    "fact": "Langley MP Tako Van Popta voted yea at second reading of Bill C-39 and nay at third reading in 2026. The House approved both motions.",
+    "method": "Compare divisions 178 and 239. The first asked MPs to approve the bill in principle. The second asked them to adopt it at third reading. Separate motions on amendments also appear in the search. The votes alone cannot explain an MP’s reasons.",
+    "question": "How did Tako Van Popta vote on Bill C-39 at second and third reading in 2026?",
+    "answer": "Yea, then nay",
+    "options": [
+      "Yea both times",
+      "Nay, then yea",
+      "Nay both times",
+      "Yea, then nay"
+    ],
+    "evidence": [
+      {
+        "label": "Second reading · October 8",
+        "value": "Yea · House 296 to 26",
+        "url": "https://www.ourcommons.ca/members/en/votes/45/1/178"
+      },
+      {
+        "label": "Third reading · December 3",
+        "value": "Nay · House 169 to 153",
+        "url": "https://www.ourcommons.ca/members/en/votes/45/1/239"
+      }
+    ],
+    "record": "https://coolcode.ca/voterecord/#mp=105811&q=C-39",
+    "source": "https://www.ourcommons.ca/members/en/votes/45/1/239",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "45th Parliament, first session · Recorded votes through December 3, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/voterecord/6aeca92f4f12178eb1de85aa51509b4d3a8dabc2/web/data/divisions.json"
+  },
+  {
+    "id": "langley-votes-tie",
+    "topic": "Langley MPs in the House of Commons",
+    "title": "An even split",
+    "fact": "On March 26, 2026, Langley MP Tako Van Popta was one of 164 yeas on a Public Accounts report. Exactly 164 MPs voted nay.",
+    "method": "Open division 94 on the eighth Public Accounts Committee report. The House lists ten paired entries separately. Adding only yeas and nays gives the number of votes in the tied roll call.",
+    "question": "How many yea and nay votes combined made up the March 26, 2026 tie on the Public Accounts report?",
+    "answer": "328",
+    "options": [
+      "328",
+      "164",
+      "338",
+      "318"
+    ],
+    "evidence": [
+      {
+        "label": "Yea",
+        "value": "164"
+      },
+      {
+        "label": "Nay",
+        "value": "164"
+      },
+      {
+        "label": "Paired",
+        "value": "10"
+      }
+    ],
+    "record": "https://coolcode.ca/voterecord/#mp=105811&q=%2394",
+    "source": "https://www.ourcommons.ca/members/en/votes/45/1/94",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "45th Parliament, first session · Recorded votes through December 3, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/voterecord/6aeca92f4f12178eb1de85aa51509b4d3a8dabc2/web/data/divisions.json"
+  },
+  {
+    "id": "langley-votes-budget",
+    "topic": "Langley MPs in the House of Commons",
+    "title": "Three ridings share a place name",
+    "fact": "All three MPs with Langley in their riding names voted nay on the November 17, 2025 budget motion. It passed by two votes.",
+    "method": "Open the list of members in division 50 and find Langley. Each match represents a different federal riding. Subtract 168 nays from 170 yeas to get the national margin.",
+    "question": "How many ridings with Langley in their names appear in the November 17, 2025 Commons budget vote?",
+    "answer": "3",
+    "options": [
+      "1",
+      "4",
+      "3",
+      "2"
+    ],
+    "evidence": [
+      {
+        "label": "Abbotsford—South Langley",
+        "value": "Sukhman Gill · Nay"
+      },
+      {
+        "label": "Langley Township—Fraser Heights",
+        "value": "Tako Van Popta · Nay"
+      },
+      {
+        "label": "Cloverdale—Langley City",
+        "value": "Tamara Jansen · Nay"
+      },
+      {
+        "label": "House result",
+        "value": "170 to 168"
+      }
+    ],
+    "record": "https://coolcode.ca/voterecord/#q=%2350",
+    "source": "https://www.ourcommons.ca/members/en/votes/45/1/50",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "45th Parliament, first session · Recorded votes through December 3, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/voterecord/6aeca92f4f12178eb1de85aa51509b4d3a8dabc2/web/data/divisions.json"
+  }
+]

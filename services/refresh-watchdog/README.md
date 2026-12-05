@@ -460,3 +460,18 @@ The daily federal snapshot and each regional source can succeed independently. T
 ### Wait Atlas regional coverage
 
 The overall monthly check can finish while Québec still uses its earlier release. Tool outcomes checks the individual retention flags against the published list, names the affected source and shows its last successful check. A mismatch is reported as unverified.
+
+### Municipal Ballot
+
+The monthly `jsdyer/municipalballot` check runs on the eighth at 11:37 UTC.
+The probe reads `checked_at` from `/municipalballot/data/status.json`. A
+successful check can leave the national election coverage year unchanged.
+The selected municipal supplements have their own publication dates.
+
+The existing timer picks up the registry change. If the watchdog GitHub App
+uses selected repositories, include `jsdyer/municipalballot`. After the next
+pass check its entry and any access error in the private report.
+
+```sh
+sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 municipalballot
+```

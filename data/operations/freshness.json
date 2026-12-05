@@ -4397,5 +4397,21 @@
         "max_age_seconds": 64800
       }
     ]
+  },
+  "jsdyer/municipalballot/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/municipalballot/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Canadian Municipal Elections Database edition checked",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Check Canadian municipal election editions"
+    ]
   }
 }

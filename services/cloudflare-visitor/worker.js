@@ -1681,6 +1681,95 @@ async function secondBatchApiHandle(request,env,ctx) {
 }
 
 
+// One opt-in comparison. Keep names out of URLs, logs, storage and cache keys.
+// These IDs match jsdyer/shieldcheck/web/config.json. Never accept a destination,
+// packet, record type, redirect or retry instruction from a caller or resolver.
+const shieldPath='/api/shieldcheck/compare';
+const shieldResolvers={
+  'cira-private':'private.canadianshield.cira.ca',
+  'cira-protected':'protected.canadianshield.cira.ca',
+  'cira-family':'family.canadianshield.cira.ca',
+  cloudflare:'cloudflare-dns.com',
+  'cloudflare-security':'security.cloudflare-dns.com',
+  'cloudflare-family':'family.cloudflare-dns.com',
+  'quad9-unfiltered':'dns10.quad9.net',
+  quad9:'dns.quad9.net'
+};
+
+function shieldDomain(value) {
+  if(typeof value!=='string'||value.length>253||!/^[a-zA-Z0-9.-]+$/.test(value)) return null;
+  const domain=value.toLowerCase(), labels=domain.split('.'), suffix=labels.at(-1);
+  if(labels.length<2||labels.some(x=>!/^(?!-)[a-z0-9-]{1,63}(?<!-)$/.test(x))) return null;
+  if(!/^(?:[a-z]{2,63}|xn--.+)$/.test(suffix) ||
+    ['arpa','corp','example','home','internal','invalid','lan','local','localdomain','localhost','onion','test'].includes(suffix)) return null;
+  try {return new URL('https://'+domain).hostname===domain?domain:null;} catch {return null;}
+}
+
+function shieldQuery(domain) {
+  // RFC 8484 ID zero, recursive IN A, empty EDNS(0) OPT for Extended DNS Errors.
+  const labels=domain.split('.').flatMap(x=>[x.length,...encoder.encode(x)]);
+  return Uint8Array.from([0,0,1,0,0,1,0,0,0,0,0,1,...labels,0,0,1,0,1,0,0,41,4,208,0,0,0,0,0,0]);
+}
+
+async function shieldAnswer(host,query) {
+  const signal=AbortSignal.timeout(8500), mime='application/dns-message', invalid={error:'invalid_response'};
+  try {
+    const response=await fetch('https://'+host+'/dns-query',{
+      method:'POST',headers:{Accept:mime,'Content-Type':mime,'Cache-Control':'no-store'},
+      body:query,redirect:'manual',signal
+    });
+    const max=16384;
+    if(response.status!==200||!response.body||Number(response.headers.get('Content-Length'))>max||
+       response.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!==mime) {
+      await response.body?.cancel();
+      return response.status===200?invalid:{error:'http_'+response.status};
+    }
+    const bytes=new Uint8Array(max), reader=response.body.getReader();
+    let n=0;
+    while(true) {
+      const {done,value}=await reader.read();
+      if(done) break;
+      if(n+value.length>max) {await reader.cancel();return invalid;}
+      bytes.set(value,n); n+=value.length;
+    }
+    // Require the matching question, response bit and an untruncated standard
+    // reply. Only the browser interprets resource records and filter signals.
+    const questionEnd=query.length-11;
+    if(n<questionEnd||bytes[0]||bytes[1]||(bytes[2]&0xfa)!==0x80||bytes[4]||bytes[5]!==1) return invalid;
+    for(let i=12;i<questionEnd;i++) {
+      const c=bytes[i];
+      if((c>=65&&c<=90?c+32:c)!==query[i]) return invalid;
+    }
+    return btoa(String.fromCharCode(...bytes.subarray(0,n)));
+  } catch {return {error:signal.aborted?'timeout':'unavailable'};}
+}
+
+async function shieldCompare(request,db) {
+  if(request.headers.get('Origin')!==ORIGIN) return errorResponse(403,'Origin is not allowed.');
+  if(request.method==='OPTIONS') return {status:204};
+  if(request.method!=='POST') return errorResponse(405,'Use POST.');
+  if(new URL(request.url).search) return errorResponse(400,'Send the domain in the request body.');
+  if(request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase()!=='application/json')
+    return errorResponse(415,'Send JSON.');
+  const input=await body(request,512);
+  const domain=Object.keys(input).length===1 && shieldDomain(input.domain);
+  if(!domain) return errorResponse(400,'Send one public hostname in ASCII.');
+  const now=new Date(), ms=now.getTime(), retry=String(60-Math.floor(ms/1000)%60);
+  if(!await allowed(db,request,now,'shield')||!await takeLimit(db,ms,'shield','total',60000,180))
+    return {status:429,headers:{'Retry-After':retry},body:{error:'Wait for the next minute before comparing more domains.'}};
+  const query=shieldQuery(domain), entries=Object.entries(shieldResolvers), answers={};
+  // Stay below the Worker connection limit even if all providers are slow.
+  async function next() {
+    while(entries.length) {
+      const [id,host]=entries.shift();
+      answers[id]=await shieldAnswer(host,query);
+    }
+  }
+  await Promise.all(Array.from({length:5},next));
+  return {body:{domain,answers}};
+}
+
+
 async function body(request, limit) {
   if (Number(request.headers.get('content-length')) > limit) throw new RangeError();
   if (!request.body) throw new SyntaxError();
@@ -1735,8 +1824,11 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
-  const width = kind==='report' ? 3600000 : 300000;
-  const maximum = kind==='report' ? 8 : 240;
+  if(kind==='shield') return takeLimit(db,ms,kind,client,60000,30);
+  return takeLimit(db,ms,kind,client,kind==='report'?3600000:300000,kind==='report'?8:240);
+}
+
+async function takeLimit(db,ms,kind,client,width,maximum) {
   const bucket = Math.floor(ms/width);
   const record = await db.prepare(
     'INSERT INTO limits(bucket,kind,client,hits,expiry) VALUES(?,?,?,1,?) ON CONFLICT(bucket,kind,client) DO UPDATE SET hits=hits+1 WHERE hits<? RETURNING hits'
@@ -1858,7 +1950,7 @@ const monitoredRoutes = new Set([
   '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
   '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
-  '/api/screenplaces/title','/api/screenradar/person'
+  '/api/screenplaces/title','/api/screenradar/person','/api/shieldcheck/compare'
 ]);
 const sharedLimits = new Set(['refresh_in_progress','quota_wait','source_pacing','source_cooldown','source_busy',
   'source_wait','daily_limit','source_unavailable']);
@@ -1952,6 +2044,7 @@ async function outcomeReport(db,url,now) {
 
 async function handle(request,env,ctx) {
   const db=env.DB, url=new URL(request.url),path=url.pathname;
+  if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
   const publicPath=['/event','/report'].includes(path);

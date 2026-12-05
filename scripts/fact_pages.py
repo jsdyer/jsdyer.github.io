@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "langley-votes": "Follow Langley MPs through a tied vote, a two-vote budget decision and two readings of the same bill.",
     "orion": "Follow the Orion Nebula across the sky from Langley and Halifax on the same winter night.",
     "early-web": "Compare the dates requested with the actual Wayback captures for early websites.",
     "gravitational-waves": "Listen to two LIGO detectors and see how seven milliseconds change the match during a black hole merger.",

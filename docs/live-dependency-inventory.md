@@ -97,7 +97,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | scanreceipt | - | - | Published receipts and imported reports |
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
-| shieldcheck | - | DNS resolvers | Optional comparison |
+| shieldcheck | shieldcheck | DNS resolvers | Direct comparison or explicit opt-in relay through the Worker |
 | streamatlas | - | Radio Browser | Station search |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Bundled utility data |

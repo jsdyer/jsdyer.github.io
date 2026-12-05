@@ -2,7 +2,7 @@
 
 `worker.template.js`, `gateway.js`, `halifax-gateway.js`,
 `inspection-gateway.js`, `parcel-corporate-gateway.js`, `screenplaces-gateway.js`,
-`planehere-gateway.js` and `second-batch-gateway.js` are the reviewed source.
+`planehere-gateway.js`, `second-batch-gateway.js` and `shieldcheck-gateway.js` are the reviewed source.
 The two app-owned adapters record their upstream commit and SHA-256 in
 `app-owned-modules.json`; regeneration includes them rather than overwriting
 previously deployed routes.
@@ -35,6 +35,37 @@ homepage build can still publish while a provider deployment is blocked; that do
 not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
+
+## Optional Shield Check comparison
+
+Only use `POST /api/shieldcheck/compare` after the visitor chooses the relay.
+Send JSON such as `{"domain":"www.google.com"}` with the CoolCode origin. Strip
+paths and convert internationalized names to ASCII in the browser. Direct mode
+must never switch to this service automatically. A relay answer describes the
+Worker's network location. A visitor's local network can get a different answer.
+
+Each comparison sends an IPv4 address question by DNS over HTTPS POST to the
+eight fixed resolver profiles in `shieldcheck-gateway.js`. Keep their IDs and
+hosts aligned with `jsdyer/shieldcheck/web/config.json`. No request goes to the
+submitted website. The result includes the domain and an `answers` object
+keyed by profile. Each entry is a standard base64 DNS reply or a short error
+object. Decode with Shield Check's regular DNS parser. HTTP 200 means the
+comparison ran. Inspect individual entries for failures, including in health
+checks. The private outcome panel tracks the overall HTTP status.
+
+The Worker accepts one hostname per request, rejects common private suffixes
+and limits the JSON body to 512 bytes. Resolver requests have an 8.5 second
+timeout and a 16 KiB response cap. They carry no user-supplied HTTP headers.
+The Worker never puts hostnames or answers in its database, application logs,
+URLs or cache. Cloudflare processes relay traffic and each DNS provider receives
+the hostname. Their own logging policies apply. Use public names only.
+
+The existing limits table counts comparisons per UTC minute, up to 30 per
+daily salted network identifier and 180 overall. HTTP 429 includes Retry-After.
+There are no new bindings, keys, migrations or background jobs. Regenerate and
+deploy as described above. Verify with `node --test tests/cloudflare-shieldcheck.test.mjs`
+and a public example from Shield Check. Confirm a failed resolver stays visibly
+unavailable alongside successful answers. Check both direct and relay modes.
 
 ## Traffic periods
 

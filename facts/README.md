@@ -31,6 +31,7 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Internet routing history | `python3 facts/miners/route-history.py --check` with optional `--checkout PATH` for `routearchaeologist`. |
 | Nova Scotia inspection documents | `python3 facts/miners/pdf-evidence.py --check` with Poppler pdftotext and optional `--pdf PATH` for the original disclosure. |
 | Linux download times | `python3 facts/miners/linux-images.py --check` with optional `--checkout PATH` for `openseed`. |
+| Langley MPs in the House of Commons | `python3 facts/miners/langley-votes.py --check` with optional `--checkout PATH` for Vote Record. Compare the linked House divisions before changing the pinned edition. |
 | The Orion Nebula | `python3 facts/miners/orion.py --check` reads the reviewed `connections/orion/samples.json`. Recreate those samples with `node scripts/orion_samples.mjs ../skygeometry` from the hub root using the reviewed Sky Geometry checkout. Review any changed coordinates, UTC offsets, links and quiz answers before updating the digest. |
 | Early web archives | `python3 facts/miners/early-web.py --check` with optional `--checkout PATH` for `ghostlinks`. |
 | Gravitational waves | `python3 facts/miners/gravitational-waves.py --check` with optional `--checkout PATH` for `chirproom`. Requires Python 3.10 or later. |
