@@ -22,6 +22,19 @@ designs and respect existing contrast or night settings. Check real results at p
 and desktop widths, including empty states, charts, keyboard focus and native form
 controls. Update any gallery preview that no longer resembles the tool.
 
+### Make the tool recognizable in a tab
+
+Give the tool a simple mark that reads at 16 pixels on both light and dark tab bars.
+Use it in the working page and as its favicon. Simplify the small version if the
+full mark loses detail. Include the icon in generated directories and individual
+records so opening a deep link keeps the same identity. Keep CoolCode navigation
+and attribution visible.
+
+For builds that use the same project-relative icons throughout, run
+`python3 scripts/audit_favicons.py ../my-tool/dist` from this repository. It checks
+all generated HTML against the landing page and catches broken nested paths.
+Also open a published record and check that the icon loads and remains legible.
+
 ## Choose a home
 
 | Tool | Source location | Hosting value |

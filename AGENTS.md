@@ -30,7 +30,9 @@ Use “By Jeffrey Dyer” for CoolCode author credits. Keep prescribed third-par
   dashboards are already common. Where appropriate use richer daytime colours,
   darker surfaces, subject-specific typography or an illustration that helps explain the
   data. Preserve designs that already fit. Test chart contrast, keyboard focus, selected
-  states and populated mobile views. See docs/adding-tools.md for starter palettes.
+  states and populated mobile views. Give each tool a recognizable tab icon that
+  matches its page and carries through to individual records. See docs/adding-tools.md
+  for starter palettes and the optional favicon check.
 - The homepage catalogue is maintained in `data/tools.json` and `data/categories.json`.
   Edit layout in `templates/index.html`. `dist/` is generated and must not be committed.
 - Keep existing titles, descriptions, order, category anchors, icons and URLs unless

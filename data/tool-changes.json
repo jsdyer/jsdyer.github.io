@@ -175,9 +175,9 @@
     "url": "https://github.com/jsdyer/borderpulse/commit/93fbf83d04951fb1dfceaa086ec470377e97ad0a"
   },
   "bridgeledger": {
-    "date": "2026-12-04",
-    "path": "scripts/profiles.py",
-    "url": "https://github.com/jsdyer/bridgeledger/commit/1cff82381832442df6ad16732b67cc057341fac9"
+    "date": "2026-12-05",
+    "path": "scripts/result_pages.py",
+    "url": "https://github.com/jsdyer/bridgeledger/commit/b02a077f68f696759aad198a77bcf77fc6385a24"
   },
   "briefings": {
     "date": "2026-11-26",
@@ -551,9 +551,9 @@
     "url": "https://github.com/jsdyer/ferrycountss/commit/86ba74e7707b48c4d3725bdc9c7aa79411797a75"
   },
   "ferryrecord": {
-    "date": "2026-12-02",
-    "path": "scripts/profiles.py",
-    "url": "https://github.com/jsdyer/ferryrecord/commit/4251dc6824a519dcfed791bafdddc6ddb00bb557"
+    "date": "2026-12-05",
+    "path": "scripts/result_pages.py",
+    "url": "https://github.com/jsdyer/ferryrecord/commit/a7e6b0e562063f9dceea7f25009931bf46d084a2"
   },
   "filingdelta": {
     "date": "2026-12-04",
@@ -681,9 +681,9 @@
     "url": "https://github.com/jsdyer/govtrackercensus/commit/055db154ca9c92afaa0d7354b7349a782c9fedd4"
   },
   "granttrail": {
-    "date": "2026-12-04",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/granttrail/commit/e76a6c6bbc4a1ab1dcced2c2b89d1aef69d195d0"
+    "date": "2026-12-05",
+    "path": "scripts/collections_pages.py",
+    "url": "https://github.com/jsdyer/granttrail/commit/4f312cdfaa9439984b48a1ea203ffc00b3cc7cce"
   },
   "grid-dark": {
     "date": "2026-12-04",
@@ -1466,14 +1466,14 @@
     "url": "https://github.com/jsdyer/scanreceipt/commit/061d3b4182dd9a3ce6d4a4eac06e288e7bbb19bd"
   },
   "schoolcompass": {
-    "date": "2026-12-04",
-    "path": "scripts/provincial_schools.py",
-    "url": "https://github.com/jsdyer/schoolcompass/commit/4aa1df43fed1e29d88ffdf4cf91ca6006679ffcb"
+    "date": "2026-12-05",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/schoolcompass/commit/8151c427f1bfe49a1fd9023edfc9e209696ca10e"
   },
   "schoolhouseledger": {
-    "date": "2026-11-26",
+    "date": "2026-12-05",
     "path": "scripts/school_pages.py",
-    "url": "https://github.com/jsdyer/schoolhouseledger/commit/a47a70b1e5a352705c521f51b2e8b282d8de29a6"
+    "url": "https://github.com/jsdyer/schoolhouseledger/commit/f44f3a700d37f38f958c6d64dd1a510a2534de25"
   },
   "scorecard": {
     "date": "2026-11-26",
@@ -1521,9 +1521,9 @@
     "url": "https://github.com/jsdyer/shipwrecks/commit/9ae3c1d8f1ab8dc27e224136607eab0834959706"
   },
   "shopfrontdiary": {
-    "date": "2026-12-04",
+    "date": "2026-12-05",
     "path": "scripts/place_pages.py",
-    "url": "https://github.com/jsdyer/shopfrontdiary/commit/54c7649be900fc666ecacb20ac45f4273de73865"
+    "url": "https://github.com/jsdyer/shopfrontdiary/commit/706e9bbd2b56a63bf02d6462b496913b6616edf8"
   },
   "sightlines": {
     "date": "2026-12-05",
@@ -1606,9 +1606,9 @@
     "url": "https://github.com/jsdyer/streetnamesakes/commit/b042d1445f0d5a108cc2820d2dddff8f4db73c0d"
   },
   "streetworkdiary": {
-    "date": "2026-11-24",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/streetworkdiary/commit/02913959ed1be3ef3ae90d452d43e277af198876"
+    "date": "2026-12-05",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/streetworkdiary/commit/e590b6f26ad62d49274439bd69cfd73a3b61278a"
   },
   "subscriptionaudit": {
     "date": "2026-12-02",
