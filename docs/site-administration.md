@@ -109,6 +109,15 @@ reaching the source. A manual review of indexed copies has a separate date
 and cannot advance the full check date. The report keeps retention and
 overdue warnings until their underlying conditions clear.
 
+AbusePulse checks the CRTC report index on the 11th. GitHub runners can receive
+HTTP 403. An independent check on the 12th can recover a missed check by running
+the same source reader outside GitHub. Compare the published
+[source status](https://coolcode.ca/abusepulse/data/source-status.json) with the
+[reviewed periods](https://coolcode.ca/abusepulse/data/snapshots.json).
+Only advance the source date after a successful read. Check new figures and
+definitions against the original report before extending the comparison.
+A recovered source date can coexist with a failed GitHub run.
+
 Border Pulse and Status Ledger have reviewed collection steps too. When only a
 failed deployment is retried, the observer compares published evidence with the
 original collection step's start, not the later deployment retry. Reusing that

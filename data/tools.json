@@ -1581,8 +1581,8 @@
             "measure": "length",
             "unit": "reporting periods"
           },
-          "value": "2026-11-22",
-          "count": 12
+          "value": "2026-12-05",
+          "count": 16
         },
         {
           "label": "Official CRTC report checked",
@@ -1596,7 +1596,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose one of 12 reporting periods to inspect online-form message channels, SMS spam types, ranked scam categories and published enforcement measures. Compare half-years by intake, weekly average, notices to produce or preservation demands. Download a long-form CSV with original category labels, units, qualifiers and official source links. The records panel links to an existing ISED release summary and identifies the missing monthly phishing counts and category definitions for a focused CRTC request."
+      "note": "Choose one of 16 reporting periods to inspect online-form message channels, SMS spam types, ranked scam categories and published enforcement measures. Compare half-years by intake, weekly average, email or text share, notices to produce or preservation demands. Explore 54 months of complaint reasons in a calendar, inspect a month against the CRTC table and export its series. Download a separate long-form half-year CSV with original category labels, units, qualifiers and official source links. The records panel links to an existing ISED release summary and identifies the missing monthly phishing counts and category definitions for a focused CRTC request."
     },
     "sync_manifest": true,
     "task_label": "Canadian Spam and Enforcement Statistics"
@@ -4324,7 +4324,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The MAST archive supplies selected Hubble and Webb observations of six targets.",
+      "detail": "Weekly MAST queries sample Hubble and Webb observations in selected sky fields. Each record includes its check date.",
       "probes": [
         {
           "url": "https://coolcode.ca/skyarchive/catalog.json",
@@ -4332,7 +4332,7 @@
             "updated"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-04",
+          "value": "2026-12-05",
           "count_at": {
             "path": [
               "records"
@@ -4340,13 +4340,13 @@
             "unit": "selected observations",
             "measure": "length"
           },
-          "count": 36
+          "count": 215
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Search the selected observation index, inspect a record’s dates and instruments, and request its source preview or export metadata. Use Search all of MAST for arbitrary targets; the local selection is not the full archive and individual products can require additional attribution."
+      "note": "Pick a shortcut such as Andromeda or Whirlpool, or browse all sky fields under Target. Open Details for the original preview and coordinates. Share a filtered search by copying its address, compare two observations or export the selection. Use Search all of MAST for arbitrary targets; the local selection is not the full archive and individual products can require additional attribution."
     },
     "sync_manifest": true,
     "task_label": "Hubble and Webb Observation Search",
@@ -6466,7 +6466,7 @@
   {
     "id": "dispatchledger",
     "title": "Dispatch Ledger",
-    "description": "Compare Halifax police service demand by agency, reporting channel and period.",
+    "description": "Compare Halifax police calls, offences and traffic by agency and period. Explore recorded crime by patrol division.",
     "category": "disclosures",
     "tags": [
       "halifax",
@@ -6480,7 +6480,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Halifax Board of Police Commissioners reports provide service counts by agency and separate district crime totals.",
+      "detail": "Halifax police board reports compare service, crime and traffic counts by agency and list recorded crime by division.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6495,7 +6495,7 @@
             ],
             "unit": "patrol divisions"
           },
-          "value": "2026-11-24",
+          "value": "2026-12-05",
           "count": 9
         },
         {
@@ -6507,13 +6507,13 @@
           "end_path": [
             "end"
           ],
-          "value": "2024-01–2025-06"
+          "value": "2024-01–2026-06"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare public-generated calls, proactive calls and online reports from January through June in two years. Switch between regional police, the RCMP Halifax Regional Detachment and the published combined figures. The district table counts recorded crime in 2025 and uses a different unit from the service table."
+      "note": "Choose a six-month Halifax police board report, an agency and one of 27 measures. Each pair of bars compares the same months a year apart using that report’s own figures. The January–June 2026 edition recalculates its 2025 comparison, so the original and later counts remain visible. Explore recorded crime across nine patrol divisions, open the source tables or download all comparisons as CSV."
     },
     "task_label": "Halifax Police Service Demand Statistics"
   },
@@ -7408,7 +7408,7 @@
   {
     "id": "flybyfiles",
     "title": "Flyby Files",
-    "description": "See which of six close-passing asteroids astronomers discovered before the flyby, and when old images changed the record.",
+    "description": "Explore close asteroid passes by date, distance and speed. Compare the earliest observation in each orbit with published discovery accounts.",
     "category": "field-kit",
     "tags": [
       "asteroids",
@@ -7423,7 +7423,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "JPL’s encounter and orbit records give passage times, distances and first observation dates for selected near-Earth asteroids.",
+      "detail": "Monthly JPL records cover Earth passes within 0.0002 au since 2000, plus selected wider encounters. Linked reports document discovery timing for a subset.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7438,14 +7438,14 @@
             ],
             "unit": "encounters"
           },
-          "value": "2026-11-24",
-          "count": 6
+          "value": "2026-12-05",
+          "count": 86
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose 2024 MK. Its present orbit uses a measurement from 2014, while JPL dates its discovery to thirteen days before the 2024 flyby. For 2020 QG, the discovery image came about six hours after closest approach. All six cases link to a NASA or ESA discovery account."
+      "note": "Search for 2020 CD3 to compare two passes by the same temporary moon. Both happened before the Catalina Sky Survey discovered it in 2020. Sort by distance to find the closest encounters, or select “With discovery accounts” for independent evidence of when observers recognized each object."
     },
     "task_label": "Asteroid Flyby Discovery Timelines"
   },
@@ -14449,7 +14449,7 @@
       ]
     },
     "readme": {
-      "note": "Browse checked RSS feeds across CoolCode's topics, including British Columbia and Nova Scotia news, public records, Linux, networks, space, money and culture. CoolCode’s Civic Revision and Release Receipt feeds cover Wikipedia revisions and Statistics Canada releases. Paste Research Ledger’s university feeds or the Package Pulse and Rack Expiry release feeds to follow research and software updates. Add one source or a topic pack, then choose Refresh; browsing or subscribing does not fetch articles automatically. You can still enter any public feed, import OPML or read local RSS/Atom XML privately. Save deliberately on your device or export JSON to keep reading state; OPML exports subscriptions and folders. Small Web North checks independent Canadian publishers every Tuesday at 11:17 UTC. Browse its source profiles, follow related sites, open a weekly capture in the reader, subscribe to combined RSS or download the publisher feeds as OPML. Each profile gives the publisher’s own Canadian connection and separates its posting dates from the collection dates. Failed refreshes keep the last good items visible."
+      "note": "Start with a Canadian community reading list, from access to records to astronomy, local reporting or trail news. Each list links to matching community resources and Channel Queue searches. Browse checked RSS feeds across CoolCode's topics, including British Columbia and Nova Scotia news, public records, Linux, networks, space, money and culture. CoolCode’s Civic Revision and Release Receipt feeds cover Wikipedia revisions and Statistics Canada releases. Paste Research Ledger’s university feeds or the Package Pulse and Rack Expiry release feeds to follow research and software updates. Add one source or a topic pack, then choose Refresh; browsing or subscribing does not fetch articles automatically. You can still enter any public feed, import OPML or read local RSS/Atom XML privately. Save deliberately on your device or export JSON to keep reading state; OPML exports subscriptions and folders. Small Web North checks independent Canadian publishers every Tuesday at 11:17 UTC. Browse its source profiles, follow related sites, open a weekly capture in the reader, subscribe to combined RSS or download the publisher feeds as OPML. Each profile gives the publisher’s own Canadian connection and separates its posting dates from the collection dates. Failed refreshes keep the last good items visible."
     },
     "sync_manifest": true,
     "task_label": "RSS Feed Directory and News Reader",
@@ -14825,7 +14825,7 @@
       "detail": "YouTube Data API supplies public metadata on request. Bookmarks, topics and timestamp notes stay on your device; playback uses YouTube’s official player."
     },
     "readme": {
-      "note": "Paste a public video, playlist or channel URL, a channel @handle, or a video ID. Explore loaded videos, filter by keywords or length, then add bookmarks to your own learning queue with topics, manual resume positions and timestamp notes. Saved workspace files contain your annotations and links; refresh YouTube details when reopening them. Playback uses the official YouTube player and restricted or child-directed videos open on YouTube instead."
+      "note": "Browse Canadian community subjects before opening the workspace. Pick a public channel or a search idea, then submit the filled form after accepting the terms. Each subject links to related Feed Harbour lists and community resources. Paste a public video, playlist or channel URL, a channel @handle, or a video ID. Explore loaded videos, filter by keywords or length, then add bookmarks to your own learning queue with topics, manual resume positions and timestamp notes. Saved workspace files contain your annotations and links; refresh YouTube details when reopening them. Playback uses the official YouTube player and restricted or child-directed videos open on YouTube instead."
     },
     "sync_manifest": true,
     "task_label": "YouTube Playlist and Learning Queue"
@@ -18463,12 +18463,17 @@
   {
     "id": "oceanobservatory",
     "title": "Ocean Observatory",
-    "description": "Explore Ocean Networks Canada instrument deployments and public sensor data.",
+    "description": "Compare historical dissolved oxygen readings across Canadian waters and inspect water temperature where the sensor reports it.",
     "category": "explorers",
     "tags": [
       "ocean",
       "sensors",
-      "Saanich Inlet"
+      "Saanich Inlet",
+      "oxygen",
+      "temperature",
+      "Arctic",
+      "Pacific",
+      "Atlantic"
     ],
     "icon": "map",
     "url": "/oceanobservatory/",
@@ -18477,7 +18482,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Ocean Networks Canada public ERDDAP deployment series provide corrected dissolved oxygen and water temperature observations.",
+      "detail": "Historical Ocean Networks Canada ERDDAP samples include corrected oxygen, available water temperatures and deployment citations.",
       "probes": [
         {
           "url": "https://coolcode.ca/oceanobservatory/data/series.json",
@@ -18492,20 +18497,19 @@
             "unit": "sensor deployments",
             "measure": "length"
           },
-          "value": "2026-11-29",
-          "count_value": 2,
-          "count": 2
+          "value": "2026-12-05",
+          "count": 16
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start at Saanich Inlet Sill (73 m), choose a January 2024 date, then switch between oxygen and temperature. Patricia Bay (89 m) offers a different historical deployment and its own DOI. Each chart plots the original observation times and keeps missing readings out of the range. Read daily oxygen ranges for the two Ocean Networks Canada deployments."
+      "note": "Compare saved oxygen ranges from shallow to deep, or choose a shared date. On 1 October 2026, try China Creek at 113 m and Barkley Canyon Axis at 983 m. Select a site for the timestamped readings, source CSV and deployment DOI. Where available, switch temperature between Celsius and kelvin. Different sites, dates and instruments can all affect the comparison."
     },
-    "task_label": "Saanich Inlet Oxygen and Temperature Records",
+    "task_label": "Canadian Ocean Oxygen and Temperature Records",
     "result_directory": {
       "path": "records/",
-      "title": "Saanich Inlet dissolved oxygen deployment summaries"
+      "title": "Canadian dissolved oxygen deployment summaries"
     }
   },
   {

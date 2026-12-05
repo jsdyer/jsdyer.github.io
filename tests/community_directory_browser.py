@@ -7,6 +7,8 @@ def check_community_directory(browser, url):
         page = browser.new_page(viewport=dict(width=width, height=800))
         try:
             page.goto(base)
+            for tool in ('feedharbour', 'channelqueue'):
+                assert page.locator(f'#science a[href="/{tool}/?subject=science"]').count() == 1
             field = page.locator('#directory-search')
             field.wait_for()
             visible = page.locator('.resource:visible')
