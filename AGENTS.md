@@ -25,6 +25,12 @@ Use “By Jeffrey Dyer” for CoolCode author credits. Keep prescribed third-par
   command. Check the installed version before recommending a reinstall when
   possible. Registry updates arrive automatically. Never assume that a published
   runtime change has already been installed on the VPS.
+- Keep individual tools visually distinct. Review neighbouring tools before choosing a
+  palette and layout. The cream and green starter, plain white panels and light grey
+  dashboards are already common. Where appropriate use richer daytime colours,
+  darker surfaces, subject-specific typography or an illustration that helps explain the
+  data. Preserve designs that already fit. Test chart contrast, keyboard focus, selected
+  states and populated mobile views. See docs/adding-tools.md for starter palettes.
 - The homepage catalogue is maintained in `data/tools.json` and `data/categories.json`.
   Edit layout in `templates/index.html`. `dist/` is generated and must not be committed.
 - Keep existing titles, descriptions, order, category anchors, icons and URLs unless

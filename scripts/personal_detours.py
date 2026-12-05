@@ -6,7 +6,6 @@ and evidence links from the same reviewed edition as the public facts pages.
 from hashlib import sha256
 from html import escape as esc
 import json
-from urllib.parse import urlsplit
 
 from fact_pages import read_collections
 
@@ -63,12 +62,11 @@ def links(row):
 def write(stage, root):
     folder = stage / "v2/detours"
     folder.mkdir(parents=True, exist_ok=True)
-    tools = {row["id"]: row["title"] for row in json.loads((root / "data/tools.json").read_text())}
     bank = {}
     for rows in read_collections(root).values():
         for row in rows:
             record = row["record"]
-            tool = tools[urlsplit(record).path.split("/")[1]]
+            tool = row["toolName"]
             bank[row["id"]] = dict(topic=row["topic"], fact=row["fact"], tool=tool,
                                    record=record, proof=row["permalink"])
 

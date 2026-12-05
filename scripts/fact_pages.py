@@ -1,6 +1,7 @@
 """Generate CoolCode's source-linked facts library from reviewed, offline snapshot results."""
 from html import escape
 import curiosity
+import connections
 import json
 import re
 import shutil
@@ -9,6 +10,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "orion": "Follow the Orion Nebula across the sky from Langley and Halifax on the same winter night.",
     "early-web": "Compare the dates requested with the actual Wayback captures for early websites.",
     "gravitational-waves": "Listen to two LIGO detectors and see how seven milliseconds change the match during a black hole merger.",
     "linux-images": "Compare the time to download a Linux installer over dial-up and fibre.",
@@ -132,6 +134,9 @@ def link_ok(url, *, record=False):
 
 
 def read_collections(root):
+    catalogue = root / "data/tools.json"
+    names = {tool["id"]: tool["title"] for tool in json.loads(catalogue.read_text())} if catalogue.exists() else {}
+    guides = {item["href"]: item["title"] for item in connections.guides(root)}
     collections = {}
     seen = set()
     for source_file in sorted((root / "facts/data").glob("*.json")):
@@ -141,6 +146,15 @@ def read_collections(root):
             raise ValueError(f"Invalid or empty facts collection: {source_file.name}")
         for row in records:
             validate(row, seen, root)
+            path = urlsplit(row["record"]).path
+            tool_id = path.split("/")[1]
+            if names:
+                if path in guides:
+                    row["toolName"] = guides[path]
+                elif tool_id not in names:
+                    raise ValueError(f"Unknown fact tool for {row['id']}: {tool_id}")
+                else:
+                    row["toolName"] = names[tool_id]
             row["topicSlug"] = slug
             row["permalink"] = f"/facts/{slug}/#{row['id']}"
         if len({row["topic"] for row in records}) != 1:
@@ -381,14 +395,7 @@ def write_fact_pages(stage, root):
     pages = stage / "facts"
     pages.mkdir()
     bank = [row for rows in collections.values() for row in rows]
-    catalogue = root / "data/tools.json"
-    names = {tool["id"]: tool["title"] for tool in json.loads(catalogue.read_text())} if catalogue.exists() else {}
     for row in bank:
-        tool_id = urlsplit(row["record"]).path.split("/")[1]
-        if names:
-            if tool_id not in names:
-                raise ValueError(f"Unknown fact tool for {row['id']}: {tool_id}")
-            row["toolName"] = names[tool_id]
         relative = local_snapshot_path(row.get("input", ""))
         if relative:
             destination = stage / relative

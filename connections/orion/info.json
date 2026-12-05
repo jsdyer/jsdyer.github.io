@@ -1,0 +1,20 @@
+{
+  "title": "Orion from Langley and Halifax on the same winter night",
+  "question": "Why does the Orion Nebula rise first in Halifax?",
+  "description": "Track the Orion Nebula across two Canadian skies. Compare the same instant or the same local time, then open the pointing direction in Sky Geometry or plan the night in Nightfinder.",
+  "intro": "Follow the Orion Nebula (M42) from Langley and Halifax on December 20, 2026. Move the clock to watch it cross each sky, then compare what the two observers see at the same local time.",
+  "link": "Follow Orion across two Canadian skies",
+  "type": "Astronomy · One target from two coasts",
+  "tools": [
+    [
+      "Sky Geometry",
+      "/skygeometry/"
+    ],
+    [
+      "Nightfinder",
+      "/nightfinder/"
+    ]
+  ],
+  "method": "The dot marks the centre of M42 at J2000 right ascension 05h 35m 17.3s and declination −05° 23′ 28″. Sky Geometry uses Astronomy Engine to calculate a geometric direction every six minutes from 18:00 to 06:00 local time at each city centre. The line joins those samples. Bearings run clockwise from true north. A level horizon is 0° and straight overhead is 90°. Buildings, terrain, clouds, twilight, moonlight and atmospheric refraction can all affect an actual observation.",
+  "method_heading": "How the sky positions are calculated"
+}

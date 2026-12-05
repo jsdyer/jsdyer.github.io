@@ -1,0 +1,34 @@
+body{background:#e2c4ad;color:#281c32}
+header{background:#231c36;color:#fff2de}
+h1,h2,.kind,a,footer a{color:#381e41}
+h1{font-family:Georgia,serif;font-weight:500;letter-spacing:-.035em}
+#comparison-answer{background:#f8e2c6;border-left-color:#6c345a}
+.orion{color:#fff1dd;background:#231c36;padding:clamp(.8rem,2.5vw,1.6rem);border-radius:12px}
+.orion a{color:#ffdb99}
+.orion :focus-visible{outline-color:#ffcb66}
+.or-row{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.or-row button{background:#382d50;color:#fff6ed;border:1px solid #c3afce;min-height:44px}
+.or-row button:hover{background:#59436d}
+.or-row button[aria-pressed=true]{background:#ffce7b;color:#21192e;border-color:#ffce7b;font-weight:700}
+#or-time{width:100%;padding:0;min-height:35px;accent-color:#ffca6b;cursor:pointer;background:transparent}
+#or-label{margin-left:.4rem;color:#ffdb99}
+#or-link{margin-left:auto}
+#or-panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr));gap:1rem;margin-top:1rem}
+#or-panels article{min-width:0;background:#302642;padding:.9rem;border-top:3px solid #da8499}
+#or-panels article+article{border-color:#8fd7d2}
+#or-panels h2{color:inherit;margin:0}
+#or-panels p{margin:.35rem 0}
+.orion .reading{font-size:1.24rem;font-weight:700;color:#ffdb99}
+.orion svg{display:block;width:100%;overflow:visible}
+.orion svg text{text-anchor:middle;font:15px system-ui;fill:#fff6eb}
+.orion .gridline{stroke:#e6d7ff42}
+.orion .horizon{stroke:#fff5db}
+.orion polyline{fill:none;stroke:#ffd087;stroke-width:2.5}
+.orion circle{fill:#fff5be;stroke:#261529;stroke-width:2.5}
+.orion .drop{stroke:white;stroke-dasharray:3 3}
+.orion .bearing,.orion .local,.or-key{color:#ebdaef;font-size:.93rem}
+.or-key{margin-bottom:0}
+#or-panels .or-row{margin-top:1rem;gap:.6rem 1.2rem}
+.method{border-left-color:#643854}
+@media(max-width:500px){#or-link{margin:0}.or-row button{padding:.45rem}.orion svg text{font-size:18px}}
+@media print{.orion{print-color-adjust:exact}#or-controls,.sources{display:none}body{background:white}}

@@ -125,12 +125,20 @@ def write_connections(stage, root, tools):
             shutil.copyfile(asset, dest)
         version = sha256((target / 'app.js').read_bytes()).hexdigest()[:12]
         script = f'<script defer src="/assets/connection-answer.js"></script><script defer src="app.js?v={version}"></script>'
+        explorer = '<noscript>Enable JavaScript for the interactive comparison, or open the linked tools above.</noscript>'
+        if (source / 'explorer.html').is_file():
+            explorer = (source / 'explorer.html').read_text(encoding='utf-8')
+            samples = json.loads((source / 'samples.json').read_text(encoding='utf-8'))
+            payload = json.dumps(samples, separators=(',', ':')).replace('<', r'\u003c')
+            explorer += f'<script type="application/json" id="connection-samples">{payload}</script>'
+            css_version = sha256((source / 'style.css').read_bytes()).hexdigest()[:12]
+            script += f'<link rel="stylesheet" href="style.css?v={css_version}">'
         links = ' · '.join(f'<a href="{e(path)}">{e(name)}</a>' for name, path in pairs)
         body = f'''{kind}<h1>{question}</h1><p class="lead">{e(item["intro"])}</p>
 <nav class="sources" aria-label="Participating tools">{links}</nav>
 <div id="comparison-answer" role="status" aria-atomic="true" hidden></div>
-<div id="explorer"><noscript>Enable JavaScript for the interactive comparison, or open the linked tools above.</noscript></div>
-<aside class="method"><h2>How to read the records</h2><p>{e(item["method"])}</p></aside>'''
+<div id="explorer">{explorer}</div>
+<aside class="method"><h2>{e(item.get('method_heading', 'How to read the records'))}</h2><p>{e(item["method"])}</p></aside>'''
         example = source / 'example.html'
         if example.is_file():
             body += example.read_text(encoding='utf-8')

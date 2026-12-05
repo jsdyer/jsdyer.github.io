@@ -2308,7 +2308,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-04",
+          "value": "2026-12-05",
           "count_at": {
             "path": [
               "series"
@@ -3411,7 +3411,7 @@
             ],
             "unit": "shipwreck records"
           },
-          "value": "2026-12-04",
+          "value": "2026-12-05",
           "count": 4992
         },
         {
@@ -3427,7 +3427,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose British Columbia to trace 26 general wreck areas between Bamfield and Port Renfrew. Search for Valencia, then open the Parks Canada trail map behind its marker. The regional guide also includes the Empress of Ireland near Rimouski, the Marco Polo at Cavendish and the Franklin expedition. Entries without reliable positions remain searchable. Choose Ontario · Tobermory to map 18 Parks Canada sites. Open Arabia to see its recorded loss and the original site guide, or return to the Nova Scotia archive to compare wrecks around Sable Island."
+      "note": "Select a gold number to browse the vessels grouped there. Zoom in to separate nearby sites. A white dot opens a single record. Choose British Columbia to trace 26 general wreck areas between Bamfield and Port Renfrew. Search for Valencia, then open the Parks Canada trail map behind its marker. The regional guide also includes the Empress of Ireland near Rimouski, the Marco Polo at Cavendish and the Franklin expedition. Entries without reliable positions remain searchable. Choose Ontario · Tobermory to map 18 Parks Canada sites. Open Arabia to see its recorded loss and the original site guide, or return to the Nova Scotia archive to compare wrecks around Sable Island."
     },
     "sync_manifest": true,
     "task_label": "Canadian Shipwreck Map and Historical Records",
@@ -4178,7 +4178,7 @@
   {
     "id": "nightfinder",
     "title": "Nightfinder",
-    "description": "Compare 14 nights of Moon-down darkness, plan target sessions around a local horizon and find golden-hour photography windows.",
+    "description": "Follow a target through the night, compare 14 nights of Moon-down darkness and plan a photo session around your local horizon.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -4196,7 +4196,10 @@
       "moonless nights",
       "astronomical darkness",
       "Iqaluit",
-      "Halifax"
+      "Halifax",
+      "Sky Geometry",
+      "altitude",
+      "azimuth"
     ],
     "icon": "telescope",
     "url": "/nightfinder/",
@@ -4208,7 +4211,7 @@
       "detail": "Sun, Moon and target positions are calculated locally. Optional cloud forecasts come from Open-Meteo only when requested."
     },
     "readme": {
-      "note": "Choose a photography preset for a suggested observation anywhere from Peggy’s Cove to Cambridge Bay. Compare northern summer and winter, or open a coastal station to match blue light with tides. The summary gives local dark hours and Moon phase. Save a local horizon to find when a target clears your balcony, set a minimum Moon separation or check a week of golden and blue light. Cloud forecasts are optional and send the selected coordinates to Open-Meteo."
+      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo."
     },
     "sync_manifest": true,
     "task_label": "Stargazing and Night Photography Planner",
@@ -5009,7 +5012,7 @@
       "detail": "TVmaze searches, selected Wikidata films, live Wikidata birthplaces and optional TMDb credits."
     },
     "readme": {
-      "note": "Try **Actors by birthplace** and select Vancouver. Browse people with the most linked Wikimedia pages, switch to the nearest birthplaces, or open film and TV credits. Save titles to your browser watchlist and export a CSV. You can also search TVmaze and browse Canadian films. Streaming availability is unknown."
+      "note": "Try **Actors by birthplace** and select Vancouver. Browse people with the most linked Wikimedia pages, switch to the nearest birthplaces, or open film and TV credits. Save titles to your browser watchlist and export a CSV. You can also search TVmaze and browse the Canadian film shelf. Streaming availability is unknown."
     },
     "sync_manifest": true,
     "task_label": "Canadian Film, TV and Actor Birthplace Search"
@@ -15646,7 +15649,7 @@
   {
     "id": "skygeometry",
     "title": "Sky Geometry",
-    "description": "Convert RA and declination to altitude and azimuth, plan target visibility and compare sky coordinates in your browser.",
+    "description": "Follow a star or galaxy for 24 hours, find its highest point in darkness and convert between sky coordinates and compass bearings.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -15654,7 +15657,12 @@
       "RA Dec",
       "altitude",
       "azimuth",
-      "observing"
+      "observing",
+      "Nightfinder",
+      "Orion",
+      "Andromeda",
+      "Polaris",
+      "sidereal time"
     ],
     "icon": "moon-star",
     "url": "/skygeometry/",
@@ -15666,7 +15674,7 @@
       "detail": "Astronomy Engine calculates fixed sky-coordinate transformations locally from your location, date and selected coordinate system."
     },
     "readme": {
-      "note": "Choose your location, observation time and coordinate system before converting RA/Dec to altitude/azimuth. Catalogue coordinates usually use J2000; select equator of date only when your input already uses that frame. A positive altitude clears a level horizon, not nearby trees, buildings or cloud."
+      "note": "Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
     },
     "sync_manifest": true,
     "task_label": "RA and Declination to Altitude and Azimuth Calculator"
@@ -17417,7 +17425,7 @@
   {
     "id": "importtrail",
     "title": "Import Trail",
-    "description": "Find the companies listed for selected imports into Canada. Explore products, importer addresses, countries of origin and annual editions.",
+    "description": "Explore thousands of Canadian import categories. Find companies, compare origin lists and browse annual reports by product or customs code.",
     "category": "money",
     "tags": [
       "imports",
@@ -17427,7 +17435,11 @@
       "HS6",
       "supply chains",
       "consumer products",
-      "coffee"
+      "coffee",
+      "telescopes",
+      "electronics",
+      "customs",
+      "countries of origin"
     ],
     "icon": "package-search",
     "url": "/importtrail/",
@@ -17437,7 +17449,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Monthly",
-      "detail": "Annual ISED Canadian Importers Database workbooks supply the major-importer lists. Selected product reports also supply cumulative import values and shares.",
+      "detail": "ISED annual workbooks supply national and country-specific major-importer lists. Monthly checks discover product codes automatically. Selected reports include cumulative import values.",
       "probes": [
         {
           "label": "Canadian Importers Database editions checked",
@@ -17451,8 +17463,8 @@
             ],
             "unit": "product profiles"
           },
-          "value": "2026-11-27",
-          "count": 24
+          "value": "2026-12-05",
+          "count": 4659
         }
       ]
     },
@@ -17468,8 +17480,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search a product, company, city or HS code to explore Canada’s annual major-importer lists. Each product opens a shareable report with a national directory, separate lists for each published country of origin and earlier trade years. Selected reports also show ISED’s cumulative import values and shares. The source check runs monthly and builds use the last verified workbooks."
-    }
+      "note": "Try **Telescopes**, **Hard drives** or **Langley**. Open a product and choose a bar to see the importers listed for that origin. Switch years above the chart. Bars count entries, so they cannot show which country supplied the greatest dollar value. New product codes enter automatically when the monthly check finds published importer listings."
+    },
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "records/hs-900580/",
+        "title": "Which companies import telescopes and related optical instruments?"
+      },
+      {
+        "path": "records/hs-847170/",
+        "title": "Explore Canadian importers of computer storage units"
+      }
+    ]
   },
   {
     "id": "trademarktrail",

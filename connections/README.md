@@ -37,3 +37,13 @@ the directory changes. The fixed example uses Atlas Canada run 2026-12-04T1821Z
 and ASN Canada revision 6f2186d7. To change it, run compare() on the corresponding
 three arrays or maps, check the linked address and dates, and edit example.html.
 Run node --test tests/network-replies.test.mjs and the browser smoke suite.
+
+### Orion from two coasts
+
+The December 20–21, 2026 example uses fixed city centres and UTC offsets for this
+one night. Run `node scripts/orion_samples.mjs ../skygeometry` with the reviewed
+Sky Geometry repository to regenerate both sets of J2000 directions. Review the
+initial values, range, timezone rules, evidence links and both tool handoffs if
+changing the date, sites or target. The normal catalogue build uses the committed
+samples offline. A guide with `explorer.html` supplies its own first view and
+stylesheet and receives the contents of `samples.json` as inert JSON in the page.

@@ -1,0 +1,19 @@
+<div class="orion">
+  <div id="or-controls" hidden>
+    <div class="or-row" role="group" aria-label="How to match the two cities">
+      <button data-mode="instant">Same instant</button><button data-mode="clock">Same local time</button>
+    </div>
+    <label for="or-time">Langley time <output id="or-label" for="or-time"></output></label>
+    <input id="or-time" type="range" min="0" max="90" value="10">
+    <div class="or-row" aria-label="Jump to a Langley time">
+      <button data-i="10">7 pm</button><button data-i="30">9 pm</button>
+      <button data-i="60">Midnight</button><button data-i="90">3 am</button>
+      <a id="or-link" href="?">Link to this view</a>
+    </div>
+  </div>
+  <div id="or-panels">
+    <p>At 7 pm in Langley, M42 is 2.2° below the eastern horizon. At that same instant it is 10 pm in Halifax and M42 is 34.0° above the southeastern horizon.</p>
+    <p><a href="/skygeometry/#demo=orion">Open the Langley example</a></p>
+  </div>
+  <p class="or-key" hidden>Read each line as a view facing south. East is on your left. The dot marks the selected time. A dashed line is below the horizon. Both panels use the same scale.</p>
+</div>

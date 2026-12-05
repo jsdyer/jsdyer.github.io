@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
-    "chirproom",
-    "ghostlinks",
-    "atippopularity"
+    "orion",
+    "importtrail",
+    "shipwrecks"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,42 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "orion",
+      "group": "sky",
+      "href": "/connections/orion/",
+      "project": "Sky Geometry + Nightfinder",
+      "title": "Why does Orion rise first in Halifax?",
+      "description": "Move one clock to follow the Orion Nebula from two coasts. Switch to the same local time to see how the two skies line up.",
+      "action": "Compare the skies",
+      "alt": "At the same instant the Orion Nebula is 34 degrees above the horizon in Halifax and 2.2 degrees below it in Langley.",
+      "image": "orion.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "importtrail",
+      "group": "money",
+      "href": "/importtrail/records/hs-900580/#origin-chart",
+      "project": "Import Trail · Canada",
+      "title": "Who imports telescopes into Canada?",
+      "description": "Pick an origin to see the companies listed for telescopes, monoculars and related instruments. Switch trade years to see how the lists changed.",
+      "action": "Explore importer lists",
+      "alt": "In 2024, China had 26 importer entries for this category, Japan had 20 and the United States had 15.",
+      "image": "importtrail.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "skygeometry",
+      "group": "sky",
+      "href": "/skygeometry/#demo=orion",
+      "project": "Sky Geometry · Orion",
+      "title": "When does the Orion Nebula climb highest in the dark?",
+      "description": "Follow Orion from Langley over 24 hours. Select a time on the curve to see how high to look and which way to face, then take that moment to Nightfinder.",
+      "action": "Follow Orion",
+      "alt": "The Orion Nebula starts below the eastern horizon, reaches about 35 degrees during the night and drops below the western horizon. Background colours mark darkness, twilight and daylight.",
+      "image": "skygeometry.webp",
+      "kind": "time"
+    },
     {
       "id": "chirproom",
       "group": "sky",

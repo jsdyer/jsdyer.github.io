@@ -8,6 +8,20 @@ The four featured cards use the same catalogue records. Edit `data/featured.json
 Use four distinct browser tool IDs in each lineup. Fixed mode displays `a`. In `ab` mode each browser tab receives
 one of the two lineups for its session. Set a fresh experiment ID when changing the lineups to keep results interpretable.
 
+## Give the tool its own look
+
+Keep the home link, commitments, sources and controls easy to find. Let the main
+activity shape the layout. A full-width nautical chart, a film shelf and a monthly
+traffic report serve different purposes. Compare the first screen with related tools
+in the visual gallery. If several start with the same cream panels or white dashboard,
+try a stronger background, change the typography or put the working visual first.
+
+The browser starter accepts `--theme clay`, `orchid`, `cobalt`, `lagoon` or `forest`
+in its initialization command. These are optional starting points. Keep useful light
+designs and respect existing contrast or night settings. Check real results at phone
+and desktop widths, including empty states, charts, keyboard focus and native form
+controls. Update any gallery preview that no longer resembles the tool.
+
 ## Choose a home
 
 | Tool | Source location | Hosting value |

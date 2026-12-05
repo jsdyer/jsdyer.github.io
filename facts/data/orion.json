@@ -1,0 +1,98 @@
+[
+  {
+    "id": "orion-instant",
+    "topic": "The Orion Nebula",
+    "title": "One instant on two coasts",
+    "fact": "At 7 pm in Langley, BC, on December 20, 2026, the Orion Nebula is 2.2° below the horizon. At that instant it is 34.0° above the horizon in Halifax.",
+    "method": "Choose Same instant and 7 pm. Both dots show the centre of M42 at 02:00 UTC on December 21. The model uses a level horizon and omits refraction, terrain and weather.",
+    "question": "When it is 7 pm in Langley on December 20, 2026, which city has the Orion Nebula’s centre above a level horizon?",
+    "answer": "Halifax only",
+    "options": [
+      "Halifax only",
+      "Both cities",
+      "Langley only",
+      "Neither city"
+    ],
+    "evidence": [
+      {
+        "label": "Langley · 7 pm",
+        "value": "2.2° below"
+      },
+      {
+        "label": "Halifax · 10 pm",
+        "value": "34.0° above"
+      }
+    ],
+    "record": "https://coolcode.ca/connections/orion/?step=10&mode=instant",
+    "source": "https://github.com/jsdyer/jsdyer.github.io/blob/main/scripts/orion_samples.mjs",
+    "publisher": "CoolCode calculation with Astronomy Engine",
+    "snapshot": "December 20–21, 2026 · Six-minute geometric altitude samples at two city centres",
+    "input": "https://coolcode.ca/connections/orion/samples.json"
+  },
+  {
+    "id": "orion-clock",
+    "topic": "The Orion Nebula",
+    "title": "When both clocks say seven",
+    "fact": "At 7 pm local time on December 20, 2026, the Orion Nebula is 8.0° above the horizon in Halifax and 2.2° below it in Langley, BC.",
+    "method": "Choose Same local time and 7 pm. Halifax reaches 7 pm three hours before Langley. The two cities differ in latitude and in longitude within their time zones. The model uses a level horizon and omits refraction, terrain and weather.",
+    "question": "At 7 pm in each city on December 20, 2026, roughly how much higher is the Orion Nebula in Halifax than in Langley?",
+    "answer": "10.2°",
+    "options": [
+      "36.2°",
+      "34.0°",
+      "10.2°",
+      "2.2°"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax · 23:00 UTC, Dec 20",
+        "value": "+8.0°"
+      },
+      {
+        "label": "Langley · 02:00 UTC, Dec 21",
+        "value": "−2.2°"
+      },
+      {
+        "label": "Difference in altitude",
+        "value": "10.2°"
+      }
+    ],
+    "record": "https://coolcode.ca/connections/orion/?step=10&mode=clock",
+    "source": "https://github.com/jsdyer/jsdyer.github.io/blob/main/scripts/orion_samples.mjs",
+    "publisher": "CoolCode calculation with Astronomy Engine",
+    "snapshot": "December 20–21, 2026 · Six-minute geometric altitude samples at two city centres",
+    "input": "https://coolcode.ca/connections/orion/samples.json"
+  },
+  {
+    "id": "orion-peaks",
+    "topic": "The Orion Nebula",
+    "title": "The higher arc",
+    "fact": "On December 20–21, 2026, the Orion Nebula reaches about 40.0° above Halifax’s horizon and 35.5° above Langley’s. Halifax is farther south.",
+    "method": "Find the highest sampled altitude at each city from 6 pm to 6 am local time. The exact peak can fall between samples. Select each time below to move the dots. The model uses a level horizon and omits refraction, terrain and weather.",
+    "question": "How high does the Orion Nebula climb over Halifax on the night of December 20–21, 2026?",
+    "answer": "About 40°",
+    "options": [
+      "About 8°",
+      "About 20°",
+      "About 75°",
+      "About 40°"
+    ],
+    "evidence": [
+      {
+        "label": "Halifax · Dec 20, 23:54 local",
+        "value": "40.0°",
+        "url": "https://coolcode.ca/connections/orion/?step=59&mode=clock"
+      },
+      {
+        "label": "Langley · Dec 21, 00:48 local",
+        "value": "35.5°",
+        "url": "https://coolcode.ca/connections/orion/?step=68&mode=clock"
+      }
+    ],
+    "record": "https://coolcode.ca/connections/orion/?step=59&mode=clock",
+    "source": "https://github.com/jsdyer/jsdyer.github.io/blob/main/scripts/orion_samples.mjs",
+    "publisher": "CoolCode calculation with Astronomy Engine",
+    "snapshot": "December 20–21, 2026 · Six-minute geometric altitude samples at two city centres",
+    "input": "https://coolcode.ca/connections/orion/samples.json"
+  }
+]

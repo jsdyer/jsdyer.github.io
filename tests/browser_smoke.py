@@ -32,6 +32,7 @@ from gallery_browser import check_gallery
 from bill_votes_browser import check_bill_votes
 from network_replies_browser import check_network_replies
 from copies_browser import check_copies
+from orion_browser import check_orion
 from oil_browser import check_oil
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
@@ -241,6 +242,7 @@ def main():
             check_bill_votes(browser, url)
             check_network_replies(browser, url)
             check_copies(browser, url)
+            check_orion(browser, url)
             check_oil(browser, url)
             check_home_preview(browser, url)
             check_personal(browser, url)

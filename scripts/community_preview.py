@@ -8,12 +8,11 @@ from fact_pages import read_collections
 
 
 def write_community(preview, root, tools, exhibits, save_versioned):
-    names = {t["id"]: t["name"] for t in tools}
     items = {"view:" + slug: [title, "../" + slug + "/"] for slug, title, *_ in exhibits}
     items.update({"tool:" + t["id"]: [t["name"], t["url"]] for t in tools})
     facts = {row["id"]: row for rows in read_collections(root).values() for row in rows}
     for key, row in facts.items():
-        tool = names[row["record"].split("/")[3]]
+        tool = row["toolName"]
         items["fact:" + key] = [tool + " · " + row["title"], row["permalink"], row["fact"]]
 
     # Derive both bar lengths and dates from the same evidence as the fact page.

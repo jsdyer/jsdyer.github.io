@@ -115,3 +115,15 @@ Use Chromium in light mode at double device resolution. Fit each example inside 
 
 - Open `/chirproom/#merger` at 700 × 1000 with device scale 2. Capture the pitch map and traces at x 22, starting 19 CSS pixels above the figure, width 656 and height 410. Scale to 720 × 450.
 - Open `/ghostlinks/old-web/#one-night` at 616 × 1000. Capture the timestamp list at x 20, eight CSS pixels above the panel, width 576 and height 360. Scale to 720 × 450.
+
+### Two coasts and the winter sky
+
+Use a device scale of 1. For Orion, open the connection at its initial time and
+1100 × 1000. Capture 1040 × 650 from x 30 and 149 pixels above the city panels.
+For Sky Geometry open `#demo=orion` at 1280 × 1050 and capture 720 × 450 from
+(488, 421). For Nightfinder open `#altitude` at 840 × 1000 and capture 800 × 500
+from x 20 and eight pixels below the panel top. Resize each crop to 720 × 450.
+
+For Import Trail use the telescope report at `#origin-chart` with a 1110 × 1100
+viewport and device scale 2. Capture 1080 × 675 CSS pixels from x 15 and 260
+pixels above the top of `.ranking`. Resize to 720 × 450.
