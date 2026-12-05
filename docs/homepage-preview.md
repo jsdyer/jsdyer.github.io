@@ -376,3 +376,17 @@ The Popular records exhibit at `/v2/copies/` compares two packages in the Octobe
 To review another edition, compare `data/v2-copies.json` with the published ATIP Popularity guide’s `web/examples.json`. Check both references, the month list, counts, peak dates and source links. Update the fixed example, introductory text, fallback, labels and tests together. Keep absent reporting months separate from months without a listed package count.
 
 The three cards after Latest follow `featured` in `data/visual-gallery.json`. The preview build copies versioned images and preserves each example’s query and fragment. Update the two homepage shortcuts in `templates/home-v2.html` when choosing new desk exhibits.
+
+### Christmas in Canada
+
+The catalogue and preview share the illustrated strip in
+`templates/christmas-strip.html`. It appears from November 1 through December 25
+on the visitor’s local calendar. The guide remains in Topics and the sitemap
+all year. The two WebP sizes use the same AI-generated coastal winter illustration.
+
+Each autumn check Canada Post’s linked holiday sending guide. Review the table in
+`templates/christmas.html` and Parcel Bench together. Only advance the year
+after checking every service, destination and qualification. Update the dated
+browser fixture too. Old dates disappear after Christmas, while the official
+link and editable arrival calculator remain available. The browser smoke suite
+checks the seasonal boundaries and gift tag printing.

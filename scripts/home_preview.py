@@ -143,6 +143,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     data = data.replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")
     options = "".join(f'<option value="{escape(k,quote=True)}">{escape(v)}</option>' for k,v in topics.items())
     page = (root / "templates/home-v2.html").read_text(encoding="utf-8")
+    page = page.replace("{{CHRISTMAS_STRIP}}", (root / "templates/christmas-strip.html").read_text(encoding="utf-8"))
     panels = [(root / "templates" / f"v2-{slug}.html").read_text(encoding="utf-8") for slug in EXTRA_PANELS]
     guides = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
     guide_links = "".join(

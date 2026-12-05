@@ -29,6 +29,8 @@ from postcards_maker_browser import check_fact_postcards
 from result_picker_browser import check_picker
 from featured_browser import check_featured
 from gallery_browser import check_gallery
+from christmas_browser import check_christmas
+from christmas_tags_browser import check_christmas_tags
 from bill_votes_browser import check_bill_votes
 from network_replies_browser import check_network_replies
 from copies_browser import check_copies
@@ -239,6 +241,8 @@ def main():
             context.close()
             check_featured(browser, url)
             check_gallery(browser, url)
+            check_christmas(browser, url)
+            check_christmas_tags(browser, url)
             check_bill_votes(browser, url)
             check_network_replies(browser, url)
             check_copies(browser, url)

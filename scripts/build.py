@@ -460,6 +460,7 @@ def render_featured(config, categories, tools):
 def render(categories, tools, template, *, featured=None, root=ROOT):
     changes = update_display.load_changes(root)
     template = template.replace('{{LAST_UPDATE}}', update_display.home_stamp(changes, tools))
+    template = template.replace("{{CHRISTMAS_STRIP}}", (root / "templates/christmas-strip.html").read_text(encoding="utf-8"))
     if featured is None:
         featured = json.loads((root / "data/featured.json").read_text(encoding="utf-8"))
     browser_tools = [tool for tool in tools if tool["access"] == "browser"]
@@ -564,14 +565,19 @@ def write_topics(stage, tools, root):
                     reading += f'<p><a href="{escape(href)}">{escape(guide["question"])}</a></p>'
                     linked.add(href)
             more = ""
-            if tool["id"] not in shown:
+            if tool["id"] not in shown and slug != "christmas-in-canada":
                 remaining = [c for c in tool.get("use_cases", []) if c["path"] not in examples[tool["id"]]]
                 more = use_case_links(dict(tool, use_cases=remaining))
                 shown.add(tool["id"])
             entries.append(f'<section><h2><a href="{escape(destination, quote=True)}">{escape(item["label"])}</a></h2>'
                            f'<p>{escape(item["help"])}</p>{reading}{more}</section>')
         route = f"/topics/{slug}/"
-        content = template.replace("{{TITLE}}", escape(topic["title"])).replace("{{INTRO}}", escape(topic["intro"], quote=True))
+        layout = template
+        if slug == "christmas-in-canada":
+            layout = (root / "templates/christmas.html").read_text(encoding="utf-8")
+            tags = (root / "templates/christmas-tags.html").read_text(encoding="utf-8")
+            layout = layout.replace("{{GIFT_TAGS}}", tags)
+        content = layout.replace("{{TITLE}}", escape(topic["title"])).replace("{{INTRO}}", escape(topic["intro"], quote=True))
         content = content.replace("{{ROUTE}}", route).replace("{{TASKS}}", "\n".join(entries))
         directory = stage / route.strip("/")
         directory.mkdir(parents=True)

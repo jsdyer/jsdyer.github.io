@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-CA" itemscope itemtype="https://schema.org/CollectionPage">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#103f3b">
+  <meta name="referrer" content="no-referrer">
+  <title>Christmas in Canada · Shipping dates, Canadian gifts and printable tags</title>
+  <meta name="description" content="{{INTRO}}">
+  <link itemprop="url" rel="canonical" href="https://coolcode.ca{{ROUTE}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Christmas in Canada · CoolCode">
+  <meta property="og:description" content="{{INTRO}}">
+  <meta property="og:url" content="https://coolcode.ca{{ROUTE}}">
+  <meta property="og:image" content="https://coolcode.ca/assets/christmas-post.webp">
+  <meta property="og:image:alt" content="A chickadee on a red mailbox beside a Christmas parcel in a snowy coastal village.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/christmas.css">
+  <link rel="stylesheet" href="/assets/christmas-tags.css">
+  <script defer src="/assets/christmas-season.js"></script>
+  <script defer src="/assets/christmas-tags.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to Christmas tools</a>
+<header class="mast"><a href="/">CoolCode.ca</a><a href="/topics/">All topic guides</a></header>
+<main id="main">
+  <header class="post">
+    <div>
+      <p data-christmas-clock>A Canadian holiday guide</p>
+      <h1 itemprop="name">Christmas <br>in Canada</h1>
+      <p itemprop="description">{{INTRO}}</p>
+      <a class="jump" href="#gift-tags">Make printable gift tags ↓</a>
+    </div>
+    <img src="/assets/christmas-post.webp" alt="A chickadee keeps watch over a parcel by a snowy harbour." width="1200" height="800">
+  </header>
+  <div class="errands">{{TASKS}}</div>
+  <section class="mail" aria-labelledby="mail-title">
+    <h2 id="mail-title">When should I mail it?</h2>
+    <p>For a Canadian parcel, <a href="/parcelbench/#christmas">check your postal codes and box size</a> for prices and expected delivery dates. Allow extra time for the post office cutoff, weather and remote destinations.</p>
+    <div data-mail-year="2026" hidden>
+      <h3>Canada Post’s suggested mailing dates for December 2026</h3>
+      <p>These dates cover major urban centres. Your route may differ. Delivery by Christmas is not guaranteed.</p>
+      <table>
+        <caption>Send by these dates within Canada</caption>
+        <thead><tr><th scope="col">Service</th><th scope="col">Local</th><th scope="col">Regional</th><th scope="col">National</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Cards</th><td>Dec 22</td><td>Dec 21</td><td>Dec 18</td></tr>
+          <tr><th scope="row">Regular Parcel</th><td>Dec 21</td><td>Dec 16</td><td>Dec 10</td></tr>
+          <tr><th scope="row">Expedited Parcel or flat rate box</th><td>Dec 22</td><td>Dec 18</td><td>Dec 14</td></tr>
+          <tr><th scope="row">Xpresspost</th><td>Dec 23</td><td>Dec 22</td><td>Dec 22</td></tr>
+          <tr><th scope="row">Priority</th><td>Dec 23</td><td>Dec 23</td><td>Dec 23</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><a href="https://www.canadapost-postescanada.ca/cpc/en/our-company/holiday-sending-guidelines.page">Canada Post’s holiday dates, international destinations and service updates ↗</a></p>
+  </section>
+  {{GIFT_TAGS}}
+</main>
+<footer class="credit">By Jeffrey Dyer · <a href="/about/#our-commitments">How CoolCode works</a> · <a href="/topics/">Explore more Canadian tools</a></footer>
+</body></html>

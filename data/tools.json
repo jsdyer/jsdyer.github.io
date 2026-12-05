@@ -14981,7 +14981,7 @@
   {
     "id": "parcelbench",
     "title": "Canada Post Shipping Calculator & Parcel Tracker",
-    "description": "Compare parcel prices and delivery dates, find a post office, and organize your Canada Post tracking numbers on this device.",
+    "description": "Compare Canada Post parcel prices and expected arrival dates against Christmas Eve or any deadline. Find post offices and save tracking numbers on this device.",
     "category": "money",
     "tags": [
       "Canada Post",
@@ -14989,7 +14989,10 @@
       "parcel",
       "post office",
       "delivery",
-      "postal code"
+      "postal code",
+      "Christmas",
+      "holiday shipping",
+      "delivery date"
     ],
     "icon": "package-search",
     "url": "/parcelbench/",
@@ -15002,7 +15005,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare box sizes, prices and expected delivery dates using your postal codes and packed dimensions, or find nearby post office hours. Save parcel numbers on this device to open official tracking and destination alerts."
+      "note": "Use the Christmas shortcut to set December 24, or choose any arrival date. Compare the lowest quoted price expected by your date for each box. Services without dates stay separate. Change the target to compare the same quote again, or find post office hours. Save parcel numbers on this device to open official tracking and destination alerts."
     },
     "task_label": "Canada Post Shipping Calculator and Parcel Organizer",
     "brand_name": "Parcel Bench",
@@ -17090,7 +17093,9 @@
       "origin quiz",
       "ingredients",
       "ownership",
-      "meat inspection numbers"
+      "meat inspection numbers",
+      "Christmas",
+      "Canadian gifts"
     ],
     "icon": "badge-check",
     "url": "/maplelabel/",
@@ -17141,9 +17146,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the label quiz. Earth’s Own makes two drinks in Canada using Canadian oats in one and California almonds in the other. Reveal each answer, open the cited pages or choose another pair. Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
+      "note": "Build a gift list from sourced product records. Choose items, share a link or print your picks. Try the label quiz. Earth’s Own makes two drinks in Canada using Canadian oats in one and California almonds in the other. Reveal each answer, open the cited pages or choose another pair. Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
     },
     "use_cases": [
+      {
+        "path": "records/gift-guide/",
+        "title": "Check where gifts are made and build a Canadian gift list"
+      },
       {
         "path": "records/label-quiz/",
         "title": "Try ten Canadian product label comparisons"
@@ -20502,7 +20511,7 @@
   {
     "id": "bikecounts",
     "title": "Bike Counts",
-    "description": "Compare bicycle passages at municipal counters by station, month and observed day.",
+    "description": "Choose a named bicycle counter in Halifax, Montréal or Vancouver and compare monthly traffic by direction and reporting day.",
     "category": "places",
     "tags": [
       "bicycle traffic",
@@ -20510,7 +20519,11 @@
       "counters",
       "transportation",
       "Burrard Bridge",
-      "precipitation"
+      "precipitation",
+      "Halifax",
+      "Montréal",
+      "Vancouver",
+      "bike lanes"
     ],
     "icon": "route",
     "url": "/bikecounts/",
@@ -20557,7 +20570,10 @@
     },
     "result_directory": {
       "path": "results/",
-      "title": "Bicycle counter station histories"
+      "title": "Bicycle counter station histories",
+      "additional_paths": [
+        "stations/"
+      ]
     },
     "use_cases": [
       {
@@ -20579,7 +20595,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start at the inbound Macdonald Bridge counter, then try another city, station or year. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places. The Burrard Bridge wet/dry history compares complete four-channel days using observed precipitation at Vancouver Harbour CS, matching by year, month and day of week."
+      "note": "Choose a city and a street, bridge or trail. Try Macdonald Bridge Bikeway in Halifax and switch between inbound and outbound. The optional search ignores accents. Show all clears the filters for the selected city. Each month shows passages, days reporting and passages per reporting day. The interactive result compares the latest matching series to the same month a year earlier when available. Sensor coverage, counter direction and Vancouver’s corrected workbook estimates matter when comparing places. The Burrard Bridge wet/dry history compares complete four-channel days using observed precipitation at Vancouver Harbour CS, matching by year, month and day of week."
     },
     "task_label": "Bicycle counter histories in Halifax, Montréal and Vancouver"
   },

@@ -1,0 +1,47 @@
+<section id="gift-tags" aria-labelledby="gt-title">
+  <header class="gt-intro">
+    <h2 id="gt-title">Print your own gift tags</h2>
+    <p>Cut out eight tags per sheet. Add names now or leave room to write them by hand.</p>
+  </header>
+  <noscript>Turn on JavaScript to personalise and print your tags.</noscript>
+  <div class="gt-work" hidden>
+    <div class="gt-controls">
+      <label for="gt-to">To <span>One name per line</span></label>
+      <textarea id="gt-to" rows="3" maxlength="3200" autocomplete="off" spellcheck="false" placeholder="Grandma&#10;Alex"></textarea>
+      <label for="gt-from">From <span>On every tag</span></label>
+      <input id="gt-from" maxlength="24" autocomplete="off" spellcheck="false" placeholder="Your name">
+      <label for="gt-greeting">Greeting</label>
+      <select id="gt-greeting">
+        <option>Merry Christmas</option><option>Happy holidays</option><option lang="fr">Joyeux Noël</option>
+        <option value="">No greeting</option>
+      </select>
+      <label for="gt-style">Design</label>
+      <select id="gt-style">
+        <option value="mix">Winter postcard and evergreen</option>
+        <option value="post">Winter postcard</option>
+        <option value="green">Evergreen</option>
+        <option value="ink">Black and white · less ink</option>
+      </select>
+      <label class="gt-check"><input type="checkbox" id="gt-repeat" checked>Repeat names to fill the sheet</label>
+      <label class="gt-check"><input type="checkbox" id="gt-blank">Leave both names blank</label>
+      <p class="gt-error" role="alert" hidden></p>
+      <button type="button" class="gt-print">Print gift tags or save PDF</button>
+      <p class="gt-fine">Names stay on this page until you print or save. Use Letter or A4 in portrait at 100%. Trim along the dotted lines.</p>
+    </div>
+    <div class="gt-preview">
+      <div class="gt-bar"><strong>Print preview</strong><span role="status" id="gt-count"></span></div>
+      <div class="gt-sheets" id="gt-sheets"></div>
+      <button type="button" class="gt-expand" aria-controls="gt-sheets" aria-expanded="false">Show all tags</button>
+    </div>
+  </div>
+  <template id="gt-label">
+    <div class="gt-label">
+      <img alt="" src="/assets/christmas-post.webp">
+      <div class="gt-writing">
+        <strong class="gt-wish"></strong>
+        <div class="gt-line"><span></span><bdi></bdi></div>
+        <div class="gt-line"><span></span><bdi></bdi></div>
+      </div>
+    </div>
+  </template>
+</section>
