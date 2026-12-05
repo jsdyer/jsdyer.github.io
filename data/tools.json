@@ -3474,7 +3474,7 @@
             "builtAt"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-01",
+          "value": "2026-12-05",
           "count_at": {
             "path": [
               "count"
@@ -6973,8 +6973,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-05 02:21 UTC",
-          "count": 143
+          "value": "2026-12-05 07:39 UTC",
+          "count": 156
         },
         {
           "url": "https://coolcode.ca/forecastreceipt/data/index.json",
@@ -6989,7 +6989,7 @@
             "unit": "forecast points"
           },
           "value": "2026-11-19",
-          "count": 5720
+          "count": 6240
         }
       ]
     },
@@ -10190,8 +10190,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-05 03:00 UTC",
-          "count": 22354
+          "value": "2026-12-05 09:03 UTC",
+          "count": 22540
         }
       ]
     },
@@ -10273,8 +10273,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-05 02:37 UTC",
-          "count": 458
+          "value": "2026-12-05 08:08 UTC",
+          "count": 471
         }
       ]
     },
@@ -10324,8 +10324,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-05 02:20 UTC",
-          "count": 381
+          "value": "2026-12-05 08:21 UTC",
+          "count": 386
         }
       ]
     },
@@ -10804,7 +10804,7 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-05 03:24 UTC",
+          "value": "2026-12-05 08:56 UTC",
           "count": 28
         }
       ]
@@ -10996,8 +10996,8 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-05 02:31 UTC",
-          "count": 2016
+          "value": "2026-12-05 08:03 UTC",
+          "count": 2020
         }
       ]
     },
@@ -12517,7 +12517,7 @@
             "lastSuccessfulAt"
           ],
           "precision": "minute",
-          "value": "2026-12-04 06:18 UTC"
+          "value": "2026-12-05 07:52 UTC"
         }
       ]
     },
@@ -12597,8 +12597,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-05 02:22 UTC",
-          "count": 319
+          "value": "2026-12-05 07:57 UTC",
+          "count": 332
         },
         {
           "label": "Manitoba capture",
@@ -12617,8 +12617,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-05 02:22 UTC",
-          "count": 94
+          "value": "2026-12-05 07:57 UTC",
+          "count": 93
         },
         {
           "label": "Ontario capture",
@@ -12637,8 +12637,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-05 02:22 UTC",
-          "count": 100
+          "value": "2026-12-05 07:58 UTC",
+          "count": 98
         }
       ]
     },
@@ -12781,7 +12781,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-05 02:30 UTC",
+          "value": "2026-12-05 08:49 UTC",
           "count": 1804
         }
       ]
@@ -12851,8 +12851,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-05 02:18 UTC",
-          "count": 1256
+          "value": "2026-12-05 07:50 UTC",
+          "count": 1276
         }
       ]
     },
@@ -12978,8 +12978,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-05 02:55 UTC",
-          "count": 2864
+          "value": "2026-12-05 08:50 UTC",
+          "count": 3121
         }
       ]
     },
@@ -13788,8 +13788,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-05 02:59 UTC",
-          "count": 745
+          "value": "2026-12-05 08:54 UTC",
+          "count": 125
         },
         {
           "label": "Network",
@@ -13906,7 +13906,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-05 02:32 UTC",
+          "value": "2026-12-05 08:05 UTC",
           "count": 8
         }
       ]
@@ -14155,7 +14155,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-05 02:57 UTC",
+          "value": "2026-12-05 08:52 UTC",
           "count": 1037
         },
         {
@@ -14778,7 +14778,7 @@
             ],
             "unit": "ASNs"
           },
-          "value": "2026-12-04 17:28 UTC",
+          "value": "2026-12-05 03:33 UTC",
           "count": 12
         }
       ]
@@ -15993,8 +15993,8 @@
             ],
             "unit": "saved revisions"
           },
-          "value": "2026-12-05 02:41 UTC",
-          "count": 140
+          "value": "2026-12-05 08:20 UTC",
+          "count": 145
         }
       ]
     },
@@ -16491,7 +16491,7 @@
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-12-05 00:52 UTC"
+          "value": "2026-12-05 03:52 UTC"
         }
       ],
       "cadence": "Weekdays"
@@ -18395,8 +18395,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-05 02:56 UTC",
-          "count": 17
+          "value": "2026-12-05 08:50 UTC",
+          "count": 23
         },
         {
           "label": "PEI gauge archive",

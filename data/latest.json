@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-05T03:27:39Z",
+  "checked": "2026-12-05T09:17:18Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-05T03:27:39Z",
+      "ok": "2026-12-05T09:17:18Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-ab8e7eae65881d11da",
+      "tool": "dockdiary",
+      "when": "2026-12-05T07:42:10Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Laurier / de Brébeuf went from 0 to 32 available bikes",
+      "detail": "Dec 05 at 01:38 EST · 0 bikes, 61 return spaces. Dec 05 at 02:42 EST · 32 bikes, 29 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=7b119475821fb9857f7bfb0139f75144#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-05T09:17:18Z"
+    },
+    {
+      "id": "item-01118406850fb345a8",
+      "tool": "flightweather",
+      "when": "2026-12-05T04:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 11°C apart",
+      "detail": "At the same observation time, CYVR reported 7°C and CYHZ reported -4°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261205_0400",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2026-12-05T03:27:39Z"
+    },
+    {
+      "id": "item-0e1d50c341d9dbc383",
+      "tool": "dockdiary",
+      "when": "2026-12-05T03:23:45Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Place de la Paix (St-Laurent) went from 0 to 22 available return spaces",
+      "detail": "Dec 04 at 20:51 EST · 27 bikes, 0 return spaces. Dec 04 at 22:23 EST · 5 bikes, 22 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=34bfe048772e22905ada401f52cc5c1f#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-05T09:17:18Z"
+    },
     {
       "id": "item-7615a48b3c67605c97",
       "tool": "roadpulse",
@@ -82,19 +121,6 @@
       "source": "https://www.drivebc.ca/",
       "publisher": "DriveBC",
       "weight": 3,
-      "first": "2026-12-05T03:27:39Z"
-    },
-    {
-      "id": "item-01118406850fb345a8",
-      "tool": "flightweather",
-      "when": "2026-12-05T01:00:00Z",
-      "kind": "Airport observations",
-      "title": "Vancouver and Halifax were 10°C apart",
-      "detail": "At the same observation time, CYVR reported 7°C and CYHZ reported -3°C. These are airport temperatures.",
-      "url": "/flightweather/?airport=CYVR#workspace",
-      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261205_0100",
-      "publisher": "NOAA Aviation Weather Center",
-      "weight": 2,
       "first": "2026-12-05T03:27:39Z"
     },
     {
