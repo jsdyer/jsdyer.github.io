@@ -28,3 +28,35 @@
 }
 @media print { .quick-lookups { display:none } }
 [data-mode=dark] .quick-lookups :focus-visible { outline-color:#ffbc7c }
+
+/* The six destinations share controls and keep their own colours. */
+.quick-grid section { --tone:#24685d; --tint:#d8f1e6; border-top:3px solid var(--tone); padding:1rem }
+.quick-grid section:nth-child(2) { --tone:#965028; --tint:#ffe6cc }
+.quick-grid section:nth-child(3) { --tone:#435794; --tint:#e1e7ff }
+.quick-grid .quick-events { --tone:#983c57; --tint:#ffe0e7 }
+.quick-grid .quick-speed { --tone:#165d86; --tint:#d2eeff }
+.quick-grid .quick-grocery { --tone:#586623; --tint:#e6efbb }
+.quick-grid h3 a { display:flex; gap:.6rem; align-items:center; color:var(--ink); text-decoration:none }
+.quick-grid h3 a:hover span { text-decoration:underline }
+.quick-grid h3 svg { flex:none; width:2.3rem; height:2.3rem; padding:.38rem; background:var(--tint); color:var(--tone); border-radius:.48rem }
+.quick-grid p { margin:.1rem 0 1rem; color:var(--muted); line-height:1.45 }
+.quick-grid form select { flex:1; min-width:0; width:100%; min-height:2.75rem; padding:.4rem }
+.quick-grid select+label { margin-top:.55rem }
+.quick-grid small, .quick-grid output { display:block; margin-top:.7rem; font-size:.87rem; line-height:1.45 }
+.quick-grid output { font-variant-numeric:tabular-nums }
+.quick-action { display:inline-flex; align-self:flex-start; align-items:center; min-height:2.75rem; margin-top:auto; padding:.5rem .9rem; border-radius:.35rem; text-decoration:none; font-weight:700 }
+.quick-action:hover { text-decoration:underline }
+.quick-grid section :is(button,.quick-action) { background:var(--tone); border-color:var(--tone); color:white }
+.quick-grid .quick-remember[hidden] { display:none }
+.quick-grid .quick-remember:not([hidden]) { display:flex; gap:.5rem; align-items:center; margin:.45rem 0 0; min-height:2rem; font-size:.86rem; font-weight:500; cursor:pointer }
+.quick-grid .quick-remember input { flex:none; width:1.15rem; height:1.15rem; min-height:0; margin:0; accent-color:var(--tone) }
+.quick-grid .quick-speed .quick-action { margin-top:0 }
+.quick-grid .quick-speed form { margin-top:.85rem }
+.quick-grid .quick-events form { justify-content:flex-start }
+#quick-test-panel { margin:1rem 0; padding:1rem; border:1px solid var(--rule); background:var(--card); border-radius:.5rem; scroll-margin-top:1rem }
+#quick-test-panel iframe { width:100%; border:0; display:block; background:white }
+#quick-test-panel button { color:var(--ink); background:var(--paper); border:1px solid var(--rule); padding:.6rem; cursor:pointer }
+#quick-test-panel > div { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.7rem }
+[data-mode=classic] .quick-grid section :is(button,.quick-action) { background:var(--chrome); border-color:var(--chrome); color:var(--ink); box-shadow:var(--outset); border-radius:0 }
+@media(min-width:650px) and (max-width:970px) { .quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:395px) { .quick-grid form div { flex-wrap:wrap } .quick-grid form select { flex-basis:100% } }

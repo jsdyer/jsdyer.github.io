@@ -1,4 +1,4 @@
-"""Exercise the homepage comparison, result picker and two cross-project joins offline."""
+"""Exercise the homepage links, result picker and two cross-project joins offline."""
 import gzip
 import json
 
@@ -12,14 +12,8 @@ def check_picker(browser, url):
         assert not page.locator('#fraud-heading, a[href="/results/#discover"]').count()
     page.goto(url + '/v2/')
     assert page.locator('a[href="/results/#discover"]').is_visible()
-    page.locator('a[href="#fraud-heading"]').click()
-    assert page.locator('[data-fraud-view=loss]').is_visible()
-    page.locator('[data-rank=reports]').click()
-    assert '8,403' in page.locator('[data-fraud-view=reports]').inner_text()
-    page.locator('[data-rank=loss]').click()
-    assert '$351M' in page.locator('[data-fraud-view=loss]').inner_text()
-    assert not page.locator('[data-fraud-view=reports]').is_visible()
-    assert 'summaryMetric=loss' in page.locator('[data-fraud-view=loss] a').get_attribute('href')
+    assert not page.locator('#fraud-heading, [data-fraud-view], a[href="#fraud-heading"]').count()
+    assert page.locator('a[href="#quick-lookups"]').first.is_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.goto(url + '/results/#discover')
     links = page.locator('#discover-results a')

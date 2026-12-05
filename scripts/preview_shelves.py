@@ -45,4 +45,11 @@ def gallery_picks(root, save_versioned):
             f'<span><small>{escape(card["project"])}</small>'
             f'<strong>{escape(card["title"])}</strong></span></a>'
         )
-    return "".join(picks)
+    # Keep the first three usable offline. Fetch the other choices only when requested.
+    order = gallery["featured"] + [key for key in cards if key not in gallery["featured"]]
+    choices = [{field: cards[key][field] for field in ("href", "project", "title", "image")}
+               for key in order]
+    index = save_versioned("gallery-picks.json", json.dumps(choices, ensure_ascii=False).encode())
+    controls = (f'<div class="figure-controls" hidden><button type="button" data-gallery="./assets/{index}">'
+                'Three more visuals ↻</button><span role="status"></span></div>')
+    return controls + "".join(picks)

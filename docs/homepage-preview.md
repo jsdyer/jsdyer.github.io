@@ -287,14 +287,28 @@ These are Explorer panels in the unlisted preview. Halifax shopfronts stays firs
 ### Quick lookups
 
 The homepage and exhibit routes link to `#quick-lookups` from the masthead.
-These small forms load no tool index and make no request while typing.
-The destination opens in the same tab. Without JavaScript the headings
-still link to each tool. The supported address formats are:
+The first row makes no request while typing. The second row reads two small
+same-site indexes from the independent tool builds. The headings and starter
+choices work without scripts. Keep selected values when replacing the starters.
 
 - Business Bench reads `/businessbench/records/#q=7225`.
 - ATIP Records Explorer reads `/atip/#q=Shag+Harbour`.
 - Inspection Trail reads `/inspectiontrail/?jurisdiction=NS&lookup=1&q=pizza`.
   Nova Scotia starts a public lookup. Toronto (`TO`) reads its saved edition.
+- Event Radar supplies province groups in `/eventradar/regions.json`. The city
+  opens a matching calendar, for example `/eventradar/?city=halifax#workbench`.
+  The optional remember checkbox stores only the city slug in this browser.
+  When a city is selected, the card reads Park Visits’ town and attendance files
+  and uses its distance function to show the closest matched site. If there is
+  no unique town match, the link opens the general nearby finder. Only Park
+  Visits offers optional device location.
+- Price Atlas supplies `/priceatlas/quick.json` with the month, area names and
+  product prices. Missing prices stay unavailable. The full history opens with
+  the same vector and areas, for example `?product=v1353834290&areas=CA,BC`.
+- The speed card mounts `/lastmilepercentile/embed/` only when opened. That page
+  owns the M-Lab disclosure, consent and measurement. The parent accepts height
+  messages only from the active same-origin frame. Closing removes the frame.
+  A known download speed goes in the URL fragment and opens a comparison without running a test.
 
 Add a form and direct heading link in `templates/home-v2.html`. Use
 `data-fragment` for tools that read the part after the hash. Match lengths,

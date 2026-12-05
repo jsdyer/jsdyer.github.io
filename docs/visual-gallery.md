@@ -140,3 +140,27 @@ Open Municipal Ballot with `?area=BC%3ALangley&year=2026` at 1000 × 1000,
 device scale 1. Capture 920 × 575 from x 40 and eight pixels above the first
 `.record`. Resize to 720 × 450. Each chart uses the leading candidate in its
 own race as the maximum.
+
+## December network, ocean, asteroid and public record previews
+
+V2 starts with the three editorial picks. **Three more visuals** loads a small
+index on demand and walks through the remaining cards in file order. The full
+gallery, structured list, sitemap images and V2 index all use `data/visual-gallery.json`.
+The first three links and the full gallery remain available without scripts.
+
+Capture these examples in Chromium at device scale 1, light mode and a viewport
+height of 900 CSS pixels. Wait for the data and fonts. Use the linked settings.
+The crop starts at the stated page x and at the rounded document y of the
+anchor plus the offset. Use the WebP capture example above. Shared network
+evidence and recent DNS replies can change. Recheck the descriptions and
+alternative text when replacing the images.
+
+| Example | Viewport width | Anchor | Page x | y offset | Crop width × height |
+| --- | ---: | --- | ---: | ---: | --- |
+| [boomerang-meter](https://coolcode.ca/boomerang-meter/?date=2026-12-02&direction=6888-6775#route-title) | 760 | `#route-title` | 20 | +166 | 720 × 450 |
+| [oceanobservatory](https://coolcode.ca/oceanobservatory/?series=scalar_1217325&date=2026-10-01&compare=2026-10-01#inspect) | 704 | `#plot` | 16 | -49 | 672 × 420 |
+| [flybyfiles](https://coolcode.ca/flybyfiles/?pass=2020+CD3%402019-04-04#pass) | 824 | `#name` | 12 | -8 | 800 × 500 |
+| [anycastcompass](https://coolcode.ca/anycastcompass/#kroot-city-title) | 760 | `#kroot-city-title` | 0 | -5 | 760 × 475 |
+| [backbonecompare](https://coolcode.ca/backbonecompare/?a=852&b=577&kind=exchanges&side=shared#results-heading) | 760 | `#results-heading` | 4 | +104 | 752 × 470 |
+| [dispatchledger](https://coolcode.ca/dispatchledger/?report=2026-H1&agency=Combined&measure=Tickets+issued#chartTitle) | 760 | `#chartTitle` | 4 | +109 | 752 × 470 |
+| [abusepulse](https://coolcode.ca/abusepulse/?month=2022-08&reason=consent#monthly) | 760 | `#monthly` | 20 | +186 | 720 × 450 |

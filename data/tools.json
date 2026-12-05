@@ -4627,7 +4627,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-04",
+          "value": "2026-12-05",
           "count_at": {
             "path": [
               "products"
@@ -4795,7 +4795,7 @@
   {
     "id": "eventradar",
     "title": "Event Radar",
-    "description": "Find events in 37 Canadian cities, browse Whitehorse and Edmonton city calendars, search Toronto library programs and save outings.",
+    "description": "Compare event listings by day in 37 Canadian cities, browse municipal and library calendars and save outings.",
     "category": "media",
     "tags": [
       "halifax",
@@ -4889,7 +4889,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a city to see the next two weeks of shows and community events, open the City of Whitehorse or City of Edmonton calendar to browse municipal outings, or open Toronto Public Library to find branch programs by activity, audience and language. Filter by title, venue or date and add showtimes from several cities to one calendar. Download your plans before leaving the tab and check unlisted times or availability with the organizer."
+      "note": "Choose a city and pick a bar to see the listings for that local date. The next seven days reflect the search and category. A multi-day listing counts on each covered date. Open the city calendars for Whitehorse or Edmonton, search Toronto Public Library programs or follow Langley venue links. Save showtimes across cities and download your plans before leaving the tab. Check availability with the organizer."
     },
     "sync_manifest": true,
     "task_label": "Local Canadian events and municipal calendars",
@@ -6588,12 +6588,17 @@
   {
     "id": "parkvisits",
     "title": "Park Visits",
-    "description": "Compare annual Parks Canada attendance for two sites, or start with a pair of national parks in the same province.",
+    "description": "Find Parks Canada sites near a town or your location. Compare annual visitor counts at national parks, marine parks and historic sites.",
     "category": "explorers",
     "tags": [
       "places",
       "parks",
-      "attendance"
+      "attendance",
+      "nearby",
+      "Parks Canada",
+      "historic sites",
+      "national parks",
+      "visitor statistics"
     ],
     "icon": "landmark",
     "url": "/parkvisits/",
@@ -6635,7 +6640,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a regional pair such as Banff and Jasper or Fundy and Kouchibouguac to see their latest comparable counts, then open the same parks and year in the chart. You can change either park and share the resulting URL. The annual tables distinguish reporting gaps, temporary closures and recorded zeros."
+      "note": "Choose a town such as Langley or Halifax, enter coordinates or allow a one-time device location lookup. The nearest matched sites show the latest fiscal year, including reporting gaps. Open an attendance history or set either side of the comparison chart. Distances use published map points and can differ substantially from travel distances. Annual counts include repeat visits."
     },
     "task_label": "Parks Canada Visitor Statistics",
     "result_directory": {
@@ -8264,7 +8269,7 @@
             ],
             "unit": "monthly comparison groups"
           },
-          "value": "2026-12-02",
+          "value": "2026-12-05",
           "count": 9645
         },
         {
@@ -8282,7 +8287,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a month, city and network, then enter your speed in Mbps. Each comparison shows the two published boundaries around your result and the number of tests behind them."
+      "note": "Run the optional M-Lab test or enter a speed in Mbps. Choose a month, city and network. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests."
     },
     "task_label": "Canadian Internet Speed Test and City Comparison",
     "brand_name": "Last-Mile Percentile",
@@ -10664,13 +10669,16 @@
   {
     "id": "anycastcompass",
     "title": "Anycast Compass",
-    "description": "Explore Canadian RIPE Atlas observations and compare which K-root instance answered the same probe in two archived windows.",
+    "description": "See which DNS root servers answer Canadian probes. Explore K-root city codes, compare replies from two dates and download RIPE Atlas observations.",
     "category": "liminal-tools",
     "tags": [
-      "anycastcompass",
-      "liminal-tools",
-      "public data",
-      "history"
+      "DNS",
+      "K-root",
+      "RIPE Atlas",
+      "anycast",
+      "root servers",
+      "Canadian networks",
+      "latency"
     ],
     "icon": "history",
     "url": "/anycastcompass/",
@@ -10702,7 +10710,7 @@
       ]
     },
     "readme": {
-      "note": "Filter a root server and probe ASN. Instance names are returned TXT answers, not destinations inferred from IP geography. Province is estimated from obfuscated probe coordinates; volunteer probes are not representative of all ISP customers. Start with the K-root city counts and follow the archived Palermo and Miami to Maracaibo example. The paired view matches one-hour UTC windows by public probe and measurement. It distinguishes server names from recognized city codes and preserves unmapped names and missing answers."
+      "note": "K-root is one of 13 DNS root services. Many servers share its address through anycast. Select a city to see individual replies from Canadian RIPE Atlas probes. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach."
     },
     "sync_manifest": true,
     "task_label": "DNS Root Server Locations Observed from Canada",

@@ -35,3 +35,9 @@
   #example-questions small { margin-bottom:.15rem }
   #example-questions strong { font-size:1rem }
 }
+#recent-visuals .shelf-heading {flex-wrap:wrap;gap:.45rem 1rem}
+.figure-controls:not([hidden]) {grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;font-size:.91rem}
+.figure-controls button {color:var(--ink);background:var(--card);border:1px solid var(--ink);border-radius:.35rem;padding:.55rem .85rem;font-weight:650;cursor:pointer}
+.figure-controls button:hover {text-decoration:underline}
+.figure-controls button[aria-busy=true] {cursor:progress}
+.figure-controls [role=status] {color:var(--muted)}

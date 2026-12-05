@@ -103,20 +103,16 @@ validates the local catalogue, path format and Field Note references.
 
 ## Exploring results
 
-The V2 preview homepage links to the public record picker and hosts the comparison at /v2/#fraud-heading. Keep these features off the original homepage and /v1/. The FraudPulse chart uses the dated 2025 CAFC edition in
-`data/fraud-feature.json`. To check a revision, run
-`python3 scripts/fraud_feature.py ../fraudpulse/web/data` against a reviewed
-FraudPulse checkout. Check the headline, period, ranks, rounding, original
-publication and both deep links before publishing. Change the edition and
-copy together when featuring a different year. The partial 2026 summary
-has a separate link. The homepage build makes no external requests.
+The V2 preview homepage links to the public record picker. The former
+homepage fraud comparison is retired. The full FraudPulse tool remains
+in the catalogue and the results directory links to its loss comparison.
 
 The picker at /results/#discover draws from the existing crawlable example
 links and comparison questions. It rotates through matching tools and
 does not repeat a link until the selection is exhausted. Add maintained
 examples to the catalogue or follow connections/README.md. Test a keyword,
 an empty result and reset at phone width. The normal Pages build publishes
-both features, including static links for visitors without JavaScript.
+the picker, including static links for visitors without JavaScript.
 
 ## Auditing child sitemaps
 

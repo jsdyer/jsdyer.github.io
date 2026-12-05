@@ -1,9 +1,9 @@
 {
-  "modified": "2026-12-04",
+  "modified": "2026-12-05",
   "featured": [
-    "municipalballot",
-    "voterecord",
-    "orion"
+    "boomerang-meter",
+    "oceanobservatory",
+    "flybyfiles"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,90 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "boomerang-meter",
+      "group": "internet",
+      "href": "/boomerang-meter/?date=2026-12-02&direction=6888-6775#route-title",
+      "project": "Boomerang Meter · Toronto and Vancouver",
+      "title": "Did the return trip show the same US exchange?",
+      "description": "Compare both directions between two Canadian probes. Open a trace to see which reply matched a New York exchange address. The diagram shows evidence from the replies and leaves the physical path uncertain.",
+      "action": "Inspect the two directions",
+      "alt": "On December 2, 2026, seven of eight completed Toronto-to-Vancouver traces matched a US exchange address. None of eight matched on the way back.",
+      "image": "boomerang-meter.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "oceanobservatory",
+      "group": "coasts",
+      "href": "/oceanobservatory/?series=scalar_1217325&date=2026-10-01&compare=2026-10-01#inspect",
+      "project": "Ocean Observatory · China Creek, BC",
+      "title": "How much can oxygen change in a day?",
+      "description": "Follow a sensor 113 metres underwater on October 1, 2026. Compare its five-minute samples with other deployments on that date, or open the full Ocean Networks Canada readings to look between samples.",
+      "action": "Follow the oxygen readings",
+      "alt": "Dissolved oxygen at China Creek rose and fell several times. The 288 saved samples ranged from 0.0606 to 0.6517 mL/L.",
+      "image": "oceanobservatory.webp",
+      "kind": "time"
+    },
+    {
+      "id": "flybyfiles",
+      "group": "sky",
+      "href": "/flybyfiles/?pass=2020+CD3%402019-04-04#pass",
+      "project": "Flyby Files · Asteroid 2020 CD3",
+      "title": "How close did Earth’s temporary moon come?",
+      "description": "Find both passes of 2020 CD3. Compare the distance from Earth’s centre with one Earth radius, then look at why the first measurement predates the discovery announcement.",
+      "action": "Compare the two passes",
+      "alt": "On April 4, 2019, the asteroid passed about 13,104 km from Earth’s centre, just over two Earth radii.",
+      "image": "flybyfiles.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "anycastcompass",
+      "group": "internet",
+      "href": "/anycastcompass/#kroot-city-title",
+      "project": "Anycast Compass · DNS",
+      "title": "Which city answered a Canadian DNS query?",
+      "description": "Many sites answer at the same address for K-root, one of the Internet’s root name services. Pick a city to see which probes received that site code. Compare two hours to spot changes.",
+      "action": "Explore K-root replies",
+      "alt": "From 20:00 to 21:00 UTC on December 4, 2026, 14 probes reported Miami, six Montréal and five Maracaibo. City labels describe replies and cannot establish the route.",
+      "image": "anycastcompass.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "backbonecompare",
+      "group": "internet",
+      "href": "/backbonecompare/?a=852&b=577&kind=exchanges&side=shared#results-heading",
+      "project": "Backbone Compare · TELUS and Bell",
+      "title": "Where do two Canadian networks overlap?",
+      "description": "Select the shared part of an exchange bar to see the names behind it. Compare those listings with neighbours observed in routing tables. A shared listing alone cannot tell you where your traffic goes.",
+      "action": "Inspect shared networks",
+      "alt": "In this capture, TELUS and Bell share 45 observed BGP neighbours, two listed exchanges and two listed facilities.",
+      "image": "backbonecompare.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "dispatchledger",
+      "group": "public-records",
+      "href": "/dispatchledger/?report=2026-H1&agency=Combined&measure=Tickets+issued#chartTitle",
+      "project": "Dispatch Ledger · Halifax",
+      "title": "Did Halifax police issue more tickets?",
+      "description": "Compare each half-year with the same months a year earlier. Select a pair to read that report’s own counts, then switch between regional police and the RCMP.",
+      "action": "Compare ticket counts",
+      "alt": "Combined tickets rose from 7,586 to 11,557 in the first half of 2026 compared with the same months in 2025, a 52.3% increase.",
+      "image": "dispatchledger.webp",
+      "kind": "time"
+    },
+    {
+      "id": "abusepulse",
+      "group": "public-records",
+      "href": "/abusepulse/?month=2022-08&reason=consent#monthly",
+      "project": "AbusePulse · Canadian spam reports",
+      "title": "When did reports about missing consent peak?",
+      "description": "Pick a month in the CRTC calendar to see the reasons people selected. A form can include several reasons. Switch categories to see whether other concerns peaked at the same time.",
+      "action": "Explore the complaint calendar",
+      "alt": "August 2022 stands out with 1,223 consent selections, the highest monthly count in the 54 months with published breakdowns.",
+      "image": "abusepulse.webp",
+      "kind": "time"
+    },
     {
       "id": "municipalballot",
       "group": "public-records",

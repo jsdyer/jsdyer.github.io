@@ -28,8 +28,6 @@
   <link rel="stylesheet" href="./assets/latest.css">
   <script defer src="./assets/latest.js"></script>
   <link rel="alternate" type="application/rss+xml" title="Latest in the data" href="/v2/latest/feed.xml">
-  <link rel="stylesheet" href="./assets/fraud-feature.css">
-  <script defer src="./assets/fraud-feature.js"></script>
   <link rel="stylesheet" href="./assets/personal.css">
   <link rel="stylesheet" href="./assets/factbar.css">
   <script type="module" src="./assets/factbar.js"></script>
@@ -244,7 +242,7 @@
             <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" aria-describedby="search-hint" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
             <p id="search-hint" class="finder-note">Search tools, facts, Field Notes and the community directory.</p>
           </form>
-          <p><a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#fraud-heading">Compare Canadian fraud losses</a></p>
+          <p><a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#quick-lookups">Try a quick lookup</a></p>
           <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> · <a class="full-index" href="#install">Install yourself</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
@@ -275,10 +273,10 @@
         <button type="button" data-print>Print visual</button><!-- optional:forum --><small>Community preview · Saved in this browser</small><!-- endoptional --></div>
       <section class="quick-lookups" id="quick-lookups" aria-labelledby="quick-title" data-no-print>
         <h2 id="quick-title">Quick lookups</h2>
-        <p>Start here. Your results open in the full tool.</p>
+        <p>Search records, plan an outing or check your connection.</p>
         <div class="quick-grid">
           <section>
-            <h3><a href="https://coolcode.ca/businessbench/records/">Business Bench</a></h3>
+            <h3><a href="https://coolcode.ca/businessbench/records/"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 20h20"/></svg><span>Business Bench</span></a></h3>
             <form action="https://coolcode.ca/businessbench/records/" data-fragment hidden>
               <label for="quick-industry">Industry or NAICS code</label>
               <div><input type="search" id="quick-industry" name="q" placeholder="Try 7225" required enterkeyhint="search">
@@ -287,7 +285,7 @@
           </section>
           <section>
             <div class="quick-heading">
-              <h3><a href="https://coolcode.ca/inspectiontrail/">Inspection Trail</a></h3>
+              <h3><a href="https://coolcode.ca/inspectiontrail/"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="currentColor"/><path d="m8 13 3 3 5-6"/></svg><span>Inspection Trail</span></a></h3>
               <select form="quick-inspect" name="jurisdiction" aria-label="Inspection records" hidden>
                 <option value="NS">Nova Scotia</option><option value="TO">Toronto</option>
               </select>
@@ -300,18 +298,62 @@
             </form>
           </section>
           <section>
-            <h3><a href="https://coolcode.ca/atip/">ATIP Records Explorer</a></h3>
+            <h3><a href="https://coolcode.ca/atip/"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 21H4V3h11l4 4v3M8 8h5m-5 4h3"/><circle cx="16" cy="15" r="4"/><path d="m19 18 3 3"/></svg><span>ATIP Records Explorer</span></a></h3>
             <form action="https://coolcode.ca/atip/" data-fragment hidden>
               <label for="quick-request">Federal request number or topic</label>
               <div><input type="search" id="quick-request" name="q" placeholder="Shag Harbour" maxlength="240" required enterkeyhint="search">
                 <button aria-label="Find federal requests">Find →</button></div>
             </form>
           </section>
+          <section class="quick-events">
+            <h3><a href="https://coolcode.ca/eventradar/"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M7 3v4m10-4v4M7 14h2m3 0h2m-7 3h2m3 0h2"/></svg><span>Local events</span></a></h3>
+            <p>Find shows, community events and venue calendars in Canada.</p>
+            <form action="https://coolcode.ca/eventradar/#workbench">
+              <label for="quick-city">City or calendar</label>
+              <div><select id="quick-city" name="city" required>
+                <option value="">Choose a place</option>
+                <option value="halifax">Halifax</option><option value="langley">Langley</option>
+                <option value="vancouver">Metro Vancouver</option><option value="toronto">Toronto</option>
+                <option value="whitehorse">Whitehorse</option>
+              </select><button>Find events →</button></div>
+            </form>
+            <label class="quick-remember" hidden><input id="quick-remember" type="checkbox"> Remember this place on this device</label>
+            <small id="quick-park" aria-live="polite"><a href="https://coolcode.ca/parkvisits/#nearby">See attendance at nearby Parks Canada sites</a></small>
+          </section>
+          <section class="quick-speed">
+            <h3><a href="https://coolcode.ca/lastmilepercentile/#test"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a10 10 0 1 1 16 0M5 13h1m12 0h1M12 6v1m0 8 5-6"/><circle cx="12" cy="15" r="1.5"/></svg><span>Internet speed test</span></a></h3>
+            <p>Measure download and upload speeds. M-Lab publishes your public IP address and results if you run the test.</p>
+            <a class="quick-action" id="quick-test" href="https://coolcode.ca/lastmilepercentile/#test">Open speed test →</a>
+            <form id="quick-known" action="https://coolcode.ca/lastmilepercentile/" hidden>
+              <label for="quick-mbps">Or compare a known download speed</label>
+              <div><input id="quick-mbps" name="speed" type="number" inputmode="decimal" min="0" step="any" placeholder="Mbps" required>
+                <button aria-label="Compare download speed">Compare →</button></div>
+            </form>
+            <noscript><a href="https://coolcode.ca/lastmilepercentile/#inputs">Compare a speed you already know</a></noscript>
+          </section>
+          <section class="quick-grocery">
+            <h3><a href="https://coolcode.ca/priceatlas/"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 2 10h14l2-10H3Zm4 0 4-7m6 7-4-7M9 14v3m6-3v3"/></svg><span>Canadian Grocery Price Comparison</span></a></h3>
+            <form action="https://coolcode.ca/priceatlas/" id="quick-basket">
+              <label for="quick-product">Grocery item</label>
+              <select id="quick-product" name="product">
+                <option value="v1353834290">Eggs, 1 dozen</option>
+                <option value="v1353834287">Butter, 454 grams</option>
+                <option value="v1353834285">Milk, 4 litres</option>
+                <option value="v1353834326">White bread, 675 grams</option>
+              </select>
+              <label for="quick-area">Compare with Canada</label>
+              <div><select id="quick-area" name="areas">
+                <option value="CA,BC">British Columbia</option><option value="CA,NS">Nova Scotia</option>
+                <option value="CA,ON">Ontario</option>
+              </select><button>Compare →</button></div>
+              <output id="quick-price" for="quick-product quick-area">Open the comparison for monthly average prices.</output>
+            </form>
+          </section>
         </div>
+        <div id="quick-test-panel" hidden></div>
         <small>Search words appear in the results address. Inspection Trail sends Nova Scotia searches to the provincial directory.</small>
-        <noscript>Open a tool above to explore its records. Quick lookups need JavaScript.</noscript>
+        <noscript>Open any tool by its title for all search options.</noscript>
       </section>
-      {{FRAUD_FEATURE}}
       <section id="homelab" class="home-shelf" aria-labelledby="questions-title" data-no-print>
         <header><h2 id="questions-title">Start with a question</h2><button type="button" id="more-questions" aria-controls="example-questions" hidden>Four more questions ↻</button></header>
         <ul id="example-questions" aria-live="polite" aria-atomic="true">{{QUESTIONS}}</ul>
