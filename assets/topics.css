@@ -5,3 +5,9 @@ main.wrap.topic-index{width:min(90%,72rem)}
 .topic-index .article-body h2{margin:0;font-size:1.8rem;line-height:1.15}
 .topic-index .article-body p{font-size:1rem;margin:.65rem 0}
 .masthead .mast-inner nav{flex-wrap:wrap}
+.prose .topic-question { margin:1rem 0; padding:.85rem 1rem; border-left:4px solid #bd692b; background:#fff3d8; color:#302615 }
+.topic-question summary { cursor:pointer; font-weight:650; line-height:1.5 }
+.topic-question summary::after { content:"  Show answer"; display:inline-block; margin-left:.4rem; color:#764319; font-size:.9rem; text-decoration:underline }
+.topic-question[open] summary::after { content:"Hide answer" }
+.prose .topic-question a { color:#174e45 }
+.prose a.cab-related { display:inline-block; padding:.5rem 0; font-weight:bold }

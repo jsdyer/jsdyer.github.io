@@ -45,7 +45,18 @@ def write_layout(stage, root, tools):
         topic, cards = groups.setdefault(slug, [item["topic"], []])
         if topic != item["topic"]:
             raise ValueError("Inconsistent discovery topic")
-        cards.append([key, item["fact"]])
+        # Every subject works offline. Load the remaining cards only on request.
+        if len(cards) < 2:
+            cards.append([key, item["fact"]])
+    # Link sources back to their own findings. Pack indices into the existing ordered lists.
+    bank = stage / "facts/bank.json"
+    subjects = {}
+    if bank.exists():
+        for row in json.loads(bank.read_text()):
+            tool = row["record"].removeprefix("https://coolcode.ca/").split("/")[0]
+            if tool in ids and row["topicSlug"] in groups:
+                subjects.setdefault(ids.index(tool), set()).add(list(groups).index(row["topicSlug"]))
+    settings["subjects"] = {key: sorted(values) for key, values in subjects.items()}
     stories = {item.tool: dict(label=item.title, href=curiosity.href(key))
                for key, item in curiosity.EXHIBITS.items() if item.tool in ids}
     changes = update_display.load_changes(root)

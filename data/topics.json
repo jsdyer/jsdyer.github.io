@@ -1981,5 +1981,230 @@
         "help": "Look up a familiar charity name, check the registered organization and follow its grants to other charities in past filings."
       }
     ]
+  },
+  "canadian-wildfire-history": {
+    "title": "Canadian wildfire history maps by community",
+    "intro": "Compare historical fire perimeters near Canadian towns from 2000 to 2024. For active fires and evacuation notices, use local emergency updates.",
+    "tasks": [
+      {
+        "tool": "firefootprints",
+        "label": "Find a past wildfire near a town",
+        "help": "Choose a community, then search by fire name, year or agency reference. Distances use one point per place. The map covers selected communities and published perimeters. A blank year can also mean a gap in the records."
+      },
+      {
+        "tool": "firefootprints",
+        "example": "compare/halifax-and-upper-tantallon/",
+        "selection": "?when=2023&radius=25",
+        "label": "How can one fire show up near both Halifax and Upper Tantallon?",
+        "help": "Start in 2023 with a 25 km radius. Find reference 09-011-2023 on both maps. At 25 km, adding the town totals counts shared fires twice. Shrink the radius to 5 km and only Upper Tantallon still includes this fire."
+      },
+      {
+        "tool": "firefootprints",
+        "record": "lytton-bc",
+        "label": "Read the 2021 fire map for Lytton, BC",
+        "help": "Look for 2021-K71086. The mapped footprint includes the Lytton reference point. That tells you where the point falls, but individual properties and damage are outside the scope of this map."
+      },
+      {
+        "tool": "firefootprints",
+        "example": "compare/kelowna-and-kamloops/",
+        "selection": "?when=2023",
+        "label": "Compare Kelowna and Kamloops in the same fire season",
+        "help": "Select 2023 and keep the same radius on both maps. The bars count mapped records. A year with one large perimeter can have a shorter bar than a year with many small ones."
+      },
+      {
+        "tool": "firefootprints",
+        "example": "compare/jasper-and-fort-mcmurray/",
+        "label": "Trace the Jasper and Fort McMurray fires",
+        "help": "Select 2016 for the Horse River Wildfire near Fort McMurray, then 2024 for the Jasper Wildfire Complex. Open each community report to see the distance and the agency record behind the outline.",
+        "fact": "fire-perimeters-jasper"
+      },
+      {
+        "tool": "parkvisits",
+        "record": "jasper-national-park",
+        "label": "What happened to visits to Jasper National Park?",
+        "help": "Parks Canada counted about 2.4 million visits in 2023–24, 1.1 million in 2024–25 and 2.4 million in 2025–26. Compare the April–March reporting years with the fire map. Visits cover the whole park, and the totals alone cannot explain the change."
+      }
+    ]
+  },
+  "canadian-trademark-search": {
+    "title": "Canadian trademark search and registration histories",
+    "intro": "Search Canadian trademarks by name or application number. Follow real CIPO filings through opposition, registration, renewal and abandonment.",
+    "tasks": [
+      {
+        "tool": "trademarktrail",
+        "label": "Search the Canadian Trademarks Database",
+        "help": "Try a brand name or paste an application number, including leading zeros. The local collection contains selected histories. Use the full Canadian Intellectual Property Office (CIPO) search for broader coverage and check the official record for current status."
+      },
+      {
+        "tool": "trademarktrail",
+        "selection": "?a=0607708&b=0871883#compare",
+        "label": "Why are there two COFFEE CRISP applications for ice cream?",
+        "help": "Compare 0607708 and 0871883 side by side. The 1988 filing was allowed and later abandoned. The 1998 filing reached registration in 1999. Searching by name alone can mix up the two histories.",
+        "fact": "mark-histories-coffee"
+      },
+      {
+        "tool": "trademarktrail",
+        "example": "records/0871883/",
+        "label": "Follow the registered COFFEE CRISP filing",
+        "help": "Check the goods listed in application 0871883. This record covers ice cream. The filing, registration and renewal each have their own date."
+      },
+      {
+        "tool": "trademarktrail",
+        "record": "0652012",
+        "label": "Can a trademark be registered after opposition?",
+        "help": "The ANNE OF GREEN GABLES application was filed in 1990, opposed in 1996 and registered in 1998. Open the dated actions to see how much of the wait came before the opposition."
+      },
+      {
+        "tool": "trademarktrail",
+        "example": "records/0602758/",
+        "label": "Find a registration number for MR. DONAIR THE ORIGINAL & DESIGN",
+        "help": "Application 0602758 led to registration TMA388142. Follow both renewals and check the latest entry. An earlier renewal by itself tells you little about the current status."
+      },
+      {
+        "tool": "trademarktrail",
+        "record": "2060180",
+        "label": "What does a Nice class tell you?",
+        "help": "Open the CANADARM filing and compare its list of classes with the goods and services in the official record. Each class groups many possible products or services. Use the class filter to narrow the local collection."
+      },
+      {
+        "tool": "maplelabel",
+        "label": "Does a Canadian trademark tell you where a product was made?",
+        "help": "A registration records a mark and its goods or services. To investigate a product’s origin, check the manufacturing claim, ingredient sources and ownership separately."
+      }
+    ]
+  },
+  "how-did-my-mp-vote": {
+    "title": "How did my MP vote in Canada’s House of Commons?",
+    "intro": "Find your federal riding and your MP’s recorded votes. Read the motion behind a yea, nay or pairing and follow a bill through multiple House votes.",
+    "tasks": [
+      {
+        "tool": "civiclookup",
+        "label": "Find your MP by postal code or riding",
+        "help": "A postal code can cross a riding boundary. Check the district name before following the House votes link. For an older vote, confirm who represented the riding at the time."
+      },
+      {
+        "tool": "voterecord",
+        "label": "Look up a recorded vote by member, bill or issue",
+        "help": "Search for an MP or a bill number. Match the Parliament and session because bill numbers recur. Open the official division for the wording of the question and the names on each side.",
+        "fact": "commons-divisions-sixteen"
+      },
+      {
+        "tool": "voterecord",
+        "example": "results/bill-c5-building-canada-act-votes/",
+        "label": "Why did MPs vote more than once on Bill C-5?",
+        "help": "In the first session of the 45th Parliament, the House recorded 13 divisions on the One Canadian Economy Act. Start with division 34 on June 20, 2025, then compare the wording of the preceding question. An amendment and final passage can draw different votes."
+      },
+      {
+        "tool": "voterecord",
+        "example": "results/tako-van-popta-votes/",
+        "label": "What does “paired” mean on an MP’s voting record?",
+        "help": "Open the paired entries for Tako Van Popta in Langley Township—Fraser Heights. Pairing is an arrangement between members to sit out a vote. The House can also flag a pairing alongside a recorded vote. A missing entry alone cannot establish attendance."
+      },
+      {
+        "tool": "voterecord",
+        "example": "results/halifax-mp-votes/",
+        "label": "Check Halifax and Halifax West separately",
+        "help": "Nearby ridings can have similar names. Open the Halifax record, pick a division and note its number and session before looking up the same question for Halifax West."
+      },
+      {
+        "tool": "voterecord",
+        "example": "results/halifax-west-mp-votes/",
+        "label": "Find the same division for Halifax West",
+        "help": "Match the session and division number. The official roll call lists members together, so you can compare their responses even when the bill had several votes that day."
+      },
+      {
+        "tool": "hansardlines",
+        "label": "Read what MPs said in debate",
+        "help": "Search the debates for a phrase such as housing. Match the speaker, date and subject to the vote you found. A speech can give context, but the roll call records how the member voted."
+      }
+    ]
+  },
+  "canadian-imports-and-exports": {
+    "title": "Canadian imports and exports by product and province",
+    "intro": "Find where Canadian goods go, which companies appear in import records and how provinces trade with each other. Try lobster, maple syrup or a customs code.",
+    "tasks": [
+      {
+        "tool": "exportneighbours",
+        "record": "ns-lobster",
+        "label": "Where does Nova Scotia export its lobster?",
+        "help": "Open the ranking for live, fresh or chilled lobster. Select the United States or China to see how its share changes by month. Shares use the Canadian dollar value of domestic exports. Frozen and prepared lobster have separate groupings."
+      },
+      {
+        "tool": "exportneighbours",
+        "record": "qc-hs170220",
+        "label": "Who buys Quebec maple syrup?",
+        "help": "The Harmonized System (HS) groups maple sugar and maple syrup together under 170220. Follow a destination over time and keep both products in mind when reporting its share. The figures cannot isolate syrup alone.",
+        "fact": "export-markets-maple"
+      },
+      {
+        "tool": "exportneighbours",
+        "example": "interprovincial/",
+        "label": "Compare trade between two provinces",
+        "help": "Try British Columbia to Alberta, then reverse the route. Compare goods and services separately. Switch from current dollars to the price-adjusted series to see whether the direction of change holds."
+      },
+      {
+        "tool": "importtrail",
+        "example": "records/hs-900580/",
+        "label": "Which companies import telescopes into Canada?",
+        "help": "Open HS 900580 and choose a country of origin. This code also covers monoculars and other instruments. The bars count listed importer entries. One company can appear under several origins, and a longer list need not mean a higher dollar value."
+      },
+      {
+        "tool": "importtrail",
+        "example": "records/hs-847170/",
+        "label": "Compare importers across years",
+        "help": "Use the storage units report for HS 847170. Keep the code and origin fixed while switching years. Check the coverage of each annual report before interpreting a missing company."
+      },
+      {
+        "tool": "dutycheck",
+        "example": "footwear-6401101100/",
+        "label": "Follow a product code into the Canadian Customs Tariff",
+        "help": "Use footwear code 6401101100 to see how a two-digit statistical suffix extends an eight-digit tariff item. Check the edition and treatment column when reading a published rate."
+      }
+    ]
+  },
+  "canadian-internet-history": {
+    "title": "Canadian internet history, from dial-up to broadband",
+    "intro": "When did Canadians switch to high-speed internet? Follow a Halifax community network into the web archives, compare Statistics Canada surveys from the 2000s and try the same download on dial-up and fibre.",
+    "tasks": [
+      {
+        "tool": "ghostlinks",
+        "example": "old-web/",
+        "selection": "#chebucto",
+        "label": "Visit the early web in Halifax",
+        "help": "Open Chebucto Community Net and compare the date requested with the date the Wayback Machine actually captured. A missing day in the archive tells you little about whether the site was online."
+      },
+      {
+        "tool": "archive-shelf",
+        "selection": "?pair=2003-09-23.5,2010-05-10.3#reader",
+        "label": "Who could get broadband in 2003?",
+        "help": "Statistics Canada counted both communities and people. Large cities could have service while many smaller communities still lacked it. Read the two percentages on page 5 side by side.",
+        "fact": "broadband-coverage"
+      },
+      {
+        "tool": "archive-shelf",
+        "example": "records/internet-use-2005/",
+        "label": "Did a phone line always mean dial-up?",
+        "help": "DSL also used telephone lines. Check how people described their connections in the 2005 survey before classifying everyone who used a phone line as a dial-up user."
+      },
+      {
+        "tool": "archive-shelf",
+        "selection": "?pair=2008-06-12.4,2010-05-10.3#reader",
+        "label": "How common was high-speed internet by 2009?",
+        "help": "Compare the 2007 and 2009 reports. The percentages describe people who already used the internet at home. Including everyone who lacked home access would answer a different question."
+      },
+      {
+        "tool": "distropilot",
+        "example": "records/install-images/",
+        "selection": "?pair=debian&speed=0.056",
+        "label": "Try a modern download on a 56k modem",
+        "help": "Start with the same Debian installer at 0.056 Mbps, then change the speed to 1,000 Mbps. These ideal transfer times leave out line noise, disconnects and the overhead of moving the file."
+      },
+      {
+        "tool": "ix-ledger",
+        "label": "Where do Canadian networks meet today?",
+        "help": "Compare the networks listed at exchanges in Vancouver and Halifax. An exchange listing shows where a network reports a presence. A particular connection between two homes may take a different route.",
+        "fact": "exchanges-coasts"
+      }
+    ]
   }
 }

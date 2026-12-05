@@ -15,6 +15,9 @@ def check_tool_commitments(browser, built):
         requests.append(path)
         if path in ("/", "/directory/"):
             return route.fulfill(path=built / path.lstrip("/") / "index.html", content_type="text/html")
+        if path == "/facts/discovery.json":
+            assert "referer" not in route.request.headers
+            return route.fulfill(path=built / path.lstrip("/"), content_type="application/json")
         if path == "/assets/examples/bankrates.json":
             assert "referer" not in route.request.headers
             return route.fulfill(path=built / path.lstrip("/"), content_type="application/json")
@@ -83,7 +86,9 @@ def check_tool_commitments(browser, built):
         card = strip.locator(".fact")
         before = card.get_attribute("href")
         topic = card.locator("strong").inner_text()
-        strip.get_by_role("button", name="Another fact").press("Enter")
+        assert "/facts/discovery.json" not in requests
+        with page.expect_response("https://coolcode.ca/facts/discovery.json"):
+            strip.get_by_role("button", name="Another fact").press("Enter")
         assert card.get_attribute("href") != before
         assert card.locator("strong").inner_text() != topic
         feed = json.loads((built / "facts/discovery.json").read_text())
@@ -91,7 +96,12 @@ def check_tool_commitments(browser, built):
                    and row["fact"] in card.inner_text() for row in feed)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         strip.get_by_role("button", name="Hide this fact").click()
-        assert not strip.count() and notice.is_visible()
+        assert not card.count() and notice.is_visible()
+        if path == "/archive-shelf/":
+            assert strip.locator('a[href="/facts/try/broadband/"]').is_visible()
+            assert page.locator('cc-links a[href="/facts/broadband/"]').is_visible()
+        else:
+            assert not strip.count()
     requests.clear()
     page.goto("https://coolcode.ca/bankrates/?saved=1")
     assert page.locator('cc-notice').is_visible()

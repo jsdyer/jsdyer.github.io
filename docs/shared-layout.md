@@ -34,7 +34,7 @@ Use the exact ID from a [fact record](../facts/README.md). Choose statements tha
 make sense on their own, including units and dates where relevant. Each build
 copies the original wording and evidence permalink. Missing, duplicated or
 overlong entries fail the build. Each visit starts at random. Another visits each available subject before
-returning to one, and shows every selected fact before repeating a card. Dismissal lasts for this page only.
+returning to one, and shows every available fact before repeating a card. Dismissal lasts for this page only.
 
 ## Connect a page once
 
@@ -47,8 +47,11 @@ only the interface, use
 ```
 
 Both versions run on top-level coolcode.ca pages. The interface loads a
-same-origin stylesheet and keeps the facts in the script, with no storage or
-measurement of its own. Keep isolated pages such as Notice Guide and the password
+same-origin stylesheet and starts with up to two facts per subject in the script.
+The first press of Another also requests the complete reviewed deck from
+`/facts/discovery.json` without credentials or a referrer. The shuffle continues
+locally if that request is blocked. The footer links each participating tool
+to its fact subjects and quizzes. The interface uses no storage or measurement of its own. Keep isolated pages such as Notice Guide and the password
 checker independent. Check generated record templates as well as landing pages.
 The build separately adds `/assets/page-views.js` on eligible hub pages that lack
 the combined script. This preserves each page’s navigation. See the

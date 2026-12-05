@@ -10,6 +10,11 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "exchanges": "Compare network listings at Canadian internet exchanges, from Vancouver and Halifax to two Toronto exchanges, using the December 1, 2026 PeeringDB snapshot.",
+    "broadband": "Trace Canada’s shift from dial-up to broadband, compare British Columbia with Atlantic Canada and see how a telephone line could carry high-speed internet.",
+    "fire-perimeters": "Compare mapped Canadian fire areas, prescribed burns and the same perimeter near two Nova Scotia communities.",
+    "export-markets": "Follow Saskatchewan wheat, Quebec maple products, P.E.I. potatoes and B.C. lumber to their largest export markets.",
+    "commons-divisions": "Count recorded House votes on a single day and compare amendments, paired members and a unanimous tally.",
     "langley-votes": "Follow Langley MPs through a tied vote, a two-vote budget decision and two readings of the same bill.",
     "orion": "Follow the Orion Nebula across the sky from Langley and Halifax on the same winter night.",
     "early-web": "Compare the dates requested with the actual Wayback captures for early websites.",
@@ -87,7 +92,13 @@ TOPIC_DESCRIPTIONS = {
     "space": "Find the shortest orbits and compare planets within their star systems.",
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
+# Put this edition first on the library page. Every subject stays in the directory.
+SPOTLIGHT = ("broadband", "exchanges", "export-markets", "fire-perimeters", "commons-divisions")
 TOPIC_STARTERS = {
+    "exchanges": "exchanges-coasts",
+    "fire-perimeters": "fire-perimeters-shared",
+    "export-markets": "export-markets-algeria",
+    "commons-divisions": "commons-divisions-sixteen",
     "canada-ca": "canada-ca-linux",
     "hansard": "hansard-tariffs",
     "forecast": "forecast-halifax-lead",
@@ -326,7 +337,10 @@ def landing(collections, featured, shelf=""):
       <label for="library-query">Search all facts</label>
       <input id="library-query" type="search" autocomplete="off" placeholder="Try Halifax, salmon or a tool name">
       <p id="library-count" role="status"></p><ul id="library-matches"></ul></section>'''
-    return head + '<div class="wrap content">' + search + shelf + featured_panel(featured) + (
+    picks = [anchor(f"/facts/{slug}/", collections[slug][0]["topic"]) for slug in SPOTLIGHT if slug in collections]
+    recent = ('<nav class="recent-facts" aria-label="New subjects"><strong>New subjects</strong>'
+              + "".join(picks) + '</nav>') if picks else ""
+    return head + '<div class="wrap content">' + search + recent + featured_panel(featured) + shelf + (
         '<section class="collections" aria-labelledby="subject-heading"><h2 id="subject-heading">'
         'Browse by subject</h2><div class="collection-grid">' + "".join(cards) + '</div></section>'
         + (shared_credits(collections)) + '</div>')
@@ -415,8 +429,30 @@ def write_fact_pages(stage, root):
         if exhibit:
             assets += (f'<link rel="stylesheet" href="/assets/try-{exhibit}.css">'
                        f'<script type="module" src="/assets/try-{exhibit}.mjs"></script>')
+            assets += (f'<meta property="og:image" content="{ORIGIN}/assets/cab-{exhibit}.png">'
+                       '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+                       f'<meta property="og:image:alt" content="{escape(title)}">'
+                       '<meta name="twitter:card" content="summary_large_image">')
+        icon = {"broadband": "/assets/modem.svg", "exchanges": "/assets/patch-panel.svg"}.get(exhibit, "/favicon.svg")
         route = "/facts/" + (path + "/" if path else "")
-        replacements = {"TITLE": escape(title), "DESCRIPTION": escape(description), "CANONICAL": ORIGIN + route,
+        name = title.removesuffix(" · CoolCode")
+        crumbs = [("CoolCode", "/"), ("Interesting facts", "/facts/")]
+        if exhibit:
+            crumbs.append(("The Curiosity Cabinet", "/facts/try/"))
+        if path:
+            crumbs.append((name, route))
+        schema = {"@context": "https://schema.org", "@type": "CollectionPage" if path in collections or path in ("", "try") else "WebPage",
+                  "name": name, "description": description, "url": ORIGIN + route, "inLanguage": "en-CA",
+                  "isPartOf": {"@id": ORIGIN + "/#website"},
+                  "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [
+                      {"@type": "ListItem", "position": i, "name": label, "item": ORIGIN + url}
+                      for i, (label, url) in enumerate(crumbs, 1)]}}
+        if path in collections:
+            schema["mainEntity"] = {"@type": "ItemList", "itemListElement": [
+                {"@type": "ListItem", "position": i, "name": row["title"], "url": ORIGIN + row["permalink"]}
+                for i, row in enumerate(collections[path], 1)]}
+        metadata = json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+        replacements = {"ICON": icon, "SCHEMA": metadata, "TITLE": escape(title), "DESCRIPTION": escape(description), "CANONICAL": ORIGIN + route,
                         "BROWSE_CURRENT": ' aria-current="page"' if not path else "",
                         "QUIZ_CURRENT": ' aria-current="page"' if path == "quiz" else "",
                         "CONTENT": content, "PAGE_ASSETS": assets,
@@ -426,11 +462,23 @@ def write_fact_pages(stage, root):
         directory.mkdir(parents=True, exist_ok=True)
         (directory / "index.html").write_text(page, encoding="utf-8")
 
-    lead = next((row for row in bank if row["id"] == "lakes-williams-step"), bank[0])
+    lead = next((row for row in bank if row["id"] == "exchanges-coasts"), bank[0])
     sample = bank[-1]
     write("", "Interesting facts from public data · CoolCode", "Discover surprising facts about Canada, from lake temperatures and earthquakes to elections and music. Check the source or try a five-question quiz.", landing(collections, lead, curiosity.shelf() if cabinet else ""))
     write("quiz", "Public data quiz · Five questions with verified answers · CoolCode", "Test your knowledge with five questions based on actual measurements and published records. Every answer links to the figures and their original source.", quiz_page(collections, sample))
+    topics = root / "data/topics.json"
+    by_fact = {row["id"]: row["topicSlug"] for row in bank}
+    guides = {}
+    if topics.exists():
+        for key, guide in json.loads(topics.read_text()).items():
+            for task in guide["tasks"]:
+                subject = by_fact.get(task.get("fact"))
+                if subject:
+                    guides.setdefault(subject, {})[key] = guide["title"]
     for slug, rows in collections.items():
-        write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows, curiosity.related(slug) if cabinet else ""))
+        related = curiosity.related(slug) if cabinet else ""
+        for key, title in guides.get(slug, {}).items():
+            related += f'<p>Explore the guide · {anchor("/topics/" + key + "/", title)}</p>'
+        write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows, related))
     if cabinet:
         curiosity.publish(root, write, collections)

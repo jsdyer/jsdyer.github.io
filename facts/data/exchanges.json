@@ -1,0 +1,197 @@
+[
+  {
+    "id": "exchanges-coasts",
+    "topic": "Canadian internet exchanges",
+    "title": "Four names on both coasts",
+    "fact": "TekSavvy, CANARIE, Hurricane Electric and Eastlink each appeared at both Vancouver’s VANIX and CANIX Halifax in PeeringDB on December 1, 2026.",
+    "method": "Match autonomous system numbers (ASNs) in both lists. Count each number once, even if it has several interfaces. A match tells us the same number was listed in two places. It says nothing about the path packets took.",
+    "question": "How many network numbers appeared at both VANIX and CANIX Halifax on December 1, 2026?",
+    "answer": "4",
+    "options": [
+      "1",
+      "4",
+      "16",
+      "8"
+    ],
+    "evidence": [
+      {
+        "label": "VANIX",
+        "value": "79",
+        "url": "https://coolcode.ca/ix-ledger/?exchange=863&from=2026-12-01&to=2026-12-01"
+      },
+      {
+        "label": "CANIX Halifax",
+        "value": "16",
+        "url": "https://coolcode.ca/ix-ledger/?exchange=906&from=2026-12-01&to=2026-12-01"
+      },
+      {
+        "label": "Listed at both",
+        "value": "4",
+        "url": "https://coolcode.ca/facts/try/exchanges/?a=863&b=906"
+      },
+      {
+        "label": "Distinct across the pair",
+        "value": "91"
+      }
+    ],
+    "record": "https://coolcode.ca/ix-ledger/?exchange=863&from=2026-12-01&to=2026-12-01",
+    "source": "https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json",
+    "publisher": "PeeringDB via CAIDA",
+    "snapshot": "December 1, 2026 · CAIDA UCSD PeeringDB Dataset",
+    "input": "https://raw.githubusercontent.com/jsdyer/ix-ledger/0b6216750094192f61bb1ea06c1378ae417e99a6/web/data/2026-12-01.json"
+  },
+  {
+    "id": "exchanges-toronto",
+    "topic": "Canadian internet exchanges",
+    "title": "Two large exchanges in the same city",
+    "fact": "Toronto’s TorIX listed 234 network numbers and ONIX listed 172 in PeeringDB on December 1, 2026. Just nine numbers appeared on both lists.",
+    "method": "Match autonomous system numbers (ASNs) in both lists. Count each number once, even if it has several interfaces. A match tells us the same number was listed in two places. It says nothing about the path packets took.",
+    "question": "How many network numbers did Toronto’s TorIX and ONIX listings have in common on December 1, 2026?",
+    "answer": "9",
+    "options": [
+      "172",
+      "9",
+      "121",
+      "86"
+    ],
+    "evidence": [
+      {
+        "label": "TorIX",
+        "value": "234",
+        "url": "https://coolcode.ca/ix-ledger/?exchange=24&from=2026-12-01&to=2026-12-01"
+      },
+      {
+        "label": "ONIX",
+        "value": "172",
+        "url": "https://coolcode.ca/ix-ledger/?exchange=4059&from=2026-12-01&to=2026-12-01"
+      },
+      {
+        "label": "Listed at both",
+        "value": "9",
+        "url": "https://coolcode.ca/facts/try/exchanges/?a=24&b=4059"
+      },
+      {
+        "label": "Distinct across the pair",
+        "value": "397"
+      }
+    ],
+    "record": "https://coolcode.ca/ix-ledger/?exchange=24&from=2026-12-01&to=2026-12-01",
+    "source": "https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json",
+    "publisher": "PeeringDB via CAIDA",
+    "snapshot": "December 1, 2026 · CAIDA UCSD PeeringDB Dataset",
+    "input": "https://raw.githubusercontent.com/jsdyer/ix-ledger/0b6216750094192f61bb1ea06c1378ae417e99a6/web/data/2026-12-01.json"
+  },
+  {
+    "id": "exchanges-maritime",
+    "topic": "Canadian internet exchanges",
+    "title": "Half of Moncton’s list also appears in Halifax",
+    "fact": "Five of the ten network numbers at CANIX Moncton also appeared at CANIX Halifax in PeeringDB on December 1, 2026.",
+    "method": "Match autonomous system numbers (ASNs) in both lists. Count each number once, even if it has several interfaces. A match tells us the same number was listed in two places. It says nothing about the path packets took.",
+    "question": "How many of CANIX Moncton’s ten network numbers also appeared at CANIX Halifax on December 1, 2026?",
+    "answer": "5",
+    "options": [
+      "16",
+      "2",
+      "10",
+      "5"
+    ],
+    "evidence": [
+      {
+        "label": "CANIX Moncton",
+        "value": "10",
+        "url": "https://coolcode.ca/ix-ledger/?exchange=2070&from=2026-12-01&to=2026-12-01"
+      },
+      {
+        "label": "CANIX Halifax",
+        "value": "16",
+        "url": "https://coolcode.ca/ix-ledger/?exchange=906&from=2026-12-01&to=2026-12-01"
+      },
+      {
+        "label": "Listed at both",
+        "value": "5",
+        "url": "https://coolcode.ca/facts/try/exchanges/?a=2070&b=906"
+      },
+      {
+        "label": "Distinct across the pair",
+        "value": "21"
+      }
+    ],
+    "record": "https://coolcode.ca/ix-ledger/?exchange=2070&from=2026-12-01&to=2026-12-01",
+    "source": "https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json",
+    "publisher": "PeeringDB via CAIDA",
+    "snapshot": "December 1, 2026 · CAIDA UCSD PeeringDB Dataset",
+    "input": "https://raw.githubusercontent.com/jsdyer/ix-ledger/0b6216750094192f61bb1ea06c1378ae417e99a6/web/data/2026-12-01.json"
+  },
+  {
+    "id": "exchanges-country",
+    "topic": "Canadian internet exchanges",
+    "title": "Why the exchange totals add up to more than the network count",
+    "fact": "PeeringDB listed 935 memberships across 28 Canadian exchanges on December 1, 2026. Counting each network number just once leaves 641.",
+    "method": "Count each exchange and autonomous system number (ASN) pair once, then count distinct ASNs in the Canadian extract. One organization can use several ASNs.",
+    "question": "How many distinct network numbers were listed across the Canadian exchanges on December 1, 2026?",
+    "answer": "641",
+    "options": [
+      "487",
+      "935",
+      "641",
+      "154"
+    ],
+    "evidence": [
+      {
+        "label": "Exchange records",
+        "value": "28"
+      },
+      {
+        "label": "Listed memberships",
+        "value": "935"
+      },
+      {
+        "label": "At one exchange",
+        "value": "487"
+      },
+      {
+        "label": "At two or more",
+        "value": "154"
+      }
+    ],
+    "record": "https://coolcode.ca/ix-ledger/?exchange=24&from=2026-12-01&to=2026-12-01",
+    "source": "https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json",
+    "publisher": "PeeringDB via CAIDA",
+    "snapshot": "December 1, 2026 · CAIDA UCSD PeeringDB Dataset",
+    "input": "https://raw.githubusercontent.com/jsdyer/ix-ledger/0b6216750094192f61bb1ea06c1378ae417e99a6/web/data/2026-12-01.json"
+  },
+  {
+    "id": "exchanges-reach",
+    "topic": "Canadian internet exchanges",
+    "title": "One number on sixteen lists",
+    "fact": "Hurricane Electric’s AS6939 appeared at 16 of the 28 Canadian exchanges in the December 1, 2026 PeeringDB extract, more than any other network number.",
+    "method": "Group listings by autonomous system number and count distinct exchange IDs. This measures directory presence. It cannot tell us which network carried the most traffic.",
+    "question": "How many Canadian exchange lists included Hurricane Electric’s AS6939 on December 1, 2026?",
+    "answer": "16",
+    "options": [
+      "9",
+      "28",
+      "16",
+      "4"
+    ],
+    "evidence": [
+      {
+        "label": "Network",
+        "value": "AS6939"
+      },
+      {
+        "label": "Exchange lists",
+        "value": "16"
+      },
+      {
+        "label": "Next highest count",
+        "value": "14"
+      }
+    ],
+    "record": "https://coolcode.ca/ix-ledger/?exchange=906&from=2026-12-01&to=2026-12-01&query=6939",
+    "source": "https://data.caida.org/datasets/peeringdb-v2/2026/12/peeringdb_2_dump_2026_12_01.json",
+    "publisher": "PeeringDB via CAIDA",
+    "snapshot": "December 1, 2026 · CAIDA UCSD PeeringDB Dataset",
+    "input": "https://raw.githubusercontent.com/jsdyer/ix-ledger/0b6216750094192f61bb1ea06c1378ae417e99a6/web/data/2026-12-01.json"
+  }
+]

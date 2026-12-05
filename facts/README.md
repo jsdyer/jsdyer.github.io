@@ -8,7 +8,7 @@ The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry
 
 Edit `facts/discovery-ids.json` to rotate the selection. Use an existing reviewed ID once. Pick statements that make sense without their card title, keep each to 160 characters and include each subject. Keep dates, coverage and units in the original finding. When replacing a source edition, review these selections too.
 
-Run `python3 -m unittest discover -s tests -p test_fact_pages.py` and `python3 scripts/build.py`. The build writes `/facts/discovery.json` from those IDs. The shared scripts group entries by subject to save space and reconstruct those same links locally. Each feed entry contains the original `topic` and `fact`, plus an `href` to the exact evidence card. Check a link in the local preview and publish the hub through its usual Pages workflow. Tools using the shared header pick up the new selection as caches refresh. No separate copy of the text or figures needs editing.
+Run `python3 -m unittest discover -s tests -p test_fact_pages.py` and `python3 scripts/build.py`. The build writes `/facts/discovery.json` from those IDs. The shared scripts include up to two cards per subject. Pressing Another once also requests the full reviewed feed. If the request fails, the smaller deck keeps working. The facts library and V2 use the full collections appropriate to each view. Each feed entry contains the original `topic` and `fact`, plus an `href` to the exact evidence card. Check a link in the local preview and publish the hub through its usual Pages workflow. Tools using the shared header pick up the new selection as caches refresh. No separate copy of the text or figures needs editing.
 
 ## Reproduce an edition
 
@@ -16,6 +16,11 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 
 | Collection | Check the saved facts |
 | --- | --- |
+| Canadian broadband adoption | `python3 facts/miners/broadband.py --check` checks Archive Shelf’s local index and PDF hashes. |
+| Canadian exchange memberships | `python3 facts/miners/exchanges.py --check` checks the saved IX Ledger edition. |
+| Canadian fire perimeters | `python3 facts/miners/fire-perimeters.py --check` with optional `--checkout PATH` to Fire Footprints. |
+| Canadian export destinations | `python3 facts/miners/export-markets.py --check` with optional `--checkout PATH` to Export Neighbours. |
+| House of Commons divisions | `python3 facts/miners/commons-divisions.py --check` with optional `--checkout PATH` to Vote Record. |
 | Shipwrecks, cruise schedules, Canadian holidays, snow depth and weather stations | `python3 facts/miners/coasts.py --check`. This reads a pinned hub revision with Git and downloads the pinned Weather Archive inventory. For an offline check, pass `--checkout PATH` for that hub revision and `--weather PATH` for that Weather Archive revision. |
 | Nova Scotia bridge inspections | `python3 facts/miners/bridges.py --check` with optional `--checkout PATH` to Bridge Ledger. |
 | Canadian trademark histories | `python3 facts/miners/mark-histories.py --check` with optional `--checkout PATH` for `trademarktrail`. |
@@ -103,9 +108,11 @@ The canal comparisons follow Parks Canada’s charted distances and identify whi
 
 Observation counts describe what people recorded. Survey coverage, dates and place boundaries matter when comparing them. Transit boardings can count one rider more than once. Each business comparison identifies its reporting band. Historical maps and documents also support questions about words or landmarks. For those cards, follow the evidence to the exact page or plate to check the reading.
 
+To feature subjects on the facts index, edit `SPOTLIGHT` in `scripts/fact_pages.py`. A task in `data/topics.json` can name a reviewed `fact` ID from that tool. The guide displays its question with an expandable answer, evidence and quiz links. Its subject page links back to the guide. Changing the source record updates both pages on the next build.
+
 ## The Curiosity Cabinet
 
-The public index at `/facts/try/` leads to four short experiences. Each has a canonical HTML page, a worked example without JavaScript, a link to the underlying tool and a way to check the source. The covers are illustrations. Each experience loads only its own script and measurements. The four Name Waves examples are saved locally. Other spellings load published files from Name Waves when requested. Shared name links include the selected name and year in the fragment.
+The public index at `/facts/try/` leads to six short experiences. Each has a canonical HTML page, a worked example without JavaScript, a link to the underlying tool and a way to check the source. The covers are illustrations. Each experience loads only its own script and measurements. The four Name Waves examples are saved locally. Other spellings load published files from Name Waves when requested. Shared name links include the selected name and year in the fragment.
 
 The name print leaves years without comparable counts blank, including suppressed and conflicting records. The slider can inspect every year. Previous and next count skip gaps. Nova Scotia publishes annual top 20 lists by sex, so the print gives the number of appearances and the latest listed count. When refreshing this source, check that the top 20 rule still applies and verify the Jeffrey example in `tests/curiosity_browser.py`.
 
@@ -118,6 +125,13 @@ python3 facts/miners/try_sunlight.py --checkout ../sunledger --check
 python3 facts/miners/try_names.py --checkout ../namewaves --check
 python3 facts/miners/try_votes.py --checkout ../ballothistory --check
 python3 facts/miners/try_lake.py --checkout ../lakeprofiles --check
+python3 facts/miners/exchanges.py --check
+python3 facts/miners/broadband.py --check
 ```
 
 For a new edition, review the upstream changes, update the miner's revision and checks, regenerate without `--check` and inspect the new file under `facts/experiences/`. Check the worked examples, printed output and shared links against the tool before publishing. Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` with Playwright Chromium installed. Commit the reviewed inputs and code together. The existing main branch Pages workflow publishes the hub and shared includes. No extra database or schedule is required.
+
+
+For a newer exchange edition, copy the reviewed IX Ledger `web/data/YYYY-MM-DD.json` into `facts/experiences/exchanges.json`. Update the pinned revision, date, digest, source URL, worked examples and checks. Review the shared networks by ASN. Directory membership alone cannot establish where traffic went. For broadband, check the survey population and age cutoffs before comparing new years.
+
+After changing a story title or its SVG cover, run `python3 scripts/render_story_previews.py` with Playwright Chromium installed. Inspect and commit the resulting `assets/cab-*.png` social previews.

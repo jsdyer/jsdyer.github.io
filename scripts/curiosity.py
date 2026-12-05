@@ -15,6 +15,12 @@ class Exhibit:
 
 
 EXHIBITS = {
+    "exchanges": Exhibit("exchanges", "ix-ledger", "Trace a network", "The Canadian internet exchange patch panel",
+        "Pick two Canadian internet exchanges and see which networks appear at both. Select a cable to find the other exchanges that list that network.",
+        "Which networks appear at both VANIX and CANIX Halifax?"),
+    "broadband": Exhibit("broadband", "archive-shelf", "Light the modems", "How quickly did Canadians switch to broadband?",
+        "Picture 100 Canadians who used the internet at home. How many had high-speed access in 2005, 2007 or 2009? Light up the modem panel and check your guess against Statistics Canada.",
+        "Guess how quickly home users moved to high-speed internet."),
     "sunlight": Exhibit("sunlight", "sunledger", "Listen", "Hear a year of sunlight",
         "Play two Canadian cities side by side. Each month becomes a pair of notes. More sunlight means a higher pitch.",
         "Can you hear winter arriving on opposite coasts?"),
@@ -57,7 +63,7 @@ def related(topic):
 
 
 def publish(root, write, collections):
-    intro = ("Listen to sunlight, travel through time with your name, change an election or dive into a lake. "
+    intro = ("Trace Canadian internet networks, light up a bank of modems, listen to sunlight or explore a Halifax lake. "
              "Each experiment takes you back to the records behind it.")
     write("try", "The Curiosity Cabinet · Interactive Canadian stories · CoolCode", intro,
           f'''<div class="wrap cab-index"><p class="cab-kicker">CoolCode / Interactive stories</p>

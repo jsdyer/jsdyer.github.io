@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-05",
   "featured": [
-    "boomerang-meter",
-    "oceanobservatory",
-    "flybyfiles"
+    "ix-ledger",
+    "firefootprints",
+    "oceanobservatory"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,78 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "ix-ledger",
+      "group": "internet",
+      "href": "/ix-ledger/?exchange=863&from=2018-11-01&to=2026-12-01&change=all",
+      "project": "IX Ledger · Vancouver",
+      "title": "Which networks stayed at Vancouver’s internet exchange?",
+      "description": "Follow a band between the November 2018 and December 2026 PeeringDB snapshots. Select a group to see which networks appeared on both lists and which changed their reported connections. Band width shows the number of listed networks.",
+      "action": "Follow the VANIX networks",
+      "alt": "VANIX had 48 listed networks on November 1, 2018 and 79 on December 1, 2026. Of the 34 on both lists, 20 changed their reported interface count or speed.",
+      "image": "ix-ledger.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "firefootprints",
+      "group": "maps",
+      "href": "/firefootprints/?first=halifax-ns&second=upper-tantallon-ns&radius=25&when=2023#compare",
+      "project": "Fire Footprints · Nova Scotia",
+      "title": "Can the same wildfire appear on two local maps?",
+      "description": "Highlight a 2023 fire on the Halifax and Upper Tantallon maps. Change the radius around each place-name point to see when the same perimeter appears in both searches.",
+      "action": "Highlight a shared fire",
+      "alt": "Within 25 km of the two reference points, Halifax has eight mapped records and Upper Tantallon has three. All three Upper Tantallon records also appear on the Halifax map.",
+      "image": "firefootprints.webp",
+      "kind": "map"
+    },
+    {
+      "id": "exportneighbours",
+      "group": "money",
+      "href": "/exportneighbours/?province=NS&product=lobster&month=202609&mode=ytd&destination=US#mix",
+      "project": "Export Neighbours · Nova Scotia",
+      "title": "Where did Nova Scotia’s lobster exports go?",
+      "description": "Compare destinations for live, fresh or chilled lobster in the first nine months of 2026. Select China or the United States to follow its monthly share of export value back to 2023.",
+      "action": "Compare lobster markets",
+      "alt": "From January through September 2026, the United States accounted for 39.7% of this export value and China for 34.1%. South Korea followed at 3.8%.",
+      "image": "exportneighbours.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "charityflows",
+      "group": "public-records",
+      "href": "/charityflows/",
+      "project": "Charity Flows · CanadaHelps",
+      "title": "How much did CanadaHelps report giving to Feed Nova Scotia?",
+      "description": "Select the Feed Nova Scotia bar in the CanadaHelps example to open its recipient entry. On a phone, choose “See a gift example” to reach the chart. Follow a linked charity to explore its own returns.",
+      "action": "Trace a reported gift",
+      "alt": "The five largest recipient entries in the CanadaHelps filing for the period ending June 30, 2025 include $2,944,326 for Feed Nova Scotia Society.",
+      "image": "charityflows.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "federal-property-atlas",
+      "group": "maps",
+      "href": "/federal-property-atlas/?region=NS&id=10612-00&q=Halifax#map",
+      "project": "Federal Property Atlas · Halifax",
+      "title": "Which Halifax sites appear in the federal property directory?",
+      "description": "Zoom into a group of points or choose a street address from the list. Check which department looks after the parcel and whether the directory lists a lease. Each point marks a reference location.",
+      "action": "Explore Halifax properties",
+      "alt": "A map of Nova Scotia groups federal parcel records matching Halifax. A ring marks the group containing the selected Windmill Road parcel.",
+      "image": "federal-property-atlas.webp",
+      "kind": "map"
+    },
+    {
+      "id": "domainalmanac",
+      "group": "internet",
+      "href": "/domainalmanac/?tld=ca&compare=games&also=lol&period=1y#board",
+      "project": "Domain Market Almanac · NameBio",
+      "title": "Does the busiest domain ending have the highest sale?",
+      "description": "Compare .ca, .games and .lol. Switch from sales counts to the highest reported price in US dollars, then open a bar for that extension’s record. NameBio covers a sample of resales.",
+      "action": "Compare domain sales",
+      "alt": "For the past year in the December 4, 2026 capture, NameBio recorded 108 sales for .ca, 19 for .games and 36 for .lol.",
+      "image": "domainalmanac.webp",
+      "kind": "compare"
+    },
     {
       "id": "boomerang-meter",
       "group": "internet",

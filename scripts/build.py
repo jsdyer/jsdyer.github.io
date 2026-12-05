@@ -15,10 +15,11 @@ import tempfile
 from urllib.parse import quote, urlsplit
 from xml.etree import ElementTree
 from community_directory import write_community_directory
-from fact_pages import write_fact_pages
+from fact_pages import read_collections, write_fact_pages
 from home_preview import write_home_preview
 from tool_layout import write_layout
 import connections
+import curiosity
 import visual_gallery
 import update_display
 from measurement import unlisted_tools
@@ -517,6 +518,8 @@ def write_topics(stage, tools, root):
     topics = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
     template = (root / "templates/topic.html").read_text(encoding="utf-8")
     by_id = {tool["id"]: tool for tool in tools}
+    collections = read_collections(root) if any("fact" in task for topic in topics.values() for task in topic["tasks"]) else {}
+    facts = {row["id"]: row for rows in collections.values() for row in rows}
     shared_guides = [(guide, {url.strip("/") for _, url in guide["tools"]})
                      for guide in connections.guides(root)]
     for slug, topic in topics.items():
@@ -546,7 +549,7 @@ def write_topics(stage, tools, root):
             if "selection" in item:
                 # Keep interactive selections on the existing canonical tool page.
                 selection = item["selection"]
-                require(isinstance(selection, str) and re.fullmatch(r"[?#][a-zA-Z0-9_=&+.#:-]+", selection),
+                require(isinstance(selection, str) and re.fullmatch(r"[?#][a-zA-Z0-9_=&+.,#:-]+", selection),
                         f"{slug}: invalid preset for {tool['id']}")
                 destination += selection
             reading = ""
@@ -558,6 +561,15 @@ def write_topics(stage, tools, root):
                 require((root / "field-notes" / note["slug"] / "index.html").is_file(),
                         f"{slug}: field note {note['slug']} is missing")
                 reading = f'<p><a href="/field-notes/{note["slug"]}/">{escape(note["label"])}</a></p>'
+            if "fact" in item:
+                row = facts.get(item["fact"])
+                require(row and urlsplit(row["record"]).path.startswith("/" + tool["id"] + "/"),
+                        f"{slug}: choose a reviewed fact from {tool['id']}")
+                reading += (f'<details class="topic-question"><summary>{escape(row["question"])}</summary>'
+                            f'<p><strong>{escape(row["answer"])}</strong></p><p>{escape(row["fact"])}</p>'
+                            f'<a href="{row["permalink"]}">Check the evidence</a> · '
+                            f'<a href="/facts/quiz/?topic={row["topicSlug"]}">Try the quiz</a></details>')
+                reading += curiosity.related(row["topicSlug"])
             # Offer the shared explorer once when the topic covers both sides.
             for guide, members in shared_guides:
                 href = guide["href"]

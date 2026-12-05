@@ -31,6 +31,12 @@ def check_facts(browser, base):
         target.click()
         proof = page.locator("#" + shuffled["id"])
         expect(proof.locator("details")).to_have_attribute("open", "")
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:{writeText: async url => {window.copied = url}}})")
+        proof.locator(".copy-fact").click()
+        assert page.evaluate("window.copied") == page.url
+        page.evaluate("() => { navigator.clipboard.writeText = async () => {throw Error('blocked')} }")
+        proof.locator(".copy-fact").click()
+        assert proof.locator("input[readonly]").input_value() == page.url
         expect(proof.locator(".proof-links a").first).to_have_text("Open in " + shuffled["toolName"])
 
         topic = bank[0]["topicSlug"]

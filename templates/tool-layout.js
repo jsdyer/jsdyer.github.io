@@ -141,6 +141,10 @@
     const bottom = panel('cc-links');
     const nav = element('nav');
     nav.setAttribute('aria-label', 'Around CoolCode');
+    for (const index of settings.subjects[tools.indexOf(tool)] || []) {
+      const slug = Object.keys(groups)[index];
+      nav.append(link({href:'/facts/' + slug + '/', label:groups[slug][0] + ' facts and quiz'}));
+    }
     nav.append(...settings.footer.map(link));
     bottom.shadowRoot.append(nav);
     body.append(bottom);
@@ -192,6 +196,20 @@
     }
     draw();
     next.addEventListener('click', draw);
+    // A blocked request leaves the local deck fully usable.
+    next.addEventListener('click', () => {
+      const known = new Set(facts.map(item => item.href));
+      fetch('/facts/discovery.json', {credentials:'omit', referrerPolicy:'no-referrer'})
+        .then(response => response.ok ? response.json() : [])
+        .then(rows => {
+          for (const item of rows) {
+            if (!/^\/facts\/[a-z0-9-]+\/#[a-z0-9-]+$/.test(item.href) || known.has(item.href)) continue;
+            if (typeof item.topic !== 'string' || typeof item.fact !== 'string') continue;
+            known.add(item.href);
+            another.add(item);
+          }
+        }).catch(() => {});
+    }, {once:true});
     const close = element('button', '×');
     close.type = 'button';
     close.className = 'close';

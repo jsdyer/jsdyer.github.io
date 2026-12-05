@@ -124,3 +124,12 @@
 #library-matches { list-style: none; padding: 0; margin: 0; overflow-wrap: anywhere; }
 #library-matches li { padding: .8rem 0; border-bottom: 1px solid var(--edge); }
 #library-matches a { text-decoration: underline; text-underline-offset: .18em; }
+
+.recent-facts { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem 1.2rem; margin:1rem 0 1.5rem }
+.recent-facts a { padding:.2rem 0; text-underline-offset:.18em }
+.fact-item .proof-links { align-items:baseline }
+.fact-site .copy-fact { background:transparent; color:var(--green); border:1px solid currentColor; border-radius:.35rem; padding:.45rem .7rem; font-size:.9rem; cursor:pointer }
+.copy-fact:hover { text-decoration:underline }
+.copy-fact + span { font-size:.9rem; max-width:100% }
+.copy-fact + span input { max-width:100% }
+@media print { .copy-fact, .copy-fact + span, .recent-facts { display:none } }

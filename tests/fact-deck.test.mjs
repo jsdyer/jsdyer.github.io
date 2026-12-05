@@ -40,3 +40,15 @@ test('a single subject can roll over without repeating the last card', () => {
   assert.notEqual(first, second);
   assert.equal(draw(), first);
 });
+
+test('loading more cards preserves the current pass and includes them on later passes', () => {
+  const rows = cards('abc');
+  const draw = factDeck(rows);
+  const first = draw();
+  const extra = {topic:first.topic, id:3};
+  draw.add(first);
+  draw.add(extra);
+  assert.equal(new Set([first.topic, draw().topic, draw().topic]).size, 3);
+  assert.equal(draw(), extra);
+  assert.deepEqual(new Set(Array.from({length:4}, draw)), new Set([...rows, extra]));
+});

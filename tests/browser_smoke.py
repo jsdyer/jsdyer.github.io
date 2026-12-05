@@ -19,6 +19,7 @@ from modes_browser import check_modes
 from retro_browser import check_retro
 from facts_browser import check_facts
 from curiosity_browser import check_curiosity
+from exchanges_browser import check_exchanges
 from shelves_browser import check_shelves
 from factbar_browser import check_factbar
 from discovery_browser import check_discovery
@@ -288,6 +289,7 @@ def main():
             check_archive_shelf(browser,url,screenshots)
             check_facts(browser, url)
             check_curiosity(browser, url)
+            check_exchanges(browser, url)
             assert not errors, errors
             browser.close()
         print("Browser checks passed: search, clear, theme, mobile, local pages and no-JS catalogue")

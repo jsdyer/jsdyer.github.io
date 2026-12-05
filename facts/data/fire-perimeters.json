@@ -1,0 +1,178 @@
+[
+  {
+    "id": "fire-perimeters-shared",
+    "topic": "Canadian fire perimeters",
+    "title": "One Nova Scotia fire on two maps",
+    "fact": "One 970-hectare Nova Scotia fire mapped in 2023 came within 3.4 km of the Upper Tantallon reference point and 18.3 km of the Halifax point.",
+    "method": "Match the unique agency reference, year and full mapped area on both maps. Each distance runs from the named place point to the nearest mapped area. Counting both rows would double-count this perimeter.",
+    "question": "Which two Nova Scotia place maps share the 2023 fire perimeter recorded as NS-2023-09-011-2023?",
+    "answer": "Halifax and Upper Tantallon",
+    "options": [
+      "Halifax and Shelburne",
+      "Halifax and Upper Tantallon",
+      "Sydney and Baddeck",
+      "Truro and Shelburne"
+    ],
+    "evidence": [
+      {
+        "label": "Agency reference",
+        "value": "NS-2023-09-011-2023"
+      },
+      {
+        "label": "Full area",
+        "value": "970.2 ha"
+      },
+      {
+        "label": "Halifax",
+        "value": "18.3 km",
+        "url": "https://coolcode.ca/firefootprints/places/halifax-ns/"
+      },
+      {
+        "label": "Upper Tantallon",
+        "value": "3.4 km",
+        "url": "https://coolcode.ca/firefootprints/places/upper-tantallon-ns/"
+      }
+    ],
+    "record": "https://coolcode.ca/firefootprints/compare/halifax-and-upper-tantallon/",
+    "source": "https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/668421c2-4477-410b-9dd0-aea980c5b4f0",
+    "publisher": "Natural Resources Canada, Canadian Forest Service",
+    "snapshot": "Canadian National Fire Database, 2000–2024 selection checked November 28, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/firefootprints/5648a9aefcd9859a7feb7cd5d92a9faff175aa29/web/data/places.json"
+  },
+  {
+    "id": "fire-perimeters-jasper",
+    "topic": "Canadian fire perimeters",
+    "title": "Why a fire map includes planned burns",
+    "fact": "Of 147 fire perimeters mapped within 25 km of the Jasper reference point from 2000 to 2024, 27 were marked as prescribed burns.",
+    "method": "Count records with an explicit prescribed burn flag. The remaining records lack that flag. Coverage varies over time, and a fire can have more than one record.",
+    "question": "How many of the 147 mapped records near Jasper were explicitly marked as prescribed burns?",
+    "answer": "27",
+    "options": [
+      "12",
+      "27",
+      "120",
+      "0"
+    ],
+    "evidence": [
+      {
+        "label": "All mapped records",
+        "value": "147"
+      },
+      {
+        "label": "Marked prescribed",
+        "value": "27"
+      },
+      {
+        "label": "Without that flag",
+        "value": "120"
+      }
+    ],
+    "record": "https://coolcode.ca/firefootprints/places/jasper-ab/",
+    "source": "https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/668421c2-4477-410b-9dd0-aea980c5b4f0",
+    "publisher": "Natural Resources Canada, Canadian Forest Service",
+    "snapshot": "Canadian National Fire Database, 2000–2024 selection checked November 28, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/firefootprints/5648a9aefcd9859a7feb7cd5d92a9faff175aa29/web/data/places.json"
+  },
+  {
+    "id": "fire-perimeters-border",
+    "topic": "Canadian fire perimeters",
+    "title": "A fire map that crosses a provincial border",
+    "fact": "Within 25 km of the Flin Flon reference point, the 2000–2024 archive includes 74 Manitoba fire records and eight from Saskatchewan.",
+    "method": "Group the mapped records by reporting agency. A search radius can cross the border, and the agency code alone cannot tell how much land burned on either side.",
+    "question": "Which province supplied eight of the 82 mapped fire records around Flin Flon in this edition?",
+    "answer": "Saskatchewan",
+    "options": [
+      "Saskatchewan",
+      "Alberta",
+      "Manitoba",
+      "Ontario"
+    ],
+    "evidence": [
+      {
+        "label": "Manitoba agency",
+        "value": "74"
+      },
+      {
+        "label": "Saskatchewan agency",
+        "value": "8"
+      },
+      {
+        "label": "Total records",
+        "value": "82"
+      }
+    ],
+    "record": "https://coolcode.ca/firefootprints/places/flin-flon-mb/",
+    "source": "https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/668421c2-4477-410b-9dd0-aea980c5b4f0",
+    "publisher": "Natural Resources Canada, Canadian Forest Service",
+    "snapshot": "Canadian National Fire Database, 2000–2024 selection checked November 28, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/firefootprints/5648a9aefcd9859a7feb7cd5d92a9faff175aa29/web/data/places.json"
+  },
+  {
+    "id": "fire-perimeters-horse-river",
+    "topic": "Canadian fire perimeters",
+    "title": "How large was the Horse River perimeter?",
+    "fact": "The full 2016 Horse River wildfire perimeter near Fort McMurray covered about 4,862 square kilometres in the national fire archive.",
+    "method": "Divide the national archive’s calculated area in hectares by 100. The search radius selects records. The area includes the full polygon beyond that circle and does not measure damage inside Fort McMurray.",
+    "question": "Approximately how many square kilometres did the archived Horse River perimeter cover?",
+    "answer": "4,862",
+    "options": [
+      "49",
+      "48,618",
+      "486",
+      "4,862"
+    ],
+    "evidence": [
+      {
+        "label": "Agency reference",
+        "value": "AB-2016-MWF009"
+      },
+      {
+        "label": "Full mapped area",
+        "value": "486,174.6 ha"
+      },
+      {
+        "label": "Square kilometres",
+        "value": "4,861.7"
+      }
+    ],
+    "record": "https://coolcode.ca/firefootprints/places/fort-mcmurray-ab/",
+    "source": "https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/668421c2-4477-410b-9dd0-aea980c5b4f0",
+    "publisher": "Natural Resources Canada, Canadian Forest Service",
+    "snapshot": "Canadian National Fire Database, 2000–2024 selection checked November 28, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/firefootprints/5648a9aefcd9859a7feb7cd5d92a9faff175aa29/web/data/places.json"
+  },
+  {
+    "id": "fire-perimeters-shelburne",
+    "topic": "Canadian fire perimeters",
+    "title": "One perimeter dwarfs the rest near Shelburne",
+    "fact": "Near Shelburne, Nova Scotia, the largest mapped fire in the 2000–2024 selection covered about 122 times the area of the next largest.",
+    "method": "Rank archive records within 25 km of the Shelburne point by full mapped area. Divide the first area by the second before rounding. Both polygons can extend beyond the search radius.",
+    "question": "Which year produced the largest mapped perimeter near Shelburne in the 2000–2024 selection?",
+    "answer": "2023",
+    "options": [
+      "2023",
+      "2024",
+      "2008",
+      "2012"
+    ],
+    "evidence": [
+      {
+        "label": "2023 · NS-2023-03-010-2023",
+        "value": "23,375.1 ha"
+      },
+      {
+        "label": "2012 · NS-2012-04-003-2012",
+        "value": "191.3 ha"
+      },
+      {
+        "label": "Area ratio",
+        "value": "122.2 to 1"
+      }
+    ],
+    "record": "https://coolcode.ca/firefootprints/places/shelburne-ns/",
+    "source": "https://cwfis.cfs.nrcan.gc.ca/en/catalogue/results/668421c2-4477-410b-9dd0-aea980c5b4f0",
+    "publisher": "Natural Resources Canada, Canadian Forest Service",
+    "snapshot": "Canadian National Fire Database, 2000–2024 selection checked November 28, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/firefootprints/5648a9aefcd9859a7feb7cd5d92a9faff175aa29/web/data/places.json"
+  }
+]

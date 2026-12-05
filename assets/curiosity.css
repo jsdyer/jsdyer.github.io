@@ -19,7 +19,7 @@
 .cab-after { display:flex; flex-wrap:wrap; gap:.7rem 1.6rem; margin:2rem 0; padding:1rem 0; border-block:1px solid #bcc4b8 }
 .cab-next .cab-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
 .cab-shelf { margin-bottom:2rem }
-.cab-shelf .cab-grid { grid-template-columns:repeat(4,minmax(0,1fr)); gap:.75rem; margin-top:1rem }
+.cab-shelf .cab-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; margin-top:1rem }
 .cab-shelf .cab-copy>span { display:none }
 .cab-shelf .cab-copy,.cab-next .cab-copy { padding:.9rem }
 .cab-shelf strong,.cab-next strong { font-size:1.32rem }

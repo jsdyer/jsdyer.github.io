@@ -15,9 +15,23 @@ def check_curiosity(browser, base):
     try:
         page.goto(start)
         fits()
-        assert page.locator('.cab-card img').evaluate_all('images => images.length === 4 && images.every(i => i.naturalWidth)')
-        for key in ("sunlight", "names", "votes", "lake"):
+        assert page.locator('.cab-card img').evaluate_all('images => images.length >= 6 && images.every(i => i.naturalWidth)')
+        keys = ("exchanges", "broadband", "sunlight", "names", "votes", "lake")
+        for key in keys:
             assert page.locator(f'.cab-card[href="/facts/try/{key}/"]').count() == 1
+        page.goto(start + "broadband/")
+        fits()
+        page.locator("#bb-slider").press("Home")
+        assert page.locator(".bb-lights .lit").count() == 0
+        for i, share in enumerate((80, 88, 92)):
+            if i:
+                page.click("#bb-next")
+            page.click("#bb-check")
+            assert page.locator(".bb-lights .lit").count() == share
+            expect(page.locator("#bb-verdict")).to_contain_text(str(share))
+            fits()
+        page.click("#bb-reset")
+        expect(page.locator("#bb-slider")).to_be_visible()
         page.goto(start + "votes/")
         assert page.locator('#vote-riding option').count() == 343
         page.click('#vote-tie')
@@ -88,6 +102,6 @@ def check_curiosity(browser, base):
                               ('sunlight', '#sun-link'), ('names', '#nw-record')]:
             plain.goto(start + key + '/')
             expect(plain.locator(selector)).to_be_visible()
-            assert plain.locator('.cab-next .cab-card').count() == 3
+            assert plain.locator('.cab-next .cab-card').count() == len(keys) - 1
     finally:
         plain.close()

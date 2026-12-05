@@ -94,7 +94,7 @@ footer a{white-space:nowrap}
   .conversation small{margin-left:0;width:100%}
 }
 
-.cabinet-preview .visual-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cabinet-preview .visual-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cabinet-preview .visual-card{display:block}
 .cabinet-preview .visual-card img{width:100%;height:auto;min-height:0;aspect-ratio:480/176}
 .cabinet-preview .visual-text{display:block;padding:.7rem}

@@ -47,6 +47,11 @@ class FactPagesTest(unittest.TestCase):
         proof = (stage / "facts/samples/index.html").read_text()
         for value in ('id="first-sample"', "Compare the two case counts.", self.record["input"], self.record["source"]):
             self.assertIn(value, proof)
+        schema = json.loads(proof.split('<script type="application/ld+json">')[1].split("</script>")[0])
+        self.assertEqual(schema["mainEntity"]["itemListElement"][0]["url"],
+                         "https://coolcode.ca/facts/samples/#first-sample")
+        self.assertEqual(schema["breadcrumb"]["itemListElement"][-1]["item"],
+                         "https://coolcode.ca/facts/samples/")
         self.assertEqual((stage / "facts/inputs/edition.csv").read_bytes(),
                          (self.root / "facts/inputs/edition.csv").read_bytes())
 
@@ -102,7 +107,12 @@ class FactPagesTest(unittest.TestCase):
         groups = json.JSONDecoder().raw_decode(embedded)[0]["groups"]
         rebuilt = [dict(topic=topic, fact=fact, href=f"/facts/{slug}/#{key}")
                    for slug, (topic, cards) in groups.items() for key, fact in cards]
-        self.assertCountEqual(rebuilt, json.loads(payload))
+        feed = json.loads(payload)
+        self.assertEqual({r["topic"] for r in rebuilt}, {r["topic"] for r in feed})
+        for topic in {r["topic"] for r in feed}:
+            self.assertEqual([r for r in rebuilt if r["topic"] == topic],
+                             [r for r in feed if r["topic"] == topic][:2])
+        self.assertIn("fetch('/facts/discovery.json'", script.read_text())
         rows = {row["permalink"]: row for row in json.loads((stage / "facts/bank.json").read_text())}
         self.assertEqual(len({row["question"] for row in rows.values()}), len(rows))
         for row in rows.values():

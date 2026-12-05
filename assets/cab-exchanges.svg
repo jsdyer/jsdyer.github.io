@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176">
+ <defs>
+  <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#4a6173"/><stop offset="1" stop-color="#243b4c"/></linearGradient>
+  <g id="socket">
+   <rect x="-21" y="-20" width="42" height="40" rx="5" fill="url(#metal)" stroke="#7892a1"/>
+   <circle r="14" fill="#0a1521" stroke="#adbfcc"/>
+   <circle r="9" fill="currentColor"/>
+   <circle r="4" fill="#fff" opacity=".7"/>
+  </g>
+  <g id="rail">
+   <rect x="-46" y="-12" width="92" height="200" rx="8" fill="#1c3041" stroke="#667882"/>
+   <use href="#socket" y="34" color="#7edafa"/>
+   <use href="#socket" y="87" color="#ffb267"/>
+   <use href="#socket" y="140" color="#c4f986"/>
+   <path d="M-34 27h5m-5 7h5m-5 7h5m0 40h-5m0 7h5m-5 7h5m0 39h-5m0 7h5m-5 7h5" stroke="#a5baca"/>
+  </g>
+  <path id="a" d="M78 34C176 34 156 148 273 99S326 34 402 34"/>
+  <path id="b" d="M78 87C133 87 146 41 199 56S271 165 328 125Q375 87 402 87"/>
+  <path id="c" d="M78 140C172 168 160 82 235 86S315 165 402 140"/>
+ </defs>
+ <path fill="#0b1b29" d="M0 0h480v176H0z"/>
+ <path stroke="#1c3345" stroke-dasharray="2 10" stroke-width="176" d="M0 88h480"/>
+ <use href="#rail" x="78"/><use href="#rail" x="402"/>
+ <g fill="none" stroke-linecap="round" stroke-width="10">
+  <use href="#a" stroke="#050f18" stroke-width="16"/><use href="#a" stroke="#7edafa"/>
+  <use href="#b" stroke="#050f18" stroke-width="16"/><use href="#b" stroke="#ffb267"/>
+  <use href="#c" stroke="#050f18" stroke-width="16"/><use href="#c" stroke="#c4f986"/>
+ </g>
+</svg>

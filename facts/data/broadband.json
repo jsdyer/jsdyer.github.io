@@ -1,0 +1,209 @@
+[
+  {
+    "id": "broadband-phone",
+    "topic": "Dial-up and broadband in Canada",
+    "title": "A phone line could carry broadband",
+    "fact": "In 2005, about 59% of Canadian home internet users who connected by telephone line said they had a high-speed connection.",
+    "method": "The two percentages have different bases. The second covers only telephone-line users. DSL could deliver broadband over a telephone line, so counting every phone line as dial-up would overstate dial-up use.",
+    "question": "In 2005, roughly what share of Canadian home internet users on a telephone line reported high-speed access?",
+    "answer": "59%",
+    "options": [
+      "4%",
+      "24%",
+      "59%",
+      "94%"
+    ],
+    "evidence": [
+      {
+        "label": "Home users connecting by telephone line",
+        "value": "44%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2006-08-15.pdf#page=7"
+      },
+      {
+        "label": "Telephone-line users reporting high speed",
+        "value": "About 59%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2006-08-15.pdf#page=7"
+      }
+    ],
+    "record": "https://coolcode.ca/archive-shelf/?pair=2006-08-15.7,2003-09-23.5#reader",
+    "source": "https://www150.statcan.gc.ca/n1/daily-quotidien/060815/dq060815-eng.pdf#page=7",
+    "publisher": "Statistics Canada",
+    "snapshot": "The Daily, 15 August 2006, page 7",
+    "input": "https://coolcode.ca/archive-shelf/issues/the-daily-2006-08-15.pdf#page=7"
+  },
+  {
+    "id": "broadband-coverage",
+    "topic": "Dial-up and broadband in Canada",
+    "title": "Count people, then count communities",
+    "fact": "In July 2003, 86% of Canadians lived in communities with cable or DSL broadband, yet 72% of Canadian communities lacked broadband service.",
+    "method": "A community counts once in the second figure regardless of its size. The first figure counts residents of served communities. It does not measure subscriptions or service at every address.",
+    "question": "In July 2003, what share of Canadian communities still lacked broadband according to Statistics Canada?",
+    "answer": "72%",
+    "options": [
+      "14%",
+      "28%",
+      "50%",
+      "72%"
+    ],
+    "evidence": [
+      {
+        "label": "Population in communities with cable or DSL broadband",
+        "value": "86%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+      },
+      {
+        "label": "Communities without broadband",
+        "value": "72%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+      }
+    ],
+    "record": "https://coolcode.ca/archive-shelf/?pair=2003-09-23.5,2010-05-10.3#reader",
+    "source": "https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2003-9-23-eng.pdf#page=5",
+    "publisher": "Statistics Canada",
+    "snapshot": "The Daily, 23 September 2003, page 5",
+    "input": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+  },
+  {
+    "id": "broadband-coasts",
+    "topic": "Dial-up and broadband in Canada",
+    "title": "Broadband on two coasts",
+    "fact": "In a 2003 Statistics Canada report, 61% of regular home internet households in BC used broadband, compared with 39% in Atlantic Canada.",
+    "method": "Subtract 39 from 61. Both rates cover households that regularly used the internet at home. Atlantic Canada combines provinces. The year in the finding is the publication year.",
+    "question": "How wide was the BC–Atlantic broadband gap among regular home internet households in the September 2003 report?",
+    "answer": "22 percentage points",
+    "options": [
+      "8 percentage points",
+      "12 percentage points",
+      "22 percentage points",
+      "39 percentage points"
+    ],
+    "evidence": [
+      {
+        "label": "British Columbia",
+        "value": "61%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+      },
+      {
+        "label": "Atlantic provinces",
+        "value": "39%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+      }
+    ],
+    "record": "https://coolcode.ca/archive-shelf/?pair=2003-09-23.5,2006-08-15.7#reader",
+    "source": "https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2003-9-23-eng.pdf#page=5",
+    "publisher": "Statistics Canada",
+    "snapshot": "The Daily, 23 September 2003, page 5",
+    "input": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+  },
+  {
+    "id": "broadband-firms",
+    "topic": "Dial-up and broadband in Canada",
+    "title": "High-speed access by firm size",
+    "fact": "In 2002, about 84% of large Canadian firms using the internet had high-speed access. Among small firms using the internet, the share was 56%.",
+    "method": "Compare the three firm sizes in the private-sector results. Each share uses internet-connected firms in that size group as its base.",
+    "question": "What share of medium-sized Canadian firms using the internet had high-speed access in 2002?",
+    "answer": "71%",
+    "options": [
+      "34%",
+      "56%",
+      "71%",
+      "84%"
+    ],
+    "evidence": [
+      {
+        "label": "Large firms",
+        "value": "About 84%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+      },
+      {
+        "label": "Medium-sized firms",
+        "value": "71%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+      },
+      {
+        "label": "Small firms",
+        "value": "56%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+      }
+    ],
+    "record": "https://coolcode.ca/archive-shelf/?pair=2003-09-23.5,2008-06-12.4#reader",
+    "source": "https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2003-9-23-eng.pdf#page=5",
+    "publisher": "Statistics Canada",
+    "snapshot": "The Daily, 23 September 2003, page 5",
+    "input": "https://coolcode.ca/archive-shelf/issues/the-daily-2003-09-23.pdf#page=5"
+  },
+  {
+    "id": "broadband-home",
+    "topic": "Dial-up and broadband in Canada",
+    "title": "Nine in ten by 2009",
+    "fact": "Among Canadian home internet users, the share using high speed reached 92% in 2009, up from 88% in 2007.",
+    "method": "The 2008 and 2010 reports both give the same 2007 figure. Both surveys covered people aged 16 or older. The 2005 comparison in the 2008 report covered ages 18 and up.",
+    "question": "In 2009, what share of Canadian home internet users had a high-speed connection?",
+    "answer": "92%",
+    "options": [
+      "72%",
+      "80%",
+      "88%",
+      "92%"
+    ],
+    "evidence": [
+      {
+        "label": "2005, ages 18 and up",
+        "value": "80%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2008-06-12.pdf#page=4"
+      },
+      {
+        "label": "2007, ages 16 and up",
+        "value": "88%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2008-06-12.pdf#page=4"
+      },
+      {
+        "label": "2009, ages 16 and up",
+        "value": "92%",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2010-05-10.pdf#page=3"
+      }
+    ],
+    "record": "https://coolcode.ca/archive-shelf/?pair=2010-05-10.3,2008-06-12.4#reader",
+    "source": "https://www150.statcan.gc.ca/n1/daily-quotidien/100510/dq100510-eng.pdf#page=3",
+    "publisher": "Statistics Canada",
+    "snapshot": "The Daily, 10 May 2010, page 3",
+    "input": "https://coolcode.ca/archive-shelf/issues/the-daily-2010-05-10.pdf#page=3"
+  },
+  {
+    "id": "broadband-towns",
+    "topic": "Dial-up and broadband in Canada",
+    "title": "Where high speed was still out of reach",
+    "fact": "In 2009, 94% of Canadian home internet users in communities of at least 10,000 people used high speed, compared with 84% in smaller communities.",
+    "method": "Compare users in the two population groups. The availability question covers only home users in smaller communities who lacked high speed. It asks about cable or telephone service.",
+    "question": "In 2009, what share of home internet users without high speed in smaller Canadian communities said high-speed cable or telephone service was unavailable?",
+    "answer": "50%",
+    "options": [
+      "8%",
+      "16%",
+      "50%",
+      "84%"
+    ],
+    "evidence": [
+      {
+        "label": "At least 10,000 residents",
+        "value": "94% used high speed",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2010-05-10.pdf#page=3"
+      },
+      {
+        "label": "Fewer than 10,000 residents",
+        "value": "84% used high speed",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2010-05-10.pdf#page=3"
+      },
+      {
+        "label": "Smaller communities, home users without high speed",
+        "value": "50% reported neither service available",
+        "url": "https://coolcode.ca/archive-shelf/issues/the-daily-2010-05-10.pdf#page=3"
+      }
+    ],
+    "record": "https://coolcode.ca/archive-shelf/?pair=2010-05-10.3,2003-09-23.5#reader",
+    "source": "https://www150.statcan.gc.ca/n1/daily-quotidien/100510/dq100510-eng.pdf#page=3",
+    "publisher": "Statistics Canada",
+    "snapshot": "The Daily, 10 May 2010, page 3",
+    "input": "https://coolcode.ca/archive-shelf/issues/the-daily-2010-05-10.pdf#page=3"
+  }
+]

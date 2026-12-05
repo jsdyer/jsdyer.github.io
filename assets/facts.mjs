@@ -82,7 +82,7 @@ function setUpLibrarySearch(section) {
     if (!words.length) return;
     try {
       index ??= (await getBank()).map(row => ({
-        row, text: normalise([row.toolName, row.topic, row.title, row.fact, row.publisher].join(' ')),
+        row, text: normalise([row.toolName, row.topic, row.title, row.fact, row.publisher, row.question, ...row.evidence.map(e => e.label)].join(' ')),
       }));
     } catch {
       if (current === revision) count.textContent = 'Search is unavailable. Browse by subject below.';
@@ -123,6 +123,33 @@ function setUpSearch(search) {
     count.textContent = visible + ' of ' + cards.length + ' facts';
     byId('fact-empty').hidden = visible > 0;
   };
+  // Copy the permanent evidence URL without carrying over a search or tracking query.
+  for (const {node} of cards) {
+    const link = node.querySelector('h3 a');
+    const url = new URL(link.href);
+    url.search = '';
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'copy-fact';
+    copy.textContent = 'Copy fact link';
+    copy.setAttribute('aria-label', 'Copy fact link for ' + link.textContent);
+    const result = document.createElement('span');
+    result.setAttribute('role', 'status');
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(url.href);
+        result.textContent = 'Link copied';
+      } catch {
+        const field = document.createElement('input');
+        field.readOnly = true;
+        field.setAttribute('aria-label', 'Select and copy this fact link');
+        field.value = url.href;
+        result.replaceChildren(field);
+        field.select();
+      }
+    };
+    node.querySelector('.proof-links').append(copy, result);
+  }
   function openLinkedFact() {
     const target = document.getElementById(location.hash.slice(1));
     if (!target?.matches('[data-fact-card]')) return;

@@ -1,0 +1,196 @@
+[
+  {
+    "id": "export-markets-algeria",
+    "topic": "Canadian export destinations",
+    "title": "A narrow lead for Algeria",
+    "fact": "Algeria edged out the US by $586,108 as the top destination for Saskatchewan wheat and meslin exports by value from January to September 2026.",
+    "method": "Subtract the US total from Algeria’s for HS 1001, wheat and meslin, over those nine months. Sum monthly domestic exports by last known destination, in current Canadian dollars. Re-exports are excluded. Rankings use value, so a higher rank need not mean a larger shipment volume.",
+    "question": "Which destination narrowly led the US for Saskatchewan wheat and meslin exports by value from January through September 2026?",
+    "answer": "Algeria",
+    "options": [
+      "Algeria",
+      "Japan",
+      "Indonesia",
+      "China"
+    ],
+    "evidence": [
+      {
+        "label": "Algeria",
+        "value": "$367,384,870 (8.7%)"
+      },
+      {
+        "label": "United States",
+        "value": "$366,798,762 (8.7%)"
+      },
+      {
+        "label": "Indonesia",
+        "value": "$312,490,427 (7.4%)"
+      },
+      {
+        "label": "All destinations",
+        "value": "$4,211,350,850"
+      },
+      {
+        "label": "Difference",
+        "value": "$586,108"
+      }
+    ],
+    "record": "https://coolcode.ca/exportneighbours/?province=SK&product=wheat&mode=ytd&month=202609&destination=DZ",
+    "source": "https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde",
+    "publisher": "Statistics Canada",
+    "snapshot": "Canadian International Merchandise Trade, domestic exports retrieved December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/exportneighbours/904a03a9e0ca59015e5e59b33b048cd27a0156e9/data/exports.csv.gz"
+  },
+  {
+    "id": "export-markets-maple",
+    "topic": "Canadian export destinations",
+    "title": "Where Quebec maple products went after the US",
+    "fact": "Quebec exported $61.5 million in maple sugar and syrup to Germany in 2025. Only the US ranked higher by value.",
+    "method": "Use the joint category for maple sugar and maple syrup, HS 170220, across all twelve months. Sum monthly domestic exports by last known destination, in current Canadian dollars. Re-exports are excluded. Rankings use value, so a higher rank need not mean a larger shipment volume.",
+    "question": "Which country ranked second by value for Quebec maple sugar and syrup exports in 2025?",
+    "answer": "Germany",
+    "options": [
+      "France",
+      "Germany",
+      "United Kingdom",
+      "Japan"
+    ],
+    "evidence": [
+      {
+        "label": "United States",
+        "value": "$536,187,277 (64.3%)"
+      },
+      {
+        "label": "Germany",
+        "value": "$61,476,275 (7.4%)"
+      },
+      {
+        "label": "United Kingdom",
+        "value": "$41,111,267 (4.9%)"
+      },
+      {
+        "label": "All destinations",
+        "value": "$833,575,952"
+      }
+    ],
+    "record": "https://coolcode.ca/exportneighbours/?province=QC&product=hs170220&mode=ytd&month=202512&destination=DE",
+    "source": "https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde",
+    "publisher": "Statistics Canada",
+    "snapshot": "Canadian International Merchandise Trade, domestic exports retrieved December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/exportneighbours/904a03a9e0ca59015e5e59b33b048cd27a0156e9/data/exports.csv.gz"
+  },
+  {
+    "id": "export-markets-potatoes",
+    "topic": "Canadian export destinations",
+    "title": "An Island potato route to the Caribbean",
+    "fact": "P.E.I. exported $7.1 million in fresh or chilled potatoes to Trinidad and Tobago in 2025, its second-largest market by value.",
+    "method": "Use HS 0701, fresh or chilled potatoes including seed potatoes. Frozen fries fall outside this category. Sum monthly domestic exports by last known destination, in current Canadian dollars. Re-exports are excluded. Rankings use value, so a higher rank need not mean a larger shipment volume.",
+    "question": "Which Caribbean destination ranked second worldwide for P.E.I.’s fresh or chilled potato exports by value in 2025?",
+    "answer": "Trinidad and Tobago",
+    "options": [
+      "Barbados",
+      "Jamaica",
+      "Cuba",
+      "Trinidad and Tobago"
+    ],
+    "evidence": [
+      {
+        "label": "United States",
+        "value": "$162,240,286 (85.9%)"
+      },
+      {
+        "label": "Trinidad and Tobago",
+        "value": "$7,080,744 (3.7%)"
+      },
+      {
+        "label": "Indonesia",
+        "value": "$4,926,434 (2.6%)"
+      },
+      {
+        "label": "All destinations",
+        "value": "$188,974,652"
+      }
+    ],
+    "record": "https://coolcode.ca/exportneighbours/?province=PE&product=hs0701&mode=ytd&month=202512&destination=TT",
+    "source": "https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde",
+    "publisher": "Statistics Canada",
+    "snapshot": "Canadian International Merchandise Trade, domestic exports retrieved December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/exportneighbours/904a03a9e0ca59015e5e59b33b048cd27a0156e9/data/exports.csv.gz"
+  },
+  {
+    "id": "export-markets-lumber",
+    "topic": "Canadian export destinations",
+    "title": "Japan’s share of B.C. softwood exports",
+    "fact": "Japan accounted for 9.8% of B.C.’s 2025 softwood lumber export value in the five selected customs codes, ahead of China.",
+    "method": "Divide Japan’s value by all destinations for HS 440711, 440712, 440713, 440714 and 440719 combined. Sum monthly domestic exports by last known destination, in current Canadian dollars. Re-exports are excluded. Rankings use value, so a higher rank need not mean a larger shipment volume.",
+    "question": "Which destination accounted for just under a tenth of B.C.’s selected softwood lumber export value in 2025?",
+    "answer": "Japan",
+    "options": [
+      "Japan",
+      "China",
+      "United States",
+      "South Korea"
+    ],
+    "evidence": [
+      {
+        "label": "United States",
+        "value": "$2,892,803,728 (70.5%)"
+      },
+      {
+        "label": "Japan",
+        "value": "$400,597,855 (9.8%)"
+      },
+      {
+        "label": "China",
+        "value": "$279,074,685 (6.8%)"
+      },
+      {
+        "label": "All destinations",
+        "value": "$4,102,068,515"
+      }
+    ],
+    "record": "https://coolcode.ca/exportneighbours/?province=BC&product=softwood&mode=ytd&month=202512&destination=JP",
+    "source": "https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde",
+    "publisher": "Statistics Canada",
+    "snapshot": "Canadian International Merchandise Trade, domestic exports retrieved December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/exportneighbours/904a03a9e0ca59015e5e59b33b048cd27a0156e9/data/exports.csv.gz"
+  },
+  {
+    "id": "export-markets-lobster",
+    "topic": "Canadian export destinations",
+    "title": "Two destinations for Nova Scotia lobster",
+    "fact": "The US and China together accounted for 72.7% of Nova Scotia’s 2025 export value for live, fresh or chilled lobster.",
+    "method": "Add the two destination values before dividing by all destinations for HS 030632. This excludes frozen lobster, rock lobster and crawfish. Sum monthly domestic exports by last known destination, in current Canadian dollars. Re-exports are excluded. Rankings use value, so a higher rank need not mean a larger shipment volume.",
+    "question": "Roughly what share of Nova Scotia’s live, fresh or chilled lobster export value went to the US and China together in 2025?",
+    "answer": "73%",
+    "options": [
+      "73%",
+      "42%",
+      "31%",
+      "95%"
+    ],
+    "evidence": [
+      {
+        "label": "United States",
+        "value": "$367,700,344 (41.9%)"
+      },
+      {
+        "label": "China",
+        "value": "$270,201,554 (30.8%)"
+      },
+      {
+        "label": "South Korea",
+        "value": "$39,394,760 (4.5%)"
+      },
+      {
+        "label": "All destinations",
+        "value": "$877,090,990"
+      }
+    ],
+    "record": "https://coolcode.ca/exportneighbours/?province=NS&product=lobster&mode=ytd&month=202512&destination=CN",
+    "source": "https://open.canada.ca/data/en/dataset/2909a648-5753-4924-878a-b069392d9cde",
+    "publisher": "Statistics Canada",
+    "snapshot": "Canadian International Merchandise Trade, domestic exports retrieved December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/exportneighbours/904a03a9e0ca59015e5e59b33b048cd27a0156e9/data/exports.csv.gz"
+  }
+]
