@@ -1566,7 +1566,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Reviewed six-month snapshots from the CRTC Spam Reporting Centre and CASL enforcement reports.",
+      "detail": "Reviewed six-month CRTC snapshots with a monthly check for the latest report. New figures are reviewed before entering the comparison.",
       "probes": [
         {
           "label": "Sources reviewed",
@@ -1583,8 +1583,17 @@
           },
           "value": "2026-11-22",
           "count": 12
+        },
+        {
+          "label": "Official CRTC report checked",
+          "url": "https://coolcode.ca/abusepulse/data/source-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-05"
         }
-      ]
+      ],
+      "cadence": "Monthly"
     },
     "readme": {
       "note": "Choose one of 12 reporting periods to inspect online-form message channels, SMS spam types, ranked scam categories and published enforcement measures. Compare half-years by intake, weekly average, notices to produce or preservation demands. Download a long-form CSV with original category labels, units, qualifiers and official source links. The records panel links to an existing ISED release summary and identifies the missing monthly phishing counts and category definitions for a focused CRTC request."
@@ -22834,8 +22843,18 @@
           },
           "value": "2026-12-02",
           "count": 22466
+        },
+        {
+          "label": "Official grain deliveries checked",
+          "url": "https://coolcode.ca/prairiegrain/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-05 02:31 UTC"
         }
-      ]
+      ],
+      "cadence": "Monthly"
     },
     "readme": {
       "note": "Choose two stations, then change the crop year or isolate a crop. Switch the grain bins from tonnes to shares to compare the crop mix at differently sized shipping points. Select a year in the history chart to inspect its records. The address preserves the comparison. Curated station pages include a table and source links that work without JavaScript."
@@ -22884,7 +22903,7 @@
       "detail": "Fisheries and Oceans Canada publishes historical Pacific herring spawn records by location, herring season and survey method.",
       "probes": [
         {
-          "label": "Data retrieved",
+          "label": "DFO spawn index retrieved",
           "url": "https://coolcode.ca/herringshore/data/status.json",
           "path": [
             "retrieved_at"
@@ -22895,10 +22914,11 @@
             ],
             "unit": "spawn records"
           },
-          "value": "2026-12-02",
+          "value": "2026-12-05",
           "count": 31460
         }
-      ]
+      ],
+      "cadence": "Quarterly"
     },
     "result_directory": {
       "path": "places/",
@@ -22968,6 +22988,15 @@
           },
           "value": "1970-07-06–2023-08-07",
           "count": 9437
+        },
+        {
+          "label": "DFO tow archive checked",
+          "url": "https://coolcode.ca/trawldeck/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-05 02:35 UTC"
         }
       ]
     },
@@ -22976,7 +23005,7 @@
       "title": "Maritimes survey tow logs"
     },
     "readme": {
-      "note": "Choose a summer and a fish or invertebrate to map tows with a corresponding catch entry. Click a start point or choose a mission and set from the tow list to inspect weights and surface and bottom temperatures. The 1970–2023 archive includes published zeros, missing measurements and some fractional piece counts."
+      "note": "Choose a summer and a fish or invertebrate to map tows with a corresponding catch entry. Click a start point or choose a mission and set from the tow list to inspect weights and surface and bottom temperatures. The archive includes published zeros, missing measurements and some fractional piece counts."
     },
     "sync_manifest": true,
     "task_label": "Explore Scotian Shelf survey tows and their catches",
@@ -23031,8 +23060,17 @@
           },
           "value": "2025-08-31",
           "count": 516
+        },
+        {
+          "label": "GNWT Infrastructure reference link checked",
+          "url": "https://coolcode.ca/winterroadcalendar/data/reference-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-05"
         }
-      ]
+      ],
+      "cadence": "Monthly link checks for the GNWT PDF reference. Historical workbook imported after review."
     },
     "readme": {
       "note": "Compare routes in one winter, or read one crossing across winters. Each route guide lists the original dates and flags missing or inconsistent records."

@@ -1,8 +1,4 @@
 {
-  "abusepulse": {
-    "status": "unscheduled",
-    "reason": "The CRTC publishes recurring six-month statistics. The tool manually transcribes selected reporting periods."
-  },
   "arttimeline": {
     "status": "curated",
     "reason": "Museum APIs search live. Introductory collections and Montréal selections require review of image rights and captions."
@@ -59,10 +55,6 @@
     "status": "curated",
     "reason": "Archive captures search live. Selected Canadian redirect histories require editorial review."
   },
-  "herringshore": {
-    "status": "unscheduled",
-    "reason": "DFO publishes numbered annual Pacific herring spawn editions. The importer requires a reviewed English resource URL and edition."
-  },
   "labelcompare": {
     "status": "live",
     "reason": "Open Food Facts barcode checks run on demand. Starter labels are dated examples and private comparisons use local data."
@@ -96,16 +88,12 @@
     "reason": "Two DOI-linked historical instrument deployments use explicit observation windows selected for comparison."
   },
   "phishintel": {
-    "status": "unscheduled",
-    "reason": "The publication list is curated. The Cyber Centre’s cumulative quarterly study observations also need a checked update path."
+    "status": "curated",
+    "reason": "Advisories are selected and reviewed. Figure 7 of the Cyber Centre’s ITSM.30.031 study covers a fixed period from Q1 2023 to Q2 2025."
   },
   "platesolvelab": {
     "status": "live",
     "reason": "The examples are dated receipts. Visitors can import their own or submit an explicit live solve."
-  },
-  "prairiegrain": {
-    "status": "unscheduled",
-    "reason": "The Canadian Grain Commission republishes historical deliveries with annual editions. Import currently requires selecting an edition and CSV."
   },
   "pwncheck-kanon": {
     "status": "live",
@@ -146,14 +134,6 @@
   "translationdesk": {
     "status": "live",
     "reason": "Translation uses an on-device model or the server selected by the visitor."
-  },
-  "trawldeck": {
-    "status": "unscheduled",
-    "reason": "The importer validates a DFO research-vessel archive manually when DFO supplies a new edition."
-  },
-  "winterroadcalendar": {
-    "status": "unscheduled",
-    "reason": "The NWT Bureau of Statistics republishes the historical workbook. Import currently requires the reviewed workbook and issue metadata."
   },
   "wordweave": {
     "status": "live",

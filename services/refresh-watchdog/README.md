@@ -481,11 +481,22 @@ sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 mu
 | Tool | UTC schedule | What the check records |
 | --- | --- | --- |
 | Plant Atlas | Day 6 at 08:17 | The check date for GeoNames, VASCAN and the NRCan sample points. The VASCAN edition has its own date. |
+| Winter Road Calendar | Day 7 at 09:29 | Checks the link to the current GNWT Infrastructure historical PDF. The Bureau of Statistics workbook retains its own edition and is imported after review. |
 | Sightlines | Day 7 at 12:23 | The retrieval date of the validated municipal map bundle. |
 | Lock Profile | Day 9 at 13:19 | The retrieval date of Parks Canada's validated Trent–Severn Waterway chart. |
+| Herring Shore | Day 9 of March, June, September and December at 12:29 | The retrieval date of the validated DFO spawn index. The source edition and last herring season have separate fields. |
+| Trawl Deck | Day 10 of January, April, July and October at 15:23 | The check time of the validated DFO tow archive, with separate dates for retrieval and the last observation. |
+| AbusePulse | Day 11 at 10:29 | Discovery of the newest published CRTC report. The chart’s figures are reviewed and transcribed manually. |
 | Same Flight | Day 12 at 11:43 | The time the quarterly CTA export was checked. The saved export has a separate retrieval date. |
 | Public Art Atlas | Day 16 at 10:19 | The time all ten municipal catalogues and Vancouver’s artist register were checked. |
+| Prairie Grain | Day 18 at 09:23 | The time the Grain Commission publication and annual deliveries CSV passed validation. The annual edition has its own label. |
 | Rail Crossings | Day 20 at 09:39 | The time Transport Canada's inventory was checked. The inventory edition remains visible separately. |
 | Violation Sheet | Wednesday at 15:17 | The time the collection checked the eight Statistics Canada tables for a new edition or published correction. |
 
 These registry changes use the installed service's existing download and probe support. If the GitHub App uses selected repositories, give it access to the projects in the table. Confirm the next VPS report lists these workflows without an access error. The catalogue audit checks [the recorded project datasets outside scheduled monitoring](../../data/operations/unscheduled-sources.json) for additions or obsolete entries.
+
+The Winter Road Calendar's Bureau of Statistics catalogue and source workbook returned HTTP 503 during this review. The independent, reachable Infrastructure reference includes the 2025–26 season. The calendar's workbook edition still ends in 2024–25.
+
+AbusePulse's initial GitHub Actions source check and retry received HTTP 403 from the CRTC. An independent retrieval succeeded and confirmed the report through March 31, 2026. The watchdog can report the hosted failures while the site keeps the verified link and existing figures.
+
+Prairie Grain's hosted runs timed out on both the Canada.ca publication index and the Canadian Grain Commission's alternate index. Independent checks matched both official publications to the saved 2024–25 CSV. The live tool retains that edition and its verified check date until another check succeeds.

@@ -4525,5 +4525,85 @@
     "collection_steps": [
       "Refresh plant, place and zone sources"
     ]
+  },
+  "jsdyer/abusepulse/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/abusepulse/data/source-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "date",
+        "label": "Official CRTC report checked",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Check the official CRTC report"
+    ]
+  },
+  "jsdyer/prairiegrain/refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/prairiegrain/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Official grain deliveries checked",
+        "max_age_seconds": 3456000
+      }
+    ],
+    "collection_steps": [
+      "Check the Canadian Grain Commission publication"
+    ]
+  },
+  "jsdyer/herringshore/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/herringshore/data/status.json",
+        "json_path": [
+          "retrieved_at"
+        ],
+        "precision": "date",
+        "label": "DFO spawn index retrieved",
+        "max_age_seconds": 9072000
+      }
+    ],
+    "collection_steps": [
+      "Discover and validate the DFO spawn index"
+    ]
+  },
+  "jsdyer/trawldeck/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/trawldeck/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "DFO tow archive checked",
+        "max_age_seconds": 9072000
+      }
+    ],
+    "collection_steps": [
+      "Retrieve and validate the DFO tow archive"
+    ]
+  },
+  "jsdyer/winterroadcalendar/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/winterroadcalendar/data/reference-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "date",
+        "label": "GNWT Infrastructure reference link checked",
+        "max_age_seconds": 3628800
+      }
+    ],
+    "collection_steps": [
+      "Check GNWT Infrastructure reference link"
+    ]
   }
 }

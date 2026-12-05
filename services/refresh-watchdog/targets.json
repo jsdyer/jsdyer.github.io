@@ -4,6 +4,29 @@
   "max_dispatches_per_pass": 10,
   "targets": [
     {
+      "repo": "jsdyer/abusepulse",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "29 10 11 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/abusepulse/data/source-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "date",
+          "label": "Official CRTC report checked",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Check the official CRTC report"
+      ]
+    },
+    {
       "repo": "jsdyer/accessreceipt",
       "branch": "main",
       "workflow": "pages.yml",
@@ -2739,6 +2762,31 @@
       ]
     },
     {
+      "repo": "jsdyer/herringshore",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "29 12 9 3,6,9,12 *"
+      ],
+      "inputs": {
+        "refresh": "true"
+      },
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/herringshore/data/status.json",
+          "json_path": [
+            "retrieved_at"
+          ],
+          "precision": "date",
+          "label": "DFO spawn index retrieved",
+          "max_age_seconds": 9072000
+        }
+      ],
+      "collection_steps": [
+        "Discover and validate the DFO spawn index"
+      ]
+    },
+    {
       "repo": "jsdyer/hiddenwater",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -4549,6 +4597,29 @@
       ]
     },
     {
+      "repo": "jsdyer/prairiegrain",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "23 9 18 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/prairiegrain/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Official grain deliveries checked",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Check the Canadian Grain Commission publication"
+      ]
+    },
+    {
       "repo": "jsdyer/prefixdiary",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -6261,6 +6332,31 @@
       ]
     },
     {
+      "repo": "jsdyer/trawldeck",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 15 10 1,4,7,10 *"
+      ],
+      "inputs": {
+        "refresh": "true"
+      },
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/trawldeck/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "DFO tow archive checked",
+          "max_age_seconds": 9072000
+        }
+      ],
+      "collection_steps": [
+        "Retrieve and validate the DFO tow archive"
+      ]
+    },
+    {
       "repo": "jsdyer/tripbrief",
       "branch": "main",
       "workflow": "entry-check.yml",
@@ -6554,6 +6650,29 @@
       ],
       "collection_steps": [
         "Run python3 scripts/refresh.py"
+      ]
+    },
+    {
+      "repo": "jsdyer/winterroadcalendar",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "29 9 7 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/winterroadcalendar/data/reference-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "date",
+          "label": "GNWT Infrastructure reference link checked",
+          "max_age_seconds": 3628800
+        }
+      ],
+      "collection_steps": [
+        "Check GNWT Infrastructure reference link"
       ]
     },
     {
