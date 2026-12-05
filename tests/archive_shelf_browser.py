@@ -10,6 +10,16 @@ def check_archive_shelf(browser, base, screenshots):
     page.goto(base + "/archive-shelf/")
     issue_count = page.evaluate("archiveIssues.length")
     assert issue_count > 9 and page.locator(".issue-list li").count() == issue_count
+    page.locator("#browse").click()
+    page.locator("#year").select_option("2001")
+    assert page.locator(".issue-list li:visible").count() == 1
+    page.get_by_role("button", name="Read pages from 26 July 2001").click()
+    assert "issue=2001-07-26" in page.url and "#issues" not in page.url
+    assert page.evaluate("document.activeElement.id") == "summary"
+    page.reload()
+    assert page.locator("#issue").input_value() == "2001-07-26"
+    page.go_back()
+    assert page.locator("#issues").is_visible()
     page.goto(base + "/archive-shelf/records/reading-room/#home")
     assert page.locator(".reading .compare").count() == 8
     page.locator("#home .compare").click()

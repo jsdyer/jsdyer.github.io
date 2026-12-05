@@ -11,10 +11,10 @@
   <meta property="og:url" content="https://coolcode.ca/archive-shelf/">
   <meta property="og:description" content="Search selected issues of The Daily from 2001 to 2013 and compare Canadian census, employment, price and internet reports by page.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian Statistics Archive Search", "alternateName": "Archive Shelf", "url": "https://coolcode.ca/archive-shelf/", "description": "Search selected issues of The Daily from 2001 to 2013 and compare Canadian census, employment, price and internet reports by page.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="shelf.css?v=20261204">
+  <link rel="icon" href="./shelf.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shelf.css?v=20261205">
   <script src="archive-pages.js?v=20261204" defer></script>
-  <script src="shelf.js?v=20261204" defer></script>
+  <script src="shelf.js?v=20261205" defer></script>
 <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body>
   <a class="skip" href="#main">Skip to search</a>
@@ -26,7 +26,7 @@
     <div class="hero"><div class="wrap hero-grid">
       <div class="intro">
         <a class="back" href="../#projects">← Project directory</a>
-        <h1>Archive <span>Shelf</span></h1>
+        <h1><img src="shelf.svg" width="72" height="72" alt="">Archive <span>Shelf</span></h1>
         <p>What did the numbers look like at the time? Search 295 pages of Statistics Canada’s <cite>The Daily</cite>, from the shift away from dial-up to the jobs lost in January 2009.</p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
       </div>
@@ -40,6 +40,9 @@
       <section aria-labelledby="search-title">
         <h2 id="search-title">Search the archive</h2>
         <form id="search-form" role="search" hidden>
+          <label for="query">Word or phrase</label>
+          <div class="search-row"><input id="query" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. broadband" maxlength="200"><button type="submit">Search</button></div>
+          <div class="examples" id="examples" aria-label="Example searches"><span>Try</span><button type="button" data-term="dial-up">dial-up</button><button type="button" data-term="broadband">broadband</button><button type="button" data-term="online shopping">online shopping</button><button type="button" data-term="gasoline">gasoline</button><button type="button" data-term="commuters">commuters</button><button type="button" data-term="shelter costs">shelter costs</button></div>
           <div class="filters">
             <label>Collection<select id="collection"><option value="public">The Daily · Statistics Canada</option><option value="local">Your files · this tab</option></select></label>
             <label id="topic-filter">Main topic<select id="subject"><option value="">All topics</option></select></label>
@@ -53,9 +56,6 @@
             <p id="import-status" role="status"></p>
             <button type="button" id="forget" class="reset" hidden>Remove all files</button>
           </div>
-          <label for="query">Word or phrase</label>
-          <div class="search-row"><input id="query" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. broadband" maxlength="200"><button type="submit">Search</button></div>
-          <div class="examples" id="examples" aria-label="Example searches"><span>Try</span><button type="button" data-term="dial-up">dial-up</button><button type="button" data-term="broadband">broadband</button><button type="button" data-term="online shopping">online shopping</button><button type="button" data-term="gasoline">gasoline</button><button type="button" data-term="commuters">commuters</button><button type="button" data-term="shelter costs">shelter costs</button></div>
         </form>
         <section id="discover">
           <h3>Start with a question</h3>
@@ -76,7 +76,7 @@
         <button class="reset" id="open-pair" type="button" hidden>Compare any two pages</button>
         <noscript><p>Browse the complete issues below. Each PDF contains searchable text.</p></noscript>
         <div id="result-panel" hidden>
-          <div class="results-head"><h3 id="summary" aria-live="polite" aria-atomic="true"></h3><button class="reset" id="clear" type="button" hidden>Clear search</button></div>
+          <div class="results-head"><h3 id="summary" tabindex="-1" aria-live="polite" aria-atomic="true"></h3><button class="reset" id="clear" type="button" hidden>Clear search</button></div>
           <p id="scope-note"></p>
           <div id="distribution"></div>
           <ol class="results" id="results"></ol>
@@ -85,6 +85,10 @@
         <section id="issues" aria-labelledby="issues-heading">
           <h3 id="issues-heading">Original issues</h3>
           <p>Each issue contains several releases. Topic filters select whole issues by their main subjects. Search all topics to catch passing mentions. Dates are publication dates. The quantities often refer to an earlier month or census.</p>
+          <div id="year-picker" hidden>
+            <label>Publication year <select id="year"><option value="">All years</option></select></label>
+            <span id="issue-count" role="status"></span>
+          </div>
           <ul class="issue-list">
 <!-- issue list -->
 <li><div><strong>26 July 2001</strong><span>Household internet use in 2000</span></div><div><a href="issues/the-daily-2001-07-26.pdf">PDF · 11 pages</a> <a href="https://publications.gc.ca/collections/collection_2017/statcan/11-001/CS11-001-2001-7-26-eng.pdf">Government archive</a></div></li>

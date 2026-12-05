@@ -282,7 +282,7 @@ function updateAddress() {
     if (isPublic && value) url.searchParams.set(name, value);
     else url.searchParams.delete(name);
   }
-  if ((!pair.length && url.hash === '#reader') || (!isPublic && url.hash)) url.hash='';
+  if ((url.hash === '#issues' && byId('issues').hidden) || (!pair.length && url.hash === '#reader') || (!isPublic && url.hash)) url.hash='';
   if (url.href !== location.href) history.pushState(null, '', url);
 }
 
@@ -317,11 +317,46 @@ byId('clear').addEventListener('click', () => {
   search('');
   query.focus();
 });
-byId('browse').addEventListener('click', () => {
+// Enhance the static PDF list so the originals remain available without JavaScript.
+const year = byId('year');
+const originals = [...document.querySelectorAll('.issue-list li')];
+function filterYear() {
+  let count = 0;
+  for (const row of originals) {
+    row.hidden = !!year.value && row.dataset.year !== year.value;
+    if (!row.hidden) count++;
+  }
+  byId('issue-count').textContent = count + (count === 1 ? ' issue' : ' issues');
+}
+function openOriginal(date) {
   collection.value = 'public';
-  subject.value = ''; scopeIssues(); pair = [];
-  issue.value = '';
+  subject.value = '';
+  scopeIssues();
+  pair = [];
+  issue.value = date;
   search('');
+}
+for (const row of originals) {
+  const date = row.querySelector('a').href.match(/the-daily-([0-9-]+)\.pdf$/)[1];
+  row.dataset.year = date.slice(0, 4);
+  const button = el('button', 'Read pages');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Read pages from ' + row.querySelector('strong').textContent);
+  button.onclick = () => {
+    openOriginal(date);
+    byId('summary').focus();
+    byId('summary').scrollIntoView({block:'start'});
+  };
+  row.lastElementChild.prepend(button);
+}
+for (const y of new Set(originals.map(row => row.dataset.year))) year.add(new Option(y, y));
+year.onchange = filterYear;
+filterYear();
+byId('year-picker').hidden = false;
+byId('browse').addEventListener('click', () => {
+  year.value = '';
+  filterYear();
+  openOriginal('');
 });
 byId('more').addEventListener('click', () => {
   const firstNew = displayed;
