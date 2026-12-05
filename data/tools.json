@@ -4986,7 +4986,7 @@
   {
     "id": "screenradar",
     "title": "Screen Radar",
-    "description": "Find TV and Canadian films, discover actors born near a town, and save a watchlist.",
+    "description": "Find TV and Canadian films, browse actors by birthplace and Wikimedia coverage, and save a watchlist.",
     "category": "media",
     "tags": [
       "tv",
@@ -5009,7 +5009,7 @@
       "detail": "TVmaze searches, selected Wikidata films, live Wikidata birthplaces and optional TMDb credits."
     },
     "readme": {
-      "note": "Search TVmaze, filter the Canadian film shelf, or choose **Actors by birthplace** to find people born near a town and open their notable credits, then save titles to this browser’s watchlist and export it as CSV. Source records provide credits and release information; the app does not establish current streaming availability."
+      "note": "Try **Actors by birthplace** and select Vancouver. Browse people with the most linked Wikimedia pages, switch to the nearest birthplaces, or open film and TV credits. Save titles to your browser watchlist and export a CSV. You can also search TVmaze and browse Canadian films. Streaming availability is unknown."
     },
     "sync_manifest": true,
     "task_label": "Canadian Film, TV and Actor Birthplace Search"
@@ -7565,7 +7565,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count."
+      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Search Canadian reports by community, such as Walnut Grove. USGS supplies Canadian locality names without postal codes. For U.S. reports, try Point Roberts or its ZIP code 98281. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count."
     },
     "task_label": "Compare Earthquake Shaking and Nearby Quakes by Community",
     "result_directory": {
