@@ -1960,7 +1960,7 @@
     "tasks": [
       {
         "tool": "parcelbench",
-        "selection": "#christmas",
+        "example": "christmas/",
         "label": "Will it arrive by Christmas?",
         "help": "Enter two Canadian postal codes and your packed parcel size. Compare Canada Post prices and expected arrivals against Christmas Eve or a date you choose."
       },

@@ -2812,7 +2812,7 @@
             ],
             "unit": "charities"
           },
-          "value": "2026-12-04",
+          "value": "2026-12-05",
           "count": 119922
         },
         {
@@ -2841,7 +2841,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Try Halifax in the group reports. Compare matching charities across groups, or open one report and explore its map. Sort either year and follow any amount to its filing."
+      "note": "Select an amount in the CanadaHelps example to open its exact recipient row. Follow a linked recipient to explore its own filings. Try Halifax in the group reports. Compare matching charities across groups, or open one report and explore its map. Sort either year and follow any amount to its filing."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Charities, Filings and Grants",
@@ -6818,7 +6818,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster."
+      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -7268,7 +7268,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty."
+      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty."
     },
     "task_label": "Exoplanet Measurement and Research Comparison",
     "result_directory": {
@@ -14992,7 +14992,10 @@
       "postal code",
       "Christmas",
       "holiday shipping",
-      "delivery date"
+      "delivery date",
+      "Christmas delivery calculator",
+      "will it arrive by Christmas",
+      "Christmas mailing deadlines"
     ],
     "icon": "package-search",
     "url": "/parcelbench/",
@@ -15005,11 +15008,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Use the Christmas shortcut to set December 24, or choose any arrival date. Compare the lowest quoted price expected by your date for each box. Services without dates stay separate. Change the target to compare the same quote again, or find post office hours. Save parcel numbers on this device to open official tracking and destination alerts."
+      "note": "Open Will it arrive by Christmas? to set December 24, or choose any arrival date. Compare the lowest quoted price expected by your date for each box. Services without dates stay separate. Change the target to compare the same quote again, or find post office hours. Late in western Canada, the planner suggests the Eastern date if it is already tomorrow there. Save parcel numbers on this device to open official tracking and destination alerts."
     },
     "task_label": "Canada Post Shipping Calculator and Parcel Organizer",
     "brand_name": "Parcel Bench",
     "use_cases": [
+      {
+        "title": "Will it arrive by Christmas? Canada Post delivery calculator",
+        "path": "christmas/"
+      },
       {
         "title": "Track a Canada Post Parcel & Check Delivery Alerts",
         "path": "tracking/"
@@ -16847,7 +16854,7 @@
     "id": "gamblingregulatorwatch",
     "title": "Gambling Regulator Watch",
     "task_label": "Gambling Operator Licences and Enforcement Records",
-    "description": "Look up a gambling operator, trace regulatory decisions and compare licence records across jurisdictions.",
+    "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public registers.",
     "category": "explorers",
     "tags": [
       "gambling",
@@ -16894,12 +16901,12 @@
             "unit": "named entities"
           },
           "value": "2026-12-05",
-          "count": 4346
+          "count": 4344
         }
       ]
     },
     "readme": {
-      "note": "Search by legal entity or a source-listed trading name. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number."
+      "note": "Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number."
     },
     "use_cases": [
       {
@@ -17316,7 +17323,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the past year for .ca, .games and .lol, then open an extension for its longer record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
+      "note": "Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
     }
   },
   {
@@ -17374,7 +17381,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the industry directory by name or NAICS code and copy the address to share your matches. Choose a Canadian industry and region, then enter annual revenue and expenses to compare a profit margin privately. In 2024, the 7,546 businesses in the photographic services cohort averaged $142,100 in revenue and $49,300 in net profit. Follow each $100 of revenue into cost of sales, operating expenses and net profit. Choose a region to see its figures against Canada on the same scale. Copy the restaurant location count with its two Statistics Canada sources, or choose a region to cite that region’s financial benchmark. Compare standard incorporation fees for a numbered or named company federally, in British Columbia, Ontario or Nova Scotia."
+      "note": "Search the industry directory by name or NAICS code and copy the address to share your matches. Choose a Canadian industry and region, then enter annual revenue and expenses to compare a profit margin privately. The two margin bars share a zero line. A loss extends left. Changing the region updates the comparison without sending your figures. In 2024, the 7,546 businesses in the photographic services cohort averaged $142,100 in revenue and $49,300 in net profit. Follow each $100 of revenue into cost of sales, operating expenses and net profit. Choose a region to see its figures against Canada on the same scale. Copy the restaurant location count with its two Statistics Canada sources, or choose a region to cite that region’s financial benchmark. Compare standard incorporation fees for a numbered or named company federally, in British Columbia, Ontario or Nova Scotia."
     },
     "use_cases": [
       {

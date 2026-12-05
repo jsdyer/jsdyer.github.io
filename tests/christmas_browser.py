@@ -15,7 +15,7 @@ def check_christmas(browser, base):
             page.goto(base + guide)
             assert page.locator('[data-mail-year]').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
-            for link in ['/parcelbench/#christmas', '/maplelabel/records/gift-guide/', '#gift-tags']:
+            for link in ['/parcelbench/christmas/', '/maplelabel/records/gift-guide/', '#gift-tags']:
                 assert page.locator(f'a[href="{link}"]').first.is_visible()
         for date, visible in [('2026-12-26', False), ('2027-10-31', False), ('2027-11-01', True)]:
             page.clock.set_fixed_time(date + 'T17:00:00Z')

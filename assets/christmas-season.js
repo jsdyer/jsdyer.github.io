@@ -18,5 +18,6 @@
   }
   update();
   window.addEventListener('pageshow', update);
+  setInterval(update, 30000);
   document.addEventListener('visibilitychange', update);
 })();

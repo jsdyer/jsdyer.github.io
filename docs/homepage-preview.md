@@ -382,7 +382,9 @@ The three cards after Latest follow `featured` in `data/visual-gallery.json`. Th
 The catalogue and preview share the illustrated strip in
 `templates/christmas-strip.html`. It appears from November 1 through December 25
 on the visitor’s local calendar. The guide remains in Topics and the sitemap
-all year. The two WebP sizes use the same AI-generated coastal winter illustration.
+all year. Link to the dedicated calculator at `/parcelbench/christmas/` from
+the guide and homepage. The old `/parcelbench/#christmas` shortcut still works.
+The two WebP sizes use the same AI-generated coastal winter illustration.
 
 Each autumn check Canada Post’s linked holiday sending guide. Review the table in
 `templates/christmas.html` and Parcel Bench together. Only advance the year
