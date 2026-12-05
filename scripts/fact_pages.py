@@ -9,6 +9,8 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "early-web": "Compare the dates requested with the actual Wayback captures for early websites.",
+    "gravitational-waves": "Listen to two LIGO detectors and see how seven milliseconds change the match during a black hole merger.",
     "linux-images": "Compare the time to download a Linux installer over dial-up and fibre.",
     "pdf-evidence": "Follow structure numbers across a page break and compare inspection dates in a Nova Scotia disclosure.",
     "route-history": "Replay the 2008 YouTube routing incident and compare the sizes of the address ranges involved.",
@@ -202,6 +204,11 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "gravitational-waves":
+        return ('<p>Chirp Room filters and crops <a href="https://doi.org/10.7935/82H3-HH23">GWTC-1 strain records</a> '
+                'from the LIGO Scientific Collaboration, Virgo Collaboration and KAGRA via GWOSC. '
+                'These comparisons use the modified traces under '
+                '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>')
     if slug == "copy-requests":
         return ('<p>Contains information licensed under the '
                 '<a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>')
@@ -229,7 +236,7 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    return "".join(credits(slug) for slug in ("lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests") if slug in collections)
+    return "".join(credits(slug) for slug in ("lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections)
 
 
 def evidence_list(row, *, featured=False):

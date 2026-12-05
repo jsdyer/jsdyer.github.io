@@ -1,0 +1,145 @@
+[
+  {
+    "id": "gravitational-waves-delay",
+    "topic": "Gravitational waves",
+    "title": "Which detector heard the chirp first?",
+    "fact": "The gravitational wave from the September 2015 black hole merger reached LIGO in Louisiana about 7 milliseconds before it reached Washington.",
+    "method": "LIGO reports the arrival order. To explore it, flip the Livingston trace and try each whole millisecond from −12 to +12. Moving it 7 ms later gives the highest correlation with Hanford from −150 to +20 ms on Chirp Room’s clock. This short comparison illustrates the published delay.",
+    "question": "About how much earlier did Livingston receive GW150914 than Hanford?",
+    "answer": "7 milliseconds",
+    "options": [
+      "7 seconds",
+      "7 milliseconds",
+      "7 microseconds",
+      "70 milliseconds"
+    ],
+    "evidence": [
+      {
+        "label": "First arrival",
+        "value": "Livingston, Louisiana"
+      },
+      {
+        "label": "Second arrival",
+        "value": "Hanford, Washington"
+      },
+      {
+        "label": "Best whole-millisecond shift",
+        "value": "+7 ms"
+      },
+      {
+        "label": "LIGO",
+        "value": "Discovery account",
+        "url": "https://www.ligo.caltech.edu/page/press-release-gw150914"
+      }
+    ],
+    "record": "https://coolcode.ca/chirproom/#merger",
+    "source": "https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/",
+    "publisher": "Gravitational Wave Open Science Center",
+    "snapshot": "GW150914 · September 14, 2015 · version 3 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/chirproom/a632e7e091beb875e4f915943e50ce93d8423472/web/data/edition.json"
+  },
+  {
+    "id": "gravitational-waves-earlier",
+    "topic": "Gravitational waves",
+    "title": "What happens a third of a second earlier?",
+    "fact": "The aligned LIGO traces for GW150914 scored +0.589 near the merger. Just 330 milliseconds earlier, the same comparison scored −0.050.",
+    "method": "Shift Livingston 7 ms later and reverse its sign. Compare Pearson correlations in two 170 ms windows. Near +1 the traces move together. Near zero they show little linear agreement. A single earlier window cannot establish detection significance.",
+    "question": "With the same alignment, which stretch of the GW150914 recording showed stronger positive agreement?",
+    "answer": "Near the merger",
+    "options": [
+      "Both equally",
+      "330 ms earlier",
+      "Near the merger",
+      "Neither showed positive agreement"
+    ],
+    "evidence": [
+      {
+        "label": "Earlier, −480 to −310 ms",
+        "value": "−0.050"
+      },
+      {
+        "label": "Near merger, −150 to +20 ms",
+        "value": "+0.589"
+      },
+      {
+        "label": "Time reference",
+        "value": "GPS 1126259462.4"
+      }
+    ],
+    "record": "https://coolcode.ca/chirproom/#earlier",
+    "source": "https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/",
+    "publisher": "Gravitational Wave Open Science Center",
+    "snapshot": "GW150914 · September 14, 2015 · version 3 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/chirproom/a632e7e091beb875e4f915943e50ce93d8423472/web/data/edition.json"
+  },
+  {
+    "id": "gravitational-waves-flip",
+    "topic": "Gravitational waves",
+    "title": "Turn one trace upside down",
+    "fact": "After a 7 ms shift, flipping one LIGO trace changes the GW150914 merger correlation from −0.589 to +0.589.",
+    "method": "Use the −150 to +20 ms window. Move Livingston 7 ms later and toggle its polarity. The detectors have different orientations. Reversing one trace changes the sign of Pearson correlation while keeping its magnitude.",
+    "question": "What happens to the merger score when you reverse just one trace at a fixed delay?",
+    "answer": "It changes sign",
+    "options": [
+      "It doubles",
+      "It changes sign",
+      "It stays the same",
+      "It becomes zero"
+    ],
+    "evidence": [
+      {
+        "label": "No adjustments",
+        "value": "+0.018"
+      },
+      {
+        "label": "Shift only",
+        "value": "−0.589"
+      },
+      {
+        "label": "Shift and reverse",
+        "value": "+0.589"
+      }
+    ],
+    "record": "https://coolcode.ca/chirproom/#merger",
+    "source": "https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/",
+    "publisher": "Gravitational Wave Open Science Center",
+    "snapshot": "GW150914 · September 14, 2015 · version 3 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/chirproom/a632e7e091beb875e4f915943e50ce93d8423472/web/data/edition.json"
+  },
+  {
+    "id": "gravitational-waves-second",
+    "topic": "Gravitational waves",
+    "title": "Inside one second of gravity data",
+    "fact": "Chirp Room’s one-second clip of the 2015 black hole merger contains 8,192 filtered measurements across two LIGO detectors.",
+    "method": "Count the saved samples before audio playback. Chirp Room filters each 32-second strain record and keeps one second per detector. The browser can resample those values to play them through your speakers.",
+    "question": "How many filtered values does the one-second extract hold for each detector?",
+    "answer": "4,096",
+    "options": [
+      "1,024",
+      "4,096",
+      "8,192",
+      "512"
+    ],
+    "evidence": [
+      {
+        "label": "Hanford samples",
+        "value": "4,096",
+        "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.txt.gz"
+      },
+      {
+        "label": "Livingston samples",
+        "value": "4,096",
+        "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.txt.gz"
+      },
+      {
+        "label": "Both channels",
+        "value": "8,192"
+      }
+    ],
+    "record": "https://coolcode.ca/chirproom/#second",
+    "source": "https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/",
+    "publisher": "Gravitational Wave Open Science Center",
+    "snapshot": "GW150914 · September 14, 2015 · version 3 · retrieved 2026-11-24",
+    "input": "https://raw.githubusercontent.com/jsdyer/chirproom/a632e7e091beb875e4f915943e50ce93d8423472/web/data/edition.json"
+  }
+]

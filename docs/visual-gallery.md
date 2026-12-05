@@ -107,6 +107,11 @@ Use Chromium in light mode at double device resolution. Open the linked selectio
 
 Use Chromium in light mode at double device resolution. Fit each example inside 720 × 450.
 
-- For ATIP Popularity capture the first `.panel` on the request patterns page at 1100 CSS pixels wide and pad with #faf9ed.
+- For ATIP Popularity open the main rankings at 840 CSS pixels wide. Capture x 4, eight pixels above #ranking, width 832 and height 520. Scale to 720 × 450.
 - For Distro Pilot capture `#plate` with the server pair at 1024 CSS pixels wide and pad with white.
 - For Evidence Lab use a 765 CSS pixel viewport. Capture the width of `#example` from 12 pixels above `#case-choice` to 12 pixels below `#preview` and pad with #faf9ec.
+
+## Chirp Room and Ghost Links
+
+- Open `/chirproom/#merger` at 700 × 1000 with device scale 2. Capture the pitch map and traces at x 22, starting 19 CSS pixels above the figure, width 656 and height 410. Scale to 720 × 450.
+- Open `/ghostlinks/old-web/#one-night` at 616 × 1000. Capture the timestamp list at x 20, eight CSS pixels above the panel, width 576 and height 360. Scale to 720 × 450.

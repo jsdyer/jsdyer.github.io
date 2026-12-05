@@ -31,6 +31,8 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Internet routing history | `python3 facts/miners/route-history.py --check` with optional `--checkout PATH` for `routearchaeologist`. |
 | Nova Scotia inspection documents | `python3 facts/miners/pdf-evidence.py --check` with Poppler pdftotext and optional `--pdf PATH` for the original disclosure. |
 | Linux download times | `python3 facts/miners/linux-images.py --check` with optional `--checkout PATH` for `openseed`. |
+| Early web archives | `python3 facts/miners/early-web.py --check` with optional `--checkout PATH` for `ghostlinks`. |
+| Gravitational waves | `python3 facts/miners/gravitational-waves.py --check` with optional `--checkout PATH` for `chirproom`. Requires Python 3.10 or later. |
 | Federal record requests | `python3 facts/miners/copy-requests.py --check` with optional `--checkout PATH` for `atippopularity`. |
 | Federal elections | `python3 facts/miners/elections.py --check` with optional `--checkout PATH` to Ballot History. |
 | Halifax lakes | `python3 facts/miners/lakes.py --check` with optional `--checkout PATH` to Lake Profiles. |

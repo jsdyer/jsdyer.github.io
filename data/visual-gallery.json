@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
-    "atippopularity",
-    "distropilot",
-    "evidencelab"
+    "chirproom",
+    "ghostlinks",
+    "atippopularity"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -16,16 +16,40 @@
   },
   "cards": [
     {
+      "id": "chirproom",
+      "group": "sky",
+      "href": "/chirproom/#merger",
+      "project": "Chirp Room · LIGO",
+      "title": "What does a black hole merger sound like?",
+      "description": "Play a short clip from the first gravitational wave detection. Follow the pitch as it rises, then listen to each detector separately or try lining up their waves.",
+      "action": "Hear the chirp",
+      "alt": "A bright band curves upward on the frequency map. Below it, the Hanford and Livingston waves rise and fall together near the end of the clip.",
+      "image": "chirproom.webp",
+      "kind": "time"
+    },
+    {
+      "id": "ghostlinks",
+      "group": "internet",
+      "href": "/ghostlinks/old-web/#one-night",
+      "project": "Ghost Links · Internet Archive",
+      "title": "Which sites did the archive capture one second apart?",
+      "description": "Follow four archive timestamps from December 12, 1998. Try a replay or compare the date you wanted with the copy Wayback found.",
+      "action": "Explore the early web",
+      "alt": "Archive timestamps for Chebucto Community Net, CBC, GeoCities and Netscape on December 12, 1998. The final two are one second apart.",
+      "image": "ghostlinks.webp",
+      "kind": "time"
+    },
+    {
       "id": "atippopularity",
       "group": "public-records",
-      "href": "/atippopularity/request-patterns/",
+      "href": "/atippopularity/",
       "project": "ATIP Popularity Index · Canada",
-      "title": "One busy month or years of repeat interest?",
-      "description": "Compare requests for a Port Hope tree plan with requests for visa officer records. Select a month to see its rankings or put any two matching packages side by side.",
-      "action": "Compare copy requests",
-      "alt": "Monthly calendars for two federal record packages. The tree plan has 999 requests in February 2025 and one in July. The visa package has 44 requests spread across 26 months.",
+      "title": "Which federal records get the most copy requests?",
+      "description": "Pick a topic or start with the highest totals. Open a record to read its original summary and see when people requested copies.",
+      "action": "Browse the rankings",
+      "alt": "The Port Hope tree plan leads with 1,000 copy requests. The next record, about loan applications, has 86 in this edition.",
       "image": "atippopularity.webp",
-      "kind": "time"
+      "kind": "compare"
     },
     {
       "id": "distropilot",

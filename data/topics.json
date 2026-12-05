@@ -303,8 +303,9 @@
       },
       {
         "tool": "ghostlinks",
-        "label": "Can I still read a page cited by an old article?",
-        "help": "Look for dated archive captures of the original address and compare their dates with the article."
+        "label": "What did five early websites look like?",
+        "help": "Compare dated Wayback entries for Chebucto, CBC, GeoCities, Netscape and Yahoo. Follow the lookup link to try the exact address from an old article.",
+        "example": "old-web/"
       },
       {
         "tool": "ephemeraatlas",

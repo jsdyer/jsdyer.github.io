@@ -1,0 +1,63 @@
+[
+  {
+    "id": "early-web-second",
+    "topic": "Early web archives",
+    "title": "One second on the early web",
+    "fact": "Wayback lists captures of GeoCities and Netscape just one second apart on December 12, 1998.",
+    "method": "Compare the UTC timestamps returned for January 1, 1999. These are archive capture times. They cannot date publication or guarantee replay. Later index searches may return different copies.",
+    "question": "How far apart were the GeoCities and Netscape captures shown in Ghost Links?",
+    "answer": "One second",
+    "options": [
+      "One day",
+      "One minute",
+      "One second",
+      "One hour"
+    ],
+    "evidence": [
+      {
+        "label": "GeoCities",
+        "value": "03:44:15 UTC"
+      },
+      {
+        "label": "Netscape",
+        "value": "03:44:16 UTC",
+        "url": "https://archive.org/wayback/available?url=http%3A%2F%2Fwww.netscape.com%2F&timestamp=19990101"
+      }
+    ],
+    "record": "https://coolcode.ca/ghostlinks/old-web/#one-night",
+    "source": "https://archive.org/wayback/available?url=http%3A%2F%2Fwww.geocities.com%2F&timestamp=19990101",
+    "publisher": "Internet Archive",
+    "snapshot": "Wayback availability results · 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/ghostlinks/c46c036b133d4ee5049a59c8165ccb32207b5eb6/web/examples.json"
+  },
+  {
+    "id": "early-web-halifax",
+    "topic": "Early web archives",
+    "title": "A Halifax homepage before New Year",
+    "fact": "Asked for Chebucto Community Net on New Year’s Day 1999, Wayback suggested a copy from 20 days earlier.",
+    "method": "Compare the UTC timestamps returned for January 1, 1999. These are archive capture times. They cannot date publication or guarantee replay. Later index searches may return different copies.",
+    "question": "Which date did Wayback suggest for the Halifax network in this lookup?",
+    "answer": "December 12, 1998",
+    "options": [
+      "December 31, 1998",
+      "January 1, 1999",
+      "December 12, 1998",
+      "January 21, 1999"
+    ],
+    "evidence": [
+      {
+        "label": "Requested",
+        "value": "1999-01-01"
+      },
+      {
+        "label": "Returned",
+        "value": "1998-12-12"
+      }
+    ],
+    "record": "https://coolcode.ca/ghostlinks/old-web/#chebucto",
+    "source": "https://archive.org/wayback/available?url=http%3A%2F%2Fwww.chebucto.ns.ca%2F&timestamp=19990101",
+    "publisher": "Internet Archive",
+    "snapshot": "Wayback availability results · 2026-12-04",
+    "input": "https://raw.githubusercontent.com/jsdyer/ghostlinks/c46c036b133d4ee5049a59c8165ccb32207b5eb6/web/examples.json"
+  }
+]

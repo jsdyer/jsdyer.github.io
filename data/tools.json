@@ -1852,7 +1852,7 @@
   {
     "id": "atippopularity",
     "title": "The ATIP Popularity Index",
-    "description": "Compare the Canadian government records people request again. Rank copy requests by total, busiest month or months with requests, then explore two calendars side by side.",
+    "description": "See which federal records people ask to read again. Pick a topic, read the original request summary and explore monthly copy counts.",
     "category": "explorers",
     "tags": [
       "ati",
@@ -1885,7 +1885,7 @@
             ],
             "unit": "distinct packages"
           },
-          "value": "2026-12-04",
+          "value": "2026-12-05",
           "count": 58806
         },
         {
@@ -1913,7 +1913,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Compare the Port Hope tree plan with visa officer records. The calendars show 999 requests for the tree plan in one month, while the visa package drew requests over 26 months. Choose a number to explore that month or use the A and B buttons to compare another pair. The file counts copy requests and cannot identify unique readers or explain a spike."
+      "note": "Pick Halifax or ransomware to see which federal records people asked to read again. Open a title to read the original request summary and see how many copies people requested each month. Select **Compare** on two records for side-by-side calendars. One person can make multiple requests."
     },
     "sync_manifest": true,
     "task_label": "Explore the Most Requested Federal Records",
@@ -1921,7 +1921,7 @@
     "use_cases": [
       {
         "path": "request-patterns/",
-        "title": "Compare a spike in copy requests with years of repeat interest"
+        "title": "Compare a one-month surge with years of repeat ATIP requests"
       }
     ]
   },
@@ -5046,7 +5046,7 @@
   {
     "id": "ghostlinks",
     "title": "Ghost Links",
-    "description": "Follow dead URLs through web archives and dated captures.",
+    "description": "Look for an archived copy of any public web page by date, explore early websites or trace old Canadian government links.",
     "category": "media",
     "tags": [
       "wayback",
@@ -5054,7 +5054,12 @@
       "dead",
       "links",
       "common",
-      "crawl"
+      "crawl",
+      "Internet Archive",
+      "old websites",
+      "link rot",
+      "GeoCities",
+      "Chebucto"
     ],
     "icon": "unlink-2",
     "url": "/ghostlinks/",
@@ -5063,7 +5068,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Reviewed Canadian web-address histories can be explored alongside optional Wayback checks or local imports.",
+      "detail": "Internet Archive supplies dated capture links. Separate Canadian examples include reviewed redirects and publisher links.",
       "probes": [
         {
           "url": "https://coolcode.ca/ghostlinks/cases.json",
@@ -5084,10 +5089,17 @@
       ]
     },
     "readme": {
-      "note": "Paste up to 50 public URLs into the batch checker to find nearby Wayback captures and download a dated JSON receipt. Current HTTP checks are optional. A browser restriction, timeout or blocked HEAD request is inconclusive, not proof that the page is dead."
+      "note": "Try Chebucto Community Net, then paste any public page and choose a date. Ghost Links asks Wayback for a nearby copy and shows the actual capture date. The Canadian government examples also trace redirects checked by hand. You can check up to 50 addresses together."
     },
     "sync_manifest": true,
-    "task_label": "Archived Website and Dead Link Lookup"
+    "task_label": "Archived Website and Dead Link Lookup",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "old-web/",
+        "title": "Explore five early websites in the Wayback Machine"
+      }
+    ]
   },
   {
     "id": "lostcode",
@@ -7464,13 +7476,16 @@
   {
     "id": "chirproom",
     "title": "Chirp Room",
-    "description": "Can two distant detectors pick out the same black-hole merger? Align the traces and compare their agreement with an earlier recording window.",
+    "description": "Hear two black holes merge in a LIGO recording. Follow the rising pitch, listen to each detector and try lining up their waves.",
     "category": "field-kit",
     "tags": [
       "LIGO",
       "gravitational waves",
       "audio",
-      "science"
+      "science",
+      "black holes",
+      "spectrogram",
+      "GW150914"
     ],
     "icon": "activity",
     "url": "/chirproom/",
@@ -7501,7 +7516,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the unadjusted, published and custom alignments over two equal 170 ms windows. Apply the seven-millisecond shift and polarity reversal to see what changes near the merger and earlier in the recording. Press Play to hear the one-second stereo extract."
+      "note": "Choose **Hear the chirp** and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try **Match the waves** to see how timing changes the agreement between detectors."
     },
     "task_label": "Gravitational Wave Signal Comparison"
   },
