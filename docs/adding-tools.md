@@ -35,6 +35,14 @@ For builds that use the same project-relative icons throughout, run
 all generated HTML against the landing page and catches broken nested paths.
 Also open a published record and check that the icon loads and remains legible.
 
+For older projects that load the shared layout, `assets/tool-marks/<tool-id>.svg`
+provides a fallback. Use a 64 × 64 viewBox and solid six-digit hex fills for the
+first two shapes. The layout uses the background and contrasting foreground
+for navigation. It adds a decorative mark on the landing page and a tab icon
+on pages that load the script. A project-specific icon takes precedence.
+When moving the design into a project, include static icons on all record pages
+before retiring its shared mark.
+
 ## Choose a home
 
 | Tool | Source location | Hosting value |

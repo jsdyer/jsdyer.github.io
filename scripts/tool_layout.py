@@ -4,6 +4,7 @@ import curiosity
 import connections
 import json
 import re
+from xml.etree import ElementTree
 
 
 EDITORIAL = ("about", "directory", "field-notes", "topics", "datasets", "results")
@@ -74,16 +75,34 @@ def write_layout(stage, root, tools):
     # Send only the current tool's examples. Never include visitor input in the URL.
     examples = stage / "assets/examples"
     examples.mkdir(exist_ok=True)
-    settings["examples"] = []
-    for index, key in enumerate(ids):
+    examples_by_id = set()
+    for key in ids:
         tool = by_id[key]
         cases = list(tool.get("use_cases", []))
         if tool.get("result_directory"):
             cases.append(tool["result_directory"])
         links = {tool["url"] + case["path"]: case["title"] for case in cases}
         if links:
-            settings["examples"].append(index)
+            examples_by_id.add(key)
             (examples / (key + ".json")).write_text(json.dumps(list(links.items()), ensure_ascii=False))
+    # Optional identities for tools that still use the shared site icon.
+    # The background and first foreground shape supply the navigation palette.
+    marks = set()
+    rules = []
+    for file in sorted((root / "assets/tool-marks").glob("*.svg")):
+        svg = ElementTree.parse(file).getroot()
+        colours = [shape.get("fill", "") for shape in list(svg)[:2]]
+        if (file.stem not in ids or svg.get("viewBox") != "0 0 64 64" or len(colours) != 2
+                or not all(re.fullmatch(r"#[0-9a-fA-F]{6}", colour) for colour in colours)):
+            raise ValueError(f"Check tool and palette for {file.name}")
+        marks.add(file.stem)
+        rules.append(f':host([data-mark="{file.stem}"]) {{ --cc-ink: {colours[0]}; --cc-accent: {colours[1]} }}')
+    if rules:
+        css = (root / "assets/tool-layout.css").read_text()
+        (stage / "assets/tool-layout.css").write_text(css + "\n".join(rules) + "\n")
+    # Parallel flags use the same ID order as dates. Each visit needs just two bits.
+    settings["examples"] = "".join("1" if key in examples_by_id else "0" for key in ids)
+    settings["marks"] = "".join("1" if key in marks else "0" for key in ids)
     payload = json.dumps(dict(settings=settings, tools=ids, stories=stories, groups=groups), ensure_ascii=False, separators=(",", ":"))
     source = (root / "templates/tool-layout.js").read_text()
     if source.count("/*LAYOUT*/null") != 1:

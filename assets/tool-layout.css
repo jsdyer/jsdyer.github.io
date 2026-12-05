@@ -1,6 +1,6 @@
 :host {
   all: initial; display: block; grid-column: 1 / -1; min-width: 0; width: 100%;
-  flex: none; box-sizing: border-box; background: #17251f; color: #f6f6eb;
+  flex: none; box-sizing: border-box; background: var(--cc-ink, #17251f); color: #f6f6eb;
   font: 15px/1.45 system-ui, sans-serif; text-align: left; overflow-wrap: anywhere;
 }
 :host([hidden]) { display: none !important }
@@ -10,13 +10,13 @@
 }
 .row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 12px }
 a { color: inherit; text-underline-offset: 3px }
-.brand, nav a:first-child { color: #c4ed89; font-weight: 750 }
+.brand, nav a:first-child { color: var(--cc-accent, #c4ed89); font-weight: 750 }
 .brand { font-size: 14px }
 .brand::before { content: '✦'; margin-right: 7px }
 .fact, nav a { text-decoration: none }
-.fact strong { color: #c4ed89; font-size: 14px }
+.fact strong { color: var(--cc-accent, #c4ed89); font-size: 14px }
 .fact span { display: inline-block; text-decoration: underline; font-weight: 600; margin-left: 4px; font-size: 14px }
-a:hover { color: #c4ed89; text-decoration: underline }
+a:hover { color: var(--cc-accent, #c4ed89); text-decoration: underline }
 button {
   font: 600 14px/1 system-ui, sans-serif; cursor: pointer; color: inherit;
   background: transparent; border: 1px solid #85998c; border-radius: 20px;
@@ -53,3 +53,15 @@ small a:focus-visible { outline-color: #174724 }
 .examples :focus-visible { outline-color:#174724 }
 .examples a:hover { color:#142f28 }
 @media (max-width:500px) { .examples a { flex-basis:100%; order:2 } .examples button { margin-left:auto } }
+
+:host(cc-discovery[data-mark]) { border-bottom: 3px solid var(--cc-accent) }
+:host(cc-notice[data-mark]) {
+  background: color-mix(in srgb, var(--cc-accent) 15%, white);
+  color: var(--cc-ink);
+  border-inline-start: 4px solid var(--cc-ink);
+  padding: 7px 12px;
+  margin-block: 14px;
+  line-height: 1.6;
+}
+:host(cc-notice[data-mark]) small + .updated { margin-top: 4px }
+:host(cc-notice[data-mark]) .examples a { color: var(--cc-ink) }

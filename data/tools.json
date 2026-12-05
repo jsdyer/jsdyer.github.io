@@ -289,7 +289,7 @@
       "detail": "Choose Google or Cloudflare for current DNS replies. Full reports include registration data, and saved JSON comparisons run in your browser."
     },
     "readme": {
-      "note": "Enter one name in Compare resolvers and select Compare both. Google and Cloudflare receive the same queries. Open a row to inspect addresses, aliases and authentication flags. Use the repeat link for fresh replies or save JSON before changing DNS. The mail lookup checks MX, SPF, DMARC and supplied DKIM selectors."
+      "note": "Search returned DNS records by type, name or answer and narrow the list to populated, empty or failed replies. Filtering stays in the browser. Exports still include every lookup. Enter one name in Compare resolvers and select Compare both. Google and Cloudflare receive the same queries. Open a row to inspect addresses, aliases and authentication flags. Use the repeat link for fresh replies or save JSON before changing DNS. The mail lookup checks MX, SPF, DMARC and supplied DKIM selectors."
     },
     "sync_manifest": true,
     "task_label": "DNS Records and Email Setup Checker",
@@ -7606,7 +7606,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Search Canadian reports by community, such as Walnut Grove. USGS supplies Canadian locality names without postal codes. For U.S. reports, try Point Roberts or its ZIP code 98281. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count."
+      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Choose Highest CDI, Most responses or Nearest to highlight a matching circle. Ties follow the selected sort order. Search Canadian reports by community, such as Walnut Grove. USGS supplies Canadian locality names without postal codes. For U.S. reports, try Point Roberts or its ZIP code 98281. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count."
     },
     "task_label": "Compare Earthquake Shaking and Nearby Quakes by Community",
     "result_directory": {
@@ -9599,7 +9599,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "VANIX had 48 listed ASNs in the November 1, 2018 snapshot and 79 on November 18, 2026. Choose Connection changed to compare each network’s listed speeds and interface counts. Select the same group again to see everyone."
+      "note": "The four exchanges at the top have the most distinct listed ASNs on the later date. Select one to load it with your dates. Clear network filters restores the full list and CSV for the current comparison. VANIX had 48 listed ASNs in the November 1, 2018 snapshot and 79 on November 18, 2026. Choose Connection changed to compare each network’s listed speeds and interface counts. Select the same group again to see everyone."
     },
     "task_label": "Canadian Internet Exchange Network Comparison"
   },
@@ -10020,7 +10020,7 @@
           "path": [
             "retrieved"
           ],
-          "value": "2026-12-04",
+          "value": "2026-12-05",
           "count_at": {
             "path": [
               "count"
@@ -10065,7 +10065,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals."
+      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals."
     },
     "task_label": "Canadian Provincial Exports by Destination",
     "result_directory": {
@@ -17275,7 +17275,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Arar inquiry to trace the commission’s findings to Canada’s apology. Each casefile links the timeline and its conclusions to specific public records. Search by topic or filter by source type and region."
+      "note": "Start with the Arar inquiry to trace the commission’s findings to Canada’s apology. Each casefile links the timeline and its conclusions to specific public records. Search by topic or filter by source type and region. When a document or event matches, follow its link straight to the citation or timeline entry."
     }
   },
   {
@@ -17601,7 +17601,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The CoolCode search covers selected applications. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation."
+      "note": "The CoolCode search covers selected applications. Sort by filing date or narrow the results by Nice class, which groups goods and services. Choose Unlisted for records without a published class in this collection. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation."
     },
     "use_cases": [
       {
@@ -18141,7 +18141,7 @@
     "task_label": "Compare Wildfire History Near Two Canadian Communities",
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Upper Tantallon to see how the same mapped fire can appear near two communities. Choose a year, change the distance or highlight a shared perimeter on both maps. Open either community for the individual records and agency causes. Census Lens links lead to the relevant municipalities. Coverage varies by agency and year and includes prescribed burns."
+      "note": "Compare Halifax and Upper Tantallon to see how the same mapped fire can appear near two communities. Choose a year, change the distance or highlight a shared perimeter on both maps. Open either community to search by fire name or agency reference. The map and table narrow together. Census Lens links lead to the relevant municipalities. Coverage varies by agency and year and includes prescribed burns."
     },
     "use_cases": [
       {
@@ -21465,7 +21465,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try **Tako Van Popta** or browse MPs by province and riding. Follow the expense link to search Member Ledger for the same name and riding. Try Housing or C-5, then select Yea, Nay or Paired to open the matching decisions. Check the motion before interpreting an amendment as a vote on the whole bill. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP."
+      "note": "Try **Tako Van Popta** or browse MPs by province and riding. Follow the expense link to search Member Ledger for the same name and riding. Try Housing or C-5, then select Yea, Nay or Paired to open the matching decisions. Open a division and filter its roll call by name, riding, province or caucus. The split bar compares yea on the left with nay on the right. Pairing is counted separately. Check the motion before interpreting an amendment as a vote on the whole bill. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP."
     },
     "task_label": "How Canadian MPs voted in the House of Commons",
     "result_directory": {

@@ -27,8 +27,21 @@
     a.setAttribute('href', href);
     return a;
   }
+  // A tool can graduate to its own static identity without coordinating a hub release.
+  const icons = [...document.querySelectorAll('link[rel~="icon" i]')];
+  const branded = isTool && icons.every(icon => icon.href === location.origin + '/favicon.svg')
+    && settings.marks[tools.indexOf(tool)] === '1';
+  const markURL = '/assets/tool-marks/' + tool + '.svg';
+  if (branded) {
+    const icon = element('link');
+    icon.rel = 'icon';
+    icon.type = 'image/svg+xml';
+    icon.href = markURL;
+    document.head.append(icon);
+  }
   function panel(tag) {
     const host = element(tag);
+    if (branded) host.setAttribute('data-mark', tool);
     host.hidden = true;
     host.setAttribute('data-nosnippet', '');
     const root = host.attachShadow({mode:'open'});
@@ -42,6 +55,20 @@
     return host;
   }
   const heading = document.querySelector('h1');
+  if (branded && heading && ['/' + tool + '/', '/' + tool + '/index.html'].includes(path)
+      && !heading.querySelector('img,svg,[aria-hidden=true]')) {
+    const mark = element('img');
+    mark.alt = '';
+    mark.width = mark.height = 48;
+    mark.referrerPolicy = 'no-referrer';
+    mark.style.width = mark.style.height = 'clamp(32px, 1em, 72px)';
+    mark.style.verticalAlign = '-0.12em';
+    mark.style.marginInlineEnd = '0.21em';
+    mark.style.display = 'inline-block';
+    mark.onerror = () => mark.remove();
+    mark.src = markURL;
+    heading.prepend(mark);
+  }
   if (isTool && heading && settings.notice && !document.querySelector('[data-coolcode-commitments]')) {
     const intro = heading.nextElementSibling;
     const holder = panel('cc-notice');
@@ -80,7 +107,7 @@
   // Some tools write their default filters into the address before this runs.
   // Use the incoming navigation to distinguish a saved query from those defaults.
   const arrival = performance.getEntriesByType('navigation')[0]?.name || location.href;
-  if (heading && settings.examples.includes(tools.indexOf(tool)) &&
+  if (heading && settings.examples[tools.indexOf(tool)] === '1' &&
       [`/${tool}/`, `/${tool}/index.html`].includes(path) && !new URL(arrival).search && !location.hash) {
     fetch('/assets/examples/' + tool + '.json', {credentials:'omit', referrerPolicy:'no-referrer'})
       .then(r => r.ok ? r.json() : [])

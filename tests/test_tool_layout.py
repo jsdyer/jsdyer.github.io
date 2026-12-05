@@ -50,6 +50,20 @@ class SharedLayout(unittest.TestCase):
         for folder in ("v2", "facts"):
             self.assertNotIn("tool-layout", (self.root / folder / "index.html").read_text())
 
+    def test_marks_follow_the_tool_and_use_the_svg_palette(self):
+        marks = self.root / "assets/tool-marks"
+        marks.mkdir()
+        (self.root / "assets/tool-layout.css").write_text("")
+        icon = marks / "sample.svg"
+        icon.write_text('<svg viewBox="0 0 64 64"><rect fill="#142639"/><path fill="#FFBC48"/></svg>')
+        self.build()
+        ui = (self.root / "assets/tool-layout.js").read_text()
+        self.assertIn('"marks":"1"', ui)
+        self.assertIn('--cc-accent: #FFBC48', (self.root / "assets/tool-layout.css").read_text())
+        icon.rename(marks / "unknown.svg")
+        with self.assertRaisesRegex(ValueError, "tool and palette"):
+            self.build()
+
     def test_examples_are_scoped_to_one_tool_and_keep_catalogue_order(self):
         (self.root / "data/tool-layout.json").write_text(json.dumps(self.settings))
         tool = dict(id="sample", access="browser", url="/sample/",

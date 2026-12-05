@@ -24,6 +24,13 @@ def check_tool_commitments(browser, built):
             return route.fulfill(path=built / "assets/tool-layout.css", content_type="text/css")
         if path == "/assets/tool-metrics.js":
             return route.fulfill(path=built / "assets/tool-metrics.js", content_type="text/javascript")
+        if path == "/assets/tool-marks/surplus-crown.svg":
+            assert "referer" not in route.request.headers
+            return route.fulfill(path=built / path.lstrip("/"), content_type="image/svg+xml")
+        if path in ("/surplus-crown/record/", "/surplus-crown/custom/"):
+            icon = '<link rel="icon" href="own.svg">' if "custom" in path else ""
+            return route.fulfill(body=icon + '<script src="/assets/tool-layout.js"></script><h1>Record</h1>',
+                                 content_type="text/html")
         if path == "/archive-shelf/":
             return route.fulfill(path=built / "archive-shelf/index.html", content_type="text/html")
         if path == "/bankrates/?saved=1":
@@ -91,6 +98,16 @@ def check_tool_commitments(browser, built):
     assert "/assets/examples/bankrates.json" not in requests
     page.goto("https://coolcode.ca/surplus-crown/")
     assert page.locator('cc-discovery a[href="/federal-property-atlas/compare/"]').is_visible()
+    mark = "/assets/tool-marks/surplus-crown.svg"
+    assert page.locator('link[rel=icon]').get_attribute("href") == mark
+    assert page.locator("h1 img").evaluate("img => img.naturalWidth > 0")
+    assert page.locator("cc-discovery").evaluate("el => getComputedStyle(el).getPropertyValue('--cc-ink')")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.goto("https://coolcode.ca/surplus-crown/record/")
+    assert page.locator('link[rel=icon]').get_attribute("href") == mark
+    assert not page.locator("h1 img").count()
+    page.goto("https://coolcode.ca/surplus-crown/custom/")
+    assert page.locator('link[rel=icon]').get_attribute("href") == "own.svg"
     page.goto("https://coolcode.ca/granttrail/")
     guide = page.locator('cc-discovery a[href="/connections/charity-funding/"]')
     assert guide.is_visible()
