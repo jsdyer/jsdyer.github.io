@@ -2,6 +2,7 @@ const input = document.querySelector('#directory-search');
 const clear = document.querySelector('#clear-search');
 const status = document.querySelector('#directory-status');
 const noResults = document.querySelector('#no-results');
+const ideas = Array.from(document.querySelectorAll('.directory-ideas button'));
 const subjects = document.querySelector('#directory-subjects');
 const groups = Array.from(document.querySelectorAll('.subject'), section => {
   const topic = section.querySelector('h2').textContent;
@@ -35,26 +36,44 @@ function filter() {
   status.textContent = `${matches} ${matches === 1 ? 'resource' : 'resources'} across ${topics} ${topics === 1 ? 'subject' : 'subjects'}`;
   clear.hidden = input.value.length === 0;
   noResults.hidden = matches !== 0;
-}
-
-function revealAnchor() {
-  const target = document.getElementById(location.hash.slice(1));
-  if (target?.closest('.subject') && target.closest('[hidden]')) {
-    input.value = '';
-    filter();
-    target.scrollIntoView();
+  for (const button of ideas) {
+    button.setAttribute('aria-pressed', String(normalize(button.textContent) === normalize(input.value.trim())));
   }
 }
 
-input.addEventListener('input', filter);
+// Keep search terms in the fragment so they stay out of server requests.
+// Existing subject and listing permalinks still open the full directory.
+function updateSearch() {
+  filter();
+  const url = new URL(location.href);
+  const term = input.value.trim();
+  url.hash = term ? new URLSearchParams({ q: term }).toString() : '';
+  if (url.href !== location.href) history.replaceState(null, '', url);
+}
+
+function restoreSearch() {
+  const fragment = location.hash.slice(1);
+  const target = document.getElementById(fragment);
+  const wasFiltered = target?.closest('.subject') && input.value;
+  input.value = new URLSearchParams(fragment).get('q') || '';
+  filter();
+  if (wasFiltered) target.scrollIntoView();
+}
+
+for (const button of ideas) {
+  button.addEventListener('click', () => {
+    input.value = button.getAttribute('aria-pressed') === 'true' ? '' : button.textContent;
+    updateSearch();
+  });
+}
+input.addEventListener('input', updateSearch);
 clear.addEventListener('click', () => {
   input.value = '';
-  filter();
+  updateSearch();
   input.focus();
 });
-window.addEventListener('hashchange', revealAnchor);
-window.addEventListener('pageshow', () => { filter(); revealAnchor(); });
+window.addEventListener('hashchange', restoreSearch);
+window.addEventListener('pageshow', restoreSearch);
 if (window.matchMedia('(max-width: 43rem)').matches) subjects.open = false;
 input.closest('[role="search"]').hidden = false;
-filter();
-revealAnchor();
+restoreSearch();

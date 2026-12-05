@@ -1,5 +1,22 @@
 [
   {
+    "type": "Match by Linux release series",
+    "question": "How much do I need to download, and which packages can I get?",
+    "description": "Compare two Linux installer sizes and transfer times with package records and support dates for the matching releases. An image can contain different software from the repository and may download more during installation.",
+    "link": "Compare Linux installers and package versions",
+    "href": "/distropilot/records/install-images/",
+    "tools": [
+      [
+        "Distro Pilot",
+        "/distropilot/"
+      ],
+      [
+        "Open Seed",
+        "/openseed/"
+      ]
+    ]
+  },
+  {
     "type": "Match by federal property number",
     "question": "Which federal properties also appear in the housing land bank?",
     "description": "Open the same property in both inventories. Compare the building or land record with its housing listing. A listing alone does not establish a sale.",

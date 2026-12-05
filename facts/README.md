@@ -29,6 +29,9 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Recycling drop-offs | `python3 facts/miners/recycling.py --check` with optional `--checkout PATH` for `depotfinder`. |
 | Canadian crude oil exports | `python3 facts/miners/oil-exports.py --check` with optional `--checkout PATH` for `pipepulse`. |
 | Internet routing history | `python3 facts/miners/route-history.py --check` with optional `--checkout PATH` for `routearchaeologist`. |
+| Nova Scotia inspection documents | `python3 facts/miners/pdf-evidence.py --check` with Poppler pdftotext and optional `--pdf PATH` for the original disclosure. |
+| Linux download times | `python3 facts/miners/linux-images.py --check` with optional `--checkout PATH` for `openseed`. |
+| Federal record requests | `python3 facts/miners/copy-requests.py --check` with optional `--checkout PATH` for `atippopularity`. |
 | Federal elections | `python3 facts/miners/elections.py --check` with optional `--checkout PATH` to Ballot History. |
 | Halifax lakes | `python3 facts/miners/lakes.py --check` with optional `--checkout PATH` to Lake Profiles. |
 | Museums and heritage | `python3 facts/miners/museums.py --check` with optional `--checkout PATH` to Museum Atlas. |

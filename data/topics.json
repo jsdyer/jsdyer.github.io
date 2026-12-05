@@ -762,6 +762,18 @@
         "help": "Browse the institution’s publication history, open its filtered search and use the request number to find the official record or request a copy."
       },
       {
+        "tool": "atippopularity",
+        "label": "Which records kept attracting copy requests?",
+        "help": "Compare a tree plan with visa officer training records. Switch between total requests, the busiest month and the number of months with requests. One person can ask more than once.",
+        "example": "request-patterns/"
+      },
+      {
+        "tool": "evidencelab",
+        "label": "How can I cite the exact pages in a release?",
+        "help": "Try a two-page Nova Scotia example, then open a searchable federal disclosure of your own. Pin passages and copy the page references into your notes. The PDF stays in your browser.",
+        "example": "cite-a-pdf/"
+      },
+      {
         "tool": "governmentmemory",
         "label": "Which institution describes this kind of record?",
         "help": "Search federal record classes and personal information banks for the responsible organization and terminology used in its descriptions."
@@ -1403,6 +1415,19 @@
     "intro": "Inspect a configuration or response before changing your setup. Start with a completed example, then replace its inputs with your own files or values.",
     "tasks": [
       {
+        "tool": "distropilot",
+        "label": "Which Linux installer should I download?",
+        "help": "Compare the initial image sizes, change your connection speed and inspect the package versions and support dates for each release. A network installer may download more during setup.",
+        "example": "records/install-images/",
+        "selection": "?pair=servers"
+      },
+      {
+        "tool": "openseed",
+        "label": "Where is the official torrent for that release?",
+        "help": "Choose an image, check its size and find the publisher’s verification instructions. Follow the comparison link back to Distro Pilot to inspect packages.",
+        "example": "linux-torrents/"
+      },
+      {
         "tool": "packagepulse",
         "label": "What changed between Vue 2 and Vue 3?",
         "help": "Compare two releases side by side. Check which direct dependencies appeared, then try another npm package.",
@@ -1596,6 +1621,12 @@
         "label": "What did four Dalhousie engineering professors work on?",
         "help": "Start with a project about marine engineering, circuits, photonics or modelling. Select a fiscal year to read NSERC’s description and see who else worked on it.",
         "example": "results/dalhousie-engineering/"
+      },
+      {
+        "tool": "evidencelab",
+        "label": "How can I keep a quotation with its page number?",
+        "help": "Try building a brief from the example disclosure. Then open your own searchable PDF, mark the passages you want to cite and export your notes.",
+        "example": "cite-a-pdf/"
       },
       {
         "tool": "researchgrants",
@@ -1881,6 +1912,38 @@
         "label": "Do two starting points give the same path?",
         "help": "Compare saved routes towards the same root DNS service. You can explore the examples without running a command.",
         "example": "canadian-k-root-routes/"
+      }
+    ]
+  },
+  "linux-installers": {
+    "title": "Compare Linux installers and release packages",
+    "intro": "Start with a download size, follow the release to its package repository and check the publisher’s files before installing. Transfer estimates assume the full connection speed throughout.",
+    "tasks": [
+      {
+        "tool": "distropilot",
+        "label": "How long would Debian take on dial-up?",
+        "help": "Compare the small network installer with the GNOME live image at 56 kbps. Switch to fibre and see which part of the comparison stays the same.",
+        "example": "records/install-images/",
+        "selection": "?pair=debian&speed=0.056"
+      },
+      {
+        "tool": "distropilot",
+        "label": "How quickly could 3 Gbps fibre transfer Ubuntu?",
+        "help": "Compare desktop and live server images. The estimate covers the initial file. The mirror, peers and your local network can limit the actual speed.",
+        "example": "records/install-images/",
+        "selection": "?pair=ubuntu&speed=3000"
+      },
+      {
+        "tool": "openseed",
+        "label": "Where can I verify an installer?",
+        "help": "Find the official download and follow the publisher’s checksum and signature instructions for your chosen release.",
+        "example": "linux-torrents/"
+      },
+      {
+        "tool": "distropilot",
+        "label": "Which packages come from the release repository?",
+        "help": "Compare the RPM builds for two enterprise distributions. A repository listing alone cannot tell you which packages the installer includes.",
+        "example": "records/almalinux-10-vs-rocky-linux-10-rpm-packages/"
       }
     ]
   }

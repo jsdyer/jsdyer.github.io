@@ -102,3 +102,11 @@ Use Chromium in light mode at double device resolution. Open the linked selectio
 - For Depot Finder capture `#overlap` at 835 CSS pixels wide and pad with #f6f7f2.
 - For FediFootprint capture the worldwide software rankings in `.board` at 860 CSS pixels wide. Resize to 720 pixels wide and keep the first 450 pixels.
 - For Package Pulse capture `#history` at 940 CSS pixels wide with 2016 selected.
+
+### Record requests, Linux installers and PDF evidence
+
+Use Chromium in light mode at double device resolution. Fit each example inside 720 × 450.
+
+- For ATIP Popularity capture the first `.panel` on the request patterns page at 1100 CSS pixels wide and pad with #faf9ed.
+- For Distro Pilot capture `#plate` with the server pair at 1024 CSS pixels wide and pad with white.
+- For Evidence Lab use a 765 CSS pixel viewport. Capture the width of `#example` from 12 pixels above `#case-choice` to 12 pixels below `#preview` and pad with #faf9ec.

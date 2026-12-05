@@ -101,3 +101,20 @@ footer a{white-space:nowrap}
 .cabinet-preview .visual-card:hover strong{text-decoration:underline}
 @media(max-width:760px){.cabinet-preview .visual-row{grid-template-columns:repeat(2,minmax(0,1fr))}.cabinet-preview .shelf-heading{flex-wrap:wrap}}
 @media print{.cabinet-preview{display:none}}
+
+/* The preview follows the three current selections in the public visual gallery. */
+.new-exhibits {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .85rem;margin-top:.75rem;font-size:.92rem}
+.new-exhibits span {color:var(--muted)}
+.new-exhibits a {font-weight:650}
+.recent-figures {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.recent-figures a {display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:.45rem;overflow:hidden;text-decoration:none}
+.recent-figures img {display:block;width:100%;height:auto;background:white;border-bottom:1px solid var(--rule)}
+.recent-figures span {padding:.75rem 1rem}
+.recent-figures small {display:block;color:var(--muted);margin-bottom:.25rem}
+.recent-figures a:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:.15em}
+@media(max-width:44rem){
+  .recent-figures {grid-template-columns:1fr;gap:.6rem}
+  .recent-figures a {display:grid;grid-template-columns:minmax(6rem,33%) 1fr;align-items:center}
+  .recent-figures img {border:0}
+  .recent-figures span {padding:.55rem;font-size:.92rem}
+}

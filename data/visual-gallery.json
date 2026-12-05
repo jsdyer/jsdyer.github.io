@@ -1,9 +1,9 @@
 {
   "modified": "2026-12-04",
   "featured": [
-    "pipepulse",
-    "network-replies",
-    "beachsheet"
+    "atippopularity",
+    "distropilot",
+    "evidencelab"
   ],
   "groups": {
     "travel": "Travel and planning",
@@ -15,6 +15,42 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "atippopularity",
+      "group": "public-records",
+      "href": "/atippopularity/request-patterns/",
+      "project": "ATIP Popularity Index · Canada",
+      "title": "One busy month or years of repeat interest?",
+      "description": "Compare requests for a Port Hope tree plan with requests for visa officer records. Select a month to see its rankings or put any two matching packages side by side.",
+      "action": "Compare copy requests",
+      "alt": "Monthly calendars for two federal record packages. The tree plan has 999 requests in February 2025 and one in July. The visa package has 44 requests spread across 26 months.",
+      "image": "atippopularity.webp",
+      "kind": "time"
+    },
+    {
+      "id": "distropilot",
+      "group": "internet",
+      "href": "/distropilot/records/install-images/?pair=servers",
+      "project": "Distro Pilot · Open Seed",
+      "title": "How much more do you download for an Ubuntu server?",
+      "description": "Compare the Debian network installer with Ubuntu’s live server image. Try dial-up or 3 Gbps fibre, check PHP versions and support dates, then open either image in Open Seed. Later installation traffic is extra.",
+      "action": "Compare Linux images",
+      "alt": "The December 4 catalogue shows a 795 MB Debian 13.8 network installer and a 2.93 GB Ubuntu 26.04.1 live server image. Their release repositories list PHP 8.4 and 8.5 respectively.",
+      "image": "distropilot.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "evidencelab",
+      "group": "public-records",
+      "href": "/evidencelab/?example=south#example",
+      "project": "Evidence Lab · Nova Scotia",
+      "title": "How do you cite a bridge record split across two pages?",
+      "description": "Match the structure number across two inspection rows. Build a brief to collect the exact lines and PDF page numbers, then try the same steps on your own document.",
+      "action": "Build a cited note",
+      "alt": "Two records for structure ANT068 at South River. PDF page 19 lists a Level 1 inspection on July 26, 2019. PDF page 20 lists a Level 2 inspection on December 8, 2015.",
+      "image": "evidencelab.webp",
+      "kind": "compare"
+    },
     {
       "id": "pipepulse",
       "group": "money",

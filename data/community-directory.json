@@ -92,7 +92,7 @@
     },
     {
       "id": "science",
-      "name": "Environment, wildlife & astronomy",
+      "name": "Nature, space & radio",
       "description": "Locate a monitoring station, follow a species record or find observations of the night sky.",
       "related": [
         {
@@ -117,6 +117,66 @@
         {
           "label": "Wait Atlas",
           "url": "/waitatlas/"
+        }
+      ]
+    },
+    {
+      "id": "developers",
+      "name": "Developers & makers",
+      "description": "Find local user groups, meet other developers or visit a community workshop. Check the group’s own calendar for current events.",
+      "related": [
+        {
+          "label": "Distro Pilot",
+          "url": "/distropilot/"
+        },
+        {
+          "label": "Package Pulse",
+          "url": "/packagepulse/"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "name": "Security & digital research",
+      "description": "Look up a public advisory, learn how to interpret internet observations or find a local security group.",
+      "related": [
+        {
+          "label": "Patch Signal",
+          "url": "/patchsignal/"
+        },
+        {
+          "label": "Evidence Lab",
+          "url": "/evidencelab/"
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "name": "Transport, trails & travel",
+      "description": "Check a sailing, follow a cruise itinerary, explore aviation records or find a trail.",
+      "related": [
+        {
+          "label": "Port Window",
+          "url": "/portwindow/"
+        },
+        {
+          "label": "Ferry Record",
+          "url": "/ferryrecord/"
+        }
+      ]
+    },
+    {
+      "id": "markets",
+      "name": "Investing, business & housing",
+      "description": "Look up a company, find its public filings or compare Canadian housing and market statistics.",
+      "related": [
+        {
+          "label": "Corporate Ghosts",
+          "url": "/corporateghosts/"
+        },
+        {
+          "label": "Market Shadows",
+          "url": "/marketshadows/"
         }
       ]
     }
@@ -642,7 +702,7 @@
     },
     {
       "id": "vanlug",
-      "category": "internet",
+      "category": "developers",
       "name": "Vancouver Linux Users Group",
       "url": "https://vanlug.ca/",
       "description": "Find talks and community activities for Linux users and open-source contributors in Greater Vancouver."
@@ -781,6 +841,862 @@
       "name": "Payments Canada",
       "url": "https://www.payments.ca/insights/news-research?field_article_type=219",
       "description": "Find research on how Canadians pay, including reports on trends in cards, cash and electronic transfers."
+    },
+    {
+      "id": "bc-ai-fraser-valley",
+      "category": "developers",
+      "name": "BC + AI — Fraser Valley",
+      "url": "https://bc-ai.ca/communities/fraser-valley-ai",
+      "description": "Find Fraser Valley meetups for people building or learning about artificial intelligence in British Columbia.",
+      "related": [
+        {
+          "label": "Langley Changes",
+          "url": "/langleychanges/"
+        }
+      ]
+    },
+    {
+      "id": "calgary-unix-users-group",
+      "category": "developers",
+      "name": "Calgary UNIX Users Group",
+      "url": "https://www.cuug.ab.ca/",
+      "description": "Browse meeting announcements and the group’s archives for local UNIX and Linux talks.",
+      "related": [
+        {
+          "label": "Distro Pilot",
+          "url": "/distropilot/"
+        }
+      ]
+    },
+    {
+      "id": "ai-devops-vancouver-bc-canada",
+      "category": "developers",
+      "name": "AI DevOps Vancouver BC Canada",
+      "url": "https://www.meetup.com/devops-vancouver-bc-canada/",
+      "description": "Explore Vancouver meetups on infrastructure, automation and operating software services.",
+      "related": [
+        {
+          "label": "Compose Diff",
+          "url": "/composediff/"
+        }
+      ]
+    },
+    {
+      "id": "google-developer-groups-halifax",
+      "category": "developers",
+      "name": "Google Developer Groups — Halifax",
+      "url": "https://gdg.community.dev/gdg-halifax/",
+      "description": "Look up GDG Halifax workshops, talks and local developer events.",
+      "related": [
+        {
+          "label": "Package Pulse",
+          "url": "/packagepulse/"
+        }
+      ]
+    },
+    {
+      "id": "google-developer-groups-surrey",
+      "category": "developers",
+      "name": "Google Developer Groups — Surrey",
+      "url": "https://gdg.community.dev/gdg-surrey/",
+      "description": "Find GDG Surrey events and see what local developers are working on in British Columbia.",
+      "related": [
+        {
+          "label": "Package Pulse",
+          "url": "/packagepulse/"
+        }
+      ]
+    },
+    {
+      "id": "halifax-indie-devs-play-and-tell",
+      "category": "developers",
+      "name": "Halifax Indie Devs Play and Tell",
+      "url": "https://www.meetup.com/halifax-indie-devs-play-and-tell/",
+      "description": "Find Halifax events where independent game developers demonstrate work in progress and play each other’s games."
+    },
+    {
+      "id": "linux-association-of-canada",
+      "category": "developers",
+      "name": "Linux Association of Canada",
+      "url": "https://linuxassociation.ca/",
+      "description": "Explore a Canadian community for Linux users, open-source contributors and people trying Linux for the first time.",
+      "related": [
+        {
+          "label": "Distro Pilot",
+          "url": "/distropilot/"
+        }
+      ]
+    },
+    {
+      "id": "linux-ottawa",
+      "category": "developers",
+      "name": "Linux-Ottawa",
+      "url": "https://linux-ottawa.org/",
+      "description": "Look up Ottawa Linux user meetings and discussions about running open-source software.",
+      "related": [
+        {
+          "label": "Distro Pilot",
+          "url": "/distropilot/"
+        }
+      ]
+    },
+    {
+      "id": "manitoba-unix-user-group-muug",
+      "category": "developers",
+      "name": "Manitoba UNIX User Group (MUUG)",
+      "url": "https://muug.ca/",
+      "description": "Browse Winnipeg meetings, technical presentations and resources for UNIX and Linux users.",
+      "related": [
+        {
+          "label": "Distro Pilot",
+          "url": "/distropilot/"
+        }
+      ]
+    },
+    {
+      "id": "vancouver-hack-space",
+      "category": "developers",
+      "name": "Vancouver Hack Space",
+      "url": "https://vanhack.ca/start",
+      "description": "Explore a member-run makerspace, its equipment and opportunities to visit or work on a project."
+    },
+    {
+      "id": "vancouver-php",
+      "category": "developers",
+      "name": "Vancouver PHP",
+      "url": "https://www.meetup.com/vancouver-php/",
+      "description": "Find local talks about PHP, web development and the tools used to run applications.",
+      "related": [
+        {
+          "label": "Protocol Cabinet",
+          "url": "/protocol-cabinet/"
+        }
+      ]
+    },
+    {
+      "id": "vancouver-wordpress-meetup-group",
+      "category": "developers",
+      "name": "Vancouver WordPress Meetup Group",
+      "url": "https://www.meetup.com/vancouver-wordpress-meetup-group/",
+      "description": "Browse events for people who build, publish or maintain WordPress websites.",
+      "related": [
+        {
+          "label": "Header Autopsy",
+          "url": "/headerautopsy/"
+        }
+      ]
+    },
+    {
+      "id": "windsor-hackforge",
+      "category": "developers",
+      "name": "Windsor Hackforge",
+      "url": "https://www.hackf.org/",
+      "description": "Find workshops and community projects in Windsor, Ontario, including programming and open technology events."
+    },
+    {
+      "id": "qgis-canada-user-group",
+      "category": "maps-archives",
+      "name": "QGIS Canada User Group",
+      "url": "https://discourse.osgeo.org/c/qgis/qgis-ca/77",
+      "description": "Follow the Canadian QGIS user group on the OSGeo forum for discussions about open-source mapping.",
+      "related": [
+        {
+          "label": "Trailglass",
+          "url": "/trailglass/"
+        }
+      ]
+    },
+    {
+      "id": "vancouver-gis-users-group",
+      "category": "maps-archives",
+      "name": "Vancouver GIS Users Group",
+      "url": "https://www.vancouvergis.org/index.html",
+      "description": "Look for local talks and meetings about mapping, geographic information systems and spatial data.",
+      "related": [
+        {
+          "label": "Hidden Water",
+          "url": "/hiddenwater/"
+        }
+      ]
+    },
+    {
+      "id": "university-of-victoria-historic-computing-lab",
+      "category": "maps-archives",
+      "name": "University of Victoria Historic Computing Lab",
+      "url": "https://hclab.library.uvic.ca/about.php",
+      "description": "Explore how researchers recover files from obsolete media, including material from Canada’s Telidon videotex system."
+    },
+    {
+      "id": "university-of-waterloo-computer-museum",
+      "category": "maps-archives",
+      "name": "University of Waterloo Computer Museum",
+      "url": "https://uwaterloo.ca/computer-museum/",
+      "description": "Browse the history of computing through hardware, software and stories preserved at Waterloo."
+    },
+    {
+      "id": "canadian-vintage-computer-federation",
+      "category": "maps-archives",
+      "name": "Canadian Vintage Computer Federation",
+      "url": "https://cvcfed.org/",
+      "description": "Find people and events devoted to preserving and using older computers in Canada.",
+      "related": [
+        {
+          "label": "FreeNet Echo",
+          "url": "/freenet-echo/"
+        }
+      ]
+    },
+    {
+      "id": "library-and-archives-canada-web-archive",
+      "category": "maps-archives",
+      "name": "Library and Archives Canada — Web Archive",
+      "url": "https://www.canada.ca/en/library-archives/services/government/web-social-media-preservation-program/search-web-archive.html",
+      "description": "Learn how to search archived Canadian websites and find earlier versions of government pages.",
+      "related": [
+        {
+          "label": "GC Domain Graveyard",
+          "url": "/gc-domain-graveyard/"
+        }
+      ]
+    },
+    {
+      "id": "trove-national-library-of-australia",
+      "category": "maps-archives",
+      "name": "Trove — National Library of Australia",
+      "url": "https://www.library.gov.au/research/guides-and-resources/start-researching/using-trove",
+      "description": "Use the national library’s guide to search digitized Australian newspapers, photographs and other historical collections.",
+      "related": [
+        {
+          "label": "Headline Vault",
+          "url": "/headlinevault/"
+        }
+      ]
+    },
+    {
+      "id": "canadian-research-knowledge-network",
+      "category": "maps-archives",
+      "name": "Canadian Research Knowledge Network",
+      "url": "https://www.crkn-rcdr.ca/",
+      "description": "Explore Canadian library digitization and preservation projects, including the Canadiana collections."
+    },
+    {
+      "id": "cbc-archives",
+      "category": "maps-archives",
+      "name": "CBC Archives",
+      "url": "https://www.cbc.ca/archives",
+      "description": "Find historical Canadian radio and television clips, interviews and news coverage.",
+      "related": [
+        {
+          "label": "Media Echoes",
+          "url": "/mediaechoes/"
+        }
+      ]
+    },
+    {
+      "id": "british-columbia-imagery-finder",
+      "category": "maps-archives",
+      "name": "British Columbia Imagery Finder",
+      "url": "https://a100.gov.bc.ca/pub/wimsi/",
+      "description": "Explore the provincial aerial photograph index to see which flights covered a place and when.",
+      "related": [
+        {
+          "label": "Langley Changes",
+          "url": "/langleychanges/"
+        }
+      ]
+    },
+    {
+      "id": "parks-canada-history-of-lake-minnewanka",
+      "category": "maps-archives",
+      "name": "Parks Canada — History of Lake Minnewanka",
+      "url": "https://parks.canada.ca/pn-np/ab/banff/visit/les10-top10/minnewanka/histoire-history",
+      "description": "Explore the history of the lake and the settlement of Minnewanka Landing in Banff National Park.",
+      "related": [
+        {
+          "label": "Park Visits",
+          "url": "/parkvisits/"
+        }
+      ]
+    },
+    {
+      "id": "owasp-vancouver",
+      "category": "security",
+      "name": "OWASP Vancouver",
+      "url": "https://owasp.org/chapters/vancouver",
+      "description": "Find local chapter meetings and talks on application security from the Open Worldwide Application Security Project.",
+      "related": [
+        {
+          "label": "Header Autopsy",
+          "url": "/headerautopsy/"
+        }
+      ]
+    },
+    {
+      "id": "halifax-bsides",
+      "category": "security",
+      "name": "Halifax BSides",
+      "url": "https://halifaxbsides.ca/",
+      "description": "Browse the Halifax community security conference, its talks and opportunities to participate.",
+      "related": [
+        {
+          "label": "Patch Signal",
+          "url": "/patchsignal/"
+        }
+      ]
+    },
+    {
+      "id": "the-canadian-osint-centre",
+      "category": "security",
+      "name": "The Canadian OSINT Centre",
+      "url": "https://theosintcentre.ca/",
+      "description": "Explore Canadian training and professional services in open-source intelligence and public information research.",
+      "related": [
+        {
+          "label": "Evidence Lab",
+          "url": "/evidencelab/"
+        }
+      ]
+    },
+    {
+      "id": "canadian-centre-for-cyber-security-alerts-and-advisories",
+      "category": "security",
+      "name": "Canadian Centre for Cyber Security — Alerts and advisories",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories",
+      "description": "Check dated Canadian alerts about software vulnerabilities and follow links to vendor notices.",
+      "related": [
+        {
+          "label": "Patch Signal",
+          "url": "/patchsignal/"
+        }
+      ]
+    },
+    {
+      "id": "canadian-anti-fraud-centre",
+      "category": "security",
+      "name": "Canadian Anti-Fraud Centre",
+      "url": "https://antifraudcentre-centreantifraude.ca/index-eng.htm",
+      "description": "Read Canadian fraud notices, check common scam descriptions and find official reporting options.",
+      "related": [
+        {
+          "label": "FraudPulse Canada",
+          "url": "/fraudpulse/"
+        }
+      ]
+    },
+    {
+      "id": "domaintools-dnsdb-documentation",
+      "category": "security",
+      "name": "DomainTools — DNSDB documentation",
+      "url": "https://docs.domaintools.com/dnsdb/",
+      "description": "Learn what a historical DNS observation can show about a domain. Access to the underlying commercial service is separate.",
+      "related": [
+        {
+          "label": "Website History & Domain Check",
+          "url": "/domain-biography/"
+        }
+      ]
+    },
+    {
+      "id": "openphish-phishing-feeds",
+      "category": "security",
+      "name": "OpenPhish — Phishing feeds",
+      "url": "https://openphish.com/phishing_feeds.html",
+      "description": "Compare the coverage and update intervals of the community and commercial phishing feeds.",
+      "related": [
+        {
+          "label": "PhishIntel",
+          "url": "/phishintel/"
+        }
+      ]
+    },
+    {
+      "id": "shodan-search-engine-guide",
+      "category": "security",
+      "name": "Shodan — Search engine guide",
+      "url": "https://help.shodan.io/the-basics/what-is-shodan",
+      "description": "Read how Shodan indexes internet services and what its observations represent. Some searches require an account or subscription.",
+      "related": [
+        {
+          "label": "IP Snapshot",
+          "url": "/ipsnapshot/"
+        }
+      ]
+    },
+    {
+      "id": "bcnet",
+      "category": "internet",
+      "name": "BCNET",
+      "url": "https://www.bc.net/",
+      "description": "Explore the research network and shared technology services used by British Columbia’s education and research institutions.",
+      "related": [
+        {
+          "label": "Atlas Canada",
+          "url": "/atlas-canada/"
+        }
+      ]
+    },
+    {
+      "id": "calgary-internet-exchange-yycix",
+      "category": "internet",
+      "name": "Calgary Internet Exchange (YYCIX)",
+      "url": "https://www.yycix.ca/",
+      "description": "Find the networks that exchange traffic in Calgary and learn how the local exchange operates.",
+      "related": [
+        {
+          "label": "IX Ledger",
+          "url": "/ix-ledger/"
+        }
+      ]
+    },
+    {
+      "id": "crtc-communications-market-reports",
+      "category": "internet",
+      "name": "CRTC Communications Market Reports",
+      "url": "https://crtc.gc.ca/eng/publications/reports/policymonitoring/",
+      "description": "Find Canadian broadcasting and telecommunications market figures and follow the links to downloadable data.",
+      "related": [
+        {
+          "label": "Telecom Pulse",
+          "url": "/telecompulse/"
+        }
+      ]
+    },
+    {
+      "id": "namebio",
+      "category": "internet",
+      "name": "NameBio",
+      "url": "https://namebio.com/",
+      "description": "Look up reported domain name sales and compare keywords or extensions. Search and export limits vary by plan.",
+      "related": [
+        {
+          "label": "Domain Sales",
+          "url": "/domainsales/"
+        }
+      ]
+    },
+    {
+      "id": "royal-astronomical-society-of-canada-halifax-centre",
+      "category": "science",
+      "name": "Royal Astronomical Society of Canada — Halifax Centre",
+      "url": "https://halifax.rasc.ca/",
+      "description": "Find RASC Halifax meetings, observing activities and local astronomy resources.",
+      "related": [
+        {
+          "label": "Nightfinder",
+          "url": "/nightfinder/"
+        }
+      ]
+    },
+    {
+      "id": "royal-astronomical-society-of-canada-vancouver-centre",
+      "category": "science",
+      "name": "Royal Astronomical Society of Canada — Vancouver Centre",
+      "url": "https://rasc-vancouver.com/",
+      "description": "Browse RASC Vancouver astronomy talks and public observing opportunities.",
+      "related": [
+        {
+          "label": "Nightfinder",
+          "url": "/nightfinder/"
+        }
+      ]
+    },
+    {
+      "id": "royal-astronomical-society-of-canada-victoria-centre",
+      "category": "science",
+      "name": "Royal Astronomical Society of Canada — Victoria Centre",
+      "url": "https://victoria.rasc.ca/",
+      "description": "Explore RASC Victoria astronomy talks, observing activities and resources for Vancouver Island sky watchers.",
+      "related": [
+        {
+          "label": "Aurora Trace",
+          "url": "/auroratrace/"
+        }
+      ]
+    },
+    {
+      "id": "halifax-amateur-radio-club",
+      "category": "science",
+      "name": "Halifax Amateur Radio Club",
+      "url": "https://www.halifax-arc.org/",
+      "description": "Find radio courses, club activities and information for amateur operators in the Halifax area.",
+      "related": [
+        {
+          "label": "Spectrum Explorer",
+          "url": "/spectrum-explorer/"
+        }
+      ]
+    },
+    {
+      "id": "surrey-amateur-radio-club",
+      "category": "science",
+      "name": "Surrey Amateur Radio Club",
+      "url": "https://www.ve7sar.net/",
+      "description": "Find amateur radio courses, local activities and issues of the club publication The Communicator.",
+      "related": [
+        {
+          "label": "Spectrum Explorer",
+          "url": "/spectrum-explorer/"
+        }
+      ]
+    },
+    {
+      "id": "swim-guide-swim-drink-fish",
+      "category": "science",
+      "name": "Swim Guide — Swim Drink Fish",
+      "url": "https://www.theswimguide.org/",
+      "description": "Find beaches, sampling dates and water quality information. Check current local advisories and signs before swimming.",
+      "related": [
+        {
+          "label": "Beach Sheet",
+          "url": "/beachsheet/"
+        }
+      ]
+    },
+    {
+      "id": "university-of-new-brunswick-planetary-and-space-science-centre",
+      "category": "science",
+      "name": "University of New Brunswick — Planetary and Space Science Centre",
+      "url": "https://www.unb.ca/fredericton/science/research/passc/",
+      "description": "Explore impact crater research and follow the Earth Impact Database to individual geological structures.",
+      "related": [
+        {
+          "label": "Crater Shelf",
+          "url": "/cratershelf/"
+        }
+      ]
+    },
+    {
+      "id": "investigative-journalism-bureau",
+      "category": "journalism",
+      "name": "Investigative Journalism Bureau",
+      "url": "https://ijb.utoronto.ca/",
+      "description": "Read collaborative investigations by reporters, researchers and students based at the University of Toronto.",
+      "related": [
+        {
+          "label": "ATIP Records Explorer",
+          "url": "/atip/"
+        }
+      ]
+    },
+    {
+      "id": "go-open-data-association",
+      "category": "civic-tech",
+      "name": "GO Open Data Association",
+      "url": "https://www.go-opendata.ca/events-summary",
+      "description": "Explore Canadian open government and open data events for community members, developers and public servants.",
+      "related": [
+        {
+          "label": "The Government Dataset Explorer",
+          "url": "/datasetexplorer/"
+        }
+      ]
+    },
+    {
+      "id": "port-saint-john-cruise-schedule",
+      "category": "travel",
+      "name": "Port Saint John — Cruise schedule",
+      "url": "https://www.sjport.com/cruise-schedule",
+      "description": "Check scheduled cruise ship calls in Saint John, New Brunswick. Port schedules can change.",
+      "related": [
+        {
+          "label": "Port Window",
+          "url": "/portwindow/"
+        }
+      ]
+    },
+    {
+      "id": "port-charlottetown-cruise-schedule",
+      "category": "travel",
+      "name": "Port Charlottetown — Cruise schedule",
+      "url": "https://portcharlottetown.com/port-schedule/",
+      "description": "Look up planned cruise visits by ship and date in Charlottetown, Prince Edward Island.",
+      "related": [
+        {
+          "label": "Port Window",
+          "url": "/portwindow/"
+        }
+      ]
+    },
+    {
+      "id": "port-of-halifax-cruise-schedule",
+      "category": "travel",
+      "name": "Port of Halifax — Cruise schedule",
+      "url": "https://www.portofhalifax.ca/cruise/cruise-schedule/",
+      "description": "Check planned cruise calls at Halifax and compare vessel names with local harbour observations.",
+      "related": [
+        {
+          "label": "Harbour Now",
+          "url": "/harbournow/"
+        }
+      ]
+    },
+    {
+      "id": "canadian-aviation-historical-society",
+      "category": "travel",
+      "name": "Canadian Aviation Historical Society",
+      "url": "https://www.cahs.com/",
+      "description": "Explore Canadian aviation history through publications, regional chapters and talks.",
+      "related": [
+        {
+          "label": "Occurrence Atlas",
+          "url": "/occurrenceatlas/"
+        }
+      ]
+    },
+    {
+      "id": "nav-canada-flight-planning",
+      "category": "travel",
+      "name": "NAV CANADA — Flight planning",
+      "url": "https://www.navcanada.ca/en/flight-planning.aspx",
+      "description": "Find official Canadian aviation weather and aeronautical information services.",
+      "related": [
+        {
+          "label": "Flight Weather",
+          "url": "/flightweather/"
+        }
+      ]
+    },
+    {
+      "id": "transport-canada-civil-aviation-daily-occurrence-report-system",
+      "category": "travel",
+      "name": "Transport Canada — Civil Aviation Daily Occurrence Report System",
+      "url": "https://open.canada.ca/data/en/dataset/a348c1d1-2392-4595-b5e2-c6a244a7e87f",
+      "description": "Find the official CADORS data files and documentation behind preliminary aviation occurrence reports.",
+      "related": [
+        {
+          "label": "Strange Skies Canada",
+          "url": "/strangeskies/"
+        }
+      ]
+    },
+    {
+      "id": "bc-ferries-current-conditions",
+      "category": "travel",
+      "name": "BC Ferries — Current conditions",
+      "url": "https://www.bcferries.com/current-conditions",
+      "description": "Check terminal conditions, departures and service notices for a BC Ferries route.",
+      "related": [
+        {
+          "label": "Ferry Record",
+          "url": "/ferryrecord/"
+        }
+      ]
+    },
+    {
+      "id": "via-rail-canada-annual-and-quarterly-reports",
+      "category": "travel",
+      "name": "VIA Rail Canada — Annual and quarterly reports",
+      "url": "https://corpo.viarail.ca/en/annual-and-quarterly-reports",
+      "description": "Read operating reports for ridership, performance and changes to Canadian passenger rail service."
+    },
+    {
+      "id": "trans-canada-trail",
+      "category": "travel",
+      "name": "Trans Canada Trail",
+      "url": "https://tctrail.ca/explore-the-map/",
+      "description": "Explore sections of the national trail network and look up routes near a community.",
+      "related": [
+        {
+          "label": "Trailglass",
+          "url": "/trailglass/"
+        }
+      ]
+    },
+    {
+      "id": "federation-of-mountain-clubs-of-british-columbia",
+      "category": "travel",
+      "name": "Federation of Mountain Clubs of British Columbia",
+      "url": "https://mountainclubs.org/",
+      "description": "Find local outdoor clubs and follow recreation access and trail issues across British Columbia.",
+      "related": [
+        {
+          "label": "Trailglass",
+          "url": "/trailglass/"
+        }
+      ]
+    },
+    {
+      "id": "bc-assessment",
+      "category": "regional-data",
+      "name": "BC Assessment",
+      "url": "https://www.bcassessment.ca/",
+      "description": "Look up a British Columbia property assessment and check the valuation date attached to it."
+    },
+    {
+      "id": "bc-hydro-power-outages",
+      "category": "regional-data",
+      "name": "BC Hydro — Power outages",
+      "url": "https://www.bchydro.com/power-outages/app/outage-list.html",
+      "description": "Find current outages by area and check the utility’s latest restoration updates.",
+      "related": [
+        {
+          "label": "Grid Dark",
+          "url": "/grid-dark/"
+        }
+      ]
+    },
+    {
+      "id": "nova-scotia-food-inspection-reports",
+      "category": "regional-data",
+      "name": "Nova Scotia — Food inspection reports",
+      "url": "https://novascotia.ca/nse/food-protection/reports/Request.aspx",
+      "description": "Search provincial food establishment inspection reports by business or location.",
+      "related": [
+        {
+          "label": "Inspection Trail",
+          "url": "/inspectiontrail/"
+        }
+      ]
+    },
+    {
+      "id": "canada-post-find-a-postal-code",
+      "category": "regional-data",
+      "name": "Canada Post — Find a postal code",
+      "url": "https://www.canadapost-postescanada.ca/cpc/en/tools/find-a-postal-code.page",
+      "description": "Look up the postal code for a Canadian street address.",
+      "related": [
+        {
+          "label": "FSA Profile",
+          "url": "/fsaprofile/"
+        }
+      ]
+    },
+    {
+      "id": "immigration-refugees-and-citizenship-canada-processing-times",
+      "category": "regional-data",
+      "name": "Immigration, Refugees and Citizenship Canada — Processing times",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
+      "description": "Choose an immigration or citizenship application type to see IRCC’s current processing estimate.",
+      "related": [
+        {
+          "label": "IRCC Processing Time History",
+          "url": "/processinghistory/"
+        }
+      ]
+    },
+    {
+      "id": "fair-canada",
+      "category": "markets",
+      "name": "FAIR Canada",
+      "url": "https://faircanada.ca/",
+      "description": "Read investor education resources and policy submissions about protections for Canadian investors.",
+      "related": [
+        {
+          "label": "BankRate Lab",
+          "url": "/bankrates/"
+        }
+      ]
+    },
+    {
+      "id": "canadian-investment-regulatory-organization-market-reports",
+      "category": "markets",
+      "name": "Canadian Investment Regulatory Organization — Market reports",
+      "url": "https://www.ciro.ca/markets/reports-statistics-and-other-information",
+      "description": "Browse CIRO publications on Canadian trading activity and market regulation.",
+      "related": [
+        {
+          "label": "Market Shadows",
+          "url": "/marketshadows/"
+        }
+      ]
+    },
+    {
+      "id": "canadian-securities-administrators-sedar-filings",
+      "category": "markets",
+      "name": "Canadian Securities Administrators — SEDAR+ filings",
+      "url": "https://systems.securities-administrators.ca/onlinehelp/general-help/search-sedar/search-filings/",
+      "description": "Use the official search guide to find public company filings, financial statements and disclosure documents by issuer.",
+      "related": [
+        {
+          "label": "Market Shadows",
+          "url": "/marketshadows/"
+        }
+      ]
+    },
+    {
+      "id": "tmx-money",
+      "category": "markets",
+      "name": "TMX Money",
+      "url": "https://money.tmx.com/en/",
+      "description": "Look up a Canadian ticker, issuer profile and trading history. Check the quote timestamp.",
+      "related": [
+        {
+          "label": "Market Shadows",
+          "url": "/marketshadows/"
+        }
+      ]
+    },
+    {
+      "id": "canadian-real-estate-association-housing-market-statistics",
+      "category": "markets",
+      "name": "Canadian Real Estate Association — Housing market statistics",
+      "url": "https://www.crea.ca/housing-market-stats/canadian-housing-market-stats/",
+      "description": "Compare CREA sales, listings and prices across Canadian housing markets.",
+      "related": [
+        {
+          "label": "Housing Pulse",
+          "url": "/housing-pulse/"
+        }
+      ]
+    },
+    {
+      "id": "canadas-business-registries",
+      "category": "markets",
+      "name": "Canada’s Business Registries",
+      "url": "https://ised-isde.canada.ca/cbr-rec/en/search/",
+      "description": "Search businesses by name or number across participating Canadian registries.",
+      "related": [
+        {
+          "label": "Corporate Ghosts",
+          "url": "/corporateghosts/"
+        }
+      ]
+    },
+    {
+      "id": "music-canada-gold-and-platinum",
+      "category": "industry",
+      "name": "Music Canada — Gold and Platinum",
+      "url": "https://musiccanada.com/gold-platinum/",
+      "description": "Search Canadian recording certifications by artist or title and check the award date.",
+      "related": [
+        {
+          "label": "CanCon Atlas",
+          "url": "/cancon-atlas/"
+        }
+      ]
+    },
+    {
+      "id": "numeris",
+      "category": "industry",
+      "name": "Numeris",
+      "url": "https://www.numeris.ca/",
+      "description": "Read how radio and television audiences are measured in Canada. Detailed audience products may require a subscription."
+    },
+    {
+      "id": "gs1-canada-industry-managed-solutions",
+      "category": "industry",
+      "name": "GS1 Canada — Industry managed solutions",
+      "url": "https://gs1ca.org/industry-managed-solutions/",
+      "description": "Learn how the ECCnet registry supports product identification and the exchange of retail product information.",
+      "related": [
+        {
+          "label": "Label Compare",
+          "url": "/labelcompare/"
+        }
+      ]
+    },
+    {
+      "id": "vynn-ai",
+      "category": "industry",
+      "name": "Vynn.AI",
+      "url": "https://vynn.ai/",
+      "description": "Explore Canadian grocery price data and check which products and retailers the API covers.",
+      "related": [
+        {
+          "label": "Pantry Prices",
+          "url": "/pantryprices/"
+        }
+      ]
     }
   ]
 }

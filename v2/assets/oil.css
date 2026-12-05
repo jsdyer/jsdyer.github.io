@@ -1,0 +1,54 @@
+#dd-oil {
+  --oil-pipe:#80d6ad;
+  --oil-ship:#80c7fa;
+  --oil-rail:#ffc372;
+  font-variant-numeric:tabular-nums;
+}
+#oil-stage {padding:1rem clamp(.8rem,3.7cqw,1.7rem) .9rem}
+#oil-stage [data-oil=pipeline] {color:var(--oil-pipe)}
+#oil-stage [data-oil=marine] {color:var(--oil-ship)}
+#oil-stage [data-oil=rail] {color:var(--oil-rail)}
+#oil-stage button {cursor:pointer;border:1px solid #69877d;border-radius:6px;background:#153b38;color:var(--dd-ink);min-height:42px;padding:.35rem .55rem;line-height:1.25}
+#oil-stage button:hover {border-color:currentColor;background:#21504b}
+#oil-stage button[aria-pressed=true] {box-shadow:inset 0 0 0 1px currentColor;border-color:currentColor}
+#oil-years {display:flex;flex-wrap:wrap;gap:.4rem}
+#oil-years button {flex:1 1 4rem;font-weight:750}
+#oil-years button[aria-pressed=true] {background:var(--dd-mint);border-color:var(--dd-mint);color:#133531;box-shadow:none}
+#oil-stage .oil-caption {font-size:.88rem;color:var(--dd-muted);margin:.7rem 0}
+.oil-scene {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(.65rem,3cqw,1.4rem);align-items:stretch}
+#oil-grid {display:block;width:100%;height:100%;max-height:290px;align-self:center}
+#oil-marks use {cursor:pointer}
+#oil-marks .oil-muted {opacity:.19}
+#oil-marks use:hover {opacity:1}
+#oil-modes {display:grid;grid-template-rows:repeat(3,1fr);gap:.45rem}
+#oil-modes button {display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:.5rem;text-align:left;padding:.35rem clamp(.4rem,1.6cqw,.95rem)}
+#oil-modes button[aria-pressed=true] {background:#082825}
+#oil-modes svg {width:100%;max-width:106px;justify-self:center}
+#oil-modes span {font-weight:650;font-size:clamp(.85rem,2.6cqw,1.05rem)}
+#oil-modes strong {font-size:clamp(1.55rem,5.2cqw,2.4rem);font-weight:750;line-height:1.05;min-width:1.2em;text-align:right}
+#oil-reading {margin:.72rem 0 .52rem;line-height:1.45;font-size:.95rem;min-height:2.9em}
+.oil-compare {display:flex;gap:.6rem;justify-content:space-between;align-items:center;font-weight:700}
+#oil-stage #oil-reset {font-size:.83rem;min-height:34px;white-space:nowrap}
+#oil-history {margin-top:.25rem}
+#oil-history a {color:var(--dd-mint);display:grid;grid-template-columns:2.8rem minmax(0,1fr) 3rem;align-items:center;text-underline-offset:.2em;min-height:1.8rem;font-size:.88rem}
+#oil-history .oil-current {font-weight:800}
+#oil-history b {color:var(--dd-ink);text-align:right}
+#oil-history .oil-track {display:flex;overflow:hidden;height:.67rem;background:#355650;border-radius:2px}
+#oil-history i {background:currentColor}
+#oil-sources {margin:.65rem 0 0}
+#oil-sources table {margin:.5rem 0;width:100%}
+#oil-sources caption {text-align:left}
+#oil-sources :is(td,th) {padding:.25rem .2rem}
+@container (max-width:490px) {
+  #oil-modes button {grid-template-columns:1fr auto;grid-template-rows:auto auto;gap:0 .2rem}
+  #oil-modes svg {width:min(16cqw,66px);grid-column:1/-1}
+  #oil-modes strong {font-size:1.32rem}
+  .oil-scene {grid-template-columns:minmax(0,1.5fr) minmax(6.2rem,1fr)}
+  #oil-reading {min-height:4.35em}
+}
+@media print {
+  #oil-stage {print-color-adjust:exact}
+  #oil-stage :is(#oil-years,#oil-reset) {display:none}
+  #oil-stage #oil-modes button {background:#153b38!important;color:#fff!important}
+  #oil-history :is(a,b),#oil-stage .oil-caption {color:black!important}
+}

@@ -318,3 +318,30 @@ To refresh, download [the Shipwreck Explorer snapshot](https://coolcode.ca/shipw
 At `/v2/holidays/`, each total counts distinct dates in a provincial or territorial list. A shared date counts once even when the names differ. The observed option uses the collection’s supplied dates. Coverage and workplace rules vary. The opening February example and Nova Scotia note refer specifically to 2026.
 
 To refresh the 2025–28 extract, run `python3 scripts/import_preview_holidays.py ../holidayclock/web/data/canada.json` against a reviewed [Holiday Clock snapshot](https://github.com/jsdyer/holidayclock/blob/38484c5d0fe275db59d13888ba6456a0864e1a51/web/data/canada.json). Check provincial links and recheck the 2026 example against the official lists. Update the opening year, fallback and browser checks together if coverage moves. Commit the regenerated extract and publish with the normal site build. Visitors compare the saved calendars locally.
+
+## Canadian crude exports
+
+Open `/v2/oil/` or choose **100 barrels**. Pipe Pulse supplies selected annual
+national export shares in its reviewed `web/export-examples.json`. A barrel
+travelling to a port by domestic pipeline and then abroad by ship counts once
+under ship. These are rounded shares at export. They cannot establish a change
+in absolute volume or explain its cause.
+
+To refresh, check each selected year in its linked Canada Energy Regulator
+report. Add or correct rows and their source links in Pipe Pulse first. Keep the
+older years and set the review date. From the hub root run
+`python3 scripts/import_preview_oil.py ../pipepulse/web/export-examples.json`
+and review the table in `templates/v2-oil.html`. Repeat with `--check` to verify
+it matches. The importer stops if rounding leaves a year short of or above 100.
+Review that year manually before including it. The same table supplies both
+the no-script view and the interactive chart. The ordinary build runs offline
+and needs no Pipe Pulse checkout. Run the hub tests, build and browser smoke
+suite before the normal Pages release. No new refresh schedule is required.
+
+## Popular records and gallery previews
+
+The Popular records exhibit at `/v2/copies/` compares two packages in the October 7, 2026 Treasury Board informal request file. Its bars share the largest of the two values as their full width for the selected measure. The calendars indicate presence only. The same package can appear in several months.
+
+To review another edition, compare `data/v2-copies.json` with the published ATIP Popularity guide’s `web/examples.json`. Check both references, the month list, counts, peak dates and source links. Update the fixed example, introductory text, fallback, labels and tests together. Keep absent reporting months separate from months without a listed package count.
+
+The three cards after Latest follow `featured` in `data/visual-gallery.json`. The preview build copies versioned images and preserves each example’s query and fragment. Update the two homepage shortcuts in `templates/home-v2.html` when choosing new desk exhibits.

@@ -9,6 +9,8 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "linux-images": "Compare the time to download a Linux installer over dial-up and fibre.",
+    "pdf-evidence": "Follow structure numbers across a page break and compare inspection dates in a Nova Scotia disclosure.",
     "route-history": "Replay the 2008 YouTube routing incident and compare the sizes of the address ranges involved.",
     "oil-exports": "Compare how Canadian crude leaves the country and how rail volumes changed between two Septembers.",
     "recycling": "Count recycling listings that accept two materials in Winnipeg and Nova Scotia.",
@@ -200,6 +202,9 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "copy-requests":
+        return ('<p>Contains information licensed under the '
+                '<a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>')
     if slug == "fediverse":
         return ('<p>Counts grouped and shares calculated from <a href="https://fedidb.com/datasets">'
                 'FediDB weekly datasets</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>')
@@ -224,7 +229,7 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    return "".join(credits(slug) for slug in ("lights", "mark-histories", "fediverse", "beach-stations", "recycling") if slug in collections)
+    return "".join(credits(slug) for slug in ("lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests") if slug in collections)
 
 
 def evidence_list(row, *, featured=False):

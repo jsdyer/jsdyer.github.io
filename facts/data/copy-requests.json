@@ -1,0 +1,136 @@
+[
+  {
+    "id": "copy-requests-tree",
+    "topic": "Federal record requests",
+    "title": "One remarkable month in Port Hope",
+    "fact": "A Port Hope tree protection plan had 1,000 recorded copy requests in the October 2026 federal file. Of those, 999 were in February 2025.",
+    "method": "Count informal requests for copies of previously released records. The totals cannot identify individual readers or explain a spike.",
+    "question": "How many of the 1,000 requests for the tree plan were recorded in February 2025?",
+    "answer": "999",
+    "options": [
+      "26",
+      "999",
+      "1",
+      "500"
+    ],
+    "evidence": [
+      {
+        "label": "February 2025",
+        "value": "999"
+      },
+      {
+        "label": "July 2025",
+        "value": "1"
+      },
+      {
+        "label": "Reference",
+        "value": "A-2024-014",
+        "url": "https://open.canada.ca/en/search/ati/reference/3c1be26542a25dbff394488d5d1d5368"
+      }
+    ],
+    "record": "https://coolcode.ca/atippopularity/request-patterns/#tree",
+    "source": "https://open.canada.ca/data/en/dataset/2916fad5-ebcc-4c86-b0f3-4f619b29f412/resource/e664cf3d-6cb7-4aaa-adfa-e459c2552e3e",
+    "publisher": "Treasury Board of Canada Secretariat",
+    "snapshot": "September 2019 to September 2026 · October 7 file",
+    "input": "https://raw.githubusercontent.com/jsdyer/atippopularity/3cd14536f0026c0f3ea36b24be6df10c0715cfd0/web/examples.json"
+  },
+  {
+    "id": "copy-requests-training",
+    "topic": "Federal record requests",
+    "title": "A release that kept appearing",
+    "fact": "A federal release about visa officer training and study permits had 44 copy requests across 26 reporting months in the October 2026 file.",
+    "method": "Count distinct months with a positive count for this package. The months can be far apart.",
+    "question": "Across how many months did the visa training package record requests?",
+    "answer": "26",
+    "options": [
+      "2",
+      "26",
+      "12",
+      "44"
+    ],
+    "evidence": [
+      {
+        "label": "Months with requests",
+        "value": "26"
+      },
+      {
+        "label": "Total requests",
+        "value": "44"
+      },
+      {
+        "label": "Reference",
+        "value": "A-2019-83837",
+        "url": "https://open.canada.ca/en/search/ati/reference/c02441374acc93c0d335f9e1717cad3c"
+      }
+    ],
+    "record": "https://coolcode.ca/atippopularity/request-patterns/#visa",
+    "source": "https://open.canada.ca/data/en/dataset/2916fad5-ebcc-4c86-b0f3-4f619b29f412/resource/e664cf3d-6cb7-4aaa-adfa-e459c2552e3e",
+    "publisher": "Treasury Board of Canada Secretariat",
+    "snapshot": "September 2019 to September 2026 · October 7 file",
+    "input": "https://raw.githubusercontent.com/jsdyer/atippopularity/3cd14536f0026c0f3ea36b24be6df10c0715cfd0/web/examples.json"
+  },
+  {
+    "id": "copy-requests-share",
+    "topic": "Federal record requests",
+    "title": "How much attention went to the top ten?",
+    "fact": "The ten most requested federal releases accounted for just 1.08% of recorded informal copy requests in the October 2026 Treasury Board file.",
+    "method": "Add the ten largest package totals and divide by all recorded requests in the same edition.",
+    "question": "What share of recorded copy requests went to the top ten releases?",
+    "answer": "1.08%",
+    "options": [
+      "51%",
+      "1.08%",
+      "25%",
+      "10.8%"
+    ],
+    "evidence": [
+      {
+        "label": "Top ten",
+        "value": "1,581"
+      },
+      {
+        "label": "All requests",
+        "value": "146,935"
+      },
+      {
+        "label": "Share",
+        "value": "1.08%"
+      }
+    ],
+    "record": "https://coolcode.ca/atippopularity/request-patterns/",
+    "source": "https://open.canada.ca/data/en/dataset/2916fad5-ebcc-4c86-b0f3-4f619b29f412/resource/e664cf3d-6cb7-4aaa-adfa-e459c2552e3e",
+    "publisher": "Treasury Board of Canada Secretariat",
+    "snapshot": "September 2019 to September 2026 · October 7 file",
+    "input": "https://raw.githubusercontent.com/jsdyer/atippopularity/3cd14536f0026c0f3ea36b24be6df10c0715cfd0/web/examples.json"
+  },
+  {
+    "id": "copy-requests-once",
+    "topic": "Federal record requests",
+    "title": "Requested only once",
+    "fact": "In the October 2026 federal copy request file, 26,940 of 58,806 distinct packages had exactly one recorded request.",
+    "method": "Sum each package across the available months, then count totals of one. Releases missing from the file are outside the denominator.",
+    "question": "About what fraction of packages in the file had one recorded request?",
+    "answer": "46%",
+    "options": [
+      "1%",
+      "17%",
+      "83%",
+      "46%"
+    ],
+    "evidence": [
+      {
+        "label": "One request",
+        "value": "26,940"
+      },
+      {
+        "label": "Distinct packages",
+        "value": "58,806"
+      }
+    ],
+    "record": "https://coolcode.ca/atippopularity/request-patterns/",
+    "source": "https://open.canada.ca/data/en/dataset/2916fad5-ebcc-4c86-b0f3-4f619b29f412/resource/e664cf3d-6cb7-4aaa-adfa-e459c2552e3e",
+    "publisher": "Treasury Board of Canada Secretariat",
+    "snapshot": "September 2019 to September 2026 · October 7 file",
+    "input": "https://raw.githubusercontent.com/jsdyer/atippopularity/3cd14536f0026c0f3ea36b24be6df10c0715cfd0/web/examples.json"
+  }
+]

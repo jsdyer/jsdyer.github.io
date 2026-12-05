@@ -21,6 +21,10 @@ EXHIBITS = (
      "The 1890–91 directory lists G. J. Hiseler selling hats at 80 Upper Water Street. Remember the name on the sign. Switch to 1899–1900 and take a walk along the street."),
     ("holidays", "Holiday calendars", "Same Monday,", "different holiday?",
      "Flip between two Canadian calendars. Find the days they share, the ones only one lists and the holidays that change names across a border."),
+    ("oil", "100 barrels", "How do 100 barrels", "leave Canada?",
+     "Follow Canadian crude oil exports by pipeline, ship and rail. Switch years to see how the mix changed, or pick a route to compare its share across all three years."),
+    ("copies", "Popular records", "Which government file", "stayed popular longer?",
+     "One document drew 999 copy requests in a single month. Another turned up again and again. Switch the measure to see how the ranking changes."),
     ("prices", "Grocery prices", "Which coast pays more", "at the checkout?",
      "Pick a product and slide through a year of average prices in British Columbia and Nova Scotia. Try coffee, salmon or a dozen eggs."),
     ("snow", "Snow at the door", "How high would the snow", "come up your front door?",
@@ -91,7 +95,7 @@ PICKER_GROUPS = {
     "Water, wildlife & weather": ("tides", "freeze", "snow", "lakes", "salmon", "weather"),
     "Space & science": ("sunset", "moonshadow", "orbit", "spectrum"),
     "Internet & culture": ("classroom", "patchbay", "desktop", "disks", "wikipedia"),
-    "Markets & public records": ("labels", "grain", "gifts", "prices", "holidays", "licences"),
+    "Markets & public records": ("oil", "copies", "labels", "grain", "gifts", "prices", "holidays", "licences"),
 }
 
 
@@ -177,6 +181,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         (asset_dir / filename).write_bytes(contents)
         return filename
 
+    page = page.replace("{{GALLERY_PICKS}}", preview_shelves.gallery_picks(root, save_versioned))
     page = page.replace("{{DISCOVERY_INDEX}}", save_versioned("discovery.json", preview_discovery.build(root)))
     page = page.replace("{{FACT_BAR}}", preview_factbar.build(root, save_versioned))
     covers = []

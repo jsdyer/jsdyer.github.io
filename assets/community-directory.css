@@ -14,6 +14,9 @@
 .directory-search input::placeholder { color: #526458; }
 .directory-search button { cursor: pointer; padding-inline: .85rem; font-size: .95rem; }
 .directory-search button:hover { background: #e1e9d7; }
+.directory-ideas { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .7rem; }
+.directory-ideas button { padding: .45rem .72rem; min-height: 2.55rem; border-radius: 1.4rem; font-size: .9rem; }
+.directory-ideas button[aria-pressed="true"] { background: #285840; color: white; }
 .directory :is(input, button, summary):focus-visible { outline: 3px solid #bc6515; outline-offset: 3px; }
 .directory-layout { display: grid; grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr); align-items: start; gap: clamp(1.8rem, 5vw, 5.5rem); padding-top: 2rem; }
 .subjects { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto; padding: .25rem; }

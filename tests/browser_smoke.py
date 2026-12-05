@@ -22,6 +22,7 @@ from curiosity_browser import check_curiosity
 from shelves_browser import check_shelves
 from factbar_browser import check_factbar
 from discovery_browser import check_discovery
+from community_directory_browser import check_community_directory
 from personal_browser import check_personal
 from detours_browser import check_detours
 from postcards_maker_browser import check_fact_postcards
@@ -30,6 +31,8 @@ from featured_browser import check_featured
 from gallery_browser import check_gallery
 from bill_votes_browser import check_bill_votes
 from network_replies_browser import check_network_replies
+from copies_browser import check_copies
+from oil_browser import check_oil
 from home_preview_browser import check_home_preview
 from home_exhibits_browser import check_new_home_exhibits
 from holidays_browser import check_holidays
@@ -237,9 +240,12 @@ def main():
             check_gallery(browser, url)
             check_bill_votes(browser, url)
             check_network_replies(browser, url)
+            check_copies(browser, url)
+            check_oil(browser, url)
             check_home_preview(browser, url)
             check_personal(browser, url)
             check_discovery(browser, url)
+            check_community_directory(browser, url)
             check_factbar(browser, url)
             check_shelves(browser, url)
             check_detours(browser, url)

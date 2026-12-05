@@ -1814,13 +1814,18 @@
   {
     "id": "evidencelab",
     "title": "Evidence Lab",
-    "description": "Find the page that answers a question in a PDF and export its citation, excerpt and your notes.",
+    "description": "Find a passage in a long PDF and save the exact wording, page number and your note together. Try a public example or use your own file.",
     "category": "explorers",
     "tags": [
       "atip",
       "pdf",
       "documents",
-      "analysis"
+      "analysis",
+      "citations",
+      "excerpts",
+      "research notes",
+      "public disclosures",
+      "meeting minutes"
     ],
     "icon": "scan-text",
     "url": "/evidencelab/",
@@ -1829,24 +1834,35 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Two guided questions use Nova Scotia’s 230-page 2020 bridge disclosure. You can also open a searchable PDF privately in your browser."
+      "detail": "Three worked examples use Nova Scotia’s 230-page bridge disclosure. Searchable PDFs you open stay in your browser."
     },
     "readme": {
-      "note": "Choose the Allain Creek question to find the April 20, 2020 Level 1 and July 16, 2019 Level 2 inspection dates on physical PDF page 2. Choose Annapolis Tidal Gate for page 3. Inspect the rows, pin the supporting lines, add your own note and download a Markdown brief with the release record and physical page citations."
+      "note": "Try the South River example. A bridge inspection record starts on PDF page 19 and continues on page 20. Build the example brief to collect both passages, inspect the highlighted lines and copy the citations for an email. Use your own searchable PDF to do the same with a complaint, report or meeting record."
     },
     "sync_manifest": true,
-    "task_label": "PDF Page Search and Citation Builder"
+    "task_label": "Find PDF Passages and Save Page Citations",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "cite-a-pdf/",
+        "title": "How to cite a page in a long PDF"
+      }
+    ]
   },
   {
     "id": "atippopularity",
     "title": "The ATIP Popularity Index",
-    "description": "See which released records received the most informal copy requests.",
+    "description": "Compare the Canadian government records people request again. Rank copy requests by total, busiest month or months with requests, then explore two calendars side by side.",
     "category": "explorers",
     "tags": [
       "ati",
       "foi",
       "statistics",
-      "informal"
+      "informal",
+      "ATIP",
+      "access to information",
+      "popular requests",
+      "request history"
     ],
     "icon": "list-ordered",
     "url": "/atippopularity/",
@@ -1867,7 +1883,7 @@
             "path": [
               "rows"
             ],
-            "unit": "release and month combinations"
+            "unit": "distinct packages"
           },
           "value": "2026-12-04",
           "count": 58806
@@ -1897,10 +1913,17 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose a reporting period and search a topic, reference or institution to find packages whose copies were requested. Counts describe that informal-request channel and period, not unique readers or the date the original records were released."
+      "note": "Compare the Port Hope tree plan with visa officer records. The calendars show 999 requests for the tree plan in one month, while the visa package drew requests over 26 months. Choose a number to explore that month or use the A and B buttons to compare another pair. The file counts copy requests and cannot identify unique readers or explain a spike."
     },
     "sync_manifest": true,
-    "task_label": "Most Requested Released Federal Records"
+    "task_label": "Explore the Most Requested Federal Records",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "request-patterns/",
+        "title": "Compare a spike in copy requests with years of repeat interest"
+      }
+    ]
   },
   {
     "id": "atipmetrics",
@@ -14478,7 +14501,7 @@
   {
     "id": "distropilot",
     "title": "Distro Pilot",
-    "description": "Compare Linux package versions and support dates, including official AlmaLinux and Rocky Linux RPMs, and save a migration plan.",
+    "description": "Compare Linux packages, release support and installer download sizes. Explore AlmaLinux and Rocky Linux RPMs or save a migration plan.",
     "category": "projects",
     "tags": [
       "linux",
@@ -14490,7 +14513,12 @@
       "Rocky Linux",
       "AppStream",
       "BaseOS",
-      "RPM"
+      "RPM",
+      "Open Seed",
+      "Debian",
+      "Ubuntu",
+      "Arch Linux",
+      "installer size"
     ],
     "icon": "server-cog",
     "url": "/distropilot/",
@@ -14521,15 +14549,19 @@
       ]
     },
     "readme": {
-      "note": "Browse captured desktop apps, media tools, backup utilities, developer software and servers, then compare their package evidence across indexed Linux releases. Search and filter the app and distribution pickers; arbitrary valid Repology project identifiers still work through the cached gateway. For Enterprise Linux migrations, compare exact RPM names across AlmaLinux 9 and 10 or Rocky Linux 9 and 10 using vendor BaseOS and AppStream indexes. Filter upstream-version differences or packages observed on one side. Rolling releases and Debian’s development branch are labelled separately from fixed releases. Official lifecycle dates, source coverage and dated migration notes travel with exported plans. Mint coverage is explicitly unverified; an Ubuntu base comparison is not Mint package evidence. Missing records do not prove absence, and older versions may have security backports."
+      "note": "Try Debian netinst and GNOME live at the same connection speed. Switch to Ubuntu desktop and server or compare Arch with Debian. Pick a package to check the release repository and open the exact image in Open Seed for its publisher and verification links. For a server migration, compare the official AlmaLinux and Rocky Linux RPM indexes."
     },
     "sync_manifest": true,
-    "task_label": "Linux Package and Distribution Comparison",
+    "task_label": "Compare Linux Packages, Support Dates and Installer Sizes",
     "result_directory": {
       "path": "records/",
       "title": "Linux server package and support comparisons"
     },
     "use_cases": [
+      {
+        "path": "records/install-images/",
+        "title": "Compare Linux installer sizes, packages and support dates"
+      },
       {
         "path": "records/almalinux-9-vs-10-rpm-packages/",
         "title": "AlmaLinux 9 and 10 RPM comparison"
@@ -15906,7 +15938,7 @@
   {
     "id": "openseed",
     "title": "Open Seed",
-    "description": "Download Canadian tables behind CoolCode charts, official Linux torrents, archive films and open research files. Check sizes, licences and estimated transfer times.",
+    "description": "Find Canadian datasets, Linux torrents, archive films and research files. Compare installer sizes, transfer times, package versions and release support with Distro Pilot.",
     "category": "projects",
     "tags": [
       "Linux",
@@ -15920,7 +15952,10 @@
       "Ubuntu",
       "Zenodo",
       "Internet Archive",
-      "dial-up"
+      "dial-up",
+      "Distro Pilot",
+      "Linux installer comparison",
+      "Arch Linux"
     ],
     "icon": "package-open",
     "url": "/openseed/",
@@ -15952,27 +15987,27 @@
       ]
     },
     "readme": {
-      "note": "Try Price Atlas to get the original grocery table and open the price charts side by side. Browse Debian live desktops or vintage films, then pick a connection speed to estimate how long a download could take. Torrent checks cover metadata. Actual transfer time depends on the connection and available peers."
+      "note": "Pick a Linux image and open its Distro Pilot comparison. Try a 3 Gbps fibre link or dial-up and compare the same files at both speeds. Try Price Atlas to get the original grocery table and open the price charts side by side. Browse Debian live desktops or vintage films, then pick a connection speed to estimate how long a download could take. Torrent checks cover metadata. Actual transfer time depends on the connection and available peers."
     },
     "sync_manifest": true,
-    "task_label": "Openly Licensed Torrent and Dataset Finder",
+    "task_label": "Find Linux Images and Public Downloads",
     "project_sitemap": true,
     "use_cases": [
       {
-        "title": "Download Canadian public datasets",
-        "path": "canadian-data/"
+        "path": "canadian-data/",
+        "title": "Download Canadian public datasets"
       },
       {
-        "title": "Linux installer torrents",
-        "path": "linux-torrents/"
+        "path": "linux-torrents/",
+        "title": "Linux installer torrents"
       },
       {
-        "title": "Internet Archive film downloads",
-        "path": "archive-films/"
+        "path": "archive-films/",
+        "title": "Internet Archive film downloads"
       },
       {
-        "title": "Download research datasets",
-        "path": "research-data/"
+        "path": "research-data/",
+        "title": "Download research datasets"
       }
     ]
   },

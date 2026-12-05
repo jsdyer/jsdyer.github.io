@@ -1,0 +1,42 @@
+"""Exercise directory searches, shared links and the static fallback offline."""
+
+
+def check_community_directory(browser, url):
+    base = url + '/directory/'
+    for width in (320, 1100):
+        page = browser.new_page(viewport=dict(width=width, height=800))
+        try:
+            page.goto(base)
+            field = page.locator('#directory-search')
+            field.wait_for()
+            visible = page.locator('.resource:visible')
+            total = visible.count()
+            for button in page.locator('.directory-ideas button').all():
+                button.click()
+                assert button.get_attribute('aria-pressed') == 'true'
+                assert 0 < visible.count() < total
+                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.get_by_role('button', name='Linux', exact=True).click()
+            assert page.url.endswith('#q=Linux')
+            page.reload()
+            field.wait_for()
+            assert field.input_value() == 'Linux'
+            assert visible.filter(has_text='Vancouver Linux Users Group').count() == 1
+            field.fill('unknown-example-organization')
+            assert page.locator('#no-results').is_visible()
+            page.goto(base + '#halifax-municipal-archives')
+            page.locator('#halifax-municipal-archives').wait_for()
+            assert not field.input_value()
+            field.fill('Québec')
+            assert visible.count() > 0
+            page.locator('#clear-search').click()
+            assert page.url == base and visible.count() == total
+        finally:
+            page.close()
+    page = browser.new_page(java_script_enabled=False)
+    try:
+        page.goto(base)
+        assert page.locator('.resource:visible').count() == total
+        assert page.locator('#directory-search').is_hidden()
+    finally:
+        page.close()

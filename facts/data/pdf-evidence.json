@@ -1,0 +1,66 @@
+[
+  {
+    "id": "pdf-evidence-south",
+    "topic": "Nova Scotia inspection documents",
+    "title": "One bridge across two pages",
+    "fact": "In Nova Scotia’s 2020 bridge disclosure, the MacDonald Bridge at South River has inspection rows on consecutive PDF pages, 19 and 20.",
+    "method": "Match structure ANT068 across the page break. Count physical PDF pages including the cover. This bridge is distinct from the Halifax Harbour crossing.",
+    "question": "Which structure number connects the two South River inspection rows?",
+    "answer": "ANT068",
+    "options": [
+      "ANN026",
+      "ANT068",
+      "ANN001",
+      "ANT086"
+    ],
+    "evidence": [
+      {
+        "label": "Page 19",
+        "value": "Level 1 · July 26, 2019",
+        "url": "https://coolcode.ca/evidencelab/2020-00906-TIR_PublicPackage.pdf#page=19"
+      },
+      {
+        "label": "Page 20",
+        "value": "Level 2 · December 8, 2015",
+        "url": "https://coolcode.ca/evidencelab/2020-00906-TIR_PublicPackage.pdf#page=20"
+      }
+    ],
+    "record": "https://coolcode.ca/evidencelab/?example=south#example",
+    "source": "https://openinformation.novascotia.ca/d/8psg-54u5",
+    "publisher": "Province of Nova Scotia",
+    "snapshot": "Release 2020-00906-TIR",
+    "input": "https://coolcode.ca/evidencelab/2020-00906-TIR_PublicPackage.pdf"
+  },
+  {
+    "id": "pdf-evidence-tidal",
+    "topic": "Nova Scotia inspection documents",
+    "title": "Two dates at the Annapolis Tidal Gate",
+    "fact": "The two inspection dates listed for the Annapolis Tidal Gate Bridge on page 3 of Nova Scotia’s 2020 disclosure are 950 days apart.",
+    "method": "Subtract the Level 2 date from the Level 1 date for ANN026. The gap compares these two rows. Other inspections may exist.",
+    "question": "How far apart are the two dates listed for ANN026 on PDF page 3?",
+    "answer": "950 days",
+    "options": [
+      "95 days",
+      "365 days",
+      "950 days",
+      "730 days"
+    ],
+    "evidence": [
+      {
+        "label": "Level 2",
+        "value": "September 13, 2017",
+        "url": "https://coolcode.ca/evidencelab/2020-00906-TIR_PublicPackage.pdf#page=3"
+      },
+      {
+        "label": "Level 1",
+        "value": "April 20, 2020",
+        "url": "https://coolcode.ca/evidencelab/2020-00906-TIR_PublicPackage.pdf#page=3"
+      }
+    ],
+    "record": "https://coolcode.ca/evidencelab/?example=tidal#example",
+    "source": "https://openinformation.novascotia.ca/d/8psg-54u5",
+    "publisher": "Province of Nova Scotia",
+    "snapshot": "Release 2020-00906-TIR",
+    "input": "https://coolcode.ca/evidencelab/2020-00906-TIR_PublicPackage.pdf"
+  }
+]

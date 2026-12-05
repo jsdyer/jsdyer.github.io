@@ -199,6 +199,19 @@
     display(tab || tabs[0]);
   }
 
+  // Keep the desk and its other selections mounted when using a homepage shortcut.
+  for (const link of document.querySelectorAll('.new-exhibits a')) {
+    const tab = tabs.find(item => new URL(item.href).pathname === link.pathname);
+    if (!tab) continue;
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(tab);
+      tab.focus({preventScroll:true});
+      desk.scrollIntoView({block:'nearest'});
+    });
+  }
+
   for (const [index, tab] of tabs.entries()) {
     tab.addEventListener('click', event => {
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

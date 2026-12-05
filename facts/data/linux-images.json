@@ -1,0 +1,70 @@
+[
+  {
+    "id": "linux-images-dialup",
+    "topic": "Linux download times",
+    "title": "Debian over dial-up",
+    "fact": "Even at a steady 56 kbps, the Debian 13.8 amd64 network installer alone would take about 31½ hours to download.",
+    "method": "Multiply the file size in bytes by eight and divide by bits per second. This assumes a constant full-speed transfer. Overhead, the source and further installation downloads can add time. The live comparison can move to newer releases.",
+    "question": "At a steady 56 kbps, how long would the Debian 13.8 amd64 network installer take to transfer?",
+    "answer": "About 31½ hours",
+    "options": [
+      "About 4 hours",
+      "About 31 minutes",
+      "About 8 days",
+      "About 31½ hours"
+    ],
+    "evidence": [
+      {
+        "label": "Image",
+        "value": "794,820,608 bytes"
+      },
+      {
+        "label": "Rate",
+        "value": "56,000 bits/s"
+      },
+      {
+        "label": "Ideal time",
+        "value": "31.5 hours"
+      }
+    ],
+    "record": "https://coolcode.ca/distropilot/records/install-images/?pair=debian&speed=0.056",
+    "source": "https://www.debian.org/CD/torrent-cd/",
+    "publisher": "Debian",
+    "snapshot": "Open Seed installer sizes · December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/openseed/a1dbe0037a8f0e9d6a73689cb76c2b26d56a9a0b/web/data/catalogue.json"
+  },
+  {
+    "id": "linux-images-fibre",
+    "topic": "Linux download times",
+    "title": "Ubuntu over fibre",
+    "fact": "The Ubuntu 26.04.1 amd64 desktop image is 6.48 GB. At a sustained 3 Gbps, its ideal download time is about 17 seconds.",
+    "method": "Multiply the file size in bytes by eight and divide by bits per second. This assumes a constant full-speed transfer. Overhead, the source and further installation downloads can add time. The live comparison can move to newer releases.",
+    "question": "At a steady 3 Gbps, how quickly could the Ubuntu 26.04.1 amd64 desktop image transfer?",
+    "answer": "About 17 seconds",
+    "options": [
+      "About 2 seconds",
+      "About 17 minutes",
+      "About 3 minutes",
+      "About 17 seconds"
+    ],
+    "evidence": [
+      {
+        "label": "Image",
+        "value": "6,482,409,472 bytes"
+      },
+      {
+        "label": "Rate",
+        "value": "3 billion bits/s"
+      },
+      {
+        "label": "Ideal time",
+        "value": "17.3 seconds"
+      }
+    ],
+    "record": "https://coolcode.ca/distropilot/records/install-images/?pair=ubuntu&speed=3000",
+    "source": "https://ubuntu.com/download/alternative-downloads",
+    "publisher": "Ubuntu",
+    "snapshot": "Open Seed installer sizes · December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/openseed/a1dbe0037a8f0e9d6a73689cb76c2b26d56a9a0b/web/data/catalogue.json"
+  }
+]

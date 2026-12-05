@@ -28,3 +28,21 @@ def shelves(root, catalogue, tools):
                 for t in sorted(tools, key=lambda t: t["name"].casefold()) if t.get("install")]
     return {"QUESTIONS": "".join(questions), "LATEST_NOTES": "".join(articles),
             "INSTALL_LIST": "".join(installs), "INSTALL_TOTAL": str(len(installs))}
+
+
+def gallery_picks(root, save_versioned):
+    """Use the gallery's current editorial picks, including their illustrated selections."""
+    gallery = json.loads((root / "data/visual-gallery.json").read_text())
+    cards = {card["id"]: card for card in gallery["cards"]}
+    picks = []
+    for key in gallery["featured"]:
+        card = cards[key]
+        name = card["image"]
+        image = save_versioned(name, (root / "assets/visual-data-tools" / name).read_bytes())
+        picks.append(
+            f'<a href="{escape(card["href"])}">'
+            f'<img loading="lazy" decoding="async" src="./assets/{image}" width="720" height="450" alt="">'
+            f'<span><small>{escape(card["project"])}</small>'
+            f'<strong>{escape(card["title"])}</strong></span></a>'
+        )
+    return "".join(picks)
