@@ -23,6 +23,8 @@
   <meta name="description" content="{{META_DESCRIPTION}}">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/home.css">
+  <link rel="stylesheet" href="./assets/astronomy.css">
+  <script defer src="./assets/astronomy.js"></script>
   <link rel="stylesheet" href="./assets/latest.css">
   <script defer src="./assets/latest.js"></script>
   <link rel="alternate" type="application/rss+xml" title="Latest in the data" href="/v2/latest/feed.xml">
@@ -245,6 +247,20 @@
           <p><a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#fraud-heading">Compare Canadian fraud losses</a></p>
           <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> · <a class="full-index" href="#install">Install yourself</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+        </div>
+      </section>
+      <section id="astronomy" aria-labelledby="astro-heading" data-no-print>
+        <figure hidden><a id="astro-photo"></a><figcaption></figcaption></figure>
+        <div class="astro-copy">
+          <h2 id="astro-heading">NASA · Astronomy Picture of the Day</h2>
+          <div aria-live="polite" aria-atomic="true">
+            <h3 id="astro-title">Explore the sky with NASA</h3>
+            <p id="astro-summary">Each day, astronomers pick a view of the universe and explain what you’re seeing.</p>
+            <p id="astro-credit"></p>
+            <a id="astro-story" href="https://science.nasa.gov/apod/">See the picture at NASA ↗</a>
+          </div>
+          <label hidden>Browse recent days <select id="astro-days"></select></label>
+          <p class="astro-more"><a href="/nasa/">NASA Overhead →</a> Check Canadian aurora forecasts, asteroid flybys and solar activity.</p>
         </div>
       </section>
       {{LATEST}}

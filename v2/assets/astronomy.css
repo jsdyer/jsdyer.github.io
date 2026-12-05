@@ -1,0 +1,24 @@
+#astronomy {
+  display:grid; grid-template-columns:minmax(0, 46%) minmax(0, 1fr);
+  align-items:center; background:#102234; color:#f7f7ef;
+  margin:0 0 2rem; border-radius:.65rem; overflow-wrap:anywhere;
+}
+#astronomy figure {margin:0; padding:1rem; text-align:center}
+#astronomy img {display:block; width:100%; height:clamp(16rem,29vw,23rem); object-fit:contain; background:#060e17; border-radius:.35rem}
+#astronomy figcaption {font-size:.82rem; margin-top:.55rem; color:#d3dfe7}
+.astro-copy {padding:clamp(1.1rem,3vw,2.4rem)}
+#astronomy figure[hidden]+.astro-copy {grid-column:1/-1}
+#astronomy h2 {margin:0; font:650 .85rem/1.5 var(--body); letter-spacing:.09em; text-transform:uppercase; color:#ffd296}
+#astronomy h3 {margin:.5rem 0; font:620 clamp(1.65rem,3vw,2.65rem)/1.05 var(--body); letter-spacing:-.045em}
+#astronomy p {max-width:61ch; margin:.8rem 0}
+#astronomy a {color:#a9e6ff; font-weight:650}
+#astronomy :focus-visible {outline:3px solid #ffd296; outline-offset:3px}
+#astronomy label:not([hidden]) {display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin-top:1rem}
+#astronomy select {max-width:100%; padding:.5rem; border-radius:.35rem; background:white; color:#102234}
+#astronomy .astro-more {border-top:1px solid #486174; padding-top:.95rem; margin:1rem 0 0}
+#astronomy .astro-more a {display:block; width:fit-content; margin-bottom:.2rem}
+@media(max-width:720px) {
+  #astronomy {grid-template-columns:minmax(0,1fr)}
+  #astronomy figure {padding-bottom:0}
+  #astronomy img {height:clamp(13rem,65vw,20rem)}
+}

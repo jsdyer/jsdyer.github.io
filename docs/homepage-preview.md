@@ -4,6 +4,23 @@ The hub build publishes the alternate landing page at `/v2/`. It opens on **Hali
 
 Anyone with a preview address can open it. Each preview route carries `noindex,nofollow,noarchive`. Keep those routes out of the public homepage, navigation, directory listings and sitemaps. Older links such as `/v2/?view=orbit` open the corresponding exhibit in browsers with JavaScript.
 
+## Astronomy Picture of the Day
+
+The [astronomy section](https://coolcode.ca/v2/#astronomy) reads the NASA Overhead
+index and one dated capture on page load. Its daily job supplies the date picker.
+There is no extra key or hub rebuild. If the latest capture fails, the panel tries
+up to two earlier successful captures and always prints the article date. Both
+permanent links work without scripts. To refresh the source, run NASA Overhead’s
+existing capture workflow and check its public `/nasa/data/index.json`.
+
+The browser requests a lazy image directly from a NASA host. The panel credits
+the supplied creator, links to the dated article and only previews images with
+recognized NASA, public domain or supported Creative Commons credits. Other
+entries open at NASA. A separate Earth portrait, when available, carries its own
+EPIC date and credit. Video players never load here. Review new credit formats
+in `v2/assets/astronomy.js` before expanding the allowlist. Run the hub build
+and browser checks, then publish through the normal Pages workflow.
+
 ## Optional community features
 
 The forum and webring are paused independently in `data/preview-features.json`. To restore either preview, set its boolean to `true`, rebuild, run the browser checks and publish through the normal hub workflow. The build omits disabled routes, navigation and related prompts. Source files and any previous browser-local choices remain intact. Enabling the forum restores a local demonstration. Public posting would require a separate moderation decision.

@@ -1,6 +1,7 @@
 """Exercise the unlisted preview and its source-specific comparisons at both layouts."""
 import json
 
+from astronomy_browser import check_astronomy
 from home_weather_browser import check_weather
 from home_orbit_browser import check_home_orbit
 
@@ -59,6 +60,7 @@ def check_latest(browser, base):
 
 
 def check_home_preview(browser, base):
+    check_astronomy(browser, base)
     check_latest(browser, base)
     check_visual_wheel(browser, base)
     check_tide_link(browser, base)
