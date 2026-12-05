@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-04T22:17:14Z",
+  "checked": "2026-12-05T03:27:39Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-04T22:17:14Z",
+      "ok": "2026-12-05T03:27:39Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-7615a48b3c67605c97",
+      "tool": "roadpulse",
+      "when": "2026-12-05T02:22:33Z",
+      "kind": "Road reports compared",
+      "title": "British Columbia road listings fell from 370 to 319",
+      "detail": "Compare the 04 Dec 21:30 and 05 Dec 02:22 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/#explorer",
+      "source": "https://www.drivebc.ca/",
+      "publisher": "DriveBC",
+      "weight": 3,
+      "first": "2026-12-05T03:27:39Z"
+    },
+    {
+      "id": "item-01118406850fb345a8",
+      "tool": "flightweather",
+      "when": "2026-12-05T01:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 10°C apart",
+      "detail": "At the same observation time, CYVR reported 7°C and CYHZ reported -3°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261205_0100",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2026-12-05T03:27:39Z"
+    },
     {
       "id": "item-bef80a7bfdf8ca4823",
       "tool": "dockdiary",
@@ -168,7 +194,7 @@
       "when": "2026-12-04T00:00:00Z",
       "kind": "Border wait reported",
       "title": "Pacific Highway reported a 35-minute traveller wait",
-      "detail": "At 2026-12-03 17:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 233 saved numeric reports for 2026-12-04 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-03 17:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 252 saved numeric reports for 2026-12-04 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=pacific-highway&day=2026-12-03#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -3018,97 +3044,6 @@
       "detail": "Department of National Defence (DND) listed this opportunity among 13 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-191-53600812#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-270972%2FA",
-      "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-d7af44eb8154ca78d8",
-      "tool": "statusledger",
-      "when": "2026-11-05T17:42:35Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Incident with Actions",
-      "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 52 min apart.",
-      "url": "/statusledger/?capture=2026-12-04T21%3A30%3A07Z&report=github%3Aincident%3At89g2q1800fr#detail",
-      "source": "https://www.githubstatus.com/incidents/t89g2q1800fr",
-      "publisher": "GitHub",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-09fbeec508e5ed0572",
-      "tool": "bankrates",
-      "when": "2026-11-05",
-      "kind": "Rate published",
-      "title": "Canada 5-year yield reaches 3.39%, its lowest in 20 readings",
-      "detail": "The previous reading was 3.43%. The 20 published observations since 2026-10-08 range from 3.39% to 3.64%.",
-      "url": "/bankrates/?view=rates&series=BD.CDN.5YR.DQ.YLD&compare=&from=2026-10-08&through=2026-11-05",
-      "source": "https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json?start_date=2026-10-08&end_date=2026-11-05",
-      "publisher": "Bank of Canada",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-0986c286abb87a3838",
-      "tool": "oicdiary",
-      "when": "2026-11-05",
-      "kind": "Order approved",
-      "title": "Order Amending the United States Surtax Remission Order (2025) to (1) extend remission to goods by adding…",
-      "detail": "Cabinet approved P.C. 2026-1073, one of 9 orders in this collection approved that day. The listed authority is the Customs Tariff.",
-      "url": "/oicdiary/#at=2026-11-30T21%3A45%3A19Z&order=2026-1073",
-      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49275&lang=en&pc-number=2026-1073",
-      "publisher": "Privy Council Office",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-d71ab1f1cc6a3c4bc5",
-      "tool": "recallradar",
-      "when": "2026-11-05",
-      "kind": "Safety notice updated",
-      "title": "Baby Brezza SuperFast Sterilizer Dryer recalled due to fire and burn hazards",
-      "detail": "The notice lists “Fire hazard - Burn hazard”. This was one of 5 notices from Consumer product safety with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/baby-brezza-superfast-sterilizer-dryer-recalled-due-fire-and-burn-hazards",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-17a2672f64574f691b",
-      "tool": "recallradar",
-      "when": "2026-11-05",
-      "kind": "Safety notice updated",
-      "title": "MAGNETOM Flow.Ace",
-      "detail": "The notice lists “Performance”. This was one of 5 notices from Medical devices with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/magnetom-flowace",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-f5cf43b3ace8b53eb2",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-05",
-      "kind": "Notice updated",
-      "title": "Rubyonrails security advisory",
-      "detail": "Canada’s Cyber Centre updated AV26-1129.",
-      "url": "/exploitgraveyard/?ca=AV26-1129",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/rubyonrails-security-advisory-av26-1129",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-4839995b6d43914211",
-      "tool": "bidwindow",
-      "when": "2026-11-05",
-      "kind": "Tender published",
-      "title": "Veterinary Care",
-      "detail": "Department of the Environment (ECCC ) listed this opportunity among 13 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-319-43093038#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=5000096424",
       "publisher": "CanadaBuys",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
