@@ -26,6 +26,9 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 HASH = '899347823490daa549927462541ac3a6c3f33c2654c050d3bc96c96ace6a5221'
 MONTH, PERIOD = '2026-10', 'October 2026'
+# Show twelve calendar months of context, keeping the cited month selected.
+_year, _month = map(int, MONTH.split('-'))
+HISTORY_START = f'{_year - int(_month < 12)}-{_month % 12 + 1:02d}'
 FILE = f'prices-{MONTH}-{HASH[:12]}.csv'
 SNAPSHOT = ROOT / 'inputs' / FILE
 OUT = ROOT / 'data' / 'prices.json'
@@ -94,7 +97,7 @@ class Edition:
 
     def chart(self, name, areas):
         return BASE + '?' + urlencode(dict(product=self.items[name]['CA'][1], areas=','.join(areas),
-                                           unit='package', **{'from': MONTH, 'through': MONTH}))
+                                           unit='package', **{'from': HISTORY_START, 'through': MONTH, 'month': MONTH})) + '#plot'
 
     def receipt(self, names, a, b):
         return BASE + 'receipt-time-machine/?' + urlencode(dict(left=a, right=b, month=MONTH,
