@@ -17,7 +17,7 @@ from xml.etree import ElementTree
 from community_directory import write_community_directory
 from fact_pages import read_collections, write_fact_pages
 from home_preview import write_home_preview
-from tool_layout import write_layout
+from tool_layout import write_layout, write_finder
 import connections
 import curiosity
 import interactive_canada
@@ -781,6 +781,7 @@ def build(root=ROOT):
         interactive_canada.build(stage, root, tools)
         update_display.write_updates(stage, root, tools)
         write_layout(stage, root, tools)
+        write_finder(stage, root, tools)
         write_search_files(stage, tools, visual_gallery.build(stage, root, tools))
         require((stage / "CNAME").read_text().strip() == "coolcode.ca", "Keep the CoolCode custom domain")
         for tool in tools:

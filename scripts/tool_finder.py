@@ -1,0 +1,139 @@
+"""Build the optional cross-site finder from the same public pages as both homepages."""
+import json
+import re
+import unicodedata
+from urllib.parse import urlsplit
+
+import connections
+import curiosity
+import directory_notes
+import interactive_canada
+import news_preview
+
+
+# Only alternate names that aren't reliably present in titles. Keys alone
+# never publish a destination. Retired tools drop out with the catalogue.
+ALIASES = {
+    "ix-ledger": ("IX", "IXP", "TorIX", "internet exchange", "peering", "CIRA", "RIPE K-root", "Nutrien", "OVHcloud"),
+    "anycastcompass": ("K-root", "anycast", "DNS root server"),
+    "carecompass": ("daycare", "day care", "childcare", "child care"),
+    "carehomeatlas": ("nursing homes", "long term care"),
+    "priceatlas": ("groceries", "grocery", "grocery prices", "food prices"),
+    "charityflows": ("charity", "charities"),
+    "lastmilepercentile": ("speed test", "internet speed"),
+    "namewaves": ("baby names",),
+    "parcelbench": ("Canada Post", "parcel tracking", "shipping calculator"),
+    "planetpapers": ("exoplanets",),
+    "processinghistory": ("immigration wait times", "IRCC"),
+    "gamblingregulatorwatch": ("gambling", "casino licences"),
+    "terminalpulse": ("airports", "airport traffic"),
+    "dnslens": ("DNS lookup",),
+    "salestax": ("GST", "HST", "sales tax"),
+    "streamatlas": ("radio", "internet radio"),
+    "slowweb": ("dial-up",),
+}
+
+# No snippets are shown. Store distinct supporting words, omitting filler
+# and words already present in higher-ranked fields.
+FILLER = set("the a an and or of to for by is are in on at as it its that this with from your you can how what which where when who do does did".split())
+
+
+def words(text):
+    folded = unicodedata.normalize("NFKD", text.casefold())
+    return re.findall(r"[^\W_]+", "".join(c for c in folded if not unicodedata.combining(c)))
+
+
+def read(path, missing):
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else missing
+
+
+def write_index(stage, root, tools):
+    """Return short browser tool labels and write one packed row per public URL."""
+    browser = {t["id"]: t for t in tools if t["access"] == "browser"}
+    names = {key: t.get("brand_name") or t.get("title", key) for key, t in browser.items()}
+    pages = {}
+
+    def add(href, title, group, *details, aliases=(), tags=()):
+        if href.startswith("https://coolcode.ca/"):
+            href = href[len("https://coolcode.ca"):]
+        if (not href.startswith("/") or href.startswith("//") or "\\" in href
+                or any(c.isspace() for c in href) or ".." in urlsplit(href).path.split("/")):
+            raise ValueError(f"Invalid finder destination {href!r}")
+        row = pages.setdefault(href, [href, title, group, [], [], []])
+        row[3].extend([title, *aliases])
+        row[4].extend(tags)
+        row[5].extend(details)
+
+    data = root / "data"
+    categories = {c["id"]: c["title"] for c in read(data / "categories.json", [])}
+    notes = read(data / "personal-tool-notes.json", {})
+    for tool in tools:
+        if tool["access"] == "install":
+            add("/#" + tool["id"], tool["title"], "Installable tool", tool.get("description", ""),
+                aliases=[tool["id"]], tags=tool.get("tags", ()))
+    for key, tool in browser.items():
+        url = tool.get("url", "/" + key + "/")
+        name = names[key]
+        intro = directory_notes.context(tool, notes.get(key))["intro"] if "readme" in tool else ""
+        add(url, name, "Tool", tool.get("description", ""), intro, categories.get(tool.get("category"), ""),
+            aliases=[key, tool.get("title"), tool.get("task_label"), *ALIASES.get(key, ())],
+            tags=tool.get("tags", ()))
+        for item in [*tool.get("use_cases", []), tool.get("result_directory")]:
+            if item:
+                add(url + item["path"], item["title"], name)
+        if key in interactive_canada.PLAY_LABELS:
+            add(url + "#play", interactive_canada.PLAY_LABELS[key], name, "play interactive")
+
+    for key, path, question in read(data / "preview-questions.json", []):
+        if key in browser:
+            add(browser[key]["url"] + path, question, names[key])
+    for slug, topic in read(data / "topics.json", {}).items():
+        add("/topics/" + slug + "/", topic["title"], "Topic", topic["intro"])
+        for task in topic["tasks"]:
+            key = task["tool"]
+            if key not in browser:
+                continue
+            tool = browser[key]
+            path = task.get("example", "")
+            if "record" in task:
+                path = tool["result_directory"]["path"] + task["record"] + "/"
+            add(tool["url"] + path + task.get("selection", ""), task["label"], names[key],
+                task.get("help", ""), topic["title"])
+    for item in connections.comparisons(root):
+        add(item["href"], item.get("title") or item["question"], "Connection",
+            item["description"], item["link"], *(t[0] for t in item["tools"]), aliases=[item["question"]])
+    if (root / "field-notes/feed.xml").is_file():
+        for item in news_preview.entries(root):
+            if item["kind"] == "Field Note":
+                add(item["url"], item["title"], "Field Note", item["summary"])
+    for item in read(stage / "facts/bank.json", []):
+        if "permalink" not in item:  # Minimal shared-layout fixtures only describe topic ownership.
+            continue
+        add(item["permalink"], item["title"], "Fact", item["topic"], item["fact"], item["question"])
+        add("/facts/" + item["topicSlug"] + "/", item["topic"], "Facts")
+    for slug, exhibit in curiosity.EXHIBITS.items():
+        if exhibit.tool in browser:
+            add(curiosity.href(slug), exhibit.title, "Interactive", exhibit.intro, exhibit.invitation)
+    for card in read(data / "visual-gallery.json", {}).get("cards", []):
+        add(card["href"], card["title"], card["project"], card["action"], card["description"])
+    for path, title in (("about", "About CoolCode"), ("facts", "Facts and quizzes"),
+                        ("facts/try", "Curiosity Cabinet"), ("connections", "Connections"),
+                        ("field-notes", "Field Notes"), ("ask", "Ask the Record"),
+                        ("topics/interactive-canada", "Interactive Canada"), ("results", "Common questions")):
+        if (stage / path / "index.html").is_file():
+            add("/" + path + "/", title, "CoolCode")
+
+    for row in pages.values():
+        href, title, group, aliases, tags, details = row
+        row[3] = list(dict.fromkeys(x for x in aliases if x and x != title))
+        seen = FILLER.union(words(" ".join([title, group, *row[3]])))
+        for i, values in ((4, tags), (5, details)):
+            tokens = dict.fromkeys(words(" ".join(values)))
+            row[i] = " ".join(w for w in tokens if w not in seen)
+            seen.update(tokens)
+        while not row[-1]:
+            row.pop()
+    output = stage / "assets/tool-finder.json"
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(list(pages.values()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return names

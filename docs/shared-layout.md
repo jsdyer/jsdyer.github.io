@@ -67,3 +67,22 @@ For deeper changes, edit [the component](../templates/tool-layout.js) and
 [its stylesheet](../assets/tool-layout.css). Run `python3 scripts/build.py`
 and `python3 tests/browser_smoke.py`. The browser test serves the built assets
 under the production origin offline. The normal local preview omits the strip.
+
+## Find a tool or return to its homepage
+
+The top bar links to the current section or tool, even on a saved query or
+nested record. Typing two characters searches the public catalogue, examples,
+topics, facts and selected articles locally. Enter opens the first match.
+Arrow keys move among links and Escape closes the results. The browser loads
+one shared index on focus and sends no search text. Installable tools link
+to their catalogue cards.
+
+Edit alternate terms in scripts/tool_finder.py and ranking in
+assets/tool-finder.mjs. Run python3 scripts/build.py and publish main as usual.
+Both shared navigation scripts include the finder. On independent pages
+without either script, add the following to the common head template and
+republish that project. It adds no measurement and runs only on CoolCode.
+
+```html
+<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
+```

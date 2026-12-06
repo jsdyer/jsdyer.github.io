@@ -158,3 +158,40 @@ def write_layout(stage, root, tools):
             if re.search(r'<meta\b[^>]*(?:noindex|http-equiv=["\']refresh)', html, re.I):
                 continue
             page.write_text(html.replace('</head>', include + '\n</head>', 1))
+
+
+def write_finder(stage, root, tools):
+    """Attach navigation independently of page counting and fact preferences."""
+    from tool_finder import write_index
+
+    assets = stage / "assets"
+    names = write_index(stage, root, tools)
+    names.update({"about": "About", "directory": "Community directory", "field-notes": "Field Notes",
+                  "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",
+                  "ask": "Ask", "connections": "Connections", "updates": "Updates", "v2": "Explore"})
+    for key in json.loads((root / "data/tool-layout.json").read_text())["excludeTools"]:
+        names.pop(key, None)
+    source = (root / "templates/tool-finder.js").read_text()
+    navigation = source.replace("/*NAMES*/null", json.dumps(names, ensure_ascii=False, separators=(",", ":")))
+    # Standalone Pages projects already include one of these stable URLs.
+    for filename in ("tool-layout.js", "tool-metrics.js"):
+        path = assets / filename
+        path.write_text(path.read_text() + "\n" + navigation)
+    (assets / "tool-finder.js").write_text(navigation)
+    # A classic script also works on tools with connect-src 'none'. Deliver the
+    # index and ranker together so independently cached versions cannot disagree.
+    ranker = (root / "assets/tool-finder.mjs").read_text()
+    if ranker.count("export default function makeFinder") != 1:
+        raise ValueError("Check the tool finder export")
+    ranker = ranker.replace("export default function makeFinder", "function makeFinder")
+    index = (assets / "tool-finder.json").read_text()
+    (assets / "tool-finder-index.js").write_text(
+        "(() => {\n" + ranker + "\ndocument.currentScript.receive(makeFinder(" + index + "));\n})();\n")
+    include = '<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>'
+    for section in names:
+        for page in (stage / section).rglob("*.html"):
+            html = page.read_text()
+            if ('</head>' not in html or re.search(r'/assets/tool-(?:layout|metrics|finder)\.js', html)
+                    or re.search(r'<meta\b[^>]*http-equiv=["\']refresh', html, re.I)):
+                continue
+            page.write_text(html.replace('</head>', include + '\n</head>', 1))

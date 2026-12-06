@@ -1,0 +1,187 @@
+// Shared by tool pages and editorial pages. Only the labels ship on initial load.
+(function finder() {
+  if (location.origin !== 'https://coolcode.ca' || window.top !== window) return;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', finder, {once:true});
+    return;
+  }
+  const names = /*NAMES*/null;
+  const section = location.pathname.split('/')[1];
+  const homepage = ["/","/index.html"].includes(location.pathname);
+  const name = homepage || Object.hasOwn(names, section) && names[section];
+  if (!name || !document.body || document.body.hasAttribute('data-no-coolcode-layout') ||
+      document.querySelector('cc-finder')) return;
+  const node = (tag, text) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;
+    return el;
+  };
+  function link(title, href) {
+    const a = node('a', title);
+    a.href = href;
+    a.referrerPolicy = 'no-referrer';
+    return a;
+  }
+  const host = node('cc-finder');
+  host.hidden = true;
+  host.setAttribute('data-nosnippet','');
+  const root = host.attachShadow({mode:'open'});
+  const css = node('link');
+  css.rel = 'stylesheet';
+  css.href = '/assets/tool-finder.css';
+  css.referrerPolicy = 'no-referrer';
+  css.onload = () => { host.hidden = false; };
+  css.onerror = () => host.remove();
+  const bar = node('nav');
+  bar.setAttribute('aria-label','CoolCode navigation');
+  const trail = node('div');
+  const home = '/' + section + '/';
+  const current = link(name, home);
+  const subpage = ![home,home+'index.html'].includes(location.pathname) || !!location.search || !!location.hash;
+  if (subpage) current.append(node('small','Home'));
+  else current.setAttribute('aria-current','page');
+  current.title = 'Open ' + name + ' home';
+  const sep = node('span','/');
+  sep.setAttribute('aria-hidden','true');
+  trail.append(link('CoolCode','/'));
+  if (!homepage) trail.append(sep,current);
+  const search = node('div');
+  search.setAttribute('role','search');
+  search.setAttribute('aria-label','Across CoolCode');
+  const input = node('input');
+  input.type = 'search';
+  input.placeholder = 'Find a tool or page…';
+  input.setAttribute('aria-label','Find a CoolCode tool or page');
+  input.setAttribute('aria-controls','matches');
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.enterKeyHint = 'go';
+  const box = node('div');
+  box.id = 'matches';
+  box.hidden = true;
+  const floating = typeof box.showPopover === 'function';
+  if (floating) box.popover = 'manual';
+  const status = node('p','Try a name, topic or question.');
+  status.setAttribute('role','status');
+  const results = node('ul');
+  const all = link('Browse all tools →','/#workbench');
+  box.append(status,results,all);
+  search.append(input,box);
+  bar.append(trail,search);
+  root.append(css,bar);
+  const strip = document.querySelector('cc-discovery');
+  const slot = document.querySelector('[data-coolcode-header]');
+  const body = document.body;
+  const main = document.querySelector('main');
+  if (strip) strip.before(host);
+  else if (slot) slot.prepend(host);
+  else if (main && getComputedStyle(body).display.includes('grid')) main.prepend(host);
+  else {
+    const first = [...body.children].find(el => !el.matches('script,style,link,noscript,template,[hidden],a[href^="#"],.skip,.skip-link'));
+    if (first) first.before(host);
+    else body.prepend(host);
+  }
+
+  // A top-layer panel clears sticky headers, maps and clipped tool containers.
+  function place() {
+    if (!floating || box.hidden) return;
+    const r = input.getBoundingClientRect();
+    const width = Math.min(Math.max(r.width,440),document.documentElement.clientWidth-20);
+    const height = window.visualViewport?.height || innerHeight;
+    const offset = window.visualViewport?.offsetTop || 0;
+    const above = r.top-offset > height/2 && offset+height-r.bottom < 240;
+    box.style.width = width+'px';
+    box.style.left = Math.max(10,Math.min(r.right-width,document.documentElement.clientWidth-width-10))+'px';
+    box.style.top = above ? 'auto' : (r.bottom+4)+'px';
+    box.style.bottom = above ? (innerHeight-r.top+4)+'px' : 'auto';
+    box.style.maxHeight = Math.max(96,(above ? r.top-offset : offset+height-r.bottom)-14)+'px';
+  }
+  function close() {
+    if (box.hidden) return;
+    if (floating && box.matches(':popover-open')) box.hidePopover();
+    box.hidden = true;
+    window.removeEventListener('scroll',place,true);
+    window.removeEventListener('resize',place);
+    window.visualViewport?.removeEventListener('resize',place);
+    window.visualViewport?.removeEventListener('scroll',place);
+  }
+  let find, loading = false, failed = false;
+  function render() {
+    const q = input.value.trim();
+    const rows = q && find ? find(q) : [];
+    results.replaceChildren();
+    for (const {href,title,group} of rows) {
+      const url = new URL(href, location.origin);
+      if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) continue;
+      const li = node('li'), a = link(title,url.href);
+      if (group) a.append(node('span',group));
+      li.append(a);
+      results.append(li);
+    }
+    status.textContent = failed ? 'Search could not load. Browse the catalogue or focus the box to retry.'
+      : !q ? 'Try a name, topic or question.'
+      : q.length < 2 ? 'Type at least two characters.'
+      : !find ? 'Loading the catalogue…'
+      : !results.children.length ? 'No match. Try fewer words or a different spelling.'
+      : 'Top matches · Enter opens the first';
+    box.scrollTop = 0;
+    place();
+  }
+  function open() {
+    if (box.hidden) {
+      box.hidden = false;
+      if (floating) box.showPopover();
+      window.addEventListener('scroll',place,true);
+      window.addEventListener('resize',place);
+      window.visualViewport?.addEventListener('resize',place);
+      window.visualViewport?.addEventListener('scroll',place);
+    }
+    // One fixed public asset, even on pages whose policy disallows fetch.
+    // Neither the current URL nor any search terms go into the request.
+    if (!find && !loading) {
+      loading = true;
+      failed = false;
+      const script = node('script');
+      script.referrerPolicy = 'no-referrer';
+      script.src = '/assets/tool-finder-index.js';
+      script.receive = fn => { find = fn; };
+      script.onload = script.onerror = () => {
+        loading = false;
+        failed = !find;
+        script.remove();
+        render();
+      };
+      document.head.append(script);
+    }
+    render();
+  }
+  input.addEventListener('focus',open);
+  input.addEventListener('click',open);
+  input.addEventListener('input',open);
+  search.addEventListener('keydown',event => {
+    if (event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+    if (event.key === 'Escape' && !box.hidden) {
+      event.preventDefault();
+      input.focus({preventScroll:true});
+      close();
+    } else if (event.target === input && event.key === 'Enter') {
+      event.preventDefault();
+      if (box.hidden) open();
+      results.querySelector('a')?.click();
+    } else if (['ArrowDown','ArrowUp'].includes(event.key)) {
+      event.preventDefault();
+      if (box.hidden) open();
+      const links = [input,...box.querySelectorAll('a')];
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      links[(links.indexOf(event.target)+step+links.length)%links.length].focus({preventScroll:true});
+      root.activeElement?.scrollIntoView({block:'nearest'});
+    }
+  });
+  document.addEventListener('focusin',e => {
+    if (!e.composedPath().includes(search)) close();
+  });
+  document.addEventListener('pointerdown',e => {
+    if (!e.composedPath().includes(search)) close();
+  },true);
+  window.addEventListener('pagehide',close);
+})();

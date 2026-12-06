@@ -21,6 +21,9 @@ def check_tool_commitments(browser, built):
         if path == "/assets/examples/bankrates.json":
             assert "referer" not in route.request.headers
             return route.fulfill(path=built / path.lstrip("/"), content_type="application/json")
+        if path in ("/assets/tool-finder.css", "/assets/tool-finder-index.js"):
+            assert "referer" not in route.request.headers
+            return route.fulfill(path=built / path.lstrip("/"))
         if path == "/assets/tool-layout.js":
             return route.fulfill(path=built / "assets/tool-layout.js", content_type="text/javascript")
         if path == "/assets/tool-layout.css":
@@ -65,7 +68,7 @@ def check_tool_commitments(browser, built):
                 assert date_link.is_visible()
             else:
                 assert not date_link.count(), "A tool date must not look like a record update"
-            expected = {path, "/assets/tool-metrics.js", "/assets/tool-layout.css"}
+            expected = {path, "/assets/tool-metrics.js", "/assets/tool-layout.css", "/assets/tool-finder.css"}
             example = page.locator('cc-notice .examples a')
             if path == "/bankrates/":
                 expected.add("/assets/examples/bankrates.json")
@@ -116,6 +119,23 @@ def check_tool_commitments(browser, built):
     page.goto("https://coolcode.ca/surplus-crown/record/")
     assert page.locator('link[rel=icon]').get_attribute("href") == mark
     assert not page.locator("h1 img").count()
+    finder = page.locator("cc-finder")
+    assert finder.locator('a[href="/surplus-crown/"]').is_visible()
+    query = finder.get_by_role("searchbox")
+    query.fill("charityflwos")
+    hit = finder.locator("li a").first
+    hit.wait_for()
+    assert hit.get_attribute("href").endswith("/charityflows/")
+    query.fill("charity groups")
+    assert hit.get_attribute("href").endswith("/charityflows/groups/reports/")
+    query.press("ArrowDown")
+    assert hit.evaluate("a => a.matches(':focus')")
+    hit.press("Escape")
+    assert not hit.is_visible()
+    query.fill("K-root")
+    assert hit.get_attribute("href").endswith("/anycastcompass/")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    assert requests.count("/assets/tool-finder-index.js") == 1
     page.goto("https://coolcode.ca/surplus-crown/custom/")
     assert page.locator('link[rel=icon]').get_attribute("href") == "own.svg"
     page.goto("https://coolcode.ca/granttrail/")
