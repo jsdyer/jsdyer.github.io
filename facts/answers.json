@@ -2364,5 +2364,331 @@
       "federal AI contracts"
     ],
     "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "spam-reporting-calendar",
+    "title": "Did Canadians stop reporting spam in March 2025?",
+    "group": "How statistics work",
+    "tools": [
+      "abusepulse"
+    ],
+    "answer": [
+      "No. The Spam Reporting Centre received 189,908 submissions from October 2025 through March 2026. About 4,545 came through the detailed online form. The total includes those forms and counts submissions, so one person can appear many times.",
+      "March 2025 is the last month with a count for each complaint reason in the CRTC reports reviewed here. The next six-month report omits that breakdown. The following report gives percentages for the whole period. It lists lack of consent at 93%.",
+      "People could choose several reasons. Multiplying 93% by all 189,908 submissions would use the wrong base. The percentages also tell us nothing about which month was busiest. The calendar leaves those months blank."
+    ],
+    "sources": [
+      [
+        "CRTC · Last monthly table in this collection",
+        "https://crtc.gc.ca/eng/internet/pub/20250331.htm"
+      ],
+      [
+        "CRTC · April to September 2025",
+        "https://crtc.gc.ca/eng/internet/pub/20250930.htm"
+      ],
+      [
+        "CRTC · October 2025 to March 2026",
+        "https://crtc.gc.ca/eng/internet/pub/20260331.htm"
+      ]
+    ],
+    "explore": [
+      [
+        "See the newer percentages",
+        "/abusepulse/#monthly"
+      ],
+      [
+        "Inspect the last monthly consent count",
+        "/abusepulse/?month=2025-03&reason=consent#calendar-title"
+      ]
+    ],
+    "aliases": [
+      "spam complaints",
+      "missing months",
+      "CRTC spam reporting",
+      "consent"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "internet-traffic-spikes",
+    "title": "Why can two networks hit the same peak speed and pay different fees?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "ix-ledger"
+    ],
+    "answer": [
+      "Some internet exchanges charge a lower annual fee to networks that need a fast connection only occasionally. One way to measure that is the 95th percentile. Sort the speed readings from fastest to slowest, set aside the busiest 5% and look at the fastest one left.",
+      "Try 20 readings. If only one hits 6 Gbps and the other 19 are 0.6 Gbps, the 6 drops out. Give a second reading the same spike. Now one 6 survives. The peak stayed exactly the same.",
+      "With one reading every five minutes for 30 days, 432 readings drop out. That is 36 hours spread anywhere across the month. In the example, five more busy minutes push the remaining speed over the 1 Gbps threshold on a 10 Gbps Toronto Internet Exchange port.",
+      "The 2026 annual rates are $750 and $1,750 in Canadian dollars. Installation adds $500. Taxes, equipment and facility costs are separate. TorIX describes an upgrade for consistently exceeding the limit. One simulated month cannot tell you when a customer would change tiers."
+    ],
+    "sources": [
+      [
+        "Toronto Internet Exchange · Fees",
+        "https://www.torix.ca/pricing/"
+      ],
+      [
+        "TorIX · 2026 pricing guide, pages 11 and 12",
+        "https://www.torix.ca/wp-content/uploads/TorIX-Pricing-Guide-2026.pdf#page=11"
+      ]
+    ],
+    "explore": [
+      [
+        "Add a second spike",
+        "/ix-ledger/95th-percentile-billing/#twenty"
+      ],
+      [
+        "Inspect the five minutes that cross the limit",
+        "/ix-ledger/95th-percentile-billing/?plan=0&busy=433#demo"
+      ]
+    ],
+    "aliases": [
+      "95th percentile billing",
+      "peering fees",
+      "burstable bandwidth",
+      "TorIX"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "sale-countdown-investigation",
+    "title": "Does a court order about a sale countdown mean the store broke the law?",
+    "group": "Everyday records",
+    "tools": [
+      "fineprintledger"
+    ],
+    "answer": [
+      "No. First check what the court ordered. On November 18, 2026, the Competition Bureau announced an order to obtain information from Old Navy and Gap. Investigators wanted to examine claims about deadlines, scarcity, popularity and previous prices. The announcement reported no finding of wrongdoing.",
+      "For a countdown, a useful question is what happens when the clock hits zero. Does the offer disappear, or can someone still get the same deal? For a discount, look for evidence of the earlier price and when shoppers could actually buy at that price.",
+      "Compare that stage with the Rogers Infinite case. In October 2026 the Bureau reported a Tribunal ruling and a $15 million penalty over advertising for wireless plans. A penalty figure alone tells you nothing about how much an individual customer received."
+    ],
+    "sources": [
+      [
+        "Competition Bureau · Old Navy and Gap investigation",
+        "https://www.canada.ca/en/competition-bureau/news/2026/11/old-navy-and-gap-marketing-practices-investigation-to-advance-upon-court-order.html"
+      ],
+      [
+        "Competition Bureau · Sale and discount claims",
+        "https://competition-bureau.canada.ca/en/deceptive-marketing-practices/types-deceptive-marketing-practices/fake-sales-and-discounts"
+      ],
+      [
+        "Competition Bureau · Rogers ruling",
+        "https://www.canada.ca/en/competition-bureau/news/2026/10/statement-from-the-interim-commissioner-of-competition-following-the-competition-tribunals-ruling-in-the-rogers-deceptive-marketing-case.html"
+      ]
+    ],
+    "explore": [
+      [
+        "Read the Old Navy and Gap case",
+        "/fineprintledger/cases/old-navy-gap/"
+      ],
+      [
+        "Compare the Rogers ruling",
+        "/fineprintledger/cases/rogers-infinite/"
+      ]
+    ],
+    "aliases": [
+      "sale timer",
+      "fake urgency",
+      "Old Navy",
+      "Rogers Infinite"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "langley-auto-repair",
+    "title": "Which Langley has more auto repair shops?",
+    "group": "How statistics work",
+    "tools": [
+      "mainstreetcensus"
+    ],
+    "answer": [
+      "The Township had more locations. Auto repair was much more common among the City’s businesses. Both statements fit the June 2026 Statistics Canada counts.",
+      "The Township had 92 repair and maintenance locations among 6,542 employer locations. The City had 60 among 1,233. Put both on the same scale and you get about 14 repair locations per 1,000 in the Township and 49 in the City.",
+      "Each branch can count separately. These figures leave out businesses without employees. They tell us how much of the local business mix falls in this industry. They cannot tell us which place has more mechanics, shorter waits or more shops per resident."
+    ],
+    "sources": [
+      [
+        "Statistics Canada · Business counts with employees, June 2026",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3310117601"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare the two Langleys",
+        "/mainstreetcensus/records/langley-auto-repair/"
+      ],
+      [
+        "Change the industry",
+        "/mainstreetcensus/?industry=8111&a=5915001&b=5915002#mix"
+      ]
+    ],
+    "aliases": [
+      "Langley City",
+      "Township of Langley",
+      "auto repair",
+      "business concentration"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "pay-and-prices-by-province",
+    "title": "Did weekly pay keep up with prices in BC and Nova Scotia?",
+    "group": "Costs, education and careers",
+    "tools": [
+      "releasereceipt"
+    ],
+    "answer": [
+      "The two provinces went in opposite directions in the September 2026 figures compared with September 2025. In British Columbia, average weekly earnings rose 4.9% and consumer prices rose 3.0%. In Nova Scotia, earnings rose 2.9% and prices rose 5.6%.",
+      "Using the underlying figures before rounding, earnings growth led by 2.0 percentage points in BC. In Nova Scotia prices grew 2.8 points faster. To estimate the change in buying power, divide the pay growth factor by the price growth factor. In BC, average weekly earnings went from $1,309.68 to $1,374.36 while the price index went from 158.8 to 163.5. That works out to a gain of about 1.9% after inflation.",
+      "These are provincial averages. Weekly earnings include overtime and can change as hours and the mix of jobs change. Statistics Canada adjusts this pay series for seasonal patterns. The consumer price index here uses unadjusted figures. Your own raise and expenses can look quite different."
+    ],
+    "sources": [
+      [
+        "Statistics Canada · Weekly earnings including overtime",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1410022301"
+      ],
+      [
+        "Statistics Canada · Monthly consumer price index",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401"
+      ]
+    ],
+    "explore": [
+      [
+        "Explore British Columbia",
+        "/releasereceipt/?region=British+Columbia&period=2026-09#pay-prices"
+      ],
+      [
+        "Explore Nova Scotia",
+        "/releasereceipt/?region=Nova+Scotia&period=2026-09#pay-prices"
+      ]
+    ],
+    "aliases": [
+      "wage growth",
+      "inflation",
+      "purchasing power",
+      "cost of living"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "halifax-town-clock",
+    "title": "How much of the Halifax Town Clock is original?",
+    "group": "Nature and local history",
+    "tools": [
+      "forgottenplaces"
+    ],
+    "answer": [
+      "The mechanism is older than much of the building around it. Parks Canada dates the clock’s installation to October 1803 and says the original clockworks remain in use. Crews rebuilt much of the structure in the early 1960s.",
+      "Compare the 1948 aerial view with the 2005 photograph. The familiar shape survived because the architects worked to reproduce the earlier building. A similar silhouette in two photographs can hide a major reconstruction.",
+      "The heritage record gives the reconstruction its own significance. It tells us what people in the 1960s thought was worth preserving as well as what the earlier tower looked like."
+    ],
+    "sources": [
+      [
+        "Parks Canada · Historic buildings at Halifax Citadel",
+        "https://parks.canada.ca/lhn-nhs/ns/halifax/culture/architecture/batiments-buildings"
+      ],
+      [
+        "Canadian Register of Historic Places · Town Clock",
+        "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=4260"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare the two views of the clock",
+        "/forgottenplaces/postcards/halifax-clock/"
+      ],
+      [
+        "Try another place photograph",
+        "/forgottenplaces/postcards/"
+      ]
+    ],
+    "aliases": [
+      "Citadel Hill",
+      "Halifax history",
+      "clockworks",
+      "reconstruction"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "shared-web-addresses",
+    "title": "How can a city and a university have the same IP addresses?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "maplehosting"
+    ],
+    "answer": [
+      "On December 4, 2026, the saved lookup for iqaluit.ca returned the same three public addresses as utoronto.ca. All three belonged to the Fastly network. One used IPv4 and two used IPv6.",
+      "An IP address gets your connection to a network endpoint. Your browser also supplies the site name. A service handling many sites can use that name to send the right certificate and return the right page.",
+      "Try another pair or another date. A match can tell you that two names shared a public entry point from this lookup. It cannot establish common ownership, a particular physical machine or where either organization keeps its records."
+    ],
+    "sources": [
+      [
+        "IETF · How HTTP identifies the requested host",
+        "https://www.rfc-editor.org/rfc/rfc9110.html#section-7.2"
+      ],
+      [
+        "IETF · Server names in TLS",
+        "https://www.rfc-editor.org/rfc/rfc6066.html#section-3"
+      ],
+      [
+        "Maple Hosting · Saved December 4 DNS comparison",
+        "https://coolcode.ca/maplehosting/#snapshot=archive%2F2026-12%2F20261204T194345Z-809379e603e9.json.gz&left=iqaluit.ca&right=utoronto.ca"
+      ]
+    ],
+    "explore": [
+      [
+        "Trace the three addresses",
+        "/maplehosting/examples/iqaluit-toronto/"
+      ],
+      [
+        "Compare the two Langley municipal websites",
+        "/maplehosting/#left=tol.ca&right=langleycity.ca"
+      ]
+    ],
+    "aliases": [
+      "shared IP",
+      "virtual hosting",
+      "Iqaluit",
+      "University of Toronto",
+      "Fastly"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "rosewood-billiard-tables",
+    "title": "How did 119 billiard table legs end up in a wildlife case?",
+    "group": "Everyday records",
+    "tools": [
+      "enforcementledger"
+    ],
+    "answer": [
+      "The legs contained about 1,422 kilograms of regulated rosewood. International wildlife trade rules also cover listed plants and some products made from them. In this case the importer lacked the required permit.",
+      "Dream Billiards Sports Bar and Eatery Inc. pleaded guilty in Brampton on July 7, 2026. The court imposed a $25,000 fine for the Environmental Damages Fund. The company also forfeited the 119 legs to the Crown.",
+      "Open the sentencing details to see what the judge weighed. The amount of wood counted against the company. Its guilty plea, small revenue and lack of earlier violations under the relevant rules counted in its favour."
+    ],
+    "sources": [
+      [
+        "Environment and Climate Change Canada · Registry record 322",
+        "https://environmental-protection.canada.ca/offenders-registry/Home/Record?RefNumber=322"
+      ]
+    ],
+    "explore": [
+      [
+        "Read the rosewood case",
+        "/enforcementledger/results/rosewood-billiards/"
+      ],
+      [
+        "Browse the December 4 edition by law",
+        "/enforcementledger/?edition=20261204T211314Z&by=act#browse"
+      ]
+    ],
+    "aliases": [
+      "rosewood",
+      "pool table",
+      "wildlife trade",
+      "CITES"
+    ],
+    "reviewed": "December 6, 2026"
   }
 ]

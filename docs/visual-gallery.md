@@ -167,7 +167,6 @@ alternative text when replacing the images.
 | [anycastcompass](https://coolcode.ca/anycastcompass/#kroot-city-title) | 760 | `#kroot-city-title` | 0 | -5 | 760 × 475 |
 | [backbonecompare](https://coolcode.ca/backbonecompare/?a=5645&b=11260&show=exchanges&record=906#explore) | 1240 | `.explore-grid` | 60 | −6 | 1120 × 700 |
 | [gridpulse](https://coolcode.ca/gridpulse/?series=nt&source=supply&metric=0) | 758 | `#plot` | 31 | −159 | 696 × 435 |
-| [abusepulse](https://coolcode.ca/abusepulse/?month=2022-08&reason=consent#monthly) | 760 | `#monthly` | 20 | +186 | 720 × 450 |
 
 ## Interactive Canada
 
@@ -210,7 +209,6 @@ Open each card’s default view at its project path. Use Chromium in light mode,
 | Card | Viewport width | x, y, width, height | Keep visible |
 | --- | ---: | --- | --- |
 | carecompass-funding | 1050 | 50, 531, 950, 585 | Fraser Valley infant controls and the two shares of monthly fees |
-| ix-ledger-billing | 1100 | 156, 700, 788, 518 | Dark panel with the 433rd reading at 36 busy hours |
 | planetpapers-webb | 1100 | 72, 86, 956, 561 | Cycle 5 heading and the full hundred-square observing chart |
 | businessbench-rent | 1100 | 15, 406, 1070, 601 | Restaurant example at a 30% rent increase |
 | priceatlas-north | 1100 | 148, 811, 804, 534 | Product buttons and both frozen fruit shipment cards |
@@ -239,3 +237,10 @@ Serve each project build under its public path. In Chromium use light mode, devi
 | dispatchledger | 980 | `#changes` | 42 | +9 | 896 × 560 | Rank traffic measures by percentage change. |
 | scorecard | 1130 | `#chart` | 67.8 | +2 | 996 × 622.5 | Show the latest public forecasts for 2024. |
 | cloud-ledger | 1050 | `#compare` | 42 | 0 | 966 × 603.75 | Compare suppliers for Copilot mentions. |
+| ix-ledger-billing | 880 | `#twenty` | 40 | −5 | 800 × 500 | Leave the first spike selected. |
+| abusepulse | 880 | `.reason-summary` | 40 | −5 | 800 × 500 | Include the percentages and monthly coverage explanation. |
+| maplehosting | 1030 | `#match` | 38 | 0 | 954 × 596.25 | Use the linked December 4, 2026 capture. |
+| releasereceipt | 1030 | `#pay-prices` | 57 | 0 | 916 × 572.5 | Select September 2026 in Nova Scotia. |
+| enforcementledger | 1000 | `#browse` | 20 | 0 | 960 × 600 | Group the December 4 edition by law. |
+| mainstreetcensus | 1000 | `#result` | 36 | 0 | 928 × 580 | Compare automotive repair in the two Langleys. |
+| forgottenplaces | 820 | `.quiz` | 20 | −57 | 780 × 487.5 | Open Barkerville before answering. Charles Gentile, 1865, Library and Archives Canada C-088919, public domain. |

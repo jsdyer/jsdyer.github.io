@@ -140,6 +140,14 @@ def main():
                 ('Halifax traffic tickets', '/dispatchledger/?report=2026-H1&group=Traffic&unit=percent&measure=Tickets+issued#changes'),
                 ('90 day rate forecast', '/scorecard/?view=90#results'),
                 ('Copilot music', '/cloud-ledger/stories/copilot-music/'),
+                ('95th percentile explained', '/ix-ledger/95th-percentile-billing/#twenty'),
+                ('spam complaint reasons', '/abusepulse/#monthly'),
+                ('Old Navy countdown', '/fineprintledger/cases/old-navy-gap/'),
+                ('Langley auto repair shops', '/mainstreetcensus/?industry=8111&a=5915001&b=5915002#mix'),
+                ('GDP revisions January', '/releasereceipt/?sector=goods&month=2026-01#estimate'),
+                ('Iqaluit Toronto hosting', '/maplehosting/#left=iqaluit.ca&right=utoronto.ca'),
+                ('frog habitat fines', '/enforcementledger/?edition=20261204T211314Z&q=western+chorus+frog#matches'),
+                ('Fort Langley photo quiz', '/forgottenplaces/?card=fort-langley#postcards'),
                 ('DOCX MIME type', '/mimecabinet/docx-mime-type/'),
             ]:
                 page.fill('#hero-search', term)

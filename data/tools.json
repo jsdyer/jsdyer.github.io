@@ -1589,7 +1589,7 @@
   {
     "id": "abusepulse",
     "title": "AbusePulse",
-    "description": "Explore Canadian spam reporting and enforcement trends across CRTC reporting periods.",
+    "description": "Track Canadian spam submissions and enforcement. See why people complained and which CRTC reports include monthly counts.",
     "category": "security",
     "tags": [
       "spam",
@@ -1620,7 +1620,7 @@
             "measure": "length",
             "unit": "reporting periods"
           },
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count": 16
         },
         {
@@ -1635,7 +1635,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose one of 16 reporting periods to inspect online-form message channels, SMS spam types, ranked scam categories and published enforcement measures. Compare half-years by intake, weekly average, email or text share, notices to produce or preservation demands. Explore 54 months of complaint reasons in a calendar, inspect a month against the CRTC table and export its series. Download a separate long-form half-year CSV with original category labels, units, qualifiers and official source links. The records panel links to an existing ISED release summary and identifies the missing monthly phishing counts and category definitions for a focused CRTC request."
+      "note": "Choose one of 16 reporting periods to inspect online-form message channels, SMS spam types, ranked scam categories and published enforcement measures. Compare half-years by intake, weekly average, email or text share, notices to produce or preservation demands. See why the latest complaint percentages cover six months while monthly counts end in March 2025. Explore 54 months of complaint reasons in a calendar, inspect a month against the CRTC table and export its series. Download a separate long-form half-year CSV with original category labels, units, qualifiers and official source links. The records panel links to an existing ISED release summary and identifies the missing monthly phishing counts and category definitions for a focused CRTC request."
     },
     "sync_manifest": true,
     "task_label": "Canadian Spam and Enforcement Statistics"
@@ -3520,7 +3520,7 @@
   {
     "id": "forgottenplaces",
     "title": "Forgotten Places",
-    "description": "Explore Canada’s historic places, military memorials and community-curated historical plaques.",
+    "description": "Explore Canada’s historic places through a photo quiz, maps and related register entries. Search memorials and local plaques or find nearby shipwrecks.",
     "category": "places",
     "tags": [
       "heritage",
@@ -3528,7 +3528,14 @@
       "towns",
       "military",
       "abandoned",
-      "atlases"
+      "atlases",
+      "photo quiz",
+      "local history",
+      "historic places",
+      "Fort Langley",
+      "Barkerville",
+      "Halifax Town Clock",
+      "Diefenbunker"
     ],
     "icon": "brick-wall",
     "url": "/forgottenplaces/",
@@ -3566,7 +3573,7 @@
       "cadence": "Weekly federal register rebuild; memorial and plaque snapshots refreshed manually"
     },
     "readme": {
-      "note": "Search a locality or choose a theme, then open the original designation and its historical description. Theme matches describe archive wording and do not establish current abandonment, access permission or a site’s physical condition. Select British Columbia to zoom the atlas, or select Show on atlas map for Fort Langley National Historic Site. Pins represent records matched to published Parks Canada coordinates, and the map shows how many of the current results have a match. Browse the separate memorials and plaques directory by community. Jump to an individual listing, open its source or search a published address on OpenStreetMap."
+      "note": "Try the photo quiz or skip straight to a story. Find out where Fort Langley shipped salmon, then compare the Halifax Town Clock in 1948 and 2005. Each photo leads into the Canadian Register of Historic Places. Search a locality or choose a theme. Open a record and expand Explore related places to follow a town or subject. Previous place retraces your steps. Only records matched to published Parks Canada coordinates have atlas pins. Browse the separate memorials and plaques directory by community. The register describes historical significance. Check present conditions and access separately."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historic Places Search",
@@ -3576,6 +3583,30 @@
     },
     "use_cases": [
       {
+        "path": "postcards/",
+        "title": "Canadian history photo stories and credits"
+      },
+      {
+        "path": "postcards/halifax-clock/",
+        "title": "Halifax Town Clock before and after reconstruction"
+      },
+      {
+        "path": "postcards/fort-langley/",
+        "title": "Fort Langley and the salmon trade with Hawaii"
+      },
+      {
+        "path": "postcards/barkerville/",
+        "title": "Barkerville before the 1868 fire"
+      },
+      {
+        "path": "postcards/carp/",
+        "title": "The tunnel to the Diefenbunker"
+      },
+      {
+        "path": "postcards/pier-21/",
+        "title": "Pier 21 and postwar immigration to Halifax"
+      },
+      {
         "title": "Halifax memorials and historical plaques",
         "path": "local-history/communities/halifax-nova-scotia-f42d77/"
       },
@@ -3583,7 +3614,8 @@
         "title": "Chilliwack memorials and historical plaques",
         "path": "local-history/communities/chilliwack-british-columbia-3759ec/"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "namesforget",
@@ -10103,7 +10135,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
+      "note": "Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -10401,7 +10433,7 @@
   {
     "id": "releasereceipt",
     "title": "Release Receipt",
-    "description": "Follow Statistics Canada releases, watch series and inspect changes to previously published values.",
+    "description": "See when Canada’s GDP estimates changed direction, compare weekly earnings with consumer prices and follow Statistics Canada releases.",
     "category": "money",
     "tags": [
       "GDP",
@@ -10412,7 +10444,12 @@
       "earnings",
       "watchlist",
       "RSS",
-      "calendar"
+      "calendar",
+      "inflation",
+      "weekly pay",
+      "GDP growth",
+      "cost of living",
+      "wage growth"
     ],
     "icon": "receipt-text",
     "url": "/releasereceipt/",
@@ -10457,7 +10494,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a reference month and an industry group to see the six-month window of growth estimates printed in successive Statistics Canada bulletins. The tool measures the difference between the first regular table and the latest archived table in percentage points. Select a month in the revision ranking to see the dated evidence, or download the figures and their source links. Follow public CPI and earnings vectors or check an arbitrary public vector on your device. Observed vintages are append-only, so later revisions do not erase what was seen earlier. Configured public series have RSS links usable in Feed Harbour and official calendar dates where a release match is available. Custom vectors keep manually checked observations on your device, without a hosted RSS feed or inferred calendar."
+      "note": "Try January 2026 in goods-producing industries. Statistics Canada initially reported growth, raised its estimate and then reported a decline for that same month. Select a dot to open its bulletin. Filter the comparison to find other reversals or months that returned to the original figure. The pay and prices chart compares annual changes in weekly earnings and CPI across Canada. Follow the underlying series by RSS or check a public vector on your device."
     },
     "task_label": "Statistics Canada Releases and Series Watchlist"
   },
@@ -11020,7 +11057,7 @@
   {
     "id": "maplehosting",
     "title": "Maple Hosting Index",
-    "description": "Compare the networks behind ranked .ca names, universities and public services. Inspect DNS answers and see which addresses, networks and country estimates changed.",
+    "description": "Find Canadian web names that share a public address or network. Compare two sites, follow their neighbours and check what changed in saved DNS answers.",
     "category": "liminal-tools",
     "tags": [
       "maplehosting",
@@ -11036,7 +11073,13 @@
       "IPv6",
       "DNS",
       "ASN",
-      "data residency"
+      "data residency",
+      "shared IP addresses",
+      "network neighbours",
+      "Fastly",
+      "Cloudflare",
+      "Canadian websites",
+      "Iqaluit"
     ],
     "icon": "history",
     "url": "/maplehosting/",
@@ -11068,10 +11111,25 @@
       ]
     },
     "readme": {
-      "note": "Start with the university group or inspect canada.ca. Compare two captures, separate rank changes from address and origin-network changes, and trace a name through earlier samples. Open DNS Lens to check current answers. A country estimate cannot establish data residency."
+      "note": "Compare Iqaluit and the University of Toronto, then choose Same network to find CoolCode. Replace either name by typing a domain or pasting a web address. Switch to the saved evidence or open DNS Lens for a fresh lookup. Shared addresses cannot establish common ownership or data residency."
     },
     "sync_manifest": true,
-    "task_label": "Hosting Networks Behind Sampled .ca Domains"
+    "task_label": "Hosting Networks Behind Sampled .ca Domains",
+    "use_cases": [
+      {
+        "path": "examples/iqaluit-toronto/",
+        "title": "Why did Iqaluit and the University of Toronto have the same web addresses?"
+      },
+      {
+        "path": "examples/vancouver-quebec/",
+        "title": "What did Vancouver and Revenu Québec share on the web?"
+      },
+      {
+        "path": "examples/bank-seneca/",
+        "title": "Why did the Bank of Canada and Seneca Polytechnic show three countries?"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "atipdecisions",
@@ -18239,7 +18297,7 @@
   {
     "id": "mainstreetcensus",
     "title": "Main Street Census",
-    "description": "Compare employer locations in two Canadian communities or browse industries across the census subdivisions in a province or territory.",
+    "description": "Compare the business mix in two Canadian places. See which industries stand out, how large the workplaces are and where an industry is most common.",
     "category": "places",
     "tags": [
       "business counts",
@@ -18251,7 +18309,13 @@
       "retail",
       "census subdivisions",
       "provincial business counts",
-      "territorial business counts"
+      "territorial business counts",
+      "auto repair",
+      "fishing",
+      "film",
+      "workplace size",
+      "restaurants",
+      "business concentration"
     ],
     "icon": "map",
     "url": "/mainstreetcensus/",
@@ -18275,7 +18339,7 @@
             ],
             "unit": "published areas"
           },
-          "value": "2026-11-27",
+          "value": "2026-12-06",
           "count": 3348
         }
       ]
@@ -18291,9 +18355,29 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the Township of Langley with the City of Langley, then open the employee-size bands to see how their restaurant locations are distributed. The Halifax comparison illustrates the overlap between a municipality and its surrounding metro area. Place codes identify each boundary when names repeat. Browse a province or territory to find communities with the most employer locations in any selected industry. Filter by community name or subdivision code, compare size bands with a regional peer, or download all published regional industry totals and size bands as CSV."
+      "note": "Try auto repair in the two Langleys. The Township had more repair locations in June 2026, but the City had the higher share. Search the side-by-side industry list, change its order or download both places. Rank communities by share or count, change the minimum size and pick another place to compare. Open the employee ranges to see how many workplaces are small."
     },
     "use_cases": [
+      {
+        "path": "records/langley-auto-repair/",
+        "title": "Which Langley has a bigger share of auto repair shops?"
+      },
+      {
+        "path": "records/nova-scotia-fishing/",
+        "title": "How much of Argyle’s business mix is fishing?"
+      },
+      {
+        "path": "records/vancouver-halifax-film/",
+        "title": "How common are film and video businesses in Vancouver and Halifax?"
+      },
+      {
+        "path": "records/niagara-whistler-restaurants/",
+        "title": "Where do restaurants make up more of the local business mix?"
+      },
+      {
+        "path": "records/milton-waterloo-computers/",
+        "title": "How big are computer services workplaces in Milton and Waterloo?"
+      },
       {
         "title": "Saskatchewan business counts by community",
         "path": "records/region-saskatchewan/"
@@ -23831,13 +23915,20 @@
   {
     "id": "enforcementledger",
     "title": "Enforcement Ledger",
-    "description": "Search dated snapshots of Canada’s federal environmental convictions registry by reported corporation, legislation, conviction date and offence province or territory.",
+    "description": "Explore federal environmental convictions by place, law or year. Read what happened, see what the court ordered and open the original registry entry.",
     "category": "explorers",
     "tags": [
       "Canada",
       "environment",
       "environmental law",
-      "corporate convictions"
+      "corporate convictions",
+      "environmental fines",
+      "Fisheries Act",
+      "pollution",
+      "wildlife trade",
+      "PFAS",
+      "Nova Scotia Power",
+      "court orders"
     ],
     "icon": "gavel",
     "url": "/enforcementledger/",
@@ -23850,7 +23941,7 @@
       "cadence": "Weekly",
       "probes": [
         {
-          "label": "Federal registry checked",
+          "label": "Registry workbook checked",
           "url": "https://coolcode.ca/enforcementledger/data/status.json",
           "path": [
             "checked_at"
@@ -23876,20 +23967,33 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a dated edition, then search part of a reported corporate name or filter by offence province, legislation and conviction date. Each edition limits the federal export to convictions dated in the five years ending on its check date. The workbook itself also contains older records. The edition archive preserves normalized rows and fingerprints. Subsequent captures distinguish an older date passing the cutoff, a reference absent from the newer capture, and altered published fields at the same federal reference."
+      "note": "Try “western chorus frog” to find cases involving a pool installation, an advertising sign and power poles. Choose a bar to narrow the list by location, law, conviction year or court result. Open a federal record for the full sentence. The largest orders view ranks individual entries with reviewed amounts. Several entries can describe the same incident."
     },
     "task_label": "Search Federal Environmental Convictions",
     "use_cases": [
       {
+        "path": "results/rosewood-billiards/",
+        "title": "Why did wildlife officers inspect billiard table legs?"
+      },
+      {
+        "path": "results/eyeliner/",
+        "title": "How did an eyeliner label lead to a $750,000 fine?"
+      },
+      {
+        "path": "results/tufts-cove/",
+        "title": "Why does the 2018 Tufts Cove incident appear under 2022?"
+      },
+      {
         "path": "results/fisheries-act-2024/",
         "title": "Compare 2024 Fisheries Act registry searches"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "fineprintledger",
     "title": "Fine Print Ledger",
-    "description": "Search Competition Bureau deceptive marketing cases by company, issue and reported outcome. Follow the dated documents behind selected cases.",
+    "description": "What did shoppers see, and what happened next? Open a Canadian advertising case to read the claim, the response and where the case stood on the date shown.",
     "category": "disclosures",
     "tags": [
       "Competition Bureau",
@@ -23897,7 +24001,16 @@
       "drip pricing",
       "Cineplex",
       "deceptive marketing",
-      "Canada"
+      "Canada",
+      "Rogers Infinite",
+      "Old Navy",
+      "Gap",
+      "Keurig",
+      "DoorDash",
+      "Ticketmaster",
+      "refunds",
+      "sale prices",
+      "misleading advertising"
     ],
     "icon": "file-check-2",
     "url": "/fineprintledger/",
@@ -23906,7 +24019,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Reviewed Competition Bureau case-index entries, with dated regulator releases and Supreme Court docket references for the Cineplex timeline.",
+      "detail": "Competition Bureau case index and announcements, with selected court records and company responses.",
       "cadence": "Weekly index checks",
       "probes": [
         {
@@ -23922,17 +24035,37 @@
             ],
             "unit": "reviewed entries"
           },
-          "value": "2026-12-02 08:07 UTC",
+          "value": "2026-12-06 22:13 UTC",
           "count": 49
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search a company or practice and filter by the stage recorded in the Competition Bureau index. Compare the two Bell entries from 2015 and 2019, or open the Cineplex timeline to distinguish the Tribunal decision, the appeal decision and the later application for leave. Each source link opens the document associated with that entry. The date on a card is the Bureau index date. Text searches run locally and filter choices can be shared through the page URL."
+      "note": "Open a company to read the details in place, or share its case page. Try Rogers Infinite to see what the Tribunal ordered and why the $15 million does not tell you whether customers received refunds. Compare Old Navy and Gap, where the Bureau was still gathering evidence. Search also checks the longer explanations."
     },
     "task_label": "Search Competition Bureau Marketing Cases",
     "use_cases": [
+      {
+        "path": "cases/old-navy-gap/",
+        "title": "Was that sale really about to end?"
+      },
+      {
+        "path": "cases/rogers-infinite/",
+        "title": "What happened when the fast data ran out?"
+      },
+      {
+        "path": "cases/keurig-pods/",
+        "title": "Could you put a coffee pod in the blue bin?"
+      },
+      {
+        "path": "cases/bell-app-reviews/",
+        "title": "Who wrote the favourable app reviews?"
+      },
+      {
+        "path": "cases/amp-me/",
+        "title": "Why did a $1.5 million penalty involve a $310,000 payment?"
+      },
       {
         "path": "cases/cineplex-online-booking/",
         "title": "Timeline of the Cineplex online booking fee case"
