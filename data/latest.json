@@ -1,88 +1,127 @@
 {
-  "checked": "2026-12-05T21:22:39Z",
+  "checked": "2026-12-06T03:32:18Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-05T21:22:39Z",
+      "ok": "2026-12-06T03:32:18Z",
       "failed": false
     }
   },
   "items": [
     {
-      "id": "item-8b18a5ee5d145fd313",
+      "id": "item-fb1335d83f1276ab79",
       "tool": "buoybench",
-      "when": "2026-12-05T20:05:00Z",
+      "when": "2026-12-06T00:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.4 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.60 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 2.9 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.50 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261205/WXO-DD/observations/swob-ml/marine/moored-buoys/20261205/4400258/2026-12-05-2005-4400258-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261206/WXO-DD/observations/swob-ml/marine/moored-buoys/20261206/4400150/2026-12-06-0005-4400150-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
-      "first": "2026-12-05T21:22:39Z"
+      "first": "2026-12-06T03:32:18Z"
+    },
+    {
+      "id": "item-f594aeebf07d7baf05",
+      "tool": "buoybench",
+      "when": "2026-12-06T00:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.1 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.30 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261206/WXO-DD/observations/swob-ml/marine/moored-buoys/20261206/4600131/2026-12-06-0005-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-06T03:32:18Z"
+    },
+    {
+      "id": "item-e23b319c98f96126c7",
+      "tool": "buoybench",
+      "when": "2026-12-05T23:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.1 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.30 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261205/WXO-DD/observations/swob-ml/marine/moored-buoys/20261205/4600131/2026-12-05-2305-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-06T03:32:18Z"
+    },
+    {
+      "id": "item-903e74592a85138ddb",
+      "tool": "buoybench",
+      "when": "2026-12-05T23:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.6 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.50 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261205/WXO-DD/observations/swob-ml/marine/moored-buoys/20261205/4400150/2026-12-05-2305-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-06T03:32:18Z"
     },
     {
       "id": "item-091201ab71f5da6bf6",
@@ -90,7 +129,7 @@
       "when": "2026-12-05T17:58:00Z",
       "kind": "Border wait reported",
       "title": "Gordie Howe International Bridge reported a 40-minute traveller wait",
-      "detail": "At 2026-12-05 12:58 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 229 saved numeric reports for 2026-12-05 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-05 12:58 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 275 saved numeric reports for 2026-12-05 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=gordie-howe-international-bridge&day=2026-12-05#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -1239,32 +1278,6 @@
       "source": "https://www.githubstatus.com/incidents/0fj57jwq889s",
       "publisher": "GitHub",
       "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-56a9d659fb582e54d2",
-      "tool": "dockdiary",
-      "when": "2026-11-28T23:53:12Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Queens Quay E / Lower Sherbourne St went from 0 to 17 available return spaces",
-      "detail": "Nov 28 at 17:49 EST · 26 bikes, 0 return spaces. Nov 28 at 18:53 EST · 9 bikes, 17 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=c452eea1e95d474e6f1b7ea545e79d1b#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-dfbd929c8c1bdc4f00",
-      "tool": "dockdiary",
-      "when": "2026-11-28T21:38:36Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Jeanne-Mance / René-Lévesque went from 0 to 40 available return spaces",
-      "detail": "Nov 28 at 15:37 EST · 53 bikes, 0 return spaces. Nov 28 at 16:38 EST · 13 bikes, 40 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=15dc0ffc82bf6ec9bbeb7f558164ee0b#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
       "first": "2026-12-04T21:33:23Z"
     },
     {
@@ -3150,97 +3163,6 @@
       "source": "https://recalls-rappels.canada.ca/en/alert-recall/tt-brand-organic-roasted-black-soybeans-recalled-due-undeclared-milk",
       "publisher": "Government of Canada recalls",
       "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-3735da5ffc913bb038",
-      "tool": "statusledger",
-      "when": "2026-11-06T00:20:49Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Degraded performance for multiple GitHub services",
-      "detail": "GitHub reported minor impact affecting Git Operations, Issues, Actions. Its recorded start and resolution were 45 min apart.",
-      "url": "/statusledger/?capture=2026-12-05T21%3A19%3A03Z&report=github%3Aincident%3Apfbmpxxfq1cy#detail",
-      "source": "https://www.githubstatus.com/incidents/pfbmpxxfq1cy",
-      "publisher": "GitHub",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-d06c310316dcfc300e",
-      "tool": "bankrates",
-      "when": "2026-11-06",
-      "kind": "Rate published",
-      "title": "Canada 5-year yield reaches 3.36%, its lowest in 20 readings",
-      "detail": "The previous reading was 3.39%. The 20 published observations since 2026-10-09 range from 3.36% to 3.64%.",
-      "url": "/bankrates/?view=rates&series=BD.CDN.5YR.DQ.YLD&compare=&from=2026-10-09&through=2026-11-06",
-      "source": "https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json?start_date=2026-10-09&end_date=2026-11-06",
-      "publisher": "Bank of Canada",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-2be539dd787c0164ac",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-06",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 3 notices including an advisory on SonicWall",
-      "detail": "Canada’s Cyber Centre updated AV26-1133 and 2 other notices, including notices on JetBrains and Mozilla. The US known-exploited catalogue includes 1 of the 1 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1133",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1133",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-f87899091789ac2e8b",
-      "tool": "recallradar",
-      "when": "2026-11-06",
-      "kind": "Safety notice updated",
-      "title": "Jackson-Triggs brand Cabernet Sauvignon Light recalled due to yeast",
-      "detail": "The notice lists “Non harmful (quality or spoilage)”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=CFIA#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/jackson-triggs-brand-cabernet-sauvignon-light-recalled-due-yeast",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-aa080ceb81e37edc39",
-      "tool": "patchsignal",
-      "when": "2026-11-06",
-      "kind": "Catalogue addition",
-      "title": "CISA lists a known exploited flaw in SonicWall SonicOS SSLVPN",
-      "detail": "CISA describes CVE-2026-19868 as “Use of Single-factor Authentication Vulnerability”.",
-      "url": "/patchsignal/#cve=CVE-2026-19868",
-      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-19868",
-      "publisher": "US CISA",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-9be1dae79fe5481a6b",
-      "tool": "recallradar",
-      "when": "2026-11-06",
-      "kind": "Safety notice updated",
-      "title": "Mermaid Princess Dress recalled due to flammability hazard",
-      "detail": "The notice lists “Flammability hazard”. This was one of 2 notices from Consumer product safety with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/mermaid-princess-dress-recalled-due-flammability-hazard",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-010d03b7c050f6b678",
-      "tool": "bidwindow",
-      "when": "2026-11-06",
-      "kind": "Tender published",
-      "title": "Element Filters",
-      "detail": "Department of National Defence (DND) listed this opportunity among 11 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-191-53600812#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-270972%2FA",
-      "publisher": "CanadaBuys",
-      "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     }
   ]
