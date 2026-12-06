@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 from interactive_canada import PLAYS, ORIGIN, METHODS
 
 OUT = Path(__file__).resolve().parents[1]/"assets/visual-data-tools"
-TOP = dict(manitoba=0, velocity=200, astrometry=205, starwheel=0, transitlab=180, dialup=58, checkout=46, radio=0, anycast=176, transfer=116, skyline=133)
+TOP = dict(manitoba=0, velocity=424, astrometry=454, starwheel=0, transitlab=318, dialup=58, checkout=46, radio=0, anycast=176, transfer=116, skyline=133)
 
 
 def capture(base, only=None):
@@ -18,7 +18,7 @@ def capture(base, only=None):
         for slug, tool, query in pages:
             if only and slug not in only:
                 continue
-            width = 1200 if slug == "manitoba" else 720
+            width = {"manitoba":1200, "transitlab":936, "velocity":936, "astrometry":1000}.get(slug, 720)
             page = browser.new_page(viewport={"width":width,"height":1000})
             page.goto(f"{base.rstrip('/')}/{tool}/?embed=1{query}#play", wait_until="domcontentloaded")
             page.locator("#play").wait_for()

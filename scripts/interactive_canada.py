@@ -11,14 +11,14 @@ ASTRONOMY = (
      "Turn an overhead star map and follow Orion. The teal part of the slider shows when your target is above the horizon in darkness. Switch cities to compare the same instant.",
      "Turn the night sky", "The map shows calculated positions above a level horizon. Clouds, buildings and bright lights can hide stars."),
     ("transitlab", "planetpapers", "Catch a planet", "How can you find", "an unseen planet?",
-     "Drag a planet across a star to dim its light. Switch to radial velocity or astrometry to look for the planet’s pull on the star. Try Start, Halfway and Return to see what repeats.",
+     "Drag a planet across a star. Then play the colour shift or the sideways wobble and follow the matching graph. See how many planets astronomers discovered each way and explore real examples.",
      "Catch a planet", "The transit uses a published planet size. The two views of stellar motion use a simulated orbit."),
 )
 SKY_LINKS = (f'<p>Find a target in <a href="{ORIGIN}/skyarchive/">Sky Archive Explorer</a> '
              f'or plan a night out with <a href="{ORIGIN}/nightfinder/">Nightfinder</a>.</p>')
 
 METHODS = (("velocity", "Read a spectrograph and watch a dark line shift (radial velocity)"),
-           ("astrometry", "Measure a star’s tiny shift on the sky (astrometry)"))
+           ("astrometry", "Watch the star wobble and trace its movement on a graph (astrometry)"))
 METHOD_LINKS = '<p>Follow the same simulated orbit in two ways</p><p>' + '</p><p>'.join(
     f'<a href="{ORIGIN}/planetpapers/?method={key}#play">{label}</a>' for key, label in METHODS
 ) + '</p>'

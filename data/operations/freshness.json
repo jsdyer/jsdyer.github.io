@@ -1362,6 +1362,14 @@
         ],
         "label": "Data retrieved",
         "precision": "date"
+      },
+      {
+        "url": "https://coolcode.ca/ix-ledger/data/torix.json",
+        "json_path": [
+          "checked"
+        ],
+        "label": "TorIX traffic table checked",
+        "precision": "date"
       }
     ]
   },
