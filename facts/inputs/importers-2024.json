@@ -1,0 +1,290 @@
+{
+  "edition": {
+    "catalogue": "https://open.canada.ca/data/en/dataset/e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "files": {
+      "HS6 Description": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-hs6description2024.xls",
+      "Major Importers by HS6": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs62024.xls",
+      "Major Importers by HS6, country": "https://ised-isde.canada.ca/site/ised/sites/default/files/documents/cid-bdic-majorimportersbyhs6bycountry2024.xls"
+    },
+    "checked_at": "2026-12-05T01:31:35Z",
+    "sha256": {
+      "HS6 Description": "b1eeeef1be641a52b3c90a00972c5ab6666e115fa687cf5d773400599e11834a",
+      "Major Importers by HS6": "d148f9346dac0a278011076b879c8afee15c697830a2acb360e7bff65b896548",
+      "Major Importers by HS6, country": "628a3c77a0e309059d6b71488a3f282f9ffd53b101d3c69f48c56e31bda2ee76"
+    }
+  },
+  "savedFiles": "https://raw.githubusercontent.com/jsdyer/importtrail/cc31ab0eebea3bc64cbb2ed6b25c806390917e35/",
+  "sha256": {
+    "data/editions.json": "2508dbd019bb3d578b9c9305ac3a5a044a3bb5dd2cac84a844d9e11cdf741e31",
+    "data/chapters/2024/03.json.xz": "0140a83b90ef5b8dc77ef25151d12cce186d5d5a0cbcc0d225794c8597eb55de",
+    "data/chapters/2024/08.json.xz": "f8e23a58cb4946fc801a5693a49e20f5f961206f07e5059248fbd3336f48e663",
+    "data/chapters/2024/09.json.xz": "6030ac46eabde5ba2bb793ed03f2d32024d5e91d2c1ecabce53a852a9c6f8260",
+    "data/chapters/2024/18.json.xz": "378abee760203404bf1c0f92fd0d0ebe35d05fa07208c8be190ba5e5efe9b8ed",
+    "data/chapters/2024/40.json.xz": "0969ea9cf4382689d881f385eaa687fdcd6e38d125d28e110ddd8794915626c4",
+    "data/chapters/2024/84.json.xz": "b9698170451be8885395140cf813b26748fbaa4b64a12f006cd58997c2519542",
+    "data/chapters/2024/95.json.xz": "ba06ba06dc38bee010f205c3346553fe9619c360696b612bbf4d54a59c35de00"
+  },
+  "method": "https://ised-isde.canada.ca/site/ised/en/canadian-importers-database/frequently-asked-questions",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "products": {
+    "030612": {
+      "description": "Lobsters, nes, frozen, in shell, including boiled in shell",
+      "nationalEntries": 10,
+      "entriesByOrigin": {
+        "Re-Imports (Canada)": 7,
+        "United States": 5
+      }
+    },
+    "080390": {
+      "description": "Bananas, other than plantains, fresh or dried",
+      "nationalEntries": 13,
+      "entriesByOrigin": {
+        "Colombia": 24,
+        "Costa Rica": 41,
+        "Dominican Republic": 3,
+        "Ecuador": 9,
+        "Guatemala": 6,
+        "Honduras": 15,
+        "India": 7,
+        "Mexico": 6,
+        "Nicaragua": 3,
+        "Panama": 9,
+        "Peru": 3,
+        "Uganda": 10,
+        "United States": 9,
+        "Vietnam": 3
+      }
+    },
+    "090111": {
+      "description": "Coffee, not roasted, not decaffeinated",
+      "nationalEntries": 13,
+      "entriesByOrigin": {
+        "Bolivia": 6,
+        "Brazil": 10,
+        "Burundi": 7,
+        "Colombia": 8,
+        "Congo (formerly Brazzaville)": 8,
+        "Costa Rica": 13,
+        "Ecuador": 20,
+        "El Salvador": 8,
+        "Ethiopia": 22,
+        "Guatemala": 8,
+        "Honduras": 11,
+        "India": 5,
+        "Indonesia": 10,
+        "Italy (incl. Vatican City State)": 12,
+        "Kenya": 8,
+        "Mexico": 13,
+        "Nicaragua": 10,
+        "Panama": 6,
+        "Papua New Guinea": 14,
+        "Peru": 7,
+        "Re-Imports (Canada)": 3,
+        "Rwanda": 7,
+        "Uganda": 10,
+        "Vietnam": 6
+      },
+      "report": "https://www.ised-isde.canada.ca/app/ixb/cid-bdic/productReport.html?hsCode=090111",
+      "cumulativeCountCADPercent": [
+        [
+          3,
+          458250564,
+          29.18
+        ],
+        [
+          6,
+          862716568,
+          54.94
+        ],
+        [
+          10,
+          1135152902,
+          72.29
+        ],
+        [
+          13,
+          1246106976,
+          79.36
+        ],
+        [
+          null,
+          1570246910,
+          100.0
+        ]
+      ]
+    },
+    "180100": {
+      "description": "Cocoa beans, whole or broken, raw or roasted",
+      "nationalEntries": 0,
+      "entriesByOrigin": {
+        "Côte-d'Ivoire": 3,
+        "Philippines": 7,
+        "Tanzania": 3,
+        "United States": 26
+      }
+    },
+    "401110": {
+      "description": "Pneumatic tires,new,of rubber,for motor cars,incl station wagons and racing cars",
+      "nationalEntries": 14,
+      "entriesByOrigin": {
+        "China": 55,
+        "Hong Kong": 3,
+        "Mexico": 3,
+        "Taiwan": 39,
+        "Thailand": 5,
+        "United States": 5
+      },
+      "report": "https://www.ised-isde.canada.ca/app/ixb/cid-bdic/productReport.html?hsCode=401110",
+      "cumulativeCountCADPercent": [
+        [
+          3,
+          936697866,
+          41.94
+        ],
+        [
+          6,
+          1323817214,
+          59.28
+        ],
+        [
+          10,
+          1604602939,
+          71.85
+        ],
+        [
+          14,
+          1782310641,
+          79.81
+        ],
+        [
+          null,
+          2233329935,
+          100.0
+        ]
+      ]
+    },
+    "847130": {
+      "description": "Portable digital auto data process mach <=10 kg w CPU, keyboard & display",
+      "nationalEntries": 5,
+      "entriesByOrigin": {
+        "Australia": 4,
+        "Austria": 4,
+        "Belgium": 4,
+        "China": 3,
+        "Czech Republic": 3,
+        "Denmark": 8,
+        "France (incl. Monaco, French Antilles)": 5,
+        "Germany": 20,
+        "Indonesia": 3,
+        "Ireland": 8,
+        "Israel": 6,
+        "Italy (incl. Vatican City State)": 6,
+        "Japan": 9,
+        "Korea, South": 45,
+        "Malaysia": 6,
+        "Netherlands": 10,
+        "Philippines": 6,
+        "Poland": 3,
+        "Re-Imports (Canada)": 31,
+        "Singapore": 4,
+        "Slovakia": 3,
+        "Slovenia": 5,
+        "Spain": 3,
+        "Sweden": 9,
+        "Switzerland": 11,
+        "Taiwan": 5,
+        "United Kingdom": 7,
+        "United States": 2009
+      },
+      "report": "https://www.ised-isde.canada.ca/app/ixb/cid-bdic/productReport.html?hsCode=847130",
+      "cumulativeCountCADPercent": [
+        [
+          5,
+          5392719893,
+          79.35
+        ],
+        [
+          null,
+          6796316754,
+          100.0
+        ]
+      ]
+    },
+    "950450": {
+      "description": "Video game consoles and machines, other than those of subheading No 9504.30",
+      "nationalEntries": 4,
+      "entriesByOrigin": {
+        "Australia": 3,
+        "China": 3,
+        "Estonia": 3,
+        "Finland": 4,
+        "France (incl. Monaco, French Antilles)": 5,
+        "Germany": 8,
+        "India": 4,
+        "Japan": 4,
+        "Korea, South": 9,
+        "Mexico": 3,
+        "Netherlands": 14,
+        "Poland": 7,
+        "Re-Imports (Canada)": 5,
+        "Switzerland": 3,
+        "Taiwan": 11,
+        "United Kingdom": 3
+      },
+      "report": "https://www.ised-isde.canada.ca/app/ixb/cid-bdic/productReport.html?hsCode=950450",
+      "cumulativeCountCADPercent": [
+        [
+          4,
+          700042193,
+          79.94
+        ],
+        [
+          null,
+          875708347,
+          100.0
+        ]
+      ],
+      "nationalNames": [
+        "MICROSOFT CANADA INC.",
+        "NINTENDO OF AMERICA INC.",
+        "SONY INTERACTIVE ENTERTAINMENTAMERICA TRADING LLC",
+        "TD SYNNEX CANADA ULC"
+      ]
+    },
+    "950510": {
+      "description": "Articles for Christmas festivities",
+      "nationalEntries": 55,
+      "entriesByOrigin": {
+        "China": 41,
+        "Denmark": 3,
+        "Egypt": 4,
+        "El Salvador": 5,
+        "Germany": 9,
+        "Greece": 3,
+        "Hong Kong": 35,
+        "India": 32,
+        "Ireland": 3,
+        "Israel": 5,
+        "Italy (incl. Vatican City State)": 3,
+        "Kenya": 3,
+        "Malaysia": 4,
+        "Mexico": 4,
+        "Myanmar (Burma)": 4,
+        "Nepal": 27,
+        "Netherlands": 3,
+        "Philippines": 9,
+        "Poland": 4,
+        "Re-Imports (Canada)": 8,
+        "Spain": 11,
+        "Sri Lanka": 3,
+        "Taiwan": 87,
+        "Thailand": 56,
+        "Türkiye": 4,
+        "Ukraine": 6,
+        "United Kingdom": 20,
+        "United States": 234,
+        "Vietnam": 4
+      }
+    }
+  }
+}

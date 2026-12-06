@@ -1,5 +1,33 @@
 # Change the shared CoolCode header and footer
 
+## Search on public pages
+
+Give every public HTML page that someone can open directly one shared search bar.
+This includes directories, individual records, source notes, guides, maps and quizzes.
+On tool subpages the tool name links home. Focusing search offers suggestions.
+Keep ordinary navigation links usable without JavaScript.
+
+The shared tool-metrics.js and tool-layout.js loaders already supply search.
+A page counter alone does not. For a standalone template that needs only navigation,
+include this once. It adds no visit counter.
+
+```html
+<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
+```
+
+Leave redirects, private admin, embedded views, printouts and standalone exports
+clear of the bar. Respect pages that promise isolation, including Notice Guide,
+PwnCheck and Browser Receipt comparisons. Keep shared requests off those pages.
+Use `data-no-coolcode-layout` on the body for intentional standalone exceptions.
+
+The project starter checks generated output. Existing project repositories need
+their own templates updated. Run `python scripts/audit_navigation.py ../project/dist`
+on the build, using an exact exclusion such as `--exclude compare-receipts/index.html`
+for an isolated page. Check a deep link on mobile for the home link, suggestions
+and typed results. A content security policy can block an otherwise correct include.
+
+## Shared header and footer settings
+
 Edit [data/tool-layout.json](../data/tool-layout.json) and publish the catalogue on
 main. The Pages build updates every participating tool on its next uncached load.
 You can change the fact label and link, button wording, injected commitments

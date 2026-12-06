@@ -19659,7 +19659,7 @@
   {
     "id": "waternotice",
     "title": "Water Notice",
-    "description": "Search drinking water notices in Nova Scotia, New Brunswick, Newfoundland and Labrador, Manitoba and Saskatchewan. Explore First Nations histories separately.",
+    "description": "Search drinking water notices in five provinces, Québec regional counts, Northwest Territories lifting dates, BC authorities and First Nations histories.",
     "category": "places",
     "tags": [
       "water",
@@ -19679,7 +19679,13 @@
       "Ingonish",
       "Fall River",
       "boil orders",
-      "do not drink"
+      "do not drink",
+      "Québec",
+      "avis d’ébullition",
+      "British Columbia",
+      "Northwest Territories",
+      "Hay River",
+      "Fraser Health"
     ],
     "icon": "map-pin",
     "url": "/waternotice/",
@@ -19689,7 +19695,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Daily source checks and retained captures",
-      "detail": "Five provincial lists cover selected supplies. Search New Brunswick past orders from 2020 and Nova Scotia facility notices. ISC reports long-term advisories on supported public systems on reserves separately.",
+      "detail": "Five provincial notice lists and ISC records have separate coverage. Québec counts have their own check date. Northwest Territories durations are a historical selection. BC links go to health authorities.",
       "probes": [
         {
           "label": "Source lists checked",
@@ -19807,14 +19813,30 @@
           "precision": "minute",
           "value": "2026-12-06 01:44 UTC",
           "count": 169
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/quebec.json",
+          "path": [
+            "checked"
+          ],
+          "label": "Québec regional tables checked",
+          "count_at": {
+            "path": [
+              "regions"
+            ],
+            "unit": "regions",
+            "measure": "length"
+          },
+          "value": "2026-12-06",
+          "count": 17
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Rocky Harbour. Two notices can cover Gull Pond at once. Match the issue date before reading a lift. Search all saved editions for earlier records and check the supplier for instructions today."
+      "note": "Try Gaspé for Québec regional counts, Hay River for past territorial lifts or Langley for Fraser Health. These links appear separately from the five provincial notice lists. Try Rocky Harbour. Two notices can cover Gull Pond at once. Match the issue date before reading a lift. Search all saved editions for earlier records and check the supplier for instructions today."
     },
-    "task_label": "Provincial water notices and First Nations advisory history",
+    "task_label": "Find water notices, regional sources and advisory histories",
     "result_directory": {
       "path": "communities/",
       "title": "Community drinking-water advisory records",
@@ -19826,6 +19848,18 @@
       {
         "path": "isc/",
         "title": "First Nations drinking water advisories by community"
+      },
+      {
+        "path": "quebec/",
+        "title": "Québec drinking water advisory counts by municipality"
+      },
+      {
+        "path": "northwest-territories/",
+        "title": "Northwest Territories water advisories and lifting dates"
+      },
+      {
+        "path": "british-columbia/",
+        "title": "British Columbia drinking water notices by health authority"
       },
       {
         "path": "isc/001/",

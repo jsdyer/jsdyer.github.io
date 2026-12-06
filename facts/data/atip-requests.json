@@ -1,0 +1,866 @@
+[
+  {
+    "id": "atip-requests-emoji",
+    "topic": "Federal access requests",
+    "title": "An emoji with a paper trail",
+    "fact": "Canadian Heritage listed 180 pages for a 2017 request about the Canada 150 Twitter emoji.",
+    "method": "The count applies to the request about making and launching the emoji. It tells us nothing about the cost of the design.",
+    "question": "What tiny piece of Canada 150 artwork prompted a request about its development and rollout?",
+    "answer": "A Twitter emoji",
+    "options": [
+      "A passport watermark",
+      "A Twitter emoji",
+      "A coin inscription",
+      "A postage stamp"
+    ],
+    "evidence": [
+      {
+        "label": "Canadian Heritage",
+        "value": "A-2016-00449",
+        "url": "https://coolcode.ca/atip/#q=A-2016-00449&institution=pch&year=2017&record=pch%2C2017%2C4%2CA-2016-00449"
+      },
+      {
+        "label": "Completed 2017-04",
+        "value": "Partial disclosure · 180 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2016-00449&institution=pch&year=2017&record=pch%2C2017%2C4%2CA-2016-00449",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-contact",
+    "topic": "Federal access requests",
+    "title": "Who answers if someone calls Earth?",
+    "fact": "In 2025 the Canadian Space Agency reported no records for a request about a policy for contacting intelligent extraterrestrial life.",
+    "method": "The agency recorded NE and zero pages. That answer applies to this search. It cannot establish what every department or country has on file.",
+    "question": "What did the Canadian Space Agency report when asked in 2025 for a document setting out how to contact intelligent extraterrestrial life?",
+    "answer": "No records existed for the request",
+    "options": [
+      "It disclosed part of a 90-page file",
+      "It disclosed four pages in full",
+      "It withheld all responsive records under exemptions",
+      "No records existed for the request"
+    ],
+    "evidence": [
+      {
+        "label": "Canadian Space Agency",
+        "value": "A-2025-00018",
+        "url": "https://coolcode.ca/atip/#q=A-2025-00018&institution=csa-asc&year=2025&record=csa-asc%2C2025%2C11%2CA-2025-00018"
+      },
+      {
+        "label": "Completed 2025-11",
+        "value": "No records · 0 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2025-00018&institution=csa-asc&year=2025&record=csa-asc%2C2025%2C11%2CA-2025-00018",
+    "source": "https://search.open.canada.ca/ati/record/csa-asc,2025,11,A-2025-00018",
+    "publisher": "Federal request summary",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-stamps",
+    "topic": "Federal access requests",
+    "title": "Star Trek goes through the mail",
+    "fact": "Canada Post listed 131 pages in August 2023 for a request about its Star Trek anniversary stamps. The requester wanted mockups, invoices and correspondence among other records.",
+    "method": "The request covered January 2014 through December 2017. Canada Post recorded partial disclosure, so the summary alone cannot establish which mockups were released.",
+    "question": "Which anniversary prompted a request for Canada Post stamp mockups and invoices?",
+    "answer": "Star Trek’s 50th",
+    "options": [
+      "The NHL’s 100th",
+      "Confederation’s 150th",
+      "Star Trek’s 50th",
+      "The moon landing’s 50th"
+    ],
+    "evidence": [
+      {
+        "label": "Canada Post",
+        "value": "A-2023-00013",
+        "url": "https://coolcode.ca/atip/#q=A-2023-00013&institution=cpc-scp&year=2023&record=cpc-scp%2C2023%2C8%2CA-2023-00013"
+      },
+      {
+        "label": "Completed 2023-08",
+        "value": "Partial disclosure · 131 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2023-00013&institution=cpc-scp&year=2023&record=cpc-scp%2C2023%2C8%2CA-2023-00013",
+    "source": "https://search.open.canada.ca/ati/record/cpc-scp,2023,8,A-2023-00013",
+    "publisher": "Federal request summary",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-geese",
+    "topic": "Federal access requests",
+    "title": "The geese at a federal farm",
+    "fact": "A request about Canada geese at Ottawa’s Central Experimental Farm has 354 pages in the July 2013 access summaries.",
+    "method": "The requester sought documents including emails from February 2012 to May 2013. The department recorded partial disclosure.",
+    "question": "Where were the Canada geese in a 354-page Agriculture and Agri-Food Canada request?",
+    "answer": "Central Experimental Farm",
+    "options": [
+      "Gatineau Park",
+      "Rideau Hall",
+      "Central Experimental Farm",
+      "Parliament Hill"
+    ],
+    "evidence": [
+      {
+        "label": "Agriculture and Agri-Food Canada",
+        "value": "A-2013-00022",
+        "url": "https://coolcode.ca/atip/#q=A-2013-00022&institution=aafc-aac&year=2013&record=aafc-aac%2C2013%2C7%2CA-2013-00022"
+      },
+      {
+        "label": "Completed 2013-07",
+        "value": "Partial disclosure · 354 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2013-00022&institution=aafc-aac&year=2013&record=aafc-aac%2C2013%2C7%2CA-2013-00022",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-tweet",
+    "topic": "Federal access requests",
+    "title": "May the Fourth at Justice Canada",
+    "fact": "Justice Canada listed 40 pages for a request about its Star Wars tweet on May 4, 2017. The request included emails about the post.",
+    "method": "The post went out on May 4. The requested records span March 1 to May 15. The 40 pages refer to the response.",
+    "question": "What was the subject of the Justice Canada social media post behind a June 2017 request summary?",
+    "answer": "Star Wars",
+    "options": [
+      "Star Trek",
+      "Doctor Who",
+      "The X-Files",
+      "Star Wars"
+    ],
+    "evidence": [
+      {
+        "label": "Department of Justice Canada",
+        "value": "A-2017-00253",
+        "url": "https://coolcode.ca/atip/#q=A-2017-00253&institution=jus&year=2017&record=jus%2C2017%2C6%2CA-2017-00253"
+      },
+      {
+        "label": "Completed 2017-06",
+        "value": "Partial disclosure · 40 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2017-00253&institution=jus&year=2017&record=jus%2C2017%2C6%2CA-2017-00253",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-pokemon",
+    "topic": "Federal access requests",
+    "title": "A mobile game in briefing notes",
+    "fact": "The Communications Security Establishment listed two pages for a 2016 request seeking memos, reports or briefing notes mentioning Pokémon Go.",
+    "method": "The request covered June 15 to August 31, 2016. The summary gives the topic and partial disclosure outcome without describing the contents.",
+    "question": "Which mobile game did a 2016 requester ask the Communications Security Establishment to look up?",
+    "answer": "Pokémon Go",
+    "options": [
+      "Angry Birds",
+      "Candy Crush Saga",
+      "Pokémon Go",
+      "Clash of Clans"
+    ],
+    "evidence": [
+      {
+        "label": "Communications Security Establishment Canada",
+        "value": "A-2016-00053",
+        "url": "https://coolcode.ca/atip/#q=A-2016-00053&institution=csec-cstc&year=2016&record=csec-cstc%2C2016%2C10%2CA-2016-00053"
+      },
+      {
+        "label": "Completed 2016-10",
+        "value": "Partial disclosure · 2 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2016-00053&institution=csec-cstc&year=2016&record=csec-cstc%2C2016%2C10%2CA-2016-00053",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-payphones",
+    "topic": "Federal access requests",
+    "title": "A national payphone request lists one page",
+    "fact": "In April 2026 the CRTC listed one page and full disclosure for a request seeking the addresses and phone numbers of public payphones across Canada.",
+    "method": "The request refers to the annual telecommunications survey. A page count cannot tell us how many payphones or electronic attachments the response covered.",
+    "question": "How many pages did the CRTC list for the national payphone request it completed in April 2026?",
+    "answer": "1",
+    "options": [
+      "13",
+      "1,301",
+      "131",
+      "1"
+    ],
+    "evidence": [
+      {
+        "label": "Canadian Radio-television and Telecommunications Commission",
+        "value": "A-2025-00084",
+        "url": "https://coolcode.ca/atip/#q=A-2025-00084&institution=crtc&year=2026&record=crtc%2C2026%2C4%2CA-2025-00084"
+      },
+      {
+        "label": "Completed 2026-04",
+        "value": "Full disclosure · 1 page"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2025-00084&institution=crtc&year=2026&record=crtc%2C2026%2C4%2CA-2025-00084",
+    "source": "https://search.open.canada.ca/ati/record/crtc,2026,4,A-2025-00084",
+    "publisher": "Federal request summary",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-toonie",
+    "topic": "Federal access requests",
+    "title": "A two-dollar coin in 85 pages",
+    "fact": "The Royal Canadian Mint listed 85 pages for a June 2022 request for briefing notes on counterfeit toonies.",
+    "method": "The summary names the coin and records partial disclosure. It gives no count of counterfeit coins.",
+    "question": "Which counterfeit coin was the subject of an 85-page Royal Canadian Mint entry?",
+    "answer": "The toonie",
+    "options": [
+      "The dime",
+      "The toonie",
+      "The loonie",
+      "The quarter"
+    ],
+    "evidence": [
+      {
+        "label": "Royal Canadian Mint",
+        "value": "A-2022-001",
+        "url": "https://coolcode.ca/atip/#q=A-2022-001&institution=mint-monnaie&year=2022&record=mint-monnaie%2C2022%2C6%2CA-2022-001"
+      },
+      {
+        "label": "Completed 2022-06",
+        "value": "Partial disclosure · 85 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2022-001&institution=mint-monnaie&year=2022&record=mint-monnaie%2C2022%2C6%2CA-2022-001",
+    "source": "https://search.open.canada.ca/ati/record/mint-monnaie,2022,6,A-2022-001",
+    "publisher": "Federal request summary",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-pipes",
+    "topic": "Federal access requests",
+    "title": "Bagpipes and haircuts in one request",
+    "fact": "One September 2026 Library and Archives Canada summary pairs a 1942 file on bagpipes for Canadian prisoners of war with a 1944 file on prisoners’ haircuts.",
+    "method": "The summary gives two archival item numbers, 1852919 and 1852933. Its 14 pages apply to the combined request. The archive also supplies a separate package link in its comment.",
+    "question": "What instrument appears alongside a file on prisoners’ haircuts in one wartime records request?",
+    "answer": "Bagpipes",
+    "options": [
+      "An accordion",
+      "Bagpipes",
+      "A bugle",
+      "A violin"
+    ],
+    "evidence": [
+      {
+        "label": "Library and Archives Canada",
+        "value": "A-2026-04102",
+        "url": "https://coolcode.ca/atip/#q=A-2026-04102&institution=lac-bac&year=2026&record=lac-bac%2C2026%2C9%2CA-2026-04102"
+      },
+      {
+        "label": "Completed 2026-09",
+        "value": "Full disclosure · 14 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2026-04102&institution=lac-bac&year=2026&record=lac-bac%2C2026%2C9%2CA-2026-04102",
+    "source": "https://search.open.canada.ca/ati/record/lac-bac,2026,9,A-2026-04102",
+    "publisher": "Federal request summary",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-oak",
+    "topic": "Federal access requests",
+    "title": "Two Oak Island requests, two different answers",
+    "fact": "In September 2021 Canadian Heritage listed 16 pages for an Oak Island artefacts request. It marked a separate request about documentary funding as entirely exempt.",
+    "method": "Compare consecutive request numbers. DP means partial disclosure. EX means all exempted. The funding response therefore cannot tell us whether anyone received funding.",
+    "question": "Which Oak Island request received partial disclosure from Canadian Heritage in September 2021?",
+    "answer": "Records about artefacts",
+    "options": [
+      "Funding or tax credits for the documentary series",
+      "A list of filming permits",
+      "Records about artefacts",
+      "An inventory of nearby lighthouses"
+    ],
+    "evidence": [
+      {
+        "label": "Canadian Heritage",
+        "value": "A-2021-00130",
+        "url": "https://coolcode.ca/atip/#q=A-2021-00130&institution=pch&year=2021&record=pch%2C2021%2C9%2CA-2021-00130"
+      },
+      {
+        "label": "Completed 2021-09",
+        "value": "Partial disclosure · 16 pages"
+      },
+      {
+        "label": "Canadian Heritage",
+        "value": "A-2021-00131",
+        "url": "https://coolcode.ca/atip/#q=A-2021-00131&institution=pch&year=2021&record=pch%2C2021%2C9%2CA-2021-00131"
+      },
+      {
+        "label": "Completed 2021-09",
+        "value": "All exempted · 0 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2021-00130&institution=pch&year=2021&record=pch%2C2021%2C9%2CA-2021-00130",
+    "source": "https://search.open.canada.ca/ati/record/pch,2021,9,A-2021-00130",
+    "publisher": "Federal request summary",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-pandas",
+    "topic": "Federal access requests",
+    "title": "Two ways to ask about a panda loan",
+    "fact": "In 2013 a request about two giant pandas on loan from China listed 262 pages. A separate request for one Environment Canada docket about the loan listed two.",
+    "method": "Subtract the two pages for docket 154377 from the 262 listed for the broader request. The requests went to different institutions and had different scopes. Their contents could overlap.",
+    "question": "How many more pages did the broader panda loan request list than the request for one Environment Canada docket?",
+    "answer": "260",
+    "options": [
+      "131",
+      "260",
+      "2",
+      "264"
+    ],
+    "evidence": [
+      {
+        "label": "Global Affairs Canada",
+        "value": "A-2011-02219",
+        "url": "https://coolcode.ca/atip/#q=A-2011-02219&institution=dfatd-maecd&year=2013&record=dfatd-maecd%2C2013%2C5%2CA-2011-02219"
+      },
+      {
+        "label": "Completed 2013-05",
+        "value": "Partial disclosure · 262 pages"
+      },
+      {
+        "label": "Environment and Climate Change Canada",
+        "value": "A-2012-00667",
+        "url": "https://coolcode.ca/atip/#q=A-2012-00667&institution=ec&year=2013&record=ec%2C2013%2C4%2CA-2012-00667"
+      },
+      {
+        "label": "Completed 2013-04",
+        "value": "Partial disclosure · 2 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2011-02219&institution=dfatd-maecd&year=2013&record=dfatd-maecd%2C2013%2C5%2CA-2011-02219",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-shag",
+    "topic": "Federal access requests",
+    "title": "Two searches for the same Nova Scotia incident",
+    "fact": "Library and Archives Canada listed 959 pages for a Shag Harbour request in 2017. National Defence listed 95 for a separate request in 2026 about the same October 1967 incident.",
+    "method": "The archive reported partial disclosure. National Defence reported full disclosure on its own request. The summaries do not establish what happened or whether the releases overlap.",
+    "question": "Which Nova Scotia incident appears in both a 959-page archive entry and a 95-page National Defence entry?",
+    "answer": "Shag Harbour",
+    "options": [
+      "The Springhill mine disaster",
+      "The Halifax Explosion",
+      "Shag Harbour",
+      "The Atlantic shipwreck"
+    ],
+    "evidence": [
+      {
+        "label": "Library and Archives Canada",
+        "value": "A-2017-00532",
+        "url": "https://coolcode.ca/atip/#q=A-2017-00532&institution=lac-bac&year=2017&record=lac-bac%2C2017%2C11%2CA-2017-00532"
+      },
+      {
+        "label": "Completed 2017-11",
+        "value": "Partial disclosure · 959 pages"
+      },
+      {
+        "label": "National Defence",
+        "value": "A-2024-01949",
+        "url": "https://coolcode.ca/atip/#q=A-2024-01949&institution=dnd-mdn&year=2026&record=dnd-mdn%2C2026%2C9%2CA-2024-01949"
+      },
+      {
+        "label": "Completed 2026-09",
+        "value": "Full disclosure · 95 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2017-00532&institution=lac-bac&year=2017&record=lac-bac%2C2017%2C11%2CA-2017-00532",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-ketchup",
+    "topic": "Federal access requests",
+    "title": "What goes into ketchup?",
+    "fact": "A Canadian Food Inspection Agency request about compliance of ketchup ingredients listed 47 pages in April 2016.",
+    "method": "The request covered August 2014 through March 2016. The response was partial. The topic alone says nothing about whether an ingredient complied.",
+    "question": "Which condiment was the subject of a 47-page ingredient compliance entry in April 2016?",
+    "answer": "Ketchup",
+    "options": [
+      "Mustard",
+      "Mayonnaise",
+      "Ketchup",
+      "Relish"
+    ],
+    "evidence": [
+      {
+        "label": "Canadian Food Inspection Agency",
+        "value": "A-2015-00324",
+        "url": "https://coolcode.ca/atip/#q=A-2015-00324&institution=cfia-acia&year=2016&record=cfia-acia%2C2016%2C4%2CA-2015-00324"
+      },
+      {
+        "label": "Completed 2016-04",
+        "value": "Partial disclosure · 47 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2015-00324&institution=cfia-acia&year=2016&record=cfia-acia%2C2016%2C4%2CA-2015-00324",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-ice-cream",
+    "topic": "Federal access requests",
+    "title": "The claim on the ice cream",
+    "fact": "In June 2014 the Canadian Food Inspection Agency listed seven pages for a request about a complaint over a non-fat claim on ice cream.",
+    "method": "The requester asked for a copy of the complaint report. Full disclosure describes the response. The summary does not say whether the complaint was upheld.",
+    "question": "What claim prompted the ice cream complaint in Canadian Food Inspection Agency report 60023?",
+    "answer": "Non-fat",
+    "options": [
+      "Sugar-free",
+      "Lactose-free",
+      "Made in Canada",
+      "Non-fat"
+    ],
+    "evidence": [
+      {
+        "label": "Canadian Food Inspection Agency",
+        "value": "A-2014-00046",
+        "url": "https://coolcode.ca/atip/#q=A-2014-00046&institution=cfia-acia&year=2014&record=cfia-acia%2C2014%2C6%2CA-2014-00046"
+      },
+      {
+        "label": "Completed 2014-06",
+        "value": "Full disclosure · 7 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2014-00046&institution=cfia-acia&year=2014&record=cfia-acia%2C2014%2C6%2CA-2014-00046",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-wine",
+    "topic": "Federal access requests",
+    "title": "Who runs the wine cellar?",
+    "fact": "A September 2013 foreign affairs request asked about staffing, operations and costs for a wine cellar. The summary lists 108 pages.",
+    "method": "The request included projected costs for 2013–14. The entry records partial disclosure but gives no spending figure.",
+    "question": "What facility was the subject of a 2013 foreign affairs request about staffing and several years of costs?",
+    "answer": "A wine cellar",
+    "options": [
+      "A diplomatic skating rink",
+      "A wine cellar",
+      "An embassy cinema",
+      "A rooftop greenhouse"
+    ],
+    "evidence": [
+      {
+        "label": "Global Affairs Canada",
+        "value": "A-2013-00798",
+        "url": "https://coolcode.ca/atip/#q=A-2013-00798&institution=dfatd-maecd&year=2013&record=dfatd-maecd%2C2013%2C9%2CA-2013-00798"
+      },
+      {
+        "label": "Completed 2013-09",
+        "value": "Partial disclosure · 108 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2013-00798&institution=dfatd-maecd&year=2013&record=dfatd-maecd%2C2013%2C9%2CA-2013-00798",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-gifts",
+    "topic": "Federal access requests",
+    "title": "Chocolates, cards and one more gift",
+    "fact": "A request about Canadian gifts to the UN Security Council named greeting cards, chocolates and Canada-branded face masks. The January 2025 entry lists four pages.",
+    "method": "The requester wanted a cost breakdown. The department reported full disclosure. The summary does not give the amounts.",
+    "question": "Alongside cards and chocolates, which Canadian gift did the request about the UN Security Council name?",
+    "answer": "Branded face masks",
+    "options": [
+      "Wool mittens",
+      "Commemorative coins",
+      "Maple syrup tins",
+      "Branded face masks"
+    ],
+    "evidence": [
+      {
+        "label": "Global Affairs Canada",
+        "value": "A-2020-00075",
+        "url": "https://coolcode.ca/atip/#q=A-2020-00075&institution=dfatd-maecd&year=2025&record=dfatd-maecd%2C2025%2C1%2CA-2020-00075"
+      },
+      {
+        "label": "Completed 2025-01",
+        "value": "Full disclosure · 4 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2020-00075&institution=dfatd-maecd&year=2025&record=dfatd-maecd%2C2025%2C1%2CA-2020-00075",
+    "source": "https://search.open.canada.ca/ati/record/dfatd-maecd,2025,1,A-2020-00075",
+    "publisher": "Federal request summary",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-clock",
+    "topic": "Federal access requests",
+    "title": "Keeping the Parliament Hill rink open",
+    "fact": "Canadian Heritage listed 12 pages for a request about keeping the Canada 150 rink on Parliament Hill open through February 2018. The requester wanted just three days of communications.",
+    "method": "Count November 21, 22 and 23 inclusively. The December completion date and the proposed end of skating in February are separate dates.",
+    "question": "Which Parliament Hill attraction was the subject of a request covering November 21 through 23, 2017?",
+    "answer": "The skating rink",
+    "options": [
+      "The carillon",
+      "The summer sound and light show",
+      "The Centennial Flame",
+      "The skating rink"
+    ],
+    "evidence": [
+      {
+        "label": "Canadian Heritage",
+        "value": "A-2017-00374",
+        "url": "https://coolcode.ca/atip/#q=A-2017-00374&institution=pch&year=2017&record=pch%2C2017%2C12%2CA-2017-00374"
+      },
+      {
+        "label": "Completed 2017-12",
+        "value": "Full disclosure · 12 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2017-00374&institution=pch&year=2017&record=pch%2C2017%2C12%2CA-2017-00374",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-lights",
+    "topic": "Federal access requests",
+    "title": "A bill for the Christmas lights?",
+    "fact": "A Canadian Heritage request sought planned costs for the 33rd Christmas Lights Across Canada. The January 2018 entry lists nine pages and full disclosure.",
+    "method": "The event ran from December 7, 2017 through January 7, 2018 according to the request. The summary gives no amount actually spent.",
+    "question": "What kind of cost information did the request about the 33rd Christmas Lights Across Canada seek?",
+    "answer": "Planned costs",
+    "options": [
+      "A single replacement bulb price",
+      "Volunteer travel expenses only",
+      "Final electricity charges only",
+      "Planned costs"
+    ],
+    "evidence": [
+      {
+        "label": "Canadian Heritage",
+        "value": "A-2017-00372",
+        "url": "https://coolcode.ca/atip/#q=A-2017-00372&institution=pch&year=2018&record=pch%2C2018%2C1%2CA-2017-00372"
+      },
+      {
+        "label": "Completed 2018-01",
+        "value": "Full disclosure · 9 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2017-00372&institution=pch&year=2018&record=pch%2C2018%2C1%2CA-2017-00372",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-coffee",
+    "topic": "Federal access requests",
+    "title": "The tax agency’s coffee purchases",
+    "fact": "The Canada Revenue Agency listed 11 pages for a request about purchases of coffee and coffee machines over four fiscal years.",
+    "method": "The requester used November 12, 2010 as the reference date for the four preceding fiscal years. July 2012 is when the agency completed the request.",
+    "question": "Which two purchases did a July 2012 Canada Revenue Agency entry group together?",
+    "answer": "Coffee and coffee machines",
+    "options": [
+      "Stamps and envelopes",
+      "Tea and kettles",
+      "Paper and shredders",
+      "Coffee and coffee machines"
+    ],
+    "evidence": [
+      {
+        "label": "Canada Revenue Agency",
+        "value": "A-053512",
+        "url": "https://coolcode.ca/atip/#q=A-053512&institution=cra-arc&year=2012&record=cra-arc%2C2012%2C7%2CA-053512"
+      },
+      {
+        "label": "Completed 2012-07",
+        "value": "Full disclosure · 11 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-053512&institution=cra-arc&year=2012&record=cra-arc%2C2012%2C7%2CA-053512",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-catalogue",
+    "topic": "Federal access requests",
+    "title": "A souvenir catalogue for an Arctic expedition",
+    "fact": "A 2017 Parks Canada request sought a briefing note about a Franklin Expedition souvenir catalogue. The summary lists four pages and full disclosure.",
+    "method": "The request identifies briefing note PK2017-00877. The four pages relate to the request for that note, so they tell us nothing about the length of the catalogue.",
+    "question": "Which expedition appeared in the souvenir catalogue named in a Parks Canada briefing note request?",
+    "answer": "The Franklin Expedition",
+    "options": [
+      "The Canadian Arctic Expedition",
+      "The Discovery Expedition",
+      "The British Arctic Expedition",
+      "The Franklin Expedition"
+    ],
+    "evidence": [
+      {
+        "label": "Parks Canada",
+        "value": "A-2017-0103",
+        "url": "https://coolcode.ca/atip/#q=A-2017-0103&institution=pc&year=2017&record=pc%2C2017%2C8%2CA-2017-0103"
+      },
+      {
+        "label": "Completed 2017-08",
+        "value": "Full disclosure · 4 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2017-0103&institution=pc&year=2017&record=pc%2C2017%2C8%2CA-2017-0103",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-zombie",
+    "topic": "Federal access requests",
+    "title": "Zombies in the law books",
+    "fact": "Justice Canada listed 83 pages in October 2025 for a request about bills to repeal what the requester called “zombie laws.”",
+    "method": "The request names bills C-39, C-51 and C-75. The phrase comes from the request summary. The department reported partial disclosure.",
+    "question": "Which federal department handled an 83-page request about repealing “zombie laws”?",
+    "answer": "Justice Canada",
+    "options": [
+      "Public Safety Canada",
+      "Health Canada",
+      "Canadian Heritage",
+      "Justice Canada"
+    ],
+    "evidence": [
+      {
+        "label": "Department of Justice Canada",
+        "value": "A-2025-00075",
+        "url": "https://coolcode.ca/atip/#q=A-2025-00075&institution=jus&year=2025&record=jus%2C2025%2C10%2CA-2025-00075"
+      },
+      {
+        "label": "Completed 2025-10",
+        "value": "Partial disclosure · 83 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2025-00075&institution=jus&year=2025&record=jus%2C2025%2C10%2CA-2025-00075",
+    "source": "https://search.open.canada.ca/ati/record/jus,2025,10,A-2025-00075",
+    "publisher": "Federal request summary",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-santa",
+    "topic": "Federal access requests",
+    "title": "Santa gets a briefing note",
+    "fact": "Transport Canada’s May 2012 entry for a humorous briefing note about Santa Claus lists four pages and full disclosure.",
+    "method": "The summary describes the tone of the note. To read the joke itself, request the released package using the reference number.",
+    "question": "Which department listed a humorous briefing note about Santa Claus in May 2012?",
+    "answer": "Transport Canada",
+    "options": [
+      "Canadian Heritage",
+      "Transport Canada",
+      "National Defence",
+      "Canada Post"
+    ],
+    "evidence": [
+      {
+        "label": "Transport Canada",
+        "value": "A-2011-00561",
+        "url": "https://coolcode.ca/atip/#q=A-2011-00561&institution=tc&year=2012&record=tc%2C2012%2C5%2CA-2011-00561"
+      },
+      {
+        "label": "Completed 2012-05",
+        "value": "Full disclosure · 4 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2011-00561&institution=tc&year=2012&record=tc%2C2012%2C5%2CA-2011-00561",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-sasquatch",
+    "topic": "Federal access requests",
+    "title": "Someone asked the Mounties about Bigfoot",
+    "fact": "In December 2016 the RCMP listed 30 pages for a request about Bigfoot in British Columbia. The entry records partial disclosure.",
+    "method": "The summary uses both Bigfoot and Sasquatch. The page count describes the response and provides no evidence about the creature.",
+    "question": "Which province did the RCMP request about Sasquatch specify?",
+    "answer": "British Columbia",
+    "options": [
+      "Alberta",
+      "Manitoba",
+      "British Columbia",
+      "Ontario"
+    ],
+    "evidence": [
+      {
+        "label": "Royal Canadian Mounted Police",
+        "value": "A-2016-06558",
+        "url": "https://coolcode.ca/atip/#q=A-2016-06558&institution=rcmp-grc&year=2016&record=rcmp-grc%2C2016%2C12%2CA-2016-06558"
+      },
+      {
+        "label": "Completed 2016-12",
+        "value": "Partial disclosure · 30 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2016-06558&institution=rcmp-grc&year=2016&record=rcmp-grc%2C2016%2C12%2CA-2016-06558",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-dam",
+    "topic": "Federal access requests",
+    "title": "One dam, hundreds of pages",
+    "fact": "Parks Canada listed 583 pages for a request about changes to a beaver dam in Cave and Basin Marsh in May 2022.",
+    "method": "The requester sought documents about alteration or removal. The entry dates completion to December 2022 and records partial disclosure.",
+    "question": "What structure in Cave and Basin Marsh prompted a request with 583 listed pages?",
+    "answer": "A beaver dam",
+    "options": [
+      "A footbridge",
+      "A boardwalk",
+      "A bird blind",
+      "A beaver dam"
+    ],
+    "evidence": [
+      {
+        "label": "Parks Canada",
+        "value": "A-2022-000131",
+        "url": "https://coolcode.ca/atip/#q=A-2022-000131&institution=pc&year=2022&record=pc%2C2022%2C12%2CA-2022-000131"
+      },
+      {
+        "label": "Completed 2022-12",
+        "value": "Partial disclosure · 583 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2022-000131&institution=pc&year=2022&record=pc%2C2022%2C12%2CA-2022-000131",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-snow",
+    "topic": "Federal access requests",
+    "title": "Who clears the community mailboxes?",
+    "fact": "Canada Post listed three pages in April 2018 for a request about snow removal and ice control at community mailboxes.",
+    "method": "The summary concerns procedures, guidance and maintenance. Read the released material to learn what the procedures required.",
+    "question": "Where did a Canada Post request ask about snow removal and ice control procedures?",
+    "answer": "Community mailboxes",
+    "options": [
+      "Airport sorting depots",
+      "Rural delivery vans",
+      "Community mailboxes",
+      "Post office roofs"
+    ],
+    "evidence": [
+      {
+        "label": "Canada Post",
+        "value": "A-2017-00114",
+        "url": "https://coolcode.ca/atip/#q=A-2017-00114&institution=cpc-scp&year=2018&record=cpc-scp%2C2018%2C4%2CA-2017-00114"
+      },
+      {
+        "label": "Completed 2018-04",
+        "value": "Full disclosure · 3 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2017-00114&institution=cpc-scp&year=2018&record=cpc-scp%2C2018%2C4%2CA-2017-00114",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-wiki",
+    "topic": "Federal access requests",
+    "title": "Wikipedia edits and government IP addresses",
+    "fact": "National Defence listed 27 pages in March 2015 for a request about online comments and Wikipedia edits from IP addresses registered to the department.",
+    "method": "The request also sought correspondence about an investigation. An IP address registration alone cannot identify an editor.",
+    "question": "Which online reference site was named in a 2015 request about National Defence IP addresses?",
+    "answer": "Wikipedia",
+    "options": [
+      "The Canadian Encyclopedia",
+      "Wikipedia",
+      "Britannica",
+      "Wiktionary"
+    ],
+    "evidence": [
+      {
+        "label": "National Defence",
+        "value": "A-2014-01827",
+        "url": "https://coolcode.ca/atip/#q=A-2014-01827&institution=dnd-mdn&year=2015&record=dnd-mdn%2C2015%2C3%2CA-2014-01827"
+      },
+      {
+        "label": "Completed 2015-03",
+        "value": "Partial disclosure · 27 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2014-01827&institution=dnd-mdn&year=2015&record=dnd-mdn%2C2015%2C3%2CA-2014-01827",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  },
+  {
+    "id": "atip-requests-wild-pigs",
+    "topic": "Federal access requests",
+    "title": "A four-digit page count for wild pigs",
+    "fact": "Parks Canada listed 1,136 pages and partial disclosure in March 2022 for a request about wild pigs.",
+    "method": "The English summary uses boars, hogs and pigs. The page count applies to the response and cannot tell us how many animals were involved.",
+    "question": "Which animal was the subject of a Parks Canada request with 1,136 listed pages in March 2022?",
+    "answer": "Wild pigs",
+    "options": [
+      "Wild pigs",
+      "Beavers",
+      "Canada geese",
+      "Giant pandas"
+    ],
+    "evidence": [
+      {
+        "label": "Parks Canada",
+        "value": "A-2021-00038",
+        "url": "https://coolcode.ca/atip/#q=A-2021-00038&institution=pc&year=2022&record=pc%2C2022%2C3%2CA-2021-00038"
+      },
+      {
+        "label": "Completed 2022-03",
+        "value": "Partial disclosure · 1,136 pages"
+      }
+    ],
+    "record": "https://coolcode.ca/atip/#q=A-2021-00038&institution=pc&year=2022&record=pc%2C2022%2C3%2CA-2021-00038",
+    "source": "https://open.canada.ca/data/en/dataset/0797e893-751e-4695-8229-a5066e4fe43c/resource/19383ca2-b01a-487d-88f7-e1ffbc7d39c2",
+    "publisher": "Federal summaries dataset",
+    "snapshot": "Treasury Board of Canada Secretariat · December 6, 2026 CSV · Request summaries and reported outcomes only",
+    "input": "https://coolcode.ca/facts/inputs/atip-requests-2026-12-06.json"
+  }
+]

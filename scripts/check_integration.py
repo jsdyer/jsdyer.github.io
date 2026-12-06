@@ -7,6 +7,7 @@ from pathlib import Path
 import re
 from xml.etree import ElementTree
 from audit_repositories import audit
+from audit_navigation import audit as audit_navigation
 from sync_operations import sync
 from measurement import unlisted_tools
 
@@ -34,6 +35,11 @@ def check_built(root, tools):
             required.add('https://coolcode.ca/' + path)
     if not required <= locations:
         raise ValueError('Built sitemap is missing public tool routes: ' + ', '.join(sorted(required-locations)))
+    # Project sites build separately. Check every local tool and public editorial page here.
+    sections = {"about", "directory", "field-notes", "topics", "datasets", "results",
+                "facts", "ask", "connections", "updates"}
+    sections.update(t["id"] for t in tools if t["hosting"] == "local" and t["access"] == "browser")
+    audit_navigation(page for section in sections for page in (root / "dist" / section).rglob("*.html"))
     published = json.loads((root / 'dist/assets/tool-catalog.json').read_text())
     fields = ('id', 'title', 'access', 'source')
     expected = [{k: t[k] for k in fields} for t in tools]

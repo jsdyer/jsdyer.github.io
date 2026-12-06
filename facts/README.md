@@ -16,11 +16,13 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 
 | Collection | Check the saved facts |
 | --- | --- |
+| Federal access requests | Run `python3 facts/miners/atip-requests.py --check` offline. Add `--csv PATH` to reconstruct the 30 selected bilingual rows from the exact December 6, 2026 federal CSV. The miner checks both hashes. Review new editions manually because summaries, disclosure decisions and portal availability can change. The cards describe requests and reported outcomes. They do not reproduce released documents. |
 | Fees and thresholds | Run `python3 facts/miners/fees.py --check` against the reviewed extract in `facts/inputs/fees-2026-12-06.json`. For another edition, check each linked publisher and calculator, save a new dated extract and revise the miner’s examples, labels, dates and choices. Regenerate without `--check` and review the discovery wording. The saved questions remain tied to their stated periods when calculators update. |
 | Canadian rental inflation | `python3 facts/miners/rental-inflation.py --check` with optional `--checkout PATH` to Inflation Basket. |
 | Canadian broadband adoption | `python3 facts/miners/broadband.py --check` checks Archive Shelf’s local index and PDF hashes. |
 | Canadian exchange memberships | `python3 facts/miners/exchanges.py --check` checks the saved IX Ledger edition. |
 | Canadian fire perimeters | `python3 facts/miners/fire-perimeters.py --check` with optional `--checkout PATH` to Fire Footprints. |
+| Canadian importers | Run `python3 facts/miners/importers.py --check` for the saved 2024 extract. Add `--checkout PATH` for an Import Trail checkout or `--download` to verify every input against the pinned chapter files. For another edition, review the trade year, revision, descriptions, value groups, quiz choices and discovery text before regenerating without `--check`. |
 | Canadian export destinations | `python3 facts/miners/export-markets.py --check` with optional `--checkout PATH` to Export Neighbours. |
 | House of Commons divisions | `python3 facts/miners/commons-divisions.py --check` with optional `--checkout PATH` to Vote Record. |
 | Shipwrecks, cruise schedules, Canadian holidays, snow depth and weather stations | `python3 facts/miners/coasts.py --check`. This reads a pinned hub revision with Git and downloads the pinned Weather Archive inventory. For an offline check, pass `--checkout PATH` for that hub revision and `--weather PATH` for that Weather Archive revision. |

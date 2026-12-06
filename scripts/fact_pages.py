@@ -10,11 +10,13 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "atip-requests": "What have people asked Ottawa for? Explore federal access requests about everything from a Twitter emoji to first contact with extraterrestrials. Each entry describes a request and its outcome. Open the summary for the reference number and, where records were released, instructions for getting a copy.",
     "fees-and-thresholds": "Try seven questions about child care funding, restaurant rent, Webb telescope time, northern groceries, gaming duty, charity spending and internet ports.",
     "rental-inflation": "Compare rental inflation on two coasts, see Calgary and Edmonton move in opposite directions and track New Brunswick alongside Canada.",
     "exchanges": "Compare network listings at Canadian internet exchanges, from Vancouver and Halifax to two Toronto exchanges, using the December 1, 2026 PeeringDB snapshot.",
     "broadband": "Trace Canada’s shift from dial-up to broadband, compare British Columbia with Atlantic Canada and see how a telephone line could carry high-speed internet.",
     "fire-perimeters": "Compare mapped Canadian fire areas, prescribed burns and the same perimeter near two Nova Scotia communities.",
+    "importers": "Find Canadian lobster coming back across the border, the fourth name on the video game list and why one banana origin has more entries than the national list.",
     "export-markets": "Follow Saskatchewan wheat, Quebec maple products, P.E.I. potatoes and B.C. lumber to their largest export markets.",
     "commons-divisions": "Count recorded House votes on a single day and compare amendments, paired members and a unanimous tally.",
     "langley-votes": "Follow Langley MPs through a tied vote, a two-vote budget decision and two readings of the same bill.",
@@ -97,8 +99,10 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 # Put this edition first on the library page. Every subject stays in the directory.
-SPOTLIGHT = ("weather-events", "aviation-reports", "fees-and-thresholds", "broadband", "exchanges", "export-markets", "fire-perimeters", "commons-divisions")
+SPOTLIGHT = ("atip-requests", "importers", "weather-events", "aviation-reports", "fees-and-thresholds", "broadband")
 TOPIC_STARTERS = {
+    "atip-requests": "atip-requests-contact",
+    "importers": "importers-lobster",
     "rental-inflation": "rental-inflation-coasts",
     "exchanges": "exchanges-coasts",
     "fire-perimeters": "fire-perimeters-shared",
@@ -244,7 +248,7 @@ def credits(slug):
                 'from the LIGO Scientific Collaboration, Virgo Collaboration and KAGRA via GWOSC. '
                 'These comparisons use the modified traces under '
                 '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>')
-    if slug == "copy-requests":
+    if slug in {"copy-requests", "atip-requests"}:
         return ('<p>Contains information licensed under the '
                 '<a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>')
     if slug == "fediverse":

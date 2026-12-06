@@ -1,0 +1,302 @@
+[
+  {
+    "id": "importers-computers",
+    "topic": "Canadian importers",
+    "title": "Five importers and a much longer US list",
+    "fact": "In 2024, five importers accounted for 79.35% of Canada’s portable computer import value. The separate US-origin list had 2,009 entries.",
+    "method": "Read the top five row for HS 847130. Divide their value by the all-importer total. Scroll up to compare the US bar. ISED selects major importers separately for the product and for each origin, aiming to cover up to 80% of import value in each group. Disclosure rules limit publication. Entry counts do not measure dollars or shipments. If the live table has changed, use the saved 2024 figures.",
+    "question": "What share of Canada’s 2024 portable computer import value did the five largest importers account for?",
+    "answer": "79.35%",
+    "options": [
+      "59.35%",
+      "79.35%",
+      "19.35%",
+      "39.35%"
+    ],
+    "evidence": [
+      {
+        "label": "Top five",
+        "value": "CAD $5,392,719,893"
+      },
+      {
+        "label": "All importers",
+        "value": "CAD $6,796,316,754"
+      },
+      {
+        "label": "Top five share",
+        "value": "79.35%"
+      },
+      {
+        "label": "US-origin entries",
+        "value": "2,009"
+      }
+    ],
+    "record": "https://coolcode.ca/importtrail/records/hs-847130/?year=2024#concentration",
+    "source": "https://www.ised-isde.canada.ca/app/ixb/cid-bdic/productReport.html?hsCode=847130",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Canadian Importers Database · 2024 trade year · saved edition checked 2026-12-05. Contains information licensed under the Open Government Licence – Canada.",
+    "input": "https://coolcode.ca/facts/inputs/importers-2024.json"
+  },
+  {
+    "id": "importers-games",
+    "topic": "Canadian importers",
+    "title": "The fourth name on the video game list",
+    "fact": "TD Synnex joined Microsoft, Nintendo and Sony on Canada’s 2024 video game console and machine importer list. The top four covered 79.94% of import value.",
+    "method": "Read the alphabetical national list for HS 950450 and the top four row above it. The code excludes machines under HS 950430. ISED’s table is cumulative. It gives the combined customs value in Canadian dollars. It does not reveal individual company amounts or ranks. If the live table has changed, use the saved 2024 figures.",
+    "question": "Which company appears alongside Microsoft, Nintendo and Sony on Canada’s 2024 national importer list for video game consoles and machines?",
+    "answer": "TD Synnex",
+    "options": [
+      "GameStop",
+      "Walmart",
+      "TD Synnex",
+      "Best Buy"
+    ],
+    "evidence": [
+      {
+        "label": "Listed business",
+        "value": "MICROSOFT CANADA INC."
+      },
+      {
+        "label": "Listed business",
+        "value": "NINTENDO OF AMERICA INC."
+      },
+      {
+        "label": "Listed business",
+        "value": "SONY INTERACTIVE ENTERTAINMENTAMERICA TRADING LLC"
+      },
+      {
+        "label": "Listed business",
+        "value": "TD SYNNEX CANADA ULC"
+      },
+      {
+        "label": "Top four combined",
+        "value": "CAD $700,042,193"
+      }
+    ],
+    "record": "https://coolcode.ca/importtrail/records/hs-950450/?year=2024#national",
+    "source": "https://www.ised-isde.canada.ca/app/ixb/cid-bdic/productReport.html?hsCode=950450",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Canadian Importers Database · 2024 trade year · saved edition checked 2026-12-05. Contains information licensed under the Open Government Licence – Canada.",
+    "input": "https://coolcode.ca/facts/inputs/importers-2024.json"
+  },
+  {
+    "id": "importers-coffee",
+    "topic": "Canadian importers",
+    "title": "Coffee beyond the largest thirteen",
+    "fact": "In 2024, importers beyond Canada’s top 13 brought in CAD $324,139,934 worth of unroasted coffee that still contained caffeine.",
+    "method": "Subtract the top 13 row from the all-importer total for HS 090111. Using the exact dollars avoids rounding the percentage twice. ISED’s table is cumulative. It gives the combined customs value in Canadian dollars. It does not reveal individual company amounts or ranks. If the live table has changed, use the saved 2024 figures.",
+    "question": "About how much of Canada’s unroasted, non-decaffeinated coffee import value fell outside the top 13 importers in 2024?",
+    "answer": "CAD $324 million",
+    "options": [
+      "CAD $324 million",
+      "CAD $32 million",
+      "CAD $1.25 billion",
+      "CAD $862 million"
+    ],
+    "evidence": [
+      {
+        "label": "All importers",
+        "value": "CAD $1,570,246,910"
+      },
+      {
+        "label": "Top 13",
+        "value": "CAD $1,246,106,976"
+      },
+      {
+        "label": "Top 13 share",
+        "value": "79.36%"
+      },
+      {
+        "label": "Remainder",
+        "value": "CAD $324,139,934"
+      }
+    ],
+    "record": "https://coolcode.ca/importtrail/records/hs-090111/?year=2024#concentration",
+    "source": "https://www.ised-isde.canada.ca/app/ixb/cid-bdic/productReport.html?hsCode=090111",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Canadian Importers Database · 2024 trade year · saved edition checked 2026-12-05. Contains information licensed under the Open Government Licence – Canada.",
+    "input": "https://coolcode.ca/facts/inputs/importers-2024.json"
+  },
+  {
+    "id": "importers-tires",
+    "topic": "Canadian importers",
+    "title": "Two groups of three tire importers",
+    "fact": "Canada’s three largest new car tire importers accounted for 2.4 times the import value of the next three combined in 2024.",
+    "method": "HS 401110 covers new pneumatic rubber tires for cars. Subtract the top three from the top six to isolate places four through six, then divide. ISED’s table is cumulative. It gives the combined customs value in Canadian dollars. It does not reveal individual company amounts or ranks. If the live table has changed, use the saved 2024 figures.",
+    "question": "In 2024, how did the combined import value of Canada’s top three new car tire importers compare with the next three?",
+    "answer": "About 2.4 times as much",
+    "options": [
+      "About half as much",
+      "About the same",
+      "About 2.4 times as much",
+      "About five times as much"
+    ],
+    "evidence": [
+      {
+        "label": "Top three",
+        "value": "CAD $936,697,866"
+      },
+      {
+        "label": "Top six",
+        "value": "CAD $1,323,817,214"
+      },
+      {
+        "label": "Fourth through sixth",
+        "value": "CAD $387,119,348"
+      },
+      {
+        "label": "Top three share",
+        "value": "41.94%"
+      }
+    ],
+    "record": "https://coolcode.ca/importtrail/records/hs-401110/?year=2024#concentration",
+    "source": "https://www.ised-isde.canada.ca/app/ixb/cid-bdic/productReport.html?hsCode=401110",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Canadian Importers Database · 2024 trade year · saved edition checked 2026-12-05. Contains information licensed under the Open Government Licence – Canada.",
+    "input": "https://coolcode.ca/facts/inputs/importers-2024.json"
+  },
+  {
+    "id": "importers-lobster",
+    "topic": "Canadian importers",
+    "title": "Canadian lobster comes back",
+    "fact": "Canada appeared on its own frozen lobster import chart in 2024. ISED listed 7 entries for Canadian re-imports and 5 for US origin.",
+    "method": "Read the two published origins for frozen shell-on lobster under HS 030612. The re-import label does not explain where the lobster travelled or why it returned. ISED selects major importers separately for the product and for each origin, aiming to cover up to 80% of import value in each group. Disclosure rules limit publication. Entry counts do not measure dollars or shipments.",
+    "question": "Alongside the US, which origin appears on Canada’s published 2024 frozen shell-on lobster importer chart for HS 030612?",
+    "answer": "Canada (re-imports)",
+    "options": [
+      "Iceland",
+      "Norway",
+      "Canada (re-imports)",
+      "France"
+    ],
+    "evidence": [
+      {
+        "label": "Re-Imports (Canada)",
+        "value": "7"
+      },
+      {
+        "label": "United States",
+        "value": "5"
+      }
+    ],
+    "record": "https://coolcode.ca/importtrail/records/hs-030612/?year=2024#origin-chart",
+    "source": "https://open.canada.ca/data/en/dataset/e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Canadian Importers Database · 2024 trade year · saved edition checked 2026-12-05. Contains information licensed under the Open Government Licence – Canada.",
+    "input": "https://coolcode.ca/facts/inputs/importers-2024.json"
+  },
+  {
+    "id": "importers-bananas",
+    "topic": "Canadian importers",
+    "title": "How can one country have a longer list?",
+    "fact": "Canada’s 2024 banana importer list had 13 national entries. The list for bananas from Costa Rica alone had 41.",
+    "method": "Compare the national count with the Costa Rica bar for fresh or dried bananas excluding plantains, HS 080390. A firm may qualify for just one origin. ISED selects major importers separately for the product and for each origin, aiming to cover up to 80% of import value in each group. Disclosure rules limit publication. Entry counts do not measure dollars or shipments.",
+    "question": "Canada’s 2024 national banana importer list had 13 entries. How many entries did the separate Costa Rica list have?",
+    "answer": "41",
+    "options": [
+      "13",
+      "4",
+      "41",
+      "24"
+    ],
+    "evidence": [
+      {
+        "label": "National entries",
+        "value": "13"
+      },
+      {
+        "label": "Costa Rica entries",
+        "value": "41"
+      },
+      {
+        "label": "Difference in list lengths",
+        "value": "28"
+      }
+    ],
+    "record": "https://coolcode.ca/importtrail/records/hs-080390/?year=2024#origin-chart",
+    "source": "https://open.canada.ca/data/en/dataset/e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Canadian Importers Database · 2024 trade year · saved edition checked 2026-12-05. Contains information licensed under the Open Government Licence – Canada.",
+    "input": "https://coolcode.ca/facts/inputs/importers-2024.json"
+  },
+  {
+    "id": "importers-cocoa",
+    "topic": "Canadian importers",
+    "title": "An empty list with trade behind it",
+    "fact": "Canada’s 2024 national cocoa bean importer list was empty. ISED still published lists for 4 origins. The US list had 26 entries.",
+    "method": "Compare the national count with the origin chart for whole or broken cocoa beans, raw or roasted, HS 180100. No national names does not mean zero imports. ISED selects major importers separately for the product and for each origin, aiming to cover up to 80% of import value in each group. Disclosure rules limit publication. Entry counts do not measure dollars or shipments.",
+    "question": "Canada’s 2024 national cocoa bean importer list was empty. For how many origins did ISED still publish importer lists?",
+    "answer": "4",
+    "options": [
+      "1",
+      "26",
+      "4",
+      "0"
+    ],
+    "evidence": [
+      {
+        "label": "National entries",
+        "value": "0"
+      },
+      {
+        "label": "Côte-d'Ivoire",
+        "value": "3"
+      },
+      {
+        "label": "Philippines",
+        "value": "7"
+      },
+      {
+        "label": "Tanzania",
+        "value": "3"
+      },
+      {
+        "label": "United States",
+        "value": "26"
+      }
+    ],
+    "record": "https://coolcode.ca/importtrail/records/hs-180100/?year=2024#origin-chart",
+    "source": "https://open.canada.ca/data/en/dataset/e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Canadian Importers Database · 2024 trade year · saved edition checked 2026-12-05. Contains information licensed under the Open Government Licence – Canada.",
+    "input": "https://coolcode.ca/facts/inputs/importers-2024.json"
+  },
+  {
+    "id": "importers-christmas",
+    "topic": "Canadian importers",
+    "title": "Christmas at the border",
+    "fact": "The United States had the longest published origin list for Canadian Christmas article imports in 2024, with 234 importer entries.",
+    "method": "Rank the published lists by length for HS 950510, articles for Christmas festivities. Other holiday purchases can fall under different codes. ISED selects major importers separately for the product and for each origin, aiming to cover up to 80% of import value in each group. Disclosure rules limit publication. Entry counts do not measure dollars or shipments.",
+    "question": "Which origin had the most published importer entries for Canadian Christmas articles under HS 950510 in 2024?",
+    "answer": "United States",
+    "options": [
+      "China",
+      "Thailand",
+      "Taiwan",
+      "United States"
+    ],
+    "evidence": [
+      {
+        "label": "United States",
+        "value": "234"
+      },
+      {
+        "label": "Taiwan",
+        "value": "87"
+      },
+      {
+        "label": "Thailand",
+        "value": "56"
+      },
+      {
+        "label": "Published origin lists",
+        "value": "29"
+      }
+    ],
+    "record": "https://coolcode.ca/importtrail/records/hs-950510/?year=2024#origin-chart",
+    "source": "https://open.canada.ca/data/en/dataset/e5eae1d4-687c-4db2-9273-a8d2d711144c",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "Canadian Importers Database · 2024 trade year · saved edition checked 2026-12-05. Contains information licensed under the Open Government Licence – Canada.",
+    "input": "https://coolcode.ca/facts/inputs/importers-2024.json"
+  }
+]

@@ -199,13 +199,18 @@ def write_index(stage, root, tools):
         for item in news_preview.entries(root):
             if item["kind"] == "Field Note":
                 add(item["url"], item["title"], "Field Note", item["summary"])
+    fact_aliases = {
+        "atip-requests": ["ATIP facts", "interesting ATIP requests", "freedom of information requests"],
+        "importers": ["Import Trail facts", "Canadian import facts", "major importers quiz"],
+    }
     for item in read(stage / "facts/bank.json", []):
         if "permalink" not in item:  # Minimal shared-layout fixtures only describe topic ownership.
             continue
         owner = urlsplit(item.get("record", "")).path.strip("/").split("/")[0]
         contexts["/facts/" + item["topicSlug"] + "/"].append(owner)
         add(item["permalink"], item["title"], "Fact", item["topic"], item["fact"], item["question"], owner=owner)
-        add("/facts/" + item["topicSlug"] + "/", item["topic"], "Facts")
+        add("/facts/" + item["topicSlug"] + "/", item["topic"], "Facts",
+            aliases=fact_aliases.get(item["topicSlug"], ()))
     for slug, exhibit in curiosity.EXHIBITS.items():
         if exhibit.tool in browser:
             add(curiosity.href(slug), exhibit.title, "Interactive", exhibit.intro, exhibit.invitation, owner=exhibit.tool)

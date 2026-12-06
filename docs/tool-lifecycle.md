@@ -1,5 +1,7 @@
 # Complete a CoolCode change
 
+Apply the [public page search convention](shared-layout.md#search-on-public-pages) to generated subpages as well as the tool homepage.
+
 A repository is only one part of a tool release. **Do not call an addition, rename,
 removal or update complete until its affected registrations, documentation,
 generated files and deployed services agree.** Record any actual blocker precisely.

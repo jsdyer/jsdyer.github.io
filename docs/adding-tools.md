@@ -1,5 +1,7 @@
 # Adding a tool
 
+Apply the [public page search convention](shared-layout.md#search-on-public-pages) to generated subpages as well as the tool homepage.
+
 Follow the mandatory [tool lifecycle checklist](tool-lifecycle.md) for additions, updates, renames and removals. Repository creation alone is not completion.
 
 The catalogue is curated in `data/tools.json`. Category IDs, titles, icons and order
