@@ -11,16 +11,21 @@ ASTRONOMY = (
      "Turn an overhead star map and follow Orion. The teal part of the slider shows when your target is above the horizon in darkness. Switch cities to compare the same instant.",
      "Turn the night sky", "The map shows calculated positions above a level horizon. Clouds, buildings and bright lights can hide stars."),
     ("transitlab", "planetpapers", "Catch a planet", "How can you find", "an unseen planet?",
-     "Drag a planet across a star to see a dip in brightness. Then watch how the planet pulls the star back and forth. Can you still detect it when the orbit turns face-on?",
+     "Drag a planet across a star to dim its light. Switch to radial velocity or astrometry to look for the planet’s pull on the star. Try Start, Halfway and Return to see what repeats.",
      "Catch a planet", "The transit uses a published planet size. The two views of stellar motion use a simulated orbit."),
 )
 SKY_LINKS = (f'<p>Find a target in <a href="{ORIGIN}/skyarchive/">Sky Archive Explorer</a> '
              f'or plan a night out with <a href="{ORIGIN}/nightfinder/">Nightfinder</a>.</p>')
 
-METHODS = (("velocity", "Radial velocity"), ("astrometry", "Astrometry"))
-METHOD_LINKS = '<p>Try two more ways to find a planet · ' + ' · '.join(
+METHODS = (("velocity", "Watch a dark line shift in starlight (radial velocity)"),
+           ("astrometry", "Track the star against distant stars (astrometry)"))
+METHOD_LINKS = '<p>Follow the same simulated orbit in two ways</p><p>' + '</p><p>'.join(
     f'<a href="{ORIGIN}/planetpapers/?method={key}#play">{label}</a>' for key, label in METHODS
 ) + '</p>'
+
+MANITOBA_LINK = (f'<p><a href="{ORIGIN}/anycastcompass/?example=manitoba#map-panel">'
+                 'Compare 30 tests in Manitoba</a>. One device got Miami all 15 times. '
+                 'The other got Amsterdam all 15 times. Both used the same address.</p>')
 
 PLAYS = ASTRONOMY + (
     ("dialup", "slowweb", "Dial-up simulator", "Remember waiting", "for a picture?",
@@ -33,8 +38,8 @@ PLAYS = ASTRONOMY + (
      "Turn the dial from Cape Breton to Labrador. Find a station’s next listed show and open its player.",
      "Tune an Atlantic radio", "The dial is a station selector. Listening options depend on the broadcaster."),
     ("anycast", "anycastcompass", "DNS journeys", "One internet address.", "Which city answers?",
-     "Two networks send the same question to one internet address. Watch each reply travel back and reveal which city answered. Why can the cities differ?",
-     "Replay a DNS query", "K-root has copies around the world that share an address. This replay uses recorded replies. The animation simplifies the timing and the path."),
+     "Two devices ask the same internet address which server answered. Compare their replies, then open the Canada map. Did each device keep getting the same city for an hour?",
+     "Replay a DNS query", "K-root servers share one address. The city comes from the server name in a recorded reply. The line on the map connects the two labels. The route is unknown."),
     ("transfer", "transferwindow", "Catch the connection", "Can you still make", "your connection?",
      "Ride the double-decker 555 to Carvolth and try to catch the single-deck 501. Add a delay or change your walking time to see when you miss it.",
      "Catch the 555 connection", "TransLink supplies the timetable. The bus illustration, delay and walking time are examples."),
@@ -65,6 +70,7 @@ def panels():
   <section class="dd-proof" aria-label="About this activity">
     <h3><a href="{ORIGIN}/{tool}/#play">Open {escape(title)} full size ↗</a></h3>
     <p>{escape(note)} <a href="{SOURCES[tool][1]}">{escape(SOURCES[tool][0])}</a></p>
+    {MANITOBA_LINK if slug == "anycast" else ""}
     {SKY_LINKS if slug == "starwheel" else METHOD_LINKS if slug == "transitlab" else ""}
     {'<p><a href="/sightlines/#trig">Try the trigonometry lesson →</a></p>' if slug == "skyline" else ""}
     <a href="{ROUTE}">Play more in Interactive Canada →</a>
@@ -106,6 +112,7 @@ def build(stage, root, tools):
     sources = " · ".join(f'<a href="{SOURCES[tool][1]}">{escape(SOURCES[tool][0])}</a>'
                          for _, tool, *_ in ASTRONOMY)
     page = page.replace("{{SKY_CARDS}}", "\n".join(sky_cards)).replace("{{SKY_LINKS}}", METHOD_LINKS + SKY_LINKS)
+    page = page.replace("{{MANITOBA_LINK}}", MANITOBA_LINK)
     page = page.replace("{{SKY_SOURCES}}", sources)
     page = page.replace("{{CARDS}}", "\n".join(cards)).replace("{{PATCHBAY}}", panel)
     (out/"index.html").write_text(page.replace("{{SCHEMA}}", json.dumps(schema).replace("<",r"\u003c")), encoding="utf-8")

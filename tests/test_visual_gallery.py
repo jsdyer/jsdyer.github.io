@@ -35,6 +35,10 @@ class GalleryTests(unittest.TestCase):
                 link = f'href="{play.ORIGIN}/{related}/"'
                 self.assertIn(link, html)
                 self.assertIn(link, panels)
+            lesson = '/anycastcompass/?example=manitoba#map-panel'
+            self.assertIn(play.ORIGIN+lesson, html)
+            self.assertIn(play.ORIGIN+lesson, panels)
+            self.assertEqual(cards[lesson]['image'], 'play-manitoba.webp')
             for key, _ in play.METHODS:
                 href = f'/planetpapers/?method={key}#play'
                 self.assertIn(play.ORIGIN+href, html)

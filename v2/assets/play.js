@@ -29,7 +29,8 @@
         if (frame !== view) return;
         const height = Math.ceil(Math.max(doc.body.getBoundingClientRect().bottom,
           play.getBoundingClientRect().bottom) + view.contentWindow.scrollY + 2);
-        if (height > 40) view.style.height = Math.min(height,3200) + 'px';
+        // Leave room for expanded regional test histories on narrow screens.
+        if (height > 40) view.style.height = Math.min(height,8000) + 'px';
       };
       observer = new ResizeObserver(fit);
       observer.observe(doc.body);
