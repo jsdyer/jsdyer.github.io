@@ -17,6 +17,18 @@
   },
   "cards": [
     {
+      "id": "protocol-cabinet",
+      "group": "internet",
+      "href": "/protocol-cabinet/experiments/#dns",
+      "image": "protocol-cabinet.webp",
+      "project": "Protocol Cabinet",
+      "title": "Why can your friend see a website change before you?",
+      "description": "Move a website and watch two DNS resolvers give different answers. Advance the clock until they agree. Try three more experiments with browser caches, delayed mail and connection times.",
+      "action": "Try the network experiments",
+      "alt": "Ten minutes after noon, one resolver still gives the old address for another 20 minutes. A friend’s resolver asks the server and gets the new address.",
+      "kind": "model"
+    },
+    {
       "id": "slowweb-pool",
       "group": "internet",
       "href": "/slowweb/modem-pool/#exchange",
@@ -910,7 +922,7 @@
       "href": "/billclock/results/compare-laws/",
       "project": "Bill Clock · Parliament of Canada",
       "title": "How can one law take a day and another take years?",
-      "description": "Compare eight laws from first reading to royal assent. Select a bar to see the bill’s stages, or follow its number into another session.",
+      "description": "Compare familiar laws from first reading to royal assent. Select a bar to see the bill’s stages, or follow its number into another session.",
       "action": "Compare time to assent",
       "alt": "The second COVID-19 emergency response bill received assent on introduction day. The bill on captive whales and dolphins took 1,291 calendar days.",
       "image": "billclock.webp",
@@ -1231,13 +1243,13 @@
     {
       "id": "lockprofile",
       "group": "travel",
-      "href": "/lockprofile/",
+      "href": "/lockprofile/?station=21#explorer",
       "image": "lockprofile.webp",
-      "project": "Trent–Severn Waterway, Ontario",
-      "title": "Lock Profile",
-      "description": "Move a boat through the published lift at Peterborough. Jump to Big Chute to see how the marine railway carries a boat between levels.",
-      "action": "Move a boat through a lock",
-      "alt": "A boat sits between two water levels in the Peterborough Lift Lock.",
+      "project": "Lock Profile · Trent–Severn Waterway",
+      "title": "How does a boat climb 19.8 metres?",
+      "description": "Watch the whole tank rise at Peterborough. Step through a canal lock to see what stays still, then take the boat over dry land at Big Chute.",
+      "action": "Play a crossing",
+      "alt": "A boat floats in a tank on a piston, halfway up the Peterborough lift. Closed gates hold the water on either side.",
       "kind": "model"
     },
     {

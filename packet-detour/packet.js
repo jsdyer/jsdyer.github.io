@@ -84,7 +84,75 @@ function explain(hops, destination) {
   return text;
 }
 
+let kept, currentReading;
+function item(tag,text) {
+  const node=document.createElement(tag);
+  node.textContent=text;
+  return node;
+}
+function compare() {
+  const box=byId("comparison");
+  byId("forget").hidden=!kept;
+  byId("pin").textContent=kept ? "Replace first reading" : "Keep this reading";
+  box.replaceChildren();
+  if (!kept) return;
+  box.append(item("p","First reading · "+kept.title));
+  if (kept===currentReading) {
+    box.append(item("p","Ready. Choose another recording or read a new trace to compare."));
+    return;
+  }
+  const result=compareTraces(kept.hops,currentReading.hops);
+  const first=result.rows.find(r=>r.changed);
+  const common=result.rows.filter(r=>r.changed!==null).length;
+  const describe=h=>h ? h.location+" · "+(h.time==="?"?"no time":h.time+" ms") : "Unlisted";
+  const a=kept.hops.at(-1), b=currentReading.hops.at(-1);
+  box.append(item("p","Last listed replies · "+describe(a)+" → "+describe(b)));
+  const delta=result.delta;
+  const timing=delta==null ? "Compare exact times only when the final label agrees in both readings." :
+    delta===0 ? "The last medians match." : "The median at the final hop in the second reading is "+Number(Math.abs(delta).toFixed(3))+" ms "+(delta>0?"higher.":"lower.");
+  box.append(item("p",timing+" Check that the targets and starting points match. Even the same address can answer from different sites."));
+  box.append(item("p",common+" hop positions have labels and timed replies in both readings. "+
+    (first ? "The first different label is at hop "+first.n+"." : "No differing labels at comparable positions.")+
+    " A new name, an extra hop or a different responding interface can change the comparison."));
+  const details=document.createElement("details");
+  details.append(item("summary","Compare each numbered hop"));
+  for (const row of result.rows) {
+    const line=item("p","");
+    line.append(item("strong","Hop "+row.n+" · "+(row.changed===null?"Incomplete":row.changed?"Different labels":"Matching labels")),
+      item("span","First · "+describe(row.left)),item("span","Now · "+describe(row.right)));
+    details.append(line);
+  }
+  box.append(details);
+}
+byId("pin").onclick=()=>{kept=currentReading;compare();};
+byId("forget").onclick=()=>{kept=null;compare();byId("pin").focus();};
+const distanceForm=byId("distance-form");
+function estimate() {
+  const output=byId("distance-result");
+  if (!distanceForm.checkValidity()) {
+    output.textContent="Enter a valid distance and time.";
+    return;
+  }
+  const {minimum,reach,fits}=fibreEstimate(distanceForm.elements.km.valueAsNumber,distanceForm.elements.ms.valueAsNumber);
+  const fmt=n=>n.toLocaleString('en-CA',{maximumSignificantDigits:7});
+  output.replaceChildren(item("strong",fits ? "The distance fits this simple timing limit." : "Too far for this fibre round trip."),
+    item("p","The assumed distance needs at least "+fmt(minimum)+" ms. The entered time allows at most about "+fmt(reach)+" km one way in this model."));
+}
+distanceForm.oninput=estimate;
+distanceForm.onsubmit=e=>e.preventDefault();
+distanceForm.onreset=()=>requestAnimationFrame(estimate);
+byId("use-last").onclick=()=>{
+  distanceForm.elements.ms.value=currentReading.hops.at(-1).rtt;
+  estimate();
+  distanceForm.elements.km.focus();
+};
+estimate();
+
 function render(title, source, hops, destination = false, annotated = false) {
+  currentReading={title,hops};
+  byId("timing-clue").textContent=timingClue(hops);
+  byId("use-last").disabled=!Number.isFinite(hops.at(-1).rtt);
+  compare();
   const gapCount = hops.filter(hop => hop.country === "?").length;
   const changes = hops.filter((hop, i) => changesCountry(hops[i - 1], hop)).length;
   const sequence = hops.filter((hop, i) => !i || hop.country !== hops[i - 1].country).map(hop => hop.country);

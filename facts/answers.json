@@ -1406,5 +1406,296 @@
       "Scotty T Rex Triceratops"
     ],
     "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "mississauga-via-japan",
+    "title": "Did a Canadian internet connection really go through Japan on its way to Mississauga?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "atlas-canada",
+      "packet-detour",
+      "boomerang-meter"
+    ],
+    "answer": [
+      "The evidence points to a trip through the United States and back into Canada. Japan appears because a location database assigned a Japanese country label to one router address. A traceroute records replies. It has no GPS reading for the router.",
+      "Look at probe 20733 on December 6, 2026 at 18:14 UTC. Hop 8 replied from 184.104.196.66. Its reverse DNS name was be3.core2.yvr1.he.net. YVR suggests Vancouver. The surrounding Hurricane Electric router names suggest Vancouver, Seattle, Minneapolis, Chicago and Toronto, in that order.",
+      "The median round trip to Mississauga was 53.716 milliseconds. At roughly 200 kilometres per millisecond in fibre, even a perfectly straight 7,500 km trip from Vancouver to Tokyo and back would take about 75 milliseconds. A Pacific detour on the way to Ontario is hard to reconcile with those times.",
+      "Each hop time starts at the probe. Never add the rows together. Replies can take different return paths and routers can delay answering. A name can also be stale or describe the far end of a link. The likely US crossing remains an inference."
+    ],
+    "sources": [
+      [
+        "RIPE Atlas measurement 249185741, probe 20733",
+        "https://atlas.ripe.net/api/v2/measurements/249185741/results/?probe_ids=20733"
+      ],
+      [
+        "Current reverse DNS for hop 8",
+        "https://dns.google/resolve?name=66.196.104.184.in-addr.arpa&type=PTR"
+      ],
+      [
+        "Hurricane Electric network map",
+        "https://he.net/3d-map/"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare the labels, router names and timings",
+        "/atlas-canada/routes/#mississauga"
+      ],
+      [
+        "Open this exact saved test",
+        "/atlas-canada/#capture=2026-12-06T1814Z&measurement=249185741&probe=20733"
+      ],
+      [
+        "Try the distance calculation",
+        "/packet-detour/#distance"
+      ]
+    ],
+    "aliases": [
+      "Japan boomerang",
+      "TELUS Mississauga",
+      "YVR geolocation"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "linux-domain-sales",
+    "title": "Did the average Linux domain really sell for US$68,416?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "domainsales",
+      "domainalmanac"
+    ],
+    "answer": [
+      "That was the arithmetic mean of just three recorded whole-name sales in the December 6, 2026 NameBio snapshot. One US$200,000 sale accounted for 97.4% of the money. The other two averaged US$2,624.50.",
+      "Whole name means linux alone before the extension. The three sales totalled US$205,249. Subtract the high sale and divide the remaining US$5,249 by two. This uses the published dollar total so rounding the mean does not change the answer.",
+      "There is another clue. NameBio gives a standard deviation of US$93,066.53. If the prices were whole dollars and that is the population standard deviation rounded to cents, the only remaining pair that fits is US$100 and US$5,149. That is a mathematical inference. The download supplies no transaction records or extensions, so we cannot identify which domain brought US$200,000.",
+      "Longer names tell a different story. The snapshot lists 20 sales with linux at the start and seven at the end. Their averages were US$1,986.50 and US$3,492.86 respectively. These are reported retail transactions of at least US$100. They give little basis for pricing an unsold domain."
+    ],
+    "sources": [
+      [
+        "NameBio retail keyword statistics",
+        "https://api.namebio.com/docs/#FreeEndpoints"
+      ],
+      [
+        "Current keyword data download",
+        "https://api.namebio.com/retailstats-download"
+      ]
+    ],
+    "explore": [
+      [
+        "Remove the largest sale or change the word position",
+        "/domainsales/?keyword=linux&position=exact#retail"
+      ],
+      [
+        "See the Linux figures together",
+        "/domainsales/records/linux/"
+      ]
+    ],
+    "aliases": [
+      "linux.com price",
+      "NameBio highest domain sale",
+      "average without outlier"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "still-testing-covid",
+    "title": "Is Canada still measuring COVID-19?",
+    "group": "How statistics work",
+    "tools": [
+      "respiratoryseasons"
+    ],
+    "answer": [
+      "Yes. Participating laboratories still report SARS-CoV-2 tests and positive results to the Public Health Agency of Canada. You can follow the weekly share that tested positive and compare it with influenza and RSV.",
+      "For the week ending November 28, 2026, the provisional national snapshot showed 3,059 positives among 36,617 specimens tested for SARS-CoV-2. Dividing those numbers gives 8.35%. That percentage describes the tested specimens. You cannot apply it to everyone living in Canada.",
+      "People who get tested can differ across places and seasons. The laboratories contributing results can change too. Check the number tested, look at several weeks together and keep an eye on revisions. A missing week gives no evidence of zero infections.",
+      "CoolCode saves a monthly copy of the weekly results. The ongoing season can still change, so the peak calendar compares completed seasons separately."
+    ],
+    "sources": [
+      [
+        "PHAC COVID-19 surveillance",
+        "https://health-infobase.canada.ca/respiratory-virus-surveillance/covid-19.html"
+      ],
+      [
+        "PHAC weekly laboratory data",
+        "https://health-infobase.canada.ca/src/data/respiratory-virus-detections/download/RVD_CurrentWeekTable.csv"
+      ]
+    ],
+    "explore": [
+      [
+        "See the Canadian COVID-19 results",
+        "/respiratoryseasons/results/canada-covid-19-peaks/"
+      ],
+      [
+        "Choose a province or territory",
+        "/respiratoryseasons/results/"
+      ]
+    ],
+    "aliases": [
+      "COVID testing Canada",
+      "coronavirus positivity",
+      "SARS-CoV-2"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "how-a-canal-lock-lifts-a-boat",
+    "title": "How does a canal lock lift a boat without washing it over the gate?",
+    "group": "Maps and movement",
+    "tools": [
+      "lockprofile"
+    ],
+    "answer": [
+      "Imagine a bathtub with a gate at each end. The boat floats into a chamber at the lower water level. The lower gate closes. Water enters through controlled openings and the boat rises with the surface. When the levels match, the upper gate can open.",
+      "To go down, reverse the process. Close the upper gate and let water drain toward the lower reach. The water normally passes through valves or sluices during this cycle. The boat stays inside the chamber as the level changes.",
+      "Peterborough has an unusual solution. Two water-filled chambers ride on linked hydraulic pistons. A little extra water makes the upper chamber heavier. It descends and pushes the other chamber up. The boat travels with its tank of water.",
+      "Try pausing the animation halfway through. Watch what moves relative to the walls. Then try Big Chute, where a railway carriage carries the boat over land. The diagrams simplify the mechanisms and timing."
+    ],
+    "sources": [
+      [
+        "Parks Canada on gate locks and hydraulic lifts",
+        "https://www.parks.canada.ca/lhn-nhs/qc/chambly/culture/ingenierie-engineering/ecluse-fonction-lock"
+      ],
+      [
+        "Trent–Severn station measurements",
+        "https://parks.canada.ca/lhn-nhs/on/trentsevern/visit/navigation/donnees-navigation-data"
+      ]
+    ],
+    "explore": [
+      [
+        "Try the lock animation",
+        "/lockprofile/"
+      ],
+      [
+        "Peterborough Lift Lock",
+        "/lockprofile/stations/peterborough-lift-lock/"
+      ],
+      [
+        "Big Chute Marine Railway",
+        "/lockprofile/stations/big-chute-marine-railway/"
+      ]
+    ],
+    "aliases": [
+      "water going over gate",
+      "lock gates",
+      "boat lift"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "computer-customs-tariff",
+    "title": "Why is a laptop so hard to find in the Canadian customs tariff?",
+    "group": "Costs, education and careers",
+    "tools": [
+      "dutycheck",
+      "tariffxray"
+    ],
+    "answer": [
+      "The tariff often groups products by what they do. A familiar starting point for a computer is heading 84.71, which uses the phrase “automatic data processing”. Searching the official wording for a shop label can miss the relevant branch.",
+      "Try computer in Duty Check. Then try laptop and computer monitor. The suggestions point to different parts of the tariff. A screen, a complete machine and a replacement part can require different classifications.",
+      "Read the parent headings and chapter notes alongside the detailed description. An eight-digit Canadian tariff item carries the duty rates. The final two digits of a ten-digit code add statistical detail. The treatment also depends on qualifying origin. Check the current CBSA text before relying on a classification."
+    ],
+    "sources": [
+      [
+        "Canada Border Services Agency customs tariff",
+        "https://www.cbsa-asfc.gc.ca/trade-commerce/tariff-tarif/2026/menu-eng.html"
+      ],
+      [
+        "CBSA rules of origin",
+        "https://www.cbsa-asfc.gc.ca/import/origin-origine-eng.html"
+      ]
+    ],
+    "explore": [
+      [
+        "Look up computer",
+        "/dutycheck/?q=computer#lookup"
+      ],
+      [
+        "Compare a computer monitor",
+        "/dutycheck/?q=computer+monitor#lookup"
+      ]
+    ],
+    "aliases": [
+      "laptop HS code",
+      "computer import duty"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "federal-property-for-sale",
+    "title": "Does a federal property listing mean you can buy the land?",
+    "group": "Maps and movement",
+    "tools": [
+      "federal-property-atlas",
+      "surplus-crown"
+    ],
+    "answer": [
+      "It depends which list you opened. A federal inventory can describe an interest in an active public property. A housing listing identifies land being considered or offered for housing. A sale notice has its own terms and dates.",
+      "Start with Stanley Park in Federal Property Atlas. Check the interest and custodian. Then open Shannon Park in Surplus Crown and read the particular block or lot. A familiar place name can cover a much larger area than the listing.",
+      "For a sale, check the original notice, its status, the parcel description and whether the amount is an asking price or a recorded transaction. A listing disappearing between two checks cannot establish that somebody bought it."
+    ],
+    "sources": [
+      [
+        "Canada Public Land Bank",
+        "https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/public-lands-homes/bank-mapping-tool.html"
+      ],
+      [
+        "Federal properties for sale",
+        "https://www.canada.ca/en/public-services-procurement/services/goods-sale/federal-properties-sale.html"
+      ]
+    ],
+    "explore": [
+      [
+        "Look up Stanley Park",
+        "/federal-property-atlas/familiar/#stanley-park"
+      ],
+      [
+        "Read the Shannon Park listing",
+        "/surplus-crown/familiar/#shannon-park"
+      ]
+    ],
+    "aliases": [
+      "surplus Crown land",
+      "government property listings"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "what-pollution-reports-measure",
+    "title": "Does a bigger pollution report mean more exposure for neighbours?",
+    "group": "How statistics work",
+    "tools": [
+      "pollutantledger"
+    ],
+    "answer": [
+      "A facility can report how much of a substance it released over a year. That figure alone cannot tell you how much reached a particular home or how much someone breathed in.",
+      "Start with Toronto Pearson and look at the line for ethylene glycol released to land. Compare that same substance, destination and unit over time. At Tufts Cove in Dartmouth, try sulphur dioxide released to air. Adding those two numbers would hide important differences.",
+      "Check whether a line describes a release, disposal or transfer to another site. Reporting thresholds and estimation methods matter. An absent line can have several explanations. For a question about local exposure, look for relevant monitoring measurements and consider distance, weather, timing and the substance involved."
+    ],
+    "sources": [
+      [
+        "Environment and Climate Change Canada on the inventory",
+        "https://www.canada.ca/en/environment-climate-change/services/national-pollutant-release-inventory/about-national-pollutant-release-inventory.html"
+      ],
+      [
+        "Search the federal inventory",
+        "https://pollution-waste.canada.ca/national-release-inventory/"
+      ]
+    ],
+    "explore": [
+      [
+        "Toronto Pearson",
+        "/pollutantledger/familiar/#pearson"
+      ],
+      [
+        "Tufts Cove",
+        "/pollutantledger/familiar/#tufts-cove"
+      ]
+    ],
+    "aliases": [
+      "industrial releases near me",
+      "NPRI pollution levels"
+    ],
+    "reviewed": "December 6, 2026"
   }
 ]

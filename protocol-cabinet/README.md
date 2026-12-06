@@ -3,12 +3,18 @@
 [Open Protocol Cabinet](https://coolcode.ca/protocol-cabinet/) to inspect real protocol evidence. Choose HTTP, DNS or Email. Both live buttons perform read-only requests when clicked. File and paste workflows run locally and accept up to 8 MiB.
 
 <!-- coolcode:guide -->
-Start with six fictional captures. Sort the HTTP example to find the 900 ms request, compare three empty DNS replies, or follow a message from Halifax to Vancouver using UTC. Step through the explanations, edit the sample text or download the original to try the file reader. Your own captures stay in the tab.
+Try changing the DNS clock, a cached logo, an email retry or a secure connection in four interactive experiments. Then inspect six fictional captures. Sort the HTTP example to find the 900 ms request, compare three empty DNS replies, or follow a message from Halifax to Vancouver using UTC. Step through the explanations, edit the sample text or download the original to try the file reader. Your own captures stay in the tab.
 <!-- /coolcode:guide -->
 
 * **HTTP** accepts browser HAR exports and can fetch this page’s live HEAD response. Search by hostname or status, compare request timings, and step through selected response headers. A missing timing remains unreported. Query strings, cookies, authorization and bodies are omitted from the viewer.
 * **DNS** accepts a single JSON DNS-over-HTTPS reply or the primary view of a downloaded [DNS Lens report](https://coolcode.ca/dnslens/). It shows the recorded return code, answer types, TTLs and DNSSEC AD flag. A live Google Public DNS lookup for CoolCode is available.
 * **Email** accepts an EML file or pasted original headers. It unfolds Received fields, reverses their order to start at the earliest recorded hop and shows the text behind each handoff. A server’s claim and timestamp can be incomplete or inaccurate.
+
+## Interactive experiments
+
+Open [the experiments](https://coolcode.ca/protocol-cabinet/experiments/) to change one assumption and step through the messages. The DNS example compares a populated resolver cache with an empty one. The HTTP example distinguishes local reuse, a conditional 304 and a replacement 200. The SMTP example uses a fixed retry interval. The connection example counts ideal round trips with TCP and a full TLS 1.3 handshake. These are local models with fictional inputs. The related standards and limits appear beside each experiment.
+
+To add one, pair a section and navigation link in `experiments/index.html` with a pure function keyed by the section ID in `experiments/model.mjs`. Match form names to inputs and return a headline and ordered time, actor and message triples. Supply a preset, explain assumptions, and test boundary cases in `tests/protocol_experiments.test.mjs`. The normal hub build publishes the directory.
 
 ## Worked examples
 

@@ -55,3 +55,41 @@ function parseTerminalTrace(input) {
 }
 
 if (typeof module !== "undefined" && module.exports) module.exports = { median, parseTerminalTrace };
+// Match rows by the recorded hop number. A change at one position is a
+// difference in responses, not proof of rerouting or a precise fault location.
+function compareTraces(before, after) {
+  const index = hops => new Map(hops.map((h, i) => [h.number ?? i+1, h]));
+  const a = index(before), b = index(after);
+  const rows = [...new Set([...a.keys(), ...b.keys()])].sort((x,y)=>x-y).map(n=>{
+    const left = a.get(n), right = b.get(n);
+    const known = h => h && h.time !== "?" && h.location !== "Address unavailable";
+    return {n, left, right, changed:known(left) && known(right) ? left.location !== right.location : null};
+  });
+  const first = before.at(-1), last = after.at(-1);
+  const same = first.location === last.location && !["Address unavailable","No timed reply"].includes(last.location);
+  return {rows, same, delta:same && Number.isFinite(first.rtt) && Number.isFinite(last.rtt) ? last.rtt-first.rtt : null};
+}
+
+function timingClue(hops) {
+  let best;
+  for (let i=1; i<hops.length; i++) {
+    const a=hops[i-1], b=hops[i];
+    if ((b.number ?? i+1)!==(a.number ?? i)+1 || !Number.isFinite(a.rtt) || !Number.isFinite(b.rtt)) continue;
+    const diff=b.rtt-a.rtt;
+    if (diff>0 && (!best || diff>best.diff)) best={diff, i, a, b};
+  }
+  if (!best) return 'There is no increase between consecutive listed hops with exact times.';
+  const {a,b,i,diff}=best;
+  const later=hops.slice(i+1).find(h=>Number.isFinite(h.rtt) && h.rtt<b.rtt);
+  return 'The largest rise between neighbouring exact medians is '+Number(diff.toFixed(3))+' ms, from hop '+
+    (a.number ?? i)+' to '+(b.number ?? i+1)+'. '+
+    (later?'Hop '+(later.number ?? hops.indexOf(later)+1)+' then answered faster. ':'')+
+    'Each time includes a separate return trip. A slow router reply alone cannot identify a slow link.';
+}
+
+function fibreEstimate(km,ms) {
+  const minimum=2*km/200, reach=ms*200/2;
+  return {minimum,reach,fits:ms>=minimum};
+}
+
+if (typeof module !== "undefined" && module.exports) module.exports = {median, parseTerminalTrace, compareTraces, timingClue, fibreEstimate};

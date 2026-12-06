@@ -147,3 +147,15 @@ textarea { display: block; width: 100%; resize: vertical; min-height: 7rem; marg
 #comparison-times i {background:#51718a; height:.65rem}
 #comparison-times .own-time {font-weight:bold; color:var(--orange)}
 #comparison-times .own-time i {background:var(--orange)}
+.compare-box { border-block:1px solid var(--rule); }
+#comparison,#distance-result { overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+#comparison details { max-height:26rem; overflow:auto; }
+#comparison summary { cursor:pointer; text-decoration:underline; }
+#comparison details p { border-top:1px solid var(--rule); padding-top:.5rem; }
+#comparison span { display:block; }
+#distance-form label { display:block; margin-block:.7rem; }
+#distance-form input { display:block; padding:.55rem; width:min(100%,19rem); font:inherit; }
+#distance-result { margin-top:1rem; background:var(--navy); color:var(--paper); padding:1rem; }
+#distance-result p { margin-bottom:0; }
+.editor button:disabled { opacity:.55; cursor:default; }
+#distance-form button, #compare button { margin:.25rem .3rem .25rem 0; }

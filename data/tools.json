@@ -873,7 +873,7 @@
   {
     "id": "packet-detour",
     "title": "Packet Detour",
-    "description": "Run a traceroute on Windows, macOS or Linux and compare your round-trip time with five Canadian recordings. Explore where replies went silent and how Starlink routes differed.",
+    "description": "Compare two traceroutes, inspect missing replies and check whether a claimed detour fits the measured round trip. Try Canadian routes or paste your own.",
     "category": "liminal-tools",
     "tags": [
       "traceroute",
@@ -908,7 +908,7 @@
       "detail": "Five Canadian K-root anchors cover a half hour on October 1, 2025. The Canadian Starlink study compares two four-hour RIPE Atlas windows in November 2026. Pasted traces stay in the browser."
     },
     "readme": {
-      "note": "Try Vancouver and Saskatoon. Both measured the same K-root address, but their median round trips were about 71 ms and 0.6 ms. Choose “Run my own trace” for the Windows, macOS or Linux command. Paste the numbered output to compare your time, or open the separate Canadian Starlink study to explore which networks replied."
+      "note": "Keep the Vancouver reading and choose Saskatoon to compare two traces. Both measured the same K-root address, but their median round trips were about 71 ms and 0.6 ms. Try the distance check to see whether a Japan label fits a real Canadian reply time. Choose “Run my own trace” for the Windows, macOS or Linux command. Paste the numbered output to compare your time, or open the separate Canadian Starlink study to explore which networks replied."
     },
     "task_label": "Read Traceroutes and Compare Canadian Network Paths",
     "use_cases": [
@@ -925,7 +925,7 @@
   {
     "id": "protocol-cabinet",
     "title": "Protocol Cabinet",
-    "description": "Try six worked examples, then inspect HTTP timings, DNS replies or email delivery gaps in your own captures.",
+    "description": "Step through DNS expiry, HTTP caching, email retries and connection timing. Inspect your own HTTP, DNS and email captures.",
     "category": "liminal-tools",
     "tags": [
       "network",
@@ -954,10 +954,14 @@
       "detail": "Inspect a local HAR, DNS JSON or email header, or request a live HTTP or DNS response."
     },
     "readme": {
-      "note": "Start with six fictional captures. Sort the HTTP example to find the 900 ms request, compare three empty DNS replies, or follow a message from Halifax to Vancouver using UTC. Step through the explanations, edit the sample text or download the original to try the file reader. Your own captures stay in the tab."
+      "note": "Try changing the DNS clock, a cached logo, an email retry or a secure connection in four interactive experiments. Then inspect six fictional captures. Sort the HTTP example to find the 900 ms request, compare three empty DNS replies, or follow a message from Halifax to Vancouver using UTC. Step through the explanations, edit the sample text or download the original to try the file reader. Your own captures stay in the tab."
     },
-    "task_label": "HTTP, DNS and Email Capture Reader",
+    "task_label": "Try Interactive Internet Protocols and Read HTTP, DNS and Email Captures",
     "use_cases": [
+      {
+        "path": "experiments/",
+        "title": "Try DNS expiry, HTTP caching, email retries and connection timing"
+      },
       {
         "title": "How to read HTTP timings, DNS replies and email headers",
         "path": "examples/"
@@ -5184,7 +5188,7 @@
   {
     "id": "ghostlinks",
     "title": "Ghost Links",
-    "description": "Look up archived pages, compare two Wikipedia screenshots from 2001 or your own pictures, and trace old Canadian government links.",
+    "description": "Look up archived pages, see CERN, Yahoo and Wikipedia screenshots, compare your own pictures and trace old Canadian government links.",
     "category": "media",
     "tags": [
       "wayback",
@@ -5199,7 +5203,9 @@
       "GeoCities",
       "Chebucto",
       "screenshots",
-      "Wikipedia"
+      "Wikipedia",
+      "CERN",
+      "Yahoo"
     ],
     "icon": "unlink-2",
     "url": "/ghostlinks/",
@@ -5229,7 +5235,7 @@
       ]
     },
     "readme": {
-      "note": "Compare two licensed Wikipedia screenshots from 2001 or open your own screenshots locally. Try Chebucto Community Net, then paste any public page and choose a date. Ghost Links asks Wayback for a nearby copy and shows the actual capture date. The Canadian government examples also trace redirects checked by hand. You can check up to 50 addresses together."
+      "note": "Open the early web guide for CERN in an emulator, Yahoo’s 1994 directory and two Wikipedia homepages from 2001. Add your own pictures beside any of the 15 replay dates for a private comparison. Try Chebucto Community Net, then paste any public page and choose a date. Ghost Links asks Wayback for a nearby copy and shows the actual capture date. The Canadian government examples also trace redirects checked by hand. You can check up to 50 addresses together."
     },
     "sync_manifest": true,
     "task_label": "Archived Website and Dead Link Lookup",
@@ -5237,7 +5243,7 @@
     "use_cases": [
       {
         "path": "old-web/",
-        "title": "Explore five early websites in the Wayback Machine"
+        "title": "See early website screenshots and explore five Wayback histories"
       }
     ]
   },
@@ -8597,7 +8603,7 @@
   {
     "id": "federal-property-atlas",
     "title": "Federal Property Atlas",
-    "description": "Explore BC and Nova Scotia federal parcels, buildings and custodians. Browse Canadian housing and sale listings by province or territory and compare shared property numbers.",
+    "description": "Explore federal land from Stanley Park to the Halifax Citadel. Inspect BC and Nova Scotia parcels, buildings and custodians, then compare federal housing and sale records.",
     "category": "places",
     "tags": [
       "property",
@@ -8607,7 +8613,19 @@
       "BC",
       "Nova Scotia",
       "federal property number",
-      "housing sites"
+      "housing sites",
+      "Stanley Park",
+      "Halifax Citadel",
+      "Peggy’s Point Lighthouse",
+      "Fort Langley",
+      "Sable Island",
+      "Vancouver International Airport",
+      "Fisgard Lighthouse",
+      "Fortress of Louisbourg",
+      "Georges Island",
+      "Gulf of Georgia Cannery",
+      "Cape Breton Highlands",
+      "Pacific Rim"
     ],
     "icon": "map",
     "url": "/federal-property-atlas/",
@@ -8638,11 +8656,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454."
+      "note": "Open Familiar places to find the Old Town Clock in the Halifax Citadel parcel or compare the custodians of Peggy’s Point and Fisgard lighthouses. Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Open Clements Park in the property comparison to see why the housing site and the larger CFB Greenwood directory entry share number 02717. Follow either record to its map. For a heritage example, search Fisgard in BC and open property 17454."
     },
     "task_label": "Explore Federal Land, Buildings and Housing Listings",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "familiar/",
+        "title": "Explore familiar federal places and their buildings"
+      },
       {
         "path": "compare/",
         "title": "Match federal property numbers to housing land listings"
@@ -9448,7 +9470,7 @@
   {
     "id": "surplus-crown",
     "title": "Surplus Crown",
-    "description": "Browse federal housing sites and sale listings by province or territory. Compare BC and Nova Scotia parcels and chart Nova Scotia disposal prices by fiscal year.",
+    "description": "Find familiar places in federal housing and sale listings, from Shannon Park to Port Moody Postal Station. Compare federal parcels and chart Nova Scotia disposal prices.",
     "category": "places",
     "tags": [
       "surplus",
@@ -9461,7 +9483,19 @@
       "fiscal year",
       "public land",
       "federal property number",
-      "housing sites"
+      "housing sites",
+      "Shannon Park",
+      "Port Moody Postal Station",
+      "Brandon Federal Building",
+      "Tunney’s Pasture",
+      "Garden City Skyway area",
+      "Laval Penitentiary",
+      "Clements Park and CFB Greenwood",
+      "A dollar at Sable River",
+      "Currie in Calgary",
+      "L’Esplanade Laurier",
+      "Fort McMurray Post Office",
+      "Bruce Pit"
     ],
     "icon": "building-2",
     "url": "/surplus-crown/",
@@ -9492,10 +9526,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Compare Port Moody Postal Station with its federal directory parcel to inspect the buildings alongside the housing stage. Open Public land over time to inspect Nova Scotia disposal counts, median prices and $1 entries by fiscal year. A missing listing has no confirmed sale outcome."
+      "note": "Open Familiar places to see which block at Shannon Park appears in the housing file, what the government asked for land near the Garden City Skyway or how Nova Scotia recorded a dollar at Sable River. Try Brandon to see a sale listing alongside a housing proposal in Manitoba. Compare Port Moody Postal Station with its federal directory parcel to inspect the buildings alongside the housing stage. Open Public land over time to inspect Nova Scotia disposal counts, median prices and $1 entries by fiscal year. A missing listing has no confirmed sale outcome."
     },
     "task_label": "Public Land Sales, Listings and Price History",
     "use_cases": [
+      {
+        "path": "familiar/",
+        "title": "Explore familiar public land listings and disposals"
+      },
       {
         "path": "trends/",
         "title": "Chart Nova Scotia land disposals and federal property listings over time"
@@ -10661,7 +10699,7 @@
   {
     "id": "govtrackercensus",
     "title": "Gov Tracker Census",
-    "description": "Compare Adobe, Google, other domains and cookies across saved Canadian government homepage visits. Open individual requests and see how missing scans affect the comparison.",
+    "description": "Compare Adobe, Google, other domains and cookies on federal, provincial, territorial and municipal homepages. Inspect saved requests and compare visits over time.",
     "category": "security",
     "tags": [
       "govtrackercensus",
@@ -10673,7 +10711,15 @@
       "tag manager",
       "cookies",
       "government websites",
-      "privacy"
+      "privacy",
+      "cities",
+      "municipal websites",
+      "provinces",
+      "territories",
+      "Halifax",
+      "Langley",
+      "Toronto",
+      "Vancouver"
     ],
     "icon": "history",
     "url": "/govtrackercensus/",
@@ -10682,7 +10728,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly passive browser observations of 15 federal, BC and Nova Scotia homepages.",
+      "detail": "Weekly passive visits to selected federal institutions, the main government portal in every province and territory, and selected municipalities. Blocked or failed visits stay visible.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -10699,16 +10745,16 @@
             "unit": "homepages",
             "measure": "length"
           },
-          "value": "2026-12-02 07:02 UTC",
-          "count": 15
+          "value": "2026-12-06 20:00 UTC",
+          "count": 44
         }
       ]
     },
     "readme": {
-      "note": "Open Compare dates to follow Google Analytics, Adobe, a domain or a cookie across saved visits. Check how many homepages were available both times. Choose an institution to compare what appeared on each date, or open a chart cell for the recorded requests. A request alone cannot establish tracking."
+      "note": "Choose Municipal for city and regional homepages including Halifax, Vancouver and the Township of Langley. Provincial and Territorial include each main government portal. A blocked visit stays visible. Open Compare dates to follow Google Analytics, Adobe, a domain or a cookie across saved visits. Check how many homepages were available both times. Choose an institution to compare what appeared on each date, or open a chart cell for the recorded requests. A request alone cannot establish tracking."
     },
     "sync_manifest": true,
-    "task_label": "Compare Government Website Cookies and Requests Over Time",
+    "task_label": "Compare Federal, Provincial, Territorial and Municipal Website Requests",
     "project_sitemap": true,
     "use_cases": [
       {
@@ -14177,13 +14223,13 @@
             ],
             "unit": "traces"
           },
-          "value": "2026-12-06 11:44 UTC",
+          "value": "2026-12-06 18:14 UTC",
           "count": 90
         }
       ]
     },
     "readme": {
-      "note": "Start with the US clue on the way to Beauharnois. Select the United States box to see four public replies, then try the same destination from another probe. Its replies all have Canadian labels, but eight steps were silent. The Japan example shows why an address alone cannot prove a border crossing."
+      "note": "Start with the US clue on the way to Beauharnois. Select the United States box to see four public replies, then try the same destination from another probe. Its replies all have Canadian labels, but eight steps were silent. In the Mississauga example, compare the Japan label with the Vancouver router name and the 54 ms trip to the destination."
     },
     "sync_manifest": true,
     "dataset": {
@@ -14196,7 +14242,7 @@
     "use_cases": [
       {
         "path": "routes/",
-        "title": "Read three Canadian internet routes"
+        "title": "Read Canadian internet routes and check the Japan label on the Mississauga trace"
       }
     ]
   },
@@ -19250,12 +19296,15 @@
   {
     "id": "domainsales",
     "title": "Domain Sales",
-    "description": "Compare reported domain sales by extension or keyword using NameBio aggregates.",
+    "description": "Compare reported domain sales by extension or keyword. See how much one big sale changes the average price.",
     "category": "money",
     "tags": [
       "domains",
       "NameBio",
-      "sales"
+      "sales",
+      "Linux",
+      "domain prices",
+      "retail sales"
     ],
     "icon": "history",
     "url": "/domainsales/",
@@ -19278,21 +19327,26 @@
             ],
             "unit": "extensions"
           },
-          "value": "2026-11-28",
-          "count_value": 745,
-          "count": 745
+          "value": "2026-12-06",
+          "count": 747
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare .ca, .com, .games and .lol for the past year, then switch to all-time retail. Use “cloud” to see how recorded retail sales differ when the keyword is the whole name, at the start, at the end or in the middle. Explore selected NameBio retail keywords and compare recorded sales by placement."
+      "note": "Compare .ca, .com, .games and .lol for the past year, then switch to all-time retail. Use “cloud” to see how recorded retail sales differ when the keyword is the whole name, at the start, at the end or in the middle. Try **linux**. Switch between the whole name and longer names. See the share of the money from one highest sale and how much the average changes when you remove it."
     },
     "task_label": "Reported Domain Sales by Extension and Keyword",
     "result_directory": {
       "path": "records/",
       "title": "Domain keyword sales by position"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "records/linux/",
+        "title": "What did one large sale do to the average Linux domain price?"
+      }
+    ]
   },
   {
     "id": "schoolcompass",
@@ -19410,7 +19464,7 @@
   {
     "id": "carehomeatlas",
     "title": "CareHomeAtlas",
-    "description": "Compare care homes and selected inspection reports across seven provinces. See which directories include retirement residences, assisted living and nursing homes.",
+    "description": "Search care homes in all ten provinces by community and care type. Compare published services, check directory dates and follow selected inspection reports.",
     "category": "places",
     "tags": [
       "care homes",
@@ -19429,7 +19483,12 @@
       "CHSLD",
       "nursing homes",
       "independent living",
-      "residential care facilities"
+      "residential care facilities",
+      "Alberta",
+      "Saskatchewan",
+      "Newfoundland and Labrador",
+      "special care homes",
+      "seniors lodges"
     ],
     "icon": "landmark",
     "url": "/carehomeatlas/",
@@ -19438,7 +19497,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Search seven provinces by community and care type. Follow BC facility profiles or browse selected inspection reports in Nova Scotia and Ontario.",
+      "detail": "Ten provincial directories and indexes with different coverage, dates and care categories. Follow BC profiles, the Saskatchewan inspection index and selected Nova Scotia and Ontario reports.",
       "cadence": "Daily",
       "probes": [
         {
@@ -19454,8 +19513,8 @@
             ],
             "unit": "care records"
           },
-          "value": "2026-12-06 12:27 UTC",
-          "count": 3034
+          "value": "2026-12-06 18:46 UTC",
+          "count": 3837
         },
         {
           "label": "Inspection links checked",
@@ -19468,16 +19527,16 @@
             "path": [
               "matched_homes"
             ],
-            "unit": "matched care homes"
+            "unit": "matched homes"
           },
-          "value": "2026-12-06 12:29 UTC",
+          "value": "2026-12-06 18:47 UTC",
           "count": 116
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the care types guide to see why a Halifax retirement residence such as The Berkeley can fall outside the Nova Scotia directory. Choose a province and care category to see the matching records. Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. In BC, use the directory filter to open newer Seniors Advocate profiles or browse the separate historical 2022 registry. Counts include separate records for overlapping homes. Try Montréal for Québec facilities with a CHSLD long-term care mission, Moncton for licensed nursing homes or Charlottetown for public nursing homes. PEI excludes private homes. Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews. Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately."
+      "note": "Try Edmonton for Alberta continuing care and seniors lodge listings, Regina for Saskatchewan special care homes, or St. John’s for Newfoundland and Labrador’s dated directory. Check the province-specific coverage note beside the filters. The Saskatchewan index identifies posted report links, whose availability can change. Open the care types guide to see why a Halifax retirement residence such as The Berkeley can fall outside the Nova Scotia directory. Choose a province and care category to see the matching records. Start with Halifax or choose a province to browse its communities. Changing location clears the suggested city and keeps text you typed yourself. Add up to six records to compare. Reopening the shortlist uses the homes saved in that browser. Exported CSVs retain source links, editions and retrieval times. Assisted living, retirement residences and long-term care provide different services. Published beds or units are capacity, not vacancies. These directories do not measure care quality or establish eligibility. In BC, use the directory filter to open newer Seniors Advocate profiles or browse the separate historical 2022 registry. Counts include separate records for overlapping homes. Try Montréal for Québec facilities with a CHSLD long-term care mission, Moncton for licensed nursing homes or Charlottetown for public nursing homes. PEI excludes private homes. Use the Manitoba region filter to include every published community within a health authority, including Winnipeg neighbourhoods. Compare reported beds, language and licence status, and consult Manitoba Health for standards reviews. Browse individual provincial inspection reports linked to a verified facility record. Nova Scotia report months, publication dates, and Ontario report dates are identified separately."
     },
     "result_directory": {
       "path": "communities/",
@@ -19492,6 +19551,18 @@
     },
     "task_label": "Find Care Homes and Compare Provincial Directories",
     "use_cases": [
+      {
+        "path": "communities/nl/",
+        "title": "Newfoundland and Labrador care directory"
+      },
+      {
+        "path": "communities/sk/",
+        "title": "Saskatchewan care directory"
+      },
+      {
+        "path": "communities/ab/",
+        "title": "Alberta care directory"
+      },
       {
         "path": "care-types/",
         "title": "Compare retirement homes, residential care and nursing homes by province"
@@ -20848,7 +20919,7 @@
   {
     "id": "pollutantledger",
     "title": "Pollutant Ledger",
-    "description": "Map Canadian facilities by reporting year, compare releases of one pollutant to air, water or land, and explore disposal, transfer and greenhouse gas histories.",
+    "description": "Explore reports from familiar airports, breweries, factories and utilities. Map Canadian pollutant releases and inspect transfers, disposals and greenhouse gas histories.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -20861,7 +20932,22 @@
       "environment",
       "facility map",
       "air pollution",
-      "water pollution"
+      "water pollution",
+      "Toronto Pearson",
+      "Coca-Cola in Richmond",
+      "Tufts Cove",
+      "McCain Foods in Florenceville",
+      "Vancouver International Airport",
+      "Halifax Stanfield",
+      "Molson Coors in Chilliwack",
+      "Labatt in LaSalle",
+      "Toyota in Cambridge",
+      "Dofasco in Hamilton",
+      "Irving Oil Refinery",
+      "Annacis Island wastewater plant",
+      "Boundary Dam",
+      "McCain Foods in Carberry",
+      "Labatt in St. John’s"
     ],
     "url": "/pollutantledger/",
     "source": "https://github.com/jsdyer/pollutantledger",
@@ -20890,12 +20976,13 @@
     },
     "result_directory": {
       "path": "results/",
-      "title": "Canadian facility pollutant and greenhouse gas results",
-      "additional_paths": [
-        "facility-reports/"
-      ]
+      "title": "Canadian facility pollutant and greenhouse gas results"
     },
     "use_cases": [
+      {
+        "path": "familiar/",
+        "title": "Explore familiar facilities and their five-year pollution reports"
+      },
       {
         "path": "map/",
         "title": "Map Canadian pollutant releases by year, substance and facility"
@@ -20923,7 +21010,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try sulphur dioxide in air or ammonia in water on the annual map. Select a numbered group to zoom or browse its facilities. Choose one release category to rank comparable amounts. Open a facility’s history for its source quantities. The map uses the latest available location even for older reports. A missing report cannot establish zero releases."
+      "note": "Open Familiar facilities for five-year histories at Toronto Pearson, Coca-Cola in Richmond or Tufts Cove. Follow any chart to the exact reporting ID and map the same release elsewhere. Try sulphur dioxide in air or ammonia in water on the annual map. Select a numbered group to zoom or browse its facilities. Choose one release category to rank comparable amounts. Open a facility’s history for its source quantities. The map uses the latest available location even for older reports. A missing report cannot establish zero releases."
     },
     "dataset": {
       "title": "Canadian facility-reported pollutant releases",
@@ -20996,7 +21083,7 @@
   {
     "id": "billclock",
     "title": "Bill Clock",
-    "description": "Which Canadian bills became law in a day? Which took years? Compare familiar laws, look up a bill and follow its progress through Parliament since 2001.",
+    "description": "Find familiar Canadian bills by topic or nickname, compare time to royal assent and follow proposals that stalled. Search federal sessions since 2001.",
     "category": "explorers",
     "icon": "landmark",
     "tags": [
@@ -21009,7 +21096,13 @@
       "House of Commons",
       "Senate",
       "readings",
-      "law"
+      "law",
+      "same-sex marriage",
+      "MAID",
+      "GST holiday",
+      "anti-spam",
+      "carbon pricing",
+      "O Canada"
     ],
     "url": "/billclock/",
     "source": "https://github.com/jsdyer/billclock",
@@ -21031,7 +21124,7 @@
             ],
             "unit": "records"
           },
-          "value": "2026-12-04",
+          "value": "2026-12-06",
           "count": 5678
         }
       ]
@@ -21043,7 +21136,7 @@
     "use_cases": [
       {
         "path": "results/compare-laws/",
-        "title": "Compare how long familiar Canadian bills took to become law"
+        "title": "Compare days to royal assent for familiar Canadian laws"
       },
       {
         "path": "results/pharmacare-bills/",
@@ -21068,7 +21161,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try the whale captivity bill and the same-day COVID-19 response bill on the comparison chart. Search C-11 to see how Parliament reuses numbers, or choose a session to follow one bill. Open the reading intervals and Parliament’s original history from the result."
+      "note": "Start with eight examples or show all 47 timed laws. Try MAID, same-sex marriage, CASL, the GST holiday or O Canada. Five other stories include the reinstated sports betting bill and proposals without royal assent. Search C-11 to see how Parliament reuses numbers, or choose a session to follow one bill. Open the reading intervals and Parliament’s original history from the result."
     },
     "task_label": "Follow Canadian Bills from First Reading to Royal Assent"
   },
@@ -21724,7 +21817,7 @@
   {
     "id": "respiratoryseasons",
     "title": "Respiratory Seasons",
-    "description": "Compare weekly flu and RSV test positivity across Canada. Follow two seasons, viruses or places on one chart, or see when each province and territory peaked.",
+    "description": "Compare flu, RSV and COVID-19 test positivity in all ten provinces and three territories. Inspect weekly detections and tests, or compare peaks in completed seasons.",
     "category": "explorers",
     "tags": [
       "health",
@@ -21735,7 +21828,10 @@
       "test positivity",
       "peak weeks",
       "surveillance",
-      "flu"
+      "flu",
+      "COVID-19",
+      "coronavirus",
+      "SARS-CoV-2"
     ],
     "icon": "activity",
     "url": "/respiratoryseasons/",
@@ -21744,7 +21840,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "PHAC FluWatch+ season-ending snapshots of influenza and RSV specimens tested and detected in Canada and each province and territory.",
+      "detail": "PHAC FluWatch+ laboratory reports by province and territory. Completed seasons use archived releases. A separately dated snapshot shows newer weeks when available.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -21766,7 +21862,7 @@
     },
     "result_directory": {
       "path": "results/",
-      "title": "Canadian influenza and RSV peak comparisons"
+      "title": "Flu, RSV and COVID-19 by province and territory"
     },
     "dataset": {
       "title": "Respiratory Virus Detection Surveillance System",
@@ -21774,12 +21870,16 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons."
+      "note": "Open the COVID-19 snapshot to see how many specimens tested positive in the latest saved week. Compare the provisional season with last season, or choose a province or territory in the results directory. Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons."
     },
     "use_cases": [
       {
+        "path": "results/canada-covid-19-peaks/",
+        "title": "Is Canada still measuring COVID-19? See the tests and weekly peaks"
+      },
+      {
         "path": "results/peak-calendar/",
-        "title": "Compare influenza and RSV peak weeks across Canada"
+        "title": "Compare flu, RSV and COVID-19 peak weeks across Canada"
       },
       {
         "path": "results/canada-influenza-peaks/",
@@ -21794,7 +21894,7 @@
         "title": "When did Influenza peak in British Columbia?"
       }
     ],
-    "task_label": "Compare Flu and RSV Peaks by Season and Province"
+    "task_label": "Compare COVID-19, Flu and RSV by Province, Territory and Season"
   },
   {
     "id": "vacancywindow",
@@ -22450,7 +22550,7 @@
   {
     "id": "depotfinder",
     "title": "Depot Finder",
-    "description": "Find one recycling depot for several items. Compare listings in Manitoba, Calgary, Nova Scotia and selected Lower Mainland locations in B.C.",
+    "description": "Find a recycling drop-off for several items in one trip. Search selected directories in all ten provinces, including Toronto, Montréal, Québec City and Calgary. Coverage varies by province.",
     "category": "places",
     "tags": [
       "Canada",
@@ -22472,7 +22572,21 @@
       "Walnut Grove",
       "Surrey",
       "Return-It",
-      "appliances"
+      "appliances",
+      "Saskatchewan",
+      "SARCAN",
+      "Ontario",
+      "Toronto",
+      "Quebec",
+      "Montréal",
+      "Québec City",
+      "ecocentre",
+      "New Brunswick",
+      "Prince Edward Island",
+      "PEI",
+      "Newfoundland and Labrador",
+      "Green Depot",
+      "Waste Watch"
     ],
     "icon": "map",
     "url": "/depotfinder/",
@@ -22481,7 +22595,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly directory checks cover Manitoba, Calgary and Nova Scotia. Selected B.C. Return-It listings have a separate manual review date. Material categories follow each program.",
+      "detail": "Manitoba, Calgary and Nova Scotia have weekly directory checks. Selected listings elsewhere have individual review dates. City and program coverage varies.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -22489,7 +22603,7 @@
           "path": [
             "checked_at"
           ],
-          "label": "Weekly directories checked (excludes selected B.C. listings)",
+          "label": "Weekly directories checked (Manitoba, Calgary and Nova Scotia)",
           "count_at": {
             "path": [
               "location_count"
@@ -22506,6 +22620,38 @@
       "title": "Recycling drop-off guides by city and material"
     },
     "use_cases": [
+      {
+        "path": "results/saskatchewan-electronics-and-paint/",
+        "title": "Where to recycle electronics and household paint in Saskatchewan"
+      },
+      {
+        "path": "results/newfoundland-labrador-electronics/",
+        "title": "Which Newfoundland and Labrador Green Depots also take electronics?"
+      },
+      {
+        "path": "results/new-brunswick-packaging/",
+        "title": "Where to return flexible plastics and glass packaging in New Brunswick"
+      },
+      {
+        "path": "results/pei-cardboard/",
+        "title": "Where to drop off cardboard on Prince Edward Island"
+      },
+      {
+        "path": "results/toronto-electronics/",
+        "title": "Toronto drop-offs for electronics and household hazardous waste"
+      },
+      {
+        "path": "results/montreal-electronics/",
+        "title": "Where to take electronics and paint in Montréal"
+      },
+      {
+        "path": "results/quebec-city-appliances/",
+        "title": "Which Québec City ecocentres accept appliances?"
+      },
+      {
+        "path": "results/newfoundland-labrador-beverage-containers/",
+        "title": "Selected Green Depots for beverage returns in Newfoundland and Labrador"
+      },
       {
         "path": "results/langley-electronics-and-paint/",
         "title": "Where to take electronics and paint together in Langley, B.C."
@@ -22559,7 +22705,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try electronics across Nova Scotia and choose the used paint bar to find places that list both. Remove a material to see other combinations. B.C. includes a manually reviewed selection of Lower Mainland Return-It locations, including Langley and Walnut Grove. Check the operator’s listing before travelling."
+      "note": "Choose a directory, then select an item. Try electronics and paint at Saskatchewan SARCAN depots, beverage returns in Newfoundland and Labrador or packaging in New Brunswick. Select a chart bar to require a second item. Remove its chip to broaden the results. All ten provinces have some listings. Coverage varies by program and city. Check the dated source, fees and eligibility before travelling."
     },
     "task_label": "Find Recycling Depots That Take Several Items"
   },
@@ -23337,14 +23483,18 @@
   {
     "id": "dutycheck",
     "title": "Duty Check",
-    "description": "Search Canadian tariff items and statistical suffixes. Trace the rate to its parent item and compare the published tariff treatment columns.",
+    "description": "Find Canadian tariff entries using product names such as computer or laptop, official wording or a code. Check the classification path and published duty rates.",
     "category": "explorers",
     "tags": [
       "customs",
       "tariff",
       "imports",
       "duty",
-      "Canada"
+      "Canada",
+      "computer",
+      "laptop",
+      "HS code",
+      "customs duty"
     ],
     "icon": "package-search",
     "url": "/dutycheck/",
@@ -23394,7 +23544,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Search the English CBSA Customs Tariff by code or description. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate."
+      "note": "Try computer, laptop, phone or bike without knowing a code. Search guides suggest branches of the English CBSA Customs Tariff. Check the full wording and expand a selected chapter title below the filters. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate."
     },
     "task_label": "Look Up Canadian Customs Tariff Rates",
     "project_sitemap": true,
@@ -23465,7 +23615,7 @@
   {
     "id": "lockprofile",
     "title": "Lock Profile",
-    "description": "Explore the Trent–Severn Waterway lock by lock. Move a boat through a scaled lift diagram and compare chamber dimensions and distances across Ontario.",
+    "description": "Play a boat crossing on Ontario’s Trent–Severn Waterway. Step through canal gates, ride a hydraulic lift or cross dry land at Big Chute. Compare station dimensions and bridge clearances.",
     "category": "places",
     "tags": [
       "Ontario",
@@ -23475,7 +23625,11 @@
       "locks",
       "hydraulic lift",
       "Big Chute",
-      "bridges"
+      "bridges",
+      "canal gates",
+      "boat railway",
+      "flight locks",
+      "Kirkfield"
     ],
     "icon": "map",
     "url": "/lockprofile/",
@@ -23512,10 +23666,10 @@
       ]
     },
     "readme": {
-      "note": "At Peterborough, move the boat through a 19.8 m lift and compare it with Kirkfield. Select Big Chute to see a rail carriage carry the boat between levels. Each station has a shareable selection and a link to its Parks Canada record."
+      "note": "Press **Play crossing** or use **Next step** to watch a boat enter, change height and leave. Compare Trenton’s fixed chamber with Peterborough’s moving tank, the two chambers at Ranney Falls and the railway at Big Chute. Try the return trip with **Go downhill**. Each station has a shareable selection and a link to its Parks Canada record."
     },
     "sync_manifest": true,
-    "task_label": "Trent–Severn Waterway lock lifts and bridge measurements",
+    "task_label": "See How Canal Locks Lift Boats on the Trent–Severn Waterway",
     "result_directory": {
       "path": "stations/",
       "title": "Ontario Trent–Severn Waterway lock guides"

@@ -12,10 +12,10 @@
   <meta property="og:description" content="Compare archived Canadian routes to K-root or read traceroute and tracert output locally.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Canadian Traceroute Analyzer", "alternateName": "Packet Detour", "url": "https://coolcode.ca/packet-detour/", "description": "Compare archived Canadian routes to K-root or read traceroute and tracert output locally.", "operatingSystem": "Web browser", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "CAD"}}</script>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="packet.css?v=20261204">
-  <script src="measurements.js?v=20261204" defer></script>
-  <script src="trace-text.js?v=20261204" defer></script>
-  <script src="packet.js?v=20261204" defer></script>
+  <link rel="stylesheet" href="packet.css?v=20261207">
+  <script src="measurements.js?v=20261207" defer></script>
+  <script src="trace-text.js?v=20261207" defer></script>
+  <script src="packet.js?v=20261207" defer></script>
 <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script></head>
 <body>
   <a class="skip" href="#notebook">Skip to route notebook</a>
@@ -28,7 +28,7 @@
       <p class="kicker">Networking / Route notebook</p>
       <h1>Canadian Traceroute Analyzer</h1>
       <p>A traceroute shows which routers answered along the way to an internet address and how long each reply took. Try a recorded route or measure one from your own computer.</p>
-      <p class="actions"><a href="#terminal">Run my own trace →</a><a href="#notebook">Explore recorded routes ↓</a></p>
+      <p class="actions"><a href="#terminal">Run my own trace →</a><a href="#compare">Compare two traces</a><a href="#distance">Could it really reach Japan?</a></p>
 <p data-coolcode-commitments><small>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small></p>
     </div>
   </header>
@@ -61,6 +61,15 @@
         <div><dt>No time recorded</dt><dd id="silent"></dd></div>
         <div><dt id="last-label">Last listed hop</dt><dd id="final-rtt">—</dd></div>
       </dl>
+      <section class="editor compare-box" id="compare" aria-labelledby="compare-heading">
+        <h3 id="compare-heading">Did the route change?</h3>
+        <p id="timing-clue"></p>
+        <p>Keep this reading, then select another city or <a href="#terminal">paste a second trace</a>. For a useful before and after, run the same command from the same computer, for example with a VPN off and on. The comparison stays in this tab.</p>
+        <button id="pin" type="button">Keep this reading</button>
+        <button id="forget" type="button" hidden>Clear comparison</button>
+        <div id="comparison" aria-live="polite"></div>
+        <p><a href="#notebook">Choose another city ↑</a> · <a href="#distance">Check a distance against a reply time ↓</a></p>
+      </section>
       <div class="ledger">
         <h3>How long did each reply take?</h3>
         <p>Each numbered row is one step, or hop. The bar measures the whole trip from the starting device to that hop and back, in milliseconds (ms). Don’t add the bars together. A later hop can answer faster.</p>
@@ -94,6 +103,20 @@
           <p class="error" id="terminal-error" role="alert"></p>
           <button type="submit">Read traceroute</button>
         </form>
+      </section>
+      <section class="editor" id="distance" aria-labelledby="distance-title">
+        <h3 id="distance-title">Could the reply really have come from Japan?</h3>
+        <p>In <a href="/atlas-canada/routes/#mississauga">a real Canadian test</a>, one address had a Japan label. Its median reply took 54.255 ms. Vancouver to Tokyo is roughly 7,500 km one way. Does the timing fit?</p>
+        <form id="distance-form">
+          <label>Assumed one-way distance to the replying router (km)
+            <input type="number" name="km" min="0" max="100000" step="any" value="7500" required></label>
+          <label>Measured round trip to that router (ms)
+            <input type="number" name="ms" min="0" max="60000" step="any" value="54.255" required></label>
+          <button type="reset">Restore Japan example</button>
+          <button type="button" id="use-last">Use the last hop time</button>
+        </form>
+        <div id="distance-result" role="status"></div>
+        <p class="legend">This estimate assumes a straight fibre path in both directions at roughly 200 km per millisecond. Multiply the distance by two and divide by 200. Real cables bend, routers take time and queues add delay. Other transmission media can have different speeds. Passing the timing check cannot locate a router.</p>
       </section>
       <section class="editor" aria-labelledby="next-title">
         <h3 id="next-title">What else can you check?</h3>

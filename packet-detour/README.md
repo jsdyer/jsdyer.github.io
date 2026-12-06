@@ -3,7 +3,7 @@
 [Open the route notebook](https://coolcode.ca/packet-detour/) to compare five Canadian city anchors, explore archived Canadian Starlink routes, paste Linux/macOS traceroute or Windows tracert output, or enter your own annotated hops. The five-city measurements target K-root on October 1, 2025 UTC. The Starlink page compares two four-hour windows in November 2026.
 
 <!-- coolcode:guide -->
-Try Vancouver and Saskatoon. Both measured the same K-root address, but their median round trips were about 71 ms and 0.6 ms. Choose “Run my own trace” for the Windows, macOS or Linux command. Paste the numbered output to compare your time, or open the separate Canadian Starlink study to explore which networks replied.
+Keep the Vancouver reading and choose Saskatoon to compare two traces. Both measured the same K-root address, but their median round trips were about 71 ms and 0.6 ms. Try the distance check to see whether a Japan label fits a real Canadian reply time. Choose “Run my own trace” for the Windows, macOS or Linux command. Paste the numbered output to compare your time, or open the separate Canadian Starlink study to explore which networks replied.
 <!-- /coolcode:guide -->
 
 The snapshots come from RIPE Atlas built-in traceroute measurement 5001. Each result links to its exact probe and measurement time. The ledger shows the responding addresses and the median RTT among timed replies at each hop. Empty hops have no reported RTT. An IP address alone does not establish a physical location. Country labels are intentionally blank until you provide them. Adjacent-country changes require two neighbouring known labels.
@@ -11,6 +11,12 @@ The snapshots come from RIPE Atlas built-in traceroute measurement 5001. Each re
 Paste or edit one row per hop as `location | country | RTT`, using a two-letter country code and milliseconds, or `?` for either unknown. Tab-separated input also works. Edits remain in this tab. Each recorded trace remains available offline.
 
 [Measurement 5001](https://atlas.ripe.net/measurements/5001/) · [Vancouver anchor](https://atlas.ripe.net/probes/6493/) · [Montréal anchor](https://atlas.ripe.net/probes/6498/).
+
+## Comparing traces and testing a location
+
+[Keep one reading](https://coolcode.ca/packet-detour/#compare) and select another route, read new terminal output or submit annotated notes. The first reading stays in tab memory until cleared, replaced or reloaded. The comparison matches numbered positions, leaves missing labels unresolved and compares exact final medians only for matching last labels. A label difference can reflect an additional hop or a name change. Unequal starting networks and different anycast sites limit direct comparisons. The largest rise between neighbouring exact medians is a prompt to investigate, never a per-link delay estimate.
+
+The [distance check](https://coolcode.ca/packet-detour/#distance) starts with the median reply at hop 8 of [the Mississauga example](https://coolcode.ca/atlas-canada/routes/#mississauga). It assumes symmetric straight fibre at about 200 km/ms. Change the one-way distance or time to try another hypothesis. The last-hop button copies only an exact time. Adjust the default inputs in index.html, calculations in trace-text.js and tests in tests/packet-detour.test.mjs together. Run the Node tests and browser suite before publishing through the hub.
 
 ## Terminal traces and the five-city comparison
 

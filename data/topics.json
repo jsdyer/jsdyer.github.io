@@ -1750,11 +1750,11 @@
   },
   "canadian-health-records": {
     "title": "Canadian health data and care homes",
-    "intro": "Compare flu and RSV seasons, check which kinds of seniors’ housing appear in provincial directories and read the numbers behind surgery waits and drug listings.",
+    "intro": "Compare COVID-19, flu and RSV seasons, check which kinds of seniors’ housing appear in provincial directories and read the numbers behind surgery waits and drug listings.",
     "tasks": [
       {
         "tool": "respiratoryseasons",
-        "label": "Which peaked first, flu or RSV?",
+        "label": "When did COVID-19, flu and RSV peak?",
         "help": "Compare the weeks when the largest share of tested specimens came back positive. Start with Canada, then look for provinces where the order changed between seasons.",
         "example": "results/peak-calendar/"
       },

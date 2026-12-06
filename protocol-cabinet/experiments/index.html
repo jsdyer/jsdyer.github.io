@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Try DNS caching, HTTP, email retries and connection timing · Protocol Cabinet</title>
+<meta name="description" content="Change the clock, move a website, interrupt mail delivery or reuse a connection. Watch what each computer would do in four interactive network examples.">
+<link rel="canonical" href="https://coolcode.ca/protocol-cabinet/experiments/">
+<link rel="stylesheet" href="lab.css">
+<script type="module" src="lab.mjs"></script>
+<script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<header><a href="/">CoolCode.ca</a><a href="../">← Protocol Cabinet</a></header>
+<main>
+<p class="label">Protocol Cabinet / Experiments</p>
+<h1>What happens on the wire?</h1>
+<p>Move a website, delay an email or speed up a connection. Change one setting and follow the messages between computers. These fictional exchanges run in this tab without sending any test traffic.</p>
+<nav aria-label="Choose an experiment"><a href="#dns">DNS changes</a><a href="#http">Browser cache</a><a href="#smtp">Delayed email</a><a href="#tcp">Connection time</a></nav>
+<noscript>The explanations and references work without scripting. Enable JavaScript to change the settings and replay messages.</noscript>
+<section id="dns">
+<h2>Why does my friend see the new website first?</h2>
+<p>At noon, a resolver saves the old address for <code>shop.example</code>. One minute later the owner changes the address. Your friend uses a different resolver with an empty cache. Both ask at the selected time.</p>
+<form hidden>
+<label>Original time to live (TTL) <b></b><input name="ttl" type="range" min="1" max="60" value="30" data-unit="min"></label>
+<label>Minutes after noon <b></b><input name="elapsed" type="range" min="1" max="65" value="10" data-unit="min"></label>
+<button type="button" data-preset="elapsed=30&ttl=30">Try the exact expiry time</button>
+<button type="reset">Reset DNS</button>
+</form>
+<div class="exchange" hidden></div>
+<p>A TTL tells a resolver how long it may reuse an answer. Shortening it after the move cannot reach back into an existing cache. This example assumes both resolvers can reach the updated authoritative server and keep entries until expiry. Real browsers can cache too, and some resolvers refresh early or serve stale answers.</p>
+<p><a href="../#dns/alias">Inspect an alias with two TTLs</a> · <a href="/dnslens/">DNS Lens</a> · <a href="https://www.rfc-editor.org/rfc/rfc1035#section-3.2.1">DNS record lifetimes</a></p>
+</section>
+<section id="http">
+<h2>Why did my browser show yesterday’s logo?</h2>
+<p>Your browser saved a 200 kB logo with the tag <code>"blue"</code>. The server permits reuse for ten minutes. Try changing the logo and visiting just before or after the ten minutes expire.</p>
+<form hidden>
+<label>Age of saved copy <b></b><input name="age" type="range" min="0" max="30" value="5" data-unit="min"></label>
+<label>Logo on server<select name="logo"><option value="green">Green · changed</option><option value="blue">Blue · unchanged</option></select></label>
+<button type="button" data-preset="age=10&logo=blue">Make a 304 response</button>
+<button type="reset">Reset HTTP</button>
+</form>
+<div class="exchange" hidden></div>
+<p>Here the browser reuses a fresh response and checks an expired copy using its ETag, a version identifier. A 304 response still takes a network exchange, but carries no new logo body. The byte counts exclude headers. Reload settings, other cache directives and shared caches can change the outcome.</p>
+<p><a href="../#http/cached">Read the conditional request in a capture</a> · <a href="https://www.rfc-editor.org/rfc/rfc9111#section-4">HTTP caching rules</a></p>
+</section>
+<section id="smtp">
+<h2>Why was my email still waiting after the server recovered?</h2>
+<p>A sender tries to hand off a message at noon UTC. The receiving server temporarily refuses it with SMTP code 451. The sender keeps a copy and retries on a fixed schedule. Move the recovery time just past a retry.</p>
+<form hidden>
+<label>Receiving server recovers after <b></b><input name="recovery" type="range" min="1" max="180" value="31" data-unit="min"></label>
+<label>Retry interval <b></b><input name="interval" type="range" min="30" max="90" step="15" value="30" data-unit="min"></label>
+<button type="button" data-preset="recovery=30&interval=30">Try recovery at 12:30</button>
+<button type="reset">Reset email</button>
+</form>
+<div class="exchange" hidden></div>
+<p>The queue can wait almost another interval even after the receiver is ready. SMTP code 250 after the message body means the receiving server accepted responsibility. Inbox placement and reading happen separately. Real senders choose retry policies and can eventually give up. Failed attempts may be visible only in sender logs.</p>
+<p><a href="../#smtp/delay">Find a delay in email headers</a> · <a href="https://www.rfc-editor.org/rfc/rfc5321#section-4.5.4.1">SMTP retry guidance</a></p>
+</section>
+<section id="tcp">
+<h2>How much time does a new connection cost?</h2>
+<p>Compare the first response byte over a new TCP connection with a full TLS 1.3 handshake against one over an already open secure connection. Try a distant server, then switch to reuse.</p>
+<form hidden>
+<label>Network round trip <b></b><input name="rtt" type="range" min="1" max="300" value="70" data-unit="ms"></label>
+<label>Server processing <b></b><input name="work" type="range" min="0" max="500" step="10" value="40" data-unit="ms"></label>
+<label>Connection<select name="connection"><option value="new">New secure connection</option><option value="reuse">Reuse open connection</option></select></label>
+<button type="button" data-preset="connection=reuse">Reuse this connection</button>
+<button type="reset">Reset connection</button>
+</form>
+<div class="exchange" hidden></div>
+<p>In this simplified exchange, TCP setup takes one round trip, the TLS handshake takes another, and the request plus first response takes one more plus server processing. Reuse skips both setup trips. We start after DNS and ignore loss, queuing, certificate checks, early data and body download time. HTTP/3 uses QUIC and follows a different sequence.</p>
+<p><a href="/packet-detour/">Try a measured round trip</a> · <a href="../#http/slow">Inspect browser timings</a> · <a href="https://www.rfc-editor.org/rfc/rfc9293#section-3.5">TCP setup</a> · <a href="https://www.rfc-editor.org/rfc/rfc8446#section-2">TLS 1.3 handshake</a></p>
+</section>
+</main>
+<footer><a href="../">Read a real capture in Protocol Cabinet</a> · <a href="/report/?tool=protocol-cabinet">Report a problem</a></footer>
+</body></html>

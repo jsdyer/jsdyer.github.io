@@ -43,3 +43,19 @@ test("decimal commas in terminal timings keep their scale", () => {
   assert.equal(hop.rtt, 0.571);
   assert.equal(hop.location, "193.0.14.129");
 });
+
+test("route comparisons preserve gaps, unknown labels and upper bounds", () => {
+  const a=trace.parseTerminalTrace("1  1 ms  a\n3  10 ms  z");
+  const b=trace.parseTerminalTrace("1  2 ms  b\n2  *\n3  8 ms  z");
+  const report=trace.compareTraces(a,b);
+  assert.deepEqual(report.rows.map(r=>r.changed),[true,null,false]);
+  assert.equal(report.delta,-2);
+  assert.equal(trace.compareTraces(a,trace.parseTerminalTrace("1  <1 ms  z")).delta,null);
+  assert.equal(trace.compareTraces(a,trace.parseTerminalTrace("1  1 ms  x")).delta,null);
+  assert.match(trace.timingClue(a),/no increase/);
+  assert.match(trace.timingClue(trace.parseTerminalTrace("1  1 ms  a\n2  50 ms  b\n3  5 ms  c")),/then answered faster/);
+});
+test("fibre distance checks both directions",()=>{
+  assert.deepEqual(trace.fibreEstimate(7500,54.255),{minimum:75,reach:5425.5,fits:false});
+  assert.equal(trace.fibreEstimate(7500,75).fits,true);
+});
