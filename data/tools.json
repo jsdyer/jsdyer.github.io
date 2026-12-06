@@ -7246,7 +7246,7 @@
   {
     "id": "fossilneighbours",
     "title": "Fossil Neighbours",
-    "description": "Pick a Canadian town or start with a dinosaur, an early reptile or a sea creature. See what people found, how old the rocks are and which other places have fossils from around the same time.",
+    "description": "Find T. rex, a woolly mammoth or a sabre-toothed cat in Canadian fossil collections. See what else turned up together, compare rock ages or search near a town.",
     "category": "places",
     "tags": [
       "paleontology",
@@ -7259,7 +7259,15 @@
       "Albertosaurus",
       "Hylonomus",
       "Traskasaura",
-      "Drumheller"
+      "Drumheller",
+      "T. rex",
+      "Tyrannosaurus",
+      "Triceratops",
+      "mammoth",
+      "sabre-toothed cat",
+      "dire wolf",
+      "Tiktaalik",
+      "giant beaver"
     ],
     "icon": "layers",
     "url": "/fossilneighbours/",
@@ -7305,7 +7313,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with an early reptile at Coal Mine Point, a long-necked marine reptile from the Puntledge River or a dinosaur near Drumheller. Pick a town to browse nearby finds, or choose your own coordinates. The time strips compare the ages of the Joggins and Haslam rocks. Open any find’s original name and source to see how researchers identified it."
+      "note": "Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks."
     },
     "task_label": "Explore Canadian Fossils by Place, Animal and Age",
     "result_directory": {
@@ -7316,6 +7324,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "records/famous/",
+        "title": "Explore familiar fossils found in Canada"
+      },
       {
         "path": "nearby/",
         "title": "Find Canadian fossil collections near a location"
@@ -18909,7 +18921,7 @@
   {
     "id": "gridpulse",
     "title": "Grid Pulse",
-    "description": "Chart electricity supply and wind generation in every province and territory. Explore local demand and power flows, or try the Ontario factory bill calculators.",
+    "description": "Compare Canadian electricity generation by source and region. Separate utilities from industrial generators, chart local demand and power flows, or try the Ontario factory bill calculators.",
     "category": "explorers",
     "tags": [
       "electricity",
@@ -18939,7 +18951,10 @@
       "Northwest Territories",
       "Nunavut",
       "electricity exports",
-      "interties"
+      "interties",
+      "industrial generation",
+      "Canadian electricity mix",
+      "utility generation"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -18963,8 +18978,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-06 17:58 UTC",
-          "count": 58
+          "value": "2026-12-06 18:52 UTC",
+          "count": 59
         },
         {
           "label": "PEI gauge archive",
@@ -19075,17 +19090,25 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-06 17:58 UTC",
-          "count": 2
+          "value": "2026-12-06 18:52 UTC",
+          "count": 3
+        },
+        {
+          "label": "Monthly utility and industrial generation",
+          "url": "https://coolcode.ca/gridpulse/monthly-generation/producers.json",
+          "path": [
+            "checked_at"
+          ],
+          "value": "2026-12-06"
         }
       ],
       "cadence": "Nova Scotia and Newfoundland snapshots checked hourly, PEI gauges daily. Ontario, Quebec, New Brunswick, Nova Scotia hourly files and federal series checked monthly. Alberta covers 2025. BC and Ontario billing examples are dated captures."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment."
+      "note": "Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The optional dashed trend fits the reported dots and leaves unknown readings out. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment."
     },
-    "task_label": "Canadian Electricity Demand and Supply by Province and Territory",
+    "task_label": "Compare Canadian electricity generation, demand and supply",
     "result_directory": {
       "path": "records/",
       "title": "Electricity supply and demand by province and territory",
@@ -19094,6 +19117,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "records/canada/",
+        "title": "Where does Canada generate its electricity and what changed?"
+      },
       {
         "path": "ontario-five-peaks/",
         "title": "How do five peak hours affect an Ontario factory’s power bill?"

@@ -135,7 +135,7 @@
 @media print { .copy-fact, .copy-fact + span, .recent-facts { display:none } }
 .reader-list { margin-bottom: 2rem; grid-template-columns: 1fr }
 .reader-question { border-bottom: 1px solid #bccbc1; padding: .4rem 0; }
-.reader-question summary { display: grid; grid-template-columns: 1rem minmax(9rem,26%) 1fr; align-items: center; gap: .6rem; list-style: none; cursor: pointer; color: var(--green); font-size: 1.14rem; line-height: 1.4; font-weight: 700; padding: .55rem .25rem }
+.reader-question summary, .reader-list .tool-question { display: grid; grid-template-columns: 1rem minmax(9rem,26%) 1fr; align-items: center; gap: .6rem; list-style: none; cursor: pointer; color: var(--green); font-size: 1.14rem; line-height: 1.4; font-weight: 700; padding: .55rem .25rem }
 .reader-question summary::-webkit-details-marker { display: none }
 .reader-question summary::before { content: "▸" }
 .reader-question[open] summary::before { content: "▾" }
@@ -146,7 +146,7 @@
 [data-fact-search="questions"] { width: min(100%,26rem) }
 [data-fact-search="questions"] input { width: 100% }
 @media(max-width: 800px){
-  .reader-question summary { display: block }
+  .reader-question summary, .reader-list .tool-question { display: block }
   .reader-label { width: 88%; margin: 0 0 .55rem .5rem; vertical-align: middle }
   .reader-question p { margin-inline: .25rem }
 }
@@ -178,4 +178,10 @@
   [data-fact-search="questions"] label { grid-row:auto }
 }
 .try-label { display:inline-block; font:600 .76rem/1.45 var(--sans); padding:.15rem .45rem; background:#e5efdc; border-radius:.25rem; color:#244a35; vertical-align:middle }
-.question-tips { margin:.6rem 0 1rem; color:var(--muted) }
+.question-tips { display:flex; flex-wrap:wrap; gap:.4rem 1rem; margin:.9rem 0 1rem }
+.question-tips a { padding:.35rem .4rem }
+.question-tips [aria-current] { background:var(--green-dark); color:white; border-radius:.2rem; text-decoration:none }
+.fact-site main a.tool-question { padding-block:.95rem; text-decoration:none }
+.tool-question::before { content:"→" }
+.tool-question:is(:hover,:focus-visible) > span:last-child { text-decoration:underline }
+.tool-label { display:inline-block; font:600 .76rem/1.45 var(--sans); padding:.15rem .45rem; background:#e5edf5; border-radius:.25rem; color:#24405a; vertical-align:middle }

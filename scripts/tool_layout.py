@@ -120,7 +120,8 @@ def write_layout(stage, root, tools):
         css = (root / "assets/tool-layout.css").read_text()
         (stage / "assets/tool-layout.css").write_text(css + "\n".join(rules) + "\n")
     # Parallel flags use the same ID order as dates. Each visit needs just two bits.
-    settings["questions"] = [ids.index(key) for key in questions]
+    owners = set(questions) | {row["owner"] for row in public_questions.explorations(root, tools)}
+    settings["questions"] = [i for i, key in enumerate(ids) if key in owners]
     settings["examples"] = "".join("1" if key in examples_by_id else "0" for key in ids)
     settings["marks"] = "".join("1" if key in marks else "0" for key in ids)
     payload = json.dumps(dict(settings=settings, tools=ids, stories=stories, groups=groups), ensure_ascii=False, separators=(",", ":"))

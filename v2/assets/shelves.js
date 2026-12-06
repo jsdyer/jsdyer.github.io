@@ -2,17 +2,46 @@
 (() => {
   const list = document.getElementById('example-questions');
   const more = document.getElementById('more-questions');
-  const items = [...list.children];
-  let start = (Math.floor(Date.now() / 86400000) * 4) % items.length;
+  const pools = JSON.parse(document.getElementById('question-pool').textContent);
+  const slots = ['answer', 'tool', 'fact', 'tool'];
+  const count = Object.values(pools).reduce((n, pool) => n + pool.length, 0);
+  let day = Math.floor(Date.now() / 86400000);
   function show() {
-    const ordered = items.slice(start).concat(items.slice(0, start));
-    ordered.forEach((item, i) => { item.hidden = i >= 4; });
-    list.replaceChildren(...ordered);
+    const used = new Set();
+    const cards = [];
+    const offsets = {answer: day, tool: day * 2, fact: day};
+    for (const slot of slots) {
+      // Fall back to another collection when a pool is small or two
+      // different questions share the same destination.
+      for (const kind of new Set([slot, ...Object.keys(pools)])) {
+        const pool = pools[kind];
+        let item;
+        for (let n = 0; n < pool.length; n++) {
+          const candidate = pool[offsets[kind]++ % pool.length];
+          if (!used.has(candidate[0])) { item = candidate; break; }
+        }
+        if (!item) continue;
+        const [url, label, title] = item;
+        used.add(url);
+        const card = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = url;
+        const source = document.createElement('small');
+        source.textContent = label;
+        const question = document.createElement('strong');
+        question.textContent = title;
+        link.append(source, question);
+        card.append(link);
+        cards.push(card);
+        break;
+      }
+    }
+    list.replaceChildren(...cards);
   }
-  if (items.length > 4) {
+  if (count > slots.length) {
     show();
     more.hidden = false;
-    more.addEventListener('click', () => { start = (start + 4) % items.length; show(); });
+    more.addEventListener('click', () => { day++; show(); });
   }
   // A fragment can arrive before the collapsed terminal example is opened.
   function reveal() {

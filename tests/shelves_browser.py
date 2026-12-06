@@ -10,12 +10,36 @@ def check_shelves(browser, base):
         links = page.locator("#example-questions li:visible a")
         expect(links).to_have_count(4)
         first = links.all_text_contents()
+        kinds = links.locator("small").all_text_contents()
+        assert sum(label.startswith("Open tool") for label in kinds) == 2
+        assert any(label.startswith("Read answer") for label in kinds)
+        assert any(label.startswith("Read fact") for label in kinds)
+        assert len(set(links.evaluate_all("(rows) => rows.map(a => a.href)"))) == 4
         page.locator("#more-questions").click()
         expect(links).to_have_count(4)
         assert first != links.all_text_contents()
+        pool = page.locator("#question-pool").evaluate("node => JSON.parse(node.textContent)")
+        total = sum(len(rows) for rows in pool.values())
+        expect(page.locator('#homelab a[href="/facts/questions/"]')).to_contain_text(str(total))
+        # A complete rotation should be reachable even when pool sizes differ.
+        turns = max(len(pool["answer"]), len(pool["fact"]), (len(pool["tool"]) + 1) // 2)
+        seen = page.evaluate("""turns => {
+          const titles = new Set();
+          for (let i = 0; i < turns; i++) {
+            const links = [...document.querySelectorAll('#example-questions li a')];
+            if (new Set(links.map(a => a.href)).size !== 4) throw Error('Repeated destination');
+            links.forEach(a => titles.add(a.querySelector('strong').textContent));
+            document.querySelector('#more-questions').click();
+          }
+          return [...titles];
+        }""", turns)
+        assert set(seen) == {row[2] for rows in pool.values() for row in rows}
         for mode in ("light", "dark", "classic"):
             page.locator(f'.mode-picker button[value="{mode}"]').click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(base + "/facts/questions/")
+        expect(page.locator(".reader-question")).to_have_count(total)
+        expect(page.locator(".tool-question")).to_have_count(len(pool["tool"]))
         page.goto(base + "/v2/orbit/#run")
         expect(page.locator("#run pre")).to_be_visible()
         expect(page.locator(".latest-stories article")).to_have_count(2)

@@ -376,15 +376,15 @@ def topic_description(slug, rows):
     return TOPIC_DESCRIPTIONS.get(slug, f"Explore {rows[0]['topic'].lower()} through the records.")
 
 
-def reader_questions(bank, answers=()):
+def reader_questions(bank, answers=(), examples=()):
     rows = [r for r in bank if r.get("prompt")]
     priority = {slug: i for i, slug in enumerate(SPOTLIGHT)}
     rows.sort(key=lambda r: (priority.get(r["topicSlug"], len(priority)), r["topic"]))
     head = section_head("Questions worth asking",
-                        "Pick a question for a short answer. Open the full explanation to try an example, explore the tool or check the original source.",
+                        "Expand a question for a short answer and its sources. Questions marked “Open tool” take you straight to the records so you can investigate.",
                         quiz_action("/facts/quiz/", "Try the quiz"))
     cards = [questions.card(r) for r in answers]
-    groups = sorted({r['group'] for r in answers} | {questions.GROUPS.get(r['topicSlug'], 'Everyday records') for r in rows})
+    groups = sorted({r['group'] for r in (*answers, *examples)} | {questions.GROUPS.get(r['topicSlug'], 'Everyday records') for r in rows})
     filters = ''.join(f'<option>{escape(group)}</option>' for group in groups)
     for row in rows:
         owner = urlsplit(row["record"]).path.split("/")[1]
@@ -396,14 +396,20 @@ def reader_questions(bank, answers=()):
           <p>{escape(row["fact"])}</p>
           <p>{anchor(row["permalink"], "Check the evidence")} · {anchor(row["record"], "Explore the record")}</p>
           </details>''')
+    cards.extend(questions.exploration_card(row) for row in examples)
     return head + f'''<div class="wrap content">
         <div class="list-top"><p id="fact-count" role="status">{len(cards)} questions</p>
           <div data-fact-search="questions" hidden><label for="fact-search">Find a question or tool</label>
             <input type="search" id="fact-search" placeholder="Try citizenship, tuition, tides or donations">
             <label for="question-group">Browse by subject</label>
             <select id="question-group"><option value="">All questions</option>{filters}</select></div></div>
-        <p class="question-tips"><a href="/facts/questions/?try=1" id="try-questions" hidden>Show only the {sum(bool(r.get("model")) for r in answers)} interactive examples</a></p>
-        <p id="fact-empty" hidden>No matching questions. Try a shorter search or choose all subjects.</p>
+        <nav class="question-tips" aria-label="Question type" hidden>
+          <a href="/facts/questions/" data-kind="all">All questions ({len(cards)})</a>
+          <a href="/facts/questions/?answers=1" data-kind="answers">Read answers ({len(rows)+len(answers)})</a>
+          <a href="/facts/questions/?explore=1" data-kind="explore">Explore tools ({len(examples)})</a>
+          <a href="/facts/questions/?try=1" data-kind="try" id="try-questions">Interactive examples ({sum(bool(r.get("model")) for r in answers)})</a>
+        </nav>
+        <p id="fact-empty" hidden>No matching questions. Try a shorter search, another subject or all questions.</p>
         <div class="fact-list reader-list">{"".join(cards)}</div>
         <p>{anchor("/facts/", "Browse all facts")} · {anchor("/ask/", "Ask the Record")}</p><details class="data-credit"><summary>Source credits and licences</summary>{shared_credits({r["topicSlug"] for r in rows})}</details></div>'''
 
@@ -557,9 +563,11 @@ def write_fact_pages(stage, root):
         (directory / "index.html").write_text(page, encoding="utf-8")
 
     catalogue = root / "data/tools.json"
-    answers = questions.load(root, json.loads(catalogue.read_text()) if catalogue.exists() else [])
-    if answers or any(row.get("prompt") for row in bank):
-        write("questions", "Questions worth asking · CoolCode", "Can you buy Canadian citizenship? Who measures tides? Explore everyday questions with short answers, interactive examples and original sources.", reader_questions(bank, answers))
+    tools = json.loads(catalogue.read_text()) if catalogue.exists() else []
+    answers = questions.load(root, tools)
+    examples = questions.explorations(root, tools)
+    if answers or examples or any(row.get("prompt") for row in bank):
+        write("questions", "Questions worth asking · CoolCode", "Can you buy Canadian citizenship? Who measures tides? Explore everyday questions with short answers, interactive examples and original sources.", reader_questions(bank, answers, examples))
     for row in answers:
         write("questions/" + row["slug"], row["title"] + " · CoolCode", row["answer"][0], questions.page(row, answers))
     lead = next((row for row in bank if row["id"] == "keepers-work"), bank[0])

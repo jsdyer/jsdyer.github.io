@@ -48,6 +48,20 @@ def check_facts(browser, base):
             r["record"] for r in bank if r["id"] == "party-contributions-pooled"))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
+        page.locator("#fact-search").fill("Hamilton bike")
+        page.locator('[data-kind="explore"]').click()
+        expect(page.locator(".reader-question:visible")).to_have_count(1)
+        expect(page.locator(".tool-question:visible")).to_have_attribute("href", "/dockdiary/cities/hamilton/")
+        assert "Hamilton" not in page.url
+        page.locator('[data-kind="answers"]').click()
+        expect(page.locator("#fact-empty")).to_be_visible()
+        page.go_back()
+        expect(page.locator(".tool-question:visible")).to_have_count(1)
+        page.locator("#fact-search").fill("")
+        page.locator("#question-group").select_option("Maps and movement")
+        expect(page.locator('a[href="/roadpulse/ontario/"].tool-question')).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
         page.goto(base + "/facts/questions/?try=1")
         expect(page.locator(".reader-question:visible")).to_have_count(7)
         page.locator("#fact-search").fill("tuition")
@@ -144,6 +158,8 @@ def check_facts(browser, base):
         expect(item).to_contain_text(row["fact"])
         assert row["source"] in item.locator("a").evaluate_all("(links) => links.map(a => a.href)")
         assert row["record"] in item.locator("a").evaluate_all("(links) => links.map(a => a.href)")
+        page.goto(base + "/facts/questions/")
+        expect(page.locator('.tool-question[href="/dockdiary/cities/hamilton/"]')).to_be_visible()
         page.goto(base + "/facts/quiz/")
         expect(page.locator('noscript a[href*="/facts/"]').first).to_be_visible()
     finally:

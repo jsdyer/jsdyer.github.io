@@ -2,7 +2,7 @@
 from html import escape as h
 import json
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 BASE = "/facts/questions/"
 TOPICS = {
@@ -68,6 +68,48 @@ def load(root, tools):
         r["names"] = [names[k] for k in r["tools"]]
         r["href"] = BASE + slug + "/"
     return rows
+
+
+# Match tool examples to the same subjects used for explanations and facts.
+TOOL_SUBJECTS = {
+    "Costs, education and careers": "researchgrants registrationcheck maplelabel trademarktrail carehomeatlas sunshineledger researchledger businessbench tuitiontrail",
+    "Immigration and citizenship": "lmiatrail",
+    "Internet and infrastructure": "ghostlinks distropilot openseed fedifootprint packagepulse routearchaeologist atlas-canada govtrackercensus exploitgraveyard malwarelineage tariffxray gearautopsy gridpulse canadaanalytics lastmilepercentile dnslens drivecohort spectrum-explorer protocol-cabinet composediff onionpulse telecompulse",
+    "Space, weather and the ground": "cratershelf quakeecho satpasses weatherarchive planetpapers nightfinder",
+    "Maps and movement": "pipepulse depotfinder terminalpulse borderpulse sameflight bridgeledger lastrefill dockdiary roadpulse trailglass strangeskies",
+    "How statistics work": "respiratoryseasons violationsheet archive-shelf",
+    "Nature and local history": "beachsheet pollutantledger saraatlas spillledger toxic-ground salmonlines campcalendar shopfrontdiary oldnews-oddities halifaxtimelens",
+}
+
+
+def explorations(root, tools):
+    path = root / "data/preview-questions.json"
+    if not path.exists():
+        return []
+    by_id = {t["id"]: t for t in tools}
+    subjects = {key: group for group, keys in TOOL_SUBJECTS.items() for key in keys.split()}
+    rows = []
+    seen = set()
+    for key, route, title in json.loads(path.read_text()):
+        tool = by_id[key]
+        paths = {item["path"] for item in tool.get("use_cases", [])}
+        if tool.get("result_directory"):
+            paths.add(tool["result_directory"]["path"])
+        if route not in paths or not title.strip() or title.casefold() in seen:
+            raise ValueError(f"Check featured question for {key}: {route}")
+        seen.add(title.casefold())
+        rows.append(dict(owner=key, name=tool.get("brand_name", tool["title"]),
+                         title=title, href=urljoin(tool["url"], route),
+                         group=subjects.get(key, "Everyday records")))
+    return rows
+
+
+def exploration_card(row):
+    return f'''<a class="reader-question tool-question" href="{h(row['href'])}" data-fact-card
+        data-group="{h(row['group'])}" data-terms="{h(row['group']+' '+row['owner'])}">
+        <span class="reader-label"><span class="finder-preview" aria-hidden="true" data-finder-kind="record"
+          data-finder-tool="{h(row['owner'])}"></span>{h(row['name'])}</span>
+        <span>{h(row['title'])} <small class="tool-label">Open tool →</small></span></a>'''
 
 
 def link(url, label):

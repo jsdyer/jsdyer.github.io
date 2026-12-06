@@ -113,14 +113,19 @@ function setUpSearch(search) {
   const group = byId('question-group');
   const params = new URLSearchParams(location.search);
   if (group && params.has('tool')) input.value = params.get('tool');
-  const tryOnly = group && params.get('try') === '1';
-  const toggle = byId('try-questions');
-  if (toggle) {
-    toggle.hidden = false;
-    if (tryOnly) {
-      toggle.href = '/facts/questions/';
-      toggle.textContent = 'Show all questions';
+  const kinds = document.querySelector('.question-tips');
+  let selected = 'all';
+  function selectKind() {
+    const query = new URLSearchParams(location.search);
+    selected = ['try', 'explore', 'answers'].find(key => query.get(key) === '1') || 'all';
+    for (const link of kinds.querySelectorAll('a')) {
+      if (link.dataset.kind === selected) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+      const url = new URL(link.href);
+      if (params.has('tool')) url.searchParams.set('tool', params.get('tool'));
+      link.href = url.href;
     }
+    filter();
   }
   const cards = Array.from(document.querySelectorAll('[data-fact-card]'), node => ({
     node, text: normalise(node.textContent + ' ' + (node.dataset.terms || '')),
@@ -129,7 +134,10 @@ function setUpSearch(search) {
     const words = normalise(input.value).trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     for (const {node, text} of cards) {
-      node.hidden = Boolean(tryOnly && !node.querySelector('.try-label')) || Boolean(group?.value && node.dataset.group !== group.value) || !words.every(word => text.includes(word) ||
+      const tool = node.matches('.tool-question');
+      const wrongKind = kinds && ((selected === 'try' && !node.querySelector('.try-label')) ||
+        (selected === 'explore' && !tool) || (selected === 'answers' && tool));
+      node.hidden = Boolean(wrongKind) || Boolean(group?.value && node.dataset.group !== group.value) || !words.every(word => text.includes(word) ||
         (search.dataset.factSearch === 'questions' && word.length > 4 && word.endsWith('s') && text.includes(word.slice(0,-1))));
       if (!node.hidden) visible++;
     }
@@ -178,6 +186,20 @@ function setUpSearch(search) {
   window.addEventListener('hashchange', openLinkedFact);
   openLinkedFact();
   search.hidden = false;
+  if (kinds) {
+    kinds.hidden = false;
+    // Keep the reader's text and subject in place when switching types.
+    // Only the public category goes into history, never a typed search.
+    kinds.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (location.href !== link.href) history.pushState(null, '', link.href);
+      selectKind();
+    });
+    window.addEventListener('popstate', selectKind);
+    selectKind();
+  }
   group?.addEventListener('change', filter);
   input.addEventListener('input', filter);
   filter();

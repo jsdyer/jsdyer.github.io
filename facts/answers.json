@@ -1256,5 +1256,155 @@
         "/chirproom/#three-sites"
       ]
     ]
+  },
+  {
+    "slug": "nunavut-electricity-jump",
+    "title": "Did Nunavut suddenly need twice as much electricity?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "gridpulse"
+    ],
+    "answer": [
+      "The records show a jump in reported generation by industry. Utility generation barely moved when we compared the same autumn month a year apart. The totals alone cannot tell us how much power households used.",
+      "Reported generation rose from 14,686 MWh in September 2024 to 30,670 MWh in October. To allow for the change of season, compare October 2023 with October 2024. Utilities went from 16,158 to 16,247 MWh. Other industries went from just 7 to 14,423 MWh. That accounts for over 99% of the October-to-October increase.",
+      "An industrial producer can be a mine running its own generators. The survey does not name individual sites. A sudden jump could reflect a change in reporting or actual production. The table cannot establish that a new plant opened.",
+      "There is another reason to check the series carefully. In the November 2026 monthly release, the 2025 figures add to 384,075 MWh. The separate preliminary annual figure is 590,226 MWh. Keep comparisons within one series and check for revisions."
+    ],
+    "sources": [
+      [
+        "Statistics Canada monthly generation by producer and source",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510001501"
+      ],
+      [
+        "Separate annual generation survey",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510002001"
+      ]
+    ],
+    "explore": [
+      [
+        "See utility and industrial output side by side",
+        "/gridpulse/records/nunavut/#shift"
+      ],
+      [
+        "Chart industrial generation",
+        "/gridpulse/?series=nu&source=producers&metric=2#calculator"
+      ]
+    ],
+    "aliases": [
+      "Nunavut power doubled",
+      "October 2024 jump"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "nwt-electricity-drop",
+    "title": "Why did Northwest Territories electricity generation fall by half?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "gridpulse"
+    ],
+    "answer": [
+      "Almost all the decline came from industrial generators. Between September 2025 and September 2026, their reported output fell from 26,534 to 1,686 MWh. Utility generation fell much less, from 24,017 to 23,412 MWh.",
+      "Together these changes took the territory from 50,551 to 25,098 MWh. Industry explains 24,848 of the 25,453 MWh drop, roughly 98%. Hydro actually rose by 1,203 MWh. Fuel-powered generation fell by 25,304 MWh.",
+      "The timing fits changes at two diamond mines. Diavik finished production in March 2026. Ekati moved into care and maintenance later that year. Industrial generation fell in spring and again in late summer. These events are plausible contributors, but the territory-wide figures cannot assign an amount to either mine.",
+      "Try changing the measurement from other industries to utilities. The difference between those charts shows why the total is a poor guide to what happened in homes."
+    ],
+    "sources": [
+      [
+        "Statistics Canada monthly generation by producer and source",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510001501"
+      ],
+      [
+        "Rio Tinto on final production at Diavik",
+        "https://www.riotinto.com/news/releases/2026/rio-tintos-diavik-diamond-mine-delivers-its-final-production"
+      ],
+      [
+        "Northwest Territories government on Ekati",
+        "https://www.gov.nt.ca/en/newsroom/gnwt-assumes-responsibility-ekati-mine-company-enters-receivership"
+      ]
+    ],
+    "explore": [
+      [
+        "Follow the two drops in the monthly figures",
+        "/gridpulse/records/northwest-territories/#shift"
+      ],
+      [
+        "Switch between industry and utilities",
+        "/gridpulse/?series=nt&source=producers&metric=2#calculator"
+      ]
+    ],
+    "aliases": [
+      "NWT electricity down",
+      "diamond mines power"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "canada-electricity-change",
+    "title": "Which province added the most electricity to Canada’s total?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "gridpulse"
+    ],
+    "answer": [
+      "It depends on how far back you look. Manitoba had the largest year-over-year increase in September 2026. British Columbia led when we compared the 12 months ending that September with the previous 12 months.",
+      "Canada generated 47.90 TWh in September 2026, up 7.8% from September 2025. Manitoba alone added about 1.34 TWh. Across the country, hydro rose 2.73 TWh, equivalent to about 79% of the national net increase. Province and generation type describe the same electricity from two angles, so adding these increases would count some output twice.",
+      "Over the full 12 months Canada generated 642.12 TWh, up 2.7%. BC added 9.71 TWh. Comparing longer periods helps show whether a striking month holds up across seasons.",
+      "One terawatt hour equals one million megawatt hours. The comparison ranks changes in energy produced. Trade, losses and industrial generation for local use all affect how much power reaches customers. The linked guide updates with new releases."
+    ],
+    "sources": [
+      [
+        "Statistics Canada monthly generation by producer and source",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2510001501"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare the latest month and 12 months",
+        "/gridpulse/records/canada/"
+      ]
+    ],
+    "aliases": [
+      "Canadian electricity mix",
+      "hydro share"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "scotty-fossil-neighbours",
+    "title": "What else turned up at Scotty the T. rex’s fossil site?",
+    "group": "Nature and local history",
+    "tools": [
+      "fossilneighbours"
+    ],
+    "answer": [
+      "Triceratops appears in the same Saskatchewan fossil collection as the famous Tyrannosaurus rex. So do plants and freshwater mussels. Those less famous finds give you clues about the surrounding landscape.",
+      "Scotty is the nickname of an individual skeleton found near Eastend. Open the collection and follow Triceratops to see other places where researchers recorded it.",
+      "A collection can combine material deposited at different times. Finding both dinosaurs in one collection cannot establish that these particular animals met, fought or even lived at exactly the same time."
+    ],
+    "sources": [
+      [
+        "Royal Saskatchewan Museum on Scotty",
+        "https://royalsaskmuseum.ca/visit/exhibits/scotty-the-trex"
+      ],
+      [
+        "Paleobiology Database occurrences in collection 54105",
+        "https://paleobiodb.org/data1.2/occs/list.json?coll_id=54105"
+      ]
+    ],
+    "explore": [
+      [
+        "Explore Scotty’s collection",
+        "/fossilneighbours/records/famous/t-rex/"
+      ],
+      [
+        "Browse familiar Canadian fossils",
+        "/fossilneighbours/records/famous/"
+      ]
+    ],
+    "aliases": [
+      "Scotty T Rex Triceratops"
+    ],
+    "reviewed": "December 6, 2026"
   }
 ]
