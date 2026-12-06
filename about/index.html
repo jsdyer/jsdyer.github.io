@@ -10,20 +10,33 @@
   <meta property="og:description" content="Who builds CoolCode’s free Canadian tools, where the figures come from and how your searches are handled.">
   <meta property="og:type" content="website"><meta property="og:url" content="https://coolcode.ca/about/">
   <link rel="icon" href="/favicon.svg">
+  <meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#132d32">
   <link rel="stylesheet" href="/assets/desk.css">
+  <link rel="stylesheet" href="/assets/about.css">
   <script type="module" src="./diagnostics.mjs"></script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://coolcode.ca/about/#page","url":"https://coolcode.ca/about/","name":"About CoolCode.ca","isPartOf":{"@id":"https://coolcode.ca/#website","@type":"WebSite","name":"CoolCode","url":"https://coolcode.ca/"},"author":{"@type":"Person","@id":"https://coolcode.ca/about/#jeffrey-dyer","name":"Jeffrey Dyer"},"inLanguage":"en-CA"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","@id":"https://coolcode.ca/about/#page","url":"https://coolcode.ca/about/","name":"About CoolCode.ca","isPartOf":{"@id":"https://coolcode.ca/#website","@type":"WebSite","name":"CoolCode","url":"https://coolcode.ca/"},"author":{"@type":"Person","@id":"https://coolcode.ca/about/#jeffrey-dyer","name":"Jeffrey Dyer","url":"https://coolcode.ca/about/#jeffrey-dyer"},"inLanguage":"en-CA"}</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="bar"><a href="/" class="brand">CoolCode.ca</a><a href="/field-notes/">Field Notes</a></div></header>
+  <header><div class="bar"><a href="/" class="brand"><img src="/favicon.svg" width="34" height="34" alt="">CoolCode.ca</a><nav aria-label="Site"><a href="/#workbench">Tools</a><a href="/field-notes/">Field Notes</a><a href="/report/">Report a problem</a></nav></div></header>
   <main id="main">
-    <h1>About CoolCode.ca</h1>
-    <p id="jeffrey-dyer">I’m Jeffrey Dyer, an independent Canadian developer. CoolCode grew out of questions about places I know in British Columbia and Nova Scotia. Which Halifax ferry can I catch? How far ahead do people book a campsite? You should be able to get an answer, see where it came from and get on with your day.</p>
-    <p>For a local example, see <a href="/field-notes/checking-langley-permits/">how I checked a Willoughby development application</a> against the Township’s original record. You can also <a href="/#workbench">search the tool catalogue</a>.</p>
+    <div class="intro">
+      <div>
+        <p class="label">An independent Canadian project</p>
+        <h1>About CoolCode.ca</h1>
+        <p id="jeffrey-dyer">I’m Jeffrey Dyer. I build free tools that let you explore public records, check a number or answer a local question without having to download a spreadsheet.</p>
+        <p>Many of the questions start in British Columbia and Nova Scotia. What’s going up on that corner in Langley? Which Halifax ferry can I catch? How have rental costs changed on each coast?</p>
+        <a class="primary" href="/#workbench">Find a tool →</a> <a href="#contact">Get in touch</a>
+      </div>
+      <figure><a href="/inflation-basket/?rentA=v41692932&amp;rentB=v41692860&amp;rentFrom=2015-01&amp;rentTo=2026-10#rental-inflation"><img width="720" height="450" src="/assets/visual-data-tools/rental-inflation.webp" alt="Between January 2015 and October 2026, the rented accommodation index rose 66.3% in Halifax and 43.8% in Vancouver."><span>Try the comparison with your own cities →</span></a></figure>
+    </div>
+    <nav class="jump" aria-label="On this page"><a href="#our-commitments">My commitments</a><a href="#sources">Sources and dates</a><a href="#site-statistics">Privacy and counts</a><a href="#your-community">Contribute a collection</a><a href="#games">Games</a></nav>
     <section id="our-commitments">
+      <p class="label">Using CoolCode</p>
       <h2>What you can count on</h2>
-      <p>This is my commitment against enshittification. A tool that’s useful to you today should stay useful as the site grows.</p>
+      <p>You can use CoolCode without signing up or sitting through an ad. As the site grows, these are the promises I want you to hold me to.</p>
       <ul>
         <li><strong>Keep public tools free and open.</strong> Existing free features stay free to use without a CoolCode account.</li>
         <li><strong>Keep money out of results.</strong> No ads, sponsored rankings or paid spots in the directories.</li>
@@ -33,23 +46,36 @@
       </ul>
       <p>If a tool falls short of a commitment, <a href="/report/">tell me which tool and what happened</a>.</p>
     </section>
-    <section>
+    <section id="sources">
+      <p class="label">Follow a record</p>
       <h2>Where the figures come from</h2>
-      <p>The <a href="/datasets/">dataset directory</a> explains what each tool measures. Look for source coverage, the date the underlying figures describe, and the last time CoolCode checked them. A fresh check can still return the same edition. For example, <a href="/planetpapers/records/planets/kepler-1869-b/">Kepler-1869 b’s record</a> links its reported measurements to the NASA Exoplanet Archive. The <a href="/gamblingregulatorwatch/regulators/tobique/">Tobique licence register guide</a> takes you from a dated listing back to the regulator. You can also <a href="/field-notes/reading-the-tools/">read worked examples</a> or <a href="https://github.com/jsdyer/jsdyer.github.io">inspect the catalogue source</a>.</p>
+      <p>Each tool links to its sources. I distinguish the period a number describes from the day I checked it. A check today might still find last year’s figures. If a download fails, a tool may keep its last verified copy.</p>
+      <div class="examples">
+        <a href="/field-notes/checking-langley-permits/"><strong>Check a building permit</strong>Follow a Willoughby development application back to the Township of Langley.</a>
+        <a href="/planetpapers/records/planets/kepler-1869-b/"><strong>Trace a planet measurement</strong>See which papers reported values for Kepler-1869 b in NASA’s archive.</a>
+        <a href="/gamblingregulatorwatch/regulators/tobique/"><strong>Check a licence listing</strong>Compare a dated entry with the regulator’s own register.</a>
+      </div>
+      <nav aria-label="Sources"><a href="/datasets/">Dataset directory</a><a href="/updates/">Tool and source dates</a><a href="/field-notes/reading-the-tools/">Worked examples</a><a href="https://github.com/jsdyer/jsdyer.github.io">Site code on GitHub</a></nav>
     </section>
-    <section id="your-community">
-      <h2>Bring a local collection to CoolCode</h2>
-      <p>Do you work with records at a city, library, archive, government office or community organization? I’d love to hear from people who can help make a collection easier to explore.</p>
-      <p>For example, could your archive help build a Vancouver version of <a href="/halifaxtimelens/">Halifax Time Lens</a> with dated street photographs and permission to show them? Could your parks team share historical booking dates without camper details so I could add your parks to <a href="/campcalendar/">Camp Calendar</a>?</p>
-      <p><a href="mailto:jeffrey@coolcode.ca?subject=A%20collection%20for%20CoolCode">Email me about your collection</a>. A catalogue link, a description of the public records or an introduction to the person who handles access and reuse would help me get started.</p>
+    <section id="contact">
+      <p class="label">Contact Jeffrey</p>
+      <h2>Found a mistake or have an idea?</h2>
+      <p><a href="/report/">Report a problem with a tool</a> or email <a href="mailto:jeffrey@coolcode.ca">jeffrey@coolcode.ca</a>. A page link and what you expected to find help me reproduce a problem. Please leave out private information.</p>
+      <h3 id="your-community">Bring a local collection to CoolCode</h3>
+      <p id="collections">I’d love to hear from libraries, museums, archives and public bodies with records that are hard to find online. Could your archive help build a Vancouver version of <a href="/halifaxtimelens/">Halifax Time Lens</a> with dated street photographs and permission to show them? Could your parks team share historical booking dates without camper details for <a href="/campcalendar/">Camp Calendar</a>?</p>
+      <p><a href="mailto:jeffrey@coolcode.ca?subject=A%20collection%20for%20CoolCode">Email me about a collection</a> or explore the <a href="/directory/">Canadian Data &amp; Community Directory</a>.</p>
     </section>
-    <section id="collections">
-      <h2>Working with libraries, museums and archives</h2>
-      <p>The <a href="/directory/">Canadian Data &amp; Community Directory</a> can help you find an archive, request a public record or connect with an open-data community.</p>
-      <p>Do you have records people can only find by asking someone at the desk? I’d like to work with libraries, museums, archives and public bodies to digitize those collections or make the catalogue searchable. Email me at <a href="mailto:jeffrey@coolcode.ca">jeffrey@coolcode.ca</a> with a collection link or an example of what visitors are trying to find.</p>
+    <section id="games">
+      <p class="label">Another project of mine</p>
+      <h2>From public records to games</h2>
+      <p>Sometimes a dataset makes a good game. On CoolCode you can <a href="/lightkeeper/">look up a lighthouse</a> and read its flash pattern. On <a href="https://funapps.ca/play/harbour-lights/">Harbour Lights</a> you watch the flashes and try to tap the rhythm back.</p>
+      <p>I keep more games on <a href="https://funapps.ca/">FunApps.ca</a>, including a shift at the counter in <a href="https://funapps.ca/games/donair-dash/">Donair Drop</a> and a trip through Canada’s national parks in <a href="https://funapps.ca/games/park-hopper/">Park Hopper</a>. It’s a separate site. The privacy information below applies to CoolCode.</p>
     </section>
     <section id="site-statistics">
+      <p class="label">Privacy on CoolCode</p>
       <h2 id="counting">What the site counts</h2>
+      <p>CoolCode counts page loads. Searches and private notes stay out of those totals. A live lookup may send what you enter to the service that answers it. Check the explanation beside the tool before you submit.</p>
+      <p><a href="#browser-errors">Optional browser diagnostics</a></p>
       <p>The counter adds one view when a participating page loads and the service receives its report. A reload can count again. Some pages omit the counter, and browsers can block it. The total cannot tell us how many people visited.</p>
       <p>On December 3, 2026 we expanded coverage and kept earlier counts. The homepage, About, directory, Field Notes, topics, datasets, results, questions, facts and quizzes share one total. Participating tools count under their tool name, including some individual record pages. Admin pages, previews, Notice Guide and Password Exposure Check stay outside the counter.</p>
       <p>Featured homepage card appearances and clicks are counted separately. The counter receives an event type, a tool name or the shared site label and, for featured cards, the experiment and lineup. It receives no search terms, file contents, full page addresses or visitor accounts. The homepage can keep a lineup assignment for the current tab.</p>
@@ -68,6 +94,7 @@
       <noscript><p>Optional browser diagnostics require JavaScript.</p></noscript>
       <p>To report something directly, use the <a href="/report/">problem report form</a>. Include what you expected and leave out sensitive information.</p>
     </section>
+    <footer><a href="/#workbench">Browse CoolCode</a><a href="#main">Back to top ↑</a></footer>
   </main>
 </body>
 </html>

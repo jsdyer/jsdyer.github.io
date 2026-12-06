@@ -283,3 +283,17 @@ For search titles, app/dataset JSON-LD and worked examples, follow
 download may register a `dataset` entry containing `title` and `section` only;
 the dataset directory then links to that page's source/download section. If a
 single local download is provided, include both `file` and `format`.
+
+### Direct links from catalogue search
+
+The two homepage search fields reuse the visible tool and worked-example links.
+For a useful landing page, add its stable relative path and a descriptive title
+to the owning tool’s `use_cases` in `data/tools.json`. Check the page, canonical
+URL, filters and source links before including it. The build adds the URL to the
+page sitemap. Search matches words in titles and paths locally and shows up to
+four direct links. The full tool list remains usable without JavaScript.
+
+The About page lives in `about/index.html` and `assets/about.css`. Preserve its
+section IDs when editing, especially the commitments, counting and diagnostics
+links used across tools. FunApps links are ordinary outbound links. Keep game
+assets and scripts on the destination site and verify any new game link there.

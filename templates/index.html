@@ -22,10 +22,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="/field-notes/feed.xml">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/coolcode.css?v=9">
+  <link rel="stylesheet" href="assets/coolcode.css?v=10">
   <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script>
   <script src="assets/featured.js" defer></script>
-  <script src="assets/tool-index.js?v=2" defer></script>
+  <script src="assets/tool-index.js?v=3" defer></script>
   <link rel="stylesheet" href="/assets/christmas-strip.css">
   <script defer src="/assets/christmas-season.js"></script>
 </head>
@@ -40,6 +40,7 @@
         <a href="/facts/">Interesting facts</a>
         <a href="/field-notes/">Field Notes</a>
         <a href="/directory/">Community directory</a>
+        <a href="/about/">About</a>
         <a class="external" href="https://github.com/jsdyer">GitHub <span aria-hidden="true">↗</span></a>
         <button class="theme" id="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">◐</button>
       </nav>
@@ -49,13 +50,14 @@
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div>
-          <p class="byline"><span aria-hidden="true"></span>By Jeffrey Dyer {{LAST_UPDATE}}</p>
+          <p class="byline"><span aria-hidden="true"></span>By <a href="/about/">Jeffrey Dyer</a> {{LAST_UPDATE}}</p>
           <h1 id="hero-title">Canadian data tools<br><em>and calculators.</em></h1>
           <p class="intro">Search {{TOOL_TOTAL}} tools. Look up a local record, compare costs or explore an astronomical discovery. Each tool explains where its figures come from.</p>
           <p data-coolcode-commitments>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
           <form class="hero-search" id="hero-search-form" role="search" aria-label="Search the catalogue" hidden>
             <label for="hero-search">Find a tool</label>
-            <div><input type="search" id="hero-search" autocomplete="off" placeholder="Try tuition, mortgages or business counts"><button type="submit">Search tools</button></div>
+            <div><input type="search" id="hero-search" aria-controls="hero-pages" autocomplete="off" placeholder="Try vehicle fees or baby names"><button type="submit">Search tools</button></div>
+            <nav class="direct-pages" id="hero-pages" aria-label="Matching pages" aria-live="polite" hidden></nav>
           </form>
           <noscript><p><a href="#workbench">Browse the full tool catalogue</a></p></noscript>
           <nav class="start-examples" aria-label="Explore tools and worked examples">
@@ -68,6 +70,9 @@
           <details class="topic-disclosure"><summary>Browse by topic</summary>
           <nav class="task-topics" aria-label="Browse by task">
             <a href="/topics/">All topic guides</a>
+            <a href="/movebench/vehicle-fees.html">Vehicle registration renewal fees</a>
+            <a href="/census-lens/2026-release-calendar.html">2026 Census release calendar</a>
+            <a href="/priceatlas/nunavut-food-price-survey/">Nunavut grocery prices</a>
             <a href="/topics/christmas-in-canada/">Christmas in Canada</a>
             <a href="/connections/">Public data connections</a> <a href="/ask/">Ask the Record</a>
             <a href="/results/">Data results and worked examples</a>
@@ -97,7 +102,9 @@
             <div class="chin" aria-hidden="true"><span>COOLCODE / CRT</span><i></i><b></b></div>
           </div>
           <div class="stand" aria-hidden="true"></div>
-          <figcaption>Tape Index <span>/</span> installable Linux tool</figcaption>
+          <figcaption>Tape Index <span>/</span> installable Linux tool
+            <a class="arcade-link" href="https://funapps.ca/"><b aria-hidden="true">✚</b> Canadian games on FunApps.ca ↗</a>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -123,6 +130,7 @@
             <button type="button" data-access-filter="browser" aria-pressed="false">Use in browser</button>
             <button type="button" data-access-filter="install" aria-pressed="false">Install yourself</button>
           </div>
+          <nav class="direct-pages" id="tool-pages" aria-label="Open a matching page" hidden></nav>
           <p id="tool-count" role="status" aria-live="polite"></p>
         </form>
         <p class="tool-empty" id="tool-empty" hidden>No tools matched. Try a shorter search or clear the filter.</p>
@@ -163,6 +171,13 @@
         </div>
       </div>
     </section>
+    <aside class="play-break" aria-label="Games on FunApps.ca">
+      <div class="wrap">
+        <div><h2><a href="https://funapps.ca/">Games on FunApps.ca ↗</a></h2>
+        <p>Try matching a lighthouse signal, run a donair counter or take a trip through Canada’s national parks. I keep these games on my other site.</p></div>
+        <nav aria-label="Choose a FunApps game"><a href="https://funapps.ca/play/harbour-lights/">Harbour Lights</a><a href="https://funapps.ca/games/donair-dash/">Donair Drop</a><a href="https://funapps.ca/games/park-hopper/">Park Hopper</a></nav>
+      </div>
+    </aside>
     <section class="run" id="run" aria-labelledby="run-heading">
       <div class="wrap run-inner" id="get-started">
         <div><h2 id="run-heading">Try an installable tool.</h2><p>Start with Vhost Logbook. Run these commands on your Apache server with PHP CLI. Use the path to a readable access log for your virtual host.</p></div>
@@ -175,7 +190,7 @@ php tools/logbook/logbook.php /var/log/apache2/access.log</code></pre>
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><a class="foot-brand" href="#top">CoolCode.ca</a><a href="/about/">About CoolCode</a><a href="/datasets/">Download datasets</a><a href="/directory/">Canadian Data &amp; Community Directory</a><a href="/report/">Report a problem</a><a href="/admin/">Site admin</a><a href="https://www.gnu.org/philosophy/free-sw.html">GNU free software philosophy <span aria-hidden="true">↗</span></a><a href="https://github.com/jsdyer/jsdyer.github.io">Site source <span aria-hidden="true">↗</span></a></div></footer>
+  <footer><div class="wrap footer-inner"><a class="foot-brand" href="#top">CoolCode.ca</a><a href="/about/">About CoolCode</a><a href="https://funapps.ca/">FunApps.ca games ↗</a><a href="/datasets/">Download datasets</a><a href="/directory/">Canadian Data &amp; Community Directory</a><a href="/report/">Report a problem</a><a href="/admin/">Site admin</a><a href="https://www.gnu.org/philosophy/free-sw.html">GNU free software philosophy <span aria-hidden="true">↗</span></a><a href="https://github.com/jsdyer/jsdyer.github.io">Site source <span aria-hidden="true">↗</span></a></div></footer>
   <script>
     const themeButton = document.getElementById('theme');
     function setTheme(theme) {

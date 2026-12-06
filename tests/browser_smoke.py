@@ -102,6 +102,10 @@ def main():
             assert dates.locator("#ix-ledger").is_visible()
             assert dates.evaluate("document.documentElement.scrollWidth <= innerWidth")
             dates.context.close()
+            plain.goto(url + "/about/#our-commitments")
+            assert plain.locator("#our-commitments").is_visible()
+            assert plain.locator('#games a[href="https://funapps.ca/"]').is_visible()
+            assert plain.evaluate("document.documentElement.scrollWidth <= innerWidth")
             plain.context.close()
             page = browser.new_page(viewport={"width": 1440, "height": 1000})
             errors = []
@@ -111,6 +115,20 @@ def main():
             assert page.locator('#tool-count').inner_text() == f'{len(tools)} tools available'
             assert page.locator('#browser-tools [data-access="install"]').count() == 0
             assert page.locator('#install [data-access="browser"]').count() == 0
+            for term, path in [
+                ('vehicle fees', '/movebench/vehicle-fees.html'),
+                ('Nunavut food prices', '/priceatlas/nunavut-food-price-survey/'),
+                ('Kepler 1869b', '/planetpapers/records/planets/kepler-1869-b/'),
+                ('IT-04', '/paygrid/it-04/'),
+                ('DOCX MIME type', '/mimecabinet/docx-mime-type/'),
+            ]:
+                page.fill('#hero-search', term)
+                assert page.locator('#hero-pages a').first.get_attribute('href').endswith(path)
+                page.press('#hero-search', 'Enter')
+                assert page.locator('#tool-pages a').first.get_attribute('href').endswith(path)
+                assert page.locator('#hero-pages').is_hidden()
+                page.click('#clear-tools')
+                assert page.locator('#tool-pages').is_hidden()
             storm = page.locator('[data-tool-id="stormtracks"]')
             summary = storm.locator("summary")
             assert storm.locator(".tool-source").is_visible()
@@ -199,6 +217,16 @@ def main():
             for tool in tools:
                 if tool["hosting"] == "local":
                     assert page.goto(url + tool["url"]).status == 200
+            # Search text must travel in the fragment, never in a request query.
+            guide = browser.new_page(viewport={"width": 320, "height": 800})
+            guide.route("**/langleychanges/**", lambda route: route.fulfill(content_type="text/html", body="Search"))
+            for kind in ('find-permit', 'find-application'):
+                guide.goto(url + '/field-notes/checking-langley-permits/')
+                guide.select_option('#record-type', kind)
+                guide.fill('#record-query', '204 ST & 80')
+                guide.press('#record-query', 'Enter')
+                guide.wait_for_url(url + '/langleychanges/#' + kind + '=204+ST+%26+80')
+            guide.close()
             check_rack_recipes(page, url)
             assert page.goto(url + "/field-notes/").status == 200
             context = browser.new_context(java_script_enabled=False)

@@ -1,19 +1,51 @@
 <!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to check Langley building permits and development applications · CoolCode</title><meta name="description" content="Find a Township of Langley building permit by address or folder number, check whether Langley City issued a permit, or look up a development application in either municipality.">
-<link rel="canonical" href="https://coolcode.ca/field-notes/checking-langley-permits/"><meta property="og:title" content="How to check Langley building permits and development applications"><meta property="og:description" content="Find a Township of Langley building permit by address or folder number, check whether Langley City issued a permit, or look up a development application in either municipality."><meta property="og:type" content="article"><meta property="article:modified_time" content="2026-12-02"><meta property="og:url" content="https://coolcode.ca/field-notes/checking-langley-permits/">
+<link rel="canonical" href="https://coolcode.ca/field-notes/checking-langley-permits/"><meta property="og:title" content="How to check Langley building permits and development applications"><meta property="og:description" content="Find a Township of Langley building permit by address or folder number, check whether Langley City issued a permit, or look up a development application in either municipality."><meta property="og:type" content="article"><meta property="article:modified_time" content="2026-12-05"><meta property="og:url" content="https://coolcode.ca/field-notes/checking-langley-permits/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="../feed.xml"><link rel="stylesheet" href="../notes.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to check Langley building permits and development applications", "description": "Find a Township of Langley building permit by address or folder number, check whether Langley City issued a permit, or look up a development application in either municipality.", "datePublished": "2026-11-24", "dateModified": "2026-12-02", "author": {"@type": "Organization", "name": "CoolCode", "url": "https://coolcode.ca/"}, "mainEntityOfPage": "https://coolcode.ca/field-notes/checking-langley-permits/"}</script><style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How to check Langley building permits and development applications", "description": "Find a Township of Langley building permit by address or folder number, check whether Langley City issued a permit, or look up a development application in either municipality.", "datePublished": "2026-11-24", "dateModified": "2026-12-05", "author": {"@type": "Organization", "name": "CoolCode", "url": "https://coolcode.ca/"}, "mainEntityOfPage": "https://coolcode.ca/field-notes/checking-langley-permits/"}</script><style>
 .permit-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem;margin:1.4rem 0 2rem}
 .permit-routes section{padding:1rem 1.1rem;border-top:3px solid #427252;background:#fbfaf2}
 .permit-routes h2{margin:0 0 .9rem;font-size:1.45rem}.permit-routes h3{font:700 1rem/1.35 var(--sans);margin:.9rem 0 .25rem}.permit-routes p{margin:0;font-size:1rem}
 .prose ol.permit-dates{padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.8rem}
 .permit-dates li{display:grid;align-content:start;border-top:3px solid #56785d;padding:.55rem 0;gap:.18rem}.permit-dates li+li{margin-top:0}
 .permit-dates time{font-weight:700;color:#254e3b}.permit-dates span{font-size:.95rem}
+.permit-find{background:#eaf0e7;padding:1.1rem;margin:1.2rem 0;border-left:4px solid #245941;font:1rem/1.5 var(--sans)}
+.permit-find label{display:block;font-weight:bold;margin:.4rem 0}
+.permit-find input,.permit-find select,.permit-find button{font:inherit;padding:.55rem;border:1px solid #536658;border-radius:.25rem;max-width:100%;color:#182d24;background:white}
+.permit-find input{width:100%;min-width:0}
+.permit-find button{background:#245941;color:white;margin:.8rem 0;cursor:pointer}
+.permit-find small{display:block}
 </style></head>
 <body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="mast-inner"><a class="wordmark" href="/"><span aria-hidden="true">&gt;_</span> CoolCode<span class="domain">.ca</span></a><nav aria-label="Site"><a href="/#workbench">Tools</a><a href="../feed.xml">RSS feed</a></nav></div></header>
-<main class="wrap" id="main"><article><header class="article-head"><a href="../">All field notes</a><h1>How to check Langley building permits and development applications</h1><time datetime="2026-11-24">24 November 2026</time> · Updated <time datetime="2026-12-02">2 December 2026</time></header><div class="prose article-body">
+<main class="wrap" id="main"><article><header class="article-head"><a href="../">All field notes</a><h1>How to check Langley building permits and development applications</h1><time datetime="2026-11-24">24 November 2026</time> · Updated <time datetime="2026-12-05">5 December 2026</time></header><div class="prose article-body">
 <p>A Langley mailing address can belong to the Township of Langley or to Langley City. Start with the municipality that handles the property, then choose the record you need.</p>
+<form class="permit-find" id="permit-find" action="/langleychanges/" hidden>
+<label for="record-type">Which records do you want to search?</label>
+<select id="record-type"><option value="find-permit">Building permits · Township only</option><option value="find-application">Development applications · Township and City</option></select>
+<label for="record-query">Street or file number</label>
+<input type="search" id="record-query" required maxlength="160" autocomplete="off" aria-describedby="record-help" placeholder="Try 204 ST or BP157625">
+<button type="submit">Search Langley Changes →</button>
+<small id="record-help">Search the saved public records. The search stays in the link and may appear in browser history. For a permit in Langley City, use the City contact below.</small>
+</form>
+<script>
+{
+  const form = document.getElementById('permit-find');
+  const kind = document.getElementById('record-type');
+  const query = document.getElementById('record-query');
+  kind.onchange = () => {
+    query.placeholder = kind.value === 'find-permit' ? 'Try 204 ST or BP157625' : 'Try Willoughby or DP100823';
+  };
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!query.value.trim()) { query.value = ''; query.reportValidity(); return; }
+    const target = new URL(form.action);
+    target.hash = new URLSearchParams([[kind.value, query.value.trim()]]);
+    location.assign(target);
+  };
+  form.hidden = false;
+}
+</script>
 <div class="permit-routes" aria-label="Permit and planning sources by municipality">
 <section><h2>Township of Langley</h2>
 <h3>Was a building permit issued?</h3><p>Look up a street or folder number in <a href="/langleychanges/#permits">CoolCode’s saved permit history</a>. Use the <a href="https://apps.tol.ca/BPActEmbed.aspx">Township’s current permit lookup</a> to check the active list directly.</p>

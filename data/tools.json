@@ -1749,7 +1749,7 @@
             "equals": true,
             "text": "Serving bundled data"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-06",
           "count_at": {
             "path": [
               "records"
@@ -1757,7 +1757,7 @@
             "measure": "length",
             "unit": "records"
           },
-          "count": 306
+          "count": 307
         }
       ],
       "cadence": "Weekly"
@@ -2442,7 +2442,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Rank salmon returns by species, subdistrict and year. Open a peak to inspect the survey, or sort a river’s seasons by estimate. Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Read the latest and preceding estimates for one river, population and measure. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
+      "note": "Rank salmon returns by species, subdistrict and year. Open a peak to inspect the survey, or sort a river’s seasons by estimate. Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Jump to the highest recorded estimate for the profile measure or open any inspected year in the full explorer. Missing estimates stay separate from reported zeroes. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
     },
     "data_date_badge": true,
     "dataset": {
@@ -2708,7 +2708,7 @@
       "cadence": "Federal weekly; Toronto daily"
     },
     "readme": {
-      "note": "Choose the federal or Toronto registry. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Each report counts once even when several subjects are named; consultant registrations are outside this index."
+      "note": "Choose the federal or Toronto registry. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each report counts once even when several subjects are named; consultant registrations are outside this index."
     },
     "sync_manifest": true,
     "task_label": "Federal and Toronto lobbying records",
@@ -3043,7 +3043,7 @@
             ],
             "unit": "notices"
           },
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count": 34484
         },
         {
@@ -3089,6 +3089,10 @@
       {
         "path": "car-seats/",
         "title": "Match a Canadian car seat recall by model and manufacture date"
+      },
+      {
+        "title": "Beauty and personal care recalls",
+        "path": "records/beauty-and-personal-care/"
       }
     ],
     "result_directory": {
@@ -3474,7 +3478,7 @@
             "builtAt"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count_at": {
             "path": [
               "count"
@@ -3495,7 +3499,7 @@
       "cadence": "Weekly federal register rebuild; memorial and plaque snapshots refreshed manually"
     },
     "readme": {
-      "note": "Search a locality or choose a theme, then open the original designation and its historical description. Theme matches describe archive wording and do not establish current abandonment, access permission or a site’s physical condition. Select British Columbia to zoom the atlas, or select Show on atlas map for Fort Langley National Historic Site. Pins represent records matched to published Parks Canada coordinates, and the map shows how many of the current results have a match. Search the separate memorials and plaques directory by community; each result identifies its own source."
+      "note": "Search a locality or choose a theme, then open the original designation and its historical description. Theme matches describe archive wording and do not establish current abandonment, access permission or a site’s physical condition. Select British Columbia to zoom the atlas, or select Show on atlas map for Fort Langley National Historic Site. Pins represent records matched to published Parks Canada coordinates, and the map shows how many of the current results have a match. Browse the separate memorials and plaques directory by community. Jump to an individual listing, open its source or search a published address on OpenStreetMap."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historic Places Search",
@@ -3507,6 +3511,10 @@
       {
         "title": "Halifax memorials and historical plaques",
         "path": "local-history/communities/halifax-nova-scotia-f42d77/"
+      },
+      {
+        "title": "Chilliwack memorials and historical plaques",
+        "path": "local-history/communities/chilliwack-british-columbia-3759ec/"
       }
     ]
   },
@@ -4004,7 +4012,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count_at": {
             "path": [
               "total"
@@ -4025,7 +4033,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions. Open a report at one of eight matched Canadian airports and expand its passenger traffic entry to see boardings and arrivals for the occurrence year. The tool matches the aerodrome identifier and leaves missing years blank. Halifax Stanfield and Vancouver also have saved summaries."
+      "note": "Choose All years and expand Matching reports by occurrence year. Select a bar to read the reports behind it. Only matching years appear. Reporting and coverage can change between years. Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions. Open a report at one of eight matched Canadian airports and expand its passenger traffic entry to see boardings and arrivals for the occurrence year. The tool matches the aerodrome identifier and leaves missing years blank. Halifax Stanfield and Vancouver also have saved summaries."
     },
     "sync_manifest": true,
     "task_label": "Aviation Occurrence Report Search",
@@ -4089,7 +4097,7 @@
       ]
     },
     "readme": {
-      "note": "Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or the map with the light already selected."
+      "note": "Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison."
     },
     "sync_manifest": true,
     "task_label": "Canadian Coastal Lights and Signals",
@@ -4111,6 +4119,14 @@
       {
         "path": "play/",
         "title": "Play Harbour Lights"
+      },
+      {
+        "title": "Allan Rocks light and whistle buoy N33",
+        "path": "records/pac-576-d-4/"
+      },
+      {
+        "title": "International Boundary light A",
+        "path": "records/pac-302/"
       }
     ]
   },
@@ -4627,7 +4643,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count_at": {
             "path": [
               "products"
@@ -4654,7 +4670,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Look up a staple such as eggs, butter or coffee in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only; For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
+      "note": "Look up a staple such as eggs, butter or coffee in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -4689,6 +4705,10 @@
       {
         "path": "nunavut-food-price-survey/arviat/",
         "title": "Arviat food prices by package"
+      },
+      {
+        "title": "Arctic Bay food prices and grocery basket",
+        "path": "nunavut-food-price-survey/arctic-bay/"
       }
     ]
   },
@@ -4723,7 +4743,7 @@
             "oldest_retrieval"
           ],
           "label": "Oldest source retrieved",
-          "value": "2026-12-03",
+          "value": "2026-12-06",
           "count_at": {
             "path": [
               "sources"
@@ -6654,6 +6674,18 @@
       {
         "title": "Compare two national parks by province",
         "path": "comparisons/"
+      },
+      {
+        "title": "Wood Buffalo National Park visitor statistics",
+        "path": "places/wood-buffalo-national-park/"
+      },
+      {
+        "title": "Bruce Peninsula National Park visitor statistics",
+        "path": "places/bruce-peninsula-national-park/"
+      },
+      {
+        "title": "Prince Edward Island National Park visitor statistics",
+        "path": "places/prince-edward-island-national-park/"
       }
     ]
   },
@@ -7291,6 +7323,18 @@
       {
         "path": "records/planets/hd-181433-c/",
         "title": "Compare the orbit of HD 181433 c with an Earth year"
+      },
+      {
+        "title": "Kepler-1696 b",
+        "path": "records/planets/kepler-1696-b/"
+      },
+      {
+        "title": "11 Com b measurements",
+        "path": "records/planets/11-com-b/"
+      },
+      {
+        "title": "WASP-47 d",
+        "path": "records/planets/wasp-47-d/"
       }
     ]
   },
@@ -8269,7 +8313,7 @@
             ],
             "unit": "monthly comparison groups"
           },
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count": 9645
         },
         {
@@ -8896,7 +8940,7 @@
             ],
             "unit": "places"
           },
-          "value": "2026-12-04 13:44 UTC",
+          "value": "2026-12-06 01:38 UTC",
           "precision": "minute",
           "count": 5335
         },
@@ -8930,7 +8974,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lists dates by topic and offers all seven 2027 dates as an iCalendar download."
+      "note": "Search Langley and switch between the district municipality and the city. The 2021 Census reports 132,603 residents in the district municipality and 28,963 in the city. Compare either one with Halifax Regional Municipality, then select median age or the tenant share. Metropolitan age profiles compare July 1 population estimates for children and seniors year by year on 2021 boundaries. The 2026 Census release calendar lets you find a topic and save one planned 2027 release or all seven dates to your calendar."
     },
     "task_label": "Canadian Community Census Comparison",
     "result_directory": {
@@ -10154,7 +10198,13 @@
     "result_directory": {
       "path": "cities/",
       "title": "Canadian employment and unemployment by metro area"
-    }
+    },
+    "use_cases": [
+      {
+        "title": "Vancouver unemployment rate and employment statistics",
+        "path": "cities/933/"
+      }
+    ]
   },
   {
     "id": "transitreceipt",
@@ -11004,8 +11054,8 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-05 20:42 UTC",
-          "count": 2098
+          "value": "2026-12-06 01:42 UTC",
+          "count": 2174
         }
       ]
     },
@@ -15077,7 +15127,7 @@
             ],
             "unit": "starter histories"
           },
-          "value": "2026-12-05 18:21 UTC",
+          "value": "2026-12-06 01:42 UTC",
           "count": 8
         },
         {
@@ -15093,7 +15143,7 @@
             ],
             "unit": "establishments"
           },
-          "value": "2026-12-05 18:21 UTC",
+          "value": "2026-12-06 01:42 UTC",
           "count": 20615
         },
         {
@@ -15116,7 +15166,7 @@
             "equals": true,
             "text": "Last verified copy kept after a failed source check"
           },
-          "value": "2026-12-05 18:21 UTC",
+          "value": "2026-12-06 01:42 UTC",
           "count": 2439
         },
         {
@@ -15132,14 +15182,14 @@
             ],
             "unit": "inspection rows"
           },
-          "value": "2026-12-05 18:21 UTC",
+          "value": "2026-12-06 01:42 UTC",
           "count": 11900
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick a saved example to open a dated history without typing. In Surrey, try King George Boulevard or filter by inspection year, follow-up and words in a finding. Open the full history to see which visits matched. The city directory can be newer than the reports. Check the operator and use Fraser Health for later visits or other communities. In Nova Scotia, choose a month in the inspection calendar or run a live provincial search. In Toronto, try a street to see the city’s DineSafe observations and outcomes. Québec lists Food Products Act convictions. Compare the offence, judgment and publication dates before interpreting a fine. An inspection describes conditions on that date. Check later entries and the official source. Watchlists stay on this device and send no alerts. Nova Scotia live terms go through CoolCode to the province. The other searches use dated downloads. Shared search links include submitted filters."
+      "note": "Pick a saved example to open a dated history without typing. In Surrey, try King George Boulevard or filter by inspection year, follow-up and words in a finding. Open the full history to see which visits matched. The city directory can be newer than the reports. Check the operator and use Fraser Health for later visits or other communities. In Nova Scotia, choose a month in the inspection calendar or run a live provincial search. In Toronto, try a street to see the city’s DineSafe observations and outcomes. Use Share this Toronto search to repeat the filters without automatically adding typed terms to your browsing history. Québec lists Food Products Act convictions. Compare the offence, judgment and publication dates before interpreting a fine. An inspection describes conditions on that date. Check later entries and the official source. Watchlists stay on this device and send no alerts. Nova Scotia live terms go through CoolCode to the province. The other searches use dated downloads. Shared search links include submitted filters."
     },
     "task_label": "Canadian Restaurant Inspections and Québec Food Convictions",
     "result_directory": {
@@ -15541,7 +15591,7 @@
             "equals": "unavailable",
             "text": "The schedule source could not be verified."
           },
-          "value": "2026-12-05 18:58 UTC",
+          "value": "2026-12-06 01:02 UTC",
           "count": 369
         }
       ]
@@ -15590,7 +15640,7 @@
       "detail": "Weekly regional Wikidata filming-location captures across Canada, with optional live TMDb details."
     },
     "readme": {
-      "note": "Search for a production such as The X-Files, then inspect the precision label before planning a visit. A city-level record only establishes that Wikidata associates the production with that city; choose recorded venues/sites for more specific leads and inspect each filming statement's references. Use **Pictures of this place** on a result to open Commons Lens with that record’s coordinates prefilled. Commons Lens waits for you to submit before requesting media."
+      "note": "Search for a production such as The X-Files, then inspect the precision label before planning a visit. A city-level record only establishes that Wikidata associates the production with that city; choose recorded venues/sites for more specific leads and inspect each filming statement's references. Select **Map** to open the marker, then return directly to the production. **Link to this location** opens the same catalogue record in a shareable view. Live Wikidata lookups have no saved record link. Use **Pictures of this place** on a result to open Commons Lens with that record’s coordinates prefilled. Commons Lens waits for you to submit before requesting media."
     },
     "sync_manifest": true,
     "task_label": "Canadian Film and TV Location Map"
@@ -15809,7 +15859,7 @@
       "detail": "Your moving budget alongside Statistics Canada spending context and a dated comparison of official vehicle renewal fees."
     },
     "readme": {
-      "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. All salary comparisons are before income tax and payroll deductions; provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations. The vehicle-fee guide compares registration costs for the same car across all ten provinces and three territories. It separates insurance, shows both Newfoundland and Labrador payment rates and distinguishes Nunavut communities by highway access."
+      "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. All salary comparisons are before income tax and payroll deductions; provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations. The vehicle-fee guide charts annual registration costs across all ten provinces and three territories. Select a bar to compare two renewal bills and share the comparison link. It separates insurance, shows both Newfoundland and Labrador payment rates and distinguishes Nunavut communities by highway access."
     },
     "sync_manifest": true,
     "task_label": "Moving Cost and Job Offer Comparison",
@@ -15931,7 +15981,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Use the registration lookup to check the common make and model for an exact current type-certified mark in the weekly Transport Canada extract. A flight callsign alone cannot supply a mark."
+      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark."
     },
     "sync_manifest": true,
     "task_label": "Aircraft Near Me",
@@ -16928,6 +16978,18 @@
       {
         "path": "records/bravalla-b-v-e4ae3f7195/",
         "title": "Trace the effective date of Bravalla B.V.’s Curaçao revocation"
+      },
+      {
+        "title": "Malta Gaming Authority licence register",
+        "path": "regulators/mga/"
+      },
+      {
+        "title": "Just Entertainment B.V. register history",
+        "path": "records/just-entertainment-b-v-0fa2d1f8c3/"
+      },
+      {
+        "title": "3-102-087919 S.R.L. register history",
+        "path": "records/3-102-087919-s-r-l-6945b32de8/"
       }
     ]
   },
@@ -17179,6 +17241,10 @@
       {
         "path": "establishments/051/",
         "title": "Look up CFIA establishment number 051"
+      },
+      {
+        "title": "Meat establishment 710",
+        "path": "establishments/710/"
       }
     ]
   },
@@ -17332,7 +17398,13 @@
     "sync_manifest": true,
     "readme": {
       "note": "Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
-    }
+    },
+    "use_cases": [
+      {
+        "title": ".im domain sales",
+        "path": "records/tld-im/"
+      }
+    ]
   },
   {
     "id": "businessbench",
@@ -17411,6 +17483,30 @@
       {
         "title": "Full-service restaurant costs and profit",
         "path": "records/722511/"
+      },
+      {
+        "title": "Construction of buildings (NAICS 236)",
+        "path": "records/236/"
+      },
+      {
+        "title": "Electronic and precision equipment repair (NAICS 8112)",
+        "path": "records/8112/"
+      },
+      {
+        "title": "Ambulance services (NAICS 62191)",
+        "path": "records/62191/"
+      },
+      {
+        "title": "Skiing facilities (NAICS 71392)",
+        "path": "records/71392/"
+      },
+      {
+        "title": "Tobacco farming (NAICS 11191)",
+        "path": "records/11191/"
+      },
+      {
+        "title": "Motorcycle, boat and other motor vehicle dealers (NAICS 44122)",
+        "path": "records/44122/"
       }
     ]
   },
@@ -17693,6 +17789,10 @@
       {
         "path": "records/other-field-of-study/ontario/",
         "title": "Ontario tuition for the other field of study category"
+      },
+      {
+        "title": "Veterinary medicine tuition in Prince Edward Island",
+        "path": "records/veterinary-medicine/prince-edward-island/"
       }
     ]
   },
@@ -18824,6 +18924,10 @@
       {
         "path": "communities/qc/",
         "title": "Care directories for Québec"
+      },
+      {
+        "title": "Hillside Pines inspection reports in Bridgewater",
+        "path": "inspections/ns-care-hpsc/"
       }
     ]
   },
@@ -19164,6 +19268,10 @@
       {
         "path": "procedures/on-orthopaedic-surgery/",
         "title": "Historical orthopaedic surgery queues in Ontario"
+      },
+      {
+        "title": "BC cataract surgery wait times",
+        "path": "procedures/bc-cataract-surgery/"
       }
     ]
   },
@@ -19215,7 +19323,7 @@
             ],
             "unit": "advisory records"
           },
-          "value": "2026-12-05 15:57 UTC",
+          "value": "2026-12-06 01:44 UTC",
           "count": 542
         },
         {
@@ -19299,7 +19407,7 @@
             "unit": "listed orders"
           },
           "precision": "minute",
-          "value": "2026-12-05 15:57 UTC",
+          "value": "2026-12-06 01:44 UTC",
           "count": 2
         },
         {
@@ -19316,7 +19424,7 @@
             "unit": "past orders"
           },
           "precision": "minute",
-          "value": "2026-12-05 15:57 UTC",
+          "value": "2026-12-06 01:44 UTC",
           "count": 169
         }
       ]
@@ -19381,6 +19489,14 @@
       {
         "title": "Chester, Nova Scotia · public supply boil advisories",
         "path": "communities/chester-nova-scotia/"
+      },
+      {
+        "title": "Grassy Narrows First Nation, ON drinking water advisory history",
+        "path": "isc/149/"
+      },
+      {
+        "title": "Anishinabe of Wauzhushk Onigum, ON drinking water advisory history",
+        "path": "isc/153/"
       }
     ]
   },
@@ -20812,7 +20928,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up Jeffrey in Nova Scotia’s male series or enter another first name. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces. Québec counts children eligible for family benefits, including arrivals from outside the province. Choose Manitoba to browse its 2005–2019 top tens or Newfoundland and Labrador for its 2003–2020 top 100. Try Jackson and select a year to explore other names. A position belongs to the full spelling group. These historical lists provide ranks only. A missing entry means the name was outside the published list and cannot be treated as zero."
+      "note": "Look up Jeffrey in Nova Scotia’s male series or enter another first name. Move the year slider or tap the chart to read a year and jump to its table row. Count bars scale to the highest published count. In a ranking archive the bar shows the best position for that spelling, with first place tallest. Grey marks preserve years without a plotted value. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces. Québec counts children eligible for family benefits, including arrivals from outside the province. Choose Manitoba to browse its 2005–2019 top tens or Newfoundland and Labrador for its 2003–2020 top 100. Try Jackson and select a year to explore other names. A position belongs to the full spelling group. These historical lists provide ranks only. A missing entry means the name was outside the published list and cannot be treated as zero."
     },
     "use_cases": [
       {
@@ -22401,6 +22517,10 @@
       {
         "path": "it-02/",
         "title": "Federal IT-02 annual pay by step and effective date"
+      },
+      {
+        "title": "Federal IT-04 pay rates",
+        "path": "it-04/"
       }
     ],
     "project_sitemap": true,

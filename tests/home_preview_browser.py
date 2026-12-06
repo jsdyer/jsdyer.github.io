@@ -42,6 +42,7 @@ def check_latest(browser, base):
     page.locator('.ld [data-days="1"]').click()
     assert page.locator('.ld-all').get_attribute('href').endswith('?days=1')
     page.locator('.ld-all').click()
+    page.locator('.ld-full .ld-controls').wait_for()
     assert page.locator('[data-days="1"]').get_attribute('aria-pressed') == 'true'
     assert page.locator('.ld-card:visible time').evaluate_all('els => els.every(e => e.dateTime.length > 10)')
     page.locator('[data-days="30"]').click()

@@ -23,13 +23,71 @@
     };
   });
 
+  // Use the same links as the static catalogue. No requests or query logging.
+  const words = text => normalize(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const compact = text => text.replaceAll(' ', '');
+  const pages = [...document.querySelectorAll(
+    '[data-access="browser"] .tool-entry > a:first-child, .use-case-links a, .start-examples a, .play-break a, footer a[href="/about/"]'
+  )].map(link => {
+    const title = link.querySelector('span')?.textContent || link.textContent;
+    const path = words(link.pathname.replace(/\.html$/, ''));
+    const name = words(title);
+    return {link, title, name, path, text:name+' '+path, compactName:compact(name), compactPath:compact(path),
+      owner:link.closest('[data-tool]')?.dataset.toolId};
+  });
+  const heroPages = document.getElementById('hero-pages');
+  const toolPages = document.getElementById('tool-pages');
+
+  function matchingPages(query) {
+    const phrase = words(query);
+    if (phrase.length < 2) return [];
+    const terms = phrase.split(' ');
+    const joined = compact(phrase);
+    const matches = [];
+    for (const page of pages) {
+      const {name, path, text} = page;
+      if (!terms.every(term => text.includes(term)) &&
+          !page.compactName.includes(joined) && !page.compactPath.includes(joined)) continue;
+      const score = name === phrase || path === phrase ? 6 :
+        name.startsWith(phrase + ' ') ? 5 :
+        (' ' + name + ' ').includes(' ' + phrase + ' ') ? 4 :
+        name.includes(phrase) ? 3 : terms.every(term => name.includes(term)) ? 2 : 1;
+      matches.push({...page, score});
+    }
+    return matches.sort((a,b) => b.score-a.score || a.title.length-b.title.length);
+  }
+
+  function showPages(box, matches) {
+    const seen = new Set();
+    box.replaceChildren();
+    box.hidden = !matches.length;
+    if (box.hidden) return;
+    const heading = document.createElement('strong');
+    heading.textContent = 'Go straight to a page';
+    box.append(heading);
+    for (const {link,title} of matches) {
+      if (seen.has(link.href)) continue;
+      const item = document.createElement('a');
+      item.href = link.href;
+      const arrow = link.origin === location.origin ? ' →' : ' ↗';
+      item.textContent = title.endsWith('↗') ? title : title + arrow;
+      box.append(item);
+      seen.add(link.href);
+      if (seen.size === 4) break;
+    }
+  }
+
   function filterTools() {
+    const matches = access === 'install' ? [] : matchingPages(input.value);
+    showPages(toolPages, matches);
+    const owners = new Set(matches.map(page => page.owner).filter(Boolean));
     const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
     const matchedTools = new Set();
     for (const { section, entries, jump } of groups) {
       let visible = 0;
       for (const { element, searchable } of entries) {
-        const match = (access === 'all' || element.dataset.access === access) && terms.every(term => searchable.includes(term));
+        const match = (access === 'all' || element.dataset.access === access) &&
+          (owners.has(element.dataset.toolId) || terms.every(term => searchable.includes(term)));
         element.hidden = !match;
         if (match) {
           visible++;
@@ -43,9 +101,9 @@
     for (const collection of collections) {
       collection.hidden = ![...collection.querySelectorAll('[data-tool]')].some(element => !element.hidden);
     }
-    empty.hidden = total > 0;
+    empty.hidden = total > 0 || matches.length > 0;
     clear.disabled = !input.value;
-    status.textContent = `${total} ${total === 1 ? 'tool' : 'tools'} ${terms.length || access !== 'all' ? 'found' : 'available'}`;
+    status.textContent = !total && matches.length ? 'See the matching pages above.' : `${total} ${total === 1 ? 'tool' : 'tools'} ${terms.length || access !== 'all' ? 'found' : 'available'}`;
   }
 
   function selectAccess(value) {
@@ -57,8 +115,13 @@
     button.addEventListener('click', () => selectAccess(button.dataset.accessFilter));
   }
 
+  heroInput.addEventListener('input', () => showPages(heroPages, matchingPages(heroInput.value)));
+  heroInput.addEventListener('keydown', event => {
+    if (event.key === 'Escape') showPages(heroPages, []);
+  });
   heroForm.addEventListener('submit', event => {
     event.preventDefault();
+    showPages(heroPages, []);
     input.value = heroInput.value;
     selectAccess('all');
     input.focus({preventScroll: true});
@@ -66,6 +129,7 @@
   });
   heroForm.hidden = false;
   input.addEventListener('input', () => {
+    showPages(heroPages, []);
     heroInput.value = input.value;
     filterTools();
   });
@@ -76,6 +140,7 @@
   clear.addEventListener('click', () => {
     input.value = '';
     heroInput.value = '';
+    showPages(heroPages, []);
     input.focus();
     filterTools();
   });
