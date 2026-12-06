@@ -1,11 +1,64 @@
 {
-  "title": "What companies pay for airport gates, internet ports, licences and more",
-  "question": "How much do companies pay behind the scenes?",
-  "description": "Guess seven business costs, from landing a jet at YVR to connecting Meta to a Toronto internet exchange. Check the public rates, accounts and contracts behind each answer.",
-  "intro": "Try a guess, then change the numbers in the linked tool. Amounts are Canadian dollars unless a question names another currency.",
+  "title": "What companies pay for power, ports, flights and licences",
+  "question": "What do companies pay, and which rules change the bill?",
+  "description": "Try 16 questions about the cost of doing business. Move a factory shift, price an airline route or find out why a Banff film permit leaves a drone grounded.",
+  "intro": "Pick a question, guess the answer and try the example in the linked tool. Each answer includes its source. Amounts are Canadian dollars unless marked otherwise.",
   "link": "Explore the cost of doing business",
   "type": "Fees, contracts and financial statements",
   "method_heading": "Where the numbers come from",
   "method": "Each question uses a dated example. A tariff tells you what a service would cost under stated conditions. A financial statement reports what an organization earned or spent. A contract value can cover several years and amendments. Follow each source for the period, exclusions and accounting rules.",
-  "tools": [["IX Ledger","/ix-ledger/"],["Terminal Pulse","/terminalpulse/"],["Gambling Regulator Watch","/gamblingregulatorwatch/"],["Park Visits","/parkvisits/"],["Ferry Record","/ferryrecord/"],["Spectrum Explorer","/spectrum-explorer/"],["Contaminated Places","/contaminatedplaces/"]]
+  "tools": [
+    [
+      "IX Ledger",
+      "/ix-ledger/"
+    ],
+    [
+      "Terminal Pulse",
+      "/terminalpulse/"
+    ],
+    [
+      "Gambling Regulator Watch",
+      "/gamblingregulatorwatch/"
+    ],
+    [
+      "Park Visits",
+      "/parkvisits/"
+    ],
+    [
+      "Ferry Record",
+      "/ferryrecord/"
+    ],
+    [
+      "Spectrum Explorer",
+      "/spectrum-explorer/"
+    ],
+    [
+      "Contaminated Places",
+      "/contaminatedplaces/"
+    ],
+    [
+      "Grid Pulse",
+      "/gridpulse/"
+    ],
+    [
+      "Harbour Now",
+      "/harbournow/"
+    ],
+    [
+      "Port Window",
+      "/portwindow/"
+    ],
+    [
+      "Plane Here",
+      "/planehere/"
+    ],
+    [
+      "Trademark Trail",
+      "/trademarktrail/"
+    ],
+    [
+      "Domain Market Almanac",
+      "/domainalmanac/"
+    ]
+  ]
 }

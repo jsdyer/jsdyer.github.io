@@ -17,6 +17,54 @@
   },
   "cards": [
     {
+      "id": "gridpulse-rates",
+      "group": "money",
+      "href": "/gridpulse/ontario-transmission-rates/",
+      "project": "Grid Pulse",
+      "title": "Can one hour change a factory’s transmission bill by $95,850?",
+      "description": "Move a furnace run from 4 pm to midnight. The factory uses the same energy, but Ontario’s 85% rule changes which demand reading sets the network charge.",
+      "action": "Move the furnace run",
+      "alt": "The example factory draws 20 MW at 4 pm. Its monthly transmission charges are $217,800 at that hour, $198,630 for a 10 am run or $121,950 for midnight.",
+      "image": "gridpulse-rates.webp",
+      "kind": "model"
+    },
+    {
+      "id": "portwindow-fees",
+      "group": "money",
+      "href": "/portwindow/cruise-ship-pilotage-fees/",
+      "project": "Port Window",
+      "title": "What does a cruise ship pay for a harbour pilot?",
+      "description": "Take the same ship into four Atlantic ports. Compare arrival and departure charges, then see what happens if the pilot’s arrival time changes.",
+      "action": "Compare four harbours",
+      "alt": "For a 300 m ship arriving and departing, regular pilotage ranges from $6,985 in Charlottetown to $19,048 in Sydney’s Zone A.",
+      "image": "portwindow-fees.webp",
+      "kind": "model"
+    },
+    {
+      "id": "planehere-fees",
+      "group": "money",
+      "href": "/planehere/navigation-fees/",
+      "project": "Plane Here",
+      "title": "How much does an airline pay NAV CANADA for a flight?",
+      "description": "Pick a route and change the jet’s weight. See how much goes toward departure navigation and why the bill leaves out some kilometres.",
+      "action": "Price a flight",
+      "alt": "For a 70-tonne A319 between Calgary and Vancouver, navigation costs total $2,433.62 round trip. Departure charges account for most of each leg.",
+      "image": "planehere-fees.webp",
+      "kind": "model"
+    },
+    {
+      "id": "spectrum-annual",
+      "group": "money",
+      "href": "/spectrum-explorer/annual-spectrum-fees/",
+      "project": "Spectrum Explorer",
+      "title": "Why can the same spectrum licence cost over ten times as much?",
+      "description": "Keep the bandwidth and population fixed. Change what the carrier and its affiliates hold elsewhere to see how Canada sets the annual fee.",
+      "action": "Change the carrier’s holdings",
+      "alt": "In the 2026–27 example, a 20 MHz licence covering 500,000 people costs $5,000 alone or $57,500 in the larger group.",
+      "image": "spectrum-annual.webp",
+      "kind": "model"
+    },
+    {
       "id": "terminalpulse-fees",
       "group": "money",
       "href": "/terminalpulse/results/yvr-airline-fees/",

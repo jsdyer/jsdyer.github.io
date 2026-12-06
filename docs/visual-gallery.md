@@ -192,3 +192,14 @@ For Gambling Regulator Watch open the Curaçao fee example at 1050 CSS pixels wi
 ## Commercial fees and public accounts
 
 Use the default project build at 1200 CSS pixels wide. Capture Terminal Pulse `#calculator` and Park Visits `#film`, resize to 720 pixels wide and keep the first 450 pixels. Fit the complete Contaminated Places `.plot` into 720 × 450 with dark teal padding. For Spectrum Explorer select Rogers in Toronto, capture `.pair` at 1150 pixels wide and fit on a pale background. For Ferry Record open Route 30 in fiscal 2026 at `#compare` at 1200 pixels wide, resize the viewport capture to 720 pixels wide and keep the first 450 pixels. The related quiz lives at `/connections/company-costs/`.
+
+## Grid, harbour, flight and spectrum charges
+
+Use the linked calculator defaults in Chromium, light mode, at double device resolution and a viewport height of 1,400 CSS pixels. Wait for the figures and fonts. Capture these full-page rectangles in CSS pixels. Fit each crop proportionally inside 720 × 450, centre it on the colour sampled at its top left and save WebP at quality 91. If a source date moves the calculator, realign the crop to the indicated control. Check figures against the visible rates and update the alternative text after a rate change.
+
+| Card | Width | x, y, width, height | Keep visible |
+| --- | ---: | --- | --- |
+| gridpulse-rates | 1100 | 14, 416, 1072, 670 | Three shifts, Tuesday demand and the selected 4 pm bill in the first `.panels`. |
+| portwindow-fees | 940 | 24, 378, 892, 521 | The 300 m ship controls and four arrival-plus-departure bars. |
+| planehere-fees | 824 | 12, 403, 800, 500 | Both Calgary–Vancouver legs and billable distance in `#calculator`. |
+| spectrum-annual | 1080 | 80, 468, 920, 390 | Larger group preset, four inputs and both amounts in `.bill`. |

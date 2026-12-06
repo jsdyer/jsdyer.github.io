@@ -6629,7 +6629,7 @@
   {
     "id": "parkvisits",
     "title": "Park Visits",
-    "description": "Find Parks Canada sites near you, compare annual visits and explore commercial filming fees, park revenue and federal funding.",
+    "description": "Find Parks Canada sites near you, compare annual visits and explore filming fees, drone rules, park revenue and federal funding.",
     "category": "explorers",
     "tags": [
       "places",
@@ -6643,7 +6643,8 @@
       "commercial filming fees",
       "Parks Canada revenue",
       "park leases",
-      "federal funding"
+      "federal funding",
+      "drone permits"
     ],
     "icon": "landmark",
     "url": "/parkvisits/",
@@ -6685,7 +6686,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a town such as Langley or Halifax, enter coordinates or allow a one-time device location lookup. The nearest matched sites show the latest fiscal year, including reporting gaps. Open an attendance history or set either side of the comparison chart. Distances use published map points and can differ substantially from travel distances. Annual counts include repeat visits. Explore what a film crew pays at three sites and compare agency-wide revenue, property leases and government funding with visits."
+      "note": "Choose a town such as Langley or Halifax, enter coordinates or allow a one-time device location lookup. The nearest matched sites show the latest fiscal year, including reporting gaps. Open an attendance history or set either side of the comparison chart. Distances use published map points and can differ substantially from travel distances. Annual counts include repeat visits. Explore what a film crew pays at three sites and compare agency-wide revenue, property leases and government funding with visits. Check how adding a drone changes the permits a film crew needs."
     },
     "task_label": "Parks Canada Visitor Statistics",
     "result_directory": {
@@ -6696,6 +6697,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "money/drone-filming/",
+        "title": "Can you fly a drone with a Parks Canada film permit?"
+      },
       {
         "path": "money/",
         "title": "Parks Canada revenue and commercial filming fees"
@@ -8612,7 +8617,7 @@
   {
     "id": "spectrum-explorer",
     "title": "Spectrum Explorer",
-    "description": "Explore Canadian radio allocations and licence records by frequency and region. Map 3500 MHz auction prices, find TV transmitters and look up amateur call signs.",
+    "description": "Explore Canadian radio bands and licence records. Compare annual mobile spectrum fees and 5G auction prices, find TV transmitters and look up amateur call signs.",
     "category": "liminal-tools",
     "tags": [
       "Canada",
@@ -8635,7 +8640,9 @@
       "wavelength",
       "5G spectrum auction",
       "3500 MHz",
-      "carrier prices"
+      "carrier prices",
+      "annual spectrum fees",
+      "MHz-pop"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -8644,7 +8651,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED supplies allocation bands, terrestrial licence-site totals, operating television assignments and historical 2021 spectrum auction results.",
+      "detail": "ISED supplies allocation bands, terrestrial licence-site totals, operating television assignments and historical 2021 spectrum auction results. Annual mobile fee examples use separately reviewed ISED schedules for 2026–27 and 2027–28.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8712,10 +8719,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Map what carriers paid in the 2021 auction. Select Toronto and Rogers to see the base and assignment charges separately, then select a frequency block to open the allocation chart. Grouped assignment charges stay together. Tap the full spectrum or drag across a range to zoom. The slider steps through even the narrowest allocations. Open a band to compare neighbouring services, then select a region to see how that band ranks there. Try 3,550 MHz to compare terrestrial licence records across its entire allocation band. At 100 MHz, even a count of zero is compatible with FM reception. The map covers one published licence file. Turn Channel Compass toward an operating digital TV station from Halifax, Vancouver or your own coordinates. Compare the physical RF channel, distance and true bearing with your chosen antenna heading. The transmitter table also includes analog assignments. Your coordinates stay in the browser. Use the allocation search and provincial licence counts for other spectrum questions."
+      "note": "Try the annual mobile spectrum fee calculator. Switch from one licence to a larger group to see how affiliated holdings change the price for exactly the same area. Map what carriers paid in the 2021 auction. Select Toronto and Rogers to see the base and assignment charges separately, then select a frequency block to open the allocation chart. Grouped assignment charges stay together. Tap the full spectrum or drag across a range to zoom. The slider steps through even the narrowest allocations. Open a band to compare neighbouring services, then select a region to see how that band ranks there. Try 3,550 MHz to compare terrestrial licence records across its entire allocation band. At 100 MHz, even a count of zero is compatible with FM reception. The map covers one published licence file. Turn Channel Compass toward an operating digital TV station from Halifax, Vancouver or your own coordinates. Compare the physical RF channel, distance and true bearing with your chosen antenna heading. The transmitter table also includes analog assignments. Your coordinates stay in the browser. Use the allocation search and provincial licence counts for other spectrum questions."
     },
     "task_label": "Canadian radio spectrum chart, frequency allocations and licence records",
     "use_cases": [
+      {
+        "path": "annual-spectrum-fees/",
+        "title": "How much are annual Canadian mobile spectrum fees?"
+      },
       {
         "path": "3500-mhz-auction/",
         "title": "What did Canadian carriers pay for 3500 MHz spectrum?"
@@ -14636,7 +14647,7 @@
   {
     "id": "portwindow",
     "title": "Port Window",
-    "description": "Compare published cruise schedules across Pacific and Maritime ports, with clear source years and personal time buffers.",
+    "description": "Compare published cruise schedules across Pacific and Maritime ports, set personal time buffers and compare harbour pilot fees at four Maritime ports.",
     "category": "places",
     "tags": [
       "travel",
@@ -14648,7 +14659,9 @@
       "Saint John",
       "Vancouver",
       "Alaska",
-      "schedule"
+      "schedule",
+      "pilotage",
+      "port fees"
     ],
     "icon": "map",
     "url": "/portwindow/",
@@ -14657,7 +14670,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Official port schedules checked independently each day. Published years, missing releases and retained captures are shown per port; no live positions or crowd estimates.",
+      "detail": "Official port schedules checked independently each day. Published years, missing releases and retained captures are shown per port; no live positions or crowd estimates. Pilotage examples use a separately reviewed June 2026 tariff.",
       "cadence": "Daily",
       "probes": [
         {
@@ -14679,10 +14692,16 @@
       ]
     },
     "readme": {
-      "note": "Choose a port and its published schedule year, search any vessel in that source, and filter dates. Pacific coverage includes Vancouver, Victoria and Juneau. Maritime coverage includes Halifax, Charlottetown, Saint John, Sydney and Louisbourg, with an explicit availability notice when an official schedule cannot yet be downloaded. For Halifax or Vancouver, open Harbour Now from the port coverage panel to compare the published calls with separately timestamped vessel observations. Each port keeps its own year and last successful check. Sydney and Louisbourg currently publish 2026 schedules, while the Pacific sources publish 2027. Past sailing dates are labelled as a prior season. A fresh download of an old schedule does not turn it into an upcoming schedule. Halifax's public source is currently inaccessible to the collector; Charlottetown says its schedule is coming soon, and Saint John says the 2027 release is expected in January. Their official links stay prominent. Use the daily calendar to compare scheduled entries and peak overlap among intervals with both times. It does not estimate crowds or passenger numbers. Set your own minutes after arrival and before departure to estimate a planning window; your operator decides disembarkation and all-aboard times. Blank times remain unknown, 24:00 means the end of that date, and separate overnight rows remain separate. Favourites stay in this tab until you explicitly save them on this device. Export complete filtered intervals as an ICS calendar file, including source years, source links and each port's real check time. Historical captures retain their original coverage. The changes view records observed additions, removals and time changes. Sources are checked independently every day. If one fails, its earlier verified rows and their original check time remain visible while other ports can update. An unavailable port without a prior capture shows no fabricated calls. Always confirm plans with the official port source and your cruise operator."
+      "note": "Choose a port and its published schedule year, search any vessel in that source, and filter dates. Pacific coverage includes Vancouver, Victoria and Juneau. Maritime coverage includes Halifax, Charlottetown, Saint John, Sydney and Louisbourg, with an explicit availability notice when an official schedule cannot yet be downloaded. For Halifax or Vancouver, open Harbour Now from the port coverage panel to compare the published calls with separately timestamped vessel observations. Compare cruise ship pilotage fees for the same ship in Halifax, Saint John, Sydney and Charlottetown. Try one trip or both directions, then pick a bar to see which charge applies. The June 2026 examples exclude extras and cannot establish a particular operator’s bill. Each port keeps its own year and last successful check. Sydney and Louisbourg currently publish 2026 schedules, while the Pacific sources publish 2027. Past sailing dates are labelled as a prior season. A fresh download of an old schedule does not turn it into an upcoming schedule. Halifax's public source is currently inaccessible to the collector; Charlottetown says its schedule is coming soon, and Saint John says the 2027 release is expected in January. Their official links stay prominent. Use the daily calendar to compare scheduled entries and peak overlap among intervals with both times. It does not estimate crowds or passenger numbers. Set your own minutes after arrival and before departure to estimate a planning window; your operator decides disembarkation and all-aboard times. Blank times remain unknown, 24:00 means the end of that date, and separate overnight rows remain separate. Favourites stay in this tab until you explicitly save them on this device. Export complete filtered intervals as an ICS calendar file, including source years, source links and each port's real check time. Historical captures retain their original coverage. The changes view records observed additions, removals and time changes. Sources are checked independently every day. If one fails, its earlier verified rows and their original check time remain visible while other ports can update. An unavailable port without a prior capture shows no fabricated calls. Always confirm plans with the official port source and your cruise operator."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Cruise Port Schedule Comparison"
+    "task_label": "Canadian Cruise Port Schedule Comparison",
+    "use_cases": [
+      {
+        "path": "cruise-ship-pilotage-fees/",
+        "title": "What does cruise ship pilotage cost in Atlantic Canada?"
+      }
+    ]
   },
   {
     "id": "distropilot",
@@ -15583,7 +15602,9 @@
       "passenger ferries",
       "SeaBus",
       "Alderney",
-      "Woodside"
+      "Woodside",
+      "marine pilotage fees",
+      "Prince Rupert"
     ],
     "icon": "map",
     "url": "/harbournow/",
@@ -15592,7 +15613,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "A VPS collector records timestamped AIS observations. Ferry Counts supplies historical hourly passenger volumes from Halifax Transit and TransLink. Port Window supplies dated cruise schedules.",
+      "detail": "A VPS collector records timestamped AIS observations. Ferry Counts supplies historical hourly passenger volumes from Halifax Transit and TransLink. Port Window supplies dated cruise schedules. The pilotage calculator uses the Pacific Pilotage Authority guide effective April 1, 2026, reviewed manually.",
       "cadence": "Continuous AIS observations and daily cruise schedule checks",
       "probes": [
         {
@@ -15665,7 +15686,7 @@
             "equals": "unavailable",
             "text": "The schedule source could not be verified."
           },
-          "value": "2026-12-06 01:02 UTC",
+          "value": "2026-12-06 13:43 UTC",
           "count": 369
         }
       ]
@@ -15676,6 +15697,10 @@
     "sync_manifest": true,
     "task_label": "Halifax and Vancouver observed ships and scheduled cruise arrivals",
     "use_cases": [
+      {
+        "path": "pilotage-fees/",
+        "title": "How much does a marine pilot cost in British Columbia?"
+      },
       {
         "path": "vessel-register/",
         "title": "Canadian registered vessels by name or official number"
@@ -16030,7 +16055,8 @@
       "Canada",
       "aircraft type codes",
       "wingspan",
-      "regional jets"
+      "regional jets",
+      "NAV CANADA fees"
     ],
     "icon": "plane",
     "url": "/planehere/",
@@ -16039,7 +16065,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract.",
+      "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract. The dated NAV CANADA guide supplies separate flight fee examples.",
       "cadence": "Nearby observations on demand; civil register checked weekly",
       "probes": [
         {
@@ -16060,7 +16086,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark."
+      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark. Compare NAV CANADA charges by route and jet weight. Reverse a cross-border flight to see why the Canadian departure fee disappears. These dated examples run locally and are independent of nearby aircraft observations."
     },
     "sync_manifest": true,
     "task_label": "Aircraft Near Me",
@@ -16072,6 +16098,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "navigation-fees/",
+        "title": "How much do airlines pay NAV CANADA?"
+      },
       {
         "path": "aircraft-types/regional-turboprops/",
         "title": "Identify regional turboprop aircraft"
@@ -17001,7 +17031,8 @@
       "operators",
       "public records",
       "domain warnings",
-      "licence fees"
+      "licence fees",
+      "regulator revenue"
     ],
     "icon": "landmark",
     "url": "/gamblingregulatorwatch/",
@@ -17024,7 +17055,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "Public licensing registers, regulatory decisions and annual reports. Fee examples use separately reviewed schedules with their own dates.",
+      "detail": "Public licensing registers, regulatory decisions and annual reports. Fee examples use separately reviewed schedules with their own dates. Annual accounts have separate review dates.",
       "probes": [
         {
           "label": "Latest source snapshot",
@@ -17044,9 +17075,13 @@
       ]
     },
     "readme": {
-      "note": "Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Curaçao, Ontario, Kahnawà:ke, Malta and Great Britain. Change site counts, permits or gaming revenue to see what each regulator charges under the dated schedule. Company records do not disclose invoices."
+      "note": "Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Curaçao, Ontario, Kahnawà:ke, Malta and Great Britain. Change site counts, permits or gaming revenue to see what each regulator charges under the dated schedule. Company records do not disclose invoices. Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakdown to shares per hundred to see where the money comes from."
     },
     "use_cases": [
+      {
+        "path": "regulator-revenue/",
+        "title": "How much revenue do gambling regulators report?"
+      },
       {
         "path": "licence-fees/",
         "title": "Compare online gambling licence costs and annual fees"
@@ -17453,7 +17488,10 @@
       "aftermarket",
       "reported sales",
       "TLDs",
-      "Canada"
+      "Canada",
+      "registrar fees",
+      "ICANN",
+      "Verisign"
     ],
     "icon": "chart-candlestick",
     "url": "/domainalmanac/",
@@ -17462,8 +17500,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "NameBio publishes aggregated reported domain aftermarket sales in US dollars for each extension.",
-      "cadence": "Daily",
+      "detail": "NameBio publishes aggregated reported domain aftermarket sales in US dollars for each extension. A separate calculator uses dated Verisign and ICANN fees.",
+      "cadence": "Daily resale data, manually reviewed fee scenarios",
       "probes": [
         {
           "label": "NameBio totals checked",
@@ -17477,7 +17515,7 @@
             ],
             "unit": "extensions"
           },
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count": 746
         }
       ]
@@ -17491,6 +17529,10 @@
       "note": "Compare the past year for .ca, .games and .lol, then switch from sales counts to average or highest prices. Open any bar to see the corresponding period highlighted in the extension record. Read the number of reported transactions beside the dollar average. A single sale can move a small sample considerably."
     },
     "use_cases": [
+      {
+        "path": "registrar-fees/",
+        "title": "What does a registrar pay for a .com or .net domain?"
+      },
       {
         "title": ".im domain sales",
         "path": "records/tld-im/"
@@ -17755,7 +17797,8 @@
       "opposition",
       "Canadian Trademarks Database",
       "trademark search",
-      "application numbers"
+      "application numbers",
+      "Canadian trademark fees"
     ],
     "icon": "files",
     "url": "/trademarktrail/",
@@ -17765,7 +17808,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "Selected CIPO register histories are checked weekly. Filing, action and registration dates are published with the observed status and official sources.",
+      "detail": "Selected CIPO register histories are checked weekly. Filing, action and registration dates are published with the observed status and official sources. The CIPO fee schedule supplies dated application, renewal and opposition rates.",
       "probes": [
         {
           "label": "Register checked",
@@ -17796,9 +17839,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The CoolCode search covers selected applications. Sort by filing date or narrow the results by Nice class, which groups goods and services. Choose Unlisted for records without a published class in this collection. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation."
+      "note": "The CoolCode search covers selected applications. Sort by filing date or narrow the results by Nice class, which groups goods and services. Choose Unlisted for records without a published class in this collection. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation. The fee comparison uses the number of distinct Nice classes on a selected record. Compare the cost of one hypothetical application or renewal across payment years. Published rates cannot reveal what the owner paid."
     },
     "use_cases": [
+      {
+        "path": "fees/",
+        "title": "What does a Canadian trademark application or renewal cost?"
+      },
       {
         "path": "records/0602758/",
         "title": "Follow the Mr. Donair design application"
@@ -18556,7 +18603,7 @@
   {
     "id": "gridpulse",
     "title": "Grid Pulse",
-    "description": "Explore Nova Scotia hourly electricity demand, daily peaks and wind history, PEI gauges, BC Hydro load and Canadian monthly generation.",
+    "description": "Explore NS, PEI and BC grid demand, wind observations and Canadian monthly generation. Try Ontario’s transmission charges for a factory.",
     "category": "explorers",
     "tags": [
       "electricity",
@@ -18570,7 +18617,10 @@
       "grid demand",
       "hourly load",
       "peak demand",
-      "wind generation"
+      "wind generation",
+      "Ontario",
+      "industrial electricity",
+      "transmission rates"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -18579,7 +18629,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Nova Scotia Power publishes hourly load, daily peaks and current conditions. An independent archive preserves PEI gauges. Statistics Canada reports monthly energy in MWh. BC Hydro supplies hourly load.",
+      "detail": "Nova Scotia Power publishes hourly load, daily peaks and current conditions. An independent archive preserves PEI gauges. Statistics Canada reports monthly energy in MWh. BC Hydro supplies hourly load. The factory example uses the Ontario Energy Board’s January 2026 transmission rates.",
       "probes": [
         {
           "label": "Nova Scotia load and wind reports",
@@ -18594,8 +18644,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-06 08:54 UTC",
-          "count": 48
+          "value": "2026-12-06 12:54 UTC",
+          "count": 53
         },
         {
           "label": "PEI gauge archive",
@@ -18646,11 +18696,11 @@
           "count": 225
         }
       ],
-      "cadence": "Nova Scotia snapshots scheduled hourly, PEI gauges daily, recent hourly files and federal series monthly. Earlier annual files are saved separately."
+      "cadence": "Nova Scotia snapshots scheduled hourly, PEI gauges daily, recent hourly files and federal series monthly. Earlier annual files are saved separately. Ontario transmission rates are a fixed 2026 edition."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures."
+      "note": "Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional."
     },
     "task_label": "BC, Nova Scotia and PEI Electricity Load and Wind",
     "result_directory": {
@@ -18661,6 +18711,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "ontario-transmission-rates/",
+        "title": "How does the hour a factory runs change Ontario transmission charges?"
+      },
       {
         "path": "records/nova-scotia/",
         "title": "Explore Nova Scotia hourly demand, daily peaks and monthly wind power"

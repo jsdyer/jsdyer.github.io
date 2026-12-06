@@ -325,13 +325,19 @@ def main():
             check_curiosity(browser, url)
             quiz = browser.new_page(viewport={"width":320,"height":800})
             quiz.goto(url + "/connections/company-costs/")
-            assert quiz.locator("#cost-quiz article").count() == 7
+            assert quiz.locator("#cost-quiz article").count() == 16
             quiz.locator("#landing button").nth(1).click()
             assert "1 correct" in quiz.inner_text("#score")
             assert quiz.locator("#landing details").evaluate("el=>el.open")
             quiz.locator("#landing button").first.dispatch_event("click")
-            assert "1 of 7" in quiz.inner_text("#score")
+            assert "1 of 16" in quiz.inner_text("#score")
             assert quiz.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            quiz.select_option("#question-list","drone")
+            assert quiz.url.endswith("#drone")
+            quiz.locator("#drone .choices button").first.click()
+            assert "1 correct out of 2" in quiz.inner_text("#drone [role=status]")
+            quiz.locator("#drone button",has_text="Try another").click()
+            assert quiz.url.split("#")[-1] not in ("drone","landing")
             quiz.close()
             check_exchanges(browser, url)
             assert not errors, errors
