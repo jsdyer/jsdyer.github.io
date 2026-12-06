@@ -164,3 +164,11 @@ alternative text when replacing the images.
 | [backbonecompare](https://coolcode.ca/backbonecompare/?a=852&b=577&kind=exchanges&side=shared#results-heading) | 760 | `#results-heading` | 4 | +104 | 752 × 470 |
 | [dispatchledger](https://coolcode.ca/dispatchledger/?report=2026-H1&agency=Combined&measure=Tickets+issued#chartTitle) | 760 | `#chartTitle` | 4 | +109 | 752 × 470 |
 | [abusepulse](https://coolcode.ca/abusepulse/?month=2022-08&reason=consent#monthly) | 760 | `#monthly` | 20 | +186 | 720 × 450 |
+
+## Interactive Canada
+
+The public [Interactive Canada collection](https://coolcode.ca/topics/interactive-canada/) links to the working examples in six independent tools. Its exchange panel reuses the same markup, measurements and controls as the V2 patch panel. The public page has its own canonical address, appears in the topics index and sitemap, and works as a directory without JavaScript.
+
+Maintain the activities in `scripts/interactive_canada.py` and their searchable previews in `data/visual-gallery.json`. Each participating project provides a full `#play` section and a compact `?embed=1#play` view. V2 mounts only the selected activity and removes it when switching away, so audio and animations stop. A full-size link remains available. The V2 admin picker gets its choices from the build.
+
+Run `python scripts/capture_interactive_canada.py` with Playwright and Chromium to refresh the six 720 × 450 previews. For a local server with the same project paths pass `--base http://localhost:8000`. Check each crop and its alternative text. Publish the individual projects first, verify both views, sync the catalogue and README, then rebuild and test the hub before publishing it through Pages. No new recurring capture is needed.

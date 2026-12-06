@@ -1,6 +1,7 @@
 """Build the portable preview directory from CoolCode's existing public catalogue."""
 from hashlib import sha256
 from directory_notes import context, read_notes, static_details
+import interactive_canada
 import latest_preview
 import update_display
 import curiosity, preview_shelves, preview_discovery, preview_features, preview_factbar
@@ -86,10 +87,12 @@ EXHIBITS = (
      "See how full TransLink buses get in Metro Vancouver, or follow a day of Halifax Transit boardings. Try Spring Garden at 8 a.m. and again at 4 p.m."),
     ("licences", "Gambling licences", "When do the licences", "in each register end?",
      "Each bar counts entries with a published end date that year. Pick a register and a year to see which records explain the bar."),
-)
+) + interactive_canada.EXHIBITS
+PLAY_IDS = tuple(row[0] for row in interactive_canada.EXHIBITS)
 EXTRA_PANELS = ("spectrum", "salmon", "winterroads", "lock", "maps", "weather", "licences")
-INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS}
+INLINE_PANELS = {"orbit", "prices", "bus", *EXTRA_PANELS, *PLAY_IDS}
 PICKER_GROUPS = {
+    "Interactive Canada": PLAY_IDS,
     "Places & journeys": ("shopfronts", "harbour", "wrecks", "mail", "windows", "fountains", "lights", "compass", "maps", "lock", "winterroads", "bus"),
     "Water, wildlife & weather": ("tides", "freeze", "snow", "lakes", "salmon", "weather"),
     "Space & science": ("sunset", "moonshadow", "orbit", "spectrum"),
@@ -119,6 +122,8 @@ def extract(item, note=None):
         result["requires"] = item.get("requirements", "")
     if item.get("use_cases"):
         result["examples"] = [[case["title"], absolute(case["path"], page)] for case in item["use_cases"]]
+    if item["id"] in interactive_canada.PLAY_LABELS:
+        result.setdefault("examples", []).insert(0, (interactive_canada.PLAY_LABELS[item["id"]], page+"#play"))
     return result
 
 
@@ -145,6 +150,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     page = (root / "templates/home-v2.html").read_text(encoding="utf-8")
     page = page.replace("{{CHRISTMAS_STRIP}}", (root / "templates/christmas-strip.html").read_text(encoding="utf-8"))
     panels = [(root / "templates" / f"v2-{slug}.html").read_text(encoding="utf-8") for slug in EXTRA_PANELS]
+    panels.append(interactive_canada.panels())
     guides = json.loads((root / "data/topics.json").read_text(encoding="utf-8"))
     guide_links = "".join(
         f'<a href="/topics/{escape(slug)}/">{escape(item["title"])}</a>'

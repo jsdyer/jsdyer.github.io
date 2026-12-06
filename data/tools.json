@@ -4626,7 +4626,11 @@
       "Canadian Price Atlas",
       "Receipt Time Machine",
       "grocery receipt",
-      "visual data"
+      "visual data",
+      "grocery basket",
+      "receipt time machine",
+      "Interactive Canada",
+      "Grocery checkout"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -4670,7 +4674,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Look up a staple such as eggs, butter or coffee in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
+      "note": "Try the grocery checkout. Drag a carton of eggs over the scanner or tap it, then compare your receipt with another place or a year earlier. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -4935,7 +4939,7 @@
   {
     "id": "atlanticdial",
     "title": "Atlantic Dial",
-    "description": "Find Atlantic Canadian radio shows on your clock and listen to recent episodes from local stations.",
+    "description": "Turn a vintage radio dial through Atlantic Canada, open station players, find shows on your clock and explore local recordings.",
     "category": "media",
     "tags": [
       "radio",
@@ -4956,7 +4960,14 @@
       "on demand",
       "field recordings",
       "Helen Creighton",
-      "Cherry Brook"
+      "Cherry Brook",
+      "tuner",
+      "AM",
+      "FM",
+      "folk songs",
+      "oral history",
+      "Interactive Canada",
+      "Atlantic radio"
     ],
     "icon": "radio-tower",
     "url": "/atlanticdial/",
@@ -5019,7 +5030,7 @@
       ]
     },
     "readme": {
-      "note": "Search Nain for Labrador broadcasts, or open Field recordings and search William Riley to hear him sing in Cherry Brook. Each recording opens at its original tape cue. On demand includes two programmes about Halifax donairs. Only currently verified station listings produce upcoming airings; unconfirmed listings are retained separately for review."
+      "note": "Turn the knob to browse Atlantic station presets and open the broadcaster’s player. Search Nain for Labrador broadcasts, or open Field recordings and search William Riley to hear him sing in Cherry Brook. Each recording opens at its original tape cue. On demand includes two programmes about Halifax donairs. Only currently verified station listings produce upcoming airings; unconfirmed listings are retained separately for review."
     },
     "sync_manifest": true,
     "task_label": "Atlantic Canadian Radio Schedule and Recordings"
@@ -6362,7 +6373,9 @@
       "Carvolth",
       "Lougheed",
       "555",
-      "GTFS"
+      "GTFS",
+      "Interactive Canada",
+      "Catch the connection"
     ],
     "icon": "route",
     "url": "/transferwindow/",
@@ -6404,7 +6417,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a morning or evening arrival window at Carvolth or Lougheed. Follow the first transfer from the arrival bay to the onward departure, then check the full window below it. Compare two- to twenty-minute delays to see how many connections hold and which arrivals face the longest added wait."
+      "note": "Play a scheduled 555 transfer at Carvolth or Lougheed. Try missing by one minute, then shorten the walk and watch the result change. Carry the trip into the planner to compare a full hour of arrivals."
     },
     "task_label": "Route 555 Bus Transfer Planner"
   },
@@ -10727,7 +10740,7 @@
   {
     "id": "anycastcompass",
     "title": "Anycast Compass",
-    "description": "See which DNS root servers answer Canadian probes. Explore K-root city codes, compare replies from two dates and download RIPE Atlas observations.",
+    "description": "Replay Canadian DNS queries on a map. See which city codes answered the same K-root address, compare dates and download RIPE Atlas observations.",
     "category": "liminal-tools",
     "tags": [
       "DNS",
@@ -10736,7 +10749,9 @@
       "anycast",
       "root servers",
       "Canadian networks",
-      "latency"
+      "latency",
+      "Interactive Canada",
+      "DNS journeys"
     ],
     "icon": "history",
     "url": "/anycastcompass/",
@@ -10768,7 +10783,7 @@
       ]
     },
     "readme": {
-      "note": "K-root is one of 13 DNS root services. Many servers share its address through anycast. Select a city to see individual replies from Canadian RIPE Atlas probes. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach."
+      "note": "Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach."
     },
     "sync_manifest": true,
     "task_label": "DNS Root Server Locations Observed from Canada",
@@ -17251,7 +17266,7 @@
   {
     "id": "slowweb",
     "title": "Slow Web",
-    "description": "Compare dated browser checks for everyday tasks with JavaScript off, inspect downloaded response data and estimate transfer time at dial-up speeds.",
+    "description": "Try a dial-up simulator with optional modem sounds. Compare 14.4K, 33.6K, 56K, DSL and fibre using real page sizes from dated browser checks with JavaScript off.",
     "category": "explorers",
     "tags": [
       "low bandwidth",
@@ -17259,7 +17274,12 @@
       "dial-up",
       "Halifax",
       "community networks",
-      "web performance"
+      "web performance",
+      "dial-up simulator",
+      "56K modem",
+      "fibre",
+      "Interactive Canada",
+      "Dial-up simulator"
     ],
     "icon": "activity",
     "url": "/slowweb/",
@@ -17292,10 +17312,10 @@
       "path": "records/",
       "title": "Website tasks tested with JavaScript off"
     },
-    "task_label": "Find websites that work without JavaScript",
+    "task_label": "Simulate dial-up speeds and find websites that work without JavaScript",
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Alderney ferry timetable to see which date and departure time remained readable with JavaScript off. Compare the Dartmouth archive page with the interactive map, inspect the actual browser evidence and change the assumed line rate to recalculate the transfer estimate."
+      "note": "Connect a simulated 56K modem and watch a Halifax ferry postcard arrive in strips. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
     }
   },
   {
@@ -22859,7 +22879,7 @@
   {
     "id": "sightlines",
     "title": "Sightlines",
-    "description": "Map protected public views in Vancouver, Ottawa, Halifax and Dartmouth. Explore sightlines to the North Shore mountains, Parliament Hill and Halifax Harbour.",
+    "description": "Drag a skyscraper into an illustrated skyline, then explore municipal maps of protected views in Vancouver, Ottawa, Halifax and Dartmouth.",
     "category": "places",
     "tags": [
       "view cones",
@@ -22871,7 +22891,12 @@
       "urban planning",
       "British Columbia",
       "Ontario",
-      "Nova Scotia"
+      "Nova Scotia",
+      "skyscraper simulator",
+      "sightlines",
+      "building height",
+      "Interactive Canada",
+      "Build a skyscraper"
     ],
     "icon": "map",
     "url": "/sightlines/",
@@ -22894,7 +22919,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose a city and a named or numbered view. Fit the selected footprint, rotate the map to any cardinal direction, switch off neighbouring outlines, or open the municipality’s source for the selected record. See Vancouver’s view cones, Ottawa’s Parliament Hill views including the Beechwood Cemetery viewshed, and Halifax and Dartmouth’s numbered view planes. Each result has a shareable URL and approximate horizontal area and span."
+      "note": "Drag a tower up or sideways in three illustrated skylines. Try fitting the tallest whole floor below the line, then move the tower towards the ship in Halifax to see the opposite effect from Vancouver. These profiles use invented elevations and distances. For actual municipal footprints, choose a city and a named or numbered view. Fit the selected footprint, rotate the map to any cardinal direction, switch off neighbouring outlines, or open the municipality’s source for the selected record. See Vancouver’s view cones, Ottawa’s Parliament Hill views including the Beechwood Cemetery viewshed, and Halifax and Dartmouth’s numbered view planes. Each result has a shareable URL and approximate horizontal area and span."
     },
     "sync_manifest": true,
     "task_label": "Protected public view maps in Vancouver, Ottawa and Halifax",

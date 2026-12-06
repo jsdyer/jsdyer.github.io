@@ -20,6 +20,7 @@ from home_preview import write_home_preview
 from tool_layout import write_layout
 import connections
 import curiosity
+import interactive_canada
 import visual_gallery
 import update_display
 from measurement import unlisted_tools
@@ -401,6 +402,9 @@ def render_entry(tool, access, changes=None, related=()):
     brand_name = escape(tool.get("brand_name", tool["title"]))
     brand = f'<small class="tool-brand">{brand_name}</small>' if label != brand_name else ""
     cases = use_case_links(tool) if access == "browser" else ""
+    if access == "browser" and tid in interactive_canada.PLAY_LABELS:
+        play = escape(interactive_canada.PLAY_LABELS[tid])
+        cases = f'<p class="use-case-links"><a href="{url}#play">Play · {play}</a></p>' + cases
     listed = {tool["url"] + case["path"] for case in tool.get("use_cases", [])}
     cases += "".join(f'<p><a href="{escape(link["href"])}">{escape(link["label"])}</a></p>'
                      for link in related if link["href"] not in listed)
@@ -597,6 +601,7 @@ def write_topics(stage, tools, root):
 
     # Give every guide a crawlable parent, including the standalone visual gallery.
     guides = [("visual-data-tools", {"title": "Visual data tools", "intro": "Choose a chart, map or interactive model by preview. Search by subject or open a surprise example."})]
+    guides.insert(0, ("interactive-canada", {"title": "Interactive Canada", "intro": "Scan groceries, tune a radio, try dial-up and play with a Canadian internet exchange panel."}))
     guides.extend(sorted(topics.items(), key=lambda pair: pair[1]["title"].casefold()))
     entries = [f'<section><h2><a href="/topics/{slug}/">{escape(t["title"])}</a></h2><p>{escape(t["intro"])}</p></section>'
                for slug, t in guides]
@@ -773,6 +778,7 @@ def build(root=ROOT):
         write_home_preview(stage, root, categories, tools)
         connections.write_connections(stage, root, tools)
         write_topics(stage, tools, root)
+        interactive_canada.build(stage, root, tools)
         update_display.write_updates(stage, root, tools)
         write_layout(stage, root, tools)
         write_search_files(stage, tools, visual_gallery.build(stage, root, tools))

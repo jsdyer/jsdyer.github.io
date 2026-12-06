@@ -10,9 +10,29 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build
 import visual_gallery as gallery
+import interactive_canada as play
 
 
 class GalleryTests(unittest.TestCase):
+    def test_playable_collection(self):
+        tools = json.loads((ROOT/'data/tools.json').read_text())
+        gallery_data = json.loads((ROOT/'data/visual-gallery.json').read_text())
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            shutil.copytree(ROOT/'assets/visual-data-tools', stage/'assets/visual-data-tools')
+            play.build(stage, ROOT, tools)
+            html = (stage/play.ROUTE.strip('/')/'index.html').read_text()
+            self.assertNotIn('/v2/', html)
+            self.assertNotIn('{{', html)
+            self.assertIn('id="pb-ports"', html)
+            cards = {item['href']:item for item in gallery_data['cards']}
+            for slug, tool, *rest in play.PLAYS:
+                href = f'/{tool}/#play'
+                self.assertIn(f'href="{href}"', html)
+                self.assertEqual(cards[href]['image'], f'play-{slug}.webp')
+            build.write_search_files(stage, tools)
+            self.assertIn(play.ORIGIN+play.ROUTE, (stage/'sitemap-pages.xml').read_text())
+
     def test_public_collection(self):
         tools = json.loads((ROOT/'data/tools.json').read_text())
         with tempfile.TemporaryDirectory() as tmp:

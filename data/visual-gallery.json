@@ -1,11 +1,12 @@
 {
-  "modified": "2026-12-05",
+  "modified": "2026-12-06",
   "featured": [
-    "ix-ledger",
-    "firefootprints",
-    "oceanobservatory"
+    "play-dialup",
+    "play-checkout",
+    "play-skyline"
   ],
   "groups": {
+    "play": "Interactive Canada",
     "travel": "Travel and planning",
     "maps": "Maps and local history",
     "public-records": "Public records",
@@ -15,6 +16,78 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "play-dialup",
+      "group": "play",
+      "href": "/slowweb/#play",
+      "project": "Slow Web",
+      "title": "Dial into the old web",
+      "description": "Pick a modem speed and watch a Halifax postcard arrive. Switch to fibre to see how much of the wait disappears. The simulator uses file sizes and the line speed you select. A real connection can take longer.",
+      "action": "Play",
+      "alt": "A pixel-art Halifax ferry postcard in a desktop browser beside five connection speeds.",
+      "image": "play-dialup.webp",
+      "kind": "model"
+    },
+    {
+      "id": "play-checkout",
+      "group": "play",
+      "href": "/priceatlas/#play",
+      "project": "Price Atlas",
+      "title": "Run the grocery checkout",
+      "description": "Drag an item over the scanner or tap it. Change the place or month and compare receipts for the same groceries. Statistics Canada publishes average retail prices. An individual shop can charge a different amount.",
+      "action": "Play",
+      "alt": "Six grocery packages, a checkout scanner and a two-column receipt.",
+      "image": "play-checkout.webp",
+      "kind": "model"
+    },
+    {
+      "id": "play-radio",
+      "group": "play",
+      "href": "/atlanticdial/#play",
+      "project": "Atlantic Dial",
+      "title": "Tune an Atlantic radio",
+      "description": "Turn the dial from Cape Breton to Labrador. Find a station’s next listed show and open its player. The dial is a station selector. Listening options depend on the broadcaster.",
+      "action": "Play",
+      "alt": "A woodgrain radio with an illuminated frequency scale, station selector and tuning knob.",
+      "image": "play-radio.webp",
+      "kind": "model"
+    },
+    {
+      "id": "play-anycast",
+      "group": "play",
+      "href": "/anycastcompass/#play",
+      "project": "Anycast Compass",
+      "title": "Replay a DNS query",
+      "description": "Pick a Canadian region and replay a query across the map. Try another region and see whether the same city answers. This replays recorded K-root replies. The lines connect estimated probe regions to answering cities and do not trace the cables.",
+      "action": "Play",
+      "alt": "A map of Canadian probe regions with a highlighted reply city beneath the map.",
+      "image": "play-anycast.webp",
+      "kind": "model"
+    },
+    {
+      "id": "play-transfer",
+      "group": "play",
+      "href": "/transferwindow/#play",
+      "project": "Transfer Window",
+      "title": "Catch the 555 connection",
+      "description": "Add a few minutes of delay to a Metro Vancouver transfer. Change your walking time and watch the connection slip away or hold. The timetable comes from TransLink. The delay and the walk are adjustable examples.",
+      "action": "Play",
+      "alt": "An illustrated bus exchange with a transfer clock and adjustable delay.",
+      "image": "play-transfer.webp",
+      "kind": "model"
+    },
+    {
+      "id": "play-skyline",
+      "group": "play",
+      "href": "/sightlines/#play",
+      "project": "Sightlines",
+      "title": "Build a skyscraper",
+      "description": "Raise a tower in front of a Canadian landmark. See when it blocks the view, then explore the city’s protected sightlines. The skyline is an illustration. Use the municipal maps in Sightlines to explore actual protected views.",
+      "action": "Play",
+      "alt": "A movable tower between a viewer and a mountain peak, with a line marking the view.",
+      "image": "play-skyline.webp",
+      "kind": "model"
+    },
     {
       "id": "ix-ledger",
       "group": "internet",
