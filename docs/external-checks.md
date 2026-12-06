@@ -8,10 +8,11 @@ If a scheduled request fails before receiving an HTTP response, the runner waits
 
 ## What the runner tests
 
-The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1. The twelve lookups below also send the production origin and check whether the response permits an anonymous read from `https://coolcode.ca`. A successful HTTP status alone is insufficient.
+The four site checks look for homepage markup, readable catalogue entries, the sitemap index and a healthy visitor API with D1. The thirteen lookups below also send the production origin and check whether the response permits an anonymous read from `https://coolcode.ca`. A successful HTTP status alone is insufficient.
 
 | Tool | Sample and required evidence |
 | --- | --- |
+| Domain Biography via Worker | The CIRA homepage example must return dated, exact-host captures from a recent index lookup and identify any exclusions or row cap. |
 | Inspection Trail via Worker | Nova Scotia search for **food**. Dated listings must have IDs, names, address fields and a count consistent with the total and 200-row limit. |
 | Halifax Next via Worker | The binary vehicle feed must have a readable GTFS Realtime version and a header timestamp within 30 minutes. An empty overnight service can pass. |
 | Label Compare | Open Food Facts must return the requested sample barcode, a name and a numeric nutrition value. |

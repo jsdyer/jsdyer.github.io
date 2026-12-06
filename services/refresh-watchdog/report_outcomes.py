@@ -119,7 +119,7 @@ def collection_check(http, repo, run, names, save_step=None):
         return {'status': 'unavailable', 'error': 'invalid_job_response'}
 
 
-def port_coverage(document):
+def port_coverage(document, now):
     """Separate unavailable and retained schedules from ports awaiting publication."""
     names = dict(VAN='Vancouver', VIC='Victoria', JNU='Juneau', HAL='Halifax',
                  CHT='Charlottetown', SJN='Saint John', SYD='Sydney', LOU='Louisbourg')
@@ -133,7 +133,16 @@ def port_coverage(document):
         if not re.fullmatch(r'[A-Z0-9_-]{1,32}', code) or code in seen:
             raise ValueError('Invalid port code')
         seen.add(code)
-        coverage[port['status']].append(names.get(code, code))
+        name = names.get(code, code)
+        status = port['status']
+        if status not in ('ok', 'retained', 'unavailable', 'pending'):
+            raise ValueError('Invalid port status')
+        coverage[status].append(name)
+        if status == 'retained' and port.get('targeted_checked_at'):
+            stamp = wd.timestamp(port['targeted_checked_at'])
+            if stamp > now or stamp != wd.timestamp(port['checked_at']):
+                raise ValueError('Invalid targeted check')
+            coverage.setdefault('targeted', []).append(dict(area=name, checked_at=wd.stamp(stamp)))
     return coverage
 
 
@@ -355,7 +364,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     row['output'] = {'status': status, 'checks': checks}
     if repo == 'jsdyer/portwindow' and checks:
         try:
-            row['output']['port_coverage'] = port_coverage(documents.documents['https://coolcode.ca/portwindow/data/status.json'])
+            row['output']['port_coverage'] = port_coverage(documents.documents['https://coolcode.ca/portwindow/data/status.json'], now)
         except (KeyError, TypeError, ValueError):
             row['output']['source_status_error'] = True
     if repo in ('jsdyer/dincompare', 'jsdyer/inspectiontrail') and checks:

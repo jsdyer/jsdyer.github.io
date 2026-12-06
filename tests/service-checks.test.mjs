@@ -56,6 +56,8 @@ function vehicles(ageMinutes) {
 function examples() {
   const now = new Date().toISOString();
   return {
+    '/api/domain-biography/archive':{data:{scope:'homepage',checked_at:now,excluded:1,capped:false,truncated:true,
+      rows:[['timestamp','original','statuscode','mimetype'],['20000102030405','https://www.cira.ca/','200','text/html']]}},
     '/api/halifaxnext/realtime':vehicles(1),
     '/api/v3/product/069000019832':{code:'0069000019832',product:{product_name:'Drink',nutriments:{energy:0}}},
     '/search.json':{docs:[{key:'/works/OL1W',title:'Anne of Green Gables'}]},
@@ -88,13 +90,14 @@ async function sample(replies) {
 
 test('public samples accept usable records, including real zeroes and an overnight feed without vehicles', async () => {
   const rows = await sample(examples());
-  assert.equal(rows.length,11);
+  assert.equal(rows.length,12);
   assert.equal(new Set(rows.map(r => r.id)).size,rows.length);
   for (const row of rows) assert.ok(row.ok,row.name + ' ' + row.detail);
 });
 
 test('a 200 can still fail because of browser access, damaged data, or stale observations', async () => {
   const data = examples();
+  data['/api/domain-biography/archive'].data.rows[1][1] = 'https://www1.cira.ca/';
   data['/api/halifaxnext/realtime'] = vehicles(31);
   data['/api/v3/product/069000019832'].code = 'wrong';
   data['/search.json'] = Response.json(data['/search.json'],{headers:{'Access-Control-Allow-Origin':'https://elsewhere.invalid'}});
@@ -154,7 +157,7 @@ test('a failed runner still produces a publishable report without response bodie
   assert.equal(readFileSync(output,'utf8'),'report=ready\n');
   const raw = readFileSync(path,'utf8'), report = JSON.parse(raw);
   assert.equal(report.ok,false);
-  assert.equal(report.events.length,16);
+  assert.equal(report.events.length,17);
   assert.equal(report.events[0].run_id,'1234');
   assert.doesNotMatch(raw + result.stdout + result.stderr,/PRIVATE_/);
 });

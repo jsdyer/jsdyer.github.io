@@ -116,6 +116,34 @@ test('archive malformed, redirected, oversized and off-host source responses fai
   assert.equal(env.sql.prepare('SELECT COUNT(*) n FROM discovery_cache').get().n,0);
 });
 
+test('archive keeps exact captures when CDX also returns canonical variants, without leaking rejected URLs',async t=>{
+  const env=environment(),header=['timestamp','original','statuscode','mimetype'];
+  const urls=['http://www.cira.ca:80/','https://cira.ca/','https://www.cira.ca//','https://www1.cira.ca/',
+    'https://www.cira.ca/?private=token','https://user:pass@cira.ca/','https://cira.ca/#secret','https://cira.ca:8080/','https://elsewhere.ca/'];
+  const rows=urls.map(url=>['20000102030405',url,'200','text/html']);
+  stub(t,async()=>Response.json([header,...rows]));
+  const path='/api/domain-biography/archive?domain=cira.ca';
+  for(let n=0;n<2;n++){
+    const {data}=await (await get(path,env)).json();
+    assert.deepEqual(data.rows,[header,...rows.slice(0,2)]);
+    assert.equal(data.excluded,7);
+    assert.equal(data.capped,false);
+    assert.equal(data.truncated,true);
+    assert.doesNotMatch(JSON.stringify(data),/private|secret|pass|elsewhere/);
+    globalThis.fetch=async()=>{throw Error('must use the filtered cached response')};
+  }
+});
+
+test('archive separates empty results from mixed malformed source records',async t=>{
+  const env=environment(),header=['timestamp','original','statuscode','mimetype'];
+  const path='/api/domain-biography/archive?domain=cira.ca';
+  stub(t,async()=>Response.json([header,['20000102030405','https://cira.ca/','200','text/html'],['bad']]));
+  assert.equal((await get(path,env)).status,502);
+  globalThis.fetch=async()=>Response.json([]);
+  const {data}=await (await get(path,env)).json();
+  assert.deepEqual(data.rows,[header]);assert.equal(data.excluded,0);assert.equal(data.truncated,false);
+});
+
 test('archive pagination sentinel marks lower bounds without returning extra rows',async t=>{
   const env=environment();stub(t,async()=>Response.json([['timestamp','original','statuscode','mimetype'],...Array.from({length:2501},()=>['20000102030405','https://example.ca/','200','text/html'])]));
   const result=await(await get('/api/domain-biography/archive?domain=example.ca',env)).json();assert.equal(result.data.truncated,true);assert.equal(result.data.rows.length,2501);

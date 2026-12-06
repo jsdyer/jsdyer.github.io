@@ -58,6 +58,25 @@ function transitHeader(bytes) {
 
 const lookupChecks = [
   {
+    id:'domain-archive', tool:'domain-biography', name:'Domain Biography · CIRA homepage captures',
+    url:SERVICE + '/api/domain-biography/archive?domain=cira.ca&mode=homepage', seconds:35,
+    expected:'Expected recent Wayback index results with dated, exact CIRA homepage captures and disclosed limits',
+    valid({data}) {
+      if (data?.scope !== 'homepage' || !recent(data.checked_at,7) || !Array.isArray(data.rows) ||
+          data.rows.length < 2 || data.rows.length > 2501 || !Number.isSafeInteger(data.excluded) ||
+          data.excluded < 0 || typeof data.capped !== 'boolean' ||
+          data.truncated !== (data.capped || data.excluded > 0) ||
+          JSON.stringify(data.rows[0]) !== '["timestamp","original","statuscode","mimetype"]') return false;
+      return data.rows.slice(1).every(row => {
+        if (!Array.isArray(row) || row.length !== 4 || !/^\d{14}$/.test(row[0]) ||
+            row[2] !== '200' || row[3] !== 'text/html') return false;
+        const u = new URL(row[1]);
+        return ['http:', 'https:'].includes(u.protocol) && ['cira.ca','www.cira.ca'].includes(u.hostname) &&
+          !u.username && !u.password && !u.port && u.pathname === '/' && !u.search && !u.hash;
+      });
+    },
+  },
+  {
     id:'inspection', tool:'inspectiontrail', name:'Inspection Trail · Nova Scotia listings',
     url:SERVICE + '/api/inspectiontrail/search?q=food&mode=search', seconds:40,
     expected:'Expected dated provincial listings matching the published total and display limit',

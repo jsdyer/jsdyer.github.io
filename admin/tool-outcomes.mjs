@@ -149,6 +149,9 @@ export function renderOutcome(row) {
   const result=node('td'); result.append(node('strong',statuses[row.status]));
   if(lateOnly(row)) result.append(node('p','Run overdue. The published check is still within its expected age. Next look for a delayed run or watchdog retry.'));
   else for (const reason of row.reasons) result.append(node('p',reason));
+  for(const check of row.output.port_coverage?.targeted || []) {
+    result.append(node('p',check.area+' · Schedule verified separately '+time(check.checked_at)+'. The latest collection kept that copy.'));
+  }
   if(row.output.retained_areas?.length || row.output.retained_checks?.length) {
     result.append(node('p','The latest check could not replace these records. The last verified copy stayed online. Other sources can still update.'));
     for(const check of row.output.retained_checks || []) {

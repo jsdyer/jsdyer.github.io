@@ -313,3 +313,19 @@ Headline Vault and Old News Oddities use `LOC_USER_AGENT` for ordinary searches.
 The province can list several names or addresses with one detail ID. Validate the number of listing rows against the provincial total. Keep their order and flag shared IDs before limiting the response to 200 listings. The official detail page identifies the premises covered by its findings. Keep the parser in Inspection Trail’s `web/source.mjs` aligned with this adapter.
 
 The existing hourly service workflow now requests `/api/inspectiontrail/search?q=food&mode=search` and checks the returned rows and count. A broken response fails that workflow even if the generic health endpoint succeeds. This uses at most one live lookup per scheduled run. The interactive admin checks skip that request. Run `node --test tests/cloudflare-inspection-gateway.test.mjs tests/service-checks.test.mjs` after building the hub. Regenerate, deploy and verify as described above. Test a shared listing against its detail page after deployment.
+
+
+### Domain Biography archive checks
+
+Wayback CDX sometimes groups a different host, a doubled slash or a query string
+with an exact homepage. The Worker checks each original URL before returning or
+caching it. A mixed response retains eligible rows and reports only the number
+excluded. `capped` indicates the row limit, and `truncated` covers either reason
+for a partial sample. Unexpected columns, invalid timestamps and wholly
+out-of-scope nonempty responses still fail. The archive request has an 18-second
+deadline inside the browser's 25-second limit. No new binding is required.
+
+Run `node --test tests/second-batch-gateway.test.mjs tests/service-checks.test.mjs`
+after the hub build. The hourly check requests the fixed public CIRA homepage
+example, validates dates and exact hosts, and accepts a disclosed lower bound.
+It shares the six-hour archive cache. Historical failures stay in the incident log.

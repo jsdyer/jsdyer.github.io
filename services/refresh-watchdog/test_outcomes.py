@@ -549,7 +549,7 @@ class ReviewedOutcomeTests(unittest.TestCase):
                 if kwargs.get('public'):
                     result.update(configured_port_count=3, ports=[
                         dict(code='VAN', status='ok'), dict(code='CHT', status='pending'),
-                        dict(code='HAL', status=self.state)])
+                        dict(code='HAL', status=self.state, checked_at=self.stamp, targeted_checked_at=self.stamp)])
                 return result
         target = copy.deepcopy(TARGET)
         target['repo'] = 'jsdyer/portwindow'
@@ -566,6 +566,8 @@ class ReviewedOutcomeTests(unittest.TestCase):
         retained = observe(target, [], NOW, http, missing)
         self.assertEqual(retained['status'], 'attention')
         self.assertIn('earlier schedules for Halifax', retained['reasons'][0])
+        self.assertEqual(retained['output']['port_coverage']['targeted'][0]['area'], 'Halifax')
+        self.assertNotIn('targeted', missing['output']['port_coverage'])
         http.state = 'unexpected'
         invalid = observe(target, [], NOW, http, retained)
         self.assertTrue(invalid['output']['source_status_error'])

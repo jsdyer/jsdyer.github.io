@@ -52,8 +52,8 @@ async function sbRead(target,headers,limit=1000000,timeout=12000) {
   }
 }
 
-async function sbJson(target,headers,limit=1000000) {
-  const text=await sbRead(target,headers,limit);
+async function sbJson(target,headers,limit=1000000,timeout=12000) {
+  const text=await sbRead(target,headers,limit,timeout);
   try{return JSON.parse(text);}catch{apiThrow(502,'invalid_source','The source returned invalid JSON.');}
 }
 
@@ -122,25 +122,34 @@ function sbArchiveRows(payload,plan,now) {
   const header=['timestamp','original','statuscode','mimetype'];
   if(payload.length && JSON.stringify(payload[0])!==JSON.stringify(header)) apiThrow(502,'invalid_source','The archive returned an unexpected column layout.');
   const all=payload.slice(1), rows=[];
+  let excluded=0;
   for(const row of all.slice(0,plan.limit)) {
     if(!Array.isArray(row)||row.length!==4||row.some(v=>typeof v!=='string')||!/^\d{14}$/.test(row[0])||row[2]!=='200'||row[3]!=='text/html'||row[1].length>2048) apiThrow(502,'invalid_source','The archive returned a malformed capture.');
     const stamp=row[0],iso=`${stamp.slice(0,4)}-${stamp.slice(4,6)}-${stamp.slice(6,8)}T${stamp.slice(8,10)}:${stamp.slice(10,12)}:${stamp.slice(12,14)}Z`,date=new Date(iso);
     if(!Number.isFinite(date.getTime())||date.toISOString().replace(/[-:TZ.]/g,'').slice(0,14)!==stamp || (plan.target.searchParams.has('from') && stamp.slice(0,4)<plan.target.searchParams.get('from')) || (plan.target.searchParams.has('to') && stamp.slice(0,4)>plan.target.searchParams.get('to'))) apiThrow(502,'invalid_source','The archive returned a capture outside the requested date range or with an invalid date.');
     let original;try{original=new URL(row[1]);}catch{apiThrow(502,'invalid_source','The archive returned an invalid original URL.');}
-    if(!['http:','https:'].includes(original.protocol)||original.username||original.password||original.port||original.hostname.replace(/^www\./,'')!==plan.domain.replace(/^www\./,'')) apiThrow(502,'invalid_source','The archive returned a capture outside the requested hostname.');
-    if(plan.mode==='homepage' && (original.pathname!=='/'||original.search)) apiThrow(502,'invalid_source','The archive returned a non-homepage capture.');
-    if(plan.mode==='pages' && !/(?:^|\/)(?:about|contact)(?:[-_/][^?]*)?(?:\.(?:html?|php|aspx?))?\/?$/i.test(original.pathname)) continue;
+    // CDX canonicalization can group www1, duplicate slashes and query variants
+    // with the exact key. Keep the original URL only when it passes every check.
+    const sameHost=original.hostname.replace(/^www\./,'')===plan.domain.replace(/^www\./,'');
+    const safe=['http:','https:'].includes(original.protocol) && !original.username && !original.password &&
+      !original.port && !original.hash && !/[\x00-\x1f\\]/.test(row[1]);
+    const matches=plan.mode==='homepage' ? original.pathname==='/' && !original.search :
+      /(?:^|\/)(?:about|contact)(?:[-_/][^?]*)?(?:\.(?:html?|php|aspx?))?\/?$/i.test(original.pathname);
+    if(!safe || !sameHost || !matches) {excluded++;continue;}
     rows.push(row);
   }
-  return {rows:[header,...rows],truncated:all.length>plan.limit,checked_at:new Date(now).toISOString(),scope:plan.mode,limit:plan.limit,source_url:plan.target.href};
+  // Do not turn an entirely mismatched provider response into a verified zero.
+  if(excluded && !rows.length) apiThrow(502,'invalid_source','The archive returned no usable captures within the requested scope.');
+  const capped=all.length>plan.limit;
+  return {rows:[header,...rows],excluded,capped,truncated:capped||excluded>0,checked_at:new Date(now).toISOString(),scope:plan.mode,limit:plan.limit,source_url:plan.target.href};
 }
 
 async function sbArchiveHandle(request,env,url,db,now) {
   if(url.pathname!=='/api/domain-biography/archive') return apiFailure(404,'unknown_endpoint','Unknown archive endpoint.');
-  const plan=sbArchivePlan(url),id=sbVersion+':archive:'+await sbHash(plan.target.href),cached=await sbCacheGet(db,id,now);
+  const plan=sbArchivePlan(url),id=sbVersion+':archive-v2:'+await sbHash(plan.target.href),cached=await sbCacheGet(db,id,now);
   if(cached) return {body:cached};
   const day=Math.floor(now/sbDay);await sbBudget(db,'archive-cdx:'+day,now,(day+1)*sbDay,1000);
-  const payload=await sbJson(plan.target.href,{Accept:'application/json','User-Agent':apiUA});
+  const payload=await sbJson(plan.target.href,{Accept:'application/json','User-Agent':apiUA},1000000,18000);
   const captured=Date.now(),result={fetched_at:new Date(captured).toISOString(),data:sbArchiveRows(payload,plan,captured)};
   await sbCachePut(db,id,result,6*3600000,captured);return {body:result};
 }
