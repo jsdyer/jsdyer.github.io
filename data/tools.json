@@ -4674,7 +4674,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Try the grocery checkout. Drag a carton of eggs over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
+      "note": "Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -7270,7 +7270,7 @@
   {
     "id": "planetpapers",
     "title": "Planet Papers",
-    "description": "Simulate an exoplanet transit, compare orbits and explore published measurements with uncertainties and links to the original papers.",
+    "description": "Find a planet by a dip in light, a Doppler shift or a wobbling star. Compare orbits and published measurements with links to the original papers.",
     "category": "field-kit",
     "tags": [
       "exoplanets",
@@ -7286,7 +7286,10 @@
       "transit simulator",
       "light curve",
       "Interactive Canada",
-      "Catch a planet"
+      "Catch a planet",
+      "radial velocity",
+      "Doppler shift",
+      "astrometry"
     ],
     "icon": "telescope",
     "url": "/planetpapers/",
@@ -7317,7 +7320,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, drag a planet across a comparison star. Change the star’s size, graze its edge or miss it and watch the light curve. Each planet links to the paper behind its radius. The crossing is a simulation."
+      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, drag a planet across a comparison star. Change the star’s size, graze its edge or miss it and watch the light curve. Switch to radial velocity and turn an orbit face-on. The spectral lines stop shifting. Astrometry shows the same star moving in a circle on the sky. The signals are simulations with links to the input measurements."
     },
     "task_label": "Exoplanet Measurement and Research Comparison",
     "result_directory": {
@@ -10787,7 +10790,7 @@
       ]
     },
     "readme": {
-      "note": "Start with the two network buttons when available. Both devices asked the same address which server answered. The city in each reply can differ even within one province. Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach."
+      "note": "Press Play both tests to follow two envelopes to the same address. The replies can name different cities even when both devices are in one province. Pause, move through the four steps or try another region. Open the Canada map to explore individual tests. Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach."
     },
     "sync_manifest": true,
     "task_label": "DNS Root Server Locations Observed from Canada",
@@ -15802,7 +15805,7 @@
       "detail": "Astronomy Engine calculates fixed sky-coordinate transformations locally from your location, date and selected coordinate system."
     },
     "readme": {
-      "note": "Turn the **star wheel** to follow Orion, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
+      "note": "Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
     },
     "sync_manifest": true,
     "task_label": "RA and Declination to Altitude and Azimuth Calculator"
@@ -17275,7 +17278,7 @@
   {
     "id": "slowweb",
     "title": "Slow Web",
-    "description": "Try a dial-up simulator with optional modem sounds. Compare 14.4K, 33.6K, 56K, DSL and fibre using real page sizes from dated browser checks with JavaScript off.",
+    "description": "Load illustrated postcards from every Canadian province and territory over simulated dial-up, DSL or fibre. Try modem sounds and measured website sizes.",
     "category": "explorers",
     "tags": [
       "low bandwidth",
@@ -17288,7 +17291,9 @@
       "56K modem",
       "fibre",
       "Interactive Canada",
-      "Dial-up simulator"
+      "Dial-up simulator",
+      "Canadian postcards",
+      "pixel art"
     ],
     "icon": "activity",
     "url": "/slowweb/",
@@ -17324,7 +17329,7 @@
     "task_label": "Simulate dial-up speeds and find websites that work without JavaScript",
     "sync_manifest": true,
     "readme": {
-      "note": "Connect a simulated 56K modem and watch a Halifax ferry postcard arrive in strips. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
+      "note": "Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
     }
   },
   {

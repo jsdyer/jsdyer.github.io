@@ -35,6 +35,11 @@ class GalleryTests(unittest.TestCase):
                 link = f'href="{play.ORIGIN}/{related}/"'
                 self.assertIn(link, html)
                 self.assertIn(link, panels)
+            for key, _ in play.METHODS:
+                href = f'/planetpapers/?method={key}#play'
+                self.assertIn(play.ORIGIN+href, html)
+                self.assertIn(play.ORIGIN+href, panels)
+                self.assertEqual(cards[href]['image'], f'play-{key}.webp')
             for slug, tool, *_ in play.ASTRONOMY:
                 self.assertIn(play.SOURCES[tool][1], html)
                 self.assertIn(play.SOURCES[tool][1], panels)

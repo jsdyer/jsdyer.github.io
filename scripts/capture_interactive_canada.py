@@ -3,22 +3,32 @@ import argparse
 import base64
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-from interactive_canada import PLAYS, ORIGIN
+from interactive_canada import PLAYS, ORIGIN, METHODS
 
 OUT = Path(__file__).resolve().parents[1]/"assets/visual-data-tools"
-TOP = dict(starwheel=38, transitlab=145, dialup=65, checkout=46, radio=0, anycast=300, transfer=116, skyline=133)
+TOP = dict(velocity=240, astrometry=210, starwheel=0, transitlab=204, dialup=58, checkout=46, radio=0, anycast=176, transfer=116, skyline=133)
 
 
 def capture(base, only=None):
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
-        for slug, tool, *_ in PLAYS:
+        pages = [(slug, tool, "") for slug, tool, *_ in PLAYS]
+        pages.extend((key, "planetpapers", "&method="+key) for key, _ in METHODS)
+        for slug, tool, query in pages:
             if only and slug not in only:
                 continue
             page = browser.new_page(viewport={"width":720,"height":1000})
-            page.goto(f"{base.rstrip('/')}/{tool}/?embed=1#play", wait_until="domcontentloaded")
+            page.goto(f"{base.rstrip('/')}/{tool}/?embed=1{query}#play", wait_until="domcontentloaded")
             page.locator("#play").wait_for()
+            if slug == "dialup":
+                page.select_option("#sample", "vancouver")
+            if slug in ("velocity", "astrometry"):
+                page.locator("#wobble-lab").wait_for()
+                assert page.locator("#method-"+slug).get_attribute("aria-pressed") == "true"
+            if slug == "anycast":
+                page.locator(".duet-steps button").last.click()
             if slug == "checkout":
+                page.select_option("#till-right", "YT")
                 page.locator("#till-six").click()
             if slug == "transfer":
                 page.locator("#scrub").fill("460")
