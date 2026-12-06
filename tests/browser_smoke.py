@@ -323,6 +323,16 @@ def main():
             check_archive_shelf(browser,url,screenshots)
             check_facts(browser, url)
             check_curiosity(browser, url)
+            quiz = browser.new_page(viewport={"width":320,"height":800})
+            quiz.goto(url + "/connections/company-costs/")
+            assert quiz.locator("#cost-quiz article").count() == 7
+            quiz.locator("#landing button").nth(1).click()
+            assert "1 correct" in quiz.inner_text("#score")
+            assert quiz.locator("#landing details").evaluate("el=>el.open")
+            quiz.locator("#landing button").first.dispatch_event("click")
+            assert "1 of 7" in quiz.inner_text("#score")
+            assert quiz.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            quiz.close()
             check_exchanges(browser, url)
             assert not errors, errors
             browser.close()

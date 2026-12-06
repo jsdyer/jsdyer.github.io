@@ -188,3 +188,7 @@ Run `python scripts/capture_interactive_canada.py` with Playwright and Chromium 
 For IX Ledger open the Akamai gallery link at 1200 CSS pixels wide. Capture the complete `#net-map` with its Natural Earth credit, fit it within 720 × 450 and centre it. Each expanded cable in the Canadian exchange patch panel also links to the selected ASN with the panel date as the later snapshot.
 
 For Gambling Regulator Watch open the Curaçao fee example at 1050 CSS pixels wide. Keep the default single licence. Capture `#cga`, resize to 720 pixels wide and take the first 450 pixels. Review amounts whenever a schedule changes.
+
+## Commercial fees and public accounts
+
+Use the default project build at 1200 CSS pixels wide. Capture Terminal Pulse `#calculator` and Park Visits `#film`, resize to 720 pixels wide and keep the first 450 pixels. Fit the complete Contaminated Places `.plot` into 720 × 450 with dark teal padding. For Spectrum Explorer select Rogers in Toronto, capture `.pair` at 1150 pixels wide and fit on a pale background. For Ferry Record open Route 30 in fiscal 2026 at `#compare` at 1200 pixels wide, resize the viewport capture to 720 pixels wide and keep the first 450 pixels. The related quiz lives at `/connections/company-costs/`.

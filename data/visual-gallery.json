@@ -17,6 +17,66 @@
   },
   "cards": [
     {
+      "id": "terminalpulse-fees",
+      "group": "money",
+      "href": "/terminalpulse/results/yvr-airline-fees/",
+      "project": "Terminal Pulse",
+      "title": "How much does an airline pay at Vancouver airport?",
+      "description": "Send the same jet to Calgary or Seattle. Change its weight, time at the gate and passenger mix, then compare the airline charges with YVR’s annual accounts.",
+      "action": "Build an airport bill",
+      "alt": "The Calgary example totals $1,758.50 in selected 2026 charges for one visit.",
+      "image": "terminalpulse-fees.webp",
+      "kind": "model"
+    },
+    {
+      "id": "parkvisits-fees",
+      "group": "money",
+      "href": "/parkvisits/money/",
+      "project": "Park Visits",
+      "title": "What does it cost to film in a national park?",
+      "description": "Add one crew member to a three-day shoot and watch the permit price change. Compare three locations and see how much Parks Canada earns from rentals and concessions.",
+      "action": "Price a film shoot",
+      "alt": "Six people at Fort Rodd Hill and Fisgard Lighthouse cost $1,945 at the listed rates. Seven cost $3,978.25.",
+      "image": "parkvisits-fees.webp",
+      "kind": "model"
+    },
+    {
+      "id": "spectrum-auction",
+      "group": "money",
+      "href": "/spectrum-explorer/3500-mhz-auction/?area=4-077&bidder=RO",
+      "project": "Spectrum Explorer",
+      "title": "What did carriers pay for wireless spectrum near you?",
+      "description": "Pick one of 172 service areas in Canada’s 2021 auction. Trace a winning bidder from its local frequency blocks to its national total.",
+      "action": "Map the winning bids",
+      "alt": "Rogers won four new blocks in the Toronto service area for a base price of $777,408,000.",
+      "image": "spectrum-auction.webp",
+      "kind": "map"
+    },
+    {
+      "id": "ferry-finances",
+      "group": "money",
+      "href": "/ferryrecord/route-finances/?route=30&year=2026#compare",
+      "project": "Ferry Record",
+      "title": "Can the same ferry route show a gain and a loss?",
+      "description": "Follow revenue, operating costs and funding on the Nanaimo to Tsawwassen route. Switch accounting measures or try the cancellation calculation.",
+      "action": "Compare ferry finances",
+      "alt": "Route 30 shows positive regulatory earnings and a negative result under international financial reporting standards in fiscal 2026.",
+      "image": "ferry-finances.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "mine-costs",
+      "group": "money",
+      "href": "/contaminatedplaces/mine-cleanup-costs.html",
+      "project": "Contaminated Places",
+      "title": "How much has Canada spent on two northern mines?",
+      "description": "Move through the annual inventory for Giant and Faro. Compare spending with historical cleanup estimates, financial security and amended contracts.",
+      "action": "Trace mine spending",
+      "alt": "The 2025–26 inventory records about $287 million for Giant and $155 million for Faro.",
+      "image": "mine-costs.webp",
+      "kind": "time"
+    },
+    {
       "id": "ix-network",
       "group": "internet",
       "href": "/ix-ledger/?network=Akamai&from=2018-11-01&to=2026-12-01#network",

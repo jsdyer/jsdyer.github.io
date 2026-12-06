@@ -5831,7 +5831,7 @@
   {
     "id": "ferryrecord",
     "title": "Ferry Record",
-    "description": "Compare quarterly service on BC Ferries routes and find operator schedules and service updates for selected crossings in eight Canadian provinces.",
+    "description": "Compare BC Ferries traffic, route earnings, public funding and cancellation fees. Find sailing schedules and operator updates in eight Canadian provinces.",
     "category": "places",
     "tags": [
       "BC Ferries",
@@ -5849,7 +5849,11 @@
       "Québec",
       "Saskatchewan",
       "Prince Edward Island",
-      "Wollaston Lake"
+      "Wollaston Lake",
+      "route earnings",
+      "ferry subsidies",
+      "cancellation penalties",
+      "operating expenses"
     ],
     "icon": "route",
     "url": "/ferryrecord/",
@@ -5858,7 +5862,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "BC Ferries reports supply quarterly route history. The optional BC sailing lookup uses an unofficial feed. The crossing finder links to official ferry schedules and service updates in eight provinces.",
+      "detail": "BC Ferries reports supply quarterly traffic, annual route statements and the contract fee reduction schedule. The optional sailing lookup uses an unofficial feed. Crossing guides link to operators.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -5873,7 +5877,7 @@
             ],
             "unit": "route-quarter records"
           },
-          "value": "2026-12-03",
+          "value": "2026-12-06",
           "count": 225
         },
         {
@@ -5891,7 +5895,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading. Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island."
+      "note": "Select a passenger bar to see that quarter’s figures and the difference from a year earlier. Use Link to this quarter to share the selection. On Route 08, compare the quarters ending June 2025 and June 2026. The operator recorded 1,386 and 1,384 round trips respectively, while passenger totals rose from 374,200 to 387,857. Above the historical Bowen records, use Today’s sailings for several major routes. The live panel identifies the observation time and reports deck fill only when the feed supplies a fresh reading. Search the ferry guide by port, province or highway. Try Highway 42 for the Riverhurst ferry or Caribou for the crossing to Prince Edward Island. Open Which routes make money? and select Route 30 in fiscal 2026. Its regulatory earnings were positive while its IFRS result was negative. Compare the funding lines or try one qualifying cancelled round trip on two routes to see how much the contract rates differ."
     },
     "task_label": "B.C. ferry traffic history and Canadian sailing status",
     "result_directory": {
@@ -5899,6 +5903,10 @@
       "title": "B.C. ferry traffic histories and ferry operator sailing information"
     },
     "use_cases": [
+      {
+        "path": "route-finances/",
+        "title": "Which BC Ferries routes make money? Compare earnings and cancellation fees"
+      },
       {
         "title": "Find ferry schedules and service updates in eight provinces",
         "path": "routes/sailing-status/"
@@ -6621,7 +6629,7 @@
   {
     "id": "parkvisits",
     "title": "Park Visits",
-    "description": "Find Parks Canada sites near a town or your location. Compare annual visitor counts at national parks, marine parks and historic sites.",
+    "description": "Find Parks Canada sites near you, compare annual visits and explore commercial filming fees, park revenue and federal funding.",
     "category": "explorers",
     "tags": [
       "places",
@@ -6631,7 +6639,11 @@
       "Parks Canada",
       "historic sites",
       "national parks",
-      "visitor statistics"
+      "visitor statistics",
+      "commercial filming fees",
+      "Parks Canada revenue",
+      "park leases",
+      "federal funding"
     ],
     "icon": "landmark",
     "url": "/parkvisits/",
@@ -6640,7 +6652,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Parks Canada publishes fiscal-year visits for each place, including reporting gaps and temporary closures.",
+      "detail": "Parks Canada publishes attendance by place, agency financial statements and local film permit schedules. The financial examples have separate review dates.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6673,7 +6685,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a town such as Langley or Halifax, enter coordinates or allow a one-time device location lookup. The nearest matched sites show the latest fiscal year, including reporting gaps. Open an attendance history or set either side of the comparison chart. Distances use published map points and can differ substantially from travel distances. Annual counts include repeat visits."
+      "note": "Choose a town such as Langley or Halifax, enter coordinates or allow a one-time device location lookup. The nearest matched sites show the latest fiscal year, including reporting gaps. Open an attendance history or set either side of the comparison chart. Distances use published map points and can differ substantially from travel distances. Annual counts include repeat visits. Explore what a film crew pays at three sites and compare agency-wide revenue, property leases and government funding with visits."
     },
     "task_label": "Parks Canada Visitor Statistics",
     "result_directory": {
@@ -6684,6 +6696,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "money/",
+        "title": "Parks Canada revenue and commercial filming fees"
+      },
       {
         "title": "Compare two national parks by province",
         "path": "comparisons/"
@@ -8596,7 +8612,7 @@
   {
     "id": "spectrum-explorer",
     "title": "Spectrum Explorer",
-    "description": "Zoom across Canadian radio frequencies, inspect each allocation and compare terrestrial licence records by band, province and territory. Explore TV transmitters and amateur call signs.",
+    "description": "Explore Canadian radio allocations and licence records by frequency and region. Map 3500 MHz auction prices, find TV transmitters and look up amateur call signs.",
     "category": "liminal-tools",
     "tags": [
       "Canada",
@@ -8616,7 +8632,10 @@
       "digital TV",
       "frequency chart",
       "spectrum allocation",
-      "wavelength"
+      "wavelength",
+      "5G spectrum auction",
+      "3500 MHz",
+      "carrier prices"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -8625,7 +8644,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED supplies allocation bands, terrestrial licence-site totals and operating Canadian television assignments.",
+      "detail": "ISED supplies allocation bands, terrestrial licence-site totals, operating television assignments and historical 2021 spectrum auction results.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8693,10 +8712,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Tap the full spectrum or drag across a range to zoom. The slider steps through even the narrowest allocations. Open a band to compare neighbouring services, then select a region to see how that band ranks there. Try 3,550 MHz to compare terrestrial licence records across its entire allocation band. At 100 MHz, even a count of zero is compatible with FM reception. The map covers one published licence file. Turn Channel Compass toward an operating digital TV station from Halifax, Vancouver or your own coordinates. Compare the physical RF channel, distance and true bearing with your chosen antenna heading. The transmitter table also includes analog assignments. Your coordinates stay in the browser. Use the allocation search and provincial licence counts for other spectrum questions."
+      "note": "Map what carriers paid in the 2021 auction. Select Toronto and Rogers to see the base and assignment charges separately, then select a frequency block to open the allocation chart. Grouped assignment charges stay together. Tap the full spectrum or drag across a range to zoom. The slider steps through even the narrowest allocations. Open a band to compare neighbouring services, then select a region to see how that band ranks there. Try 3,550 MHz to compare terrestrial licence records across its entire allocation band. At 100 MHz, even a count of zero is compatible with FM reception. The map covers one published licence file. Turn Channel Compass toward an operating digital TV station from Halifax, Vancouver or your own coordinates. Compare the physical RF channel, distance and true bearing with your chosen antenna heading. The transmitter table also includes analog assignments. Your coordinates stay in the browser. Use the allocation search and provincial licence counts for other spectrum questions."
     },
     "task_label": "Canadian radio spectrum chart, frequency allocations and licence records",
     "use_cases": [
+      {
+        "path": "3500-mhz-auction/",
+        "title": "What did Canadian carriers pay for 3500 MHz spectrum?"
+      },
       {
         "path": "bands/",
         "title": "Canadian radio frequency allocations by band and region"
@@ -8728,7 +8751,8 @@
       "additional_paths": [
         "tv-transmitters/",
         "channel-compass/",
-        "bands/"
+        "bands/",
+        "3500-mhz-auction/"
       ]
     }
   },
@@ -9622,7 +9646,7 @@
   {
     "id": "ix-ledger",
     "title": "IX Ledger",
-    "description": "Map a network across Canadian internet exchanges or compare two exchange snapshots. Explore listed speeds, TorIX traffic records and public port fees in Toronto and Vancouver.",
+    "description": "Map a network across Canadian internet exchanges or compare two exchange snapshots. Explore listed speeds, TorIX traffic records and public fees at five exchanges.",
     "category": "liminal-tools",
     "tags": [
       "peering",
@@ -9647,7 +9671,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CAIDA archives PeeringDB listings and reported speeds. TorIX publishes traffic milestones. Toronto and Vancouver fee schedules show example costs in Canadian dollars.",
+      "detail": "CAIDA archives PeeringDB listings and reported speeds. TorIX publishes traffic milestones. Five exchange schedules supply dated fee examples.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -9685,9 +9709,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Toronto and Vancouver show what comparable ports would cost at published rates. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds."
+      "note": "Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds."
     },
-    "task_label": "Canadian Internet Exchange Network Comparison"
+    "task_label": "Canadian Internet Exchange Network Comparison",
+    "use_cases": [
+      {
+        "path": "port-fees/",
+        "title": "How much would Meta’s Toronto connection cost? Compare five exchange fee schedules"
+      }
+    ]
   },
   {
     "id": "boomerang-meter",
@@ -14151,7 +14181,7 @@
   {
     "id": "contaminatedplaces",
     "title": "Contaminated Places",
-    "description": "Find federal contaminated sites across Canada by place, contaminant, status and cleanup stage.",
+    "description": "Find federal contaminated sites by place, contaminant, status and cleanup stage. Compare spending and contracts at Giant Mine and Faro Mine.",
     "category": "places",
     "tags": [
       "contaminated sites",
@@ -14161,7 +14191,11 @@
       "groundwater",
       "BC",
       "Nova Scotia",
-      "environment"
+      "environment",
+      "mine cleanup costs",
+      "Giant Mine",
+      "Faro Mine",
+      "remediation contracts"
     ],
     "icon": "map",
     "url": "/contaminatedplaces/",
@@ -14170,7 +14204,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The official Federal Contaminated Sites Inventory covers Canada and some overseas federal sites, with current reported status, contaminants and cleanup steps.",
+      "detail": "The Federal Contaminated Sites Inventory reports site status and annual spending. A federal audit and procurement records provide separately dated mine security, liability and contract figures.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -14186,17 +14220,21 @@
             "unit": "federal sites"
           },
           "precision": "minute",
-          "value": "2026-12-03 13:36 UTC",
+          "value": "2026-12-06 13:19 UTC",
           "count": 24433
         }
       ]
     },
     "readme": {
-      "note": "Search Halifax or choose British Columbia, then narrow the results by contaminant, inventory status, management strategy or completed cleanup step. Select a site for its custodian, record date and reported contaminant/media pairs. Download every matching result as CSV, or copy a link to the current search and selected site. Nearby search accepts coordinates or optional browser location permission. Closed records remain searchable; a listing alone is not evidence of present-day danger."
+      "note": "Search Halifax or choose British Columbia, then narrow the results by contaminant, inventory status, management strategy or completed cleanup step. Select a site for its custodian, record date and reported contaminant/media pairs. Download every matching result as CSV, or copy a link to the current search and selected site. Nearby search accepts coordinates or optional browser location permission. Closed records remain searchable. A listing alone cannot establish present-day danger. Compare annual and running spending at Giant Mine and Faro Mine, then inspect the earlier security amounts, remaining liabilities and two construction management contracts."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Contaminated Sites Map",
     "use_cases": [
+      {
+        "path": "mine-cleanup-costs.html",
+        "title": "How much does it cost to clean up Giant Mine and Faro Mine?"
+      },
       {
         "title": "Federal Contaminated Sites in Langley, BC",
         "path": "langley.html"
@@ -20133,7 +20171,7 @@
   {
     "id": "terminalpulse",
     "title": "Terminal Pulse",
-    "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019.",
+    "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019. Calculate airline fees at Vancouver airport.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -20147,7 +20185,10 @@
       "YVR",
       "Halifax",
       "Toronto",
-      "screening"
+      "screening",
+      "landing fees",
+      "airport revenue",
+      "airline charges"
     ],
     "url": "/terminalpulse/",
     "source": "https://github.com/jsdyer/terminalpulse",
@@ -20155,7 +20196,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada annual airport movements and monthly screening series.",
+      "detail": "Statistics Canada annual airport movements and monthly screening series. Vancouver Airport Authority publishes separate fee schedules and annual accounts.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -20179,6 +20220,10 @@
       "title": "Canadian airport passenger traffic histories"
     },
     "use_cases": [
+      {
+        "path": "results/yvr-airline-fees/",
+        "title": "How much do airlines pay to land at Vancouver airport?"
+      },
       {
         "path": "results/toronto-pearson-passenger-traffic/",
         "title": "Toronto Pearson airport passenger traffic"
@@ -20206,7 +20251,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Vancouver. Select 2020 on the chart, then compare its recovery with Toronto or Halifax. Switch to monthly screening and select July only to compare summers. Choose domestic, Canada–US or other international traffic. Open a passenger history for the full table. Annual movements count passengers boarding and leaving aircraft. Monthly screening counts use a separate Statistics Canada series at eight airports."
+      "note": "Start with Vancouver. Select 2020 on the chart, then compare its recovery with Toronto or Halifax. Switch to monthly screening and select July only to compare summers. Choose domestic, Canada–US or other international traffic. Open a passenger history for the full table. Annual movements count passengers boarding and leaving aircraft. Monthly screening counts use a separate Statistics Canada series at eight airports. Try a Calgary and Seattle departure with the same aircraft in the Vancouver fee calculator. Compare landing, gate and passenger charges with the airport’s reported revenue and federal ground lease expense."
     },
     "dataset": {
       "title": "Canadian airport passenger traffic and screened passengers",

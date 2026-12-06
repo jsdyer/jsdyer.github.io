@@ -1,0 +1,12 @@
+#cost-quiz{display:grid;gap:1rem}
+#cost-quiz article{background:white;color:#17263d;border:1px solid #becacf;border-top:4px solid #176b60;border-radius:.7rem;padding:clamp(1rem,3vw,1.65rem);scroll-margin-top:1rem}
+#cost-quiz small{font:700 .83rem/1.5 system-ui;color:#195c58}
+#cost-quiz h2{margin:.5rem 0 1rem;line-height:1.25}
+#cost-quiz .choices{display:flex;gap:.55rem;flex-wrap:wrap}
+#cost-quiz button{min-height:44px;border:1px solid #355076;background:#f0f4fc;color:#182d54;font:700 1rem/1.3 system-ui;padding:.65rem 1rem;border-radius:.45rem;cursor:pointer}
+#cost-quiz button:hover,#cost-quiz button:focus-visible{outline:3px solid #bf7127;outline-offset:2px}
+#cost-quiz button.right{color:white;background:#136455}
+#cost-quiz button.right::before{content:'✓ '}
+#cost-quiz summary,#cost-quiz a{font-weight:700;color:#234d75;cursor:pointer}
+#cost-quiz details{margin-top:1rem}
+#cost-quiz :empty{margin:0}

@@ -47,3 +47,7 @@ initial values, range, timezone rules, evidence links and both tool handoffs if
 changing the date, sites or target. The normal catalogue build uses the committed
 samples offline. A guide with `explorer.html` supplies its own first view and
 stylesheet and receives the contents of `samples.json` as inert JSON in the page.
+
+## Company costs
+
+The seven questions at `/connections/company-costs/` are dated editorial examples. Each article in `explorer.html` includes its source, calculation and tool link. When changing an example, recheck the source edition, units, exclusions, pipe-separated options and zero-based correct answer. Test the calculator handoff and the answer with JavaScript disabled. Scores exist only while the page is open.
