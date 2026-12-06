@@ -24,6 +24,8 @@ def check_tool_commitments(browser, built):
         if path in ("/assets/tool-finder.css", "/assets/tool-finder-index.js"):
             assert "referer" not in route.request.headers
             return route.fulfill(path=built / path.lstrip("/"))
+        if path.split("?")[0] in ("/assets/catalogue-marks.css", "/assets/catalogue-marks.webp"):
+            return route.fulfill(path=built / path.split("?")[0].lstrip("/"))
         if path == "/assets/tool-layout.js":
             return route.fulfill(path=built / "assets/tool-layout.js", content_type="text/javascript")
         if path == "/assets/tool-layout.css":
@@ -126,6 +128,10 @@ def check_tool_commitments(browser, built):
     hit = finder.locator("li a").first
     hit.wait_for()
     assert hit.get_attribute("href").endswith("/charityflows/")
+    page.wait_for_function("""() => {
+        const a = document.querySelector('cc-finder').shadowRoot.querySelector('li a');
+        return a && getComputedStyle(a, '::before').backgroundImage.includes('catalogue-marks.webp');
+    }""")
     query.fill("charity groups")
     assert hit.get_attribute("href").endswith("/charityflows/groups/reports/")
     query.press("ArrowDown")

@@ -114,6 +114,7 @@
       const url = new URL(href, location.origin);
       if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) continue;
       const li = node('li'), a = link(title,url.href);
+      a.dataset.finderTool = url.pathname.split('/')[1];
       if (group) a.append(node('span',group));
       li.append(a);
       results.append(li);
@@ -141,6 +142,14 @@
     if (!find && !loading) {
       loading = true;
       failed = false;
+      if (!root.querySelector('link[data-artwork]')) {
+        const art = node('link');
+        art.rel = 'stylesheet';
+        art.dataset.artwork = '';
+        art.href = '/assets/catalogue-marks.css';
+        art.referrerPolicy = 'no-referrer';
+        root.append(art);
+      }
       const script = node('script');
       script.referrerPolicy = 'no-referrer';
       script.src = '/assets/tool-finder-index.js';
