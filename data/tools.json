@@ -3606,7 +3606,10 @@
     "task_label": "Canadian Historic Places Search",
     "result_directory": {
       "path": "local-history/",
-      "title": "Canadian memorials and plaques by community"
+      "title": "Canadian memorials and plaques by community",
+      "additional_paths": [
+        "postcards/"
+      ]
     },
     "use_cases": [
       {
@@ -7126,7 +7129,10 @@
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
       "path": "records/",
-      "title": "Postal histories by office, place and postmark name"
+      "title": "Postal histories by office, place and postmark name",
+      "additional_paths": [
+        "postal-directory-1874/"
+      ]
     },
     "dataset": {
       "title": "Historic post-office names, dates and places",
