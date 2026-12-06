@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-06T22:56:19.989Z",
+  "checked_at": "2026-12-06T23:03:46.575Z",
   "run_id": "47713100951",
   "ok": false,
   "checks": [
@@ -9,13 +9,13 @@
       "tool": null,
       "name": "Homepage",
       "url": "https://coolcode.ca/",
-      "ok": false,
+      "ok": true,
       "status": 200,
-      "detail": "Unexpected content",
-      "ms": 285,
-      "since": "2026-12-06T22:56:19.989Z",
+      "detail": "Passed",
+      "ms": 357,
+      "since": "2026-12-06T23:03:46.575Z",
       "consecutive": 1,
-      "last_ok": "2026-12-06T22:13:47.927Z",
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 170,
+      "ms": 144,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 166,
+      "ms": 141,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 319,
+      "ms": 220,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 491,
+      "ms": 386,
       "since": "2026-12-06T01:05:22.233Z",
-      "consecutive": 34,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 35,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1435,
+      "ms": 819,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 615,
+      "ms": 536,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -110,10 +110,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 860,
+      "ms": 537,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1377,
+      "ms": 486,
       "since": "2026-12-04T17:54:28.191Z",
-      "consecutive": 75,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 76,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": "2026-12-04T16:33:38.307Z"
     },
     {
@@ -138,10 +138,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 558,
+      "ms": 212,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -152,10 +152,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 602,
+      "ms": 207,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -166,10 +166,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 650,
+      "ms": 201,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -177,14 +177,14 @@
       "tool": "nightfinder",
       "name": "Night Finder · Open-Meteo",
       "url": "https://api.open-meteo.com/v1/forecast?latitude=44.65&longitude=-63.57&hourly=cloud_cover&forecast_days=7&timezone=GMT&timeformat=unixtime",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "ms": 620,
-      "since": "2026-12-04T09:59:19.650Z",
-      "consecutive": 90,
+      "ok": false,
+      "status": 429,
+      "detail": "HTTP 429",
+      "ms": 148,
+      "since": "2026-12-06T23:03:46.575Z",
+      "consecutive": 1,
       "last_ok": "2026-12-06T22:56:19.989Z",
-      "last_failure": "2026-12-04T09:58:06.856Z"
+      "last_failure": "2026-12-06T23:03:46.575Z"
     },
     {
       "id": "cad",
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 665,
+      "ms": 184,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 786,
+      "ms": 235,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 845,
+      "ms": 183,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     },
     {
@@ -236,14 +236,32 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 816,
+      "ms": 282,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 91,
-      "last_ok": "2026-12-06T22:56:19.989Z",
+      "consecutive": 92,
+      "last_ok": "2026-12-06T23:03:46.575Z",
       "last_failure": null
     }
   ],
   "events": [
+    {
+      "id": "homepage",
+      "name": "Homepage",
+      "at": "2026-12-06T23:03:46.575Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "run_id": "47713100951"
+    },
+    {
+      "id": "clouds",
+      "name": "Night Finder · Open-Meteo",
+      "at": "2026-12-06T23:03:46.575Z",
+      "ok": false,
+      "status": 429,
+      "detail": "HTTP 429",
+      "run_id": "47713100951"
+    },
     {
       "id": "homepage",
       "name": "Homepage",
