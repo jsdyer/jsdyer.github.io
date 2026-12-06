@@ -1,0 +1,116 @@
+[
+  {
+    "id": "rental-inflation-coasts",
+    "topic": "Canadian rental inflation",
+    "title": "Rental inflation on two coasts",
+    "fact": "From January 2015 to October 2026, the rented accommodation index rose 66.3% in Halifax and 43.8% in Vancouver.",
+    "method": "Divide each October 2026 index by its own starting value, subtract one and multiply by 100. These changes cover the whole period. They cannot tell you which place costs more in dollars. The city series covers rented accommodation, a broader category than rent alone.",
+    "question": "How much did Halifax’s rented accommodation index rise from January 2015 to October 2026?",
+    "answer": "66.3%",
+    "options": [
+      "92.1%",
+      "18.4%",
+      "43.8%",
+      "66.3%"
+    ],
+    "evidence": [
+      {
+        "label": "CPI series",
+        "value": "Rented accommodation"
+      },
+      {
+        "label": "Months",
+        "value": "2015-01 to 2026-10"
+      },
+      {
+        "label": "Vancouver, British Columbia (v41692932)",
+        "value": "116.9 to 168.1 (+43.8%)"
+      },
+      {
+        "label": "Halifax, Nova Scotia (v41692860)",
+        "value": "115.3 to 191.7 (+66.3%)"
+      }
+    ],
+    "record": "https://coolcode.ca/inflation-basket/?rentA=v41692932&rentB=v41692860&rentFrom=2015-01&rentTo=2026-10#rental-inflation",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+    "publisher": "Statistics Canada",
+    "snapshot": "October 2026 edition of monthly CPI table 18-10-0004-01, unadjusted, 2002 = 100.",
+    "input": "https://raw.githubusercontent.com/jsdyer/inflation-basket/49fd1e548a3c017f58e48f83958c9c1f773289e5/web/data/edition.json.gz"
+  },
+  {
+    "id": "rental-inflation-alberta",
+    "topic": "Canadian rental inflation",
+    "title": "Two Alberta cities moved in opposite directions",
+    "fact": "From October 2025 to October 2026, the rented accommodation index fell 6.0% in Calgary and rose 1.8% in Edmonton.",
+    "method": "Divide each October 2026 index by its own starting value, subtract one and multiply by 100. These changes cover the whole period. They cannot tell you which place costs more in dollars.",
+    "question": "How did the rented accommodation index change in Calgary and Edmonton from October 2025 to October 2026?",
+    "answer": "Down in Calgary, up in Edmonton",
+    "options": [
+      "Down in Calgary, up in Edmonton",
+      "Down in both",
+      "Up in both",
+      "Up in Calgary, down in Edmonton"
+    ],
+    "evidence": [
+      {
+        "label": "CPI series",
+        "value": "Rented accommodation"
+      },
+      {
+        "label": "Months",
+        "value": "2025-10 to 2026-10"
+      },
+      {
+        "label": "Calgary, Alberta (v41692926)",
+        "value": "179.0 to 168.2 (-6.0%)"
+      },
+      {
+        "label": "Edmonton, Alberta (v41692920)",
+        "value": "181.6 to 184.8 (+1.8%)"
+      }
+    ],
+    "record": "https://coolcode.ca/inflation-basket/?rentA=v41692926&rentB=v41692920&rentFrom=2025-10&rentTo=2026-10#rental-inflation",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+    "publisher": "Statistics Canada",
+    "snapshot": "October 2026 edition of monthly CPI table 18-10-0004-01, unadjusted, 2002 = 100.",
+    "input": "https://raw.githubusercontent.com/jsdyer/inflation-basket/49fd1e548a3c017f58e48f83958c9c1f773289e5/web/data/edition.json.gz"
+  },
+  {
+    "id": "rental-inflation-new-brunswick",
+    "topic": "Canadian rental inflation",
+    "title": "Six years of rent changes",
+    "fact": "From October 2020 to October 2026, the rent index rose 60.5% in New Brunswick and 32.5% across Canada.",
+    "method": "Divide each October 2026 index by its own starting value, subtract one and multiply by 100. These changes cover the whole period. They cannot tell you which place costs more in dollars. Both series measure rent alone.",
+    "question": "Canada’s rent index rose 32.5% from October 2020 to October 2026. How much did New Brunswick’s rise?",
+    "answer": "60.5%",
+    "options": [
+      "60.5%",
+      "39.8%",
+      "14.2%",
+      "81.0%"
+    ],
+    "evidence": [
+      {
+        "label": "CPI series",
+        "value": "Rent"
+      },
+      {
+        "label": "Months",
+        "value": "2020-10 to 2026-10"
+      },
+      {
+        "label": "New Brunswick (v41691683)",
+        "value": "118.5 to 190.2 (+60.5%)"
+      },
+      {
+        "label": "Canada (v41691052)",
+        "value": "127.5 to 169.0 (+32.5%)"
+      }
+    ],
+    "record": "https://coolcode.ca/inflation-basket/?rentA=v41691683&rentB=v41691052&rentFrom=2020-10&rentTo=2026-10#rental-inflation",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401",
+    "publisher": "Statistics Canada",
+    "snapshot": "October 2026 edition of monthly CPI table 18-10-0004-01, unadjusted, 2002 = 100.",
+    "input": "https://raw.githubusercontent.com/jsdyer/inflation-basket/49fd1e548a3c017f58e48f83958c9c1f773289e5/web/data/edition.json.gz"
+  }
+]

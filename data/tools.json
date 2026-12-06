@@ -1590,7 +1590,7 @@
           "path": [
             "checked_at"
           ],
-          "value": "2026-12-05"
+          "value": "2026-12-06"
         }
       ],
       "cadence": "Monthly"
@@ -2701,8 +2701,8 @@
             ],
             "unit": "dated communication entries"
           },
-          "value": "2026-12-04",
-          "count": 128395
+          "value": "2026-12-05",
+          "count": 128402
         }
       ],
       "cadence": "Federal weekly; Toronto daily"
@@ -7261,8 +7261,8 @@
             ],
             "unit": "published solutions"
           },
-          "value": "2026-11-24",
-          "count": 38824
+          "value": "2026-12-06",
+          "count": 38826
         }
       ]
     },
@@ -8434,7 +8434,7 @@
   {
     "id": "inflation-basket",
     "title": "Inflation Basket",
-    "description": "Convert historical Canadian dollars, compare a spending basket with provincial inflation, or look up rental inflation in Halifax and Nova Scotia.",
+    "description": "Compare rental inflation across Canada, convert historical dollars by province or city, and see how your spending mix changes your inflation rate.",
     "category": "money",
     "tags": [
       "inflation",
@@ -8445,7 +8445,15 @@
       "purchasing power",
       "rent",
       "Halifax",
-      "Nova Scotia"
+      "Nova Scotia",
+      "rental inflation",
+      "rent index",
+      "Vancouver",
+      "Toronto",
+      "Montréal",
+      "Whitehorse",
+      "Yellowknife",
+      "Iqaluit"
     ],
     "icon": "shopping-basket",
     "url": "/inflation-basket/",
@@ -8454,7 +8462,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada supplies monthly all-items and rental CPI, eight spending categories and published basket weights.",
+      "detail": "Statistics Canada supplies monthly CPI for 30 places, rental indexes for 27 places and eight-category basket weights for 13 places.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8469,8 +8477,8 @@
             ],
             "unit": "index observations"
           },
-          "value": "2026-11-28",
-          "count": 29502
+          "value": "2026-12-06",
+          "count": 34866
         },
         {
           "url": "https://coolcode.ca/inflation-basket/data/status.json",
@@ -8490,7 +8498,7 @@
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-11-28 15:00 UTC"
+          "value": "2026-12-06 01:00 UTC"
         },
         {
           "label": "Complete Canadian CPI years",
@@ -8511,7 +8519,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Convert a historical Canadian dollar amount using all-items CPI, with complete annual averages from 1914 for Canada and separately labelled latest-month comparisons. The original spending-basket calculator still compares eight major categories from 2002 onward and shows their contributions. Compare two months of rental inflation in Halifax and Nova Scotia, with both endpoint indexes and direct links to the matching official series. Personal amounts stay local."
+      "note": "Compare rental inflation in 27 places, chart two series, rank places over the same months and download the data. Convert historical dollars using all-items CPI in 30 places, with complete Canadian annual averages from 1914. See how eight spending categories contribute to a personal inflation estimate in Canada, every province, Whitehorse or Yellowknife. Personal amounts stay in your browser."
     },
     "task_label": "Canadian Inflation Calculator",
     "use_cases": [
@@ -14541,7 +14549,7 @@
             ],
             "unit": "schedule entries"
           },
-          "value": "2026-12-04 12:55 UTC",
+          "value": "2026-12-06 01:01 UTC",
           "count": 1484
         }
       ]
@@ -14597,7 +14605,7 @@
             ],
             "unit": "projects"
           },
-          "value": "2026-12-04 17:15 UTC",
+          "value": "2026-12-06 01:02 UTC",
           "count": 64
         }
       ]
@@ -14874,7 +14882,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-05 21:17 UTC",
+          "value": "2026-12-06 00:10 UTC",
           "count": 230
         },
         {
@@ -16900,7 +16908,7 @@
             ],
             "unit": "named entities"
           },
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count": 4344
         }
       ]
@@ -17805,7 +17813,7 @@
             ],
             "unit": "disclosure records"
           },
-          "value": "2026-12-04",
+          "value": "2026-12-06",
           "count": 6530
         }
       ]
@@ -18940,7 +18948,7 @@
             ],
             "unit": "regional and specialty rows"
           },
-          "value": "2026-12-04 14:09 UTC",
+          "value": "2026-12-06 00:59 UTC",
           "notice_if": {
             "path": [
               "sources",
@@ -18952,7 +18960,6 @@
             "equals": true,
             "text": "Last verified copy kept after a failed source check"
           },
-          "notice": "Last verified copy kept after a failed source check",
           "count": 15411
         },
         {
@@ -19473,7 +19480,7 @@
             ],
             "unit": "accepted plant taxa"
           },
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count": 8054
         }
       ]
@@ -20158,7 +20165,7 @@
             ],
             "unit": "records"
           },
-          "value": "2026-11-30",
+          "value": "2026-12-06",
           "count": 1997
         }
       ]

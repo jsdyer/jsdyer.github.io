@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "rental-inflation": "Compare rental inflation on two coasts, see Calgary and Edmonton move in opposite directions and track New Brunswick alongside Canada.",
     "exchanges": "Compare network listings at Canadian internet exchanges, from Vancouver and Halifax to two Toronto exchanges, using the December 1, 2026 PeeringDB snapshot.",
     "broadband": "Trace Canada’s shift from dial-up to broadband, compare British Columbia with Atlantic Canada and see how a telephone line could carry high-speed internet.",
     "fire-perimeters": "Compare mapped Canadian fire areas, prescribed burns and the same perimeter near two Nova Scotia communities.",
@@ -95,6 +96,7 @@ TOPIC_DESCRIPTIONS = {
 # Put this edition first on the library page. Every subject stays in the directory.
 SPOTLIGHT = ("broadband", "exchanges", "export-markets", "fire-perimeters", "commons-divisions")
 TOPIC_STARTERS = {
+    "rental-inflation": "rental-inflation-coasts",
     "exchanges": "exchanges-coasts",
     "fire-perimeters": "fire-perimeters-shared",
     "export-markets": "export-markets-algeria",

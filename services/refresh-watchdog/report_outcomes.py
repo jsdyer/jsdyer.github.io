@@ -219,6 +219,8 @@ def classify(row):
           and not (output['status'] == 'not_configured' and latest and (latest.get('conclusion') == 'success' or latest.get('status') in ACTIVE))):
         issues.append('Latest scheduled or manual refresh workflow failed')
     if issues:
+        if ports.get('unavailable'):
+            issues.append('No readable schedule for ' + ', '.join(ports['unavailable']) + '.')
         return 'attention', issues
     if latest and latest['status'] in ACTIVE:
         return 'running', ['Workflow is queued or running; output result is independent']

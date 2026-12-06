@@ -40,6 +40,18 @@
       "kind": "map"
     },
     {
+      "id": "rental-inflation",
+      "group": "money",
+      "href": "/inflation-basket/?rentA=v41692932&rentB=v41692860&rentFrom=2015-01&rentTo=2026-10#rental-inflation",
+      "project": "Inflation Basket · Canada",
+      "title": "Where did rental costs rise faster?",
+      "description": "Trace Halifax and Vancouver from the same starting month. Change the cities or the dates to see when their paths diverged. The lines show how much costs changed in each city.",
+      "action": "Compare rental inflation",
+      "alt": "From January 2015 to October 2026, the rented accommodation index rose 66.3% in Halifax and 43.8% in Vancouver.",
+      "image": "rental-inflation.webp",
+      "kind": "time"
+    },
+    {
       "id": "exportneighbours",
       "group": "money",
       "href": "/exportneighbours/?province=NS&product=lobster&month=202609&mode=ytd&destination=US#mix",

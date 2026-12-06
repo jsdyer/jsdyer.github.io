@@ -26,7 +26,13 @@
       {
         "tool": "inflation-basket",
         "label": "Convert an old Canadian dollar amount",
-        "help": "Choose the original and comparison years to translate a historical price into dollars of the other year."
+        "help": "Choose a province, city or Canada and two years to see what the same purchasing power was worth in each year."
+      },
+      {
+        "tool": "inflation-basket",
+        "label": "Where did rental costs rise faster, Vancouver or Halifax?",
+        "help": "Compare the percentage change in the rented accommodation index over the same months. Switch places to explore other cities and provinces. The index measures changes over time and cannot tell you which city has cheaper apartments.",
+        "selection": "?rentA=v41692932&rentB=v41692860#rental-inflation"
       },
       {
         "tool": "wagewindow",

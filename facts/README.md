@@ -16,6 +16,7 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 
 | Collection | Check the saved facts |
 | --- | --- |
+| Canadian rental inflation | `python3 facts/miners/rental-inflation.py --check` with optional `--checkout PATH` to Inflation Basket. |
 | Canadian broadband adoption | `python3 facts/miners/broadband.py --check` checks Archive Shelf’s local index and PDF hashes. |
 | Canadian exchange memberships | `python3 facts/miners/exchanges.py --check` checks the saved IX Ledger edition. |
 | Canadian fire perimeters | `python3 facts/miners/fire-perimeters.py --check` with optional `--checkout PATH` to Fire Footprints. |
