@@ -1,3 +1,5 @@
+import base64
+import json
 import copy
 import datetime as dt
 import unittest
@@ -422,6 +424,45 @@ class ReviewedOutcomeTests(unittest.TestCase):
         row=observe(self.target(),TOOLS,NOW,StepEvidence(latest_step='skipped',refresh_step='skipped'))
         self.assertTrue(row['execution']['due_unobserved'])
         self.assertNotEqual(row['status'],'checked')
+
+    def test_daily_edition_requires_matching_status_and_successful_save(self):
+        target = self.target()
+        target.update(repo='jsdyer/researchgrants', workflow='pages.yml')
+        target['freshness'][0].update(url='https://coolcode.ca/researchgrants/data/index.json',
+                                      max_age_seconds=172800)
+
+        class Daily(StepEvidence):
+            save = 'success'
+            mismatch = False
+
+            def request(self, method, path, **kwargs):
+                if '/contents/' in path:
+                    self.assert_path = path
+                    data = json.dumps(dict(checked_at=self.stamp, count=int(self.mismatch))).encode()
+                    return dict(encoding='base64', content=base64.b64encode(data).decode())
+                value = super().request(method, path, **kwargs)
+                if '/jobs?' in path:
+                    value['jobs'][0]['steps'].append(dict(name='Save verified capture', conclusion=self.save))
+                return value
+
+        http = Daily(latest_step='success', stamp='2026-11-24T08:00:00Z')
+        row = observe(target, [], NOW, http)
+        self.assertEqual(http.assert_path, '/repos/jsdyer/researchgrants/contents/web/data/index.json?ref=main')
+        self.assertEqual(row['execution']['next_schedule'], '2026-11-24T13:00:00Z')
+        self.assertEqual(row['output']['run_alignment'], 'same_day_edition')
+        self.assertEqual(row['output']['checks'][0]['timestamp'], http.stamp)
+        self.assertEqual(row['status'], 'checked')
+        http.mismatch = True
+        self.assertEqual(observe(target, [], NOW, http, previous=row)['status'], 'limited')
+        http.mismatch = False
+        http.save = 'skipped'
+        self.assertEqual(observe(target, [], NOW, http)['status'], 'limited')
+        http.save = 'success'
+        http.stamp = '2026-11-23T23:59:59Z'
+        self.assertEqual(observe(target, [], NOW, http)['status'], 'limited')
+        http.stamp = '2026-11-24T08:00:00Z'
+        target['freshness'][0]['max_age_seconds'] = 600
+        self.assertEqual(observe(target, [], NOW, http)['status'], 'attention')
 
     def test_permitted_cache_is_explicit_but_cannot_mask_stale_output(self):
         target=copy.deepcopy(TARGET);target['freshness'][0]['cache_max_age_seconds']=7200

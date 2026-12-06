@@ -14,7 +14,7 @@ def check_outcomes(browser, base, screenshots):
     at=now.isoformat().replace('+00:00','Z')
     row={'repo':'jsdyer/lobbytrail','workflow':'refresh.yml','titles':['Lobby Trail'],
          'status':'attention','reasons':['Latest workflow run failure'],
-         'execution':{'state':'active','latest':{'id':42,'status':'completed','conclusion':'failure','event':'workflow_dispatch','at':at},
+         'execution':{'state':'active','next_schedule':'2026-11-26T10:00:00Z','latest':{'id':42,'status':'completed','conclusion':'failure','event':'workflow_dispatch','at':at},
                       'latest_refresh':{'id':42,'status':'completed','conclusion':'failure','event':'workflow_dispatch','at':at}},
          'output':{'status':'recent','checks':[{'label':'Source checked','url':'https://coolcode.ca/lobbytrail/index.json','timestamp':at,'precision':'timestamp','status':'fresh','max_age_seconds':259200}]},
          'counts':[{'label':'Reports','value':270514,'unit':'reports'}]}
@@ -57,6 +57,7 @@ def check_outcomes(browser, base, screenshots):
         expect(page.locator('#outcomes-body tbody tr')).to_have_count(1)
         expect(page.locator('#outcomes-body')).to_contain_text('Published check is recent')
         expect(page.locator('#outcomes-body')).to_contain_text('270,514')
+        expect(page.get_by_text('Next scheduled time at last check · 2026-11-26 10:00:00 UTC')).to_be_visible()
         expect(page.locator('#outcomes-body')).to_contain_text('Independent HTTPS source check completed 2026-11-25 11:45:00 UTC')
         expect(page.locator('#outcomes-body')).to_contain_text('after the failed hosted collection step (2026-11-25 11:40:00 UTC)')
         page.get_by_text('Dates, counts and evidence',exact=True).click()

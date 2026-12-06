@@ -89,6 +89,11 @@ export function renderOutcome(row) {
   for (const step of row.execution.failed_steps || []) execution.append(node('p','Failed step: '+step));
   addRun(execution,'Latest run',row.execution.latest,row.repo);
   const extra=node('details');extra.append(node('summary','Run details'));
+  if (Number.isFinite(Date.parse(row.execution.next_schedule))) {
+    const next=node('p','Next scheduled time at last check · '+time(row.execution.next_schedule));
+    if (['attention','limited'].includes(row.status)) execution.append(next);
+    else extra.append(next);
+  }
   addRun(extra,'Scheduled/manual run',row.execution.latest_refresh,row.repo);
   const reviewed=row.execution.latest_step_check;
   if(reviewed) {
@@ -116,6 +121,8 @@ export function renderOutcome(row) {
     output.append(p);
   }
   for(const source of row.output.sources || [])if(source.status!=='ok')output.append(node('p','Source '+source.name+': '+source.detail));
+  if (row.output.same_day_checks?.length) output.append(node('p',
+    row.output.same_day_checks.join(', ')+' · The collection and save steps passed. The live status file matches GitHub. This collector keeps the earlier time when records are unchanged on the same UTC day.'));
   if (row.output.run_alignment==='permitted_cache') output.append(node('p','The saved snapshot was within the permitted '+Math.round(row.output.cache_max_age_seconds/3600*10)/10+'-hour cache window when the run started. This does not claim a new download.'));
   else if (row.output.run_alignment==='mixed') output.append(node('p','These source checks still carry an earlier timestamp: '+(row.output.older_checks || []).join(', ')+'. Other timestamped checks aligned with the run or its permitted cache.'));
   else if (row.output.run_alignment==='predates_success') {

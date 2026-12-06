@@ -2,6 +2,8 @@
 """Read-only workflow/output observations for the admin; never dispatch or ping alerts."""
 from concurrent.futures import ThreadPoolExecutor
 import argparse
+import base64
+from croniter import croniter
 import copy
 import datetime as dt
 import hashlib
@@ -21,6 +23,37 @@ from refresh_dates import record_count
 
 ACTIVE = wd.ACTIVE
 FAILED = {'failure', 'timed_out', 'cancelled', 'action_required', 'startup_failure'}
+
+
+# These collectors keep the first timestamp when a repeat check on the same
+# UTC day produces identical records. Scope the exception to the reviewed file.
+DAILY_EDITION = {
+    ('jsdyer/consultationwatch', 'pages.yml'): ('data/index.json', 'Save verified capture'),
+    ('jsdyer/researchgrants', 'pages.yml'): ('data/index.json', 'Save verified capture'),
+    ('jsdyer/gridpulse', 'refresh-feature.yml'): ('monthly-generation/status.json', 'Publish checked records'),
+    ('jsdyer/libraryworkbench', 'refresh-feature.yml'): ('provincial-library-statistics/status.json', 'Publish checked records'),
+}
+
+
+def matches_daily_edition(http, documents, row, check, start):
+    repo = row['repo']
+    policy = DAILY_EDITION.get((repo, row['workflow']))
+    run = row['execution'].get('latest_collection') or {}
+    if not policy or run.get('conclusion') != 'success' or not row['execution'].get('save_passed'):
+        return False
+    path, _ = policy
+    url = 'https://coolcode.ca/' + repo.split('/')[1] + '/' + path
+    if (check['url'] != url or check['status'] != 'fresh' or check.get('cached')
+            or wd.timestamp(check['timestamp']).date() != start.date()):
+        return False
+    try:
+        saved = http.request('GET', f'/repos/{repo}/contents/web/{path}?ref=main')
+        if saved.get('encoding') != 'base64':
+            return False
+        raw = base64.b64decode(''.join(saved['content'].split()), validate=True)
+        return json.loads(raw) == documents.documents[url]
+    except (wd.SafeError, AttributeError, KeyError, TypeError, ValueError):
+        return False
 
 
 def run_record(run, repo):
@@ -44,7 +77,7 @@ class PublicDocuments:
         return self.documents[url]
 
 
-def collection_check(http, repo, run, names):
+def collection_check(http, repo, run, names, save_step=None):
     """Only reviewed source steps can prove that a push performed collection."""
     if not run or run['status'] != 'completed':
         return {'status': 'pending'}
@@ -69,6 +102,10 @@ def collection_check(http, repo, run, names):
         else:
             status = 'unavailable'
         result = {'status': status, 'steps': [{'name': s['name'], 'conclusion': s.get('conclusion')} for s in steps]}
+        if save_step:
+            saves = [step.get('conclusion') for job in jobs['jobs'] for step in (job.get('steps') or [])
+                     if step.get('name') == save_step]
+            result['save_passed'] = saves == ['success']
         if missing:
             result['missing_steps'] = missing
         if status in ('success', 'failure') and all(s.get('started_at') for s in steps):
@@ -205,6 +242,8 @@ def classify(row):
         return 'limited', ['No scheduled/manual execution found in the latest 20 runs']
     if ports.get('unavailable'):
         return 'limited', ['The collector could not read the schedule for ' + ', '.join(ports['unavailable']) + '.']
+    if output.get('run_alignment') == 'same_day_edition':
+        return 'checked', ['Collection passed. The published status matches the repository and keeps an earlier check time from the same UTC day.']
     return 'checked', ['Workflow and configured published checks are available']
 
 
@@ -216,6 +255,9 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     cadence = wd.cadence_minutes(target, now)
     due = wd.due_at(target, now, target.get('grace_minutes', min(cadence / 2, 120)))
     row['execution']['due_at'] = wd.stamp(due)
+    row['execution']['next_schedule'] = wd.stamp(min(
+        croniter(expr, now).get_next(dt.datetime) for expr in target['crons']))
+    daily = DAILY_EDITION.get((repo, workflow))
     prefix = f'/repos/{repo}/actions/workflows/{quote(workflow, safe="")}'
     try:
         metadata = http.request('GET', prefix)
@@ -252,7 +294,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             # bounded run history, not just the latest run and latest dispatch.
             for index, source_run in enumerate(runs):
                 candidate = run_record(source_run, repo)
-                evidence = collection_check(http, repo, candidate, names)
+                evidence = collection_check(http, repo, candidate, names, daily and daily[1])
                 if index == 0:
                     latest_evidence = evidence
                 if evidence.get('error'):
@@ -263,6 +305,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
                     break
                 if evidence['status'] in ('success', 'failure'):
                     collection, collection_result = candidate, evidence['status']
+                    if daily:
+                        row['execution']['save_passed'] = evidence.get('save_passed', False)
                     if evidence.get('started_at'):
                         row['execution']['collection_started_at'] = evidence['started_at']
                     if evidence.get('completed_at'):
@@ -300,7 +344,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    reread = fresh or repo in ('jsdyer/portwindow', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
+    reread = fresh or bool(daily) or repo in ('jsdyer/portwindow', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
     checks = wd.freshness_checks(target, documents, now, cadence, cache=row['probe_cache'], refresh_marker=marker, due=row['execution']['due_at'])
     for result, probe in zip(checks, probes):
@@ -393,12 +437,17 @@ def observe(target, tools, now, http, previous=None, fresh=False):
         early = [(c, p) for c, p in zip(checks, probes) if c in precise and
                  wd.timestamp(c['timestamp']) < collection_start - dt.timedelta(minutes=5)]
         if early:
-            older = [c['label'] for c, p in early
+            matched = [c for c, _ in early if matches_daily_edition(http, documents, row, c, collection_start)]
+            if matched:
+                row['output']['same_day_checks'] = [c['label'] for c in matched]
+            older = [c['label'] for c, p in early if c not in matched
                      if not isinstance(p.get('cache_max_age_seconds'), (int, float))
                      or (collection_start - wd.timestamp(c['timestamp'])).total_seconds() > p['cache_max_age_seconds']]
             if older:
                 row['output']['older_checks'] = older
                 row['output']['run_alignment'] = 'mixed' if len(older) < len(precise) else 'predates_success'
+            elif matched:
+                row['output']['run_alignment'] = 'same_day_edition'
             else:
                 row['output']['run_alignment'] = 'permitted_cache'
                 row['output']['cache_max_age_seconds'] = min(p['cache_max_age_seconds'] for c, p in early)

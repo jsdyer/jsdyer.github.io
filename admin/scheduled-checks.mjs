@@ -95,7 +95,12 @@ function render(target, report, compact) {
     return item;
   });
   if (!history.length) target.append(node('p','No changes to report in the saved history.'));
-  else if (compact) target.append(fold('Latest failures and recoveries ('+history.length+')',history));
+  else if (compact) {
+    const last = report.events[0];
+    const recent = fold('Latest failures and recoveries ('+history.length+')',history);
+    recent.querySelector('summary').append(' · '+last.name+(last.ok?' recovered':' failed')+' · '+time(last.at));
+    target.append(recent);
+  }
   else target.append(fold('Recent failures and recoveries (' + history.length + ')',history));
 }
 

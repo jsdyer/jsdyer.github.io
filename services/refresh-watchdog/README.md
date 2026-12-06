@@ -500,3 +500,19 @@ The Winter Road Calendar's Bureau of Statistics catalogue and source workbook re
 AbusePulse's initial GitHub Actions source check and retry received HTTP 403 from the CRTC. An independent retrieval succeeded and confirmed the report through March 31, 2026. The watchdog can report the hosted failures while the site keeps the verified link and existing figures.
 
 Prairie Grain's hosted runs timed out on both the Canada.ca publication index and the Canadian Grain Commission's alternate index. Independent checks matched both official publications to the saved 2024–25 CSV. The live tool retains that edition and its verified check date until another check succeeds.
+
+
+### Repeated checks on the same day
+
+The GitHub observer shows the next configured UTC schedule as of the report.
+GitHub can start later. A push that skips collection leaves the earlier evidence visible.
+
+Consultation Watch, Research Grants, Grid Pulse monthly generation and Library
+Workbench provincial statistics keep their first check time when a second
+collection on the same UTC day yields identical records. For these four files,
+the observer requires successful collection, save and workflow results and
+compares the freshly read live status JSON with the corresponding file on main.
+It displays the original time. A mismatch, unavailable comparison or earlier
+UTC date leaves verification limited. Stale data and failed runs still need
+attention. This check compares status documents and does not re-download the
+entire dataset. It runs only in the GitHub observer. No VPS install is needed.
