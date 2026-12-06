@@ -17,6 +17,42 @@
   },
   "cards": [
     {
+      "id": "cloud-ledger",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/cloud-ledger/?tag=Copilot#compare",
+      "image": "cloud-ledger.webp",
+      "project": "Cloud Ledger · Federal contracts",
+      "title": "Which federal filings mention Copilot?",
+      "description": "Choose a supplier and read both languages. One match leads to an Australian music event. Follow amendments to see how contract values changed.",
+      "action": "Read the filings",
+      "alt": "Of 27 filings mentioning Copilot, Microsoft appears on 20 and Softchoice on two."
+    },
+    {
+      "id": "scorecard",
+      "group": "money",
+      "kind": "compare",
+      "href": "/scorecard/?view=latest&year=2024#chart",
+      "image": "scorecard.webp",
+      "project": "Policy Rate Scorecard · Canada",
+      "title": "How often did forecasters get the Bank of Canada rate right?",
+      "description": "Pick a decision to see what survey participants expected. Try an earlier forecast or compare with a guess that the rate would stay the same.",
+      "action": "Check rate forecasts",
+      "alt": "Survey diamonds and Bank circles coincide at four of eight 2024 meetings. The last public median was 50 basis points too high in October and December."
+    },
+    {
+      "id": "telecompulse",
+      "group": "internet",
+      "kind": "time",
+      "href": "/telecompulse/?zoom=1#coverage-title",
+      "image": "telecompulse.webp",
+      "project": "Telecom Pulse · Broadband",
+      "title": "How close are Langley Township and Halifax to full broadband coverage?",
+      "description": "Zoom in on the urban estimates, switch to gigabit service or compare regional plan prices and the towns behind them.",
+      "action": "Compare coverage",
+      "alt": "The two urban 50/10 unlimited coverage estimates stay above 99% across ten years. In 2025 Langley Township leads by 0.09 percentage points."
+    },
+    {
       "id": "metermath",
       "group": "travel",
       "kind": "compare",
@@ -559,12 +595,12 @@
     {
       "id": "oceanobservatory",
       "group": "coasts",
-      "href": "/oceanobservatory/?series=scalar_1217325&date=2026-10-01&compare=2026-10-01#inspect",
-      "project": "Ocean Observatory · China Creek, BC",
-      "title": "How much can oxygen change in a day?",
-      "description": "Follow a sensor 113 metres underwater on October 1, 2026. Compare its five-minute samples with other deployments on that date, or open the full Ocean Networks Canada readings to look between samples.",
-      "action": "Follow the oxygen readings",
-      "alt": "Dissolved oxygen at China Creek rose and fell several times. The 288 saved samples ranged from 0.0606 to 0.6517 mL/L.",
+      "href": "/oceanobservatory/?series=scalar_1217928&date=2026-05-01&at=2026-05-01T01%3A21%3A20.638Z#inspect",
+      "project": "Ocean Observatory · Endeavour South",
+      "title": "How does oxygen change over a day deep underwater?",
+      "description": "Follow a day of sensor readings. Pick a point for its time and value, jump to either extreme or switch to dots alone.",
+      "action": "Inspect oxygen readings",
+      "alt": "A line joins 36 oxygen readings at Endeavour South on May 1, 2026. The selected peak is 1.167 millilitres per litre.",
       "image": "oceanobservatory.webp",
       "kind": "time"
     },
@@ -667,14 +703,14 @@
     {
       "id": "dispatchledger",
       "group": "public-records",
-      "href": "/dispatchledger/?report=2026-H1&agency=Combined&measure=Tickets+issued#chartTitle",
+      "href": "/dispatchledger/?report=2026-H1&group=Traffic&unit=percent&measure=Tickets+issued#changes",
       "project": "Dispatch Ledger · Halifax",
-      "title": "Did Halifax police issue more tickets?",
-      "description": "Compare each half-year with the same months a year earlier. Select a pair to read that report’s own counts, then switch between regional police and the RCMP.",
-      "action": "Compare ticket counts",
-      "alt": "Combined tickets rose from 7,586 to 11,557 in the first half of 2026 compared with the same months in 2025, a 52.3% increase.",
+      "title": "Which Halifax traffic counts changed the most?",
+      "description": "Compare the first six months of 2025 and 2026. Switch between percentages and counts, then pick a row to see each police service.",
+      "action": "Compare police reports",
+      "alt": "Tickets rose 52.3% while motor vehicle collisions rose 9.9%. Bars extend left for decreases and right for increases.",
       "image": "dispatchledger.webp",
-      "kind": "time"
+      "kind": "compare"
     },
     {
       "id": "abusepulse",

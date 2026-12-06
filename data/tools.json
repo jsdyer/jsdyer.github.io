@@ -650,7 +650,7 @@
   {
     "id": "telecompulse",
     "title": "Telecom Pulse",
-    "description": "Compare broadband and mobile coverage in two Canadian communities, rank historical plan prices across provinces and territories, and inspect the underlying offers.",
+    "description": "Compare local broadband and mobile coverage, then compare regional prices for the same plan. See which communities supplied the offers behind each CRTC average.",
     "category": "liminal-tools",
     "tags": [
       "crtc",
@@ -666,7 +666,12 @@
       "gigabit",
       "internet prices",
       "rural coverage",
-      "census subdivisions"
+      "census subdivisions",
+      "Langley Township",
+      "Langley City",
+      "Halifax",
+      "survey prices",
+      "internet plan comparison"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/telecompulse/",
@@ -690,13 +695,13 @@
             ],
             "unit": "coverage areas"
           },
-          "value": "2026-12-04",
+          "value": "2026-12-06",
           "count": 6634
         }
       ]
     },
     "readme": {
-      "note": "Compare two areas on any of 17 CRTC measures. Try rural and urban Halifax, then open the provincial price rankings for the same plan and survey year. The Oxford example shows why missing gigabit estimates and a change in surveyed offers matter. Share a comparison or download both local histories."
+      "note": "Compare Langley Township with Halifax. Zoom in to see small coverage differences. For the 2025 urban 50/10 Mbps plan, the BC offers came from Victoria and the Nova Scotia offers came from Halifax. Choose a survey year and open the offers to see who quoted each price."
     },
     "sync_manifest": true,
     "task_label": "Canadian Broadband Availability and Plan Prices",
@@ -6645,12 +6650,23 @@
   {
     "id": "dispatchledger",
     "title": "Dispatch Ledger",
-    "description": "Compare Halifax police calls, offences and traffic by agency and period. Explore recorded crime by patrol division.",
+    "description": "See what changed most in Halifax police reports. Compare daily calls, traffic tickets and recorded offences by agency, or switch between patrol division counts and rates per 1,000 residents.",
     "category": "disclosures",
     "tags": [
       "halifax",
       "police",
-      "service"
+      "service",
+      "crime",
+      "traffic",
+      "rcmp",
+      "traffic tickets",
+      "shoplifting",
+      "public calls",
+      "policing districts",
+      "collision statistics",
+      "Sheet Harbour",
+      "Lower Sackville",
+      "Cole Harbour"
     ],
     "icon": "scroll-text",
     "url": "/dispatchledger/",
@@ -6659,7 +6675,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Halifax police board reports compare service, crime and traffic counts by agency and list recorded crime by division.",
+      "detail": "Halifax police board reports give six-month comparisons. The two later reports include district population estimates and rates for selected offences.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6692,9 +6708,27 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a six-month Halifax police board report, an agency and one of 27 measures. Each pair of bars compares the same months a year apart using that report’s own figures. The January–June 2026 edition recalculates its 2025 comparison, so the original and later counts remain visible. Explore recorded crime across nine patrol divisions, open the source tables or download all comparisons as CSV."
+      "note": "Rank changes by count or percentage, then select a row to see daily averages and the two agencies side by side. Try traffic tickets in January–June 2026. The RCMP accounted for 2,433 of the 3,971 extra tickets. In the district chart, switch to rates per 1,000 residents and see why two tables disagree about Sheet Harbour."
     },
-    "task_label": "Halifax Police Service Demand Statistics"
+    "task_label": "Halifax Police Calls, Traffic Tickets and District Rates",
+    "result_directory": {
+      "path": "results/",
+      "title": "Halifax police reports explained"
+    },
+    "use_cases": [
+      {
+        "path": "results/traffic-tickets/",
+        "title": "Which police agency accounted for most of the extra traffic tickets?"
+      },
+      {
+        "path": "results/public-calls/",
+        "title": "How often does the public call Halifax police?"
+      },
+      {
+        "path": "results/district-rates/",
+        "title": "Why do two tables give different totals for Sheet Harbour?"
+      }
+    ]
   },
   {
     "id": "crossingrecord",
@@ -9647,14 +9681,23 @@
   {
     "id": "cloud-ledger",
     "title": "Cloud Ledger",
-    "description": "Compare federal contract disclosures for selected cloud and IT suppliers by department, reporting quarter and instrument.",
+    "description": "Follow Canadian federal technology contracts from their original value through amendments. Search cloud products in English and French comments, compare suppliers and inspect individual filings.",
     "category": "disclosures",
     "tags": [
       "cloud",
       "contracts",
       "amendments",
       "procurement",
-      "IT"
+      "IT",
+      "Azure",
+      "AWS",
+      "OpenAI",
+      "Microsoft",
+      "Copilot",
+      "ThinkOn",
+      "IBM",
+      "Salesforce",
+      "cloud services"
     ],
     "icon": "database",
     "url": "/cloud-ledger/",
@@ -9663,7 +9706,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Treasury Board contract disclosures preserve filed vendor names and distinguish original awards from amendments.",
+      "detail": "Treasury Board disclosures match selected IT supplier names or cloud and product wording in either language. Values describe filings and amendments. Payments are unknown.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -9678,8 +9721,8 @@
             ],
             "unit": "disclosures"
           },
-          "value": "2026-12-02",
-          "count": 5495
+          "value": "2026-12-06",
+          "count": 22921
         },
         {
           "label": "Reporting quarters",
@@ -9690,15 +9733,34 @@
           "end_path": [
             "periodEnd"
           ],
-          "value": "2021-04-01–2026-09-30"
+          "value": "2017-04-01–2026-09-30"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Filter to ThinkOn and open reference C-2026-2027-Q2-00919. The RCMP reported an original contract value of $192,894.74 in 2026–27 Q2. Selecting amendments instead shows the signed changes disclosed for that vendor."
+      "note": "Open the Statistics Canada Azure example. The first filing names Azure and explains its connection to the census. Follow the procurement ID to see two changes that a product search misses. Try Copilot to see which suppliers appear in the paperwork."
     },
-    "task_label": "Federal Cloud and IT Contract Search"
+    "task_label": "Federal Cloud and IT Contract Search",
+    "use_cases": [
+      {
+        "path": "stories/copilot-music/",
+        "title": "Why does a music delegation turn up in a Copilot search?"
+      },
+      {
+        "path": "stories/statcan-azure/",
+        "title": "How did a $41.6 million Azure contract reach $114.8 million?"
+      },
+      {
+        "path": "stories/crtc-openai/",
+        "title": "Who supplied the CRTC’s OpenAI service?"
+      },
+      {
+        "path": "stories/library-aws/",
+        "title": "Why does the same AWS purchase appear five times?"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "ccts-ledger",
@@ -10402,13 +10464,18 @@
   {
     "id": "scorecard",
     "title": "Policy Rate Scorecard",
-    "description": "Compare market participants’ published rate forecasts with the Bank of Canada’s next decisions.",
+    "description": "Did market participants predict the Bank of Canada’s next rate? Compare their forecasts with each decision since March 2023 and a simple guess that the rate would stay put.",
     "category": "money",
     "tags": [
       "monetary policy",
       "forecasts",
       "interest rates",
-      "Bank of Canada"
+      "Bank of Canada",
+      "overnight target",
+      "rate cuts",
+      "forecast accuracy",
+      "Market Participants Survey",
+      "basis points"
     ],
     "icon": "percent",
     "url": "/scorecard/",
@@ -10417,7 +10484,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Quarterly Bank of Canada survey medians are matched to dated policy decisions and checked weekly.",
+      "detail": "Bank of Canada survey medians and middle ranges are matched to original announcements. A weekly check updates the comparison as decisions arrive.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -10433,8 +10500,8 @@
             "measure": "length",
             "unit": "forecast receipts"
           },
-          "value": "2026-12-04",
-          "count": 49
+          "value": "2026-12-06",
+          "count": 112
         }
       ]
     },
@@ -10445,9 +10512,16 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick a decision month to see the eligible survey medians, respondent counts and middle halves of responses. Switch to the last public forecast per decision to see how often it matched and the average size of a miss. Download either view as CSV."
+      "note": "Compare the last public forecast with the rate already known when the survey came out. Try 2024, then open December to see how the median moved before the cut. Switch to forecasts published at least 90 days ahead, or open the next pending month."
     },
-    "task_label": "Bank of Canada Interest Rate Forecast Comparison"
+    "task_label": "Bank of Canada Interest Rate Forecast Comparison",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "history/",
+        "title": "Bank rate decisions, survey forecasts and original announcements"
+      }
+    ]
   },
   {
     "id": "exportneighbours",
@@ -19440,7 +19514,7 @@
   {
     "id": "oceanobservatory",
     "title": "Ocean Observatory",
-    "description": "Compare historical dissolved oxygen readings across Canadian waters and inspect water temperature where the sensor reports it.",
+    "description": "Follow oxygen and water temperature readings from Canadian ocean sensors. Pick a point on the chart, find the highest or lowest saved reading and compare sites by depth.",
     "category": "explorers",
     "tags": [
       "ocean",
@@ -19450,7 +19524,11 @@
       "temperature",
       "Arctic",
       "Pacific",
-      "Atlantic"
+      "Atlantic",
+      "ocean oxygen chart",
+      "Endeavour South",
+      "China Creek",
+      "Ocean Networks Canada"
     ],
     "icon": "map",
     "url": "/oceanobservatory/",
@@ -19481,13 +19559,19 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare saved oxygen ranges from shallow to deep, or choose a shared date. On 1 October 2026, try China Creek at 113 m and Barkley Canyon Axis at 983 m. Select a site for the timestamped readings, source CSV and deployment DOI. Where available, switch temperature between Celsius and kelvin. Different sites, dates and instruments can all affect the comparison."
+      "note": "Start at Endeavour South, where the sensor recorded oxygen about every 40 minutes. Follow the line, tap a dot or use Highest and Lowest to inspect the exact values. Turn off Connect readings for dots alone. Share a selected reading or compare sites on a common date."
     },
     "task_label": "Canadian Ocean Oxygen and Temperature Records",
     "result_directory": {
       "path": "records/",
       "title": "Canadian dissolved oxygen deployment summaries"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "records/endeavour-south/",
+        "title": "Oxygen readings at Endeavour South"
+      }
+    ]
   },
   {
     "id": "domainsales",

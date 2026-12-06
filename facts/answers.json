@@ -2206,5 +2206,163 @@
       "tax credit"
     ],
     "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "langley-halifax-internet-prices",
+    "title": "Where did the internet prices beside Langley and Halifax come from?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "telecompulse"
+    ],
+    "answer": [
+      "The coverage figures describe the parts of Langley Township and Halifax you picked. The prices come from a separate survey. For urban 50/10 Mbps service in 2025, the CRTC listed six offers in Victoria for British Columbia and three in Halifax for Nova Scotia.",
+      "Those offers averaged $59.80 a month in BC and $74.97 in Nova Scotia, a difference of $15.17. The Canadian urban average was $76.79. The BC sample has no Langley offer, so it cannot tell you what a Langley household paid.",
+      "Open the offers under the graph to see the providers and towns. Switch Halifax to rural and the Nova Scotia sample changes to Bear River, Mahone Bay and Wedgeport."
+    ],
+    "sources": [
+      [
+        "CRTC · Reported prices and individual offers (ZIP)",
+        "https://applications.crtc.gc.ca/OpenData/CASP/COMMUNICATION%20MONITORING%20REPORTS/Communications%20Services%20Pricing%20in%20Canada/Year-End%20Monthly%20Reported%20Prices%20for%20Internet%2C%20Mobile%20and%20TV%20services/English/data-communications-services-pricing-in-canada.zip"
+      ],
+      [
+        "CRTC · Communications market reports",
+        "https://crtc.gc.ca/eng/publications/reports/PolicyMonitoring/comm.htm"
+      ]
+    ],
+    "explore": [
+      [
+        "Inspect both urban samples",
+        "/telecompulse/?zoom=1#pricing-title"
+      ],
+      [
+        "Compare rural and urban Nova Scotia",
+        "/telecompulse/?province=NS&area=1209034-rural&other=NS&compare=1209034-large&plan=50%2F10+Mbps#pricing-title"
+      ]
+    ],
+    "aliases": [
+      "internet bills",
+      "broadband survey",
+      "Victoria",
+      "Langley Township"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "halifax-traffic-tickets",
+    "title": "Did Halifax collisions rise as quickly as traffic tickets?",
+    "group": "Everyday records",
+    "tools": [
+      "dispatchledger"
+    ],
+    "answer": [
+      "No. Across both police services, tickets rose 52.3% between the first halves of 2025 and 2026, from 7,586 to 11,557. Reported collisions rose 9.9%, from 3,810 to 4,186.",
+      "The RCMP accounted for 2,433 of the 3,971 extra tickets. Halifax Regional Police accounted for 1,538. Select a measure to see how the two services contributed.",
+      "The counts cannot tell us whether drivers took more risks. Enforcement activity, reporting and how much people drove can all affect comparisons. The report does not link individual tickets to collisions."
+    ],
+    "sources": [
+      [
+        "Halifax Board of Police Commissioners · First half of 2026, traffic tables",
+        "https://www.halifax.ca/sites/default/files/documents/city-hall/boards-committees-commissions/261202bopc1031.pdf"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare traffic measures",
+        "/dispatchledger/?report=2026-H1&group=Traffic&unit=percent&measure=Tickets+issued#changes"
+      ],
+      [
+        "See the agency breakdown",
+        "/dispatchledger/results/traffic-tickets/"
+      ]
+    ],
+    "aliases": [
+      "traffic enforcement",
+      "RCMP",
+      "road safety"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "bank-rate-unchanged",
+    "title": "Could you match the forecasters by guessing the Bank of Canada would leave rates alone?",
+    "group": "How statistics work",
+    "tools": [
+      "scorecard"
+    ],
+    "answer": [
+      "Almost. For 30 decisions from March 2023 through October 2026, the latest public survey median got the rate exactly right 18 times. Using the policy rate already announced before each survey came out got 17 right.",
+      "The size of the misses matters too. The survey came closer seven times, the unchanged rate came closer three times and they tied 20 times. Including correct calls, the average miss was 0.142 percentage points for the survey and 0.175 for the unchanged rate.",
+      "Timing matters. Use only the first published forecast for each decision and the survey matched nine of 30. These are participants’ answers. The Bank publishes the survey and makes its own decision."
+    ],
+    "sources": [
+      [
+        "Bank of Canada · Market Participants Survey",
+        "https://www.bankofcanada.ca/content_type/publications/market-participants-survey/"
+      ],
+      [
+        "Bank of Canada · Policy rate decisions",
+        "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare the latest public forecasts",
+        "/scorecard/?view=latest#results"
+      ],
+      [
+        "Try the earliest forecasts",
+        "/scorecard/?view=first#results"
+      ],
+      [
+        "Check the decisions and surveys",
+        "/scorecard/history/"
+      ]
+    ],
+    "aliases": [
+      "interest rate predictions",
+      "basis points",
+      "unchanged rate"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "copilot-music-contract",
+    "title": "Why does an Australian music event show up in a search for federal Copilot contracts?",
+    "group": "Everyday records",
+    "tools": [
+      "cloud-ledger"
+    ],
+    "answer": [
+      "The French comment on a Global Affairs Canada filing begins with the English words “Copilot said”. A search across both languages picks that up even though the English comment omits those words.",
+      "The $25,562.81 filing names Queensland Music Network and describes a delegation to BIGSOUND 2026. The wording alone cannot establish how someone wrote the comment or that the department bought Copilot under this contract.",
+      "Try the same check on another match. Read the supplier, the description and both comments before counting a product mention as a purchase."
+    ],
+    "sources": [
+      [
+        "Global Affairs Canada · French filing",
+        "https://rechercher.ouvert.canada.ca/contrats/record/dfatd-maecd%2CC-2026-2027-Q2-00474"
+      ],
+      [
+        "Global Affairs Canada · English filing",
+        "https://search.open.canada.ca/contracts/record/dfatd-maecd%2CC-2026-2027-Q2-00474"
+      ]
+    ],
+    "explore": [
+      [
+        "Read the two comments",
+        "/cloud-ledger/stories/copilot-music/"
+      ],
+      [
+        "Compare filings that mention Copilot",
+        "/cloud-ledger/?tag=Copilot#compare"
+      ]
+    ],
+    "aliases": [
+      "BIGSOUND",
+      "Copilot said",
+      "Queensland Music Network",
+      "federal AI contracts"
+    ],
+    "reviewed": "December 6, 2026"
   }
 ]

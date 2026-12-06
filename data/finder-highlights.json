@@ -2586,5 +2586,138 @@
     "aliases": [
       "Apollo source code"
     ]
+  },
+  {
+    "href": "/telecompulse/?zoom=1#coverage-title",
+    "title": "Compare Langley Township and Halifax broadband coverage",
+    "aliases": [
+      "Langley internet coverage",
+      "Halifax broadband availability"
+    ]
+  },
+  {
+    "href": "/telecompulse/?zoom=1#pricing-title",
+    "title": "Compare BC and Nova Scotia internet prices",
+    "aliases": [
+      "Langley internet prices",
+      "Victoria Halifax internet prices",
+      "50/10 plan prices"
+    ]
+  },
+  {
+    "href": "/telecompulse/?province=NS&area=1209034-rural&other=NS&compare=1209034-large&plan=50%2F10+Mbps#pricing-title",
+    "title": "Compare rural and urban Nova Scotia internet prices",
+    "aliases": [
+      "rural Halifax internet costs"
+    ]
+  },
+  {
+    "href": "/oceanobservatory/?series=scalar_1217928&date=2026-05-01&at=2026-05-01T01%3A21%3A20.638Z#inspect",
+    "title": "Track oxygen at Endeavour South",
+    "aliases": [
+      "deep ocean oxygen",
+      "Endeavour oxygen"
+    ]
+  },
+  {
+    "href": "/oceanobservatory/?series=scalar_1217325&date=2026-10-01&at=2026-10-01T07%3A15%3A00.878Z#inspect",
+    "title": "Find the oxygen peak at China Creek",
+    "aliases": [
+      "China Creek oxygen"
+    ]
+  },
+  {
+    "href": "/oceanobservatory/?series=scalar_1218784&date=2026-10-01#inspect",
+    "title": "Spot a gap in Strait of Georgia readings",
+    "aliases": [
+      "missing ocean readings"
+    ]
+  },
+  {
+    "href": "/dispatchledger/?report=2026-H1&group=Traffic&unit=percent&measure=Tickets+issued#changes",
+    "title": "Compare changes in Halifax traffic enforcement",
+    "aliases": [
+      "Halifax traffic tickets",
+      "Halifax collisions"
+    ]
+  },
+  {
+    "href": "/dispatchledger/?report=2026-H1&basis=rate#places",
+    "title": "Compare Halifax police districts per 1,000 residents",
+    "aliases": [
+      "Halifax district rates"
+    ]
+  },
+  {
+    "href": "/dispatchledger/?report=2026-H1&measure=Shoplifting#detail",
+    "title": "Explore Halifax shoplifting reports",
+    "aliases": [
+      "Halifax shoplifting"
+    ]
+  },
+  {
+    "href": "/scorecard/?view=latest#results",
+    "title": "Compare the latest public forecasts with an unchanged Bank rate",
+    "aliases": [
+      "Bank rate predictions",
+      "unchanged rate forecast"
+    ]
+  },
+  {
+    "href": "/scorecard/?view=first#results",
+    "title": "Check the earliest Bank rate forecasts",
+    "aliases": [
+      "first interest rate forecast"
+    ]
+  },
+  {
+    "href": "/scorecard/?view=90#results",
+    "title": "Check Bank rate forecasts at least 90 days ahead",
+    "aliases": [
+      "90 day rate forecast"
+    ]
+  },
+  {
+    "href": "/scorecard/?target=2024-12#results",
+    "title": "Follow forecasts for the December 2024 rate cut",
+    "aliases": [
+      "December rate cut"
+    ]
+  },
+  {
+    "href": "/cloud-ledger/?tag=Copilot#compare",
+    "title": "Find mentions of Copilot in federal contracts",
+    "aliases": [
+      "Copilot mentions"
+    ]
+  },
+  {
+    "href": "/cloud-ledger/?tag=Azure#compare",
+    "title": "Explore federal Azure contracts",
+    "aliases": [
+      "Azure contracts"
+    ]
+  },
+  {
+    "href": "/cloud-ledger/?dept=statcan&id=000013769&order=old#records",
+    "title": "Trace Statistics Canada’s Azure contract",
+    "aliases": [
+      "census cloud contract"
+    ]
+  },
+  {
+    "href": "/cloud-ledger/?vendor=ThinkOn#compare",
+    "title": "Explore federal contracts naming ThinkOn",
+    "aliases": [
+      "ThinkOn contracts"
+    ]
+  },
+  {
+    "href": "/cloud-ledger/stories/copilot-music/",
+    "title": "Why a music event appears in a Copilot search",
+    "aliases": [
+      "Copilot music",
+      "BIGSOUND"
+    ]
   }
 ]

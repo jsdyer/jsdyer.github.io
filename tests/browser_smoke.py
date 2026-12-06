@@ -135,6 +135,11 @@ def main():
                 ('DONKEY.BAS', '/lostcode/time-machine/dos/?q=donkey#files'),
                 ('Atwater inspections', '/buildingreport/?city=montreal&q=Atwater#lookup'),
                 ('IT-04', '/paygrid/it-04/'),
+                ('Langley internet prices', '/telecompulse/?zoom=1#pricing-title'),
+                ('Endeavour oxygen', '/oceanobservatory/?series=scalar_1217928&date=2026-05-01&at=2026-05-01T01%3A21%3A20.638Z#inspect'),
+                ('Halifax traffic tickets', '/dispatchledger/?report=2026-H1&group=Traffic&unit=percent&measure=Tickets+issued#changes'),
+                ('90 day rate forecast', '/scorecard/?view=90#results'),
+                ('Copilot music', '/cloud-ledger/stories/copilot-music/'),
                 ('DOCX MIME type', '/mimecabinet/docx-mime-type/'),
             ]:
                 page.fill('#hero-search', term)

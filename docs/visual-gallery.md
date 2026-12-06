@@ -163,12 +163,10 @@ alternative text when replacing the images.
 | Example | Viewport width | Anchor | Page x | y offset | Crop width × height |
 | --- | ---: | --- | ---: | ---: | --- |
 | [boomerang-meter](https://coolcode.ca/boomerang-meter/?date=2026-12-02&direction=6888-6775#route-title) | 760 | `#route-title` | 20 | +166 | 720 × 450 |
-| [oceanobservatory](https://coolcode.ca/oceanobservatory/?series=scalar_1217325&date=2026-10-01&compare=2026-10-01#inspect) | 704 | `#plot` | 16 | -49 | 672 × 420 |
 | [flybyfiles](https://coolcode.ca/flybyfiles/?pass=2020+CD3%402019-04-04#pass) | 824 | `#name` | 12 | -8 | 800 × 500 |
 | [anycastcompass](https://coolcode.ca/anycastcompass/#kroot-city-title) | 760 | `#kroot-city-title` | 0 | -5 | 760 × 475 |
 | [backbonecompare](https://coolcode.ca/backbonecompare/?a=5645&b=11260&show=exchanges&record=906#explore) | 1240 | `.explore-grid` | 60 | −6 | 1120 × 700 |
 | [gridpulse](https://coolcode.ca/gridpulse/?series=nt&source=supply&metric=0) | 758 | `#plot` | 31 | −159 | 696 × 435 |
-| [dispatchledger](https://coolcode.ca/dispatchledger/?report=2026-H1&agency=Combined&measure=Tickets+issued#chartTitle) | 760 | `#chartTitle` | 4 | +109 | 752 × 470 |
 | [abusepulse](https://coolcode.ca/abusepulse/?month=2022-08&reason=consent#monthly) | 760 | `#monthly` | 20 | +186 | 720 × 450 |
 
 ## Interactive Canada
@@ -236,3 +234,8 @@ Serve each project build under its public path. In Chromium use light mode, devi
 | paygrid | 753 | `.axis` | 30.1 | −7 | 692.8 × 433 | Use the linked customs search on June 20, 2025 with a $100,000 target. |
 | lostcode | 880 | `#compare` | 0 | −24 | 880 × 550 | Open the Apollo 11 comparison with both bars and the legend visible. |
 | metermath | 1200 | `#across` | 394 | −5 | 772 × 482.5 | Open the Halifax Saturday example and expand the comparison across seven cities. |
+| telecompulse | 704 | `#coverage-chart` | 30 | −10 | 644 × 402.5 | Zoom the coverage scale for urban Langley Township and Halifax. |
+| oceanobservatory | 820 | first plot figure | 10 | −4 | 800 × 500 | Select the linked Endeavour South peak with readings connected. |
+| dispatchledger | 980 | `#changes` | 42 | +9 | 896 × 560 | Rank traffic measures by percentage change. |
+| scorecard | 1130 | `#chart` | 67.8 | +2 | 996 × 622.5 | Show the latest public forecasts for 2024. |
+| cloud-ledger | 1050 | `#compare` | 42 | 0 | 966 × 603.75 | Compare suppliers for Copilot mentions. |
