@@ -2,7 +2,8 @@ import { SERVICE } from '../assets/service.mjs';
 
 const site = 'https://coolcode.ca';
 const checks = [
-  {id: 'homepage', name: 'Homepage', url: site + '/', valid: body => body.includes('data-featured-grid') && body.includes('https://coolcode.ca/')},
+  {id: 'homepage', name: 'Homepage', url: site + '/', valid: body => body.includes('id="directory-data"') &&
+    body.includes('id="data-desk"') && body.includes('rel="canonical" href="https://coolcode.ca/"')},
   {id: 'catalogue', name: 'Tool catalogue', url: site + '/assets/tool-catalog.json', valid(body) {
     const tools = JSON.parse(body);
     return Array.isArray(tools) && tools.length > 0 && tools.every(t => t && typeof t.id === 'string' && typeof t.title === 'string');

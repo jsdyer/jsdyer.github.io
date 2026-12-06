@@ -22,7 +22,7 @@ def check_astronomy(browser, base):
     page.route("**/captures/2026-12-05.json", lambda r: r.fulfill(status=503))
     page.route("**/captures/2026-12-04.json", lambda r: r.fulfill(json={
         "apod": [private, video, photo, dict(photo, page_url="javascript:void(0)")], "earth": earth}))
-    page.goto(base+"/v2/#astronomy")
+    page.goto(base+"/#astronomy")
     panel = page.locator("#astronomy")
     days = panel.locator("select")
     days.wait_for()

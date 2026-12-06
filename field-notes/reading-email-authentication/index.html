@@ -8,7 +8,7 @@
   <meta property="article:published_time" content="2026-11-25">
   <meta name="twitter:card" content="summary">
 </head>
-<body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="mast-inner"><a class="wordmark" href="/"><span aria-hidden="true">&gt;_</span> CoolCode<span class="domain">.ca</span></a><nav aria-label="Site"><a href="/#projects">Projects</a><a href="../feed.xml">RSS feed</a></nav></div></header>
+<body><a class="skip" href="#main">Skip to content</a><header class="masthead"><div class="mast-inner"><a class="wordmark" href="/"><span aria-hidden="true">&gt;_</span> CoolCode<span class="domain">.ca</span></a><nav aria-label="Site"><a href="/#directory">Projects</a><a href="../feed.xml">RSS feed</a></nav></div></header>
 <main class="wrap" id="main"><article><header class="article-head"><a href="../">All Field Notes</a><h1>How to check SPF, DKIM and DMARC for an email</h1><time datetime="2026-11-25">25 November 2026</time></header><div class="prose article-body">
 <p>A message arrives with your organization's name in the From field. To understand the authentication evidence, you need two things: the original headers and the names that were actually checked.</p>
 <h2>Start with the message</h2><p>In your mail app, view the original message or source. Open <a href="/mailpath/">the email header analyzer</a> and paste the headers locally. Find the Authentication-Results field added by your receiving mail system. Messages may contain additional copies farther down the chain, including claims inserted before the message arrived.</p>

@@ -5,6 +5,8 @@ projects for networking, public-data research, archiving and home labs.
 This repository contains the homepage, several browser tools, and the installable
 projects under `tools/`. Most other tools have their own repositories.
 
+The [interactive homepage](https://coolcode.ca/) and [original layout](https://coolcode.ca/v1/) rebuild from the same catalogue. Edit `templates/home-v2.html` for the homepage and `templates/index.html` for V1. Old /v2/ bookmarks open the homepage. Individual visuals and feeds keep their /v2/ URLs.
+
 Manage the [shared header, fact strip and footer](data/tool-layout.json) in one place.
 See [layout instructions](docs/shared-layout.md) for announcements and fact selection.
 

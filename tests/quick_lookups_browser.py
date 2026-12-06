@@ -33,7 +33,7 @@ def check_quick_lookups(browser, base):
         </script>""")
     page.route("**/lastmilepercentile/embed/", embed)
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.get_by_role("link", name="Quick lookups", exact=True).click()
         box = page.locator("#quick-lookups")
         for mode, width in [("classic", 320), ("dark", 900), ("light", 1260)]:
@@ -74,7 +74,7 @@ def check_quick_lookups(browser, base):
             else:
                 assert parse_qs(url.fragment) == {"q": [value.strip()]}
                 assert url.query == ""
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         box.locator("#quick-city").select_option("new-city")
         assert not page.evaluate("localStorage.getItem('coolcode.quick.eventCity')")
         box.locator("#quick-remember").check()
@@ -95,7 +95,7 @@ def check_quick_lookups(browser, base):
         with page.expect_navigation():
             box.locator("#quick-basket button").click()
         assert parse_qs(urlsplit(page.url).query) == {"product":["extra"], "areas":["CA,NS"]}
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         box.locator("#quick-mbps").fill("250.5")
         with page.expect_navigation():
             box.locator("#quick-mbps").press("Enter")
@@ -106,7 +106,7 @@ def check_quick_lookups(browser, base):
         page.close()
     static = browser.new_page(java_script_enabled=False)
     try:
-        static.goto(base + "/v2/")
+        static.goto(base + "/")
         expect(static.locator("#quick-lookups h3 a:visible")).to_have_count(6)
         expect(static.locator("#quick-lookups input:visible")).to_have_count(0)
     finally:

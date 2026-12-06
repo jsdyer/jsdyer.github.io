@@ -14,7 +14,7 @@ def check_featured(browser, url):
               "a": ["nightfinder", "eventradar", "dnslens", "atip"],
               "b": ["inflation-basket", "dnslens", "atip", "exploitgraveyard"]}
     fixture = render(categories, tools, template, featured=config)
-    route = url + "/?featured-browser-check"
+    route = url + "/v1/?featured-browser-check"
 
     def check_links(page, variant):
         links = page.locator("[data-featured-grid] [data-featured-tool]")

@@ -21,6 +21,17 @@ function page(path, privacy = {}, consent = false) {
   return {handlers, requests};
 }
 
+test('a homepage forwarding a bookmark does not report a second view', () => {
+  const window = {};
+  window.top = window;
+  const document = {
+    querySelector: selector => selector.includes('html[data-coolcode-redirect]') ? {} : null,
+    createElement: () => assert.fail('redirect started the counter')
+  };
+  runInNewContext(code, {window, document, navigator:{}, location:new URL('https://coolcode.ca/#workbench')});
+  assert.equal(window.coolcodeCounterStarted, undefined);
+});
+
 test('provides only known first-party source coordinates to Sentry', () => {
   const {handlers, requests} = page('/scorecard/?search=sensitive', {}, true);
   const error = {error:new TypeError('private value'), filename:'https://coolcode.ca/scorecard/app.mjs?q=secret', lineno:10, colno:2};

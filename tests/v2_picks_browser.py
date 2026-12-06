@@ -14,7 +14,7 @@ def check_v2_picks(browser, base):
             headers={"Access-Control-Allow-Origin": "*"},
             json={"active": None, "settings": {}, "v2": config}))
         page = context.new_page()
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         expect(page.locator("#visual-choice")).to_have_value("orbit")
         links = page.locator("#v2-picks a")
         expect(links).to_have_count(2)
@@ -35,6 +35,11 @@ def check_v2_picks(browser, base):
         for path in ("/", "/v1/"):
             page.goto(base + path)
             expect(page.locator(".cc-poll-status")).to_contain_text("Voting is closed")
-            expect(page.locator("#v2-picks")).to_have_count(0)
+            picks = page.locator("#v2-picks")
+            if path == "/":
+                expect(picks).to_have_count(1)
+                expect(picks).to_be_hidden()
+            else:
+                expect(picks).to_have_count(0)
     finally:
         context.close()

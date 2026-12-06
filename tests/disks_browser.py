@@ -6,7 +6,7 @@ def check_disks(browser, base):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.locator("#data-desk[data-route-ready]").wait_for()
         page.select_option("#visual-choice", "disks")
         page.locator("#fd-example:enabled").wait_for()

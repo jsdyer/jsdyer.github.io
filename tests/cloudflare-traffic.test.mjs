@@ -78,10 +78,34 @@ test('rolling windows never backfill historical totals or lose the first coverag
   for(const days of [1,7,14,28,30,90,180,365])assert.equal((await read('?days='+days)).days,days);
 });
 
+test('short and custom windows align finer slots with complete minutes and preserve hourly totals',async t=>{
+  const {add,read}=store(t);
+  for(const time of ['09:36','09:37','09:41','09:42','10:36','10:37']){
+    await add('2026-12-04T'+time+':59Z');
+  }
+  const hour=await read('?hours=1');
+  assert.equal(hour.from,'2026-12-04T09:37:00.000Z');
+  assert.equal(hour.totalViews,4);
+  assert.equal(hour.slotMinutes,5);
+  assert.deepEqual(hour.intervals.map(row=>[row.slot,row.views]),[[0,2],[1,1],[11,1]]);
+  assert.deepEqual(hour.hourly,[{slot:0,views:4}]);
+  const two=await read('?hours=2');
+  assert.equal(two.slotMinutes,5);
+  assert.deepEqual(two.hourly,[{slot:0,views:1},{slot:1,views:4}]);
+  for(const hours of [3,4,8,12]){
+    const data=await read('?hours='+hours);
+    assert.equal(data.slotMinutes,15);
+    assert.equal(data.intervals.reduce((n,row)=>n+row.views,0),5);
+  }
+  assert.equal((await read('?hours=25')).hours,25);
+  assert.equal((await read('?days=2')).totalViews,6);
+});
+
 test('traffic API checks owner and rejects ambiguous or unsupported periods',async t=>{
   const {db}=store(t);
   assert.equal((await worker.fetch(new Request(url('?hours=24')),{DB:db})).status,401);
-  for(const query of ['?hours=25','?hours=24&days=7','?days=1&days=28','?months=1','?days=2']){
+  for(const query of ['?hours=49','?hours=0','?hours=-1','?hours=1.5','?hours=1e1','?hours=1&hours=2',
+    '?hours=24&days=7','?days=1&days=28','?months=1','?days=366','?days=0','?days=2.5','?days=']){
     assert.equal((await stats(db,url(query),new Date())).status,400);
   }
 });

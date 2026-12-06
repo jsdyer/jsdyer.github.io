@@ -157,7 +157,7 @@ def write_layout(stage, root, tools):
                 page.write_text(html.replace('</head>', include + '\n</head>', 1))
 
     # Include the collector alone where adding the full navigation would change
-    # the page. The homepage already loads the combined script for featured cards.
+    # the page. Both homepages include their own scripts in their templates.
     include = '<script defer src="/assets/page-views.js" referrerpolicy="no-referrer"></script>'
     local = {t["id"] for t in tools if t.get("hosting") == "local" and t["id"] in routes["tools"]}
     for section in (*COUNT_SECTIONS, *sorted(local)):
@@ -202,7 +202,8 @@ def write_finder(stage, root, tools):
                          .replace("/*HINTS*/{}", json.dumps(hints, ensure_ascii=False, separators=(",", ":"))))
     names.update({"about": "About", "directory": "Community directory", "field-notes": "Field Notes",
                   "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",
-                  "ask": "Ask", "connections": "Connections", "updates": "Updates", "v2": "Explore"})
+                  "ask": "Ask", "connections": "Connections", "updates": "Updates",
+                  "v1": "Classic directory", "v2": "Explore"})
     for key in json.loads((root / "data/tool-layout.json").read_text())["excludeTools"]:
         names.pop(key, None)
     source = (root / "templates/tool-finder.js").read_text()

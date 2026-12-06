@@ -22,8 +22,8 @@ class OptionalFeatures(unittest.TestCase):
                 write_home_preview(stage, ROOT, categories, tools, features={"forum": forum, "webring": ring})
                 self.assertEqual((preview / "community/index.html").exists(), forum)
                 self.assertEqual((preview / "webring/index.html").exists(), ring)
-                for name in ("index.html", "orbit/index.html"):
-                    html = (preview / name).read_text()
+                for name in ("index.html", "v2/orbit/index.html"):
+                    html = (stage / name).read_text()
                     self.assertIn("data-featured-poll", html)
                     self.assertIn('href="/directory/"', html)
                     self.assertEqual('id="discuss-view"' in html, forum)

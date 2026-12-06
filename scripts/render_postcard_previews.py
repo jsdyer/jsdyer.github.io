@@ -105,7 +105,7 @@ nav a:first-child{{background:#173832;color:white;border-radius:.35rem;padding:.
 </style>
 </head>
 <body><main>
-<a href="/v2/">CoolCode.ca</a> · Fact postcards
+<a href="/">CoolCode.ca</a> · Fact postcards
 <h1>{escape(row['title'])}</h1>
 <img src="{name}" width="1200" height="630" alt="{escape(alt)}">
 <nav aria-label="Postcard">

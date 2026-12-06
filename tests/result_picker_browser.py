@@ -7,10 +7,9 @@ def check_picker(browser, url):
     page = browser.new_page(viewport={'width': 340, 'height': 820})
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
-    for original in ('/', '/v1/'):
-        page.goto(url + original)
-        assert not page.locator('#fraud-heading, a[href="/results/#discover"]').count()
-    page.goto(url + '/v2/')
+    page.goto(url + '/v1/')
+    assert not page.locator('#fraud-heading, a[href="/results/#discover"]').count()
+    page.goto(url + '/')
     assert page.locator('a[href="/results/#discover"]').is_visible()
     assert not page.locator('#fraud-heading, [data-fraud-view], a[href="#fraud-heading"]').count()
     assert page.locator('a[href="#quick-lookups"]').first.is_visible()

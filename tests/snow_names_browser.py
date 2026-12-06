@@ -6,7 +6,7 @@ def check_snow_names(browser, base):
     errors = []
     page.on("pageerror", lambda exc:errors.append(str(exc)))
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         assert page.locator("#dd-shopfronts").is_visible()
         page.select_option("#visual-choice", "snow")
         page.locator("#sn-interactive").wait_for()

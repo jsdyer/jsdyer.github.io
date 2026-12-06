@@ -118,9 +118,9 @@ unavailable alongside successful answers. Check both direct and relay modes.
 
 ## Traffic periods
 
-Owner-only GET `/admin/stats` accepts one of `days=1|7|14|28|30|90|180|365` (default 7), `months=3` or `hours=24|48`. Daily ranges include today in UTC. The three-month start is three calendar months before tomorrow, clamped to a valid date. Daily totals keep their existing schema and history.
+Owner-only GET `/admin/stats` accepts one of `days` (whole numbers 1–365, default 7), `months=3` or `hours` (whole numbers 1–48). Daily ranges include today in UTC. The three-month start is three calendar months before tomorrow, clamped to a valid date. Daily totals keep their existing schema and history.
 
-Rolling windows cover completed UTC minutes, from the inclusive `from` timestamp up to the exclusive `through` timestamp. The trend uses 60-minute slots starting at `from`. `available_from` gives the first observed date or minute for the selected resolution, or null before counts exist. A late start means partial coverage. Never apportion earlier daily counts across hours.
+Rolling windows cover completed UTC minutes, from the inclusive `from` timestamp up to the exclusive `through` timestamp. The `hourly` trend uses 60-minute slots starting at `from`. Short reports also return `intervals` on the same time origin, with `slotMinutes` of 5 for 1–2 hours and 15 for 3–12 hours. `available_from` gives the first observed date or minute for the selected resolution, or null before counts exist. A late start means partial coverage. Never apportion earlier daily counts across hours.
 
 The first measured event or rolling report creates `count_minutes` and the single-row `count_coverage` marker in the existing D1 binding. Each accepted event increments both daily and minute aggregates in one transaction. Only minute totals within 48 hours plus the current minute are kept on the next event or rolling read. The dimensions match the daily counter. Neither table adds a visitor identifier. Deploy the generated Worker before publishing the new admin controls, then compare a rolling report and a daily report. Run `node --test tests/cloudflare-{traffic,visitor}.test.mjs` from the root.
 

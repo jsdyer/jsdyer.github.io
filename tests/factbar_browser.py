@@ -30,7 +30,7 @@ def check_factbar(browser, base):
 
     page = browser.new_page(java_script_enabled=False)
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         row = bank[page.locator(".factbar-proof").get_attribute("href")]
         expect(page.locator(".factbar-source")).to_have_attribute("href", row["source"])
         expect(page.locator(".factbar button:visible")).to_have_count(0)

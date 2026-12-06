@@ -6,7 +6,7 @@ def check_home_sources(browser, base):
     context = browser.new_context(java_script_enabled=False, viewport={"width": 360, "height": 820})
     try:
         page = context.new_page()
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         tabs = page.locator("[data-desk-tab]").evaluate_all("tabs => tabs.map(tab => tab.href)")
         for url in tabs:
             page.goto(url)

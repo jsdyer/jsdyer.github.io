@@ -22,7 +22,7 @@ def check_community(browser, base):
         return page.get_by_role("button", name=label, exact=True)
 
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         community = page.get_by_role("link", name="Forum", exact=True)
         assert community.evaluate("(a) => a.pathname === '/v2/community/'")
         for width in (768, 320):
@@ -205,7 +205,7 @@ def check_polls(browser, base):
         def click(poll, name):
             poll.get_by_role("button", name=name, exact=True).click()
 
-        page.goto(base + "/v2/#poll")
+        page.goto(base + "/#poll")
         expect(status).to_have_text(re.compile(r"unavailable|could not|try again|unable|failed", re.I))
         expect(featured).not_to_contain_text("No votes yet")
         failure = None
@@ -227,7 +227,7 @@ def check_polls(browser, base):
         expect(total).to_have_text("1 vote")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
-        visitor.goto(base + "/v2/#poll")
+        visitor.goto(base + "/#poll")
         expect(second.locator(".cc-total")).to_have_text("1 vote")
         expect(second.locator("input:checked")).to_have_count(0)
         second.locator('input[value="permits"]').check()
@@ -272,7 +272,7 @@ def check_polls(browser, base):
         expect(second.locator(".cc-total")).to_have_text("5 votes")
         expect(second.locator(".cc-results")).to_contain_text("60%")
         expect(second).to_contain_text("1 online · 4 added by Jeffrey")
-        for path in ("/v2/", "/"):
+        for path in ("/", "/v1/"):
             visitor.goto(base + path)
             notice = visitor.locator("#home-notice")
             expect(notice).to_contain_text(settings["announcement"])
@@ -298,7 +298,7 @@ def check_polls(browser, base):
         board.on("request", lambda r: writes.append(r.url) if r.method != "GET" else None)
         board.goto(base + href)
         poll = board.locator("#thread-poll[open]")
-        expect(poll.locator('a[href="/v2/#poll"]')).to_be_visible()
+        expect(poll.locator('a[href="/#poll"]')).to_be_visible()
 
         board.get_by_role("button", name="Start a poll", exact=True).click()
         board.locator("#subject").fill("Where should we look next?")

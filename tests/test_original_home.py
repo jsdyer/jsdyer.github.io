@@ -31,23 +31,23 @@ class Links(HTMLParser):
 class OriginalHomepage(unittest.TestCase):
     def test_original_layout_keeps_catalogue_and_fragment_navigation(self):
         categories, tools = load_catalogue()
-        root_page = render(categories, tools, (ROOT / "templates/index.html").read_text())
+        rendered = render(categories, tools, (ROOT / "templates/index.html").read_text())
         with tempfile.TemporaryDirectory() as folder:
             stage = Path(folder)
-            write_original_home(stage, root_page)
+            write_original_home(stage, rendered)
             page = (stage / "v1/index.html").read_text()
             write_search_files(stage, tools)
-            self.assertNotIn("https://coolcode.ca/v1/", (stage / "sitemap-pages.xml").read_text())
+            self.assertIn("https://coolcode.ca/v1/", (stage / "sitemap-pages.xml").read_text())
         self.assertIn("v1", RESERVED)
-        self.assertIn('<meta name="robots" content="noindex,follow">', page)
-        self.assertIn('<link rel="canonical" href="https://coolcode.ca/">', page)
+        self.assertNotIn("noindex", page)
+        self.assertIn('<link rel="canonical" href="https://coolcode.ca/v1/">', page)
         self.assertIn('<a href="/">Current homepage</a>', page)
         self.assertIn("Slackware Linux", page)
         self.assertNotIn("<base ", page)
-        old, current = Links(page), Links(root_page)
-        self.assertEqual(old.tools, current.tools)
+        self.assertIn('<meta property="og:url" content="https://coolcode.ca/v1/">', page)
+        self.assertEqual(page.count('>Current homepage</a>'), 1)
+        old = Links(page)
         self.assertEqual(set(old.tools), {tool["id"] for tool in tools})
-        self.assertEqual(old.ids, current.ids)
         for fragment in ("#install", "#workbench", "#run"):
             self.assertIn(fragment, old.urls)
         for url in old.urls:

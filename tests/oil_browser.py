@@ -4,7 +4,7 @@
 def check_oil(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 850})
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.select_option("#visual-choice", "oil")
         page.wait_for_selector("#oil-stage")
         assert page.locator("#oil-marks use").count() == 100

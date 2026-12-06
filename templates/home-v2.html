@@ -3,13 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
+{{METADATA}}
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f7f7f1">
   <title>{{TITLE}}</title>
   <script>
     (() => {
       const address = new URL(location.href);
+      if ({{CLASSIC_ANCHORS}}.includes(address.hash.slice(1))) {
+        document.documentElement.dataset.coolcodeRedirect = 'true';
+        location.replace('/v1/' + address.search + address.hash);
+        return;
+      }
       const view = address.searchParams.get('view');
       if (!{{EXHIBIT_KEYS}}.includes(view)) return;
       const target = new URL('{{ROOT_PREFIX}}' + view + '/', address);
@@ -17,6 +22,7 @@
       target.search = address.search;
       target.hash = address.hash;
       document.documentElement.hidden = true;
+      document.documentElement.dataset.coolcodeRedirect = 'true';
       location.replace(target.href);
     })();
   </script>
@@ -34,6 +40,7 @@
   <link rel="stylesheet" href="./assets/desk.css">
   {{EXHIBIT_STYLES}}
 {{VISUAL_STYLE}}
+  <link rel="stylesheet" href="/assets/catalogue-marks.css">
   <link rel="stylesheet" href="./assets/catalogue.css">
   <link rel="stylesheet" href="./assets/shelves.css">
   <link rel="stylesheet" href="./assets/quick-lookups.css">
@@ -60,14 +67,13 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="frame">
     <header class="mast">
-      <a class="brand" href="#top" aria-label="CoolCode.ca homepage preview"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#quick-lookups">Quick lookups</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/v2/community/">Forum</a><!-- endoptional --><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a></nav>
-      <span class="visibility">Unlisted preview</span>
+      <a class="brand" href="/" aria-label="CoolCode.ca homepage"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#quick-lookups">Quick lookups</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/v2/community/">Forum</a><!-- endoptional --><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a><a href="/v1/">Original site (V1)</a></nav>
     </header>
     {{FACT_BAR}}
     <main id="main">
-      <div class="trial-strip"><a href="/v2/link/#button-work" aria-label="Get the Under construction button" title="Get the Under construction button"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png 1x, /v2/link/buttons/work@2x.png 2x"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture></a>
-        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="#latest">Latest</a><a href="/v2/news/">Site news</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
+      <div class="trial-strip"><a href="/v2/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/v2/link/buttons/canada.png" srcset="/v2/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
+        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the site"><a href="#latest">Latest</a><a href="/v2/news/">Site news</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
       <aside id="home-notice" aria-label="From Jeffrey" hidden></aside>
       <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
@@ -76,7 +82,7 @@
           <p class="intro" id="experiment-intro">{{INTRO}}</p>
           <nav class="new-exhibits" aria-label="Featured visuals" data-no-print><span>Try a visual</span> <a href="/v2/copies/">Popular records</a> <a href="/v2/oil/">100 barrels</a></nav>
         </div>
-        <div class="instrument-slot"><section id="data-desk" class="data-desk" aria-label="Interactive data explorer">
+        <div class="instrument-slot"><section id="data-desk" data-home-title="{{HOME_TITLE}}" class="data-desk" aria-label="Interactive data explorer">
   <div class="dd-nav">
     <div class="dd-top" role="tablist" aria-label="Choose a visual">{{EXHIBIT_TABS}}</div>
     <div class="visual-picker">
@@ -400,7 +406,7 @@
           <section class="retro-card stats" id="site-stats"><h3>Site stats</h3>
             <a class="digits" id="counter" href="#count-note" aria-label="1,730 recorded page views">001730</a>
             <p id="count-note">Recorded page views · 19 Nov – 2 Dec 2026 UTC (saved total)</p>
-            <small>Includes repeat views. Coverage expanded from participating tools to public hub pages on 3 Dec 2026. Some tool pages remain outside the count. This preview adds no hits. <a href="/about/#counting">How counting works</a>.</small>
+            <small>Includes repeat views. Coverage expanded from participating tools to public hub pages on 3 Dec 2026. Some tool pages remain outside the count. <a href="/about/#counting">How counting works</a>.</small>
             <div class="totals"><a href="#directory"><b>{{COUNT}}</b> tools</a><a href="/facts/"><b>{{FACT_COUNT}}</b> facts</a><a href="#top"><b>{{VISUAL_COUNT}}</b> visuals here</a></div>
           </section>
           <section class="retro-card badge-card"><h3>The button wall</h3>
@@ -423,7 +429,7 @@
             <div class="retro-links"><a href="/v2/webring/">Take a spin →</a><a href="/v2/webring/#join">How to join</a></div>
           </section><!-- otherwise --><section class="retro-card"><h3>The original homepage</h3>
             <p>Miss the big Slackware monitor? The original layout still has it, along with the full, up-to-date tool list.</p>
-            <div class="retro-links"><a href="/v1/">Visit V1 →</a><a href="/v2/?mode=classic">Try Classic mode</a></div>
+            <div class="retro-links"><a href="/v1/">Visit V1 →</a><a href="/?mode=classic">Try Classic mode</a></div>
           </section><!-- endoptional -->
         </div>
         <section class="picture-strip" aria-label="Lighthouse workshop">
@@ -449,7 +455,7 @@
     <p id="directory-status" class="dir-count" role="status" aria-live="polite">Showing 1–4 of {{COUNT}} tools</p>
   </div>
   <nav id="browser-tools" class="guide-links" aria-label="Ways to explore the catalogue">
-    <a href="/connections/">Public data connections</a> <a href="/ask/">Ask the Record</a><a href="/results/">Worked examples</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a>
+    <a href="/v1/#workbench">Full list in V1</a> <a href="/connections/">Public data connections</a> <a href="/ask/">Ask the Record</a><a href="/results/">Worked examples</a><a href="/datasets/">Download datasets</a><a href="/field-notes/">Field Notes</a>
   </nav>
   <details class="topic-guides">
     <summary>Browse by topic</summary>

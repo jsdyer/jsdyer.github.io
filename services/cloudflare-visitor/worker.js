@@ -2085,10 +2085,11 @@ function trafficWindow(url,now) {
   const params=url.searchParams;
   const keys=['hours','months','days'].filter(k=>params.has(k));
   if (keys.length>1 || (keys.length && params.getAll(keys[0]).length!==1)) return null;
+  if (keys.length && !/^[1-9]\d{0,2}$/.test(params.get(keys[0]))) return null;
   const minute=Math.floor(now.getTime()/minuteMs);
   if (params.has('hours')) {
     const hours=Number(params.get('hours'));
-    if (![24,48].includes(hours)) return null;
+    if (hours>48) return null;
     // A half-open window of complete minutes. The current minute is still changing.
     return {hours,from:new Date((minute-hours*60)*minuteMs).toISOString(),through:new Date(minute*minuteMs).toISOString()};
   }
@@ -2105,7 +2106,7 @@ function trafficWindow(url,now) {
     return {months,days:(end.getTime()-start)/dayMs,from:dayOf(new Date(start)),through};
   }
   const days=Number(params.get('days') ?? 7);
-  if (![1,7,14,28,30,90,180,365].includes(days)) return null;
+  if (days>365) return null;
   return {days,from:dayOf(new Date(now.getTime()-(days-1)*dayMs)),through};
 }
 
@@ -2117,11 +2118,12 @@ async function stats(db,url,now) {
   const end=rolling ? Date.parse(range.through)/minuteMs : range.through;
   const source=rolling ? 'count_minutes WHERE minute>=? AND minute<?' : 'counts WHERE day BETWEEN ? AND ?';
   const run=sql=>db.prepare(sql).bind(start,end);
+  const slotMinutes=range.hours<=2 ? 5 : range.hours<=12 ? 15 : 60;
   const maintenance=rolling ? recentMaintenance(db,end) : [];
   const results=await db.batch([
     ...maintenance,
     run("SELECT tool,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY tool ORDER BY views DESC,tool"),
-    rolling ? db.prepare("SELECT CAST((minute-?)/60 AS INTEGER) AS slot,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY slot ORDER BY slot").bind(start,start,end)
+    rolling ? db.prepare("SELECT CAST((minute-?)/? AS INTEGER) AS slot,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY slot ORDER BY slot").bind(start,slotMinutes,start,end)
       : run("SELECT day,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY day ORDER BY day"),
     run("SELECT experiment,variant,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM "+source+" AND type IN ('impression','click') GROUP BY experiment,variant ORDER BY experiment,variant"),
     run("SELECT experiment,variant,tool,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM "+source+" AND type IN ('impression','click') GROUP BY experiment,variant,tool ORDER BY experiment,variant,tool"),
@@ -2131,8 +2133,18 @@ async function stats(db,url,now) {
   const [tools,trend,experiments,cards,reportCount,coverage]=results.slice(maintenance.length);
   const first=coverage.results[0].first;
   const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
+  let series=rolling ? {hourly:trend.results} : {daily:trend.results};
+  if (slotMinutes<60) {
+    // Preserve hourly totals for existing clients without reading the minute table twice.
+    const hours=new Map();
+    for (const row of trend.results) {
+      const hour=Math.floor(row.slot*slotMinutes/60);
+      hours.set(hour,(hours.get(hour)||0)+row.views);
+    }
+    series={hourly:Array.from(hours,([slot,views])=>({slot,views})),slotMinutes,intervals:trend.results};
+  }
   return {body:{...range,available_from,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results,
-    ...(rolling ? {hourly:trend.results} : {daily:trend.results}),experiments:experiments.results,cards:cards.results}};
+    ...series,experiments:experiments.results,cards:cards.results}};
 }
 
 async function reports(db,url) {

@@ -7,7 +7,7 @@ def check_discovery(browser, base):
     requests = []
     page.on("request", lambda r: requests.append(r.url) if "/assets/discovery." in r.url and ".json" in r.url else None)
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         assert not requests
         # Switching the visual changes the address before the index is first needed.
         page.locator("#visual-choice").select_option("maps")

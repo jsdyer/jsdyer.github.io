@@ -34,7 +34,7 @@
   function ballot(poll) {
     if (poll.id === featured.id) {
       const link = el('a', 'Vote in the community poll →');
-      link.href = '/v2/#poll';
+      link.href = '/#poll';
       return link;
     }
     const box = el('div', '', 'cc-poll');

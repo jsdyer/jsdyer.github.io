@@ -13,7 +13,7 @@ def check_tool_commitments(browser, built):
     def deliver(route):
         path = route.request.url.removeprefix("https://coolcode.ca")
         requests.append(path)
-        if path in ("/", "/directory/"):
+        if path in ("/v1/", "/directory/"):
             return route.fulfill(path=built / path.lstrip("/") / "index.html", content_type="text/html")
         if path == "/facts/discovery.json":
             assert "referer" not in route.request.headers
@@ -139,6 +139,7 @@ def check_tool_commitments(browser, built):
     query = finder.get_by_role("searchbox")
     query.focus()
     picks = finder.locator('li a[data-finder-kind=tool]')
+    assert finder.locator('a[href="/#directory"]').is_visible()
     assert picks.count() == 5
     initial = picks.evaluate_all("links => links.map(a => a.dataset.finderTool)")
     assert len(set(initial)) == 5 and "surplus-crown" not in initial
@@ -167,6 +168,7 @@ def check_tool_commitments(browser, built):
     hit.press("Escape")
     assert not hit.is_visible()
     for term, destination in (
+        ("Switchboard", "/v1/#switchboard"),
         ("which ATIP tool", "/governmentmemory/#which-tool"),
         ("all airports", "/terminalpulse/?airports=all#traffic"),
         ("TELUS vs Bell", "/asn-canada/?network=852&compare=577#footprint"),
@@ -190,7 +192,7 @@ def check_tool_commitments(browser, built):
     assert page.locator(expect_story).is_visible()
     page.goto("https://coolcode.ca/sunledger/cities/")
     assert not page.locator(expect_story).count()
-    for path in ("/", "/directory/"):
+    for path in ("/v1/", "/directory/"):
         requests.clear()
         page.goto("https://coolcode.ca" + path)
         assert page.locator("cc-discovery .fact").is_visible()
@@ -199,6 +201,21 @@ def check_tool_commitments(browser, built):
         if path == "/directory/":
             assert "/assets/tool-metrics.js" not in requests
     context.close()
+
+    # Install-only search results need a real, unique destination even when
+    # the reader opens the classic catalogue without JavaScript.
+    classic = browser.new_page(java_script_enabled=False)
+    try:
+        classic.route("**/*", deliver)
+        classic.goto("https://coolcode.ca/v1/#switchboard")
+        assert classic.locator("#switchboard:target").count() == 1
+        rows = json.loads((built / "assets/tool-finder.json").read_text())
+        for href, _, group, *_ in rows:
+            if group == "Installable tool":
+                assert href.startswith("/v1/#"), href
+                assert classic.locator(href.removeprefix("/v1/")).count() == 1, href
+    finally:
+        classic.close()
 
 
 def check_page_views(browser, built):
@@ -234,7 +251,7 @@ def check_page_views(browser, built):
     try:
         page = context.new_page()
         for path, expected in [
-            ("/", "site"), ("/about/", "site"), ("/facts/", "site"),
+            ("/", "site"), ("/v1/", "site"), ("/about/", "site"), ("/facts/", "site"),
             ("/field-notes/checking-langley-permits/", "site"),
             ("/archive-shelf/records/internet-activities-2003/", "archive-shelf"),
             ("/packet-detour/canadian-k-root-routes/", "packet-detour"),
@@ -248,7 +265,7 @@ def check_page_views(browser, built):
             assert [e for e in events if e["type"] == "pageview"] == [
                 {"type": "pageview", "tool": expected}
             ], (path, events)
-            if path == "/":
+            if path == "/v1/":
                 page.locator("[data-featured-grid]").scroll_into_view_if_needed()
                 page.wait_for_function("document.querySelector('[data-featured-grid]').dataset.metricsBound === 'true'")
                 page.locator("[data-featured-card]").first.scroll_into_view_if_needed()

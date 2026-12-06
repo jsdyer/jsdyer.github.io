@@ -202,8 +202,10 @@ function renderTraffic(target, metrics, tools) {
   search.addEventListener("input", show);
   show();
 }
+const hoursLabel = hours => "Last " + hours + (hours === 1 ? " hour" : " hours");
 const periods = [
-  ["24h", "Last 24 hours"], ["48h", "Last 48 hours"], ["1", "Today (UTC)"],
+  ...[1,2,4,8,12,24,48].map(hours => [hours + "h", hoursLabel(hours)]),
+  ["custom", "Custom hours or days…"], ["1", "Today (UTC)"],
   ["7", "Last 7 days"], ["14", "Last 14 days"], ["28", "Last 28 days"], ["30", "Last 30 days"],
   ["90", "Last 90 days"], ["3m", "Last 3 months"], ["180", "Last 180 days"], ["365", "Last 365 days"],
 ];
@@ -223,7 +225,7 @@ function rollingCoverage(m) {
 function labelPeriod(m) {
   const partial = rollingCoverage(m);
   if (partial) return "Partial · " + partial.label;
-  if (m.hours) return "Last " + m.hours + " hours";
+  if (m.hours) return hoursLabel(m.hours);
   const label = m.months ? m.months + " months" : m.days === 1 ? "today (UTC)" : m.days + " days";
   return m.available_from > m.from ? label + " · partial" : label;
 }
@@ -237,14 +239,13 @@ function showWindow(target, m, today) {
     if (partial.fullAt) {
       coverage.append(el("p", "Minute counts began " + utc(m.available_from) + " UTC. The full " + m.hours +
         "-hour window will be available from " + partial.fullAt + " UTC."));
-      if (partial.minutes < 1440) coverage.append(el("p", "Until the first 24 hours have passed, both rolling reports cover the same minutes."));
     }
     coverage.append(el("p", "Earlier views are grouped by day. Today includes all recorded views since midnight UTC. Rolling counts exclude the minute still in progress."));
     const jump = button("Show today (UTC)");
     jump.addEventListener("click", today);
     coverage.append(jump);
   } else if (m.hours) {
-    coverage.append(el("p", "Last " + m.hours + " hours · " + utc(m.from) + " to " + utc(m.through) + " UTC. Excludes the minute still in progress."));
+    coverage.append(el("p", hoursLabel(m.hours) + " · " + utc(m.from) + " to " + utc(m.through) + " UTC. Excludes the minute still in progress."));
   } else if (m.from) {
     coverage.append(el("p", m.days === 1 ? "Today · Since midnight UTC on " + m.from + "." : m.from + " through " + m.through + " UTC · Includes today so far."));
     if (m.available_from === null) coverage.append(el("strong", "No traffic totals are available yet."));
@@ -255,10 +256,12 @@ function showWindow(target, m, today) {
 
 function renderTrend(target, metrics) {
   const rolling = Boolean(metrics.hours);
-  const series = rolling ? metrics.hourly : metrics.daily;
+  const fine = rolling && [5,15].includes(metrics.slotMinutes) && Array.isArray(metrics.intervals);
+  const minutes = fine ? metrics.slotMinutes : 60;
+  const series = fine ? metrics.intervals : rolling ? metrics.hourly : metrics.daily;
   if (!Array.isArray(series)) return;
-  const length = rolling ? metrics.hours : metrics.days;
-  const step = rolling ? 3600000 : 86400000;
+  const length = rolling ? metrics.hours * 60 / minutes : metrics.days;
+  const step = rolling ? minutes * 60000 : 86400000;
   const start = metrics.from ? Date.parse(metrics.from) : Date.parse(metrics.through) - (length-1)*step;
   if (!Number.isFinite(start) || !Number.isInteger(length) || length < 1 || length > 365) return;
   const first = metrics.available_from === null ? Infinity : metrics.available_from ? Date.parse(metrics.available_from) : -Infinity;
@@ -273,12 +276,13 @@ function renderTrend(target, metrics) {
   });
   const peak = Math.max(1,...rows.map(row => row.views || 0));
   const details = el("details");
-  const title = rolling ? "Hourly pageviews" : "Daily pageviews";
+  const frequency = fine ? minutes + "-minute" : rolling ? "Hourly" : "Daily";
+  const title = frequency + " pageviews";
   details.append(el("summary", title + " · " + rows[0].label + " to " + utc(metrics.through) + " (UTC)"));
   details.append(el("p", "Includes tool views and the shared site total. A dash means the interval predates the first available count. A zero means no opens were recorded." +
-    (rolling ? " Each row starts a 60-minute interval." : " The current UTC day is still accumulating.")));
-  details.append(table(rolling ? "Hourly recorded pageviews" : "Daily recorded pageviews",
-    [rolling ? "Hour starting (UTC)" : "UTC date", "Pageviews", rolling ? "Relative to busiest hour" : "Relative to busiest day"], rows.map(row => {
+    (rolling ? " Each row starts a " + minutes + "-minute interval." : " The current UTC day is still accumulating.")));
+  details.append(table(frequency + " recorded pageviews",
+    [rolling ? "Start (UTC)" : "UTC date", "Pageviews", rolling ? "Relative to busiest interval" : "Relative to busiest day"], rows.map(row => {
       if (row.views === null) return [row.label,"—",""];
       const bar = el("meter");
       bar.min = 0;
@@ -430,18 +434,52 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const period = choice(periods);
   period.value = "7";
   const load = button("Refresh reports");
-  const controls = el("div", undefined, "stats-toolbar");
-  controls.append(field("Reporting period", period), load);
+  load.type = "submit";
+  const controls = el("form", undefined, "stats-toolbar");
+  const selector = field("Reporting period", period);
+  const amount = el("input");
+  Object.assign(amount, {type:"number", min:"1", step:"1", value:"6", required:true});
+  const unit = choice([["h","Hours (1–48)"], ["","UTC days (1–365)"]]);
+  const quantity = field("Last", amount);
+  const units = field("Time unit", unit);
+  const hint = el("p", "Hours end at the last complete minute. Days include today since midnight UTC. Apply to update the report below.");
+  hint.hidden = true;
+  controls.append(selector, load);
   const notice = status();
   const results = el("div");
-  access.append(controls, notice, results);
+  access.append(controls, hint, notice, results);
   publicIssues(root, catalog);
   searchConsole(root, catalog, tools);
   searchPhrases(root);
 
   let serial = 0;
-  period.addEventListener("change", () => refresh());
-  load.addEventListener("click", () => refresh());
+  // Background refreshes and issue edits keep using the last applied window.
+  let applied = period.value;
+  function updateLimit() {
+    amount.max = unit.value === "h" ? "48" : "365";
+  }
+  unit.addEventListener("change", updateLimit);
+  function selectPeriod() {
+    const custom = period.value === "custom";
+    hint.hidden = !custom;
+    load.textContent = custom ? "Apply and refresh" : "Refresh reports";
+    if (custom) {
+      updateLimit();
+      load.before(quantity, units);
+      amount.focus();
+    } else {
+      quantity.remove();
+      units.remove();
+      applied = period.value;
+      refresh();
+    }
+  }
+  period.addEventListener("change", selectPeriod);
+  controls.addEventListener("submit", event => {
+    event.preventDefault();
+    applied = period.value === "custom" ? String(amount.valueAsNumber) + unit.value : period.value;
+    refresh();
+  });
   refresh(initialMetrics);
   return () => refresh();
 
@@ -451,13 +489,13 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     notice.textContent = "Loading private reports…";
     results.replaceChildren();
     try {
-      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, period.value), getReports(session)]);
+      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied), getReports(session)]);
       if (serial !== request || session.signal.aborted) return;
       const traffic = section(results, "Tool traffic");
       showWindow(traffic, metrics, () => {
         period.value = "1";
+        selectPeriod();
         period.focus();
-        refresh();
       });
       const counting = el("details");
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
@@ -538,7 +576,9 @@ function renderInbox(target, reports, tools, apply) {
 
 export async function getMetrics(session, period) {
   const key = String(period);
-  if (!periods.some(([value]) => value === key)) throw new Error("Unknown reporting period.");
+  const valid = key === "3m" || (/^[1-9]\d?h$/.test(key) && Number(key.slice(0,-1)) <= 48)
+    || (/^[1-9]\d{0,2}$/.test(key) && Number(key) <= 365);
+  if (!valid) throw new Error("Unknown reporting period.");
   const query = key.endsWith("h") ? "hours=" + key.slice(0,-1) : key.endsWith("m") ? "months=" + key.slice(0,-1) : "days=" + key;
   const data = await privateRequest("/admin/stats?" + query, session);
   if ((key.endsWith("h") && data.hours !== Number(key.slice(0,-1))) ||

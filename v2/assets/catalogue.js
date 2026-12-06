@@ -73,7 +73,13 @@
     const category = element("span", topics[tool.topic], "dir-topic");
     if (installView) category.append(document.createTextNode(" · Install yourself"));
     const title = element("h3");
-    title.append(link(tool.name, installView ? tool.install : tool.url));
+    const destination = link(tool.name, installView ? tool.install : tool.url);
+    const mark = element("span", "", "dir-mark");
+    mark.setAttribute("aria-hidden", "true");
+    if (installView) mark.dataset.finderKind = "install";
+    else mark.dataset.toolId = tool.id;
+    destination.prepend(mark);
+    title.append(destination);
     item.append(category, title, element("p", tool.intro));
     const stamp = (installView ? tool.updated?.slice(0, 1) : tool.updated || [])?.filter(Boolean).join(" · ");
     if (stamp) {

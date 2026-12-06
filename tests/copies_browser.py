@@ -4,7 +4,7 @@
 def check_copies(browser, url):
     for width in (320, 1200):
         page = browser.new_page(viewport=dict(width=width, height=850))
-        page.goto(url + ('/v2/' if width == 320 else '/v2/copies/'))
+        page.goto(url + ('/' if width == 320 else '/v2/copies/'))
         if width == 320:
             page.click('.new-exhibits a[href="/v2/copies/"]')
             assert page.url.endswith('/v2/copies/')

@@ -1,11 +1,11 @@
 # Maintaining the original homepage
 
-Open `/v1/` for the Slackware monitor, full tool list, search, installation example and category jumps. This is a maintained layout. The same catalogue build supplies its counts, featured tools, examples and links on every release. The Git history preserves what an older edition actually contained.
+[Open the original layout](https://coolcode.ca/v1/) for the Slackware monitor, full tool list, search, installation example and category jumps. The main homepage at `/` and the original layout at `/v1/` share a catalogue. New tools and updated descriptions appear in both on the next build. Git history preserves older editions.
 
-Edit `templates/index.html` for the original design and the usual catalogue files for content. Keep page resources at root-relative URLs. The builder also handles the original favicon and relative asset references. Keep fragment links local so `/v1/#install` and `/v1/#workbench` stay in the original layout. The fact banner uses the shared site script. The noindex copy is excluded from the page counter and sitemaps, and its canonical URL points to the main homepage.
+Edit `data/tools.json` and `data/categories.json` for catalogue changes. Edit `data/featured.json` for the original layout’s featured cards and `templates/index.html` for its layout. Keep assets and links to other pages relative to the site root. Keep local jumps such as `#install` and `#workbench` on this page.
 
-Run `python3 -m unittest discover -s tests`, `python3 scripts/build.py` and `python3 scripts/check_integration.py --built`. Serve `dist` locally and check search, the install filter and a category jump at `/v1/`. Push the source changes to main for the normal GitHub Pages deployment.
+The original layout has its own canonical URL and sitemap entry. Its **Current homepage** link returns to `/`. Both pages contribute to the aggregate site count under the usual privacy settings. Featured card impressions and clicks still refer to the original layout.
 
-## When the interactive homepage takes over
+## Check and publish
 
-Keep rendering the original template for `write_original_home` even after the root starts using another template. Link to `/v1/` from the new homepage, and retain the link back to `/`. Review canonical and social sharing URLs at that point. Route legacy root fragments to equivalent catalogue sections or to their matching anchors on `/v1/`. In particular, existing tool pages use `/#workbench` for the catalogue and `/#install` for installation guides. The preview reserves both anchors, maps the original category fragments to filtered results and uses `#workbench-notes` for the notebook.
+Run `python3 -m unittest discover -s tests`, `python3 scripts/build.py`, `python3 scripts/check_integration.py --built` and `python3 tests/browser_smoke.py`. To review manually, serve the build with `python3 -m http.server --directory dist`. Open `/v1`, search for a tool, clear the search, try the install filter and follow a category link. Check that **Current homepage** returns to the interactive homepage. Push source changes to main for the normal GitHub Pages deployment.

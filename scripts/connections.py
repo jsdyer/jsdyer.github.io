@@ -79,7 +79,7 @@ def page(title, description, path, content, entity, script=''):
 </head><body><a class="skip" href="#main">Skip to content</a>
 <header><div class="bar"><a class="brand" href="/">CoolCode.ca</a>
 <nav aria-label="Site"><a href="/connections/">Public data connections</a><a href="/ask/">Ask the Record</a>
-<a href="/topics/">All topics</a><a href="/#workbench">All tools</a></nav></div></header>
+<a href="/topics/">All topics</a><a href="/#directory">All tools</a></nav></div></header>
 <main id="main">{content}
 <footer><a href="/connections/">All connections</a><a href="/datasets/">Datasets</a>
 <a href="/field-notes/">Field Notes</a><a href="/about/">By Jeffrey Dyer</a></footer>

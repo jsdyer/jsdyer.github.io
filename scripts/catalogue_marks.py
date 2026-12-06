@@ -87,7 +87,7 @@ def main():
            '.tool-group li[data-tool] .tool-icon::before{width:100%;height:100%}',
            '[data-featured-card] .cover .tool-icon::before{width:3.5rem;height:3.5rem}',
            '.tool-group li[data-tool] .tool-icon::before,[data-featured-card] .tool-icon::before,'
-           '#matches a[data-finder-kind]::before,.direct-pages a[data-finder-kind]::before,.finder-preview'
+           '#matches a[data-finder-kind]::before,.direct-pages a[data-finder-kind]::before,.dir-mark,.finder-preview'
            f'{{content:"";mask:none;background:url(catalogue-marks.webp?v={digest}) var(--cc-pos,0% 0%)/{cols*100}% {rows*100}% no-repeat}}']
     for kind in GROUPS:
         css.append(f':where([data-finder-kind="{kind}"])' + '{' + position('@'+kind) + '}')

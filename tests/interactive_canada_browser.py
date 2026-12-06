@@ -27,7 +27,7 @@ def check_interactive_canada(browser, base):
         page.locator("#pb-ports button").last.click()
         expect(page.locator("#pb-ports button").last).to_have_attribute("aria-pressed","true")
         paths = [a.get_attribute("href").split("#")[0] for a in cards.all()]
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         assert not requests
         options = page.locator('#visual-choice optgroup[label="Interactive Canada"] option')
         assert options.count() == len(paths)

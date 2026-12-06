@@ -1,4 +1,4 @@
-"""Build the portable preview directory from CoolCode's existing public catalogue."""
+"""Build the interactive homepage and visual pages from CoolCode's existing public catalogue."""
 from hashlib import sha256
 from directory_notes import context, read_notes, static_details
 import interactive_canada
@@ -129,8 +129,9 @@ def extract(item, note=None):
 
 def initial_card(item, topics):
     topic = topics[item["topic"]]
+    mark = f'data-tool-id="{escape(item["id"], quote=True)}"' if item["browser"] else 'data-finder-kind="install"'
     return f'''<li class="dir-card"><span class="dir-topic">{escape(topic)}</span>
-<h3><a href="{escape(item["url"],quote=True)}">{escape(item["name"])}</a></h3>
+<h3><a href="{escape(item["url"],quote=True)}"><span class="dir-mark" {mark} aria-hidden="true"></span>{escape(item["name"])}</a></h3>
 <p>{escape(item["intro"])}</p>{update_display.stamp_link(item["id"], item.get("updated", []))}{static_details(item)}</li>'''
 
 
@@ -235,9 +236,11 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
             filename = f"{slug}.{suffix}"
             visuals[slug][suffix] = save_versioned(filename, (root / "v2/assets" / filename).read_bytes())
     page = page.replace("{{VISUAL_ASSETS}}", json.dumps(visuals, separators=(",", ":")))
+    home_title = "CoolCode.ca · Canadian public data tools and calculators"
+    metadata = (root / "templates/home-metadata.html").read_text().rstrip()
     for route in (None, *EXHIBITS):
         selected, title, hero_lead, hero_accent, hero_intro = route or EXHIBITS[0]
-        prefix = "../" if route else "./"
+        prefix = "../" if route else "/v2/"
         folder = preview / (selected if route else "")
         folder.mkdir(exist_ok=True)
         tabs, choices = [], {}
@@ -252,10 +255,12 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
                           "".join(choices[slug] for slug in members) + "</optgroup>"
                           for group, members in PICKER_GROUPS.items())
         view_tokens = {
+            "METADATA": '  <meta name="robots" content="noindex,follow">' if route else metadata,
+            "HOME_TITLE": home_title,
             "LEAD": escape(hero_lead), "ACCENT": escape(hero_accent), "INTRO": escape(hero_intro),
             "META_DESCRIPTION": escape(hero_intro, quote=True) if route else
-                "Walk through 1890s Halifax, dive a local lake or cast a shadow on the Moon. Explore CoolCode’s interactive maps, measurements and records.",
-            "TITLE": f"{escape(title)} · CoolCode.ca" if route else "CoolCode.ca · Interactive homepage preview",
+                "Explore free Canadian public data tools, interactive maps and calculators. Search government records, compare prices and check the original sources.",
+            "TITLE": f"{escape(title)} · CoolCode.ca" if route else home_title,
             "ROOT_PREFIX": prefix, "DISCUSSION_VIEW": selected, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": chooser,
         }
         view_tokens["VISUAL_PANELS"] = "\n".join(
@@ -279,8 +284,31 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
 
         html = re.sub(r'(<section id="dd-([a-z]+)" role="tabpanel" aria-labelledby="dd-tab-\2")(?: hidden)?>',
                       show_route, html)
+        # Existing category bookmarks open the matching directory filter. Only
+        # send anchors exclusive to the original layout back to that layout.
+        legacy = []
+        classic = stage / "v1/index.html"
+        if not route and classic.exists():
+            def ids(markup):
+                return set(re.findall(r'\sid="([a-zA-Z0-9_-]+)"', markup))
+            legacy = sorted(ids(classic.read_text()) - ids(html) - topics.keys())
+        html = html.replace("{{CLASSIC_ANCHORS}}", json.dumps(legacy))
         (folder / "index.html").write_text(html, encoding="utf-8")
     for section in (personal_thanks, personal_detours, personal_postcards):
         section.write(stage, root)
     preview_features.apply(preview, flags)
     add_preview_controls(preview, root, save_versioned)
+
+    # Run the shared optional-section and display-mode passes before moving
+    # the landing page. Visuals, feeds and versioned assets keep their URLs.
+    landing = preview / "index.html"
+    (stage / "index.html").write_text(landing.read_text().replace('="./assets/', '="/v2/assets/'), encoding="utf-8")
+    landing.write_text("""<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CoolCode.ca has moved to the homepage</title>
+<link rel="canonical" href="https://coolcode.ca/">
+<script>location.replace('/' + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
+</head><body data-no-coolcode-layout><a href="/">Continue to CoolCode.ca</a></body></html>
+""", encoding="utf-8")

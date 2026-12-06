@@ -55,7 +55,7 @@ class PreviewMarkup(HTMLParser):
 
 
 class HomePreviewTests(unittest.TestCase):
-    def test_preview_includes_the_catalogue_and_stays_out_of_discovery(self):
+    def test_home_includes_catalogue_and_keeps_visual_urls(self):
         categories, tools = load_catalogue(ROOT)
         with tempfile.TemporaryDirectory() as tmp:
             stage = Path(tmp)
@@ -77,8 +77,12 @@ class HomePreviewTests(unittest.TestCase):
             self.assertEqual(items["fact:winterroads-dettah-rebound"][1],
                              "/facts/winterroads/#winterroads-dettah-rebound")
             markup = PreviewMarkup()
-            markup.feed((stage / "v2/index.html").read_text())
-            self.assertIn("noindex", markup.robots)
+            landing = (stage / "index.html").read_text()
+            markup.feed(landing)
+            self.assertNotIn("noindex", markup.robots)
+            self.assertIn('rel="canonical" href="https://coolcode.ca/"', landing)
+            self.assertIn('href="/v1/"', landing)
+            self.assertIn("location.search + location.hash", (stage / "v2/index.html").read_text())
             self.assertEqual(markup.visible_panels, ["dd-shopfronts"])
             for slug, files in markup.manifest.items():
                 for kind, filename in files.items():
@@ -114,7 +118,7 @@ class HomePreviewTests(unittest.TestCase):
                     self.assertTrue(exhibit.assets)
                     for asset in exhibit.assets:
                         shared = asset.partition("?")[0]
-                        if shared in ("/assets/christmas-strip.css", "/assets/christmas-season.js",
+                        if shared in ("/assets/catalogue-marks.css", "/assets/christmas-strip.css", "/assets/christmas-season.js",
                                       "/assets/community-poll.css", "/assets/community-poll.js"):
                             self.assertTrue((ROOT / shared.lstrip("/")).is_file())
                             continue

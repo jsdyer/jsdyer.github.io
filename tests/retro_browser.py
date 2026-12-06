@@ -3,9 +3,9 @@ def check_retro(browser, base):
     page = browser.new_page(viewport={"width": 375, "height": 800})
     try:
         page.add_init_script("Date.now = () => Date.parse('2026-12-06T23:59:59Z')")
-        page.goto(base + "/v2/?mode=classic#around")
+        page.goto(base + "/?mode=classic#around")
         assert page.locator("html").get_attribute("data-mode") == "classic"
-        assert page.url.endswith("/v2/#around")
+        assert page.url.endswith("/#around")
         first = page.locator("#week-record").get_attribute("href")
         def move(weeks):
             page.evaluate("""n => {

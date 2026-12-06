@@ -1,4 +1,4 @@
-# V2 page view counter
+# Homepage page view counter
 
 The standalone `coolcode-preview-counter` Worker serves one public aggregate
 at <https://coolcode-preview-counter.jeffdyer.workers.dev/total>. It reads existing
@@ -19,11 +19,19 @@ disabled. There are no secrets, cron triggers or custom domain routes. Verify
 the JSON and CORS header after deploying. Publishing GitHub Pages alone does
 not update the Worker.
 
-Only the production-origin V2 preview reads the counter. It omits credentials
-and referrer and sends no tracking event. If unavailable, the page retains the
+The production homepage reads this aggregate without credentials or a
+referrer. Reading the total is separate from reporting a page view. If unavailable, the page retains the
 dated snapshot from completed UTC days through 2 December 2026. To refresh the
 fallback, sum the same counts for complete days and update both displayed
 numbers, the accessible label and the coverage dates in templates/home-v2.html.
+
+## Homepage change on December 6, 2026
+
+Both `/` and the classic directory at `/v1/` count eligible visits under
+`site`. Featured card impressions and clicks remain on the classic page.
+The redirect at `/v2/` sends no event. Check both homepages with
+`python3 tests/browser_smoke.py` after building. The aggregate Worker needs
+no deployment when changing the homepage URL.
 
 ## Coverage change on December 3, 2026
 
@@ -35,7 +43,7 @@ same document does not generate another view.
 
 The hub build in `scripts/tool_layout.py` supplies the allowed public browser
 IDs, minus the privacy exceptions, and an explicit list of public sections.
-Admin, private report forms, internal utilities, unlisted tools and V2 stay
+Admin, private report forms, internal utilities, unlisted tools and the former V2 preview path stay
 outside those lists. Both counter bundles also skip pages marked noindex and
 redirect documents. Existing historical rows remain in the total. The Worker
 still accepts older valid IDs, so cached earlier clients can briefly continue
@@ -65,7 +73,7 @@ ORDER BY type, events DESC;
 ```
 
 Compare the IDs with `data/tools.json` and `data/unlisted-tools.json`. Sum only
-the pageview rows. Homepage featured impressions and clicks are separate
+the pageview rows. Classic homepage featured impressions and clicks are separate
 events. Checking a tool's landing page alone cannot establish coverage of its
 record pages. Inspect the served HTML for the shared script on each template,
 including generated records. A plain HTTP GET avoids creating test events.

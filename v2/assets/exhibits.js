@@ -3,14 +3,14 @@
   const tablist = desk.querySelector('[role="tablist"]');
   const tabs = [...desk.querySelectorAll('[data-desk-tab]')];
   const chooser = document.getElementById('visual-choice');
-  const home = new URL('../', document.currentScript.src);
-  const assets = new URL('assets/', home);
+  const visualRoot = new URL('../', document.currentScript.src);
+  const assets = new URL('assets/', visualRoot);
   const manifest = JSON.parse(document.getElementById('visual-assets').textContent);
   const requested = new Map();
-  const homeTitle = 'CoolCode.ca · Interactive homepage preview';
+  const homeTitle = desk.dataset.homeTitle;
   let active = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
   let opening = tabs[0];
-  let canSetOpening = currentPath() === home.pathname && !location.hash && !location.search;
+  let canSetOpening = currentPath() === '/' && !location.hash && !location.search;
   const stopOpening = () => { canSetOpening = false; };
   // A slow settings response or panel download must never take over a desk
   // someone has already started using, including its keyboard controls.
@@ -44,7 +44,7 @@
     const panel = fragment.content.firstElementChild;
     if (panel?.id !== placeholder.id) throw new Error('Unexpected visual');
     for (const node of panel.querySelectorAll('[src^="./assets/"]')) {
-      node.src = new URL(node.getAttribute('src'), home);
+      node.src = new URL(node.getAttribute('src'), visualRoot);
     }
     panel.hidden = placeholder.hidden;
     panel.tabIndex = 0;
@@ -182,12 +182,12 @@
     updateControls();
     chooser.value = tab.dataset.deskTab;
     const discussion = document.getElementById('discuss-view');
-    if (discussion) discussion.href = new URL('community/?view=' + tab.dataset.deskTab, home);
+    if (discussion) discussion.href = new URL('community/?view=' + tab.dataset.deskTab, visualRoot);
     openVisual(tab);
     document.getElementById('experiment-lead').textContent = tab.dataset.lead;
     document.getElementById('experiment-accent').textContent = tab.dataset.accent;
     document.getElementById('experiment-intro').textContent = tab.dataset.intro;
-    document.title = currentPath() === home.pathname ? homeTitle : tab.textContent + ' · CoolCode.ca';
+    document.title = currentPath() === '/' ? homeTitle : tab.textContent + ' · CoolCode.ca';
     revealActiveTab();
   }
 
@@ -221,7 +221,7 @@
     openingRequested = true;
     const tab = tabs.find(item => item.dataset.deskTab === settings.opening);
     if (!tab || tab === active || !await openVisual(tab)) return;
-    if (!canSetOpening || currentPath() !== home.pathname || location.hash) return;
+    if (!canSetOpening || currentPath() !== '/' || location.hash) return;
     opening = tab;
     display(tab);
   }

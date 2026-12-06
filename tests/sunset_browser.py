@@ -6,7 +6,7 @@ def check_sunset(browser, base):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.select_option("#visual-choice", "sunset")
         page.locator("#sr-play").wait_for()
         assert "37 min" in page.inner_text("#sr-verdict")

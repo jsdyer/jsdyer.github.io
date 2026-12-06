@@ -1,5 +1,5 @@
 """Traffic fixtures keep rolling minutes separate from earlier daily totals."""
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from urllib.parse import parse_qs, urlsplit
 
 from playwright.sync_api import expect
@@ -13,7 +13,11 @@ def metrics_fixture(url):
                "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
     if "hours" in query:
         hours = int(query["hours"][0])
-        return {**payload, "hours": hours, "from": f"2026-11-{19-hours//24}T13:15:00.000Z",
+        start = datetime(2026, 11, 19, 13, 15) - timedelta(hours=hours)
+        if hours <= 12:
+            minutes = 5 if hours <= 2 else 15
+            payload.update(slotMinutes=minutes, intervals=[{"slot": hours*60//minutes-1, "views": 10}])
+        return {**payload, "hours": hours, "from": start.isoformat() + ".000Z",
                 "through": "2026-11-19T13:15:00.000Z", "available_from": "2026-11-18T18:45:00.000Z",
                 "hourly": [{"slot": hours-1, "views": 10}]}
     through = date(2026, 11, 19)
@@ -29,11 +33,33 @@ def metrics_fixture(url):
 
 def check_periods(page):
     period = page.get_by_label("Reporting period")
+    for hours in (1, 2, 4, 8, 12):
+        period.select_option(f"{hours}h")
+        title = "Last 1 hour ·" if hours == 1 else f"Last {hours} hours ·"
+        expect(page.locator("#traffic-window")).to_contain_text(title)
+        minutes = 5 if hours <= 2 else 15
+        page.get_by_text(f"{minutes}-minute pageviews ·", exact=False).click()
+        chart = page.get_by_role("table", name=f"{minutes}-minute recorded pageviews")
+        expect(chart.locator("tbody tr")).to_have_count(hours*60//minutes)
+        expect(chart.locator("tbody tr").last).to_contain_text("10")
+    period.select_option("custom")
+    amount = page.get_by_role("spinbutton", name="Last", exact=True)
+    apply = page.get_by_role("button", name="Apply and refresh")
+    amount.fill("49")
+    apply.click()
+    assert amount.evaluate("input => input.validity.rangeOverflow")
+    expect(page.locator("#traffic-window")).to_contain_text("Last 12 hours")
+    amount.fill("3")
+    amount.press("Enter")
+    expect(page.locator("#traffic-window")).to_contain_text("Last 3 hours · 2026-11-19 10:15")
+    page.get_by_label("Time unit").select_option("")
+    amount.fill("52")
+    apply.click()
+    expect(page.locator("#traffic-window")).to_contain_text("2026-09-29 through 2026-11-19")
     for hours in (24, 48):
         period.select_option(f"{hours}h")
         expect(page.locator("#traffic-window")).to_contain_text(f"full {hours}-hour window")
         expect(page.locator("#traffic-window")).to_contain_text("Partial coverage")
-        expect(page.locator("#traffic-window")).to_contain_text("both rolling reports cover the same minutes")
         expect(page.locator("#traffic-window")).to_contain_text(f"2026-11-{18+hours//24} 18:45 UTC")
         expect(page.get_by_role("table", name=f"Recorded tool pageviews · Partial · 18 h 30 min of {hours} h")).to_be_visible()
         page.get_by_text("Hourly pageviews ·", exact=False).click()

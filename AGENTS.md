@@ -34,9 +34,9 @@ Use “By Jeffrey Dyer” for CoolCode author credits. Keep prescribed third-par
   matches its page and carries through to individual records. See docs/adding-tools.md
   for starter palettes and the optional favicon check.
 - The homepage catalogue is maintained in `data/tools.json` and `data/categories.json`.
-  Edit layout in `templates/index.html`. `dist/` is generated and must not be committed.
+  Edit the live homepage in `templates/home-v2.html` and the maintained /v1/ directory in `templates/index.html`. Both rebuild together. `dist/` is generated and must not be committed.
 - Keep existing titles, descriptions, order, category anchors, icons and URLs unless
-  the task asks to change them. The homepage renders its four featured tools from `data/featured.json`.
+  the task asks to change them. The original layout renders its four featured tools from `data/featured.json`.
 - Small static utilities can live in a top-level directory in this repository.
   Apps with their own source imports, schedule checks, data transformations, dependencies
   or releases belong in a separate repository. Keep that work and its tests with the tool.

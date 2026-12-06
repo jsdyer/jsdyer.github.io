@@ -1,4 +1,4 @@
-"""Exercise the unlisted preview and its source-specific comparisons at both layouts."""
+"""Exercise the public homepage and its source-specific comparisons at both layouts."""
 import json
 
 from astronomy_browser import check_astronomy
@@ -16,6 +16,13 @@ def check_orbit_bookmarks(browser, base):
 
     context.route("**/assets/desk.js", cached_desk)
     page = context.new_page()
+    # Follow the actual legacy landing page, preserving both search and fragment.
+    bookmark = "?ref=old%20home&tag=one&tag=two#directory"
+    page.goto(base + "/v2/" + bookmark)
+    page.wait_for_url(base + "/" + bookmark)
+    assert page.url == base + "/" + bookmark
+    assert page.locator("#directory").is_visible()
+    assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coolcode.ca/"
     page.goto(base + "/v2/?view=orbit")
     page.wait_for_url("**/v2/orbit/")
     assert page.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-orbit"
@@ -36,7 +43,7 @@ def check_latest(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 780})
     edition = page.request.get(base + "/v2/latest/items.json").json()
     page.clock.set_fixed_time(edition["checked"])
-    page.goto(base + "/v2/#latest")
+    page.goto(base + "/#latest")
     page.locator('.ld-controls').wait_for()
     assert page.locator('.ld').evaluate('el => el.scrollWidth <= el.clientWidth + 1')
     page.locator('.ld [data-days="1"]').click()
@@ -72,7 +79,7 @@ def check_home_preview(browser, base):
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
-    page.goto(base + "/v2/")
+    page.goto(base + "/")
     assert page.locator("#dd-shopfronts").is_visible()
     page.get_by_role("tab", name="Lift locks").click()
     assert page.locator("#dd-lock").is_visible()
@@ -136,12 +143,21 @@ def check_home_preview(browser, base):
     page.locator("#tool-search").fill("Halifax")
     page.locator("#home-search").get_by_role("button").click()
     assert "Halifax" in page.locator("#directory-results").inner_text()
+    marks = page.locator("#directory-results h3 a .dir-mark[aria-hidden=true]")
+    assert marks.count() == page.locator("#directory-results .dir-card").count() > 0
+    assert "catalogue-marks.webp" in marks.first.evaluate("(el) => getComputedStyle(el).backgroundImage")
+    page.locator("#directory-reset").click()
+    page.locator('#directory [data-mode="install"]').click()
+    assert marks.first.get_attribute("data-finder-kind") == "install"
     assert not errors, errors
     page.close()
     offline_controls = browser.new_context(java_script_enabled=False)
     static = offline_controls.new_page()
-    static.goto(base + "/v2/")
+    static.goto(base + "/")
     assert static.locator("#dd-shopfronts").is_visible()
+    initial_marks = static.locator("#directory-results h3 a .dir-mark[data-tool-id]")
+    positions = initial_marks.evaluate_all("els => els.map(el => getComputedStyle(el).backgroundPosition)")
+    assert len(set(positions)) == len(positions) == 4
     static.get_by_role("tab", name="Lift locks").click()
     assert static.locator("#lk-scene").is_visible()
     assert static.get_by_role("link", name="Parks Canada lift data").is_visible()
@@ -164,7 +180,7 @@ def check_explorer_window(browser, base):
     for mode, width in (("classic", 1440), ("dark", 390), ("light", 320)):
         page = browser.new_page(viewport={"width": width, "height": 800})
         try:
-            page.goto(f"{base}/v2/?mode={mode}")
+            page.goto(f"{base}/?mode={mode}")
             page.wait_for_selector("#data-desk[data-route-ready]")
             page.evaluate("document.fonts.ready")
             frame = page.locator(".instrument-slot")
@@ -229,7 +245,7 @@ def check_visual_wheel(browser, base):
     """Use real wheel input, including release to page scrolling at the last tab."""
     page = browser.new_page(viewport={"width": 1280, "height": 800})
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.wait_for_selector("#data-desk[data-route-ready]")
         page.evaluate("document.fonts.ready")
         rail = page.locator(".dd-top")
@@ -265,7 +281,7 @@ def check_visual_wheel(browser, base):
 def check_tide_link(browser, base):
     page = browser.new_page(viewport={"width": 360, "height": 800})
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.select_option("#visual-choice", "tides")
         # The optional guide can collapse. The CHS licence notice must remain readable.
         guide = page.locator("#dd-tides .tc-guide")

@@ -409,7 +409,8 @@ def render_entry(tool, access, changes=None, related=()):
     cases += "".join(f'<p><a href="{escape(link["href"])}">{escape(link["label"])}</a></p>'
                      for link in related if link["href"] not in listed)
     arrow = "↗" if destination.startswith("https:") else "→"
-    return (f'                <li data-tool data-tool-id="{tid}" data-access="{access}" data-keywords="{tags}">'
+    anchor = f' id="{tid}"' if access == "install" else ""
+    return (f'                <li data-tool data-tool-id="{tid}" data-access="{access}" data-keywords="{tags}"{anchor}>'
             f'<span class="tool-icon" data-icon="{icon}" aria-hidden="true"></span><div class="tool-entry">'
             f'<a href="{url}"><span>{label}</span><span aria-hidden="true">{arrow}</span></a>{brand}'
             f'<p>{description}</p>{stamp}{cases}{render_data(tool, access, show_access=True)}</div></li>')
@@ -640,7 +641,7 @@ def write_search_files(stage, tools, gallery=None):
                       if t["access"] == "browser" and t["hosting"] in {"local", "project"}}
     if (stage / "about/index.html").is_file():
         routes.add("/about/")
-    for section in ("ask", "datasets", "directory", "results", "updates"):
+    for section in ("v1", "ask", "datasets", "directory", "results", "updates"):
         if (stage / section / "index.html").is_file():
             routes.add(f"/{section}/")
     for tool in tools:
@@ -684,11 +685,6 @@ def write_search_files(stage, tools, gallery=None):
 
 def write_original_home(stage, page):
     """Keep the original design on the current catalogue, including local fragment links."""
-    # A <base> pointing at / would send every #category jump back to the new homepage.
-    page = re.sub(r'( (?:href|src)=")(?=assets/|favicon[.]svg")', r'\1/', page)
-    page = page.replace('<title>', '<meta name="robots" content="noindex,follow">\n  <title>Original layout · ', 1)
-    page = page.replace('<form class="hero-search"',
-                        '<p>Original layout · <a href="/">Current homepage</a></p>\n          <form class="hero-search"', 1)
     folder = stage / "v1"
     folder.mkdir()
     (folder / "index.html").write_text(page, encoding="utf-8")
@@ -737,7 +733,6 @@ def build(root=ROOT):
             target = stage / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(source, target)
-        (stage / "index.html").write_text(page, encoding="utf-8")
         write_original_home(stage, page)
         category_titles = {category["id"]: category["title"] for category in categories}
         catalog = [{**{key: tool[key] for key in ("id", "title", "access", "source", "url")},

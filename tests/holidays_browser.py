@@ -6,7 +6,7 @@ def check_holidays(browser, base):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.select_option("#visual-choice", "holidays")
         page.locator("#hy-play").wait_for()
         summary = page.inner_text("#hy-total")

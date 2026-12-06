@@ -6,7 +6,7 @@ def check_windows(browser, base):
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         assert page.locator("#dd-shopfronts").is_visible()
         assert "jeffrey@coolcode.ca" in page.locator(".conversation a[href^=mailto]").get_attribute("href")
         page.select_option("#visual-choice", "windows")

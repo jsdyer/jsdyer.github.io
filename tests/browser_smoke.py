@@ -116,7 +116,10 @@ def main():
             page = browser.new_page(viewport={"width": 1440, "height": 1000})
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
-            page.goto(url)
+            classic = url + "/v1/"
+            assert page.goto(url + "/v1").status == 200
+            assert page.url == classic
+            assert page.get_by_role("link", name="Current homepage").get_attribute("href") == "/"
             assert page.locator("[data-tool]:visible").count() == entries
             assert page.locator('#tool-count').inner_text() == f'{len(tools)} tools available'
             assert page.locator('#browser-tools [data-access="install"]').count() == 0
@@ -189,7 +192,7 @@ def main():
             assert page.locator('#tool-search').evaluate('(input) => input === document.activeElement')
             assert page.locator('[data-tool]:visible').count() == 1
             assert page.locator('[data-tool-id="wordweave"]').is_visible()
-            assert page.url == url + '/'
+            assert page.url == classic
             page.locator('#clear-tools').click()
             assert page.locator('#hero-search').input_value() == ''
             page.get_by_role('button', name='Install yourself', exact=True).click()
@@ -265,9 +268,14 @@ def main():
             guide.close()
             check_rack_recipes(page, url)
             assert page.goto(url + "/field-notes/").status == 200
-            context = browser.new_context(java_script_enabled=False)
+            context = browser.new_context(java_script_enabled=False, reduced_motion="reduce")
             nojs = context.new_page()
-            nojs.goto(url)
+            nojs.goto(classic)
+            nojs.locator('.mast a[href="#install"]').click()
+            assert nojs.url == classic + "#install"
+            nojs.get_by_role("link", name="Current homepage").click()
+            assert nojs.url == url + "/"
+            nojs.goto(classic)
             assert nojs.locator("[data-tool]:visible").count() == entries
             assert nojs.locator('#browser-tools').is_visible()
             assert nojs.locator('#install').is_visible()

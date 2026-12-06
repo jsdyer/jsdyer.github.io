@@ -30,7 +30,7 @@ def check_selected_exhibits(browser, base):
         return parse_qs(urlsplit(page.locator(selector).get_attribute("href")).query)
 
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.locator("#data-desk[data-route-ready]").wait_for()
         assert not lake_requests
         open_exhibit("shopfronts")
@@ -224,7 +224,7 @@ def check_selected_exhibits(browser, base):
         assert len(lake_requests) == 1
         assert not errors, errors
         # A failed lazy request still offers a working full-page route.
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         page.route("**/lights.panel.*.json", lambda route: route.abort())
         open_exhibit("lights")
         page.get_by_role("link", name="Open Lighthouse signals directly").click()

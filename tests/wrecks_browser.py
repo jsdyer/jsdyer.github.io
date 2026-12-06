@@ -6,7 +6,7 @@ def check_wrecks(browser, base):
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     try:
-        page.goto(base + '/v2/')
+        page.goto(base + '/')
         page.select_option('#visual-choice', 'wrecks')
         page.locator('#wr-live').wait_for()
         assert '45 of 54' in page.inner_text('#wr-coverage')

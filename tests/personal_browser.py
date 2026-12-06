@@ -1,4 +1,4 @@
-"""Keep personal copy in the preview and exercise contact, sources and theme controls."""
+"""Check personal copy on the homepage and exercise contact, sources and theme controls."""
 from playwright.sync_api import expect
 
 
@@ -6,11 +6,9 @@ def check_personal(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 800})
     try:
         page.goto(base + "/")
-        assert not page.locator('a[href*="/v2/"]').count()
-        page.goto(base + "/v2/")
         expect(page.locator('.byline')).to_have_text("By Jeffrey Dyer")
-        badge = page.get_by_role("link", name="Get the Under construction button")
-        expect(badge).to_have_attribute("href", "/v2/link/#button-work")
+        badge = page.locator(".trial-strip").get_by_role("link", name="Made in Canada")
+        expect(badge).to_have_attribute("href", "/v2/link/#button-canada")
         page.locator('.byline').click()
         expect(page.locator('#jeffrey')).to_be_visible()
         expect(page.locator('#jeffrey img')).to_have_count(0)
@@ -24,8 +22,8 @@ def check_personal(browser, base):
         page.locator('#jeffrey summary').press("Enter")
         expect(page.locator('#jeffrey details a').first).to_be_visible()
         for route in ("", "workbench/", "thanks/", "detours/", "fact-postcards/"):
-            page.goto(base + "/v2/" + route)
-            assert "noindex" in page.get_attribute('meta[name=robots]', 'content')
+            page.goto(base + ("/v2/" + route if route else "/"))
+            assert bool(page.locator('meta[name=robots][content*="noindex"]').count()) == bool(route)
             assert not page.locator('img[src*="jeffrey"], .notebook-by img').count()
             for mode in ("dark", "classic", "light"):
                 page.locator(f'.mode-picker button[value="{mode}"]').click()

@@ -97,7 +97,7 @@
   status.id = 'finder-status';
   status.setAttribute('role','status');
   const results = node('ul');
-  const all = link('Browse all tools →','/#workbench');
+  const all = link('Browse all tools →','/#directory');
   box.append(status,results,all);
   const preview = node('span');
   preview.className = 'finder-preview';

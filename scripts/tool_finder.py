@@ -154,7 +154,7 @@ def write_index(stage, root, tools):
     notes = read(data / "personal-tool-notes.json", {})
     for tool in tools:
         if tool["access"] == "install":
-            add("/#" + tool["id"], tool["title"], "Installable tool", tool.get("description", ""),
+            add("/v1/#" + tool["id"], tool["title"], "Installable tool", tool.get("description", ""),
                 aliases=[tool["id"]], tags=tool.get("tags", ()))
     for key, tool in browser.items():
         url = tool.get("url", "/" + key + "/")

@@ -75,7 +75,7 @@ def check_new_home_exhibits(browser, base):
     for width in (1440, 320):
         page = browser.new_page(viewport={"width": width, "height": 800})
         try:
-            page.goto(base + "/v2/")
+            page.goto(base + "/")
             for slug, check in exhibits:
                 if width == 320:
                     page.locator("#visual-choice").select_option(slug)

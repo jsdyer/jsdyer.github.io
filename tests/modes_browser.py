@@ -19,7 +19,7 @@ def check_modes(browser, base):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (label, page.url)
 
     try:
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         expect(root).to_have_attribute("data-mode", "light")
         choose("Classic")
         # Small screens intentionally give the picker its own row beside the arrows.
@@ -62,7 +62,7 @@ def check_modes(browser, base):
         expect(picker).to_be_hidden()
         page.emulate_media(media="screen")
         choose("Light")
-        page.goto(base + "/v2/")
+        page.goto(base + "/")
         expect(root).to_have_attribute("data-mode", "light")
         assert not errors, errors
     finally:

@@ -17,7 +17,7 @@
   document.addEventListener('visibilitychange',weekly);
   setInterval(weekly,60000);
 
-  // The preview reads one cached aggregate. It sends no pageview or visitor ID.
+  // Reading the cached total is independent of the optional page view counter.
   if (location.origin !== 'https://coolcode.ca') return;
   fetch('https://coolcode-preview-counter.jeffdyer.workers.dev/total',{
     credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'

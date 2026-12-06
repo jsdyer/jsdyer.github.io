@@ -5,7 +5,7 @@ from playwright.sync_api import expect
 def check_shelves(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 800})
     try:
-        page.goto(base + "/v2/#workbench")
+        page.goto(base + "/#workbench")
         expect(page.locator("#directory-heading")).to_be_in_viewport()
         links = page.locator("#example-questions li:visible a")
         expect(links).to_have_count(4)
@@ -43,7 +43,7 @@ def check_shelves(browser, base):
         page.goto(base + "/v2/orbit/#run")
         expect(page.locator("#run pre")).to_be_visible()
         expect(page.locator(".latest-stories article")).to_have_count(2)
-        page.goto(base + "/v2/#field-kit")
+        page.goto(base + "/#field-kit")
         expect(page.locator("#directory-topic")).to_have_value("field-kit")
         expect(page.locator("#directory-heading")).to_be_in_viewport()
         page.goto(base + "/v1/#install")

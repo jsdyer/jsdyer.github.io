@@ -5,7 +5,7 @@
     document.addEventListener('DOMContentLoaded', start, {once:true});
     return;
   }
-  const home = location.pathname === '/' || location.pathname === '/index.html';
+  const home = ['/', '/index.html', '/v1/', '/v1/index.html'].includes(location.pathname);
   const match = /^\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\/|$)/.exec(location.pathname);
   const routes = /*COUNT_ROUTES*/null;
   if (!routes || window.coolcodeCounterStarted) return;
@@ -13,7 +13,7 @@
   const hub = home || routes.sections.includes(section);
   if (!hub && !routes.tools.includes(section)) return;
   const tool = hub ? 'site' : section;
-  if (document.querySelector('meta[name="robots" i][content*="noindex" i], meta[http-equiv="refresh" i]')) return;
+  if (document.querySelector('html[data-coolcode-redirect], meta[name="robots" i][content*="noindex" i], meta[http-equiv="refresh" i]')) return;
 
   if (navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
   window.coolcodeCounterStarted = true;
