@@ -118,3 +118,15 @@ footer a{white-space:nowrap}
   .recent-figures img {border:0}
   .recent-figures span {padding:.55rem;font-size:.92rem}
 }
+
+/* The V2 editor can leave either group empty. */
+.new-exhibits[hidden],.v2-picks[hidden]{display:none!important}
+.v2-picks{padding:1.3rem 0 1.6rem;border-top:1px solid var(--rule)}
+.v2-picks h2{margin:0 0 .8rem;font-size:1.5rem;letter-spacing:-.035em}
+.v2-picks-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.85rem}
+.v2-picks-grid a{display:flex;flex-direction:column;align-items:flex-start;gap:.42rem;padding:1.05rem 1.15rem;border:1px solid var(--rule);border-radius:.7rem;background:var(--card,#fffefa);text-decoration:none;overflow-wrap:anywhere}
+.v2-picks-grid small{color:var(--muted);font-weight:600}
+.v2-picks-grid strong{font-size:1.16rem;line-height:1.2;text-decoration:underline;text-underline-offset:.18em}
+.v2-picks-grid strong::after{content:" →"}
+.v2-picks-grid span{font-size:.95rem}
+.v2-picks-grid a:hover{border-color:currentColor}

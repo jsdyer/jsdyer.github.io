@@ -1827,6 +1827,7 @@ const firstPollOptions=[
   ['history','More historic places on the map'],
   ['other','Something else'],
 ].map(([id,label])=>({id,label}));
+const initialV2={opening:'shopfronts',shortcuts:['copies','oil'],tools:[]};
 const pollStores=new WeakSet();
 const zeroVotes=options=>Object.fromEntries(options.map(({id})=>[id,0]));
 const orderedVotes=counts=>JSON.stringify(Object.fromEntries(Object.keys(counts).sort().map(k=>[k,counts[k]])));
@@ -1841,6 +1842,9 @@ async function initPolls(db) {
     db.prepare('CREATE TABLE IF NOT EXISTS community_homepage (id INTEGER PRIMARY KEY, settings TEXT NOT NULL)'),
     db.prepare('INSERT OR IGNORE INTO community_homepage(id,settings) VALUES(1,?)')
       .bind(JSON.stringify({announcement:'',links:[]})),
+    // Keep the preview lineup independent from the shared announcement and links.
+    db.prepare('INSERT OR IGNORE INTO community_homepage(id,settings) VALUES(2,?)')
+      .bind(JSON.stringify(initialV2)),
     db.prepare(`INSERT OR IGNORE INTO community_polls(poll,title,options,manual,created)
       VALUES('expand-1',?,?,?,?)`).bind('Which CoolCode tool should I expand next?',
       JSON.stringify(firstPollOptions),orderedVotes(zeroVotes(firstPollOptions)),new Date().toISOString()),
@@ -1881,11 +1885,11 @@ const stalePoll=()=>errorResponse(409,'This has changed. Reload the latest resul
 async function homepageState(db,admin,changes=[]) {
   await initPolls(db);
   const results=await db.batch([...changes,...pollQueries(db,admin),
-    db.prepare('SELECT settings FROM community_homepage WHERE id=1')]);
+    db.prepare('SELECT settings FROM community_homepage WHERE id IN (1,2) ORDER BY id')]);
   if (changes.length && !results[0].results.length) return stalePoll();
   const polls=pollResults(results.slice(changes.length));
-  const settings=JSON.parse(results[results.length-1].results[0].settings);
-  return {body:admin?{polls,settings}:{active:polls[0]??null,settings}};
+  const [settings,v2]=results[results.length-1].results.map(row=>JSON.parse(row.settings));
+  return {body:admin?{polls,settings,v2}:{active:polls[0]??null,settings,v2}};
 }
 const validPollId=id=>typeof id==='string' && /^[a-z0-9-]{1,64}$/.test(id);
 const isObject=value=>value!==null && typeof value==='object' && !Array.isArray(value);
@@ -1947,6 +1951,15 @@ function homepageSettings(input) {
   return JSON.stringify({announcement:input.announcement.trim(),
     links:input.links.map(link=>({title:link.title.trim(),url:link.url.trim()}))});
 }
+// Store IDs only. The site resolves display text and destinations against its
+// current exhibits and browser catalogue. A retired tool can still be removed.
+function previewSettings(input) {
+  const slug=id=>typeof id==='string' && id.length<=64 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
+  const list=ids=>Array.isArray(ids) && ids.length<=4 && ids.every(slug) && new Set(ids).size===ids.length;
+  if (!onlyKeys(input,['opening','shortcuts','tools']) || !slug(input.opening) ||
+      !list(input.shortcuts) || !list(input.tools)) return null;
+  return JSON.stringify({opening:input.opening,shortcuts:input.shortcuts,tools:input.tools});
+}
 function validManual(value) {
   return isObject(value) && Object.keys(value).length>=2 && Object.keys(value).length<=8 &&
     Object.entries(value).every(([id,n])=>validPollId(id) && Number.isInteger(n) && n>=0 && n<=1000000);
@@ -1984,6 +1997,12 @@ async function manageHomepage(request,db) {
         Object.keys(data.previous).sort().join(',')!==Object.keys(data.manual).sort().join(',')) return invalid();
     changes.push(db.prepare('UPDATE community_polls SET manual=? WHERE poll=? AND manual=? RETURNING poll')
       .bind(orderedVotes(data.manual),data.poll,orderedVotes(data.previous)));
+  } else if (data.action==='v2') {
+    const next=previewSettings(data.v2), previous=previewSettings(data.previous);
+    if (!onlyKeys(data,['action','v2','previous']) || !next || !previous ||
+        !data.v2.tools.every(id=>toolList.includes(id))) return invalid();
+    changes.push(db.prepare('UPDATE community_homepage SET settings=? WHERE id=2 AND settings=? RETURNING id')
+      .bind(next,previous));
   } else if (data.action==='settings') {
     const settings=homepageSettings(data.settings), previous=homepageSettings(data.previous);
     if (!onlyKeys(data,['action','settings','previous']) || !settings || !previous) return invalid();

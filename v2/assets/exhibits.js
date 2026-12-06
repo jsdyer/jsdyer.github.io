@@ -6,9 +6,17 @@
   const home = new URL('../', document.currentScript.src);
   const assets = new URL('assets/', home);
   const manifest = JSON.parse(document.getElementById('visual-assets').textContent);
-  const requested = new Set();
+  const requested = new Map();
   const homeTitle = 'CoolCode.ca · Interactive homepage preview';
   let active = tabs.find(tab => tab.getAttribute('aria-selected') === 'true');
+  let opening = tabs[0];
+  let canSetOpening = currentPath() === home.pathname && !location.hash && !location.search;
+  const stopOpening = () => { canSetOpening = false; };
+  // A slow settings response or panel download must never take over a desk
+  // someone has already started using, including its keyboard controls.
+  for (const event of ['pointerdown', 'keydown', 'input', 'change', 'wheel', 'focusin']) {
+    desk.addEventListener(event, stopOpening, {once:true, passive:true, capture:true});
+  }
 
   // Keep relative URLs portable at build time. Resolve them before history changes
   // the document URL so lazy images and links still work after switching visuals.
@@ -53,9 +61,9 @@
 
   function openVisual(tab) {
     const slug = tab.dataset.deskTab;
-    if (!manifest[slug] || requested.has(slug) || document.querySelector(`script[data-visual-code="${slug}"]`)) return;
-    requested.add(slug);
-    mountVisual(tab).catch(() => {
+    if (!manifest[slug] || document.querySelector(`script[data-visual-code="${slug}"]`)) return true;
+    if (requested.has(slug)) return requested.get(slug);
+    const ready = mountVisual(tab).then(() => true, () => {
       // The static route contains its full exhibit even when an on-demand file fails.
       const panel = document.getElementById(tab.getAttribute('aria-controls'));
       const link = document.createElement('a');
@@ -67,7 +75,10 @@
       delete panel.dataset.pendingPanel;
       panel.replaceChildren(message);
       updateControls();
+      return false;
     });
+    requested.set(slug, ready);
+    return ready;
   }
 
   function currentPath() {
@@ -181,6 +192,7 @@
   }
 
   function navigate(tab) {
+    stopOpening();
     const target = new URL(tab.href);
     if (target.pathname !== currentPath()) {
       const lake = target.searchParams.get('lake');
@@ -195,22 +207,41 @@
   }
 
   function fromAddress() {
+    stopOpening();
     const tab = tabs.find(item => new URL(item.href).pathname === currentPath());
-    display(tab || tabs[0]);
+    display(tab || opening);
   }
 
-  // Keep the desk and its other selections mounted when using a homepage shortcut.
-  for (const link of document.querySelectorAll('.new-exhibits a')) {
-    const tab = tabs.find(item => new URL(item.href).pathname === link.pathname);
-    if (!tab) continue;
-    link.addEventListener('click', event => {
-      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      navigate(tab);
-      tab.focus({preventScroll:true});
-      desk.scrollIntoView({block:'nearest'});
-    });
+  // Prepare the configured panel offscreen. Keep the fully rendered default
+  // visible if any of its replacement's files fail. Back restores the opening
+  // panel without creating an extra entry or changing the landing page URL.
+  let openingRequested = false;
+  async function configureOpening(settings) {
+    if (openingRequested || !canSetOpening || !settings) return;
+    openingRequested = true;
+    const tab = tabs.find(item => item.dataset.deskTab === settings.opening);
+    if (!tab || tab === active || !await openVisual(tab)) return;
+    if (!canSetOpening || currentPath() !== home.pathname || location.hash) return;
+    opening = tab;
+    display(tab);
   }
+
+  // Also handle shortcuts added by the homepage editor after initial load.
+  copy.addEventListener('click', event => {
+    const link = event.target.closest('.new-exhibits a');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.altKey) return;
+    const tab = tabs.find(item => item.origin === link.origin && item.pathname === link.pathname);
+    if (!tab) return;
+    event.preventDefault();
+    navigate(tab);
+    tab.focus({preventScroll:true});
+    desk.scrollIntoView({block:'nearest'});
+  });
+  const shortcuts = copy.querySelector('.new-exhibits');
+  if (shortcuts) new MutationObserver(reserveHeading).observe(shortcuts, {
+    childList:true, subtree:true, attributeFilter:['hidden']
+  });
 
   for (const [index, tab] of tabs.entries()) {
     tab.addEventListener('click', event => {
@@ -270,5 +301,7 @@
   window.addEventListener('popstate', fromAddress);
   desk.dataset.routeReady = '';
   display(active);
+  window.addEventListener('coolcode:v2-settings', event => configureOpening(event.detail));
+  configureOpening(window.coolCodeV2Settings);
   new ResizeObserver(revealActiveTab).observe(tablist);
 })();

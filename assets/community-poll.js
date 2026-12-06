@@ -146,7 +146,11 @@
         render(result);
         status.textContent = choice ? 'Your vote is included in the results.' : 'Your vote has been withdrawn.';
       } else {
-        const {active,settings} = await request();
+        const {active,settings,v2} = await request();
+        if (v2 && document.getElementById('v2-picks')) {
+          window.coolCodeV2Settings = v2;
+          window.dispatchEvent(new CustomEvent('coolcode:v2-settings',{detail:v2}));
+        }
         showNotice(settings);
         if (active === null) {
           current = null;

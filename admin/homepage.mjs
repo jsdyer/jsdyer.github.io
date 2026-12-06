@@ -213,3 +213,103 @@ export function initializeHomepage(session) {
   };
   panel.addEventListener('toggle',()=>{if(panel.open && editor.hidden) request();},{signal:session.signal});
 }
+
+// V2 has its own draft and conflict check. Loading poll results never replaces it.
+export function initializeV2(session,catalog) {
+  const panel=$('v2-panel'), form=$('v2-form'), editor=$('v2-editor');
+  const status=$('v2-status'), reload=$('v2-reload');
+  const defaults={opening:'shopfronts',shortcuts:['copies','oil'],tools:[]};
+  const tools=catalog.filter(t=>t.access==='browser');
+  let previous, visuals, busy=false, dirty=false;
+  function slot(group,index,title,items,value) {
+    const row=el('div',undefined,'v2-slot');
+    const label=el('label',title), select=el('select'), link=el('a');
+    select.id='v2-'+group+'-'+index;
+    label.htmlFor=select.id;
+    if (group!=='opening') select.add(new Option('Leave blank',''));
+    else select.required=true;
+    for (const item of items) select.add(new Option(item.title,item.id));
+    const known=new Set(items.map(item=>item.id));
+    if (value && !known.has(value)) select.add(new Option('Unavailable · '+value,value));
+    select.value=value || '';
+    link.target='_blank';
+    link.rel='noopener';
+    function preview() {
+      const available=known.has(select.value);
+      select.setCustomValidity(select.value && !available ? 'Replace this unavailable selection.' : '');
+      link.hidden=!available;
+      if (!available) return link.removeAttribute('href');
+      link.href=(group==='tools' ? '/' : '/v2/')+encodeURIComponent(select.value)+'/';
+      link.textContent='Open ↗';
+      link.setAttribute('aria-label','Open '+select.selectedOptions[0].text+' in a new tab');
+    }
+    select.onchange=preview;
+    preview();
+    row.append(label,select,link);
+    $('v2-'+group).append(row);
+  }
+  function render(config) {
+    if (!config?.opening || !Array.isArray(config.shortcuts) || !Array.isArray(config.tools)) throw Error();
+    for (const group of ['opening','shortcuts','tools']) $('v2-'+group).replaceChildren();
+    slot('opening',0,'First visual',visuals,config.opening);
+    for (let i=0;i<4;i++) {
+      slot('shortcuts',i,'Shortcut '+(i+1),visuals,config.shortcuts[i]);
+      slot('tools',i,'Tool '+(i+1),tools,config.tools[i]);
+    }
+    editor.hidden=false;
+  }
+  const values=group=>Array.from($('v2-'+group).querySelectorAll('select'),s=>s.value).filter(Boolean);
+  async function sync(change) {
+    if (busy || session.signal.aborted) return;
+    busy=editor.disabled=reload.disabled=true;
+    status.textContent=change ? 'Publishing V2 settings…' : 'Loading V2 settings…';
+    try {
+      const [data,items]=await Promise.all([
+        privateRequest('/admin/homepage',session,change ? {method:'POST',body:JSON.stringify(change)} : {}),
+        visuals || fetch('/v2/visuals.json',{cache:'no-cache',signal:session.signal}).then(r=>{
+          if (!r.ok) throw Error();
+          return r.json();
+        }),
+      ]);
+      if (session.signal.aborted) return;
+      if (!Array.isArray(items) || !items.length) throw Error();
+      const sort=(a,b)=>a.title.localeCompare(b.title,'en-CA');
+      visuals=items.sort(sort);
+      tools.sort(sort);
+      render(data.v2);
+      previous=data.v2;
+      dirty=false;
+      if (change) tell(status,'V2 settings published. Reload V2 to see them.');
+      else status.textContent='Showing saved V2 settings.';
+    } catch (error) {
+      if (session.signal.aborted) return;
+      if ([401,403].includes(error.status)) return session.lock();
+      tell(status,error.status===409 ? 'Another edit was saved first. Your draft is still here. Note your choices, then reload saved V2 settings before editing again.'
+        : change ? 'Could not confirm publication. Check the saved V2 settings before trying again.'
+        : 'Could not load V2 settings. Try reloading them.');
+    } finally {
+      busy=editor.disabled=reload.disabled=false;
+    }
+  }
+  form.onchange=()=>{dirty=true; status.textContent='Unpublished V2 changes.';};
+  form.onsubmit=event=>{
+    event.preventDefault();
+    const v2={opening:values('opening')[0],shortcuts:values('shortcuts'),tools:values('tools')};
+    for (const group of ['shortcuts','tools']) {
+      if (new Set(v2[group]).size!==v2[group].length) return tell(status,'Remove duplicate '+group+' before publishing.');
+    }
+    if (v2.opening===previous.opening && ['shortcuts','tools'].every(k=>v2[k].join()===previous[k].join())) {
+      return tell(status,'These choices already match the saved V2 settings.');
+    }
+    sync({action:'v2',previous,v2});
+  };
+  $('v2-defaults').onclick=()=>{
+    render(defaults);
+    dirty=true;
+    status.textContent='Defaults loaded into your draft. Publish to apply them.';
+  };
+  reload.onclick=()=>{
+    if (!dirty || confirm('Replace this V2 draft with the saved settings?')) sync();
+  };
+  panel.addEventListener('toggle',()=>{if(panel.open && editor.hidden) sync();},{signal:session.signal});
+}

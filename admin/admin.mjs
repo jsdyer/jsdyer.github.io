@@ -6,7 +6,7 @@ import {initializeServiceStatus} from './service-status.mjs';
 import {initializeActivity} from './activity.mjs';
 import {initializeCanadaChecks} from './canada-panel.mjs';
 import {initializeCloudflareUsage} from './cloudflare-usage.mjs';
-import {initializeHomepage} from './homepage.mjs';
+import {initializeHomepage,initializeV2} from './homepage.mjs';
 import {initializeErrors} from './errors.mjs';
 import {initializeOutcomes} from './tool-outcomes.mjs';
 const $ = id => document.getElementById(id);
@@ -101,4 +101,5 @@ export async function openDashboard(session, initialMetrics) {
   initializeCanadaChecks(session.signal);
   initializeCloudflareUsage(session);
   initializeHomepage(session);
+  initializeV2(session,catalog);
 }

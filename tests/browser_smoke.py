@@ -38,6 +38,8 @@ from copies_browser import check_copies
 from orion_browser import check_orion
 from oil_browser import check_oil
 from home_preview_browser import check_home_preview
+from v2_opening_browser import check_v2_opening
+from v2_picks_browser import check_v2_picks
 from home_exhibits_browser import check_new_home_exhibits
 from holidays_browser import check_holidays
 from snow_names_browser import check_snow_names
@@ -278,6 +280,8 @@ def main():
             check_orion(browser, url)
             check_oil(browser, url)
             check_home_preview(browser, url)
+            check_v2_opening(browser, url)
+            check_v2_picks(browser, url)
             check_personal(browser, url)
             check_discovery(browser, url)
             check_community_directory(browser, url)

@@ -1,8 +1,14 @@
 # Editing the unlisted homepage
 
-The hub build publishes the alternate landing page at `/v2/`. It opens on **Halifax shopfronts**, with 80 Upper Water Street selected in the 1890–91 directory. The picker groups the exhibits by subject. Every exhibit also has a direct address, such as `/v2/shopfronts/` or `/v2/lakes/`, with its own title, introductory question, rendered example and source links. The tool directory below the exhibits uses the main homepage’s catalogue.
+The hub build publishes the alternate landing page at `/v2/`. Its built-in opening visual is **Halifax shopfronts**, with 80 Upper Water Street selected in the 1890–91 directory. The picker groups the exhibits by subject. Every exhibit also has a direct address, such as `/v2/shopfronts/` or `/v2/lakes/`, with its own title, introductory question, rendered example and source links. The tool directory below the exhibits uses the main homepage’s catalogue.
 
 Anyone with a preview address can open it. Each preview route carries `noindex,nofollow,noarchive`. Keep those routes out of the public homepage, navigation, directory listings and sitemaps. Older links such as `/v2/?view=orbit` open the corresponding exhibit in browsers with JavaScript.
+
+## Choose the V2 homepage
+
+Open [V2 homepage in Admin](https://coolcode.ca/admin/#v2-home). Choose the opening visual, up to four shortcuts beside the main question and up to four browser tools below the opening section. Empty lists hide the corresponding section. The original homepage retains its separate four-tool lineup. Shared announcements, pinned links and the poll still apply to both layouts.
+
+Saved selections take effect on the next visit without rebuilding Pages. Direct visual links keep their own selection. When settings cannot load, the static page still offers Halifax shopfronts, Popular records and 100 barrels. The build writes `/v2/visuals.json` from `EXHIBITS` for the editor. The homepage resolves the selected IDs against its own picker and tool catalogue. After changing those sources, rebuild the site, run the browser tests and publish through Pages.
 
 ## Astronomy Picture of the Day
 

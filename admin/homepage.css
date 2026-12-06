@@ -21,3 +21,13 @@
   #homepage :is(.home-row,.home-links) {grid-template-columns:minmax(0,1fr);gap:.25rem}
   #homepage .home-row input {width:8rem}
 }
+#v2-home .v2-slot {display:grid;grid-template-columns:7rem minmax(0,1fr) 4.8rem;align-items:center;gap:.5rem;margin:.7rem 0}
+#v2-home .v2-slot label {margin:0}
+#v2-home select {width:100%;min-width:0;max-width:100%}
+#v2-home button {white-space:normal}
+#v2-home #v2-defaults {background:white;color:#245c4e}
+#v2-home [role=status] {font-weight:600}
+@media(max-width:36rem) {
+  #v2-home .v2-slot {grid-template-columns:minmax(0,1fr) auto}
+  #v2-home .v2-slot label {grid-column:1/-1}
+}

@@ -119,6 +119,9 @@
     setStation();
     if (!lakeTab || panel.hidden) return;
     const address = new URL(location.href);
+    // A station selected on the configurable landing page needs a permanent
+    // lake link even after the owner chooses a different opening visual.
+    address.pathname = lakeTab.pathname;
     address.searchParams.set('lake',station.value);
     history.replaceState(history.state,'',address);
     lakeTab.href=address.href;

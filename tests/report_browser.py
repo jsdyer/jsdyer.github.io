@@ -244,7 +244,7 @@ def check_admin_traffic(browser, url):
                 route.fulfill(status=403, json={}, headers=headers)
 
         page.route("https://api.github.com/repos/jsdyer/jsdyer.github.io/contents/data/featured.json*", github)
-        page.get_by_role("link", name="Featured tools", exact=True).click()
+        page.get_by_role("link", name="V1 featured tools", exact=True).click()
         mode = page.locator("#mode")
         mode.select_option("ab" if mode.input_value() == "fixed" else "fixed")
         page.get_by_role("button", name="Publish featured tools").click()
@@ -261,6 +261,14 @@ def check_admin_traffic(browser, url):
         page.reload()
         assert key.is_visible() and key.input_value() == ""
         assert page.locator("meter").count() == 0
+        page.goto(url + "/admin/#v2-home")
+        key.fill("test-credential")
+        unlock.click()
+        expect_v2 = page.locator("#v2-opening-0")
+        expect_v2.wait_for()
+        assert expect_v2.input_value() == "shopfronts"
+        assert page.locator("#v2-panel").get_attribute("open") is not None
+        page.get_by_role("button", name="Lock admin").click()
         page.goto(url + "/admin/#homepage")
         key.fill("test-credential")
         unlock.click()

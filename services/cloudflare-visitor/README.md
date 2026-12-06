@@ -36,7 +36,7 @@ not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
 
-## Shared homepage poll and announcements
+## Shared homepage poll, announcements and V2 settings
 
 Both homepages use the same D1 data. Open [Homepage & polls](https://coolcode.ca/admin/#homepage)
 and sign in as the owner to publish or close a poll, review past results, enter
@@ -46,10 +46,14 @@ effect on the next fetch. They require no site build or Worker deployment.
 The first request creates `community_polls`, `community_ballots` and
 `community_homepage` in the existing D1 database and seeds the first question
 with zero votes. Existing questions survive restarts. No extra binding or manual
-migration is needed.
+migration is needed. The V2 configuration occupies a separate row in
+`community_homepage`. Its initial values open Halifax shopfronts, link to
+Popular records and 100 barrels, and leave the optional tool list empty.
+Editing these choices leaves the original homepage lineup unchanged.
 
 * `GET /poll` with the CoolCode origin returns the open question (or null),
-  online counts, separately labelled manual counts and homepage settings.
+  online counts, separately labelled manual counts, shared `settings` and the
+  independent `v2` selection.
   If storage is unavailable the Worker returns an error. Never display that
   as an empty tally.
 * `POST /poll` accepts JSON with `poll`, a private random UUID v4 `token`, and
@@ -74,6 +78,7 @@ migration is needed.
 | `close` | `poll` ID. Results stay in the archive. |
 | `manual` | `poll` ID, `manual` totals by choice ID (integers 0–1,000,000) and `previous` totals. Include all choices, even zeros. These are replacement totals for responses received separately. |
 | `settings` | `settings` and `previous`, each containing an `announcement` up to 400 characters and up to three `links`. Each link needs a `title` up to 70 characters and a `url` up to 500 characters. Use a root-relative CoolCode path or an HTTPS URL on coolcode.ca or funapps.ca. Empty text and an empty list clear the notice. |
+| `v2` | `v2` and `previous`, each containing one `opening` exhibit ID, an ordered list of up to four exhibit IDs in `shortcuts` and an ordered list of up to four registered tool IDs in `tools`. Each list may be empty and cannot repeat an ID. The site resolves these IDs against its current exhibits and browser tools. |
 
 For API changes, regenerate and deploy as above. Run
 `node --test tests/cloudflare-poll.test.mjs` and verify `GET /poll` with the

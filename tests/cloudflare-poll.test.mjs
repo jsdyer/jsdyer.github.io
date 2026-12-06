@@ -142,6 +142,7 @@ function asOwner(t,id=911357) {
 }
 const start={action:'start',previous:poll,title:'Next question?',options:['First','Second']};
 const settings={announcement:'',links:[]};
+const v2={opening:'shopfronts',shortcuts:['copies','oil'],tools:[]};
 test('only the owner can see history or edit polls and settings',async t=>{
   const env=storage(t);
   asOwner(t,1234);
@@ -178,7 +179,7 @@ test('starting and closing polls is atomic, preserves history, and rejects outda
   const close={action:'close',poll:next.poll};
   await result(await admin(env,close));
   assert.equal((await admin(env,close)).status,409);
-  assert.deepEqual(await send(env).then(result),{active:null,settings});
+  assert.deepEqual(await send(env).then(result),{active:null,settings,v2});
   // A fresh Worker isolate must never re-open the default poll.
   assert.equal((await send({DB:{...env.DB}}).then(result)).active,null);
   const {polls}=await admin(env,{...start,previous:null}).then(result);
@@ -230,4 +231,44 @@ test('homepage links and questions are validated, and stale settings never overw
   assert.deepEqual((await send(env).then(result)).settings,next);
   const cleared=await admin(env,{action:'settings',previous:next,settings}).then(result);
   assert.deepEqual(cleared.settings,settings);
+});
+
+test('V2 edits preserve shared settings, votes and ordered selections across upgrades',async t=>{
+  asOwner(t);
+  const env=storage(t);
+  await vote(env,crypto.randomUUID(),'prices');
+  const notice={announcement:'Shared news',links:[]};
+  await admin(env,{action:'settings',settings:notice,previous:settings}).then(result);
+  // Model the original deployment with only the notice row.
+  env.sql.exec('DELETE FROM community_homepage WHERE id=2');
+  const upgraded={DB:{...env.DB}};
+  assert.deepEqual((await admin(upgraded).then(result)).v2,v2);
+  const next={tools:['priceatlas','langleychanges'],opening:'orbit',shortcuts:['oil','maps','copies','lakes']};
+  const edit={action:'v2',previous:v2,v2:next};
+  assert.equal((await admin(upgraded,edit,'')).status,401);
+  assert.deepEqual((await admin(upgraded,edit).then(result)).v2,next);
+  assert.equal((await admin(upgraded,edit)).status,409);
+  const page=await send(upgraded).then(result);
+  assert.deepEqual(page.v2,next);
+  assert.deepEqual(page.settings,notice);
+  assert.equal(page.active.counts.prices,1);
+  const clear={...v2,shortcuts:[]};
+  assert.deepEqual((await admin(upgraded,{...edit,previous:next,v2:clear}).then(result)).v2,clear);
+  assert.deepEqual((await send(upgraded).then(result)).v2,clear);
+});
+
+test('V2 accepts safe slugs, up to four distinct IDs per list and registered tools only',async t=>{
+  asOwner(t);
+  const env=storage(t);
+  const edit={action:'v2',previous:v2,v2};
+  for (const invalid of [{opening:''},{opening:null},{opening:'../orbit'},{opening:'https://evil.example'},
+      {opening:'a'.repeat(65)},{shortcuts:'oil'},{shortcuts:['maps','maps']},{shortcuts:['maps#frag']},
+      {shortcuts:['a','b','c','d','e']},{tools:null},{tools:['site']},{tools:['unknown-example']},
+      {tools:['priceatlas','priceatlas']},{tools:['priceatlas','langleychanges','waitatlas','namewaves','planehere']},
+      {announcement:'Unexpected'}]) {
+    assert.equal((await admin(env,{...edit,v2:{...v2,...invalid}})).status,400);
+  }
+  assert.equal((await admin(env,{...edit,previous:{}})).status,400);
+  assert.equal((await admin(env,{...edit,settings})).status,400);
+  assert.deepEqual((await send(env).then(result)).v2,v2);
 });

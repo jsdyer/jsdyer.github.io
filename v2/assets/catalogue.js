@@ -33,6 +33,35 @@
     if (className) node.className = className;
     return node;
   }
+  // Resolve saved IDs against this build. Retired items drop out automatically.
+  function feature(settings) {
+    if (!Array.isArray(settings?.tools) || !Array.isArray(settings.shortcuts)) return;
+    const picks = document.getElementById("v2-picks");
+    const shortcuts = document.querySelector(".new-exhibits");
+    const tabs = new Map([...document.querySelectorAll("[data-desk-tab]")]
+      .map(tab => [tab.dataset.deskTab, tab]));
+    const links = [];
+    for (const id of new Set(settings.shortcuts.slice(0,4))) {
+      const tab = tabs.get(id);
+      if (tab) links.push(link(tab.textContent, "/v2/" + id + "/"));
+    }
+    shortcuts.replaceChildren(element("span", "Try a visual"), ...links);
+    shortcuts.hidden = !links.length;
+    const cards = [];
+    for (const id of new Set(settings.tools.slice(0,4))) {
+      const tool = tools.find(item => item.id === id && item.browser);
+      if (!tool) continue;
+      const card = link("", tool.url);
+      card.append(element("small", topics[tool.topic]), element("strong", tool.name),
+        element("span", tool.task || tool.intro));
+      cards.push(card);
+    }
+    picks.querySelector(".v2-picks-grid").replaceChildren(...cards);
+    picks.hidden = !cards.length;
+  }
+  window.addEventListener("coolcode:v2-settings", event => feature(event.detail));
+  feature(window.coolCodeV2Settings);
+
   function link(text, url) {
     const anchor = element("a", text);
     anchor.href = url;

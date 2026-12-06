@@ -43,7 +43,7 @@
   <link rel="alternate" type="application/rss+xml" title="CoolCode updates" href="https://coolcode.ca/v2/news/feed.xml">
   <link rel="stylesheet" href="./assets/retro.css">
   <link rel="stylesheet" href="/assets/community-poll.css?v=1">
-  <script defer src="/assets/community-poll.js?v=1"></script>
+  <script defer src="/assets/community-poll.js?v=2"></script>
   <script defer src="./assets/retro.js"></script>
   <script defer src="./assets/exhibits.js"></script>
   <script defer src="./assets/desk.js"></script>
@@ -73,7 +73,7 @@
           <a class="byline" href="#jeffrey">By Jeffrey Dyer</a> {{LAST_UPDATE}}
           <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
           <p class="intro" id="experiment-intro">{{INTRO}}</p>
-          <nav class="new-exhibits" aria-label="New homepage visuals" data-no-print><span>Try a new visual</span> <a href="/v2/copies/">Popular records</a> <a href="/v2/oil/">100 barrels</a></nav>
+          <nav class="new-exhibits" aria-label="Featured visuals" data-no-print><span>Try a visual</span> <a href="/v2/copies/">Popular records</a> <a href="/v2/oil/">100 barrels</a></nav>
         </div>
         <div class="instrument-slot"><section id="data-desk" class="data-desk" aria-label="Interactive data explorer">
   <div class="dd-nav">
@@ -249,6 +249,10 @@
           <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> · <a class="full-index" href="#install">Install yourself</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
+      </section>
+      <section class="v2-picks" id="v2-picks" aria-labelledby="v2-picks-title" data-no-print hidden>
+        <h2 id="v2-picks-title">Featured tools</h2>
+        <div class="v2-picks-grid"></div>
       </section>
       {{CHRISTMAS_STRIP}}
       <section id="astronomy" aria-labelledby="astro-heading" data-no-print>

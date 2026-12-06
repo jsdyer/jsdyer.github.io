@@ -61,6 +61,8 @@ class HomePreviewTests(unittest.TestCase):
             stage = Path(tmp)
             shutil.copytree(ROOT / "v2/assets", stage / "v2/assets")
             write_home_preview(stage, ROOT, categories, tools, features={"forum": True, "webring": True})
+            self.assertEqual(json.loads((stage / "v2/visuals.json").read_text()),
+                             [{"id": slug, "title": label} for slug, label, *_ in EXHIBITS])
             board = (stage / "v2/community/index.html").read_text()
             self.assertIn('content="noindex,nofollow,noarchive"', board)
             self.assertIn("connect-src 'none'", board)

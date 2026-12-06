@@ -172,6 +172,11 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     asset_dir = preview / "assets"
     asset_dir.mkdir(parents=True, exist_ok=True)
 
+    # Admin uses the same choices and labels as the public exhibit picker.
+    (preview / "visuals.json").write_text(json.dumps(
+        [{"id": slug, "title": title} for slug, title, *_ in EXHIBITS],
+        ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     page = page.replace("{{LATEST}}", latest_preview.build(root, preview, catalogue))
 
     def save_versioned(name, contents):
