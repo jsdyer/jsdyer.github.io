@@ -4674,7 +4674,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Try the grocery checkout. Drag a carton of eggs over the scanner or tap it, then compare your receipt with another place or a year earlier. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
+      "note": "Try the grocery checkout. Drag a carton of eggs over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -7270,7 +7270,7 @@
   {
     "id": "planetpapers",
     "title": "Planet Papers",
-    "description": "Compare published measurements of the same exoplanet, with uncertainties and links to the original papers.",
+    "description": "Simulate an exoplanet transit, compare orbits and explore published measurements with uncertainties and links to the original papers.",
     "category": "field-kit",
     "tags": [
       "exoplanets",
@@ -7282,7 +7282,11 @@
       "Kepler-1869b",
       "Kepler-344c",
       "Kepler-362c",
-      "Kepler-367c"
+      "Kepler-367c",
+      "transit simulator",
+      "light curve",
+      "Interactive Canada",
+      "Catch a planet"
     ],
     "icon": "telescope",
     "url": "/planetpapers/",
@@ -7313,7 +7317,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty."
+      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, drag a planet across a comparison star. Change the star’s size, graze its edge or miss it and watch the light curve. Each planet links to the paper behind its radius. The crossing is a simulation."
     },
     "task_label": "Exoplanet Measurement and Research Comparison",
     "result_directory": {
@@ -10783,7 +10787,7 @@
       ]
     },
     "readme": {
-      "note": "Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach."
+      "note": "Start with the two network buttons when available. Both devices asked the same address which server answered. The city in each reply can differ even within one province. Tap a province or territory to replay a recorded DNS query, or tap an answering city to find a Canadian probe that received its code. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach."
     },
     "sync_manifest": true,
     "task_label": "DNS Root Server Locations Observed from Canada",
@@ -15768,7 +15772,7 @@
   {
     "id": "skygeometry",
     "title": "Sky Geometry",
-    "description": "Follow a star or galaxy for 24 hours, find its highest point in darkness and convert between sky coordinates and compass bearings.",
+    "description": "Turn a star map over Canadian cities, follow a target through the night and convert sky coordinates to compass bearings.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -15781,7 +15785,12 @@
       "Orion",
       "Andromeda",
       "Polaris",
-      "sidereal time"
+      "sidereal time",
+      "star wheel",
+      "planisphere",
+      "night sky map",
+      "Interactive Canada",
+      "Turn the night sky"
     ],
     "icon": "moon-star",
     "url": "/skygeometry/",
@@ -15793,7 +15802,7 @@
       "detail": "Astronomy Engine calculates fixed sky-coordinate transformations locally from your location, date and selected coordinate system."
     },
     "readme": {
-      "note": "Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
+      "note": "Turn the **star wheel** to follow Orion, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
     },
     "sync_manifest": true,
     "task_label": "RA and Declination to Altitude and Azimuth Calculator"
@@ -22896,7 +22905,9 @@
       "sightlines",
       "building height",
       "Interactive Canada",
-      "Build a skyscraper"
+      "Build a skyscraper",
+      "trigonometry",
+      "angle of elevation"
     ],
     "icon": "map",
     "url": "/sightlines/",
@@ -22919,7 +22930,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Drag a tower up or sideways in three illustrated skylines. Try fitting the tallest whole floor below the line, then move the tower towards the ship in Halifax to see the opposite effect from Vancouver. These profiles use invented elevations and distances. For actual municipal footprints, choose a city and a named or numbered view. Fit the selected footprint, rotate the map to any cardinal direction, switch off neighbouring outlines, or open the municipality’s source for the selected record. See Vancouver’s view cones, Ottawa’s Parliament Hill views including the Beechwood Cemetery viewshed, and Halifax and Dartmouth’s numbered view planes. Each result has a shareable URL and approximate horizontal area and span."
+      "note": "Drag a tower up or sideways in three illustrated skylines. Try fitting the tallest whole floor below the line, then move the tower towards the ship in Halifax to see the opposite effect from Vancouver. Open **Show the trigonometry** to see the angle and work out which edge of the roof matters as you move it. These profiles use invented elevations and distances. For actual municipal footprints, choose a city and a named or numbered view. Fit the selected footprint, rotate the map to any cardinal direction, switch off neighbouring outlines, or open the municipality’s source for the selected record. See Vancouver’s view cones, Ottawa’s Parliament Hill views including the Beechwood Cemetery viewshed, and Halifax and Dartmouth’s numbered view planes. Each result has a shareable URL and approximate horizontal area and span."
     },
     "sync_manifest": true,
     "task_label": "Protected public view maps in Vancouver, Ottawa and Halifax",

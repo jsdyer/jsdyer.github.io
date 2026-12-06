@@ -601,7 +601,7 @@ def write_topics(stage, tools, root):
 
     # Give every guide a crawlable parent, including the standalone visual gallery.
     guides = [("visual-data-tools", {"title": "Visual data tools", "intro": "Choose a chart, map or interactive model by preview. Search by subject or open a surprise example."})]
-    guides.insert(0, ("interactive-canada", {"title": "Interactive Canada", "intro": "Scan groceries, tune a radio, try dial-up and play with a Canadian internet exchange panel."}))
+    guides.insert(0, ("interactive-canada", {"title": "Interactive Canada", "intro": "Turn the night sky, catch a planet, scan groceries or try a Canadian internet exchange panel."}))
     guides.extend(sorted(topics.items(), key=lambda pair: pair[1]["title"].casefold()))
     entries = [f'<section><h2><a href="/topics/{slug}/">{escape(t["title"])}</a></h2><p>{escape(t["intro"])}</p></section>'
                for slug, t in guides]

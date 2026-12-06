@@ -26,9 +26,23 @@ class GalleryTests(unittest.TestCase):
             self.assertNotIn('{{', html)
             self.assertIn('id="pb-ports"', html)
             cards = {item['href']:item for item in gallery_data['cards']}
+            items = json.loads(html.split('application/ld+json">')[1].split('</script>')[0])['mainEntity']
+            expected = [f'{play.ORIGIN}/{tool}/#play' for _, tool, *_ in play.PLAYS]
+            self.assertEqual(items['numberOfItems'], len(expected))
+            self.assertEqual([row['url'] for row in items['itemListElement']], expected)
+            panels = play.panels()
+            for related in ('skyarchive', 'nightfinder'):
+                link = f'href="{play.ORIGIN}/{related}/"'
+                self.assertIn(link, html)
+                self.assertIn(link, panels)
+            for slug, tool, *_ in play.ASTRONOMY:
+                self.assertIn(play.SOURCES[tool][1], html)
+                self.assertIn(play.SOURCES[tool][1], panels)
+            self.assertTrue(any('play-'+row[0] in gallery_data['featured'] for row in play.ASTRONOMY))
             for slug, tool, *rest in play.PLAYS:
                 href = f'/{tool}/#play'
                 self.assertIn(f'href="{href}"', html)
+                self.assertIn(f'data-play="/{tool}/?embed=1#play"', panels)
                 self.assertEqual(cards[href]['image'], f'play-{slug}.webp')
             build.write_search_files(stage, tools)
             self.assertIn(play.ORIGIN+play.ROUTE, (stage/'sitemap-pages.xml').read_text())

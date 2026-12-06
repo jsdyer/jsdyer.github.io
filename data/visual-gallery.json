@@ -3,7 +3,7 @@
   "featured": [
     "play-dialup",
     "play-checkout",
-    "play-skyline"
+    "play-starwheel"
   ],
   "groups": {
     "play": "Interactive Canada",
@@ -16,6 +16,30 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "play-starwheel",
+      "group": "play",
+      "href": "/skygeometry/#play",
+      "project": "Sky Geometry",
+      "title": "Turn the night sky",
+      "description": "Turn an overhead star map to follow the Orion Nebula through the night. Switch Canadian cities to compare the sky at the same instant. The map shows calculated positions above a level horizon. Clouds, buildings and bright lights can hide stars.",
+      "action": "Play",
+      "alt": "Circular overhead star map with named stars and a gold path across the sky.",
+      "image": "play-starwheel.webp",
+      "kind": "model"
+    },
+    {
+      "id": "play-transitlab",
+      "group": "play",
+      "href": "/planetpapers/#play",
+      "project": "Planet Papers",
+      "title": "Catch a planet",
+      "description": "Drag a planet across a star and watch the simulated brightness dip. Make the star bigger and try to spot the same planet again. The model uses a published planet radius and a star size you choose.",
+      "action": "Play",
+      "alt": "A planet crossing a bright star and the resulting dip in a simulated light curve.",
+      "image": "play-transitlab.webp",
+      "kind": "model"
+    },
     {
       "id": "play-dialup",
       "group": "play",
@@ -58,7 +82,7 @@
       "href": "/anycastcompass/#play",
       "project": "Anycast Compass",
       "title": "Replay a DNS query",
-      "description": "Pick a Canadian region and replay a query across the map. Try another region and see whether the same city answers. This replays recorded K-root replies. The lines connect estimated probe regions to answering cities and do not trace the cables.",
+      "description": "K-root helps computers look up domain names. Its DNS servers around the world share an address. Compare two Canadian networks. Even neighbours can get replies from different cities. The map replays recorded replies. Each line joins an estimated starting region to the answering city. The actual cable route can differ.",
       "action": "Play",
       "alt": "A map of Canadian probe regions with a highlighted reply city beneath the map.",
       "image": "play-anycast.webp",
@@ -70,7 +94,7 @@
       "href": "/transferwindow/#play",
       "project": "Transfer Window",
       "title": "Catch the 555 connection",
-      "description": "Add a few minutes of delay to a Metro Vancouver transfer. Change your walking time and watch the connection slip away or hold. The timetable comes from TransLink. The delay and the walk are adjustable examples.",
+      "description": "Ride the 555 double-decker to a Metro Vancouver transfer. Delay the bus or shorten your walk. Can you still catch the next departure? TransLink supplies the timetable. The bus illustration, delay and walking time are examples.",
       "action": "Play",
       "alt": "An illustrated bus exchange with a transfer clock and adjustable delay.",
       "image": "play-transfer.webp",
@@ -82,7 +106,7 @@
       "href": "/sightlines/#play",
       "project": "Sightlines",
       "title": "Build a skyscraper",
-      "description": "Raise a tower in front of a Canadian landmark. See when it blocks the view, then explore the city’s protected sightlines. The skyline is an illustration. Use the municipal maps in Sightlines to explore actual protected views.",
+      "description": "Raise a tower in front of a Canadian landmark. See when it blocks the view. Curious about the height limit? Open the trigonometry lesson to try the calculation. The skyline is an illustration. Use the municipal maps in Sightlines to explore actual protected views.",
       "action": "Play",
       "alt": "A movable tower between a viewer and a mountain peak, with a line marking the view.",
       "image": "play-skyline.webp",

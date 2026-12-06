@@ -167,8 +167,10 @@ alternative text when replacing the images.
 
 ## Interactive Canada
 
-The public [Interactive Canada collection](https://coolcode.ca/topics/interactive-canada/) links to the working examples in six independent tools. Its exchange panel reuses the same markup, measurements and controls as the V2 patch panel. The public page has its own canonical address, appears in the topics index and sitemap, and works as a directory without JavaScript.
+The public [Interactive Canada collection](https://coolcode.ca/topics/interactive-canada/) links to working examples in independent tools. Its exchange panel reuses the same markup, measurements and controls as the V2 patch panel. The public page has its own canonical address, appears in the topics index and sitemap, and works as a directory without JavaScript.
 
 Maintain the activities in `scripts/interactive_canada.py` and their searchable previews in `data/visual-gallery.json`. Each participating project provides a full `#play` section and a compact `?embed=1#play` view. V2 mounts only the selected activity and removes it when switching away, so audio and animations stop. A full-size link remains available. The V2 admin picker gets its choices from the build.
 
-Run `python scripts/capture_interactive_canada.py` with Playwright and Chromium to refresh the six 720 × 450 previews. For a local server with the same project paths pass `--base http://localhost:8000`. Check each crop and its alternative text. Publish the individual projects first, verify both views, sync the catalogue and README, then rebuild and test the hub before publishing it through Pages. No new recurring capture is needed.
+The collection opens with the activities in `ASTRONOMY`. Turn the night sky uses named stars from the IAU catalogue and links to Sky Archive Explorer and Nightfinder. Catch a planet models a transit with a published radius from the NASA Exoplanet Archive and an adjustable comparison star. Both appear in the V2 Interactive Canada picker at `/v2/starwheel/` and `/v2/transitlab/`.
+
+Run `python scripts/capture_interactive_canada.py` with Playwright and Chromium to refresh the 720 × 450 previews. Pass `--only starwheel --only transitlab` to refresh just the astronomy pair. For a local server with the same project paths pass `--base http://localhost:8000`. Check each crop and its alternative text. Publish the individual projects first, verify both views, sync the catalogue and README, then rebuild and test the hub before publishing it through Pages. No new recurring capture is needed.

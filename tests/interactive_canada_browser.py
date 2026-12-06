@@ -14,7 +14,12 @@ def check_interactive_canada(browser, base):
         page.route("**/*?embed=1*", embed)
         page.goto(base + "/topics/interactive-canada/")
         cards = page.locator("#activities article a")
-        assert cards.count() == 6
+        sky = page.locator("#activities .pair article a")
+        assert [a.get_attribute("href") for a in sky.all()] == ["/skygeometry/#play", "/planetpapers/#play"]
+        assert sky.first.bounding_box()["y"] < sky.last.bounding_box()["y"]
+        page.set_viewport_size({"width":1100, "height":780})
+        assert sky.first.bounding_box()["y"] == sky.last.bounding_box()["y"]
+        page.set_viewport_size({"width":320, "height":780})
         for image in cards.locator("img").all():
             image.evaluate("img => img.decode()")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
