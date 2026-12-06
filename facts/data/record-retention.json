@@ -1,0 +1,180 @@
+[
+  {
+    "id": "retention-passport",
+    "topic": "Federal record retention",
+    "title": "Does your passport application outlast your passport?",
+    "fact": "Canada generally keeps passport applications and supporting documents until the applicant turns 100. Microfilmed applications have a separate 75-year rule.",
+    "method": "IRCC uses the applicant’s age for the general rule. If a valid passport expires after the holder turns 100, IRCC keeps the electronic application and supporting documents for another term equal to the passport’s validity period. A retention rule cannot confirm an individual file survives.",
+    "question": "What age does IRCC use in its general rule for keeping passport applications?",
+    "options": [
+      "65",
+      "80",
+      "100",
+      "110"
+    ],
+    "answer": "100",
+    "record": "https://coolcode.ca/governmentmemory/#query=IRCC+PPU+081",
+    "publisher": "Immigration, Refugees and Citizenship Canada",
+    "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/access-information-privacy/info-source/personal-information-banks.html#passports",
+    "snapshot": "Info Source inventories retrieved 2026-12-06",
+    "input": "https://github.com/jsdyer/governmentmemory/blob/aea171f9b8e03d18c573bbef7732ec700600c8b3/data/official-export.json.gz",
+    "evidence": [
+      {
+        "label": "Inventory code",
+        "value": "IRCC PPU 081"
+      },
+      {
+        "label": "General rule",
+        "value": "Until age 100"
+      },
+      {
+        "label": "Microfilmed applications",
+        "value": "75 years"
+      },
+      {
+        "label": "Passport valid past age 100",
+        "value": "Extra electronic retention period"
+      }
+    ]
+  },
+  {
+    "id": "retention-calls",
+    "topic": "Federal record retention",
+    "title": "How long might CRA keep a recording of your call?",
+    "fact": "CRA lists 60 days for call recordings held for evaluation. It can keep recordings actually used for evaluation for up to three years.",
+    "method": "The contact centre entry separates calls held for possible review from calls used to evaluate quality or performance. It also gives a different rule for authenticated chats. These periods do not tell you whether CRA recorded a particular call.",
+    "question": "How long does CRA say it keeps authenticated contact centre chat transcripts?",
+    "options": [
+      "60 days",
+      "One year",
+      "Two years",
+      "Ten years"
+    ],
+    "answer": "Two years",
+    "record": "https://coolcode.ca/governmentmemory/#query=CRA+PPU+242",
+    "publisher": "Canada Revenue Agency",
+    "source": "https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra/access-information-privacy-canada-revenue-agency/info-source-appendix.html#242",
+    "snapshot": "Info Source inventories retrieved 2026-12-06",
+    "input": "https://github.com/jsdyer/governmentmemory/blob/aea171f9b8e03d18c573bbef7732ec700600c8b3/data/official-export.json.gz",
+    "evidence": [
+      {
+        "label": "Inventory code",
+        "value": "CRA PPU 242"
+      },
+      {
+        "label": "Calls held for evaluation",
+        "value": "60 days"
+      },
+      {
+        "label": "Calls used for evaluation",
+        "value": "Up to three years"
+      },
+      {
+        "label": "Authenticated chats",
+        "value": "Two years"
+      }
+    ]
+  },
+  {
+    "id": "retention-access",
+    "topic": "Federal record retention",
+    "title": "Does CRA keep records about employees opening tax files?",
+    "fact": "CRA tracks employee access to taxpayer information. Its published rule keeps these monitoring records for the current fiscal year and four more years.",
+    "method": "CRA describes checking whether employees needed the information for their work. This entry concerns those checks. It cannot establish who opened a particular account or which details CRA could release.",
+    "question": "After the current fiscal year, how many more years does CRA keep these monitoring records?",
+    "options": [
+      "One",
+      "Four",
+      "Seven",
+      "Ten"
+    ],
+    "answer": "Four",
+    "record": "https://coolcode.ca/governmentmemory/#query=CRA+PPU+718",
+    "publisher": "Canada Revenue Agency",
+    "source": "https://www.canada.ca/en/revenue-agency/corporate/about-canada-revenue-agency-cra/access-information-privacy-canada-revenue-agency/info-source-appendix.html#PPU718",
+    "snapshot": "Info Source inventories retrieved 2026-12-06",
+    "input": "https://github.com/jsdyer/governmentmemory/blob/aea171f9b8e03d18c573bbef7732ec700600c8b3/data/official-export.json.gz",
+    "evidence": [
+      {
+        "label": "Inventory code",
+        "value": "CRA PPU 718"
+      },
+      {
+        "label": "Activity",
+        "value": "Monitoring employee access to taxpayer information"
+      },
+      {
+        "label": "Retention",
+        "value": "Current fiscal year plus four years"
+      }
+    ]
+  },
+  {
+    "id": "retention-card",
+    "topic": "Federal record retention",
+    "title": "Can a permanent resident card photo outlast the paper file?",
+    "fact": "IRCC lists indefinite retention for a permanent resident card photo. Its Sydney office destroys the paper records two years after the last administrative action.",
+    "method": "The permanent resident card entry gives different rules for paper records in Sydney, electronic details and the image bank. IRCC describes keeping the image for compliance and enforcement. Indefinite means the rule sets no fixed end date.",
+    "question": "Which permanent resident card item does IRCC say it keeps indefinitely in an image bank?",
+    "options": [
+      "A photograph",
+      "A postage receipt",
+      "A fee invoice",
+      "A return envelope"
+    ],
+    "answer": "A photograph",
+    "record": "https://coolcode.ca/governmentmemory/#query=IRCC+PPU+067",
+    "publisher": "Immigration, Refugees and Citizenship Canada",
+    "source": "https://www.canada.ca/en/immigration-refugees-citizenship/corporate/transparency/access-information-privacy/info-source/personal-information-banks.html#prc",
+    "snapshot": "Info Source inventories retrieved 2026-12-06",
+    "input": "https://github.com/jsdyer/governmentmemory/blob/aea171f9b8e03d18c573bbef7732ec700600c8b3/data/official-export.json.gz",
+    "evidence": [
+      {
+        "label": "Inventory code",
+        "value": "IRCC PPU 067"
+      },
+      {
+        "label": "Paper records in Sydney",
+        "value": "Two years after the last administrative action"
+      },
+      {
+        "label": "Photograph in the image bank",
+        "value": "Indefinitely"
+      }
+    ]
+  },
+  {
+    "id": "retention-network",
+    "topic": "Federal record retention",
+    "title": "When does the clock start on federal network monitoring records?",
+    "fact": "Shared Services Canada measures its one-year retention period for personal information in its network monitoring bank from the last administrative action.",
+    "method": "The inventory describes possible log details such as IP addresses and sites visited. The last administrative action can occur after the visit. This entry covers networks that Shared Services Canada oversees. Other operators can have different rules.",
+    "question": "What starts the one-year period in the Shared Services Canada network monitoring entry?",
+    "options": [
+      "A website visit",
+      "The next January 1",
+      "The last administrative action",
+      "A password change"
+    ],
+    "answer": "The last administrative action",
+    "record": "https://coolcode.ca/governmentmemory/#query=SSC+PCU+906",
+    "publisher": "Shared Services Canada",
+    "source": "https://www.canada.ca/en/shared-services/corporate/about-us/transparency/access-information-privacy/sources-federal-government-employee-information-2026-info-source.html#Electronic_Network_Monitoring_Personal_Information_Bank",
+    "snapshot": "Info Source inventories retrieved 2026-12-06",
+    "input": "https://github.com/jsdyer/governmentmemory/blob/aea171f9b8e03d18c573bbef7732ec700600c8b3/data/official-export.json.gz",
+    "evidence": [
+      {
+        "label": "Inventory code",
+        "value": "SSC PCU 906"
+      },
+      {
+        "label": "Possible log detail",
+        "value": "IP address"
+      },
+      {
+        "label": "Personal information retention",
+        "value": "One year after the last administrative action"
+      }
+    ]
+  }
+]

@@ -96,6 +96,8 @@ TOPIC_DESCRIPTIONS = {
     "tuition": "Compare domestic undergraduate tuition across Canadian provinces, fields of study and academic years.",
     "winterroads": "See how long Northwest Territories winter roads and ice crossings stayed open from 1993–94 to 2024–25.",
     "grain": "Compare grain deliveries at Prairie delivery points across crop years.",
+    "ip-ranges": "Where do databases place Canadian network addresses? Compare location estimates and see which ranges have registry dates going back to the 1980s.",
+    "record-retention": "How long can a passport application, a call to CRA or a permanent resident card photo stay on file? See when each department starts counting and which exceptions matter.",
     "lightkeepers": "Find out what Canadian lighthouse keepers do, why some moved long after automation and how two coasts mark five seconds.",
     "lights": "Explore the heights, ranges and flash patterns recorded for Canadian coastal lights.",
     "locks": "Compare station lifts and distances along Ontario’s Trent–Severn Waterway.",
@@ -262,6 +264,11 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "ip-ranges":
+        return ('<p>CoolCode grouped December 2026 City Lite location estimates by network. '
+                '<a href="https://db-ip.com">IP Geolocation by DB-IP</a> · '
+                '<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. '
+                'A location can describe an entire range and cannot identify where a subscriber lives.</p>')
     if slug == "inspections":
         return ('<p>Contains information licensed under the Open Government License – City of Surrey '
                 'and the Open Government Licence – Toronto. Québec intervals calculated by CoolCode '
@@ -310,7 +317,7 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    return "".join(credits(slug) for slug in ("inspections", "offshore", "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections or (slug == "lights" and "lightkeepers" in collections))
+    return "".join(credits(slug) for slug in ("ip-ranges", "inspections", "offshore", "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections or (slug == "lights" and "lightkeepers" in collections))
 
 
 def evidence_list(row, *, featured=False):

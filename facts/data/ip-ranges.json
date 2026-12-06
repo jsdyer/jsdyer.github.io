@@ -1,0 +1,209 @@
+[
+  {
+    "id": "ip-ranges-eighties",
+    "topic": "Canadian IPv4 ranges",
+    "title": "How far back do the registry dates go?",
+    "fact": "Of the IPv4 addresses visible under TELUS AS852 on Dec 4, 2026, 107,776 fall in ranges with registry dates in the 1980s.",
+    "method": "Read the 1980s row in the December 6 registry match. Addresses without a usable date stay in the total. Overlapping routes count once within each network. A registry date can precede a transfer and cannot show when the current network began using the range.",
+    "question": "How many IPv4 addresses in the December 2026 TELUS AS852 snapshot have registry dates in the 1980s?",
+    "options": [
+      "512",
+      "8,192",
+      "107,776",
+      "2,339,840"
+    ],
+    "answer": "107,776",
+    "record": "https://coolcode.ca/asn-canada/?network=852&breakdown=decades#footprint",
+    "publisher": "Number Resource Organization and RIPE RIS",
+    "source": "https://ftp.ripe.net/pub/stats/ripencc/nro-stats/latest/",
+    "snapshot": "RIS routes 2026-12-04 · NRO 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/ip-ranges-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "1980s",
+        "value": "107,776"
+      },
+      {
+        "label": "1990s",
+        "value": "2,339,840"
+      },
+      {
+        "label": "No usable date",
+        "value": "512"
+      },
+      {
+        "label": "All AS852 addresses",
+        "value": "4,945,664"
+      },
+      {
+        "label": "Saved network totals",
+        "value": "December 2026 edition",
+        "url": "https://github.com/jsdyer/asn-canada/tree/3abf69df5d8a0c5ad64a6a52c32735b7d6d2384b/web/data"
+      }
+    ]
+  },
+  {
+    "id": "ip-ranges-rogers",
+    "topic": "Canadian IPv4 ranges",
+    "title": "One decade accounts for almost nine in ten",
+    "fact": "In the Dec 4, 2026 routing snapshot, 88.7% of Rogers AS812 IPv4 space falls in ranges with registry dates from 2000 through 2009.",
+    "method": "Divide the address count for the 2000s by all distinct AS812 IPv4 addresses. Round to one decimal place. Overlapping routes count once within each network. A registry date can precede a transfer and cannot show when the current network began using the range.",
+    "question": "Which registry decade accounts for almost nine in ten Rogers AS812 IPv4 addresses in the December 2026 snapshot?",
+    "options": [
+      "1980s",
+      "1990s",
+      "2000s",
+      "2010s"
+    ],
+    "answer": "2000s",
+    "record": "https://coolcode.ca/asn-canada/?network=812&breakdown=decades#footprint",
+    "publisher": "Number Resource Organization and RIPE RIS",
+    "source": "https://ftp.ripe.net/pub/stats/ripencc/nro-stats/latest/",
+    "snapshot": "RIS routes 2026-12-04 · NRO 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/ip-ranges-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Dates in the 2000s",
+        "value": "5,203,456"
+      },
+      {
+        "label": "All AS812 addresses",
+        "value": "5,865,472"
+      },
+      {
+        "label": "Share",
+        "value": "88.7%"
+      },
+      {
+        "label": "Saved network totals",
+        "value": "December 2026 edition",
+        "url": "https://github.com/jsdyer/asn-canada/tree/3abf69df5d8a0c5ad64a6a52c32735b7d6d2384b/web/data"
+      }
+    ]
+  },
+  {
+    "id": "ip-ranges-west",
+    "topic": "Canadian IPv4 ranges",
+    "title": "Two provinces account for more than four in five",
+    "fact": "DB-IP places 82.8% of TELUS AS852 IPv4 addresses in British Columbia or Alberta in the December 2026 comparison.",
+    "method": "Add the two province counts and divide by the full network total, including addresses labelled outside Canada. Overlapping routes count once within each network. DB-IP estimates locations for ranges. A label can be a default and cannot identify subscribers.",
+    "question": "What share of TELUS AS852 IPv4 addresses did DB-IP place in B.C. or Alberta in December 2026?",
+    "options": [
+      "29.0%",
+      "53.8%",
+      "82.8%",
+      "99.4%"
+    ],
+    "answer": "82.8%",
+    "record": "https://coolcode.ca/asn-canada/?network=852&breakdown=regions#footprint",
+    "publisher": "DB-IP City Lite and RIPE RIS",
+    "source": "https://db-ip.com/db/download/ip-to-city-lite",
+    "snapshot": "RIS routes 2026-12-04 · DB-IP 2026-12",
+    "input": "https://coolcode.ca/facts/inputs/ip-ranges-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "British Columbia",
+        "value": "2,659,720"
+      },
+      {
+        "label": "Alberta",
+        "value": "1,434,944"
+      },
+      {
+        "label": "Combined",
+        "value": "4,094,664"
+      },
+      {
+        "label": "All AS852 addresses",
+        "value": "4,945,664"
+      },
+      {
+        "label": "Saved network totals",
+        "value": "December 2026 edition",
+        "url": "https://github.com/jsdyer/asn-canada/tree/3abf69df5d8a0c5ad64a6a52c32735b7d6d2384b/web/data"
+      }
+    ]
+  },
+  {
+    "id": "ip-ranges-ottawa",
+    "topic": "Canadian IPv4 ranges",
+    "title": "One city label covers over a million addresses",
+    "fact": "DB-IP gives 1,439,652 Bell AS577 IPv4 addresses the Ottawa label in December 2026, or 20.5% of its visible space.",
+    "method": "Compare the exact Ottawa label with the full AS577 total. The city view keeps neighbourhood labels separate and pools smaller entries. Overlapping routes count once within each network. DB-IP estimates locations for ranges. A label can be a default and cannot identify subscribers.",
+    "question": "Which DB-IP city label appears on more than a million Bell AS577 IPv4 addresses in the December 2026 snapshot?",
+    "options": [
+      "Ottawa",
+      "Montréal",
+      "Vancouver",
+      "Halifax"
+    ],
+    "answer": "Ottawa",
+    "record": "https://coolcode.ca/asn-canada/?network=577&breakdown=cities#footprint",
+    "publisher": "DB-IP City Lite and RIPE RIS",
+    "source": "https://db-ip.com/db/download/ip-to-city-lite",
+    "snapshot": "RIS routes 2026-12-04 · DB-IP 2026-12",
+    "input": "https://coolcode.ca/facts/inputs/ip-ranges-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Ottawa label",
+        "value": "1,439,652"
+      },
+      {
+        "label": "All AS577 addresses",
+        "value": "7,038,208"
+      },
+      {
+        "label": "Share",
+        "value": "20.5%"
+      },
+      {
+        "label": "Saved network totals",
+        "value": "December 2026 edition",
+        "url": "https://github.com/jsdyer/asn-canada/tree/3abf69df5d8a0c5ad64a6a52c32735b7d6d2384b/web/data"
+      }
+    ]
+  },
+  {
+    "id": "ip-ranges-france",
+    "topic": "Canadian IPv4 ranges",
+    "title": "A Canadian network with a French location label",
+    "fact": "In December 2026, DB-IP places 30,720 TELUS AS852 IPv4 addresses outside Canada. Of those, 256 carry a France label.",
+    "method": "Read the two country labels outside Canada and add their counts. A Canadian ASN registration alone says little about where traffic travels. Overlapping routes count once within each network. DB-IP estimates locations for ranges. A label can be a default and cannot identify subscribers.",
+    "question": "Alongside Canada and the United States, which country label appears in the December 2026 DB-IP match for TELUS AS852?",
+    "options": [
+      "Argentina",
+      "France",
+      "Ireland",
+      "Japan"
+    ],
+    "answer": "France",
+    "record": "https://coolcode.ca/asn-canada/?network=852&breakdown=countries#footprint",
+    "publisher": "DB-IP City Lite and RIPE RIS",
+    "source": "https://db-ip.com/db/download/ip-to-city-lite",
+    "snapshot": "RIS routes 2026-12-04 · DB-IP 2026-12",
+    "input": "https://coolcode.ca/facts/inputs/ip-ranges-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Canada",
+        "value": "4,914,944"
+      },
+      {
+        "label": "United States",
+        "value": "30,464"
+      },
+      {
+        "label": "France",
+        "value": "256"
+      },
+      {
+        "label": "All AS852 addresses",
+        "value": "4,945,664"
+      },
+      {
+        "label": "Saved network totals",
+        "value": "December 2026 edition",
+        "url": "https://github.com/jsdyer/asn-canada/tree/3abf69df5d8a0c5ad64a6a52c32735b7d6d2384b/web/data"
+      }
+    ]
+  }
+]

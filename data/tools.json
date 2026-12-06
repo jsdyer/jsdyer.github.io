@@ -1745,7 +1745,7 @@
   {
     "id": "governmentmemory",
     "title": "Government Memory Map",
-    "description": "Find record classes and personal information banks to reference in an access request.",
+    "description": "Planning a new access or privacy request? Find what departments call their files, check retention periods and draft a request using an official inventory code.",
     "category": "explorers",
     "tags": [
       "info",
@@ -1755,7 +1755,12 @@
       "foi",
       "retention",
       "logs",
-      "privacy"
+      "privacy",
+      "what records does the government keep",
+      "passport files",
+      "taxpayer access logs",
+      "draft a request",
+      "record retention"
     ],
     "icon": "folder-search",
     "url": "/governmentmemory/",
@@ -1793,10 +1798,10 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Save relevant record classes or Personal Information Banks, choose one institution, and edit its request outline before copying or downloading it. Government-wide references are optional and need an applicability check against that institution’s inventory."
+      "note": "Start here when you know the question but need a department’s wording for a new request. Try “Does CRA track who looks at my tax information?” Read the description of CRA PPU 718, check the retention rule and choose Draft a request for editable wording. The code describes a group of records. To find a previous release by request number, use ATIP Records Explorer. Open “Which CoolCode ATIP tool should I use?” to compare all six tools."
     },
     "sync_manifest": true,
-    "task_label": "Federal Record Classes and Personal Information Banks"
+    "task_label": "Find Federal Records to Request and How Long Departments Keep Them"
   },
   {
     "id": "briefings",
@@ -3053,7 +3058,7 @@
   {
     "id": "recallradar",
     "title": "Recall Radar",
-    "description": "Chart Canadian safety notices by month, issue, category and issuer. Open matching recalls, check a vehicle model year or look up a child car seat.",
+    "description": "Compare Canadian recall and safety notices over the same months in three years. Explore the Salmonella spike or check a vehicle or child car seat.",
     "category": "disclosures",
     "tags": [
       "health",
@@ -3118,10 +3123,10 @@
       "cadence": "Daily current notices; weekly child-seat source check; historical vehicle archive refreshed manually"
     },
     "readme": {
-      "note": "Chart notices by last update year, then choose a month and an issue, product category or issuing organization. Read the matching notices below the charts. Include archived notices to see how coverage changes. Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications. The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. Start with a saved vehicle pattern or choose to send a shortened pattern to NHTSA, then open the manufacturer’s VIN lookup for outstanding repairs. A model-year match in the Canadian archive can include a label notice or an already completed repair. A VIN decoder suggestion without a supplied model year requires confirmation against the registration before the Canadian model-year filters change. Search selected Transport Canada child-seat notices using an exact model number and manufacture date or month."
+      "note": "Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices."
     },
     "sync_manifest": true,
-    "task_label": "Explore Canadian Recall Charts and Search Notices",
+    "task_label": "Compare Canadian Recall Trends and Search Notices",
     "use_cases": [
       {
         "title": "Ford F-150 Recalls in Canada",
@@ -7239,7 +7244,7 @@
   {
     "id": "fossilneighbours",
     "title": "Fossil Neighbours",
-    "description": "Find Canadian fossil collections within a radius, explore recorded fossil names and ages, or compare Joggins and Haslam with other formations.",
+    "description": "Pick a Canadian town or start with a dinosaur, an early reptile or a sea creature. See what people found, how old the rocks are and which other places have fossils from around the same time.",
     "category": "places",
     "tags": [
       "paleontology",
@@ -7247,7 +7252,12 @@
       "Joggins",
       "Haslam",
       "fossils",
-      "geology"
+      "geology",
+      "dinosaurs",
+      "Albertosaurus",
+      "Hylonomus",
+      "Traskasaura",
+      "Drumheller"
     ],
     "icon": "layers",
     "url": "/fossilneighbours/",
@@ -7293,9 +7303,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search a radius around your own coordinates or start with the saved Drumheller and Ottawa comparisons. Open the Coal Mine Point fossil profile to see the original identifications and accepted names. Follow a collection with overlapping age bounds or with matching accepted PBDB taxon IDs. Switch to Haslam on Vancouver Island to compare its much younger collections with Canadian collections whose age ranges overlap."
+      "note": "Start with an early reptile at Coal Mine Point, a long-necked marine reptile from the Puntledge River or a dinosaur near Drumheller. Pick a town to browse nearby finds, or choose your own coordinates. The time strips compare the ages of the Joggins and Haslam rocks. Open any find’s original name and source to see how researchers identified it."
     },
-    "task_label": "Joggins and Haslam Fossil Collection Comparison",
+    "task_label": "Explore Canadian Fossils by Place, Animal and Age",
     "result_directory": {
       "path": "records/",
       "title": "Canadian fossil collection and formation profiles",
@@ -8884,7 +8894,7 @@
   {
     "id": "asn-canada",
     "title": "ASN Canada",
-    "description": "Count the IP addresses covered by Canadian networks, explore advertised ranges and check individual IPs against dated firewall reports.",
+    "description": "Compare where public databases place Canadian networks’ IPv4 ranges and how far their registry dates go back. Explore routes and dated firewall reports.",
     "category": "liminal-tools",
     "tags": [
       "ASN",
@@ -8896,7 +8906,11 @@
       "IPv6",
       "CIDR",
       "DShield",
-      "IP reports"
+      "IP reports",
+      "TELUS",
+      "IP geolocation",
+      "DB-IP",
+      "address allocation"
     ],
     "icon": "network",
     "url": "/asn-canada/",
@@ -8905,7 +8919,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "RIPEstat and RIPE RIS supply Canadian registrations and visible routes. SANS DShield supplies daily firewall observations for individual IPv4 addresses.",
+      "detail": "RIPE supplies registrations and visible routes. Monthly DB-IP City Lite estimates locations, NRO records give registry dates and SANS DShield supplies firewall reports.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -8938,14 +8952,29 @@
           ],
           "label": "DShield file updated",
           "value": "2026-12-04"
+        },
+        {
+          "label": "Route date for address comparisons",
+          "url": "https://coolcode.ca/asn-canada/data/footprint.json",
+          "path": [
+            "routes"
+          ],
+          "notice_if": {
+            "path": [
+              "retained"
+            ],
+            "equals": true,
+            "text": "Showing an earlier address comparison"
+          },
+          "value": "2026-12-04"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try AS852 and compare its distinct IPv4 total with its overlapping announcements. Pick an example IP or enter your own to find covering ranges. The DShield table shows individual IPv4 addresses reported by at least ten targets for one destination port and protocol. Follow up in IP Snapshot or RPKI Guard. Reports can include ordinary traffic, and a missing match gives no assurance of safety."
+      "note": "Compare TELUS AS852 with Bell AS577. Switch between province, city, country and registry decade, then download each network’s counts. A single city label can stand in for many locations. No address is contacted. Try AS852 and compare its distinct IPv4 total with its overlapping announcements. Pick an example IP or enter your own to find covering ranges. The DShield table shows individual IPv4 addresses reported by at least ten targets for one destination port and protocol. Follow up in IP Snapshot or RPKI Guard. Reports can include ordinary traffic, and a missing match gives no assurance of safety."
     },
-    "task_label": "Canadian ASN, IP Address Counts and Reported Activity"
+    "task_label": "Compare Canadian Internet Networks, IP Ranges and Registry Dates"
   },
   {
     "id": "rangeledger",
@@ -11235,7 +11264,7 @@
   {
     "id": "shieldcheck",
     "title": "Shield Check",
-    "description": "Compare dated phishing and malware blocking results for CIRA Canadian Shield, Cloudflare and Quad9. Check individual domains and inspect the DNS replies.",
+    "description": "See where CIRA Canadian Shield, Cloudflare and Quad9 disagree on the same domains. Compare phishing and malware feeds, then inspect the DNS replies.",
     "category": "security",
     "tags": [
       "dns",
@@ -11272,14 +11301,14 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-06 14:29 UTC",
-          "count": 2247
+          "value": "2026-12-06 17:54 UTC",
+          "count": 2250
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the saved www.google.com example, then compare it from your browser. If CIRA or Quad9 shows Unknown, choose Check via CoolCode relay to request a separate comparison from Cloudflare’s network. Open a filter to see the replies, including any Google SafeSearch alias. Unknown means there is no usable comparison. A successful lookup cannot establish that a website is safe."
+      "note": "Choose two filters and switch between OpenPhish and URLhaus. The comparison counts only domains with usable replies from both filters. Select a bar to see which names both flagged, only one flagged or neither flagged. Share the dated comparison while it remains in the archive. For a familiar example, open the saved www.google.com replies and look for a SafeSearch alias. Try the browser check. If it shows Unknown, the comparison was inconclusive. The optional CoolCode relay sends the hostname for a separate check from Cloudflare’s network. A successful lookup cannot establish that a site is safe."
     },
     "task_label": "Phishing and Malware DNS Filter Comparison"
   },
@@ -18869,7 +18898,7 @@
   {
     "id": "gridpulse",
     "title": "Grid Pulse",
-    "description": "Explore NS, PEI and BC grid demand, wind observations and Canadian monthly generation. Explore Ontario factory transmission bills and five peak hours that set Global Adjustment shares.",
+    "description": "Chart electricity supply and wind generation in every province and territory. Explore local demand and power flows, or try the Ontario factory bill calculators.",
     "category": "explorers",
     "tags": [
       "electricity",
@@ -18888,7 +18917,18 @@
       "industrial electricity",
       "transmission rates",
       "Global Adjustment",
-      "Ontario five peaks"
+      "Ontario five peaks",
+      "New Brunswick",
+      "Quebec",
+      "Alberta",
+      "Saskatchewan",
+      "Manitoba",
+      "Newfoundland and Labrador",
+      "Yukon",
+      "Northwest Territories",
+      "Nunavut",
+      "electricity exports",
+      "interties"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -18897,7 +18937,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Nova Scotia Power publishes hourly load, daily peaks and current conditions. An independent archive preserves PEI gauges. Statistics Canada reports monthly energy in MWh. BC Hydro supplies hourly load. The factory example uses the Ontario Energy Board’s January 2026 transmission rates. A separate replay uses IESO peak hours and July to October 2026 provincial costs.",
+      "detail": "Statistics Canada publishes monthly electricity supply and wind energy. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures.",
       "probes": [
         {
           "label": "Nova Scotia load and wind reports",
@@ -18912,8 +18952,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-06 14:50 UTC",
-          "count": 55
+          "value": "2026-12-06 17:58 UTC",
+          "count": 58
         },
         {
           "label": "PEI gauge archive",
@@ -18948,7 +18988,7 @@
           "count": 40312
         },
         {
-          "label": "Atlantic monthly energy supply",
+          "label": "Canadian monthly electricity supply",
           "url": "https://coolcode.ca/gridpulse/data/atlantic/balance-status.json",
           "path": [
             "checked_at"
@@ -18960,20 +19000,84 @@
             ],
             "unit": "months per province"
           },
-          "value": "2026-12-05 18:12 UTC",
+          "value": "2026-12-06 17:53 UTC",
           "count": 225
+        },
+        {
+          "label": "Ontario hourly demand",
+          "url": "https://coolcode.ca/gridpulse/data/regional/on-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "measurements"
+            ],
+            "unit": "hourly readings"
+          },
+          "value": "2026-12-06 17:52 UTC",
+          "count": 16872
+        },
+        {
+          "label": "New Brunswick hourly demand and flows",
+          "url": "https://coolcode.ca/gridpulse/data/regional/nb-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "measurements"
+            ],
+            "unit": "hourly readings"
+          },
+          "value": "2026-12-06 17:53 UTC",
+          "count": 16775
+        },
+        {
+          "label": "Quebec hourly demand archive",
+          "url": "https://coolcode.ca/gridpulse/data/regional/qc-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "measurements"
+            ],
+            "unit": "hourly readings"
+          },
+          "value": "2026-12-06 17:53 UTC",
+          "count": 61351
+        },
+        {
+          "label": "Newfoundland island demand snapshots",
+          "url": "https://coolcode.ca/gridpulse/data/regional/nl-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "measurements"
+            ],
+            "unit": "snapshots"
+          },
+          "value": "2026-12-06 17:58 UTC",
+          "count": 2
         }
       ],
-      "cadence": "Nova Scotia snapshots scheduled hourly, PEI gauges daily, recent hourly files and federal series monthly. Earlier annual files are saved separately. Ontario transmission rates are a fixed 2026 edition."
+      "cadence": "Nova Scotia and Newfoundland snapshots checked hourly, PEI gauges daily. Ontario, Quebec, New Brunswick, Nova Scotia hourly files and federal series checked monthly. Alberta covers 2025. BC and Ontario billing examples are dated captures."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment."
+      "note": "Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment."
     },
-    "task_label": "BC, Nova Scotia and PEI Electricity Load and Wind",
+    "task_label": "Canadian Electricity Demand and Supply by Province and Territory",
     "result_directory": {
       "path": "records/",
-      "title": "Provincial electricity demand histories",
+      "title": "Electricity supply and demand by province and territory",
       "additional_paths": [
         "monthly-generation/"
       ]
@@ -19006,6 +19110,50 @@
       {
         "path": "records/prince-edward-island/",
         "title": "PEI electricity demand, wind and imports"
+      },
+      {
+        "path": "records/new-brunswick/",
+        "title": "New Brunswick electricity supply and generation"
+      },
+      {
+        "path": "records/ontario/",
+        "title": "Ontario electricity supply and generation"
+      },
+      {
+        "path": "records/quebec/",
+        "title": "Quebec electricity supply and generation"
+      },
+      {
+        "path": "records/alberta/",
+        "title": "Alberta electricity supply and generation"
+      },
+      {
+        "path": "records/manitoba/",
+        "title": "Manitoba electricity supply and generation"
+      },
+      {
+        "path": "records/saskatchewan/",
+        "title": "Saskatchewan electricity supply and generation"
+      },
+      {
+        "path": "records/newfoundland-and-labrador/",
+        "title": "Newfoundland and Labrador electricity supply and generation"
+      },
+      {
+        "path": "records/nunavut/",
+        "title": "Nunavut electricity supply and generation"
+      },
+      {
+        "path": "records/northwest-territories/",
+        "title": "Northwest Territories electricity supply and generation"
+      },
+      {
+        "path": "records/yukon/",
+        "title": "Yukon electricity supply and generation"
+      },
+      {
+        "path": "records/british-columbia/",
+        "title": "British Columbia electricity supply and generation"
       }
     ]
   },
@@ -20651,7 +20799,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Toronto, Vancouver and Halifax ground rent per passenger movement and try the six federal revenue bands. Start with Vancouver. Select 2020 on the chart, then compare its recovery with Toronto or Halifax. Switch to monthly screening and select July only to compare summers. Choose domestic, Canada–US or other international traffic. Open a passenger history for the full table. Annual movements count passengers boarding and leaving aircraft. Monthly screening counts use a separate Statistics Canada series at eight airports. Try a Calgary and Seattle departure with the same aircraft in the Vancouver fee calculator. Compare landing, gate and passenger charges with the airport’s reported revenue and federal ground lease expense."
+      "note": "The annual chart starts with busier airports that report regularly. Select Show all airports to browse smaller airports or short histories. Searching by name, code or province always checks the full archive. Compare Toronto, Vancouver and Halifax ground rent per passenger movement and try the six federal revenue bands. Start with Vancouver. Select 2020 on the chart, then compare its recovery with Toronto or Halifax. Switch to monthly screening and select July only to compare summers. Choose domestic, Canada–US or other international traffic. Open a passenger history for the full table. Annual movements count passengers boarding and leaving aircraft. Monthly screening counts use a separate Statistics Canada series at eight airports. Try a Calgary and Seattle departure with the same aircraft in the Vancouver fee calculator. Compare landing, gate and passenger charges with the airport’s reported revenue and federal ground lease expense."
     },
     "dataset": {
       "title": "Canadian airport passenger traffic and screened passengers",

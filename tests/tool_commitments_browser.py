@@ -161,6 +161,14 @@ def check_tool_commitments(browser, built):
     assert hit.evaluate("a => a.matches(':focus')")
     hit.press("Escape")
     assert not hit.is_visible()
+    for term, destination in (
+        ("which ATIP tool", "/governmentmemory/#which-tool"),
+        ("all airports", "/terminalpulse/?airports=all#traffic"),
+        ("TELUS vs Bell", "/asn-canada/?network=852&compare=577#footprint"),
+        ("airbag recalls", "/recallradar/?group=issue&trend=Airbag#trends"),
+    ):
+        query.fill(term)
+        assert hit.get_attribute("href").endswith(destination), term
     query.fill("K-root")
     assert hit.get_attribute("href").endswith("/anycastcompass/")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

@@ -207,6 +207,8 @@ def write_index(stage, root, tools):
         "flybys": ["flyby facts", "asteroid questions"],
         "storm-internet": ["Grid Dark facts", "storm internet facts"],
         "transit-timing": ["bus timing facts", "Transit Receipt facts"],
+        "ip-ranges": ["IP address facts", "TELUS facts", "Canadian IP history"],
+        "record-retention": ["record retention facts", "how long does the government keep records"],
         "atip-requests": ["ATIP facts", "interesting ATIP requests", "freedom of information requests"],
         "importers": ["Import Trail facts", "Canadian import facts", "major importers quiz"],
     }

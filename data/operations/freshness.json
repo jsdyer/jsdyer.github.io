@@ -3618,12 +3618,42 @@
         "precision": "timestamp",
         "label": "Federal monthly supply checked",
         "max_age_seconds": 3888000
+      },
+      {
+        "url": "https://coolcode.ca/gridpulse/data/regional/on-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Ontario hourly demand checked",
+        "max_age_seconds": 3888000
+      },
+      {
+        "url": "https://coolcode.ca/gridpulse/data/regional/nb-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "New Brunswick hourly demand and flows checked",
+        "max_age_seconds": 3888000
+      },
+      {
+        "url": "https://coolcode.ca/gridpulse/data/regional/qc-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Quebec hourly demand archive checked",
+        "max_age_seconds": 3888000
       }
     ],
     "collection_steps": [
       "Refresh official collection",
       "Refresh Nova Scotia hourly load archive",
-      "Refresh federal monthly electricity balances"
+      "Refresh federal monthly electricity balances",
+      "Refresh Ontario hourly demand",
+      "Refresh New Brunswick hourly demand and flows",
+      "Refresh Quebec hourly demand archive"
     ]
   },
   "jsdyer/gridpulse/refresh-ns.yml": {
@@ -3636,10 +3666,20 @@
         "precision": "timestamp",
         "label": "Nova Scotia current report checked",
         "max_age_seconds": 10800
+      },
+      {
+        "url": "https://coolcode.ca/gridpulse/data/regional/nl-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Newfoundland island demand checked",
+        "max_age_seconds": 10800
       }
     ],
     "collection_steps": [
-      "Refresh Nova Scotia current report"
+      "Refresh Nova Scotia current report",
+      "Refresh Newfoundland island demand"
     ]
   },
   "jsdyer/harbournow/refresh-feature.yml": {

@@ -437,5 +437,205 @@
       "New Jersey gambling",
       "Atlantic City casinos"
     ]
+  },
+  {
+    "href": "/governmentmemory/#which-tool",
+    "title": "Which ATIP tool should I use?",
+    "aliases": [
+      "ATIP tools",
+      "ATIP guide",
+      "difference between ATIP tools",
+      "how to use Government Memory Map"
+    ]
+  },
+  {
+    "href": "/governmentmemory/#query=CRA+PPU+718",
+    "title": "Does CRA track who looks at my tax information?",
+    "aliases": [
+      "CRA access logs",
+      "who viewed my tax file",
+      "taxpayer snooping",
+      "CRA PPU 718"
+    ]
+  },
+  {
+    "href": "/governmentmemory/#query=IRCC+PPU+081",
+    "title": "How long does Canada keep a passport application?",
+    "aliases": [
+      "passport records",
+      "passport file retention",
+      "IRCC PPU 081"
+    ]
+  },
+  {
+    "href": "/governmentmemory/#query=SSC+CS+200",
+    "title": "Request records about federal cloud purchases",
+    "aliases": [
+      "cloud procurement",
+      "SSC CS 200"
+    ]
+  },
+  {
+    "href": "/terminalpulse/?airports=all#traffic",
+    "title": "Explore all Canadian airports, including smaller and historical series",
+    "aliases": [
+      "all airports",
+      "small airports",
+      "airport history"
+    ]
+  },
+  {
+    "href": "/terminalpulse/?group=Annual+passenger+movements&q=Baie-Comeau&period=2025#traffic",
+    "title": "Baie-Comeau airport passenger traffic",
+    "aliases": [
+      "Baie Comeau airport"
+    ]
+  },
+  {
+    "href": "/terminalpulse/?group=Annual+passenger+movements&q=Berens+River&period=2018#traffic",
+    "title": "Berens River airport passenger traffic in 2018",
+    "aliases": [
+      "Berens River airport"
+    ]
+  },
+  {
+    "href": "/fossilneighbours/?formation=Joggins&collection=28069&identification=Hylonomus+lyelli#record-heading",
+    "title": "Meet an early reptile from Joggins, Nova Scotia",
+    "aliases": [
+      "Hylonomus lyelli",
+      "Joggins fossil reptile"
+    ]
+  },
+  {
+    "href": "/fossilneighbours/?formation=Haslam&collection=27722&identification=Traskasaura#record-heading",
+    "title": "Meet Traskasaura, a marine reptile from B.C.",
+    "aliases": [
+      "sea reptile",
+      "Haslam fossils",
+      "Traskasaura"
+    ]
+  },
+  {
+    "href": "/fossilneighbours/nearby/?place=drumheller&fossil=Albertosaurus#matches",
+    "title": "Where have people found Albertosaurus near Drumheller?",
+    "aliases": [
+      "Albertosaurus",
+      "Drumheller dinosaurs"
+    ]
+  },
+  {
+    "href": "/fossilneighbours/#time",
+    "title": "Did these fossils live at the same time?",
+    "aliases": [
+      "compare fossil ages",
+      "fossil timeline"
+    ]
+  },
+  {
+    "href": "/asn-canada/?network=852&compare=577#footprint",
+    "title": "Where do public IP databases place TELUS and Bell addresses?",
+    "aliases": [
+      "TELUS IP locations",
+      "TELUS vs Bell",
+      "IP provinces",
+      "AS852"
+    ]
+  },
+  {
+    "href": "/asn-canada/?network=852&breakdown=decades#footprint",
+    "title": "How far back do registry dates go for TELUS IPv4 ranges?",
+    "aliases": [
+      "TELUS IP history",
+      "IP registration dates",
+      "old IP ranges"
+    ]
+  },
+  {
+    "href": "/shieldcheck/#findings",
+    "title": "Where do protective DNS services disagree?",
+    "aliases": [
+      "DNS blocking differences",
+      "Shield Check findings"
+    ]
+  },
+  {
+    "href": "/shieldcheck/#compare",
+    "title": "Compare CIRA, Cloudflare and Quad9 on the same domains",
+    "aliases": [
+      "CIRA vs Quad9",
+      "compare DNS filters",
+      "phishing DNS"
+    ]
+  },
+  {
+    "href": "/recallradar/#trends",
+    "title": "Which Canadian recall notices are becoming more or less common?",
+    "aliases": [
+      "recall trends",
+      "are recalls getting worse",
+      "recalls over time"
+    ]
+  },
+  {
+    "href": "/recallradar/?group=issue&trend=Salmonella#trends",
+    "title": "Compare Salmonella notices across three years",
+    "aliases": [
+      "Salmonella recalls",
+      "pistachio recalls"
+    ]
+  },
+  {
+    "href": "/recallradar/?group=issue&trend=Airbag#trends",
+    "title": "Are airbag notices becoming less common?",
+    "aliases": [
+      "airbag recalls"
+    ]
+  },
+  {
+    "href": "/recallradar/?group=category&trend=Toys%20and%20games#trends",
+    "title": "Compare toy and game notices across three years",
+    "aliases": [
+      "toy recalls",
+      "toys and games recalls"
+    ]
+  },
+  {
+    "href": "/gridpulse/?series=nb&source=hourly&metric=2#calculator",
+    "title": "Electricity flows between New Brunswick and PEI",
+    "aliases": [
+      "PEI power imports",
+      "New Brunswick power flows"
+    ]
+  },
+  {
+    "href": "/gridpulse/?series=nl&source=island#calculator",
+    "title": "Electricity demand on the island of Newfoundland",
+    "aliases": [
+      "Newfoundland grid",
+      "Newfoundland demand"
+    ]
+  },
+  {
+    "href": "/gridpulse/?series=mb&source=supply&metric=2#calculator",
+    "title": "Explore Manitoba’s monthly electricity supply",
+    "aliases": [
+      "Manitoba grid"
+    ]
+  },
+  {
+    "href": "/gridpulse/?series=pe&source=intertie#calculator",
+    "title": "Hourly power flows between New Brunswick and Prince Edward Island",
+    "aliases": [
+      "PEI electricity imports",
+      "Prince Edward Island intertie"
+    ]
+  },
+  {
+    "href": "/gridpulse/?series=ns&source=intertie#calculator",
+    "title": "Hourly power flows between New Brunswick and Nova Scotia",
+    "aliases": [
+      "Nova Scotia electricity imports",
+      "Nova Scotia intertie"
+    ]
   }
 ]

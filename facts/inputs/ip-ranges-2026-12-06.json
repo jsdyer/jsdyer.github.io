@@ -1,0 +1,142 @@
+{
+  "source": "https://github.com/jsdyer/asn-canada/tree/3abf69df5d8a0c5ad64a6a52c32735b7d6d2384b/web/data",
+  "attribution": "IP Geolocation by DB-IP https://db-ip.com · City Lite, aggregated by ASN under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+  "routing": "https://ris.ripe.net/docs/ris-whois/",
+  "registry": "https://ftp.ripe.net/pub/stats/ripencc/nro-stats/latest/",
+  "edition": {
+    "routes": "2026-12-04",
+    "month": "2026-12",
+    "csv": "https://download.db-ip.com/free/dbip-city-lite-2026-12.csv.gz",
+    "sha1": "34c215775b442c5e292d0fcf30444ba6aa3b9046",
+    "nro_sha256": "a14fe0bf1202163e21242947d76af1e6d6b17f611d2f7ab0c16d2264025a1ded",
+    "shards": 16,
+    "retained": false,
+    "registry": "2026-12-06"
+  },
+  "networks": {
+    "852": {
+      "total": 4945664,
+      "regions": {
+        "British Columbia": 2659720,
+        "Alberta": 1434944,
+        "Ontario": 455400,
+        "Quebec": 340647,
+        "Outside Canada": 30720,
+        "Saskatchewan": 7168,
+        "Manitoba": 6744,
+        "Nova Scotia": 6041,
+        "New Brunswick": 3328,
+        "Newfoundland and Labrador": 952
+      },
+      "cities": {
+        "Vancouver (Central Vancouver), British Columbia, CA": 961312,
+        "Ottawa, Ontario, CA": 183888,
+        "Calgary (Downtown), Alberta, CA": 144800,
+        "Edmonton (North Central Edmonton), Alberta, CA": 134120,
+        "Calgary (Southwest Calgary), Alberta, CA": 98960,
+        "Burnaby, British Columbia, CA": 80896,
+        "Calgary (Northwest Calgary), Alberta, CA": 75648,
+        "Calgary (Northeast Calgary), Alberta, CA": 65336,
+        "Edmonton, Alberta, CA": 65016,
+        "Burnaby (Metrotown), British Columbia, CA": 62880,
+        "Other city labels": 3072808
+      },
+      "countries": {
+        "CA": 4914944,
+        "US": 30464,
+        "FR": 256
+      },
+      "decades": {
+        "1990s": 2339840,
+        "2000s": 1444608,
+        "2010s": 901120,
+        "2020s": 151808,
+        "1980s": 107776,
+        "Unlabelled": 512
+      }
+    },
+    "577": {
+      "total": 7038208,
+      "regions": {
+        "Ontario": 4856578,
+        "Quebec": 1782370,
+        "Nova Scotia": 97792,
+        "New Brunswick": 89856,
+        "Newfoundland and Labrador": 71680,
+        "Alberta": 66940,
+        "British Columbia": 51888,
+        "Manitoba": 13304,
+        "Saskatchewan": 5240,
+        "Outside Canada": 2304,
+        "Prince Edward Island": 256
+      },
+      "cities": {
+        "Ottawa, Ontario, CA": 1439652,
+        "Montreal, Quebec, CA": 321930,
+        "Toronto (Old Toronto), Ontario, CA": 257736,
+        "Toronto, Ontario, CA": 206264,
+        "Toronto (North York), Ontario, CA": 177880,
+        "Toronto (Etobicoke), Ontario, CA": 171712,
+        "Mississauga, Ontario, CA": 138832,
+        "Markham, Ontario, CA": 106770,
+        "Dorval, Quebec, CA": 106208,
+        "Etobicoke, Ontario, CA": 93266,
+        "Other city labels": 4017958
+      },
+      "countries": {
+        "CA": 7035904,
+        "US": 2048,
+        "AR": 256
+      },
+      "decades": {
+        "2000s": 3513088,
+        "1990s": 2716928,
+        "2010s": 740864,
+        "2020s": 66816,
+        "1980s": 512
+      }
+    },
+    "812": {
+      "total": 5865472,
+      "regions": {
+        "Ontario": 5432348,
+        "British Columbia": 170936,
+        "New Brunswick": 149768,
+        "Quebec": 53752,
+        "Newfoundland and Labrador": 24196,
+        "Alberta": 21592,
+        "Manitoba": 5120,
+        "Nova Scotia": 4416,
+        "Saskatchewan": 1544,
+        "Outside Canada": 1280,
+        "Prince Edward Island": 512,
+        "Nunavut": 8
+      },
+      "cities": {
+        "Toronto (Old Toronto), Ontario, CA": 2591607,
+        "Brampton, Ontario, CA": 488700,
+        "Toronto, Ontario, CA": 286236,
+        "Richmond Hill, Ontario, CA": 229595,
+        "Toronto (North York), Ontario, CA": 209996,
+        "Oakville, Ontario, CA": 180304,
+        "London, Ontario, CA": 167932,
+        "Vancouver, British Columbia, CA": 151136,
+        "Kitchener, Ontario, CA": 145540,
+        "Toronto (Etobicoke), Ontario, CA": 111004,
+        "Other city labels": 1303422
+      },
+      "countries": {
+        "CA": 5864192,
+        "US": 1280
+      },
+      "decades": {
+        "2000s": 5203456,
+        "1990s": 562176,
+        "2010s": 72704,
+        "1980s": 17408,
+        "2020s": 7680,
+        "Unlabelled": 2048
+      }
+    }
+  }
+}

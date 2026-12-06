@@ -761,12 +761,17 @@
   },
   "federal-access-records": {
     "title": "Find federal access to information records in Canada",
-    "intro": "Start with a published request, find the department responsible for a record, or compare an institution’s annual statistics with the summaries it has released.",
+    "intro": "Has someone already asked for the files? Start with completed requests. For a new request, look up the department’s description of its records and use that wording to narrow your question.",
     "tasks": [
       {
         "tool": "atip",
         "label": "What has this institution already released?",
         "help": "Browse the institution’s publication history, open its filtered search and use the request number to find the official record or request a copy."
+      },
+      {
+        "tool": "governmentmemory",
+        "label": "What should I ask for in a new request?",
+        "help": "Try CRA PPU 718 to see how CRA describes monitoring access to tax files. Read the retention rule and edit a sample request. This code describes a group of files. Each completed request has its own number."
       },
       {
         "tool": "atippopularity",
@@ -779,11 +784,6 @@
         "label": "How can I cite the exact pages in a release?",
         "help": "Try a two-page Nova Scotia example, then open a searchable federal disclosure of your own. Pin passages and copy the page references into your notes. The PDF stays in your browser.",
         "example": "cite-a-pdf/"
-      },
-      {
-        "tool": "governmentmemory",
-        "label": "Which institution describes this kind of record?",
-        "help": "Search federal record classes and personal information banks for the responsible organization and terminology used in its descriptions."
       },
       {
         "tool": "opendatagraveyard",
