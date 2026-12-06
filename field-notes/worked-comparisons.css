@@ -1,0 +1,29 @@
+/* The scale and the tow calculation remain readable with styles or scripts off. */
+.worked {
+  margin: 1.6rem 0;
+  padding: clamp(.85rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-top: .25rem solid #23566d;
+  background: var(--white);
+}
+.worked figcaption strong { color: #163f55; font: bold 1.3rem/1.25 var(--serif); }
+.worked small { display: block; color: var(--soft); }
+.structure-bars { padding: 0; list-style: none; }
+.structure-bars a { display: block; padding-block: .42rem; }
+.structure-bars strong { float: right; margin-left: .4rem; font-variant-numeric: tabular-nums; }
+.track { display: block; height: .85rem; background: #e1e7e9; margin-top: .25rem; }
+.track i { display: block; min-width: 1px; height: 100%; background: #23566d; }
+.structure-bars a:hover i, .structure-bars a:focus-visible i { background: #a74511; }
+#tow-demo { margin: 1rem 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+#tow-demo input { display: block; width: 100%; min-height: 2.75rem; margin: 0; accent-color: #23566d; }
+#tow-demo output { display: block; color: #163f55; font-weight: bold; font-variant-numeric: tabular-nums; }
+#tow-demo button { background: #23566d; color: white; border: 1px solid #163f55; border-radius: .3rem; font: inherit; padding: .42rem .75rem; margin: .55rem .2rem 0 0; cursor: pointer; }
+#tow-demo button:hover { background: #163f55; }
+#tow-demo :focus-visible, summary:focus-visible { outline: 3px solid #bc6515; outline-offset: 3px; }
+.prose summary { cursor: pointer; color: var(--link); text-decoration: underline; }
+@media print {
+  #tow-demo { display: none; }
+  .worked { break-inside: avoid; }
+  .track { display: none; }
+  .structure-bars strong { float: none; }
+}

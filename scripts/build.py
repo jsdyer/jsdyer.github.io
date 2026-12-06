@@ -17,6 +17,7 @@ from xml.etree import ElementTree
 from community_directory import write_community_directory
 from fact_pages import read_collections, write_fact_pages
 from home_preview import write_home_preview
+from news_preview import latest_notes, newest_timestamp
 from tool_layout import write_layout, write_finder
 import connections
 import curiosity
@@ -491,6 +492,7 @@ def render(categories, tools, template, *, featured=None, root=ROOT):
     replacements = {"{{CATEGORY_NAV}}": "\n".join(nav), "{{TOOL_GROUPS}}": "\n".join(groups),
                     "{{INSTALL_TOOLS}}": "\n".join(render_entry(tool, "install", changes) for tool in install_tools),
                     "{{BROWSER_COUNT}}": str(len(browser_tools)), "{{INSTALL_COUNT}}": str(len(install_tools))}
+    template = template.replace("{{LATEST_NOTES}}", latest_notes(root))
     replacements["{{FEATURED_GRID}}"] = render_featured(featured, categories, tools)
     template = template.replace("{{TOOL_TOTAL}}", str(len(tools)))
     for token, value in replacements.items():
@@ -647,6 +649,11 @@ def write_search_files(stage, tools, gallery=None):
     for tool in tools:
         routes.update(tool["url"] + case["path"] for case in tool.get("use_cases", []))
     modification_dates = {}
+    if (stage / "v2/news/index.html").is_file():
+        routes.add("/v2/news/")
+        modified = newest_timestamp(stage / "v2/news/feed.xml")
+        if modified:
+            modification_dates["/v2/news/"] = modified
     for folder in ("field-notes", "topics", "facts", "connections"):
         for article in (stage / folder).rglob("index.html"):
             route = "/" + quote(article.parent.relative_to(stage).as_posix()) + "/"

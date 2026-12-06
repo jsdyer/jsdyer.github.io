@@ -1,4 +1,4 @@
-"""Build the unlisted updates archive, RSS feeds and V2 headlines offline."""
+"""Build the public news archive, RSS feeds and both homepage selections offline."""
 from datetime import datetime
 from email.utils import format_datetime, parsedate_to_datetime
 from html import escape
@@ -75,6 +75,31 @@ def link(row, relative=False):
     return f'<a href="{escape(href)}">{escape(row["title"])}</a>'
 
 
+def latest_notes(root):
+    notes = [row for row in entries(root) if row["kind"] == "Field Note"]
+    return "\n".join(f'<article><p class="category">{stamp(row)}</p>'
+                     f'<h3>{link(row, relative=True)}</h3><p>{escape(row["summary"])}</p></article>'
+                     for row in notes[:2])
+
+
+def newest_timestamp(feed):
+    date = ET.parse(feed).findtext("channel/pubDate")
+    return parsedate_to_datetime(date).isoformat() if date else None
+
+
+def archive_schema(rows):
+    schema = {"@context": "https://schema.org", "@type": "CollectionPage",
+              "name": "What’s new on CoolCode", "url": NEWS, "inLanguage": "en-CA",
+              "isPartOf": {"@id": ORIGIN + "/#website"},
+              "mainEntity": {"@type": "ItemList", "numberOfItems": len(rows),
+                             "itemListElement": [
+                                 {"@type": "ListItem", "position": i, "url": row["url"], "name": row["title"]}
+                                 for i, row in enumerate(rows, 1)]}}
+    if rows:
+        schema["dateModified"] = rows[0]["date"].isoformat()
+    return json.dumps(schema, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
 def write_news_preview(stage, root):
     rows = entries(root)
     folder = stage / "v2/news"
@@ -84,13 +109,20 @@ def write_news_preview(stage, root):
     write_feed(folder, "releases.xml", "CoolCode site updates",
                "New tools, features and collections on CoolCode.",
                [row for row in rows if row["kind"] == "Update"])
+    from mark_registry import sources
+    marks = sources(root)
     cards = []
     for row in rows:
         kind = row["kind"]
+        slug = urlsplit(row["url"]).path.split("/")[1]
+        group = {"field-notes": "field-note", "facts": "fact", "topics": "topic"}.get(slug, "site")
+        mark = f'data-tool-id="{slug}"' if slug in marks else f'data-finder-kind="{group}"'
         cards.append(f'<article id="{escape(row["key"])}" data-kind="{kind}">'
-                     f'<div class="news-meta">{stamp(row)}<span>{kind}</span></div>'
+                     f'<div class="news-meta"><i class="dir-mark" {mark} aria-hidden="true"></i>'
+                     f'<div>{stamp(row)}<span>{kind}</span></div></div>'
                      f'<div><h3>{link(row, relative=True)}</h3><p>{escape(row["summary"])}</p></div></article>')
     page = (root / "templates/news-preview.html").read_text().replace("{{NEWS_ITEMS}}", "\n".join(cards))
+    page = page.replace("{{NEWS_SCHEMA}}", archive_schema(rows))
     (folder / "index.html").write_text(page)
     headlines = "".join(f'<li>{stamp(row)} {link(row, relative=True)}</li>' for row in rows[:3])
     return f'<ul class="news-headlines">{headlines}</ul>'

@@ -20,18 +20,24 @@ button[aria-pressed=true], button:hover { background:var(--ink); color:var(--pap
 .news-tools { justify-content:space-between }
 #news-count { font-size:.9rem; color:var(--muted); margin:.4rem 0 1rem }
 article { display:grid; grid-template-columns:minmax(9rem,20%) minmax(0,1fr); gap:1.4rem; padding:1.5rem 0; border-top:1px solid var(--rule); break-inside:avoid }
+.news-meta { display:flex; align-items:flex-start; gap:.72rem }
+.news-meta .dir-mark { flex:0 0 2.35rem; height:2.35rem }
+#news-search { display:flex; flex-wrap:wrap; gap:.6rem; align-items:center; margin:1.2rem 0 .5rem }
+#news-search label { font-weight:650 }
+#news-query { min-width:0; flex:1 1 16rem; padding:.65rem; font:inherit; border:1px solid var(--muted); border-radius:.35rem; color:var(--ink); background:var(--paper) }
 .news-meta span { display:block; margin-top:.38rem; color:var(--ink) }
 article h3 { font-size:1.26rem; letter-spacing:-.015em; line-height:1.3 }
 article p { max-width:70ch; margin-top:.5rem; color:var(--muted) }
 @media(max-width:760px){
   .news-lead, article { grid-template-columns:minmax(0,1fr) }
   article { gap:.48rem; padding:1.15rem 0 }
+  .news-meta { align-items:center }
   .news-meta span { display:inline; margin-left:1rem }
   .mast { flex-wrap:wrap; padding-block:.8rem }
   .mast nav { flex-wrap:wrap }
 }
 @media print {
-  .mast, button, #subscribe, #news-filters, #copy-status, footer { display:none!important }
+  .mast, button, #news-search, #subscribe, #news-filters, #copy-status, footer { display:none!important }
   .news-lead { display:block; padding:.4rem 0 }
   h1 { font-size:2rem }
   article { padding:.65rem 0 }

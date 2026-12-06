@@ -12,7 +12,7 @@ TOPICS = {
     "Space, weather and the ground": "felt fire-perimeters fireballs flybys forecast gravitational-waves impact-structures orion snow sunlight",
     "Maps and movement": "airports aviation-reports border-waits bridges buses flight-decisions harbour lightkeepers postmarks road-reports toronto-maps transit-timing winterroads wrecks",
     "How statistics work": "ages canada-ca homepage-requests virus-peaks",
-    "Nature and local history": "beach-stations fountains fungi grain herring lakes langley museums names parks publicart salmon species-ranges",
+    "Nature and local history": "heritage-photos beach-stations fountains fungi grain herring lakes langley museums names parks publicart salmon species-ranges",
 }
 GROUPS = {slug: group for group, slugs in TOPICS.items() for slug in slugs.split()}
 MODELS = {
@@ -78,7 +78,7 @@ TOOL_SUBJECTS = {
     "Space, weather and the ground": "cratershelf quakeecho satpasses weatherarchive planetpapers nightfinder",
     "Maps and movement": "pipepulse depotfinder terminalpulse borderpulse sameflight bridgeledger lastrefill dockdiary roadpulse trailglass strangeskies",
     "How statistics work": "respiratoryseasons violationsheet archive-shelf",
-    "Nature and local history": "beachsheet pollutantledger saraatlas spillledger toxic-ground salmonlines campcalendar shopfrontdiary oldnews-oddities halifaxtimelens",
+    "Nature and local history": "forgottenplaces beachsheet pollutantledger saraatlas spillledger toxic-ground salmonlines campcalendar shopfrontdiary oldnews-oddities halifaxtimelens",
 }
 
 

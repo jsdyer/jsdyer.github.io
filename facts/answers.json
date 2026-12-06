@@ -2893,5 +2893,133 @@
       "passenger trains"
     ],
     "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "cape-spear-two-lighthouses",
+    "title": "Why are there two lighthouses at Cape Spear?",
+    "group": "Nature and local history",
+    "tools": [
+      "forgottenplaces",
+      "lightkeeper"
+    ],
+    "answer": [
+      "The light moved and the original building stayed. In 1955 crews transferred the optical equipment from the old Cape Spear lighthouse to a new tower nearby.",
+      "The first building dates to 1835. Its light began operating in 1836. The building also housed the keeper’s family. Parks Canada later restored its appearance to show visitors what life there looked like in the early years.",
+      "The photograph and the light list answer different questions. Use Forgotten Places to identify the old building. Then open Lightkeeper and look for entry 507, Cape Spear Light Station and Fog Signal. A single listing can describe the signal at a headland with more than one historic structure."
+    ],
+    "sources": [
+      [
+        "Parks Canada · The historic lighthouse and its lenses",
+        "https://parks.canada.ca/lhn-nhs/nl/spear/cult/pha-lig"
+      ],
+      [
+        "Canadian Register of Historic Places · Cape Spear Lighthouse",
+        "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7404"
+      ]
+    ],
+    "explore": [
+      [
+        "See the original building",
+        "/forgottenplaces/postcards/cape-spear/"
+      ],
+      [
+        "Find Cape Spear in the light list",
+        "/lightkeeper/#light=nl-507"
+      ]
+    ],
+    "aliases": [
+      "Newfoundland",
+      "St. John’s",
+      "keeper’s house",
+      "old tower",
+      "lighthouse lens"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "train-reliability",
+    "title": "Does 98% train reliability mean my train will arrive on time?",
+    "group": "Maps and movement",
+    "tools": [
+      "committeereceipt"
+    ],
+    "answer": [
+      "You need a separate punctuality figure to answer that. At a March 11, 2026 House committee hearing, VIA Rail’s Mathieu Paquette described 98% reliability for the Venture fleet while trains were en route.",
+      "Imagine a train that leaves the yard in good working order, makes the entire trip without a mechanical fault, then arrives late after waiting for the track to clear. The equipment worked throughout. The passenger still missed a connection.",
+      "To check a claim about your trip, ask which trains the railway counted, how it handled cancellations, how many minutes qualify as late and what dates the figure covers. The quoted reply gives no precise reporting window or arrival threshold."
+    ],
+    "sources": [
+      [
+        "House of Commons transport committee · VIA Rail evidence, March 11, 2026",
+        "https://www.ourcommons.ca/DocumentViewer/en/45-1/TRAN/meeting-25/evidence#Int-13398965"
+      ]
+    ],
+    "explore": [
+      [
+        "Read the exchange on Venture reliability",
+        "/committeereceipt/exchanges/train-reliability/"
+      ],
+      [
+        "What tracks does VIA own?",
+        "/committeereceipt/exchanges/via-track/"
+      ]
+    ],
+    "aliases": [
+      "VIA Rail",
+      "Venture fleet",
+      "train delays",
+      "on-time performance",
+      "cancellations"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "tender-delivery-region",
+    "title": "Why does a Canadian government tender list South Korea?",
+    "group": "Everyday records",
+    "tools": [
+      "bidwindow"
+    ],
+    "answer": [
+      "Canadian departments sometimes buy work overseas. In the December 6, 2026 CanadaBuys file, Agriculture and Agri-Food Canada wanted a pavilion for Seoul Food & Hotel 2027. The delivery region was South Korea.",
+      "The same notice gave “World” as its opportunity region. Those two fields can sit side by side. The first helps you find where the work is needed. The second describes the geographic scope of the opportunity. Read the solicitation for eligibility, delivery instructions and deadlines.",
+      "Try the opposite case in Bid Window. Parks Canada listed many delivery regions on one archaeology notice. One reference can therefore appear under several regions. Adding the region totals can count that notice repeatedly. If either example leaves the open file, search CanadaBuys for CSC-2627-0651 or 5P300-23-0054/A."
+    ],
+    "sources": [
+      [
+        "CanadaBuys · Seoul pavilion solicitation CSC-2627-0651",
+        "https://canadabuys.canada.ca/en/tender-opportunities?words=CSC-2627-0651"
+      ],
+      [
+        "CanadaBuys · Archaeology solicitation 5P300-23-0054/A",
+        "https://canadabuys.canada.ca/en/tender-opportunities?words=5P300-23-0054%2FA"
+      ],
+      [
+        "Public Services and Procurement Canada · Field dictionary (XML)",
+        "https://donnees-data.tpsgc-pwgsc.gc.ca/ba2/ac-cb/achatscanada-canadabuys-dd.xml"
+      ]
+    ],
+    "explore": [
+      [
+        "Look up the Seoul pavilion reference",
+        "/bidwindow/?ref=cb-997-38491588#matches"
+      ],
+      [
+        "Compare the archaeology delivery regions",
+        "/bidwindow/?ref=cb-6322-42499867#matches"
+      ],
+      [
+        "Browse delivery regions",
+        "/bidwindow/delivery-regions/"
+      ]
+    ],
+    "aliases": [
+      "CanadaBuys",
+      "federal procurement",
+      "delivery location",
+      "overseas contracts",
+      "international tenders"
+    ],
+    "reviewed": "December 6, 2026"
   }
 ]

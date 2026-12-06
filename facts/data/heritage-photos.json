@@ -1,0 +1,194 @@
+[
+  {
+    "id": "heritage-salmon",
+    "topic": "Canadian history in photographs",
+    "title": "What did Fort Langley send to Hawaii?",
+    "fact": "The Hudson’s Bay Company shipped salmon from Fort Langley to Hawaii. The Canadian Register of Historic Places calls the islands the Sandwich Islands.",
+    "method": "Open the designation and look for “Sandwich Islands” under heritage value. The register also mentions company forts as customers. The register also identifies an original log warehouse at the fort. The photograph alone cannot identify a shipment.",
+    "question": "Which food does the historic register say the Hudson’s Bay Company supplied to Hawaii from Fort Langley?",
+    "options": [
+      "Wheat",
+      "Salmon",
+      "Apples",
+      "Maple sugar"
+    ],
+    "answer": "Salmon",
+    "record": "https://coolcode.ca/forgottenplaces/postcards/fort-langley/",
+    "source": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7614",
+    "publisher": "Parks Canada · Canadian Register of Historic Places",
+    "snapshot": "Register and photograph reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/heritage-photos-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Shipping point",
+        "value": "Fort Langley, British Columbia"
+      },
+      {
+        "label": "Destination in the register",
+        "value": "Sandwich Islands (Hawaii)"
+      },
+      {
+        "label": "Photograph",
+        "value": "Xiao23, 2012",
+        "url": "https://commons.wikimedia.org/wiki/File:Ft._Langley_01.JPG"
+      }
+    ]
+  },
+  {
+    "id": "heritage-dredge",
+    "topic": "Canadian history in photographs",
+    "title": "How do you move a gold dredge to another creek?",
+    "fact": "When Yukon’s Dredge No. 4 ran out of profitable gravel in 1940, crews took it apart and installed its machinery in a new wooden hull on Bonanza Creek.",
+    "method": "Follow the machinery through the designation. Crews refurbished the major components and built a new hull and upper structure around them. The dredge mined Bonanza Creek from September 1941 until autumn 1958. It sank there in 1959.",
+    "question": "Which part of Yukon’s Dredge No. 4 did crews build anew on Bonanza Creek?",
+    "options": [
+      "Wooden hull",
+      "Bucket chain",
+      "Main drive machinery",
+      "Digging equipment"
+    ],
+    "answer": "Wooden hull",
+    "record": "https://coolcode.ca/forgottenplaces/postcards/yukon-dredge/",
+    "source": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=6280",
+    "publisher": "Parks Canada · Canadian Register of Historic Places",
+    "snapshot": "Register and photograph reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/heritage-photos-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "First site ceased paying",
+        "value": "1940"
+      },
+      {
+        "label": "Work on Bonanza Creek",
+        "value": "1941–1958"
+      },
+      {
+        "label": "Dredge sank",
+        "value": "1959"
+      },
+      {
+        "label": "Photograph",
+        "value": "Robert Reed, 2014",
+        "url": "https://commons.wikimedia.org/wiki/File:Dredge_No.4.jpg"
+      }
+    ]
+  },
+  {
+    "id": "heritage-barkerville",
+    "topic": "Canadian history in photographs",
+    "title": "Does this photograph show the first Barkerville or the rebuilt town?",
+    "fact": "Charles Gentile photographed Barkerville in 1865, three years before fire destroyed the B.C. gold rush town. Residents rebuilt on the ruins.",
+    "method": "Compare the photograph credit with the fire year in the historic designation. Subtracting 1865 from 1868 gives the gap in calendar years. When you look at the storefronts, you are looking at the first town. The register also describes a much later restoration.",
+    "question": "How many calendar years separate Charles Gentile’s 1865 Barkerville photograph and the fire that destroyed the town?",
+    "options": [
+      "1",
+      "3",
+      "13",
+      "30"
+    ],
+    "answer": "3",
+    "record": "https://coolcode.ca/forgottenplaces/postcards/barkerville/",
+    "source": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=14309",
+    "publisher": "Parks Canada · Canadian Register of Historic Places",
+    "snapshot": "Register and photograph reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/heritage-photos-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Photograph year",
+        "value": "1865"
+      },
+      {
+        "label": "Fire year",
+        "value": "1868"
+      },
+      {
+        "label": "Archive reference",
+        "value": "Library and Archives Canada C-088919"
+      },
+      {
+        "label": "Photograph",
+        "value": "Charles Gentile, 1865 · Library and Archives Canada, C-088919",
+        "url": "https://commons.wikimedia.org/wiki/File:Barnard_Express.jpg"
+      }
+    ]
+  },
+  {
+    "id": "heritage-spear",
+    "topic": "Canadian history in photographs",
+    "title": "What moved from the old Cape Spear lighthouse to the new tower?",
+    "fact": "At Cape Spear, Newfoundland, crews moved the old lighthouse’s optical system to a nearby tower in 1955. The original building dates to 1835.",
+    "method": "The Canadian Register dates the old light’s service from 1836 to 1955. Parks Canada describes the move of its lenses. That explains how the older building could survive on the headland after the light moved.",
+    "question": "When did the optical system move to a new light tower at Cape Spear?",
+    "options": [
+      "1835",
+      "1916",
+      "1930",
+      "1955"
+    ],
+    "answer": "1955",
+    "record": "https://coolcode.ca/forgottenplaces/postcards/cape-spear/",
+    "source": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7404",
+    "publisher": "Parks Canada · Canadian Register of Historic Places",
+    "snapshot": "Register and photograph reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/heritage-photos-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Original building",
+        "value": "1835"
+      },
+      {
+        "label": "Old light in service",
+        "value": "1836–1955"
+      },
+      {
+        "label": "Equipment transfer",
+        "value": "Parks Canada lighthouse history",
+        "url": "https://parks.canada.ca/lhn-nhs/nl/spear/cult/pha-lig"
+      },
+      {
+        "label": "Photograph",
+        "value": "Jcmurphy",
+        "url": "https://commons.wikimedia.org/wiki/File:Originalcapespear.jpg"
+      }
+    ]
+  },
+  {
+    "id": "heritage-pier",
+    "topic": "Canadian history in photographs",
+    "title": "Would two generations arriving at Pier 21 have seen the same building?",
+    "fact": "A 1944 fire destroyed much of Halifax’s Pier 21. The rebuilt immigration facilities continued receiving arrivals until 1971.",
+    "method": "Read the construction history alongside the waterfront photograph. A traveller arriving before the fire and a postwar arrival could both say they came through Pier 21 while remembering different interiors. The later photograph shows the complex after its immigration role ended.",
+    "question": "What happened to much of Halifax’s Pier 21 in 1944?",
+    "options": [
+      "A fire destroyed it",
+      "It became a museum",
+      "It closed permanently",
+      "Crews moved it inland"
+    ],
+    "answer": "A fire destroyed it",
+    "record": "https://coolcode.ca/forgottenplaces/postcards/pier-21/",
+    "source": "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=7648",
+    "publisher": "Parks Canada · Canadian Register of Historic Places",
+    "snapshot": "Register and photograph reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/heritage-photos-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Pier opened",
+        "value": "1928"
+      },
+      {
+        "label": "Fire and rebuilding",
+        "value": "1944"
+      },
+      {
+        "label": "Immigration facility closed",
+        "value": "1971"
+      },
+      {
+        "label": "Photograph",
+        "value": "Letterofmarque, 2014",
+        "url": "https://commons.wikimedia.org/wiki/File:Pier21now.JPG"
+      }
+    ]
+  }
+]

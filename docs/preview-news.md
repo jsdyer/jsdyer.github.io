@@ -1,6 +1,6 @@
-# Editing V2 news and RSS
+# Editing Site News and RSS
 
-The [preview bulletin](https://coolcode.ca/v2/news/) and its three latest homepage
+The [public, searchable news archive](https://coolcode.ca/v2/news/) and its three latest homepage
 headlines are built from two sources.
 
 * Add product announcements to [data/preview-news.json](../data/preview-news.json).
@@ -29,7 +29,6 @@ Open `/v2/news/` locally. Check the latest dates, destinations and both generate
 XML files under `dist/v2/news/`. Subscription links use the live domain so a
 reader can fetch them from another device.
 
-Publish source changes through the regular catalogue Pages workflow. Keep
-preview links inside V2 while testing. Anyone with a feed URL can read it.
+Publish source changes through the regular catalogue Pages workflow. The archive is in the sitemap and site finder. Its /v2/news/ address stays stable for readers. The original homepage at /v1/ also picks up the two most recent Field Notes automatically.
 If the page moves, preserve both subscription URLs or redirect them to the
 new feeds, and keep item identifiers stable.

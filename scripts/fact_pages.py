@@ -11,6 +11,9 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "committee-hearings": "What did MPs hear about plugging in cruise ships, second-hand IKEA furniture, VIA Rail reliability, a week of email and a $10 internet offer? Check each reply in the transcript.",
+    "heritage-photos": "Read five photographs alongside Canadian historic designations. Trace salmon from Fort Langley to Hawaii, find a town before a fire and see what moved between two lighthouses.",
+    "tender-notices": "Explore a horse-drawn carriage for Ottawa, a Canadian pavilion for Seoul and six notices with closing dates in 2100 in the December 6, 2026 CanadaBuys file.",
     "transit-timing": "Compare a bus timetable, a changing prediction and a nearby GPS sighting. Five saved visits in Halifax Regional Municipality and Langley show why those times can differ.",
     "inspections": "Can a restaurant pass with findings? Follow Toronto’s next dated result, read both columns in Surrey and see how much time can pass before a Québec conviction appears online.",
     "party-contributions": "Find out why one federal party contribution row holds millions of dollars, compare provinces and see what changed after review of Canada’s 2023 annual returns.",
@@ -109,7 +112,7 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 # Put this edition first on the library page. Every subject stays in the directory.
-SPOTLIGHT = ("lightkeepers", "transit-timing", "inspections", "offshore", "party-contributions", "storm-internet", "flybys", "atip-requests")
+SPOTLIGHT = ("heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
 TOPIC_STARTERS = {
     "lightkeepers": "keepers-work",
     "transit-timing": "transit-timing-bridge",

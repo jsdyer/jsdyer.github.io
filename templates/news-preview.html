@@ -3,9 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
+  <link rel="canonical" href="https://coolcode.ca/v2/news/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="What’s new on CoolCode">
+  <meta property="og:description" content="Explore new Canadian data tools, interactive maps and Field Notes. Search the archive or follow updates by RSS.">
+  <meta property="og:url" content="https://coolcode.ca/v2/news/">
+  <meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{{NEWS_SCHEMA}}</script>
+  <link rel="stylesheet" href="/assets/catalogue-marks.css">
   <meta name="referrer" content="no-referrer">
-  <title>What’s new · CoolCode.ca preview</title>
+  <title>New Canadian data tools and Field Notes · CoolCode.ca</title>
   <meta name="description" content="Follow new CoolCode tools, site updates and Field Notes. Subscribe to everything or choose a smaller RSS feed.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="CoolCode updates and Field Notes" href="https://coolcode.ca/v2/news/feed.xml">
@@ -20,12 +28,12 @@
 <div class="frame">
   <header class="mast">
     <a class="brand" href="/"><span class="shell-mark" aria-hidden="true">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-    <nav aria-label="Main"><a href="/">Home</a><a href="../latest/">Latest in the data</a><a href="/field-notes/">Field Notes</a><a href="#subscribe">RSS feeds</a></nav>
+    <nav aria-label="Main"><a href="/">Home</a><a href="../latest/">Latest in the data</a><a href="/field-notes/">Field Notes</a><a href="/facts/">Facts</a><a href="/updates/">Tool dates</a><a href="#subscribe">RSS feeds</a></nav>
   </header>
   <main id="main">
     <div class="news-lead">
       <div>
-        <p class="news-kicker">The CoolCode bulletin · Unlisted preview</p>
+        <p class="news-kicker">The CoolCode bulletin</p>
         <h1>What’s <em>new?</em></h1>
         <p>Catch up on new tools and changes around the site. Field Notes take one question and walk you through the records behind the answer.</p>
       </div>
@@ -42,13 +50,18 @@
       </aside>
     </div>
     <section aria-labelledby="archive-title">
-      <div class="news-tools"><h2 id="archive-title">From the archive</h2>
+      <div class="news-tools"><h2 id="archive-title">News and Field Notes</h2>
         <div id="news-filters" role="group" aria-label="Show entries" hidden>
           <button type="button" data-kind="" aria-pressed="true">All</button>
           <button type="button" data-kind="Update" aria-pressed="false">Site updates</button>
           <button type="button" data-kind="Field Note" aria-pressed="false">Field Notes</button>
         </div>
       </div>
+      <form id="news-search" role="search" hidden>
+        <label for="news-query">Search the archive</label>
+        <input id="news-query" type="search" placeholder="Try Halifax, fossils or broadband" autocomplete="off">
+        <button type="reset">Show everything</button>
+      </form>
       <p id="news-count" role="status"></p>
       {{NEWS_ITEMS}}
     </section>

@@ -242,6 +242,11 @@ def write_index(stage, root, tools):
                 add("/about/#counting", "What counts as a CoolCode pageview?", "About CoolCode",
                     aliases=["what counts as a pageview", "page views", "visitor statistics"], kind="site")
 
+    if (stage / "v2/news/index.html").is_file():
+        add("/v2/news/", "Site News and Field Notes", "CoolCode",
+            "Search announcements, new tools and stories, or subscribe to RSS feeds.",
+            aliases=["what’s new", "site news", "RSS feeds", "latest releases", "new tools"], kind="site")
+
     for row in pages.values():
         href, title, group, aliases, tags, details = row[:6]
         row[3] = list(dict.fromkeys(x for x in aliases if x and x != title))

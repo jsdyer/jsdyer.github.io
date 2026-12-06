@@ -1,0 +1,195 @@
+{
+  "reviewed": "2026-12-06",
+  "revision": "https://github.com/jsdyer/bidwindow/blob/0a25d5e2fa361ca904f8e207e1b16c586e250516/snapshots/open.json.gz",
+  "sha256": "db098160cdd8a6dfb7329786e73e1db895cdfaaf9e772796600f01720ba53d9f",
+  "publisher": "CanadaBuys · Open Government Licence – Canada",
+  "licence": "https://open.canada.ca/en/open-government-licence-canada",
+  "source": "https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv",
+  "csv_sha256": "df30961365d318d081aee2be5962ad104966d4749616d85fe55e771fc7f145a7",
+  "modified": "2026-12-06T11:20:19Z",
+  "time_zone": "UTC−05:00 for notice closing times",
+  "closing_years": {
+    "2023": 1,
+    "2025": 33,
+    "2026": 573,
+    "2027": 225,
+    "2028": 31,
+    "2029": 62,
+    "2030": 14,
+    "2031": 12,
+    "2032": 3,
+    "2033": 2,
+    "2035": 1,
+    "2036": 2,
+    "2040": 4,
+    "2046": 1,
+    "2050": 2,
+    "2065": 2,
+    "2074": 1,
+    "2076": 1,
+    "2100": 6
+  },
+  "notices": [
+    {
+      "ref": "PW-23-01027079",
+      "sol": "5P420-20-0315/B",
+      "title": "Parks Canada Agency Supply Arrangement - Extraction, Air Separation, Stratification and Propagation of Whitebark and Limber Pine Seeds, Mountain Parks Region",
+      "buyer": "Parks Canada",
+      "type": "Request for Supply Arrangement",
+      "delivery": [
+        "British Columbia",
+        "Alberta"
+      ],
+      "opportunity": [
+        "Canada"
+      ],
+      "published": "2023-02-22",
+      "closed": "2100-03-31T16:00:00"
+    },
+    {
+      "ref": "SSC-22-00020507:T",
+      "sol": "BPM016120/20507",
+      "title": "Local Internet Access Services RFSA",
+      "buyer": "Shared Services Canada",
+      "type": "Request for Supply Arrangement",
+      "delivery": [
+        "Canada"
+      ],
+      "opportunity": [
+        "Canada"
+      ],
+      "published": "2022-10-21",
+      "closed": "2065-04-27T07:00:00"
+    },
+    {
+      "ref": "SSC-26-00035398:T",
+      "sol": "BPM014160/35398",
+      "title": "Local Internet Access Services (LIAS)",
+      "buyer": "Shared Services Canada",
+      "type": "Request for Supply Arrangement",
+      "delivery": [
+        "Canada"
+      ],
+      "opportunity": [
+        "Canada"
+      ],
+      "published": "",
+      "closed": "2065-04-27T09:15:00"
+    },
+    {
+      "ref": "WS4056891315-Doc4350987522",
+      "sol": "WS4056891315",
+      "title": "Summary of RFI Electronic Traveller Health Informationtion (eTHI)",
+      "buyer": "Department of Public Works and Government Services (PSPC)",
+      "type": "Request for Information",
+      "delivery": [
+        "National Capital Region (NCR)"
+      ],
+      "opportunity": [],
+      "published": "2023-12-14",
+      "closed": "2100-12-14T09:00:00"
+    },
+    {
+      "ref": "WS5967400952-Doc5967443537",
+      "sol": "WS5967400952",
+      "title": "Two-horse Landau Carriage",
+      "buyer": "Department of Public Works and Government Services (PSPC)",
+      "type": "Request for Proposal",
+      "delivery": [
+        "Ottawa"
+      ],
+      "opportunity": [],
+      "published": "2026-11-25",
+      "closed": "2026-12-14T14:00:00"
+    },
+    {
+      "ref": "cb-113-62180206",
+      "sol": "21120-22-3929935",
+      "title": "Inmate Purchasing Plan",
+      "buyer": "Correctional Service of Canada (CSC)",
+      "type": "Advance Contract Award Notice",
+      "delivery": [
+        "Canada"
+      ],
+      "opportunity": [
+        "Canada"
+      ],
+      "published": "2024-06-28",
+      "closed": "2100-12-31T13:00:00"
+    },
+    {
+      "ref": "cb-4734-12859618",
+      "sol": "369/B",
+      "title": "Ongoing Opportunity to Qualify - Audit and Related Services",
+      "buyer": "Office of the Auditor General (OAG)",
+      "type": "Request for Supply Arrangement",
+      "delivery": [
+        "Canada"
+      ],
+      "opportunity": [
+        "Canada"
+      ],
+      "published": "2023-04-12",
+      "closed": "2100-01-01T14:00:00"
+    },
+    {
+      "ref": "cb-547-88511891",
+      "sol": "369/B-001",
+      "title": "Summary of Supplier Engagement - SA 369",
+      "buyer": "Office of the Auditor General (OAG)",
+      "type": "",
+      "delivery": [
+        "Canada"
+      ],
+      "opportunity": [
+        "Canada"
+      ],
+      "published": "2025-07-25",
+      "closed": "2100-01-01T14:00:00"
+    },
+    {
+      "ref": "cb-6322-42499867",
+      "sol": "5P300-23-0054/A",
+      "title": "Terrestrial Archaeology Services – Supply Arrangement",
+      "buyer": "Parks Canada",
+      "type": "Request for Supply Arrangement",
+      "delivery": [
+        "National Capital Region (NCR)",
+        "Nova Scotia",
+        "Manitoba",
+        "Alberta",
+        "Newfoundland and Labrador",
+        "Canada",
+        "New Brunswick",
+        "Ontario (except NCR)",
+        "Saskatchewan",
+        "Yukon",
+        "British Columbia",
+        "Indigenous Lands",
+        "Northwest Territories",
+        "Prince Edward Island",
+        "Quebec (except NCR)"
+      ],
+      "opportunity": [
+        "World"
+      ],
+      "published": "2023-06-09",
+      "closed": "2100-12-13T14:00:00"
+    },
+    {
+      "ref": "cb-997-38491588",
+      "sol": "CSC-2627-0651",
+      "title": "Pavilion Design and Fabrication Services - at Seoul Food & Hotel 2027",
+      "buyer": "Department of Agriculture and Agri-Food (AAFC)",
+      "type": "Request for Proposal",
+      "delivery": [
+        "South Korea"
+      ],
+      "opportunity": [
+        "World"
+      ],
+      "published": "2026-12-02",
+      "closed": "2026-12-22T14:00:00"
+    }
+  ]
+}

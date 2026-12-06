@@ -154,7 +154,11 @@
         "tool": "spectrumatlas",
         "example": "examples/montreal/",
         "label": "Can a rooftop be a cell site?",
-        "help": "Look at Montréal radio filings by structure and provider. Open a location to check the licence holder and technology."
+        "help": "Look at Montréal radio filings by structure and provider. Open a location to check the licence holder and technology.",
+        "field_note": {
+          "slug": "langley-cell-sites-and-coverage",
+          "label": "Follow 147 radio filings at one Langley street address"
+        }
       },
       {
         "tool": "govtrackercensus",
@@ -628,7 +632,11 @@
         "tool": "spectrumatlas",
         "example": "examples/langley/",
         "label": "How many radio locations around Langley are towers?",
-        "help": "Separate purpose-built towers from poles and buildings. Several radio records can share a coordinate."
+        "help": "Separate purpose-built towers from poles and buildings. Several radio records can share a coordinate.",
+        "field_note": {
+          "slug": "langley-cell-sites-and-coverage",
+          "label": "Follow 147 radio filings at one Langley street address"
+        }
       },
       {
         "tool": "violationsheet",
@@ -1538,6 +1546,16 @@
         "label": "What does a beach reading of 54 mean?",
         "help": "Compare five stations at Campbell Point on the same day. Check the indicator and units, then follow the local swimming notices for current conditions.",
         "example": "results/reading-beach-samples/"
+      },
+      {
+        "tool": "trawldeck",
+        "example": "results/squid-2017/",
+        "label": "How can a research net catch a fraction of a squid?",
+        "help": "Open the July 2017 tow log. Use the distance the crew travelled to see why a count can have decimal places.",
+        "field_note": {
+          "slug": "scotian-shelf-survey-catches",
+          "label": "Change the tow distance and recalculate the catch"
+        }
       },
       {
         "tool": "lightkeeper",

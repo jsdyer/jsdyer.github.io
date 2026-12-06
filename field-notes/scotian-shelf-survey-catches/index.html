@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How did a research trawl count 8,821.721 squid? · CoolCode</title>
+  <meta name="description" content="A 20-minute tow off Nova Scotia shows more than a tonne of squid in the survey table. Change the tow distance to see why both the weight and the count need context.">
+  <link rel="canonical" href="https://coolcode.ca/field-notes/scotian-shelf-survey-catches/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="../feed.xml">
+  <link rel="stylesheet" href="../notes.css">
+  <link rel="stylesheet" href="../worked-comparisons.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CoolCode">
+  <meta property="og:title" content="How did a research trawl count 8,821.721 squid?">
+  <meta property="og:description" content="A 20-minute tow off Nova Scotia shows more than a tonne of squid in the survey table. Change the tow distance to see why both the weight and the count need context.">
+  <meta property="og:url" content="https://coolcode.ca/field-notes/scotian-shelf-survey-catches/">
+  <meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
+  <meta property="article:published_time" content="2026-12-06T16:48:00-07:00">
+  <meta property="article:modified_time" content="2026-12-06T16:48:00-07:00">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "How did a research trawl count 8,821.721 squid?", "description": "A 20-minute tow off Nova Scotia shows more than a tonne of squid in the survey table. Change the tow distance to see why both the weight and the count need context.", "inLanguage": "en-CA", "datePublished": "2026-12-06T16:48:00-07:00", "dateModified": "2026-12-06T16:48:00-07:00", "mainEntityOfPage": "https://coolcode.ca/field-notes/scotian-shelf-survey-catches/", "author": {"@type": "Person", "@id": "https://coolcode.ca/about/#jeffrey-dyer", "name": "Jeffrey Dyer", "url": "https://coolcode.ca/about/"}, "publisher": {"@type": "Organization", "name": "CoolCode.ca", "url": "https://coolcode.ca/"}, "keywords": ["Scotian Shelf", "short-fin squid", "DFO summer survey", "standard tow distance", "Illex illecebrosus"], "citation": ["https://open.canada.ca/data/en/dataset/1366e1f1-e2c8-4905-89ae-e10f1be0a164", "https://waves-vagues.dfo-mpo.gc.ca/Library/75575.pdf#page=4", "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41332106.pdf#page=3"]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead"><div class="mast-inner">
+  <a class="wordmark" href="/">CoolCode.ca</a>
+  <nav aria-label="Site"><a href="../">Field Notes</a><a href="/#directory">Tool directory</a></nav>
+</div></header>
+<main class="wrap" id="main"><article>
+<header class="article-head">
+  <a href="../">Field Notes</a> · Atlantic fisheries
+  <h1>How did a research trawl count 8,821.721 squid?</h1>
+  By Jeffrey Dyer · <time datetime="2026-12-06">6 December 2026</time>
+</header>
+<div class="article-grid">
+<div class="prose">
+<p>On July 16, 2017, a research crew towed a net for 20 minutes off southwestern Nova Scotia. The water was nearly 19 °C at the surface and about 12.6 °C at the bottom. The <a href="/trawldeck/results/squid-2017/">catch table for set 116</a> includes silver hake, haddock and lobster. Then there is the puzzle in the top row. Fisheries and Oceans Canada reports <strong>8,821.721 short-fin squid</strong> weighing <strong>1,009.635 kg</strong>.</p>
+<p>What could the last three decimal places possibly mean? A clue sits in a different file, in the field that records how far the ship travelled with the net down.</p>
+<h2>A shorter tow gets a bigger multiplier</h2>
+<p>The crew used a Western IIA trawl. For this gear, <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41332106.pdf#page=3">DFO describes a standard tow</a> of 30 minutes at 3.5 knots. That covers 1.75 nautical miles. Set 116 covered just <strong>1.22 nautical miles</strong>.</p>
+<p>To compare hauls over a common distance, one <a href="https://waves-vagues.dfo-mpo.gc.ca/Library/75575.pdf#page=4">DFO survey method</a> multiplies the catch by the standard distance divided by the actual distance. Here that factor is 1.75 ÷ 1.22, or about 1.434. Even a whole number of squid can acquire a decimal that way.</p>
+<figure class="worked">
+  <figcaption><strong>Try the same catch rate over a different distance</strong><br>Assume the net collects squid at a steady rate. The two distances below give very different answers.</figcaption>
+  <p><strong>1.22 nautical miles</strong> · About 6,150 squid and 703.86 kg, reconstructed by reversing the distance adjustment.</p>
+  <p><strong>1.75 nautical miles</strong> · 8,821.721 squid and 1,009.635 kg, the values in the published row rounded to three decimals.</p>
+  <div id="tow-demo" hidden>
+    <label for="miles">Modelled distance in nautical miles</label>
+    <input type="range" id="miles" min="0.50" max="2.50" step="0.01" value="1.22">
+    <output for="miles" id="estimate"></output>
+    <button type="button" data-distance="1.22">Try 1.22 miles</button>
+    <button type="button" data-distance="1.75">Try 1.75 miles</button>
+  </div>
+  <small>This calculation assumes the same gear and catch rate all along the tow. A patch of squid could easily break that assumption.</small>
+</figure>
+<script defer src="distance.js"></script>
+<p>Reversing the calculation with the full precision of the file gives almost exactly 6,150. It also brings the weight below a tonne. Both numbers fit the distance adjustment. The archive gives no separate deck tally for this row, so we cannot confirm how many squid the crew physically counted, whether they estimated some of the catch, or every adjustment that went into the published figures.</p>
+<h2>Was this a typical summer catch?</h2>
+<p>Far from it. In <a href="/trawldeck/?year=2017&amp;taxon=4511&amp;tow=NED2017020-116#explore">the 2017 short-fin squid records</a>, 162 of 208 archived tows have a positive entry. Sort the reported squid weights for those 162 tows. The middle pair average just <strong>2.37 kg</strong>. Set 116 is the largest. Even the <a href="/trawldeck/?year=2017&amp;taxon=4511&amp;tow=NED2017020-8#explore">next largest, set 8 on June 29</a>, comes in at about 279.48 kg.</p>
+<p>Try selecting another summer in Trawl Deck. Compare the share of tows with a squid entry before looking at the largest dot. The share tells you how often squid appear in the sampled tows. One unusually large entry can dominate a weight comparison while changing that count by just one. Estimating the whole population would also require accounting for where and how the crews sampled.</p>
+<details><summary>Find the original tow and repeat the calculation</summary>
+<p>Download the CSV archive from the <a href="https://open.canada.ca/data/en/dataset/1366e1f1-e2c8-4905-89ae-e10f1be0a164">Maritimes Summer Research Vessel Survey</a>. In the 2023 archive used here, open the file ending in <code>GSINF.csv</code>. Match mission <code>NED2017020</code> and set number <code>116</code>. Read the distance in <code>DIST</code>.</p>
+<p>In <code>GSCAT.csv</code>, match both identifiers and species code <code>4511</code> for <i>Illex illecebrosus</i>. Multiply the published count (<code>TOTNO</code>) and weight (<code>TOTWGT</code>) separately by 1.22 ÷ 1.75. For the summer comparison, join on both mission and set, keep the 2017 tows and use the published weights as supplied.</p></details>
+</div>
+<aside class="source"><h2>Follow the records</h2><ul>
+<li><a href="/trawldeck/?year=2017&amp;taxon=4511&amp;tow=NED2017020-116#explore">Map the 2017 squid tows</a></li>
+<li><a href="/trawldeck/results/squid-2017/">Read all of set 116</a></li>
+<li><a href="/trawldeck/?year=2017&amp;taxon=4511&amp;tow=NED2017020-8#explore">Compare the second-largest entry</a></li>
+<li><a href="https://open.canada.ca/data/en/dataset/1366e1f1-e2c8-4905-89ae-e10f1be0a164">DFO survey files and dictionary</a></li>
+<li><a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41332106.pdf#page=3">DFO on the Western IIA trawl (PDF)</a></li>
+<li><a href="https://waves-vagues.dfo-mpo.gc.ca/Library/75575.pdf#page=4">DFO distance calculation (PDF)</a></li>
+<li><a href="/trawldeck/results/cod-and-lobster/">Compare cod and lobster</a></li>
+</ul></aside>
+</div>
+</article></main>
+<footer><div class="foot-inner"><a href="/">CoolCode.ca</a><a href="../">More Field Notes</a><a href="../feed.xml">RSS feed</a></div></footer>
+</body></html>

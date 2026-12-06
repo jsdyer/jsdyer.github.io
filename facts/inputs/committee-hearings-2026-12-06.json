@@ -1,0 +1,47 @@
+{
+  "reviewed": "2026-12-06",
+  "revision": "https://github.com/jsdyer/committeereceipt/blob/1301d416a76a4aa7a5627f54ad4b8341b17d791f/web/receipts.json",
+  "sha256": "d0fbde0278f22723168841f24895ee98dd2eb71f9f6620956b992768f7db68d9",
+  "exchanges": [
+    {
+      "id": "week-of-email",
+      "hearing": "2026-11-02",
+      "organization": "Information Commissioner of Canada",
+      "answer": "Maynard said even a request for a week of email can involve 15,000 pages. Staff must review them. She also described hiring and training difficulties and said her office had already received 5,000 complaints that year.",
+      "period": "The page count illustrates one possible workload. The complaint count covers the office up to the hearing.",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/ETHI/meeting-56/evidence#Int-13670416"
+    },
+    {
+      "id": "ikea-buyback",
+      "hearing": "2026-11-17",
+      "organization": "IKEA Canada",
+      "answer": "Fuchs clarified that the 15,000 figure counted items IKEA took back and sold to other customers. He described affordability and waste benefits. This reply gave no measure of loyalty or lost new-product sales.",
+      "period": "The preceding year as described by the witness. The count measures items and cannot establish the number of distinct shoppers.",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/FINA/meeting-59/evidence#Int-13697779"
+    },
+    {
+      "id": "train-reliability",
+      "hearing": "2026-03-11",
+      "organization": "VIA Rail Canada",
+      "answer": "Mathieu Paquette acknowledged reliability concerns and cited 98% reliability while trains were en route. That figure cannot tell us what share of the fleet was available to depart. He referred the technical follow-up to a colleague.",
+      "period": "Venture fleet testimony at the hearing. The reply gave no exact observation window for the percentage.",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/TRAN/meeting-25/evidence#Int-13398965"
+    },
+    {
+      "id": "cruise-shore-power",
+      "hearing": "2026-03-11",
+      "organization": "Cruise Lines International Association",
+      "answer": "Barry Penner said cruise lines consider both availability and price. He estimated that about 80% of ocean-going cruise ships could connect but only around 3% of ports worldwide could supply the power.",
+      "period": "Two different populations at the hearing. Neither percentage measures how often a ship actually plugs in at a Canadian port.",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/45-1/TRAN/meeting-25/evidence#Int-13400545"
+    },
+    {
+      "id": "ten-dollar-internet",
+      "hearing": "2021-02-23",
+      "organization": "Vidéotron",
+      "answer": "Jean-François Pruneau said it did. He described a $10 offer with a speed of 10 megabits per second and a data allowance of 100 gigabytes.",
+      "period": "A targeted offer described in 2021. This exchange establishes neither current availability nor eligibility.",
+      "transcript": "https://www.ourcommons.ca/DocumentViewer/en/43-2/INDU/meeting-19/evidence#Int-11149103"
+    }
+  ]
+}

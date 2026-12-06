@@ -77,6 +77,16 @@ class FactPagesTest(unittest.TestCase):
                 self.selection.write_text(json.dumps(ids))
                 discovery_feed(self.root, bank)
 
+    def test_december_records_keep_evidence_quiz_and_discovery_together(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, root / "facts/miners/december-records.py", "--check"], check=True)
+        selected = set(json.loads((root / "facts/discovery-ids.json").read_text()))
+        collections = read_collections(root)
+        for slug in ("committee-hearings", "heritage-photos", "tender-notices"):
+            self.assertEqual(len(collections[slug]), 5)
+            self.assertGreaterEqual(sum(row["id"] in selected for row in collections[slug]), 2)
+            self.assertEqual(sum("prompt" in row for row in collections[slug]), 1)
+
     def test_threshold_examples_reproduce_from_reviewed_inputs(self):
         root = Path(__file__).resolve().parents[1]
         subprocess.run([sys.executable, root / "facts/miners/fees.py", "--check"], check=True)

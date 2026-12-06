@@ -1,5 +1,131 @@
 [
   {
+    "id": "december-record-questions",
+    "published": "2026-12-06T16:51:00-07:00",
+    "title": "How many federal tenders list a closing date in 2100?",
+    "summary": "Try 15 new quiz questions drawn from tender notices, committee hearings and historic photographs. Start with the closing dates, then open the records behind the answer.",
+    "path": "/facts/tender-notices/#tender-century"
+  },
+  {
+    "id": "new-home",
+    "published": "2026-12-06T15:56:05-07:00",
+    "title": "The interactive homepage is live",
+    "summary": "Start with a question, switch the opening visual or search by topic. Each web tool now has its own icon in the directory. Prefer the long list? The original homepage still updates at /v1/.",
+    "path": "/#directory"
+  },
+  {
+    "id": "compare-beaches",
+    "published": "2026-12-06T15:41:30-07:00",
+    "title": "How different are two beaches in the same summer?",
+    "summary": "Choose two Ottawa or Metro Vancouver beaches and compare their E. coli sample histories. Check the sampling dates and use the local notice for current swimming advice.",
+    "path": "/beachsheet/results/compare-beaches/"
+  },
+  {
+    "id": "tender-changes",
+    "published": "2026-12-06T15:41:30-07:00",
+    "title": "Which federal tender deadlines moved?",
+    "summary": "Start with a buyer or delivery region in Bid Window. Open a notice to see how its closing date changed between saved checks.",
+    "path": "/bidwindow/explore/"
+  },
+  {
+    "id": "country-web-tests",
+    "published": "2026-12-06T15:41:30-07:00",
+    "title": "Was that website down elsewhere too?",
+    "summary": "Compare saved website tests across networks and countries. A failed connection is a clue. Look for other tests on the same day before drawing conclusions about blocking.",
+    "path": "/blockedorgone/countries/"
+  },
+  {
+    "id": "heritage-postcards",
+    "published": "2026-12-06T15:20:44-07:00",
+    "title": "Can you place the photograph?",
+    "summary": "Try the historic photo quiz in Forgotten Places, then open the register entry. Start with the Halifax Town Clock or follow the salmon trade from Fort Langley to Hawaii.",
+    "path": "/forgottenplaces/postcards/"
+  },
+  {
+    "id": "two-kinds-of-coverage",
+    "published": "2026-12-06T15:02:08-07:00",
+    "title": "Why does my town have a coverage figure but no local internet price?",
+    "summary": "Compare broadband availability in two census areas. Then see which communities supplied the prices behind the regional averages and why your own bill may differ.",
+    "path": "/telecompulse/"
+  },
+  {
+    "id": "federal-pay-steps",
+    "published": "2026-12-06T14:32:34-07:00",
+    "title": "Where would you land on a federal pay scale?",
+    "summary": "Look up an occupation by name, compare salary steps on two dates or find the step closest to a target salary. Try border services, nursing or engineering.",
+    "path": "/paygrid/"
+  },
+  {
+    "id": "federal-land-nationwide",
+    "published": "2026-12-06T14:12:48-07:00",
+    "title": "Which federal buildings would you recognize?",
+    "summary": "Federal Property Atlas now covers every province and territory. Pick a familiar place, look up the department responsible and follow the property number into other records.",
+    "path": "/federal-property-atlas/familiar/"
+  },
+  {
+    "id": "travel-advisory-map",
+    "published": "2026-12-06T14:12:48-07:00",
+    "title": "Put a trip on the advisory map",
+    "summary": "Pick your destinations in Trip Brief and read the regional exceptions behind each country’s advisory. Save an itinerary in your browser.",
+    "path": "/tripbrief/"
+  },
+  {
+    "id": "government-web-history",
+    "published": "2026-12-06T14:12:48-07:00",
+    "title": "Revisit the Canadian government web",
+    "summary": "Find an old commission or a Vancouver 2010 website. Choose a saved date to see what an archive captured and which parts of the page still work.",
+    "path": "/gc-domain-graveyard/then/"
+  },
+  {
+    "id": "compare-virus-seasons",
+    "published": "2026-12-06T13:39:04-07:00",
+    "title": "Compare COVID-19, flu and RSV by week",
+    "summary": "Explore all ten provinces and three territories. Line up the same week in two seasons, then check how many tests went into each positivity percentage.",
+    "path": "/respiratoryseasons/"
+  },
+  {
+    "id": "protocol-experiments",
+    "published": "2026-12-06T13:02:06-07:00",
+    "title": "Why does the old website still load after a DNS change?",
+    "summary": "Change the expiry time in Protocol Cabinet and step through the next lookup. Other experiments follow browser caching, email retries and connection timing.",
+    "path": "/protocol-cabinet/experiments/"
+  },
+  {
+    "id": "tariffs-by-name",
+    "published": "2026-12-06T13:02:06-07:00",
+    "title": "Start a tariff lookup with “laptop”",
+    "summary": "Duty Check now recognizes everyday names such as computer and laptop. Follow a suggested match through the official wording before comparing published rates.",
+    "path": "/dutycheck/"
+  },
+  {
+    "id": "familiar-fossils",
+    "published": "2026-12-06T12:05:59-07:00",
+    "title": "What else turned up near a T. rex?",
+    "summary": "Start with a familiar animal in Fossil Neighbours. Look at other finds in its collection and compare the ages of the rocks at nearby sites.",
+    "path": "/fossilneighbours/records/famous/"
+  },
+  {
+    "id": "questions-library",
+    "published": "2026-12-06T11:48:07-07:00",
+    "title": "Who takes the measurements behind these tools?",
+    "summary": "Browse plain-language answers about public records, from the people who measure tides to the prices in a grocery survey. Open the sources or try the related tool.",
+    "path": "/facts/questions/"
+  },
+  {
+    "id": "exchange-fees",
+    "published": "2026-12-06T10:42:35-07:00",
+    "title": "What does it cost to connect at an internet exchange?",
+    "summary": "Compare published fees at five exchanges. Change the port size and look at what each quote includes before comparing totals.",
+    "path": "/ix-ledger/port-fees/"
+  },
+  {
+    "id": "town-heritage",
+    "published": "2026-12-06T09:04:24-07:00",
+    "title": "Look for your town in European collections",
+    "summary": "Town Heritage is open. Search Europeana for photographs, prints and objects associated with a place. Each result links to the institution and its rights information.",
+    "path": "/townheritage/"
+  },
+  {
     "id": "two-langleys",
     "published": "2026-12-04T19:03:22-07:00",
     "title": "Two Langleys, two mayoral races",

@@ -1,6 +1,7 @@
 from email.utils import parsedate_to_datetime
 from html import unescape
 import json
+import re
 from pathlib import Path
 import shutil
 import sys
@@ -10,7 +11,7 @@ from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from news_preview import write_news_preview
+from news_preview import write_news_preview, latest_notes, newest_timestamp
 
 
 class NewsPreviewTests(unittest.TestCase):
@@ -31,11 +32,16 @@ class NewsPreviewTests(unittest.TestCase):
         self.release_file.write_text(json.dumps(self.releases))
         return write_news_preview(self.stage, self.root)
 
-    def test_publication_order_feeds_and_unlisted_archive(self):
+    def test_publication_order_feeds_and_public_archive(self):
         headlines = self.build()
         self.assertEqual(headlines.count("<li>"), 3)
         page = (self.out / "index.html").read_text()
-        self.assertIn('content="noindex,nofollow,noarchive"', page)
+        self.assertNotIn('noindex', page)
+        self.assertIn('rel="canonical" href="https://coolcode.ca/v2/news/"', page)
+        schema = json.loads(re.search(r'application/ld\+json">(.*?)</script>', page)[1])
+        self.assertEqual(schema["dateModified"], newest_timestamp(self.out / "feed.xml"))
+        self.assertEqual(schema["mainEntity"]["numberOfItems"], page.count('<article id='))
+        self.assertIn('data-finder-kind="field-note"', page)
         self.assertIn('name="referrer" content="no-referrer"', page)
         notes = ET.parse(self.notes_file).findall("channel/item")
         for filename in ("feed.xml", "releases.xml"):
@@ -73,6 +79,7 @@ class NewsPreviewTests(unittest.TestCase):
         headlines = self.build()
         self.assertIn("Arts &amp; letters", headlines)
         self.assertIn("New guide", headlines)
+        self.assertIn("New guide", latest_notes(self.root))
         rows = ET.parse(feed).findall("channel/item")
         self.assertEqual([i.findtext("guid") for i in rows], ["stable-guide-id", "coolcode.ca:release:example", *old])
         self.assertEqual(unescape(rows[1].findtext("description")), "A < B")

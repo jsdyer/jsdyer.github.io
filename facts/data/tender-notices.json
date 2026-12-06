@@ -1,0 +1,215 @@
+[
+  {
+    "id": "tender-century",
+    "topic": "Federal tender notices",
+    "title": "How many Canadian tender notices have a closing year of 2100?",
+    "fact": "Six of 976 references in the December 6, 2026 CanadaBuys open tender file had a closing year of 2100. Three requested supply arrangements.",
+    "method": "Count each reference once by the year of its listed closing time. Open the saved extract for all six examples. A supply arrangement can let suppliers qualify for later work. The closing year alone cannot tell you how long a contract will run. Live notices can change.",
+    "question": "How many distinct references listed a 2100 closing date in the December 6, 2026 CanadaBuys open tender file?",
+    "options": [
+      "1",
+      "6",
+      "60",
+      "210"
+    ],
+    "answer": "6",
+    "record": "https://coolcode.ca/bidwindow/?by=year&year=2100#matches",
+    "source": "https://canadabuys.canada.ca/opendata/pub/openTenderNotice-ouvertAvisAppelOffres.csv",
+    "publisher": "CanadaBuys",
+    "snapshot": "Open tender file dated 2026-12-06 · The saved extract preserves the rows as published",
+    "input": "https://coolcode.ca/facts/inputs/tender-notices-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Distinct references in file",
+        "value": "976"
+      },
+      {
+        "label": "Closing year 2100",
+        "value": "6"
+      },
+      {
+        "label": "Of those, requests for supply arrangements",
+        "value": "3"
+      },
+      {
+        "label": "Browse the long deadline guide",
+        "value": "Bid Window",
+        "url": "https://coolcode.ca/bidwindow/long-deadlines/"
+      }
+    ]
+  },
+  {
+    "id": "tender-carriage",
+    "topic": "Federal tender notices",
+    "title": "Did Ottawa really put out a call for a horse-drawn carriage?",
+    "fact": "A federal request for proposals published November 25, 2026 sought a two-horse landau carriage. The CanadaBuys listing gave Ottawa as the delivery region.",
+    "method": "Look at the title, buyer and delivery fields together. Public Services and Procurement Canada listed the request. The notice records what the buyer sought. It does not tell us who supplied a carriage, how much it cost or who rode in it.",
+    "question": "Which vehicle did a November 25, 2026 CanadaBuys request list for delivery in Ottawa?",
+    "options": [
+      "Horse-drawn landau",
+      "Cable car",
+      "Electric streetcar",
+      "Steam locomotive"
+    ],
+    "answer": "Horse-drawn landau",
+    "record": "https://coolcode.ca/bidwindow/?ref=WS5967400952-Doc5967443537#matches",
+    "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5967400952",
+    "publisher": "CanadaBuys",
+    "snapshot": "Open tender file dated 2026-12-06 · The saved extract preserves the rows as published",
+    "input": "https://coolcode.ca/facts/inputs/tender-notices-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Notice type",
+        "value": "Request for Proposal"
+      },
+      {
+        "label": "Delivery region",
+        "value": "Ottawa"
+      },
+      {
+        "label": "Closing date in saved file",
+        "value": "December 14, 2026"
+      },
+      {
+        "label": "Solicitation",
+        "value": "WS5967400952"
+      },
+      {
+        "label": "Reference",
+        "value": "WS5967400952-Doc5967443537"
+      }
+    ]
+  },
+  {
+    "id": "tender-archaeology",
+    "topic": "Federal tender notices",
+    "title": "Why would Parks Canada list a closing date 77 years away?",
+    "fact": "The December 2026 CanadaBuys file lists a Parks Canada archaeology notice published in 2023 and closing in 2100.",
+    "method": "Check the notice type before subtracting the years. Parks Canada sought a supply arrangement. Suppliers can qualify for future opportunities. The 77 calendar years separate the publication and listed closing years. They tell us nothing about the duration of a dig.",
+    "question": "What service did Parks Canada seek in solicitation 5P300-23-0054/A, which listed December 13, 2100 as its closing date?",
+    "options": [
+      "Terrestrial archaeology",
+      "Campground catering",
+      "Ferry operation",
+      "Aerial photography"
+    ],
+    "answer": "Terrestrial archaeology",
+    "record": "https://coolcode.ca/bidwindow/?ref=cb-6322-42499867#matches",
+    "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=5P300-23-0054%2FA",
+    "publisher": "CanadaBuys",
+    "snapshot": "Open tender file dated 2026-12-06 · The saved extract preserves the rows as published",
+    "input": "https://coolcode.ca/facts/inputs/tender-notices-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Published",
+        "value": "June 9, 2023"
+      },
+      {
+        "label": "Closing date in saved file",
+        "value": "December 13, 2100"
+      },
+      {
+        "label": "Notice type",
+        "value": "Request for Supply Arrangement"
+      },
+      {
+        "label": "How qualification works",
+        "value": "CanadaBuys guide",
+        "url": "https://canadabuys.canada.ca/en/tender-opportunities/standing-offers-and-supply-arrangements"
+      },
+      {
+        "label": "Solicitation",
+        "value": "5P300-23-0054/A"
+      },
+      {
+        "label": "Reference",
+        "value": "cb-6322-42499867"
+      }
+    ]
+  },
+  {
+    "id": "tender-internet",
+    "topic": "Federal tender notices",
+    "title": "Can two government internet notices close on the same day in 2065?",
+    "fact": "Two Shared Services Canada internet access notices listed April 27, 2065 as their closing day in the December 6, 2026 file. Their times differed by 135 minutes.",
+    "method": "Match the two distinct references in the saved extract. Both request supply arrangements for local internet access. The file uses UTC−05:00 for both times. From 07:00 to 09:15 is two hours and 15 minutes. Check the latest notices before relying on a deadline.",
+    "question": "How far apart were the two April 27, 2065 Shared Services Canada internet closing times in the December 6, 2026 file?",
+    "options": [
+      "15 minutes",
+      "75 minutes",
+      "135 minutes",
+      "315 minutes"
+    ],
+    "answer": "135 minutes",
+    "record": "https://coolcode.ca/bidwindow/?ref=SSC-22-00020507%3AT#matches",
+    "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=BPM016120%2F20507",
+    "publisher": "CanadaBuys",
+    "snapshot": "Open tender file dated 2026-12-06 · The saved extract preserves the rows as published",
+    "input": "https://coolcode.ca/facts/inputs/tender-notices-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "First listed time",
+        "value": "07:00 UTC−05:00"
+      },
+      {
+        "label": "Second listed time",
+        "value": "09:15 UTC−05:00"
+      },
+      {
+        "label": "Second solicitation",
+        "value": "BPM014160/35398",
+        "url": "https://coolcode.ca/bidwindow/?ref=SSC-26-00035398%3AT#matches"
+      },
+      {
+        "label": "Solicitation",
+        "value": "BPM016120/20507"
+      },
+      {
+        "label": "Reference",
+        "value": "SSC-22-00020507:T"
+      }
+    ]
+  },
+  {
+    "id": "tender-seoul",
+    "topic": "Federal tender notices",
+    "title": "Which federal buyer needed a pavilion in South Korea?",
+    "fact": "Agriculture and Agri-Food Canada sought a pavilion for a 2027 trade show in Seoul. The notice listed South Korea for delivery and World for opportunity.",
+    "method": "Open the notice for Seoul Food & Hotel 2027. One field tells you where the buyer needs the work. The other describes the geographic scope of the opportunity. Check the tender documents for the actual bidding conditions.",
+    "question": "Which department sought pavilion design and fabrication for Seoul Food & Hotel 2027?",
+    "options": [
+      "Transport Canada",
+      "Agriculture and Agri-Food Canada",
+      "Parks Canada",
+      "Statistics Canada"
+    ],
+    "answer": "Agriculture and Agri-Food Canada",
+    "record": "https://coolcode.ca/bidwindow/?ref=cb-997-38491588#matches",
+    "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=CSC-2627-0651",
+    "publisher": "CanadaBuys",
+    "snapshot": "Open tender file dated 2026-12-06 · The saved extract preserves the rows as published",
+    "input": "https://coolcode.ca/facts/inputs/tender-notices-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Published",
+        "value": "December 2, 2026"
+      },
+      {
+        "label": "Delivery region",
+        "value": "South Korea"
+      },
+      {
+        "label": "Opportunity region",
+        "value": "World"
+      },
+      {
+        "label": "Solicitation",
+        "value": "CSC-2627-0651"
+      },
+      {
+        "label": "Reference",
+        "value": "cb-997-38491588"
+      }
+    ]
+  }
+]

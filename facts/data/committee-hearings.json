@@ -1,0 +1,192 @@
+[
+  {
+    "id": "hearing-shore-power",
+    "topic": "Inside Commons hearings",
+    "title": "Can a cruise ship turn off its engines at every port?",
+    "fact": "In March 2026, a cruise industry witness told MPs about 80% of ocean-going cruise ships could plug in, but only about 3% of ports could supply shore power.",
+    "method": "Barry Penner described two worldwide estimates. Picture 100 cruise ships and then 100 ports. Roughly 80 ships have the equipment and three ports can supply electricity. Those groups tell us little about an individual itinerary. A ship can visit the same equipped ports repeatedly, and the price of power matters too.",
+    "question": "What share of ports worldwide did Barry Penner estimate could supply shore power in March 2026?",
+    "options": [
+      "About 3%",
+      "About 20%",
+      "About 50%",
+      "About 80%"
+    ],
+    "answer": "About 3%",
+    "record": "https://coolcode.ca/committeereceipt/exchanges/cruise-shore-power/",
+    "source": "https://www.ourcommons.ca/DocumentViewer/en/45-1/TRAN/meeting-25/evidence#Int-13400545",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "Committee evidence · 2026-03-11",
+    "input": "https://coolcode.ca/facts/inputs/committee-hearings-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Witness organization",
+        "value": "Cruise Lines International Association"
+      },
+      {
+        "label": "Ships able to connect",
+        "value": "About 80% of ocean-going cruise ships"
+      },
+      {
+        "label": "Ports able to supply power",
+        "value": "About 3% of ports worldwide"
+      },
+      {
+        "label": "Example discussed",
+        "value": "Montréal"
+      }
+    ]
+  },
+  {
+    "id": "hearing-ikea",
+    "topic": "Inside Commons hearings",
+    "title": "How much second-hand furniture does IKEA sell back to shoppers?",
+    "fact": "IKEA Canada told MPs in November 2026 that it had taken back and resold 15,000 items the previous year.",
+    "method": "An MP asked about loyalty and whether second-hand sales displaced new purchases. Timothy Fuchs clarified what IKEA counted. A customer could buy several items, so the total cannot tell us how many people shopped or what they would otherwise have bought.",
+    "question": "What did IKEA Canada’s figure of 15,000 count in its November 2026 committee evidence?",
+    "options": [
+      "Participating households",
+      "Items taken back and resold",
+      "New loyalty accounts",
+      "Stores offering repairs"
+    ],
+    "answer": "Items taken back and resold",
+    "record": "https://coolcode.ca/committeereceipt/exchanges/ikea-buyback/",
+    "source": "https://www.ourcommons.ca/DocumentViewer/en/45-1/FINA/meeting-59/evidence#Int-13697779",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "Committee evidence · 2026-11-17",
+    "input": "https://coolcode.ca/facts/inputs/committee-hearings-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Witness organization",
+        "value": "IKEA Canada"
+      },
+      {
+        "label": "Items resold",
+        "value": "15,000"
+      },
+      {
+        "label": "Period as described by the witness",
+        "value": "Previous year"
+      },
+      {
+        "label": "Distinct buyers",
+        "value": "No separate count in this reply"
+      }
+    ]
+  },
+  {
+    "id": "hearing-trains",
+    "topic": "Inside Commons hearings",
+    "title": "What does a railway mean by 98% reliability?",
+    "fact": "In March 2026, VIA Rail told MPs its Venture fleet had 98% reliability en route. That figure alone cannot tell you how many trains were ready to leave.",
+    "method": "Look for the words “en route” in Mathieu Paquette’s answer. A train that never leaves the yard can affect fleet availability. A train that leaves and develops a fault raises a different question. Arrival punctuality needs its own measure too.",
+    "question": "Which measure did VIA Rail describe as 98% for its Venture fleet in March 2026?",
+    "options": [
+      "Seats sold",
+      "Arrivals on time",
+      "Fleet available before departure",
+      "Reliability en route"
+    ],
+    "answer": "Reliability en route",
+    "record": "https://coolcode.ca/committeereceipt/exchanges/train-reliability/",
+    "source": "https://www.ourcommons.ca/DocumentViewer/en/45-1/TRAN/meeting-25/evidence#Int-13398965",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "Committee evidence · 2026-03-11",
+    "input": "https://coolcode.ca/facts/inputs/committee-hearings-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Witness organization",
+        "value": "VIA Rail Canada"
+      },
+      {
+        "label": "Figure given",
+        "value": "98%"
+      },
+      {
+        "label": "Stage of travel",
+        "value": "En route"
+      },
+      {
+        "label": "Exact reporting window",
+        "value": "Unspecified in this reply"
+      }
+    ]
+  },
+  {
+    "id": "hearing-email",
+    "topic": "Inside Commons hearings",
+    "title": "Could someone read a week of government email in a month?",
+    "fact": "Canada’s Information Commissioner told MPs in November 2026 that even one week of email could generate 15,000 pages to review for an access request.",
+    "method": "Spread Caroline Maynard’s example evenly over 30 calendar days. Someone would need to get through 500 pages every day, including weekends. This illustrates the volume alone. Review teams can share work, extensions are possible and some material may be withheld.",
+    "question": "At an even pace over 30 calendar days, how many pages per day would a team review in the Commissioner’s 15,000-page example?",
+    "options": [
+      "50",
+      "150",
+      "500",
+      "1,500"
+    ],
+    "answer": "500",
+    "record": "https://coolcode.ca/committeereceipt/exchanges/week-of-email/",
+    "source": "https://www.ourcommons.ca/DocumentViewer/en/45-1/ETHI/meeting-56/evidence#Int-13670416",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "Committee evidence · 2026-11-02",
+    "input": "https://coolcode.ca/facts/inputs/committee-hearings-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Witness organization",
+        "value": "Information Commissioner of Canada"
+      },
+      {
+        "label": "Email period in example",
+        "value": "One week"
+      },
+      {
+        "label": "Review pile",
+        "value": "15,000 pages"
+      },
+      {
+        "label": "Illustrative daily pace",
+        "value": "15,000 ÷ 30 = 500 pages"
+      }
+    ]
+  },
+  {
+    "id": "hearing-internet",
+    "topic": "Inside Commons hearings",
+    "title": "How much data came with a $10 home internet offer?",
+    "fact": "At a February 2021 hearing, Vidéotron described a targeted $10 internet offer with a 10 Mbps connection and a 100 GB data allowance.",
+    "method": "Jean-François Pruneau gave two numbers that sound similar. Megabits per second describe the connection speed. Gigabytes measure the total data a customer can transfer under the allowance. The hearing records the offer at that time. Check current prices and eligibility separately.",
+    "question": "How much data came with the $10 offer Vidéotron described to MPs in February 2021?",
+    "options": [
+      "10 GB",
+      "50 GB",
+      "100 GB",
+      "Unlimited"
+    ],
+    "answer": "100 GB",
+    "record": "https://coolcode.ca/committeereceipt/exchanges/ten-dollar-internet/",
+    "source": "https://www.ourcommons.ca/DocumentViewer/en/43-2/INDU/meeting-19/evidence#Int-11149103",
+    "publisher": "House of Commons of Canada",
+    "snapshot": "Committee evidence · 2021-02-23",
+    "input": "https://coolcode.ca/facts/inputs/committee-hearings-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Witness organization",
+        "value": "Vidéotron"
+      },
+      {
+        "label": "Quoted price",
+        "value": "$10"
+      },
+      {
+        "label": "Connection speed",
+        "value": "10 Mbps"
+      },
+      {
+        "label": "Data allowance",
+        "value": "100 GB"
+      }
+    ]
+  }
+]

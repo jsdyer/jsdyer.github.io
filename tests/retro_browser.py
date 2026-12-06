@@ -25,5 +25,20 @@ def check_retro(browser, base):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("#map-query").fill("")
         assert page.locator(".cc-map li:visible").count() > 350
+        page.goto(base + "/v2/news/")
+        assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://coolcode.ca/v2/news/'
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        cards = page.locator("article[data-kind]:visible")
+        total = cards.count()
+        page.locator("#news-query").fill("8,821.721")
+        page.locator('button[data-kind="Field Note"]').click()
+        assert cards.locator('a[href="/field-notes/scotian-shelf-survey-catches/"]').count()
+        assert cards.first.locator(".dir-mark").is_visible()
+        page.locator('button[data-kind="Update"]').click()
+        assert not cards.locator('a[href="/field-notes/scotian-shelf-survey-catches/"]').count()
+        page.locator("#news-query").fill("unmatchedzzzz")
+        assert cards.count() == 0
+        page.locator('#news-search button[type=reset]').click()
+        assert cards.count() == total
     finally:
         page.context.close()

@@ -131,4 +131,5 @@ class HomePreviewTests(unittest.TestCase):
             write_search_files(stage, tools)
             for filename in ("sitemap.xml", "sitemap-pages.xml"):
                 locations = ElementTree.parse(stage / filename).findall(".//{*}loc")
-                self.assertFalse(any("/v2/" in loc.text for loc in locations))
+                published = [loc.text for loc in locations if "/v2/" in loc.text]
+                self.assertEqual(published, ["https://coolcode.ca/v2/news/"] if filename == "sitemap-pages.xml" else [])
