@@ -507,9 +507,9 @@ Prairie Grain's hosted runs timed out on both the Canada.ca publication index an
 The GitHub observer shows the next configured UTC schedule as of the report.
 GitHub can start later. A push that skips collection leaves the earlier evidence visible.
 
-Consultation Watch, Research Grants, Grid Pulse monthly generation and Library
+Ballot History, Consultation Watch, Research Grants, Grid Pulse monthly generation and Library
 Workbench provincial statistics keep their first check time when a second
-collection on the same UTC day yields identical records. For these four files,
+collection on the same UTC day yields identical records. For these five files,
 the observer requires successful collection, save and workflow results and
 compares the freshly read live status JSON with the corresponding file on main.
 It displays the original time. A mismatch, unavailable comparison or earlier

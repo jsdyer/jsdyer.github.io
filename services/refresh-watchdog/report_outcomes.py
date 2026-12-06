@@ -28,6 +28,7 @@ FAILED = {'failure', 'timed_out', 'cancelled', 'action_required', 'startup_failu
 # These collectors keep the first timestamp when a repeat check on the same
 # UTC day produces identical records. Scope the exception to the reviewed file.
 DAILY_EDITION = {
+    ('jsdyer/ballothistory', 'pages.yml'): ('data/index.json', 'Save verified capture'),
     ('jsdyer/consultationwatch', 'pages.yml'): ('data/index.json', 'Save verified capture'),
     ('jsdyer/researchgrants', 'pages.yml'): ('data/index.json', 'Save verified capture'),
     ('jsdyer/gridpulse', 'refresh-feature.yml'): ('monthly-generation/status.json', 'Publish checked records'),

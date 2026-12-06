@@ -452,7 +452,12 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertEqual(row['output']['run_alignment'], 'same_day_edition')
         self.assertEqual(row['output']['checks'][0]['timestamp'], http.stamp)
         self.assertEqual(row['status'], 'checked')
+        ballot = copy.deepcopy(target)
+        ballot['repo'] = 'jsdyer/ballothistory'
+        ballot['freshness'][0]['url'] = 'https://coolcode.ca/ballothistory/data/index.json'
+        self.assertEqual(observe(ballot, [], NOW, http)['status'], 'checked')
         http.mismatch = True
+        self.assertEqual(observe(ballot, [], NOW, http)['status'], 'limited')
         self.assertEqual(observe(target, [], NOW, http, previous=row)['status'], 'limited')
         http.mismatch = False
         http.save = 'skipped'
