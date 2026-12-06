@@ -7387,7 +7387,7 @@
   {
     "id": "planetpapers",
     "title": "Planet Papers",
-    "description": "Find a planet by a dip in light, a Doppler shift or a wobbling star. Compare orbits and published measurements with links to the original papers. Explore Webb observing time and Canadian research grants.",
+    "description": "Try five ways to find a planet. Cut the glare in a telescope image, track early and late transits, or simulate a dip, a Doppler shift and a wobble. Compare published measurements and explore Webb observing time and Canadian research grants.",
     "category": "field-kit",
     "tags": [
       "exoplanets",
@@ -7408,7 +7408,12 @@
       "Doppler shift",
       "astrometry",
       "James Webb Space Telescope",
-      "Canadian research grants"
+      "Canadian research grants",
+      "direct imaging",
+      "coronagraph",
+      "transit timing variations",
+      "Kepler-19",
+      "PDS 70"
     ],
     "icon": "telescope",
     "url": "/planetpapers/",
@@ -7439,7 +7444,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
+      "note": "Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
     },
     "task_label": "Exoplanet Measurement and Research Comparison",
     "result_directory": {
@@ -9789,7 +9794,11 @@
       "Town of New Glasgow",
       "Sun Life",
       "CANARIE",
-      "Yahoo"
+      "Yahoo",
+      "CIRA",
+      "RIPE K-root",
+      "Nutrien",
+      "OVHcloud"
     ],
     "icon": "network",
     "url": "/ix-ledger/",
@@ -9836,7 +9845,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
+      "note": "Open the exchange map to browse by city. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -17153,7 +17162,7 @@
           "path": [
             "checkedAt"
           ],
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count_at": {
             "path": [
               "seriesCount"
@@ -17200,7 +17209,7 @@
     "id": "gamblingregulatorwatch",
     "title": "Gambling Regulator Watch",
     "task_label": "Gambling Operator Licences and Enforcement Records",
-    "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare licence fees, regulator revenue and UK casino duty.",
+    "description": "Check Canadian gambling operators, including Alberta sites. Compare Michigan platforms, Nevada interactive gaming and Atlantic City casino licences. Explore warnings, decisions, fees and revenue.",
     "category": "explorers",
     "tags": [
       "gambling",
@@ -17212,7 +17221,12 @@
       "domain warnings",
       "licence fees",
       "regulator revenue",
-      "UK Remote Gaming Duty"
+      "UK Remote Gaming Duty",
+      "Alberta",
+      "Ontario",
+      "Michigan",
+      "Nevada",
+      "New Jersey"
     ],
     "icon": "landmark",
     "url": "/gamblingregulatorwatch/",
@@ -17235,7 +17249,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "Public licensing registers, regulatory decisions and annual reports. Fee examples use separately reviewed schedules with their own dates. Annual accounts have separate review dates.",
+      "detail": "Weekly register checks cover Canadian operators and selected international directories. Alberta and the three U.S. states have listings only. Enforcement, fee schedules and accounts have separate coverage and dates.",
       "probes": [
         {
           "label": "Latest source snapshot",
@@ -17250,14 +17264,30 @@
             "unit": "named entities"
           },
           "value": "2026-12-06",
-          "count": 4342
+          "count": 4390
         }
       ]
     },
     "readme": {
-      "note": "Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Curaçao, Ontario, Kahnawà:ke, Malta and Great Britain. Change site counts, permits or gaming revenue to see what each regulator charges under the dated schedule. Company records do not disclose invoices. Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakdown to shares per hundred to see where the money comes from. Try UK Remote Gaming Duty on a fictional casino. Change the prizes or an earlier loss to see how the April 2026 rate change affects the amount due."
+      "note": "Start in Alberta with a site or host name to find the operator named by Alberta iGaming Corporation. Michigan pairs casinos with platforms, Nevada lists interactive operators and New Jersey distinguishes physical hotel licensees from internet affiliates. Follow the separate New Jersey link to verify approved online sites. Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Curaçao, Ontario, Kahnawà:ke, Malta and Great Britain. Change site counts, permits or gaming revenue to see what each regulator charges under the dated schedule. Company records do not disclose invoices. Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakdown to shares per hundred to see where the money comes from. Try UK Remote Gaming Duty on a fictional casino. Change the prizes or an earlier loss to see how the April 2026 rate change affects the amount due."
     },
     "use_cases": [
+      {
+        "path": "regulators/aglc/",
+        "title": "Who operates each Alberta site?"
+      },
+      {
+        "path": "regulators/mgcb/",
+        "title": "Which casino is behind a Michigan platform?"
+      },
+      {
+        "path": "regulators/ngc/",
+        "title": "Which interactive gaming operators does Nevada list?"
+      },
+      {
+        "path": "regulators/njccc/",
+        "title": "Who holds the Atlantic City casino licences?"
+      },
       {
         "path": "remote-gaming-duty/",
         "title": "How much UK duty does an online casino owe after payouts?"

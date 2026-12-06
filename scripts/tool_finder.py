@@ -26,7 +26,7 @@ ALIASES = {
     "namewaves": ("baby names",),
     "parcelbench": ("Canada Post", "parcel tracking", "shipping calculator"),
     "planetpapers": ("exoplanets",),
-    "processinghistory": ("immigration wait times", "IRCC"),
+    "processinghistory": ("immigration wait times", "IRCC", "IRCC country", "applying from", "search by country"),
     "gamblingregulatorwatch": ("gambling", "casino licences"),
     "terminalpulse": ("airports", "airport traffic"),
     "dnslens": ("DNS lookup",),
@@ -231,6 +231,9 @@ def write_index(stage, root, tools):
                         ("topics/interactive-canada", "Interactive Canada"), ("results", "Common questions")):
         if (stage / path / "index.html").is_file():
             add("/" + path + "/", title, "CoolCode", kind=section_kind(path + "/"))
+            if path == "about":
+                add("/about/#counting", "What counts as a CoolCode pageview?", "About CoolCode",
+                    aliases=["what counts as a pageview", "page views", "visitor statistics"], kind="site")
 
     for row in pages.values():
         href, title, group, aliases, tags, details = row[:6]

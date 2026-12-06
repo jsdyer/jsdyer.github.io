@@ -39,6 +39,10 @@ class GalleryTests(unittest.TestCase):
             self.assertIn(play.ORIGIN+lesson, html)
             self.assertIn(play.ORIGIN+lesson, panels)
             self.assertEqual(cards[lesson]['image'], 'play-manitoba.webp')
+            self.assertTrue({'imaging', 'timing'} <= {key for key, _ in play.METHODS})
+            for credit in play.OBSERVATION_CREDITS.values():
+                self.assertIn(credit, html)
+                self.assertIn(credit, panels)
             for key, _ in play.METHODS:
                 href = f'/planetpapers/?method={key}#play'
                 self.assertIn(play.ORIGIN+href, html)
@@ -69,6 +73,11 @@ class GalleryTests(unittest.TestCase):
             html = (stage/gallery.ROUTE.strip('/')/'index.html').read_text()
             self.assertNotIn('{{', html)
             schema = json.loads(html.split('application/ld+json">')[1].split('</script>')[0])
+            for credit in play.OBSERVATION_CREDITS.values():
+                self.assertIn(credit, html)
+            self.assertIn('https://creativecommons.org/licenses/by/4.0/', html)
+            self.assertIn('https://www.eso.org/public/images/eso1821a/', html)
+            self.assertIn('https://arxiv.org/pdf/1109.1561#page=48', html)
             listing = schema['mainEntity']
             items = listing['itemListElement']
             self.assertEqual(len(items), listing['numberOfItems'])

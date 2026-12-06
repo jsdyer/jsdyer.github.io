@@ -185,7 +185,11 @@ function renderTraffic(target, metrics, tools) {
   const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
   const output = el("div"), bar = el("div", undefined, "stats-toolbar");
   bar.append(field("Find a tool", search), field("Show", display));
-  target.append(bar, el("p", "Tool links open in a new tab so you can keep this report open."), output);
+  const note = el("p", "Each reported page load counts once. Changing a filter adds no view if the page stays open without reloading, even when the address changes. Tool links here open in a new tab and can add a view. ");
+  const explanation = el("a", "How counting works");
+  explanation.href = "/about/#counting";
+  note.append(explanation);
+  target.append(bar, note, output);
   function show() {
     const q = search.value.trim().toLocaleLowerCase("en-CA");
     const filtered = all.filter(row => (display.value === "all" || row.views)

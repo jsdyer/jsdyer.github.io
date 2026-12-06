@@ -310,7 +310,7 @@
       "href": "/planetpapers/#play",
       "project": "Planet Papers",
       "title": "Catch a planet",
-      "description": "Drag a planet across a star. Then play the colour shift or the sideways wobble and follow the matching graph. See how many planets astronomers discovered each way and explore real examples. The transit uses a published planet size. The two views of stellar motion use a simulated orbit.",
+      "description": "Try five discovery methods. Drag a planet across a star, track a shift in the star’s spectrum or watch the star wobble. Cut the glare in a telescope image or find a hidden companion from the timing of another planet’s crossings. The transit and stellar motion views use models. Direct imaging and transit timing use published observations.",
       "action": "Play",
       "alt": "A planet crossing a bright star and the resulting dip in a simulated light curve.",
       "image": "play-transitlab.webp",
@@ -531,6 +531,30 @@
       "alt": "The gold star is left of its starting position. The point on the graph below shows the same leftward shift.",
       "image": "play-astrometry.webp",
       "kind": "model"
+    },
+    {
+      "id": "play-imaging",
+      "group": "sky",
+      "href": "/planetpapers/?method=imaging#play",
+      "project": "Planet Papers · Image by ESO/A. Müller et al. · CC BY 4.0",
+      "title": "Can you spot the planet beside its star?",
+      "description": "Remove simulated glare from a real infrared image. A coronagraph blocks much of the light from the star PDS 70. Try finding the planet before turning on the marker shown here.",
+      "action": "Reveal the planet",
+      "alt": "A turquoise circle marks PDS 70 b below and right of the dark stellar mask, inside a broad orange ring.",
+      "image": "play-imaging.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "play-timing",
+      "group": "sky",
+      "href": "/planetpapers/?method=timing#play",
+      "project": "Planet Papers",
+      "title": "What made this planet run late?",
+      "description": "Compare 66 crossings of Kepler-19 b against a regular schedule. The pattern of early and late crossings gave away a second planet, Kepler-19 c.",
+      "action": "Inspect the transit times",
+      "alt": "Kepler-19 b transit times alternate between early and late. Vertical bars show uncertainty. The highlighted crossing was 6.9 minutes late.",
+      "image": "play-timing.webp",
+      "kind": "time"
     },
     {
       "id": "flybyfiles",

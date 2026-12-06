@@ -247,6 +247,22 @@ def check_page_views(browser, built):
         with page.expect_response("**/event"):
             page.reload()
         assert events == [{"type": "pageview", "tool": "packet-detour"}], events
+        # Reproduce IX Ledger's same-document switch. The bridge sees only the
+        # tool ID on each load, even when reloading a shared filtered address.
+        events.clear()
+        page.route("**/ix-ledger/?*", lambda route: route.fulfill(content_type="text/html",
+                   body='<h1>IX Ledger</h1><script defer src="/assets/tool-metrics.js"></script>'))
+        start = origin + "/ix-ledger/?network=Rogers&from=2018-11-01&to=2026-12-01#network"
+        with page.expect_response("**/event"):
+            page.goto(start)
+        target = start.replace("Rogers", "Microsoft")
+        length = page.evaluate("history.length")
+        page.evaluate("url => history.replaceState(null, '', url)", target)
+        assert page.url == target and page.evaluate("history.length") == length
+        assert events == [{"type": "pageview", "tool": "ix-ledger"}]
+        with page.expect_response("**/event"):
+            page.reload()
+        assert events == [{"type": "pageview", "tool": "ix-ledger"}] * 2
         # Town Heritage is now a public project and keeps its existing measurement ID.
         events.clear()
         url = origin + "/townheritage/"

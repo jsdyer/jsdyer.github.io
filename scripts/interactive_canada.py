@@ -10,18 +10,26 @@ ASTRONOMY = (
     ("starwheel", "skygeometry", "Turn the night sky", "When does Orion", "cross your sky?",
      "Turn an overhead star map and follow Orion. The teal part of the slider shows when your target is above the horizon in darkness. Switch cities to compare the same instant.",
      "Turn the night sky", "The map shows calculated positions above a level horizon. Clouds, buildings and bright lights can hide stars."),
-    ("transitlab", "planetpapers", "Catch a planet", "How can you find", "an unseen planet?",
-     "Drag a planet across a star. Then play the colour shift or the sideways wobble and follow the matching graph. See how many planets astronomers discovered each way and explore real examples.",
-     "Catch a planet", "The transit uses a published planet size. The two views of stellar motion use a simulated orbit."),
+    ("transitlab", "planetpapers", "Catch a planet", "How can you find", "a distant planet?",
+     "Try five discovery methods. Drag a planet across a star, track a shift in the star’s spectrum or watch the star wobble. Cut the glare in a telescope image or find a hidden companion from the timing of another planet’s crossings.",
+     "Catch a planet", "The transit and stellar motion views use models. Direct imaging and transit timing use published observations."),
 )
 SKY_LINKS = (f'<p>Find a target in <a href="{ORIGIN}/skyarchive/">Sky Archive Explorer</a> '
              f'or plan a night out with <a href="{ORIGIN}/nightfinder/">Nightfinder</a>.</p>')
 
 METHODS = (("velocity", "Read a spectrograph and watch a dark line shift (radial velocity)"),
-           ("astrometry", "Watch the star wobble and trace its movement on a graph (astrometry)"))
-METHOD_LINKS = '<p>Follow the same simulated orbit in two ways</p><p>' + '</p><p>'.join(
-    f'<a href="{ORIGIN}/planetpapers/?method={key}#play">{label}</a>' for key, label in METHODS
-) + '</p>'
+           ("astrometry", "Watch the star wobble and trace its movement on a graph (astrometry)"),
+           ("imaging", "Cut the glare to spot PDS 70 b in a telescope image (direct imaging)"),
+           ("timing", "Find a second planet by timing Kepler-19 b’s crossings (transit timing)"))
+OBSERVATION_CREDITS = {
+    "play-imaging": ('Image by <a href="https://www.eso.org/public/images/eso1821a/">ESO/A. Müller et al.</a> '
+                     '(<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). '
+                     'Planet Papers adds simulated glare and a marker.'),
+    "play-timing": 'Measurements from <a href="https://arxiv.org/pdf/1109.1561#page=48">Ballard et al. (2011), Table 2</a>.',
+}
+METHOD_LINKS = '<p>Try four more ways to find a planet</p>' + ''.join(
+    f'<p><a href="{ORIGIN}/planetpapers/?method={key}#play">{label}</a></p>' for key, label in METHODS
+) + ''.join(f'<p><small>{credit}</small></p>' for credit in OBSERVATION_CREDITS.values())
 
 MANITOBA_LINK = (f'<p><a href="{ORIGIN}/anycastcompass/?example=manitoba#map-panel">'
                  'Compare 30 tests in Manitoba</a>. One device got Miami all 15 times. '

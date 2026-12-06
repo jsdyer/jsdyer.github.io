@@ -3,6 +3,7 @@ from datetime import date
 from hashlib import sha256
 from html import escape as h
 import connections
+from interactive_canada import OBSERVATION_CREDITS
 import json
 import re
 from urllib.parse import urlsplit
@@ -19,15 +20,19 @@ def options(items):
 
 def card(r, featured):
     key = r['id']
+    credit = OBSERVATION_CREDITS.get(key)
+    # Keep source links outside the clickable card and within its grid row.
+    note = f'<small>{credit}</small>' if credit else ''
+    height = ' style="height:auto"' if credit else ''
     loading = '' if featured else ' loading="lazy"'
     return f'''<article data-group="{r['group']}" data-kind="{r['kind']}">
-<a class="instrument" href="{h(r['href'])}" aria-labelledby="{key}-title {key}-action">
+<a class="instrument"{height} href="{h(r['href'])}" aria-labelledby="{key}-title {key}-action">
 <img{loading} src="{ASSETS}{r['image']}" alt="{h(r['alt'])}" width="720" height="450">
 <span class="project">{h(r['project'])}</span>
 <h3 id="{key}-title">{h(r['title'])}</h3>
 <p>{h(r['description'])}</p>
 <span class="action" id="{key}-action">{h(r['action'])} <span aria-hidden="true">→</span></span>
-</a></article>'''
+</a>{note}</article>'''
 
 
 def build(stage, root, tools):
