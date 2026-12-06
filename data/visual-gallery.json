@@ -607,12 +607,12 @@
     {
       "id": "backbonecompare",
       "group": "internet",
-      "href": "/backbonecompare/?a=852&b=577&kind=exchanges&side=shared#results-heading",
-      "project": "Backbone Compare · TELUS and Bell",
-      "title": "Where do two Canadian networks overlap?",
-      "description": "Select the shared part of an exchange bar to see the names behind it. Compare those listings with neighbours observed in routing tables. A shared listing alone cannot tell you where your traffic goes.",
-      "action": "Inspect shared networks",
-      "alt": "In this capture, TELUS and Bell share 45 observed BGP neighbours, two listed exchanges and two listed facilities.",
+      "href": "/backbonecompare/?a=5645&b=11260&show=exchanges&record=906#explore",
+      "project": "Backbone Compare · Halifax",
+      "title": "Where do TekSavvy and Eastlink meet?",
+      "description": "Follow the lines to a shared internet exchange. Select another network there or open the exchange history. A listing alone cannot tell you where a packet went.",
+      "action": "Explore the Halifax exchange",
+      "alt": "Teal and orange lines connect TekSavvy and Eastlink to CANIX Halifax. Each lists IPv4 and IPv6 there.",
       "image": "backbonecompare.webp",
       "kind": "compare"
     },
@@ -1541,15 +1541,27 @@
       "kind": "time"
     },
     {
+      "id": "paygrid",
+      "group": "money",
+      "href": "/paygrid/ranges/?target=100000",
+      "project": "Pay Grid · Federal salaries",
+      "title": "Which salary step reaches $100,000?",
+      "description": "Move the target and compare federal salary scales on the same date. Select a step to see its annual rate and the gap between two jobs.",
+      "action": "Compare salary steps",
+      "alt": "IT-02, IT-03 and IT-04 salary steps share one dollar scale. Gold dots mark the first step reaching $100,000.",
+      "image": "paygrid.webp",
+      "kind": "compare"
+    },
+    {
       "id": "gridpulse",
       "group": "money",
-      "href": "/gridpulse/?series=ns&source=archive",
+      "href": "/gridpulse/?series=nt&source=supply&metric=0",
       "image": "gridpulse.webp",
-      "project": "Grid Pulse · Nova Scotia",
-      "title": "How much more electricity does Nova Scotia use in winter?",
-      "description": "Move through hourly demand in megawatts. Switch to daily peaks to find the busiest days or explore monthly wind generation.",
-      "action": "Trace electricity demand",
-      "alt": "A time series shows repeating peaks and troughs in power demand.",
+      "project": "Grid Pulse · Northwest Territories",
+      "title": "What happened to electricity generation in the Northwest Territories?",
+      "description": "Follow the curve through each winter peak and summer dip. Turn on the dashed trend to see how much a single straight line leaves out.",
+      "action": "Follow the readings",
+      "alt": "Monthly generation rises and falls each year, then drops sharply in 2026.",
       "kind": "time"
     },
     {

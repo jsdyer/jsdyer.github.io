@@ -263,7 +263,8 @@ def main():
             hrefs = gallery.evaluate_all("links => links.map(link => link.getAttribute('href'))")
             assert set(hrefs) == {r["href"] for r in examples}
             presets = {"/recallradar/?issuer=CFIA#charts", "/masspeaks/?view=psi",
-                       "/gridpulse/?series=ns&source=archive"}
+                       "/gridpulse/?series=nt&source=supply&metric=0", "/paygrid/ranges/?target=100000",
+                       "/backbonecompare/?a=5645&b=11260&show=exchanges&record=906#explore"}
             assert presets <= set(hrefs)
             jump_ids = [link.get_attribute("href")[1:] for link in nojs.locator(".gallery-jumps a").all()]
             section_ids = [section.get_attribute("aria-labelledby") for section in nojs.locator(".gallery-group").all()]

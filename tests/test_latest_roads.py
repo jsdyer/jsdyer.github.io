@@ -18,3 +18,13 @@ class RoadChanges(unittest.TestCase):
         self.assertFalse(self.changes(0))
         self.assertFalse(self.changes(scope='changed'))
         self.assertFalse(self.changes(hour=12))
+
+    def test_new_regions_wait_for_a_comparable_pair(self):
+        rows = [dict(count=95, scope={'layer':'events'}, capturedAt='2026-12-06T12:00:00Z'),
+                dict(count=80, scope={'layer':'events'}, capturedAt='2026-12-06T06:00:00Z')]
+        for code, page in [('ab','alberta'), ('nb','new-brunswick')]:
+            path = f'roadpulse/data/{code}/index.json'
+            def changes(n):
+                return list(roads(lambda url: dict(captures=rows[:n] if url == path else [])))
+            self.assertEqual(changes(1), [])
+            self.assertEqual(changes(2)[0]['url'], f'/roadpulse/{page}/#explorer')

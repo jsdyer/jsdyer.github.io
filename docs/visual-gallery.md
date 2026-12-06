@@ -166,7 +166,9 @@ alternative text when replacing the images.
 | [oceanobservatory](https://coolcode.ca/oceanobservatory/?series=scalar_1217325&date=2026-10-01&compare=2026-10-01#inspect) | 704 | `#plot` | 16 | -49 | 672 × 420 |
 | [flybyfiles](https://coolcode.ca/flybyfiles/?pass=2020+CD3%402019-04-04#pass) | 824 | `#name` | 12 | -8 | 800 × 500 |
 | [anycastcompass](https://coolcode.ca/anycastcompass/#kroot-city-title) | 760 | `#kroot-city-title` | 0 | -5 | 760 × 475 |
-| [backbonecompare](https://coolcode.ca/backbonecompare/?a=852&b=577&kind=exchanges&side=shared#results-heading) | 760 | `#results-heading` | 4 | +104 | 752 × 470 |
+| [backbonecompare](https://coolcode.ca/backbonecompare/?a=5645&b=11260&show=exchanges&record=906#explore) | 1240 | `.explore-grid` | 60 | −6 | 1120 × 700 |
+| [gridpulse](https://coolcode.ca/gridpulse/?series=nt&source=supply&metric=0) | 758 | `#plot` | 31 | −159 | 696 × 435 |
+| [paygrid](https://coolcode.ca/paygrid/ranges/?target=100000) | 1100 | `#bands` | 30 | +5 | 1040 × 650 |
 | [dispatchledger](https://coolcode.ca/dispatchledger/?report=2026-H1&agency=Combined&measure=Tickets+issued#chartTitle) | 760 | `#chartTitle` | 4 | +109 | 752 × 470 |
 | [abusepulse](https://coolcode.ca/abusepulse/?month=2022-08&reason=consent#monthly) | 760 | `#monthly` | 20 | +186 | 720 × 450 |
 

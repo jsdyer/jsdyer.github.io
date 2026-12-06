@@ -9748,7 +9748,7 @@
   },
   {
     "title": "Grid Dark",
-    "description": "See how internet measurements changed during storms in Nova Scotia and BC. Compare each hour with a typical hour the week before and inspect utility reports.",
+    "description": "Compare recent internet readings across all 13 provinces and territories. Follow Fiona and the April ice storm in two provinces at the same hour, or explore the Vancouver Island windstorm.",
     "category": "liminal-tools",
     "icon": "activity",
     "tags": [
@@ -9760,7 +9760,17 @@
       "Nova Scotia",
       "active probing",
       "BGP",
-      "missing measurements"
+      "missing measurements",
+      "ice storm",
+      "Québec",
+      "Ontario",
+      "Prince Edward Island",
+      "Nunavut",
+      "Yukon",
+      "Northwest Territories",
+      "power outages",
+      "Hydro Ottawa",
+      "Hurricane Fiona"
     ],
     "id": "grid-dark",
     "url": "/grid-dark/",
@@ -9769,7 +9779,7 @@
     "source": "https://github.com/jsdyer/grid-dark",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Utility bulletins supply dated customer counts. Georgia Tech IODA measurements show how the provincial internet signal compared with its preceding week.",
+      "detail": "Georgia Tech IODA supplies regional internet measurements. Five historical views include dated electricity counts. The recent week covers all ten provinces and three territories with internet readings only.",
       "cadence": "Daily",
       "probes": [
         {
@@ -9782,16 +9792,16 @@
             "path": [
               "bulletins"
             ],
-            "unit": "utility bulletins"
+            "unit": "utility updates"
           },
           "value": "2026-12-06",
-          "count": 10
+          "count": 17
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Hurricane Fiona at 7 a.m. Atlantic time on September 24, 2022. Researchers count blocks of 256 internet addresses. Ten replies in one block still count as one block. Tests heard back from about 365 blocks across Nova Scotia that hour, compared with 793 in a typical hour before the storm. Published routes still covered 93.4% of their usual address space. Jump to the nearest timed power update, 53 hours later, to see how replies had changed. Neither percentage measures homes without service."
+      "note": "At 9 a.m. Eastern on April 6, 2023, internet tests heard back from 13.3% fewer address blocks than usual in Québec and 0.8% fewer in Ontario. Open the Québec ice storm and select Ontario to inspect the same hour. Try the same comparison during Fiona in Nova Scotia and PEI. Across Canada shows the recent week for all ten provinces and three territories. Each block contains 256 possible addresses. A drop in replies cannot tell us how many homes lost power."
     },
     "task_label": "Compare Hourly Internet Reachability and Storm Power Reports"
   },
@@ -12932,7 +12942,7 @@
   {
     "id": "roadpulse",
     "title": "Road Pulse",
-    "description": "Map dated road reports in British Columbia, Manitoba and Ontario. Compare incidents and construction across saved provincial captures.",
+    "description": "Map road reports across Alberta, BC, Manitoba, New Brunswick and Ontario. Pick a road to see what changed between saved checks.",
     "category": "places",
     "tags": [
       "roads",
@@ -12944,7 +12954,9 @@
       "Ontario",
       "511",
       "construction",
-      "road closures"
+      "road closures",
+      "Alberta",
+      "New Brunswick"
     ],
     "icon": "route",
     "url": "/roadpulse/",
@@ -12953,7 +12965,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "DriveBC supplies British Columbia reports. Esri Canada republishes Manitoba and Ontario 511 layers. Each province has its own capture dates and coverage.",
+      "detail": "DriveBC and four provincial 511 feeds via Esri Canada. Each archive has separate capture dates, report types and source terms.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -12973,8 +12985,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-06 14:22 UTC",
-          "count": 298
+          "value": "2026-12-06 20:31 UTC",
+          "count": 309
         },
         {
           "label": "Manitoba capture",
@@ -12993,8 +13005,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-06 14:22 UTC",
-          "count": 94
+          "value": "2026-12-06 20:31 UTC",
+          "count": 91
         },
         {
           "label": "Ontario capture",
@@ -13013,17 +13025,65 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-06 14:22 UTC",
-          "count": 99
+          "value": "2026-12-06 20:31 UTC",
+          "count": 102
+        },
+        {
+          "label": "Alberta capture",
+          "url": "https://coolcode.ca/roadpulse/data/ab/index.json",
+          "path": [
+            "captures",
+            0,
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "count"
+            ],
+            "unit": "reports"
+          },
+          "value": "2026-12-06 20:31 UTC",
+          "count": 198
+        },
+        {
+          "label": "New Brunswick capture",
+          "url": "https://coolcode.ca/roadpulse/data/nb/index.json",
+          "path": [
+            "captures",
+            0,
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "count"
+            ],
+            "unit": "reports"
+          },
+          "value": "2026-12-06 20:31 UTC",
+          "count": 86
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose British Columbia, Manitoba or Ontario. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-10 in Manitoba or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Manitoba and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately."
+      "note": "Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately."
     },
-    "task_label": "Road Reports in British Columbia, Manitoba and Ontario",
+    "task_label": "Compare Road Reports in BC, Alberta, Manitoba, Ontario and New Brunswick",
     "use_cases": [
+      {
+        "path": "new-brunswick/",
+        "title": "New Brunswick road reports and changes between checks"
+      },
+      {
+        "path": "alberta/",
+        "title": "Alberta road reports and changes between checks"
+      },
       {
         "path": "manitoba/",
         "title": "Compare Manitoba 511 road reports"
@@ -13611,7 +13671,7 @@
   {
     "id": "rfctrail",
     "title": "RFC Trail",
-    "description": "Follow Internet specifications through their updates, replacements and publication history.",
+    "description": "Explore the first RFC, private IP addresses, DNS over HTTPS and the teapot error. Trace updates and replacements across the RFC index.",
     "category": "projects",
     "tags": [
       "RFC",
@@ -13619,7 +13679,12 @@
       "IETF",
       "protocols",
       "history",
-      "networking"
+      "networking",
+      "teapot",
+      "carrier pigeons",
+      "robots.txt",
+      "private IP addresses",
+      "DNS over HTTPS"
     ],
     "icon": "network",
     "url": "/rfctrail/",
@@ -13659,7 +13724,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search **9110** for HTTP Semantics, **DNS** for a topic, or an author's name. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons."
+      "note": "Choose a question about private router addresses, packet-carrying pigeons or HTTP. Open more examples for the first RFC, robots.txt and the teapot error. Each reading note points into the original text or its history. You can also search by number, keyword or author. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons."
     },
     "task_label": "RFC Search and Internet Standards History"
   },
@@ -14801,7 +14866,7 @@
   {
     "id": "feedharbour",
     "title": "Feed Harbour",
-    "description": "Discover RSS feeds by topic, read headlines together, and keep a private reading list.",
+    "description": "Add an RSS or Atom feed or a topic list to load headlines immediately. Read them together and keep a private reading list.",
     "category": "media",
     "tags": [
       "RSS",
@@ -14841,7 +14906,7 @@
       ]
     },
     "readme": {
-      "note": "Start with a Canadian community reading list, from access to records to astronomy, local reporting or trail news. Each list links to matching community resources and Channel Queue searches. Browse checked RSS feeds across CoolCode's topics, including British Columbia and Nova Scotia news, public records, Linux, networks, space, money and culture. CoolCode’s Civic Revision and Release Receipt feeds cover Wikipedia revisions and Statistics Canada releases. Paste Research Ledger’s university feeds or the Package Pulse and Rack Expiry release feeds to follow research and software updates. Add one source or a topic pack, then choose Refresh; browsing or subscribing does not fetch articles automatically. You can still enter any public feed, import OPML or read local RSS/Atom XML privately. Save deliberately on your device or export JSON to keep reading state; OPML exports subscriptions and folders. Small Web North checks independent Canadian publishers every Tuesday at 11:17 UTC. Browse its source profiles, follow related sites, open a weekly capture in the reader, subscribe to combined RSS or download the publisher feeds as OPML. Each profile gives the publisher’s own Canadian connection and separates its posting dates from the collection dates. Failed refreshes keep the last good items visible."
+      "note": "Start with a Canadian community reading list, from access to records to astronomy, local reporting or trail news. Each list links to matching community resources and Channel Queue searches. Browse checked RSS feeds across CoolCode's topics, including British Columbia and Nova Scotia news, public records, Linux, networks, space, money and culture. CoolCode’s Civic Revision and Release Receipt feeds cover Wikipedia revisions and Statistics Canada releases. Paste Research Ledger’s university feeds or the Package Pulse and Rack Expiry release feeds to follow research and software updates. Adding a source or topic pack loads new feeds immediately. Use Refresh for later updates or after importing OPML. You can still enter any public feed, import OPML or read local RSS/Atom XML privately. Save deliberately on your device or export JSON to keep reading state; OPML exports subscriptions and folders. Small Web North checks independent Canadian publishers every Tuesday at 11:17 UTC. Browse its source profiles, follow related sites, open a weekly capture in the reader, subscribe to combined RSS or download the publisher feeds as OPML. Each profile gives the publisher’s own Canadian connection and separates its posting dates from the collection dates. Failed refreshes keep the last good items visible."
     },
     "sync_manifest": true,
     "task_label": "RSS Feed Directory and News Reader",
@@ -15072,7 +15137,7 @@
   {
     "id": "missionmedia",
     "title": "Mission Media",
-    "description": "Search NASA photos, video and audio by subject or exact archive ID, browse curated collections and save credited sources to private boards.",
+    "description": "Try Canadarm2 photos, Mars landing videos and NASA podcasts. Search by subject or archive ID and save credited sources to private boards.",
     "category": "media",
     "tags": [
       "NASA",
@@ -15086,7 +15151,11 @@
       "Apollo 11",
       "Canadarm",
       "Dextre",
-      "Pillars of Creation"
+      "Pillars of Creation",
+      "Canadarm2",
+      "Chris Hadfield",
+      "Perseverance",
+      "Artemis"
     ],
     "icon": "telescope",
     "url": "/missionmedia/",
@@ -15098,7 +15167,7 @@
       "detail": "NASA supplies live search results, file manifests and credits. Curated collections preserve checked identifiers, media types and catalogue dates."
     },
     "readme": {
-      "note": "Search NASA by subject, paste a NASA ID or record URL, or browse the curated archive collections. Open a record to inspect its original assets and captions. Save records into private local boards with notes; export a backup or credits for the selected board. Dates reflect source records, and credits do not grant reuse rights. The exact record link can be shared without sharing board names or notes. No API key is needed."
+      "note": "Try Canadarm2 photos, a Perseverance landing video search or Houston podcasts. The buttons reset year filters and jump to live NASA results. If NASA is unavailable, the saved archive selections still have source notes and links. Search NASA by subject, paste a NASA ID or record URL, or browse the curated archive collections. Open a record to inspect its original assets and captions. Save records into private local boards with notes; export a backup or credits for the selected board. Dates reflect source records, and credits do not grant reuse rights. The exact record link can be shared without sharing board names or notes. No API key is needed."
     },
     "sync_manifest": true,
     "task_label": "NASA Image, Video and Audio Search",
@@ -15132,7 +15201,7 @@
   {
     "id": "backbonecompare",
     "title": "Backbone Compare",
-    "description": "Compare public BGP neighbours and exchange listings for two networks. Inspect the IPv4 and IPv6 evidence they share, including Québec and northern Canadian providers.",
+    "description": "Explore an interactive diagram of two internet providers. Follow shared exchanges, facilities and BGP neighbours into other Canadian networks and IX Ledger history.",
     "category": "liminal-tools",
     "tags": [
       "networks",
@@ -15145,7 +15214,13 @@
       "Vidéotron",
       "Cogeco",
       "Northwestel",
-      "PeeringDB"
+      "PeeringDB",
+      "network diagram",
+      "internet exchanges",
+      "shared facilities",
+      "Canadian providers",
+      "TorIX",
+      "CANIX"
     ],
     "icon": "network",
     "url": "/backbonecompare/",
@@ -15162,21 +15237,21 @@
           "path": [
             "checked_at"
           ],
-          "label": "Network evidence sources checked",
+          "label": "Network sources checked",
           "precision": "minute",
           "count_at": {
             "path": [
               "count"
             ],
-            "unit": "ASNs"
+            "unit": "networks"
           },
-          "value": "2026-12-06 15:29 UTC",
+          "value": "2026-12-06 20:20 UTC",
           "count": 12
         }
       ]
     },
     "readme": {
-      "note": "Type a provider name, alias or ASN into either comparison box. Try Bragg for Eastlink or Bell to choose among matches. Network names appear beside their ASNs wherever a label is available. The overlap bars divide RIPE RIS neighbours and PeeringDB exchange and facility listings into records captured only by A, shared records and records captured only by B. Select a count to inspect those records. Use the family table to distinguish a shared identifier with IPv4 and IPv6 on both networks from an ID with no common address family shown. See observation dates separately from fetch dates. Save named private pairs with notes, export JSON/CSV, or import earlier evidence. Uncertain RIS observations are excluded by default. Shared directory listings and AS-path adjacency do not prove physical route diversity, direct peering or a contractual transit relationship."
+      "note": "Start with TELUS and Rogers in Toronto. Select TorIX to see the address families each provider lists there. Follow another provider to change one side of the diagram, or open IX Ledger for historical membership. Switch to facilities to compare buildings, or neighbours to see which network numbers appear beside each provider in routing announcements. Each line represents a public record. Shared listings alone cannot tell you where a packet travelled or whether a backup line will survive an outage."
     },
     "sync_manifest": true,
     "task_label": "ISP and Network Backbone Comparison",
@@ -19024,8 +19099,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-06 18:52 UTC",
-          "count": 59
+          "value": "2026-12-06 19:56 UTC",
+          "count": 60
         },
         {
           "label": "PEI gauge archive",
@@ -19040,8 +19115,8 @@
             ],
             "unit": "gauge timestamps"
           },
-          "value": "2026-12-06 13:51 UTC",
-          "count": 1383
+          "value": "2026-12-06 19:30 UTC",
+          "count": 1405
         },
         {
           "label": "Nova Scotia hourly load (recent files checked)",
@@ -19136,8 +19211,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-06 18:52 UTC",
-          "count": 3
+          "value": "2026-12-06 19:56 UTC",
+          "count": 4
         },
         {
           "label": "Monthly utility and industrial generation",
@@ -19152,7 +19227,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The optional dashed trend fits the reported dots and leaves unknown readings out. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment."
+      "note": "Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment."
     },
     "task_label": "Compare Canadian electricity generation, demand and supply",
     "result_directory": {
@@ -19351,7 +19426,7 @@
   {
     "id": "schoolcompass",
     "title": "SchoolCompass",
-    "description": "Find schools in Alberta, BC, New Brunswick, Nova Scotia, Ontario, PEI and Québec. Check attendance boundaries in Surrey and Vancouver.",
+    "description": "Find schools in all ten provinces. Compare directory entries and check attendance boundaries in Surrey and Vancouver.",
     "category": "places",
     "tags": [
       "schools",
@@ -19364,7 +19439,10 @@
       "Nova Scotia",
       "Prince Edward Island",
       "New Brunswick",
-      "Québec"
+      "Québec",
+      "Manitoba",
+      "Saskatchewan",
+      "Newfoundland and Labrador"
     ],
     "icon": "landmark",
     "url": "/schoolcompass/",
@@ -19373,7 +19451,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Seven provincial directories, including New Brunswick public schools and Québec public school offices. Four dated catchment layers cover Surrey and Vancouver.",
+      "detail": "Ten provincial directories with different dates and coverage. Manitoba profiles rotate in batches. Saskatchewan uses a dated registry. Newfoundland and Labrador includes NLSchools and the French-language board. Four dated catchment layers cover Surrey and Vancouver.",
       "cadence": "Daily",
       "probes": [
         {
@@ -19387,10 +19465,10 @@
             "path": [
               "records"
             ],
-            "unit": "school directory records"
+            "unit": "schools"
           },
-          "value": "2026-12-06 15:27 UTC",
-          "count": 12482
+          "value": "2026-12-06 20:36 UTC",
+          "count": 14778
         },
         {
           "label": "Catchment boundaries checked",
@@ -19405,14 +19483,14 @@
             ],
             "unit": "boundary records"
           },
-          "value": "2026-12-06 15:28 UTC",
+          "value": "2026-12-06 20:36 UTC",
           "count": 212
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a province to see its communities and published school levels. Press Enter in the search field or select the result count to jump to the matches. If a local filter hides every match, expand the same search to all covered provinces. Search by school name or postal code, compare up to six records and export results with source editions. Try Fredericton for published grades and language programs or Montréal for Québec public school offices. A school can teach at several sites. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup."
+      "note": "Choose a province to see its communities and published school levels. Press Enter in the search field or select the result count to jump to the matches. If a local filter hides every match, expand the same search to all covered provinces. Search by school name or postal code, compare up to six records and export results with source editions. Try Winnipeg for grades and programs, Saskatoon for dated mailing entries or St. John’s for English and French school profiles. Manitoba checks its index daily and rotates individual profiles. Saskatchewan’s file date appears on each result. A school can teach at several sites. For an elementary or secondary catchment, use the separately dated Surrey and Vancouver boundary lookup."
     },
     "result_directory": {
       "path": "communities/",
@@ -19422,11 +19500,23 @@
       ]
     },
     "dataset": {
-      "title": "School directories for Alberta, BC, New Brunswick, Nova Scotia, Ontario, PEI and Québec",
+      "title": "School directories in all ten provinces",
       "section": "sources"
     },
-    "task_label": "Find schools and check Surrey or Vancouver catchments",
+    "task_label": "Find schools across Canada and check Surrey or Vancouver catchments",
     "use_cases": [
+      {
+        "path": "communities/nl/",
+        "title": "Newfoundland and Labrador school directory"
+      },
+      {
+        "path": "communities/sk/",
+        "title": "Saskatchewan school directory"
+      },
+      {
+        "path": "communities/mb/",
+        "title": "Manitoba school directory"
+      },
       {
         "path": "catchments/",
         "title": "Which school catchment covers this address?"
@@ -20762,7 +20852,7 @@
   {
     "id": "consultationwatch",
     "title": "Consultation Watch",
-    "description": "Find federal consultations by subject, department and deadline, then open the participation or published report link.",
+    "description": "Browse topics with matching federal consultations, check deadlines and find earlier public input and published reports.",
     "category": "explorers",
     "icon": "landmark",
     "tags": [
@@ -20813,7 +20903,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Confirm that submissions are still accepted on the department’s page."
+      "note": "Choose a topic with a match count in the selected status. If a subject such as plastic has no open records, follow the link to search across statuses, including closed consultations. Deadlines and participation status come from departments. An open flag with a past deadline has a separate listing. A blank report field means the department supplied no publication status. Confirm that submissions are still accepted on the department’s page."
     },
     "dataset": {
       "title": "Canadian federal public consultation register",
@@ -21168,7 +21258,7 @@
   {
     "id": "saraatlas",
     "title": "SARA Atlas",
-    "description": "Find Canadian animals, plants and other wildlife on the federal species at risk list. Compare populations, see what each status means and explore their reported ranges.",
+    "description": "Find Canadian wildlife at risk. Compare flycatchers, see which animals are extinct worldwide or gone from Canada, and separate lost populations from entire species.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -21183,7 +21273,16 @@
       "COSEWIC",
       "birds",
       "mammals",
-      "orcas"
+      "orcas",
+      "extinction",
+      "extinct species",
+      "extirpated",
+      "Acadian Flycatcher",
+      "Great Auk",
+      "Passenger Pigeon",
+      "grizzly bears",
+      "Atlantic salmon",
+      "Not at Risk"
     ],
     "url": "/saraatlas/",
     "source": "https://github.com/jsdyer/saraatlas",
@@ -21191,7 +21290,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Schedule 1, Parks Canada assessment records and COSEWIC’s 2025 national range tables.",
+      "detail": "Schedule 1, Parks Canada records and the seven assessment categories in COSEWIC’s May 2025 report.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -21205,16 +21304,40 @@
             ],
             "unit": "records"
           },
-          "value": "2026-12-02",
+          "value": "2026-12-06",
           "count": 670
         }
       ]
     },
     "result_directory": {
       "path": "results/",
-      "title": "Canadian species by legal status and taxon"
+      "title": "Canadian wildlife assessments, extinctions and federal listings"
     },
     "use_cases": [
+      {
+        "path": "results/assessments/",
+        "title": "Search all seven Canadian wildlife assessment categories"
+      },
+      {
+        "path": "results/flycatchers/",
+        "title": "Are all Canadian flycatchers endangered?"
+      },
+      {
+        "path": "results/extinct/",
+        "title": "Which Canadian wildlife is extinct?"
+      },
+      {
+        "path": "results/extirpated/",
+        "title": "Which wildlife disappeared from Canada but survives elsewhere?"
+      },
+      {
+        "path": "results/grizzly-bears/",
+        "title": "How can a grizzly bear be listed as extinct?"
+      },
+      {
+        "path": "results/atlantic-salmon/",
+        "title": "Did Atlantic salmon go extinct in Lake Ontario?"
+      },
       {
         "path": "results/regions/",
         "title": "Compare listed wildlife by region and legal status"
@@ -21250,7 +21373,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try the killer whale example. Canada lists populations separately, so one common name can have more than one federal status. Select a status for its entries, or try Surprise me for another name. The region chart counts each entry once per matching place. Historical and unmatched ranges remain available in the national list. A scientific assessment can differ from the status in Schedule 1 of the Species at Risk Act."
+      "note": "Compare the Acadian, Grey and Olive-sided Flycatchers. Each has a different Canadian assessment. Open the Extinct table to separate entire species such as the Great Auk from lost populations such as the Ungava grizzly. Extirpated wildlife survives outside Canada. Search all seven scientific categories or use the separate federal list for legal status. Check the assessment date and the population named on each row."
     },
     "task_label": "Explore Species at Risk by Region and Population"
   },
@@ -23308,14 +23431,21 @@
   {
     "id": "paygrid",
     "title": "Pay Grid",
-    "description": "Look up Treasury Board IT annual pay rates by level and step, compare two dates and see the published adjustments in order.",
+    "description": "Explore federal pay ranges for technology, economics, administration, program and clerical jobs. Compare steps, salaries and dates.",
     "category": "money",
     "tags": [
       "Canada",
       "salary",
       "Treasury Board",
       "IT",
-      "public service"
+      "public service",
+      "EC",
+      "AS",
+      "PM",
+      "CR",
+      "federal wages",
+      "pay scale",
+      "salary bands"
     ],
     "icon": "wallet",
     "url": "/paygrid/",
@@ -23325,25 +23455,45 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Monthly source check",
-      "detail": "Treasury Board’s English and French IT agreement tables provide annual salary rates by classification, step, effective date and adjustment order.",
+      "detail": "Treasury Board’s English and French IT, EC and selected Program and Administrative Services agreement tables give dated annual salaries by level and step.",
       "probes": [
         {
-          "label": "Treasury Board IT agreement checked",
+          "label": "Treasury Board pay agreements checked",
           "url": "https://coolcode.ca/paygrid/data/rates.json",
           "path": [
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-12-04 18:20 UTC"
+          "value": "2026-12-06 20:21 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pay Grid reads both official language versions of Treasury Board’s IT annual salary tables. Choose IT-01 through IT-05, keep the same step, and compare two dates from December 22, 2020 through the agreement’s stated expiry on December 21, 2025. Each result shows the source rows in order. For IT-02 step 1, December 22, 2024 lists $85,640 followed by a wage adjustment to $85,854. The IT-05 reference table includes its ninth step. Share the selection or export a JSON receipt with both sources and the date checked."
+      "note": "Try the $100,000 target to see which steps reach six figures. Compare two levels on the same date, or stay at one step and follow its adjustments over time. The chart starts on June 20, 2025, the last day covered by all three saved agreements. Move ahead two days to see the new EC rates and why the earlier administration tables drop out. Each level links to its complete schedule and the official English and French tables."
     },
-    "task_label": "Compare Federal IT Pay Rates by Level and Step",
+    "task_label": "Compare Federal Pay Ranges, Levels and Salary Steps",
     "use_cases": [
+      {
+        "path": "ranges/",
+        "title": "Compare federal salary ranges and find the first step above a target"
+      },
+      {
+        "path": "ec-05/",
+        "title": "EC-05 economics and social science salaries"
+      },
+      {
+        "path": "as-02/",
+        "title": "AS-02 administrative salaries"
+      },
+      {
+        "path": "pm-04/",
+        "title": "PM-04 programme administration salaries"
+      },
+      {
+        "path": "cr-04/",
+        "title": "CR-04 clerical salaries"
+      },
       {
         "path": "it-02/",
         "title": "Federal IT-02 annual pay by step and effective date"
@@ -23355,7 +23505,7 @@
     ],
     "project_sitemap": true,
     "dataset": {
-      "title": "Treasury Board IT annual rates by step and effective date",
+      "title": "Treasury Board IT, EC, AS, PM and CR annual rates by step and effective date",
       "section": "sources",
       "file": "data/rates.json",
       "format": "JSON"

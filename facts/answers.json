@@ -1697,5 +1697,209 @@
       "NPRI pollution levels"
     ],
     "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "are-all-flycatchers-endangered",
+    "title": "If the Acadian Flycatcher is endangered, are other flycatchers in trouble too?",
+    "group": "Nature and local history",
+    "tools": [
+      "saraatlas"
+    ],
+    "answer": [
+      "The assessment belongs to the particular bird named in the record. Three Canadian flycatchers in the May 2025 COSEWIC tables have three different results.",
+      "The committee assessed the Acadian Flycatcher as Endangered in April 2010 and the Olive-sided Flycatcher as Special Concern in April 2018. It assessed the Grey Flycatcher as Not at Risk in April 1992. That last date matters. It tells you when the committee reached that conclusion.",
+      "Try searching for flycatcher across all assessments. A search confined to the federal legal list can hide the lower-risk comparison. These three entries cannot tell you what fraction of all flycatchers are endangered. Many birds have no entry in this table."
+    ],
+    "sources": [
+      [
+        "COSEWIC · Canadian Wildlife Species at Risk, May 2025",
+        "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/publications/canadian-wildlife-species-risk-2025.html"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare the three flycatchers",
+        "/saraatlas/results/flycatchers/"
+      ],
+      [
+        "Search across assessments",
+        "/saraatlas/results/assessments/"
+      ]
+    ],
+    "aliases": [
+      "Acadian Flycatcher",
+      "Grey Flycatcher",
+      "bird extinction",
+      "Olive-sided Flycatcher"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "extinct-or-gone-from-canada",
+    "title": "How can a grizzly bear be listed as extinct when Canada still has grizzlies?",
+    "group": "Nature and local history",
+    "tools": [
+      "saraatlas"
+    ],
+    "answer": [
+      "Read the population beside the name. In May 2012, COSEWIC assessed the Ungava population of Grizzly Bear as Extinct and the Western population as Special Concern. The two entries describe different groups of bears.",
+      "Extinct means the assessed group no longer exists anywhere. Extirpated means it has disappeared from the wild in Canada but still exists elsewhere. Compare the Passenger Pigeon, which is extinct, with the Greater Prairie-Chicken, which is extirpated in Canada.",
+      "The May 2025 table has 25 entries under Extinct. Counting those rows as 25 entire species would overstate what the table says. Open the list and look for a population, subspecies or other qualifier before counting. The federal legal list and scientific assessments can also differ."
+    ],
+    "sources": [
+      [
+        "COSEWIC · Canadian Wildlife Species at Risk, May 2025",
+        "https://www.canada.ca/en/environment-climate-change/services/species-risk-public-registry/publications/canadian-wildlife-species-risk-2025.html"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare grizzly populations",
+        "/saraatlas/results/grizzly-bears/"
+      ],
+      [
+        "Read the extinct entries",
+        "/saraatlas/results/extinct/"
+      ],
+      [
+        "See what disappeared from Canada",
+        "/saraatlas/results/extirpated/"
+      ]
+    ],
+    "aliases": [
+      "extinct species",
+      "extirpated meaning",
+      "grizzlies",
+      "passenger pigeon"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "same-storm-different-internet",
+    "title": "Did the same ice storm affect internet replies equally in Ontario and Québec?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "grid-dark"
+    ],
+    "answer": [
+      "At 9 a.m. Eastern on April 6, 2023, the count of address blocks answering internet tests was 13.3% below the reference in Québec and 0.8% below it in Ontario. Each province has its own reference from the preceding week.",
+      "An address block here is a set of 256 possible IPv4 addresses. A reply from one address can count for the block. A neighbourhood can lose service while other addresses in the block still reply. The percentages cannot tell us how many households lost service.",
+      "Open both provinces at that hour, then switch the measurement to routing. Networks can keep announcing that addresses are reachable while equipment stops answering. Compare the utility reports separately and check the area each report covers. A city count can only describe part of a province."
+    ],
+    "sources": [
+      [
+        "Georgia Tech · Internet Outage Detection and Analysis",
+        "https://ioda.inetintel.cc.gatech.edu/"
+      ],
+      [
+        "Hydro-Québec · ice storm update",
+        "https://news.hydroquebec.com/news/press-releases/all-quebec/hydro-quebec-provides-an-update-on-the-outages-1942.html"
+      ]
+    ],
+    "explore": [
+      [
+        "Québec at 9 a.m.",
+        "/grid-dark/?event=ice-qc&hour=1680786000"
+      ],
+      [
+        "Ontario at the same hour",
+        "/grid-dark/?event=ice-on&hour=1680786000"
+      ],
+      [
+        "Compare recent readings across Canada",
+        "/grid-dark/#canada"
+      ]
+    ],
+    "aliases": [
+      "ice storm internet outages",
+      "Ontario Quebec internet",
+      "address blocks"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "same-private-ip-address",
+    "title": "How can my neighbour and I both have a device at 192.168.1.10?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "rfctrail",
+      "protocol-cabinet"
+    ],
+    "answer": [
+      "Each home router can use the same private addresses on its own local network. When your laptop sends a file to a printer at 192.168.1.10, your home network supplies the context that tells it which device to reach.",
+      "RFC 1918 sets aside three IPv4 ranges for this kind of reuse. They cover addresses starting with 10, those from 172.16 through 172.31, and those starting with 192.168. The two homes can use the same numbers independently.",
+      "On many home networks the router translates outgoing connections to a shared address and keeps track of where to send replies. A private address by itself gives you no way to select one particular home from the public internet. Open RFC 1918 and follow the older document it replaced to see how the rule developed."
+    ],
+    "sources": [
+      [
+        "RFC 1918 · Address Allocation for Private Internets",
+        "https://www.rfc-editor.org/rfc/rfc1918.html"
+      ],
+      [
+        "RFC 3022 · Traditional IP Network Address Translator",
+        "https://www.rfc-editor.org/rfc/rfc3022.html"
+      ]
+    ],
+    "explore": [
+      [
+        "Follow RFC 1918",
+        "/rfctrail/#rfc=1918"
+      ],
+      [
+        "Try other internet protocol examples",
+        "/protocol-cabinet/experiments/"
+      ]
+    ],
+    "aliases": [
+      "private IP",
+      "home router",
+      "NAT",
+      "192.168"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "federal-salary-steps",
+    "title": "Could two people at the same federal job level earn salaries on opposite sides of $100,000?",
+    "group": "Costs, education and careers",
+    "tools": [
+      "paygrid"
+    ],
+    "answer": [
+      "Yes. On June 20, 2025, the federal IT-02 scale ran from $85,854 at step 1 to $105,080 at step 8. Someone at step 6 had an annual rate of $99,589. Step 7 paid $102,335. That is a $2,746 difference within the same classification and level.",
+      "Try a $100,000 target in Pay Grid. On that date, 13 of the 33 covered levels had at least one step that reached the target. The first highlighted step tells you where the published rate crosses the threshold. It does not say how many employees earned that amount.",
+      "The date lets you compare five groups while all three agreements have coverage. These are historical annual rates before deductions. Starting steps, progression, overtime and allowances depend on the job, appointment and agreement."
+    ],
+    "sources": [
+      [
+        "Treasury Board · Information Technology",
+        "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/it.html#rates-it"
+      ],
+      [
+        "Treasury Board · Economics and Social Science Services",
+        "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/ec.html#rates-ec"
+      ],
+      [
+        "Treasury Board · Program and Administrative Services",
+        "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html#rates-as"
+      ]
+    ],
+    "explore": [
+      [
+        "Find six-figure steps",
+        "/paygrid/ranges/?target=100000"
+      ],
+      [
+        "Read the IT-02 scale",
+        "/paygrid/it-02/"
+      ]
+    ],
+    "aliases": [
+      "federal salary steps",
+      "IT-02 pay",
+      "six figure salary",
+      "public service pay"
+    ],
+    "reviewed": "December 6, 2026"
   }
 ]

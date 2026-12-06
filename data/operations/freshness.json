@@ -2437,12 +2437,34 @@
         ],
         "label": "Ontario capture",
         "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/roadpulse/data/ab/index.json",
+        "json_path": [
+          "captures",
+          0,
+          "capturedAt"
+        ],
+        "label": "Alberta capture",
+        "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/roadpulse/data/nb/index.json",
+        "json_path": [
+          "captures",
+          0,
+          "capturedAt"
+        ],
+        "label": "New Brunswick capture",
+        "precision": "timestamp"
       }
     ],
     "collection_steps": [
       "Collect complete DriveBC observations",
       "Collect Manitoba 511 observations",
-      "Collect Ontario 511 observations"
+      "Collect Ontario 511 observations",
+      "Collect Alberta 511 observations",
+      "Collect New Brunswick 511 observations"
     ]
   },
   "jsdyer/routemirror/refresh.yml": {
@@ -4324,7 +4346,7 @@
   },
   "jsdyer/paygrid/refresh.yml": {
     "collection_steps": [
-      "Check English and French IT annual pay tables"
+      "Check English and French annual pay tables"
     ],
     "freshness": [
       {
@@ -4333,7 +4355,7 @@
           "checked_at"
         ],
         "precision": "timestamp",
-        "label": "Treasury Board IT agreement checked",
+        "label": "Treasury Board pay agreements checked",
         "max_age_seconds": 3456000
       }
     ]

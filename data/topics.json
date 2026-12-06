@@ -117,8 +117,8 @@
       },
       {
         "tool": "paygrid",
-        "label": "What annual rate applied at my federal IT level and step?",
-        "help": "Compare the same step on two dates in the published agreement and inspect adjustments that took effect on the same day."
+        "label": "What annual salary applied at my federal level and step?",
+        "help": "Compare IT, EC, AS, PM and CR salary ranges on a common date. Choose a level to follow one step through the published adjustments."
       }
     ]
   },
@@ -170,7 +170,7 @@
       {
         "tool": "grid-dark",
         "label": "Did fewer networks respond during a storm?",
-        "help": "Select Hurricane Fiona and inspect the lowest hour. Compare groups of responding addresses with a typical hour in the previous week, then read the electricity reports separately."
+        "help": "Compare Nova Scotia with PEI during Fiona, or Québec with Ontario during the April 2023 ice storm. Compare groups of responding addresses with a typical hour in the previous week, then read the electricity reports separately."
       },
       {
         "tool": "outagescope",
@@ -1178,7 +1178,7 @@
       {
         "tool": "schoolcompass",
         "label": "Find a school and check its catchment in Surrey or Vancouver",
-        "help": "Search school directories from Alberta, BC, Nova Scotia, Ontario and PEI. In Surrey or Vancouver, enter a map point to see the published elementary and secondary catchments.",
+        "help": "Search school directories in all ten provinces. Coverage and dates vary. In Surrey or Vancouver, enter a map point to see the published elementary and secondary catchments.",
         "field_note": {
           "slug": "schools-care-homes-and-trade-licences",
           "label": "Work through the school, care-home and licence examples"

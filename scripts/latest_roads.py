@@ -3,6 +3,8 @@ from datetime import timedelta
 from latest_data import story, utc
 
 REGIONS = [
+    ('ab/', 'alberta/', 'Alberta', 'Alberta 511 via Esri Canada', 'https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477'),
+    ('nb/', 'new-brunswick/', 'New Brunswick', 'New Brunswick 511 via Esri Canada', 'https://www.arcgis.com/home/item.html?id=06aee05706894b7cb370628662167e38'),
     ('', '', 'British Columbia', 'DriveBC', 'https://www.drivebc.ca/'),
     ('mb/', 'manitoba/', 'Manitoba', 'Manitoba 511 via Esri Canada', 'https://www.manitoba511.ca/'),
     ('on/', 'ontario/', 'Ontario', 'Ontario 511 via Esri Canada', 'https://511on.ca/'),

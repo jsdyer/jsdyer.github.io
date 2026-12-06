@@ -1549,5 +1549,542 @@
     "aliases": [
       "Corner Brook seniors care"
     ]
+  },
+  {
+    "href": "/rfctrail/#rfc=1918",
+    "title": "RFC 1918 · Why does my router use 192.168?",
+    "aliases": [
+      "RFC1918",
+      "Find the three address ranges reserved for private networks. Follow the older document this one replaced."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=1149",
+    "title": "RFC 1149 · Could a pigeon carry an IP packet?",
+    "aliases": [
+      "RFC pigeons",
+      "carrier pigeon internet",
+      "IP over Avian Carriers"
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=2616",
+    "title": "RFC 2616 · What replaced HTTP/1.1’s rule book?",
+    "aliases": [
+      "RFC2616",
+      "Look under Obsoleted by. The 1999 document split into several specifications. Follow RFC 7231 to see what happened next."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=8484",
+    "title": "RFC 8484 · What does DNS over HTTPS send?",
+    "aliases": [
+      "RFC8484",
+      "Look at the examples of the same DNS question sent using HTTP GET and POST."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=9111",
+    "title": "RFC 9111 · Why does a browser reuse an old copy?",
+    "aliases": [
+      "RFC9111",
+      "Read the freshness rules and see when a cache asks the server to check its copy."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=9309",
+    "title": "RFC 9309 · What does robots.txt actually do?",
+    "aliases": [
+      "RFC9309",
+      "See how a crawler decides which rules apply to it and what happens when the file is unavailable."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=1",
+    "title": "RFC 1 · What was the very first RFC about?",
+    "aliases": [
+      "RFC1",
+      "Read Steve Crocker’s 1969 notes on how early network computers might communicate."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=1855",
+    "title": "RFC 1855 · What counted as good manners online in 1995?",
+    "aliases": [
+      "RFC1855",
+      "Look for advice about email replies, signatures and posting to discussion groups."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=8200",
+    "title": "RFC 8200 · How far back does IPv6 go?",
+    "aliases": [
+      "RFC8200",
+      "Follow Obsoletes to RFC 2460, then follow that document back to RFC 1883."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=2324",
+    "title": "RFC 2324 · Why is there an “I’m a teapot” error?",
+    "aliases": [
+      "RFC2324",
+      "This April Fools’ coffee protocol gives a teapot a reason to return code 418. Look for section 2.3.2."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=1925",
+    "title": "RFC 1925 · What are the twelve networking truths?",
+    "aliases": [
+      "RFC1925",
+      "An April Fools’ list offers practical advice about complexity, speed and tradeoffs."
+    ]
+  },
+  {
+    "href": "/rfctrail/#rfc=3514",
+    "title": "RFC 3514 · Could a packet label itself evil?",
+    "aliases": [
+      "RFC3514",
+      "An April Fools’ proposal imagines that every sender will politely mark malicious traffic with a single bit."
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Canadarm2&type=image",
+    "title": "Canadarm2 · NASA archive",
+    "aliases": [
+      "Canadarm2",
+      "image space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Pillars+of+Creation&type=image",
+    "title": "Pillars of Creation · NASA archive",
+    "aliases": [
+      "Pillars of Creation",
+      "image space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Perseverance+landing&type=video",
+    "title": "Landing on Mars · NASA archive",
+    "aliases": [
+      "Perseverance landing",
+      "video space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Apollo+11&type=all",
+    "title": "Apollo 11 · NASA archive",
+    "aliases": [
+      "Apollo 11",
+      "all space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Chris+Hadfield&type=image",
+    "title": "Chris Hadfield · NASA archive",
+    "aliases": [
+      "Chris Hadfield",
+      "image space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Vancouver&type=image",
+    "title": "Vancouver · NASA archive",
+    "aliases": [
+      "Vancouver",
+      "image space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Aurora+ISS&type=image",
+    "title": "Auroras from orbit · NASA archive",
+    "aliases": [
+      "Aurora ISS",
+      "image space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Earth+ISS&type=all",
+    "title": "Earth from orbit · NASA archive",
+    "aliases": [
+      "Earth ISS",
+      "all space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Earthrise&type=image",
+    "title": "Earthrise · NASA archive",
+    "aliases": [
+      "Earthrise",
+      "image space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Saturn+rings&type=image",
+    "title": "Saturn’s rings · NASA archive",
+    "aliases": [
+      "Saturn rings",
+      "image space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Voyager&type=image",
+    "title": "Voyager · NASA archive",
+    "aliases": [
+      "Voyager",
+      "image space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Mars+rover&type=all",
+    "title": "Mars rovers · NASA archive",
+    "aliases": [
+      "Mars rover",
+      "all space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Space+Shuttle+launch&type=video",
+    "title": "Shuttle launches · NASA archive",
+    "aliases": [
+      "Space Shuttle launch",
+      "video space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Artemis&type=all",
+    "title": "Artemis · NASA archive",
+    "aliases": [
+      "Artemis",
+      "all space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Artemis&type=audio",
+    "title": "Artemis audio · NASA archive",
+    "aliases": [
+      "Artemis",
+      "audio space media"
+    ]
+  },
+  {
+    "href": "/missionmedia/?q=Houston+We+Have+a+Podcast&type=audio",
+    "title": "Houston podcasts · NASA archive",
+    "aliases": [
+      "Houston We Have a Podcast",
+      "audio space media"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-ab",
+    "title": "Alberta internet reachability",
+    "aliases": [
+      "Alberta internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-island",
+    "title": "British Columbia internet reachability",
+    "aliases": [
+      "British Columbia internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-mb",
+    "title": "Manitoba internet reachability",
+    "aliases": [
+      "Manitoba internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-nb",
+    "title": "New Brunswick internet reachability",
+    "aliases": [
+      "New Brunswick internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-nl",
+    "title": "Newfoundland and Labrador internet reachability",
+    "aliases": [
+      "Newfoundland and Labrador internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-nt",
+    "title": "Northwest Territories internet reachability",
+    "aliases": [
+      "Northwest Territories internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-fiona",
+    "title": "Nova Scotia internet reachability",
+    "aliases": [
+      "Nova Scotia internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-nu",
+    "title": "Nunavut internet reachability",
+    "aliases": [
+      "Nunavut internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-on",
+    "title": "Ontario internet reachability",
+    "aliases": [
+      "Ontario internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-pei",
+    "title": "Prince Edward Island internet reachability",
+    "aliases": [
+      "Prince Edward Island internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-qc",
+    "title": "Québec internet reachability",
+    "aliases": [
+      "Québec internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-sk",
+    "title": "Saskatchewan internet reachability",
+    "aliases": [
+      "Saskatchewan internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=recent-yt",
+    "title": "Yukon internet reachability",
+    "aliases": [
+      "Yukon internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/#canada",
+    "title": "Compare recent internet tests across Canada",
+    "aliases": [
+      "national internet outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=ice-qc&hour=1680786000",
+    "title": "Québec internet during the April 2023 ice storm",
+    "aliases": [
+      "Hydro Quebec power outage"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=ice-on&hour=1680786000",
+    "title": "Ontario internet during the April 2023 ice storm",
+    "aliases": [
+      "Ottawa outages"
+    ]
+  },
+  {
+    "href": "/grid-dark/?event=fiona-pei&hour=1664013600",
+    "title": "PEI internet during Hurricane Fiona",
+    "aliases": [
+      "Prince Edward Island outage"
+    ]
+  },
+  {
+    "href": "/gridpulse/?series=nt&source=supply&metric=0",
+    "title": "Follow Northwest Territories electricity generation",
+    "aliases": [
+      "NWT power curve"
+    ]
+  },
+  {
+    "href": "/gridpulse/?series=nt&source=supply&metric=0&trend=1",
+    "title": "Compare the electricity curve with the overall trend",
+    "aliases": [
+      "grid pulse best fit"
+    ]
+  },
+  {
+    "href": "/consultationwatch/?scope=all&q=plastic#status",
+    "title": "Find federal consultations about plastic across all statuses",
+    "aliases": [
+      "plastics consultation"
+    ]
+  },
+  {
+    "href": "/paygrid/ranges/?target=100000",
+    "title": "Which federal salary steps reach $100,000?",
+    "aliases": [
+      "six figure government salary"
+    ]
+  },
+  {
+    "href": "/backbonecompare/?a=852&b=812&show=exchanges&record=24#explore",
+    "title": "Where do TELUS and Rogers overlap in Toronto?",
+    "aliases": [
+      "TorIX network diagram"
+    ]
+  },
+  {
+    "href": "/backbonecompare/?a=5645&b=11260&show=exchanges&record=906#explore",
+    "title": "Explore networks at the Halifax exchange",
+    "aliases": [
+      "CANIX Halifax network diagram"
+    ]
+  },
+  {
+    "href": "/backbonecompare/?a=852&b=577&show=bgp&record=6939#explore",
+    "title": "Find Hurricane Electric beside TELUS and Bell",
+    "aliases": [
+      "AS6939 BGP neighbours"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/mb-winnipeg/",
+    "title": "Winnipeg schools",
+    "aliases": [
+      "Winnipeg schools",
+      "MB school directory Winnipeg"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/mb-brandon/",
+    "title": "Brandon schools",
+    "aliases": [
+      "Brandon schools",
+      "MB school directory Brandon"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/mb-thompson/",
+    "title": "Thompson schools",
+    "aliases": [
+      "Thompson schools",
+      "MB school directory Thompson"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/mb-steinbach/",
+    "title": "Steinbach schools",
+    "aliases": [
+      "Steinbach schools",
+      "MB school directory Steinbach"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/mb-portage-la-prairie/",
+    "title": "Portage La Prairie schools",
+    "aliases": [
+      "Portage La Prairie schools",
+      "MB school directory Portage La Prairie"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/sk-saskatoon/",
+    "title": "Saskatoon schools",
+    "aliases": [
+      "Saskatoon schools",
+      "SK school directory Saskatoon"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/sk-regina/",
+    "title": "Regina schools",
+    "aliases": [
+      "Regina schools",
+      "SK school directory Regina"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/sk-prince-albert/",
+    "title": "Prince Albert schools",
+    "aliases": [
+      "Prince Albert schools",
+      "SK school directory Prince Albert"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/sk-moose-jaw/",
+    "title": "Moose Jaw schools",
+    "aliases": [
+      "Moose Jaw schools",
+      "SK school directory Moose Jaw"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/sk-swift-current/",
+    "title": "Swift Current schools",
+    "aliases": [
+      "Swift Current schools",
+      "SK school directory Swift Current"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/nl-st-john-s/",
+    "title": "St. John's schools",
+    "aliases": [
+      "St. Johns schools",
+      "NL school directory St. John's"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/nl-corner-brook/",
+    "title": "Corner Brook schools",
+    "aliases": [
+      "Corner Brook schools",
+      "NL school directory Corner Brook"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/nl-labrador-city/",
+    "title": "Labrador City schools",
+    "aliases": [
+      "Labrador City schools",
+      "NL school directory Labrador City"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/nl-happy-valley-goose-bay/",
+    "title": "Happy Valley-Goose Bay schools",
+    "aliases": [
+      "Happy Valley-Goose Bay schools",
+      "NL school directory Happy Valley-Goose Bay"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/nl-gander/",
+    "title": "Gander schools",
+    "aliases": [
+      "Gander schools",
+      "NL school directory Gander"
+    ]
+  },
+  {
+    "href": "/schoolcompass/communities/nl-mount-pearl/",
+    "title": "Mount Pearl schools",
+    "aliases": [
+      "Mount Pearl schools",
+      "NL school directory Mount Pearl"
+    ]
+  },
+  {
+    "href": "/roadpulse/alberta/",
+    "title": "Alberta roads and 511 reports",
+    "aliases": [
+      "Alberta roads",
+      "Alberta highway conditions"
+    ]
+  },
+  {
+    "href": "/roadpulse/new-brunswick/",
+    "title": "New Brunswick roads and 511 reports",
+    "aliases": [
+      "New Brunswick roads",
+      "New Brunswick highway conditions"
+    ]
   }
 ]
