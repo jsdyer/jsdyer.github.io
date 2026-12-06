@@ -345,6 +345,17 @@ function trafficWindow(url,now) {
   return {days,from:dayOf(new Date(now.getTime()-(days-1)*dayMs)),through};
 }
 
+function hourlySeries(rows,slotMinutes) {
+  if (slotMinutes===60) return {hourly:rows};
+  // Preserve hourly totals for existing clients without reading the minute table twice.
+  const hours=new Map();
+  for (const row of rows) {
+    const hour=Math.floor(row.slot*slotMinutes/60);
+    hours.set(hour,(hours.get(hour)||0)+row.views);
+  }
+  return {hourly:Array.from(hours,([slot,views])=>({slot,views})),slotMinutes,intervals:rows};
+}
+
 async function stats(db,url,now) {
   const range=trafficWindow(url,now);
   if (!range) return errorResponse(400,'Choose one supported reporting period.');
@@ -368,16 +379,7 @@ async function stats(db,url,now) {
   const [tools,trend,experiments,cards,reportCount,coverage]=results.slice(maintenance.length);
   const first=coverage.results[0].first;
   const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
-  let series=rolling ? {hourly:trend.results} : {daily:trend.results};
-  if (slotMinutes<60) {
-    // Preserve hourly totals for existing clients without reading the minute table twice.
-    const hours=new Map();
-    for (const row of trend.results) {
-      const hour=Math.floor(row.slot*slotMinutes/60);
-      hours.set(hour,(hours.get(hour)||0)+row.views);
-    }
-    series={hourly:Array.from(hours,([slot,views])=>({slot,views})),slotMinutes,intervals:trend.results};
-  }
+  const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
   return {body:{...range,available_from,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results,
     ...series,experiments:experiments.results,cards:cards.results}};
 }
