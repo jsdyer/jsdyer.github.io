@@ -325,12 +325,12 @@ def main():
             check_curiosity(browser, url)
             quiz = browser.new_page(viewport={"width":320,"height":800})
             quiz.goto(url + "/connections/company-costs/")
-            assert quiz.locator("#cost-quiz article").count() == 16
+            assert quiz.locator("#cost-quiz article").count() == 26
             quiz.locator("#landing button").nth(1).click()
             assert "1 correct" in quiz.inner_text("#score")
             assert quiz.locator("#landing details").evaluate("el=>el.open")
             quiz.locator("#landing button").first.dispatch_event("click")
-            assert "1 of 16" in quiz.inner_text("#score")
+            assert "1 of 26" in quiz.inner_text("#score")
             assert quiz.evaluate("document.documentElement.scrollWidth<=innerWidth")
             quiz.select_option("#question-list","drone")
             assert quiz.url.endswith("#drone")

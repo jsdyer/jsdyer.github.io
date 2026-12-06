@@ -1,10 +1,10 @@
 {
-  "title": "What companies pay for power, ports, flights and licences",
-  "question": "What do companies pay, and which rules change the bill?",
-  "description": "Try 16 questions about the cost of doing business. Move a factory shift, price an airline route or find out why a Banff film permit leaves a drone grounded.",
+  "title": "Business costs and surprising rules in Canada and beyond",
+  "question": "Who pays, how much and why?",
+  "description": "Try 26 questions about business costs and unusual rules. Split a daycare fee, test an internet traffic threshold or see what a restaurant rent increase leaves behind.",
   "intro": "Pick a question, guess the answer and try the example in the linked tool. Each answer includes its source. Amounts are Canadian dollars unless marked otherwise.",
-  "link": "Explore the cost of doing business",
-  "type": "Fees, contracts and financial statements",
+  "link": "Try the business costs and rules quiz",
+  "type": "Fees, funding and special rules",
   "method_heading": "Where the numbers come from",
   "method": "Each question uses a dated example. A tariff tells you what a service would cost under stated conditions. A financial statement reports what an organization earned or spent. A contract value can cover several years and amendments. Follow each source for the period, exclusions and accounting rules.",
   "tools": [
@@ -59,6 +59,34 @@
     [
       "Domain Market Almanac",
       "/domainalmanac/"
+    ],
+    [
+      "Care Compass",
+      "/carecompass/"
+    ],
+    [
+      "Planet Papers",
+      "/planetpapers/"
+    ],
+    [
+      "Business Bench",
+      "/businessbench/"
+    ],
+    [
+      "Charity Flows",
+      "/charityflows/"
+    ],
+    [
+      "Canadian Grocery Price Comparison",
+      "/priceatlas/"
+    ],
+    [
+      "IRCC Processing Time History",
+      "/processinghistory/"
+    ],
+    [
+      "Anycast Compass",
+      "/anycastcompass/"
     ]
   ]
 }

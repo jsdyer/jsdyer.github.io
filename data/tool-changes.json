@@ -36,8 +36,8 @@
   },
   "anycastcompass": {
     "date": "2026-12-06",
-    "path": "scripts/replay.py",
-    "url": "https://github.com/jsdyer/anycastcompass/commit/2ab8401f1b51493a4ecaef7e6c7c717410c93c20"
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/anycastcompass/commit/0fa56e9deae4571b05d76c0054d3ae03b413ad00"
   },
   "apiarchaeology": {
     "date": "2026-12-01",
@@ -219,7 +219,7 @@
   "businessbench": {
     "date": "2026-12-06",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/businessbench/commit/7d71ef29a65e93fd0aafcf000779490334065394"
+    "url": "https://github.com/jsdyer/businessbench/commit/875af2a65c9dbabb391c715f6f2fc291dd76e2e0"
   },
   "campcalendar": {
     "date": "2026-12-04",
@@ -258,8 +258,8 @@
   },
   "carecompass": {
     "date": "2026-12-06",
-    "path": "scripts/refresh.py",
-    "url": "https://github.com/jsdyer/carecompass/commit/d3d4d201d32a82007759f27594cee283509dceb3"
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/carecompass/commit/1b5ab90f6112f471bb759dcba35b69a8719d613d"
   },
   "carehomeatlas": {
     "date": "2026-12-06",
@@ -292,9 +292,9 @@
     "url": "https://github.com/jsdyer/chargegaps/commit/254c5390efb74d6605fa8595505094573fa671b0"
   },
   "charityflows": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/charityflows/commit/cb18ea740621d6ed1b53d8fffb03e5073df3c20c"
+    "url": "https://github.com/jsdyer/charityflows/commit/4028be8558acf9dc6db41fe854fbc45e99a89f3c"
   },
   "chirproom": {
     "date": "2026-12-05",
@@ -641,7 +641,7 @@
   "gamblingregulatorwatch": {
     "date": "2026-12-06",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/gamblingregulatorwatch/commit/2b1b6f9d0bb60bf37beee783839c0405781d648f"
+    "url": "https://github.com/jsdyer/gamblingregulatorwatch/commit/58ba11980aa75612982cd825b56d3d039f8e3ed6"
   },
   "gc-domain-graveyard": {
     "date": "2026-11-26",
@@ -812,7 +812,7 @@
   "ix-ledger": {
     "date": "2026-12-06",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/ix-ledger/commit/23f159d5dd4c0884dc5b8d9085da6b73fc45f79f"
+    "url": "https://github.com/jsdyer/ix-ledger/commit/8f247058f6ad8b5ab4231266a9b96ba1674383f4"
   },
   "labelcompare": {
     "date": "2026-12-04",
@@ -1200,8 +1200,8 @@
   },
   "planetpapers": {
     "date": "2026-12-06",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/planetpapers/commit/ea9f1c83999cb2860f5f75f9506c53c78dd64b3f"
+    "path": "scripts/records.py",
+    "url": "https://github.com/jsdyer/planetpapers/commit/484c49915953bd925844e94ac8d059809a236837"
   },
   "plantatlas": {
     "date": "2026-12-05",
@@ -1255,13 +1255,13 @@
   },
   "priceatlas": {
     "date": "2026-12-06",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/priceatlas/commit/d132e6271839cd98533d9e5eb3d9b328d6b80c6d"
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/priceatlas/commit/bbbe0e72a4063bac447a811d08ceab1a7149365c"
   },
   "processinghistory": {
-    "date": "2026-12-04",
-    "path": "scripts/views.py",
-    "url": "https://github.com/jsdyer/processinghistory/commit/ae894a66f7f5be04344d3b1fc8b0a4b3f3ca81e7"
+    "date": "2026-12-06",
+    "path": "scripts/employer_fees.py",
+    "url": "https://github.com/jsdyer/processinghistory/commit/5c11b707dc61bcb33e36a28830588e59ebe84e3a"
   },
   "programshelf": {
     "date": "2026-12-01",
@@ -1568,7 +1568,7 @@
   "spectrum-explorer": {
     "date": "2026-12-06",
     "path": "web/3500-mhz-auction/index.html",
-    "url": "https://github.com/jsdyer/spectrum-explorer/commit/0a971d991b71b8275dab2d20c9ef60cc04ac918c"
+    "url": "https://github.com/jsdyer/spectrum-explorer/commit/0c9f68bcee53113a3d743511dcd294fcf2c6011c"
   },
   "spectrumatlas": {
     "date": "2026-12-04",

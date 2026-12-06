@@ -203,3 +203,15 @@ Use the linked calculator defaults in Chromium, light mode, at double device res
 | portwindow-fees | 940 | 24, 378, 892, 521 | The 300 m ship controls and four arrival-plus-departure bars. |
 | planehere-fees | 824 | 12, 403, 800, 500 | Both Calgary–Vancouver legs and billable distance in `#calculator`. |
 | spectrum-annual | 1080 | 80, 468, 920, 390 | Larger group preset, four inputs and both amounts in `.bill`. |
+
+## Child care, internet bursts, Webb time, rent and northern freight
+
+Open each card’s default view at its project path. Use Chromium in light mode, device scale 2 and a 1,250 CSS pixel viewport height. Wait for scripts and fonts before capturing the full page. Crop at the CSS coordinates below, doubling them for the saved image. Fit the crop proportionally inside 720 × 450 and centre it on its top-left pixel colour. Encode WebP at quality 91. Recheck the crop and the amounts in the alternative text whenever the layout or source edition changes.
+
+| Card | Viewport width | x, y, width, height | Keep visible |
+| --- | ---: | --- | --- |
+| carecompass-funding | 1050 | 50, 531, 950, 585 | Fraser Valley infant controls and the two shares of monthly fees |
+| ix-ledger-billing | 1100 | 156, 700, 788, 518 | Dark panel with the 433rd reading at 36 busy hours |
+| planetpapers-webb | 1100 | 72, 86, 956, 561 | Cycle 5 heading and the full hundred-square observing chart |
+| businessbench-rent | 1100 | 15, 406, 1070, 601 | Restaurant example at a 30% rent increase |
+| priceatlas-north | 1100 | 148, 811, 804, 534 | Product buttons and both frozen fruit shipment cards |

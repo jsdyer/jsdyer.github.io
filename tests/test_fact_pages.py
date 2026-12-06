@@ -77,6 +77,18 @@ class FactPagesTest(unittest.TestCase):
                 self.selection.write_text(json.dumps(ids))
                 discovery_feed(self.root, bank)
 
+    def test_threshold_examples_reproduce_from_reviewed_inputs(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, root / "facts/miners/fees.py", "--check"], check=True)
+        rows = json.loads((root / "facts/data/fees-and-thresholds.json").read_text())
+        selected = json.loads((root / "facts/discovery-ids.json").read_text())
+        self.assertEqual({row["id"]: row["answer"] for row in rows}, {
+            "threshold-care": "$750", "threshold-rent": "$810 loss", "threshold-webb": "8",
+            "threshold-north": "$835", "threshold-duty": "£20,000",
+            "threshold-foundation": "$485,000", "threshold-torix": "36 hours",
+        })
+        self.assertTrue(any(row["id"] in selected for row in rows))
+
     def test_canada_traffic_facts_reproduce_from_dated_extract(self):
         root = Path(__file__).resolve().parents[1]
         subprocess.run([sys.executable, root / "facts/miners/canada-ca.py", "--check"], check=True)

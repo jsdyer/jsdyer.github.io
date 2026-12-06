@@ -1,0 +1,271 @@
+[
+  {
+    "id": "threshold-care",
+    "topic": "Fees and thresholds",
+    "title": "Why a $900 child care reduction can stop at $750",
+    "fact": "Under B.C.’s ordinary 2026–27 rules, a $950 monthly full-time infant group care fee can fall by $750 even though the category maximum is $900.",
+    "method": "Choose “Try a $950 fee” in Care Compass. Assume approval, monthly billing, five days a week and more than four hours a day. The ordinary $200 parent fee floor limits the reduction. Other benefits and exceptions are outside this example.",
+    "question": "How much can the ordinary B.C. fee reduction take off a $950 monthly full-time infant group care fee in 2026–27?",
+    "options": [
+      "$200",
+      "$750",
+      "$900",
+      "$950"
+    ],
+    "answer": "$750",
+    "record": "https://coolcode.ca/carecompass/bc-child-care-funding/",
+    "source": "https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_26_27.pdf",
+    "publisher": "Government of British Columbia",
+    "snapshot": "Child Care Fee Reduction Initiative, 2026–27 · Reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/fees-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Example monthly fee",
+        "value": "$950"
+      },
+      {
+        "label": "Category maximum",
+        "value": "$900"
+      },
+      {
+        "label": "Ordinary monthly floor",
+        "value": "$200"
+      },
+      {
+        "label": "Largest reduction here",
+        "value": "$750"
+      }
+    ]
+  },
+  {
+    "id": "threshold-rent",
+    "topic": "Fees and thresholds",
+    "title": "When restaurant rent overtakes profit",
+    "fact": "A 30% rent rise alone would turn average 2024 profit into an $810 loss for Canadian full-service restaurants in the $30,000–$5 million revenue band.",
+    "method": "Use the Canadian means for incorporated and unincorporated businesses. Published profit already includes rent. Subtract only the hypothetical increase, keeping revenue and all other costs fixed. The result cannot tell us how many restaurants would lose money.",
+    "question": "In the 2024 Canadian full-service restaurant example, what happens to $22,200 mean profit if $76,700 mean rent rises 30% and nothing else changes?",
+    "options": [
+      "$810 profit",
+      "$23,010 loss",
+      "$810 loss",
+      "$6,660 profit"
+    ],
+    "answer": "$810 loss",
+    "record": "https://coolcode.ca/businessbench/rent-and-profit/",
+    "source": "https://open.canada.ca/data/en/dataset/3f9e1080-4a08-4c0f-ace7-1b94a1afd61d",
+    "publisher": "Innovation, Science and Economic Development Canada",
+    "snapshot": "2024 Financial Performance Data, NAICS 722511 · Reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/fees-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Canadian businesses",
+        "value": "36,010"
+      },
+      {
+        "label": "Mean annual rent · grade C",
+        "value": "$76,700",
+        "url": "https://ised-isde.canada.ca/site/financial-performance-data/sites/default/files/documents/total_expenses_value_2024_30k_5m.csv"
+      },
+      {
+        "label": "Mean net profit · grade B",
+        "value": "$22,200"
+      },
+      {
+        "label": "Added rent",
+        "value": "$23,010"
+      },
+      {
+        "label": "Modelled annual loss",
+        "value": "$810"
+      }
+    ]
+  },
+  {
+    "id": "threshold-webb",
+    "topic": "Fees and thresholds",
+    "title": "The competition for Webb telescope time",
+    "fact": "In Cycle 5, the James Webb Space Telescope approved about eight of every 100 primary hours requested in its General Observer program.",
+    "method": "Divide approved primary hours by requested primary hours across all subjects. This measures time. Individual proposals request different amounts, so their acceptance rate can differ.",
+    "question": "Roughly how many of every 100 requested primary hours did Webb approve in General Observer Cycle 5?",
+    "options": [
+      "2",
+      "8",
+      "25",
+      "80"
+    ],
+    "answer": "8",
+    "record": "https://coolcode.ca/planetpapers/webb-observing-time/",
+    "source": "https://www.stsci.edu/contents/newsletters/2026-volume-43-issue-01/jwst-cycle-5-proposal-selection",
+    "publisher": "Space Telescope Science Institute",
+    "snapshot": "Webb General Observer Cycle 5 selection · Reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/fees-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Requested primary hours",
+        "value": "99,782"
+      },
+      {
+        "label": "Approved primary hours",
+        "value": "8,009"
+      },
+      {
+        "label": "Approved share",
+        "value": "8.03%"
+      }
+    ]
+  },
+  {
+    "id": "threshold-north",
+    "topic": "Fees and thresholds",
+    "title": "Two destinations for the same frozen fruit",
+    "fact": "At December 2026 Nutrition North air rates, 100 kg of eligible frozen fruit would attract $835 more subsidy in Arctic Bay than in Iqaluit.",
+    "method": "Use the high air rate for eligible frozen fruit in each Nunavut community. Multiply the difference per kilogram by shipment weight. This compares potential subsidies. Freight bills, actual claims and shelf prices can vary.",
+    "question": "At the December 2026 rates, how much more subsidy would 100 kg of eligible frozen fruit flown to Arctic Bay attract than the same shipment to Iqaluit?",
+    "options": [
+      "$83.50",
+      "$375",
+      "$835",
+      "$1,210"
+    ],
+    "answer": "$835",
+    "record": "https://coolcode.ca/priceatlas/nutrition-north/",
+    "source": "https://geo.sac-isc.gc.ca/NNCIM-CINNC/index-eng.html",
+    "publisher": "Nutrition North Canada",
+    "snapshot": "Community map and eligible products, December 2026 · Reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/fees-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Frozen fruit by air",
+        "value": "High rate",
+        "url": "https://www.nutritionnorthcanada.gc.ca/eng/1415548276694/1415548329309"
+      },
+      {
+        "label": "Arctic Bay",
+        "value": "$12.10 per kg"
+      },
+      {
+        "label": "Iqaluit",
+        "value": "$3.75 per kg"
+      },
+      {
+        "label": "Difference for 100 kg",
+        "value": "$835"
+      }
+    ]
+  },
+  {
+    "id": "threshold-duty",
+    "topic": "Fees and thresholds",
+    "title": "Why a 40% duty can take 2% of stakes",
+    "fact": "Under the UK’s April 2026 Remote Gaming Duty rate, £1 million staked and £950,000 paid in eligible prizes can mean £20,000 in duty.",
+    "method": "Take cash stakes from UK customers in one accounting period wholly under the new rate. Deduct qualifying cash prizes and apply 40% to the remainder. Assume no earlier losses or other adjustments. The operator still has operating expenses.",
+    "question": "What UK Remote Gaming Duty applies at 40% to £1 million of qualifying stakes less £950,000 of deductible prizes, with no other adjustments?",
+    "options": [
+      "£20,000",
+      "£50,000",
+      "£380,000",
+      "£400,000"
+    ],
+    "answer": "£20,000",
+    "record": "https://coolcode.ca/gamblingregulatorwatch/remote-gaming-duty/",
+    "source": "https://www.gov.uk/government/publications/excise-notice-455a-remote-gaming-duty/excise-notice-455a-remote-gaming-duty",
+    "publisher": "HM Revenue & Customs",
+    "snapshot": "Excise Notice 455a, rate from 1 April 2026 · Reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/fees-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Example stakes",
+        "value": "£1,000,000"
+      },
+      {
+        "label": "Cash prizes",
+        "value": "£950,000"
+      },
+      {
+        "label": "Taxable amount",
+        "value": "£50,000"
+      },
+      {
+        "label": "Duty",
+        "value": "£20,000"
+      },
+      {
+        "label": "Share of stakes",
+        "value": "2%"
+      }
+    ]
+  },
+  {
+    "id": "threshold-foundation",
+    "topic": "Fees and thresholds",
+    "title": "The first million gets a different rate",
+    "fact": "Under Canada’s 2026 rules, a foundation averaging $10 million in qualifying property can have a basic annual spending requirement of $485,000.",
+    "method": "Use the preceding 24 months’ average value of property outside direct charitable or administrative use. Apply 3.5% to the first million and 5% to the rest for a full year before adjustments or credits. Spending on the foundation’s own charitable activities can count.",
+    "question": "What is the ordinary full-year Canadian foundation disbursement quota on a $10 million qualifying property average under 2026 rules, before adjustments?",
+    "options": [
+      "$35,000",
+      "$350,000",
+      "$485,000",
+      "$500,000"
+    ],
+    "answer": "$485,000",
+    "record": "https://coolcode.ca/charityflows/disbursement-quota/",
+    "source": "https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/operating-a-registered-charity/annual-spending-requirement-disbursement-quota/disbursement-quota-calculation.html",
+    "publisher": "Canada Revenue Agency",
+    "snapshot": "Disbursement quota calculation, December 2026 · Reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/fees-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "First $1 million at 3.5%",
+        "value": "$35,000"
+      },
+      {
+        "label": "Remaining $9 million at 5%",
+        "value": "$450,000"
+      },
+      {
+        "label": "Basic annual quota",
+        "value": "$485,000"
+      }
+    ]
+  },
+  {
+    "id": "threshold-torix",
+    "topic": "Fees and thresholds",
+    "title": "The busiest 36 hours can drop out",
+    "fact": "In a 30-day model of Toronto Internet Exchange burst pricing, setting aside the top 5% of five-minute readings leaves out 36 hours of traffic.",
+    "method": "Sort complete five-minute readings in one direction from highest to lowest. Set aside 5% and take the next reading. Add five busy minutes in IX Ledger to see that reading jump. TorIX looks for sustained exceedance. This teaching model cannot predict an upgrade from one month.",
+    "question": "In a 30-day example with complete five-minute readings, how many hours do the busiest 5% of readings represent?",
+    "options": [
+      "5 hours",
+      "12 hours",
+      "24 hours",
+      "36 hours"
+    ],
+    "answer": "36 hours",
+    "record": "https://coolcode.ca/ix-ledger/95th-percentile-billing/?busy=433",
+    "source": "https://www.torix.ca/pricing/",
+    "publisher": "Toronto Internet Exchange",
+    "snapshot": "TorIX 2026 pricing and a simulated traffic month · Reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/fees-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Five-minute readings",
+        "value": "8,640"
+      },
+      {
+        "label": "Readings set aside",
+        "value": "432"
+      },
+      {
+        "label": "First remaining rank",
+        "value": "433"
+      },
+      {
+        "label": "10 Gbps burst and full annual prices before extras",
+        "value": "$750 and $1,750 CAD",
+        "url": "https://www.torix.ca/wp-content/uploads/TorIX-Pricing-Guide-2026.pdf#page=11"
+      }
+    ]
+  }
+]

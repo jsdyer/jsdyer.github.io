@@ -17,6 +17,66 @@
   },
   "cards": [
     {
+      "id": "carecompass-funding",
+      "group": "money",
+      "href": "/carecompass/bc-child-care-funding/",
+      "project": "Care Compass",
+      "title": "Who covers a B.C. daycare’s monthly fees?",
+      "description": "Price 12 infant places in Langley, then cross into Surrey. See how much families and the province each cover and why a lower fee can shrink the public contribution.",
+      "action": "Split the daycare fees",
+      "alt": "At the Fraser Valley median, the example splits $19,044 in monthly fees into $10,800 from the program and $8,244 from families.",
+      "image": "carecompass-funding.webp",
+      "kind": "model"
+    },
+    {
+      "id": "ix-ledger-billing",
+      "group": "internet",
+      "href": "/ix-ledger/95th-percentile-billing/",
+      "project": "IX Ledger",
+      "title": "Can five more busy minutes change the price of an internet port?",
+      "description": "Add a burst of traffic at the Toronto Internet Exchange. Watch the readings line up from busiest to quietest and see which one sets the example’s annual price.",
+      "action": "Add five busy minutes",
+      "alt": "After the busiest 432 readings drop out, reading 433 is 0.6 Gbps. The example stays in the $750 annual tier.",
+      "image": "ix-ledger-billing.webp",
+      "kind": "model"
+    },
+    {
+      "id": "planetpapers-webb",
+      "group": "sky",
+      "href": "/planetpapers/webb-observing-time/",
+      "project": "Planet Papers",
+      "title": "Who gets time on the James Webb Space Telescope?",
+      "description": "See how many requested observing hours made it into Cycle 5. Change a Canadian researcher’s role and explore how even a project using archived observations can qualify for funding.",
+      "action": "Explore Webb time and grants",
+      "alt": "Eight gold squares out of a hundred illustrate the share of requested primary observing hours approved in Cycle 5, with 8,009 hours approved out of 99,782 requested.",
+      "image": "planetpapers-webb.webp",
+      "kind": "compare"
+    },
+    {
+      "id": "businessbench-rent",
+      "group": "money",
+      "href": "/businessbench/rent-and-profit/",
+      "project": "Business Bench",
+      "title": "How far can rent rise before a business loses money?",
+      "description": "Start with the average full-service restaurant, then try a grocery store or a veterinary practice. Change annual rent while holding other income and costs steady.",
+      "action": "Find the break-even rent",
+      "alt": "A 30% rent increase turns the 2024 Canadian restaurant benchmark from $22,200 in annual profit to an $810 loss.",
+      "image": "businessbench-rent.webp",
+      "kind": "model"
+    },
+    {
+      "id": "priceatlas-north",
+      "group": "money",
+      "href": "/priceatlas/nutrition-north/",
+      "project": "Canadian Grocery Price Comparison",
+      "title": "How much does Nutrition North pay for the same shipment in two places?",
+      "description": "Send 100 kg of fruit to Arctic Bay and Iqaluit. Switch between frozen, fresh and canned fruit to see how the product and destination change the subsidy.",
+      "action": "Compare two shipments",
+      "alt": "For 100 kg of eligible frozen fruit, the example subsidy is $1,210 in Arctic Bay and $375 in Iqaluit.",
+      "image": "priceatlas-north.webp",
+      "kind": "model"
+    },
+    {
       "id": "gridpulse-rates",
       "group": "money",
       "href": "/gridpulse/ontario-transmission-rates/",

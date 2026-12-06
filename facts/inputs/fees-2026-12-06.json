@@ -1,0 +1,42 @@
+{
+  "reviewed": "2026-12-06",
+  "units": "Canadian dollars unless marked otherwise. Scenarios are hypothetical. See each source for coverage and exceptions.",
+  "care": {
+    "source": "https://www2.gov.bc.ca/assets/gov/family-and-social-supports/child-care/childcarebc-programs/ccfri/ccfri_funding_guidelines_26_27.pdf",
+    "selection": "2026–27 CCFRI guidelines, monthly parent fee reduction for full-time infant group care",
+    "maximum": 900, "floor": 200, "example_fee": 950
+  },
+  "rent": {
+    "source": "https://open.canada.ca/data/en/dataset/3f9e1080-4a08-4c0f-ace7-1b94a1afd61d",
+    "expenses": "https://ised-isde.canada.ca/site/financial-performance-data/sites/default/files/documents/total_expenses_value_2024_30k_5m.csv",
+    "selection": "2024 Financial Performance Data, $30k–$5m revenue band, status 3, NAICS 722511, geography 00. Expense CSV columns 73 and 129 (zero-based) are in thousands. Count from total revenue file, column 3.",
+    "businesses": 36010, "rent_thousands": 76.7, "profit_thousands": 22.2, "example_rise_percent": 30
+  },
+  "webb": {
+    "source": "https://www.stsci.edu/contents/newsletters/2026-volume-43-issue-01/jwst-cycle-5-proposal-selection",
+    "selection": "Cycle 5 General Observer selection table, Primary Hours",
+    "requested": 99782, "approved": 8009
+  },
+  "north": {
+    "source": "https://geo.sac-isc.gc.ca/NNCIM-CINNC/index-eng.html",
+    "categories": "https://www.nutritionnorthcanada.gc.ca/eng/1415548276694/1415548329309",
+    "selection": "Nutrition North map, high air rate in cents per kg for Arctic Bay (Ikpiarjuk) and Iqaluit, Nunavut. Eligible frozen fruit uses the high rate.",
+    "arctic_bay": 1210, "iqaluit": 375, "example_kg": 100
+  },
+  "duty": {
+    "source": "https://www.gov.uk/government/publications/excise-notice-455a-remote-gaming-duty/excise-notice-455a-remote-gaming-duty",
+    "selection": "HMRC Notice 455a, UK Remote Gaming Duty from 1 April 2026. Amounts in pounds.",
+    "rate_percent": 40, "example_stakes": 1000000, "example_prizes": 950000
+  },
+  "foundation": {
+    "source": "https://www.canada.ca/en/revenue-agency/services/charities-giving/charities/operating-a-registered-charity/annual-spending-requirement-disbursement-quota/disbursement-quota-calculation.html",
+    "selection": "CRA public and private foundations, standard full-year calculation on the previous 24 months’ average property outside direct charitable or administrative use",
+    "threshold": 25000, "split": 1000000, "lower_percent": 3.5, "upper_percent": 5, "example_average": 10000000
+  },
+  "torix": {
+    "source": "https://www.torix.ca/pricing/",
+    "guide": "https://www.torix.ca/wp-content/uploads/TorIX-Pricing-Guide-2026.pdf#page=11",
+    "selection": "2026 Toronto Internet Exchange annual list prices for one 10 Gbps port. The sample interval and traffic pattern are teaching assumptions.",
+    "burst_annual": 750, "full_annual": 1750, "example_days": 30, "example_minutes": 5
+  }
+}
