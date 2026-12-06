@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-06T03:32:18Z",
+  "checked": "2026-12-06T08:59:56Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-06T03:32:18Z",
+      "ok": "2026-12-06T08:59:56Z",
       "failed": false
     }
   },
@@ -74,28 +74,28 @@
     {
       "id": "item-fb1335d83f1276ab79",
       "tool": "buoybench",
-      "when": "2026-12-06T00:05:00Z",
+      "when": "2026-12-06T06:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 2.9 m at La Have Bank",
+      "title": "Significant wave height reached 3.4 m at La Have Bank",
       "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.50 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261206/WXO-DD/observations/swob-ml/marine/moored-buoys/20261206/4400150/2026-12-06-0005-4400150-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261206/WXO-DD/observations/swob-ml/marine/moored-buoys/20261206/4400150/2026-12-06-0605-4400150-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
+      "weight": 5,
       "first": "2026-12-06T03:32:18Z"
     },
     {
-      "id": "item-f594aeebf07d7baf05",
+      "id": "item-cb4ee6254a5fbf1d85",
       "tool": "buoybench",
-      "when": "2026-12-06T00:05:00Z",
+      "when": "2026-12-06T03:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.1 m at Sentry Shoal",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.30 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 1.8 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.75 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261206/WXO-DD/observations/swob-ml/marine/moored-buoys/20261206/4600131/2026-12-06-0005-4600131-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261206/WXO-DD/observations/swob-ml/marine/moored-buoys/20261206/4400258/2026-12-06-0305-4400258-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
-      "first": "2026-12-06T03:32:18Z"
+      "first": "2026-12-06T08:59:56Z"
     },
     {
       "id": "item-e23b319c98f96126c7",
