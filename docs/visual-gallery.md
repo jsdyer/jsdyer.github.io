@@ -231,3 +231,5 @@ Serve each project build under its public path. In Chromium use light mode, devi
 | importtrail-security | 1040 | `#lab` | 78 | +131 | 884 × 518 | Year-end rush, with the peak bar and both amounts visible. |
 | trademarktrail-fees | 970 | `#fee-tool` | 42 | −12 | 886 × 558 | CANADARM application 2060180, twelve classes, online. |
 | gridpulse-peaks | 1050 | `#lab .actions` | 30 | −14 | 990 × 584 | Move 15 MW out of the first, third and fifth hours in the list. Keep the four-month label. |
+| tripbrief | 980 | `#world-map svg` | 43 | −9 | 586 × 366 | Open the world map with all advice levels visible. Keep the Natural Earth credit. |
+| burstboard | 1030 | `#compare` | 11 | −2 | 1008 × 630 | Open the linked pair from FRB20220912A and keep the 15 millisecond interval visible. |

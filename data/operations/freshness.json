@@ -3923,7 +3923,7 @@
   },
   "jsdyer/respiratoryseasons/refresh.yml": {
     "collection_steps": [
-      "Collect and validate completed seasons"
+      "Collect and validate PHAC seasons"
     ],
     "freshness": [
       {
@@ -3933,7 +3933,7 @@
         ],
         "precision": "timestamp",
         "label": "Source snapshot checked",
-        "max_age_seconds": 3888000
+        "max_age_seconds": 777600
       }
     ]
   },

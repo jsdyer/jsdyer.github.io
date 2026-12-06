@@ -5209,11 +5209,11 @@
       "branch": "main",
       "workflow": "refresh.yml",
       "crons": [
-        "42 10 6 * *"
+        "42 10 * * 6"
       ],
       "inputs": {},
       "collection_steps": [
-        "Collect and validate completed seasons"
+        "Collect and validate PHAC seasons"
       ],
       "freshness": [
         {
@@ -5223,7 +5223,7 @@
           ],
           "precision": "timestamp",
           "label": "Source snapshot checked",
-          "max_age_seconds": 3888000
+          "max_age_seconds": 777600
         }
       ]
     },

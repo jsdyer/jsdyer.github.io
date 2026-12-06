@@ -17,6 +17,30 @@
   },
   "cards": [
     {
+      "id": "tripbrief",
+      "group": "travel",
+      "kind": "map",
+      "href": "/tripbrief/#map",
+      "image": "tripbrief.webp",
+      "project": "Trip Brief",
+      "title": "Where does the travel advice change within a country?",
+      "description": "Choose a destination to read Canada’s advice. Stripes flag separate regional warnings. Add stops to see them together on your own map.",
+      "action": "Explore travel advisories",
+      "alt": "A world map uses colour for Canadian travel advice and stripes for regional warnings. Grey areas have no matched advice."
+    },
+    {
+      "id": "burstboard",
+      "group": "sky",
+      "kind": "time",
+      "href": "/burstboard/?source=FRB20220912A&pair=FRB20221116F#compare",
+      "image": "burstboard.webp",
+      "project": "Burst Board",
+      "title": "Can a radio source flash twice in a blink?",
+      "description": "Select two detections from the same source. Read their arrival times, then zoom out to see where the pair falls among months of observations.",
+      "action": "Inspect two radio flashes",
+      "alt": "A timeline of 373 bursts from one source highlights two arrivals 15 milliseconds apart."
+    },
+    {
       "id": "protocol-cabinet",
       "group": "internet",
       "href": "/protocol-cabinet/experiments/#dns",

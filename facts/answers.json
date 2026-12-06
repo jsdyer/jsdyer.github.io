@@ -1509,7 +1509,7 @@
       "Yes. Participating laboratories still report SARS-CoV-2 tests and positive results to the Public Health Agency of Canada. You can follow the weekly share that tested positive and compare it with influenza and RSV.",
       "For the week ending November 28, 2026, the provisional national snapshot showed 3,059 positives among 36,617 specimens tested for SARS-CoV-2. Dividing those numbers gives 8.35%. That percentage describes the tested specimens. You cannot apply it to everyone living in Canada.",
       "People who get tested can differ across places and seasons. The laboratories contributing results can change too. Check the number tested, look at several weeks together and keep an eye on revisions. A missing week gives no evidence of zero infections.",
-      "CoolCode saves a monthly copy of the weekly results. The ongoing season can still change, so the peak calendar compares completed seasons separately."
+      "CoolCode checks PHAC each Saturday. The ongoing season can still change, so the peak calendar compares completed seasons separately."
     ],
     "sources": [
       [
@@ -1899,6 +1899,114 @@
       "IT-02 pay",
       "six figure salary",
       "public service pay"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "covid-same-week",
+    "title": "Can COVID test positivity be rising and still be lower than two years ago?",
+    "group": "How statistics work",
+    "tools": [
+      "respiratoryseasons"
+    ],
+    "answer": [
+      "Yes. Look at the change over four weeks in Canada. The share of specimens testing positive went from 5.80% on October 31 to 8.35% on November 28, 2026, a rise of 2.55 percentage points. There was a small dip along the way.",
+      "Now compare surveillance week 47 across seasons. The provisional 8.35% was above the 5.92% reported for that week in 2025 but below the 10.23% in 2024. That puts 2026 between the two previous seasons even as the weekly share was climbing.",
+      "Try changing the comparison season while keeping the weeks aligned. Inspect a week to see how many specimens were tested. Testing patterns and participating labs can change, so these figures cannot tell us what share of Canadians had COVID. PHAC can also revise earlier weeks."
+    ],
+    "sources": [
+      [
+        "PHAC COVID-19 surveillance",
+        "https://health-infobase.canada.ca/respiratory-virus-surveillance/covid-19.html"
+      ],
+      [
+        "PHAC weekly laboratory data",
+        "https://health-infobase.canada.ca/src/data/respiratory-virus-detections/download/RVD_CurrentWeekTable.csv"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare the same weeks across seasons",
+        "/respiratoryseasons/?virus=sarscov2&period=matched#results"
+      ]
+    ],
+    "aliases": [
+      "COVID rising",
+      "weekly positivity change"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "zero-length-songs",
+    "title": "Why do so many songs in the Canadian music database last zero seconds?",
+    "group": "Everyday records",
+    "tools": [
+      "cancon-atlas"
+    ],
+    "answer": [
+      "The CRTC file actually says 00:00. CoolCode shows the playing time as unknown. The file describes duration for a particular recording, but gives no reason for those zeroes.",
+      "In the October 22, 2026 edition, 12,891 of 19,687 rows have that value. Among those rows, 10,958 have a Canadian decision of Yes and 1,933 have No. You can’t use the zero to explain either decision.",
+      "Try Aquarius / Let the Sunshine In by the 5th Dimension. Of 29 matching rows, 23 say 00:00. The other six run from 3:34 to 4:54. Compare their recording codes before borrowing a time from another row with the same title."
+    ],
+    "sources": [
+      [
+        "CRTC Canadian Music Selections Database and data dictionary",
+        "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db"
+      ]
+    ],
+    "explore": [
+      [
+        "See how often the file says 00:00",
+        "/cancon-atlas/mixed-decisions/#duration"
+      ],
+      [
+        "Compare the six reported lengths",
+        "/cancon-atlas/?q=5th+Dimension+Aquarius&duration=timed#index"
+      ]
+    ],
+    "aliases": [
+      "missing duration",
+      "zero seconds",
+      "CanCon song length"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "radio-bursts-apart",
+    "title": "How close together can two radio flashes from the same source arrive?",
+    "group": "Space, weather and the ground",
+    "tools": [
+      "burstboard"
+    ],
+    "answer": [
+      "In one striking pair, the Canadian CHIME telescope recorded arrivals just 15 milliseconds apart. Both belong to the repeating source FRB 20220912A. On November 16, 2022 the catalogue times were 03:35:17.680 and 03:35:17.695 UTC.",
+      "The gap measures the time between the two recorded arrivals. To see how a single burst can itself have several parts, open the separate example with five components.",
+      "Zoom out to the full timeline. A long blank stretch means the catalogue has no detections there. The telescope may have been looking elsewhere or a flash may have been too faint to record."
+    ],
+    "sources": [
+      [
+        "CHIME/FRB second catalogue",
+        "https://arxiv.org/abs/2601.09399"
+      ],
+      [
+        "CHIME telescope and burst catalogue",
+        "https://chime-frb.ca/"
+      ]
+    ],
+    "explore": [
+      [
+        "Inspect the pair 15 milliseconds apart",
+        "/burstboard/?source=FRB20220912A&pair=FRB20221116F#compare"
+      ],
+      [
+        "See five parts of a single burst",
+        "/burstboard/spectra/frb20181222a/"
+      ]
+    ],
+    "aliases": [
+      "repeater",
+      "radio flashes",
+      "CHIME"
     ],
     "reviewed": "December 6, 2026"
   }

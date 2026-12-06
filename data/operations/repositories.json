@@ -4042,7 +4042,7 @@
       {
         "workflow": "refresh.yml",
         "crons": [
-          "42 10 6 * *"
+          "42 10 * * 6"
         ],
         "inputs": {}
       }
