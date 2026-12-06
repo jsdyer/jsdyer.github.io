@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-06T15:34:45Z",
+  "checked": "2026-12-06T20:39:59Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-06T15:34:45Z",
+      "ok": "2026-12-06T20:39:59Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-7f535c3800bd3c9b88",
+      "tool": "dockdiary",
+      "when": "2026-12-06T16:49:46Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · St. George St / Willcocks St went from 0 to 22 available bikes",
+      "detail": "Dec 06 at 10:47 EST · 0 bikes, 34 return spaces. Dec 06 at 11:49 EST · 22 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=c53d12128be1f1022c4b78518cca7675#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-06T20:39:59Z"
+    },
+    {
+      "id": "item-0d72336f06d64174c0",
+      "tool": "hotspotledger",
+      "when": "2026-12-06T16:21:00Z",
+      "kind": "Bird checklist",
+      "title": "Wascana Lake · Canada Goose count of 1,100",
+      "detail": "An eBird checklist in Regina reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=sk&b=west",
+      "source": "https://ebird.org/checklist/S415537123",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 4,
+      "first": "2026-12-06T20:39:59Z"
+    },
     {
       "id": "item-220aaf963ccbb0ec87",
       "tool": "dockdiary",
@@ -83,6 +109,19 @@
       "publisher": "CityBikes · current network feed",
       "weight": 3,
       "first": "2026-12-06T15:34:45Z"
+    },
+    {
+      "id": "item-502a7862153a813037",
+      "tool": "hotspotledger",
+      "when": "2026-12-06T11:52:00Z",
+      "kind": "Bird checklist",
+      "title": "Hartlen Point · European Starling count of 200",
+      "detail": "An eBird checklist in Eastern Passage reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=east&b=west",
+      "source": "https://ebird.org/checklist/S415478138",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2026-12-06T20:39:59Z"
     },
     {
       "id": "item-fb1335d83f1276ab79",
@@ -167,7 +206,7 @@
       "tool": "hotspotledger",
       "when": "2026-12-05T21:42:00Z",
       "kind": "Bird checklist",
-      "title": "Wascana Lake · Canada Goose count of 1,200",
+      "title": "Wascana Lake · Cackling Goose count of 800",
       "detail": "An eBird checklist in Regina reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
       "url": "/hotspotledger/?a=sk&b=west",
       "source": "https://ebird.org/checklist/S415313512",
@@ -2235,7 +2274,7 @@
       "when": "2026-11-20",
       "kind": "Tender published",
       "title": "Acquisition of a broadband dielectric measurement system",
-      "detail": "National Research Council of Canada (NRC) listed this opportunity among 25 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
+      "detail": "National Research Council of Canada (NRC) listed this opportunity among 24 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-38-55280054#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=26-58218-B",
       "publisher": "CanadaBuys",
