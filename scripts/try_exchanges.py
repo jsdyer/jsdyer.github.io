@@ -85,6 +85,7 @@ def render(root):
         <a href="{escape(source['source'])}">Original archive file</a> ·
         <a href="https://www.caida.org/catalog/datasets/peeringdb/">Dataset documentation</a> ·
         <a href="{escape(source['input'])}">Saved Canadian extract</a> ·
-        <a href="/ix-ledger/">Compare other dates in IX Ledger</a></p>
+        <a href="/ix-ledger/">Compare other dates in IX Ledger</a> ·
+        <a href="/ix-ledger/?network=Akamai&amp;to={day}#network">Map a company and explore public port fees</a></p>
       </div>
     </section>'''

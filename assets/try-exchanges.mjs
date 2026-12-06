@@ -35,6 +35,9 @@ function networkDetails(asn) {
   panel.append(node('strong', 'AS' + asn + ' appears at ' + matches.length + ' exchanges'));
   const names = [...new Set(matches.map(x => x.members.get(asn)))];
   panel.append(node('p', names.join(' · ')));
+  const day = document.querySelector('.ix-rack').dataset.day;
+  const query = new URLSearchParams({network:'AS'+asn, to:day});
+  panel.append(link('Map AS'+asn+' across Canada and compare port fees →', '/ix-ledger/?'+query+'#network'));
   const list = node('ul', '');
   for (const site of matches) {
     const url = new URL(site.url);

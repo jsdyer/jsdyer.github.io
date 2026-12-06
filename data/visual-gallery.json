@@ -17,6 +17,30 @@
   },
   "cards": [
     {
+      "id": "ix-network",
+      "group": "internet",
+      "href": "/ix-ledger/?network=Akamai&from=2018-11-01&to=2026-12-01#network",
+      "project": "IX Ledger · Network view",
+      "title": "Where does a network connect in Canada?",
+      "description": "Map Akamai, Amazon or another network across two dates. Follow an exchange listing to see changes in speed and what comparable ports would cost at public rates in Toronto and Vancouver.",
+      "action": "Map a network",
+      "alt": "Akamai listings in 2018 and 2026. The later snapshot shows 200 Gbps in Vancouver, 400 Gbps known in Toronto and 200 Gbps known in Montréal. Map boundaries from Natural Earth.",
+      "image": "ix-network.webp",
+      "kind": "map"
+    },
+    {
+      "id": "licence-fees",
+      "group": "money",
+      "href": "/gamblingregulatorwatch/licence-fees/#cga",
+      "project": "Gambling Regulator Watch",
+      "title": "How much does a gambling licence cost?",
+      "description": "Change the number of licences and see how Curaçao divides the annual charge between the Treasury and the regulator. Inspect individual register entries behind a full-year example or try four other jurisdictions.",
+      "action": "Compare licence fees",
+      "alt": "One full year for a Curaçao consumer licence costs €47,450 under the displayed schedule. A supplier licence has a €24,490 annual supervision charge.",
+      "image": "licence-fees.webp",
+      "kind": "model"
+    },
+    {
       "id": "play-starwheel",
       "group": "play",
       "href": "/skygeometry/#play",

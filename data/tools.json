@@ -9622,7 +9622,7 @@
   {
     "id": "ix-ledger",
     "title": "IX Ledger",
-    "description": "Pick a Canadian internet exchange and two dates. Follow the bands to see which networks appeared, disappeared or changed their listed connections.",
+    "description": "Map a network across Canadian internet exchanges or compare two exchange snapshots. Explore listed speeds, TorIX traffic records and public port fees in Toronto and Vancouver.",
     "category": "liminal-tools",
     "tags": [
       "peering",
@@ -9632,7 +9632,13 @@
       "internet exchanges",
       "network changes",
       "PeeringDB",
-      "bandwidth"
+      "bandwidth",
+      "ASN lookup",
+      "network map",
+      "port pricing",
+      "Akamai",
+      "Amazon",
+      "Meta"
     ],
     "icon": "network",
     "url": "/ix-ledger/",
@@ -9641,7 +9647,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CAIDA’s dated PeeringDB archives record exchange locations, network names and self-reported interface speeds. TorIX also publishes aggregate traffic milestones for Toronto.",
+      "detail": "CAIDA archives PeeringDB listings and reported speeds. TorIX publishes traffic milestones. Toronto and Vancouver fee schedules show example costs in Canadian dollars.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -9679,7 +9685,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose an exchange and two dates. Select a band to see the networks that appeared, disappeared or changed connections. For TorIX, graph the standing traffic record as a share of listed port speeds. Select a dot to see when the record was set and how many speeds are missing. Filter to matching dates, try the half-speed scenario or download the calculations. The ratio cannot establish actual utilization."
+      "note": "Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Toronto and Vancouver show what comparable ports would cost at published rates. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds."
     },
     "task_label": "Canadian Internet Exchange Network Comparison"
   },
@@ -16947,7 +16953,7 @@
     "id": "gamblingregulatorwatch",
     "title": "Gambling Regulator Watch",
     "task_label": "Gambling Operator Licences and Enforcement Records",
-    "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public registers.",
+    "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public licence fees.",
     "category": "explorers",
     "tags": [
       "gambling",
@@ -16956,7 +16962,8 @@
       "enforcement",
       "operators",
       "public records",
-      "domain warnings"
+      "domain warnings",
+      "licence fees"
     ],
     "icon": "landmark",
     "url": "/gamblingregulatorwatch/",
@@ -16979,7 +16986,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "Public licensing registers, regulatory decisions and annual reports. Source coverage and appeal status are shown for each authority.",
+      "detail": "Public licensing registers, regulatory decisions and annual reports. Fee examples use separately reviewed schedules with their own dates.",
       "probes": [
         {
           "label": "Latest source snapshot",
@@ -16999,9 +17006,13 @@
       ]
     },
     "readme": {
-      "note": "Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number."
+      "note": "Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Curaçao, Ontario, Kahnawà:ke, Malta and Great Britain. Change site counts, permits or gaming revenue to see what each regulator charges under the dated schedule. Company records do not disclose invoices."
     },
     "use_cases": [
+      {
+        "path": "licence-fees/",
+        "title": "Compare online gambling licence costs and annual fees"
+      },
       {
         "path": "regulators/tobique/",
         "title": "Look up Tobique gaming licence holders by expiry month"

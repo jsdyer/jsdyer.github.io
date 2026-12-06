@@ -181,3 +181,10 @@ The collection opens with the activities in `ASTRONOMY`. Turn the night sky uses
 The DNS activity links to a [saved hour in Manitoba](https://coolcode.ca/anycastcompass/?example=manitoba#map-panel). Keep that link in the collection, V2 and gallery pointed at the same archived example. Capture the full board so the shared IP on the dotted line and all 30 tests are visible together. The main activity continues to use the latest capture. The two stellar motion previews show the Halfway step. Keep the measured shift and the matching point on the graph visible together. Leave changing NASA counts and examples in Planet Papers, where the monthly refresh updates them. Refresh these three previews with `--only manitoba --only velocity --only astrometry`.
 
 Run `python scripts/capture_interactive_canada.py` with Playwright and Chromium to refresh the 720 × 450 previews. Pass `--only starwheel --only transitlab` to refresh just the astronomy pair. For a local server with the same project paths pass `--base http://localhost:8000`. Check each crop and its alternative text. Publish the individual projects first, verify both views, sync the catalogue and README, then rebuild and test the hub before publishing it through Pages. No new recurring capture is needed.
+
+
+## Network maps and gambling licence fees
+
+For IX Ledger open the Akamai gallery link at 1200 CSS pixels wide. Capture the complete `#net-map` with its Natural Earth credit, fit it within 720 × 450 and centre it. Each expanded cable in the Canadian exchange patch panel also links to the selected ASN with the panel date as the later snapshot.
+
+For Gambling Regulator Watch open the Curaçao fee example at 1050 CSS pixels wide. Keep the default single licence. Capture `#cga`, resize to 720 pixels wide and take the first 450 pixels. Review amounts whenever a schedule changes.

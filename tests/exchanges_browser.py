@@ -20,7 +20,9 @@ def check_exchanges(browser, base):
         assert page.locator(".ix-cable").nth(8).evaluate("e=>e===document.activeElement")
         page.fill("#ix-search", "as6939")
         page.locator(".ix-cable").press("Enter")
-        assert page.locator("#ix-network-6939 a").count() == 16
+        assert page.locator("#ix-network-6939 li a").count() == 16
+        day = page.locator(".ix-rack").get_attribute("data-day")
+        assert page.locator("#ix-network-6939 > a").get_attribute("href") == f"/ix-ledger/?network=AS6939&to={day}#network"
         assert "asn=6939" in page.locator("#ix-share").get_attribute("href")
         page.reload()
         assert page.locator("#ix-network-6939").is_visible()
