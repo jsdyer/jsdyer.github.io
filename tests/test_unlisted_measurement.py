@@ -10,10 +10,20 @@ from measurement import measurement_ids, unlisted_tools
 
 
 class UnlistedMeasurementTests(unittest.TestCase):
-    def test_unlisted_id_is_measured_without_becoming_public(self):
+    def test_promoted_gallery_retains_one_measurement_id(self):
         public = json.loads((ROOT / 'data/tools.json').read_text())
-        self.assertNotIn('townheritage', {t['id'] for t in public})
-        self.assertIn('townheritage', measurement_ids(ROOT, public))
+        self.assertIn('townheritage', {t['id'] for t in public})
+        self.assertEqual(measurement_ids(ROOT, public).count('townheritage'), 1)
+
+    def test_unlisted_id_is_measured_without_becoming_public(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'data').mkdir()
+            row = {'id': 'review', 'title': 'Review', 'source': 'https://github.com/jsdyer/review'}
+            (root / 'data/unlisted-tools.json').write_text(json.dumps([row]))
+            public = [{'id': 'public'}]
+            self.assertEqual(measurement_ids(root, public), ['public', 'review'])
+            self.assertEqual(public, [{'id': 'public'}])
 
     def test_duplicate_or_public_identity_is_rejected(self):
         row = {'id': 'review', 'title': 'Review prototype', 'source': 'https://github.com/jsdyer/review'}

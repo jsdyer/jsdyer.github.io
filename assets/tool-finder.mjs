@@ -1,4 +1,4 @@
-// Local search only. Rows are [href, title, group, aliases?, tags?, supporting words?].
+// Local search only. Rows are [href, title, group, aliases, tags, supporting words, kind, owner?].
 const clean = text => text.normalize('NFKD').toLowerCase().replace(/\p{M}/gu, '')
   .replace(/\b([a-z])-([a-z]{2,})\b/g, '$1$2').replace(/[’']s\b/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 const compact = text => text.replaceAll(' ', '');
@@ -19,7 +19,7 @@ function typo(a, b) {
 }
 
 export default function makeFinder(index) {
-  const rows = index.map(([href, title, group, aliases = [], tags = '', details = '']) => {
+  const rows = index.map(([href, title, group, aliases = [], tags = '', details = '', kind, owner]) => {
     const names = [title, ...aliases].map(clean);
     const keys = names.map(compact);
     const tokens = new Map();
@@ -34,7 +34,7 @@ export default function makeFinder(index) {
     include(clean(href.replace(/\.html\b/g, '').replace(/[?#].*$/, '')), 32);
     include(clean(group), 25);
     include(details, 18);
-    return {result:{href, title, group}, keys, names, tokens, tool:group === 'Tool'};
+    return {result:{href, title, group, kind, owner}, keys, names, tokens, tool:group === 'Tool'};
   });
 
   // A qualifier like “TorIX” can accompany “fees” on a child page even
@@ -77,7 +77,7 @@ export default function makeFinder(index) {
   return (query, limit = 7) => {
     const phrase = clean(query.slice(0, 160));
     const joined = compact(phrase);
-    if (joined.length < 2 || limit <= 0) return [];
+    if (!joined.length || limit <= 0) return [];
     const terms = [...new Set(phrase.split(' ').filter(t => !filler.has(t)))];
     if (!terms.length) terms.push(phrase);
     const hits = [];

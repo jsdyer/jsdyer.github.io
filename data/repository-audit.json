@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-02T19:36:24+00:00",
+  "checked_at": "2026-12-06T16:00:42+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 366,
+  "catalogue_tools": 367,
   "public_repositories": 372,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 357,
+  "listed_source_repositories": 358,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -466,12 +466,6 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "townheritage",
-      "status": "unlisted-prototype",
-      "reason": "Europeana personal-key review prototype. Intentionally excluded from public catalogue, search and sitemap pending production approval. Aggregate visit statistics are enabled through the separate unlisted measurement registry; manual collection needs no watchdog schedule.",
-      "reviewed_at": "2026-11-25"
     }
   ],
   "stale_exclusions": [],

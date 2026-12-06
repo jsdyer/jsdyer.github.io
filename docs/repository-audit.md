@@ -36,13 +36,8 @@ records each public exclusion with a reason and review date:
 - Ten separate personal/business websites are not CoolCode utilities.
 - `coolcode-tool-template` is the reusable starter, not a finished tool.
 - `public-apis` is a contribution/reference fork, not an independent CoolCode tool.
-- `townheritage` is an intentionally unlisted Europeana personal-key review prototype.
-  Keep it out of the homepage catalogue, search and sitemap. Aggregate visit
-  measurement is enabled through `data/unlisted-tools.json`, including its name
-  in admin statistics. It has no scheduled collection and needs no watchdog target.
-  After production-key approval
-  and an explicit production release, apply the full tool lifecycle before
-  removing this exclusion.
+
+Town Heritage is now a public Europeana gallery. Its existing measurement ID carries forward. Place selections are refreshed manually.
 
 Contaminated Places now provides the national current-site map, while Toxic Ground
 retains its BC/Nova Scotia fiscal history. Query Confessional and Backup Ledger are

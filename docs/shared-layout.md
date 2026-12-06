@@ -71,7 +71,7 @@ under the production origin offline. The normal local preview omits the strip.
 ## Find a tool or return to its homepage
 
 The top bar links to the current section or tool, even on a saved query or
-nested record. Typing two characters searches the public catalogue, examples,
+nested record. Focusing an empty box shows five suggestions immediately. Tool pages use shared topics, category and tags, with editorial picks from scripts/tool_finder.py as a fallback. No live traffic counts or personal history enter the ranking. Typing searches the public catalogue, examples,
 topics, facts and selected articles locally. Enter opens the first match.
 Arrow keys move among links and Escape closes the results. The browser loads
 one shared index on focus and sends no search text. Installable tools link
@@ -86,3 +86,24 @@ republish that project. It adds no measurement and runs only on CoolCode.
 ```html
 <script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
 ```
+
+### Tab and search artwork
+
+Keep a project's existing favicon in its own repository and register its
+public path in `data/catalogue-marks.json`. For tools without artwork, add
+`assets/browser-icons/<tool-id>.svg`. Larger heading logos in
+`assets/tool-marks/` are also registered automatically. The shared bar fills
+missing or generic tab icons and preserves custom page icons. Projects that
+omit the shared scripts need a local icon link. For restrictive image policies
+allow the exact icon URL and the shared catalogue sheet.
+
+Records inherit their tool's mark when known. Installable projects share a
+single icon. Other page families use `assets/result-icons/` or the site mark.
+The sheet keeps individual queries private and supplies the first match
+inside the search field. Clearing the field brings back the five suggestions.
+
+After publishing any new project artwork, run
+`python scripts/catalogue_marks.py` with Pillow, Playwright and Chromium.
+Use `--local paths.json` to substitute local image files by tool ID for a
+coordinated release. Review and commit both catalogue-marks.css and
+catalogue-marks.webp. Normal builds work offline.

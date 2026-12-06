@@ -32,7 +32,7 @@ def check_tool_commitments(browser, built):
             return route.fulfill(path=built / "assets/tool-layout.css", content_type="text/css")
         if path == "/assets/tool-metrics.js":
             return route.fulfill(path=built / "assets/tool-metrics.js", content_type="text/javascript")
-        if path == "/assets/tool-marks/surplus-crown.svg":
+        if path in ("/assets/tool-marks/surplus-crown.svg", "/assets/browser-icons/bankrates.svg"):
             assert "referer" not in route.request.headers
             return route.fulfill(path=built / path.lstrip("/"), content_type="image/svg+xml")
         if path in ("/surplus-crown/record/", "/surplus-crown/custom/"):
@@ -81,6 +81,8 @@ def check_tool_commitments(browser, built):
                 assert example.get_attribute("href") != first
             else:
                 assert not example.count()
+            expected.add("/assets/browser-icons/bankrates.svg")
+            assert page.locator("link[rel=icon]").get_attribute("href") == "/assets/browser-icons/bankrates.svg"
             assert set(requests) == expected
         strip = page.locator("cc-discovery")
         if path == "/report/":
@@ -124,6 +126,12 @@ def check_tool_commitments(browser, built):
     finder = page.locator("cc-finder")
     assert finder.locator('a[href="/surplus-crown/"]').is_visible()
     query = finder.get_by_role("searchbox")
+    query.focus()
+    picks = finder.locator('li a[data-finder-kind=tool]')
+    assert picks.count() == 5
+    initial = picks.evaluate_all("links => links.map(a => a.dataset.finderTool)")
+    assert len(set(initial)) == 5 and "surplus-crown" not in initial
+    assert "federal-property-atlas" in initial
     query.fill("charityflwos")
     hit = finder.locator("li a").first
     hit.wait_for()
@@ -134,6 +142,13 @@ def check_tool_commitments(browser, built):
     }""")
     query.fill("charity groups")
     assert hit.get_attribute("href").endswith("/charityflows/groups/reports/")
+    assert hit.get_attribute("data-finder-kind") == "record"
+    assert hit.get_attribute("data-finder-tool") == "charityflows"
+    preview = finder.locator(".finder-preview")
+    assert preview.is_visible() and preview.get_attribute("data-finder-tool") == "charityflows"
+    query.fill("")
+    assert not preview.is_visible()
+    assert picks.evaluate_all("links => links.map(a => a.dataset.finderTool)") == initial
     query.press("ArrowDown")
     assert hit.evaluate("a => a.matches(':focus')")
     hit.press("Escape")

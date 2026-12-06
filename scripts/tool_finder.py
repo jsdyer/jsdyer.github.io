@@ -1,4 +1,5 @@
 """Build the optional cross-site finder from the same public pages as both homepages."""
+from collections import Counter, defaultdict
 import json
 import re
 import unicodedata
@@ -47,19 +48,69 @@ def read(path, missing):
     return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else missing
 
 
+# Editorial picks informed by recent aggregate readership. No counts or visitor
+# histories ship with the site. Missing or retired IDs are skipped at build time.
+PICKS = ("priceatlas", "businessbench", "carecompass", "namewaves", "portwindow",
+         "planetpapers", "inspectiontrail", "halifaxtimelens", "salmonlines",
+         "gamblingregulatorwatch")
+
+
+def suggestions(browser, contexts):
+    """Pack five links per context as offsets into the existing ordered labels."""
+    ids = list(browser)
+    positions = {key: i for i, key in enumerate(ids)}
+    popular = [key for key in PICKS if key in browser]
+    featured = list(dict.fromkeys(popular + ids))
+    tags = {key: set(words(" ".join(item.get("tags", [])))) - FILLER for key, item in browser.items()}
+    counts = Counter(word for terms in tags.values() for word in terms)
+    neighbours = defaultdict(set)
+    for path, keys in contexts.items():
+        if path.startswith(("/connections/", "/topics/")):
+            for key in keys:
+                neighbours[key].update(keys)
+
+    def pack(keys, skip=None):
+        unique = dict.fromkeys([*keys, *featured])
+        return [positions[k] for k in unique if k in positions and k != skip][:5]
+
+    packed = {"": pack([])}
+    for key, item in browser.items():
+        def score(other):
+            shared = tags[key] & tags[other]
+            return (8 * (other in neighbours[key]) +
+                    2 * (item.get("category") == browser[other].get("category")) +
+                    sum(6 / (counts[word] + 1) for word in sorted(shared)) +
+                    0.6 * (other in popular))
+        ranked = sorted((k for k in ids if k != key), key=score, reverse=True)
+        packed[key] = pack(ranked[:5], key)
+    for path, keys in contexts.items():
+        valid = list(dict.fromkeys(k for k in keys if k in positions))
+        if valid:
+            related = [ids[i] for i in packed[valid[0]]]
+            packed[path] = pack(valid + related)
+    return packed
+
+
 def write_index(stage, root, tools):
-    """Return short browser tool labels and write one packed row per public URL."""
+    """Write one row per public URL and return tool labels and contextual picks."""
+    from mark_registry import section_kind
     browser = {t["id"]: t for t in tools if t["access"] == "browser"}
     names = {key: t.get("brand_name") or t.get("title", key) for key, t in browser.items()}
     pages = {}
+    contexts = defaultdict(list)
 
-    def add(href, title, group, *details, aliases=(), tags=()):
+    def add(href, title, group, *details, aliases=(), tags=(), kind=None, owner=None):
         if href.startswith("https://coolcode.ca/"):
             href = href[len("https://coolcode.ca"):]
         if (not href.startswith("/") or href.startswith("//") or "\\" in href
                 or any(c.isspace() for c in href) or ".." in urlsplit(href).path.split("/")):
             raise ValueError(f"Invalid finder destination {href!r}")
-        row = pages.setdefault(href, [href, title, group, [], [], []])
+        kinds = {"Tool": "tool", "Installable tool": "install", "Topic": "topic",
+                 "Connection": "connection", "Field Note": "field-note", "Fact": "fact",
+                 "Facts": "facts", "Interactive": "interactive", "CoolCode": "site"}
+        owner = owner or urlsplit(href).path.split("/")[1]
+        row = pages.setdefault(href, [href, title, group, [], [], [], kind or kinds.get(group, "record"),
+                                      owner if owner in browser else ""])
         row[3].extend([title, *aliases])
         row[4].extend(tags)
         row[5].extend(details)
@@ -82,7 +133,7 @@ def write_index(stage, root, tools):
             if item:
                 add(url + item["path"], item["title"], name)
         if key in interactive_canada.PLAY_LABELS:
-            add(url + "#play", interactive_canada.PLAY_LABELS[key], name, "play interactive")
+            add(url + "#play", interactive_canada.PLAY_LABELS[key], name, "play interactive", kind="interactive")
 
     for key, path, question in read(data / "preview-questions.json", []):
         if key in browser:
@@ -93,6 +144,7 @@ def write_index(stage, root, tools):
             key = task["tool"]
             if key not in browser:
                 continue
+            contexts["/topics/" + slug + "/"].append(key)
             tool = browser[key]
             path = task.get("example", "")
             if "record" in task:
@@ -100,6 +152,7 @@ def write_index(stage, root, tools):
             add(tool["url"] + path + task.get("selection", ""), task["label"], names[key],
                 task.get("help", ""), topic["title"])
     for item in connections.comparisons(root):
+        contexts[item["href"]].extend(urlsplit(path).path.split("/")[1] for _, path in item["tools"])
         add(item["href"], item.get("title") or item["question"], "Connection",
             item["description"], item["link"], *(t[0] for t in item["tools"]), aliases=[item["question"]])
     if (root / "field-notes/feed.xml").is_file():
@@ -109,22 +162,25 @@ def write_index(stage, root, tools):
     for item in read(stage / "facts/bank.json", []):
         if "permalink" not in item:  # Minimal shared-layout fixtures only describe topic ownership.
             continue
-        add(item["permalink"], item["title"], "Fact", item["topic"], item["fact"], item["question"])
+        owner = urlsplit(item.get("record", "")).path.strip("/").split("/")[0]
+        contexts["/facts/" + item["topicSlug"] + "/"].append(owner)
+        add(item["permalink"], item["title"], "Fact", item["topic"], item["fact"], item["question"], owner=owner)
         add("/facts/" + item["topicSlug"] + "/", item["topic"], "Facts")
     for slug, exhibit in curiosity.EXHIBITS.items():
         if exhibit.tool in browser:
-            add(curiosity.href(slug), exhibit.title, "Interactive", exhibit.intro, exhibit.invitation)
+            add(curiosity.href(slug), exhibit.title, "Interactive", exhibit.intro, exhibit.invitation, owner=exhibit.tool)
+            contexts[curiosity.href(slug)].append(exhibit.tool)
     for card in read(data / "visual-gallery.json", {}).get("cards", []):
-        add(card["href"], card["title"], card["project"], card["action"], card["description"])
+        add(card["href"], card["title"], card["project"], card["action"], card["description"], kind="gallery")
     for path, title in (("about", "About CoolCode"), ("facts", "Facts and quizzes"),
                         ("facts/try", "Curiosity Cabinet"), ("connections", "Connections"),
                         ("field-notes", "Field Notes"), ("ask", "Ask the Record"),
                         ("topics/interactive-canada", "Interactive Canada"), ("results", "Common questions")):
         if (stage / path / "index.html").is_file():
-            add("/" + path + "/", title, "CoolCode")
+            add("/" + path + "/", title, "CoolCode", kind=section_kind(path + "/"))
 
     for row in pages.values():
-        href, title, group, aliases, tags, details = row
+        href, title, group, aliases, tags, details = row[:6]
         row[3] = list(dict.fromkeys(x for x in aliases if x and x != title))
         seen = FILLER.union(words(" ".join([title, group, *row[3]])))
         for i, values in ((4, tags), (5, details)):
@@ -136,4 +192,4 @@ def write_index(stage, root, tools):
     output = stage / "assets/tool-finder.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(list(pages.values()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return names
+    return names, suggestions(browser, contexts)

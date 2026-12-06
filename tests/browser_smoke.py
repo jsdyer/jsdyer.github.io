@@ -121,6 +121,12 @@ def main():
             assert page.locator('#tool-count').inner_text() == f'{len(tools)} tools available'
             assert page.locator('#browser-tools [data-access="install"]').count() == 0
             assert page.locator('#install [data-access="browser"]').count() == 0
+            page.focus('#hero-search')
+            assert page.locator('#hero-pages a[data-finder-kind=tool]').count() == 5
+            page.press('#hero-search', 'ArrowDown')
+            assert page.locator('#hero-pages a').first.evaluate("a => a.matches(':focus')")
+            page.keyboard.press('Escape')
+            assert page.locator('#hero-pages').is_hidden()
             for term, path in [
                 ('vehicle fees', '/movebench/vehicle-fees.html'),
                 ('Nunavut food prices', '/priceatlas/nunavut-food-price-survey/'),
@@ -134,7 +140,7 @@ def main():
                 assert page.locator('#tool-pages a').first.get_attribute('href').endswith(path)
                 assert page.locator('#hero-pages').is_hidden()
                 page.click('#clear-tools')
-                assert page.locator('#tool-pages').is_hidden()
+                assert page.locator('#tool-pages a[data-finder-tool]').count() == 5
             storm = page.locator('[data-tool-id="stormtracks"]')
             summary = storm.locator("summary")
             assert storm.locator(".tool-source").is_visible()
@@ -152,6 +158,9 @@ def main():
             page.get_by_role('button', name='Install yourself', exact=True).click()
             assert page.locator('[data-tool]:visible').count() == install_count
             assert not page.locator('#browser-tools').is_visible()
+            page.focus('#tool-search')
+            assert page.locator('#tool-pages a[data-finder-kind=install]').count() == 5
+            page.press('#tool-search','Escape')
             assert page.get_by_role('link', name='Offline Website Archiver', exact=True).is_visible()
             page.locator('#hero-search').fill('wordweave')
             page.locator('#hero-search').press('Enter')

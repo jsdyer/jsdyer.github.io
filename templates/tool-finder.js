@@ -1,4 +1,4 @@
-// Shared by tool pages and editorial pages. Only the labels ship on initial load.
+// Shared by tool pages and editorial pages. The full search index loads on demand.
 (function finder() {
   if (location.origin !== 'https://coolcode.ca' || window.top !== window) return;
   if (document.readyState === 'loading') {
@@ -6,6 +6,8 @@
     return;
   }
   const names = /*NAMES*/null;
+  const picks = /*PICKS*/null;
+  const ids = /*IDS*/null;
   const section = location.pathname.split('/')[1];
   const homepage = ["/","/index.html"].includes(location.pathname);
   const name = homepage || Object.hasOwn(names, section) && names[section];
@@ -37,6 +39,29 @@
   const trail = node('div');
   const home = '/' + section + '/';
   const current = link(name, home);
+  const paths = /*MARKS*/null;
+  const pathIcon = paths[ids.indexOf(section)];
+  const mark = pathIcon === '' ? '/assets/browser-icons/' + section + '.svg' : pathIcon;
+  if (mark) {
+    const icons = [...document.querySelectorAll('link[rel~="icon" i]')];
+    if (icons.every(el => !el.getAttribute('href') || el.href === 'data:,' ||
+        (new URL(el.href,location.href).origin === location.origin &&
+         /^\/favicon[.](svg|ico)$/.test(new URL(el.href,location.href).pathname)))) {
+      const icon = node('link');
+      icon.rel = 'icon';
+      icon.href = mark;
+      icon.referrerPolicy = 'no-referrer';
+      icons.forEach(el => el.remove());
+      document.head.append(icon);
+    }
+    const image = node('img');
+    image.alt = '';
+    image.width = image.height = 24;
+    image.referrerPolicy = 'no-referrer';
+    image.onerror = () => image.remove();
+    image.src = mark;
+    current.prepend(image);
+  }
   const subpage = ![home,home+'index.html'].includes(location.pathname) || !!location.search || !!location.hash;
   if (subpage) current.append(node('small','Home'));
   else current.setAttribute('aria-current','page');
@@ -48,11 +73,17 @@
   const search = node('div');
   search.setAttribute('role','search');
   search.setAttribute('aria-label','Across CoolCode');
+  const path = location.pathname.replace(/index[.]html$/, '');
+  const suggestions = (picks[path] || picks[section] || picks['']).map(i => ids[i])
+    .filter(id => names[id]).map(owner => ({
+      href:'/' + owner + '/', title:names[owner], group:'Tool', kind:'tool', owner
+    }));
   const input = node('input');
   input.type = 'search';
   input.placeholder = 'Find a tool or page…';
   input.setAttribute('aria-label','Find a CoolCode tool or page');
   input.setAttribute('aria-controls','matches');
+  input.setAttribute('aria-describedby','finder-status');
   input.autocomplete = 'off';
   input.spellcheck = false;
   input.enterKeyHint = 'go';
@@ -62,11 +93,16 @@
   const floating = typeof box.showPopover === 'function';
   if (floating) box.popover = 'manual';
   const status = node('p','Try a name, topic or question.');
+  status.id = 'finder-status';
   status.setAttribute('role','status');
   const results = node('ul');
   const all = link('Browse all tools →','/#workbench');
   box.append(status,results,all);
-  search.append(input,box);
+  const preview = node('span');
+  preview.className = 'finder-preview';
+  preview.hidden = true;
+  preview.setAttribute('aria-hidden','true');
+  search.append(input,preview,box);
   bar.append(trail,search);
   root.append(css,bar);
   const strip = document.querySelector('cc-discovery');
@@ -108,23 +144,29 @@
   let find, loading = false, failed = false;
   function render() {
     const q = input.value.trim();
-    const rows = q && find ? find(q) : [];
+    const rows = !q ? suggestions : find ? find(q) : [];
     results.replaceChildren();
-    for (const {href,title,group} of rows) {
+    for (const {href,title,group,kind,owner} of rows) {
       const url = new URL(href, location.origin);
       if (url.origin !== location.origin || !/^https?:$/.test(url.protocol)) continue;
       const li = node('li'), a = link(title,url.href);
-      a.dataset.finderTool = url.pathname.split('/')[1];
+      const tool = owner || url.pathname.split('/')[1];
+      if (ids.includes(tool)) a.dataset.finderTool = tool;
+      a.dataset.finderKind = kind || (a.dataset.finderTool ? 'record' : 'site');
       if (group) a.append(node('span',group));
       li.append(a);
       results.append(li);
     }
-    status.textContent = failed ? 'Search could not load. Browse the catalogue or focus the box to retry.'
-      : !q ? 'Try a name, topic or question.'
-      : q.length < 2 ? 'Type at least two characters.'
+    const first = results.querySelector('a');
+    preview.hidden = !(q && first);
+    delete preview.dataset.finderTool;
+    delete preview.dataset.finderKind;
+    if (!preview.hidden) Object.assign(preview.dataset,first.dataset);
+    status.textContent = !q ? 'Suggested tools · Type to search or use the arrow keys'
+      : failed ? 'Search could not load. Browse the catalogue or focus the box to retry.'
       : !find ? 'Loading the catalogue…'
       : !results.children.length ? 'No match. Try fewer words or a different spelling.'
-      : 'Top matches · Enter opens the first';
+      : results.children.length + (results.children.length === 1 ? ' match' : ' matches') + ' · Enter opens the first';
     box.scrollTop = 0;
     place();
   }
@@ -158,7 +200,8 @@
         loading = false;
         failed = !find;
         script.remove();
-        render();
+        // Preserve keyboard focus on an existing suggestion while the index loads.
+        if (input.value.trim()) render();
       };
       document.head.append(script);
     }

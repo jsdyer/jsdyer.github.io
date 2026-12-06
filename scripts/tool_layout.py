@@ -165,7 +165,15 @@ def write_finder(stage, root, tools):
     from tool_finder import write_index
 
     assets = stage / "assets"
-    names = write_index(stage, root, tools)
+    names, picks = write_index(stage, root, tools)
+    from mark_registry import sources, stamp_pages
+    marks = sources(root)
+    stamp_pages(stage, marks, [t["id"] for t in tools if t.get("hosting") == "local"])
+    labels = list(names)
+    paths = ["" if marks.get(k) == f"/assets/browser-icons/{k}.svg" else marks.get(k) for k in labels]
+    directory = assets / "tool-index.js"
+    defaults = [labels[i] for i in picks[""]]
+    directory.write_text(directory.read_text().replace("/*SUGGESTIONS*/[]", json.dumps(defaults)))
     names.update({"about": "About", "directory": "Community directory", "field-notes": "Field Notes",
                   "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",
                   "ask": "Ask", "connections": "Connections", "updates": "Updates", "v2": "Explore"})
@@ -173,6 +181,11 @@ def write_finder(stage, root, tools):
         names.pop(key, None)
     source = (root / "templates/tool-finder.js").read_text()
     navigation = source.replace("/*NAMES*/null", json.dumps(names, ensure_ascii=False, separators=(",", ":")))
+    # Resolve numeric offsets against the original browser catalogue order,
+    # even when a tool opts out of showing navigation on its own pages.
+    navigation = navigation.replace("/*PICKS*/null", json.dumps(picks, separators=(",", ":")))
+    navigation = navigation.replace("/*MARKS*/null", json.dumps(paths, separators=(",", ":")))
+    navigation = navigation.replace("/*IDS*/null", json.dumps(labels, separators=(",", ":")))
     # Standalone Pages projects already include one of these stable URLs.
     for filename in ("tool-layout.js", "tool-metrics.js"):
         path = assets / filename

@@ -38,9 +38,28 @@
   const heroPages = document.getElementById('hero-pages');
   const toolPages = document.getElementById('tool-pages');
 
+  const browserTools = new Set([...document.querySelectorAll('[data-access="browser"][data-tool]')]
+    .map(el => el.dataset.toolId));
+  const defaults = /*SUGGESTIONS*/[];
+  const featured = defaults.map(id => pages.find(p => p.link.pathname === '/' + id + '/')).filter(Boolean);
+  const installs = [...document.querySelectorAll('[data-access="install"] .tool-entry > a:first-child')].map(link => ({
+    link, title:link.querySelector('span')?.textContent || link.textContent, install:true,
+    entry:link.closest('[data-tool]')
+  }));
+  function mark(item, link, install) {
+    const id = link.pathname.split('/')[1];
+    const tool = link.origin === location.origin && browserTools.has(id);
+    if (tool) item.dataset.finderTool = id;
+    const sections = {topics:'topic', connections:'connection', 'field-notes':'field-note', facts:'facts', ask:'ask', results:'ask', datasets:'record'};
+    item.dataset.finderKind = install ? 'install' :
+      link.hash === '#play' || link.pathname.startsWith('/topics/interactive-canada/') || link.pathname.startsWith('/facts/try/') ? 'interactive' :
+      tool ? (link.pathname === '/' + id + '/' && !link.search && !link.hash ? 'tool' : 'record') :
+      sections[id] || 'site';
+  }
+
   function matchingPages(query) {
     const phrase = words(query);
-    if (phrase.length < 2) return [];
+    if (!phrase.length) return [];
     const terms = phrase.split(' ');
     const joined = compact(phrase);
     const matches = [];
@@ -57,29 +76,30 @@
     return matches.sort((a,b) => b.score-a.score || a.title.length-b.title.length);
   }
 
-  function showPages(box, matches) {
+  function showPages(box, matches, suggested = false) {
     const seen = new Set();
     box.replaceChildren();
     box.hidden = !matches.length;
     if (box.hidden) return;
     const heading = document.createElement('strong');
-    heading.textContent = 'Go straight to a page';
+    heading.textContent = suggested ? 'Suggested tools' : 'Go straight to a page';
     box.append(heading);
-    for (const {link,title} of matches) {
+    for (const {link,title,install} of matches) {
       if (seen.has(link.href)) continue;
       const item = document.createElement('a');
       item.href = link.href;
+      mark(item, link, install);
       const arrow = link.origin === location.origin ? ' →' : ' ↗';
       item.textContent = title.endsWith('↗') ? title : title + arrow;
       box.append(item);
       seen.add(link.href);
-      if (seen.size === 4) break;
+      if (seen.size === (suggested ? 5 : 4)) break;
     }
   }
 
   function filterTools() {
     const matches = access === 'install' ? [] : matchingPages(input.value);
-    showPages(toolPages, matches);
+
     const owners = new Set(matches.map(page => page.owner).filter(Boolean));
     const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
     const matchedTools = new Set();
@@ -98,6 +118,9 @@
       if (jump) jump.hidden = visible === 0;
     }
     const total = matchedTools.size;
+    const suggested = !input.value.trim();
+    const links = access === 'install' ? installs.filter(p => !p.entry.hidden) : suggested ? featured : matches;
+    showPages(toolPages, suggested && document.activeElement !== input ? [] : links, suggested);
     for (const collection of collections) {
       collection.hidden = ![...collection.querySelectorAll('[data-tool]')].some(element => !element.hidden);
     }
@@ -115,10 +138,44 @@
     button.addEventListener('click', () => selectAccess(button.dataset.accessFilter));
   }
 
-  heroInput.addEventListener('input', () => showPages(heroPages, matchingPages(heroInput.value)));
-  heroInput.addEventListener('keydown', event => {
-    if (event.key === 'Escape') showPages(heroPages, []);
-  });
+  function heroMatches() {
+    const suggested = !heroInput.value.trim();
+    showPages(heroPages, suggested ? featured : matchingPages(heroInput.value), suggested);
+  }
+  // Keep Enter on the input as the existing catalogue submit action. Focusing
+  // a real link with the arrows gives it normal Enter and open-in-tab behaviour.
+  for (const [field, box, update] of [[heroInput, heroPages, heroMatches], [input, toolPages, filterTools]]) {
+    field.setAttribute('aria-controls',box.id);
+    box.setAttribute('aria-live','polite');
+    field.addEventListener('focus',update);
+    field.addEventListener('click',update);
+    function keys(event) {
+      if (event.isComposing || event.altKey || event.metaKey || event.ctrlKey) return;
+      if (event.key === 'Escape' && !box.hidden) {
+        event.preventDefault();
+        field.focus({preventScroll:true});
+        showPages(box, []);
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        if (box.hidden) update();
+        const links = [field,...box.querySelectorAll('a')];
+        if (links.length < 2) return;
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        links[(links.indexOf(event.target) + step + links.length) % links.length].focus();
+      }
+    }
+    field.addEventListener('keydown',keys);
+    box.addEventListener('keydown',keys);
+    document.addEventListener('keyup',event => {
+      if (event.key !== 'Tab') return;
+      if (!field.value.trim() && event.target !== field && !box.contains(event.target)) showPages(box, []);
+    });
+    document.addEventListener('click',event => {
+      if (document.activeElement === field) return;
+      if (!field.value.trim() && event.target !== field && !box.contains(event.target)) showPages(box, []);
+    });
+  }
+  heroInput.addEventListener('input',heroMatches);
   heroForm.addEventListener('submit', event => {
     event.preventDefault();
     showPages(heroPages, []);

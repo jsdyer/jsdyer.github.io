@@ -20200,6 +20200,49 @@
     }
   },
   {
+    "id": "townheritage",
+    "title": "Town Heritage",
+    "description": "Explore photographs, prints and objects linked to Canadian and European places in Europeana. Check the source and image rights for each record.",
+    "category": "places",
+    "tags": [
+      "Europeana",
+      "museum collections",
+      "historic photographs",
+      "archives",
+      "Halifax",
+      "Nova Scotia",
+      "Vancouver",
+      "Langley",
+      "Edinburgh",
+      "Amsterdam",
+      "image rights"
+    ],
+    "icon": "landmark",
+    "url": "/townheritage/",
+    "source": "https://github.com/jsdyer/townheritage",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Selected Europeana Search API image records with provider links, recorded dates and item rights.",
+      "cadence": "Manual captures when the place selections are reviewed. The gallery shows the capture date.",
+      "probes": [
+        {
+          "label": "Europeana sample captured",
+          "url": "https://coolcode.ca/townheritage/data/europeana.json",
+          "path": [
+            "capturedAt"
+          ],
+          "value": "2026-12-01T17:35:42.417576+00:00"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Choose Halifax or Vancouver, then select a decade and open a record to see why it matched. Check the supplying institution and rights statement before reusing an image. Save records in this browser or export citations."
+    }
+  },
+  {
     "id": "railcrossings",
     "title": "Rail Crossings",
     "description": "Map Canadian railway crossings by road or community. Compare reported train and vehicle traffic and check whether access was public or private.",
