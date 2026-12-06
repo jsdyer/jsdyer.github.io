@@ -1,6 +1,7 @@
 """Exercise the built catalogue in Chromium; run after scripts/build.py."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import faulthandler
 import json
 from pathlib import Path
 import threading
@@ -67,6 +68,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 
 
 def main():
+    # Leave a useful stack in CI if a browser operation stops making progress.
+    faulthandler.dump_traceback_later(300, repeat=True)
     tools = json.loads((ROOT / "data/tools.json").read_text())
     entries = len(tools) + sum("install_url" in tool for tool in tools)
     browser_count = sum(tool["access"] == "browser" for tool in tools)
@@ -248,21 +251,37 @@ def main():
                 assert (ROOT / "dist/connections" / guide.parent.name / "index.html").is_file()
                 registered.add("/connections/" + guide.parent.name + "/")
             examples = json.loads((ROOT / "data/visual-gallery.json").read_text())["cards"]
-            assert {link.get_attribute("href") for link in gallery.all()} == {r["href"] for r in examples}
+            hrefs = gallery.evaluate_all("links => links.map(link => link.getAttribute('href'))")
+            assert set(hrefs) == {r["href"] for r in examples}
             presets = {"/recallradar/?issuer=CFIA#charts", "/masspeaks/?view=psi",
                        "/gridpulse/?series=ns&source=archive"}
-            assert presets <= {link.get_attribute("href") for link in gallery.all()}
+            assert presets <= set(hrefs)
             jump_ids = [link.get_attribute("href")[1:] for link in nojs.locator(".gallery-jumps a").all()]
             section_ids = [section.get_attribute("aria-labelledby") for section in nojs.locator(".gallery-group").all()]
             assert len(set(section_ids)) == len(section_ids)
             assert jump_ids == section_ids
-            for link in gallery.all():
-                href = link.get_attribute("href")
+            for href in hrefs:
                 assert href.split("#", 1)[0].split("?", 1)[0] in registered
-                preview = link.locator("img")
-                preview.scroll_into_view_if_needed()
-                preview.evaluate("(image) => image.decode()")
-                assert preview.evaluate("(image) => image.naturalWidth === 720 && image.naturalHeight === 450")
+            # With scripting disabled Chromium loads gallery images eagerly.
+            # Decode every thumbnail without scrolling through hundreds of cards.
+            print(f"Checking {len(hrefs)} gallery previews", flush=True)
+            gallery.evaluate_all("""async links => {
+                for (const link of links) {
+                    const images = link.querySelectorAll('img');
+                    if (images.length !== 1) throw Error(link.href);
+                    const image = images[0];
+                    let timer;
+                    try {
+                        await Promise.race([image.decode(), new Promise((_, reject) => {
+                            timer = setTimeout(() => reject(Error(image.src)), 15000);
+                        })]);
+                    } finally {
+                        clearTimeout(timer);
+                    }
+                    if (image.naturalWidth !== 720 || image.naturalHeight !== 450)
+                        throw Error(image.src);
+                }
+            }""")
             nojs.set_viewport_size({"width": 360, "height": 780})
             assert nojs.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
             nojs.goto(url + "/archive-shelf/")
@@ -271,6 +290,7 @@ def main():
             assert issues.count() > 0
             assert all(issue.locator("a").count() == 2 for issue in issues.all())
             context.close()
+            print("Starting check_featured", flush=True)
             check_featured(browser, url)
             check_gallery(browser, url)
             check_interactive_canada(browser, url)
@@ -281,6 +301,7 @@ def main():
             check_copies(browser, url)
             check_orion(browser, url)
             check_oil(browser, url)
+            print("Starting check_home_preview", flush=True)
             check_home_preview(browser, url)
             check_v2_opening(browser, url)
             check_v2_picks(browser, url)
@@ -291,6 +312,7 @@ def main():
             check_shelves(browser, url)
             check_detours(browser, url)
             check_fact_postcards(browser, url)
+            print("Starting check_community", flush=True)
             check_community(browser, url)
             if (ROOT / "dist/v2/webring/index.html").exists():
                 check_webring(browser, url)
@@ -313,6 +335,7 @@ def main():
             check_disks(browser, url)
             check_home_sources(browser, url)
             check_quick_lookups(browser, url)
+            print("Starting check_outcomes", flush=True)
             check_outcomes(browser, url, screenshots)
             check_report(browser, url)
             check_picker(browser, url)
@@ -321,6 +344,7 @@ def main():
             check_starlink(browser, url)
             check_protocols(browser,url)
             check_archive_shelf(browser,url,screenshots)
+            print("Starting check_facts", flush=True)
             check_facts(browser, url)
             check_curiosity(browser, url)
             quiz = browser.new_page(viewport={"width":320,"height":800})
@@ -348,6 +372,7 @@ def main():
             quiz.fill("#question-search","")
             assert "1 correct" in quiz.inner_text("#score")
             quiz.close()
+            print("Starting check_exchanges", flush=True)
             check_exchanges(browser, url)
             assert not errors, errors
             browser.close()
