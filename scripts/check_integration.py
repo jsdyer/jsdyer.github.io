@@ -35,11 +35,14 @@ def check_built(root, tools):
             required.add('https://coolcode.ca/' + path)
     if not required <= locations:
         raise ValueError('Built sitemap is missing public tool routes: ' + ', '.join(sorted(required-locations)))
-    # Project sites build separately. Check every local tool and public editorial page here.
-    sections = {"about", "directory", "field-notes", "topics", "datasets", "results",
-                "facts", "ask", "connections", "updates"}
-    sections.update(t["id"] for t in tools if t["hosting"] == "local" and t["access"] == "browser")
-    audit_navigation(page for section in sections for page in (root / "dist" / section).rglob("*.html"))
+    # Audit new sections automatically. These are private forms, a metrics bridge,
+    # self-hosted application files and standalone postcard exports.
+    isolated = {"admin/index.html", "report/index.html", "metrics/bridge.html",
+                "tools/timefold/public/index.html", "tools/waystation/internal/viewer/static/index.html"}
+    dist = root / "dist"
+    audit_navigation(page for page in dist.rglob("*.html")
+                     if page.relative_to(dist).as_posix() not in isolated
+                     and not page.is_relative_to(dist / "v2/fact-postcards/share"))
     published = json.loads((root / 'dist/assets/tool-catalog.json').read_text())
     fields = ('id', 'title', 'access', 'source')
     expected = [{k: t[k] for k in fields} for t in tools]

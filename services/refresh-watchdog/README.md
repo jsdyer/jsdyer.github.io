@@ -526,3 +526,8 @@ again. If GitHub limits the shared API client, the observation job stops before
 publication. The last saved report keeps its original time. The job log gives
 the retry time and the next scheduled run checks again. A limit from an
 individual public data source remains local to that source.
+
+Water Notice checks the provincial collection run, the last successful Nova Scotia
+retrieval and the complete Québec regional refresh separately. A provincial outage
+can leave older records on display while other lists advance. Check the individual
+dates and source warnings when investigating a stale result.

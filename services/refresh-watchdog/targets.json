@@ -6594,7 +6594,25 @@
             "checked_at"
           ],
           "precision": "timestamp",
-          "label": "Public advisory sources retrieved",
+          "label": "Provincial collection run completed",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/status.json",
+          "json_path": [
+            "ns_checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Nova Scotia advisory source verified",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/waternotice/data/quebec.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "date",
+          "label": "Québec regional tables verified",
           "max_age_seconds": 259200
         }
       ],

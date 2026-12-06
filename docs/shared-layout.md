@@ -15,7 +15,7 @@ include this once. It adds no visit counter.
 <script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>
 ```
 
-Leave redirects, private admin, embedded views, printouts and standalone exports
+Leave redirects, private admin and reporting forms, embedded views, printouts and standalone exports
 clear of the bar. Respect pages that promise isolation, including Notice Guide,
 PwnCheck and Browser Receipt comparisons. Keep shared requests off those pages.
 Use `data-no-coolcode-layout` on the body for intentional standalone exceptions.
