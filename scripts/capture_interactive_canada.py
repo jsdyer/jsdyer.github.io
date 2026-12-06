@@ -18,7 +18,7 @@ def capture(base, only=None):
         for slug, tool, query in pages:
             if only and slug not in only:
                 continue
-            width = 800 if slug == "manitoba" else 720
+            width = 1200 if slug == "manitoba" else 720
             page = browser.new_page(viewport={"width":width,"height":1000})
             page.goto(f"{base.rstrip('/')}/{tool}/?embed=1{query}#play", wait_until="domcontentloaded")
             page.locator("#play").wait_for()
@@ -41,7 +41,7 @@ def capture(base, only=None):
             page.wait_for_timeout(1000)
             top = TOP[slug]
             if slug == "manitoba":
-                top = round(page.locator(".region-report").evaluate("el => el.getBoundingClientRect().top + scrollY"))
+                top = round(page.locator(".hour-board").evaluate("el => el.getBoundingClientRect().top + scrollY"))
             session = page.context.new_cdp_session(page)
             shot = session.send("Page.captureScreenshot", dict(format="webp", quality=90,
                 captureBeyondViewport=True, clip=dict(x=0, y=top, width=width, height=width*5//8, scale=720/width)))

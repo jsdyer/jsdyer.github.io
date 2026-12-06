@@ -17,15 +17,15 @@ ASTRONOMY = (
 SKY_LINKS = (f'<p>Find a target in <a href="{ORIGIN}/skyarchive/">Sky Archive Explorer</a> '
              f'or plan a night out with <a href="{ORIGIN}/nightfinder/">Nightfinder</a>.</p>')
 
-METHODS = (("velocity", "Watch a dark line shift in starlight (radial velocity)"),
-           ("astrometry", "Track the star against distant stars (astrometry)"))
+METHODS = (("velocity", "Read a spectrograph and watch a dark line shift (radial velocity)"),
+           ("astrometry", "Measure a star’s tiny shift on the sky (astrometry)"))
 METHOD_LINKS = '<p>Follow the same simulated orbit in two ways</p><p>' + '</p><p>'.join(
     f'<a href="{ORIGIN}/planetpapers/?method={key}#play">{label}</a>' for key, label in METHODS
 ) + '</p>'
 
 MANITOBA_LINK = (f'<p><a href="{ORIGIN}/anycastcompass/?example=manitoba#map-panel">'
                  'Compare 30 tests in Manitoba</a>. One device got Miami all 15 times. '
-                 'The other got Amsterdam all 15 times. Both used the same address.</p>')
+                 'The other got Amsterdam all 15 times. Both asked 193.0.14.129.</p>')
 
 PLAYS = ASTRONOMY + (
     ("dialup", "slowweb", "Dial-up simulator", "Remember waiting", "for a picture?",
@@ -38,7 +38,7 @@ PLAYS = ASTRONOMY + (
      "Turn the dial from Cape Breton to Labrador. Find a station’s next listed show and open its player.",
      "Tune an Atlantic radio", "The dial is a station selector. Listening options depend on the broadcaster."),
     ("anycast", "anycastcompass", "DNS journeys", "One internet address.", "Which city answers?",
-     "Two devices ask the same internet address which server answered. Compare their replies, then open the Canada map. Did each device keep getting the same city for an hour?",
+     "Follow the dotted line on the Canada map. Switch devices and watch the address stay fixed at 193.0.14.129. Does the same city answer?",
      "Replay a DNS query", "K-root servers share one address. The city comes from the server name in a recorded reply. The line on the map connects the two labels. The route is unknown."),
     ("transfer", "transferwindow", "Catch the connection", "Can you still make", "your connection?",
      "Ride the double-decker 555 to Carvolth and try to catch the single-deck 501. Add a delay or change your walking time to see when you miss it.",
