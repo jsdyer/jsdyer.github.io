@@ -1,0 +1,185 @@
+[
+  {
+    "id": "inspections-pass",
+    "topic": "Restaurant inspection records",
+    "title": "A pass with findings",
+    "fact": "In Toronto’s December 2026 DineSafe download, 32,530 of 82,734 Pass entries included a graded observation.",
+    "method": "Group observations by establishment, date and status. Count each Pass group once if any observation was graded minor, significant or crucial. The live totals can change. The pinned edition includes the input rows and scripts/questions.py.",
+    "question": "What share of Toronto Pass entries had a graded observation in this file?",
+    "answer": "39.3%",
+    "options": [
+      "0%",
+      "39.3%",
+      "7.2%",
+      "81.4%"
+    ],
+    "evidence": [
+      {
+        "label": "Pass groups",
+        "value": "82,734"
+      },
+      {
+        "label": "With a graded observation",
+        "value": "32,530"
+      },
+      {
+        "label": "Reproduce the totals",
+        "value": "Dated files and calculation",
+        "url": "https://github.com/jsdyer/inspectiontrail/tree/83fa8e19bf9a1e524398b543424cf82842a9adff"
+      }
+    ],
+    "record": "https://coolcode.ca/inspectiontrail/#questions",
+    "source": "https://open.toronto.ca/dataset/dinesafe/",
+    "publisher": "City of Toronto · DineSafe",
+    "snapshot": "Checked 2026-12-06 · Open Government Licence – Toronto. A historical record cannot establish current conditions.",
+    "input": "https://coolcode.ca/facts/inputs/inspections-2026-12-06.json"
+  },
+  {
+    "id": "inspections-next",
+    "topic": "Restaurant inspection records",
+    "title": "After a conditional pass",
+    "fact": "After a Toronto conditional pass with a later date on file, the next date showed only Pass in 5,067 of 5,173 cases in the December 2026 download.",
+    "method": "Count each conditional date once per establishment ID. Skip same-day changes and exclude dates with no later entry. The next date may concern different issues. The live totals can change. The pinned edition includes the input rows and scripts/questions.py.",
+    "question": "When another date was available, how often did the next date show only Pass?",
+    "answer": "98.0%",
+    "options": [
+      "42.0%",
+      "98.0%",
+      "63.2%",
+      "100%"
+    ],
+    "evidence": [
+      {
+        "label": "With later date",
+        "value": "5,173"
+      },
+      {
+        "label": "Only Pass next",
+        "value": "5,067"
+      },
+      {
+        "label": "No later date",
+        "value": "91"
+      },
+      {
+        "label": "Reproduce the totals",
+        "value": "Dated files and calculation",
+        "url": "https://github.com/jsdyer/inspectiontrail/tree/83fa8e19bf9a1e524398b543424cf82842a9adff"
+      }
+    ],
+    "record": "https://coolcode.ca/inspectiontrail/#questions",
+    "source": "https://open.toronto.ca/dataset/dinesafe/",
+    "publisher": "City of Toronto · DineSafe",
+    "snapshot": "Checked 2026-12-06 · Open Government Licence – Toronto. A historical record cannot establish current conditions.",
+    "input": "https://coolcode.ca/facts/inputs/inspections-2026-12-06.json"
+  },
+  {
+    "id": "inspections-critical",
+    "topic": "Restaurant inspection records",
+    "title": "Two columns worth reading",
+    "fact": "In Surrey’s 2022–26 inspection file, 2,445 of 7,732 rows with zero critical findings still listed a non-critical finding.",
+    "method": "Keep rows with an explicit zero in the critical column. Count those with a positive non-critical count. Missing critical counts are excluded. The live totals can change. The pinned edition includes the input rows and scripts/questions.py.",
+    "question": "How often did a Surrey row with zero critical findings still list another finding?",
+    "answer": "31.6%",
+    "options": [
+      "0%",
+      "31.6%",
+      "4.8%",
+      "72.3%"
+    ],
+    "evidence": [
+      {
+        "label": "Zero critical",
+        "value": "7,732"
+      },
+      {
+        "label": "Positive other count",
+        "value": "2,445"
+      },
+      {
+        "label": "Reproduce the totals",
+        "value": "Dated files and calculation",
+        "url": "https://github.com/jsdyer/inspectiontrail/tree/83fa8e19bf9a1e524398b543424cf82842a9adff"
+      }
+    ],
+    "record": "https://coolcode.ca/inspectiontrail/#questions",
+    "source": "https://www.arcgis.com/home/item.html?id=320cec8503034bb997d8f6e57690dd5d",
+    "publisher": "City of Surrey · Fraser Health inspection reports",
+    "snapshot": "Checked 2026-12-06 · Contains information licensed under the Open Government License – City of Surrey. A historical record cannot establish current conditions.",
+    "input": "https://coolcode.ca/facts/inputs/inspections-2026-12-06.json"
+  },
+  {
+    "id": "inspections-follow",
+    "topic": "Restaurant inspection records",
+    "title": "Return visits in the Surrey file",
+    "fact": "Surrey labelled 2,075 of 11,900 inspection rows as follow-ups in the file spanning July 2022 to April 2026.",
+    "method": "Count the Follow-Up label across all rows. A visit type alone cannot tell us whether an earlier issue was resolved. The live totals can change. The pinned edition includes the input rows and scripts/questions.py.",
+    "question": "What share of Surrey inspection rows were marked Follow-Up?",
+    "answer": "17.4%",
+    "options": [
+      "1.2%",
+      "17.4%",
+      "41.0%",
+      "83.5%"
+    ],
+    "evidence": [
+      {
+        "label": "Follow-up rows",
+        "value": "2,075"
+      },
+      {
+        "label": "All rows",
+        "value": "11,900"
+      },
+      {
+        "label": "Reproduce the totals",
+        "value": "Dated files and calculation",
+        "url": "https://github.com/jsdyer/inspectiontrail/tree/83fa8e19bf9a1e524398b543424cf82842a9adff"
+      }
+    ],
+    "record": "https://coolcode.ca/inspectiontrail/#questions",
+    "source": "https://www.arcgis.com/home/item.html?id=320cec8503034bb997d8f6e57690dd5d",
+    "publisher": "City of Surrey · Fraser Health inspection reports",
+    "snapshot": "Checked 2026-12-06 · Contains information licensed under the Open Government License – City of Surrey. A historical record cannot establish current conditions.",
+    "input": "https://coolcode.ca/facts/inputs/inspections-2026-12-06.json"
+  },
+  {
+    "id": "inspections-delay",
+    "topic": "Restaurant inspection records",
+    "title": "The date behind a new conviction listing",
+    "fact": "Québec food conviction rows published from December 2024 to December 2026 had a median gap of 292 days from offence to publication.",
+    "method": "Subtract the offence date from the publication date for each row. Keep nonnegative intervals and take their median. This includes time before judgment. Verify the historical operator. The live totals can change. The pinned edition includes the input rows and scripts/questions.py.",
+    "question": "What was the median delay from offence to publication in the Québec file?",
+    "answer": "292 days",
+    "options": [
+      "9 days",
+      "292 days",
+      "61 days",
+      "730 days"
+    ],
+    "evidence": [
+      {
+        "label": "Dated rows",
+        "value": "2,439"
+      },
+      {
+        "label": "At least 365 days",
+        "value": "883"
+      },
+      {
+        "label": "Median days",
+        "value": "292"
+      },
+      {
+        "label": "Reproduce the totals",
+        "value": "Dated files and calculation",
+        "url": "https://github.com/jsdyer/inspectiontrail/tree/83fa8e19bf9a1e524398b543424cf82842a9adff"
+      }
+    ],
+    "record": "https://coolcode.ca/inspectiontrail/#questions",
+    "source": "https://www.donneesquebec.ca/recherche/dataset/515374ee-ce34-464f-9875-7d1af3fa9b2a",
+    "publisher": "MAPAQ · Données Québec",
+    "snapshot": "Checked 2026-12-06 · Adapted from Gouvernement du Québec, MAPAQ, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). A historical record cannot establish current conditions.",
+    "input": "https://coolcode.ca/facts/inputs/inspections-2026-12-06.json"
+  }
+]

@@ -1,4 +1,14 @@
 [
+  "transit-timing-bridge",
+  "transit-timing-between",
+  "transit-timing-carvolth",
+
+  "inspections-pass",
+  "inspections-delay",
+  "party-contributions-pooled",
+  "party-contributions-review",
+  "party-contributions-amounts",
+
   "atip-requests-emoji",
   "atip-requests-contact",
   "atip-requests-sasquatch",
@@ -13,6 +23,8 @@
   "rental-inflation-alberta",
   "broadband-coverage",
   "exchanges-toronto",
+  "offshore-bermuda",
+  "offshore-panama",
   "importers-computers",
   "importers-lobster",
   "export-markets-potatoes",
@@ -50,6 +62,7 @@
   "airports-vancouver-range",
   "mark-histories-donair",
   "species-ranges-blue",
+  "storm-internet-fiona",
   "internet-paths-gaps",
   "product-origins-coffee",
   "release-records-lingan",
@@ -88,6 +101,9 @@
   "weather-events-calgary",
   "weather-events-snowmageddon",
 
+  "keepers-work",
+  "keepers-move",
+  "keepers-flash",
   "lights-belle-isle",
   "lights-peggys-cove",
   "lights-nl-227-lit-share",
@@ -170,79 +186,65 @@
   "ages-terrace-tie",
   "ages-two-coasts",
   "ages-parksville-wood-buffalo",
-  "ages-toronto-count-share",
 
   "airports-winnipeg-halifax",
   "airports-two-against-pearson",
-  "airports-halifax-three-million",
 
   "cheques-oas",
   "cheques-gst-peak",
   "cheques-cpp",
-  "cheques-pei",
 
   "fireballs-eight-minutes",
   "fireballs-three-in-a-day",
   "fireballs-distant-peaks",
   "fireballs-north-pole",
-  "fireballs-speed",
 
   "names-mary",
   "names-emma-emily",
   "names-violet",
   "names-elsa",
-  "names-summer-autumn",
 
   "parks-northern-tie",
   "parks-citadel-million",
   "parks-banff-daily",
   "parks-bruce-edges-ahead",
-  "parks-grasslands-growth",
 
   "schools-cloverdale",
   "schools-langley",
   "schools-opposite-directions",
   "schools-salary",
-  "schools-per-pupil",
 
   "bridges-dillmans",
   "bridges-three-on-the-same-day",
   "bridges-morton-hollow",
   "bridges-clementsport-gap",
-  "bridges-trickway",
 
   "elections-same-count",
   "elections-seven",
   "elections-turnout",
   "elections-four-votes",
-  "elections-matching-margins",
 
   "lakes-williams-step",
   "lakes-bayers-oxygen",
   "lakes-banook-visits",
   "lakes-charlotte-depth",
-  "lakes-chocolate-august",
 
   "museums-all-nine",
   "museums-biodiversity",
   "museums-dawson",
-  "museums-archaeology",
 
   "music-anka",
   "music-longest",
   "music-country",
-  "music-dion",
 
   "quakes-whitehorse-day",
   "quakes-mosquito-lake",
   "quakes-halifax-outer-ring",
   "quakes-tofino-july",
-  "quakes-langley-depth",
 
   "sunlight-langley",
   "sunlight-coasts",
   "sunlight-peak",
-  "sunlight-december",
 
   "wrecks-strandings",
   "wrecks-curaca",
@@ -251,16 +253,17 @@
   "holidays-two-coasts",
   "holidays-may",
   "holidays-north",
-  "holidays-september",
 
   "harbour-victoria",
   "harbour-twins",
   "harbour-vancouver",
-  "harbour-return",
 
   "snow-christmas",
   "snow-halifax",
   "snow-leap",
+
+  "flybys-old-image",
+  "flybys-moon",
 
   "aviation-runway",
   "aviation-bird-month",

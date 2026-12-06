@@ -1,0 +1,214 @@
+[
+  {
+    "id": "flybys-old-image",
+    "topic": "Asteroid flybys",
+    "title": "Did astronomers have a decade of warning?",
+    "fact": "The orbit of asteroid 2024 MK includes a measurement from 2014. Astronomers discovered it just 13 days before its June 2024 flyby.",
+    "method": "Subtract the discovery date in the JPL account from the pass date. Astronomers can use older images to refine an orbit after discovery.",
+    "question": "How long before its June 2024 flyby did astronomers discover 2024 MK?",
+    "answer": "13 days",
+    "options": [
+      "The same day",
+      "13 months",
+      "10 years",
+      "13 days"
+    ],
+    "evidence": [
+      {
+        "label": "Earliest measurement",
+        "value": "2014-03-29",
+        "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2024+MK&discovery=true"
+      },
+      {
+        "label": "Discovery",
+        "value": "2024-06-16",
+        "url": "https://www.jpl.nasa.gov/news/nasas-planetary-radar-tracks-two-large-asteroid-close-approaches/"
+      },
+      {
+        "label": "Closest approach",
+        "value": "2024-06-29",
+        "url": "https://coolcode.ca/flybyfiles/?pass=2024+MK%402024-06-29#pass"
+      }
+    ],
+    "record": "https://coolcode.ca/flybyfiles/?pass=2024+MK%402024-06-29#pass",
+    "publisher": "NASA Jet Propulsion Laboratory",
+    "source": "https://www.jpl.nasa.gov/news/nasas-planetary-radar-tracks-two-large-asteroid-close-approaches/",
+    "snapshot": "Flyby Files · JPL records through 5 December 2026, retrieved 6 December 2026. Orbit estimates can change.",
+    "input": "https://coolcode.ca/facts/inputs/flybys-2026-12-06.json"
+  },
+  {
+    "id": "flybys-same-day",
+    "topic": "Asteroid flybys",
+    "title": "Which came first on the same day?",
+    "fact": "Astronomers first caught asteroid 2020 QG on camera about 6 hours after its closest pass. Both events fell on 16 August 2020.",
+    "method": "The two dates match in the orbit record. JPL describes when the camera took the discovery image and says the asteroid was already moving away.",
+    "question": "When did the camera capture the discovery image of asteroid 2020 QG relative to closest approach?",
+    "answer": "About 6 hours after",
+    "options": [
+      "At closest approach",
+      "About 6 hours before",
+      "Two days after",
+      "About 6 hours after"
+    ],
+    "evidence": [
+      {
+        "label": "Pass date",
+        "value": "2020-08-16",
+        "url": "https://coolcode.ca/flybyfiles/?pass=2020+QG%402020-08-16#pass"
+      },
+      {
+        "label": "First measurement",
+        "value": "2020-08-16",
+        "url": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2020+QG&discovery=true"
+      },
+      {
+        "label": "Discovery image",
+        "value": "About 6 hours later",
+        "url": "https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/"
+      }
+    ],
+    "record": "https://coolcode.ca/flybyfiles/?pass=2020+QG%402020-08-16#pass",
+    "publisher": "NASA Jet Propulsion Laboratory",
+    "source": "https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/",
+    "snapshot": "Flyby Files · JPL records through 5 December 2026, retrieved 6 December 2026. Orbit estimates can change.",
+    "input": "https://coolcode.ca/facts/inputs/flybys-2026-12-06.json"
+  },
+  {
+    "id": "flybys-height",
+    "topic": "Asteroid flybys",
+    "title": "How close is 6,599 km from Earth’s centre?",
+    "fact": "Asteroid 2025 UC11 passed roughly 228 km above Earth in October 2025. It came closest among the 86 passes in the December 2026 Flyby Files edition.",
+    "method": "Rank the saved passes by nominal distance. Multiply astronomical units by 149,597,870.7 km and subtract Earth’s mean radius. Earth’s shape and orbit uncertainty make this height approximate.",
+    "question": "Using a spherical Earth, about how high above the surface did 2025 UC11 pass in October 2025?",
+    "answer": "228 km",
+    "options": [
+      "6,599 km",
+      "12,970 km",
+      "228 km",
+      "6,371 km"
+    ],
+    "evidence": [
+      {
+        "label": "Distance from centre",
+        "value": "6,599 km",
+        "url": "https://ssd-api.jpl.nasa.gov/cad.api?des=2025+UC11&date-min=2025-10-30&date-max=2025-10-31&body=Earth&dist-max=0.0002"
+      },
+      {
+        "label": "Mean Earth radius used",
+        "value": "6,371 km",
+        "url": "https://coolcode.ca/flybyfiles/?pass=2025+UC11%402025-10-30#pass"
+      },
+      {
+        "label": "Approximate height",
+        "value": "228 km",
+        "url": "https://coolcode.ca/flybyfiles/?pass=2025+UC11%402025-10-30#pass"
+      }
+    ],
+    "record": "https://coolcode.ca/flybyfiles/?pass=2025+UC11%402025-10-30#pass",
+    "publisher": "NASA Jet Propulsion Laboratory",
+    "source": "https://ssd-api.jpl.nasa.gov/cad.api?des=2025+UC11&date-min=2025-10-30&date-max=2025-10-31&body=Earth&dist-max=0.0002",
+    "snapshot": "Flyby Files · JPL records through 5 December 2026, retrieved 6 December 2026. Orbit estimates can change.",
+    "input": "https://coolcode.ca/facts/inputs/flybys-2026-12-06.json"
+  },
+  {
+    "id": "flybys-moon",
+    "topic": "Asteroid flybys",
+    "title": "Can a temporary moon slip past twice before discovery?",
+    "fact": "The temporary moon 2020 CD3 passed Earth in May 2018 and April 2019. Catalina Sky Survey astronomers discovered it in February 2020.",
+    "method": "Match the two passes by asteroid designation. The Catalina account dates the discovery. The two rows describe the same object on different dates.",
+    "question": "How many passes by the temporary moon 2020 CD3 does the December 2026 Flyby Files edition list before its discovery?",
+    "answer": "2",
+    "options": [
+      "1",
+      "4",
+      "2",
+      "0"
+    ],
+    "evidence": [
+      {
+        "label": "Earlier pass",
+        "value": "2018-05-09",
+        "url": "https://coolcode.ca/flybyfiles/?pass=2020+CD3%402018-05-09#pass"
+      },
+      {
+        "label": "Later pass",
+        "value": "2019-04-04",
+        "url": "https://coolcode.ca/flybyfiles/?pass=2020+CD3%402019-04-04#pass"
+      },
+      {
+        "label": "Discovery month",
+        "value": "2020-02",
+        "url": "https://catalina.lpl.arizona.edu/news/2020/02/catalina-sky-survey-discovers-new-mini-moon-orbiting-earth"
+      }
+    ],
+    "record": "https://coolcode.ca/flybyfiles/?pass=2020+CD3%402019-04-04#pass",
+    "publisher": "Catalina Sky Survey, University of Arizona",
+    "source": "https://catalina.lpl.arizona.edu/news/2020/02/catalina-sky-survey-discovers-new-mini-moon-orbiting-earth",
+    "snapshot": "Flyby Files · JPL records through 5 December 2026, retrieved 6 December 2026. Orbit estimates can change.",
+    "input": "https://coolcode.ca/facts/inputs/flybys-2026-12-06.json"
+  },
+  {
+    "id": "flybys-pacific",
+    "topic": "Asteroid flybys",
+    "title": "Where was the asteroid the day before anyone spotted it?",
+    "fact": "Asteroid 2020 VT4 swept over the South Pacific on 13 November 2020. The next day a telescope in Hawaii spotted it moving away.",
+    "method": "ESA identifies the Pacific location and dates the first detection. Comparing calendar dates alone cannot give an elapsed time in hours.",
+    "question": "Which ocean did asteroid 2020 VT4 pass over at closest approach, the day before its discovery?",
+    "answer": "South Pacific",
+    "options": [
+      "Indian",
+      "Arctic",
+      "North Atlantic",
+      "South Pacific"
+    ],
+    "evidence": [
+      {
+        "label": "Closest pass",
+        "value": "2020-11-13",
+        "url": "https://coolcode.ca/flybyfiles/?pass=2020+VT4%402020-11-13#pass"
+      },
+      {
+        "label": "Detection in Hawaii",
+        "value": "2020-11-14",
+        "url": "https://neo.ssa.esa.int/-/record-breaking-close-approach-of-asteroid-2020-vt4"
+      }
+    ],
+    "record": "https://coolcode.ca/flybyfiles/?pass=2020+VT4%402020-11-13#pass",
+    "publisher": "European Space Agency",
+    "source": "https://neo.ssa.esa.int/-/record-breaking-close-approach-of-asteroid-2020-vt4",
+    "snapshot": "Flyby Files · JPL records through 5 December 2026, retrieved 6 December 2026. Orbit estimates can change.",
+    "input": "https://coolcode.ca/facts/inputs/flybys-2026-12-06.json"
+  },
+  {
+    "id": "flybys-minute",
+    "topic": "Asteroid flybys",
+    "title": "How far could an asteroid travel in a minute?",
+    "fact": "At its speed relative to Earth during closest approach on 1 October 2025, asteroid 2025 TF would cover about 1,253 km in one minute.",
+    "method": "Multiply JPL’s unrounded relative speed in kilometres per second by 60. This comparison holds speed constant for a minute. It describes distance along the path, separate from height above Earth.",
+    "question": "At its October 2025 closest approach speed relative to Earth, roughly how far would 2025 TF travel in 60 seconds?",
+    "answer": "1,253 km",
+    "options": [
+      "12,526 km",
+      "21 km",
+      "1,253 km",
+      "125 km"
+    ],
+    "evidence": [
+      {
+        "label": "Relative speed",
+        "value": "20.876 km/s",
+        "url": "https://ssd-api.jpl.nasa.gov/cad.api?des=2025+TF&date-min=2025-10-01&date-max=2025-10-02&body=Earth&dist-max=0.0002"
+      },
+      {
+        "label": "One minute at that speed",
+        "value": "1,253 km",
+        "url": "https://coolcode.ca/flybyfiles/?pass=2025+TF%402025-10-01#pass"
+      }
+    ],
+    "record": "https://coolcode.ca/flybyfiles/?pass=2025+TF%402025-10-01#pass",
+    "publisher": "NASA Jet Propulsion Laboratory",
+    "source": "https://ssd-api.jpl.nasa.gov/cad.api?des=2025+TF&date-min=2025-10-01&date-max=2025-10-02&body=Earth&dist-max=0.0002",
+    "snapshot": "Flyby Files · JPL records through 5 December 2026, retrieved 6 December 2026. Orbit estimates can change.",
+    "input": "https://coolcode.ca/facts/inputs/flybys-2026-12-06.json"
+  }
+]

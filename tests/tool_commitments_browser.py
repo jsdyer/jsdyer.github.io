@@ -18,7 +18,7 @@ def check_tool_commitments(browser, built):
         if path == "/facts/discovery.json":
             assert "referer" not in route.request.headers
             return route.fulfill(path=built / path.lstrip("/"), content_type="application/json")
-        if path == "/assets/examples/bankrates.json":
+        if path in ("/assets/examples/bankrates.json", "/assets/examples/surplus-crown.json"):
             assert "referer" not in route.request.headers
             return route.fulfill(path=built / path.lstrip("/"), content_type="application/json")
         if path in ("/assets/tool-finder.css", "/assets/tool-finder-index.js"):
@@ -115,6 +115,12 @@ def check_tool_commitments(browser, built):
     assert "/assets/examples/bankrates.json" not in requests
     page.goto("https://coolcode.ca/surplus-crown/")
     assert page.locator('cc-discovery a[href="/federal-property-atlas/compare/"]').is_visible()
+    prompt = page.locator("cc-notice .question")
+    prompt.locator("summary").press("Enter")
+    assert "Ontario" in prompt.locator("p").inner_text()
+    assert prompt.locator("a").get_attribute("href").endswith("/facts/land-listings/#land-listings-ontario")
+    prompt.locator("summary").press("Space")
+    assert not prompt.locator("p").is_visible()
     mark = "/assets/tool-marks/surplus-crown.svg"
     assert page.locator('link[rel=icon]').get_attribute("href") == mark
     assert page.locator("h1 img").evaluate("img => img.naturalWidth > 0")

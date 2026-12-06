@@ -113,8 +113,18 @@
       .then(r => r.ok ? r.json() : [])
       .then(rows => {
         const choices = rows.filter(([url, title]) => url.startsWith('/' + tool + '/') && title);
-        if (!choices.length || location.hash) return;
+        if (location.hash) return;
         const holder = document.querySelector('cc-notice') || panel('cc-notice');
+        for (const [href, title, answer] of rows) {
+          if (!/^\/facts\/[a-z0-9-]+\/#[a-z0-9-]+$/.test(href) || !title || !answer) continue;
+          const question = element('details');
+          question.className = 'question';
+          question.append(element('summary', title), element('p', answer),
+            link({href:location.origin + href, label:'See the records and explanation →'}));
+          holder.shadowRoot.prepend(question);
+        }
+        if (!holder.isConnected && (choices.length || holder.shadowRoot.querySelector('details'))) heading.after(holder);
+        if (!choices.length) return;
         const box = element('div');
         box.className = 'examples';
         const example = element('a');
@@ -133,8 +143,9 @@
           next.onclick = () => { i = (i + 1) % choices.length; show(); };
           box.append(next);
         }
-        holder.shadowRoot.prepend(box);
-        if (!holder.isConnected) heading.after(holder);
+        const last = holder.shadowRoot.querySelector('.question:last-of-type');
+        if (last) last.after(box);
+        else holder.shadowRoot.prepend(box);
       }).catch(() => {});
   }
   if (isTool && settings.footer.length) {

@@ -55,6 +55,21 @@ credentials and the referrer, and carries no visitor input. Deep links and recor
 pages keep their own context. Where a connection policy prevents the file from
 loading, the tool still works and its examples remain available in `/results/`.
 
+## Answer a question someone might ask here
+
+In `facts/prompts.json`, map a reviewed fact ID to a short everyday question.
+Read it beside the fact alone. The first sentence should answer the question
+without requiring quiz choices or a guess about the source. Keep the date,
+geography and any important qualification visible. Use one opening question
+per tool. A fact linked to an editorial comparison can still have a question
+on its fact page without appearing on a tool homepage.
+
+The build includes the question, answer and evidence link in that tool’s
+existing examples file. Shared layout pages show it as a collapsed disclosure
+on plain entry. Saved queries, anchors and record pages keep their context.
+Search indexes the question and the quiz keeps its own wording and choices.
+Verify the answer at phone width and follow the evidence back to the original.
+
 ## Choose discoveries
 
 Edit [the reviewed IDs](../facts/discovery-ids.json) to add or retire a card.

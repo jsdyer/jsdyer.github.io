@@ -1,0 +1,230 @@
+[
+  {
+    "id": "storm-internet-fiona",
+    "topic": "Internet during Canadian storms",
+    "title": "Did internet routes disappear when replies fell during Fiona?",
+    "fact": "During Fiona on Sept. 24, 2022, Nova Scotia’s internet reply count fell to 46% of usual. Published routes still covered 93.4% of the usual address space.",
+    "method": "Find the lowest hourly reply count. Divide each signal by its own median hour in the seven days before the chart. A network can publish directions to addresses even when devices there cannot answer. Neither count measures homes offline.",
+    "question": "When Nova Scotia’s reply count fell to 46% of usual during Fiona, how much of the usual address space still had published routes?",
+    "answer": "93.4%",
+    "options": [
+      "46%",
+      "93.4%",
+      "6.6%",
+      "54%"
+    ],
+    "evidence": [
+      {
+        "label": "Selected hour",
+        "value": "Sep 24, 2022, 07:00 ADT"
+      },
+      {
+        "label": "Groups replying, hourly median",
+        "value": "364.5 versus 793.25 typical"
+      },
+      {
+        "label": "Address groups covered by routes",
+        "value": "5,215 versus 5,583 typical"
+      },
+      {
+        "label": "Georgia Tech IODA",
+        "value": "Published route measurements",
+        "url": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/region/583?datasource=bgp&from=1663383600&until=1664766000&maxPoints=20000"
+      }
+    ],
+    "record": "https://coolcode.ca/grid-dark/?event=fiona&metric=ping-slash24&zone=local&units=percent&hour=1664013600",
+    "source": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/region/583?datasource=ping-slash24&from=1663383600&until=1664766000&maxPoints=20000",
+    "publisher": "Georgia Tech IODA",
+    "snapshot": "Grid Dark · IODA data retrieved 2026-12-06 · Utility reports reviewed 2026-11-19 · Local times",
+    "input": "https://raw.githubusercontent.com/jsdyer/grid-dark/79cc8bea2c98e4826d663c26eb2e729e13bfa49b/web/events.json"
+  },
+  {
+    "id": "storm-internet-below-half",
+    "topic": "Internet during Canadian storms",
+    "title": "How long did replies stay below half their usual count?",
+    "fact": "On Sept. 24, 2022, Nova Scotia’s internet tests reached fewer than half the usual number of address groups for 10 straight hours during Fiona.",
+    "method": "Count consecutive hourly medians below half the previous week’s typical count. The first such hour began at 3 a.m. Atlantic time. The last began at noon. Individual addresses can differ from hour to hour.",
+    "question": "During Fiona, how many consecutive hours did Nova Scotia’s reply count stay below half of typical?",
+    "answer": "10 hours",
+    "options": [
+      "2 hours",
+      "24 hours",
+      "53 hours",
+      "10 hours"
+    ],
+    "evidence": [
+      {
+        "label": "Selected hour",
+        "value": "Sep 24, 2022, 03:00 ADT"
+      },
+      {
+        "label": "First hour below half",
+        "value": "48.7% of typical"
+      },
+      {
+        "label": "Noon hour",
+        "value": "49.7%"
+      },
+      {
+        "label": "Next hour",
+        "value": "50.7%"
+      }
+    ],
+    "record": "https://coolcode.ca/grid-dark/?event=fiona&metric=ping-slash24&zone=local&units=percent&hour=1663999200",
+    "source": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/region/583?datasource=ping-slash24&from=1663383600&until=1664766000&maxPoints=20000",
+    "publisher": "Georgia Tech IODA",
+    "snapshot": "Grid Dark · IODA data retrieved 2026-12-06 · Utility reports reviewed 2026-11-19 · Local times",
+    "input": "https://raw.githubusercontent.com/jsdyer/grid-dark/79cc8bea2c98e4826d663c26eb2e729e13bfa49b/web/events.json"
+  },
+  {
+    "id": "storm-internet-restorations",
+    "topic": "Internet during Canadian storms",
+    "title": "How far had replies recovered when power returned to over 230,000 customers?",
+    "fact": "By noon on Sept. 26, 2022, Nova Scotia Power had restored power to over 230,000 customers. The province’s internet reply count was 79.4% of usual that hour.",
+    "method": "Match the noon update to the hourly count, 53 hours after the lowest reading. The utility counted customers restored since Fiona began. The internet figure compares groups answering tests with a typical hour the previous week. We cannot match individual customers.",
+    "question": "What share of the usual Nova Scotia reply count did tests record at noon on September 26, 2022?",
+    "answer": "79.4%",
+    "options": [
+      "100%",
+      "46%",
+      "79.4%",
+      "64%"
+    ],
+    "evidence": [
+      {
+        "label": "Selected hour",
+        "value": "Sep 26, 2022, 12:00 ADT"
+      },
+      {
+        "label": "At the low",
+        "value": "46%"
+      },
+      {
+        "label": "24 hours after the low",
+        "value": "64%"
+      },
+      {
+        "label": "At the power update",
+        "value": "79.4%"
+      },
+      {
+        "label": "Nova Scotia Power",
+        "value": "Read the dated power update",
+        "url": "https://www.nspower.ca/about-us/press-releases/2022/09/26/ns-power-hurricane-fiona-update"
+      }
+    ],
+    "record": "https://coolcode.ca/grid-dark/?event=fiona&metric=ping-slash24&zone=local&units=percent&hour=1664204400",
+    "source": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/region/583?datasource=ping-slash24&from=1663383600&until=1664766000&maxPoints=20000",
+    "publisher": "Georgia Tech IODA",
+    "snapshot": "Grid Dark · IODA data retrieved 2026-12-06 · Utility reports reviewed 2026-11-19 · Local times",
+    "input": "https://raw.githubusercontent.com/jsdyer/grid-dark/79cc8bea2c98e4826d663c26eb2e729e13bfa49b/web/events.json"
+  },
+  {
+    "id": "storm-internet-rebound",
+    "topic": "Internet during Canadian storms",
+    "title": "Once replies reached 90% of usual, did they stay there?",
+    "fact": "After Fiona’s low, Nova Scotia’s internet reply count took 87 hours to reach 90% of usual. It fell below that mark in 20 later hours through Oct. 2, 2022.",
+    "method": "Start at the lowest hourly reading on September 24. Find the first later hour at or above 90% of the previous week’s typical count. Count every later hour below that mark, even when several fall in a row. Crossing this threshold does not establish when service returned to any home.",
+    "question": "How long after Nova Scotia’s lowest reply count during Fiona did it first reach 90% of typical?",
+    "answer": "87 hours",
+    "options": [
+      "87 hours",
+      "24 hours",
+      "10 hours",
+      "53 hours"
+    ],
+    "evidence": [
+      {
+        "label": "Selected hour",
+        "value": "Sep 27, 2022, 22:00 ADT"
+      },
+      {
+        "label": "Hour before crossing",
+        "value": "88.2%"
+      },
+      {
+        "label": "First crossing",
+        "value": "90.3%"
+      },
+      {
+        "label": "Later hours below 90%",
+        "value": "20"
+      }
+    ],
+    "record": "https://coolcode.ca/grid-dark/?event=fiona&metric=ping-slash24&zone=local&units=percent&hour=1664326800",
+    "source": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/region/583?datasource=ping-slash24&from=1663383600&until=1664766000&maxPoints=20000",
+    "publisher": "Georgia Tech IODA",
+    "snapshot": "Grid Dark · IODA data retrieved 2026-12-06 · Utility reports reviewed 2026-11-19 · Local times",
+    "input": "https://raw.githubusercontent.com/jsdyer/grid-dark/79cc8bea2c98e4826d663c26eb2e729e13bfa49b/web/events.json"
+  },
+  {
+    "id": "storm-internet-island-low",
+    "topic": "Internet during Canadian storms",
+    "title": "How large was the provincial dip during the Vancouver Island windstorm?",
+    "fact": "BC Hydro reported 181,000 customers without power at 10 p.m. on Nov. 19, 2024. Even at its low, B.C.’s internet reply count was 97.8% of usual.",
+    "method": "Find the smallest provincial hourly count in the November 19–22 chart and divide by the previous week’s median hour. The utility update covers the storm area. A provincial total can hide large local disruptions.",
+    "question": "How far below typical was B.C.’s lowest provincial reply count in the November 19–22, 2024 chart?",
+    "answer": "2.2%",
+    "options": [
+      "2.2%",
+      "54%",
+      "22%",
+      "0.2%"
+    ],
+    "evidence": [
+      {
+        "label": "Selected hour",
+        "value": "Nov 19, 2024, 22:00 PST"
+      },
+      {
+        "label": "Groups replying at the low",
+        "value": "13,011.5 versus 13,299 typical"
+      },
+      {
+        "label": "BC Hydro",
+        "value": "Read the dated power update",
+        "url": "https://www.bchydro.com/news/press_centre/news_releases/2024/november-island-windstorm.html"
+      }
+    ],
+    "record": "https://coolcode.ca/grid-dark/?event=island&metric=ping-slash24&zone=local&units=percent&hour=1732082400",
+    "source": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/region/576?datasource=ping-slash24&from=1731398400&until=1732348800&maxPoints=20000",
+    "publisher": "Georgia Tech IODA",
+    "snapshot": "Grid Dark · IODA data retrieved 2026-12-06 · Utility reports reviewed 2026-11-19 · Local times",
+    "input": "https://raw.githubusercontent.com/jsdyer/grid-dark/79cc8bea2c98e4826d663c26eb2e729e13bfa49b/web/events.json"
+  },
+  {
+    "id": "storm-internet-island-power",
+    "topic": "Internet during Canadian storms",
+    "title": "Can provincial internet replies look normal while thousands still lack power?",
+    "fact": "At 11:30 a.m. on Nov. 20, 2024, BC Hydro reported about 90,000 customers without power. B.C.’s internet reply count was 100.3% of usual that hour.",
+    "method": "Match the 11:30 a.m. Pacific update to the 11 a.m. hour. The internet count covers all B.C. and can exceed the previous week’s median. The utility counted affected customers in the storm area. A provincial rebound cannot establish service at any one home.",
+    "question": "Roughly how many customers still lacked power at BC Hydro’s November 20, 2024 morning update at 11:30, when provincial replies were above typical?",
+    "answer": "90,000",
+    "options": [
+      "90,000",
+      "181,000",
+      "5,000",
+      "0"
+    ],
+    "evidence": [
+      {
+        "label": "Selected hour",
+        "value": "Nov 20, 2024, 11:00 PST"
+      },
+      {
+        "label": "Groups replying at 11 a.m.",
+        "value": "13,339.5 versus 13,299 typical"
+      },
+      {
+        "label": "BC Hydro",
+        "value": "Read the dated power update",
+        "url": "https://www.bchydro.com/news/press_centre/news_releases/2024/november-island-windstorm.html"
+      }
+    ],
+    "record": "https://coolcode.ca/grid-dark/?event=island&metric=ping-slash24&zone=local&units=percent&hour=1732129200",
+    "source": "https://api.ioda.inetintel.cc.gatech.edu/v2/signals/raw/region/576?datasource=ping-slash24&from=1731398400&until=1732348800&maxPoints=20000",
+    "publisher": "Georgia Tech IODA",
+    "snapshot": "Grid Dark · IODA data retrieved 2026-12-06 · Utility reports reviewed 2026-11-19 · Local times",
+    "input": "https://raw.githubusercontent.com/jsdyer/grid-dark/79cc8bea2c98e4826d663c26eb2e729e13bfa49b/web/events.json"
+  }
+]

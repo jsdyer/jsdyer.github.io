@@ -1,0 +1,26 @@
+{
+  "toronto": {
+    "checked": "2026-12-06T16:30:59.320295+00:00",
+    "pass_groups": 82734,
+    "graded_pass": 32530,
+    "conditional": 5264,
+    "later": 5173,
+    "only_pass": 5067,
+    "two_days": 1512,
+    "no_later": 91
+  },
+  "surrey": {
+    "checked": "2026-12-06T16:31:04.559375+00:00",
+    "rows": 11900,
+    "follow": 2075,
+    "zero": 7732,
+    "other": 2445
+  },
+  "quebec": {
+    "checked": "2026-12-06T16:31:01.145474+00:00",
+    "rows": 2439,
+    "dated": 2439,
+    "median": 292,
+    "year": 883
+  }
+}

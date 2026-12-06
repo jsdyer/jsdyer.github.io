@@ -1,0 +1,338 @@
+{
+  "source": "https://github.com/jsdyer/flybyfiles/tree/92c00539b6ae7980590281d7473a6611ac6b3f5f/web",
+  "sha256": {
+    "data/edition.json": "05b08eafaf38d1e45ad0460ae0ca2ca2daafd717726eba54df41374f1793c266",
+    "accounts.mjs": "8f456b0455af550818e26df59c0d1d9e1c2ee1c809b37c3c46ee689b23fed93c"
+  },
+  "publisher": "NASA Jet Propulsion Laboratory",
+  "coverage": "86 Earth encounters · 85 asteroids · through 2026-12-05",
+  "retrieved": "2026-12-06",
+  "survey": "https://ssd-api.jpl.nasa.gov/cad.api?date-min=2000-01-01&date-max=2026-12-05T23%3A59%3A59&dist-max=0.0002&body=Earth&kind=a",
+  "note": "All nominal Earth-centre distances for ranking, with extra fields for the examples. Pass dates use JPL’s TDB calendar. The first observation in an orbit can predate discovery.",
+  "reviewed": {
+    "mkDiscovery": "2024-06-16",
+    "qgHoursAfter": 6,
+    "cd3DiscoveryMonth": "2020-02",
+    "vt4Detection": "2020-11-14",
+    "note": "Transcribed from the linked discovery accounts."
+  },
+  "passes": {
+    "2020 QG@2020-08-16": {
+      "distanceAU": 6.22797984976286e-05,
+      "first": "2020-08-16",
+      "speedKmS": 12.3308673063873,
+      "cad": "https://ssd-api.jpl.nasa.gov/cad.api?des=2020+QG&date-min=2020-08-15&date-max=2020-08-17&body=Earth&dist-max=0.02",
+      "orbit": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2020+QG&discovery=true",
+      "account": {
+        "sameDayDiscovery": true,
+        "timing": "After",
+        "detail": "JPL dates the discovery image to about six hours after the asteroid passed Earth. Both events fall on the same calendar day.",
+        "source": "https://www.jpl.nasa.gov/news/tiny-asteroid-buzzes-by-earth-the-closest-flyby-on-record/"
+      }
+    },
+    "2020 VT4@2020-11-13": {
+      "distanceAU": 4.50910597356063e-05,
+      "first": "2020-11-14",
+      "speedKmS": 13.4271195491719,
+      "cad": "https://ssd-api.jpl.nasa.gov/cad.api?des=2020+VT4&date-min=2020-11-12&date-max=2020-11-15&body=Earth&dist-max=0.02",
+      "orbit": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2020+VT4&discovery=true",
+      "account": {
+        "timing": "After",
+        "detail": "ESA reports that ATLAS detected the asteroid on November 14 as it was receding. Its closest pass had already occurred on November 13.",
+        "source": "https://neo.ssa.esa.int/-/record-breaking-close-approach-of-asteroid-2020-vt4"
+      }
+    },
+    "2023 BU@2023-01-27": {
+      "distanceAU": 6.66251002445381e-05
+    },
+    "2004 FH@2004-03-18": {
+      "distanceAU": 0.000328210504429864
+    },
+    "2019 OK@2019-07-25": {
+      "distanceAU": 0.00047697856030704
+    },
+    "2024 MK@2024-06-29": {
+      "distanceAU": 0.00197476016281078,
+      "first": "2014-03-29",
+      "speedKmS": 9.36776107000943,
+      "cad": "https://ssd-api.jpl.nasa.gov/cad.api?des=2024+MK&date-min=2024-06-28&date-max=2024-07-01&body=Earth&dist-max=0.02",
+      "orbit": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2024+MK&discovery=true",
+      "account": {
+        "timing": "Before",
+        "detail": "JPL reports discovery on June 16, 2024, thirteen days before closest approach. The earlier measurements used in today’s orbit extend the record well beyond that notice period.",
+        "source": "https://www.jpl.nasa.gov/news/nasas-planetary-radar-tracks-two-large-asteroid-close-approaches/"
+      }
+    },
+    "2026 WG2@2026-11-19": {
+      "distanceAU": 7.8477752066208e-05
+    },
+    "2026 TP128@2026-10-15": {
+      "distanceAU": 5.00663895822696e-05
+    },
+    "2026 SZ2@2026-09-20": {
+      "distanceAU": 0.000141783259143608
+    },
+    "2026 RT34@2026-09-13": {
+      "distanceAU": 0.000140143207374945
+    },
+    "2026 PC6@2026-08-12": {
+      "distanceAU": 0.000136817233945178
+    },
+    "2026 HZ4@2026-04-24": {
+      "distanceAU": 0.000198589377334507
+    },
+    "2026 EM@2026-03-07": {
+      "distanceAU": 0.000185275976173685
+    },
+    "2025 WE14@2025-11-29": {
+      "distanceAU": 0.000187351644018888
+    },
+    "2025 WV13@2025-11-27": {
+      "distanceAU": 0.000163271966224539
+    },
+    "2025 UC11@2025-10-30": {
+      "distanceAU": 4.41128327249007e-05,
+      "first": "2025-10-30",
+      "speedKmS": 11.3649293026491,
+      "cad": "https://ssd-api.jpl.nasa.gov/cad.api?des=2025+UC11&date-min=2025-10-30&date-max=2025-10-31&body=Earth&dist-max=0.0002",
+      "orbit": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2025+UC11&discovery=true"
+    },
+    "2025 UW107@2025-10-19": {
+      "distanceAU": 8.20931471446543e-05
+    },
+    "2025 TQ2@2025-10-02": {
+      "distanceAU": 7.51306483560119e-05
+    },
+    "2025 TF@2025-10-01": {
+      "distanceAU": 4.5324634421986e-05,
+      "first": "2025-10-01",
+      "speedKmS": 20.8761143006887,
+      "cad": "https://ssd-api.jpl.nasa.gov/cad.api?des=2025+TF&date-min=2025-10-01&date-max=2025-10-02&body=Earth&dist-max=0.0002",
+      "orbit": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2025+TF&discovery=true",
+      "account": {
+        "timing": "After",
+        "detail": "ESA reports that the Catalina Sky Survey first spotted 2025 TF a few hours after it passed over Antarctica. A calendar date alone would hide that order.",
+        "source": "https://www.esa.int/media/esa-spots-asteroid-that-made-very-close-approach-to-earth"
+      }
+    },
+    "2025 SU4@2025-09-24": {
+      "distanceAU": 0.000149606886283349
+    },
+    "2025 PF2@2025-08-15": {
+      "distanceAU": 0.000149476314618675
+    },
+    "2025 PU1@2025-08-13": {
+      "distanceAU": 0.000195678800756468
+    },
+    "2025 OS@2025-07-19": {
+      "distanceAU": 6.99080250848269e-05
+    },
+    "2025 HH@2025-04-17": {
+      "distanceAU": 0.000186202256480681
+    },
+    "2025 FY6@2025-03-23": {
+      "distanceAU": 0.000146688306210922
+    },
+    "2025 BP6@2025-01-26": {
+      "distanceAU": 6.49203901827142e-05
+    },
+    "2024 YW8@2024-12-30": {
+      "distanceAU": 0.0001893249936347
+    },
+    "2024 XA6@2024-12-06": {
+      "distanceAU": 0.000196096722405629
+    },
+    "2024 XA@2024-12-01": {
+      "distanceAU": 5.16452821681997e-05
+    },
+    "2024 VR4@2024-11-11": {
+      "distanceAU": 0.000195527492274097
+    },
+    "2024 UG9@2024-10-30": {
+      "distanceAU": 5.91577148660634e-05
+    },
+    "2024 UZ6@2024-10-27": {
+      "distanceAU": 0.000117148172761056
+    },
+    "2024 TH11@2024-10-10": {
+      "distanceAU": 0.0001996747164395
+    },
+    "2024 RC42@2024-09-12": {
+      "distanceAU": 0.000144686935168409
+    },
+    "2024 LH1@2024-06-06": {
+      "distanceAU": 5.41335085929206e-05
+    },
+    "2024 JN16@2024-05-14": {
+      "distanceAU": 0.000166961984280547
+    },
+    "2024 JT3@2024-05-09": {
+      "distanceAU": 0.000172146723681254
+    },
+    "2024 HA@2024-04-16": {
+      "distanceAU": 0.000103979596079937
+    },
+    "2024 GJ2@2024-04-11": {
+      "distanceAU": 0.00012482612234936
+    },
+    "2024 EJ4@2024-03-13": {
+      "distanceAU": 0.000175441198325068
+    },
+    "2023 WA@2023-11-17": {
+      "distanceAU": 0.000183015593232769
+    },
+    "2023 VA@2023-11-02": {
+      "distanceAU": 0.000178877723210228
+    },
+    "2023 UR10@2023-10-20": {
+      "distanceAU": 9.32444676171562e-05
+    },
+    "2023 RS@2023-09-07": {
+      "distanceAU": 6.92592750346214e-05
+    },
+    "2023 AV@2023-01-12": {
+      "distanceAU": 0.000103954327700867
+    },
+    "2022 YO1@2022-12-17": {
+      "distanceAU": 0.000184673980882552
+    },
+    "2022 UR4@2022-10-20": {
+      "distanceAU": 0.000113937766110231
+    },
+    "2022 SK4@2022-09-19": {
+      "distanceAU": 9.97462798951223e-05
+    },
+    "2022 KP6@2022-05-25": {
+      "distanceAU": 0.000116488880683735
+    },
+    "2022 GQ5@2022-04-08": {
+      "distanceAU": 0.000126680397696763
+    },
+    "2022 FD1@2022-03-25": {
+      "distanceAU": 9.92295783505378e-05
+    },
+    "2021 VH@2021-11-01": {
+      "distanceAU": 0.000195963896926841
+    },
+    "2021 UA1@2021-10-25": {
+      "distanceAU": 6.30135027524984e-05
+    },
+    "2021 TE13@2021-10-12": {
+      "distanceAU": 0.000179939521045232
+    },
+    "2021 SP@2021-09-17": {
+      "distanceAU": 9.42695366288059e-05
+    },
+    "2021 RS2@2021-09-08": {
+      "distanceAU": 0.000145089442397883
+    },
+    "2021 GW16@2021-04-14": {
+      "distanceAU": 0.000195309855138654
+    },
+    "2021 GW4@2021-04-12": {
+      "distanceAU": 0.000175131377077485
+    },
+    "2021 CW7@2021-02-14": {
+      "distanceAU": 0.000187376210318248
+    },
+    "2021 CZ3@2021-02-09": {
+      "distanceAU": 0.00015247592080515
+    },
+    "2021 BO@2021-01-18": {
+      "distanceAU": 0.000160402626150236
+    },
+    "2020 XK1@2020-12-07": {
+      "distanceAU": 0.000139076938214119
+    },
+    "2020 SW@2020-09-24": {
+      "distanceAU": 0.000187683591201262
+    },
+    "2020 JJ@2020-05-04": {
+      "distanceAU": 8.95978759447433e-05
+    },
+    "2020 CW@2020-02-01": {
+      "distanceAU": 0.000104962685999904
+    },
+    "2019 UN13@2019-10-31": {
+      "distanceAU": 8.43156436848206e-05
+    },
+    "2020 CD3@2019-04-04": {
+      "distanceAU": 8.75970336943964e-05,
+      "first": "2018-05-09",
+      "speedKmS": 7.77372560472569,
+      "cad": "https://ssd-api.jpl.nasa.gov/cad.api?des=2020+CD3&date-min=2019-04-04&date-max=2019-04-05&body=Earth&dist-max=0.0002",
+      "orbit": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2020+CD3&discovery=true",
+      "account": {
+        "timing": "After",
+        "detail": "The Catalina Sky Survey discovered this temporary moon in February 2020, after both its May 2018 and April 2019 passes. Search for 2020 CD3 to compare them. The current orbit includes a measurement from the day of the earlier pass.",
+        "source": "https://catalina.lpl.arizona.edu/news/2020/02/catalina-sky-survey-discovers-new-mini-moon-orbiting-earth"
+      }
+    },
+    "2019 EH1@2019-03-01": {
+      "distanceAU": 0.000156760940716018
+    },
+    "2019 AS5@2019-01-08": {
+      "distanceAU": 0.000100705233003908
+    },
+    "2018 UA@2018-10-19": {
+      "distanceAU": 9.13916748256049e-05
+    },
+    "2020 CD3@2018-05-09": {
+      "distanceAU": 0.000172116227488965,
+      "first": "2018-05-09",
+      "speedKmS": 5.53053276465864,
+      "cad": "https://ssd-api.jpl.nasa.gov/cad.api?des=2020+CD3&date-min=2018-05-09&date-max=2018-05-10&body=Earth&dist-max=0.0002",
+      "orbit": "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2020+CD3&discovery=true",
+      "account": {
+        "timing": "After",
+        "detail": "The Catalina Sky Survey discovered this temporary moon in February 2020, after both its May 2018 and April 2019 passes. Search for 2020 CD3 to compare them. The current orbit includes a measurement from the day of the earlier pass.",
+        "source": "https://catalina.lpl.arizona.edu/news/2020/02/catalina-sky-survey-discovers-new-mini-moon-orbiting-earth"
+      }
+    },
+    "2017 UJ2@2017-10-20": {
+      "distanceAU": 0.000119633034150659
+    },
+    "2017 GM@2017-04-04": {
+      "distanceAU": 0.000108736938810741
+    },
+    "2017 EA@2017-03-02": {
+      "distanceAU": 0.000139688516976705
+    },
+    "2016 RN41@2016-09-11": {
+      "distanceAU": 0.000158549253564343
+    },
+    "2016 DY30@2016-02-25": {
+      "distanceAU": 9.56261117948933e-05
+    },
+    "2016 AH164@2016-01-12": {
+      "distanceAU": 0.000178175692974268
+    },
+    "2015 SK7@2015-09-22": {
+      "distanceAU": 0.000177901160375831
+    },
+    "2014 LY21@2014-06-03": {
+      "distanceAU": 0.000133975023605067
+    },
+    "2013 YB@2013-12-23": {
+      "distanceAU": 0.00018141429723766
+    },
+    "2012 KT42@2012-05-29": {
+      "distanceAU": 0.000139124825722456
+    },
+    "2011 MD@2011-06-27": {
+      "distanceAU": 0.000124676982156498
+    },
+    "2011 CQ1@2011-02-04": {
+      "distanceAU": 7.92234674587619e-05
+    },
+    "2009 VA@2009-11-06": {
+      "distanceAU": 0.0001366995607886
+    },
+    "2008 TS26@2008-10-09": {
+      "distanceAU": 8.44809011695201e-05
+    },
+    "2004 FU162@2004-03-31": {
+      "distanceAU": 8.63183989609263e-05
+    }
+  }
+}

@@ -39,6 +39,15 @@ def check_facts(browser, base):
         assert proof.locator("input[readonly]").input_value() == page.url
         expect(proof.locator(".proof-links a").first).to_have_text("Open in " + shuffled["toolName"])
 
+        page.goto(base + "/facts/questions/")
+        page.locator("#fact-search").fill("donations")
+        answer = page.locator(".reader-question:visible").filter(has_text="7,486,063.66")
+        answer.locator("summary").press("Enter")
+        expect(answer.get_by_text("Check the evidence")).to_be_visible()
+        expect(answer.get_by_text("Explore the record")).to_have_attribute("href", next(
+            r["record"] for r in bank if r["id"] == "party-contributions-pooled"))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
         topic = bank[0]["topicSlug"]
         topic_records = [row for row in bank if row["topicSlug"] == topic]
         page.goto(base + f"/facts/{topic}/")

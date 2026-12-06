@@ -1,0 +1,318 @@
+[
+  {
+    "id": "offshore-bermuda",
+    "topic": "Offshore records and Canadian investment",
+    "title": "A narrow gap between Bermuda and the UK",
+    "fact": "At year-end 2025, Canadian direct investment had a book value of about CAD $141 billion in each of Bermuda and the UK. The UK led by CAD $434 million.",
+    "method": "Subtract Bermuda’s position from the UK’s in 2025. Bermuda was ahead a year earlier. Statistics Canada measures year-end book value across the economy. Changes can include valuation and currency effects. These figures cannot identify investors in the leaked files or show taxes owed.",
+    "question": "At year-end 2025, which destination was within CAD $500 million of the UK’s Canadian direct investment book value?",
+    "answer": "Bermuda",
+    "options": [
+      "Netherlands",
+      "Luxembourg",
+      "Bermuda",
+      "Mexico"
+    ],
+    "evidence": [
+      {
+        "label": "Bermuda, 2024",
+        "value": "CAD $138,404 million"
+      },
+      {
+        "label": "UK, 2024",
+        "value": "CAD $127,890 million"
+      },
+      {
+        "label": "Bermuda, 2025",
+        "value": "CAD $141,033 million"
+      },
+      {
+        "label": "UK, 2025",
+        "value": "CAD $141,467 million"
+      },
+      {
+        "label": "UK lead, 2025",
+        "value": "CAD $434 million"
+      }
+    ],
+    "record": "https://coolcode.ca/offshorerecords/?from=BMU&with=GBR#positions",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610000801",
+    "publisher": "Statistics Canada · Table 36-10-0008-01",
+    "snapshot": "Canadian direct investment abroad · year-end book values · checked 2026-12-04",
+    "input": "https://coolcode.ca/facts/inputs/offshore-2026-12-04.json"
+  },
+  {
+    "id": "offshore-panama",
+    "topic": "Offshore records and Canadian investment",
+    "title": "Were most Panama Papers entities formed in Panama?",
+    "fact": "The British Virgin Islands account for 53.2% of Panama Papers entity records by incorporation. Panama accounts for 22.6%.",
+    "method": "Divide each incorporation count by all entity records in the Mossack Fonseca files through 2015. A registration place does not identify where owners live. Each investigation covers its own providers and dates. These counts describe records in the file.",
+    "question": "Which incorporation jurisdiction accounts for more than half of the entity records in the Panama Papers?",
+    "answer": "British Virgin Islands",
+    "options": [
+      "Bahamas",
+      "Panama",
+      "British Virgin Islands",
+      "Seychelles"
+    ],
+    "evidence": [
+      {
+        "label": "British Virgin Islands",
+        "value": "113,648"
+      },
+      {
+        "label": "Panama",
+        "value": "48,360"
+      },
+      {
+        "label": "All entity records",
+        "value": "213,634"
+      }
+    ],
+    "record": "https://coolcode.ca/offshorerecords/investigations/panama-papers/#incorporation",
+    "source": "https://offshoreleaks.icij.org/investigations/panama-papers",
+    "publisher": "International Consortium of Investigative Journalists",
+    "snapshot": "ICIJ Offshore Leaks Database · archive dated 2026-11-26",
+    "input": "https://coolcode.ca/facts/inputs/offshore-2026-12-04.json"
+  },
+  {
+    "id": "offshore-canada",
+    "topic": "Offshore records and Canadian investment",
+    "title": "How can a country have officers but no directly tagged entities?",
+    "fact": "In ICIJ’s Pandora Papers data, Canada is tagged on 723 officer records and 214 addresses, yet no entity records carry that direct tag.",
+    "method": "Read the Pandora Papers row on Canada’s page. A country tag can reflect an address or another connection. An officer can be a person or an organization. A zero here says nothing about indirect links. A historical listing alone cannot establish current ownership or wrongdoing.",
+    "question": "Canada has no directly tagged entity records in ICIJ’s Pandora Papers data. How many officer records carry a Canada tag?",
+    "answer": "723",
+    "options": [
+      "824",
+      "723",
+      "0",
+      "214"
+    ],
+    "evidence": [
+      {
+        "label": "Officer records",
+        "value": "723"
+      },
+      {
+        "label": "Address records",
+        "value": "214"
+      },
+      {
+        "label": "Entity records",
+        "value": "0"
+      }
+    ],
+    "record": "https://coolcode.ca/offshorerecords/places/can/",
+    "source": "https://offshoreleaks.icij.org/investigations/pandora-papers?c=CAN",
+    "publisher": "International Consortium of Investigative Journalists",
+    "snapshot": "ICIJ Offshore Leaks Database · archive dated 2026-11-26",
+    "input": "https://coolcode.ca/facts/inputs/offshore-2026-12-04.json"
+  },
+  {
+    "id": "offshore-niue",
+    "topic": "Offshore records and Canadian investment",
+    "title": "The fifth incorporation label",
+    "fact": "Niue ranks fifth among Panama Papers incorporation jurisdictions, with 9,611 entity records.",
+    "method": "Sort the assigned incorporation totals from the Panama Papers. The saved input contains the full list. A registration label says nothing about where the business operated. Each investigation covers its own providers and dates. These counts describe records in the file.",
+    "question": "Which place ranks fifth by entity incorporation count in the Panama Papers, immediately after Seychelles?",
+    "answer": "Niue",
+    "options": [
+      "Bermuda",
+      "Niue",
+      "Malta",
+      "Aruba"
+    ],
+    "evidence": [
+      {
+        "label": "British Virgin Islands",
+        "value": "113,648"
+      },
+      {
+        "label": "Panama",
+        "value": "48,360"
+      },
+      {
+        "label": "Bahamas",
+        "value": "15,915"
+      },
+      {
+        "label": "Seychelles",
+        "value": "15,182"
+      },
+      {
+        "label": "Niue",
+        "value": "9,611"
+      }
+    ],
+    "record": "https://coolcode.ca/offshorerecords/incorporation/niue/",
+    "source": "https://offshoreleaks.icij.org/investigations/panama-papers",
+    "publisher": "International Consortium of Investigative Journalists",
+    "snapshot": "ICIJ Offshore Leaks Database · archive dated 2026-11-26",
+    "input": "https://coolcode.ca/facts/inputs/offshore-2026-12-04.json"
+  },
+  {
+    "id": "offshore-malta",
+    "topic": "Offshore records and Canadian investment",
+    "title": "A different leader in the Paradise Papers",
+    "fact": "Malta is the most frequent incorporation label in the Paradise Papers, on 83,906 of 290,086 entity records.",
+    "method": "Rank the incorporation labels in the Paradise Papers alone. This file includes Appleby material through 2014 and registry records through 2016. Comparing it with the Panama Papers cannot show a shift over time. Each investigation covers its own providers and dates. These counts describe records in the file.",
+    "question": "Which place has the most entity records by incorporation in the Paradise Papers?",
+    "answer": "Malta",
+    "options": [
+      "Aruba",
+      "Barbados",
+      "Malta",
+      "British Virgin Islands"
+    ],
+    "evidence": [
+      {
+        "label": "Malta",
+        "value": "83,906"
+      },
+      {
+        "label": "Saint Kitts and Nevis",
+        "value": "70,602"
+      },
+      {
+        "label": "Aruba",
+        "value": "49,050"
+      },
+      {
+        "label": "Unassigned",
+        "value": "474"
+      },
+      {
+        "label": "All entity records",
+        "value": "290,086"
+      }
+    ],
+    "record": "https://coolcode.ca/offshorerecords/investigations/paradise-papers/#incorporation",
+    "source": "https://offshoreleaks.icij.org/investigations/paradise-papers",
+    "publisher": "International Consortium of Investigative Journalists",
+    "snapshot": "ICIJ Offshore Leaks Database · archive dated 2026-11-26",
+    "input": "https://coolcode.ca/facts/inputs/offshore-2026-12-04.json"
+  },
+  {
+    "id": "offshore-dates",
+    "topic": "Offshore records and Canadian investment",
+    "title": "One shareholding, three places and two dates",
+    "fact": "The Panama Papers link Canada, Hong Kong and the British Virgin Islands in one shareholding record for Fireswirl Systems. Its dates are 630 days apart.",
+    "method": "Subtract the start date from the end date. The shareholder has a Canada tag and the entity a Hong Kong tag. Its incorporation field gives a third place. A historical listing alone cannot establish current ownership or wrongdoing.",
+    "question": "The Panama Papers tag Swirl Marketing with Hong Kong and its recorded shareholder with Canada. Where was Swirl Marketing incorporated?",
+    "answer": "British Virgin Islands",
+    "options": [
+      "Hong Kong",
+      "British Virgin Islands",
+      "Canada",
+      "Panama"
+    ],
+    "evidence": [
+      {
+        "label": "Shareholder tag",
+        "value": "Canada"
+      },
+      {
+        "label": "Entity tag",
+        "value": "Hong Kong"
+      },
+      {
+        "label": "Incorporation",
+        "value": "British Virgin Islands"
+      },
+      {
+        "label": "Recorded start",
+        "value": "2005-03-23"
+      },
+      {
+        "label": "Recorded end",
+        "value": "2006-12-13"
+      },
+      {
+        "label": "Elapsed days",
+        "value": "630"
+      }
+    ],
+    "record": "https://coolcode.ca/offshorerecords/trails/fireswirl-shareholding/",
+    "source": "https://offshoreleaks.icij.org/nodes/12095620",
+    "publisher": "International Consortium of Investigative Journalists",
+    "snapshot": "ICIJ Offshore Leaks Database · archive dated 2026-11-26",
+    "input": "https://coolcode.ca/facts/inputs/offshore-2026-12-04.json"
+  },
+  {
+    "id": "offshore-auditor",
+    "topic": "Offshore records and Canadian investment",
+    "title": "Does every listed company hold shares?",
+    "fact": "The Paradise Papers list Pricewaterhousecoopers as auditor of BML Group Limited. Two Betsson companies appear as shareholders.",
+    "method": "Check the relationship labels in the Malta registry records through 2016. The three rows have no start or end dates. The company’s incorporation date cannot fill those gaps. A historical listing alone cannot establish current ownership or wrongdoing.",
+    "question": "What role does the Paradise Papers Malta registry record give Pricewaterhousecoopers in relation to BML Group Limited?",
+    "answer": "Auditor",
+    "options": [
+      "Director",
+      "Shareholder",
+      "Auditor",
+      "Trustee"
+    ],
+    "evidence": [
+      {
+        "label": "BETSSON AB",
+        "value": "Shareholder"
+      },
+      {
+        "label": "BETSSON MALTA HOLDING LIMITED",
+        "value": "Shareholder"
+      },
+      {
+        "label": "PRICEWATERHOUSECOOPERS",
+        "value": "Auditor"
+      }
+    ],
+    "record": "https://coolcode.ca/offshorerecords/trails/bml-betsson/",
+    "source": "https://offshoreleaks.icij.org/nodes/55027598",
+    "publisher": "International Consortium of Investigative Journalists",
+    "snapshot": "ICIJ Offshore Leaks Database · archive dated 2026-11-26",
+    "input": "https://coolcode.ca/facts/inputs/offshore-2026-12-04.json"
+  },
+  {
+    "id": "offshore-barbados",
+    "topic": "Offshore records and Canadian investment",
+    "title": "A lead that kept changing hands",
+    "fact": "Barbados and the Netherlands swapped places 3 times from 2021 to 2025 when ranked by the year-end book value of Canadian direct investment.",
+    "method": "For each year subtract the Netherlands position from Barbados. A positive gap puts Barbados ahead. Count the changes of sign between neighbouring years. Statistics Canada measures year-end book value across the economy. Changes can include valuation and currency effects. These figures cannot identify investors in the leaked files or show taxes owed.",
+    "question": "How often did the larger year-end Canadian direct investment position switch between Barbados and the Netherlands from 2021 through 2025?",
+    "answer": "3",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "0"
+    ],
+    "evidence": [
+      {
+        "label": "2021 · larger position",
+        "value": "Barbados by CAD $28,161 million"
+      },
+      {
+        "label": "2022 · larger position",
+        "value": "Barbados by CAD $8,745 million"
+      },
+      {
+        "label": "2023 · larger position",
+        "value": "Netherlands by CAD $921 million"
+      },
+      {
+        "label": "2024 · larger position",
+        "value": "Barbados by CAD $3,760 million"
+      },
+      {
+        "label": "2025 · larger position",
+        "value": "Netherlands by CAD $6,594 million"
+      }
+    ],
+    "record": "https://coolcode.ca/offshorerecords/?from=BRB&with=NLD#positions",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610000801",
+    "publisher": "Statistics Canada · Table 36-10-0008-01",
+    "snapshot": "Canadian direct investment abroad · year-end book values · checked 2026-12-04",
+    "input": "https://coolcode.ca/facts/inputs/offshore-2026-12-04.json"
+  }
+]

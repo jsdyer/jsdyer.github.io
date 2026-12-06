@@ -1,0 +1,186 @@
+[
+  {
+    "id": "keepers-work",
+    "topic": "Lighthouse keepers",
+    "title": "Who watches the weather when the lamp runs itself?",
+    "fact": "Canadian lightstations have automated lights. At some sites keepers still report marine weather and keep a radio watch when asked.",
+    "method": "Read the duties in the federal staffing briefing. Duties vary by site. Technical teams look after the lights themselves.",
+    "question": "Which task does the federal staffing briefing list for keepers at some Canadian lightstations?",
+    "options": [
+      "Timing each flash by hand",
+      "Local marine weather observations",
+      "Setting cruise ship fees",
+      "Repairing the navigation lamp"
+    ],
+    "answer": "Local marine weather observations",
+    "record": "https://coolcode.ca/lightkeeper/keepers/#work",
+    "publisher": "Fisheries and Oceans Canada",
+    "source": "https://www.dfo-mpo.gc.ca/transparency-transparence/briefing-breffage/2024/supplementary-estimates-b-budget-supplementaire-depenses-b-eng.html#E15",
+    "snapshot": "Federal sources reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/lightkeepers-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Possible keeper duty",
+        "value": "Local marine weather observations"
+      },
+      {
+        "label": "Other duties",
+        "value": "Radio watch when requested, grounds and minor upkeep"
+      },
+      {
+        "label": "Light repairs",
+        "value": "Coast Guard technical staff"
+      },
+      {
+        "label": "Automation",
+        "value": "All lightstation lights",
+        "url": "https://www.canada.ca/en/canadian-coast-guard/services/navigation/aids-navigation/lightstations.html"
+      }
+    ]
+  },
+  {
+    "id": "keepers-move",
+    "topic": "Lighthouse keepers",
+    "title": "The keepers moved years after automation",
+    "fact": "Carmanah Point and Pachena Point had automatic lights from 2003. Their keepers moved to other postings in 2024, 21 calendar years later.",
+    "method": "Subtract the two calendar years. Unsafe ground prompted the moves. Both lights could continue operating.",
+    "question": "How many calendar years separate automatic operation at Carmanah and Pachena points from the keeper relocations?",
+    "options": [
+      "0",
+      "5",
+      "21",
+      "50"
+    ],
+    "answer": "21",
+    "record": "https://coolcode.ca/lightkeeper/keepers/#move",
+    "publisher": "Fisheries and Oceans Canada",
+    "source": "https://www.dfo-mpo.gc.ca/transparency-transparence/briefing-breffage/2024/supplementary-estimates-b-budget-supplementaire-depenses-b-eng.html#E15",
+    "snapshot": "Federal sources reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/lightkeepers-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Sites",
+        "value": "Carmanah Point and Pachena Point"
+      },
+      {
+        "label": "Automatic since",
+        "value": "2003"
+      },
+      {
+        "label": "Move year",
+        "value": "2024",
+        "url": "https://www.canada.ca/en/canadian-coast-guard/news/2024/07/canadian-coast-guard-to-cease-light-keeper-functions-at-carmanah-point-and-pachena-point-light-stations-due-to-safety-concerns.html"
+      },
+      {
+        "label": "Calendar years apart",
+        "value": "21"
+      }
+    ]
+  },
+  {
+    "id": "keepers-sites",
+    "topic": "Lighthouse keepers",
+    "title": "Why the staffing numbers need a date",
+    "fact": "The Coast Guard overview lists 51 staffed sites, including 27 in B.C. Its 2024 relocation notice identified 25 other staffed B.C. sites.",
+    "method": "Add the three provincial figures to reproduce the overview. The department separately confirmed two relocations. The sources cannot establish a live national total or the number of employees.",
+    "question": "What does the Coast Guard overview count when it lists 27 in B.C., 23 in Newfoundland and Labrador and one in New Brunswick?",
+    "options": [
+      "Individual employees",
+      "Staffed sites",
+      "Heritage designations",
+      "Lighted buoys"
+    ],
+    "answer": "Staffed sites",
+    "record": "https://coolcode.ca/lightkeeper/keepers/#where",
+    "publisher": "Canadian Coast Guard",
+    "source": "https://www.canada.ca/en/canadian-coast-guard/services/navigation/aids-navigation/lightstations.html",
+    "snapshot": "Federal sources reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/lightkeepers-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "British Columbia",
+        "value": "27"
+      },
+      {
+        "label": "Newfoundland and Labrador",
+        "value": "23"
+      },
+      {
+        "label": "New Brunswick",
+        "value": "1"
+      },
+      {
+        "label": "Other staffed B.C. sites in the 2024 notice",
+        "value": "25",
+        "url": "https://www.canada.ca/en/canadian-coast-guard/news/2024/07/canadian-coast-guard-to-cease-light-keeper-functions-at-carmanah-point-and-pachena-point-light-stations-due-to-safety-concerns.html"
+      },
+      {
+        "label": "Confirmed relocations",
+        "value": "Carmanah Point and Pachena Point",
+        "url": "https://www.dfo-mpo.gc.ca/transparency-transparence/briefing-breffage/2024/supplementary-estimates-b-budget-supplementaire-depenses-b-eng.html#E15"
+      }
+    ]
+  },
+  {
+    "id": "keepers-heritage",
+    "topic": "Lighthouse keepers",
+    "title": "What happens to a retired lightstation?",
+    "fact": "Canada’s federal government has transferred more than 100 disused lightstations to new owners, including community groups.",
+    "method": "The Coast Guard reports a lower bound. A preserved tower alone tells us little about current staffing or whether its light still operates.",
+    "question": "What happened to more than 100 disused Canadian lightstations, according to the Coast Guard overview?",
+    "options": [
+      "All became hotels",
+      "All reopened with keepers",
+      "They changed owners",
+      "All became weather stations"
+    ],
+    "answer": "They changed owners",
+    "record": "https://coolcode.ca/lightkeeper/keepers/#overview",
+    "publisher": "Canadian Coast Guard",
+    "source": "https://www.canada.ca/en/canadian-coast-guard/services/navigation/aids-navigation/lightstations.html",
+    "snapshot": "Federal sources reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/lightkeepers-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Transferred sites",
+        "value": "More than 100"
+      },
+      {
+        "label": "Recipients include",
+        "value": "Individuals, municipalities and community groups"
+      }
+    ]
+  },
+  {
+    "id": "keepers-flash",
+    "topic": "Lighthouse keepers",
+    "title": "The same five seconds on opposite coasts",
+    "fact": "Peggy’s Point and Carmanah Point both repeat every five seconds. The flash at Peggy’s Point lasts 15 times as long.",
+    "method": "Divide the two published lit durations in the Coast Guard listings retrieved 2026-12-05. This compares time, independent of brightness or visibility.",
+    "question": "How many times as long is a flash at Peggy’s Point as a flash at Carmanah Point in the December 2026 snapshot?",
+    "options": [
+      "2",
+      "5",
+      "10",
+      "15"
+    ],
+    "answer": "15",
+    "record": "https://coolcode.ca/lightkeeper/keepers/#clock",
+    "publisher": "Canadian Coast Guard",
+    "source": "https://notmar.gc.ca/publications/list-lights/pac/pac180-en.php",
+    "snapshot": "Federal sources reviewed 2026-12-06",
+    "input": "https://coolcode.ca/facts/inputs/lightkeepers-2026-12-06.json",
+    "evidence": [
+      {
+        "label": "Carmanah Point",
+        "value": "0.1 s lit, 4.9 s dark",
+        "url": "https://notmar.gc.ca/publications/list-lights/pac/pac180-en.php"
+      },
+      {
+        "label": "Peggy’s Point",
+        "value": "1.5 s lit, 3.5 s dark",
+        "url": "https://notmar.gc.ca/publications/list-lights/atl/atl327-en.php"
+      }
+    ]
+  }
+]

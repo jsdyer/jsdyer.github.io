@@ -1,0 +1,182 @@
+[
+  {
+    "id": "transit-timing-bridge",
+    "topic": "Bus predictions and sightings",
+    "title": "Was Route 55 really seven minutes early?",
+    "fact": "At Bridge Terminal on Dec. 6, 2026, GPS spotted Route 55 6 min 12 sec before schedule. The estimate was 52 sec after schedule. Departure is unknown.",
+    "method": "At Bay 1, subtract the sighting time from the prediction. The sighting was also 6 min 12 sec before the timetable time. This was the first stop on the trip. GPS cannot establish boarding or departure time. This example covers one visit in a sample of stops.",
+    "question": "At Bridge Terminal Bay 1 on Dec. 6, 2026, how far ahead of the 09:27:52 prediction was the Route 55 GPS sighting?",
+    "answer": "7 min 4 sec",
+    "options": [
+      "34 sec",
+      "7 min 4 sec",
+      "6 min 12 sec",
+      "52 sec"
+    ],
+    "evidence": [
+      {
+        "label": "Scheduled arrival",
+        "value": "09:27:00"
+      },
+      {
+        "label": "Prediction saved at 09:20:14",
+        "value": "09:27:52",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261206T132014Z-dea86d8a5e2ec6c819c1.json.gz"
+      },
+      {
+        "label": "Nearby GPS report",
+        "value": "09:20:48",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261206T132117Z-bc85fc4b96ec710e345a.json.gz"
+      }
+    ],
+    "record": "https://coolcode.ca/transitreceipt/?agency=halifax&entity=halifax%3A7601&day=2026-12-06&receipt=dea86d8a5e2ec6c819c1&target=4696810%7C20261206%7C%7C7601%7C1#explorer",
+    "source": "https://www.halifax.ca/transportation/halifax-transit/routes-schedules",
+    "publisher": "Halifax Transit",
+    "snapshot": "2026-12-06 · Halifax · Bridge Terminal Bay 1 (7601) · local time (UTC-4)",
+    "input": "/facts/inputs/transit-timing-2026-12-06.json"
+  },
+  {
+    "id": "transit-timing-duke",
+    "topic": "Bus predictions and sightings",
+    "title": "When the prediction agrees with the timetable",
+    "fact": "At Barrington and Duke in Halifax on Dec. 6, 2026, Route 2’s prediction matched the timetable. A nearby GPS report followed 50 sec later.",
+    "method": "Compare the prediction with the scheduled arrival at Bay 5. Subtract that shared time from the GPS report. GPS cannot establish boarding or departure time. This example covers one visit in a sample of stops.",
+    "question": "For the 11:56 Route 2 example at Barrington and Duke on Dec. 6, 2026, how did the GPS report compare with the prediction?",
+    "answer": "50 sec later",
+    "options": [
+      "Exactly on time",
+      "50 sec earlier",
+      "50 sec later",
+      "5 min later"
+    ],
+    "evidence": [
+      {
+        "label": "Scheduled arrival",
+        "value": "11:56:00"
+      },
+      {
+        "label": "Prediction saved at 11:55:08",
+        "value": "11:56:00",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261206T155508Z-1823a439cf017e22d28b.json.gz"
+      },
+      {
+        "label": "Nearby GPS report",
+        "value": "11:56:50",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261206T155713Z-21cdb1fc1e9167482054.json.gz"
+      }
+    ],
+    "record": "https://coolcode.ca/transitreceipt/?agency=halifax&entity=halifax%3A6107&day=2026-12-06&receipt=1823a439cf017e22d28b&target=4691904%7C20261206%7C%7C6107%7C43#explorer",
+    "source": "https://www.halifax.ca/transportation/halifax-transit/routes-schedules",
+    "publisher": "Halifax Transit",
+    "snapshot": "2026-12-06 · Halifax · Barrington St Before Duke St Bay 5 (6107) · local time (UTC-4)",
+    "input": "/facts/inputs/transit-timing-2026-12-06.json"
+  },
+  {
+    "id": "transit-timing-revision",
+    "topic": "Bus predictions and sightings",
+    "title": "A moving estimate at Water Street",
+    "fact": "On Dec. 5, 2026, Halifax Transit moved one Route 90 arrival estimate at Water Street Terminal 8 min 32 sec later between two saved updates.",
+    "method": "Subtract the first predicted time from the second. The two forecasts were saved 8 min 12 sec apart. The saved time tells you when the estimate was collected. These two predictions alone cannot establish when the bus arrived. This example covers one visit in a sample of stops.",
+    "question": "How far did the Route 90 estimate move between the 06:52 and 07:00 Halifax captures on Dec. 5, 2026?",
+    "answer": "8 min 32 sec later",
+    "options": [
+      "8 min 32 sec later",
+      "8 min 32 sec earlier",
+      "2 min 46 sec later",
+      "No change"
+    ],
+    "evidence": [
+      {
+        "label": "Scheduled arrival",
+        "value": "07:00:00"
+      },
+      {
+        "label": "Prediction saved at 06:52:21",
+        "value": "07:02:46",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261205T105221Z-ba8881f1b35d383aaa21.json.gz"
+      },
+      {
+        "label": "Prediction saved at 07:00:33",
+        "value": "07:11:18",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261205T110033Z-6c624e7dad6f1bf76060.json.gz"
+      }
+    ],
+    "record": "https://coolcode.ca/transitreceipt/?agency=halifax&entity=halifax%3A8435&day=2026-12-05&receipt=ba8881f1b35d383aaa21&target=4701785%7C20261205%7C%7C8435%7C1#explorer",
+    "source": "https://www.halifax.ca/transportation/halifax-transit/routes-schedules",
+    "publisher": "Halifax Transit",
+    "snapshot": "2026-12-05 · Halifax · Water St Terminal (8435) · local time (UTC-4)",
+    "input": "/facts/inputs/transit-timing-2026-12-06.json"
+  },
+  {
+    "id": "transit-timing-between",
+    "topic": "Bus predictions and sightings",
+    "title": "Later than the timetable, earlier than the prediction",
+    "fact": "At Halifax’s Water Street Terminal on Dec. 5, 2026, a Route 29 GPS sighting came 1 min 1 sec after schedule and 1 min 31 sec before the prediction.",
+    "method": "Compare the same GPS time first with the timetable and then with the saved prediction. The choice of comparison changes the direction of the gap. GPS cannot establish boarding or departure time. This example covers one visit in a sample of stops.",
+    "question": "Where did the Route 29 GPS sighting fall relative to the two Water Street times on the evening of Dec. 5, 2026?",
+    "answer": "Between the timetable and prediction",
+    "options": [
+      "Before both",
+      "After both",
+      "Exactly at the predicted time",
+      "Between the timetable and prediction"
+    ],
+    "evidence": [
+      {
+        "label": "Scheduled arrival",
+        "value": "19:18:00"
+      },
+      {
+        "label": "Prediction saved at 18:56:28",
+        "value": "19:20:32",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261205T225628Z-24557a48f5b01efd95bf.json.gz"
+      },
+      {
+        "label": "Nearby GPS report",
+        "value": "19:19:01",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261205T231929Z-7f73998617eed05072c4.json.gz"
+      }
+    ],
+    "record": "https://coolcode.ca/transitreceipt/?agency=halifax&entity=halifax%3A8435&day=2026-12-05&receipt=24557a48f5b01efd95bf&target=4693429%7C20261205%7C%7C8435%7C34#explorer",
+    "source": "https://www.halifax.ca/transportation/halifax-transit/routes-schedules",
+    "publisher": "Halifax Transit",
+    "snapshot": "2026-12-05 · Halifax · Water St Terminal (8435) · local time (UTC-4)",
+    "input": "/facts/inputs/transit-timing-2026-12-06.json"
+  },
+  {
+    "id": "transit-timing-carvolth",
+    "topic": "Bus predictions and sightings",
+    "title": "A revised estimate in Langley",
+    "fact": "At Carvolth Exchange in Langley on Dec. 6, 2026, a Route 595 prediction matched the timetable. A second prediction was later by 1 min 15 sec.",
+    "method": "Compare the two estimates for the same Bay 6 visit. No matching sighting was available for this comparison. Gaps in sampling can miss a bus. These two predictions alone cannot establish when the bus arrived. This example covers one visit in a sample of stops.",
+    "question": "How much later was the second of these two Route 595 predictions at Carvolth Exchange on Dec. 6, 2026?",
+    "answer": "1 min 15 sec",
+    "options": [
+      "15 sec",
+      "1 min 15 sec",
+      "3 min",
+      "15 min"
+    ],
+    "evidence": [
+      {
+        "label": "Scheduled arrival",
+        "value": "09:03:00"
+      },
+      {
+        "label": "Prediction saved at 08:55:09",
+        "value": "09:03:00",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261206T155509Z-2fa315581280a53fb70d.json.gz"
+      },
+      {
+        "label": "Prediction saved at 09:03:26",
+        "value": "09:04:15",
+        "url": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/archive/2026-12/20261206T160326Z-f2a7ef2ed1f5cc587e5e.json.gz"
+      }
+    ],
+    "record": "https://coolcode.ca/transitreceipt/?agency=translink&entity=translink%3A11810&day=2026-12-06&receipt=2fa315581280a53fb70d&target=15497587%7C20261206%7C%7C11810%7C17#explorer",
+    "source": "https://www.translink.ca/about-us/doing-business-with-translink/app-developer-resources/gtfs/gtfs-realtime",
+    "publisher": "TransLink",
+    "snapshot": "2026-12-06 · TransLink · Carvolth · Carvolth Exchange @ Bay 6 · local time (UTC-7)",
+    "input": "/facts/inputs/transit-timing-2026-12-06.json"
+  }
+]

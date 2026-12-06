@@ -200,6 +200,13 @@ def write_index(stage, root, tools):
             if item["kind"] == "Field Note":
                 add(item["url"], item["title"], "Field Note", item["summary"])
     fact_aliases = {
+        "inspections": ["inspection facts", "restaurant inspection facts", "food inspection questions"],
+        "party-contributions": ["political donation facts", "Donation Radar facts", "party donation questions"],
+        "offshore": ["offshore facts", "Panama Papers facts"],
+        "lightkeepers": ["lightkeeper facts", "lighthouse keeper facts"],
+        "flybys": ["flyby facts", "asteroid questions"],
+        "storm-internet": ["Grid Dark facts", "storm internet facts"],
+        "transit-timing": ["bus timing facts", "Transit Receipt facts"],
         "atip-requests": ["ATIP facts", "interesting ATIP requests", "freedom of information requests"],
         "importers": ["Import Trail facts", "Canadian import facts", "major importers quiz"],
     }
@@ -208,7 +215,8 @@ def write_index(stage, root, tools):
             continue
         owner = urlsplit(item.get("record", "")).path.strip("/").split("/")[0]
         contexts["/facts/" + item["topicSlug"] + "/"].append(owner)
-        add(item["permalink"], item["title"], "Fact", item["topic"], item["fact"], item["question"], owner=owner)
+        add(item["permalink"], item.get("prompt", item["title"]), "Fact", item["topic"], item["fact"],
+            item["question"], aliases=[item["title"]], owner=owner)
         add("/facts/" + item["topicSlug"] + "/", item["topic"], "Facts",
             aliases=fact_aliases.get(item["topicSlug"], ()))
     for slug, exhibit in curiosity.EXHIBITS.items():
@@ -218,7 +226,7 @@ def write_index(stage, root, tools):
     for card in read(data / "visual-gallery.json", {}).get("cards", []):
         add(card["href"], card["title"], card["project"], card["action"], card["description"], kind="gallery")
     for path, title in (("about", "About CoolCode"), ("facts", "Facts and quizzes"),
-                        ("facts/try", "Curiosity Cabinet"), ("connections", "Connections"),
+                        ("facts/questions", "Questions worth asking"), ("facts/try", "Curiosity Cabinet"), ("connections", "Connections"),
                         ("field-notes", "Field Notes"), ("ask", "Ask the Record"),
                         ("topics/interactive-canada", "Interactive Canada"), ("results", "Common questions")):
         if (stage / path / "index.html").is_file():

@@ -51,9 +51,12 @@ def write_layout(stage, root, tools):
     # Link sources back to their own findings. Pack indices into the existing ordered lists.
     bank = stage / "facts/bank.json"
     subjects = {}
+    questions = {}
     if bank.exists():
         for row in json.loads(bank.read_text()):
             tool = row["record"].removeprefix("https://coolcode.ca/").split("/")[0]
+            if tool in ids and row.get("prompt"):
+                questions.setdefault(tool, []).append([row["permalink"], row["prompt"], row["fact"]])
             if tool in ids and row["topicSlug"] in groups:
                 subjects.setdefault(ids.index(tool), set()).add(list(groups).index(row["topicSlug"]))
     settings["subjects"] = {key: sorted(values) for key, values in subjects.items()}
@@ -93,9 +96,10 @@ def write_layout(stage, root, tools):
         if tool.get("result_directory"):
             cases.append(tool["result_directory"])
         links = {tool["url"] + case["path"]: case["title"] for case in cases}
-        if links:
+        entries = list(links.items()) + questions.get(key, [])
+        if entries:
             examples_by_id.add(key)
-            (examples / (key + ".json")).write_text(json.dumps(list(links.items()), ensure_ascii=False))
+            (examples / (key + ".json")).write_text(json.dumps(entries, ensure_ascii=False))
     # Optional identities for tools that still use the shared site icon.
     # The background and first foreground shape supply the navigation palette.
     marks = set()

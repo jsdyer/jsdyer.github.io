@@ -1,0 +1,399 @@
+{
+  "pinnedFiles": "https://raw.githubusercontent.com/jsdyer/offshorerecords/1e5bc70ca7b9d79ea707a926d15f165048cff4ab/data/",
+  "sha256": {
+    "icij.json": "e90b44a188343b3ff8aba293bc9a613be8061c211b6e75e548726489af885b76",
+    "trails.json": "9c7b29323bbb69e515b4d35b4055ab5ae5ca8dd3035c042aa0d7e281feb165a4",
+    "investment.json": "a1d760cde0304df8bc9a94a4361bceafe96f55fb9d349da288ef87c9e33783f4"
+  },
+  "archive": {
+    "source_edition": "2026-11-26",
+    "source_sha256": "84f5b491a1ac11b8d3e4afba4a9a1bebcc42b2e7bdf7c80ec60709ab1776e237",
+    "attribution": "International Consortium of Investigative Journalists (ICIJ), Offshore Leaks Database. Counts calculated by CoolCode from the public CSV archive.",
+    "licences": {
+      "database": {
+        "name": "Open Database License 1.0",
+        "url": "https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "contents": {
+        "name": "Creative Commons Attribution-ShareAlike 3.0",
+        "url": "https://creativecommons.org/licenses/by-sa/3.0/"
+      }
+    },
+    "coverage": "Full ICIJ CSV archive. Counts are unique node IDs within each record type. Each distinct directly tagged country receives one count. Source labels and entity incorporation jurisdictions are separate counts. Records without a recognized place remain in the worldwide source totals."
+  },
+  "files": {
+    "panama-papers": {
+      "coverage": "Mossack Fonseca records through 2015.",
+      "url": "https://offshoreleaks.icij.org/investigations/panama-papers",
+      "total": 213634,
+      "byIncorporation": {
+        "Anguilla": 3253,
+        "Bahamas": 15915,
+        "Belize": 130,
+        "British Virgin Islands": 113648,
+        "Costa Rica": 78,
+        "Cyprus": 76,
+        "Hong Kong": 452,
+        "Isle of Man": 8,
+        "Jersey": 39,
+        "Malta": 28,
+        "Nevada": 1260,
+        "New Zealand": 47,
+        "Niue": 9611,
+        "Panama": 48360,
+        "Ras Al Khaimah": 2,
+        "Samoa": 5307,
+        "Seychelles": 15182,
+        "Singapore": 1,
+        "United Kingdom": 148,
+        "Uruguay": 52,
+        "Wyoming": 37
+      },
+      "unassigned": 0
+    },
+    "paradise-papers": {
+      "coverage": "Appleby records through 2014 and corporate registries through 2016.",
+      "url": "https://offshoreleaks.icij.org/investigations/paradise-papers",
+      "total": 290086,
+      "byIncorporation": {
+        "Anguilla": 1,
+        "Antigua and Barbuda": 4,
+        "Aruba": 49050,
+        "Bahamas": 17852,
+        "Barbados": 40845,
+        "Belize": 2,
+        "Bermuda": 9450,
+        "British Virgin Islands": 2284,
+        "Cayman Islands": 8755,
+        "Cook Islands": 1497,
+        "Cyprus": 18,
+        "Delaware": 123,
+        "Ghana": 1,
+        "Gibraltar": 2,
+        "Grenada": 6,
+        "Guernsey": 120,
+        "Hong Kong": 40,
+        "Isle of Man": 1494,
+        "Jersey": 855,
+        "Lebanon": 4,
+        "Liberia": 31,
+        "Liechtenstein": 40,
+        "Luxembourg": 4,
+        "Malta": 83906,
+        "Marshall Islands": 1,
+        "Mauritius": 494,
+        "Netherlands": 6,
+        "Netherlands Antilles": 4,
+        "New Zealand": 2,
+        "Panama": 33,
+        "Saint Kitts and Nevis": 70602,
+        "Saint Vincent and the Grenadines": 16,
+        "Samoa": 1595,
+        "Seychelles": 384,
+        "Singapore": 7,
+        "Turks and Caicos Islands": 26,
+        "U.S. Virgin Islands": 2,
+        "United Arab Emirates": 3,
+        "United States": 53
+      },
+      "unassigned": 474
+    },
+    "pandora-papers": {
+      "coverage": "Coverage varies by provider and record, with some records through 2020.",
+      "url": "https://offshoreleaks.icij.org/investigations/pandora-papers",
+      "total": 29220,
+      "byIncorporation": {
+        "Alaska": 3,
+        "Anguilla": 36,
+        "Bahamas": 27,
+        "Barbados": 1,
+        "Belize": 514,
+        "British Virgin Islands": 18518,
+        "Cayman Islands": 4,
+        "Cook Islands": 26,
+        "Cyprus": 31,
+        "Delaware": 42,
+        "District of Columbia": 2,
+        "Florida": 32,
+        "Georgia (US state)": 1,
+        "Gibraltar": 16,
+        "Guernsey": 6,
+        "Hong Kong": 529,
+        "Illinois": 1,
+        "Isle of Man": 1,
+        "Jersey": 7,
+        "Latvia": 6,
+        "Malta": 5,
+        "Marshall Islands": 3,
+        "Mauritius": 26,
+        "Monaco": 2,
+        "Nevada": 13,
+        "Nevis": 13,
+        "New Hampshire": 1,
+        "New York": 2,
+        "New Zealand": 11,
+        "Oklahoma": 1,
+        "Panama": 286,
+        "Saint Kitts and Nevis": 2,
+        "Saint Lucia": 1,
+        "Saint Vincent and the Grenadines": 10,
+        "Samoa": 6,
+        "Seychelles": 922,
+        "Singapore": 34,
+        "South Dakota": 81,
+        "Switzerland": 8,
+        "Texas": 16,
+        "United Arab Emirates": 115,
+        "United Kingdom": 62,
+        "United States": 222,
+        "Vanuatu": 1,
+        "Virginia": 1,
+        "Wyoming": 11
+      },
+      "unassigned": 7562
+    }
+  },
+  "canadaPandora": {
+    "entities": 0,
+    "officers": 723,
+    "intermediaries": 0,
+    "addresses": 214,
+    "others": 0
+  },
+  "relationships": {
+    "fireswirl-shareholding": {
+      "id": "fireswirl-shareholding",
+      "title": "When a shareholding began and ended",
+      "summary": "The Panama Papers give both dates for Fireswirl Systems Inc.’s shareholding in Swirl Marketing Limited.",
+      "note": "ICIJ links the shareholder to Canada and the entity to Hong Kong. The entity’s registration jurisdiction is the British Virgin Islands.",
+      "dataset": "Panama Papers",
+      "source_cutoff": "2015",
+      "nodes": [
+        {
+          "id": "12095620",
+          "name": "FIRESWIRL SYSTEMS INC.",
+          "kind": "Officer",
+          "countries": [
+            "Canada"
+          ],
+          "jurisdiction": null,
+          "incorporation_date": null,
+          "url": "https://offshoreleaks.icij.org/nodes/12095620"
+        },
+        {
+          "id": "10202700",
+          "name": "SWIRL MARKETING LIMITED",
+          "kind": "Entity",
+          "countries": [
+            "Hong Kong"
+          ],
+          "jurisdiction": "British Virgin Islands",
+          "incorporation_date": "2005-03-23",
+          "url": "https://offshoreleaks.icij.org/nodes/10202700"
+        }
+      ],
+      "edges": [
+        {
+          "from": "12095620",
+          "to": "10202700",
+          "role": "Shareholder",
+          "start_date": "2005-03-23",
+          "end_date": "2006-12-13",
+          "url": "https://offshoreleaks.icij.org/nodes/12095620"
+        }
+      ]
+    },
+    "bml-betsson": {
+      "id": "bml-betsson",
+      "title": "Who appears on BML Group Limited’s Malta record?",
+      "summary": "The Malta registry snapshot lists Betsson AB and Betsson Malta Holding Limited as shareholders. Pricewaterhousecoopers appears as auditor.",
+      "note": "The register dates BML Group Limited’s incorporation to 2004. The relationship rows leave the dates for these roles blank.",
+      "dataset": "Paradise Papers - Malta corporate registry",
+      "source_cutoff": "2016",
+      "nodes": [
+        {
+          "id": "56052846",
+          "name": "BETSSON AB",
+          "kind": "Officer",
+          "countries": [
+            "Sweden"
+          ],
+          "jurisdiction": null,
+          "incorporation_date": null,
+          "url": "https://offshoreleaks.icij.org/nodes/56052846"
+        },
+        {
+          "id": "55027598",
+          "name": "BML GROUP LIMITED",
+          "kind": "Entity",
+          "countries": [
+            "Malta"
+          ],
+          "jurisdiction": "Malta",
+          "incorporation_date": "2004-10-21",
+          "url": "https://offshoreleaks.icij.org/nodes/55027598"
+        },
+        {
+          "id": "56081303",
+          "name": "BETSSON MALTA HOLDING LIMITED",
+          "kind": "Officer",
+          "countries": [
+            "Malta"
+          ],
+          "jurisdiction": null,
+          "incorporation_date": null,
+          "url": "https://offshoreleaks.icij.org/nodes/56081303"
+        },
+        {
+          "id": "56072048",
+          "name": "PRICEWATERHOUSECOOPERS",
+          "kind": "Officer",
+          "countries": [
+            "Malta"
+          ],
+          "jurisdiction": null,
+          "incorporation_date": null,
+          "url": "https://offshoreleaks.icij.org/nodes/56072048"
+        }
+      ],
+      "edges": [
+        {
+          "from": "56052846",
+          "to": "55027598",
+          "role": "Shareholder",
+          "start_date": null,
+          "end_date": null,
+          "url": "https://offshoreleaks.icij.org/nodes/55027598"
+        },
+        {
+          "from": "56081303",
+          "to": "55027598",
+          "role": "Shareholder",
+          "start_date": null,
+          "end_date": null,
+          "url": "https://offshoreleaks.icij.org/nodes/55027598"
+        },
+        {
+          "from": "56072048",
+          "to": "55027598",
+          "role": "Auditor",
+          "start_date": null,
+          "end_date": null,
+          "url": "https://offshoreleaks.icij.org/nodes/55027598"
+        }
+      ]
+    }
+  },
+  "investment": {
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610000801",
+    "checked": "2026-12-04",
+    "measure": "Canadian direct investment abroad - total book value",
+    "unit": "Millions of Canadian dollars at year end",
+    "series": {
+      "BMU": {
+        "label": "Bermuda",
+        "vector": "v7117688",
+        "values": {
+          "2021": {
+            "amount": 114038,
+            "status": ""
+          },
+          "2022": {
+            "amount": 130411,
+            "status": ""
+          },
+          "2023": {
+            "amount": 141709,
+            "status": ""
+          },
+          "2024": {
+            "amount": 138404,
+            "status": ""
+          },
+          "2025": {
+            "amount": 141033,
+            "status": ""
+          }
+        }
+      },
+      "GBR": {
+        "label": "United Kingdom",
+        "vector": "v7117767",
+        "values": {
+          "2021": {
+            "amount": 99650,
+            "status": ""
+          },
+          "2022": {
+            "amount": 113270,
+            "status": ""
+          },
+          "2023": {
+            "amount": 108160,
+            "status": ""
+          },
+          "2024": {
+            "amount": 127890,
+            "status": ""
+          },
+          "2025": {
+            "amount": 141467,
+            "status": ""
+          }
+        }
+      },
+      "BRB": {
+        "label": "Barbados",
+        "vector": "v7117687",
+        "values": {
+          "2021": {
+            "amount": 86752,
+            "status": ""
+          },
+          "2022": {
+            "amount": 85410,
+            "status": ""
+          },
+          "2023": {
+            "amount": 74247,
+            "status": ""
+          },
+          "2024": {
+            "amount": 86593,
+            "status": ""
+          },
+          "2025": {
+            "amount": 84361,
+            "status": ""
+          }
+        }
+      },
+      "NLD": {
+        "label": "Netherlands",
+        "vector": "v7117752",
+        "values": {
+          "2021": {
+            "amount": 58591,
+            "status": ""
+          },
+          "2022": {
+            "amount": 76665,
+            "status": ""
+          },
+          "2023": {
+            "amount": 75168,
+            "status": ""
+          },
+          "2024": {
+            "amount": 82833,
+            "status": ""
+          },
+          "2025": {
+            "amount": 90955,
+            "status": ""
+          }
+        }
+      }
+    }
+  }
+}

@@ -65,3 +65,8 @@ small a:focus-visible { outline-color: #174724 }
 }
 :host(cc-notice[data-mark]) small + .updated { margin-top: 4px }
 :host(cc-notice[data-mark]) .examples a { color: var(--cc-ink) }
+.question { max-width: 68ch; padding: 4px 0 7px; margin-bottom: 5px; border-bottom: 1px solid #c7d1c4 }
+.question summary { cursor: pointer; color: #124e40; font-weight: 700; padding: 5px 0 }
+.question p { margin: 4px 0 8px }
+.question a { color: #115849; font-weight: 600 }
+.question :focus-visible { outline-color: #174724 }

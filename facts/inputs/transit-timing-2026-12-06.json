@@ -1,0 +1,273 @@
+{
+  "base": "https://raw.githubusercontent.com/jsdyer/transitreceipt/35db4fbb881de9586934cafb4319c9e1fbf8d2a8/",
+  "examples": {
+    "bridge": [
+      {
+        "path": "archive/2026-12/20261206T132014Z-dea86d8a5e2ec6c819c1.json.gz",
+        "sha256": "e1efd5ba2b0a15d6ec5ead4dbe64fb46015ed7dd66d8e99f6494c9538e601bd9",
+        "receipt": {
+          "id": "dea86d8a5e2ec6c819c1",
+          "kind": "forecast",
+          "entity": "halifax:7601",
+          "label": "Halifax · Bridge Terminal Bay 1 (7601)",
+          "captured_at": "2026-12-06T13:20:14Z",
+          "source_url": "https://gtfs.halifax.ca/realtime/TripUpdate/TripUpdates.pb",
+          "source_sha256": "1b80d90efba7dab8199cd9823f2834949554eafb23193b2e3d056be5dd53d5f2"
+        },
+        "point": {
+          "target": "4696810|20261206||7601|1",
+          "value": 1796563672,
+          "target_time": "2026-12-06T13:27:52Z",
+          "route": "55",
+          "schedule": {
+            "value": 1796563620,
+            "approximate": false,
+            "source": {
+              "version": "2026_11_November_20261118",
+              "url": "https://gtfs.halifax.ca/static/google_transit.zip",
+              "sha256": "410466dc3b002cc46e173ed5d365543564c8575605dc39b586ec80e71a244c09"
+            }
+          }
+        }
+      },
+      {
+        "path": "archive/2026-12/20261206T132117Z-bc85fc4b96ec710e345a.json.gz",
+        "sha256": "7b8388798b5b934d9896b7f5b9c400399aa1f13dd954d649d9ad5338f3546da7",
+        "receipt": {
+          "id": "bc85fc4b96ec710e345a",
+          "kind": "observation",
+          "entity": "halifax:7601",
+          "label": "Halifax · Bridge Terminal Bay 1 (7601)",
+          "captured_at": "2026-12-06T13:21:17Z",
+          "source_url": "https://gtfs.halifax.ca/realtime/Vehicle/VehiclePositions.pb",
+          "source_sha256": "cf034984a3281bc0e11964fa62330ad6d4368c03a48ec7fd03795bde2b13eb69"
+        },
+        "point": {
+          "target": "4696810|20261206||7601|1",
+          "value": 1796563248,
+          "target_time": "2026-12-06T13:20:48Z",
+          "method": "GPS encounter",
+          "route": "55"
+        }
+      }
+    ],
+    "duke": [
+      {
+        "path": "archive/2026-12/20261206T155508Z-1823a439cf017e22d28b.json.gz",
+        "sha256": "dd6a44fce09b8e2201b6b18bdb2156e18b6616124759e2bb0303e64534cf2d73",
+        "receipt": {
+          "id": "1823a439cf017e22d28b",
+          "kind": "forecast",
+          "entity": "halifax:6107",
+          "label": "Halifax · Barrington St Before Duke St Bay 5 (6107)",
+          "captured_at": "2026-12-06T15:55:08Z",
+          "source_url": "https://gtfs.halifax.ca/realtime/TripUpdate/TripUpdates.pb",
+          "source_sha256": "b9ec0f269d9a5d7bbbb38dada39de5182f74390802c08683241e6cbcf469ffd5"
+        },
+        "point": {
+          "target": "4691904|20261206||6107|43",
+          "value": 1796572560,
+          "target_time": "2026-12-06T15:56:00Z",
+          "route": "2",
+          "schedule": {
+            "value": 1796572560,
+            "approximate": false,
+            "source": {
+              "version": "2026_11_November_20261118",
+              "url": "https://gtfs.halifax.ca/static/google_transit.zip",
+              "sha256": "410466dc3b002cc46e173ed5d365543564c8575605dc39b586ec80e71a244c09"
+            }
+          }
+        }
+      },
+      {
+        "path": "archive/2026-12/20261206T155713Z-21cdb1fc1e9167482054.json.gz",
+        "sha256": "d3b7e675326a16fabe44056737ead58c64b2a544cde262d1d058e04bec4db366",
+        "receipt": {
+          "id": "21cdb1fc1e9167482054",
+          "kind": "observation",
+          "entity": "halifax:6107",
+          "label": "Halifax · Barrington St Before Duke St Bay 5 (6107)",
+          "captured_at": "2026-12-06T15:57:13Z",
+          "source_url": "https://gtfs.halifax.ca/realtime/Vehicle/VehiclePositions.pb",
+          "source_sha256": "0283a40d817bfb0cb0b0d3d06dd829c40fe3df7352244f0b00b8a06dcab708b9"
+        },
+        "point": {
+          "target": "4691904|20261206||6107|43",
+          "value": 1796572610,
+          "target_time": "2026-12-06T15:56:50Z",
+          "method": "GPS encounter",
+          "route": "2"
+        }
+      }
+    ],
+    "revision": [
+      {
+        "path": "archive/2026-12/20261205T105221Z-ba8881f1b35d383aaa21.json.gz",
+        "sha256": "7686ebfb3745e223610286616c585c9e48544da572eda35c7b8bd65ed66ac563",
+        "receipt": {
+          "id": "ba8881f1b35d383aaa21",
+          "kind": "forecast",
+          "entity": "halifax:8435",
+          "label": "Halifax · Water St Terminal (8435)",
+          "captured_at": "2026-12-05T10:52:21Z",
+          "source_url": "https://gtfs.halifax.ca/realtime/TripUpdate/TripUpdates.pb",
+          "source_sha256": "5b5981328aaad953974c3bc60940f012a4bd934c9fa2da8c7c8fa00dd266795d"
+        },
+        "point": {
+          "target": "4701785|20261205||8435|1",
+          "value": 1796468566,
+          "target_time": "2026-12-05T11:02:46Z",
+          "route": "90",
+          "schedule": {
+            "value": 1796468400,
+            "approximate": false,
+            "source": {
+              "version": "2026_11_November_20261118",
+              "url": "https://gtfs.halifax.ca/static/google_transit.zip",
+              "sha256": "410466dc3b002cc46e173ed5d365543564c8575605dc39b586ec80e71a244c09"
+            }
+          }
+        }
+      },
+      {
+        "path": "archive/2026-12/20261205T110033Z-6c624e7dad6f1bf76060.json.gz",
+        "sha256": "6a6e455cb7e6170c6eee64ddca1784dffe4bed5e3ef439ce91205213f1a1edf2",
+        "receipt": {
+          "id": "6c624e7dad6f1bf76060",
+          "kind": "forecast",
+          "entity": "halifax:8435",
+          "label": "Halifax · Water St Terminal (8435)",
+          "captured_at": "2026-12-05T11:00:33Z",
+          "source_url": "https://gtfs.halifax.ca/realtime/TripUpdate/TripUpdates.pb",
+          "source_sha256": "acc9033f5e62c0be07460184ad8b92de7cd528d3d48073a5847135c4b707c228"
+        },
+        "point": {
+          "target": "4701785|20261205||8435|1",
+          "value": 1796469078,
+          "target_time": "2026-12-05T11:11:18Z",
+          "route": "90",
+          "schedule": {
+            "value": 1796468400,
+            "approximate": false,
+            "source": {
+              "version": "2026_11_November_20261118",
+              "url": "https://gtfs.halifax.ca/static/google_transit.zip",
+              "sha256": "410466dc3b002cc46e173ed5d365543564c8575605dc39b586ec80e71a244c09"
+            }
+          }
+        }
+      }
+    ],
+    "between": [
+      {
+        "path": "archive/2026-12/20261205T225628Z-24557a48f5b01efd95bf.json.gz",
+        "sha256": "41ce9c5d320b1f5f90c8f55f02fbe4a1a5dec57cda0abe274f46eb0d5717e301",
+        "receipt": {
+          "id": "24557a48f5b01efd95bf",
+          "kind": "forecast",
+          "entity": "halifax:8435",
+          "label": "Halifax · Water St Terminal (8435)",
+          "captured_at": "2026-12-05T22:56:28Z",
+          "source_url": "https://gtfs.halifax.ca/realtime/TripUpdate/TripUpdates.pb",
+          "source_sha256": "d021a0127ca9d5a6e9406068142ba58b57c1cb8cbfab86061d76f156cc05430e"
+        },
+        "point": {
+          "target": "4693429|20261205||8435|34",
+          "value": 1796512832,
+          "target_time": "2026-12-05T23:20:32Z",
+          "route": "29",
+          "schedule": {
+            "value": 1796512680,
+            "approximate": false,
+            "source": {
+              "version": "2026_11_November_20261118",
+              "url": "https://gtfs.halifax.ca/static/google_transit.zip",
+              "sha256": "410466dc3b002cc46e173ed5d365543564c8575605dc39b586ec80e71a244c09"
+            }
+          }
+        }
+      },
+      {
+        "path": "archive/2026-12/20261205T231929Z-7f73998617eed05072c4.json.gz",
+        "sha256": "7355c2191d65c9daf0b1ffb16029351151dcf9b2aacd459a430eeab22a7217e9",
+        "receipt": {
+          "id": "7f73998617eed05072c4",
+          "kind": "observation",
+          "entity": "halifax:8435",
+          "label": "Halifax · Water St Terminal (8435)",
+          "captured_at": "2026-12-05T23:19:29Z",
+          "source_url": "https://gtfs.halifax.ca/realtime/Vehicle/VehiclePositions.pb",
+          "source_sha256": "337f5a09433d544dda3d67b5f2dd0d31ce84ef11cdae2f3b04de61b713b7b770"
+        },
+        "point": {
+          "target": "4693429|20261205||8435|34",
+          "value": 1796512741,
+          "target_time": "2026-12-05T23:19:01Z",
+          "method": "GPS encounter",
+          "route": "29"
+        }
+      }
+    ],
+    "carvolth": [
+      {
+        "path": "archive/2026-12/20261206T155509Z-2fa315581280a53fb70d.json.gz",
+        "sha256": "d2863d10fb00f23854ff4b6b02a23b0de553a01b3bff8096405ceb95de140b45",
+        "receipt": {
+          "id": "2fa315581280a53fb70d",
+          "kind": "forecast",
+          "entity": "translink:11810",
+          "label": "TransLink · Carvolth · Carvolth Exchange @ Bay 6",
+          "captured_at": "2026-12-06T15:55:09Z",
+          "source_url": "https://gtfsapi.translink.ca/v3/gtfsrealtime",
+          "source_sha256": "4750992c31cac7e09b2bb898f07621b6b7b50be6372f473de91a5e283e2b044f"
+        },
+        "point": {
+          "target": "15497587|20261206||11810|17",
+          "value": 1796572980,
+          "target_time": "2026-12-06T16:03:00Z",
+          "route": "12940",
+          "public_route": "595",
+          "schedule": {
+            "value": 1796572980,
+            "approximate": false,
+            "source": {
+              "version": "26SEP_20261204",
+              "url": "https://gtfs-static.translink.ca/gtfs/google_transit.zip",
+              "sha256": "2b05ad42d251cb12374dca8195e9474157de3b26cd74ba260c68921bf066d1f5"
+            }
+          }
+        }
+      },
+      {
+        "path": "archive/2026-12/20261206T160326Z-f2a7ef2ed1f5cc587e5e.json.gz",
+        "sha256": "f6a33bd23e29b94b842ead5ad0079da3e69af930bfd0a2fcded06c6cb773097e",
+        "receipt": {
+          "id": "f2a7ef2ed1f5cc587e5e",
+          "kind": "forecast",
+          "entity": "translink:11810",
+          "label": "TransLink · Carvolth · Carvolth Exchange @ Bay 6",
+          "captured_at": "2026-12-06T16:03:26Z",
+          "source_url": "https://gtfsapi.translink.ca/v3/gtfsrealtime",
+          "source_sha256": "a95556ee311585d645257c9f24e553ae034b7fa0041ac5810dd2d2a060d2dcf7"
+        },
+        "point": {
+          "target": "15497587|20261206||11810|17",
+          "value": 1796573055,
+          "target_time": "2026-12-06T16:04:15Z",
+          "route": "12940",
+          "public_route": "595",
+          "schedule": {
+            "value": 1796572980,
+            "approximate": false,
+            "source": {
+              "version": "26SEP_20261204",
+              "url": "https://gtfs-static.translink.ca/gtfs/google_transit.zip",
+              "sha256": "2b05ad42d251cb12374dca8195e9474157de3b26cd74ba260c68921bf066d1f5"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

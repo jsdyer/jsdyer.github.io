@@ -10,12 +10,16 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "transit-timing": "Compare a bus timetable, a changing prediction and a nearby GPS sighting. Five saved visits in Halifax Regional Municipality and Langley show why those times can differ.",
+    "inspections": "Can a restaurant pass with findings? Follow Toronto’s next dated result, read both columns in Surrey and see how much time can pass before a Québec conviction appears online.",
+    "party-contributions": "Find out why one federal party contribution row holds millions of dollars, compare provinces and see what changed after review of Canada’s 2023 annual returns.",
     "atip-requests": "What have people asked Ottawa for? Explore federal access requests about everything from a Twitter emoji to first contact with extraterrestrials. Each entry describes a request and its outcome. Open the summary for the reference number and, where records were released, instructions for getting a copy.",
     "fees-and-thresholds": "Try seven questions about child care funding, restaurant rent, Webb telescope time, northern groceries, gaming duty, charity spending and internet ports.",
     "rental-inflation": "Compare rental inflation on two coasts, see Calgary and Edmonton move in opposite directions and track New Brunswick alongside Canada.",
     "exchanges": "Compare network listings at Canadian internet exchanges, from Vancouver and Halifax to two Toronto exchanges, using the December 1, 2026 PeeringDB snapshot.",
     "broadband": "Trace Canada’s shift from dial-up to broadband, compare British Columbia with Atlantic Canada and see how a telephone line could carry high-speed internet.",
     "fire-perimeters": "Compare mapped Canadian fire areas, prescribed burns and the same perimeter near two Nova Scotia communities.",
+    "offshore": "Check Canada’s Pandora Papers tags, follow a dated shareholding and compare Bermuda with the UK in a separate Canadian investment series. A listing alone cannot establish wrongdoing.",
     "importers": "Find Canadian lobster coming back across the border, the fourth name on the video game list and why one banana origin has more entries than the national list.",
     "export-markets": "Follow Saskatchewan wheat, Quebec maple products, P.E.I. potatoes and B.C. lumber to their largest export markets.",
     "commons-divisions": "Count recorded House votes on a single day and compare amendments, paired members and a unanimous tally.",
@@ -33,6 +37,7 @@ TOPIC_DESCRIPTIONS = {
     "fediverse": "Compare Pixelfed’s share of servers with its share of active accounts and explore Canadian hosting.",
     "release-records": "Explore the release histories of a Cape Breton generating station and a Nova Scotia pulp mill.",
     "product-origins": "Check what a regional coffee listing and a Canadian sock label tell you about ingredients, fibres and manufacturing.",
+    "storm-internet": "Follow internet replies through Hurricane Fiona and the Vancouver Island windstorm. Compare each hour with published routes and power company reports.",
     "internet-paths": "Follow Canadian internet tests through unanswered hops and surprising IP location labels.",
     "species-ranges": "Explore the monarch’s Canadian range and see why two blue whale populations appear separately on the federal list.",
     "mark-histories": "Follow COFFEE CRISP, MR. DONAIR and BLUENOSE through their Canadian filing and registration histories.",
@@ -75,6 +80,7 @@ TOPIC_DESCRIPTIONS = {
     "aviation-reports": "Compare animal and vehicle runway incursions, find the peak month for bird strike reports and see why two counts of unusual sightings differ.",
     "airports": "Follow passenger traffic at Canadian airports and compare monthly security screening counts with other airports.",
     "cheques": "See which federal payments still went out on paper and how the cheque count compares with the dollars paid.",
+    "flybys": "Did astronomers spot the asteroid before it passed Earth? Follow a temporary moon, a decade-old measurement and a discovery that came six hours late.",
     "fireballs": "Compare the times, locations, heights and speeds of bright meteors in NASA’s fireball records.",
     "names": "Find ties, long runs at number one and changes in the popularity of Canadian baby names.",
     "parks": "Compare visits to national parks, historic sites and canals across 25 years of Parks Canada attendance records.",
@@ -90,6 +96,7 @@ TOPIC_DESCRIPTIONS = {
     "tuition": "Compare domestic undergraduate tuition across Canadian provinces, fields of study and academic years.",
     "winterroads": "See how long Northwest Territories winter roads and ice crossings stayed open from 1993–94 to 2024–25.",
     "grain": "Compare grain deliveries at Prairie delivery points across crop years.",
+    "lightkeepers": "Find out what Canadian lighthouse keepers do, why some moved long after automation and how two coasts mark five seconds.",
     "lights": "Explore the heights, ranges and flash patterns recorded for Canadian coastal lights.",
     "locks": "Compare station lifts and distances along Ontario’s Trent–Severn Waterway.",
     "prices": "Compare what the same grocery items cost across places in the same month.",
@@ -99,8 +106,14 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 # Put this edition first on the library page. Every subject stays in the directory.
-SPOTLIGHT = ("atip-requests", "importers", "weather-events", "aviation-reports", "fees-and-thresholds", "broadband")
+SPOTLIGHT = ("lightkeepers", "transit-timing", "inspections", "offshore", "party-contributions", "storm-internet", "flybys", "atip-requests")
 TOPIC_STARTERS = {
+    "lightkeepers": "keepers-work",
+    "transit-timing": "transit-timing-bridge",
+    "storm-internet": "storm-internet-fiona",
+    "inspections": "inspections-pass",
+    "offshore": "offshore-panama",
+    "party-contributions": "party-contributions-pooled",
     "atip-requests": "atip-requests-contact",
     "importers": "importers-lobster",
     "rental-inflation": "rental-inflation-coasts",
@@ -122,6 +135,7 @@ TOPIC_STARTERS = {
     "airports": "airports-winnipeg-halifax",
     "cheques": "cheques-oas",
     "parks": "parks-northern-tie",
+    "flybys": "flybys-old-image",
     "fireballs": "fireballs-distant-peaks",
     "names": "names-emma-emily",
     "schools": "schools-per-pupil",
@@ -159,14 +173,21 @@ def read_collections(root):
     names = {tool["id"]: tool["title"] for tool in json.loads(catalogue.read_text())} if catalogue.exists() else {}
     guides = {item["href"]: item["title"] for item in connections.guides(root)}
     collections = {}
+    prompts_file = root / "facts/prompts.json"
+    prompts = json.loads(prompts_file.read_text()) if prompts_file.exists() else {}
     seen = set()
     for source_file in sorted((root / "facts/data").glob("*.json")):
         slug = source_file.stem
         records = json.loads(source_file.read_text(encoding="utf-8"))
-        if not SLUG.fullmatch(slug) or slug in {"quiz", "inputs", "try"} or not isinstance(records, list) or not records:
+        if not SLUG.fullmatch(slug) or slug in {"quiz", "inputs", "try", "questions"} or not isinstance(records, list) or not records:
             raise ValueError(f"Invalid or empty facts collection: {source_file.name}")
         for row in records:
             validate(row, seen, root)
+            if row["id"] in prompts:
+                prompt = prompts.pop(row["id"])
+                if not isinstance(prompt, str) or not prompt.endswith("?") or len(prompt) > 145:
+                    raise ValueError(f"Check reader question for {row['id']}")
+                row["prompt"] = prompt
             path = urlsplit(row["record"]).path
             tool_id = path.split("/")[1]
             if names:
@@ -181,6 +202,8 @@ def read_collections(root):
         if len({row["topic"] for row in records}) != 1:
             raise ValueError(f"Use a single topic label in {source_file.name}")
         collections[slug] = records
+    if prompts:
+        raise ValueError("Reader questions reference unknown facts: " + ", ".join(prompts))
     if not collections:
         raise ValueError("No reviewed facts found in facts/data/")
     return collections
@@ -239,6 +262,18 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "inspections":
+        return ('<p>Contains information licensed under the Open Government License – City of Surrey '
+                'and the Open Government Licence – Toronto. Québec intervals calculated by CoolCode '
+                'from Gouvernement du Québec, MAPAQ, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>')
+    if slug == "offshore":
+        return ('<p>CoolCode calculated counts and summarized historical roles from the '
+                '<a href="https://offshoreleaks.icij.org/pages/database">ICIJ Offshore Leaks Database</a>. '
+                'The International Consortium of Investigative Journalists makes the database available under '
+                '<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>. Its contents and these '
+                'adapted archive summaries use <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. '
+                'An entry alone cannot establish wrongdoing or present ownership. Statistics Canada’s investment '
+                'positions describe the whole economy and cannot identify parties in the files.</p>')
     if slug == "aviation-reports":
         return ('<p>Transport Canada publishes the Civil Aviation Daily Occurrence Reporting System (CADORS). '
                 'Reports can change as more information arrives. Contains information licensed under the '
@@ -271,11 +306,11 @@ def credits(slug):
         return ('<p>Maritime Museum of the Atlantic records contain information licensed under the '
                 '<a href="https://support.novascotia.ca/services/open-data-portal-licence">'
                 'Open Government Licence – Nova Scotia</a>.</p>')
-    return COAST_GUARD_CREDIT if slug == "lights" else ""
+    return COAST_GUARD_CREDIT if slug in ("lights", "lightkeepers") else ""
 
 
 def shared_credits(collections):
-    return "".join(credits(slug) for slug in ("aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections)
+    return "".join(credits(slug) for slug in ("inspections", "offshore", "aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections or (slug == "lights" and "lightkeepers" in collections))
 
 
 def evidence_list(row, *, featured=False):
@@ -296,9 +331,9 @@ def proof_links(row, *, featured=False):
 
 
 def fact_card(row):
-    title = escape(row["title"])
+    title = escape(row.get("prompt", row["title"]))
     input_link = anchor(row["input"], "Inspect the input snapshot") if row.get("input") else ""
-    return f'''<article class="fact-item" id="{row['id']}" data-fact-card>
+    return f'''<article class="fact-item" data-terms="{escape(row['title'])}" id="{row['id']}" data-fact-card>
       <h3><a href="#{row['id']}">{title}</a></h3><p class="statement">{escape(row['fact'])}</p>
       {proof_links(row)}
       <details class="working"><summary>Check the evidence</summary>
@@ -317,7 +352,7 @@ def featured_panel(row):
        <div class="feature-head"><p data-feature="topic">{escape(row['topic'])}</p>
          <button type="button" id="fact-shuffle" hidden>Show another fact</button></div>
        <p id="shuffle-status" class="sr-only" role="status"></p>
-       <div class="feature-body"><div><h2 id="feature-heading" data-feature="title">{escape(row['title'])}</h2>
+       <div class="feature-body"><div><h2 id="feature-heading" data-feature="title">{escape(row.get('prompt', row['title']))}</h2>
        <p data-feature="fact">{escape(row['fact'])}</p>
        {anchor(row['permalink'], 'See the evidence', ' class="calculation-link" data-feature="link"')}</div>
        <div class="feature-evidence">{evidence_list(row, featured=True)}
@@ -333,6 +368,33 @@ def topic_description(slug, rows):
     return TOPIC_DESCRIPTIONS.get(slug, f"Explore {rows[0]['topic'].lower()} through the records.")
 
 
+def reader_questions(bank):
+    rows = [r for r in bank if r.get("prompt")]
+    priority = {slug: i for i, slug in enumerate(SPOTLIGHT)}
+    rows.sort(key=lambda r: (priority.get(r["topicSlug"], len(priority)), r["topic"]))
+    head = section_head("Questions worth asking",
+                        "Pick a question for a short answer. Follow the evidence to see the dates, calculations and original records.",
+                        quiz_action("/facts/quiz/", "Try the quiz"))
+    cards = []
+    for row in rows:
+        owner = urlsplit(row["record"]).path.split("/")[1]
+        label = row.get("toolName", row["topic"])
+        cards.append(f'''<details class="reader-question" data-fact-card data-terms="{escape(row['topic'] + ' ' + row['question'] + ' ' + owner)}">
+          <summary><span class="reader-label"><span class="finder-preview" aria-hidden="true"
+            data-finder-kind="fact" data-finder-tool="{escape(owner)}"></span>{escape(label)}</span>
+            {escape(row["prompt"])}</summary>
+          <p>{escape(row["fact"])}</p>
+          <p>{anchor(row["permalink"], "Check the evidence")} · {anchor(row["record"], "Explore the record")}</p>
+          </details>''')
+    return head + f'''<div class="wrap content">
+        <div class="list-top"><p id="fact-count" role="status">{len(rows)} questions</p>
+          <div data-fact-search="questions" hidden><label for="fact-search">Find a question or tool</label>
+            <input type="search" id="fact-search" placeholder="Try lighthouse, Halifax or donations"></div></div>
+        <p id="fact-empty" hidden>No matching questions. Try a shorter search.</p>
+        <div class="fact-list reader-list">{"".join(cards)}</div>
+        <p>{anchor("/facts/", "Browse all facts")} · {anchor("/ask/", "Ask the Record")}</p><details class="data-credit"><summary>Source credits and licences</summary>{shared_credits({r["topicSlug"] for r in rows})}</details></div>'''
+
+
 def landing(collections, featured, shelf=""):
     total = sum(len(rows) for rows in collections.values())
     intro = f"Explore {total} findings across {len(collections)} subjects. Follow any fact back to the tool and original records, or try a five-question quiz."
@@ -345,7 +407,7 @@ def landing(collections, featured, shelf=""):
             pick = next((row for row in rows if row["id"] != featured["id"]), rows[0])
         cards.append(f'''<article class="collection-card"><p class="card-count">{len(rows)} facts</p>
             <h3>{anchor(f'/facts/{slug}/', topic)}</h3><p>{escape(topic_description(slug, rows))}</p>
-            <p class="sample-link">{anchor(pick['permalink'], pick['title'])}</p></article>''')
+            <p class="sample-link">{anchor(pick['permalink'], pick.get('prompt', pick['title']))}</p></article>''')
     search = '''<section id="library-search" aria-label="Search all facts" hidden>
       <label for="library-query">Search all facts</label>
       <input id="library-query" type="search" autocomplete="off" placeholder="Try Halifax, salmon or a tool name">
@@ -439,6 +501,8 @@ def write_fact_pages(stage, root):
 
     def write(path, title, description, content, interactive=False, exhibit=None):
         assets = '' if interactive else '<script type="module" src="/assets/facts.mjs"></script>'
+        if path == "questions":
+            assets += '<link rel="stylesheet" href="/assets/catalogue-marks.css">'
         if exhibit:
             assets += (f'<link rel="stylesheet" href="/assets/try-{exhibit}.css">'
                        f'<script type="module" src="/assets/try-{exhibit}.mjs"></script>')
@@ -475,7 +539,9 @@ def write_fact_pages(stage, root):
         directory.mkdir(parents=True, exist_ok=True)
         (directory / "index.html").write_text(page, encoding="utf-8")
 
-    lead = next((row for row in bank if row["id"] == "exchanges-coasts"), bank[0])
+    if any(row.get("prompt") for row in bank):
+        write("questions", "Questions worth asking · CoolCode", "Browse short answers about lighthouses, bus timing, storm outages, political donations and more. Check each answer against the public records.", reader_questions(bank))
+    lead = next((row for row in bank if row["id"] == "keepers-work"), bank[0])
     sample = bank[-1]
     write("", "Interesting facts from public data · CoolCode", "Discover surprising facts about Canada, from lake temperatures and earthquakes to elections and music. Check the source or try a five-question quiz.", landing(collections, lead, curiosity.shelf() if cabinet else ""))
     write("quiz", "Public data quiz · Five questions with verified answers · CoolCode", "Test your knowledge with five questions based on actual measurements and published records. Every answer links to the figures and their original source.", quiz_page(collections, sample))

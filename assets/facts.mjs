@@ -39,7 +39,7 @@ function setUpFeature(feature) {
       const row = draw();
       feature.dataset.id = row.id;
       field('topic').textContent = row.topic;
-      field('title').textContent = row.title;
+      field('title').textContent = row.prompt || row.title;
       field('fact').textContent = row.fact;
       field('edition').textContent = row.snapshot;
       field('link').href = row.permalink;
@@ -58,7 +58,7 @@ function setUpFeature(feature) {
       });
       field('evidence').replaceChildren(...evidence);
       status.className = 'sr-only';
-      status.textContent = row.title;
+      status.textContent = row.prompt || row.title;
     } catch {
       status.className = '';
       status.textContent = 'Couldn’t load another fact. Try again or choose a subject below.';
@@ -82,7 +82,7 @@ function setUpLibrarySearch(section) {
     if (!words.length) return;
     try {
       index ??= (await getBank()).map(row => ({
-        row, text: normalise([row.toolName, row.topic, row.title, row.fact, row.publisher, row.question, ...row.evidence.map(e => e.label)].join(' ')),
+        row, text: normalise([row.toolName, row.topic, row.title, row.fact, row.publisher, row.prompt, row.question, ...row.evidence.map(e => e.label)].join(' ')),
       }));
     } catch {
       if (current === revision) count.textContent = 'Search is unavailable. Browse by subject below.';
@@ -111,20 +111,22 @@ function setUpSearch(search) {
   const input = byId('fact-search');
   const count = byId('fact-count');
   const cards = Array.from(document.querySelectorAll('[data-fact-card]'), node => ({
-    node, text: normalise(node.textContent),
+    node, text: normalise(node.textContent + ' ' + (node.dataset.terms || '')),
   }));
   const filter = () => {
     const words = normalise(input.value).trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     for (const {node, text} of cards) {
-      node.hidden = !words.every(word => text.includes(word));
+      node.hidden = !words.every(word => text.includes(word) ||
+        (search.dataset.factSearch === 'questions' && word.length > 4 && word.endsWith('s') && text.includes(word.slice(0,-1))));
       if (!node.hidden) visible++;
     }
-    count.textContent = visible + ' of ' + cards.length + ' facts';
+    count.textContent = visible + ' of ' + cards.length + (search.dataset.factSearch === 'questions' ? ' questions' : ' facts');
     byId('fact-empty').hidden = visible > 0;
   };
   // Copy the permanent evidence URL without carrying over a search or tracking query.
   for (const {node} of cards) {
+    if (node.matches('.reader-question')) continue;
     const link = node.querySelector('h3 a');
     const url = new URL(link.href);
     url.search = '';

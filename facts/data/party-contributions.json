@@ -1,0 +1,241 @@
+[
+  {
+    "id": "party-contributions-pooled",
+    "topic": "Federal party contributions",
+    "title": "A multimillion-dollar row made of small contributions",
+    "fact": "In Canada’s reviewed 2023 federal returns, one $7,486,063.66 Conservative Party row combines contributions of $200 or less.",
+    "method": "Open the reviewed ordinary rows with no province. Read the contributor label on the largest row. It groups smaller amounts, so the total cannot be attributed to a single donor.",
+    "question": "What does the $7.49 million row in the Conservative Party’s reviewed 2023 return represent?",
+    "answer": "Contributions of $200 or less grouped together",
+    "options": [
+      "A leadership campaign",
+      "Contributions of $200 or less grouped together",
+      "A single contribution",
+      "The entire party total"
+    ],
+    "evidence": [
+      {
+        "label": "Party",
+        "value": "Conservative Party of Canada"
+      },
+      {
+        "label": "Reported label",
+        "value": "Contributions of $200 or less",
+        "url": "https://raw.githubusercontent.com/jsdyer/donationradar/e2cb37ec30622b2741456325684c876afb54253b/archive/shards/1bed1baed91423d418d92971bad4c035103230fef9d999c3fbc3f787d4226c0a.json.gz"
+      },
+      {
+        "label": "Grouped amount",
+        "value": "$7,486,063.66"
+      }
+    ],
+    "record": "https://coolcode.ca/donationradar/?province=UNKNOWN#pooled-note",
+    "source": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "2023 registered-party annual returns checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/donationradar/e2cb37ec30622b2741456325684c876afb54253b/data/current.json"
+  },
+  {
+    "id": "party-contributions-province",
+    "topic": "Federal party contributions",
+    "title": "What a provincial map would miss",
+    "fact": "In Canada’s reviewed 2023 federal party returns, 20 ordinary rows without a province accounted for 21.2% of the reported amount.",
+    "method": "Sum reviewed ordinary amounts coded UNKNOWN and divide by the full national sum. All these rows carry grouped labels. Keep the separate NA code out of the numerator.",
+    "question": "Roughly what share of reviewed 2023 ordinary federal party contribution dollars sat in rows with a blank province?",
+    "answer": "21%",
+    "options": [
+      "1%",
+      "8%",
+      "21%",
+      "52%"
+    ],
+    "evidence": [
+      {
+        "label": "Blank province",
+        "value": "$13,452,230.49"
+      },
+      {
+        "label": "All regions and codes",
+        "value": "$63,474,462.28"
+      },
+      {
+        "label": "Share",
+        "value": "21.2%"
+      }
+    ],
+    "record": "https://coolcode.ca/donationradar/#regions",
+    "source": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "2023 registered-party annual returns checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/donationradar/e2cb37ec30622b2741456325684c876afb54253b/data/current.json"
+  },
+  {
+    "id": "party-contributions-review",
+    "topic": "Federal party contributions",
+    "title": "How much did review change the national figure?",
+    "fact": "Canada’s reviewed 2023 federal party returns show $41,657.58 more in ordinary contributions than the submitted versions.",
+    "method": "Subtract the submitted ordinary total from the reviewed ordinary total across all regions. These versions cover the same year. The difference alone cannot identify individual corrections.",
+    "question": "How did Canada’s ordinary contribution total change between submitted and reviewed 2023 federal party returns?",
+    "answer": "Up about $42,000",
+    "options": [
+      "Up about $42,000",
+      "Down about $42,000",
+      "Up about $420,000",
+      "It stayed the same"
+    ],
+    "evidence": [
+      {
+        "label": "Submitted",
+        "value": "$63,432,804.70"
+      },
+      {
+        "label": "Reviewed",
+        "value": "$63,474,462.28"
+      },
+      {
+        "label": "Increase",
+        "value": "$41,657.58"
+      }
+    ],
+    "record": "https://coolcode.ca/donationradar/#review",
+    "source": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "2023 registered-party annual returns checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/donationradar/e2cb37ec30622b2741456325684c876afb54253b/data/current.json"
+  },
+  {
+    "id": "party-contributions-amounts",
+    "topic": "Federal party contributions",
+    "title": "How often does a row show less than $100?",
+    "fact": "Amounts below $100 appeared on 65.4% of ordinary rows in Canada’s reviewed 2023 federal party returns.",
+    "method": "Add the first two amount bands and divide by all reviewed ordinary rows. A grouped row counts once at its displayed amount. This cannot measure the percentage of donors giving less than $100.",
+    "question": "About what share of reviewed ordinary rows in Canada’s 2023 federal party returns showed less than $100?",
+    "answer": "Two in three",
+    "options": [
+      "One in ten",
+      "One in four",
+      "One in two",
+      "Two in three"
+    ],
+    "evidence": [
+      {
+        "label": "Below $100",
+        "value": "261,312 rows"
+      },
+      {
+        "label": "All displayed amounts",
+        "value": "399,318 rows"
+      },
+      {
+        "label": "Share of rows",
+        "value": "65.4%"
+      }
+    ],
+    "record": "https://coolcode.ca/donationradar/#amounts",
+    "source": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "2023 registered-party annual returns checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/donationradar/e2cb37ec30622b2741456325684c876afb54253b/data/current.json"
+  },
+  {
+    "id": "party-contributions-parties",
+    "topic": "Federal party contributions",
+    "title": "One party accounted for over half",
+    "fact": "The Conservative Party of Canada accounted for 55.5% of reviewed ordinary federal party contribution dollars in 2023.",
+    "method": "Group reviewed ordinary amounts by recipient party, including rows without a province. Divide the largest party total by the sum across all parties. Other revenue falls outside this comparison.",
+    "question": "Which federal party accounted for over half of reviewed ordinary contribution dollars in Canada in 2023?",
+    "answer": "Conservative Party of Canada",
+    "options": [
+      "Liberal Party of Canada",
+      "New Democratic Party",
+      "Conservative Party of Canada",
+      "Green Party of Canada"
+    ],
+    "evidence": [
+      {
+        "label": "Conservative Party of Canada",
+        "value": "$35,233,283.61"
+      },
+      {
+        "label": "Liberal Party of Canada",
+        "value": "$15,031,159.41"
+      },
+      {
+        "label": "All parties",
+        "value": "$63,474,462.28"
+      }
+    ],
+    "record": "https://coolcode.ca/donationradar/#parties",
+    "source": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "2023 registered-party annual returns checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/donationradar/e2cb37ec30622b2741456325684c876afb54253b/data/current.json"
+  },
+  {
+    "id": "party-contributions-west",
+    "topic": "Federal party contributions",
+    "title": "How close were B.C. and Alberta?",
+    "fact": "In reviewed 2023 returns, federal parties reported $750,255.54 more in ordinary contributions from B.C. than from Alberta.",
+    "method": "Group reviewed ordinary rows by contributor province and subtract Alberta from British Columbia. Leave unassigned amounts outside both totals. These are reported locations, so the comparison does not measure where parties spent the money.",
+    "question": "In the reviewed 2023 returns, how much more did federal parties report in ordinary contributions from B.C. than from Alberta?",
+    "answer": "$750,000",
+    "options": [
+      "$75,000",
+      "$750,000",
+      "$7.5 million",
+      "$15 million"
+    ],
+    "evidence": [
+      {
+        "label": "British Columbia",
+        "value": "$9,388,354.61"
+      },
+      {
+        "label": "Alberta",
+        "value": "$8,638,099.07"
+      },
+      {
+        "label": "Difference",
+        "value": "$750,255.54"
+      }
+    ],
+    "record": "https://coolcode.ca/donationradar/#regions",
+    "source": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "2023 registered-party annual returns checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/donationradar/e2cb37ec30622b2741456325684c876afb54253b/data/current.json"
+  },
+  {
+    "id": "party-contributions-directed",
+    "topic": "Federal party contributions",
+    "title": "A separate stream for leadership contestants",
+    "fact": "Canada’s reviewed 2023 federal party returns list 2,156 directed contribution rows totalling $515,376.01.",
+    "method": "Select reviewed records marked directed to leadership contestants. Sum their amounts and row counts separately from ordinary party contributions. A contributor may appear more than once.",
+    "question": "About how much did directed contributions total in reviewed Canadian federal party returns for 2023?",
+    "answer": "$515,000",
+    "options": [
+      "$515,000",
+      "$51,500",
+      "$5.15 million",
+      "$51.5 million"
+    ],
+    "evidence": [
+      {
+        "label": "Directed rows",
+        "value": "2,156"
+      },
+      {
+        "label": "Directed amount",
+        "value": "$515,376.01"
+      },
+      {
+        "label": "Ordinary amount, excluded",
+        "value": "$63,474,462.28"
+      }
+    ],
+    "record": "https://coolcode.ca/donationradar/#directed",
+    "source": "https://www.elections.ca/content.aspx?section=fin&dir=oda&document=index&lang=e",
+    "publisher": "Elections Canada",
+    "snapshot": "2023 registered-party annual returns checked December 4, 2026",
+    "input": "https://raw.githubusercontent.com/jsdyer/donationradar/e2cb37ec30622b2741456325684c876afb54253b/data/current.json"
+  }
+]

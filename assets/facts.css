@@ -133,3 +133,20 @@
 .copy-fact + span { font-size:.9rem; max-width:100% }
 .copy-fact + span input { max-width:100% }
 @media print { .copy-fact, .copy-fact + span, .recent-facts { display:none } }
+.reader-list { margin-bottom: 2rem; grid-template-columns: 1fr }
+.reader-question { border-bottom: 1px solid #bccbc1; padding: .4rem 0; }
+.reader-question summary { display: grid; grid-template-columns: 1rem minmax(9rem,26%) 1fr; align-items: center; gap: .6rem; list-style: none; cursor: pointer; color: var(--green); font-size: 1.14rem; line-height: 1.4; font-weight: 700; padding: .55rem .25rem }
+.reader-question summary::-webkit-details-marker { display: none }
+.reader-question summary::before { content: "▸" }
+.reader-question[open] summary::before { content: "▾" }
+.reader-label { display: inline-flex; align-items: center; gap: .55rem; font-size: .91rem; font-weight: 500; color: #31473e }
+.reader-label .finder-preview { flex: none; width: 30px; height: 30px }
+.reader-question[open] { background: #f0f4e9 }
+.reader-question p { margin: .3rem 1.85rem .8rem; max-width: 70ch }
+[data-fact-search="questions"] { width: min(100%,26rem) }
+[data-fact-search="questions"] input { width: 100% }
+@media(max-width: 800px){
+  .reader-question summary { display: block }
+  .reader-label { width: 88%; margin: 0 0 .55rem .5rem; vertical-align: middle }
+  .reader-question p { margin-inline: .25rem }
+}

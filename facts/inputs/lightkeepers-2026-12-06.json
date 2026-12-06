@@ -1,0 +1,27 @@
+{
+  "reviewed": "2026-12-06",
+  "overview": {
+    "url": "https://www.canada.ca/en/canadian-coast-guard/services/navigation/aids-navigation/lightstations.html",
+    "automated": "All lightstation lights",
+    "staffed_sites_as_listed_only": {"British Columbia": 27, "Newfoundland and Labrador": 23, "New Brunswick": 1},
+    "disused_sites_transferred_more_than": 100
+  },
+  "announcement": {
+    "url": "https://www.canada.ca/en/canadian-coast-guard/news/2024/07/canadian-coast-guard-to-cease-light-keeper-functions-at-carmanah-point-and-pachena-point-light-stations-due-to-safety-concerns.html",
+    "other_staffed_bc_sites_in_july_2024": 25
+  },
+  "briefing": {
+    "url": "https://www.dfo-mpo.gc.ca/transparency-transparence/briefing-breffage/2024/supplementary-estimates-b-budget-supplementaire-depenses-b-eng.html#E15",
+    "relocations_confirmed": ["Carmanah Point", "Pachena Point"],
+    "automatic_operation_since": 2003,
+    "move_year": 2024,
+    "keeper_example": "Local marine weather observations",
+    "other_work": "Radio watch when requested, grounds and minor upkeep",
+    "light_repairs": "Coast Guard technical staff"
+  },
+  "signals": {
+    "retrieved": "2026-12-05",
+    "pac-180": {"name": "Carmanah Point", "lit_seconds": 0.1, "dark_seconds": 4.9, "url": "https://notmar.gc.ca/publications/list-lights/pac/pac180-en.php"},
+    "atl-487": {"name": "Peggy’s Point", "lit_seconds": 1.5, "dark_seconds": 3.5, "url": "https://notmar.gc.ca/publications/list-lights/atl/atl327-en.php"}
+  }
+}
