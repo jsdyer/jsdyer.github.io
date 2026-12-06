@@ -516,3 +516,13 @@ It displays the original time. A mismatch, unavailable comparison or earlier
 UTC date leaves verification limited. Stale data and failed runs still need
 attention. This check compares status documents and does not re-download the
 entire dataset. It runs only in the GitHub observer. No VPS install is needed.
+
+### GitHub observation limits
+
+Each hourly pass reads current workflow state and run history. For an unchanged
+completed latest attempt it can reuse the reviewed step results from the last
+report. A new attempt, changed step names or a manual fresh pass reads the jobs
+again. If GitHub limits the shared API client, the observation job stops before
+publication. The last saved report keeps its original time. The job log gives
+the retry time and the next scheduled run checks again. A limit from an
+individual public data source remains local to that source.

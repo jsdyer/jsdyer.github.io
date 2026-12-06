@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import sys
+from threading import Event
 from urllib.parse import quote, urlencode
 
 import watchdog as wd
@@ -66,6 +67,38 @@ def run_record(run, repo):
             'url': f"https://github.com/{repo}/actions/runs/{run['id']}"}
 
 
+class ReportHTTP:
+    """Stop the whole observation on a shared GitHub limit, before replacing the report."""
+    def __init__(self, client, stopped):
+        self.client, self.stopped = client, stopped
+
+    def request(self, method, path, **kwargs):
+        if self.stopped.is_set():
+            raise RuntimeError('GitHub observation stopped. Keeping the previous dated report.')
+        try:
+            return self.client.request(method, path, **kwargs)
+        except wd.SafeError as exc:
+            if exc.kind != 'rate_limited' or kwargs.get('public'):
+                raise
+            self.stopped.set()
+            retry = wd.stamp(exc.retry_at) if exc.retry_at else 'the next scheduled check'
+            print(f'::error::GitHub limited workflow reads. Keeping the previous dated report. Retry after {retry}.', flush=True)
+            raise RuntimeError('Incomplete observation due to GitHub API limit') from exc
+
+
+def previous_steps(previous, candidate, names, save_step):
+    """Reuse only the same completed attempt and the same reviewed step names."""
+    execution = (previous or {}).get('execution', {})
+    evidence = execution.get('latest_step_check') or {}
+    if (not candidate or candidate['status'] != 'completed' or execution.get('latest') != candidate
+            or evidence.get('status') not in ('success', 'skipped', 'failure', 'partial')
+            or evidence.get('missing_steps') or evidence.get('error')
+            or sorted(step['name'] for step in evidence.get('steps', [])) != sorted(names)
+            or evidence.get('save_step') != save_step):
+        return None
+    return copy.deepcopy(evidence)
+
+
 class PublicDocuments:
     """One target's public responses, reused for timestamp and count reads."""
     def __init__(self, http):
@@ -104,6 +137,7 @@ def collection_check(http, repo, run, names, save_step=None):
             status = 'unavailable'
         result = {'status': status, 'steps': [{'name': s['name'], 'conclusion': s.get('conclusion')} for s in steps]}
         if save_step:
+            result['save_step'] = save_step
             saves = [step.get('conclusion') for job in jobs['jobs'] for step in (job.get('steps') or [])
                      if step.get('name') == save_step]
             result['save_passed'] = saves == ['success']
@@ -306,7 +340,10 @@ def observe(target, tools, now, http, previous=None, fresh=False):
             # bounded run history, not just the latest run and latest dispatch.
             for index, source_run in enumerate(runs):
                 candidate = run_record(source_run, repo)
-                evidence = collection_check(http, repo, candidate, names, daily and daily[1])
+                save_step = daily and daily[1]
+                evidence = None if fresh or index else previous_steps(previous, candidate, names, save_step)
+                if evidence is None:
+                    evidence = collection_check(http, repo, candidate, names, save_step)
                 if index == 0:
                     latest_evidence = evidence
                 if evidence.get('error'):
@@ -570,13 +607,16 @@ def main():
     tools = json.loads((ROOT / 'data/tools.json').read_text())
     previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else None
     old = {(r['repo'], r['workflow']): r for r in (previous or {}).get('rows', [])}
+    stopped = Event()
     def check(target):
         matched = [t for t in tools if t['source'].rstrip('/') == 'https://github.com/' + target['repo']]
-        result = observe(target, matched, dt.datetime.now(wd.UTC), wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), old.get((target['repo'], str(target['workflow']))), fresh=args.fresh)
+        result = observe(target, matched, dt.datetime.now(wd.UTC), ReportHTTP(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), stopped), old.get((target['repo'], str(target['workflow']))), fresh=args.fresh)
         print(target['repo'], target['workflow'], result['status'], flush=True)
         return result
     with ThreadPoolExecutor(max_workers=4) as pool:
         rows = list(pool.map(check, config['targets']))
+    if stopped.is_set():
+        raise RuntimeError('Incomplete workflow observation. Previous report retained.')
     report = assemble(rows, dt.datetime.now(wd.UTC), previous, os.environ.get('GITHUB_RUN_ID'))
     report['read_mode'] = 'fresh' if args.fresh else 'cached_where_unchanged'
     wd.atomic_json(args.output, report)

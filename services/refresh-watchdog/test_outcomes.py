@@ -425,6 +425,36 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertTrue(row['execution']['due_unobserved'])
         self.assertNotEqual(row['status'],'checked')
 
+    def test_shared_api_limit_stops_report_but_public_limit_is_local(self):
+        from threading import Event
+        from unittest.mock import patch
+        from report_outcomes import ReportHTTP
+        class Limited:
+            def request(self, *args, **kwargs):
+                raise wd.SafeError('rate_limited', 429, NOW)
+        stop = Event()
+        client = ReportHTTP(Limited(), stop)
+        with self.assertRaises(wd.SafeError):
+            client.request('GET', 'https://coolcode.ca/example/', public=True)
+        self.assertFalse(stop.is_set())
+        with patch('builtins.print') as log, self.assertRaisesRegex(RuntimeError, 'Incomplete observation'):
+            observe(self.target(), TOOLS, NOW, client)
+        self.assertIn(wd.stamp(NOW), log.call_args.args[0])
+        self.assertTrue(stop.is_set())
+        with self.assertRaisesRegex(RuntimeError, 'stopped'):
+            client.request('GET', '/repos/jsdyer/example')
+
+    def test_completed_steps_reused_only_for_same_review_and_attempt(self):
+        from report_outcomes import previous_steps
+        target = self.target()
+        row = observe(target, [], NOW, StepEvidence(latest_step='success'))
+        latest = row['execution']['latest']
+        names = target['collection_steps']
+        self.assertEqual(previous_steps(row, latest, names, None)['status'], 'success')
+        self.assertIsNone(previous_steps(row, dict(latest, attempt=2), names, None))
+        self.assertIsNone(previous_steps(row, latest, names + ['Another source'], None))
+        self.assertIsNone(previous_steps(row, latest, names, 'Save verified capture'))
+
     def test_daily_edition_requires_matching_status_and_successful_save(self):
         target = self.target()
         target.update(repo='jsdyer/researchgrants', workflow='pages.yml')
