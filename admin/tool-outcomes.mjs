@@ -12,7 +12,7 @@ export function validateReport(data) {
     if (!/^jsdyer\/[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(row.repo) || !/^[\w.-]+\.ya?ml$/.test(row.workflow) || !Object.hasOwn(statuses, row.status) || !Object.hasOwn(outputs, row.output?.status) || !Array.isArray(row.output.checks) || !row.execution || !Array.isArray(row.counts) || !Array.isArray(row.titles) || !row.titles.every(x=>typeof x==='string') || !Array.isArray(row.reasons)) throw Error('The outcome report contains an invalid tool result.');
     for(const check of row.output.checks)if(typeof check.label!=='string'||typeof check.url!=='string'||(check.timestamp&&!Number.isFinite(Date.parse(check.timestamp))))throw Error('The outcome report contains invalid published evidence.');
     for(const count of row.counts)if(typeof count.label!=='string'||(!count.error&&(!Number.isSafeInteger(count.value)||count.value<0||typeof count.unit!=='string')))throw Error('The outcome report contains an invalid record count.');
-    for(const run of [row.execution.latest,row.execution.latest_refresh,row.execution.latest_collection,row.execution.unreadable_step_run])if(run&&(!Number.isSafeInteger(run.id)||run.id<1||!Number.isFinite(Date.parse(run.at))))throw Error('The outcome report contains an invalid workflow run.');
+    for(const run of [row.execution.latest,row.execution.latest_refresh,row.execution.latest_collection,row.execution.unreadable_step_run,row.execution.incomplete_due_check?.run])if(run&&(!Number.isSafeInteger(run.id)||run.id<1||!Number.isFinite(Date.parse(run.at))))throw Error('The outcome report contains an invalid workflow run.');
     if (row.output.sources && (!Array.isArray(row.output.sources) || row.output.sources.length > 50 || !row.output.sources.every(x => typeof x.name === 'string' && ['ok','failed'].includes(x.status) && typeof x.detail === 'string'))) throw Error('The outcome report contains invalid source results.');
     const key = row.repo + '/' + row.workflow;
     if (keys.has(key)) throw Error('The outcome report repeats a workflow.');
@@ -30,7 +30,13 @@ export function reportAge(report, now=Date.now()) {
 // useful data. Keep these rows below confirmed failures in the review queue.
 export function lateOnly(row) {
   return row.status==='attention' && row.output?.status==='recent' && row.execution?.due_unobserved===true &&
+    !refreshAfterDue(row.execution) &&
     row.reasons?.length===1 && row.reasons[0].startsWith('No scheduled/manual run observed');
+}
+
+function refreshAfterDue(execution) {
+  // Older saved reports used the same flag for missing runs and missing steps.
+  return execution.refresh_since_due ?? (Date.parse(execution.latest_refresh?.at) >= Date.parse(execution.due_at));
 }
 
 export function matchingOutcomes(rows, filter, query) {
@@ -108,8 +114,31 @@ export function renderOutcome(row) {
   if(unreadable && unreadable.id!==row.execution.latest?.id && unreadable.id!==row.execution.latest_refresh?.id)addRun(extra,'Run with unreadable check steps',unreadable,row.repo);
   if(row.observed_at)extra.append(node('p','Workflow checked '+time(row.observed_at)));
   if(extra.children.length>1)execution.append(extra);
-  if (row.execution.due_unobserved) execution.append(node('p','No '+(row.output.status==='not_configured'?'':'scheduled/manual ')+'run observed after due time ' + time(row.execution.due_at)));
+  const incomplete=row.execution.incomplete_due_check;
+  if (incomplete?.run) {
+    if(incomplete.run.id!==row.execution.latest?.id)addRun(execution,'Run with incomplete evidence',incomplete.run,row.repo);
+    execution.append(node('p','Scheduled check · '+time(row.execution.due_at)));
+    if(row.status==='attention' && incomplete.missing_steps?.length)
+      execution.append(node('p','Steps missing from that run · '+incomplete.missing_steps.join(', ')));
+  } else if (row.execution.due_unobserved) {
+    const label=refreshAfterDue(row.execution) ? 'Collection unconfirmed since ' :
+      'No '+(row.output.status==='not_configured'?'':'scheduled/manual ')+'run observed since ';
+    execution.append(node('p',label + time(row.execution.due_at)));
+  }
   const output=node('td'); output.append(node('strong',outputs[row.output.status]));
+  const alerts = [];
+  for (const check of row.output.checks) {
+    if (check.status === 'stale') {
+      const date = check.precision === 'date' ? check.timestamp?.slice(0,10) : check.timestamp;
+      alerts.push(check.label+' · Last checked '+time(date));
+    } else if (check.status === 'error' || check.status === 'future_timestamp') {
+      alerts.push(check.label+' · '+readable(check.error || check.status));
+    }
+  }
+  if (row.repo === 'jsdyer/abusepulse' && row.execution.latest?.conclusion === 'failure') {
+    const checked = row.output.checks.find(check => check.status === 'fresh' && check.timestamp);
+    if (checked) alerts.push('The published CRTC check is dated '+checked.timestamp.slice(0,10)+'. The latest GitHub workflow failed.');
+  }
   if (row.output.note) output.append(node('p',row.output.note));
   for (const check of row.output.checks) {
     const p=node('p'); const url=evidenceURL(check.url);
@@ -146,9 +175,14 @@ export function renderOutcome(row) {
     evidence.append(node('summary','Dates, counts and evidence'),...Array.from(output.children).slice(1));
     output.append(evidence);
   }
+  // Keep the specific overdue source visible even when the full evidence is closed.
+  for (const alert of alerts.reverse()) output.firstElementChild.after(node('p',alert));
   const result=node('td'); result.append(node('strong',statuses[row.status]));
   if(lateOnly(row)) result.append(node('p','Run overdue. The published check is still within its expected age. Next look for a delayed run or watchdog retry.'));
-  else for (const reason of row.reasons) result.append(node('p',reason));
+  else for (const reason of row.reasons) {
+    const legacy=reason.startsWith('No scheduled/manual run observed') && refreshAfterDue(row.execution);
+    result.append(node('p',legacy ? 'A run was recorded. Open Run details to check which collection steps could be verified.' : reason));
+  }
   for(const check of row.output.port_coverage?.targeted || []) {
     result.append(node('p',check.area+' · Schedule verified separately '+time(check.checked_at)+'. The latest collection kept that copy.'));
   }
@@ -161,6 +195,7 @@ export function renderOutcome(row) {
       if(direct && row.repo==='jsdyer/waitatlas')note.append(' An independent download matched the saved file on '+time(direct)+'.');
       else if(direct && direct!==check.checked_at)note.append(' Independent check '+time(direct)+'.');
       if(check.indexed_review_at)note.append(' Manual review of indexed copies · '+time(check.indexed_review_at)+'. The full check date stays unchanged.');
+      if(check.partial_review_at)note.append(' Partial review · '+time(check.partial_review_at)+'. The full check date stays unchanged.');
       result.append(note);
     }
   }

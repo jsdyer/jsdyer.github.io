@@ -25,6 +25,33 @@ class HTTP:
         return {'state':'active'}
 
 class OutcomeTests(unittest.TestCase):
+    def test_regulator_partial_refresh_names_earlier_registers_and_detects_recovery(self):
+        class Registers(HTTP):
+            failed = ['mgcb', 'acma']
+            notices = ['private diagnostic']
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if kwargs.get('public'):
+                    result.update(failed_sources=self.failed, source_checks={'mgcb':self.stamp},
+                                  independent_checks={'mgcb':dict(kind='partial',checked_at='2026-11-24T11:55:00Z')},
+                                  failed_notice_indexes=self.notices, failed_warning_lists=[])
+                return result
+        target = dict(TARGET, repo='jsdyer/gamblingregulatorwatch')
+        http = Registers()
+        row = observe(target, [], NOW, http)
+        self.assertEqual(row['status'], 'attention')
+        self.assertEqual(row['output']['retained_checks'], [dict(area='Michigan', checked_at=http.stamp,
+                                                                partial_review_at='2026-11-24T11:55:00Z')])
+        self.assertEqual([s['name'] for s in row['output']['sources']], ['Australia', 'Notice indexes'])
+        self.assertNotIn('private diagnostic', str(row))
+        http.failed = http.notices = []
+        current = observe(target, [], NOW, http, row)
+        self.assertEqual(current['status'], 'checked')
+        self.assertFalse(current['output']['retained_checks'])
+        http.failed = None
+        self.assertTrue(observe(target, [], NOW, http, current)['output']['source_status_error'])
+
+
     def test_failed_collector_and_recent_snapshot_are_both_visible(self):
         row=observe(TARGET,TOOLS,NOW,HTTP(result='failure'))
         self.assertEqual(row['execution']['latest_refresh']['conclusion'],'failure')
@@ -423,7 +450,36 @@ class ReviewedOutcomeTests(unittest.TestCase):
     def test_skipped_manual_build_does_not_satisfy_collection_schedule(self):
         row=observe(self.target(),TOOLS,NOW,StepEvidence(latest_step='skipped',refresh_step='skipped'))
         self.assertTrue(row['execution']['due_unobserved'])
-        self.assertNotEqual(row['status'],'checked')
+        self.assertEqual(row['status'],'attention')
+        self.assertIn('A workflow ran',row['reasons'][0])
+
+    def test_new_step_names_limit_verification_without_claiming_a_missed_run(self):
+        target = self.target()
+        target['collection_steps'].append('Check Toronto')
+        class EarlierWorkflow(HTTP):
+            def request(self, method, path, **kwargs):
+                result = super().request(method, path, **kwargs)
+                if '/jobs?' in path:
+                    return {'jobs':[{'steps':[{'name':'Download source', 'conclusion':'success'}]}]}
+                return result
+        row = observe(target, TOOLS, NOW, EarlierWorkflow())
+        self.assertEqual(row['status'], 'limited')
+        self.assertFalse(row['execution']['due_unobserved'])
+        self.assertIsNone(row['execution']['latest_collection'])
+        self.assertIn('Check Toronto', row['reasons'][0])
+        later = observe(target, TOOLS, NOW + dt.timedelta(hours=1), EarlierWorkflow())
+        self.assertTrue(later['execution']['due_unobserved'])
+        self.assertNotIn('incomplete_due_check', later['execution'])
+        stale = observe(target, TOOLS, NOW, EarlierWorkflow(stamp='2026-11-20T10:00:00Z'))
+        self.assertEqual(stale['status'], 'attention')
+        self.assertIn('Published check stale', stale['reasons'])
+        missing = observe(target, TOOLS, NOW, StepEvidence(refresh_step='success'))
+        self.assertEqual(missing['status'], 'limited')
+        self.assertEqual(missing['execution']['incomplete_due_check']['run']['id'], 42)
+        self.assertIn('Check Toronto', missing['reasons'][0])
+        failed = observe(target, TOOLS, NOW, StepEvidence(refresh_step='failure'))
+        self.assertEqual(failed['status'], 'attention')
+        self.assertEqual(failed['execution']['collection_result'], 'failure')
 
     def test_shared_api_limit_stops_report_but_public_limit_is_local(self):
         from threading import Event
@@ -463,6 +519,7 @@ class ReviewedOutcomeTests(unittest.TestCase):
 
         class Daily(StepEvidence):
             save = 'success'
+            save_name = 'Save verified capture'
             mismatch = False
 
             def request(self, method, path, **kwargs):
@@ -472,7 +529,7 @@ class ReviewedOutcomeTests(unittest.TestCase):
                     return dict(encoding='base64', content=base64.b64encode(data).decode())
                 value = super().request(method, path, **kwargs)
                 if '/jobs?' in path:
-                    value['jobs'][0]['steps'].append(dict(name='Save verified capture', conclusion=self.save))
+                    value['jobs'][0]['steps'].append(dict(name=self.save_name, conclusion=self.save))
                 return value
 
         http = Daily(latest_step='success', stamp='2026-11-24T08:00:00Z')
@@ -486,7 +543,16 @@ class ReviewedOutcomeTests(unittest.TestCase):
         ballot['repo'] = 'jsdyer/ballothistory'
         ballot['freshness'][0]['url'] = 'https://coolcode.ca/ballothistory/data/index.json'
         self.assertEqual(observe(ballot, [], NOW, http)['status'], 'checked')
+        burst = copy.deepcopy(target)
+        burst['repo'] = 'jsdyer/burstboard'
+        burst['freshness'][0]['url'] = 'https://coolcode.ca/burstboard/data/status.json'
+        self.assertEqual(observe(burst, [], NOW, http)['status'], 'limited')
+        http.save_name = 'Save verified catalogue check'
+        self.assertEqual(observe(burst, [], NOW, http)['output']['run_alignment'], 'same_day_edition')
+        self.assertEqual(http.assert_path, '/repos/jsdyer/burstboard/contents/web/data/status.json?ref=main')
         http.mismatch = True
+        self.assertEqual(observe(burst, [], NOW, http)['status'], 'limited')
+        http.save_name = 'Save verified capture'
         self.assertEqual(observe(ballot, [], NOW, http)['status'], 'limited')
         self.assertEqual(observe(target, [], NOW, http, previous=row)['status'], 'limited')
         http.mismatch = False

@@ -117,6 +117,25 @@ The report keeps partial runs under **Limited verification** unless there
 is a stronger warning. For a missing step, compare the workflow revision
 used by that run with the current step names before retrying.
 
+When GitHub records a scheduled or manual run after the due time but the run
+lacks a current step name, the report shows **Limited verification** and links
+to that run. This also works when a later push only rebuilt the site. A run that
+explicitly skipped all collection steps still needs attention. A later deployment
+retry cannot change the date of an earlier collection.
+
+Burst Board keeps the first check time for a CHIME release on each UTC day.
+The report accepts that earlier time only after a successful collection, save
+and workflow, with a fresh published status that matches the repository copy.
+
+BankRate Lab runs on weekdays. The published snapshot has a 74-hour limit
+to cover Friday through Monday's two-hour grace period. The separate missed-run
+check still follows every weekday deadline. An older snapshot after a successful
+run can still trigger a verification warning.
+
+Gambling Regulator Watch lists the registers that kept earlier records and
+their last successful dates. Missing register dates, incomplete notice indexes
+and failed warning lists remain visible even if the site build succeeded.
+
 For Port Window the timestamp belongs to the oldest available schedule.
 **Dates, counts and evidence** groups the ports by status. An earlier
 schedule retained after a failed collection needs attention. A schedule

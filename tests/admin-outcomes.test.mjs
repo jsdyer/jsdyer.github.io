@@ -3,6 +3,14 @@ import assert from 'node:assert/strict';
 import {validateReport,matchingOutcomes,reportAge,snapshotDescription,requestOutcomeCheck,includesFreshCheck,loadOutcomeReport} from '../admin/tool-outcomes.mjs';
 const row={repo:'jsdyer/example',workflow:'refresh.yml',titles:['Example'],status:'attention',execution:{latest:{id:42,at:'2026-11-24T11:00:00Z',conclusion:'failure'}},output:{status:'recent',checks:[]},counts:[],reasons:[]};
 const report={version:1,checked_at:'2026-11-24T12:00:00Z',rows:[row]};
+test('older reports with a recorded refresh since the due time stay out of the late-only filter',()=>{
+  const entry={...row,reasons:['No scheduled/manual run observed for the latest due time'],
+    execution:{due_at:'2026-11-24T10:00:00Z',due_unobserved:true,latest_refresh:row.execution.latest}};
+  assert.deepEqual(matchingOutcomes([entry],'late',''),[]);
+  assert.deepEqual(matchingOutcomes([entry],'issues',''),[entry]);
+  entry.execution.due_at='2026-11-24T12:00:00Z';
+  assert.deepEqual(matchingOutcomes([entry],'late',''),[entry]);
+});
 test('workflow failure with current publication remains in attention filter',()=>{
   assert.equal(validateReport(report),report);
   assert.deepEqual(matchingOutcomes([row],'attention','Example'),[row]);

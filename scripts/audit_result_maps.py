@@ -38,6 +38,16 @@ def result_urls(xml, prefix, additional_paths=(), use_cases=()):
                for scope in scopes):
             has_result = True
         elif url not in registered:
+            # Give maintainers a specific registry lead only for a valid sibling
+            # directory. Foreign, malformed and unregistered URLs still fail.
+            relative = url.removeprefix(project_root)
+            folder = relative.partition("/")[0] + "/"
+            if (url.startswith(project_root) and project_root + folder not in scopes
+                    and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*/", folder)
+                    and re.fullmatch(rf"(?:{RESULT_SEGMENT}/)+", relative)):
+                raise ValueError(f"Unexpected URL in result sitemap: {url}. Verify {folder} and, "
+                                 "if it is a published result directory, register it in "
+                                 "data/tools.json under result_directory.additional_paths.")
             raise ValueError(f"Unexpected URL in result sitemap: {url}")
     if not has_result:
         raise ValueError("Result sitemap contains no result pages under a configured directory")

@@ -162,6 +162,8 @@ class SearchFilesTests(unittest.TestCase):
 
         jurisdiction = "https://coolcode.ca/parks/jurisdictions/malta/"
         self.assertEqual(result_urls(document(jurisdiction), prefix, ["jurisdictions/"]), sorted([prefix, jurisdiction]))
+        with self.assertRaisesRegex(ValueError, r"Verify jurisdictions/.*additional_paths"):
+            result_urls(document(jurisdiction), prefix)
         landing = jurisdiction.removesuffix("malta/")
         with_landing = document(jurisdiction).replace("</urlset>", f"<url><loc>{landing}</loc></url></urlset>")
         self.assertEqual(result_urls(with_landing, prefix, ["jurisdictions/"]), sorted([prefix, jurisdiction, landing]))

@@ -137,10 +137,13 @@ def check_outcomes(browser, base, screenshots):
         care['output'].update(status='stale',retained_checks=[
             dict(area='Yukon',checked_at=at,independent_checked_at=at),
             dict(area='Nunavut',checked_at='2026-11-20T10:00:00Z',indexed_review_at=at)])
+        care['output']['checks']=[dict(label='Oldest automated child-care source check',status='stale',
+            timestamp='2026-11-20T10:00:00Z',precision='timestamp',url='https://coolcode.ca/carecompass/data/status.json')]
         report['rows'].append(care)
         page.get_by_role('button',name='Load saved report').click()
         page.get_by_label('Find tool outcome').fill('Care Compass')
         expect(page.locator('#outcomes-body')).to_contain_text('Published check is overdue')
+        expect(page.get_by_text('Oldest automated child-care source check · Last checked 2026-11-20 10:00:00 UTC',exact=True)).to_be_visible()
         expect(page.locator('#outcomes-body')).to_contain_text('Yukon · Independent full check 2026-11-25 12:00:00 UTC')
         expect(page.locator('#outcomes-body')).to_contain_text('Nunavut · Last full check 2026-11-20 10:00:00 UTC')
         expect(page.locator('#outcomes-body')).to_contain_text('Manual review of indexed copies · 2026-11-25 12:00:00 UTC')

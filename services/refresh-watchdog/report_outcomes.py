@@ -27,9 +27,10 @@ FAILED = {'failure', 'timed_out', 'cancelled', 'action_required', 'startup_failu
 
 
 # These collectors keep the first timestamp when a repeat check on the same
-# UTC day produces identical records. Scope the exception to the reviewed file.
+# UTC day keeps the same edition. Scope the exception to the reviewed file.
 DAILY_EDITION = {
     ('jsdyer/ballothistory', 'pages.yml'): ('data/index.json', 'Save verified capture'),
+    ('jsdyer/burstboard', 'pages.yml'): ('data/status.json', 'Save verified catalogue check'),
     ('jsdyer/consultationwatch', 'pages.yml'): ('data/index.json', 'Save verified capture'),
     ('jsdyer/researchgrants', 'pages.yml'): ('data/index.json', 'Save verified capture'),
     ('jsdyer/gridpulse', 'refresh-feature.yml'): ('monthly-generation/status.json', 'Publish checked records'),
@@ -181,6 +182,45 @@ def port_coverage(document, now):
     return coverage
 
 
+def regulator_coverage(doc, now):
+    """A successful publication can retain individual registers or notice feeds."""
+    names = dict(aglc='Alberta', agco='Ontario', kahnawake='Kahnawà:ke', tobique='Tobique',
+                 mgcb='Michigan', ngc='Nevada', njccc='New Jersey', ksa='Netherlands',
+                 ukgc='Great Britain', acma='Australia', mga='Malta', cga='Curaçao')
+    fields = ('failed_sources', 'failed_notice_indexes', 'failed_warning_lists')
+    if any(not isinstance(doc[k], list) for k in fields) or not isinstance(doc['source_checks'], dict):
+        raise ValueError('Invalid regulator coverage')
+    kept, dates, issues = [], [], []
+    for key in doc['failed_sources']:
+        if not isinstance(key, str) or not re.fullmatch(r'[a-z0-9_-]{1,40}', key):
+            raise ValueError('Invalid regulator identifier')
+        area = names.get(key, key.upper())
+        value = doc['source_checks'].get(key)
+        if value is None:
+            issues.append(dict(name=area, status='failed', detail='No verified register date available'))
+            continue
+        checked = wd.timestamp(value)
+        if checked > now + dt.timedelta(minutes=5):
+            raise ValueError('Future regulator check')
+        kept.append(area)
+        item = dict(area=area, checked_at=wd.stamp(checked))
+        reviews = doc.get('independent_checks', {})
+        if not isinstance(reviews, dict):
+            raise ValueError('Invalid independent checks')
+        review = reviews.get(key)
+        if isinstance(review, dict) and review.get('kind') == 'partial':
+            reviewed = wd.timestamp(review['checked_at'])
+            if reviewed > now + dt.timedelta(minutes=5):
+                raise ValueError('Future regulator review')
+            if reviewed >= checked:
+                item['partial_review_at'] = wd.stamp(reviewed)
+        dates.append(item)
+    for field, label in [('failed_notice_indexes', 'Notice indexes'), ('failed_warning_lists', 'Warning lists')]:
+        if doc[field]:
+            issues.append(dict(name=label, status='failed', detail='Latest collection was incomplete'))
+    return dict(retained_areas=kept, retained_checks=dates, sources=issues)
+
+
 def retained_checks(document, areas, now):
     """Keep full checks distinct from reviews of indexed copies. Omit diagnostics."""
     retained = document['retained_sources']
@@ -218,7 +258,10 @@ def classify(row):
     if execution.get('error'):
         issues.append('Workflow results could not be read')
     if execution.get('due_unobserved'):
-        issues.append('No ' + ('scheduled/manual ' if row['output']['status'] != 'not_configured' else '') + 'run observed for the latest due time')
+        if execution.get('refresh_since_due'):
+            issues.append('A workflow ran, but no new collection was confirmed for this scheduled check. Review skipped steps and retries.')
+        else:
+            issues.append('No ' + ('scheduled/manual ' if row['output']['status'] != 'not_configured' else '') + 'run observed for the latest due time')
     latest = execution.get('latest')
     refresh = execution.get('latest_collection', execution.get('latest_refresh'))
     collection_result = execution.get('collection_result')
@@ -265,14 +308,14 @@ def classify(row):
         return 'limited', [f"Could not verify the check steps for run {unreadable['id']}: " + execution['step_read_error'].replace('_', ' ')]
     if output['status'] == 'not_configured':
         return 'workflow_only', ['This registered check does not publish a dataset; inspect its run for check details']
-    latest_check = execution.get('latest_step_check', {})
+    latest_check = execution.get('incomplete_due_check') or execution.get('latest_step_check', {})
     if execution.get('collection_unconfirmed') or latest_check.get('status') in ('unavailable', 'partial'):
         if latest_check.get('missing_steps'):
-            return 'limited', ['No matching step in the latest run for ' + ', '.join(latest_check['missing_steps']) +
-                               '. Check whether the workflow has run since those steps were added or renamed.']
+            return 'limited', ['The workflow ran. GitHub has no matching step for ' + ', '.join(latest_check['missing_steps']) +
+                               ' in that run. It may predate a new or renamed step. Check the next collection.']
         if latest_check.get('status') == 'partial':
             skipped = [s['name'] for s in latest_check['steps'] if s['conclusion'] == 'skipped']
-            reason = 'The latest run skipped ' + ', '.join(skipped) + '. The other reviewed steps passed.'
+            reason = 'The workflow skipped ' + ', '.join(skipped) + '. The other reviewed steps passed.'
             if collection_result == 'success' and refresh:
                 day = wd.timestamp(refresh['at']).strftime('%Y-%m-%d')
                 reason += f' All reviewed steps passed together in the {day} UTC run.'
@@ -336,6 +379,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
         if names:
             collection, collection_result = None, None
             latest_evidence = {'status': 'unavailable'}
+            incomplete = None
             # A README/build push can follow a failed collector push. Inspect the
             # bounded run history, not just the latest run and latest dispatch.
             for index, source_run in enumerate(runs):
@@ -352,6 +396,13 @@ def observe(target, tools, now, http, previous=None, fresh=False):
                     row['execution']['unreadable_step_run'] = candidate
                     row['execution']['step_read_error'] = evidence['error']
                     break
+                # A scheduled run can predate newly added step names. Its
+                # existence is certain even when its collection is unverified.
+                # Keep this evidence across later build-only pushes.
+                if (not incomplete and source_run.get('event') in wd.REFRESH_EVENTS
+                        and wd.timestamp(source_run['created_at']) >= due
+                        and evidence['status'] in ('unavailable', 'partial')):
+                    incomplete = dict(evidence, run=candidate)
                 if evidence['status'] in ('success', 'failure'):
                     collection, collection_result = candidate, evidence['status']
                     if daily:
@@ -372,7 +423,12 @@ def observe(target, tools, now, http, previous=None, fresh=False):
                                   and wd.timestamp(r['created_at']) >= due for r in runs)
             unreadable = row['execution'].get('unreadable_step_run')
             unknown_attempt = unreadable and wd.timestamp(unreadable['at']) >= due
-            row['execution']['due_unobserved'] = schedule_due and not (observed_attempt or pending_refresh or unknown_attempt)
+            unresolved = schedule_due and not (observed_attempt or pending_refresh or unknown_attempt)
+            if unresolved and incomplete:
+                row['execution']['incomplete_due_check'] = incomplete
+            row['execution']['due_unobserved'] = unresolved and not incomplete
+            if row['execution']['due_unobserved']:
+                row['execution']['refresh_since_due'] = any(wd.timestamp(r['created_at']) >= due for r in refreshes)
         if latest and latest.get('conclusion') in FAILED:
             try:
                 jobs = http.request('GET', f"/repos/{repo}/actions/runs/{latest['id']}/jobs?filter=latest&per_page=100")
@@ -393,7 +449,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    reread = fresh or bool(daily) or repo in ('jsdyer/portwindow', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
+    reread = fresh or bool(daily) or repo in ('jsdyer/portwindow', 'jsdyer/gamblingregulatorwatch', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
     checks = wd.freshness_checks(target, documents, now, cadence, cache=row['probe_cache'], refresh_marker=marker, due=row['execution']['due_at'])
     for result, probe in zip(checks, probes):
@@ -402,6 +458,11 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     status = ('not_configured' if not checks else 'invalid' if 'future_timestamp' in states
               else 'unavailable' if 'error' in states else 'stale' if 'stale' in states else 'recent')
     row['output'] = {'status': status, 'checks': checks}
+    if repo == 'jsdyer/gamblingregulatorwatch' and checks:
+        try:
+            row['output'].update(regulator_coverage(documents.documents[probes[0]['url']], now))
+        except (KeyError, TypeError, ValueError, OverflowError):
+            row['output']['source_status_error'] = True
     if repo == 'jsdyer/portwindow' and checks:
         try:
             row['output']['port_coverage'] = port_coverage(documents.documents['https://coolcode.ca/portwindow/data/status.json'], now)

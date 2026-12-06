@@ -439,7 +439,8 @@
             "built"
           ],
           "precision": "timestamp",
-          "label": "Source snapshot generated"
+          "label": "Bank rate snapshot (weekdays, with the weekend gap allowed)",
+          "max_age_seconds": 266400
         }
       ]
     },

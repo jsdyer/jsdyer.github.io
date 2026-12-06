@@ -39,6 +39,20 @@ class Fake:
     def writes(self):return [c for c in self.calls if c[0]!='GET']
 
 class Decisions(unittest.TestCase):
+    def test_bankrates_allows_friday_to_monday_but_still_detects_a_missed_run(self):
+        registry=json.loads(Path(__file__).with_name('targets.json').read_text())
+        target=next(t for t in registry['targets'] if t['repo']=='jsdyer/bankrates' and t['workflow']=='pages.yml')
+        cfg={'version':1,'targets':[target]}
+        friday=completed(created='2026-12-04T12:23:00Z')
+        snapshot={'built':'2026-12-04T12:24:00Z'}
+        def status(at,run=friday):
+            return w.run(cfg,{},Fake(runs=[run],public=snapshot),w.timestamp(at),True)['targets'][0]['status']
+        self.assertEqual(status('2026-12-06T23:07:00Z'),'current')
+        self.assertEqual(status('2026-12-07T14:22:59Z'),'current')
+        self.assertEqual(status('2026-12-07T14:23:01Z'),'dispatch_requested')
+        monday=completed(created='2026-12-07T14:24:00Z')
+        self.assertEqual(status('2026-12-07T14:25:00Z',monday),'published_stale')
+
     def test_prefixdiary_date_only_snapshot_survives_its_scheduled_weekend_gap(self):
         registry=json.loads(Path(__file__).with_name('targets.json').read_text())
         target=next(t for t in registry['targets'] if t['repo']=='jsdyer/prefixdiary' and t['workflow']=='refresh.yml')
