@@ -43,6 +43,11 @@ Path(f"assets/visual-data-tools/{project}.webp").write_bytes(base64.b64decode(sh
 ```
 
 Check the 720 × 450 output at card size, verify the linked controls and update the alternative text if the example changes. Preserve the original data, labels and colours.
+
+## TorIX traffic records
+
+Open the `torix-ratios` gallery link in Chromium at 1200 × 1000 CSS pixels and device scale 1. Wait for fonts and the December 1, 2026 snapshot. Keep the half-speed scenario visible and the matching-date filter off. Use the WebP example above at quality 91. Centre a 1048 × 655 crop horizontally on `.ratio-console`, starting at its top edge. Check the legend, both percentages and the missing rate count.
+
 ## Reproduce the six chart previews
 
 Use Chromium with a fresh profile, a 900 CSS pixel viewport height, device scale factor 1.5 and the widths below. Open the gallery card URL, wait for the underlying data and fonts, and leave controls at the linked settings. No data, styling or chart labels were added. The originals used the local project builds listed below, with their files served at the public paths. The same URLs also work on the deployed site. Data and labels can change between editions.

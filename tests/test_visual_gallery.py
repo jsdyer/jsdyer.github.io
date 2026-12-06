@@ -74,6 +74,9 @@ class GalleryTests(unittest.TestCase):
             self.assertEqual(len(items), listing['numberOfItems'])
             self.assertEqual(len(items), html.count('class="instrument"'))
             self.assertEqual([i['item']['image'] for i in items], info['images'])
+            torix = gallery.ORIGIN+'/ix-ledger/?exchange=24&from=2018-11-01&to=2026-12-01&half=1#ratios'
+            self.assertIn((torix, gallery.ORIGIN+'/assets/visual-data-tools/torix-ratios.webp'),
+                          [(i['item']['url'], i['item']['image']) for i in items])
             ns = dict(s='http://www.sitemaps.org/schemas/sitemap/0.9',
                       i='http://www.google.com/schemas/sitemap-image/1.1')
             tree = ET.parse(stage/'sitemap-pages.xml')

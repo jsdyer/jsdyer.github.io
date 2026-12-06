@@ -125,6 +125,18 @@
       "kind": "compare"
     },
     {
+      "id": "torix-ratios",
+      "group": "internet",
+      "href": "/ix-ledger/?exchange=24&from=2018-11-01&to=2026-12-01&half=1#ratios",
+      "project": "IX Ledger · Toronto",
+      "title": "Did Toronto’s traffic record keep pace with listed port speeds?",
+      "description": "Pick a PeeringDB snapshot to compare the standing TorIX traffic record with the sum of reported port speeds. Try the dashed line to see what changes if you count half that speed. The record can predate the snapshot, so neither percentage measures daily utilization.",
+      "action": "Compare TorIX snapshots",
+      "alt": "On December 1, 2026, the standing TorIX record of 2,654 Gbps was 16.5% of the 16,086 Gbps in known port speeds. The hypothetical half-speed line reaches 33.0%. Three port rates were missing.",
+      "image": "torix-ratios.webp",
+      "kind": "time"
+    },
+    {
       "id": "firefootprints",
       "group": "maps",
       "href": "/firefootprints/?first=halifax-ns&second=upper-tantallon-ns&radius=25&when=2023#compare",

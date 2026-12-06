@@ -9679,7 +9679,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The four exchanges at the top have the most distinct listed ASNs on the later date. Select one to load it with your dates. Clear network filters restores the full list and CSV for the current comparison. VANIX had 48 listed ASNs in the November 1, 2018 snapshot and 79 on November 18, 2026. Choose Connection changed to compare each network’s listed speeds and interface counts. Select the same group again to see everyone. Choose TorIX to compare its traffic record on your two dates. Move along the chart to find a record increase and inspect the network snapshots around that day. Zoom to record range makes small increases easier to see. Expand the exact port speeds below the cards for unrounded totals."
+      "note": "Choose an exchange and two dates. Select a band to see the networks that appeared, disappeared or changed connections. For TorIX, graph the standing traffic record as a share of listed port speeds. Select a dot to see when the record was set and how many speeds are missing. Filter to matching dates, try the half-speed scenario or download the calculations. The ratio cannot establish actual utilization."
     },
     "task_label": "Canadian Internet Exchange Network Comparison"
   },
