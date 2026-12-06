@@ -17,6 +17,30 @@
   },
   "cards": [
     {
+      "id": "metermath",
+      "group": "travel",
+      "kind": "compare",
+      "href": "/metermath/?city=halifax#across",
+      "image": "metermath.webp",
+      "project": "Meter Math · Street parking",
+      "title": "What would the same parking visit cost in another city?",
+      "description": "Try 90 minutes on a Saturday. Change the day or the time, then choose a city to see which zones set the low and high prices.",
+      "action": "Compare parking costs",
+      "alt": "For a Saturday visit from 11 to 12:30, the seven city schedules range from free parking in St. John’s to $6 in parts of Victoria."
+    },
+    {
+      "id": "lostcode",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/lostcode/time-machine/apollo/#compare",
+      "image": "lostcode.webp",
+      "project": "Lost Code · Apollo 11",
+      "title": "Did both Apollo 11 computers run the same code?",
+      "description": "Compare the command and lunar module files. Pick the striped part of either bar to find matching names and open both copies.",
+      "action": "Compare spacecraft files",
+      "alt": "The command module folder has 86 files and the lunar module folder has 91. All 51 shared names have different contents."
+    },
+    {
       "id": "tripbrief",
       "group": "travel",
       "kind": "map",
@@ -1411,13 +1435,13 @@
     {
       "id": "trawldeck",
       "group": "coasts",
-      "href": "/trawldeck/",
+      "href": "/trawldeck/?year=2023&taxon=2550#explore",
       "image": "trawldeck.webp",
-      "project": "Scotian Shelf and Bay of Fundy",
-      "title": "Trawl Deck",
-      "description": "Choose a summer research tow on the chart to see the recorded taxa and catch weights at that station.",
-      "action": "Open a research tow",
-      "alt": "A coastal chart plots research trawl locations.",
+      "project": "Trawl Deck · Maritimes",
+      "title": "Where did research crews catch lobster?",
+      "description": "Pick a summer to see where crews pulled their nets. Open a catch to see what else came up, then follow another species through the survey.",
+      "action": "Explore survey catches",
+      "alt": "A map shows lobster records off Nova Scotia. The chart marks positive catches in 85 of 225 survey tows in 2023.",
       "kind": "map"
     },
     {
@@ -1567,12 +1591,12 @@
     {
       "id": "paygrid",
       "group": "money",
-      "href": "/paygrid/ranges/?target=100000",
-      "project": "Pay Grid · Federal salaries",
+      "href": "/paygrid/ranges/?date=2025-06-20&target=100000&q=customs#bands",
+      "project": "Pay Grid · Border services",
       "title": "Which salary step reaches $100,000?",
-      "description": "Move the target and compare federal salary scales on the same date. Select a step to see its annual rate and the gap between two jobs.",
+      "description": "Compare border services pay on June 20, 2025. Change the target or search for another occupation to find the closest annual rates.",
       "action": "Compare salary steps",
-      "alt": "IT-02, IT-03 and IT-04 salary steps share one dollar scale. Gold dots mark the first step reaching $100,000.",
+      "alt": "Gold dots show where three border services levels reach $100,000. FB-03 reaches it at step 4 and FB-05 starts above it.",
       "image": "paygrid.webp",
       "kind": "compare"
     },

@@ -118,7 +118,7 @@
       {
         "tool": "paygrid",
         "label": "What annual salary applied at my federal level and step?",
-        "help": "Compare IT, EC, AS, PM and CR salary ranges on a common date. Choose a level to follow one step through the published adjustments."
+        "help": "Search for an occupation such as nursing or engineering. Compare annual salary steps on the same date or find the closest step to a target."
       }
     ]
   },
@@ -969,7 +969,7 @@
       {
         "tool": "programshelf",
         "label": "Which Canadian providers list support for exporters?",
-        "help": "Find a program in the dated business support catalogue, then check its provider for current intake and application rules."
+        "help": "Choose Sell abroad to find export programs. Open a description and check with the organization about current applications."
       },
       {
         "tool": "bidwindow",
@@ -1238,10 +1238,10 @@
       {
         "tool": "buildingreport",
         "label": "What does the city’s record say about this rental address?",
-        "help": "Choose Halifax for published residential standards orders or Vancouver for unresolved issues at covered licensed properties. Search using the street address.",
+        "help": "Search by street in Toronto or Montréal to read local assessments. Halifax lists residential standards orders and Vancouver lists unresolved issues at covered licensed properties.",
         "field_note": {
           "slug": "reading-halifax-vancouver-rental-records",
-          "label": "How to read the two cities’ rental records"
+          "label": "How to read Halifax and Vancouver rental records"
         }
       },
       {

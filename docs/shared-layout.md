@@ -159,5 +159,7 @@ of the tool that owns them.
 
 Use data/finder-highlights.json for reviewed deep links such as a saved
 inspection search or a specific vote. Check each destination in a fresh tab
-and use a short title. These links appear in the shared finder and inherit
-their tool icon. The sitemap continues to list canonical pages.
+and use a short title. Both the shared finder and the main catalogue search
+include these titles and aliases. The build embeds the examples in the
+catalogue script so typing stays local. Each link inherits its tool icon.
+The sitemap continues to list canonical pages.

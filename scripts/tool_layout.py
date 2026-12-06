@@ -194,7 +194,11 @@ def write_finder(stage, root, tools):
         hints[key] = hint.rstrip(".")
     directory = assets / "tool-index.js"
     defaults = [labels[i] for i in picks[""]]
+    # write_index already checked each highlighted destination against the catalogue.
+    highlight_file = root / "data/finder-highlights.json"
+    highlights = json.loads(highlight_file.read_text()) if highlight_file.exists() else []
     directory.write_text(directory.read_text().replace("/*SUGGESTIONS*/[]", json.dumps(defaults))
+                         .replace("/*HIGHLIGHTS*/[]", json.dumps(highlights, ensure_ascii=False, separators=(",", ":")))
                          .replace("/*HINTS*/{}", json.dumps(hints, ensure_ascii=False, separators=(",", ":"))))
     names.update({"about": "About", "directory": "Community directory", "field-notes": "Field Notes",
                   "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",

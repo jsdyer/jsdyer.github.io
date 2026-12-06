@@ -168,7 +168,6 @@ alternative text when replacing the images.
 | [anycastcompass](https://coolcode.ca/anycastcompass/#kroot-city-title) | 760 | `#kroot-city-title` | 0 | -5 | 760 × 475 |
 | [backbonecompare](https://coolcode.ca/backbonecompare/?a=5645&b=11260&show=exchanges&record=906#explore) | 1240 | `.explore-grid` | 60 | −6 | 1120 × 700 |
 | [gridpulse](https://coolcode.ca/gridpulse/?series=nt&source=supply&metric=0) | 758 | `#plot` | 31 | −159 | 696 × 435 |
-| [paygrid](https://coolcode.ca/paygrid/ranges/?target=100000) | 1100 | `#bands` | 30 | +5 | 1040 × 650 |
 | [dispatchledger](https://coolcode.ca/dispatchledger/?report=2026-H1&agency=Combined&measure=Tickets+issued#chartTitle) | 760 | `#chartTitle` | 4 | +109 | 752 × 470 |
 | [abusepulse](https://coolcode.ca/abusepulse/?month=2022-08&reason=consent#monthly) | 760 | `#monthly` | 20 | +186 | 720 × 450 |
 
@@ -233,3 +232,7 @@ Serve each project build under its public path. In Chromium use light mode, devi
 | gridpulse-peaks | 1050 | `#lab .actions` | 30 | −14 | 990 × 584 | Move 15 MW out of the first, third and fifth hours in the list. Keep the four-month label. |
 | tripbrief | 980 | `#world-map svg` | 43 | −9 | 586 × 366 | Open the world map with all advice levels visible. Keep the Natural Earth credit. |
 | burstboard | 1030 | `#compare` | 11 | −2 | 1008 × 630 | Open the linked pair from FRB20220912A and keep the 15 millisecond interval visible. |
+| trawldeck | 1170 | first `.deck` | 49 | 0 | 1072 × 670 | Choose American lobster in 2023. Keep the map and summer history together. |
+| paygrid | 753 | `.axis` | 30.1 | −7 | 692.8 × 433 | Use the linked customs search on June 20, 2025 with a $100,000 target. |
+| lostcode | 880 | `#compare` | 0 | −24 | 880 × 550 | Open the Apollo 11 comparison with both bars and the legend visible. |
+| metermath | 1200 | `#across` | 394 | −5 | 772 × 482.5 | Open the Halifax Saturday example and expand the comparison across seven cities. |

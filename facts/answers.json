@@ -1867,8 +1867,9 @@
     ],
     "answer": [
       "Yes. On June 20, 2025, the federal IT-02 scale ran from $85,854 at step 1 to $105,080 at step 8. Someone at step 6 had an annual rate of $99,589. Step 7 paid $102,335. That is a $2,746 difference within the same classification and level.",
-      "Try a $100,000 target in Pay Grid. On that date, 13 of the 33 covered levels had at least one step that reached the target. The first highlighted step tells you where the published rate crosses the threshold. It does not say how many employees earned that amount.",
-      "The date lets you compare five groups while all three agreements have coverage. These are historical annual rates before deductions. Starting steps, progression, overtime and allowances depend on the job, appointment and agreement."
+      "On June 20, 2025, 57 of the 90 levels in Pay Grid had at least one step paying $100,000 or more. All eight saved agreements cover that date. The first highlighted step shows where each scale reaches the target.",
+      "Which step came closest on either side? In hospital and community health nursing, level 02 paid $99,966 at step 4. That was $34 short. Step 5 paid $102,160. Try another target to see which occupation comes closest.",
+      "These are published annual base rates. The tables do not tell us how many employees earned each amount. Starting steps, progression, overtime and allowances depend on the job, appointment and agreement."
     ],
     "sources": [
       [
@@ -1882,12 +1883,16 @@
       [
         "Treasury Board · Program and Administrative Services",
         "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/pa.html#rates-as"
+      ],
+      [
+        "Treasury Board · Health Services",
+        "https://www.canada.ca/en/treasury-board-secretariat/topics/pay/collective-agreements/sh.html#rates-nu-hos"
       ]
     ],
     "explore": [
       [
-        "Find six-figure steps",
-        "/paygrid/ranges/?target=100000"
+        "Find the closest salary steps on June 20, 2025",
+        "/paygrid/ranges/?date=2025-06-20&target=100000#near"
       ],
       [
         "Read the IT-02 scale",
@@ -2007,6 +2012,198 @@
       "repeater",
       "radio flashes",
       "CHIME"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "cod-and-lobster",
+    "title": "Did research crews start finding lobster more often than cod off Nova Scotia?",
+    "group": "Nature and local history",
+    "tools": [
+      "trawldeck"
+    ],
+    "answer": [
+      "Yes, in the two summers compared here the order flipped. In 1970, crews recorded Atlantic cod in 99 of 134 survey tows and American lobster in just two. In 2023, they recorded cod in 69 of 225 tows and lobster in 85.",
+      "A tow is one pull of the net. We count it once for a species if the crew recorded a positive weight or count. A tow can count for both. In 2023 that works out to about 31% of tows for cod and 38% for lobster.",
+      "Try another summer and check how many times the crews sampled. The archive has only two tows in 2021. Gear, locations and reporting can change. These percentages describe what turned up in the survey and cannot tell you how many animals lived in the ocean."
+    ],
+    "sources": [
+      [
+        "Fisheries and Oceans Canada · Maritimes summer research vessel survey",
+        "https://open.canada.ca/data/en/dataset/1366e1f1-e2c8-4905-89ae-e10f1be0a164"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare cod and lobster by summer",
+        "/trawldeck/results/cod-and-lobster/"
+      ],
+      [
+        "Map the 2023 lobster entries",
+        "/trawldeck/?year=2023&taxon=2550#explore"
+      ]
+    ],
+    "aliases": [
+      "Atlantic cod",
+      "American lobster",
+      "Scotian Shelf",
+      "Bay of Fundy",
+      "fish catches"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "rental-building-scores",
+    "title": "Does a higher apartment inspection score mean a better building?",
+    "group": "Everyday records",
+    "tools": [
+      "buildingreport"
+    ],
+    "answer": [
+      "It depends on the city. Toronto gives registered apartment buildings a RentSafeTO evaluation score out of 100. Higher is better. Look up 423 Yonge Street to see two evaluations of the same address.",
+      "Montréal’s preventive inspections run the other way. A score of 1 is excellent and 6 is very poor. Check which parts of the building the inspector rated. The inspection covers exterior and shared areas and skips the inside of individual apartments.",
+      "Compare records within the same city and check the dates. A building score alone cannot tell you whether a particular apartment has a problem today. A missing address can also fall outside the published records."
+    ],
+    "sources": [
+      [
+        "City of Toronto · Apartment building evaluations",
+        "https://open.toronto.ca/dataset/apartment-building-evaluation/"
+      ],
+      [
+        "Ville de Montréal · Inspections préventives de salubrité",
+        "https://www.donneesquebec.ca/recherche/dataset/vmtl-inspections-preventives-salubrite-service-habitation"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare evaluations on Yonge Street",
+        "/buildingreport/?city=toronto&q=423+Yonge+St#lookup"
+      ],
+      [
+        "Read the Montréal scoring guide",
+        "/buildingreport/cities/montreal/"
+      ]
+    ],
+    "aliases": [
+      "tenant",
+      "rental inspection",
+      "RentSafeTO",
+      "Montréal housing"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "free-hour-parking",
+    "title": "If the first hour of parking is free, do I still need to register?",
+    "group": "Maps and movement",
+    "tools": [
+      "metermath"
+    ],
+    "answer": [
+      "Yes in parts of Halifax and Dartmouth. Under the Saturday rules introduced July 18, 2026, drivers using paid on-street spaces in zones B, C and H between 8 a.m. and 6 p.m. must start a session even for a short free visit.",
+      "Take an ordinary Saturday visit from 11 a.m. to 12:30 p.m. The first hour is free. The next half hour at $2 an hour costs $1 before any app charges. A 45-minute visit costs $0 at the meter and still requires registration.",
+      "Try the same times on a weekday. Check the zone, signs and holiday rules before parking. You can use a pay station or the app."
+    ],
+    "sources": [
+      [
+        "Halifax Regional Municipality · On-street parking, zones and Saturday rules",
+        "https://www.halifax.ca/transportation/parking/street-parking"
+      ]
+    ],
+    "explore": [
+      [
+        "Try a Saturday visit in Halifax",
+        "/metermath/?city=halifax"
+      ],
+      [
+        "Compare the same visit across cities",
+        "/metermath/?city=halifax#across"
+      ]
+    ],
+    "aliases": [
+      "free parking",
+      "Dartmouth meter",
+      "Halifax Saturday parking",
+      "HotSpot"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "first-git-files",
+    "title": "How many files did Git start with?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "lostcode"
+    ],
+    "answer": [
+      "Eleven. The first saved revision of Git includes a README, a Makefile, a header and eight C files. You can read the whole list on one screen.",
+      "By version 1.0.0 the tree had 433 files. Nine of the original paths still appeared, all with different contents. Two names were missing, show-diff.c and update-cache.c.",
+      "Open the comparison and select files found only on the earlier side. The comparison checks paths and file contents. A missing name alone cannot tell you whether someone removed the code, moved it or gave it a new name."
+    ],
+    "sources": [
+      [
+        "Git · First revision",
+        "https://github.com/git/git/commit/e83c5163316f89bfbde7d9ab23ca2e25604af290"
+      ],
+      [
+        "Git · Version 1.0.0 source tree",
+        "https://github.com/git/git/tree/c2f3bf071ee90b01f2d629921bb04c4f798f02fa"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare the two file lists",
+        "/lostcode/time-machine/git/"
+      ],
+      [
+        "See the two earlier names",
+        "/lostcode/time-machine/git/?show=left#files"
+      ]
+    ],
+    "aliases": [
+      "Linus Torvalds",
+      "Git first commit",
+      "source code history"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "hire-an-apprentice",
+    "title": "What is the difference between a wage subsidy and a tax credit for hiring an apprentice?",
+    "group": "Costs, education and careers",
+    "tools": [
+      "programshelf"
+    ],
+    "answer": [
+      "A wage subsidy helps cover pay for an eligible worker. A tax credit changes the employer’s tax calculation. Two listings in the July 2025 Canadian business directory show why the distinction matters.",
+      "Newfoundland and Labrador listed a wage subsidy for apprentices gaining work experience. The Canada Revenue Agency listed a non-refundable apprenticeship job creation tax credit for qualifying wages. A non-refundable credit can reduce tax owing to zero, but any excess does not produce a refund on its own.",
+      "Open each listing and check the provider’s current rules. Ask which trades qualify, whether you need approval before hiring, when you can claim and how other assistance affects the amount. A directory entry alone cannot confirm that applications are open or that the two benefits can be combined."
+    ],
+    "sources": [
+      [
+        "Innovation, Science and Economic Development Canada · Business Benefits Finder",
+        "https://open.canada.ca/data/en/dataset/4e75337e-70d0-4ed7-92d1-3b85192ec6b1"
+      ],
+      [
+        "Canada Revenue Agency · Apprenticeship job creation tax credit",
+        "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-41200-investment-tax-credit/apprenticeship-job-creation-tax-credit.html"
+      ]
+    ],
+    "explore": [
+      [
+        "Read both apprenticeship listings",
+        "/programshelf/results/apprenticeship-support/"
+      ],
+      [
+        "Find more mentions of wage support",
+        "/programshelf/?goal=hire&help=wages"
+      ]
+    ],
+    "aliases": [
+      "hiring grants",
+      "apprenticeships",
+      "wage subsidy",
+      "tax credit"
     ],
     "reviewed": "December 6, 2026"
   }

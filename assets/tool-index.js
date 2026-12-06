@@ -23,7 +23,7 @@
     };
   });
 
-  // Use the same links as the static catalogue. No requests or query logging.
+  // Use catalogue links and the same reviewed examples as the site finder. No requests or query logging.
   const words = text => normalize(text).replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const compact = text => text.replaceAll(' ', '');
   const pages = [...document.querySelectorAll(
@@ -40,6 +40,21 @@
 
   const browserTools = new Set([...document.querySelectorAll('[data-access="browser"][data-tool]')]
     .map(el => el.dataset.toolId));
+  // Include query and fragment links that do not have separate catalogue cards.
+  // Keep the parent slug searchable without scoring it as an exact page title.
+  const highlights = /*HIGHLIGHTS*/[];
+  for (const {href,title,aliases=[]} of highlights) {
+    const link = document.createElement('a');
+    link.href = href;
+    const owner = link.pathname.split('/')[1];
+    if (link.origin !== location.origin || !browserTools.has(owner)) continue;
+    const name = words(title);
+    const path = words(link.pathname.split('/').slice(2).join('/'));
+    const names = aliases.map(words);
+    pages.push({link,title,name,path,owner,aliases:names,
+      text:[name,path,words(owner),...names].join(' '),
+      compactName:compact(name),compactPath:compact(path)});
+  }
   const hints = /*HINTS*/{};
   const defaults = /*SUGGESTIONS*/[];
   const featured = defaults.map(id => pages.find(p => p.link.pathname === '/' + id + '/')).filter(Boolean);
@@ -66,9 +81,14 @@
     const matches = [];
     for (const page of pages) {
       const {name, path, text} = page;
-      if (!terms.every(term => text.includes(term)) &&
+      // In the larger example list, a short word such as IT should not match Pit.
+      const matchesWords = page.aliases
+        ? terms.every(term => (' ' + text).includes(' ' + term))
+        : terms.every(term => text.includes(term));
+      if (!matchesWords &&
           !page.compactName.includes(joined) && !page.compactPath.includes(joined)) continue;
       const score = name === phrase || path === phrase ? 6 :
+        page.aliases?.includes(phrase) ? 5.5 :
         name.startsWith(phrase + ' ') ? 5 :
         (' ' + name + ' ').includes(' ' + phrase + ' ') ? 4 :
         name.includes(phrase) ? 3 : terms.every(term => name.includes(term)) ? 2 : 1;

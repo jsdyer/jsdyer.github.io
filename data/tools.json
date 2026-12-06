@@ -5250,7 +5250,7 @@
   {
     "id": "lostcode",
     "title": "Lost Code",
-    "description": "Find software archive visits and track Canadian federal open-source repository URLs, IDs and archive flags.",
+    "description": "Compare historic files from Apollo 11, MS-DOS, Git, Linux, WordPress, Python and PHP. Search Software Heritage or trace Canadian federal code.",
     "category": "media",
     "tags": [
       "source",
@@ -5260,7 +5260,16 @@
       "git",
       "Canada",
       "open source",
-      "federal repositories"
+      "federal repositories",
+      "software time machine",
+      "Apollo 11",
+      "moon landing",
+      "MS-DOS",
+      "DONKEY.BAS",
+      "Linux",
+      "WordPress",
+      "Python",
+      "PHP"
     ],
     "icon": "file-code-2",
     "url": "/lostcode/",
@@ -5269,7 +5278,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Software Heritage supplies live archive lookups. A weekly collection matches five federal departments’ Open Resource Exchange listings with GitHub public repository records.",
+      "detail": "The time machine compares fixed GitHub file listings. Software Heritage handles live archive searches. A weekly collection checks five federal departments’ Open Resource Exchange listings against GitHub.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -5291,11 +5300,43 @@
       ]
     },
     "readme": {
-      "note": "Search a project name or public repository URL, select an archive visit, and inspect its preserved branches or tags. A visit is an archive observation; missing or partial captures do not establish whether the source survives elsewhere. The federal collection shows where each project was listed, where GitHub last observed it, and the repository ID. Open both archive searches if the recorded URLs differ."
+      "note": "Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. The live lookup marks repeated archive observations with the same snapshot ID. The federal collection follows repository addresses and IDs across five departments."
     },
     "sync_manifest": true,
-    "task_label": "Archived Software Repository Search",
+    "task_label": "Explore Historic Source Code and Find Archived Repositories",
     "use_cases": [
+      {
+        "path": "time-machine/",
+        "title": "Software time machine · Compare historic project files"
+      },
+      {
+        "path": "time-machine/apollo/",
+        "title": "Did both Apollo 11 spacecraft run the same software?"
+      },
+      {
+        "path": "time-machine/dos/",
+        "title": "Was there a donkey game in MS-DOS?"
+      },
+      {
+        "path": "time-machine/git/",
+        "title": "How small was Git when it started?"
+      },
+      {
+        "path": "time-machine/linux/",
+        "title": "What changed when Linux starts up?"
+      },
+      {
+        "path": "time-machine/wordpress/",
+        "title": "How much did the WordPress login page grow?"
+      },
+      {
+        "path": "time-machine/python/",
+        "title": "Which Python files survived unchanged?"
+      },
+      {
+        "path": "time-machine/php/",
+        "title": "What came with early PHP?"
+      },
       {
         "title": "Canadian federal open-source repositories and archive histories",
         "path": "federal-repositories/"
@@ -8362,14 +8403,24 @@
   {
     "id": "metermath",
     "title": "Meter Math",
-    "description": "Compare entire-visit parking costs and posted restrictions at Vancouver meter zones.",
+    "description": "Compare a parking visit across seven city rate schedules or find nearby Vancouver meters. See when charges start, what changes on weekends and which time limits matter.",
     "category": "money",
     "tags": [
       "parking",
       "Vancouver",
       "meters",
       "rates",
-      "transportation"
+      "transportation",
+      "Victoria",
+      "Halifax",
+      "Dartmouth",
+      "St. John’s",
+      "Fredericton",
+      "Regina",
+      "Saskatoon",
+      "Winnipeg",
+      "street parking",
+      "parking fees"
     ],
     "icon": "receipt-text",
     "url": "/metermath/",
@@ -8378,11 +8429,11 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "City of Vancouver meter records supply time-of-day rates, duration limits and restrictions.",
-      "cadence": "Daily",
+      "detail": "Vancouver publishes individual meter records. Seven other municipalities publish rate schedules, reviewed separately on December 6, 2026.",
+      "cadence": "Daily for Vancouver. Other city schedules are reviewed manually.",
       "probes": [
         {
-          "label": "Data retrieved",
+          "label": "Vancouver meters retrieved",
           "url": "https://coolcode.ca/metermath/status.json",
           "path": [
             "retrieved"
@@ -8391,13 +8442,13 @@
             "path": [
               "count"
             ],
-            "unit": "in-service meter records"
+            "unit": "Vancouver meter records"
           },
           "value": "2026-12-06",
           "count": 3129
         },
         {
-          "label": "Meter source update",
+          "label": "Vancouver meter source update",
           "url": "https://coolcode.ca/metermath/status.json",
           "path": [
             "latest"
@@ -8408,9 +8459,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try a Friday from 5:30 to 7 p.m. near the Vancouver Art Gallery. Compare the two featured zones, then expand a meter row to see the charge on either side of 6 p.m. Switch the result group to see which posted limits or restrictions affect the same visit."
+      "note": "Try 90 minutes on Saturday in Halifax. Downtown zones B, C and H charge $1 for that visit and require registration even during the free first hour. Open the seven-city comparison to carry those times into another city. In St. John’s, search by street or zone number. In Vancouver, choose a landmark and expand a nearby meter for its price breakdown."
     },
-    "task_label": "Vancouver Parking Meter Cost Calculator"
+    "task_label": "Compare Street Parking Costs and Time Limits in Eight Canadian Cities"
   },
   {
     "id": "signalwalk",
@@ -22910,7 +22961,7 @@
   {
     "id": "programshelf",
     "title": "Program Shelf",
-    "description": "Search dated Canadian business support programs and services in English and French. Compare ISED editions and follow the issuing organization to check current intake.",
+    "description": "Find Canadian programs that mention hiring, equipment, training or starting a business. Compare grants, loans, tax credits and advice, then check with the organization that offers the program.",
     "category": "money",
     "tags": [
       "Canada",
@@ -22920,7 +22971,13 @@
       "export",
       "advisory services",
       "ISED",
-      "historical editions"
+      "historical editions",
+      "wage subsidies",
+      "small business grants",
+      "tax credits",
+      "equipment financing",
+      "mentoring",
+      "apprenticeship"
     ],
     "icon": "landmark",
     "url": "/programshelf/",
@@ -22944,7 +23001,7 @@
             ],
             "unit": "program and service listings"
           },
-          "value": "2026-12-01",
+          "value": "2026-12-06",
           "count": 1616
         }
       ]
@@ -22954,6 +23011,18 @@
       "title": "Saved Canadian business support searches"
     },
     "use_cases": [
+      {
+        "path": "results/business-loans/",
+        "title": "Business loans and loan guarantees"
+      },
+      {
+        "path": "results/business-grants/",
+        "title": "Grants for businesses and projects"
+      },
+      {
+        "path": "results/business-tax-credits/",
+        "title": "Tax credits for businesses"
+      },
       {
         "path": "results/export-programs/",
         "title": "Canadian export programs and services"
@@ -22971,9 +23040,9 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose an inventory edition and search in either language. Try the export title search to find advisory services, loan guarantees and named export programs, or search “apprentice” across all descriptions for wider coverage. Open a listing’s organization link to check current intake. Grant Trail shows previously disclosed awards."
+      "note": "Try Hire someone and choose Wage support. Switch to Tax credits to see a different way to help with hiring. Open the full description, then check dates and eligibility with the organization. The July 2025 directory also lets you explore equipment, training, exports, research and starting a business."
     },
-    "task_label": "Canadian business support programs by provider and purpose"
+    "task_label": "Find Canadian Business Grants, Loans and Hiring Support"
   },
   {
     "id": "foodaccessatlas",
@@ -23237,14 +23306,20 @@
     "id": "buildingreport",
     "url": "/buildingreport/",
     "title": "Building Report",
-    "description": "Look up Vancouver rental properties with outstanding bylaw issues and residential standards orders recorded at Halifax civic addresses.",
+    "description": "Look up a rental address in Vancouver, Halifax, Toronto or Montréal. See what the city checked, when it checked and how to read the result.",
     "category": "places",
     "tags": [
       "Canada",
       "rental housing",
       "bylaw orders",
       "Vancouver",
-      "Halifax"
+      "Halifax",
+      "Toronto",
+      "Montréal",
+      "RentSafeTO",
+      "apartment evaluations",
+      "inspections",
+      "housing conditions"
     ],
     "icon": "building-2",
     "source": "https://github.com/jsdyer/buildingreport",
@@ -23252,11 +23327,11 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Vancouver reports outstanding bylaw issues for licensed rental properties with five or more units. Halifax publishes residential standards order records by civic address.",
+      "detail": "Vancouver lists outstanding issues, Halifax records residential orders, Toronto scores apartment buildings and Montréal reports preventive inspections. Each city has its own coverage and dates.",
       "cadence": "Daily",
       "probes": [
         {
-          "label": "Vancouver records retrieved",
+          "label": "Vancouver source checked",
           "url": "https://coolcode.ca/buildingreport/data/status.json",
           "path": [
             "vancouver",
@@ -23268,13 +23343,13 @@
               "vancouver",
               "buildings"
             ],
-            "unit": "listed addresses"
+            "unit": "civic addresses"
           },
           "value": "2026-12-06 19:16 UTC",
           "count": 206
         },
         {
-          "label": "Halifax records retrieved",
+          "label": "Halifax source checked",
           "url": "https://coolcode.ca/buildingreport/data/status.json",
           "path": [
             "halifax",
@@ -23286,23 +23361,67 @@
               "halifax",
               "buildings"
             ],
-            "unit": "listed addresses"
+            "unit": "civic addresses"
           },
           "value": "2026-12-06 19:16 UTC",
           "count": 50
+        },
+        {
+          "label": "Toronto source checked",
+          "url": "https://coolcode.ca/buildingreport/data/status.json",
+          "path": [
+            "toronto",
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "toronto",
+              "buildings"
+            ],
+            "unit": "civic addresses"
+          },
+          "precision": "minute",
+          "value": "2026-12-06 21:24 UTC",
+          "count": 3609
+        },
+        {
+          "label": "Montréal source checked",
+          "url": "https://coolcode.ca/buildingreport/data/status.json",
+          "path": [
+            "montreal",
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "montreal",
+              "buildings"
+            ],
+            "unit": "civic addresses"
+          },
+          "precision": "minute",
+          "value": "2026-12-06 21:24 UTC",
+          "count": 3083
         }
       ]
     },
     "readme": {
-      "note": "Select Vancouver or Halifax and search a civic number and street. Vancouver lists licensed rental properties with at least five units that currently have outstanding bylaw issues. Halifax groups M-200 violation-section records by municipal order number, civic address and community. Closed orders remain visible. Filter by local area or community, check the dates for the selected municipality and open the matching municipal rows. The Kitsilano and Dartmouth guides illustrate the two counting methods."
+      "note": "Try 423 Yonge Street in Toronto to compare RentSafeTO scores across visits. Higher is better there. In Montréal, try Avenue Atwater and expand the six building parts to see which ones were rated. A 1 is excellent and a 6 is very poor. Vancouver counts outstanding issues and Halifax groups residential orders, including closed ones. Each guide explains what a missing record can mean."
     },
     "sync_manifest": true,
-    "task_label": "Look Up Rental Building Records in Vancouver and Halifax",
+    "task_label": "Look Up Rental Building Records in Vancouver, Halifax, Toronto and Montréal",
     "result_directory": {
       "path": "cities/",
       "title": "Rental building records by city"
     },
     "use_cases": [
+      {
+        "path": "cities/montreal/",
+        "title": "Look up Montréal preventive housing inspections"
+      },
+      {
+        "path": "cities/toronto/",
+        "title": "Check Toronto apartment evaluation scores and changes"
+      },
       {
         "title": "Vancouver rental properties with outstanding issues",
         "path": "cities/vancouver/"
@@ -23506,7 +23625,7 @@
   {
     "id": "paygrid",
     "title": "Pay Grid",
-    "description": "Explore federal pay ranges for technology, economics, administration, program and clerical jobs. Compare steps, salaries and dates.",
+    "description": "Find historical federal salaries by job or code, from border services and nursing to engineering and IT. Compare two dates, two jobs or the steps closest to a target.",
     "category": "money",
     "tags": [
       "Canada",
@@ -23520,7 +23639,22 @@
       "CR",
       "federal wages",
       "pay scale",
-      "salary bands"
+      "salary bands",
+      "border services",
+      "customs",
+      "correctional services",
+      "nurses",
+      "medicine",
+      "psychology",
+      "engineering",
+      "biology",
+      "science",
+      "salary comparison",
+      "FB",
+      "CX",
+      "NU-HOS",
+      "NU-CHN",
+      "EN-ENG"
     ],
     "icon": "wallet",
     "url": "/paygrid/",
@@ -23530,7 +23664,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Monthly source check",
-      "detail": "Treasury Board’s English and French IT, EC and selected Program and Administrative Services agreement tables give dated annual salaries by level and step.",
+      "detail": "Treasury Board collective agreements give annual base salaries by level, step and effective date. Pay Grid checks selected schedules in English and French.",
       "probes": [
         {
           "label": "Treasury Board pay agreements checked",
@@ -23539,16 +23673,40 @@
             "checked_at"
           ],
           "precision": "minute",
-          "value": "2026-12-06 20:21 UTC"
+          "value": "2026-12-06 21:26 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the $100,000 target to see which steps reach six figures. Compare two levels on the same date, or stay at one step and follow its adjustments over time. The chart starts on June 20, 2025, the last day covered by all three saved agreements. Move ahead two days to see the new EC rates and why the earlier administration tables drop out. Each level links to its complete schedule and the official English and French tables."
+      "note": "Try $100,000 on June 20, 2025. One nursing step comes within $34. Compare nearby steps on either side of your target with the chart of levels that reach it. Search by a job word such as customs or by a code such as FB-03. Each level links to its complete schedule and the English and French tables."
     },
-    "task_label": "Compare Federal Pay Ranges, Levels and Salary Steps",
+    "task_label": "Compare Federal Pay by Occupation, Level and Salary Step",
     "use_cases": [
+      {
+        "path": "fb-03/",
+        "title": "FB-03 border services salaries"
+      },
+      {
+        "path": "cx-01/",
+        "title": "CX-01 correctional services salaries"
+      },
+      {
+        "path": "nu-hos-04/",
+        "title": "NU-HOS-04 and NU-CHN-04 nursing salaries"
+      },
+      {
+        "path": "bi-02/",
+        "title": "BI-02 biological sciences salaries"
+      },
+      {
+        "path": "en-eng-02/",
+        "title": "EN-ENG-02 engineering salaries"
+      },
+      {
+        "path": "md-mof-01/",
+        "title": "MD-MOF-01 medical officer salaries"
+      },
       {
         "path": "ranges/",
         "title": "Compare federal salary ranges and find the first step above a target"
@@ -23580,7 +23738,7 @@
     ],
     "project_sitemap": true,
     "dataset": {
-      "title": "Treasury Board IT, EC, AS, PM and CR annual rates by step and effective date",
+      "title": "Annual Treasury Board pay rates by classification, step and effective date",
       "section": "sources",
       "file": "data/rates.json",
       "format": "JSON"
@@ -24183,7 +24341,7 @@
   {
     "id": "trawldeck",
     "title": "Trawl Deck",
-    "description": "Explore Scotian Shelf and Bay of Fundy research trawls by year, location and catch. Open a tow to see its gear, depth and recorded species weights.",
+    "description": "See which research nets brought up cod, lobster, squid or octopus off Nova Scotia. Compare summers, map the catches and read individual tow logs.",
     "category": "places",
     "tags": [
       "Scotian Shelf",
@@ -24192,7 +24350,14 @@
       "trawl survey",
       "fish",
       "marine ecology",
-      "Nova Scotia"
+      "Nova Scotia",
+      "Atlantic cod",
+      "American lobster",
+      "snow crab",
+      "octopus",
+      "squid",
+      "halibut",
+      "haddock"
     ],
     "icon": "map",
     "url": "/trawldeck/",
@@ -24237,11 +24402,39 @@
       "title": "Maritimes survey tow logs"
     },
     "readme": {
-      "note": "Choose a summer and a fish or invertebrate to map tows with a corresponding catch entry. Click a start point or choose a mission and set from the tow list to inspect weights and surface and bottom temperatures. The archive includes published zeros, missing measurements and some fractional piece counts."
+      "note": "Try American lobster in 1970 and 2023. Pick a bar to change summers, then open the largest recorded weight or choose a dot to read the tow log. Follow any catch table name across the archive. Check how many tows underlie each percentage, especially the two in 2021."
     },
     "sync_manifest": true,
-    "task_label": "Explore Scotian Shelf survey tows and their catches",
+    "task_label": "Explore 54 Summers of Atlantic Fish and Lobster Survey Catches",
     "use_cases": [
+      {
+        "path": "results/cod-and-lobster/",
+        "title": "Compare Atlantic cod and American lobster across survey summers"
+      },
+      {
+        "path": "results/deep-tow-2020/",
+        "title": "What did the crew find at 377 metres?"
+      },
+      {
+        "path": "results/mixed-catch-2019/",
+        "title": "What turns up together? A tow with 58 catch entries"
+      },
+      {
+        "path": "results/squid-2017/",
+        "title": "A tonne of short-fin squid in July 2017"
+      },
+      {
+        "path": "results/octopus-2000/",
+        "title": "An octopus entry over 100 kg in July 2000"
+      },
+      {
+        "path": "results/lobster-2018/",
+        "title": "American lobster in a July 2018 tow"
+      },
+      {
+        "path": "results/atlantic-cod-1982/",
+        "title": "A reported 6,732 kg of Atlantic cod in one 1982 tow"
+      },
       {
         "path": "results/bay-of-fundy-1970/",
         "title": "Atlantic cod in the Bay of Fundy, July 1970 | Trawl Deck"

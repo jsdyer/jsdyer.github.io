@@ -728,7 +728,9 @@
       "inputs": {},
       "collection_steps": [
         "Check Vancouver",
-        "Check Halifax"
+        "Check Halifax",
+        "Check Toronto",
+        "Check Montreal"
       ],
       "freshness": [
         {
@@ -749,6 +751,26 @@
           ],
           "precision": "timestamp",
           "label": "Halifax records retrieved",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/buildingreport/data/status.json",
+          "json_path": [
+            "toronto",
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Toronto source checked",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/buildingreport/data/status.json",
+          "json_path": [
+            "montreal",
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Montréal source checked",
           "max_age_seconds": 259200
         }
       ]
@@ -3842,7 +3864,7 @@
           "json_path": [
             "retrieved"
           ],
-          "label": "Data retrieved",
+          "label": "Vancouver meters retrieved",
           "precision": "date"
         }
       ]

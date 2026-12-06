@@ -131,6 +131,9 @@ def main():
                 ('vehicle fees', '/movebench/vehicle-fees.html'),
                 ('Nunavut food prices', '/priceatlas/nunavut-food-price-survey/'),
                 ('Kepler 1869b', '/planetpapers/records/planets/kepler-1869-b/'),
+                ('wage support', '/programshelf/?goal=hire&help=wages'),
+                ('DONKEY.BAS', '/lostcode/time-machine/dos/?q=donkey#files'),
+                ('Atwater inspections', '/buildingreport/?city=montreal&q=Atwater#lookup'),
                 ('IT-04', '/paygrid/it-04/'),
                 ('DOCX MIME type', '/mimecabinet/docx-mime-type/'),
             ]:
@@ -263,7 +266,9 @@ def main():
             hrefs = gallery.evaluate_all("links => links.map(link => link.getAttribute('href'))")
             assert set(hrefs) == {r["href"] for r in examples}
             presets = {"/recallradar/?issuer=CFIA#charts", "/masspeaks/?view=psi",
-                       "/gridpulse/?series=nt&source=supply&metric=0", "/paygrid/ranges/?target=100000",
+                       "/gridpulse/?series=nt&source=supply&metric=0", "/paygrid/ranges/?date=2025-06-20&target=100000&q=customs#bands",
+                       "/metermath/?city=halifax#across", "/trawldeck/?year=2023&taxon=2550#explore",
+                       "/lostcode/time-machine/apollo/#compare",
                        "/backbonecompare/?a=5645&b=11260&show=exchanges&record=906#explore"}
             assert presets <= set(hrefs)
             jump_ids = [link.get_attribute("href")[1:] for link in nojs.locator(".gallery-jumps a").all()]
