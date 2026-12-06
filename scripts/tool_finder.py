@@ -168,6 +168,13 @@ def write_index(stage, root, tools):
         if key in interactive_canada.PLAY_LABELS:
             add(url + "#play", interactive_canada.PLAY_LABELS[key], name, "play interactive", kind="interactive")
 
+    # Saved searches and map selections can include query strings and fragments.
+    # Keep these out of the sitemap of canonical documents.
+    for item in read(data / "finder-highlights.json", []):
+        owner = urlsplit(item["href"]).path.split("/")[1]
+        if owner not in browser:
+            raise ValueError("Unknown highlight owner " + owner)
+        add(item["href"], item["title"], names[owner], aliases=item.get("aliases", ()))
     for key, path, question in read(data / "preview-questions.json", []):
         if key in browser:
             add(browser[key]["url"] + path, question, names[key])

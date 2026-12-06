@@ -193,7 +193,7 @@ def check_admin_traffic(browser, url):
         assert any("/nightfinder/actions/runs" in u for u in history_urls)
         page.get_by_role("link", name="Stats & reports", exact=True).first.click()
         genre_table = page.get_by_role("table", name="Usage by catalogue genre · 7 days")
-        assert "Nightfinder" in genre_table.inner_text()
+        assert genre_table.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"
         panel = page.get_by_text("Compare tool opens with GitHub interest", exact=True)
         panel.click()
         page.get_by_label("Comparison tool", exact=True).select_option("nightfinder")
@@ -216,12 +216,30 @@ def check_admin_traffic(browser, url):
         assert repo_table.count() == 0
         page.get_by_text("Counts cover the entire shared site repository.", exact=False).wait_for()
         page.get_by_label("Find a tool").fill("nightfinder")
-        assert "75%" in page.get_by_role("table", name="Recorded tool pageviews").inner_text()
+        traffic = page.get_by_role("table", name="Recorded tool pageviews")
+        assert "75%" in traffic.inner_text()
+        link = traffic.get_by_role("link", name="Nightfinder")
+        assert link.get_attribute("href") == "/nightfinder/"
+        assert link.get_attribute("target") == "_blank"
+        assert "noreferrer" in link.get_attribute("rel")
+        # Keep the report, selected filter and session in place while checking a tool.
+        page.context.route(url + "/nightfinder/", lambda route: route.fulfill(
+            content_type="text/html", body="<title>Nightfinder</title>"))
+        with page.expect_popup() as opened:
+            link.click()
+        tab = opened.value
+        tab.wait_for_load_state()
+        assert tab.url == url + "/nightfinder/"
+        assert tab.evaluate("!window.opener && !document.referrer")
+        tab.close()
+        assert page.get_by_label("Find a tool").input_value() == "nightfinder"
         assert page.get_by_text("10 recorded pageviews in all.", exact=False).is_visible()
         page.get_by_text("Daily pageviews ·", exact=False).click()
         assert page.locator("meter").evaluate_all("(bars) => bars.map(b => b.value)") == [0]*6 + [10]
         page.get_by_text("See individual featured cards").click()
-        assert "25%" in page.get_by_role("table", name="Featured tool performance").inner_text()
+        cards = page.get_by_role("table", name="Featured tool performance")
+        assert "25%" in cards.inner_text()
+        assert cards.get_by_role("link", name="Nightfinder").get_attribute("href") == "/nightfinder/"
         page.get_by_label("Reporting period").select_option("28")
         page.wait_for_function("document.querySelectorAll('meter').length === 28")
         from traffic_browser import check_periods

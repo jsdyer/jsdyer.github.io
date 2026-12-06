@@ -740,7 +740,7 @@ def build(root=ROOT):
         (stage / "index.html").write_text(page, encoding="utf-8")
         write_original_home(stage, page)
         category_titles = {category["id"]: category["title"] for category in categories}
-        catalog = [{**{key: tool[key] for key in ("id", "title", "access", "source")},
+        catalog = [{**{key: tool[key] for key in ("id", "title", "access", "source", "url")},
                     "genre": category_titles[tool["category"]]} for tool in tools]
         (stage / "assets/tool-catalog.json").write_text(json.dumps(catalog, ensure_ascii=False), encoding="utf-8")
         (stage / "admin/measurement-tools.json").write_text(json.dumps(unlisted_tools(root, tools), ensure_ascii=False), encoding="utf-8")

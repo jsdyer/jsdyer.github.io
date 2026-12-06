@@ -1150,7 +1150,13 @@
       "Copy Fail",
       "Dirty Frag",
       "Log4Shell",
-      "Heartbleed"
+      "Heartbleed",
+      "Follina",
+      "WebP",
+      "WhatsApp",
+      "Rapid Reset",
+      "MOVEit",
+      "FORCEDENTRY"
     ],
     "icon": "shield-alert",
     "url": "/exploitgraveyard/",
@@ -1233,6 +1239,30 @@
       {
         "path": "cases/xz-utils/",
         "title": "XZ Utils backdoor · notices and exploitation evidence"
+      },
+      {
+        "path": "cases/webp/",
+        "title": "A picture file and a browser update · CVE-2023-4863"
+      },
+      {
+        "path": "cases/follina/",
+        "title": "Follina and Microsoft Word · CVE-2022-30190"
+      },
+      {
+        "path": "cases/rapid-reset/",
+        "title": "HTTP/2 Rapid Reset · CVE-2023-44487"
+      },
+      {
+        "path": "cases/whatsapp/",
+        "title": "WhatsApp voice calls · CVE-2019-3568"
+      },
+      {
+        "path": "cases/moveit/",
+        "title": "MOVEit Transfer · CVE-2023-34362"
+      },
+      {
+        "path": "cases/forcedentry/",
+        "title": "FORCEDENTRY and Apple devices · CVE-2021-30860"
       }
     ]
   },
@@ -2384,7 +2414,7 @@
   {
     "id": "salmonlines",
     "title": "Salmon Lines",
-    "description": "Rank Pacific salmon returns by river, species and year. Compare peak or recent DFO estimates and open the survey behind each number.",
+    "description": "Compare Pacific salmon spawning estimates by river and year, or explore Atlantic salmon counts at 36 monitoring sites in Eastern Canada.",
     "category": "explorers",
     "tags": [
       "British Columbia",
@@ -2395,7 +2425,13 @@
       "escapement",
       "spawning",
       "Fraser",
-      "salmon rankings"
+      "salmon rankings",
+      "Atlantic salmon",
+      "Nova Scotia",
+      "New Brunswick",
+      "Newfoundland and Labrador",
+      "grilse",
+      "fishway"
     ],
     "icon": "activity",
     "url": "/salmonlines/",
@@ -2404,7 +2440,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "DFO’s NuSEDS records spawning estimates by population, waterbody and year, with separate fields for adult spawners and total returns.",
+      "detail": "Monthly checks cover Pacific NuSEDS estimates. The separate 2026 Atlantic edition shows DFO station counts by size in the Maritimes and site totals in Newfoundland and Labrador.",
       "probes": [
         {
           "url": "https://coolcode.ca/salmonlines/data/source.json",
@@ -2448,19 +2484,23 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Rank salmon returns by species, subdistrict and year. Open a peak to inspect the survey, or sort a river’s seasons by estimate. Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Jump to the highest recorded estimate for the profile measure or open any inspected year in the full explorer. Missing estimates stay separate from reported zeroes. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
+      "note": "Open Atlantic counts for 36 eastern stations, including Sackville River near Halifax. The Pacific explorer uses separate spawning estimates. Rank Pacific salmon returns by species, subdistrict and year. Open a peak to inspect the survey, or sort a river’s seasons by estimate. Compare annual estimates across the four survey strips for one population. Select a year to read each figure beside the recorded presence and enumeration method. Jump to the highest recorded estimate for the profile measure or open any inspected year in the full explorer. Missing estimates stay separate from reported zeroes. For Chilliwack River coho, compare the survey years with the Bench Road repair timeline."
     },
     "data_date_badge": true,
     "dataset": {
       "title": "Pacific salmon escapement records from DFO NuSEDS",
       "section": "dataset"
     },
-    "task_label": "Pacific Salmon Returns by River",
+    "task_label": "Pacific and Atlantic Salmon Counts by River",
     "result_directory": {
       "path": "series/",
       "title": "Pacific salmon returns by waterbody and population"
     },
     "use_cases": [
+      {
+        "path": "atlantic/",
+        "title": "Atlantic salmon counts in the Maritimes and Newfoundland and Labrador"
+      },
       {
         "path": "rankings/",
         "title": "Which Pacific salmon populations had the largest recorded spawning estimates?"
@@ -6889,7 +6929,12 @@
       "Yukon",
       "New Brunswick",
       "Cape Breton",
-      "postal money orders"
+      "postal money orders",
+      "Manitoba",
+      "British Columbia",
+      "postmarks",
+      "Osprey Lake",
+      "Bede"
     ],
     "icon": "map",
     "url": "/postmarkplaces/",
@@ -6898,7 +6943,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The 1874 Canadian directory spans seven provinces. Local heritage reports and three archival card histories cover selected openings, renamings and closures.",
+      "detail": "The 1874 directory covers seven provinces. The separate date finder includes 292 Manitoba offices, BC place records, local heritage reports and three archival histories.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6920,15 +6965,12 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory."
+      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
       "path": "records/",
-      "title": "Postal histories by office, place and postmark name",
-      "additional_paths": [
-        "postal-directory-1874/"
-      ]
+      "title": "Postal histories by office, place and postmark name"
     },
     "dataset": {
       "title": "Historic post-office names, dates and places",
@@ -6938,7 +6980,7 @@
     "use_cases": [
       {
         "path": "postal-directory-1874/money-orders/",
-        "title": "What did it cost to send money by post in Canada in 1876?"
+        "title": "What did a Canadian postal money order cost in 1876?"
       },
       {
         "path": "postal-directory-1874/",
@@ -6967,6 +7009,14 @@
       {
         "path": "postal-directory-1874/shared-names/",
         "title": "Sort 1874 post offices with the same printed name"
+      },
+      {
+        "path": "records/areas/manitoba/",
+        "title": "Manitoba post offices by opening and closing year"
+      },
+      {
+        "path": "records/offices/osprey-lake/",
+        "title": "Princeton Crossing, Mazama and Osprey Lake postmarks"
       }
     ]
   },
@@ -17974,8 +18024,8 @@
             ],
             "unit": "trademark records"
           },
-          "value": "2026-12-04",
-          "count": 24
+          "value": "2026-12-06",
+          "count": 36
         }
       ]
     },
@@ -17994,6 +18044,10 @@
       "note": "The CoolCode search covers selected applications. Sort by filing date or narrow the results by Nice class, which groups goods and services. Choose Unlisted for records without a published class in this collection. Choose a suggested name such as Donair or CANADARM, or type any name and follow the national search link to run it at CIPO. Enter an application number for a direct official link. Compare the two COFFEE CRISP applications for ice cream. One was abandoned and the other registered. Try TIMBITS next to see how the goods differ between two filings. Each timeline links to the official register and dates the status observation. The fee comparison uses the number of distinct Nice classes on a selected record. Compare the cost of one hypothetical application or renewal across payment years. Published rates cannot reveal what the owner paid."
     },
     "use_cases": [
+      {
+        "path": "highlights/",
+        "title": "Canadian trademark highlights"
+      },
       {
         "path": "fees/",
         "title": "What does a Canadian trademark application or renewal cost?"

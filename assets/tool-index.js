@@ -40,6 +40,7 @@
 
   const browserTools = new Set([...document.querySelectorAll('[data-access="browser"][data-tool]')]
     .map(el => el.dataset.toolId));
+  const hints = /*HINTS*/{};
   const defaults = /*SUGGESTIONS*/[];
   const featured = defaults.map(id => pages.find(p => p.link.pathname === '/' + id + '/')).filter(Boolean);
   const installs = [...document.querySelectorAll('[data-access="install"] .tool-entry > a:first-child')].map(link => ({
@@ -91,6 +92,12 @@
       mark(item, link, install);
       const arrow = link.origin === location.origin ? ' →' : ' ↗';
       item.textContent = title.endsWith('↗') ? title : title + arrow;
+      const hint = item.dataset.finderKind === 'tool' && hints[item.dataset.finderTool];
+      if (hint) {
+        const detail = document.createElement('small');
+        detail.textContent = detail.title = hint;
+        item.append(detail);
+      }
       box.append(item);
       seen.add(link.href);
       if (seen.size === (suggested ? 5 : 4)) break;

@@ -19,7 +19,6 @@
   "export-markets-maple",
   "commons-divisions-amendments",
   "broadband-coasts",
-  "broadband-firms",
   "broadband-towns",
   "exchanges-maritime",
   "exchanges-country",
@@ -82,8 +81,8 @@
 
   "weather-halifax-st-johns-rainfall-matched-total",
   "weather-whitehorse-yellowknife-snow-depth-days-ahead",
-  "weather-regina-winnipeg-wind-gusts-gust-sixty",
-  "weather-toronto-montreal-snowfall-matched-total",
+  "weather-events-calgary",
+  "weather-events-snowmageddon",
 
   "lights-belle-isle",
   "lights-peggys-cove",
@@ -179,8 +178,6 @@
 
   "airports-winnipeg-halifax",
   "airports-two-against-pearson",
-  "airports-calgary-three",
-  "airports-kelowna-streak",
   "airports-halifax-three-million",
 
   "cheques-oas",
@@ -269,6 +266,9 @@
   "snow-christmas",
   "snow-halifax",
   "snow-leap",
+
+  "aviation-runway",
+  "aviation-bird-month",
 
   "stations-stanfield",
   "stations-vancouver",

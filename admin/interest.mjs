@@ -15,7 +15,7 @@ export function genreUsage(catalog, rows) {
       group.peak = count;
       group.leaders = [];
     }
-    if (count === group.peak) group.leaders.push(tool.title);
+    if (count === group.peak) group.leaders.push(tool.id);
   }
   return [...groups.values()].sort((a,b) => b.total - a.total || a.genre.localeCompare(b.genre));
 }

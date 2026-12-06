@@ -60,6 +60,7 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Government homepage requests | `python3 facts/miners/homepage-requests.py --check` with optional `--checkout PATH` to Gov Tracker Census. |
 | Federal land listings | `python3 facts/miners/land-listings.py --check` with optional `--checkout PATH` to Surplus Crown. |
 | Population by age | `python3 facts/miners/ages.py --check` with optional `--checkout PATH` to Census Lens. |
+| Aviation reports | Run `python3 facts/miners/aviation-reports.py --check` against the saved extract. Add `--shard PATH` to verify it against the pinned Strange Skies `data/records-2025.json.gz`. For another edition, update the decompressed SHA-256, edition dates and filename, regenerate with `--shard`, and review the answers and links. |
 | Airport traffic | `python3 facts/miners/airports.py --check` with optional `--checkout PATH` to Terminal Pulse. |
 | Canada.ca traffic | Run `python3 facts/miners/canada-ca.py --check`. The saved input contains the group, label and raw monthly counts for selected rows from the December 4 Canada.ca Pulse edition. For a new period, save a new dated extract from `/canadaanalytics/data/pulse.json`, retain the original source fields and review the periods, wording, links and quiz choices. |
 | Federal paper cheques | `python3 facts/miners/cheques.py --check` with optional `--checkout PATH` to Paper Cheque Trail. |
@@ -84,6 +85,7 @@ Run these commands from the hub root with Python 3. The ordinary site build only
 | Exoplanets | `python3 facts/miners/space.py --check`. Use `--checkout PATH` with a Planet Papers repository containing the pinned revisions for an offline check. |
 | House of Commons debates | `python3 facts/miners/hansard.py --check` with optional `--checkout PATH` to Hansard Lines. |
 | Airport forecast accuracy | `python3 facts/miners/forecast.py --check` with optional `--checkout PATH` to Forecast Receipt. |
+| Remarkable weather days | Run `python3 facts/miners/weather-events.py --check` against the dated ECCC cells. Add `--verify-source` to recheck each date, station, value and flag. Review the wording, arithmetic and quiz choices together if readings change. |
 | Weather | `python3 facts/miners/weather.py --check`. Use `--checkout PATH` with a Weather Archive repository containing the pinned revision for an offline check. |
 | Border waits | `python3 facts/miners/border-waits.py --check` with optional `--checkout PATH` to `borderpulse`. |
 | Felt | `python3 facts/miners/felt.py --check` with optional `--checkout PATH` to `quakeecho`. |

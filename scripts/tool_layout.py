@@ -171,9 +171,21 @@ def write_finder(stage, root, tools):
     stamp_pages(stage, marks, [t["id"] for t in tools if t.get("hosting") == "local"])
     labels = list(names)
     paths = ["" if marks.get(k) == f"/assets/browser-icons/{k}.svg" else marks.get(k) for k in labels]
+    hint_file = root / "data/finder-hints.json"
+    overrides = json.loads(hint_file.read_text()) if hint_file.exists() else {}
+    hints = {}
+    for tool in tools:
+        key = tool["id"]
+        if key not in names:
+            continue
+        hint = overrides.get(key) or tool.get("task_label")
+        if not hint or hint.casefold() == names[key].casefold():
+            hint = tool.get("description", "").split(". ")[0]
+        hints[key] = hint.rstrip(".")
     directory = assets / "tool-index.js"
     defaults = [labels[i] for i in picks[""]]
-    directory.write_text(directory.read_text().replace("/*SUGGESTIONS*/[]", json.dumps(defaults)))
+    directory.write_text(directory.read_text().replace("/*SUGGESTIONS*/[]", json.dumps(defaults))
+                         .replace("/*HINTS*/{}", json.dumps(hints, ensure_ascii=False, separators=(",", ":"))))
     names.update({"about": "About", "directory": "Community directory", "field-notes": "Field Notes",
                   "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",
                   "ask": "Ask", "connections": "Connections", "updates": "Updates", "v2": "Explore"})
@@ -184,6 +196,7 @@ def write_finder(stage, root, tools):
     # Resolve numeric offsets against the original browser catalogue order,
     # even when a tool opts out of showing navigation on its own pages.
     navigation = navigation.replace("/*PICKS*/null", json.dumps(picks, separators=(",", ":")))
+    navigation = navigation.replace("/*HINTS*/null", json.dumps([hints[k] for k in labels], ensure_ascii=False, separators=(",", ":")))
     navigation = navigation.replace("/*MARKS*/null", json.dumps(paths, separators=(",", ":")))
     navigation = navigation.replace("/*IDS*/null", json.dumps(labels, separators=(",", ":")))
     # Standalone Pages projects already include one of these stable URLs.

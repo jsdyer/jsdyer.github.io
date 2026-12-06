@@ -3,7 +3,7 @@ import test from 'node:test';
 import {dailyTraffic, genreUsage, repoFromSource} from '../admin/interest.mjs';
 
 test('genres use current browser tools, preserve zeros and report tied leaders', () => {
-  const catalog = ['a','b','c','d','e'].map(id => ({id,title:id,access:id==='e'?'install':'browser',genre:id==='d'?'Sky':'Places'}));
+  const catalog = ['a','b','c','d','e'].map(id => ({id,title:'Tool '+id,access:id==='e'?'install':'browser',genre:id==='d'?'Sky':'Places'}));
   const counts = ['a','b','e','retired'].map(tool => ({tool,views:3}));
   assert.deepEqual(genreUsage(catalog,counts),[
     {genre:'Places',total:6,active:2,size:3,peak:3,leaders:['a','b']},

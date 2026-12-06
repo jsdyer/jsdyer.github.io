@@ -34,3 +34,4 @@ li+li{border-top:1px solid #e3ebe9}
 nav>div:first-child img{width:1.55rem;height:1.55rem;vertical-align:middle;margin-right:.38rem}
 .finder-preview{position:absolute;left:9px;top:9px;width:24px;height:24px;pointer-events:none}
 [role=search]:has(.finder-preview:not([hidden]))::before,[role=search]:has(.finder-preview:not([hidden]))::after{display:none}
+#matches .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

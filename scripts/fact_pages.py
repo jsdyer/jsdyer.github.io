@@ -70,6 +70,7 @@ TOPIC_DESCRIPTIONS = {
     "quakes": "Explore earthquake clusters, depths and felt reports around Canadian communities using USGS records from 2016 to 2025.",
     "sunlight": "Compare winter and summer solar energy in six Canadian cities using monthly NASA POWER averages for 2001–2020.",
     "ages": "Compare the numbers of children and seniors in Canadian communities using Statistics Canada’s annual population estimates.",
+    "aviation-reports": "Compare animal and vehicle runway incursions, find the peak month for bird strike reports and see why two counts of unusual sightings differ.",
     "airports": "Follow passenger traffic at Canadian airports and compare monthly security screening counts with other airports.",
     "cheques": "See which federal payments still went out on paper and how the cheque count compares with the dollars paid.",
     "fireballs": "Compare the times, locations, heights and speeds of bright meteors in NASA’s fireball records.",
@@ -92,10 +93,11 @@ TOPIC_DESCRIPTIONS = {
     "prices": "Compare what the same grocery items cost across places in the same month.",
     "salmon": "Trace Pacific salmon spawning estimates across rivers, runs and survey years.",
     "space": "Find the shortest orbits and compare planets within their star systems.",
+    "weather-events": "Compare the Lytton heat wave, September snow in Calgary and two extraordinary Atlantic snowfalls using daily station readings.",
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 # Put this edition first on the library page. Every subject stays in the directory.
-SPOTLIGHT = ("fees-and-thresholds", "broadband", "exchanges", "export-markets", "fire-perimeters", "commons-divisions")
+SPOTLIGHT = ("weather-events", "aviation-reports", "fees-and-thresholds", "broadband", "exchanges", "export-markets", "fire-perimeters", "commons-divisions")
 TOPIC_STARTERS = {
     "rental-inflation": "rental-inflation-coasts",
     "exchanges": "exchanges-coasts",
@@ -233,6 +235,10 @@ def anchor(url, label, attrs=""):
 
 
 def credits(slug):
+    if slug == "aviation-reports":
+        return ('<p>Transport Canada publishes the Civil Aviation Daily Occurrence Reporting System (CADORS). '
+                'Reports can change as more information arrives. Contains information licensed under the '
+                '<a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.</p>')
     if slug == "gravitational-waves":
         return ('<p>Chirp Room filters and crops <a href="https://doi.org/10.7935/82H3-HH23">GWTC-1 strain records</a> '
                 'from the LIGO Scientific Collaboration, Virgo Collaboration and KAGRA via GWOSC. '
@@ -265,7 +271,7 @@ def credits(slug):
 
 
 def shared_credits(collections):
-    return "".join(credits(slug) for slug in ("lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections)
+    return "".join(credits(slug) for slug in ("aviation-reports", "lights", "mark-histories", "fediverse", "beach-stations", "recycling", "copy-requests", "gravitational-waves") if slug in collections)
 
 
 def evidence_list(row, *, featured=False):

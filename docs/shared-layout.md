@@ -107,3 +107,14 @@ After publishing any new project artwork, run
 Use `--local paths.json` to substitute local image files by tool ID for a
 coordinated release. Review and commit both catalogue-marks.css and
 catalogue-marks.webp. Normal builds work offline.
+
+Tool suggestions and matching tool homepages use one short line under the
+name. Edit data/finder-hints.json for specific wording. Otherwise the build
+uses the catalogue task label or the opening description. Longer text stays
+available to assistive technology and on hover. Record links keep the name
+of the tool that owns them.
+
+Use data/finder-highlights.json for reviewed deep links such as a saved
+inspection search or a specific vote. Check each destination in a fresh tab
+and use a short title. These links appear in the shared finder and inherit
+their tool icon. The sitemap continues to list canonical pages.

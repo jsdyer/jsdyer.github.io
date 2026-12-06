@@ -1,0 +1,219 @@
+[
+  {
+    "id": "weather-events-lytton",
+    "topic": "Remarkable weather days",
+    "title": "Three hotter days in a row",
+    "fact": "Lytton RCS recorded highs of 46.6°C, 47.9°C and 49.6°C on three consecutive days in June 2021.",
+    "method": "Read the daily maximum temperatures for June 27–29 at climate station 1114746. Dates are local to each station.",
+    "question": "How hot did Lytton RCS get on June 29, 2021?",
+    "options": [
+      "42.6°C",
+      "46.6°C",
+      "49.6°C",
+      "47.9°C"
+    ],
+    "answer": "49.6°C",
+    "record": "https://coolcode.ca/weatherarchive/?a=1114746&b=&from=2021-06-27&through=2021-06-29&metric=MAX_TEMPERATURE",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1114746&datetime=2021-06-01%2F2021-06-30&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "LYTTON RCS · 2021-06-27 · max temperature",
+        "value": "46.6 °C",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1114746&datetime=2021-06-01%2F2021-06-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "LYTTON RCS · 2021-06-28 · max temperature",
+        "value": "47.9 °C",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1114746&datetime=2021-06-01%2F2021-06-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "LYTTON RCS · 2021-06-29 · max temperature",
+        "value": "49.6 °C",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1114746&datetime=2021-06-01%2F2021-06-30&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "ECCC daily observations checked December 6, 2026",
+    "input": "https://coolcode.ca/facts/inputs/weather-events-2026-12-06.json"
+  },
+  {
+    "id": "weather-events-coast",
+    "topic": "Remarkable weather days",
+    "title": "The coast and the canyon",
+    "fact": "On June 29, 2021, the high at Lytton RCS was 17.2°C above the high at Vancouver airport.",
+    "method": "Subtract the airport high of 32.4°C from 49.6°C. These are two daily peaks and may have occurred at different hours. Dates are local to each station.",
+    "question": "How far apart were the highs at Lytton RCS and Vancouver airport on June 29, 2021?",
+    "options": [
+      "7.2°C",
+      "17.2°C",
+      "12.2°C",
+      "22.2°C"
+    ],
+    "answer": "17.2°C",
+    "record": "https://coolcode.ca/weatherarchive/?a=1114746&b=1108395&from=2021-06-29&through=2021-06-29&metric=MAX_TEMPERATURE",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1114746&datetime=2021-06-01%2F2021-06-30&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "LYTTON RCS · 2021-06-29 · max temperature",
+        "value": "49.6 °C",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1114746&datetime=2021-06-01%2F2021-06-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "VANCOUVER INTL A · 2021-06-29 · max temperature",
+        "value": "32.4 °C",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1108395&datetime=2021-06-01%2F2021-06-30&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "ECCC daily observations checked December 6, 2026",
+    "input": "https://coolcode.ca/facts/inputs/weather-events-2026-12-06.json"
+  },
+  {
+    "id": "weather-events-calgary",
+    "topic": "Remarkable weather days",
+    "title": "From summer warmth to September snow",
+    "fact": "Calgary airport reached 25.8°C on September 7, 2014. Over the next three days the station recorded 28.2 cm of snowfall.",
+    "method": "Add daily snowfall of 11.8, 1.3 and 15.1 cm. Snow can melt or settle between readings. Switch to maximum temperature for September 7. Dates are local to each station.",
+    "question": "How much snow fell at Calgary airport over September 8–10, 2014?",
+    "options": [
+      "11.8 cm",
+      "15.1 cm",
+      "21.2 cm",
+      "28.2 cm"
+    ],
+    "answer": "28.2 cm",
+    "record": "https://coolcode.ca/weatherarchive/?a=3031092&b=&from=2014-09-07&through=2014-09-10&metric=TOTAL_SNOW",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=3031092&datetime=2014-09-01%2F2014-09-30&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "CALGARY INTL A · 2014-09-07 · max temperature",
+        "value": "25.8 °C",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=3031092&datetime=2014-09-01%2F2014-09-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "CALGARY INTL A · 2014-09-08 · total snow",
+        "value": "11.8 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=3031092&datetime=2014-09-01%2F2014-09-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "CALGARY INTL A · 2014-09-09 · total snow",
+        "value": "1.3 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=3031092&datetime=2014-09-01%2F2014-09-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "CALGARY INTL A · 2014-09-10 · total snow",
+        "value": "15.1 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=3031092&datetime=2014-09-01%2F2014-09-30&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "ECCC daily observations checked December 6, 2026",
+    "input": "https://coolcode.ca/facts/inputs/weather-events-2026-12-06.json"
+  },
+  {
+    "id": "weather-events-snowmageddon",
+    "topic": "Remarkable weather days",
+    "title": "A snowy Friday in St. John’s",
+    "fact": "On January 17, 2020, St. John’s airport recorded 76.2 cm of snowfall. Halifax Stanfield recorded 4.4 cm that day.",
+    "method": "Compare daily snowfall at the two airport stations. Both report fresh snow in centimetres. Dates are local to each station.",
+    "question": "How much snow fell at St. John’s airport on January 17, 2020?",
+    "options": [
+      "76.2 cm",
+      "45 cm",
+      "4.4 cm",
+      "117 cm"
+    ],
+    "answer": "76.2 cm",
+    "record": "https://coolcode.ca/weatherarchive/?a=8403505&b=8202251&from=2020-01-17&through=2020-01-17&metric=TOTAL_SNOW",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8403505&datetime=2020-01-01%2F2020-01-31&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "ST. JOHN'S INTL A · 2020-01-17 · total snow",
+        "value": "76.2 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8403505&datetime=2020-01-01%2F2020-01-31&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "HALIFAX STANFIELD INT'L A · 2020-01-17 · total snow",
+        "value": "4.4 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202251&datetime=2020-01-01%2F2020-01-31&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "ECCC daily observations checked December 6, 2026",
+    "input": "https://coolcode.ca/facts/inputs/weather-events-2026-12-06.json"
+  },
+  {
+    "id": "weather-events-white-juan",
+    "topic": "Remarkable weather days",
+    "title": "Snowfall and snow on the ground",
+    "fact": "Halifax Stanfield recorded 66 cm of snowfall on February 19, 2004. The February 20 reading showed 75 cm of snow on the ground.",
+    "method": "Read daily snowfall on February 19 and switch to snow on the ground for February 20. Depth includes older snow and is affected by settling and drifting. Dates are local to each station.",
+    "question": "How much fresh snow did Halifax Stanfield record on February 19, 2004?",
+    "options": [
+      "34 cm",
+      "75 cm",
+      "66 cm",
+      "10 cm"
+    ],
+    "answer": "66 cm",
+    "record": "https://coolcode.ca/weatherarchive/?a=8202250&b=&from=2004-02-19&through=2004-02-20&metric=TOTAL_SNOW",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202250&datetime=2004-02-01%2F2004-02-29&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "HALIFAX STANFIELD INT'L A · 2004-02-19 · total snow",
+        "value": "66 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202250&datetime=2004-02-01%2F2004-02-29&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "HALIFAX STANFIELD INT'L A · 2004-02-20 · snow on ground",
+        "value": "75 cm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=8202250&datetime=2004-02-01%2F2004-02-29&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "ECCC daily observations checked December 6, 2026",
+    "input": "https://coolcode.ca/facts/inputs/weather-events-2026-12-06.json"
+  },
+  {
+    "id": "weather-events-abbotsford",
+    "topic": "Remarkable weather days",
+    "title": "Two very wet days in the Fraser Valley",
+    "fact": "On November 14–15, 2021, Abbotsford airport recorded 152.8 mm of precipitation. Vancouver airport recorded 100.3 mm.",
+    "method": "Sum daily total precipitation at each airport over the same two dates. This measures water equivalent. Dates are local to each station.",
+    "question": "How much precipitation did Abbotsford airport record over November 14–15, 2021?",
+    "options": [
+      "100.3 mm",
+      "152.8 mm",
+      "52.4 mm",
+      "200.6 mm"
+    ],
+    "answer": "152.8 mm",
+    "record": "https://coolcode.ca/weatherarchive/?a=1100031&b=1108395&from=2021-11-14&through=2021-11-15&metric=TOTAL_PRECIPITATION",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1100031&datetime=2021-11-01%2F2021-11-30&limit=500&sortby=LOCAL_DATE",
+    "publisher": "Environment and Climate Change Canada",
+    "evidence": [
+      {
+        "label": "ABBOTSFORD A · 2021-11-14 · total precipitation",
+        "value": "100.4 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1100031&datetime=2021-11-01%2F2021-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "ABBOTSFORD A · 2021-11-15 · total precipitation",
+        "value": "52.4 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1100031&datetime=2021-11-01%2F2021-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "VANCOUVER INTL A · 2021-11-14 · total precipitation",
+        "value": "52.5 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1108395&datetime=2021-11-01%2F2021-11-30&limit=500&sortby=LOCAL_DATE"
+      },
+      {
+        "label": "VANCOUVER INTL A · 2021-11-15 · total precipitation",
+        "value": "47.8 mm",
+        "url": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&CLIMATE_IDENTIFIER=1108395&datetime=2021-11-01%2F2021-11-30&limit=500&sortby=LOCAL_DATE"
+      }
+    ],
+    "snapshot": "ECCC daily observations checked December 6, 2026",
+    "input": "https://coolcode.ca/facts/inputs/weather-events-2026-12-06.json"
+  }
+]

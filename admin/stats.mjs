@@ -67,7 +67,23 @@ function table(caption, columns, records) {
   return wrap;
 }
 
-function searchConsole(parent, catalog) {
+// Only the local catalogue supplies destinations. Historical IDs and imported
+// CSV values must never become arbitrary URLs in the signed-in dashboard.
+function toolLink(tools, id) {
+  const tool = tools.get(id);
+  if (!tool) return id;
+  const path = tool.url ?? "/" + id + "/";
+  if (!/^\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(path)) return tool.title;
+  const link = el("a", tool.title);
+  link.href = path;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.referrerPolicy = "no-referrer";
+  link.title = "Open " + tool.title + " in a new tab";
+  return link;
+}
+
+function searchConsole(parent, catalog, tools) {
   const group = section(parent, "Google Search performance");
   group.append(el("p", "In Search Console, choose your reporting dates under Performance → Search results, export CSV, and open Pages.csv from the ZIP. This file stays in this tab."));
   const file = el("input");
@@ -87,7 +103,7 @@ function searchConsole(parent, catalog) {
       if (!report.tools.length) return;
       result.append(el("p", "Review titles and snippets for pages with at least 100 impressions, an average position of 10 or better, and a CTR below 2%. This editing threshold is a starting point. Check the actual queries and dates before making changes."));
       result.append(table("Google Search results grouped by tool", ["Tool", "Clicks", "Impressions", "CTR", "Average position", "Review"], report.tools.map(row => [
-        row.title, number.format(row.clicks), number.format(row.impressions),
+        toolLink(tools, row.id), number.format(row.clicks), number.format(row.impressions),
         row.ctr === null ? "—" : percent.format(row.ctr),
         row.position === null ? "—" : row.position.toFixed(1),
         row.impressions >= 100 && row.position !== null && row.position <= 10 && row.ctr < 0.02 ? "Review search snippet" : "—",
@@ -151,15 +167,15 @@ function searchPhrases(parent) {
   });
 }
 
-function renderTraffic(target, metrics, titles) {
+function renderTraffic(target, metrics, tools) {
   const counts = metrics.tools;
   // The shared site bucket must never become a tool, including in the
   // denominator used for each tool’s share.
   const site = counts.find(row => row.tool === "site")?.views || 0;
   const rows = counts.filter(row => row.tool !== "site");
   const values = new Map(rows.map(row => [row.tool, row.views]));
-  const all = [...new Set([...titles.keys(), ...values.keys()])].map(id => ({
-    id, title: titles.get(id) || id, views: values.get(id) || 0,
+  const all = [...new Set([...tools.keys(), ...values.keys()])].map(id => ({
+    id, title: tools.get(id)?.title || id, views: values.get(id) || 0,
   })).sort((a, b) => b.views - a.views || a.title.localeCompare(b.title));
   const total = rows.reduce((sum, row) => sum + row.views, 0);
   target.append(el("p", `${number.format(total + site)} recorded pageviews in all. The homepage and public information pages contributed ${number.format(site)} combined.`));
@@ -169,13 +185,13 @@ function renderTraffic(target, metrics, titles) {
   const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
   const output = el("div"), bar = el("div", undefined, "stats-toolbar");
   bar.append(field("Find a tool", search), field("Show", display));
-  target.append(bar, output);
+  target.append(bar, el("p", "Tool links open in a new tab so you can keep this report open."), output);
   function show() {
     const q = search.value.trim().toLocaleLowerCase("en-CA");
     const filtered = all.filter(row => (display.value === "all" || row.views)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
     if (filtered.length) output.replaceChildren(table("Recorded tool pageviews · " + labelPeriod(metrics), ["Tool", "Pageviews", "Share of tool views"],
-      filtered.map(r => [r.title, number.format(r.views), rate(r.views, total)])));
+      filtered.map(r => [toolLink(tools, r.id), number.format(r.views), rate(r.views, total)])));
     else output.replaceChildren(el("p", q ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
   }
   display.addEventListener("change", show);
@@ -306,13 +322,23 @@ function renderGitHubDays(output, results) {
   output.append(details);
 }
 
-function renderInterests(target, catalog, metrics, session) {
+function renderInterests(target, catalog, metrics, session, tools) {
+  function leaders(ids) {
+    if (!ids.length) return "—";
+    const list = el("span");
+    ids.forEach((id, i) => {
+      if (i) list.append(", ");
+      list.append(toolLink(tools, id));
+    });
+    if (ids.length > 1) list.append(" (tied)");
+    return list;
+  }
   const groups = genreUsage(catalog, metrics.tools);
   target.append(table("Usage by catalogue genre · " + labelPeriod(metrics),
     ["Genre", "Tool opens", "Active / listed browser tools", "Leading tool", "Leader’s share"],
     groups.map(group => [
       group.genre, number.format(group.total), group.active + " / " + group.size,
-      group.leaders.length > 1 ? group.leaders[0] + " (+" + (group.leaders.length - 1) + " tied)" : group.leaders[0] || "—",
+      leaders(group.leaders),
       rate(group.peak, group.total),
     ])));
   target.append(el("p", "An active tool had at least one recorded open. The leader’s share is its fraction of opens within that genre. Only currently listed browser tools are grouped."));
@@ -372,7 +398,7 @@ function renderInterests(target, catalog, metrics, session) {
   });
 }
 
-function renderExperiments(target, rows, cards, names) {
+function renderExperiments(target, rows, cards, tools) {
   if (!rows.length) {
     target.append(el("p", "No featured lineup impressions or clicks were recorded in this period."));
     return;
@@ -385,7 +411,7 @@ function renderExperiments(target, rows, cards, names) {
     const details = el("details");
     details.append(el("summary", "See individual featured cards"));
     details.append(table("Featured tool performance", ["Tool", "Experiment", "Lineup", "Impressions", "Clicks", "Clicks per impression"], cards.map(row => [
-      names.get(row.tool) || row.tool, row.experiment, row.variant.toUpperCase(),
+      toolLink(tools, row.tool), row.experiment, row.variant.toUpperCase(),
       number.format(row.impressions), number.format(row.clicks), rate(row.clicks, row.impressions),
     ])));
     target.append(details);
@@ -395,7 +421,7 @@ function renderExperiments(target, rows, cards, names) {
 export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}) {
   const root = document.getElementById("statistics");
   root.replaceChildren(el("h2", "Statistics and issue reports"));
-  const names = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t.title]));
+  const tools = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t]));
   const access = section(root, "Private reports");
   const period = choice(periods);
   period.value = "7";
@@ -406,7 +432,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   const results = el("div");
   access.append(controls, notice, results);
   publicIssues(root, catalog);
-  searchConsole(root, catalog);
+  searchConsole(root, catalog, tools);
   searchPhrases(root);
 
   let serial = 0;
@@ -432,14 +458,14 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       const counting = el("details");
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
       traffic.append(counting);
-      renderTraffic(traffic, metrics, names);
+      renderTraffic(traffic, metrics, tools);
       renderTrend(traffic, metrics);
-      renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session);
+      renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session, tools);
       const features = section(results, "Featured lineup performance");
-      renderExperiments(features, metrics.experiments, metrics.cards, names);
+      renderExperiments(features, metrics.experiments, metrics.cards, tools);
       const inbox = section(results, "Site issue inbox");
       inbox.id = "feedback";
-      renderInbox(inbox, reports, names, async (action, id, newStatus) => {
+      renderInbox(inbox, reports, tools, async (action, id, newStatus) => {
         action.disabled = true;
         try {
           await setReportStatus(session, id, newStatus);
@@ -483,7 +509,7 @@ export async function privateRequest(path, session, init = {}) {
   return response.status === 204 ? null : response.json();
 }
 
-function renderInbox(target, reports, names, apply) {
+function renderInbox(target, reports, tools, apply) {
   if (!reports.length) {
     target.append(el("p", "No issue reports returned."));
     return;
@@ -491,10 +517,12 @@ function renderInbox(target, reports, names, apply) {
   const list = el("div");
   for (const report of reports) {
     const item = el("details");
-    const tool = names.get(report.tool) || report.tool || "Homepage";
+    const tool = tools.get(report.tool)?.title || report.tool || "Homepage";
     const label = report.status === "resolved" ? "Resolved" : "Open";
     const summary = el("summary", `${label} · ${tool} · ${report.category} · ${report.created}`);
-    item.append(summary, el("p", report.description));
+    item.append(summary);
+    if (tools.has(report.tool)) item.append(toolLink(tools, report.tool));
+    item.append(el("p", report.description));
     const next = label === "Open" ? "resolved" : "open";
     const action = button(next === "open" ? "Reopen report" : "Mark resolved");
     action.addEventListener("click", () => apply(action, report.id, next));

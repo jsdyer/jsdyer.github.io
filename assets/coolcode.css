@@ -389,3 +389,5 @@ footer a { font-weight: 500; font-size: .74rem; }
   .hero-search input { flex:1 1 13rem; min-height:44px; }
   .hero-search button { flex:auto; }
 }
+.direct-pages a:has(small){min-width:0}
+.direct-pages a small{display:block;margin-left:2.15rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:400;line-height:1.4}

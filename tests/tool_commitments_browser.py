@@ -132,6 +132,7 @@ def check_tool_commitments(browser, built):
     initial = picks.evaluate_all("links => links.map(a => a.dataset.finderTool)")
     assert len(set(initial)) == 5 and "surplus-crown" not in initial
     assert "federal-property-atlas" in initial
+    assert finder.locator("li .hint").count() == 5
     query.fill("charityflwos")
     hit = finder.locator("li a").first
     hit.wait_for()
@@ -140,6 +141,7 @@ def check_tool_commitments(browser, built):
         const a = document.querySelector('cc-finder').shadowRoot.querySelector('li a');
         return a && getComputedStyle(a, '::before').backgroundImage.includes('catalogue-marks.webp');
     }""")
+    assert "grants" in hit.locator(".hint").inner_text()
     query.fill("charity groups")
     assert hit.get_attribute("href").endswith("/charityflows/groups/reports/")
     assert hit.get_attribute("data-finder-kind") == "record"

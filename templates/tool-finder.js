@@ -8,6 +8,7 @@
   const names = /*NAMES*/null;
   const picks = /*PICKS*/null;
   const ids = /*IDS*/null;
+  const hints = /*HINTS*/null;
   const section = location.pathname.split('/')[1];
   const homepage = ["/","/index.html"].includes(location.pathname);
   const name = homepage || Object.hasOwn(names, section) && names[section];
@@ -153,7 +154,15 @@
       const tool = owner || url.pathname.split('/')[1];
       if (ids.includes(tool)) a.dataset.finderTool = tool;
       a.dataset.finderKind = kind || (a.dataset.finderTool ? 'record' : 'site');
-      if (group) a.append(node('span',group));
+      const hint = kind === 'tool' && hints[ids.indexOf(tool)];
+      if (hint || group) {
+        const detail = node('span',hint || group);
+        if (hint) {
+          detail.className = 'hint';
+          detail.title = hint;
+        }
+        a.append(detail);
+      }
       li.append(a);
       results.append(li);
     }
