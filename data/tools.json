@@ -5184,7 +5184,7 @@
   {
     "id": "ghostlinks",
     "title": "Ghost Links",
-    "description": "Look for an archived copy of any public web page by date, explore early websites or trace old Canadian government links.",
+    "description": "Look up archived pages, compare two Wikipedia screenshots from 2001 or your own pictures, and trace old Canadian government links.",
     "category": "media",
     "tags": [
       "wayback",
@@ -5197,7 +5197,9 @@
       "old websites",
       "link rot",
       "GeoCities",
-      "Chebucto"
+      "Chebucto",
+      "screenshots",
+      "Wikipedia"
     ],
     "icon": "unlink-2",
     "url": "/ghostlinks/",
@@ -5227,7 +5229,7 @@
       ]
     },
     "readme": {
-      "note": "Try Chebucto Community Net, then paste any public page and choose a date. Ghost Links asks Wayback for a nearby copy and shows the actual capture date. The Canadian government examples also trace redirects checked by hand. You can check up to 50 addresses together."
+      "note": "Compare two licensed Wikipedia screenshots from 2001 or open your own screenshots locally. Try Chebucto Community Net, then paste any public page and choose a date. Ghost Links asks Wayback for a nearby copy and shows the actual capture date. The Canadian government examples also trace redirects checked by hand. You can check up to 50 addresses together."
     },
     "sync_manifest": true,
     "task_label": "Archived Website and Dead Link Lookup",
@@ -7704,7 +7706,7 @@
   {
     "id": "chirproom",
     "title": "Chirp Room",
-    "description": "Hear two black holes merge in a LIGO recording. Follow the rising pitch, listen to each detector and try lining up their waves.",
+    "description": "Hear two black hole mergers. Match the waves from two LIGO sites in 2015, then listen to three observatories in 2017 and see how Virgo narrowed the search.",
     "category": "field-kit",
     "tags": [
       "LIGO",
@@ -7713,7 +7715,9 @@
       "science",
       "black holes",
       "spectrogram",
-      "GW150914"
+      "GW150914",
+      "GW170814",
+      "Virgo"
     ],
     "icon": "activity",
     "url": "/chirproom/",
@@ -7722,7 +7726,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "GWOSC supplies calibrated strain from the two LIGO detectors. Each displayed trace is filtered from its own 32-second record.",
+      "detail": "GWOSC supplies calibrated strain from LIGO and Virgo. The monthly check covers the 2015 pair. The separate 2017 comparison uses three fixed recordings.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7737,14 +7741,14 @@
             ],
             "unit": "detector records"
           },
-          "value": "2026-11-24",
+          "value": "2026-12-06",
           "count": 2
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose **Hear the chirp** and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try **Match the waves** to see how timing changes the agreement between detectors."
+      "note": "Choose **Hear the chirp** and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try **Match the waves** to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area."
     },
     "task_label": "Gravitational Wave Signal Comparison"
   },
@@ -9737,7 +9741,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Hurricane Fiona at 7 a.m. Atlantic time on September 24, 2022. Nova Scotia had about 46 groups of internet addresses answering tests for every 100 in a typical hour before the storm. Published routes still covered 93.4% of their usual address space. Jump to the nearest timed power update, 53 hours later, to see how replies had changed. Neither percentage measures homes without service."
+      "note": "Open Hurricane Fiona at 7 a.m. Atlantic time on September 24, 2022. Researchers count blocks of 256 internet addresses. Ten replies in one block still count as one block. Tests heard back from about 365 blocks across Nova Scotia that hour, compared with 793 in a typical hour before the storm. Published routes still covered 93.4% of their usual address space. Jump to the nearest timed power update, 53 hours later, to see how replies had changed. Neither percentage measures homes without service."
     },
     "task_label": "Compare Hourly Internet Reachability and Storm Power Reports"
   },
@@ -9874,7 +9878,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the exchange map to browse by city. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
+      "note": "Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -10958,7 +10962,7 @@
       ]
     },
     "readme": {
-      "note": "Try a party or amount shortcut from the selected province’s submitted or reviewed 2023 annual returns. Ordinary and directed contributions remain separate. A reported name is not a resolved identity; similar names must not be combined as one person."
+      "note": "Search all Canada or choose any province or territory. The explorer starts in British Columbia for a smaller download. All Canada includes blank and NA codes. The 2023 returns can list several people under the same name or combine many contributions in one row."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Political Contribution Records"
@@ -15897,13 +15901,13 @@
             "equals": "unavailable",
             "text": "The schedule source could not be verified."
           },
-          "value": "2026-12-06 13:45 UTC",
+          "value": "2026-12-06 15:42 UTC",
           "count": 369
         }
       ]
     },
     "readme": {
-      "note": "Select a local hour to compare historical passenger ferry traffic in both directions, or choose Halifax or Vancouver to see scheduled cruise calls and terminal schedule links, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser. Port of registry is an administrative designation. The small-vessel extract identifies boats by official number and omits vessel names and IMO numbers. A live vessel links to a registry record only when a valid IMO number has one matching entry."
+      "note": "Compare the reported types in your filtered list with two saved December 2026 examples. A type can suggest a common use, but the observations cannot establish the purpose of a trip. Select a local hour to compare historical passenger ferry traffic in both directions, or choose Halifax or Vancouver to see scheduled cruise calls and terminal schedule links, search a vessel name or MMSI, and select a ship for details and its recorded track. Older positions are hidden initially; enable “Show older positions” to inspect them with their original timestamps. Entries/exits require consecutive observations across a configurable boundary, and a first sighting is not an arrival. “Time observed at anchor” begins after compatible observations in an approximate anchorage zone and resets after a long gap. Connect the HTTPS address of an installed Harbour Now collector under “Connect a collector”; never enter the AISStream key in the browser. Port of registry is an administrative designation. The small-vessel extract identifies boats by official number and omits vessel names and IMO numbers. A live vessel links to a registry record only when a valid IMO number has one matching entry."
     },
     "sync_manifest": true,
     "task_label": "Halifax and Vancouver observed ships and scheduled cruise arrivals",
@@ -16297,7 +16301,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark. Compare NAV CANADA charges by route and jet weight. Reverse a cross-border flight to see why the Canadian departure fee disappears. These dated examples run locally and are independent of nearby aircraft observations."
+      "note": "Compare the reported types in your filtered list with two saved December 2026 examples. A type can suggest a common use, but the observations cannot establish the purpose of a trip. Choose a viewpoint and select Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark. Compare NAV CANADA charges by route and jet weight. Reverse a cross-border flight to see why the Canadian departure fee disappears. These dated examples run locally and are independent of nearby aircraft observations."
     },
     "sync_manifest": true,
     "task_label": "Aircraft Near Me",
@@ -17298,7 +17302,7 @@
       ]
     },
     "readme": {
-      "note": "Start in Alberta with a site or host name to find the operator named by Alberta iGaming Corporation. Michigan pairs casinos with platforms, Nevada lists interactive operators and New Jersey distinguishes physical hotel licensees from internet affiliates. Follow the separate New Jersey link to verify approved online sites. Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Curaçao, Ontario, Kahnawà:ke, Malta and Great Britain. Change site counts, permits or gaming revenue to see what each regulator charges under the dated schedule. Company records do not disclose invoices. Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakdown to shares per hundred to see where the money comes from. Try UK Remote Gaming Duty on a fictional casino. Change the prizes or an earlier loss to see how the April 2026 rate change affects the amount due."
+      "note": "Start in Alberta with a site or host name to find the operator named by Alberta iGaming Corporation. Michigan pairs casinos with platforms, Nevada lists interactive operators and New Jersey distinguishes physical hotel licensees from internet affiliates. Follow the separate New Jersey link to verify approved online sites. Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals. Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number. Compare public fees in Alberta, Ontario, Kahnawà:ke, Michigan, Nevada, New Jersey, Curaçao, Malta and Great Britain. Change the number of years to see when Nevada charges again and how New Jersey credits the deposit. Other examples vary site counts, permits or gaming revenue. Company records do not disclose invoices. Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakdown to shares per hundred to see where the money comes from. Try UK Remote Gaming Duty on a fictional casino. Change the prizes or an earlier loss to see how the April 2026 rate change affects the amount due."
     },
     "use_cases": [
       {
@@ -18130,7 +18134,7 @@
   {
     "id": "tuitiontrail",
     "title": "Tuition Trail",
-    "description": "Compare annual domestic undergraduate fees across Canada with a tuition heatmap by field and academic year. Explore graduate earnings and see where each $100 of university revenue comes from.",
+    "description": "Compare domestic and international tuition by degree level, province, field and year. Explore Canadian undergraduate fee histories, graduate earnings and university revenue.",
     "category": "money",
     "tags": [
       "tuition",
@@ -18144,7 +18148,10 @@
       "Ontario tuition",
       "university revenue",
       "business grants",
-      "donations"
+      "donations",
+      "international students",
+      "foreign tuition",
+      "graduate tuition"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/tuitiontrail/",
@@ -18153,7 +18160,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s Canadian undergraduate tuition averages, university revenues and graduate employment income medians have separate units, fields and reference years.",
+      "detail": "Statistics Canada’s domestic and international tuition averages, university revenues and graduate employment income medians have separate units, fields and reference years.",
       "cadence": "Monthly source check",
       "probes": [
         {
@@ -18168,7 +18175,7 @@
             ],
             "unit": "published tuition amounts"
           },
-          "value": "2026-11-27",
+          "value": "2026-12-06",
           "count": 3866
         },
         {
@@ -18192,7 +18199,7 @@
       "path": "records/",
       "title": "Canadian tuition histories and graduate income cohorts"
     },
-    "task_label": "Compare Canadian tuition and graduate earnings",
+    "task_label": "Compare Canadian and international tuition and graduate earnings",
     "dataset": {
       "title": "Canadian undergraduate tuition and graduate income by cohort",
       "file": "data/edition.json",
@@ -18200,9 +18207,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open a field or place record and move through the tuition bands one academic year at a time. Each row shows the fee in current Canadian dollars. Start with Ontario education or compare the cost of one year of law school across Canada. Place links carry the selected year into the next fee history. The graduate-income comparison uses earlier Canadian undergraduate degree cohorts and broader fields, each labelled with the graduation year and constant-dollar basis. Where does university money come from? Explore $100 of revenue for Canada or one province or territory. Switch to 2008/2009 to see how investment losses pull the total down. Compare business grants with donations in the same year."
+      "note": "Compare domestic and international tuition for the same academic year, place and field. Switch from undergraduate to graduate, search for a combination such as Ontario law, or open the annual history. Each shareable comparison shows both averages, the dollar difference and the ratio where available. Open a field or place record and move through the tuition bands one academic year at a time. Each row shows the fee in current Canadian dollars. Start with Ontario education or compare the cost of one year of law school across Canada. Place links carry the selected year into the next fee history. The graduate-income comparison uses earlier Canadian undergraduate degree cohorts and broader fields, each labelled with the graduation year and constant-dollar basis. Where does university money come from? Explore $100 of revenue for Canada or one province or territory. Switch to 2008/2009 to see how investment losses pull the total down. Compare business grants with donations in the same year."
     },
     "use_cases": [
+      {
+        "path": "records/international/",
+        "title": "Compare international and domestic tuition by province and field"
+      },
       {
         "path": "university-revenue/",
         "title": "Where do Canadian universities get their money?"

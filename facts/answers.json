@@ -1,0 +1,1260 @@
+[
+  {
+    "slug": "buy-canadian-citizenship",
+    "title": "Can I buy Canadian citizenship?",
+    "answer": [
+      "No. Buying a home, investing in a business or paying a representative gives you no automatic right to a Canadian passport. Québec has an investor immigration program, but even a successful applicant still has to apply for permanent residence and later qualify for citizenship.",
+      "For the usual adult citizenship application, you need permanent resident status and at least 1,095 days of physical presence in the five years before you apply. At least 730 must be days as a permanent resident. Eligible earlier days in Canada as a temporary resident or protected person count at half a day each, up to 365 days of credit.",
+      "Start with your travel dates. Then check tax filing obligations, any prohibitions and the language and citizenship test rules, which normally apply from ages 18 through 54."
+    ],
+    "sources": [
+      [
+        "IRCC adult citizenship requirements",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-citizenship/adult-minor/who.html"
+      ],
+      [
+        "Federal route for Québec investors",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/quebec-business/eligibility.html"
+      ],
+      [
+        "Québec investor conditions and repayment",
+        "https://www.quebec.ca/en/immigration/permanent/immigrate-business/investors/conditions"
+      ]
+    ],
+    "tools": [
+      "presencedays",
+      "processinghistory"
+    ],
+    "group": "Immigration and citizenship",
+    "aliases": [
+      "citizenship by investment",
+      "golden passport",
+      "buy citizenship",
+      "can you buy citizenship"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "international-tuition-gap",
+    "title": "How much more do international students pay in Canada?",
+    "answer": [
+      "About $34,041 more for one undergraduate year on average. Statistics Canada’s preliminary 2026/27 figures are $42,062 for international students and $8,021 for Canadian students. That puts the international average at about 5.2 times the Canadian average.",
+      "These national averages weight programs by enrolment. The gap for two people sitting in the same lecture can be quite different. Compare the same campus, program, course load and entry year under both fee categories. Ask the registrar if an exemption applies to you.",
+      "For a real budget, use a school calculator such as UBC’s and add compulsory fees, insurance, books, rent and food. Subtract confirmed aid. Use Tuition Trail to compare the two fee categories by province and field."
+    ],
+    "sources": [
+      [
+        "Statistics Canada tuition table 37-10-0045-01",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3710004501"
+      ],
+      [
+        "UBC first-year costs and budgeting",
+        "https://you.ubc.ca/applying-ubc/admitted/your-finances/"
+      ]
+    ],
+    "tools": [
+      "tuitiontrail"
+    ],
+    "group": "Costs, education and careers",
+    "model": "tuition",
+    "aliases": [
+      "foreign tuition",
+      "international student fees"
+    ],
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "Compare international and domestic tuition",
+        "/tuitiontrail/records/international/"
+      ]
+    ]
+  },
+  {
+    "slug": "why-us-peering",
+    "title": "Is it cheaper to send Canadian internet traffic through the US?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "boomerang-meter",
+      "ix-ledger"
+    ],
+    "answer": [
+      "Sometimes. A provider that already reaches a US hub may pay very little to carry one more connection there. Reaching another network in Canada could require a new circuit, a port and a physical connection between equipment. The reverse can be true for two networks already in the same Canadian building.",
+      "Peering means two networks exchange eligible traffic directly. Even when neither charges the other for that traffic, both still need equipment and transport. Transit buys reach to other networks through a provider. A posted exchange port fee covers only one part of either comparison.",
+      "Routers follow policies and the routes that neighbours offer. Two networks in the same city might have no local agreement, or a local path might be unavailable. The return path can differ. A trace through the US cannot reveal a contract price or prove cost drove the choice.",
+      "Try the same network at two dates in IX Ledger. Then inspect a route in Boomerang Meter. A shared exchange makes a meeting possible. Only the route measurements speak to that particular trip, and uncertain locations still matter."
+    ],
+    "sources": [
+      [
+        "Internet Society study of peering costs",
+        "https://www.internetsociety.org/resources/doc/2026/dissecting-the-cost-of-peering/"
+      ],
+      [
+        "How BGP selects routes",
+        "https://www.rfc-editor.org/rfc/rfc4271"
+      ],
+      [
+        "Published Canadian port fees",
+        "https://coolcode.ca/ix-ledger/port-fees/"
+      ],
+      [
+        "RIPE Atlas measurements",
+        "https://atlas.ripe.net/"
+      ]
+    ],
+    "aliases": [
+      "why route through USA",
+      "peering rates",
+      "internet detour",
+      "US transit cost"
+    ],
+    "model": "peering",
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "Compare published exchange port fees",
+        "/ix-ledger/port-fees/"
+      ]
+    ]
+  },
+  {
+    "slug": "restaurant-inspections",
+    "title": "Are restaurant inspections random?",
+    "group": "Everyday records",
+    "tools": [
+      "inspectiontrail"
+    ],
+    "answer": [
+      "In Nova Scotia, inspectors use risk assessments to plan food establishment inspections. A visit can be unexpected to the restaurant even when it is part of a planned inspection cycle. Other jurisdictions set their own schedules.",
+      "An inspector can check food temperatures, handling, sanitation and other conditions. Read the type of visit and each finding. A critical problem may require action during the visit or controls on a timetable agreed with the inspector. A later visit may be checking the correction.",
+      "Look up a familiar place and read several reports in date order. Was the same issue recorded again? Was it corrected on site? A single visit describes conditions at that time. A cluster of visits alone cannot establish a complaint, and a missing report does not establish a clean inspection."
+    ],
+    "sources": [
+      [
+        "Nova Scotia inspection reports and risk assessment",
+        "https://www.novascotia.ca/food-establishment-inspection-reports"
+      ],
+      [
+        "How to read Nova Scotia findings",
+        "https://novascotia.ca/nse/food-protection/reports/definitions.aspx"
+      ],
+      [
+        "Fraser Health inspection reports in BC",
+        "https://www.fraserhealth.ca/health-topics-a-to-z/food-safety/food-facilities-inspection-reports-and-violation-tickets"
+      ]
+    ],
+    "aliases": [
+      "random inspections",
+      "food safety",
+      "restaurant complaints"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "discover-a-planet",
+    "title": "Can I discover a planet without being an astronomer?",
+    "group": "Space, weather and the ground",
+    "tools": [
+      "planetpapers"
+    ],
+    "answer": [
+      "Yes. You can examine real telescope measurements from home. A good first distinction is between finding a possible new planet and helping measure one that astronomers already know about. The two results go to different places.",
+      "To hunt for a candidate, start with NASA’s Planet Hunters TESS project link and check which observation sets are open. Mark possible dips in a star’s brightness using the project interface. Flag an interesting case in its discussion with the target ID, observation sector and times. Keep the original data link.",
+      "A repeated dip is a clue. An eclipsing pair of stars or an instrument effect can also cause one. Researchers compare other observations and may arrange follow-up before publishing a discovery. A classification alone does not put a planet in the confirmed catalogue.",
+      "To contribute a measured transit, follow Exoplanet Watch. You can request existing observations to analyse. Obtain an AAVSO observer code, reduce the observations as directed, and submit the resulting measurements through the AAVSO Exoplanet Database. A better transit time can help another telescope catch the next crossing."
+    ],
+    "sources": [
+      [
+        "NASA Planet Hunters TESS",
+        "https://science.nasa.gov/citizen-science/planet-hunters-tess/"
+      ],
+      [
+        "NASA Exoplanet Watch",
+        "https://science.nasa.gov/citizen-science/exoplanet-watch/"
+      ],
+      [
+        "Submission instructions",
+        "https://science.nasa.gov/citizen-science/exoplanet-watch/how-to-contribute/how-to-submit-your-data/"
+      ],
+      [
+        "NASA Exoplanet Archive",
+        "https://exoplanetarchive.ipac.caltech.edu/"
+      ]
+    ],
+    "aliases": [
+      "amateur astronomy",
+      "submit an exoplanet discovery",
+      "citizen science"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "grocery-sale-prices",
+    "title": "Do the grocery averages include sale prices?",
+    "group": "Everyday records",
+    "tools": [
+      "priceatlas"
+    ],
+    "answer": [
+      "Yes. Statistics Canada uses checkout transactions for the retail prices in Price Atlas. When shoppers buy an item on promotion, the price they actually pay contributes to the average. A flyer price that nobody pays has no sales to count.",
+      "Imagine ten identical packages. Two sell for $6 and eight sell for $4. Total sales are $44, so the average paid is $4.40. Simply averaging the two price tags would give $5 and miss how many packages sold at each price.",
+      "The published series combines eligible products and participating retailers and standardizes quantities where needed. A different mix of brands, stores or promotions can move the average even when a particular shelf price stays fixed. You cannot recover a separate regular price or sale price from the monthly number alone."
+    ],
+    "sources": [
+      [
+        "Statistics Canada transaction prices and weighting",
+        "https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2022007-eng.htm"
+      ],
+      [
+        "Updated retail price methods",
+        "https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2024003-eng.htm"
+      ],
+      [
+        "Monthly average retail prices",
+        "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810024501"
+      ]
+    ],
+    "aliases": [
+      "discounts",
+      "sale prices",
+      "grocery comparison",
+      "flyer prices"
+    ],
+    "model": "grocery",
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "How Price Atlas counts sales",
+        "/priceatlas/#sale-prices"
+      ]
+    ]
+  },
+  {
+    "slug": "halifax-1947",
+    "title": "Who took the 1947 satellite picture of Halifax?",
+    "group": "Maps and movement",
+    "tools": [
+      "halifaxtimelens"
+    ],
+    "answer": [
+      "The 1947 layer is aerial photography taken from aircraft. Natural Resources Canada distributes the historical coverage through the National Air Photo Library. The satellite layer in Halifax Time Lens comes from Sentinel-2 in 2025.",
+      "The historical view combines photographs and corrects their geometry so you can line up streets on a map. Different parts of the mosaic can come from different frames. A catalogue date for the combined image does not tell you the exact moment a particular house was photographed.",
+      "The public mosaic record does not name an individual photographer. To investigate a particular block, note its location and the year, then ask the National Air Photo Library for the flight line, roll and frame. The original frame margins and flight records may identify a survey organization or crew. The archive that distributes the image is only one part of its history."
+    ],
+    "sources": [
+      [
+        "Federal Halifax aerial mosaic catalogue",
+        "https://open.canada.ca/data/en/dataset/4e8e3c6a-c961-4def-bdc7-f24823462818"
+      ],
+      [
+        "National Air Photo Library Halifax viewer",
+        "https://datacube.services.geo.ca/en/viewer/napl/halifax/index.html"
+      ],
+      [
+        "Halifax Municipal Archives aerial photographs",
+        "https://www.halifax.ca/about-halifax/municipal-archives/exhibits/historical-aerial-photos"
+      ],
+      [
+        "September 2025 satellite scene",
+        "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2C_20TMQ_20250929_0_L2A"
+      ]
+    ],
+    "aliases": [
+      "Halifax aerial photographer",
+      "1940s satellite",
+      "old maps",
+      "satellite Halifax"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "duty-free-parcel-cost",
+    "title": "Why did a duty-free $100 parcel cost me $122.95?",
+    "answer": [
+      "Duty is only one part of the bill. Take a personal purchase mailed to Ontario with free shipping. Suppose its taxable value is C$100, the duty rate is zero, no exemption applies and the seller collected no tax. Ontario HST adds $13. Canada Post adds $9.95 for handling a taxable mail item. You pay $22.95 on delivery, bringing the total to $122.95.",
+      "A private courier can charge different clearance or advancement fees. Before ordering, ask whether checkout includes Canadian taxes, duties and carrier fees. Check the shipping method, currency conversion and any card fee too.",
+      "Use the border agency’s personal estimator as a starting point. Compare the estimate with the carrier’s fee schedule and your order receipt so you count each charge once."
+    ],
+    "sources": [
+      [
+        "CBSA personal duty and tax estimator",
+        "https://www.cbsa-asfc.gc.ca/travel-voyage/dte-acl/est-cal-eng.html"
+      ],
+      [
+        "Mail and courier import rules",
+        "https://www.cbsa-asfc.gc.ca/import/courier/"
+      ],
+      [
+        "Canada Post handling fee",
+        "https://www.canadapost-postescanada.ca/cpc/en/support/articles/customs-requirements/customs-duty-taxes-and-exemptions.page"
+      ],
+      [
+        "CRA sales tax rates",
+        "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/charge-collect-which-rate/calculator.html"
+      ]
+    ],
+    "tools": [
+      "dutycheck"
+    ],
+    "group": "Costs, education and careers",
+    "model": "imports",
+    "aliases": [
+      "import tariffs",
+      "customs charges",
+      "brokerage",
+      "import duty calculator"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "quebec-investor-cost",
+    "title": "How much does Québec’s investor route actually cost?",
+    "answer": [
+      "Three numbers do different jobs. Québec requires at least $2 million in qualifying net assets, which can include an accompanying spouse’s share. Through an approved intermediary you invest $1 million for five years, repayable without interest, and make a separate $200,000 contribution. The net worth threshold is a test of what you own after debts, so adding all three figures would double-count money.",
+      "Québec also charges $18,241 to review the principal application in 2026. That fee is non-refundable. Budget separately for federal fees, any professional costs and the interest you give up on the investment.",
+      "Applicants must document the lawful source of their assets, meet the schooling requirement, have two years of management experience in the previous five and demonstrate spoken French at Québec level 7 or higher.",
+      "The stay requirement is 12 months in Québec within two years of the work permit being issued. You must complete at least six yourself. Your spouse can cover the balance under the program rules. Check the provincial conditions before committing money. Federal permanent residence and admissibility checks follow Québec selection."
+    ],
+    "sources": [
+      [
+        "Québec investor conditions and repayment",
+        "https://www.quebec.ca/en/immigration/permanent/immigrate-business/investors/conditions"
+      ],
+      [
+        "Québec application fees",
+        "https://www.quebec.ca/en/immigration/permanent/immigrate-business/investors/applying"
+      ],
+      [
+        "Federal permanent residence requirements",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/quebec-business/eligibility.html"
+      ]
+    ],
+    "tools": [
+      "processinghistory"
+    ],
+    "group": "Immigration and citizenship",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "faster-entry-canada",
+    "title": "Can paying a lawyer get me into Canada faster?",
+    "answer": [
+      "Hiring a representative gives your application no priority at Immigration, Refugees and Citizenship Canada (IRCC). You can apply yourself. A representative can help resolve an eligibility or paperwork problem, but nobody can guarantee approval.",
+      "Some routes do have faster processing targets. For example, a worker applying online from outside Canada with a qualifying employer’s positive Global Talent Stream labour market assessment may qualify for the Global Skills Strategy. IRCC aims to process eligible, complete work permit applications in two weeks. Required biometrics also have a deadline.",
+      "That clock covers the permit decision. Allow time for the employer’s steps and travel documents. If someone offers a shortcut, ask for the exact government program and check its conditions and current processing times before paying."
+    ],
+    "sources": [
+      [
+        "IRCC on paying for faster processing",
+        "https://ircc.canada.ca/english/helpcentre/answer.asp?qnum=445"
+      ],
+      [
+        "Global Skills Strategy eligibility",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada/special-instructions/global-skills-strategy.html"
+      ],
+      [
+        "IRCC fraud guidance",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/02/spot-stop-report-taking-action-against-immigration-fraud.html"
+      ]
+    ],
+    "tools": [
+      "processinghistory"
+    ],
+    "group": "Immigration and citizenship",
+    "aliases": [
+      "faster immigration",
+      "pay for express entry",
+      "immigration lawyer"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "degree-to-immigrate",
+    "title": "Do I need a university degree or professional membership to immigrate?",
+    "answer": [
+      "It depends on the route and the job. Express Entry’s Canadian Experience Class has no education minimum. A common route requires at least one year of qualifying paid, authorized skilled work in Canada during the last three years, a language test and plans to settle outside Québec. Meeting the minimum gets you considered for an invitation. Selection is competitive.",
+      "The Federal Skilled Worker Program has a schooling minimum, but secondary school can meet it. Foreign schooling generally needs an educational credential assessment. Higher education can improve your ranking.",
+      "Permission to practise a regulated profession is a separate question. For example, a nurse trained abroad should check the nursing regulator in the province where they want to work. An immigration assessment alone cannot grant a nursing licence. Ask the regulator which exams, registration fees or extra training apply before paying for another degree."
+    ],
+    "sources": [
+      [
+        "Canadian Experience Class",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html"
+      ],
+      [
+        "Federal Skilled Worker Program",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-workers.html"
+      ],
+      [
+        "Immigration credential assessments",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/education-assessment.html"
+      ],
+      [
+        "Find the professional regulator",
+        "https://www.canada.ca/en/employment-social-development/programs/foreign-credential-recognition.html"
+      ]
+    ],
+    "tools": [
+      "processinghistory"
+    ],
+    "group": "Immigration and citizenship",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "immigration-settlement-money",
+    "title": "Does Canada take the money I show as proof of funds?",
+    "answer": [
+      "No. Settlement funds are money you show you can use to support your family. They stay available to you. Government processing fees are separate. Borrowed cash and the equity in your house cannot count as available settlement funds for Express Entry.",
+      "Federal Skilled Worker and Federal Skilled Trades applicants generally need proof. Exceptions include applicants authorized to work in Canada who also have a qualifying job offer. Canadian Experience Class applicants are exempt.",
+      "Use the current IRCC family-size table. For example, if you apply alone but have a spouse and one dependent child staying abroad, generally check the row for three people. IRCC updates the amounts, so check again before filing and ask your bank for the specified account and balance history."
+    ],
+    "sources": [
+      [
+        "IRCC amounts, exemptions and bank letter requirements",
+        "https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html"
+      ]
+    ],
+    "tools": [
+      "processinghistory"
+    ],
+    "group": "Immigration and citizenship",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "commercial-import-cost",
+    "title": "What will it cost to import goods for resale in Canada?",
+    "answer": [
+      "Start with what the goods are made of, how they are used and where they qualify as originating. A shirt shipped from a US warehouse can still have another country of origin. Get the Canadian tariff classification, customs value and evidence for any preferential rate before pricing the order. Check for permits, surtaxes and special duties too.",
+      "For example, suppose 100 units have a customs value of C$2,000 and the applicable duty is 8%. That adds $160, or $1.60 each. With another $300 in freight and clearance charges outside that value, the subtotal is $24.60 per unit. This illustration excludes taxes, insurance, storage and any special duties. Look up the actual rate for your goods.",
+      "Ask the supplier and carrier who pays each charge. For a standard commercial import, arrange your business number and import account in the CBSA’s CARM portal. Hiring a licensed broker is optional. You remain responsible for the declaration and amounts owing."
+    ],
+    "sources": [
+      [
+        "CBSA commercial import guide",
+        "https://www.cbsa-asfc.gc.ca/import/guide-eng.html"
+      ],
+      [
+        "Classification, origin, value and duties",
+        "https://www.cbsa-asfc.gc.ca/import/guide-3-eng.html"
+      ],
+      [
+        "Importer registration and brokers",
+        "https://www.cbsa-asfc.gc.ca/import/guide-4-eng.html"
+      ]
+    ],
+    "tools": [
+      "dutycheck",
+      "importtrail"
+    ],
+    "group": "Costs, education and careers",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "first-acting-role",
+    "title": "How do I get my first acting role without a degree, agent or union card?",
+    "answer": [
+      "Try an open call for a student film, community production or independent short that accepts beginners. Prepare a current headshot, a one-page résumé with relevant skills and a short recorded scene. Follow the casting instructions for your audition video. You can submit directly when the notice allows it.",
+      "Before accepting, confirm the producer, dates, pay, travel, where the footage can be used and whether a union agreement applies. Background work can teach you how a set runs. Check whether the specific role earns a union credit.",
+      "For example, ACTRA allows an application for apprentice membership with one qualifying work permit, such as for an eligible speaking role. Certain training programs offer another route. Ask the local branch which agreement, permit and fees apply before work begins. An ACTRA permit is separate from immigration permission to work in Canada."
+    ],
+    "sources": [
+      [
+        "ACTRA membership routes",
+        "https://www.actra.ca/join/"
+      ],
+      [
+        "ACTRA production permits and fees",
+        "https://www.actra.ca/permits/"
+      ],
+      [
+        "ACTRA Toronto performer resources",
+        "https://actratoronto.com/self-promotion/self-promotion-tips/"
+      ]
+    ],
+    "tools": [
+      "screenplaces",
+      "screenradar"
+    ],
+    "group": "Costs, education and careers",
+    "aliases": [
+      "become an actor",
+      "auditions",
+      "ACTRA"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "first-research-grant",
+    "title": "How do I get a Canadian research grant if I have an idea?",
+    "answer": [
+      "Find three funded projects close to your idea in Research Grants. Read the award summaries and note the program, institution and lead researcher. Check who can apply before writing a proposal. A past award tells you what a program funded, while the current competition sets the rules.",
+      "For example, an eligible undergraduate can approach a supervisor about an Undergraduate Student Research Award. The student and supervisor complete separate parts of Form 202 through the host institution. The award provides $6,000 plus a required contribution from the host for 14 to 16 weeks of full-time work. Check student status, grades, residency eligibility and local deadlines.",
+      "For an eligible university researcher in natural sciences or engineering, an NSERC Discovery Grant supports a longer research program. A notification of intent is mandatory before the full application. Ask the research office about its internal deadline.",
+      "If you are outside a university, check whether the program accepts independent applicants. If it requires an institutional lead, approach a relevant team with a specific question, a proposed method, a budget and what you could contribute."
+    ],
+    "sources": [
+      [
+        "Undergraduate Student Research Awards",
+        "https://nserc-crsng.canada.ca/en/funding-opportunity/undergraduate-student-research-awards"
+      ],
+      [
+        "NSERC Discovery Grant requirements",
+        "https://nserc-crsng.canada.ca/en/funding-opportunity/discovery-grants-program-individual"
+      ]
+    ],
+    "tools": [
+      "researchgrants",
+      "researchledger"
+    ],
+    "group": "Costs, education and careers",
+    "aliases": [
+      "get research funding",
+      "apply for a research grant"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "drug-approval-din",
+    "title": "How does a drug get approved in Canada, and what does its DIN tell me?",
+    "answer": [
+      "For a new drug, the sponsor submits evidence to Health Canada. Reviewers examine studies of benefits and harms, how the drug is manufactured and tested, and what the label tells patients and prescribers. They can ask for more evidence or decline the submission.",
+      "If the new drug meets the requirements, including a favourable balance of benefits and risks for its intended use, Health Canada issues a Notice of Compliance and assigns an eight-digit Drug Identification Number (DIN). The DIN identifies a specific product, including its manufacturer, medicinal ingredients, strength and dosage form.",
+      "Try looking up 00482323 in the Drug Product Database. It identifies Novo-Gesic Forte 500 mg acetaminophen. A September 2026 recall named that DIN and just one lot, 100083040. The lot identifies a particular batch, so check both numbers against a notice. You can also look up the current product status and available prescribing information."
+    ],
+    "sources": [
+      [
+        "Health Canada drug review process",
+        "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/fact-sheets/drugs-reviewed-canada.html"
+      ],
+      [
+        "What a DIN identifies",
+        "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/regulatory-requirements-drug-identification-numbers/document.html"
+      ],
+      [
+        "Search the Drug Product Database",
+        "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database.html"
+      ],
+      [
+        "Novo-Gesic Forte lot recall",
+        "https://recalls-rappels.canada.ca/en/alert-recall/generic-acetaminophen-teva-recalled-because-it-may-contain-foreign-material"
+      ]
+    ],
+    "tools": [
+      "dincompare",
+      "recallradar"
+    ],
+    "group": "Everyday records",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "report-unsafe-product",
+    "title": "How do I report something I think should be recalled?",
+    "answer": [
+      "Report the problem even if you cannot prove a whole batch is faulty. For example, if a toy breaks and exposes a sharp edge, you can report the hazard to Health Canada even if nobody was hurt. The consumer form also covers cosmetics. You can notify the seller or manufacturer as well.",
+      "Include the product name, model or lot, where and when you bought it, what happened and any injury. Add photos of the label and defect if you can do so safely. Keep your report reference for follow-up.",
+      "For food, use the Canadian Food Inspection Agency’s complaint guide. Illness after a restaurant meal generally goes to local public health. Report vehicle, tire or child car seat defects to Transport Canada. For medicines, Health Canada has separate routes for suspected side effects and product complaints.",
+      "A report can help investigators connect similar incidents. Whether a company or regulator takes recall action depends on the evidence and risk. Check official notices for the exact models or lots and follow the instructions there."
+    ],
+    "sources": [
+      [
+        "Consumer products and cosmetics report",
+        "https://www.canada.ca/en/health-canada/services/consumer-product-safety/report-incident/consumers.html"
+      ],
+      [
+        "Food complaints by type",
+        "https://inspection.canada.ca/en/food-safety-consumers/where-report-complaint"
+      ],
+      [
+        "Vehicle, tire and car seat defects",
+        "https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/report-potential-safety-defect-vehicles-tires-child-car-seats"
+      ],
+      [
+        "Medicine complaints and side effects",
+        "https://www.canada.ca/en/health-canada/services/drug-health-product-side-effects-recalls-complaints.html"
+      ]
+    ],
+    "tools": [
+      "recallradar"
+    ],
+    "group": "Everyday records",
+    "aliases": [
+      "how to report a recall",
+      "report a dangerous product"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "missing-internet-exchanges",
+    "title": "Why is there no exchange on the map in Newfoundland or the territories?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "ix-ledger",
+      "boomerang-meter"
+    ],
+    "answer": [
+      "IX Ledger found no listed exchange there in its 30 saved Canadian directory snapshots from November 2018 to December 2026. An empty spot tells you about those listings. It cannot establish that nobody exchanges traffic locally.",
+      "A fibre cable carries traffic between places. An internet exchange gives multiple networks a shared place to interconnect. A private connection between two networks can also carry local traffic without appearing as a public exchange.",
+      "For example, the Dempster Fibre Project connects Dawson City and Inuvik. That is evidence of a transport route. To add an exchange to the map we would look for an identifiable exchange operator, location and dated listing. Saint John on the existing map is in New Brunswick."
+    ],
+    "sources": [
+      [
+        "PeeringDB directory",
+        "https://www.peeringdb.com/"
+      ],
+      [
+        "Yukon’s Dempster fibre route",
+        "https://yukon.ca/dempster-fibre-project"
+      ],
+      [
+        "Browse the archive map",
+        "https://coolcode.ca/ix-ledger/#exchange-map"
+      ]
+    ],
+    "aliases": [
+      "Newfoundland IXP",
+      "Nunavut peering",
+      "territories exchange"
+    ],
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "Map of Canadian internet exchanges",
+        "/ix-ledger/#exchange-map"
+      ]
+    ]
+  },
+  {
+    "slug": "internet-address-blocks",
+    "title": "When Grid Dark says 54% fewer groups answered, what did it count?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "grid-dark"
+    ],
+    "answer": [
+      "In the Fiona example, about 365 groups of internet addresses answered the test. The usual comparison was about 793. That is 428 fewer groups, or about 54% below the reference. Nobody counted homes without power.",
+      "Think of three groups of addresses. If at least one tested address answers in each group, the count is three. If only two groups answer next time, the count falls by one third. A group with many replies still counts once.",
+      "Each group is a block of 256 possible IPv4 addresses, called a /24. It can cover equipment serving many customers. The addresses can also belong to an organization. You cannot multiply 428 by 256 to get affected people.",
+      "A power cut, broken connection, routing change or unanswered test can all reduce replies. Compare the timing with utility reports and other internet signals before drawing a conclusion."
+    ],
+    "sources": [
+      [
+        "Internet Outage Detection and Analysis",
+        "https://ioda.inetintel.cc.gatech.edu/"
+      ],
+      [
+        "Fiona at the selected hour",
+        "https://coolcode.ca/grid-dark/?event=fiona&metric=ping-slash24&zone=local&units=change&hour=1664013600"
+      ]
+    ],
+    "aliases": [
+      "address groups",
+      "ping /24",
+      "internet outage"
+    ],
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "See Nova Scotia during Fiona",
+        "/grid-dark/?event=fiona&metric=ping-slash24&zone=local&units=change&hour=1664013600"
+      ]
+    ]
+  },
+  {
+    "slug": "report-a-vulnerability",
+    "title": "I found a security flaw. How do I report it?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "exploitgraveyard",
+      "patchsignal"
+    ],
+    "answer": [
+      "You can report a suspected flaw without writing an exploit or getting a CVE number. Look for the owner’s security page, disclosure policy or security.txt contact. A report about a product usually belongs with the vendor. A problem confined to a website may belong with its operator.",
+      "Stop if further testing would go beyond your permission or expose someone else’s information. Record the time, product version, what you expected and what you observed in your own account. Remove tokens, names and private records. Use the private channel the owner specifies.",
+      "Ask for a reference number and coordinate any public write-up. If several vendors are affected or you cannot reach the right team, CERT/CC accepts coordination requests. A reward depends on the program’s terms. A CVE identifies a publicly catalogued vulnerability and does not itself mean a fix is available."
+    ],
+    "sources": [
+      [
+        "Finding an organization’s security contact",
+        "https://www.rfc-editor.org/rfc/rfc9116"
+      ],
+      [
+        "CERT/CC vulnerability reporting",
+        "https://www.kb.cert.org/vuls/report/"
+      ],
+      [
+        "CVE Program",
+        "https://www.cve.org/"
+      ]
+    ],
+    "aliases": [
+      "report an exploit",
+      "bug bounty",
+      "responsible disclosure",
+      "security vulnerability"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "what-is-a-substation",
+    "title": "Is an electrical substation like the transformer near my house?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "gridpulse"
+    ],
+    "answer": [
+      "The transformer part does much the same job. It changes AC voltage. A substation can also connect several lines, measure power and isolate a fault. Some stations mainly switch connections and do very little voltage conversion.",
+      "Imagine power travelling from a generating station to your street. A transformer can raise voltage for the long trip. Other transformers lower it in stages for distribution. A pole or neighbourhood transformer often makes the final change before electricity reaches several homes.",
+      "Higher voltage lets the line carry the same power with less current. Since heating in a given wire rises with the square of current, a tenfold voltage increase can cut that part of the loss to one hundredth. Grid Pulse shows regional power and energy. It cannot tell which transformer feeds your home."
+    ],
+    "sources": [
+      [
+        "BC Hydro electricity infrastructure guide",
+        "https://www.bchydro.com/content/dam/BCHydro/customer-portal/documents/projects/west-kelowna-transmission/bc-hydro-electricity-101.pdf"
+      ],
+      [
+        "A BC substation upgrade",
+        "https://www.bchydro.com/energy-in-bc/projects-new/mclellan-substation.html"
+      ]
+    ],
+    "aliases": [
+      "transformers",
+      "electric grid",
+      "power lines",
+      "substations"
+    ],
+    "model": "voltage",
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "who-maps-openstreetmap",
+    "title": "Who draws OpenStreetMap, and can I fix my street?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "trailglass",
+      "harbournow",
+      "planehere"
+    ],
+    "answer": [
+      "OpenStreetMap is a shared geographic database. Volunteers, local groups and other contributors add roads, paths, buildings and names. Different apps can draw different maps from those same features.",
+      "Find the location at OpenStreetMap. You can leave a public note describing a specific error, or create an account, follow the editor walkthrough and make a small correction from local knowledge or an allowed source. Explain your change. Avoid private details and copying a commercial map without permission.",
+      "A change can take time to appear in a downloaded map or cached image. Also check which layer is wrong. A misplaced ship marker comes from a vessel report. Moving the shoreline would leave that report untouched.",
+      "The database has attribution and sharing conditions. A public tile server has separate usage rules. Check both before reusing a map in your own project."
+    ],
+    "sources": [
+      [
+        "About OpenStreetMap",
+        "https://www.openstreetmap.org/about"
+      ],
+      [
+        "Correct a map",
+        "https://www.openstreetmap.org/fixthemap"
+      ],
+      [
+        "Data licence and attribution",
+        "https://www.openstreetmap.org/copyright"
+      ],
+      [
+        "Tile service policy",
+        "https://operations.osmfoundation.org/policies/tiles/"
+      ]
+    ],
+    "aliases": [
+      "OSM",
+      "edit a map",
+      "map contributors"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "measure-the-aurora",
+    "title": "Does an aurora reading measure how bright the sky is?",
+    "group": "Space, weather and the ground",
+    "tools": [
+      "auroratrace"
+    ],
+    "answer": [
+      "Aurora Trace measures changes in Earth’s magnetic field at ground stations. A camera or a person looking up observes the light. A large magnetic disturbance can coincide with a spectacular display, but the two measurements answer different questions.",
+      "Natural Resources Canada operates the Victoria and St. John’s observatories. Their magnetometers record field components in nanoteslas. Aurora Trace averages the northward component and subtracts a reference level so you can compare changes during a storm.",
+      "Kp summarizes magnetic disturbance across a network over three hours on a scale from 0 to 9. It cannot tell you the brightness over one backyard. NOAA’s short-term aurora model uses solar wind observations to estimate where aurora may occur.",
+      "Try the same instant on both coasts. If the lines differ, check local darkness, cloud and viewing direction before comparing anyone’s photographs."
+    ],
+    "sources": [
+      [
+        "Canadian magnetic observatories",
+        "https://www.geomag.nrcan.gc.ca/obs/index-en.php"
+      ],
+      [
+        "NOAA planetary K index",
+        "https://www.swpc.noaa.gov/products/planetary-k-index"
+      ],
+      [
+        "NOAA aurora forecast",
+        "https://www.swpc.noaa.gov/products/aurora-30-minute-forecast"
+      ],
+      [
+        "INTERMAGNET observatory network",
+        "https://intermagnet.org/"
+      ]
+    ],
+    "aliases": [
+      "northern lights",
+      "Kp index",
+      "magnetometer"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "who-measures-earthquakes",
+    "title": "Who measures an earthquake, and who says how strong it felt?",
+    "group": "Space, weather and the ground",
+    "tools": [
+      "quakeecho"
+    ],
+    "answer": [
+      "Instruments record ground motion. Seismologists use recordings from several stations to locate an earthquake and estimate its magnitude. Residents separately report what they felt and what moved. Quake Echo brings both kinds of evidence together.",
+      "Earthquakes Canada and the US Geological Survey can publish different estimates for the same earthquake. Their stations, methods and revision times can differ. Check the agency, magnitude scale and date before comparing two numbers.",
+      "On the Sunshine Coast chart, a higher circle means stronger reported shaking in that area. A bigger circle means more responses. Compare Sechelt with Vancouver. Ground conditions, buildings and who answered can all affect the result. A blank area may simply have no reports."
+    ],
+    "sources": [
+      [
+        "How Canada records earthquakes",
+        "https://www.earthquakescanada.nrcan.gc.ca/info-gen/smeters-smetres/seismograph-en.php"
+      ],
+      [
+        "Magnitude scales",
+        "https://earthquakescanada.nrcan.gc.ca/info-gen/scales-echelles/magnitude-en.php"
+      ],
+      [
+        "USGS Did You Feel It?",
+        "https://earthquake.usgs.gov/data/dyfi/"
+      ]
+    ],
+    "aliases": [
+      "quake sensors",
+      "seismograph",
+      "earthquake intensity"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "who-measures-tides",
+    "title": "Who measures the tide, and why can the gauge disagree with the prediction?",
+    "group": "Space, weather and the ground",
+    "tools": [
+      "tidereceipt",
+      "tide-and-dark"
+    ],
+    "answer": [
+      "The Canadian Hydrographic Service publishes water levels from gauges at fixed stations. Tide Receipt saves predictions and later compares them with measured heights at the same station and hour.",
+      "The astronomical tide follows recurring patterns driven largely by the Moon and Sun. Local observations help describe how a harbour responds. The gauge also sees effects such as wind pushing water toward shore, air pressure changes and river flow.",
+      "Check the time zone, units and height reference first. A difference of 30 cm means the water stood 30 cm above or below the prediction at that hour. It does not by itself identify a storm surge or the day’s highest water. Missing observations stay missing."
+    ],
+    "sources": [
+      [
+        "Canadian Hydrographic Service station data",
+        "https://tides.gc.ca/en"
+      ],
+      [
+        "Canadian water level data service",
+        "https://api-iwls.dfo-mpo.gc.ca/swagger-ui/index.html"
+      ]
+    ],
+    "aliases": [
+      "tide gauges",
+      "sea level",
+      "storm surge"
+    ],
+    "model": "tide",
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "who-times-the-bus",
+    "title": "Who times the bus, and can it be early when the prediction says late?",
+    "group": "Everyday records",
+    "tools": [
+      "transitreceipt",
+      "halifaxnext"
+    ],
+    "answer": [
+      "Yes. The timetable, a prediction and a nearby vehicle report are three different pieces of information. Halifax Transit and TransLink publish feeds. CoolCode saves samples and compares them. Nobody at CoolCode is standing at the stop with a stopwatch.",
+      "In the Bridge Terminal example the timetable said 09:27:00. The estimate said 09:27:52, which would be 52 seconds late. A matching bus was already reported nearby at 09:20:48, or 6 minutes 12 seconds before the timetable. That puts the sighting 7 minutes 4 seconds before the prediction.",
+      "At a terminal a bus may wait before boarding. A feed can also miss an earlier position. A nearby sighting alone cannot establish when doors opened, when the bus left or whether you missed it."
+    ],
+    "sources": [
+      [
+        "Transit Receipt collection method",
+        "https://coolcode.ca/transitreceipt/#method"
+      ],
+      [
+        "GTFS Realtime trip updates and vehicle positions",
+        "https://gtfs.org/documentation/realtime/reference/"
+      ],
+      [
+        "TransLink developer resources",
+        "https://www.translink.ca/about-us/doing-business-with-translink/app-developer-resources"
+      ]
+    ],
+    "aliases": [
+      "first sighting",
+      "bus predictions",
+      "early late"
+    ],
+    "model": "bus",
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "what-counts-as-cancon",
+    "title": "Does a Canadian singer automatically make a song Canadian content?",
+    "group": "Everyday records",
+    "tools": [
+      "cancon-atlas"
+    ],
+    "answer": [
+      "Usually the singer supplies just one part of the radio test. The CRTC’s MAPL framework generally looks for two qualifying parts. An artist’s birthplace or a song’s language alone cannot settle the question.",
+      "M asks who composed the music. A asks who principally performed it. P concerns a qualifying performance recorded entirely in Canada or performed and broadcast live here. L asks who wrote the lyrics. The ordinary music and lyrics tests require wholly Canadian authorship for each respective credit.",
+      "Imagine a Canadian singer covering a foreign-written song abroad. The singer could qualify under A alone. A qualifying live performance recorded wholly in Canada could add P. Older recordings, instrumental works and certain collaborations have special rules. Check the CRTC definition of Canadian as well.",
+      "In CanCon Atlas, compare recordings with matching titles and artists but different decisions. Check the recording identifier. Counting qualifying tracks in the catalogue also answers a different question from measuring a radio station’s airtime. Film and television use other rules."
+    ],
+    "sources": [
+      [
+        "CRTC MAPL criteria and exceptions",
+        "https://crtc.gc.ca/eng/info_sht/r1.htm"
+      ],
+      [
+        "CRTC recording decisions and data dictionary",
+        "https://open.canada.ca/data/en/dataset/086cf10b-d8d3-4c11-8bc2-60b4769d50db"
+      ]
+    ],
+    "aliases": [
+      "Canadian content",
+      "MAPL",
+      "radio quota"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "what-are-planes-doing",
+    "title": "Is that plane carrying passengers, freight or someone out for fun?",
+    "group": "Maps and movement",
+    "tools": [
+      "planehere",
+      "terminalpulse"
+    ],
+    "answer": [
+      "A position report tells you where an aircraft was seen. Its type and callsign can suggest a role. They usually cannot tell you who is aboard, what it carries or whether anyone paid for the flight.",
+      "In a December 6, 2026 example near Vancouver’s waterfront, five of eleven airborne aircraft matched the airliner guide. Four were light piston types and two were light turboprops. The sample covers a 25 nautical mile radius and excludes positions over 15 minutes old. It illustrates why a simple commercial versus recreational split would overstate what we know.",
+      "A familiar airline callsign and an airliner type make scheduled service plausible. The same aircraft could be repositioning empty. A small single-engine plane could be training, surveying or flying privately. Even a registration describes the aircraft more directly than today’s trip.",
+      "Pick a busy airport, note the observation time and compare a callsign with the airport’s public schedule. Count clear matches separately from uncertain ones. Coverage, aircraft equipment and the time of day affect what is visible, so a nearby sample cannot establish a national commercial share."
+    ],
+    "sources": [
+      [
+        "Saved counts from adsb.lol, grouped by CoolCode under ODbL 1.0",
+        "https://coolcode.ca/planehere/type-example.json"
+      ],
+      [
+        "Public aircraft observation source",
+        "https://www.adsb.lol/"
+      ],
+      [
+        "Compare aircraft types",
+        "https://coolcode.ca/planehere/aircraft-types/"
+      ],
+      [
+        "Look up a Canadian registration",
+        "https://coolcode.ca/planehere/registration/"
+      ]
+    ],
+    "aliases": [
+      "commercial flights",
+      "private planes",
+      "what is overhead"
+    ],
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "What kinds of aircraft are nearby?",
+        "/planehere/#type-mix"
+      ]
+    ]
+  },
+  {
+    "slug": "what-are-ships-doing",
+    "title": "Are most ships in the harbour working or out for recreation?",
+    "group": "Maps and movement",
+    "tools": [
+      "harbournow",
+      "portwindow"
+    ],
+    "answer": [
+      "The answer depends on the harbour, time and which vessels transmit a usable report. Cargo ships, tankers, tugs and ferries are strong signs of working traffic. A pleasure craft label suggests recreation. Keep missing or ambiguous types separate.",
+      "In the December 6, 2026 example, pleasure craft were Vancouver’s largest single group at 88 of 259 recent vessels, about 34%. In Halifax, tugs led at 8 of 27. Neither group made up a majority. The mix changes with the day and the receiving stations.",
+      "Harbour Now uses Automatic Identification System reports. Large commercial vessels are much more likely to appear than small recreational boats. A vessel type describes a role. An anchored cargo ship might be waiting, but a position alone cannot explain why.",
+      "Compare Halifax with Vancouver at the same time. Count each vessel once, use the same age cutoff and keep unknowns in the denominator. Counting every radio message would give frequent transmitters extra weight. Compare a passenger vessel with the ferry routes or cruise schedule for another clue."
+    ],
+    "sources": [
+      [
+        "Saved Harbour Now vessel counts",
+        "https://coolcode.ca/harbournow/type-example.json"
+      ],
+      [
+        "International Maritime Organization AIS carriage rules",
+        "https://www.imo.org/en/ourwork/safety/pages/ais.aspx"
+      ],
+      [
+        "Vessel observation source",
+        "https://aisstream.io/"
+      ],
+      [
+        "Canadian vessel register",
+        "https://coolcode.ca/harbournow/vessel-register/"
+      ]
+    ],
+    "aliases": [
+      "commercial ships",
+      "pleasure boats",
+      "AIS traffic"
+    ],
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "Which vessel types are in the harbour?",
+        "/harbournow/#type-mix"
+      ]
+    ]
+  },
+  {
+    "slug": "unemployment-without-new-jobs",
+    "title": "How can unemployment fall when nobody gets hired?",
+    "answer": [
+      "Statistics Canada divides the number of unemployed people by the labour force, which includes people who are employed or unemployed. It estimates those groups through the Labour Force Survey. Receiving Employment Insurance is not a requirement.",
+      "Imagine 90 people working and 10 looking for work. The unemployment rate is 10%. If five stop looking and no longer qualify as unemployed, the rate falls to 5 out of 95, or 5.3%. All 90 workers still have their jobs and nobody got a new one.",
+      "Generally, a person without work must be available and have looked in the previous four weeks. Exceptions include some people on temporary layoff or about to start a job. When comparing cities, check employment and labour force participation alongside the unemployment rate."
+    ],
+    "sources": [
+      [
+        "Statistics Canada’s Labour Force Survey definitions",
+        "https://www150.statcan.gc.ca/n1/pub/71-543-g/71-543-g2025001-eng.htm"
+      ]
+    ],
+    "tools": [
+      "metroeconomy",
+      "eidesk"
+    ],
+    "group": "How statistics work",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "census-long-form-sample",
+    "title": "How can the census describe my town if only some people get the long form?",
+    "answer": [
+      "In 2021, Statistics Canada generally selected one in four private dwellings for the long form. It asked those households the basic census questions plus more detailed ones, such as questions about education and commuting. In some remote communities and on reserves, the long form went to all households.",
+      "Where the chance of selection was one in four, a sampled household starts with a weight of four. Statistics Canada uses weights to estimate totals for the wider population. So a published estimate of 400 commuters need not mean that 400 people filled in that question.",
+      "Look for the sample label and check who the question covers. A count of commuters has a much narrower population than a town’s total headcount. Small sample estimates deserve extra caution, and some figures are withheld to protect privacy."
+    ],
+    "sources": [
+      [
+        "2021 Census sampling, weights and confidentiality",
+        "https://www23.statcan.gc.ca/imdb/p2SV.pl?Function=getSurvey&SDDS=3901&adm=8&db=imdb&dis=2&lang=en"
+      ],
+      [
+        "2021 Census dictionary",
+        "https://www12.statcan.gc.ca/census-recensement/2021/ref/dict/98-301-x2021001-eng.pdf"
+      ]
+    ],
+    "tools": [
+      "census-lens"
+    ],
+    "group": "How statistics work",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "grocery-prices-versus-cpi",
+    "title": "Why can the average grocery price fall when no store cuts its price?",
+    "answer": [
+      "Imagine two equal-size boxes of cereal priced at $4 and $8. If shoppers buy equal numbers of each, the average paid is $6. Next month they buy three cheap boxes for every expensive one. The average drops to $5 while both shelf prices stay exactly the same.",
+      "Statistics Canada’s monthly retail averages reflect what people bought at participating retailers. The Consumer Price Index (CPI) tries to isolate price changes by comparing similar products and accounting for differences in quantity and quality. The overall CPI also weights categories using household spending patterns.",
+      "Use Price Atlas to compare dollar amounts and build a basket. For inflation, compare the relevant CPI category over the same months and geography. Your own bill can move differently if you spend a larger share on groceries or rent."
+    ],
+    "sources": [
+      [
+        "Statistics Canada on grocery averages and the CPI",
+        "https://www150.statcan.gc.ca/n1/pub/62f0014m/62f0014m2024003-eng.htm"
+      ],
+      [
+        "Personal Inflation Calculator",
+        "https://www150.statcan.gc.ca/n1/pub/71-607-x/71-607-x2020015-eng.htm"
+      ]
+    ],
+    "tools": [
+      "priceatlas",
+      "inflation-basket"
+    ],
+    "group": "How statistics work",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "normal-weather-baseline",
+    "title": "When the forecast says “above normal”, which years count?",
+    "answer": [
+      "Check the reference period. Environment and Climate Change Canada publishes station climate normals for periods including 1991–2020 and updates them each decade. A normal describes the local climate over that period. Individual days can vary widely around it.",
+      "Suppose a station’s January average daily high is −2°C for 1991–2020. A January high of 3°C is 5°C above that monthly benchmark. A forecast using a normal for that particular calendar day could show a different gap. Compare highs with highs and means with means.",
+      "Look up the station, period and data coverage. An airport can differ from the waterfront downtown. Even a 30-year label does not guarantee 30 complete years of readings. The federal 1991–2020 collection includes composite stations with at least 15 years of data in that period."
+    ],
+    "sources": [
+      [
+        "Environment and Climate Change Canada station normals",
+        "https://climate.weather.gc.ca/climate_normals/index_e.html?wbdisable=false"
+      ]
+    ],
+    "tools": [
+      "weatherarchive",
+      "weatherwindow"
+    ],
+    "group": "How statistics work",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "airport-passenger-counts",
+    "title": "Can one traveller count four times in Canadian airport totals?",
+    "answer": [
+      "Yes. Fly from Halifax to Toronto, change planes and continue to Vancouver. You board in Halifax, get off and board again in Toronto, then get off in Vancouver. That makes four passenger movements across Canadian airports, including two in Toronto.",
+      "This is how to read Statistics Canada’s annual total of 156.7 million passengers boarding or leaving aircraft in 2024. One person can contribute many times across trips.",
+      "Monthly security screening counts answer a different question. If you stay inside the secure area in Toronto, you can connect without another screening there. In Terminal Pulse, compare annual traffic with annual traffic and monthly screenings with monthly screenings. Adding up the screenings will generally give a different total."
+    ],
+    "sources": [
+      [
+        "Statistics Canada annual airport activity, 2024",
+        "https://www150.statcan.gc.ca/n1/pub/51-004-x/51-004-x2025001-eng.htm"
+      ],
+      [
+        "Who counts in monthly security screenings",
+        "https://www150.statcan.gc.ca/n1/daily-quotidien/250130/dq250130d-eng.htm"
+      ]
+    ],
+    "tools": [
+      "terminalpulse"
+    ],
+    "group": "How statistics work",
+    "aliases": [],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "bridge-inspection-pages",
+    "title": "Why do two bridge inspection dates point to the same PDF?",
+    "group": "Everyday records",
+    "tools": [
+      "evidencelab",
+      "bridgeledger"
+    ],
+    "aliases": [
+      "South River inspections",
+      "same PDF"
+    ],
+    "answer": [
+      "Nova Scotia released a list of bridge inspections in one document. At South River, the entry for bridge ANT068 crosses a page break. You need both pages to see the two kinds of checks recorded for that bridge.",
+      "Open page 19 and match the bridge code and inspection level. Follow the highlighted row on page 20 and compare the date and level. Pin both passages in Evidence Lab. Now someone reading your note can check exactly which lines you used.",
+      "The 2019 provincial audit describes annual visual checks and more detailed inspections on a longer cycle. Different dates need not indicate a missed inspection. The disclosure describes the records as of June 1, 2020. It cannot establish the bridge’s condition today."
+    ],
+    "sources": [
+      [
+        "South River on PDF page 19",
+        "https://coolcode.ca/evidencelab/?example=south&page=19#proof"
+      ],
+      [
+        "Continuation on PDF page 20",
+        "https://coolcode.ca/evidencelab/?example=south&page=20#proof"
+      ],
+      [
+        "Nova Scotia disclosure 2020-00906-TIR",
+        "https://openinformation.novascotia.ca/d/8psg-54u5"
+      ],
+      [
+        "2019 Auditor General report, paragraphs 2.17–2.20",
+        "https://oag-ns.ca/sites/default/files/publications/Ch2May2019.pdf#page=6"
+      ]
+    ],
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "Follow bridge ANT068 across two pages",
+        "/evidencelab/?example=south&page=20#proof"
+      ]
+    ]
+  },
+  {
+    "slug": "archive-screenshots",
+    "title": "Can I republish a screenshot from the Wayback Machine?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "ghostlinks"
+    ],
+    "answer": [
+      "Being able to view an archived page does not by itself give you permission to republish it. The page can contain writing, photos, artwork and logos with different owners. Check the intended use, the rights in the material and any applicable exceptions.",
+      "For a public gallery, look for an explicit licence that covers the image and your use, or obtain permission. Keep the creator, source, licence and a note about changes. Check any attribution and share-alike conditions. A credit alone cannot supply missing permission.",
+      "Ghost Links shows two licensed Wikipedia screenshots from 2001 with their credits. For another site you can follow the archive link or compare screenshots locally in your browser. A saved screenshot and a replay made today can differ when images or styles are missing."
+    ],
+    "sources": [
+      [
+        "Internet Archive rights guidance",
+        "https://archivesupport.zendesk.com/hc/en-us/articles/360014759692-Rights"
+      ],
+      [
+        "July 2001 screenshot and credits",
+        "https://commons.wikimedia.org/wiki/File:Wikipedia2001.png"
+      ],
+      [
+        "December 2001 screenshot and credits",
+        "https://commons.wikimedia.org/wiki/File:Wikipedia_Screenshot_2001-12-17.png"
+      ],
+      [
+        "CC BY-SA 3.0 terms",
+        "https://creativecommons.org/licenses/by-sa/3.0/"
+      ]
+    ],
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "Compare archived screenshots",
+        "/ghostlinks/#screenshots"
+      ]
+    ]
+  },
+  {
+    "slug": "third-gravity-detector",
+    "title": "How can a quieter detector help locate two merging black holes?",
+    "group": "Space, weather and the ground",
+    "tools": [
+      "chirproom"
+    ],
+    "answer": [
+      "A gravitational wave detector responds more strongly to some directions and orientations than others. A weak signal at a third site can rule against directions that should have produced a strong one.",
+      "For the August 2017 event GW170814, the team combined the two US LIGO sites with Virgo in Italy. Timing, amplitude and how each detector responds helped narrow the likely region of sky. The scientists still had a region of uncertainty.",
+      "In Chirp Room, compare the three sites at the same instant. These sounds come from processed measurements of strain. No microphone recorded sound travelling through space. Use the published sky areas to judge the improvement, since playback volume depends on processing."
+    ],
+    "sources": [
+      [
+        "LIGO and Virgo event explanation and sky maps",
+        "https://ligo.org/science-summaries/GW170814/"
+      ],
+      [
+        "Public detector measurements",
+        "https://gwosc.org/eventapi/html/GWTC-1-confident/GW170814/v3/"
+      ]
+    ],
+    "reviewed": "December 6, 2026",
+    "explore": [
+      [
+        "Hear one event at three observatories",
+        "/chirproom/#three-sites"
+      ]
+    ]
+  }
+]

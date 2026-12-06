@@ -150,3 +150,21 @@ For a new edition, review the upstream changes, update the miner's revision and 
 For a newer exchange edition, copy the reviewed IX Ledger `web/data/YYYY-MM-DD.json` into `facts/experiences/exchanges.json`. Update the pinned revision, date, digest, source URL, worked examples and checks. Review the shared networks by ASN. Directory membership alone cannot establish where traffic went. For broadband, check the survey population and age cutoffs before comparing new years.
 
 After changing a story title or its SVG cover, run `python3 scripts/render_story_previews.py` with Playwright Chromium installed. Inspect and commit the resulting `assets/cab-*.png` social previews.
+
+## Questions worth asking
+
+Use `prompts.json` for an alternative question about an existing fact. Use
+`answers.json` for a longer explanation with its own permanent page. Keep the
+slug stable. Write a first paragraph that answers the question on its own,
+then give a concrete example, limits and primary sources. Record the actual
+review date and recheck time-sensitive figures and eligibility rules before
+changing it. The first tool supplies the icon. List other relevant tool IDs
+for discovery, optional search aliases and optional `explore` pairs of link
+text and site paths for specific examples.
+
+The build generates the index, individual pages, sitemap entries, finder
+results and tool suggestions together. For an interactive example define
+the fields and assumptions in scripts/public_questions.py, add its calculation
+to assets/question-models.mjs and cover it in tests/question-models.test.mjs.
+Keep the answer and source links usable without scripting. Run scripts/build.py,
+the Node tests and tests/browser_smoke.py before publishing.

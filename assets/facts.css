@@ -150,3 +150,32 @@
   .reader-label { width: 88%; margin: 0 0 .55rem .5rem; vertical-align: middle }
   .reader-question p { margin-inline: .25rem }
 }
+
+[data-fact-search="questions"] { display:grid; grid-template-columns:minmax(14rem,2fr) minmax(10rem,1fr); gap:.25rem 1rem; width:min(100%,44rem) }
+[data-fact-search="questions"] label { grid-row:1 }
+[data-fact-search="questions"] :is(input,select) { width:100%; min-width:0; padding:.65rem; border:1px solid #849586; border-radius:.2rem; background:white; color:var(--ink) }
+.answer-page .page-head .wrap { padding-block:1.5rem 2rem }
+.answer-page .page-head a { color:var(--signal) }
+.answer-page .page-head h1 { max-width:28ch; font-size:clamp(2.05rem,5vw,4.05rem); margin-top:.5rem }
+.answer-body { display:grid; grid-template-columns:minmax(0,2.3fr) minmax(13rem,1fr); gap:clamp(1.5rem,5vw,4rem); padding-block:2rem 4rem; line-height:1.65; overflow-wrap:anywhere }
+.answer-body p { margin:0 0 1rem; max-width:70ch }
+.answer-body .answer-lead { font:1.35rem/1.45 Georgia,serif }
+.answer-body h2 { font:600 1.45rem/1.22 Georgia,serif; margin:1.65rem 0 .75rem }
+.answer-body h2:first-child { margin-top:0 }
+.answer-body ul { padding-left:1.15rem }
+.answer-body li { margin-bottom:.55rem }
+.answer-body aside { align-self:start; padding:1.25rem; background:#e8efe2; border-top:.25rem solid #557351 }
+.answer-model { margin:1.75rem 0; padding:clamp(.9rem,3vw,1.6rem); border:1px solid var(--edge); background:var(--surface); border-top:4px solid #936136 }
+.model-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem }
+.model-fields label { display:flex; flex-direction:column; justify-content:space-between; font-weight:600 }
+.model-fields input { width:100%; padding:.55rem; border:1px solid #647364; color:#1b3020; background:white }
+.answer-model output { display:block; margin:1rem 0; padding:1rem; background:#203729; color:white; font-variant-numeric:tabular-nums }
+.answer-model output p { margin:0 }
+.answer-model output p:first-child { color:var(--signal); font-size:1.2rem; font-weight:bold }
+.answer-model button { background:white; color:var(--green); border:1px solid currentColor; padding:.5rem .8rem; cursor:pointer }
+@media(max-width:740px){
+  .answer-body,.model-fields,[data-fact-search="questions"] { grid-template-columns:minmax(0,1fr) }
+  [data-fact-search="questions"] label { grid-row:auto }
+}
+.try-label { display:inline-block; font:600 .76rem/1.45 var(--sans); padding:.15rem .45rem; background:#e5efdc; border-radius:.25rem; color:#244a35; vertical-align:middle }
+.question-tips { margin:.6rem 0 1rem; color:var(--muted) }

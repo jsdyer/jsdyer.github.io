@@ -1,6 +1,7 @@
 """Bundle shared navigation for existing tool includes and UI-only pages."""
 import update_display
 import curiosity
+import public_questions
 import connections
 import json
 import re
@@ -52,6 +53,9 @@ def write_layout(stage, root, tools):
     bank = stage / "facts/bank.json"
     subjects = {}
     questions = {}
+    for row in public_questions.load(root, tools):
+        for key in row["tools"]:
+            questions.setdefault(key, []).append([row["href"], row["title"], row["answer"][0]])
     if bank.exists():
         for row in json.loads(bank.read_text()):
             tool = row["record"].removeprefix("https://coolcode.ca/").split("/")[0]
@@ -116,6 +120,7 @@ def write_layout(stage, root, tools):
         css = (root / "assets/tool-layout.css").read_text()
         (stage / "assets/tool-layout.css").write_text(css + "\n".join(rules) + "\n")
     # Parallel flags use the same ID order as dates. Each visit needs just two bits.
+    settings["questions"] = [ids.index(key) for key in questions]
     settings["examples"] = "".join("1" if key in examples_by_id else "0" for key in ids)
     settings["marks"] = "".join("1" if key in marks else "0" for key in ids)
     payload = json.dumps(dict(settings=settings, tools=ids, stories=stories, groups=groups), ensure_ascii=False, separators=(",", ":"))

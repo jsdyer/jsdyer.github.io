@@ -110,6 +110,18 @@ function setUpLibrarySearch(section) {
 function setUpSearch(search) {
   const input = byId('fact-search');
   const count = byId('fact-count');
+  const group = byId('question-group');
+  const params = new URLSearchParams(location.search);
+  if (group && params.has('tool')) input.value = params.get('tool');
+  const tryOnly = group && params.get('try') === '1';
+  const toggle = byId('try-questions');
+  if (toggle) {
+    toggle.hidden = false;
+    if (tryOnly) {
+      toggle.href = '/facts/questions/';
+      toggle.textContent = 'Show all questions';
+    }
+  }
   const cards = Array.from(document.querySelectorAll('[data-fact-card]'), node => ({
     node, text: normalise(node.textContent + ' ' + (node.dataset.terms || '')),
   }));
@@ -117,7 +129,7 @@ function setUpSearch(search) {
     const words = normalise(input.value).trim().split(/\s+/).filter(Boolean);
     let visible = 0;
     for (const {node, text} of cards) {
-      node.hidden = !words.every(word => text.includes(word) ||
+      node.hidden = Boolean(tryOnly && !node.querySelector('.try-label')) || Boolean(group?.value && node.dataset.group !== group.value) || !words.every(word => text.includes(word) ||
         (search.dataset.factSearch === 'questions' && word.length > 4 && word.endsWith('s') && text.includes(word.slice(0,-1))));
       if (!node.hidden) visible++;
     }
@@ -166,6 +178,7 @@ function setUpSearch(search) {
   window.addEventListener('hashchange', openLinkedFact);
   openLinkedFact();
   search.hidden = false;
+  group?.addEventListener('change', filter);
   input.addEventListener('input', filter);
   filter();
 }

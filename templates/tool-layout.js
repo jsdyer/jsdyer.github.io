@@ -115,6 +115,7 @@
         const choices = rows.filter(([url, title]) => url.startsWith('/' + tool + '/') && title);
         if (location.hash) return;
         const holder = document.querySelector('cc-notice') || panel('cc-notice');
+        const guides = rows.filter(([url,title,answer]) => /^\/facts\/questions\/[a-z0-9-]+\/$/.test(url) && title && answer);
         for (const [href, title, answer] of rows) {
           if (!/^\/facts\/[a-z0-9-]+\/#[a-z0-9-]+$/.test(href) || !title || !answer) continue;
           const question = element('details');
@@ -122,6 +123,18 @@
           question.append(element('summary', title), element('p', answer),
             link({href:location.origin + href, label:'See the records and explanation →'}));
           holder.shadowRoot.prepend(question);
+        }
+        if (guides.length) {
+          const box = element('details');
+          box.className = 'question';
+          box.append(element('summary', guides[0][1]), element('p', guides[0][2]));
+          for (const [i,[href,title]] of guides.entries()) {
+            const line = element('p');
+            line.append(link({href, label:i ? title : 'Full answer and sources →'}));
+            box.append(line);
+          }
+          box.append(link({href:'/facts/questions/',label:'Browse all questions →'}));
+          holder.shadowRoot.prepend(box);
         }
         if (!holder.isConnected && (choices.length || holder.shadowRoot.querySelector('details'))) heading.after(holder);
         if (!choices.length) return;
@@ -155,6 +168,9 @@
     for (const index of settings.subjects[tools.indexOf(tool)] || []) {
       const slug = Object.keys(groups)[index];
       nav.append(link({href:'/facts/' + slug + '/', label:groups[slug][0] + ' facts and quiz'}));
+    }
+    if (settings.questions?.includes(tools.indexOf(tool))) {
+      nav.append(link({href:'/facts/questions/?tool='+encodeURIComponent(tool), label:'Questions about this tool'}));
     }
     nav.append(...settings.footer.map(link));
     bottom.shadowRoot.append(nav);

@@ -48,6 +48,20 @@ def check_facts(browser, base):
             r["record"] for r in bank if r["id"] == "party-contributions-pooled"))
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
 
+        page.goto(base + "/facts/questions/?try=1")
+        expect(page.locator(".reader-question:visible")).to_have_count(7)
+        page.locator("#fact-search").fill("tuition")
+        row = page.locator(".reader-question:visible")
+        row.locator("summary").click()
+        row.get_by_text("Try the numbers and see sources").click()
+        model = page.locator('[data-model="tuition"]')
+        expect(model.locator("output")).to_contain_text("136,164")
+        model.get_by_label("Years").fill("2")
+        expect(model.locator("output")).to_contain_text("68,082")
+        model.get_by_text("Restore example").click()
+        expect(model.locator("output")).to_contain_text("136,164")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
         topic = bank[0]["topicSlug"]
         topic_records = [row for row in bank if row["topicSlug"] == topic]
         page.goto(base + f"/facts/{topic}/")

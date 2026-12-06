@@ -11,6 +11,7 @@ import curiosity
 import directory_notes
 import interactive_canada
 import news_preview
+import public_questions
 
 
 # Only alternate names that aren't reliably present in titles. Keys alone
@@ -221,6 +222,10 @@ def write_index(stage, root, tools):
             item["question"], aliases=[item["title"]], owner=owner)
         add("/facts/" + item["topicSlug"] + "/", item["topic"], "Facts",
             aliases=fact_aliases.get(item["topicSlug"], ()))
+    for row in public_questions.load(root, tools):
+        add(row["href"], row["title"], "Question", row["answer"][0], *row["names"],
+            aliases=row.get("aliases", ()), tags=[row["group"]], kind="fact", owner=row["tools"][0])
+        contexts[row["href"]].extend(row["tools"])
     for slug, exhibit in curiosity.EXHIBITS.items():
         if exhibit.tool in browser:
             add(curiosity.href(slug), exhibit.title, "Interactive", exhibit.intro, exhibit.invitation, owner=exhibit.tool)

@@ -1,6 +1,7 @@
 """Generate CoolCode's source-linked facts library from reviewed, offline snapshot results."""
 from html import escape
 import curiosity
+import public_questions as questions
 import connections
 import json
 import re
@@ -375,18 +376,20 @@ def topic_description(slug, rows):
     return TOPIC_DESCRIPTIONS.get(slug, f"Explore {rows[0]['topic'].lower()} through the records.")
 
 
-def reader_questions(bank):
+def reader_questions(bank, answers=()):
     rows = [r for r in bank if r.get("prompt")]
     priority = {slug: i for i, slug in enumerate(SPOTLIGHT)}
     rows.sort(key=lambda r: (priority.get(r["topicSlug"], len(priority)), r["topic"]))
     head = section_head("Questions worth asking",
-                        "Pick a question for a short answer. Follow the evidence to see the dates, calculations and original records.",
+                        "Pick a question for a short answer. Open the full explanation to try an example, explore the tool or check the original source.",
                         quiz_action("/facts/quiz/", "Try the quiz"))
-    cards = []
+    cards = [questions.card(r) for r in answers]
+    groups = sorted({r['group'] for r in answers} | {questions.GROUPS.get(r['topicSlug'], 'Everyday records') for r in rows})
+    filters = ''.join(f'<option>{escape(group)}</option>' for group in groups)
     for row in rows:
         owner = urlsplit(row["record"]).path.split("/")[1]
         label = row.get("toolName", row["topic"])
-        cards.append(f'''<details class="reader-question" data-fact-card data-terms="{escape(row['topic'] + ' ' + row['question'] + ' ' + owner)}">
+        cards.append(f'''<details class="reader-question" data-group="{escape(questions.GROUPS.get(row['topicSlug'], 'Everyday records'))}" data-fact-card data-terms="{escape(row['topic'] + ' ' + row['question'] + ' ' + owner)}">
           <summary><span class="reader-label"><span class="finder-preview" aria-hidden="true"
             data-finder-kind="fact" data-finder-tool="{escape(owner)}"></span>{escape(label)}</span>
             {escape(row["prompt"])}</summary>
@@ -394,10 +397,13 @@ def reader_questions(bank):
           <p>{anchor(row["permalink"], "Check the evidence")} · {anchor(row["record"], "Explore the record")}</p>
           </details>''')
     return head + f'''<div class="wrap content">
-        <div class="list-top"><p id="fact-count" role="status">{len(rows)} questions</p>
+        <div class="list-top"><p id="fact-count" role="status">{len(cards)} questions</p>
           <div data-fact-search="questions" hidden><label for="fact-search">Find a question or tool</label>
-            <input type="search" id="fact-search" placeholder="Try lighthouse, Halifax or donations"></div></div>
-        <p id="fact-empty" hidden>No matching questions. Try a shorter search.</p>
+            <input type="search" id="fact-search" placeholder="Try citizenship, tuition, tides or donations">
+            <label for="question-group">Browse by subject</label>
+            <select id="question-group"><option value="">All questions</option>{filters}</select></div></div>
+        <p class="question-tips"><a href="/facts/questions/?try=1" id="try-questions" hidden>Show only the {sum(bool(r.get("model")) for r in answers)} interactive examples</a></p>
+        <p id="fact-empty" hidden>No matching questions. Try a shorter search or choose all subjects.</p>
         <div class="fact-list reader-list">{"".join(cards)}</div>
         <p>{anchor("/facts/", "Browse all facts")} · {anchor("/ask/", "Ask the Record")}</p><details class="data-credit"><summary>Source credits and licences</summary>{shared_credits({r["topicSlug"] for r in rows})}</details></div>'''
 
@@ -508,6 +514,8 @@ def write_fact_pages(stage, root):
 
     def write(path, title, description, content, interactive=False, exhibit=None):
         assets = '' if interactive else '<script type="module" src="/assets/facts.mjs"></script>'
+        if path.startswith("questions/"):
+            assets += '<script type="module" src="/assets/question-models.mjs"></script>'
         if path == "questions":
             assets += '<link rel="stylesheet" href="/assets/catalogue-marks.css">'
         if exhibit:
@@ -521,6 +529,8 @@ def write_fact_pages(stage, root):
         route = "/facts/" + (path + "/" if path else "")
         name = title.removesuffix(" · CoolCode")
         crumbs = [("CoolCode", "/"), ("Interesting facts", "/facts/")]
+        if path.startswith("questions/"):
+            crumbs.append(("Questions worth asking", questions.BASE))
         if exhibit:
             crumbs.append(("The Curiosity Cabinet", "/facts/try/"))
         if path:
@@ -546,8 +556,12 @@ def write_fact_pages(stage, root):
         directory.mkdir(parents=True, exist_ok=True)
         (directory / "index.html").write_text(page, encoding="utf-8")
 
-    if any(row.get("prompt") for row in bank):
-        write("questions", "Questions worth asking · CoolCode", "Browse short answers about lighthouses, bus timing, storm outages, political donations and more. Check each answer against the public records.", reader_questions(bank))
+    catalogue = root / "data/tools.json"
+    answers = questions.load(root, json.loads(catalogue.read_text()) if catalogue.exists() else [])
+    if answers or any(row.get("prompt") for row in bank):
+        write("questions", "Questions worth asking · CoolCode", "Can you buy Canadian citizenship? Who measures tides? Explore everyday questions with short answers, interactive examples and original sources.", reader_questions(bank, answers))
+    for row in answers:
+        write("questions/" + row["slug"], row["title"] + " · CoolCode", row["answer"][0], questions.page(row, answers))
     lead = next((row for row in bank if row["id"] == "keepers-work"), bank[0])
     sample = bank[-1]
     write("", "Interesting facts from public data · CoolCode", "Discover surprising facts about Canada, from lake temperatures and earthquakes to elections and music. Check the source or try a five-question quiz.", landing(collections, lead, curiosity.shelf() if cabinet else ""))
