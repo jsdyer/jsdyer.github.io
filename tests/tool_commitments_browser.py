@@ -115,7 +115,12 @@ def check_tool_commitments(browser, built):
     assert "/assets/examples/bankrates.json" not in requests
     page.goto("https://coolcode.ca/surplus-crown/")
     assert page.locator('cc-discovery a[href="/federal-property-atlas/compare/"]').is_visible()
-    prompt = page.locator("cc-notice .question")
+    questions = page.locator("cc-notice .question")
+    answer = questions.filter(has_text="Does a federal property listing")
+    answer.locator("summary").press("Enter")
+    assert answer.locator('a[href="/facts/questions/federal-property-for-sale/"]').is_visible()
+    answer.locator("summary").press("Space")
+    prompt = questions.filter(has_text="How many records on the federal housing land list")
     prompt.locator("summary").press("Enter")
     assert "Ontario" in prompt.locator("p").inner_text()
     assert prompt.locator("a").get_attribute("href").endswith("/facts/land-listings/#land-listings-ontario")
