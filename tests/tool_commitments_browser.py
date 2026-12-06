@@ -239,7 +239,14 @@ def check_page_views(browser, built):
         with page.expect_response("**/event"):
             page.reload()
         assert events == [{"type": "pageview", "tool": "packet-detour"}], events
-        for path in ("admin", "metrics", "report", "v2", "townheritage", "noticeguide", "pwncheck-kanon", "unknown"):
+        # Town Heritage is now a public project and keeps its existing measurement ID.
+        events.clear()
+        url = origin + "/townheritage/"
+        page.route(url, lambda route: route.fulfill(content_type="text/html", body='<script defer src="/assets/page-views.js"></script>'))
+        with page.expect_response("**/event"):
+            page.goto(url)
+        assert events == [{"type": "pageview", "tool": "townheritage"}], events
+        for path in ("admin", "metrics", "report", "v2", "noticeguide", "pwncheck-kanon", "unknown"):
             requested.clear()
             # Even if a template accidentally includes the counter, fail closed.
             url = origin + "/" + path + "/"

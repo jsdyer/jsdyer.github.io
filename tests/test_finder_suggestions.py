@@ -17,7 +17,16 @@ class FinderSuggestions(unittest.TestCase):
         labels = lambda key: [list(tools)[i] for i in picks[key]]
         self.assertEqual(labels("")[0], "priceatlas")
         self.assertEqual(labels(page)[:2], ["a", "g"])
-        self.assertEqual(labels("a")[:2], ["g", "f"])
+        self.assertEqual(labels("a")[:2], ["f", "g"])  # Exact subject match, then explicit connection.
         for key in tools:
             self.assertEqual(len(set(labels(key))), 5)
             self.assertNotIn(key, labels(key))
+
+    def test_subject_beats_popularity_and_broad_collections(self):
+        ids = ["planetpapers", "skyarchive", "priceatlas", "businessbench", "a", "b", "c", "d"]
+        tools = {key: {"category": "mixed", "tags": []} for key in ids}
+        tools["a"]["description"] = "Search historic observatory photographs"
+        tools["b"]["title"] = "Historic observatory photographs"
+        picks = suggestions(tools, {"/topics/interactive-canada/": ids})
+        self.assertEqual(ids[picks["planetpapers"][0]], "skyarchive")
+        self.assertEqual(ids[picks["a"][0]], "b")

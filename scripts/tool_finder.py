@@ -1,6 +1,7 @@
 """Build the optional cross-site finder from the same public pages as both homepages."""
 from collections import Counter, defaultdict
 import json
+import math
 import re
 import unicodedata
 from urllib.parse import urlsplit
@@ -55,19 +56,51 @@ PICKS = ("priceatlas", "businessbench", "carecompass", "namewaves", "portwindow"
          "gamblingregulatorwatch")
 
 
+# Small subject groups disambiguate broad categories and overlapping place names.
+# Each link works both ways. Retired or unpublished tools never enter the pool.
+RELATED = (
+    "townheritage museumatlas halifaxtimelens oldnews-oddities archive-shelf ephemeraatlas",
+    "planetpapers otherworldnames skyarchive missionmedia skygeometry nightfinder",
+    "salmonlines herringshore trawldeck occurrenceatlas saraatlas riverpulse",
+    "charityflows granttrail researchgrants researchledger disclosureatlas donationradar",
+    "gamblingregulatorwatch registrationcheck corporateghosts offshorerecords fraudpulse fineprintledger",
+    "inspectiontrail violationsheet recallradar waternotice beachsheet donairafterdark",
+    "portwindow harbournow dockdiary ferryrecord tidereceipt buoybench",
+    "carecompass schoolcompass recreationatlas benefitcalendar movebench census-lens",
+    "namewaves streetnamesakes namesforget bcplacenames census-lens postmarkplaces",
+)
+
+
 def suggestions(browser, contexts):
     """Pack five links per context as offsets into the existing ordered labels."""
     ids = list(browser)
     positions = {key: i for i, key in enumerate(ids)}
     popular = [key for key in PICKS if key in browser]
     featured = list(dict.fromkeys(popular + ids))
-    tags = {key: set(words(" ".join(item.get("tags", [])))) - FILLER for key, item in browser.items()}
-    counts = Counter(word for terms in tags.values() for word in terms)
-    neighbours = defaultdict(set)
+    # Weight uncommon subject words and normalize for the length of each listing.
+    terms = {}
+    for key, item in browser.items():
+        text = " ".join([item.get("title", ""), item.get("description", ""), *item.get("tags", [])])
+        terms[key] = {w.rstrip("s") for w in words(text) if len(w) > 2 and w not in FILLER}
+    counts = Counter(word for row in terms.values() for word in row)
+    weights = {w: math.log((len(ids) + 1) / n) ** 2 for w, n in counts.items()}
+    norm = {k: math.sqrt(sum(weights[w] for w in sorted(row))) or 1 for k, row in terms.items()}
+    neighbours = defaultdict(Counter)
+    curated = defaultdict(set)
+    for line in RELATED:
+        members = set(line.split()) & positions.keys()
+        for key in members:
+            curated[key].update(members)
+    groups = []
     for path, keys in contexts.items():
         if path.startswith(("/connections/", "/topics/")):
-            for key in keys:
-                neighbours[key].update(keys)
+            groups.append(keys)
+    for group in groups:
+        members = set(group) & positions.keys()
+        # A broad collection such as Interactive Canada is weak evidence of similarity.
+        for key in members:
+            for other in members:
+                neighbours[key][other] += 12 / max(3, len(members))
 
     def pack(keys, skip=None):
         unique = dict.fromkeys([*keys, *featured])
@@ -76,11 +109,11 @@ def suggestions(browser, contexts):
     packed = {"": pack([])}
     for key, item in browser.items():
         def score(other):
-            shared = tags[key] & tags[other]
-            return (8 * (other in neighbours[key]) +
-                    2 * (item.get("category") == browser[other].get("category")) +
-                    sum(6 / (counts[word] + 1) for word in sorted(shared)) +
-                    0.6 * (other in popular))
+            shared = terms[key] & terms[other]
+            similarity = sum(weights[w] for w in sorted(shared)) / (norm[key] * norm[other])
+            return (3 * (other in curated[key]) + min(2, neighbours[key][other]) + 10 * similarity +
+                    0.45 * (item.get("category") == browser[other].get("category")) +
+                    0.12 * (other in popular))
         ranked = sorted((k for k in ids if k != key), key=score, reverse=True)
         packed[key] = pack(ranked[:5], key)
     for path, keys in contexts.items():

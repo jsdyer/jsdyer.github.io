@@ -71,7 +71,7 @@ under the production origin offline. The normal local preview omits the strip.
 ## Find a tool or return to its homepage
 
 The top bar links to the current section or tool, even on a saved query or
-nested record. Focusing an empty box shows five suggestions immediately. Tool pages use shared topics, category and tags, with editorial picks from scripts/tool_finder.py as a fallback. No live traffic counts or personal history enter the ranking. Typing searches the public catalogue, examples,
+nested record. Focusing an empty box shows five suggestions immediately. Tool pages use subject groups, shared topics, category and words from catalogue listings. Smaller collections and uncommon words carry more weight. Update RELATED and the readership picks in scripts/tool_finder.py when reviewing suggestions. No live traffic counts or personal history enter the ranking. Typing searches the public catalogue, examples,
 topics, facts and selected articles locally. Enter opens the first match.
 Arrow keys move among links and Escape closes the results. The browser loads
 one shared index on focus and sends no search text. Installable tools link
