@@ -50,4 +50,4 @@ stylesheet and receives the contents of `samples.json` as inert JSON in the page
 
 ## Company costs
 
-The questions at `/connections/company-costs/` are dated editorial examples. Each article in `explorer.html` includes its source, calculation and tool link. When changing an example, recheck the source edition, units, exclusions, pipe-separated options and zero-based correct answer. Test the calculator handoff and the answer with JavaScript disabled. Scores exist only while the page is open.
+The questions at `/connections/company-costs/` are dated editorial examples. Each article in `explorer.html` includes its source, calculation and tool link. When changing an example, recheck the source edition, units, exclusions, pipe-separated options and zero-based correct answer. Test the calculator handoff and the answer with JavaScript disabled. Search includes the question, answer and source. Surprise me draws from the filtered set. Scores exist only while the page is open.

@@ -2300,7 +2300,9 @@
       "referrals",
       "website usage",
       "devices",
-      "ChatGPT"
+      "ChatGPT",
+      "unique visitors",
+      "page views"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/canadaanalytics/",
@@ -2317,7 +2319,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-05",
+          "value": "2026-12-06",
           "count_at": {
             "path": [
               "series"
@@ -2352,7 +2354,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Start with a trend such as GNU/Linux visits. Compare the same month a year apart, then check whether the two full years tell a similar story. Open the chart to compare with total traffic, or rank changes by device, referral or location. Share a comparison link or download the monthly values. Counts describe recorded activity on Canada.ca. A visit can repeat, and the report cannot tell us why a number changed."
+      "note": "Start with a trend such as GNU/Linux visits. Compare the same month a year apart, then check whether the two full years tell a similar story. Open the chart to compare with total traffic, or rank changes by device, referral or location. Share a comparison link or download the monthly values. Counts describe recorded activity on Canada.ca. A visit can repeat, and the report cannot tell us why a number changed. Try the visit clock. Pause for 29 minutes and then 31 minutes between the same two pages. See why one open tab can contribute two visits, then compare real monthly page views per visit."
     },
     "sync_manifest": true,
     "task_label": "Government of Canada Website Traffic",
@@ -2361,6 +2363,10 @@
       "title": "Monthly Canada.ca traffic trends and full-year comparisons"
     },
     "use_cases": [
+      {
+        "path": "visits-vs-page-views/",
+        "title": "How does Canada.ca count visits and page views?"
+      },
       {
         "path": "trends/linux/",
         "title": "How did GNU/Linux visits change compared with overall Canada.ca traffic?"
@@ -3996,13 +4002,15 @@
   {
     "id": "strangeskies",
     "title": "Strange Skies Canada",
-    "description": "Search aviation occurrence reports by location, year and event.",
+    "description": "Search aviation occurrence reports by location, year and event. Try the 200-foot wildlife strike rule and explore bird strike counts.",
     "category": "places",
     "tags": [
       "cadors",
       "airports",
       "flight",
-      "emergency"
+      "emergency",
+      "bird strikes",
+      "wildlife reporting"
     ],
     "icon": "plane",
     "url": "/strangeskies/",
@@ -4040,11 +4048,15 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose All years and expand Matching reports by occurrence year. Select a bar to read the reports behind it. Only matching years appear. Reporting and coverage can change between years. Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions. Open a report at one of eight matched Canadian airports and expand its passenger traffic entry to see boardings and arrivals for the occurrence year. The tool matches the aerodrome identifier and leaves missing years blank. Halifax Stanfield and Vancouver also have saved summaries."
+      "note": "Move a marker across the 200-foot wildlife reporting boundary, add a witness or an alternative cause and open annual bird strike reports. Choose All years and expand Matching reports by occurrence year. Select a bar to read the reports behind it. Only matching years appear. Reporting and coverage can change between years. Search a CADORS number or select a year and event category, then copy the report number into Transport Canada’s original query. The bulk files omit narratives, and the combined balloon, meteor, rocket and CIRVIS/UFO category does not establish an explanation. Use the transport occurrence guide to find separate TSB aviation, marine, rail and pipeline records and their field definitions. Open a report at one of eight matched Canadian airports and expand its passenger traffic entry to see boardings and arrivals for the occurrence year. The tool matches the aerodrome identifier and leaves missing years blank. Halifax Stanfield and Vancouver also have saved summaries."
     },
     "sync_manifest": true,
     "task_label": "Aviation Occurrence Report Search",
     "use_cases": [
+      {
+        "path": "wildlife-strikes/",
+        "title": "When does a Canadian airport have to report a wildlife strike?"
+      },
       {
         "title": "Find Canadian transportation occurrence data",
         "path": "occurrences.html"
@@ -4062,7 +4074,7 @@
   {
     "id": "lightkeeper",
     "title": "Lightkeeper",
-    "description": "Explore Canadian coastal lights, play their published signals and compare nearby aids.",
+    "description": "Explore Canadian coastal lights, play their published signals and compare nearby aids. Calculate Coast Guard navigation fees for visiting cruise ships.",
     "category": "places",
     "tags": [
       "British Columbia",
@@ -4072,7 +4084,9 @@
       "buoys",
       "Coast Guard",
       "signals",
-      "LL881"
+      "LL881",
+      "marine navigation fees",
+      "cruise ships"
     ],
     "icon": "anchor",
     "url": "/lightkeeper/",
@@ -4104,13 +4118,16 @@
       ]
     },
     "readme": {
-      "note": "Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison."
+      "note": "Compare Coast Guard fees for a foreign cruise ship on two coasts. Add visits to see when the next arrival adds nothing to the bill. Search a published identifier as LL881 or LL 881 to find Henry Island in the Atlantic volume. Open a light profile by Coast Guard section to read its signal and compare the closest lights. At Peggy’s Point, the five-second cycle has 1.5 seconds of red light and 3.5 seconds of darkness. Open its player or map with the light already selected. Follow a published position to OpenStreetMap or share a link that restores both lights in a comparison."
     },
     "sync_manifest": true,
     "task_label": "Canadian Coastal Lights and Signals",
     "result_directory": {
       "path": "records/",
-      "title": "Canadian light signals and nearby stations by Coast Guard section"
+      "title": "Canadian light signals and nearby stations by Coast Guard section",
+      "additional_paths": [
+        "navigation-fees/"
+      ]
     },
     "dataset": {
       "title": "Canadian Coast Guard lights and signals",
@@ -4119,6 +4136,10 @@
       "section": "dataset"
     },
     "use_cases": [
+      {
+        "path": "navigation-fees/",
+        "title": "Do ships pay for Canadian lighthouses?"
+      },
       {
         "title": "Henry Island light, Cape Breton (Atlantic LL 881)",
         "path": "records/atl-881/"
@@ -6867,7 +6888,8 @@
       "1874",
       "Yukon",
       "New Brunswick",
-      "Cape Breton"
+      "Cape Breton",
+      "postal money orders"
     ],
     "icon": "map",
     "url": "/postmarkplaces/",
@@ -6898,7 +6920,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster."
+      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -6914,6 +6936,10 @@
       "format": "JSON"
     },
     "use_cases": [
+      {
+        "path": "postal-directory-1874/money-orders/",
+        "title": "What did it cost to send money by post in Canada in 1876?"
+      },
       {
         "path": "postal-directory-1874/",
         "title": "Canadian post offices and postmasters in 1874"
@@ -9702,7 +9728,12 @@
       "Amazon",
       "Meta",
       "95th percentile billing",
-      "burstable ports"
+      "burstable ports",
+      "Canadian network maps",
+      "Town of New Glasgow",
+      "Sun Life",
+      "CANARIE",
+      "Yahoo"
     ],
     "icon": "network",
     "url": "/ix-ledger/",
@@ -9749,7 +9780,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Map a network and try Akamai. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
+      "note": "Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -10317,7 +10348,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Was the bus early or late? Compare Halifax and TransLink timetables, changing arrival estimates and recorded vehicle sightings by stop.",
+    "description": "Was the bus early or late? Compare Halifax and TransLink schedules, estimates and vehicle sightings. Calculate what developers pay TransLink.",
     "category": "places",
     "tags": [
       "transit",
@@ -10330,7 +10361,9 @@
       "timetable",
       "early or late",
       "schedule",
-      "bus stop"
+      "bus stop",
+      "development cost charges",
+      "transit funding"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -10340,7 +10373,7 @@
     "data_info": {
       "mode": "snapshot",
       "detail": "Sampled bus predictions, available vehicle sightings and dated GTFS timetables for Halifax and Carvolth Exchange, plus a Canadian feed directory.",
-      "cadence": "Hourly sampling windows. The Canadian feed directory is refreshed manually.",
+      "cadence": "Hourly sampling windows. The Canadian feed directory and dated TransLink development charge examples are reviewed manually.",
       "probes": [
         {
           "url": "https://coolcode.ca/transitreceipt/data/status.json",
@@ -10356,13 +10389,13 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-06 08:00 UTC",
-          "count": 24769
+          "value": "2026-12-06 13:28 UTC",
+          "count": 25154
         }
       ]
     },
     "readme": {
-      "note": "Open a sampled Halifax or Carvolth Exchange stop. The graph separates the first sighting from the prediction. Blue means early, orange means late and zero means an exact timetable match for that row. Without a sighting the arrival stays unknown. Expand saved predictions for individual times or choose a sighting in the daily graph. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
+      "note": "Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. The graph separates the first sighting from the prediction. Blue means early, orange means late and zero means an exact timetable match for that row. Without a sighting the arrival stays unknown. Expand saved predictions for individual times or choose a sighting in the daily graph. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed."
     },
     "sync_manifest": true,
     "task_label": "How Early or Late Was the Bus in Halifax or Langley?",
@@ -10374,6 +10407,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "development-charges/",
+        "title": "How much do new buildings contribute to TransLink?"
+      },
       {
         "title": "Halifax Transit data feeds",
         "path": "feeds/cdc14d6d49a3bde3/"
@@ -12480,7 +12517,10 @@
       "listen live",
       "player",
       "play music",
-      "stream radio"
+      "stream radio",
+      "radio funding",
+      "Canadian content development",
+      "CCD calculator"
     ],
     "icon": "radio-tower",
     "url": "/streamatlas/",
@@ -12489,13 +12529,19 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Radio Browser supplies station metadata, with a dated starting collection and live directory searches."
+      "detail": "Radio Browser supplies station metadata, with a dated starting collection and live directory searches. The funding calculator uses section 15 of the Radio Regulations."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Press Play on a featured station to hear live radio on the page. Switch stations with one click, pause in the player or use Stop to disconnect. Search by name, place or genre for more stations."
+      "note": "Press Play on a featured station to hear live radio on the page. Switch stations with one click, pause in the player or use Stop to disconnect. Search by name, place or genre for more stations. Open the radio funding calculator in a second tab to keep listening. Try one dollar above the Canadian revenue threshold, then switch between music and talk to see where the money can go."
     },
-    "task_label": "Listen to Live Internet Radio"
+    "task_label": "Listen to Live Internet Radio",
+    "use_cases": [
+      {
+        "path": "radio-contributions/",
+        "title": "How much must Canadian radio stations contribute to Canadian content development?"
+      }
+    ]
   },
   {
     "id": "pwncheck-kanon",
@@ -15185,7 +15231,9 @@
       "delivery date",
       "Christmas delivery calculator",
       "will it arrive by Christmas",
-      "Christmas mailing deadlines"
+      "Christmas mailing deadlines",
+      "volumetric weight",
+      "oversize parcel fees"
     ],
     "icon": "package-search",
     "url": "/parcelbench/",
@@ -15198,11 +15246,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Will it arrive by Christmas? to set December 24, or choose any arrival date. Compare the lowest quoted price expected by your date for each box. Services without dates stay separate. Change the target to compare the same quote again, or find post office hours. Late in western Canada, the planner suggests the Eastern date if it is already tomorrow there. Save parcel numbers on this device to open official tracking and destination alerts."
+      "note": "Open Will it arrive by Christmas? to set December 24, or choose any arrival date. Compare the lowest quoted price expected by your date for each box. Services without dates stay separate. Change the target to compare the same quote again, or find post office hours. Late in western Canada, the planner suggests the Eastern date if it is already tomorrow there. Save parcel numbers on this device to open official tracking and destination alerts. Follow the link under Box A to test the size rules. Move the length from 100 to 101 cm in the first example to see what one extra centimetre can cost a shop shipping 100 boxes. Send the dimensions to a new quote when you want a route price."
     },
     "task_label": "Canada Post Shipping Calculator and Parcel Organizer",
     "brand_name": "Parcel Bench",
     "use_cases": [
+      {
+        "path": "volumetric-weight/",
+        "title": "When does Canada Post charge for parcel size?"
+      },
       {
         "title": "Will it arrive by Christmas? Canada Post delivery calculator",
         "path": "christmas/"
@@ -15562,7 +15614,7 @@
   {
     "id": "carecompass",
     "title": "Care Compass",
-    "description": "Find child care across all provinces and territories, save a private shortlist and explore how B.C. splits daycare fees between families and public funding.",
+    "description": "Find child care across Canada, filter by phone or email, save a private shortlist and explore how B.C. splits daycare fees between families and public funding.",
     "category": "places",
     "tags": [
       "child care",
@@ -15582,7 +15634,8 @@
       "Saskatchewan",
       "daycare fees",
       "CCFRI",
-      "child care funding"
+      "child care funding",
+      "daycare phone numbers"
     ],
     "icon": "hand-heart",
     "url": "/carecompass/",
@@ -15591,7 +15644,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Official directories and a dated PEI registry centre index cover all provinces and territories. Provider coverage varies. PEI is manually reviewed; other sources are checked daily. Openings require confirmation. B.C. funding examples use a separately reviewed 2026–27 guide.",
+      "detail": "Official directories and a dated PEI registry centre index cover all provinces and territories. Provider coverage varies. PEI is manually reviewed. Other directories are checked daily. Ontario finder phones are checked separately each week. Openings require confirmation. B.C. funding examples use a separately reviewed 2026–27 guide.",
       "probes": [
         {
           "url": "https://coolcode.ca/carecompass/data/status.json",
@@ -15608,13 +15661,29 @@
           },
           "value": "2026-11-29 11:44 UTC",
           "count": 22973
+        },
+        {
+          "label": "Ontario finder phone check",
+          "url": "https://coolcode.ca/carecompass/data/ontario-phone-status.json",
+          "path": [
+            "phone_checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "phone_matches"
+            ],
+            "unit": "matching Ontario listings"
+          },
+          "value": "2026-12-06 14:36 UTC",
+          "count": 6271
         }
       ],
-      "cadence": "Daily checks; PEI manual review"
+      "cadence": "Daily directories, weekly Ontario phones, manual PEI review"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with a community, a postal code or a provider name. Results update as you type. Press Enter or select the result count to jump to the matches. Open a community guide to see the published services near you. Save providers and contact notes privately on this device. A blank search opens on the search controls. British Columbia’s map covers licensed facilities receiving ministry funding. Its dated vacancy indicators come from that map. Ontario lists active centres and home child-care agency offices. Alberta lists programs in its quarterly publication. Québec lists operating CPEs and garderies by contact location. Manitoba lists licensed, open centres, nursery schools and family or group homes, with the provider’s public contact details. Hidden locations remain limited to the published postal prefix. New Brunswick publishes language of service and licensed age-group capacities. Newfoundland and Labrador lists named child-care centres with exact age ranges, public contact details and Operating Grant Program participation. Family-home community totals and family resource programs remain in the official provincial finder. Nova Scotia publishes licensed ages and program details. Yukon lists centres and family day homes with exact age wording and capacity. The Northwest Territories supplies open provider profiles and public contacts. Nunavut contributes four dated regional contact lists; mailing addresses are labelled. Saskatchewan adds centre contacts and explicitly published infant categories; family homes and unclassified providers remain in its official finder. PEI adds a dated review of public centre profiles with published ages, hours and direct registry links. Family homes remain in the PEI registry. Published capacity describes authorized places. Call a provider to check openings and fees. For PEI, try Charlottetown or Summerside; for Saskatchewan, try Saskatoon or Regina. PEI’s Under 3 filter matches under-two or two-year age labels, without claiming infant availability. Part-time registration does not establish a part-day program. PEI is manually reviewed and shows its original review date. For Newfoundland and Labrador, search by community, street or centre name; postal codes are not included in this extract. Its Under 3 filter matches a minimum age below 36 months, so read the exact range before calling. Communities and postal codes use the addresses in each source. Some official records contain only a locality or the address of an agency. Use the official finder for the most recent information. Choose Show on map beside a provider to see its location and public contacts. Select a point to see every listing there. Phone numbers and map coordinates vary by directory. Care Compass leaves missing and withheld locations off the map. Search stays in the browser. Opening the map requests map tiles from OpenStreetMap. The B.C. funding calculator splits a monthly fee between families and the Child Care Fee Reduction Initiative. Try the regional medians, change the number of children and compare fee increase rules. These examples assume participating providers. Ask a provider for its own approved fees."
+      "note": "Start with a community, a postal code or a provider name. Results update as you type. Press Enter or select the result count to jump to the matches. Open a community guide to see the published services near you. Save providers and contact notes privately on this device. A blank search opens on the search controls. Need to call? Open the filters and choose Phone listed. Email listed is useful in Manitoba, where some providers publish only an email. Ontario’s licence list leaves out phones. We check the province’s separate finder and show numbers when the provider and location match uniquely. If a number is missing, search the official finder by name and check the street. Contact providers directly to ask about openings. British Columbia’s map covers licensed facilities receiving ministry funding. Its dated vacancy indicators come from that map. Ontario lists active centres and home child-care agency offices. Alberta lists programs in its quarterly publication. Québec lists operating CPEs and garderies by contact location. Manitoba lists licensed, open centres, nursery schools and family or group homes, with the provider’s public contact details. Hidden locations remain limited to the published postal prefix. The site leaves out malformed Manitoba area codes and keeps the email when available. New Brunswick publishes language of service and licensed age-group capacities. Newfoundland and Labrador lists named child-care centres with exact age ranges, public contact details and Operating Grant Program participation. Family-home community totals and family resource programs remain in the official provincial finder. Nova Scotia publishes licensed ages and program details. Yukon lists centres and family day homes with exact age wording and capacity. The Northwest Territories supplies open provider profiles and public contacts. Nunavut contributes four dated regional contact lists; mailing addresses are labelled. Saskatchewan adds centre contacts and explicitly published infant categories; family homes and unclassified providers remain in its official finder. PEI adds a dated review of public centre profiles with published ages, hours and direct registry links. Family homes remain in the PEI registry. Published capacity describes authorized places. Call a provider to check openings and fees. For PEI, try Charlottetown or Summerside; for Saskatchewan, try Saskatoon or Regina. PEI’s Under 3 filter matches under-two or two-year age labels, without claiming infant availability. Part-time registration does not establish a part-day program. PEI is manually reviewed and shows its original review date. For Newfoundland and Labrador, search by community, street or centre name; postal codes are not included in this extract. Its Under 3 filter matches a minimum age below 36 months, so read the exact range before calling. Communities and postal codes use the addresses in each source. Some official records contain only a locality or the address of an agency. Use the official finder for the most recent information. Choose Show on map beside a provider to see its location and public contacts. Select a point to see every listing there. Phone numbers and map coordinates vary by directory. Care Compass leaves missing and withheld locations off the map. Search stays in the browser. Opening the map requests map tiles from OpenStreetMap. The B.C. funding calculator splits a monthly fee between families and the Child Care Fee Reduction Initiative. Try the regional medians, change the number of children and compare fee increase rules. These examples assume participating providers. Ask a provider for its own approved fees."
     },
     "task_label": "Canadian Child Care Finder by Province, Territory and Community",
     "result_directory": {
@@ -17429,7 +17498,7 @@
   {
     "id": "slowweb",
     "title": "Slow Web",
-    "description": "Load illustrated postcards from every Canadian province and territory over simulated dial-up, DSL or fibre. Try modem sounds and measured website sizes.",
+    "description": "Load illustrated postcards from every Canadian province and territory over simulated dial-up, DSL or fibre. Run a Halifax modem pool and see what dial-up lines cost.",
     "category": "explorers",
     "tags": [
       "low bandwidth",
@@ -17444,7 +17513,10 @@
       "Interactive Canada",
       "Dial-up simulator",
       "Canadian postcards",
-      "pixel art"
+      "pixel art",
+      "Chebucto Community Net",
+      "busy signal",
+      "modem pool"
     ],
     "icon": "activity",
     "url": "/slowweb/",
@@ -17475,13 +17547,22 @@
     },
     "result_directory": {
       "path": "records/",
-      "title": "Website tasks tested with JavaScript off"
+      "title": "Website tasks tested with JavaScript off",
+      "additional_paths": [
+        "modem-pool/"
+      ]
     },
     "task_label": "Simulate dial-up speeds and find websites that work without JavaScript",
     "sync_manifest": true,
     "readme": {
-      "note": "Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
-    }
+      "note": "Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
+    },
+    "use_cases": [
+      {
+        "path": "modem-pool/",
+        "title": "Why did dial-up get busy signals and what did the lines cost?"
+      }
+    ]
   },
   {
     "id": "disclosureatlas",
@@ -17779,7 +17860,7 @@
   {
     "id": "importtrail",
     "title": "Import Trail",
-    "description": "Explore thousands of Canadian import categories. Find companies, compare origin lists and browse annual reports by product or customs code.",
+    "description": "Explore thousands of Canadian import categories. Find companies, compare origin lists and browse annual reports by product or customs code. Compare customs deposits and guarantees.",
     "category": "money",
     "tags": [
       "imports",
@@ -17793,7 +17874,9 @@
       "telescopes",
       "electronics",
       "customs",
-      "countries of origin"
+      "countries of origin",
+      "CARM customs security",
+      "release prior to payment"
     ],
     "icon": "package-search",
     "url": "/importtrail/",
@@ -17834,10 +17917,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try **Telescopes**, **Hard drives** or **Langley**. Open a product and choose a bar to see the importers listed for that origin. Switch years above the chart. Bars count entries, so they cannot show which country supplied the greatest dollar value. New product codes enter automatically when the monthly check finds published importer listings."
+      "note": "Try Telescopes, Hard drives or Langley. Compare an importer’s cash deposit with written security and see why a single busy month can change both. Open a product and choose a bar to see the importers listed for that origin. Switch years above the chart. Bars count entries, so they cannot show which country supplied the greatest dollar value. New product codes enter automatically when the monthly check finds published importer listings."
     },
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "customs-security/",
+        "title": "How much financial security does a Canadian importer need?"
+      },
       {
         "path": "records/hs-900580/",
         "title": "Which companies import telescopes and related optical instruments?"
@@ -17924,7 +18011,7 @@
   {
     "id": "tuitiontrail",
     "title": "Tuition Trail",
-    "description": "Compare annual domestic undergraduate fees across Canada with a tuition heatmap by field and academic year. Explore earlier graduate income cohorts separately.",
+    "description": "Compare annual domestic undergraduate fees across Canada with a tuition heatmap by field and academic year. Explore graduate earnings and see where each $100 of university revenue comes from.",
     "category": "money",
     "tags": [
       "tuition",
@@ -17933,7 +18020,12 @@
       "Canada",
       "graduate earnings",
       "education",
-      "Statistics Canada"
+      "Statistics Canada",
+      "law school tuition",
+      "Ontario tuition",
+      "university revenue",
+      "business grants",
+      "donations"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/tuitiontrail/",
@@ -17942,7 +18034,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s Canadian undergraduate tuition averages and graduate employment income medians have separate units, fields and reference years.",
+      "detail": "Statistics Canada’s Canadian undergraduate tuition averages, university revenues and graduate employment income medians have separate units, fields and reference years.",
       "cadence": "Monthly source check",
       "probes": [
         {
@@ -17959,6 +18051,21 @@
           },
           "value": "2026-11-27",
           "count": 3866
+        },
+        {
+          "label": "University revenue checked",
+          "url": "https://coolcode.ca/tuitiontrail/data/status.json",
+          "path": [
+            "revenue_checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "revenue_areas"
+            ],
+            "unit": "reporting areas"
+          },
+          "value": "2026-12-06",
+          "count": 12
         }
       ]
     },
@@ -17974,9 +18081,13 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open a field or place record and move through the tuition bands one academic year at a time. Each row shows the fee in current Canadian dollars. Start with Ontario education or compare the cost of one year of law school across Canada. Place links carry the selected year into the next fee history. The graduate-income comparison uses earlier Canadian undergraduate degree cohorts and broader fields, each labelled with the graduation year and constant-dollar basis."
+      "note": "Open a field or place record and move through the tuition bands one academic year at a time. Each row shows the fee in current Canadian dollars. Start with Ontario education or compare the cost of one year of law school across Canada. Place links carry the selected year into the next fee history. The graduate-income comparison uses earlier Canadian undergraduate degree cohorts and broader fields, each labelled with the graduation year and constant-dollar basis. Where does university money come from? Explore $100 of revenue for Canada or one province or territory. Switch to 2008/2009 to see how investment losses pull the total down. Compare business grants with donations in the same year."
     },
     "use_cases": [
+      {
+        "path": "university-revenue/",
+        "title": "Where do Canadian universities get their money?"
+      },
       {
         "title": "Undergraduate tuition for education programs in Ontario",
         "path": "records/education/ontario/"
@@ -18668,7 +18779,7 @@
   {
     "id": "gridpulse",
     "title": "Grid Pulse",
-    "description": "Explore NS, PEI and BC grid demand, wind observations and Canadian monthly generation. Try Ontario’s transmission charges for a factory.",
+    "description": "Explore NS, PEI and BC grid demand, wind observations and Canadian monthly generation. Explore Ontario factory transmission bills and five peak hours that set Global Adjustment shares.",
     "category": "explorers",
     "tags": [
       "electricity",
@@ -18685,7 +18796,9 @@
       "wind generation",
       "Ontario",
       "industrial electricity",
-      "transmission rates"
+      "transmission rates",
+      "Global Adjustment",
+      "Ontario five peaks"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -18694,7 +18807,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Nova Scotia Power publishes hourly load, daily peaks and current conditions. An independent archive preserves PEI gauges. Statistics Canada reports monthly energy in MWh. BC Hydro supplies hourly load. The factory example uses the Ontario Energy Board’s January 2026 transmission rates.",
+      "detail": "Nova Scotia Power publishes hourly load, daily peaks and current conditions. An independent archive preserves PEI gauges. Statistics Canada reports monthly energy in MWh. BC Hydro supplies hourly load. The factory example uses the Ontario Energy Board’s January 2026 transmission rates. A separate replay uses IESO peak hours and July to October 2026 provincial costs.",
       "probes": [
         {
           "label": "Nova Scotia load and wind reports",
@@ -18709,8 +18822,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-06 12:54 UTC",
-          "count": 53
+          "value": "2026-12-06 13:51 UTC",
+          "count": 54
         },
         {
           "label": "PEI gauge archive",
@@ -18725,8 +18838,8 @@
             ],
             "unit": "gauge timestamps"
           },
-          "value": "2026-12-05 19:29 UTC",
-          "count": 1405
+          "value": "2026-12-06 13:51 UTC",
+          "count": 1383
         },
         {
           "label": "Nova Scotia hourly load (recent files checked)",
@@ -18765,7 +18878,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional."
+      "note": "Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment."
     },
     "task_label": "BC, Nova Scotia and PEI Electricity Load and Wind",
     "result_directory": {
@@ -18776,6 +18889,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "ontario-five-peaks/",
+        "title": "How do five peak hours affect an Ontario factory’s power bill?"
+      },
       {
         "path": "ontario-transmission-rates/",
         "title": "How does the hour a factory runs change Ontario transmission charges?"
@@ -20290,7 +20407,7 @@
   {
     "id": "terminalpulse",
     "title": "Terminal Pulse",
-    "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019. Calculate airline fees at Vancouver airport.",
+    "description": "Graph Canadian airport passenger traffic by year or month. Compare two airports, follow domestic and international travel, and check how counts changed since 2019. Explore federal ground rent and airline fees at Vancouver airport.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -20307,7 +20424,8 @@
       "screening",
       "landing fees",
       "airport revenue",
-      "airline charges"
+      "airline charges",
+      "airport ground rent"
     ],
     "url": "/terminalpulse/",
     "source": "https://github.com/jsdyer/terminalpulse",
@@ -20315,7 +20433,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada annual airport movements and monthly screening series. Vancouver Airport Authority publishes separate fee schedules and annual accounts.",
+      "detail": "Statistics Canada annual airport movements and monthly screening series. Vancouver Airport Authority publishes fee schedules. Separate dated accounts cover ground rent at Toronto, Vancouver and Halifax.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -20339,6 +20457,10 @@
       "title": "Canadian airport passenger traffic histories"
     },
     "use_cases": [
+      {
+        "path": "results/airport-ground-rent/",
+        "title": "How much rent do Canadian airports pay the federal government?"
+      },
       {
         "path": "results/yvr-airline-fees/",
         "title": "How much do airlines pay to land at Vancouver airport?"
@@ -20370,7 +20492,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Vancouver. Select 2020 on the chart, then compare its recovery with Toronto or Halifax. Switch to monthly screening and select July only to compare summers. Choose domestic, Canada–US or other international traffic. Open a passenger history for the full table. Annual movements count passengers boarding and leaving aircraft. Monthly screening counts use a separate Statistics Canada series at eight airports. Try a Calgary and Seattle departure with the same aircraft in the Vancouver fee calculator. Compare landing, gate and passenger charges with the airport’s reported revenue and federal ground lease expense."
+      "note": "Compare Toronto, Vancouver and Halifax ground rent per passenger movement and try the six federal revenue bands. Start with Vancouver. Select 2020 on the chart, then compare its recovery with Toronto or Halifax. Switch to monthly screening and select July only to compare summers. Choose domestic, Canada–US or other international traffic. Open a passenger history for the full table. Annual movements count passengers boarding and leaving aircraft. Monthly screening counts use a separate Statistics Canada series at eight airports. Try a Calgary and Seattle departure with the same aircraft in the Vancouver fee calculator. Compare landing, gate and passenger charges with the airport’s reported revenue and federal ground lease expense."
     },
     "dataset": {
       "title": "Canadian airport passenger traffic and screened passengers",

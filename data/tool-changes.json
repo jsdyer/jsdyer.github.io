@@ -227,9 +227,9 @@
     "url": "https://github.com/jsdyer/campcalendar/commit/f5472e1d50594b4d7153692bc790fb3ed0915500"
   },
   "canadaanalytics": {
-    "date": "2026-12-05",
-    "path": "web/app.js",
-    "url": "https://github.com/jsdyer/canadaanalytics/commit/f610bc53061e45547e2228a2bfdcb1d11db9e50b"
+    "date": "2026-12-06",
+    "path": "scripts/trends.py",
+    "url": "https://github.com/jsdyer/canadaanalytics/commit/4fd634b027c8d7dbe1630fff0c59a988becd1918"
   },
   "canadaboard": {
     "date": "2026-11-26",
@@ -259,7 +259,7 @@
   "carecompass": {
     "date": "2026-12-06",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/carecompass/commit/1b5ab90f6112f471bb759dcba35b69a8719d613d"
+    "url": "https://github.com/jsdyer/carecompass/commit/ab9c746b6f7c5e2c047f1c97450265ee3aac39ce"
   },
   "carehomeatlas": {
     "date": "2026-12-06",
@@ -695,8 +695,8 @@
   },
   "gridpulse": {
     "date": "2026-12-06",
-    "path": "common-pages/ontario-transmission-rates.html",
-    "url": "https://github.com/jsdyer/gridpulse/commit/838e8185c36e673a66da2a9a117af5ecd0133842"
+    "path": "common-pages/ontario-five-peaks.html",
+    "url": "https://github.com/jsdyer/gridpulse/commit/94fac702dc36327ad5fd45b3098aede501965d85"
   },
   "gridreceipt": {
     "date": "2026-11-30",
@@ -780,9 +780,9 @@
     "url": "https://github.com/jsdyer/iceweeks/commit/0164c77146bc39f13b70f1dec5ac98c7e08fea41"
   },
   "importtrail": {
-    "date": "2026-12-05",
-    "path": "scripts/pages.py",
-    "url": "https://github.com/jsdyer/importtrail/commit/854976ddb3c14ff9d7daa98c91e27776d8dc2025"
+    "date": "2026-12-06",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/importtrail/commit/cc31ab0eebea3bc64cbb2ed6b25c806390917e35"
   },
   "inflation-basket": {
     "date": "2026-12-06",
@@ -811,8 +811,8 @@
   },
   "ix-ledger": {
     "date": "2026-12-06",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/ix-ledger/commit/8f247058f6ad8b5ab4231266a9b96ba1674383f4"
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/ix-ledger/commit/d16d6f6bb806a4beaeaea50e5689a349aa0c8990"
   },
   "labelcompare": {
     "date": "2026-12-04",
@@ -868,7 +868,7 @@
   "lightkeeper": {
     "date": "2026-12-06",
     "path": "scripts/records.py",
-    "url": "https://github.com/jsdyer/lightkeeper/commit/b664cec6455c1ca7f0a7cae843b5528a29376ba7"
+    "url": "https://github.com/jsdyer/lightkeeper/commit/ff9f66b843685c8697115e527189d28e5d55062f"
   },
   "lmiatrail": {
     "date": "2026-12-04",
@@ -1124,8 +1124,8 @@
   },
   "parcelbench": {
     "date": "2026-12-06",
-    "path": "web/style.css",
-    "url": "https://github.com/jsdyer/parcelbench/commit/916d733602b8bcb9cb276ddb263a7ad548a7ba96"
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/parcelbench/commit/8c10a0b07a3633a5f4c55115929e44b82871a8f5"
   },
   "parkready": {
     "date": "2026-12-02",
@@ -1234,9 +1234,9 @@
     "url": "https://github.com/jsdyer/portwindow/commit/de4aeaeb43f40eaf98f9b26d8ad3658923597889"
   },
   "postmarkplaces": {
-    "date": "2026-12-05",
-    "path": "scripts/records.py",
-    "url": "https://github.com/jsdyer/postmarkplaces/commit/9f7272eff1acf6e3316322b8b094c201d037650c"
+    "date": "2026-12-06",
+    "path": "scripts/money.py",
+    "url": "https://github.com/jsdyer/postmarkplaces/commit/e2e9ddb8163fc28ebd3568635a0cd497ab51b465"
   },
   "prairiegrain": {
     "date": "2026-12-05",
@@ -1558,7 +1558,7 @@
   "slowweb": {
     "date": "2026-12-06",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/slowweb/commit/734050f9f97fe8a634a265de0b855697aeed90f0"
+    "url": "https://github.com/jsdyer/slowweb/commit/4b6f00ac485cd87387d5bed5a2a9054f7207013e"
   },
   "snowcourses": {
     "date": "2026-11-26",
@@ -1597,13 +1597,13 @@
   },
   "strangeskies": {
     "date": "2026-12-06",
-    "path": "web/app.js",
-    "url": "https://github.com/jsdyer/strangeskies/commit/9fad2eb8bbbd05fb6b4e4eab72014ad0150ac74e"
+    "path": "scripts/build_results.py",
+    "url": "https://github.com/jsdyer/strangeskies/commit/c2c7174e5cd4bd5bceb1027afc6a5f5e44a00a78"
   },
   "streamatlas": {
-    "date": "2026-12-05",
+    "date": "2026-12-06",
     "path": "web/index.html",
-    "url": "https://github.com/jsdyer/streamatlas/commit/ac13293692d45d4bce45bafd6e84e26deb52e08c"
+    "url": "https://github.com/jsdyer/streamatlas/commit/85c889469a7607bad9a9f994b43455c3a6bc727b"
   },
   "streetnamesakes": {
     "date": "2026-11-30",
@@ -1670,7 +1670,7 @@
   "terminalpulse": {
     "date": "2026-12-06",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/terminalpulse/commit/c2cd3581769ed0a25e31eb5b6f2240730caa46eb"
+    "url": "https://github.com/jsdyer/terminalpulse/commit/295e80fc1c4a9d7eed2608c62c74d864f271efc1"
   },
   "tfsaroom": {
     "date": "2026-11-29",
@@ -1735,10 +1735,9 @@
     "url": "https://github.com/jsdyer/transferwindow/commit/affd1c4a58e35ad1d124c94cdb7d4c1ef9c3c12f"
   },
   "transitreceipt": {
-    "date": "2026-12-04",
+    "date": "2026-12-06",
     "path": "scripts/build.py",
-    "through": "14aa02b74c2f918deb70ed3216eea57959d1e15a",
-    "url": "https://github.com/jsdyer/transitreceipt/commit/a9b655ff449f4a0b22220777da53223b3510156a"
+    "url": "https://github.com/jsdyer/transitreceipt/commit/c5834c632faa976533af7843cb1dcad6d2f7b359"
   },
   "translationdesk": {
     "date": "2026-11-26",
@@ -1765,7 +1764,7 @@
   "tuitiontrail": {
     "date": "2026-12-06",
     "path": "scripts/records.py",
-    "url": "https://github.com/jsdyer/tuitiontrail/commit/af7252e7070bce445ec1552ae91c05350fb8aea9"
+    "url": "https://github.com/jsdyer/tuitiontrail/commit/b43fef1e67ad48d279d1cf917929c44c1fe21439"
   },
   "unreleased": {
     "date": "2026-11-26",

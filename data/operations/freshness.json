@@ -444,10 +444,21 @@
         "precision": "timestamp",
         "label": "PEI public registry browser review (manual)",
         "max_age_seconds": 1209600
+      },
+      {
+        "url": "https://coolcode.ca/carecompass/data/ontario-phone-status.json",
+        "json_path": [
+          "phone_checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Ontario public finder phone directory (weekly)",
+        "max_age_seconds": 777600,
+        "cache_max_age_seconds": 604800
       }
     ],
     "collection_steps": [
-      "Refresh complete child-care directories"
+      "Refresh complete child-care directories",
+      "Check Ontario public finder phones when due"
     ]
   },
   "jsdyer/ccts-ledger/pages.yml": {
@@ -3219,6 +3230,15 @@
         ],
         "precision": "timestamp",
         "label": "Statistics Canada tuition and graduate income tables checked",
+        "max_age_seconds": 3456000
+      },
+      {
+        "url": "https://coolcode.ca/tuitiontrail/data/status.json",
+        "json_path": [
+          "revenue_checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Statistics Canada university revenue table checked",
         "max_age_seconds": 3456000
       }
     ],

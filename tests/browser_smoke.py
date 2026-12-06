@@ -325,12 +325,12 @@ def main():
             check_curiosity(browser, url)
             quiz = browser.new_page(viewport={"width":320,"height":800})
             quiz.goto(url + "/connections/company-costs/")
-            assert quiz.locator("#cost-quiz article").count() == 26
+            assert quiz.locator("#cost-quiz article").count() == 38
             quiz.locator("#landing button").nth(1).click()
             assert "1 correct" in quiz.inner_text("#score")
             assert quiz.locator("#landing details").evaluate("el=>el.open")
             quiz.locator("#landing button").first.dispatch_event("click")
-            assert "1 of 26" in quiz.inner_text("#score")
+            assert "1 of 38" in quiz.inner_text("#score")
             assert quiz.evaluate("document.documentElement.scrollWidth<=innerWidth")
             quiz.select_option("#question-list","drone")
             assert quiz.url.endswith("#drone")
@@ -338,6 +338,15 @@ def main():
             assert "1 correct out of 2" in quiz.inner_text("#drone [role=status]")
             quiz.locator("#drone button",has_text="Try another").click()
             assert quiz.url.split("#")[-1] not in ("drone","landing")
+            quiz.fill("#question-search","Chebucto")
+            assert quiz.locator("#cost-quiz article:visible").count()==1
+            assert quiz.locator("#question-list option").count()==2
+            quiz.locator("#cost-quiz").get_by_role("button",name="Surprise me").click()
+            assert quiz.url.endswith("#dialup")
+            quiz.fill("#question-search","nothing-matches-this")
+            assert quiz.locator("#question-list").is_disabled()
+            quiz.fill("#question-search","")
+            assert "1 correct" in quiz.inner_text("#score")
             quiz.close()
             check_exchanges(browser, url)
             assert not errors, errors

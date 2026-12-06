@@ -215,3 +215,17 @@ Open each card’s default view at its project path. Use Chromium in light mode,
 | planetpapers-webb | 1100 | 72, 86, 956, 561 | Cycle 5 heading and the full hundred-square observing chart |
 | businessbench-rent | 1100 | 15, 406, 1070, 601 | Restaurant example at a 30% rent increase |
 | priceatlas-north | 1100 | 148, 811, 804, 534 | Product buttons and both frozen fruit shipment cards |
+
+## Modem lines, airport reports and the price of a busy month
+
+Serve each project build under its public path. In Chromium use light mode, device scale 2, a viewport height of 1150 CSS pixels and the widths below. Open the gallery link, wait for fonts and controls, make the indicated selection and scroll back to the top. Capture the full page. The crop starts at page x and the rounded top of the anchor plus the y offset, all in CSS pixels. Double these coordinates for the screenshot. Fit the crop proportionally inside 720 × 450, centre it on its top-left pixel colour and encode WebP at quality 93. Recheck the figures and alternative text when refreshing.
+
+| Card | Width | Anchor | x | y offset | Crop width × height | Selection |
+| --- | ---: | --- | ---: | ---: | --- | --- |
+| slowweb-pool | 1070 | `#exchange` | 22 | −14 | 1024 × 592 | Press Dial in once. Keep BUSY, all 72 lights and the extra monthly cost visible. The link starts immediately before this call so visitors can make it. |
+| strangeskies-wildlife | 970 | `#experiment` | 23 | −6 | 924 × 578 | 199 feet, no boxes checked. |
+| lightkeeper-fees | 970 | `#calculator` | 36 | +133 | 898 × 547 | 100,000 GT and five visits. Keep the ship key. |
+| postmarkplaces-money | 970 | `.counter` | 55 | 0 | 860 × 398 | Choose $20.01. Keep the clerk’s receipt and the saving. |
+| importtrail-security | 1040 | `#lab` | 78 | +131 | 884 × 518 | Year-end rush, with the peak bar and both amounts visible. |
+| trademarktrail-fees | 970 | `#fee-tool` | 42 | −12 | 886 × 558 | CANADARM application 2060180, twelve classes, online. |
+| gridpulse-peaks | 1050 | `#lab .actions` | 30 | −14 | 990 × 584 | Move 15 MW out of the first, third and fifth hours in the list. Keep the four-month label. |

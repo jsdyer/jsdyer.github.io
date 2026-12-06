@@ -16,3 +16,6 @@
 #cost-quiz article:focus{outline:3px solid #176b60;outline-offset:2px}
 #cost-quiz article>a{display:inline-block;margin:.8rem .6rem 0 0;font-size:.9rem}
 #cost-quiz article>button{margin:1rem .8rem 0 0}
+#cost-quiz [hidden]{display:none!important}
+#question-search{font:inherit;flex:1 1 15rem;min-width:0;max-width:100%;min-height:44px;padding:.6rem;border:1px solid #355076;border-radius:.45rem;color:#182d54;background:white}
+#cost-quiz button:disabled{opacity:.6;cursor:default}
