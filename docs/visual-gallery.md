@@ -244,3 +244,8 @@ Serve each project build under its public path. In Chromium use light mode, devi
 | enforcementledger | 1000 | `#browse` | 20 | 0 | 960 × 600 | Group the December 4 edition by law. |
 | mainstreetcensus | 1000 | `#result` | 36 | 0 | 928 × 580 | Compare automotive repair in the two Langleys. |
 | forgottenplaces | 820 | `.quiz` | 20 | −57 | 780 × 487.5 | Open Barkerville before answering. Charles Gentile, 1865, Library and Archives Canada C-088919, public domain. |
+| blockedorgone | 1250 | `#day-story` | 303 | 0 | 869 × 543.125 | Compare archive.org in Indonesia and Canada on May 26, 2025. |
+| bidwindow | 1100 | `.workspace` | 36 | −12 | 1028 × 642.5 | Choose Nova Scotia delivery and group by buyer. |
+| beachsheet-compare | 1040 | `#plot` | 62 | −10 | 916 × 572.5 | Compare Ottawa’s two Petrie Island sites on August 11, 2026. |
+| spectrumatlas | 1110 | `#compare` | 25 | +5 | 1060 × 662.5 | Compare terrestrial sites within 25 km of Langley. |
+| committeereceipt | 1080 | `#count` | 40 | −5 | 1000 × 625 | Search the hearing directory for artificial intelligence. |

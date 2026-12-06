@@ -139,10 +139,22 @@
         "example": "youtube-2008/"
       },
       {
+        "tool": "blockedorgone",
+        "example": "domains/archive.org/",
+        "label": "Was the Internet Archive down everywhere?",
+        "help": "Compare tests from Indonesia and Canada on May 26, 2025. A test can show signs of blocking even when the same website works elsewhere."
+      },
+      {
         "tool": "atlas-canada",
         "label": "Did a Canadian internet test really go through Japan?",
         "help": "Follow the replies on a route to Mississauga. Inspect the network names around the surprising country label and see what a missing reply means.",
         "example": "routes/"
+      },
+      {
+        "tool": "spectrumatlas",
+        "example": "examples/montreal/",
+        "label": "Can a rooftop be a cell site?",
+        "help": "Look at Montréal radio filings by structure and provider. Open a location to check the licence holder and technology."
       },
       {
         "tool": "govtrackercensus",
@@ -613,6 +625,12 @@
         "selection": "?group=Annual+passenger+movements&q=YVR#traffic"
       },
       {
+        "tool": "spectrumatlas",
+        "example": "examples/langley/",
+        "label": "How many radio locations around Langley are towers?",
+        "help": "Separate purpose-built towers from poles and buildings. Several radio records can share a coordinate."
+      },
+      {
         "tool": "violationsheet",
         "label": "How do police-reported rates vary across BC?",
         "help": "Choose a service such as Langley Township. Compare the local rate and the provincial rate over the years with published data.",
@@ -975,6 +993,12 @@
         "tool": "bidwindow",
         "label": "Which federal tenders list delivery in my province or territory?",
         "help": "Look for a delivery region, check the closing time and open the CanadaBuys notice for its latest amendments."
+      },
+      {
+        "tool": "bidwindow",
+        "example": "long-deadlines/",
+        "label": "Why do some tender notices stay open for decades?",
+        "help": "See how a supply arrangement works and check what the closing date actually covers."
       },
       {
         "tool": "dutycheck",
@@ -1349,6 +1373,12 @@
         "help": "Follow the question to the page of the published response and compare the wording."
       },
       {
+        "tool": "committeereceipt",
+        "example": "hearings/",
+        "label": "Where can I find the full discussion at a House committee?",
+        "help": "Search meeting subjects, choose a committee and open the official transcript. The directory covers many more meetings than the individually reviewed answers."
+      },
+      {
         "tool": "ministersays",
         "label": "Compare tariffs and trade in ministerial briefing notes",
         "help": "Choose a year to read prepared responses. Follow the same phrases into Hansard to see what MPs said in the House.",
@@ -1514,6 +1544,12 @@
         "label": "What does Loon Bay Breakwater Light look like at night?",
         "help": "Play one cycle and compare the time lit with the time dark. Open the section chart to see which nearby records share its published signal. Use official navigation publications for travel.",
         "record": "nl-353-d-91"
+      },
+      {
+        "tool": "beachsheet",
+        "example": "results/compare-beaches/",
+        "label": "Can two nearby water samples tell different stories?",
+        "help": "Compare Ottawa sites on a sampling day or follow two Metro Vancouver monitoring areas over time. Check the current local notice before swimming."
       },
       {
         "tool": "tidereceipt",

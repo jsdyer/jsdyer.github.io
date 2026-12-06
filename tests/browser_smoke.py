@@ -148,6 +148,11 @@ def main():
                 ('Iqaluit Toronto hosting', '/maplehosting/#left=iqaluit.ca&right=utoronto.ca'),
                 ('frog habitat fines', '/enforcementledger/?edition=20261204T211314Z&q=western+chorus+frog#matches'),
                 ('Fort Langley photo quiz', '/forgottenplaces/?card=fort-langley#postcards'),
+                ('Canada Post hearings', '/committeereceipt/hearings/?q=Canada+Post'),
+                ('Langley cell towers', '/spectrumatlas/?city=langley#compare'),
+                ('Indonesia website blocking', '/blockedorgone/?case=archive-id&day=2025-05-26#day-story'),
+                ('Halifax grass cutting', '/bidwindow/?ref=WS4737881591-Doc4800315803#matches'),
+                ('Petrie Island water quality', '/beachsheet/results/compare-beaches/?region=ottawa&a=ottawa-petrie-east-bay&b=ottawa-petrie-river&year=2026&date=2026-08-11'),
                 ('DOCX MIME type', '/mimecabinet/docx-mime-type/'),
             ]:
                 page.fill('#hero-search', term)

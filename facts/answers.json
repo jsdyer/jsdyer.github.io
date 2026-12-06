@@ -2690,5 +2690,208 @@
       "CITES"
     ],
     "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "website-down-or-blocked",
+    "title": "How can you tell whether a website went down or someone blocked it?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "blockedorgone"
+    ],
+    "answer": [
+      "Start with the same website on the same day. On May 26, 2025, volunteers tested archive.org from Indonesia and Canada. The Open Observatory of Network Interference (OONI) classified two of the three Indonesian tests as confirmed blocking and one as unusual. All nine Canadian tests showed no anomaly.",
+      "Those normal results weigh against a worldwide outage lasting all day. OONI also found evidence of block pages in Indonesia. The tests cannot establish that every network in the country blocked the site or tell you whether it works there today.",
+      "Step back to May 25. There are no Indonesian tests in this selection that day. A blank day tells you nothing about access. The date when CoolCode saved the records can be much later than the date volunteers actually tested the site.",
+      "Historical examples keep their original dates. For selected Canadian sites, CoolCode checks daily for the previous 31 complete UTC days. Neither view starts a test from your browser."
+    ],
+    "sources": [
+      [
+        "OONI · Internet Archive findings in Indonesia",
+        "https://explorer.ooni.org/findings/2025-indonesia-blocked-access-to-the-internet-archive"
+      ],
+      [
+        "OONI · Web Connectivity test",
+        "https://ooni.org/nettest/web-connectivity/"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare May 26 in both countries",
+        "/blockedorgone/?case=archive-id&day=2025-05-26#day-story"
+      ],
+      [
+        "See recent Canadian GitHub tests",
+        "/blockedorgone/?case=github-ca#day-story"
+      ]
+    ],
+    "aliases": [
+      "internet censorship",
+      "site outage",
+      "blocked websites",
+      "Internet Archive",
+      "OONI"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "halifax-grass-cutting",
+    "title": "Why does a Halifax grass cutting tender close in 2050?",
+    "group": "Everyday records",
+    "tools": [
+      "bidwindow"
+    ],
+    "answer": [
+      "The December 6, 2026 CanadaBuys file lists September 30, 2050 as the closing date for a grass cutting supply arrangement at CFB Halifax. The notice first appeared in September 2024.",
+      "The important words are “supply arrangement”. Suppliers can qualify to compete for specific work later. Getting on the list guarantees no work. The closing date belongs to the notice inviting suppliers to qualify.",
+      "That date alone cannot tell you how long anyone will cut grass, what the government will pay or why the buyer chose that particular year. Look for an award or an individual contract to answer those questions, and check amendments before relying on any deadline."
+    ],
+    "sources": [
+      [
+        "CanadaBuys · Halifax solicitation WS4737881591",
+        "https://discovery.ariba.com/rfx/21074276?extsite=MjEwNzQyNzZfQU4wMTQ4NDA1MDk5Mg=="
+      ],
+      [
+        "CanadaBuys · Standing offers and supply arrangements",
+        "https://canadabuys.canada.ca/en/tender-opportunities/standing-offers-and-supply-arrangements"
+      ],
+      [
+        "Government of Canada · Tender notice data",
+        "https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2"
+      ]
+    ],
+    "explore": [
+      [
+        "Read the long deadline examples",
+        "/bidwindow/long-deadlines/"
+      ],
+      [
+        "Find other distant closing dates",
+        "/bidwindow/?window=long&sort=latest#matches"
+      ]
+    ],
+    "aliases": [
+      "Halifax tenders",
+      "government contracts",
+      "supply arrangement",
+      "2050 deadline"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "two-ends-of-a-beach",
+    "title": "Can two sampling sites on the same stretch of water give very different readings?",
+    "group": "How statistics work",
+    "tools": [
+      "beachsheet"
+    ],
+    "answer": [
+      "Yes. On September 17, 2026, Metro Vancouver reported an E. coli measure of 7,357.5 at False Creek East and 69.1 at False Creek West. Both use the same unit, most probable number per 100 mL. The eastern figure was more than 100 times the western one.",
+      "Each figure combines samples over 30 days using a geometric mean. The date marks the end of that reporting window. You cannot read either value as the result of a single bottle collected that afternoon or tell what caused the difference from the chart.",
+      "Try the two Ottawa sites at Petrie Island. Ottawa combines samples taken on a sampling day, so its numbers cover a different length of time. Compare sites within the same program and check local notices for current conditions. Some monitored waters have no designated swimming beach."
+    ],
+    "sources": [
+      [
+        "Metro Vancouver · Recreational water monitoring",
+        "https://metrovancouver.org/services/liquid-waste/beaches-and-recreational-water-quality-monitoring"
+      ],
+      [
+        "Ottawa Public Health · Beach sampling and notices",
+        "https://www.ottawapublichealth.ca/clinics-education-and-supports/water-quality-and-safety/beach-water-quality/"
+      ]
+    ],
+    "explore": [
+      [
+        "Compare both ends of False Creek",
+        "/beachsheet/results/compare-beaches/?region=metro&a=false-creek-east&b=false-creek-west&year=2026&date=2026-09-17"
+      ],
+      [
+        "Compare two Petrie Island sites",
+        "/beachsheet/results/compare-beaches/?region=ottawa&a=ottawa-petrie-east-bay&b=ottawa-petrie-river&year=2026&date=2026-08-11"
+      ]
+    ],
+    "aliases": [
+      "beach water quality",
+      "False Creek",
+      "Petrie Island",
+      "geometric mean"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "radio-site-or-cell-tower",
+    "title": "Is every dot on a radio licence map a cell tower?",
+    "group": "Internet and infrastructure",
+    "tools": [
+      "spectrumatlas"
+    ],
+    "answer": [
+      "No. The map starts with radio records. A single address can have several antennas, frequencies and licence holders. Some radios sit on rooftops or utility poles. Others operate indoors. A fixed station can also carry a link between two sites.",
+      "Try the Langley example. In the December 1, 2026 terrestrial data, the 25 km search found 42,771 records at 2,337 different coordinates. Of those positions, 381 had at least one record marked as a purpose-built tower. A coordinate can appear under more than one structure type.",
+      "Choose a provider, then check the exact licence holder and the reported structure. The name on a radio licence alone cannot tell you who owns the structure. A nearby transmitter also cannot tell you which site your phone uses or how strong the signal will be indoors."
+    ],
+    "sources": [
+      [
+        "ISED · Site, structure and radio technology codes",
+        "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/text-format-spectrum-licence-site-data-upload"
+      ],
+      [
+        "ISED · Spectrum Management System downloads",
+        "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/download-sms-data"
+      ]
+    ],
+    "explore": [
+      [
+        "Explore the Langley example",
+        "/spectrumatlas/examples/langley/"
+      ],
+      [
+        "Compare structures near Langley",
+        "/spectrumatlas/?city=langley#compare"
+      ]
+    ],
+    "aliases": [
+      "cell phone towers",
+      "radio licences",
+      "Bell",
+      "Vidéotron",
+      "rooftop antennas"
+    ],
+    "reviewed": "December 6, 2026"
+  },
+  {
+    "slug": "via-rail-track-ownership",
+    "title": "Why can’t VIA Rail just add a daytime train?",
+    "group": "Maps and movement",
+    "tools": [
+      "committeereceipt"
+    ],
+    "answer": [
+      "Running trains and controlling the tracks are separate jobs. At a House transport committee hearing on March 11, 2026, VIA Rail told MPs it owned only 3% of the tracks it used. It needed agreements with other infrastructure owners.",
+      "The question was about a daytime connection between the Gaspé Peninsula and Quebec City. VIA described it as an option and gave no launch date. The 3% figure covered its wider network. You cannot use that percentage to identify who owns a particular stretch of track.",
+      "Open the exchange to compare the question with the reply. The hearing directory also links to full transcripts, including meetings where CoolCode has yet to review individual answers."
+    ],
+    "sources": [
+      [
+        "House of Commons · Transport committee evidence, March 11, 2026",
+        "https://www.ourcommons.ca/DocumentViewer/en/45-1/TRAN/meeting-25/evidence#Int-13399368"
+      ]
+    ],
+    "explore": [
+      [
+        "Read the VIA exchange",
+        "/committeereceipt/exchanges/via-track/"
+      ],
+      [
+        "Find other committee hearings",
+        "/committeereceipt/hearings/"
+      ]
+    ],
+    "aliases": [
+      "VIA Rail",
+      "railway track ownership",
+      "Gaspé",
+      "passenger trains"
+    ],
+    "reviewed": "December 6, 2026"
   }
 ]

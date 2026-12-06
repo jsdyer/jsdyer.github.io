@@ -17,6 +17,66 @@
   },
   "cards": [
     {
+      "id": "committeereceipt",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/committeereceipt/hearings/?q=artificial+intelligence",
+      "image": "committeereceipt.webp",
+      "project": "Committee Receipt · House of Commons",
+      "title": "Which committees discussed artificial intelligence?",
+      "description": "Search meeting subjects, pick a committee bar and open the official transcript. Some meetings also link to individual questions and answers.",
+      "action": "Explore committee hearings",
+      "alt": "The directory lists 34 matching meetings, with bars by committee and links to reviewed questions about personalized prices."
+    },
+    {
+      "id": "spectrumatlas",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/spectrumatlas/?city=langley#compare",
+      "image": "spectrumatlas.webp",
+      "project": "Spectrum Atlas · Langley",
+      "title": "How many radio sites are actually towers?",
+      "description": "Choose a provider or structure to see the matching sites. Pick a location to check the licence holder, technology and antenna details.",
+      "action": "Explore radio sites",
+      "alt": "Within 25 km of the Langley preset, 42,771 radio records share 2,337 coordinates. Street or utility poles appear at 1,154 locations and purpose-built towers at 381."
+    },
+    {
+      "id": "beachsheet-compare",
+      "group": "coasts",
+      "kind": "time",
+      "href": "/beachsheet/results/compare-beaches/?region=ottawa&a=ottawa-petrie-east-bay&b=ottawa-petrie-river&year=2026&date=2026-08-11",
+      "image": "beachsheet-compare.webp",
+      "project": "Beach Sheet · Ottawa",
+      "title": "How different were the readings on two sides of Petrie Island?",
+      "description": "Choose a sampling date and compare the two sites. Follow Ottawa Public Health for current swimming notices.",
+      "action": "Compare water samples",
+      "alt": "Ottawa reported sampling-day E. coli means of 1,000 per 100 mL at Petrie East Bay and 165 at Petrie River on August 11, 2026."
+    },
+    {
+      "id": "bidwindow",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/bidwindow/?region=Nova+Scotia&by=buyer#browse",
+      "image": "bidwindow.webp",
+      "project": "Bid Window · Federal tenders",
+      "title": "Who wants to buy something in Nova Scotia?",
+      "description": "Pick a buyer to read its notices. Switch to a closing year or ask for a random notice from your matches.",
+      "action": "Browse tenders",
+      "alt": "The December 6 file lists 65 notices for delivery in Nova Scotia. The bars open notices by buyer, including requests for meals and water sensors."
+    },
+    {
+      "id": "blockedorgone",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/blockedorgone/?case=archive-id&day=2025-05-26#day-story",
+      "image": "blockedorgone.webp",
+      "project": "Blocked or Gone? · Internet Archive",
+      "title": "Was the Internet Archive down everywhere?",
+      "description": "Step through the same dates in Indonesia and Canada. Compare the tests, jump to another day with evidence of blocking or switch to recent Canadian samples.",
+      "action": "Compare website tests",
+      "alt": "On May 26, 2025, OONI confirmed blocking in two of three Indonesian tests. Nine Canadian tests showed no anomaly."
+    },
+    {
       "id": "forgottenplaces",
       "group": "play",
       "kind": "model",

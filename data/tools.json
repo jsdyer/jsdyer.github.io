@@ -781,7 +781,7 @@
   {
     "id": "blockedorgone",
     "title": "Blocked or Gone?",
-    "description": "Compare website access across countries and individual networks on the same days. Explore OONI findings, inspect daily evidence and export the results.",
+    "description": "Was a website blocked or down elsewhere too? Compare saved OONI tests by day, country and network. Historical cases keep fixed dates. Selected Canadian samples refresh daily.",
     "category": "liminal-tools",
     "tags": [
       "censorship",
@@ -800,7 +800,10 @@
       "Internet Archive",
       "GitHub",
       "DuckDuckGo",
-      "network comparison"
+      "network comparison",
+      "website blocking",
+      "internet censorship",
+      "website outage"
     ],
     "icon": "wifi-off",
     "url": "/blockedorgone/",
@@ -819,7 +822,7 @@
           ],
           "label": "Oldest rolling case retrieval",
           "precision": "minute",
-          "value": "2026-12-06 20:54 UTC"
+          "value": "2026-12-06 22:32 UTC"
         },
         {
           "url": "https://coolcode.ca/blockedorgone/snapshots.json",
@@ -841,10 +844,10 @@
       ]
     },
     "readme": {
-      "note": "Compare Internet Archive tests in Indonesia and Canada around May 26, 2025. Choose an individual network or compare two networks in the same case. Shared-day totals use only dates tested on both sides. Open the original OONI measurements or download the daily counts, including coverage gaps."
+      "note": "On May 26, 2025, OONI confirmed blocking in two of three Internet Archive tests in Indonesia. Nine Canadian tests showed no anomaly. Step through nearby days, jump to another day with confirmed blocking or switch to a Canadian sample that refreshes daily. The page reads saved tests. Choose an individual network or compare two networks in the same case. Shared-day totals use only dates tested on both sides. Open the original OONI measurements or download the daily counts, including coverage gaps."
     },
     "sync_manifest": true,
-    "task_label": "Internet Blocking Measurement Explorer",
+    "task_label": "Compare Website Blocking Tests by Country and Date",
     "result_directory": {
       "path": "domains/",
       "title": "OONI website measurement directory",
@@ -3403,7 +3406,7 @@
   {
     "id": "spectrumatlas",
     "title": "Spectrum Atlas",
-    "description": "Find licensed radio sites and compare frequency assignments across Canada.",
+    "description": "Explore Canadian cell sites and fixed radio records. Filter by carrier, licence holder, technology and structure to distinguish towers, rooftops, poles and indoor equipment.",
     "category": "places",
     "tags": [
       "ised",
@@ -3413,7 +3416,16 @@
       "wireless",
       "microwave",
       "bc",
-      "ns"
+      "ns",
+      "cell towers",
+      "5G",
+      "LTE",
+      "mobile networks",
+      "Bell",
+      "Vidéotron",
+      "Rogers",
+      "TELUS",
+      "antenna sites"
     ],
     "icon": "radio-tower",
     "url": "/spectrumatlas/",
@@ -3422,7 +3434,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED’s two technical extracts cover all ten provinces and three territories. Filter the selected region by frequency, site or distance.",
+      "detail": "ISED publishes terrestrial site filings and fixed radio authorizations across Canada. One coordinate can have many records. Only the site file reports supporting structures.",
       "probes": [
         {
           "url": "https://coolcode.ca/spectrumatlas/manifest.json",
@@ -3438,17 +3450,32 @@
             "measure": "sum",
             "field": "count"
           },
-          "value": "2026-12-04",
+          "value": "2026-12-06",
           "count": 2311133
         }
       ],
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose Nunavut and the Iqaluit city preset, then switch from fixed authorizations to terrestrial sites. The radius sorts matches by straight-line distance from the selected centre. Export the matching coordinates and frequencies."
+      "note": "Start with Langley and choose Purpose-built tower. Compare the count with poles and rooftops. Select a location to move through its matching radio records. Try Bell around Halifax or Vidéotron around Montréal. The provider filter groups familiar names while the exact licensee filter keeps the names on file separate. Switch to fixed radio authorizations to explore stationary radio links."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Radio Licence and Frequency Map"
+    "task_label": "Canadian Radio Sites, Licence Holders and Frequencies",
+    "use_cases": [
+      {
+        "path": "examples/langley/",
+        "title": "How many dots around Langley are actually towers?"
+      },
+      {
+        "path": "examples/halifax/",
+        "title": "Where does radio equipment go around Halifax?"
+      },
+      {
+        "path": "examples/montreal/",
+        "title": "Can a building in Montréal be a cell site?"
+      }
+    ],
+    "project_sitemap": true
   },
   {
     "id": "shipwrecks",
@@ -8035,7 +8062,7 @@
   {
     "id": "committeereceipt",
     "title": "Committee Receipt",
-    "description": "See what MPs asked and how witnesses answered, with links to the exact hearing exchange or written reply.",
+    "description": "Read selected questions from MPs and trace the answers. Search a larger directory of House committee meetings by subject, year and committee.",
     "category": "explorers",
     "tags": [
       "Parliament",
@@ -8046,7 +8073,14 @@
       "written answers",
       "ArriveCAN",
       "Canada Post",
-      "oral testimony"
+      "oral testimony",
+      "ATIP",
+      "VIA Rail",
+      "Rogers",
+      "Google",
+      "committee transcripts",
+      "Bank of Canada",
+      "consumer pricing"
     ],
     "icon": "landmark",
     "url": "/committeereceipt/",
@@ -8055,7 +8089,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Selected House Government Operations hearings in 2020 and 2022–2026 include 13 written replies, seven spoken answers and one question without a located reply.",
+      "detail": "Reviewed questions link to testimony and written replies. A separate dated index lists meetings with English evidence links across 25 House committees.",
       "probes": [
         {
           "label": "Latest additions reviewed",
@@ -8070,16 +8104,62 @@
             "measure": "length",
             "unit": "exchanges"
           },
-          "value": "2026-12-04",
-          "count": 21
+          "value": "2026-12-06",
+          "count": 60
+        },
+        {
+          "label": "House meeting lists checked",
+          "url": "https://coolcode.ca/committeereceipt/meetings.json",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "meetings"
+            ],
+            "measure": "length",
+            "unit": "transcripts"
+          },
+          "value": "2026-12-06",
+          "count": 4999
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose 2026 to see how the budget officer’s staff traced $14 billion in planned spending into the estimates. Choose written follow-ups and search for the procurement ombudsman to find two recommendation counts on page 5, four days after the question. Each entry links to the MP’s words and identifies the limits of the answer."
+      "note": "Start with the Information Commissioner’s example of a week of email, VIA Rail’s track ownership or Google’s answer about scam advertising. Follow related questions in the same hearing. For a wider search, open the transcript directory and try Canada Post. Select a committee bar to narrow the results, then open a subject at Parliament."
     },
-    "task_label": "House of Commons Committee Answer Search"
+    "task_label": "House of Commons Committee Answer Search",
+    "result_directory": {
+      "path": "exchanges/",
+      "title": "Reviewed House committee questions and answers"
+    },
+    "use_cases": [
+      {
+        "path": "exchanges/bargain-shoppers/",
+        "title": "Can bargain hunters keep prices down for everyone?"
+      },
+      {
+        "path": "exchanges/ten-dollar-internet/",
+        "title": "What did a $10 internet plan buy in 2021?"
+      },
+      {
+        "path": "exchanges/youtube-scam-revenue/",
+        "title": "How much Canadian YouTube revenue comes from scam ads?"
+      },
+      {
+        "path": "exchanges/via-track/",
+        "title": "Why can’t VIA simply add a daytime train?"
+      },
+      {
+        "path": "exchanges/week-of-email/",
+        "title": "How many pages can one week of email generate?"
+      },
+      {
+        "path": "hearings/",
+        "title": "Search House committee hearings by subject"
+      }
+    ]
   },
   {
     "id": "donairafterdark",
@@ -22572,7 +22652,7 @@
   {
     "id": "beachsheet",
     "title": "Beach Sheet",
-    "description": "Compare beach bacteria counts with single-sample references in Toronto and Halifax, explore Vancouver’s rolling means and find provincial reports.",
+    "description": "Compare E. coli histories at two Ottawa or Metro Vancouver sites, explore individual Toronto and Halifax beach samples and find current local notices.",
     "category": "places",
     "tags": [
       "beach water quality",
@@ -22586,7 +22666,13 @@
       "beach samples",
       "New Brunswick beaches",
       "Manitoba beaches",
-      "swimming advisories"
+      "swimming advisories",
+      "Ottawa beaches",
+      "White Rock",
+      "Surrey",
+      "Petrie Island",
+      "False Creek",
+      "Metro Vancouver"
     ],
     "icon": "map-pin",
     "url": "/beachsheet/",
@@ -22595,11 +22681,11 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Toronto and Halifax station samples and Metro Vancouver 30-day E. coli means are checked weekly. New Brunswick and Manitoba examples are dated excerpts.",
+      "detail": "Weekly checks cover Toronto and Halifax station samples, Ottawa sampling-day means and Metro Vancouver rolling 30-day means. New Brunswick and Manitoba examples are dated excerpts.",
       "cadence": "Weekly",
       "probes": [
         {
-          "label": "Municipal records checked",
+          "label": "Toronto and Halifax station samples checked",
           "url": "https://coolcode.ca/beachsheet/data/status.json",
           "path": [
             "checked_at"
@@ -22610,7 +22696,7 @@
             ],
             "unit": "sample records"
           },
-          "value": "2026-12-02",
+          "value": "2026-12-06",
           "count": 105500
         },
         {
@@ -22626,8 +22712,24 @@
             "unit": "published beach series",
             "measure": "length"
           },
-          "value": "2026-12-02",
-          "count": 3
+          "value": "2026-12-06",
+          "count": 41
+        },
+        {
+          "label": "Ottawa sampling history checked",
+          "url": "https://coolcode.ca/beachsheet/data/ottawa.json",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "sites"
+            ],
+            "measure": "length",
+            "unit": "published beach series"
+          },
+          "value": "2026-12-06",
+          "count": 5
         }
       ]
     },
@@ -22636,6 +22738,26 @@
       "title": "Beach water quality histories"
     },
     "use_cases": [
+      {
+        "path": "results/compare-beaches/",
+        "title": "Compare two beach histories in Ottawa or Metro Vancouver"
+      },
+      {
+        "path": "results/ottawa-petrie-east-bay-water-quality/",
+        "title": "Petrie East Bay sampling history in Ottawa"
+      },
+      {
+        "path": "results/white-rock-beach-east-water-quality/",
+        "title": "White Rock Beach East water quality history"
+      },
+      {
+        "path": "results/crescent-beach-water-quality/",
+        "title": "Crescent Beach water quality history in Surrey"
+      },
+      {
+        "path": "results/false-creek-east-water-quality/",
+        "title": "False Creek East recreational water measurements"
+      },
       {
         "path": "results/reading-beach-samples/",
         "title": "What does an E. coli reading of 54 mean?"
@@ -22671,7 +22793,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try Campbell Point Beach to compare five stations with Health Canada’s single-sample reference. Step between dates or jump to the highest exact result for your season and station selection. Missing, non-detect and bounded readings keep their labels. Vancouver histories use a separate 30-day mean reference. The provincial guide includes dated New Brunswick and Manitoba examples. Check local notices before swimming."
+      "note": "Compare Petrie East Bay and Petrie River in Ottawa, or try the east and west sides of White Rock. Pick a point, find the largest difference on a shared date and open the original beach histories. Ottawa combines samples from one day. Metro Vancouver combines 30 days. Toronto and Halifax show individual stations instead. Check current local notices and signs before swimming."
     },
     "task_label": "Read Beach Water Samples and Find Local Swimming Notices"
   },
@@ -23399,13 +23521,16 @@
     "id": "bidwindow",
     "url": "/bidwindow/",
     "title": "Bid Window",
-    "description": "Explore CanadaBuys notices by buyer, delivery region and type. Find recent postings, upcoming closing dates and deadlines that moved earlier or later.",
+    "description": "Browse CanadaBuys tenders by clicking a buyer, delivery region, request type or closing date. Inspect individual notices and find deadlines that moved.",
     "category": "disclosures",
     "tags": [
       "tenders",
       "procurement",
       "CanadaBuys",
-      "small business"
+      "small business",
+      "government bids",
+      "supply arrangements",
+      "closing dates"
     ],
     "icon": "calendar-days",
     "source": "https://github.com/jsdyer/bidwindow",
@@ -23429,7 +23554,7 @@
             ],
             "unit": "notices"
           },
-          "value": "2026-12-06 17:25 UTC",
+          "value": "2026-12-06 22:25 UTC",
           "count": 976
         },
         {
@@ -23444,12 +23569,16 @@
       ]
     },
     "readme": {
-      "note": "Open Deadlines that moved to see the earlier and later closing times for the same notice reference. Browse buyers, request types or delivery regions without typing. The publication filter looks backward from the selected date and the closing window looks forward. Both include the selected day in the file’s fixed UTC−05:00 time. Check the buyer’s latest posting before submitting."
+      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer."
     },
     "sync_manifest": true,
     "task_label": "Federal Tenders, Buyers and Closing Date Changes",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "long-deadlines/",
+        "title": "Why do some CanadaBuys notices close years from now?"
+      },
       {
         "path": "explore/",
         "title": "Browse buyers, regions and changed tender deadlines"
