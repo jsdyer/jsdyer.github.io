@@ -42,9 +42,9 @@
   <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="/field-notes/feed.xml">
   <link rel="alternate" type="application/rss+xml" title="CoolCode updates" href="https://coolcode.ca/v2/news/feed.xml">
   <link rel="stylesheet" href="./assets/retro.css">
-  <link rel="stylesheet" href="./assets/polls.css">
+  <link rel="stylesheet" href="/assets/community-poll.css?v=1">
+  <script defer src="/assets/community-poll.js?v=1"></script>
   <script defer src="./assets/retro.js"></script>
-  <script defer src="./assets/polls.js"></script>
   <script defer src="./assets/exhibits.js"></script>
   <script defer src="./assets/desk.js"></script>
   {{EXHIBIT_SCRIPTS}}
@@ -67,6 +67,7 @@
     <main id="main">
       <div class="trial-strip"><a href="/v2/link/#button-work" aria-label="Get the Under construction button" title="Get the Under construction button"><picture><source media="(prefers-reduced-motion: reduce)" srcset="/v2/link/buttons/work.png 1x, /v2/link/buttons/work@2x.png 2x"><img width="88" height="31" src="/v2/link/buttons/work.gif" alt="Under construction"></picture></a>
         <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the preview"><a href="#latest">Latest</a><a href="/v2/news/">Site news</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
+      <aside id="home-notice" aria-label="From Jeffrey" hidden></aside>
       <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
           <a class="byline" href="#jeffrey">By Jeffrey Dyer</a> {{LAST_UPDATE}}
@@ -388,7 +389,7 @@
             <p id="week-copy">Explore independent projects, archives and public resources.</p>
             <div class="retro-links"><a id="week-record" href="/directory/">Directory entry →</a><a href="/directory/">Community directory · {{SITE_COUNT}} sites</a></div>
           </section>
-          <section class="retro-card poll-card" id="poll"><h3>Community poll</h3><div data-featured-poll></div><noscript>Enable JavaScript to try a browser-local vote.</noscript></section>
+          <section class="retro-card poll-card" id="poll"><h3>Community poll</h3><div data-featured-poll></div><noscript>Enable JavaScript to vote and see the community results.</noscript></section>
           <section class="retro-card stats" id="site-stats"><h3>Site stats</h3>
             <a class="digits" id="counter" href="#count-note" aria-label="1,730 recorded page views">001730</a>
             <p id="count-note">Recorded page views · 19 Nov – 2 Dec 2026 UTC (saved total)</p>

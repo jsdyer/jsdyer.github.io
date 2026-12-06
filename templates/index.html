@@ -25,6 +25,8 @@
   <link rel="stylesheet" href="assets/coolcode.css?v=10">
   <script src="/assets/tool-metrics.js" defer referrerpolicy="no-referrer"></script>
   <script src="assets/featured.js" defer></script>
+  <link rel="stylesheet" href="/assets/community-poll.css?v=1">
+  <script defer src="/assets/community-poll.js?v=1"></script>
   <script src="assets/tool-index.js?v=3" defer></script>
   <link rel="stylesheet" href="/assets/christmas-strip.css">
   <script defer src="/assets/christmas-season.js"></script>
@@ -40,6 +42,7 @@
         <a href="/facts/">Interesting facts</a>
         <a href="/field-notes/">Field Notes</a>
         <a href="/directory/">Community directory</a>
+        <a href="#poll">Poll</a>
         <a href="/about/">About</a>
         <a class="external" href="https://github.com/jsdyer">GitHub <span aria-hidden="true">↗</span></a>
         <button class="theme" id="theme" type="button" hidden aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">◐</button>
@@ -47,6 +50,7 @@
     </div>
   </header>
   <main id="main">
+    <aside class="wrap" id="home-notice" aria-label="From Jeffrey" hidden></aside>
     <section class="hero" id="about" aria-labelledby="hero-title">
       <div class="wrap hero-inner">
         <div>
@@ -171,6 +175,7 @@
         </div>
       </div>
     </section>
+    <section class="wrap home-poll" id="poll" aria-labelledby="poll-title"><h2 id="poll-title">Community poll</h2><div data-featured-poll></div><noscript>Enable JavaScript to vote and see the community results.</noscript></section>
     <aside class="play-break" aria-label="Games on FunApps.ca">
       <div class="wrap">
         <div><h2><a href="https://funapps.ca/">Games on FunApps.ca ↗</a></h2>

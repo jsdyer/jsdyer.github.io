@@ -36,6 +36,50 @@ not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
 
+## Shared homepage poll and announcements
+
+Both homepages use the same D1 data. Open [Homepage & polls](https://coolcode.ca/admin/#homepage)
+and sign in as the owner to publish or close a poll, review past results, enter
+separate offline counts, or change the announcement and links. These edits take
+effect on the next fetch. They require no site build or Worker deployment.
+
+The first request creates `community_polls`, `community_ballots` and
+`community_homepage` in the existing D1 database and seeds the first question
+with zero votes. Existing questions survive restarts. No extra binding or manual
+migration is needed.
+
+* `GET /poll` with the CoolCode origin returns the open question (or null),
+  online counts, separately labelled manual counts and homepage settings.
+  If storage is unavailable the Worker returns an error. Never display that
+  as an empty tally.
+* `POST /poll` accepts JSON with `poll`, a private random UUID v4 `token`, and
+  an optional `choice`. Send a choice key to cast or change a vote, null to
+  withdraw, or omit the field to read the current selection. Each returns that
+  question, totals and the selection for that key. Keep tokens out of URLs,
+  analytics and logs. A closed question rejects new votes and changes but
+  permits withdrawal with the original key.
+* Each active ballot stores the poll ID, a poll-specific SHA-256 digest of its
+  key and one choice. Withdrawal deletes the row. Votes have no names, contact
+  details or IP addresses attached. The existing temporary network limiter
+  allows 24 writes per five-minute bucket. People can vote again with another
+  key, so totals measure ballots and cannot establish how many distinct people voted.
+* Owner-authenticated `GET /admin/homepage` returns all questions newest first
+  and current settings. POST to the same route with one of the actions below.
+  Each successful edit returns the updated view. On HTTP 409, preserve any
+  draft, reload the current values and reconcile before submitting again.
+
+| Action | JSON fields accompanying `action` |
+| --- | --- |
+| `start` | `previous` open poll ID or null, `title` up to 140 characters and `options` with 2–8 distinct labels of up to 90 characters. Starting a question closes its predecessor in the same transaction. |
+| `close` | `poll` ID. Results stay in the archive. |
+| `manual` | `poll` ID, `manual` totals by choice ID (integers 0–1,000,000) and `previous` totals. Include all choices, even zeros. These are replacement totals for responses received separately. |
+| `settings` | `settings` and `previous`, each containing an `announcement` up to 400 characters and up to three `links`. Each link needs a `title` up to 70 characters and a `url` up to 500 characters. Use a root-relative CoolCode path or an HTTPS URL on coolcode.ca or funapps.ca. Empty text and an empty list clear the notice. |
+
+For API changes, regenerate and deploy as above. Run
+`node --test tests/cloudflare-poll.test.mjs` and verify `GET /poll` with the
+CoolCode Origin header. If testing writes live, withdraw test ballots with their
+original keys and check the result. Never seed example votes.
+
 ## Optional Shield Check comparison
 
 Only use `POST /api/shieldcheck/compare` after the visitor chooses the relay.

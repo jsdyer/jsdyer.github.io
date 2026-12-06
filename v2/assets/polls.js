@@ -1,12 +1,11 @@
-// Preview ballots stay separate from thread drafts so the homepage can vote
-// without reading, rewriting or invalidating the open discussion board.
+// Practice ballots for the optional discussion preview only.
 (() => {
   'use strict';
   const featured = {
-    id:'poll', kind:'Poll', example:true, attachment:'view:desktop',
-    title:'What do you miss most about the early web?',
-    body:'Which part would you bring back? Pick one and tell us about a site you remember.',
-    options:['Personal homepages', 'Webrings and link pages', 'Message boards', 'Tiny animated buttons'],
+    id:'poll', kind:'Poll', example:true,
+    title:'Discuss the current CoolCode poll',
+    body:'This discussion is a preview. Vote on the homepage to take part.',
+    options:['Open the poll'],
   };
   const prefix = 'coolcode:v2:poll:';
   const memory = new Map();
@@ -33,11 +32,16 @@
     return node;
   }
   function ballot(poll) {
+    if (poll.id === featured.id) {
+      const link = el('a', 'Vote in the community poll →');
+      link.href = '/v2/#poll';
+      return link;
+    }
     const box = el('div', '', 'cc-poll');
     box.dataset.ballot = poll.id;
     box.setAttribute('role','group');
     box.setAttribute('aria-label',poll.title);
-    const note = el('p','Preview · One vote in this browser only.', 'cc-poll-note');
+    const note = el('p','Preview only. Nobody else sees your choice.', 'cc-poll-note');
     const choices = el('div', '', 'cc-poll-choices');
     for (const option of poll.options) {
       const button = el('button');
@@ -48,7 +52,7 @@
     }
     const status = el('p', '', 'cc-poll-status');
     status.setAttribute('role','status');
-    const undo = el('button', 'Withdraw vote', 'cc-poll-undo');
+    const undo = el('button', 'Clear choice', 'cc-poll-undo');
     undo.type = 'button';
     undo.onclick = () => {
       const previous = choices.querySelector('[aria-pressed="true"]');
@@ -56,10 +60,6 @@
       previous?.focus();
     };
     box.append(note, choices, status, undo);
-    if (poll.id === featured.id) {
-      note.textContent = 'Your choice stays in this browser. To let Jeffrey know, you can email it after voting.';
-      box.append(el('a', 'Share my pick by email', 'cc-poll-email'));
-    }
     paint(box);
     return box;
   }
@@ -69,20 +69,13 @@
     for (const button of box.querySelectorAll('.cc-poll-choices button')) {
       const selected = button.firstElementChild.textContent === choice;
       button.setAttribute('aria-pressed', String(selected));
-      button.lastElementChild.textContent = selected ? '✓ 1' : '0';
+      button.lastElementChild.textContent = selected ? '✓' : '';
       if (selected) picked = true;
     }
     box.querySelector('.cc-poll-status').textContent =
-      (picked ? '1 local vote. Pick another to change it.' : '0 local votes. Pick an answer.') +
+      (picked ? 'Choose another answer to change your pick.' : 'Pick an answer.') +
       (memory.has(id) ? ' Storage unavailable. This change lasts only on this page.' : '');
     box.querySelector('.cc-poll-undo').hidden = !picked;
-    const email = box.querySelector('.cc-poll-email');
-    if (email) {
-      email.hidden = !picked;
-      if (picked) email.href = 'mailto:jeffrey@coolcode.ca?subject=CoolCode%20poll&body=' +
-        encodeURIComponent('My pick for CoolCode is ' + choice + '.');
-      else email.removeAttribute('href');
-    }
   }
   function refresh(id) {
     for (const box of document.querySelectorAll('[data-ballot]')) {
@@ -94,12 +87,4 @@
   });
   addEventListener('pageshow', () => refresh());
   window.coolCodePolls = {featured, ballot, reset};
-  for (const mount of document.querySelectorAll('[data-featured-poll]')) {
-    mount.append(el('p', featured.title, 'cc-poll-title'), ballot(featured));
-    if (document.getElementById('discuss-view')) {
-      const link = el('a', 'Discuss this poll →', 'cc-poll-discuss');
-      link.href = '/v2/community/#thread-poll';
-      mount.append(link);
-    }
-  }
 })();

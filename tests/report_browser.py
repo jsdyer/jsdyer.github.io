@@ -250,6 +250,9 @@ def check_admin_traffic(browser, url):
         page.get_by_role("button", name="Publish featured tools").click()
         page.get_by_text("GitHub declined publishing.", exact=False).wait_for()
         assert writes == ["Bearer test-credential"]
+        assert not any("/admin/homepage" in path for path in requests)
+        from admin_homepage_browser import exercise_homepage
+        exercise_homepage(page)
         page.get_by_role("button", name="Lock admin").click()
         assert key.is_visible() and page.locator("#lineup").count() == 0
         key.fill("test-credential")
@@ -258,6 +261,12 @@ def check_admin_traffic(browser, url):
         page.reload()
         assert key.is_visible() and key.input_value() == ""
         assert page.locator("meter").count() == 0
+        page.goto(url + "/admin/#homepage")
+        key.fill("test-credential")
+        unlock.click()
+        page.locator("#home-current").get_by_text("Voting is closed.",exact=False).wait_for()
+        assert page.locator("#homepage-panel").get_attribute("open") is not None
+        page.get_by_role("button", name="Lock admin").click()
         page.goto(url + "/admin/#errors")
         key.fill("test-credential")
         unlock.click()

@@ -1,5 +1,7 @@
-"""Exercise the unlisted, browser-only discussion preview at phone width."""
-from urllib.parse import unquote
+"""Exercise the shared homepage poll and the separate local discussion preview."""
+import re
+from urllib.parse import unquote, urlsplit
+from uuid import UUID
 
 from playwright.sync_api import expect
 
@@ -129,41 +131,174 @@ def check_community(browser, base):
 
 
 def check_polls(browser, base):
+    # Both independent browser profiles talk to the same simulated Worker.
+    # Never send a test ballot to production, even if the configured origin changes.
+    votes, errors = {}, []
+    options = {
+        "prices": "Grocery prices in more communities",
+        "inspections": "Restaurant inspections in more regions",
+        "permits": "Building permits in more cities",
+        "waits": "Surgery waits for more procedures",
+        "history": "More historic places on the map",
+        "other": "Something else",
+    }
+    active = "expand-1"
+    title = "Which CoolCode tool should I expand next?"
+    manual = dict.fromkeys(options, 0)
+    settings = {"announcement": "", "links": []}
+    failure = 503
+
+    def receive(route):
+        request = route.request
+        headers = {"Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET, POST",
+                   "Access-Control-Allow-Headers": "Content-Type", "Cache-Control": "no-store"}
+        if request.method == "OPTIONS":
+            route.fulfill(status=204, headers=headers)
+            return
+        if failure:
+            route.fulfill(status=failure, headers=headers, json={"error": "Test failure"})
+            return
+        choice = None
+        if request.method == "GET":
+            assert not urlsplit(request.url).query
+        else:
+            assert request.method == "POST"
+            data = request.post_data_json
+            if data["poll"] != active:
+                route.fulfill(status=409, headers=headers, json={"error": "Poll changed"})
+                return
+            assert set(data) <= {"token", "choice", "poll"}
+            token = data["token"]
+            assert UUID(token).version == 4 and token not in request.url
+            if "choice" in data:
+                if data["choice"] is None:
+                    votes.pop(token, None)
+                else:
+                    assert data["choice"] in options
+                    votes[token] = data["choice"]
+            choice = votes.get(token)
+        poll = {
+            "poll": active, "title": title,
+            "options": [{"id": key, "label": label} for key, label in options.items()],
+            "counts": {key: list(votes.values()).count(key) for key in options},
+            "manual": manual, "created": "2026-12-06T01:00:00Z", "closed": None,
+        }
+        reply = ({"active": poll if active else None, "settings": settings}
+                 if request.method == "GET" else {**poll, "choice": choice})
+        route.fulfill(headers=headers, json=reply)
+
     context = browser.new_context(viewport={"width": 320, "height": 820})
-    page = context.new_page()
-    writes, errors = [], []
-    context.on("request", lambda r: writes.append(r.url) if r.method != "GET" else None)
-    page.on("pageerror", lambda e: errors.append(str(e)))
+    other = browser.new_context()
     try:
-        page.goto(base + "/v2/")
+        for profile in (context, other):
+            profile.route("**/assets/service.mjs", lambda route: route.fulfill(
+                content_type="text/javascript", body='export const SERVICE = "https://collector.test";'))
+            profile.route(re.compile(r"^https://[^/]+/poll(?:[?].*)?$"), receive)
+            profile.on("page", lambda p: p.on("pageerror", lambda e: errors.append(str(e))))
+
+        page, visitor = context.new_page(), other.new_page()
         featured = page.locator("[data-featured-poll]")
-        expect(featured.locator(".cc-poll-status")).to_contain_text("0 local votes")
-        featured.get_by_role("button", name="Personal homepages").click()
-        expect(featured.locator(".cc-poll-status")).to_contain_text("1 local vote")
-        email = featured.get_by_role("link", name="Share my pick by email")
-        assert "Personal%20homepages" in email.get_attribute("href")
+        second = visitor.locator("[data-featured-poll]")
+        total = featured.locator(".cc-total")
+        status = featured.locator(".cc-poll-status")
+
+        def click(poll, name):
+            poll.get_by_role("button", name=name, exact=True).click()
+
+        page.goto(base + "/v2/#poll")
+        expect(status).to_have_text(re.compile(r"unavailable|could not|try again|unable|failed", re.I))
+        expect(featured).not_to_contain_text("No votes yet")
+        failure = None
+        click(featured, "Refresh results")
+        expect(total).to_have_text("No votes yet")
+        featured.locator('input[value="prices"]').check()
+        assert not votes
+
+        failure = 429
+        click(featured, "Vote")
+        expect(status).to_have_text(re.compile(r"wait|later|limit|too many", re.I))
+        expect(total).to_have_text("No votes yet")
+        assert not votes
+        failure = None
+        click(featured, "Vote")
+        expect(total).to_have_text("1 vote")
+        page.reload()
+        expect(featured.locator('input[value="prices"]')).to_be_checked()
+        expect(total).to_have_text("1 vote")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+        visitor.goto(base + "/v2/#poll")
+        expect(second.locator(".cc-total")).to_have_text("1 vote")
+        expect(second.locator("input:checked")).to_have_count(0)
+        second.locator('input[value="permits"]').check()
+        click(second, "Vote")
+        expect(second.locator(".cc-total")).to_have_text("2 votes")
+        click(featured, "Refresh results")
+        expect(total).to_have_text("2 votes")
+        expect(featured.locator(".cc-results")).to_contain_text("50%")
+
+        featured.locator('input[value="permits"]').check()
+        click(featured, "Change vote")
+        expect(featured.locator(".cc-results")).to_contain_text("100%")
+        expect(total).to_have_text("2 votes")
+        assert list(votes.values()) == ["permits", "permits"]
+        click(featured, "Withdraw vote")
+        expect(total).to_have_text("1 vote")
+        expect(featured.locator("input:checked")).to_have_count(0)
+        visitor.reload()
+        expect(second.locator(".cc-total")).to_have_text("1 vote")
+        expect(second.locator('input[value="permits"]')).to_be_checked()
+
+        # A new question, offline ballots and homepage links need no static rebuild.
+        # The old selection must not carry over, even in a profile that already voted.
+        active = "test-2"
+        title = "Which city should I add next?"
+        options = {"option-1": "Victoria", "option-2": "Moncton"}
+        manual = {"option-1": 3, "option-2": 1}
+        votes.clear()
+        settings = {"announcement": "New city comparisons are ready.",
+                    "links": [{"title": "Browse comparisons", "url": "/metroeconomy/"}]}
+        second.locator('input[value="prices"]').check()
+        click(second, "Change vote")
+        expect(second.locator(".cc-poll-status")).to_contain_text("poll changed")
+        assert not votes
+        click(second, "Refresh results")
+        expect(second).to_contain_text(title)
+        expect(second.locator(".cc-total")).to_have_text("4 votes")
+        expect(second.locator(".cc-results")).to_contain_text("75%")
+        expect(second.locator("input:checked")).to_have_count(0)
+        second.locator('input[value="option-2"]').check()
+        click(second, "Vote")
+        expect(second.locator(".cc-total")).to_have_text("5 votes")
+        expect(second.locator(".cc-results")).to_contain_text("60%")
+        expect(second).to_contain_text("1 online · 4 added by Jeffrey")
+        for path in ("/v2/", "/"):
+            visitor.goto(base + path)
+            notice = visitor.locator("#home-notice")
+            expect(notice).to_contain_text(settings["announcement"])
+            link = notice.get_by_role("link", name="Browse comparisons")
+            expect(link).to_be_visible()
+            assert urlsplit(link.get_attribute("href")).path == "/metroeconomy/"
+            expect(second.locator(".cc-total")).to_have_text("5 votes")
+            expect(second.locator('input[value="option-2"]')).to_be_checked()
+
+        active = None
+        click(second, "Refresh results")
+        expect(second.locator(".cc-poll-status")).to_contain_text("closed")
+        expect(second.locator("fieldset")).to_be_hidden()
+        expect(notice).to_be_visible()
+        assert not errors, errors
+
         if not page.locator("#discuss-view").count():
             expect(page.locator('a[href*="/v2/community/"]')).to_have_count(0)
-            featured.get_by_role("button", name="Message boards").click()
-            assert "Message%20boards" in email.get_attribute("href")
-            page.reload()
-            expect(featured.locator('[aria-pressed=true]')).to_contain_text("Message boards")
-            featured.get_by_role("button", name="Withdraw vote").click()
-            expect(email).to_have_count(0)
-            assert not writes and not errors
             return False
         href = featured.get_by_role("link", name="Discuss this poll").get_attribute("href")
         board = context.new_page()
+        writes = []
+        board.on("request", lambda r: writes.append(r.url) if r.method != "GET" else None)
         board.goto(base + href)
-        board.on("pageerror", lambda e: errors.append(str(e)))
         poll = board.locator("#thread-poll[open]")
-        expect(poll.locator('.cc-poll [aria-pressed=true]')).to_have_count(1)
-        expect(poll.locator(".cc-poll [aria-pressed=true]")).to_contain_text("Personal homepages")
-        poll.get_by_role("button", name="Message boards").click()
-        expect(featured.locator('.cc-poll [aria-pressed=true]')).to_contain_text("Message boards")
-        poll.get_by_role("button", name="Withdraw vote").click()
-        expect(featured.locator(".cc-poll-status")).to_contain_text("0 local votes")
-        poll.get_by_role("button", name="Webrings and link pages").click()
+        expect(poll.locator('a[href="/v2/#poll"]')).to_be_visible()
 
         board.get_by_role("button", name="Start a poll", exact=True).click()
         board.locator("#subject").fill("Where should we look next?")
@@ -183,12 +318,12 @@ def check_polls(browser, base):
         mine.get_by_role("button", name="Edit", exact=True).click()
         board.locator("#poll-options").fill("Yukon\nNova Scotia\nManitoba")
         board.get_by_role("button", name="Save discussion").click()
-        expect(mine.locator(".cc-poll-status")).to_contain_text("0 local votes")
+        expect(mine.locator(".cc-poll-status")).to_contain_text("Pick an answer.")
         board.once("dialog", lambda d: d.accept())
         board.get_by_role("button", name="Clear preview data").click()
-        expect(featured.locator(".cc-poll-status")).to_contain_text("0 local votes")
         assert not errors, errors
         assert not writes, writes
         return True
     finally:
         context.close()
+        other.close()

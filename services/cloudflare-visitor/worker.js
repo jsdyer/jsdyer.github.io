@@ -1817,6 +1817,182 @@ function reportRecord(value) {
   return {tool:value.tool,category:value.category,description:value.description.trim()};
 }
 
+// Poll options are immutable once people can vote. Only a random, poll-scoped
+// edit key can retrieve an individual's choice. The database stores its digest.
+const firstPollOptions=[
+  ['prices','Grocery prices in more communities'],
+  ['inspections','Restaurant inspections in more regions'],
+  ['permits','Building permits in more cities'],
+  ['waits','Surgery waits for more procedures'],
+  ['history','More historic places on the map'],
+  ['other','Something else'],
+].map(([id,label])=>({id,label}));
+const pollStores=new WeakSet();
+const zeroVotes=options=>Object.fromEntries(options.map(({id})=>[id,0]));
+const orderedVotes=counts=>JSON.stringify(Object.fromEntries(Object.keys(counts).sort().map(k=>[k,counts[k]])));
+async function initPolls(db) {
+  if (pollStores.has(db)) return;
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS community_ballots (
+      poll TEXT NOT NULL, ballot TEXT NOT NULL, choice TEXT NOT NULL, PRIMARY KEY(poll,ballot))`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS community_polls (
+      sequence INTEGER PRIMARY KEY, poll TEXT UNIQUE NOT NULL, title TEXT NOT NULL,
+      options TEXT NOT NULL, manual TEXT NOT NULL, created TEXT NOT NULL, closed TEXT)`),
+    db.prepare('CREATE TABLE IF NOT EXISTS community_homepage (id INTEGER PRIMARY KEY, settings TEXT NOT NULL)'),
+    db.prepare('INSERT OR IGNORE INTO community_homepage(id,settings) VALUES(1,?)')
+      .bind(JSON.stringify({announcement:'',links:[]})),
+    db.prepare(`INSERT OR IGNORE INTO community_polls(poll,title,options,manual,created)
+      VALUES('expand-1',?,?,?,?)`).bind('Which CoolCode tool should I expand next?',
+      JSON.stringify(firstPollOptions),orderedVotes(zeroVotes(firstPollOptions)),new Date().toISOString()),
+  ]);
+  pollStores.add(db);
+}
+
+// All reads accompanying a change belong to the same D1 transaction. The
+// public view only scans ballots for the open question. Admin history includes
+// closed questions. Neither query returns keys or individual ballot rows.
+function pollQueries(db,all=false,id=null,ballot=null) {
+  const where=all?'':id?'WHERE p.poll=?':'WHERE p.closed IS NULL';
+  const args=id?[id]:[];
+  return [
+    db.prepare(`SELECT poll,title,options,manual,created,closed FROM community_polls p
+      ${where} ORDER BY sequence DESC`).bind(...args),
+    db.prepare(`SELECT b.poll,b.choice,COUNT(*) AS votes,MAX(b.ballot=?) AS mine
+      FROM community_polls p JOIN community_ballots b ON b.poll=p.poll
+      ${where} GROUP BY b.poll,b.choice`).bind(ballot,...args),
+  ];
+}
+function pollResults([questions,totals],personal=false) {
+  const polls=new Map();
+  for (const row of questions.results) {
+    const options=JSON.parse(row.options);
+    polls.set(row.poll,{...row,options,manual:JSON.parse(row.manual),counts:zeroVotes(options),
+      ...(personal?{choice:null}:{})});
+  }
+  for (const row of totals.results) {
+    const poll=polls.get(row.poll);
+    if (!poll || !Object.hasOwn(poll.counts,row.choice)) throw new Error('Inconsistent poll totals');
+    poll.counts[row.choice]=row.votes;
+    if (personal && row.mine) poll.choice=row.choice;
+  }
+  return [...polls.values()];
+}
+const stalePoll=()=>errorResponse(409,'This has changed. Reload the latest results and try again.');
+async function homepageState(db,admin,changes=[]) {
+  await initPolls(db);
+  const results=await db.batch([...changes,...pollQueries(db,admin),
+    db.prepare('SELECT settings FROM community_homepage WHERE id=1')]);
+  if (changes.length && !results[0].results.length) return stalePoll();
+  const polls=pollResults(results.slice(changes.length));
+  const settings=JSON.parse(results[results.length-1].results[0].settings);
+  return {body:admin?{polls,settings}:{active:polls[0]??null,settings}};
+}
+const validPollId=id=>typeof id==='string' && /^[a-z0-9-]{1,64}$/.test(id);
+const isObject=value=>value!==null && typeof value==='object' && !Array.isArray(value);
+const onlyKeys=(value,keys)=>isObject(value) && Object.keys(value).every(k=>keys.includes(k));
+const isJSON=request=>(request.headers.get('Content-Type')||'').split(';')[0].trim().toLowerCase()==='application/json';
+
+async function communityPoll(request,db,url) {
+  if (url.search) return errorResponse(400,'No query parameters are needed.');
+  if (request.method==='GET') return homepageState(db,false);
+  if (request.method!=='POST') return errorResponse(405,'Unsupported method.');
+  if (!isJSON(request)) return errorResponse(415,'Use JSON.');
+  const data=await body(request,512);
+  const {poll,token,choice}=data;
+  if (!validPollId(poll) || typeof token!=='string' ||
+      !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(token) ||
+      !onlyKeys(data,['poll','token','choice']) ||
+      (choice!==undefined && choice!==null && !validPollId(choice)))
+    return errorResponse(400,'Invalid ballot.');
+  const digest=await crypto.subtle.digest('SHA-256',encoder.encode(poll+'|'+token.toLowerCase()));
+  const ballot=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
+  const changes=[];
+  // Omitting choice reads this ballot. Withdrawal also works after closure.
+  if (choice!==undefined) {
+    if (!await allowed(db,request,new Date(),'poll')) return errorResponse(429,'Please try again later.');
+    changes.push(choice===null
+      ? db.prepare('DELETE FROM community_ballots WHERE poll=? AND ballot=?').bind(poll,ballot)
+      : db.prepare(`INSERT INTO community_ballots(poll,ballot,choice)
+          SELECT p.poll,?,? FROM community_polls p
+          WHERE p.poll=? AND p.closed IS NULL
+            AND EXISTS(SELECT 1 FROM json_each(p.options) WHERE json_extract(value,'$.id')=?)
+          ON CONFLICT(poll,ballot) DO UPDATE SET choice=excluded.choice`).bind(ballot,choice,poll,choice));
+  }
+  await initPolls(db);
+  const result=await db.batch([...changes,...pollQueries(db,false,poll,ballot)]);
+  const [row]=pollResults(result.slice(changes.length),true);
+  if (!row) return errorResponse(404,'Unknown poll.');
+  if (choice && row.closed) return stalePoll();
+  if (choice && !Object.hasOwn(row.counts,choice)) return errorResponse(400,'Unknown choice.');
+  return {body:row};
+}
+
+function pollText(text,max,empty=false) {
+  return typeof text==='string' && text.length<=max && (empty || !!text.trim()) &&
+    !/[\u0000-\u0009\u000b-\u001f\u007f]/.test(text);
+}
+function homepageLink(value) {
+  if (!pollText(value,500) || /[\s\\]/.test(value)) return false;
+  if (!/^\/(?!\/)|^https:\/\/(?:coolcode\.ca|funapps\.ca)(?:[/?#]|$)/i.test(value)) return false;
+  try {
+    const url=new URL(value,ORIGIN);
+    return [ORIGIN,'https://funapps.ca'].includes(url.origin) && !url.username && !url.password;
+  } catch { return false; }
+}
+function homepageSettings(input) {
+  if (!onlyKeys(input,['announcement','links']) || !pollText(input.announcement,400,true) ||
+      !Array.isArray(input.links) || input.links.length>3 ||
+      !input.links.every(link=>onlyKeys(link,['title','url']) && pollText(link.title,70) &&
+        typeof link.url==='string' && homepageLink(link.url.trim()))) return null;
+  return JSON.stringify({announcement:input.announcement.trim(),
+    links:input.links.map(link=>({title:link.title.trim(),url:link.url.trim()}))});
+}
+function validManual(value) {
+  return isObject(value) && Object.keys(value).length>=2 && Object.keys(value).length<=8 &&
+    Object.entries(value).every(([id,n])=>validPollId(id) && Number.isInteger(n) && n>=0 && n<=1000000);
+}
+async function manageHomepage(request,db) {
+  if (request.method==='GET') return homepageState(db,true);
+  if (request.method!=='POST') return errorResponse(405,'Unsupported method.');
+  if (!isJSON(request)) return errorResponse(415,'Use JSON.');
+  const data=await body(request,24000);
+  const invalid=()=>errorResponse(400,'Check the question, choices, totals or homepage settings.');
+  const now=new Date().toISOString();
+  const changes=[];
+  if (data.action==='start') {
+    if (!onlyKeys(data,['action','previous','title','options']) ||
+        !(data.previous===null || validPollId(data.previous)) || !pollText(data.title,140) ||
+        !Array.isArray(data.options) || data.options.length<2 || data.options.length>8 ||
+        !data.options.every(label=>pollText(label,90))) return invalid();
+    const options=data.options.map((label,i)=>({id:'option-'+(i+1),label:label.trim()}));
+    if (new Set(options.map(o=>o.label.normalize('NFC').toLowerCase())).size!==options.length) return invalid();
+    const id=crypto.randomUUID();
+    // Insert only if the editor still sees the current question. Close the
+    // previous one only if this exact insertion succeeded in the same batch.
+    changes.push(db.prepare(`INSERT INTO community_polls(poll,title,options,manual,created)
+      SELECT ?,?,?,?,? WHERE (SELECT poll FROM community_polls WHERE closed IS NULL) IS ?
+      RETURNING poll`).bind(id,data.title.trim(),JSON.stringify(options),orderedVotes(zeroVotes(options)),now,data.previous),
+      db.prepare(`UPDATE community_polls SET closed=? WHERE poll=? AND closed IS NULL
+        AND EXISTS(SELECT 1 FROM community_polls WHERE poll=?)`).bind(now,data.previous,id));
+  } else if (data.action==='close') {
+    if (!onlyKeys(data,['action','poll']) || !validPollId(data.poll)) return invalid();
+    changes.push(db.prepare('UPDATE community_polls SET closed=? WHERE poll=? AND closed IS NULL RETURNING poll')
+      .bind(now,data.poll));
+  } else if (data.action==='manual') {
+    if (!onlyKeys(data,['action','poll','manual','previous']) || !validPollId(data.poll) ||
+        !validManual(data.manual) || !validManual(data.previous) ||
+        Object.keys(data.previous).sort().join(',')!==Object.keys(data.manual).sort().join(',')) return invalid();
+    changes.push(db.prepare('UPDATE community_polls SET manual=? WHERE poll=? AND manual=? RETURNING poll')
+      .bind(orderedVotes(data.manual),data.poll,orderedVotes(data.previous)));
+  } else if (data.action==='settings') {
+    const settings=homepageSettings(data.settings), previous=homepageSettings(data.previous);
+    if (!onlyKeys(data,['action','settings','previous']) || !settings || !previous) return invalid();
+    changes.push(db.prepare('UPDATE community_homepage SET settings=? WHERE id=1 AND settings=? RETURNING id')
+      .bind(settings,previous));
+  } else return invalid();
+  return homepageState(db,true,changes);
+}
+
 // Discard prior daily salts and expired counters the first time a new UTC day is used.
 async function allowed(db, request, now, kind) {
   const day = dayOf(now);
@@ -1833,6 +2009,7 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
+  if(kind==='poll') return takeLimit(db,ms,kind,client,300000,24);
   if(kind==='shield') return takeLimit(db,ms,kind,client,60000,30);
   return takeLimit(db,ms,kind,client,kind==='report'?3600000:300000,kind==='report'?8:240);
 }
@@ -2056,8 +2233,8 @@ async function handle(request,env,ctx) {
   if (path===shieldPath) return shieldCompare(request,db);
   if (path.startsWith('/api/')) return apiHandle(request,env,ctx);
   const origin=request.headers.get('Origin');
-  const publicPath=['/event','/report'].includes(path);
-  const adminPath=['/admin/stats','/admin/reports','/admin/errors'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
+  const publicPath=['/event','/report','/poll'].includes(path);
+  const adminPath=['/admin/stats','/admin/reports','/admin/errors','/admin/homepage'].includes(path)||/^\/admin\/reports\/[\da-f-]{36}$/.test(path);
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
@@ -2070,9 +2247,11 @@ async function handle(request,env,ctx) {
   if (!publicPath && !adminPath) return errorResponse(404, 'Unknown endpoint.');
   if ((publicPath && origin!==ORIGIN) || (origin && origin!==ORIGIN)) return errorResponse(403,'Origin is not allowed.');
   if (request.method==='OPTIONS') return {status:204};
+  if (path==='/poll') return communityPoll(request,db,url);
   if (adminPath) {
     const denied=await owner(request);
     if (denied) return denied;
+    if (path==='/admin/homepage') return manageHomepage(request,db);
     if (path==='/admin/errors'&&request.method==='POST') {
       const result=await inspectionDrill(db);
       return {body:{recorded:true,status:result.status,code:result.body.error.code}};

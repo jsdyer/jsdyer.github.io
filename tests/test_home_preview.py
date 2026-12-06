@@ -111,8 +111,10 @@ class HomePreviewTests(unittest.TestCase):
                     self.assertEqual((folder / href).resolve(), folder.resolve())
                     self.assertTrue(exhibit.assets)
                     for asset in exhibit.assets:
-                        if asset in ("/assets/christmas-strip.css", "/assets/christmas-season.js"):
-                            self.assertTrue((ROOT / asset.lstrip("/")).is_file())
+                        shared = asset.partition("?")[0]
+                        if shared in ("/assets/christmas-strip.css", "/assets/christmas-season.js",
+                                      "/assets/community-poll.css", "/assets/community-poll.js"):
+                            self.assertTrue((ROOT / shared.lstrip("/")).is_file())
                             continue
                         path = (folder / asset).resolve()
                         self.assertTrue(path.is_file(), asset)

@@ -15,6 +15,17 @@ The overview counts areas to review. One failed lookup can appear in multiple ar
 
 A build key keeps the dashboard styles and modules together. When the dashboard detects a newer edition, save unfinished work and follow its reload link. On older tabs without this hint, reload the page and sign in again.
 
+## Homepage and polls
+
+Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. The existing owner check authorizes these controls, including when the GitHub token has read-only repository access. Changes are saved in the visitor service and appear on the next load of the homepage and V2. No Git commit, deployment or VPS change is needed for each edit. The separate four-card lineup still uses GitHub.
+
+- **Current poll** shows online votes, responses entered by hand and the combined distribution. Use **Refresh results and settings** for the latest counts. Expand **Results to copy** for a plain-text summary of the saved totals.
+- **Save hand-entered counts** records responses you collected elsewhere. Enter cumulative totals for each answer. For example, change 3 to 5 after two more responses. Set a field to zero to correct a mistaken count. Online votes are counted independently.
+- **Start a new poll** takes a question and 2 to 8 answers, one per line. Publishing closes the previous question and starts a fresh count. **Close voting** ends a poll without starting another. **Past polls** keeps the dates, question, answers and results. You can correct hand-entered counts there too.
+- **Announcement and pinned links** publishes a plain-text message and up to three links in display order. Use CoolCode paths or HTTPS links to CoolCode or FunApps. Clear the message or both fields of a link and publish to remove it.
+
+If another tab saves first, copy any drafts before refreshing. If a save times out, check the current state before repeating it. Locking the dashboard discards unsaved edits.
+
 ## Homepage and traffic
 
 Open **Featured tools** to set four featured tools in display order. Fixed mode always serves lineup A. A/B mode splits new browser tabs approximately evenly between A and B and keeps a tab’s choice for the experiment. Visitors with disabled JavaScript see the server-rendered A lineup. An active-lineup change in the dashboard generates a new experiment identifier.

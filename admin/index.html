@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Site administration · CoolCode</title>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/assets/desk.css">
-<link rel="stylesheet" href="./errors.css"><link rel="stylesheet" href="./overview.css">
+<link rel="stylesheet" href="./errors.css"><link rel="stylesheet" href="./overview.css"><link rel="stylesheet" href="./homepage.css">
 <meta name="admin-build" content="local">
 <script type="module" src="./sign-in.mjs"></script>
 </head><body>
@@ -20,7 +20,7 @@
 <input type="password" id="owner-token" required autocomplete="off" spellcheck="false">
 <button id="unlock" type="submit" disabled>Unlock admin</button>
 <p>Sign in to see current problems, traffic and reports. The overview reads private reports from CoolCode and the saved public workflow report from GitHub using your token.</p>
-<details><summary>Token permissions and where it goes</summary><p>This tab sends your token to the CoolCode collector to verify your GitHub identity. Your read-only token opens reports. For optional write actions, use a fine-grained token that includes jsdyer/jsdyer.github.io: Contents read/write publishes lineups; Actions read/write enables Check GitHub now. The Linux watchdog’s GitHub App is a separate credential. Opening Cloudflare usage also sends the token to CoolCode’s admin metrics Worker for the same owner check. Reading tool outcome reports, publishing, Check GitHub now and optional repository traffic lookups send the token directly to GitHub. Repository traffic requires Administration read access to the selected repository.</p></details>
+<details><summary>Token permissions and where it goes</summary><p>This tab sends your token to the CoolCode collector to verify your GitHub identity. Even a read-only GitHub token for the owner can manage polls, announcements and links through the collector. For optional write actions, use a fine-grained token that includes jsdyer/jsdyer.github.io: Contents read/write publishes lineups; Actions read/write enables Check GitHub now. The Linux watchdog’s GitHub App is a separate credential. Opening Cloudflare usage also sends the token to CoolCode’s admin metrics Worker for the same owner check. Reading tool outcome reports, publishing, Check GitHub now and optional repository traffic lookups send the token directly to GitHub. Repository traffic requires Administration read access to the selected repository.</p></details>
 <p id="sign-in-status" role="status"></p>
 </form>
 <noscript>Enable JavaScript to sign in.</noscript>
@@ -33,7 +33,7 @@
 <ul id="attention-list"></ul>
 <p class="desk-note">Refresh reads saved results. One incident can show up in several places. Open a row for evidence and history.</p>
 </section>
-<nav aria-label="Admin navigation"><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#featured">Featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#featured">Featured tools</a></nav>
 <h2>Investigate</h2>
 <section id="errors">
 <details id="errors-panel"><summary>Live errors <small>Inspect failed lookups, recoveries and recorded tests</small></summary>
@@ -91,6 +91,31 @@
 <h2>Traffic and publishing</h2>
 <section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Compare tool traffic, read the issue inbox or import Search Console data</small></summary>
 <div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
+<section id="homepage"><details id="homepage-panel"><summary>Homepage &amp; polls <small>Read results, ask a new question or publish a notice and links</small></summary>
+<p>Changes appear when visitors load the <a href="/#poll" target="_blank" rel="noopener">homepage</a> or <a href="/v2/#poll" target="_blank" rel="noopener">V2</a>. For the four rotating tool cards, use <a href="#featured">the featured tool editor</a>.</p>
+<button type="button" id="home-refresh">Refresh results and settings</button>
+<p id="home-status" role="status" tabindex="-1"></p>
+<fieldset id="home-edit" hidden>
+<h3>Current poll</h3><div id="home-current"></div>
+<details id="home-new"><summary>Start a new poll</summary>
+<form id="home-question">
+<p>Publishing closes the current poll and keeps its results below. Check your wording before publishing. Each new question starts with zero votes.</p>
+<label>Question<input name="question" required maxlength="140"></label>
+<label>Answers, one per line<textarea name="answers" rows="5" required></textarea></label>
+<p class="desk-note">Enter 2 to 8 different answers, up to 90 characters each.</p>
+<button type="submit">Publish new poll</button><p role="status" tabindex="-1"></p>
+</form></details>
+<details id="home-history"><summary>Past polls</summary><div id="home-archive"></div></details>
+<details id="home-content"><summary>Announcement and pinned links</summary>
+<form id="home-settings">
+<p>Publish a short message, up to three links, or both. Clear a message or both fields of a link and publish to remove it.</p>
+<label>Announcement (up to 400 characters)<textarea name="announcement" maxlength="400" rows="3"></textarea></label>
+<p>Use a path such as /priceatlas/ or an HTTPS address on coolcode.ca or funapps.ca.</p>
+<div id="home-links"></div>
+<button type="submit">Publish announcement and links</button>
+<p role="status" tabindex="-1"></p>
+</form></details>
+</fieldset></details></section>
 <section id="featured"><details id="featured-panel"><summary>Featured tools <small>Edit the homepage lineup or compare two versions</small></summary>
 <form id="lineup"><fieldset disabled id="controls">
 <label for="mode">Homepage display</label><select id="mode"><option value="fixed">Show lineup A to everyone</option><option value="ab">Test A and B, split 50/50 by browser tab</option></select>

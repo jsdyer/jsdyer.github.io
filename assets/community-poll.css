@@ -1,0 +1,30 @@
+#home-notice{padding:1rem 1.2rem;border-inline-start:5px solid var(--accent);margin-block:1rem;background:var(--card,var(--surface));color:var(--ink);overflow-wrap:anywhere}
+#home-notice p{margin:0;white-space:pre-line}
+#home-notice nav{display:flex;gap:.5rem 1.2rem;flex-wrap:wrap}
+#home-notice p+nav{margin-top:.5rem}
+#home-notice a{font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.home-poll{display:grid;grid-template-columns:minmax(12rem,1fr) minmax(0,2fr);gap:1rem 3rem;padding-block:2rem}
+.home-poll h2{font-size:clamp(1.5rem,3vw,2.25rem);line-height:1.15}
+.cc-live{width:100%;color:var(--ink);overflow-wrap:anywhere}
+.cc-live fieldset{min-width:0;margin:0;padding:0;border:0}
+.cc-live [hidden]{display:none!important}
+.cc-live legend{padding:0;font-weight:700;font-size:1.14rem;line-height:1.35;max-width:100%}
+.cc-live p,.cc-live small{display:block;color:var(--muted);line-height:1.42;font-size:.92rem;margin:.4rem 0}
+.cc-live small{font-size:.84rem}
+.cc-results{margin:.7rem 0}
+.cc-results label{display:grid;grid-template-columns:1.2rem minmax(0,1fr) auto;align-items:center;gap:.32rem .55rem;padding:.55rem .25rem;cursor:pointer;line-height:1.32}
+.cc-results label:focus-within{outline:2px solid currentColor;outline-offset:1px}
+.cc-results input{width:1.1rem;height:1.1rem;margin:0}
+.cc-results b{font:600 .85rem var(--mono,monospace);font-variant-numeric:tabular-nums}
+.cc-results small{margin:0;font-weight:700}
+.cc-track{grid-column:2/-1;height:.36rem;border-radius:1rem;background:color-mix(in srgb,currentColor 14%,transparent);overflow:hidden}
+.cc-track span{display:block;height:100%;background:var(--ink)}
+.cc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-top:.7rem}
+.cc-live button{min-height:42px;padding:.4rem 0;font:inherit;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.cc-live button[type=submit]{padding:.5rem 1.1rem;font-weight:700;border-radius:.35rem;color:var(--paper);background:var(--ink);text-decoration:none}
+.cc-live button:disabled{opacity:.65;cursor:wait}
+.cc-live .cc-poll-status{color:inherit;font-weight:600}
+@media(max-width:700px){.home-poll{grid-template-columns:minmax(0,1fr)}}
+.cc-live fieldset>a{display:inline-block;margin-top:.8rem;text-decoration:underline;font-size:.92rem}
+.cc-results small{font-weight:400}
+.cc-results label:has(:checked) > span:first-of-type{font-weight:700}

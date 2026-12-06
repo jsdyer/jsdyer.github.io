@@ -74,7 +74,7 @@ homepage stays at its original address during the trial.
 * The weekly pick cycles through the community directory one entry per subject
   at a time. The browser advances the selection on Monday at midnight UTC.
   Editing the directory can change the order. No scheduled job is needed.
-* Poll choices stay in the current browser. Visitors may open a prefilled email and decide whether to send it. There is no shared vote count.
+* Both homepages share the question, tally, announcement and featured links from the visitor Worker. Manage them at [Homepage settings](https://coolcode.ca/admin/#homepage). Publishing a question closes the previous one and keeps its results. Record outside responses separately. No rebuild is needed for these edits. A visitor can change or withdraw a vote using a random key for that question. Browser storage can be cleared, so totals count responses and cannot establish unique people. The optional forum is a separate local preview. For interface changes edit `assets/community-poll.js` and its stylesheet, run the browser checks, rebuild and publish through Pages.
 * [Counter setup](../services/preview-counter/README.md) describes the cached
   aggregate and dated offline fallback. Catalogue and fact totals come from
   each build.
