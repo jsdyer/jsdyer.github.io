@@ -9,6 +9,8 @@ This review covers the main data interactions in the [catalogue](../data/tools.j
 - **Two dashes** mean we found no primary live data lookup in the reviewed flow. Saved data can still go stale. Keep checking the published capture dates and the jobs that produce them. A tool can use both saved data and a live lookup.
 - **Unreviewed** tools appear in the JSON report. Catalogue modes describe how a tool works and can miss optional live calls. Generic visitor events, outbound links, ordinary map tiles, media playback, embeds, CDN assets and site features outside the catalogue are outside this review. Dynamically configured providers and secondary pages can be missed.
 
+On 7 December we checked the new browser lookups in Maple Hosting and NASA Overhead. Both keep their saved data available when the optional lookup fails.
+
 See [scheduled service checks](external-checks.md) for active coverage. Adding a row here does not start traffic or send reports.
 
 ## Maintain and check the inventory
@@ -66,12 +68,14 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
 | lostcode | - | Software Heritage | Archive search |
 | manualshelf | - | Internet Archive | Manual search |
+| maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
 | marinenames | - | World Register of Marine Species | Species lookup |
 | measurebench | measurebench | - | Wolfram Alpha |
 | mediaechoes | - | Internet Archive | Collection search |
 | missionmedia | - | NASA | Media search |
 | movebench | - | - | Published spending tables |
+| nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
 | nightfinder | - | Open-Meteo | Optional forecast |
 | oldnews-oddities | newspapers | - | Library of Congress search |
 | outagescope | - | Georgia Tech IODA | Outage observations |

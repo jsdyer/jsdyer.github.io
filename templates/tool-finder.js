@@ -105,6 +105,20 @@
   preview.setAttribute('aria-hidden','true');
   search.append(input,preview,box);
   bar.append(trail,search);
+  const examples = /*CANADA*/null;
+  if (Object.hasOwn(examples,section) && [home,home+'index.html'].includes(location.pathname)) {
+    const [label,href] = examples[section];
+    const example = node('div');
+    example.className = 'canada';
+    example.append(node('strong','Explore Canada'), ' · ', link(label,href));
+    bar.append(example);
+    // Keep saved selections and in-page links undisturbed. Never rewrite tool history.
+    const sync = () => { example.hidden = !!(location.search || location.hash); };
+    sync();
+    window.navigation?.addEventListener('currententrychange',sync);
+    window.addEventListener('hashchange',sync);
+    window.addEventListener('popstate',sync);
+  }
   root.append(css,bar);
   const strip = document.querySelector('cc-discovery');
   const slot = document.querySelector('[data-coolcode-header]');

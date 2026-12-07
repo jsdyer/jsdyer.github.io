@@ -82,6 +82,8 @@ def main():
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch()
+            from finder_canada_browser import check as check_canadian_examples
+            check_canadian_examples(browser, ROOT / "dist")
             plain = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 780})
             plain.goto(url + "/rackrecipes/")
             plain.wait_for_url(url + "/rack-recipes/")

@@ -1142,7 +1142,7 @@
   {
     "id": "exploitgraveyard",
     "title": "Exploit Graveyard",
-    "description": "Follow familiar vulnerabilities from PHP and Linux headlines to Ubuntu package notices, Canadian warnings and CISA evidence of exploitation.",
+    "description": "Search Canadian Cyber Centre notices, compare them with the U.S. known-exploited list and trace familiar flaws through patch timelines.",
     "category": "security",
     "tags": [
       "cisa",
@@ -1193,7 +1193,7 @@
             "measure": "length",
             "unit": "Canadian notices"
           },
-          "value": "2026-12-06",
+          "value": "2026-12-07",
           "count": 6591
         },
         {
@@ -1215,7 +1215,7 @@
       ]
     },
     "readme": {
-      "note": "Start with php2shell or the Ubuntu IPv4 case. Select your Ubuntu release and open a dated bar for package versions and the original notice. Each case also checks Canadian notices and CISA’s known exploitation catalogue by exact identifier. Continue to Patch Signal for a version review and probability estimates."
+      "note": "Choose Apple, Microsoft or Log4Shell to see how many Canadian notices cite a flaw on the U.S. known-exploited list. Select a group to read those notices. For patch timelines, try php2shell or the Ubuntu IPv4 case. Select your Ubuntu release and open a dated bar for package versions and the original notice. Each case also checks Canadian notices and CISA’s known exploitation catalogue by exact identifier. Continue to Patch Signal for a version review and probability estimates."
     },
     "sync_manifest": true,
     "task_label": "Trace Cybersecurity Notices and Ubuntu Updates",
@@ -1281,7 +1281,7 @@
   {
     "id": "patchsignal",
     "title": "Patch Signal",
-    "description": "Compare familiar vulnerabilities by known exploitation and daily probability estimates, check versions and try a patch review worksheet.",
+    "description": "Check Canadian Cyber Centre notices for a CVE, compare U.S. exploitation evidence and daily probability estimates, then review affected versions.",
     "category": "security",
     "tags": [
       "cisa",
@@ -1298,7 +1298,10 @@
       "php2shell",
       "Linux",
       "Log4Shell",
-      "Ubuntu"
+      "Ubuntu",
+      "Canada",
+      "Cyber Centre",
+      "Canadian advisories"
     ],
     "icon": "crosshair",
     "url": "/patchsignal/",
@@ -1323,7 +1326,7 @@
             "unit": "KEV entries",
             "measure": "length"
           },
-          "value": "2026-12-06",
+          "value": "2026-12-07",
           "count": 1814
         },
         {
@@ -1345,7 +1348,7 @@
       ]
     },
     "readme": {
-      "note": "Pick php2shell to compare both identifiers. The saved cards show known exploitation and a dated 30-day estimate. Open a live lookup for affected versions, or follow the notice history in Exploit Graveyard. Try the sample worksheet to review several bugs and export decisions."
+      "note": "Try Log4Shell to count Canadian notices that print its CVE and open the most recently updated notice. Pick php2shell to compare both identifiers. The saved cards show known exploitation and a dated 30-day estimate. Open a live lookup for affected versions, or follow the notice history in Exploit Graveyard. Try the sample worksheet to review several bugs and export decisions."
     },
     "sync_manifest": true,
     "task_label": "CVE Patch and Advisory Checker",
@@ -1870,7 +1873,7 @@
   {
     "id": "evidencelab",
     "title": "Evidence Lab",
-    "description": "Find a passage in a long PDF and save the exact wording, page number and your note together. Try a public example or use your own file.",
+    "description": "Search 3,158 Nova Scotia bridge and culvert records in a public disclosure. Highlight the original rows or open your own PDF privately and save cited notes.",
     "category": "explorers",
     "tags": [
       "atip",
@@ -1881,7 +1884,10 @@
       "excerpts",
       "research notes",
       "public disclosures",
-      "meeting minutes"
+      "meeting minutes",
+      "Nova Scotia",
+      "bridge inspections",
+      "access to information"
     ],
     "icon": "scan-text",
     "url": "/evidencelab/",
@@ -1890,10 +1896,10 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Three worked examples use Nova Scotia’s 230-page bridge disclosure. Searchable PDFs you open stay in your browser."
+      "detail": "The searchable examples cover matching pairs of inspection rows in Nova Scotia’s June 2020 disclosure. Personal PDFs stay in the browser."
     },
     "readme": {
-      "note": "Try the South River example. A bridge inspection record starts on PDF page 19 and continues on page 20. Build the example brief to collect both passages, inspect the highlighted lines and copy the citations for an email. Use your own searchable PDF to do the same with a complaint, report or meeting record."
+      "note": "Search Sackville or open Sheet Harbour to check dates in a Nova Scotia access release. Try the South River example. A bridge inspection record starts on PDF page 19 and continues on page 20. Build the example brief to collect both passages, inspect the highlighted lines and copy the citations for an email. Use your own searchable PDF to do the same with a complaint, report or meeting record."
     },
     "sync_manifest": true,
     "task_label": "Find PDF Passages and Save Page Citations",
@@ -3994,7 +4000,7 @@
   {
     "id": "highwayframe",
     "title": "Highway Frame",
-    "description": "Find highway cameras in B.C. and Nova Scotia, or check city streets and expressways in Calgary and Toronto.",
+    "description": "Find road cameras in B.C., Nova Scotia, Newfoundland and Labrador, Calgary and Toronto. Explore Vancouver and Surrey intersections on the map.",
     "category": "places",
     "tags": [
       "canada",
@@ -4006,7 +4012,10 @@
       "calgary",
       "toronto",
       "road conditions",
-      "traffic cameras"
+      "traffic cameras",
+      "newfoundland and labrador",
+      "vancouver",
+      "surrey"
     ],
     "icon": "camera",
     "url": "/highwayframe/",
@@ -4016,7 +4025,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "DriveBC, Nova Scotia Public Works and the cities of Calgary and Toronto supply the camera lists and stills. The weekly check date tracks the oldest list. Check the time on each picture.",
+      "detail": "Seven provincial and city directories supply camera locations. Vancouver, Surrey and Newfoundland and Labrador views open at the source. The weekly check date tracks the oldest list. Check each picture’s timestamp.",
       "probes": [
         {
           "label": "Oldest camera list",
@@ -4031,12 +4040,12 @@
             "unit": "cameras"
           },
           "value": "2026-12-07",
-          "count": 1657
+          "count": 2539
         }
       ]
     },
     "readme": {
-      "note": "Try Langley, Calgary’s Deerfoot Trail, Toronto’s Gardiner Expressway or Nova Scotia’s Seal Island. Select a map dot or browse the pictures. Nova Scotia has a list without map pins. Check each picture’s timestamp."
+      "note": "Search Langley, Deerfoot Trail, the Gardiner Expressway or Seal Island. Try Wabush in Labrador, Cambie Street in Vancouver or 152 Street in Surrey to open pictures at the source. Select a map dot or browse the list. Nova Scotia has a list without map pins. Check each picture’s timestamp."
     },
     "task_label": "Canadian Highway and Traffic Camera Lookup"
   },
@@ -4533,7 +4542,7 @@
   {
     "id": "nasa",
     "title": "NASA Overhead",
-    "description": "A daily NASA briefing for Canada: Earth from L1, this week's asteroid flybys, aurora odds for your places, solar activity and open natural events.",
+    "description": "Compare satellite images of Canada on two dates. Check the aurora outlook, see Earth from space and follow nearby asteroids in a daily briefing.",
     "category": "field-kit",
     "tags": [
       "nasa",
@@ -4544,7 +4553,10 @@
       "epic",
       "eonet",
       "wildfires",
-      "Canada"
+      "Canada",
+      "satellite imagery",
+      "MODIS",
+      "Terra"
     ],
     "icon": "moon-star",
     "url": "/nasa/",
@@ -4552,8 +4564,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Daily captures of NASA's APOD, asteroid, space-weather, EPIC and EONET data plus NOAA's Kp forecast.",
+      "mode": "mixed",
+      "detail": "NASA GIBS supplies satellite images for your dates. The daily briefing saves NASA observations and NOAA’s aurora forecast.",
       "cadence": "Daily",
       "probes": [
         {
@@ -4570,14 +4582,14 @@
             "unit": "daily captures",
             "measure": "length"
           },
-          "value": "2026-12-06 21:15 UTC",
-          "count": 14
+          "value": "2026-12-07 09:34 UTC",
+          "count": 15
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Each day's build saves a dated capture. Use the Capture menu to compare earlier days. The asteroid chart plots each close approach by date and by distance in lunar distances (LD, about 384,400 km) on a log scale. Anything below the dashed line passes inside the Moon's orbit. \"Potentially hazardous\" is NASA's orbital class, not a risk for this week. For the aurora, a city with a geomagnetic latitude of about 54° (Vancouver, Halifax) typically needs Kp 6 or higher to see a glow on the northern horizon. Add your own place as \"Name, latitude, longitude\", for example \"Whitehorse, 60.72, -135.06\". APOD uses NASA’s APOD Basic feed: each entry links to its dated article, with an image, video, or article-only fallback. A successful daily capture can contain a source error; its public source results show which feeds were unavailable."
+      "note": "Pick a view in any province or territory and slide between two dates. Start with Vancouver Island and look for snow on the mainland. NASA’s Terra images can include cloud, darkness and gaps. Change either date to try another pass. These images load separately from the daily captures in the Briefing date menu. The asteroid chart plots each close approach by date and by distance in lunar distances (LD, about 384,400 km) on a log scale. Anything below the dashed line passes inside the Moon's orbit. \"Potentially hazardous\" is NASA's orbital class, not a risk for this week. For the aurora, a city with a geomagnetic latitude of about 54° (Vancouver, Halifax) typically needs Kp 6 or higher to see a glow on the northern horizon. Add your own place as \"Name, latitude, longitude\", for example \"Whitehorse, 60.72, -135.06\". APOD uses NASA’s APOD Basic feed: each entry links to its dated article, with an image, video, or article-only fallback. A successful daily capture can contain a source error; its public source results show which feeds were unavailable."
     },
     "task_label": "Canadian Night Sky and NASA Space Weather"
   },
@@ -4806,7 +4818,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-06",
+          "value": "2026-12-07",
           "count_at": {
             "path": [
               "products"
@@ -7632,7 +7644,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Explore nine planets with Canadian ties. Compare two July observations of HR 8799 with the positions expected for unrelated background stars. Search for Montréal, Mont-Mégantic, MOST or Webb in the planet finder and follow the Canadian link beside each featured measurement. Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
+      "note": "Explore nine planets with Canadian ties. Start with the 2004 dots, predict where background stars would appear, then reveal what the team saw in 2008. On a planet page, compare the length of its year with another planet of similar size. Search for Montréal, Mont-Mégantic, MOST or Webb in the planet finder and follow the Canadian link beside each featured measurement. Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
     },
     "task_label": "Exoplanet Measurement and Research Comparison",
     "result_directory": {
@@ -7889,7 +7901,7 @@
   {
     "id": "chirproom",
     "title": "Chirp Room",
-    "description": "Hear two black hole mergers. Match the waves from two LIGO sites in 2015, then listen to three observatories in 2017 and see how Virgo narrowed the search.",
+    "description": "Hear two black hole mergers. Compare a LIGO recording with a simulation and see how researchers in Toronto helped scientists recognize the signal.",
     "category": "field-kit",
     "tags": [
       "LIGO",
@@ -7900,7 +7912,10 @@
       "spectrogram",
       "GW150914",
       "GW170814",
-      "Virgo"
+      "Virgo",
+      "Canada",
+      "University of Toronto",
+      "numerical relativity"
     ],
     "icon": "activity",
     "url": "/chirproom/",
@@ -7931,7 +7946,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose **Hear the chirp** and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try **Match the waves** to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area."
+      "note": "Open Canada’s part in the discovery to overlay the published simulation on Hanford and inspect what remains after subtraction. Choose Hear the chirp and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try Match the waves to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area."
     },
     "task_label": "Gravitational Wave Signal Comparison"
   },
@@ -9450,7 +9465,7 @@
             ],
             "unit": "places"
           },
-          "value": "2026-12-06 01:38 UTC",
+          "value": "2026-12-07 09:28 UTC",
           "precision": "minute",
           "count": 5335
         },
@@ -11167,7 +11182,7 @@
   {
     "id": "maplehosting",
     "title": "Maple Hosting Index",
-    "description": "Find Canadian web names that share a public address or network. Compare two sites, follow their neighbours and check what changed in saved DNS answers.",
+    "description": "Look up a public domain and find Canadian sites sharing its IP address, routed block or network. Compare fresh answers with a dated sample and explore older DNS records.",
     "category": "liminal-tools",
     "tags": [
       "maplehosting",
@@ -11189,7 +11204,10 @@
       "Fastly",
       "Cloudflare",
       "Canadian websites",
-      "Iqaluit"
+      "Iqaluit",
+      "domain lookup",
+      "hosting provider",
+      "shared hosting"
     ],
     "icon": "history",
     "url": "/maplehosting/",
@@ -11197,8 +11215,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Monthly Google DNS, RIPE RIS and DB-IP Country Lite observations for ranked Tranco names and selected Canadian hosts.",
+      "mode": "mixed",
+      "detail": "Monthly Canadian sample from Google DNS, RIPE RIS and DB-IP Country Lite. Optional browser lookups use Google DNS and RIPEstat and stay separate from archived counts.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -11221,10 +11239,10 @@
       ]
     },
     "readme": {
-      "note": "Compare Iqaluit and the University of Toronto, then choose Same network to find CoolCode. Replace either name by typing a domain or pasting a web address. Switch to the saved evidence or open DNS Lens for a fresh lookup. Shared addresses cannot establish common ownership or data residency."
+      "note": "Type your own public domain and choose Check now. Pick a saved neighbour to compare addresses, or follow its network. Try Iqaluit and the University of Toronto without a live lookup. A match cannot establish ownership or where data is stored."
     },
     "sync_manifest": true,
-    "task_label": "Hosting Networks Behind Sampled .ca Domains",
+    "task_label": "Compare a Domain with Canadian Hosting Networks",
     "use_cases": [
       {
         "path": "examples/iqaluit-toronto/",
@@ -13154,7 +13172,7 @@
   {
     "id": "malwarelineage",
     "title": "Malware Lineage",
-    "description": "Explore malware history from 1988 onward, compare MITRE software names and see when two provider labels share file fingerprints.",
+    "description": "Explore four Canadian incidents and investigations within a global history dating to 1988. Compare MITRE names and shared file fingerprints.",
     "category": "security",
     "tags": [
       "malware",
@@ -13167,7 +13185,10 @@
       "MITRE ATT&CK",
       "timeline",
       "aliases",
-      "platforms"
+      "platforms",
+      "Canada",
+      "RCMP",
+      "Canadian ransomware incidents"
     ],
     "icon": "scan-search",
     "url": "/malwarelineage/",
@@ -13188,13 +13209,13 @@
             "captured_at"
           ],
           "precision": "minute",
-          "value": "2026-12-06 16:29 UTC"
+          "value": "2026-12-07 09:28 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Follow 16 documented events from the Morris worm to the Sality disruption. Look up WCry among 747 MITRE Enterprise malware entries or compare LockBit versions. In the daily archive, pick two exact labels and change the dates or provider to see how many distinct file fingerprints they share. The historical event, catalogue creation and capture dates have different meanings."
+      "note": "Start with four Canadian accounts among 20 documented events. Follow Hive from a Newfoundland and Labrador health incident to the international disruption two years later. Look up WCry among 747 MITRE Enterprise malware entries or compare LockBit versions. In the daily archive, pick two exact labels and change the dates or provider to see how many distinct file fingerprints they share. The historical event, catalogue creation and capture dates have different meanings."
     },
     "task_label": "Explore Malware History, Names and File Matches",
     "use_cases": [
@@ -15175,7 +15196,7 @@
   {
     "id": "manualshelf",
     "title": "Manual Shelf",
-    "description": "Find equipment manuals, search PDF pages, compare editions and save a private equipment cabinet.",
+    "description": "Find equipment manuals, jump to pages in Canadian technology guides, search PDFs, compare editions and save a private equipment cabinet.",
     "category": "projects",
     "tags": [
       "manuals",
@@ -15183,7 +15204,13 @@
       "repair",
       "Internet Archive",
       "cameras",
-      "computers"
+      "computers",
+      "Canada",
+      "BlackBerry",
+      "Kobo",
+      "Nortel",
+      "Matrox",
+      "Paradigm"
     ],
     "icon": "library-big",
     "url": "/manualshelf/",
@@ -15195,7 +15222,7 @@
       "detail": "Searches Internet Archive public metadata on demand. Deliberately saved equipment labels, notes and cabinet exports stay on your device."
     },
     "readme": {
-      "note": "Search your manufacturer and model, then inspect the source record before choosing a PDF or other document format. Archive dates and title-based manual types do not establish compatibility; verify the exact model, region and revision in the document. Save an equipment label and notes only when you choose, compare up to three records, and export a cabinet backup. Search terms and selected item IDs go to Internet Archive; your private labels, notes and imported cabinet stay on your device. Restricted files remain subject to Internet Archive access controls. Configured model-number aliases expand exact model searches; aliases are search aids, never a compatibility guarantee. Inspect a record to compare file formats and editions, then search a selected PDF’s existing text layer locally. Results link to exact PDF file pages and offer citations that distinguish file pages from printed numbering. Download availability checks make a bounded GET request and display the response status and time; metadata alone is not labelled verified. PDFs are fetched only after Search PDF pages, or a visitor can choose a local PDF without uploading it. Local-file citations do not claim a match to the selected archive edition. Search is limited to 50 MB and 500 pages; image-only scans need OCR from the provider. Your cabinet and notes stay local."
+      "note": "Open a BlackBerry keyboard shortcut, a Kobo dictionary page or a Nortel memory-button guide. Inspect the exact archive record to save it. Search your manufacturer and model, then inspect the source record before choosing a PDF or other document format. Archive dates and title-based manual types do not establish compatibility; verify the exact model, region and revision in the document. Save an equipment label and notes only when you choose, compare up to three records, and export a cabinet backup. Search terms and selected item IDs go to Internet Archive; your private labels, notes and imported cabinet stay on your device. Restricted files remain subject to Internet Archive access controls. Configured model-number aliases expand exact model searches; aliases are search aids, never a compatibility guarantee. Inspect a record to compare file formats and editions, then search a selected PDF’s existing text layer locally. Results link to exact PDF file pages and offer citations that distinguish file pages from printed numbering. Download availability checks make a bounded GET request and display the response status and time; metadata alone is not labelled verified. PDFs are fetched only after Search PDF pages, or a visitor can choose a local PDF without uploading it. Local-file citations do not claim a match to the selected archive edition. Search is limited to 50 MB and 500 pages; image-only scans need OCR from the provider. Your cabinet and notes stay local."
     },
     "sync_manifest": true,
     "task_label": "Equipment Manual and PDF Page Search"
@@ -15377,7 +15404,7 @@
   {
     "id": "distropilot",
     "title": "Distro Pilot",
-    "description": "Compare Linux packages, release support and installer download sizes. Explore AlmaLinux and Rocky Linux RPMs or save a migration plan.",
+    "description": "Explore Canadian Linux roots, compare package versions and support windows, or plan a migration. Check installer sizes and AlmaLinux or Rocky Linux RPMs.",
     "category": "projects",
     "tags": [
       "linux",
@@ -15394,7 +15421,11 @@
       "Debian",
       "Ubuntu",
       "Arch Linux",
-      "installer size"
+      "installer size",
+      "Canada",
+      "Maple Linux",
+      "Corel Linux",
+      "Waterloo mirrors"
     ],
     "icon": "server-cog",
     "url": "/distropilot/",
@@ -15425,7 +15456,7 @@
       ]
     },
     "readme": {
-      "note": "Try Debian netinst and GNOME live at the same connection speed. Switch to Ubuntu desktop and server or compare Arch with Debian. Pick a package to check the release repository and open the exact image in Open Seed for its publisher and verification links. For a server migration, compare the official AlmaLinux and Rocky Linux RPM indexes."
+      "note": "Open Linux in Canada to compare a package in Arch and Debian, find the Maple Linux project or browse a Waterloo mirror. Try Debian netinst and GNOME live at the same connection speed. Switch to Ubuntu desktop and server or compare Arch with Debian. Pick a package to check the release repository and open the exact image in Open Seed for its publisher and verification links. For a server migration, compare the official AlmaLinux and Rocky Linux RPM indexes."
     },
     "sync_manifest": true,
     "task_label": "Compare Linux Packages, Support Dates and Installer Sizes",
@@ -16890,7 +16921,7 @@
   {
     "id": "openseed",
     "title": "Open Seed",
-    "description": "Find Canadian datasets, Linux torrents, archive films and research files. Compare installer sizes, transfer times, package versions and release support with Distro Pilot.",
+    "description": "Find Canadian audiobooks, historic postcards, open films and Linux torrents alongside direct data downloads. Check sources, file sizes and transfer times.",
     "category": "projects",
     "tags": [
       "Linux",
@@ -16907,7 +16938,11 @@
       "dial-up",
       "Distro Pilot",
       "Linux installer comparison",
-      "Arch Linux"
+      "Arch Linux",
+      "Canadian audiobooks",
+      "LibriVox",
+      "Ontario postcards",
+      "Anne of Green Gables"
     ],
     "icon": "package-open",
     "url": "/openseed/",
@@ -16916,7 +16951,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Publisher files from Statistics Canada and municipal art inventories, Linux release pages, Internet Archive films and Zenodo datasets. Dated checks sample files or parse torrent metadata.",
+      "detail": "Publisher files from Statistics Canada and municipal art inventories, Linux release pages, Internet Archive films, audiobooks, postcards and Zenodo datasets. Dated checks sample files or parse torrent metadata.",
       "cadence": "Daily",
       "probes": [
         {
@@ -16934,15 +16969,15 @@
           },
           "precision": "minute",
           "value": "2026-12-06 18:45 UTC",
-          "count": 82
+          "count": 88
         }
       ]
     },
     "readme": {
-      "note": "Pick a Linux image and open its Distro Pilot comparison. Try a 3 Gbps fibre link or dial-up and compare the same files at both speeds. Try Price Atlas to get the original grocery table and open the price charts side by side. Browse Debian live desktops or vintage films, then pick a connection speed to estimate how long a download could take. Torrent checks cover metadata. Actual transfer time depends on the connection and available peers."
+      "note": "Listen to Anne of Green Gables or zoom in on a Chatham postcard in the Canadian torrent guide. Open the archive record for a single chapter or image. Compare transfer times on fibre and dial-up, explore Linux installers in Distro Pilot or open the grocery table behind Price Atlas. Torrent checks cover metadata. Actual transfer time depends on your connection and available peers."
     },
     "sync_manifest": true,
-    "task_label": "Find Linux Images and Public Downloads",
+    "task_label": "Find Linux Images, Canadian Torrents and Open Downloads",
     "project_sitemap": true,
     "use_cases": [
       {
@@ -16960,6 +16995,10 @@
       {
         "path": "research-data/",
         "title": "Download research datasets"
+      },
+      {
+        "path": "canadian-torrents/",
+        "title": "Canadian audiobook and historic postcard torrents"
       }
     ]
   },
@@ -17716,7 +17755,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose the country applying from and one of four IRCC country-based programs. The first result shows the latest retained value and IRCC source edition. Compare any earlier numbered edition with the latest and follow its highlighted dot to the dated observations. See the shortest and longest saved estimates. Try delaying ten of 100 fictional decisions to see why the average can move while the 80th decision stays put. Open the country comparison to see all four application types together, with dated changes from a prior edition around four weeks earlier. Review earlier observations with source links, download the selected history as CSV, or subscribe to its RSS change feed. A point is an observed estimate, never an individual completion date. For permanent residence invitation rounds, the main page and country directory link to Draw Ledger’s national draw and cut-off score history. Compare fees for temporary hiring. Change the number of musicians in a touring group and see why submitting offers together affects the employer while filing applications together affects the performers."
+      "note": "Choose the application and where you are applying from. The latest saved estimate sits directly above its chart. Pick an earlier edition below the graph to highlight its observation in orange, see the difference and open the original source. Lines join consecutive days only. The table, downloads, country comparisons and hiring costs follow the chart."
     },
     "use_cases": [
       {
@@ -18440,7 +18479,7 @@
   {
     "id": "mainstreetcensus",
     "title": "Main Street Census",
-    "description": "Compare the business mix in two Canadian places. See which industries stand out, how large the workplaces are and where an industry is most common.",
+    "description": "Find Canadian communities where fishing, film, restaurants and other industries stand out. Compare local business counts, industry shares and workplace sizes.",
     "category": "places",
     "tags": [
       "business counts",
@@ -18498,7 +18537,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try auto repair in the two Langleys. The Township had more repair locations in June 2026, but the City had the higher share. Search the side-by-side industry list, change its order or download both places. Rank communities by share or count, change the minimum size and pick another place to compare. Open the employee ranges to see how many workplaces are small."
+      "note": "Start with fishing, film or restaurants. Open a leading community to see the comparison behind its percentage, or cycle through more industries. Choose two places and find the industries where one has more locations but the other has a larger local share. Change the minimum size in the rankings to include smaller communities."
     },
     "use_cases": [
       {
@@ -23322,7 +23361,7 @@
   {
     "id": "programshelf",
     "title": "Program Shelf",
-    "description": "Find Canadian programs that mention hiring, equipment, training or starting a business. Compare grants, loans, tax credits and advice, then check with the organization that offers the program.",
+    "description": "Find Canadian business programs by goal, compare grants, loans and tax credits, and print a shortlist from the dated Business Benefits Finder directory.",
     "category": "money",
     "tags": [
       "Canada",
@@ -23338,7 +23377,10 @@
       "tax credits",
       "equipment financing",
       "mentoring",
-      "apprenticeship"
+      "apprenticeship",
+      "SR&ED",
+      "SRED",
+      "research funding"
     ],
     "icon": "landmark",
     "url": "/programshelf/",
@@ -23401,7 +23443,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Hire someone and choose Wage support. Switch to Tax credits to see a different way to help with hiring. Open the full description, then check dates and eligibility with the organization. The July 2025 directory also lets you explore equipment, training, exports, research and starting a business."
+      "note": "Choose Develop a product, then Tax credits. Try the SR&ED shortcut to find the federal research incentive and related mentions. Scan titles and organizations, open the promising listings and print a shortlist across searches. Check current eligibility and deadlines with each provider."
     },
     "task_label": "Find Canadian Business Grants, Loans and Hiring Support"
   },

@@ -170,6 +170,22 @@ def write_layout(stage, root, tools):
             page.write_text(html.replace('</head>', include + '\n</head>', 1))
 
 
+def canadian_examples(path, names, rows):
+    """Add a short label and a verified same-tool record URL in data/finder-canada.json.
+
+    Choose global tools without a prominent Canadian lead. Check the record and
+    homepage on mobile, then rebuild the hub. Removing an entry hides the link.
+    """
+    examples = json.loads(path.read_text()) if path.exists() else {}
+    destinations = {row[0] for row in rows}
+    for key, (label, href) in examples.items():
+        if (key not in names or not label.strip() or len(label) > 80 or href not in destinations
+                or not href.startswith(f"/{key}/") or not re.fullmatch(r"/[a-z0-9./-]+/", href)
+                or ".." in href):
+            raise ValueError(f"Check Canadian example for {key}")
+    return json.dumps(examples, ensure_ascii=False, separators=(",", ":"))
+
+
 def write_finder(stage, root, tools):
     """Attach navigation independently of page counting and fact preferences."""
     from tool_finder import write_index
@@ -208,6 +224,9 @@ def write_finder(stage, root, tools):
         names.pop(key, None)
     source = (root / "templates/tool-finder.js").read_text()
     navigation = source.replace("/*NAMES*/null", json.dumps(names, ensure_ascii=False, separators=(",", ":")))
+    index = (assets / "tool-finder.json").read_text()
+    examples = canadian_examples(root / "data/finder-canada.json", labels, json.loads(index))
+    navigation = navigation.replace("/*CANADA*/null", examples)
     # Resolve numeric offsets against the original browser catalogue order,
     # even when a tool opts out of showing navigation on its own pages.
     navigation = navigation.replace("/*PICKS*/null", json.dumps(picks, separators=(",", ":")))
@@ -225,7 +244,6 @@ def write_finder(stage, root, tools):
     if ranker.count("export default function makeFinder") != 1:
         raise ValueError("Check the tool finder export")
     ranker = ranker.replace("export default function makeFinder", "function makeFinder")
-    index = (assets / "tool-finder.json").read_text()
     (assets / "tool-finder-index.js").write_text(
         "(() => {\n" + ranker + "\ndocument.currentScript.receive(makeFinder(" + index + "));\n})();\n")
     include = '<script defer src="/assets/tool-finder.js" referrerpolicy="no-referrer"></script>'

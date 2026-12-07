@@ -35,3 +35,5 @@ nav>div:first-child img{width:1.55rem;height:1.55rem;vertical-align:middle;margi
 .finder-preview{position:absolute;left:9px;top:9px;width:24px;height:24px;pointer-events:none}
 [role=search]:has(.finder-preview:not([hidden]))::before,[role=search]:has(.finder-preview:not([hidden]))::after{display:none}
 #matches .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.canada{flex:1 1 100%;font-size:14px;color:#244943;line-height:1.55;padding:3px 0}
+.canada a{color:#075a50;text-underline-offset:3px;padding-block:4px}
