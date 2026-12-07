@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-07T15:39:00Z",
+  "checked": "2026-12-07T21:30:45Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-07T15:39:00Z",
+      "ok": "2026-12-07T21:30:45Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-39fe7c3d22440d3041",
+      "tool": "buoybench",
+      "when": "2026-12-07T20:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.5 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.00 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261207/WXO-DD/observations/swob-ml/marine/moored-buoys/20261207/4400258/2026-12-07-2005-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-07T21:30:45Z"
+    },
     {
       "id": "item-e402c3f88af2ec4a52",
       "tool": "dockdiary",
@@ -129,7 +142,7 @@
       "when": "2026-12-07T01:34:00Z",
       "kind": "Border wait reported",
       "title": "North Portal reported a 45-minute traveller wait",
-      "detail": "At 2026-12-06 19:34 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 116 saved numeric reports for 2026-12-07 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-06 19:34 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 149 saved numeric reports for 2026-12-07 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=north-portal&day=2026-12-06#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -239,6 +252,19 @@
       "publisher": "NASA JPL",
       "weight": 2,
       "first": "2026-12-06T15:34:45Z"
+    },
+    {
+      "id": "item-f28595e53b7ceff713",
+      "tool": "bidwindow",
+      "when": "2026-12-06",
+      "kind": "Tender published",
+      "title": "PROFESSIONAL AUDIT SUPPORT SERVICES (PASS) - STREAMS 4 AND 8",
+      "detail": "Department of the Environment (ECCC ) listed this opportunity. The file gives a closing time of 2027-01-07 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-26-5944953#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=5000094959",
+      "publisher": "CanadaBuys",
+      "weight": 2,
+      "first": "2026-12-07T21:30:45Z"
     },
     {
       "id": "item-04021c38e58c8db4b0",
@@ -1567,6 +1593,19 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
+      "id": "item-55319c065620636da1",
+      "tool": "oicdiary",
+      "when": "2026-11-27",
+      "kind": "Order approved",
+      "title": "Order Authorizing to Accept the Amendments to Annex III of the Rotterdam Convention on the Prior Informed…",
+      "detail": "Cabinet approved P.C. 2026-1180, one of 18 orders in this collection approved that day. Order authorizing the Minister of Foreign Affairs to take the actions necessary to accept, on behalf of Canada, the Amendments to Annex III of the Rotterdam…",
+      "url": "/oicdiary/#at=2026-12-07T18%3A58%3A13Z&order=2026-1180",
+      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49391&lang=en&pc-number=2026-1180",
+      "publisher": "Privy Council Office",
+      "weight": 4,
+      "first": "2026-12-07T21:30:45Z"
+    },
+    {
       "id": "item-c1e412f83ab24879c8",
       "tool": "recallradar",
       "when": "2026-11-27",
@@ -1884,8 +1923,8 @@
       "when": "2026-11-25",
       "kind": "Order approved",
       "title": "Order Amending Schedule 1 to the Building Canada Act to add the Mackenzie Valley Highway project.",
-      "detail": "Cabinet approved P.C. 2026-1162, one of 51 orders in this collection approved that day.",
-      "url": "/oicdiary/#at=2026-11-30T21%3A45%3A19Z&order=2026-1162",
+      "detail": "Cabinet approved P.C. 2026-1162, one of 53 orders in this collection approved that day.",
+      "url": "/oicdiary/#at=2026-12-07T18%3A58%3A13Z&order=2026-1162",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49322&lang=en&pc-number=2026-1162",
       "publisher": "Privy Council Office",
       "weight": 4,
@@ -2184,7 +2223,7 @@
       "kind": "Order approved",
       "title": "Regulations Amending the Employment Insurance (Fishing) Regulations to adapt the scheme for self-employed…",
       "detail": "Cabinet approved P.C. 2026-1108, one of 6 orders in this collection approved that day. The listed authority is the Employment Insurance Act.",
-      "url": "/oicdiary/#at=2026-11-30T21%3A45%3A19Z&order=2026-1108",
+      "url": "/oicdiary/#at=2026-12-07T18%3A58%3A13Z&order=2026-1108",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49312&lang=en&pc-number=2026-1108",
       "publisher": "Privy Council Office",
       "weight": 4,
@@ -2314,7 +2353,7 @@
       "kind": "Order approved",
       "title": "Regulations Repealing the C.N.R. Company Exemption Order (Miscellaneous Program) to repeal a spent Order…",
       "detail": "Cabinet approved P.C. 2026-1098, one of 15 orders in this collection approved that day. The listed authority is the An Act for the Substantive Equality of Canada's Official Languages.",
-      "url": "/oicdiary/#at=2026-11-30T21%3A45%3A19Z&order=2026-1098",
+      "url": "/oicdiary/#at=2026-12-07T18%3A58%3A13Z&order=2026-1098",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49303&lang=en&pc-number=2026-1098",
       "publisher": "Privy Council Office",
       "weight": 4,
@@ -2665,7 +2704,7 @@
       "kind": "Order approved",
       "title": "Appointment of the High Commissioner for Canada in Tuvalu",
       "detail": "Cabinet approved P.C. 2026-1089. Appointment of Jennifer Lalonde as High Commissioner for Canada in Tuvalu, with residence in Suva.",
-      "url": "/oicdiary/#at=2026-11-30T21%3A45%3A19Z&order=2026-1089",
+      "url": "/oicdiary/#at=2026-12-07T18%3A58%3A13Z&order=2026-1089",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49294&lang=en&pc-number=2026-1089",
       "publisher": "Privy Council Office",
       "weight": 2,
@@ -2769,7 +2808,7 @@
       "kind": "Order approved",
       "title": "Order directing a Commission do issue empowering the administration of Oaths",
       "detail": "Cabinet approved P.C. 2026-1088, one of 3 orders in this collection approved that day. Order directing that a COMMISSION do issue under the Great Seal of Canada empowering Max Kaplan to administer the Oath of Allegiance, the Oath of Office or any other…",
-      "url": "/oicdiary/#at=2026-11-30T21%3A45%3A19Z&order=2026-1088",
+      "url": "/oicdiary/#at=2026-12-07T18%3A58%3A13Z&order=2026-1088",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49292&lang=en&pc-number=2026-1088",
       "publisher": "Privy Council Office",
       "weight": 2,
@@ -3003,7 +3042,7 @@
       "kind": "Order approved",
       "title": "Canada - Federative Republic of Brazil ** Treaty on Extradition**",
       "detail": "Cabinet approved P.C. 2026-1085, one of 5 orders in this collection approved that day. Order authorizing the Prime Minister, the Minister of Foreign Affairs, or a delegate, to sign, on behalf of the Government of Canada, subject to ratification, the…",
-      "url": "/oicdiary/#at=2026-11-30T21%3A45%3A19Z&order=2026-1085",
+      "url": "/oicdiary/#at=2026-12-07T18%3A58%3A13Z&order=2026-1085",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49288&lang=en&pc-number=2026-1085",
       "publisher": "Privy Council Office",
       "weight": 2,
@@ -3120,7 +3159,7 @@
       "kind": "Order approved",
       "title": "Salary order to Deputy Ministers",
       "detail": "Cabinet approved P.C. 2026-1080. Salary order (Deputy Ministers).",
-      "url": "/oicdiary/#at=2026-11-30T21%3A45%3A19Z&order=2026-1080",
+      "url": "/oicdiary/#at=2026-12-07T18%3A58%3A13Z&order=2026-1080",
       "source": "https://orders-in-council.canada.ca/attachment.php?attach=49293&lang=en&pc-number=2026-1080",
       "publisher": "Privy Council Office",
       "weight": 2,

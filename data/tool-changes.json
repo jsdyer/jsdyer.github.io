@@ -724,7 +724,7 @@
   "gridreceipt": {
     "date": "2026-11-30",
     "path": "scripts/demand_example.py",
-    "through": "678c64bd5db21ecf3457bc86ea9b819dd139a537",
+    "through": "aa3ac2a80b9cb43c8deeb3c78acc098a35f0833c",
     "url": "https://github.com/jsdyer/gridreceipt/commit/479850eb7439ce454b7687a3177da54fc2556308"
   },
   "halifaxnext": {
@@ -1812,8 +1812,8 @@
   },
   "transitreceipt": {
     "date": "2026-12-07",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/transitreceipt/commit/a5b95f007b537972c9c03f4319e6a1ca4a512870"
+    "path": "scripts/publish_receipts.py",
+    "url": "https://github.com/jsdyer/transitreceipt/commit/7b4ca7bfcfb2a8efd5f2c4fe9f178fb37cf41a40"
   },
   "translationdesk": {
     "date": "2026-11-26",
