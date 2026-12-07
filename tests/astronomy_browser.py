@@ -32,7 +32,11 @@ def check_astronomy(browser, base):
     assert panel.locator("figcaption a").get_attribute("href").endswith("/by-sa/3.0/igo/")
     assert panel.locator('a[href="/nasa/"]').is_visible()
     assert panel.evaluate("el => el.scrollWidth <= el.clientWidth")
+    previous = panel.locator("#astro-photo img").element_handle()
     days.select_option(private["date"])
+    # A late failure from a detached image must leave the new edition alone.
+    previous.evaluate("img => img.dispatchEvent(new Event('error'))")
+    previous.dispose()
     assert panel.locator("#astro-story").get_attribute("href") == private["page_url"]
     assert panel.locator("figure").is_hidden() and not panel.locator("img").count()
     assert "A photographer" in panel.locator("#astro-credit").inner_text()
@@ -42,10 +46,16 @@ def check_astronomy(browser, base):
     days.select_option(video["date"])
     assert "Watch" in panel.locator("#astro-story").inner_text()
     assert not panel.locator("iframe").count()
+    assert not panel.locator("#astro-credit a").count()
     assert private["url"] not in requested and panel.locator("figure").is_hidden()
     days.select_option(photo["date"])
     assert panel.locator("img").get_attribute("src")==photo["url"]
     assert panel.locator("#astro-credit").inner_text()==""
+    panel.locator("#astro-photo img").dispatch_event("error")
+    assert panel.locator("figure").is_hidden()
+    assert panel.locator("#astro-story").get_attribute("href") == photo["page_url"]
+    assert "Preview unavailable" in panel.locator("#astro-credit").inner_text()
+    assert earth["image"] not in requested
     page.route("**/nasa/data/index.json", lambda r: r.fulfill(status=503))
     page.reload()
     assert panel.locator('#astro-story').get_attribute('href') == nasa+"apod/"
