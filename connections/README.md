@@ -51,3 +51,7 @@ stylesheet and receives the contents of `samples.json` as inert JSON in the page
 ## Company costs
 
 The questions at `/connections/company-costs/` are dated editorial examples. Each article in `explorer.html` includes its source, calculation and tool link. When changing an example, recheck the source edition, units, exclusions, pipe-separated options and zero-based correct answer. Test the calculator handoff and the answer with JavaScript disabled. Search includes the question, answer and source. Surprise me draws from the filtered set. Scores exist only while the page is open.
+
+## Bank complaints and filings
+
+The comparison reads OBSI Ledger’s reviewed issuer map and annual rows. It uses Filing Delta’s latest capture, compressed issuer file and exact-period model. Verify the bank label, SEC number, units, filing links and dates when either format changes. Check RBC in 2025 and a missing earlier row. No credentials or additional collector are needed.

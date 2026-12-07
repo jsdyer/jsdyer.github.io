@@ -668,6 +668,12 @@
     ]
   },
   {
+    "repo": "jsdyer/businesssurvival",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/campcalendar",
     "branch": "main",
     "workflows": [
@@ -911,6 +917,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/charttimemachine",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/chirproom",

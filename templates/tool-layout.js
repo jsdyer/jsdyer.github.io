@@ -9,6 +9,7 @@
   const {settings, groups, tools, stories} = /*LAYOUT*/null;
   const path = location.pathname;
   const tool = path.split('/')[1];
+  const atRoot = path === "/" + tool + "/" || path === "/" + tool + "/index.html";
   const isTool = tools.includes(tool);
   const home = ['/', '/index.html', '/v1/', '/v1/index.html'].includes(path);
   const editorial = /^\/(about|directory|field-notes|topics|datasets|results)(\/|$)/.test(path);
@@ -55,7 +56,7 @@
     return host;
   }
   const heading = document.querySelector('h1');
-  if (branded && heading && ['/' + tool + '/', '/' + tool + '/index.html'].includes(path)
+  if (branded && heading && atRoot
       && !heading.querySelector('img,svg,[aria-hidden=true]')) {
     const mark = element('img');
     mark.alt = '';
@@ -80,7 +81,7 @@
   }
   // Only the landing page represents the whole tool. A record can have its own dates.
   const dated = settings.dates[tools.indexOf(tool)];
-  if (isTool && heading && dated && [`/${tool}/`, `/${tool}/index.html`].includes(path)) {
+  if (isTool && heading && dated && atRoot) {
     const [day, source] = dated.split('+');
     const pretty = value => new Date(value).toLocaleDateString('en-GB',
       {day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -108,7 +109,7 @@
   // Use the incoming navigation to distinguish a saved query from those defaults.
   const arrival = performance.getEntriesByType('navigation')[0]?.name || location.href;
   if (heading && settings.examples[tools.indexOf(tool)] === '1' &&
-      [`/${tool}/`, `/${tool}/index.html`].includes(path) && !new URL(arrival).search && !location.hash) {
+      atRoot && !new URL(arrival).search && !location.hash) {
     fetch('/assets/examples/' + tool + '.json', {credentials:'omit', referrerPolicy:'no-referrer'})
       .then(r => r.ok ? r.json() : [])
       .then(rows => {
@@ -172,19 +173,19 @@
     if (settings.questions?.includes(tools.indexOf(tool))) {
       nav.append(link({href:'/facts/questions/?tool='+encodeURIComponent(tool), label:'Questions about this tool'}));
     }
-    nav.append(...settings.footer.map(link));
+    nav.append(link({href:'/v2/link/#tool='+tool,label:'Share or link to this tool'}), ...settings.footer.map(link));
     bottom.shadowRoot.append(nav);
     body.append(bottom);
   }
   const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>
     cards.map(([id, fact]) => ({topic, fact, href: '/facts/' + slug + '/#' + id})));
-  const guides = isTool && [`/${tool}/`, `/${tool}/index.html`].includes(path) ? settings.connections.filter(row => row[2].includes(tools.indexOf(tool))) : [];
+  const guides = isTool && atRoot ? settings.connections.filter(row => row[2].includes(tools.indexOf(tool))) : [];
   if (!guides.length && !settings.announcement && !(settings.showFacts && facts.length)) return;
   const top = panel('cc-discovery');
   const bar = element('aside');
   bar.setAttribute('aria-label', 'Discover CoolCode');
   top.shadowRoot.append(bar);
-  if (stories[tool] && (path === '/' + tool + '/' || path === '/' + tool + '/index.html')) {
+  if (stories[tool] && atRoot) {
     const story = link(stories[tool]);
     story.className = 'announcement';
     story.textContent = 'Try it · ' + story.textContent + ' →';

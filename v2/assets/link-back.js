@@ -1,0 +1,78 @@
+// Share only public catalogue destinations. Never copy a visitor's query or fragment.
+(() => {
+  const area = document.querySelector('#bookmark .link-actions');
+  if (!area) return;
+  const root = 'https://coolcode.ca';
+  const picker = document.getElementById('link-target');
+  const status = area.querySelector('[role=status]');
+  const fallback = area.querySelector('textarea');
+  const native = area.querySelector('[data-native]');
+  const clean = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+  const destination = () => ({
+    url: root + (picker?.value || '/'),
+    title: picker?.value && picker.value !== '/'
+      ? picker.selectedOptions[0].text + ' · CoolCode.ca' : 'CoolCode.ca'
+  });
+  const reset = () => { status.textContent = ''; fallback.hidden = true; fallback.value = ''; };
+  for (const button of area.querySelectorAll('[data-copy]')) {
+    button.onclick = async () => {
+      reset();
+      const {url, title} = destination();
+      const img = root + '/v2/link/buttons/canada';
+      const badge = '<img src="' + img + '.png" srcset="' + img +
+        '@2x.png 2x" width="88" height="31" alt="' + clean(title) + '" referrerpolicy="no-referrer">';
+      const kind = button.dataset.copy;
+      const value = kind === 'url' ? url : '<a href="' + clean(url) + '">' +
+        (kind === 'badge' ? badge : clean(title)) + '</a>';
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = kind === 'url' ? 'Link copied.' : 'HTML copied. Paste it into your page.';
+      } catch {
+        fallback.value = value;
+        fallback.hidden = false;
+        fallback.select();
+        status.textContent = 'Use your browser’s Copy command.';
+      }
+    };
+  }
+  native.hidden = typeof navigator.share !== 'function';
+  native.onclick = async () => {
+    reset();
+    try { await navigator.share(destination()); }
+    catch (error) { if (error.name !== 'AbortError') status.textContent = 'Use the copy link button instead.'; }
+  };
+  area.hidden = false;
+  if (!picker) return;
+  const preview = document.getElementById('link-preview');
+  function render() {
+    reset();
+    preview.href = destination().url;
+    document.getElementById('link-name').textContent = destination().title;
+  }
+  function restore() {
+    if (!location.hash.startsWith('#tool=')) return;
+    const id = location.hash.slice(6);
+    picker.value = '/' + id + '/';
+    if (!picker.value) picker.value = '/';
+    render();
+    if (picker.value === '/') status.textContent = 'That tool was unavailable. Choose another destination below.';
+    picker.closest('section').scrollIntoView({block:'nearest'});
+  }
+  picker.onchange = () => {
+    render();
+    history.replaceState(null, '', picker.value === '/' ? '#bookmark' : '#tool=' + picker.value.split('/')[1]);
+  };
+  fetch('/assets/tool-catalog.json', {credentials:'omit'}).then(r => r.json()).then(rows => {
+    for (const row of rows.sort((a,b) => a.title.localeCompare(b.title))) {
+      if (row.access === 'browser' && /^\/[a-z0-9-]+\/$/.test(row.url))
+        picker.add(new Option(row.title, row.url));
+    }
+    picker.closest('section').hidden = false;
+    restore();
+    addEventListener('hashchange', restore);
+  }).catch(() => {
+    picker.closest('section').hidden = false;
+    status.textContent = 'The tool list could not load. The homepage link and the gallery below still work.';
+  });
+})();

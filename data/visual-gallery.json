@@ -17,6 +17,30 @@
   },
   "cards": [
     {
+      "id": "charttimemachine",
+      "group": "play",
+      "kind": "time",
+      "href": "/charttimemachine/",
+      "image": "charttimemachine.webp",
+      "project": "Chart Time Machine",
+      "title": "What was number one on your birthday?",
+      "description": "Compare two dates on Canada’s RPM singles chart, look up an artist and save a chart card.",
+      "action": "Find a song",
+      "alt": "A record beside Corey Hart’s Never Surrender and the surrounding Canadian number-one listings."
+    },
+    {
+      "id": "businesssurvival",
+      "group": "money",
+      "kind": "compare",
+      "href": "/businesssurvival/",
+      "image": "businesssurvival.webp",
+      "project": "Business Survival",
+      "title": "How many of 100 new businesses last ten years?",
+      "description": "Move through the years, compare Canadian sectors and starting sizes, or explore industries in a separate study of 2002 entrants.",
+      "action": "Compare survival rates",
+      "alt": "Two grids of 100 squares and a survival chart compare Canadian goods and service businesses."
+    },
+    {
       "id": "obsiledger",
       "group": "public-records",
       "kind": "compare",

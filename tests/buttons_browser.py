@@ -106,6 +106,21 @@ def check_buttons(browser, base):
         page.wait_for_selector('#gallery [data-slug="work"][aria-pressed=true]')
         assert "work.gif" in snippet.input_value()
         assert image_url("#sample").endswith("work@2x.png")
+        # Copy only catalogue URLs, even when the referring tool had private inputs.
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true,value:{writeText:async s=>window.copied=s}})")
+        page.goto(base + "/v2/link/#tool=obsiledger")
+        page.wait_for_function("document.querySelector('#link-target').value==='/obsiledger/'")
+        page.locator('[data-copy="badge"]').click()
+        code = page.evaluate('window.copied')
+        assert 'href="https://coolcode.ca/obsiledger/"' in code and 'width="88" height="31"' in code
+        page.select_option('#link-target','/businesssurvival/')
+        page.locator('[data-copy="url"]').click()
+        assert page.evaluate('window.copied')=='https://coolcode.ca/businesssurvival/'
+        page.goto(base + "/v2/link/#tool=unknown%3Fprivate")
+        page.wait_for_function("document.querySelector('#link-target').value==='/'")
+        page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
+        page.locator('[data-copy="text"]').click()
+        assert page.locator('#bookmark textarea').input_value()=='<a href="https://coolcode.ca/">CoolCode.ca</a>'
         assert not errors, errors
     finally:
         context.close()

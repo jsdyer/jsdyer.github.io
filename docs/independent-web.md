@@ -47,3 +47,7 @@ Start with a few places that have reliable records. A lighthouse can use its pub
 5. After a few editions, look at repeat contributors, records gaining their first image, useful corrections and working outbound links. Automate repetitive parts only once there is enough participation to justify them.
 
 A static roster, reviewed links and scheduled builds can handle the pilot. A Worker becomes useful for direct ring redirects, moderated submissions or shared state. Public uploads would also need storage, moderation, limits and a removal process. There is no need to introduce those dependencies for a link-based pilot.
+
+## Bookmark and share
+
+The homepage at /#bookmark and the button wall share v2/assets/link-back.js. A tool footer opens /v2/link/#tool=SLUG. The picker accepts public project paths from the built catalogue and omits search and fragment state. The HTML uses an existing static Canadian button. The gallery below it still offers self-hosted downloads. Native sharing opens only on a click and clipboard failures reveal selectable text. No additional counter event is sent.

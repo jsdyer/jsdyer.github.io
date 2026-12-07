@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-07T11:50:04+00:00",
+  "checked_at": "2026-12-07T12:25:54+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 371,
+  "catalogue_tools": 373,
   "public_repositories": 381,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 362,
+  "listed_source_repositories": 364,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -403,18 +403,6 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "businesssurvival",
-      "status": "template",
-      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
-      "reviewed_at": "2026-12-07"
-    },
-    {
-      "repo": "charttimemachine",
-      "status": "template",
-      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
-      "reviewed_at": "2026-12-07"
     },
     {
       "repo": "coolcode-tool-template",

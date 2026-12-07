@@ -7,6 +7,10 @@
     "status": "curated",
     "reason": "Open Library and HathiTrust lookups run live. The retained Gutenberg reading examples are selected and reviewed."
   },
+  "businesssurvival": {
+    "status": "curated",
+    "reason": "Reviewed ISED editions and a fixed Statistics Canada cohort study. Population, table layout and definitions require review for each new edition."
+  },
   "certtrail": {
     "status": "live",
     "reason": "Certificate results come from the live crt.sh query or an imported local file."
@@ -14,6 +18,10 @@
   "channelqueue": {
     "status": "live",
     "reason": "YouTube metadata and playback are fetched on demand. Visitor notes and queues are local."
+  },
+  "charttimemachine": {
+    "status": "edition",
+    "reason": "Closed historical RPM chart series. Changes to annual indexes and archive date matches require review."
   },
   "civiclookup": {
     "status": "edition",

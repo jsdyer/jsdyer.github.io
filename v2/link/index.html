@@ -10,6 +10,8 @@
   <link rel="stylesheet" href="../assets/home.css">
   <link rel="stylesheet" href="./buttons.css">
   <script defer src="./buttons.js"></script>
+  <script defer src="../assets/link-back.js"></script>
+  <link rel="stylesheet" href="../assets/retro.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to buttons</a>
@@ -19,9 +21,23 @@
     <nav aria-label="Main"><a href="/">← Home</a><a href="/directory/">Directory</a><!-- optional:webring --><a href="../webring/">Webring</a><!-- endoptional --></nav>
   </header>
   <main id="main">
-    <p class="overline">88 × 31 pixels · Unlisted preview</p>
+    <p class="overline">88 × 31 pixels · The independent web</p>
     <h1>The button <em>wall</em></h1>
     <p class="lede">Share a favourite tool or show a little love for the open web. The Small web buttons link to CoolCode’s homepage. Pick a button to try it and get the HTML.</p>
+    <section id="bookmark" class="quick-link" hidden>
+      <h2>Link to a favourite tool</h2>
+      <p>Choose a destination for a plain link or the Made in Canada button. Only the public address is included. For more designs and self-hosted artwork, use the gallery below.</p>
+      <label>Link destination <select id="link-target"><option value="/">CoolCode.ca homepage</option></select></label>
+      <a id="link-preview" href="https://coolcode.ca/"><span id="link-name">CoolCode.ca</span></a>
+      <div class="link-actions">
+        <button type="button" data-copy="url">Copy link</button>
+        <button type="button" data-native hidden>Share…</button>
+        <button type="button" data-copy="text">Copy text link HTML</button>
+        <button type="button" data-copy="badge">Copy 88×31 HTML</button>
+        <small role="status"></small>
+        <textarea readonly hidden aria-label="Link to copy"></textarea>
+      </div>
+    </section>
     <div class="workbench">
       <section aria-label="Choose a web button">
         <div id="filters" hidden>

@@ -12691,7 +12691,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search Canadian and US companies by name, ticker or SEC company number. Try RBC, select annual revenue in Canadian dollars and compare two years. Under “When the same figure changes”, open a year to see how different filings described that same period. A changed amount can reflect an accounting change or a correction. Coverage varies by company and collection date."
+      "note": "Search Canadian and US companies by name, ticker or SEC company number. Try RBC, select annual revenue in Canadian dollars and compare two years. Under “When the same figure changes”, open a year to see how different filings described that same period. A changed amount can reflect an accounting change or a correction. Coverage varies by company and collection date. Five Canadian banks also link to their complaint records in OBSI Ledger."
     },
     "task_label": "Financial Statement Period Comparison"
   },
@@ -17504,7 +17504,7 @@
   {
     "id": "retrocomputerstore",
     "title": "Retro Computer Store",
-    "description": "Shop a shelf of vintage computers at their original US prices. Set a budget, pick machines and see the bill in inflation-adjusted dollars.",
+    "description": "Shop vintage computers at documented Canadian and US prices. Browse Newfoundland newspaper ads, set a budget and adjust your order for inflation.",
     "category": "projects",
     "tags": [
       "retro",
@@ -17524,7 +17524,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Historical US prices from museum records and manufacturers, with US Bureau of Labor Statistics inflation data."
+      "detail": "Period newspaper ads, manufacturer and museum prices, Statistics Canada and US Bureau of Labor Statistics CPI."
     },
     "sync_manifest": true,
     "task_label": "Vintage computer prices and budgets",
@@ -17535,7 +17535,44 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Start with the US$595 Commodore 64, add it to an imaginary order and change the spending limit. Switch markets for four documented Canadian Apple prices. Each market uses its own annual CPI."
+      "note": "Start with the US$595 Commodore 64, add it to an imaginary order and change the spending limit. Try the Canadian shelf for The Bay’s VIC-20, Apple prices and two ads for the same Radio Shack Model 100. Each market uses its own annual CPI."
+    }
+  },
+  {
+    "id": "charttimemachine",
+    "title": "Chart Time Machine",
+    "description": "Pick a date to find the number one single on Canada’s RPM chart. Compare two birthdays, follow a song and open the original chart.",
+    "category": "projects",
+    "tags": [
+      "music",
+      "RPM",
+      "charts",
+      "singles",
+      "birthday",
+      "nostalgia",
+      "Canada",
+      "songs",
+      "radio"
+    ],
+    "icon": "library-big",
+    "url": "/charttimemachine/",
+    "source": "https://github.com/jsdyer/charttimemachine",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "RPM chart records at Library and Archives Canada, RPMD issue metadata and annual number-one indexes."
+    },
+    "sync_manifest": true,
+    "task_label": "Canadian number one songs on your birthday",
+    "dataset": {
+      "title": "Canadian RPM number-one singles by date, 1964–2000",
+      "file": "data/charts.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches."
     }
   },
   {
@@ -24861,7 +24898,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Missing years have no reported row."
+      "note": "Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Compare another firm across years, follow a matched ticker into Filing Delta or explore quarterly banking and investment volumes. Missing years have no reported row."
     }
   },
   {
@@ -24916,6 +24953,42 @@
     },
     "readme": {
       "note": "Try Luna beside Charlie and select a year to see Toronto’s favourite cat and dog names. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change."
+    }
+  },
+  {
+    "id": "businesssurvival",
+    "title": "Business Survival",
+    "description": "How many of 100 new Canadian businesses are still operating ten years later? Compare sectors, starting sizes and report editions.",
+    "category": "explorers",
+    "tags": [
+      "business",
+      "survival",
+      "Canada",
+      "entrepreneurs",
+      "startups",
+      "employment",
+      "ISED",
+      "statistics"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/businesssurvival/",
+    "source": "https://github.com/jsdyer/businesssurvival",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Innovation, Science and Economic Development Canada, Key Small Business Statistics, historical editions."
+    },
+    "sync_manifest": true,
+    "task_label": "Canadian business survival by industry and age",
+    "dataset": {
+      "title": "Canadian business survival by duration, group and report edition",
+      "file": "data/survival.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Move the year slider to see how many of 100 Canadian businesses remain active. Compare starting workforce sizes or switch to the separate 2002 study for seven years of industry estimates. The edition year identifies the publication."
     }
   },
   {

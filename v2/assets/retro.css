@@ -50,3 +50,17 @@ html[data-mode=classic] .trial-strip{border:2px inset silver;padding:.35rem}
 .picture-strip p{max-width:65ch;margin:.5rem 0}
 .picture-strip .retro-links{font-weight:650}
 @media(max-width:620px){.picture-strip{grid-template-columns:1fr}}
+
+#bookmark{scroll-margin-top:1rem}
+.link-actions:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.link-actions [hidden],.quick-link[hidden]{display:none!important}
+.link-actions button,.quick-link select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);padding:.55rem .7rem;border-radius:.35rem;max-width:100%;min-height:44px}
+.link-actions button{cursor:pointer;font-weight:620;font-size:.92rem}
+.link-actions button:hover{text-decoration:underline}
+.link-actions textarea{width:100%;min-height:6rem}
+.quick-link{padding:1.1rem;margin-top:1.25rem;border:1px solid var(--rule);border-radius:.65rem;background:var(--card)}
+.quick-link p{margin:.6rem 0;max-width:75ch}
+.quick-link label{display:grid;gap:.3rem;max-width:32rem;font-weight:600}
+#link-preview{display:inline-flex;align-items:center;gap:.7rem;margin:1rem 0}
+#link-preview:before{content:"";flex:none;width:88px;height:31px;background:url(../link/buttons/canada@2x.png) center/contain no-repeat}
+.quick-link label{grid-template-columns:minmax(0,1fr)}.quick-link select{width:100%;min-width:0}.quick-link,.link-actions{overflow-wrap:anywhere}

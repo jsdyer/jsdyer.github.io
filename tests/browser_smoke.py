@@ -16,6 +16,7 @@ from beacon_viewer_browser import check_beacon_viewer
 from garden_browser import check_garden
 from postcards_browser import check_postcards
 from buttons_browser import check_buttons
+from bank_comparison_browser import check_bank_comparison
 from modes_browser import check_modes
 from retro_browser import check_retro
 from facts_browser import check_facts
@@ -365,6 +366,7 @@ def main():
             check_garden(browser, url)
             check_postcards(browser, url)
             check_buttons(browser, url)
+            check_bank_comparison(browser, url)
             check_modes(browser, url)
             check_retro(browser, url)
             check_print(browser, url)

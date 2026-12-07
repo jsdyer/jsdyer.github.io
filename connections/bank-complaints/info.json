@@ -1,0 +1,10 @@
+{
+  "title": "Canadian bank complaints and financial statements",
+  "question": "What did the bank report in the year OBSI handled those complaints?",
+  "description": "Look up five Canadian banks in OBSI’s annual tables alongside consolidated assets, profit or loss and the original SEC filings.",
+  "link": "Look up a bank and its filings",
+  "intro": "Choose a bank and report year. Open the complaint table on one side and the financial statements on the other. Each number leads back to the document that reported it.",
+  "method": "OBSI Ledger matches a named banking row to a reviewed SEC issuer number. It keeps separately listed affiliates apart. OBSI’s reporting year ends October 31. Filing Delta supplies consolidated Canadian-dollar IFRS facts for the same October 31, using the latest filing for the exact period in its selected capture. A later filing can revise an earlier figure. The group can operate outside Canadian banking. Assets and profits cannot tell us how many customers had problems. A missing row has no reported count.",
+  "tools": [["OBSI Ledger", "/obsiledger/"], ["Filing Delta", "/filingdelta/"]],
+  "type": "Bank records"
+}

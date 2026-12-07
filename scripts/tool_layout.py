@@ -137,6 +137,10 @@ def write_layout(stage, root, tools):
     # Drop standalone explanatory comments in the two owned scripts on the
     # critical path. Preserve block notices and the readable sources.
     source = re.sub(r"(?m)^[ \t]*// .*$", "", source)
+    # Strip indentation before inserting JSON. Preserve literal whitespace
+    # if either owned source starts using templates or continued strings.
+    if "`" not in source and "\\\n" not in source:
+        source = re.sub(r"(?m)^[ \t]+", "", source)
     layout = source.replace("/*LAYOUT*/null", payload)
     (stage / "assets/tool-layout.js").write_text(layout)
     legacy = stage / "assets/tool-metrics.js"
