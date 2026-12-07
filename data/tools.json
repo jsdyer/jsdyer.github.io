@@ -4045,7 +4045,7 @@
       ]
     },
     "readme": {
-      "note": "Search Langley, Deerfoot Trail, the Gardiner Expressway or Seal Island. Try Wabush in Labrador, Cambie Street in Vancouver or 152 Street in Surrey to open pictures at the source. Select a map dot or browse the list. Nova Scotia has a list without map pins. Check each picture’s timestamp."
+      "note": "Search Langley, Deerfoot Trail, the Gardiner Expressway or Seal Island. Try Wabush in Labrador, Cambie Street in Vancouver or 152 Street in Surrey to open pictures at the source. Use the checkbox to limit the map and list to pictures shown here. A shared search keeps that choice. Select a map dot or browse the list. Nova Scotia has a list without map pins. Check each picture’s timestamp."
     },
     "task_label": "Canadian Highway and Traffic Camera Lookup"
   },
@@ -15196,7 +15196,7 @@
   {
     "id": "manualshelf",
     "title": "Manual Shelf",
-    "description": "Find equipment manuals, jump to pages in Canadian technology guides, search PDFs, compare editions and save a private equipment cabinet.",
+    "description": "Revisit dial-up modems, floppy disk cameras and Canadian technology through original manual pages. Search other models, compare editions and save a private cabinet.",
     "category": "projects",
     "tags": [
       "manuals",
@@ -15210,7 +15210,17 @@
       "Kobo",
       "Nortel",
       "Matrox",
-      "Paradigm"
+      "Paradigm",
+      "vintage electronics",
+      "dial-up",
+      "Hayes",
+      "Nokia",
+      "Polaroid",
+      "VHS",
+      "Sony Mavica",
+      "ATI",
+      "PalmPilot",
+      "Sportster"
     ],
     "icon": "library-big",
     "url": "/manualshelf/",
@@ -15222,7 +15232,7 @@
       "detail": "Searches Internet Archive public metadata on demand. Deliberately saved equipment labels, notes and cabinet exports stay on your device."
     },
     "readme": {
-      "note": "Open a BlackBerry keyboard shortcut, a Kobo dictionary page or a Nortel memory-button guide. Inspect the exact archive record to save it. Search your manufacturer and model, then inspect the source record before choosing a PDF or other document format. Archive dates and title-based manual types do not establish compatibility; verify the exact model, region and revision in the document. Save an equipment label and notes only when you choose, compare up to three records, and export a cabinet backup. Search terms and selected item IDs go to Internet Archive; your private labels, notes and imported cabinet stay on your device. Restricted files remain subject to Internet Archive access controls. Configured model-number aliases expand exact model searches; aliases are search aids, never a compatibility guarantee. Inspect a record to compare file formats and editions, then search a selected PDF’s existing text layer locally. Results link to exact PDF file pages and offer citations that distinguish file pages from printed numbering. Download availability checks make a bounded GET request and display the response status and time; metadata alone is not labelled verified. PDFs are fetched only after Search PDF pages, or a visitor can choose a local PDF without uploading it. Local-file citations do not claim a match to the selected archive edition. Search is limited to 50 MB and 500 pages; image-only scans need OCR from the provider. Your cabinet and notes stay local."
+      "note": "Try a random manual or open the page that explains a dialling pause, how many photos fit on a floppy, or how to compose a Nokia ringtone. Share any featured device by its own link. Inspect the exact archive record to save it. Search your manufacturer and model, then inspect the source record before choosing a PDF or other document format. Archive dates and title-based manual types do not establish compatibility; verify the exact model, region and revision in the document. Save an equipment label and notes only when you choose, compare up to three records, and export a cabinet backup. Search terms and selected item IDs go to Internet Archive; your private labels, notes and imported cabinet stay on your device. Restricted files remain subject to Internet Archive access controls. Configured model-number aliases expand exact model searches; aliases are search aids, never a compatibility guarantee. Inspect a record to compare file formats and editions, then search a selected PDF’s existing text layer locally. Results link to exact PDF file pages and offer citations that distinguish file pages from printed numbering. Download availability checks make a bounded GET request and display the response status and time; metadata alone is not labelled verified. PDFs are fetched only after Search PDF pages, or a visitor can choose a local PDF without uploading it. Local-file citations do not claim a match to the selected archive edition. Search is limited to 50 MB and 500 pages; image-only scans need OCR from the provider. Your cabinet and notes stay local."
     },
     "sync_manifest": true,
     "task_label": "Equipment Manual and PDF Page Search"
@@ -18506,7 +18516,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s semiannual Canadian Business Counts table reports employer locations by industry, geography and employee-size band. The source catalogue is checked monthly.",
+      "detail": "Choose a Statistics Canada edition from June 2020 onward. Each counts employer locations by industry, place and workplace size. Coverage varies. The catalogue is checked monthly.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -18537,7 +18547,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with fishing, film or restaurants. Open a leading community to see the comparison behind its percentage, or cycle through more industries. Choose two places and find the industries where one has more locations but the other has a larger local share. Change the minimum size in the rankings to include smaller communities."
+      "note": "Pick a June or December edition back to June 2020. The coverage table links each original publication. Compare places within one edition because boundaries and industry definitions change. Start with fishing, film or restaurants. Open a leading community to see the comparison behind its percentage, or cycle through more industries. Choose two places and find the industries where one has more locations but the other has a larger local share. Change the minimum size in the rankings to include smaller communities."
     },
     "use_cases": [
       {
