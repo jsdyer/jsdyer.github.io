@@ -1,83 +1,109 @@
 {
-  "checked": "2026-12-07T03:31:57Z",
+  "checked": "2026-12-07T09:59:24Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-07T03:31:57Z",
+      "ok": "2026-12-07T09:59:24Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-2fc36bd229758ad449",
+      "tool": "dockdiary",
+      "when": "2026-12-07T05:51:58Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · 91 Via Italia went from 0 to 26 available return spaces",
+      "detail": "Dec 06 at 23:50 EST · 32 bikes, 0 return spaces. Dec 07 at 00:51 EST · 6 bikes, 26 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=f00a7293c22a11405ed12cee565f4129#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-07T09:59:24Z"
+    },
+    {
+      "id": "item-82b754b648654a5639",
+      "tool": "flightweather",
+      "when": "2026-12-07T04:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 12°C apart",
+      "detail": "At the same observation time, CYVR reported 7°C and CYHZ reported -5°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261207_0400",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2026-12-07T03:31:57Z"
+    },
     {
       "id": "item-3b03193e4ff666b179",
       "tool": "borderpulse",
       "when": "2026-12-07T01:34:00Z",
       "kind": "Border wait reported",
       "title": "North Portal reported a 45-minute traveller wait",
-      "detail": "At 2026-12-06 19:34 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 34 saved numeric reports for 2026-12-07 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-06 19:34 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 70 saved numeric reports for 2026-12-07 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=north-portal&day=2026-12-06#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -94,19 +120,6 @@
       "url": "/dockdiary/?network=mobibikes&station=0b543fc4e694fe07a54dac48bb1b3390#station-name",
       "source": "https://api.citybik.es/v2/networks/mobibikes",
       "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-07T03:31:57Z"
-    },
-    {
-      "id": "item-82b754b648654a5639",
-      "tool": "flightweather",
-      "when": "2026-12-07T00:00:00Z",
-      "kind": "Airport observations",
-      "title": "Vancouver and Halifax were 10°C apart",
-      "detail": "At the same observation time, CYVR reported 7°C and CYHZ reported -3°C. These are airport temperatures.",
-      "url": "/flightweather/?airport=CYVR#workspace",
-      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261207_0000",
-      "publisher": "NOAA Aviation Weather Center",
       "weight": 2,
       "first": "2026-12-07T03:31:57Z"
     },
@@ -1320,19 +1333,6 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
-      "id": "item-c66dc8a8cb4adbdfef",
-      "tool": "dockdiary",
-      "when": "2026-11-29T20:52:52Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Hocken Ave / Vaughan Rd went from 0 to 19 available bikes",
-      "detail": "Nov 29 at 14:21 EST · 0 bikes, 19 return spaces. Nov 29 at 15:52 EST · 19 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=d8c6779ffdcc8889412fd4c9b0a08c35#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
       "id": "item-3de43f206394595ee8",
       "tool": "borderpulse",
       "when": "2026-11-29T20:40:00Z",
@@ -1396,6 +1396,19 @@
       "publisher": "GitHub",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
+    },
+    {
+      "id": "item-e1dbaf83da5918ebd5",
+      "tool": "dockdiary",
+      "when": "2026-11-29T01:24:03Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · 1st & Manitoba went from 0 to 10 available return spaces",
+      "detail": "Nov 28 at 17:50 MST · 25 bikes, 0 return spaces. Nov 28 at 18:24 MST · 15 bikes, 10 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=175a074bf65455d1633639511dc129c8#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-07T09:59:24Z"
     },
     {
       "id": "item-191ab391687d82b61f",
