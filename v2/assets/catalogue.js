@@ -103,6 +103,13 @@
       install.append(link("Installation guide", tool.install));
       item.append(install);
     }
+    const code = link(" Source code", tool.code);
+    code.className = "dir-code";
+    code.setAttribute("aria-label", "Source code for " + tool.name);
+    const symbol = element("span", "</>");
+    symbol.setAttribute("aria-hidden", "true");
+    code.prepend(symbol);
+    item.append(code);
     const notes = element("details", "", "dir-notes");
     notes.append(element("summary", "About this tool"));
     const inputs = installView && tool.installedInputs || tool.inputs;
@@ -113,7 +120,7 @@
       for (const date of tool.dates || []) notes.append(element("small", date));
     }
     const links = element("div");
-    links.append(link("Source code", tool.code), link("Report a problem", tool.feedback));
+    links.append(link("Report a problem", tool.feedback));
     notes.append(links);
     item.append(notes);
     return item;

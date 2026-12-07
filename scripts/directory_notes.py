@@ -54,6 +54,7 @@ def static_details(item):
     parts = dict.fromkeys((item["description"], item["inputs"]))
     text = "".join(f'<p>{escape(line)}</p>' for line in parts if line != item["intro"])
     dates = "".join(f'<small>{escape(line)}</small>' for line in item.get("dates", []))
-    return f'''<details class="dir-notes"><summary>About this tool</summary>{text}{dates}
-<div><a href="{escape(item['code'])}">Source code</a>
-<a href="{escape(item['feedback'])}">Report a problem</a></div></details>'''
+    name = escape(item.get("name") or item.get("title") or item["id"], quote=True)
+    return f'''<a class="dir-code" href="{escape(item['code'])}" aria-label="Source code for {name}"><span aria-hidden="true">&lt;/&gt;</span> Source code</a>
+<details class="dir-notes"><summary>About this tool</summary>{text}{dates}
+<div><a href="{escape(item['feedback'])}">Report a problem</a></div></details>'''

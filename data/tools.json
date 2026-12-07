@@ -7644,7 +7644,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Explore nine planets with Canadian ties. Start with the 2004 dots, predict where background stars would appear, then reveal what the team saw in 2008. On a planet page, compare the length of its year with another planet of similar size. Search for Montréal, Mont-Mégantic, MOST or Webb in the planet finder and follow the Canadian link beside each featured measurement. Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
+      "note": "Explore nine planets with Canadian ties. Start with the 2004 dots, predict where background stars would appear, then reveal what the team saw in 2008. See why two predictions missed, why d has no diamond and how astronomers estimated the companions’ masses. On a planet page, compare the length of its year with another planet of similar size. Search for Montréal, Mont-Mégantic, MOST or Webb in the planet finder and follow the Canadian link beside each featured measurement. Select TRAPPIST-1 e and compare the mass estimates from Gillon (2017), Grimm (2018) and Agol (2021). The plot and table preserve each paper’s uncertainties, while the other solutions remain visible when that paper has no mass estimate. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
     },
     "task_label": "Exoplanet Measurement and Research Comparison",
     "result_directory": {
@@ -13559,7 +13559,7 @@
   {
     "id": "dockdiary",
     "title": "Dock Diary",
-    "description": "Find bike-share stations in Vancouver, Toronto, Montréal and Hamilton. Sort by bikes or return spaces and explore a station’s saved history by local hour.",
+    "description": "Find bikes and return spaces at Canadian stations. Explore hourly station history or check Bird scooter parking, zones and vehicle listings in eight cities.",
     "category": "places",
     "tags": [
       "bike share",
@@ -13571,7 +13571,18 @@
       "Toronto",
       "Montréal",
       "Hamilton",
-      "Canada"
+      "Canada",
+      "Bird Canada",
+      "scooters",
+      "e-scooter parking",
+      "GBFS",
+      "Halifax",
+      "Ottawa",
+      "Vaughan",
+      "Edmonton",
+      "Calgary",
+      "Saskatoon",
+      "Leduc"
     ],
     "icon": "bike",
     "url": "/dockdiary/",
@@ -13580,7 +13591,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "CityBikes readings for four Canadian networks, with optional manual lookups for other cities.",
+      "detail": "Hourly CityBikes readings in Vancouver, Toronto, Montréal and Hamilton. The scooter map reads Bird’s public feeds on demand.",
       "cadence": "Hourly",
       "probes": [
         {
@@ -13605,14 +13616,18 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with a Canadian city guide. Search a street or sort by most bikes or return spaces. The diary shows six stations per page. Choose one, then select a six-hour period or all 24 hours to inspect samples. Hamilton’s saved history starts December 4, 2026. Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups."
+      "note": "Start with a Canadian city guide. Search a street or sort by most bikes or return spaces. The diary shows six stations per page. Choose one, then select a six-hour period or all 24 hours to inspect samples. Hamilton’s saved history starts December 4, 2026. Choose a saved city to see the latest local check, how many reporting stations had a bike or return space, and when the retained window began. Each station links to its interactive weekday/hour history. Toronto and Montréal began with an actual capture on November 28, 2026. A saved reading is a sample and cannot establish how long a station stayed empty. For a current check, choose Fetch current availability. Download a diary to keep manual lookups. Try Morris Street in the Halifax Bird scooter map. Parking, riding zones and current listings are separate. The eight Bird city feeds have no saved vehicle history here."
     },
-    "task_label": "Canadian Bike Share Station Availability",
+    "task_label": "Canadian Bike Share Stations and Bird Scooter Maps",
     "result_directory": {
       "path": "cities/",
       "title": "Bike-share station availability by Canadian city"
     },
     "use_cases": [
+      {
+        "path": "scooters/",
+        "title": "Bird Canada scooter parking, riding zones and vehicle availability"
+      },
       {
         "path": "cities/hamilton/",
         "title": "Hamilton bike-share stations and return spaces"

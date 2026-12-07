@@ -66,14 +66,25 @@
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
   <div class="frame">
-    <header class="mast">
+    <header class="mast" data-project-header>
       <a class="brand" href="/" aria-label="CoolCode.ca homepage"><span aria-hidden="true" class="shell-mark">&gt;<i>_</i></span><span>CoolCode<span class="domain">.ca</span></span></a>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#quick-lookups">Quick lookups</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/v2/community/">Forum</a><!-- endoptional --><a href="#jeffrey">Meet Jeffrey</a><a href="#around">Around the site</a><a href="/v1/">Original site (V1)</a></nav>
+      <a class="project-git" href="https://github.com/jsdyer/jsdyer.github.io#find-a-tool" aria-label="Browse CoolCode.ca source code on GitHub"><span aria-hidden="true">&lt;/&gt;</span> GitHub ↗</a>
+      <div class="project-intro">
+        <p>Explore public data with free tools. Check <a href="/datasets/">the sources</a> and read <a href="#directory">the code behind each tool</a>.</p>
+        <details id="why-coolcode">
+          <summary><span>Why CoolCode.ca?</span> Independent Canadian project · No ads · No account needed</summary>
+          <div>
+            <p>You can follow a number from its source to the code that puts it on your screen. Try the <a href="/planetpapers/canadian-discoveries/#hr-8799">planet experiment</a>, read <a href="https://arxiv.org/abs/0811.2606">the paper</a> and <a href="https://github.com/jsdyer/planetpapers/blob/main/scripts/canada.py">see how the diamonds are drawn</a>.</p>
+            <p>CoolCode.ca is an independently operated Canadian public information project.</p>
+            {{COMMITMENTS}}
+            <p><a href="/about/#our-commitments">About CoolCode.ca</a> · <a href="#install">Run a project yourself</a> · <a href="https://github.com/jsdyer/jsdyer.github.io">Homepage code</a></p>
+          </div>
+        </details>
+      </div>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#quick-lookups">Quick lookups</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/v2/community/">Forum</a><!-- endoptional --><a href="#latest">Latest</a><a href="#around">Around the site</a><a href="/v1/">Original site (V1)</a></nav>
     </header>
     {{FACT_BAR}}
     <main id="main">
-      <div class="trial-strip"><a href="/v2/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/v2/link/buttons/canada.png" srcset="/v2/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
-        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the site"><a href="#latest">Latest</a><a href="/v2/news/">Site news</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
       <aside id="home-notice" aria-label="From Jeffrey" hidden></aside>
       <section id="about" class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
@@ -257,6 +268,8 @@
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
       </section>
+      <div class="trial-strip"><a href="/v2/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/v2/link/buttons/canada.png" srcset="/v2/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
+        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the site"><a href="#jeffrey">Meet Jeffrey</a><a href="/v2/news/">Site news</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
       <section class="v2-picks" id="v2-picks" aria-labelledby="v2-picks-title" data-no-print hidden>
         <h2 id="v2-picks-title">Featured tools</h2>
         <div class="v2-picks-grid"></div>

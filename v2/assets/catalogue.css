@@ -70,3 +70,5 @@
 .dir-card .update-line { display: block; font: .8rem/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
 .dir-card .update-line a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 35rem) { .hero-copy .last-update { display: block; margin-left: 0; } }
+.dir-card .dir-code {display:inline-block;font-size:.89rem;font-weight:650;padding:.45rem 0;text-underline-offset:.2em}
+.dir-card .dir-code+.dir-notes {margin-top:0}

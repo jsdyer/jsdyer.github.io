@@ -47,6 +47,25 @@
     if (!topic.value) topic.value = '';
     query.value = params.get('q') || '';
   } else {
+    // The three published picks are already in the HTML. Fetch the longer
+    // edition only near this shelf, including direct links and keyboard focus.
+    if ('IntersectionObserver' in window && location.hash !== '#latest' && !root.contains(document.activeElement)) {
+      await new Promise(resolve => {
+        const start = () => {
+          observer.disconnect();
+          root.removeEventListener('focusin', start);
+          removeEventListener('hashchange', jump);
+          resolve();
+        };
+        const jump = () => { if (location.hash === '#latest') start(); };
+        const observer = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) start();
+        }, {rootMargin:'350px'});
+        root.addEventListener('focusin', start);
+        addEventListener('hashchange', jump);
+        observer.observe(root);
+      });
+    }
     try {
       const response = await fetch('/v2/latest/items.json');
       if (!response.ok) return;

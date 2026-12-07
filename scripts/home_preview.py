@@ -172,6 +172,13 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
         tokens[key] = raw.replace("<", "\\u003c").replace(">", "\\u003e")
     tokens["TOBIQUE_YEAR_SPLIT"] = tobique_year_split(json.loads(tokens["REGISTER_DATA"])["tobique"])
     tokens.update(preview_shelves.shelves(root, catalogue, tools))
+    # Keep the public promises identical on the landing page and About.
+    about = (root / "about/index.html").read_text(encoding="utf-8")
+    _, marker, rest = about.partition("<!-- public commitments -->")
+    promises, end, _ = rest.partition("<!-- end public commitments -->")
+    if not marker or not end or not promises.strip():
+        raise ValueError("Missing public commitments in about/index.html")
+    tokens["COMMITMENTS"] = promises.strip()
     tokens.update(extras(stage, root, categories, tools, EXHIBITS))
     for key, value in tokens.items():
         page = page.replace("{{" + key + "}}", value)
@@ -259,7 +266,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
             "HOME_TITLE": home_title,
             "LEAD": escape(hero_lead), "ACCENT": escape(hero_accent), "INTRO": escape(hero_intro),
             "META_DESCRIPTION": escape(hero_intro, quote=True) if route else
-                "Explore free Canadian public data tools, interactive maps and calculators. Search government records, compare prices and check the original sources.",
+                "CoolCode.ca is an independent Canadian project. Explore public data with free tools, maps and calculators. Check the original sources and read the code on GitHub.",
             "TITLE": f"{escape(title)} · CoolCode.ca" if route else home_title,
             "ROOT_PREFIX": prefix, "DISCUSSION_VIEW": selected, "EXHIBIT_TABS": "\n".join(tabs), "EXHIBIT_OPTIONS": chooser,
         }

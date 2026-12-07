@@ -34,3 +34,4 @@ class DirectoryNotesTests(unittest.TestCase):
         self.assertIn('File checked · 2026-11-02 (last known, check unavailable)', html)
         self.assertIn('Inputs from A &amp; B', html)
         self.assertIn('report/?tool=example', html)
+        self.assertIn('href="https://github.com/jsdyer/example"', html.split('<details')[0])
