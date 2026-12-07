@@ -305,6 +305,31 @@ function recentMaintenance(db,minute) {
   ];
 }
 
+// The optional page dimension shares the otherwise empty experiment column
+// on site pageviews only. This preserves one increment, existing totals and
+// older readers. Never put a caller-supplied path or an unknown ID into D1.
+let publishedPages = new Set(), pageListExpires = 0;
+async function publishedPage(id, now, read=fetch) {
+  if (typeof id!=='string' || !/^[a-f0-9]{16}$/.test(id)) return '';
+  if (now >= pageListExpires) {
+    try {
+      // Fixed public file, no request headers, user input or credentials forwarded.
+      const response=await read(ORIGIN+'/assets/site-page-ids.json',
+        {redirect:'error',signal:AbortSignal.timeout(1800),cf:{cacheTtl:300}});
+      if (!response.ok) throw Error('Page list unavailable');
+      const ids=await response.json();
+      if (!Array.isArray(ids) || !ids.length || ids.length>10000 ||
+          !ids.every(key=>typeof key==='string' && /^[a-f0-9]{16}$/.test(key))) throw Error('Invalid page list');
+      publishedPages=new Set(ids);
+      pageListExpires=now+300000;
+    } catch {
+      // A cold cache or a publication delay must never lose the site total.
+      pageListExpires=now+30000;
+    }
+  }
+  return publishedPages.has(id) ? id : '';
+}
+
 async function countEvent(db,row,now) {
   const minute=Math.floor(now.getTime()/minuteMs);
   const fields=[row.tool,row.experiment,row.variant,row.type];
@@ -373,15 +398,16 @@ async function stats(db,url,now) {
       : run("SELECT day,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY day ORDER BY day"),
     run("SELECT experiment,variant,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM "+source+" AND type IN ('impression','click') GROUP BY experiment,variant ORDER BY experiment,variant"),
     run("SELECT experiment,variant,tool,SUM(CASE WHEN type='impression' THEN total ELSE 0 END) impressions,SUM(CASE WHEN type='click' THEN total ELSE 0 END) clicks FROM "+source+" AND type IN ('impression','click') GROUP BY experiment,variant,tool ORDER BY experiment,variant,tool"),
+    run("SELECT experiment id,SUM(total) views FROM "+source+" AND tool='site' AND type='pageview' AND experiment<>'' GROUP BY experiment ORDER BY views DESC,experiment"),
     db.prepare("SELECT COUNT(*) count FROM reports WHERE status='open'"),
     db.prepare(rolling ? "SELECT MIN(first_minute) first FROM count_coverage" : "SELECT MIN(day) first FROM counts"),
   ]);
-  const [tools,trend,experiments,cards,reportCount,coverage]=results.slice(maintenance.length);
+  const [tools,trend,experiments,cards,sitePages,reportCount,coverage]=results.slice(maintenance.length);
   const first=coverage.results[0].first;
   const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
   return {body:{...range,available_from,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results,
-    ...series,experiments:experiments.results,cards:cards.results}};
+    ...series,sitePages:sitePages.results,experiments:experiments.results,cards:cards.results}};
 }
 
 async function reports(db,url) {
@@ -549,6 +575,7 @@ async function handle(request,env,ctx) {
     await db.prepare("INSERT INTO reports(id,tool,category,description,created,status) VALUES(?,?,?,?,?,'open')").bind(id,row.tool,row.category,row.description,now.toISOString()).run();
     return {status:201,body:{ok:true,id}};
   }
+  if (row.type==='pageview' && row.tool==='site') row.experiment=await publishedPage(input.page,now.getTime());
   await countEvent(db,row,now);
   return {status:204};
 }

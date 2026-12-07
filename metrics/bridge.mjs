@@ -10,6 +10,8 @@ if (SERVICE && window.parent !== window && location.origin === 'https://coolcode
           event.experiment.length > 48 || !slug.test(event.experiment)) return;
       data.variant = event.variant; data.experiment = event.experiment;
     } else if (event.type !== 'pageview') return;
+    if (data.type === 'pageview' && data.tool === 'site' && typeof event.page === 'string' &&
+        /^[a-f0-9]{16}$/.test(event.page)) data.page = event.page;
     fetch(SERVICE + '/event', {method:'POST', body:JSON.stringify(data), headers:{'Content-Type':'text/plain'},
       credentials:'omit',referrerPolicy:'no-referrer',keepalive:true}).catch(() => {});
   };

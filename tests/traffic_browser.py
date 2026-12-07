@@ -6,10 +6,13 @@ from playwright.sync_api import expect
 
 
 def metrics_fixture(url):
+    from hashlib import sha256
     query = parse_qs(urlsplit(url).query)
     lineup = {"experiment": "test", "variant": "a", "impressions": 4, "clicks": 1}
     payload = {"tools": [{"tool": "nightfinder", "views": 3}, {"tool": "atip", "views": 1},
                          {"tool": "site", "views": 6}], "openReports": 0,
+               "sitePages": [{"id": sha256(path.encode()).hexdigest()[:16], "views": n}
+                             for path, n in [("/", 3), ("/field-notes/checking-langley-permits/", 2)]],
                "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
     if "hours" in query:
         hours = int(query["hours"][0])

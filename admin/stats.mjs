@@ -167,7 +167,76 @@ function searchPhrases(parent) {
   });
 }
 
-function renderTraffic(target, metrics, tools) {
+// Public labels come from the build. Counts come from the private report.
+// A missing label file must leave both the site total and the tool report usable.
+async function renderSitePages(target, metrics, site, state) {
+  const panel = el("details", undefined, "site-traffic");
+  panel.open = state.open;
+  panel.addEventListener("toggle", () => { state.open = panel.open; });
+  const heading = el("summary", "Homepages, Field Notes and other pages · " + number.format(site) + " views");
+  panel.append(heading);
+  target.append(panel);
+  let pages;
+  try {
+    const response = await fetch("/assets/site-pages.json", {credentials:"omit", referrerPolicy:"no-referrer",
+      cache:"no-cache", signal:AbortSignal.timeout(8000)});
+    if (!response.ok) throw Error();
+    pages = Object.entries(await response.json()).filter(([id,p]) => /^[a-f0-9]{16}$/.test(id)
+      && /^\/(?:[a-z0-9_-]+\/)*$/.test(p.path) && typeof p.title==="string" && typeof p.group==="string");
+    if (!pages.length) throw Error();
+  } catch {
+    panel.append(el("p","Page names could not be loaded. Refresh reports to try again. The combined total is still available."));
+    return;
+  }
+  const counts = new Map((metrics.sitePages || []).map(row => [row.id,row.views]));
+  const rows = pages.map(([id,p]) => ({...p, views:counts.get(id)||0}))
+    .sort((a,b) => b.views-a.views || a.title.localeCompare(b.title));
+  const totals = new Map();
+  for (const row of rows) totals.set(row.group,(totals.get(row.group)||0)+row.views);
+  const assigned = rows.reduce((n,r) => n+r.views,0);
+  const missing = site-assigned;
+  const home = rows.find(r=>r.path==="/")?.views || 0;
+  heading.textContent = "Site pages · " + number.format(site) + " views";
+  const highlights = el("small", "Homepage " + number.format(home) + " · Field Notes " +
+    number.format(totals.get("Field Notes")||0) + (missing ? " · Page unknown " + number.format(missing) : ""));
+  heading.append(highlights);
+  panel.append(el("p","Individual counts started on December 7, 2026. Earlier views and any views without a matching page stay in “Page unknown”. A zero means no views were attributed to that page in this period."));
+  const group = choice([["","All site pages ("+number.format(assigned)+")"],
+    ...[...totals].sort(([a],[b])=>a.localeCompare(b)).map(([k,n])=>[k,k+" ("+number.format(n)+")"])]);
+  group.setAttribute("aria-label","Section");
+  group.value = totals.has(state.group) ? state.group : "";
+  const search = el("input");
+  search.type = "search";
+  search.value = state.query;
+  const show = choice([["active","Pages with activity"],["all","Every site page"]]);
+  show.setAttribute("aria-label","Include");
+  show.value = state.show;
+  const bar = el("div", undefined, "stats-toolbar");
+  bar.append(field("Section",group),field("Find a site page",search),field("Include",show));
+  const output = el("div");
+  panel.append(bar,output);
+  function draw() {
+    Object.assign(state,{group:group.value,query:search.value,show:show.value});
+    const q = search.value.trim().toLocaleLowerCase("en-CA");
+    const selected = rows.filter(r=>(!group.value || r.group===group.value) && (r.views || show.value==="all")
+      && (r.title+" "+r.path+" "+r.group).toLocaleLowerCase("en-CA").includes(q));
+    const records = selected.map(r=>{
+      const link = el("a",r.title);
+      link.href=r.path; link.target="_blank"; link.rel="noopener noreferrer";
+      return [link,r.group,number.format(r.views),rate(r.views,site)];
+    });
+    if (missing && !group.value && !q) records.push(["Page unknown","—",number.format(missing),rate(missing,site)]);
+    output.replaceChildren(records.length ? table("Site pageviews · "+labelPeriod(metrics),
+      ["Page","Section","Pageviews","Share of site page views"],records) :
+      el("p","No matching pages. Choose Every site page to include zero counts."));
+  }
+  group.addEventListener("change",draw);
+  show.addEventListener("change",draw);
+  search.addEventListener("input",draw);
+  draw();
+}
+
+function renderTraffic(target, metrics, tools, pageState) {
   const counts = metrics.tools;
   // The shared site bucket must never become a tool, including in the
   // denominator used for each tool’s share.
@@ -180,6 +249,7 @@ function renderTraffic(target, metrics, tools) {
   const total = rows.reduce((sum, row) => sum + row.views, 0);
   target.append(el("p", `${number.format(total + site)} recorded pageviews in all. The homepage and public information pages contributed ${number.format(site)} combined.`));
   target.append(el("p", `${number.format(total)} tool pageviews across ${number.format(rows.filter(r => r.views > 0).length)} tools with activity. A zero means this collector received no pageview for that tool during the time covered.`));
+  renderSitePages(target, metrics, site, pageState);
   const search = el("input");
   search.type = "search";
   const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
@@ -431,6 +501,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
   root.replaceChildren(el("h2", "Statistics and issue reports"));
   const tools = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t]));
   const access = section(root, "Private reports");
+  const pageState = {open:false,group:"",query:"",show:"active"};
   const period = choice(periods);
   period.value = "7";
   const load = button("Refresh reports");
@@ -491,7 +562,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     try {
       const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied), getReports(session)]);
       if (serial !== request || session.signal.aborted) return;
-      const traffic = section(results, "Tool traffic");
+      const traffic = section(results, "Pageviews");
       showWindow(traffic, metrics, () => {
         period.value = "1";
         selectPeriod();
@@ -500,7 +571,7 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       const counting = el("details");
       counting.append(el("summary", "Which visits count?"), el("p", "A participating page counts when its report arrives. Reloads can count again. Changing filters on the same page usually adds no view. Some pages omit the counter. Browser blocking, Do Not Track and Global Privacy Control can prevent reports. Coverage expanded on December 3, 2026. Featured card impressions and clicks are separate."));
       traffic.append(counting);
-      renderTraffic(traffic, metrics, tools);
+      renderTraffic(traffic, metrics, tools, pageState);
       renderTrend(traffic, metrics);
       renderInterests(section(results, "Genre usage and GitHub interest"), catalog, metrics, session, tools);
       const features = section(results, "Featured lineup performance");

@@ -47,3 +47,24 @@ test('invalid UTF-8 is a bad request on Workers as well as Node, while BOM JSON 
   const valid=new TextEncoder().encode('\ufeff'+JSON.stringify({tool:tools[0].id,type:'pageview'}));
   assert.equal((await send(valid)).status,204);
 });
+
+test('site event stores an approved label once per time scale and drops arbitrary inputs',async t=>{
+  const id='8a5edab282632443', writes=[];
+  t.mock.method(globalThis,'fetch',async url=>{
+    assert.equal(url,'https://coolcode.ca/assets/site-page-ids.json');
+    return Response.json([id]);
+  });
+  const DB={prepare(sql){return {bind(...args){this.args=args;return this;},
+    async first(field){return field==='secret'?'salt':{hits:1};},sql};},
+    async batch(rows){writes.push(...rows.filter(r=>/^INSERT INTO (counts|count_minutes)\(/.test(r.sql)));}};
+  for(const [tool,page,expected] of [['site',id,id],['site','/private?name=abc',''],['site','ffffffffffffffff',''],
+      ['site',undefined,''],[tools[0].id,id,'']]){
+    writes.length=0;
+    const response=await worker.fetch(new Request('https://worker.example/event',{
+      method:'POST',headers:{Origin:'https://coolcode.ca','Content-Type':'text/plain'},
+      body:JSON.stringify({type:'pageview',tool,page,experiment:'ignored',variant:'x'})}),{DB});
+    assert.equal(response.status,204);
+    assert.equal(writes.length,2);
+    for(const row of writes)assert.deepEqual(row.args.slice(1),[tool,expected,'','pageview']);
+  }
+});

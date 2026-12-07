@@ -56,6 +56,7 @@ def check_report(browser, url):
 
 
 def check_admin_traffic(browser, url):
+    from playwright.sync_api import expect
     """Exercise daily and rolling reporting periods with private statistics served locally."""
     page = browser.new_page()
     try:
@@ -234,6 +235,22 @@ def check_admin_traffic(browser, url):
         tab.close()
         assert page.get_by_label("Find a tool").input_value() == "nightfinder"
         assert page.get_by_text("10 recorded pageviews in all.", exact=False).is_visible()
+        site = page.locator(".site-traffic")
+        summary = site.locator("summary")
+        expect(summary).to_contain_text("Homepage 3 · Field Notes 2 · Page unknown 1")
+        summary.click()
+        expect(site.locator("tbody tr")).to_have_count(3)
+        expect(site.get_by_role("link", name="Homepage", exact=True)).to_have_attribute("href", "/")
+        site.get_by_label("Section", exact=True).select_option("Field Notes")
+        expect(site.locator("tbody tr")).to_have_count(1)
+        expect(site.locator("tbody")).to_contain_text("33.3%")
+        expect(site.locator("tbody a")).to_have_attribute("href", "/field-notes/checking-langley-permits/")
+        site.get_by_label("Find a site page").fill("nothing-matches")
+        expect(site).to_contain_text("No matching pages")
+        site.get_by_label("Find a site page").fill("")
+        site.get_by_label("Include", exact=True).select_option("all")
+        assert site.locator("tbody tr").count() > 10
+        summary.click()
         page.get_by_text("Daily pageviews ·", exact=False).click()
         assert page.locator("meter").evaluate_all("(bars) => bars.map(b => b.value)") == [0]*6 + [10]
         page.get_by_text("See individual featured cards").click()

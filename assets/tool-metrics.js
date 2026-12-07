@@ -10,7 +10,10 @@
   const routes = /*COUNT_ROUTES*/null;
   if (!routes || window.coolcodeCounterStarted) return;
   const section = match?.[1];
-  const hub = home || routes.sections.includes(section);
+  // Only the build can supply a page label. Never derive one from the visitor address.
+  const page = document.querySelector('meta[name="coolcode-page"]')?.content;
+  const named = typeof page === 'string' && /^[a-f0-9]{16}$/.test(page);
+  const hub = home || routes.sections.includes(section) || named;
   if (!hub && !routes.tools.includes(section)) return;
   const tool = hub ? 'site' : section;
   if (document.querySelector('html[data-coolcode-redirect], meta[name="robots" i][content*="noindex" i], meta[http-equiv="refresh" i]')) return;
@@ -41,7 +44,7 @@
   });
   frame.src = '/metrics/bridge.html';
   document.body.appendChild(frame);
-  send({type:'pageview',tool});
+  send(named ? {type:'pageview',tool,page} : {type:'pageview',tool});
   if (!home) return;
 
   function measureFeatured(grid) {

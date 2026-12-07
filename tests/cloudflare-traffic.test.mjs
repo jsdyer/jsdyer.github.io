@@ -4,8 +4,8 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFile} from 'node:fs/promises';
 
 const source=await readFile(new URL('../services/cloudflare-visitor/worker.js',import.meta.url),'utf8');
-const {default:worker,stats,countEvent}=await import('data:text/javascript;base64,'+
-  Buffer.from(source+'\nexport {stats,countEvent};').toString('base64'));
+const {default:worker,stats,countEvent,publishedPage}=await import('data:text/javascript;base64,'+
+  Buffer.from(source+'\nexport {stats,countEvent,publishedPage};').toString('base64'));
 const origin='https://coolcode.ca';
 const url=query=>new URL('/admin/stats'+query,origin);
 
@@ -108,4 +108,41 @@ test('traffic API checks owner and rejects ambiguous or unsupported periods',asy
     '?hours=24&days=7','?days=1&days=28','?months=1','?days=366','?days=0','?days=2.5','?days=']){
     assert.equal((await stats(db,url(query),new Date())).status,400);
   }
+});
+
+test('individual pages partition site totals once in rolling and daily windows',async t=>{
+  const {db,add,read}=store(t);
+  const at='2026-12-04T10:35:00Z';
+  await add(at); // Older browser without a page label.
+  await add(at,'atip');
+  for(const id of ['1111111111111111','2222222222222222','1111111111111111']){
+    await countEvent(db,{tool:'site',type:'pageview',experiment:id,variant:''},new Date(at));
+  }
+  for(const period of ['?hours=1','?days=1']){
+    const r=await read(period);
+    assert.equal(r.totalViews,5);
+    assert.equal(r.tools.find(x=>x.tool==='site').views,4);
+    assert.deepEqual(r.sitePages.map(x=>[x.id,x.views]),[['1111111111111111',2],['2222222222222222',1]]);
+    assert.equal(r.experiments.length,0);
+    assert.equal(r.cards.length,0);
+  }
+});
+
+test('only published codes survive, with a fixed public lookup and safe fallback',async()=>{
+  let calls=0;
+  const id='1234567890abcdef';
+  const read=async(url,options)=>{
+    assert.equal(url,'https://coolcode.ca/assets/site-page-ids.json');
+    assert.equal(options.redirect,'error');
+    calls++;
+    return Response.json([id]);
+  };
+  assert.equal(await publishedPage('/private/?q=term',1,read),'');
+  assert.equal(calls,0);
+  assert.equal(await publishedPage(id,2,read),id);
+  assert.equal(await publishedPage('eeeeeeeeeeeeeeee',3,read),'');
+  assert.equal(calls,1);
+  const down=async()=>{throw Error('offline')};
+  assert.equal(await publishedPage(id,400000,down),id);
+  assert.equal(await publishedPage('eeeeeeeeeeeeeeee',400001,down),'');
 });

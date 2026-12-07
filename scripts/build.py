@@ -19,6 +19,7 @@ from fact_pages import read_collections, write_fact_pages
 from home_preview import write_home_preview
 from news_preview import latest_notes, newest_timestamp
 from tool_layout import write_layout, write_finder
+from site_pages import write_site_pages
 import connections
 import curiosity
 import interactive_canada
@@ -785,6 +786,7 @@ def build(root=ROOT):
         write_layout(stage, root, tools)
         write_finder(stage, root, tools)
         write_search_files(stage, tools, visual_gallery.build(stage, root, tools))
+        write_site_pages(stage, tools)
         require((stage / "CNAME").read_text().strip() == "coolcode.ca", "Keep the CoolCode custom domain")
         for tool in tools:
             if tool["hosting"] == "local":

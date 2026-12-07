@@ -36,6 +36,12 @@ not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
 
+## Site page counts
+
+Run `python3 scripts/build.py` to generate the public page list and its ID allowlist from eligible static pages. The ID is the first 16 hex digits of SHA-256 of the published route. The counter reads a fixed tag and sends no visitor URL, query, fragment or account. Tool pages still send the tool ID alone. Admin, report forms, previews, redirects and tool opt-outs remain excluded. When adding a new public section, include it in `scripts/site_pages.py` and check the built coverage test.
+
+For a site pageview the Worker checks the ID against the public list, cached for five minutes. Missing, invalid or unknown IDs fall back to the original combined count. The otherwise empty experiment dimension on site pageviews stores that ID in the same single daily and minute increments. Featured reports select only clicks and impressions. No database migration or historical rewrite is needed. Deploy the compatible Worker first, then publish the catalogue and check the page labels under **Stats & reports**. New pages in these sections need only a site build.
+
 ## Shared homepage poll, announcements and V2 settings
 
 Both homepages use the same D1 data. Open [Homepage & polls](https://coolcode.ca/admin/#homepage)

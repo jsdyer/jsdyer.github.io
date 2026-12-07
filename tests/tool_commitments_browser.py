@@ -220,6 +220,7 @@ def check_tool_commitments(browser, built):
 
 def check_page_views(browser, built):
     """Replay the real production-origin bridge offline. Never write test counts."""
+    from hashlib import sha256
     from urllib.parse import urlsplit
 
     context = browser.new_context()
@@ -252,7 +253,8 @@ def check_page_views(browser, built):
         page = context.new_page()
         for path, expected in [
             ("/", "site"), ("/v1/", "site"), ("/about/", "site"), ("/facts/", "site"),
-            ("/field-notes/checking-langley-permits/", "site"),
+            ("/field-notes/checking-langley-permits/", "site"), ("/v2/news/", "site"),
+            ("/updates/", "site"), ("/connections/", "site"),
             ("/archive-shelf/records/internet-activities-2003/", "archive-shelf"),
             ("/packet-detour/canadian-k-root-routes/", "packet-detour"),
         ]:
@@ -262,9 +264,10 @@ def check_page_views(browser, built):
             # An accidental duplicate include cannot count the same document twice.
             page.add_script_tag(url=origin + "/assets/page-views.js")
             assert page.locator('iframe[src="/metrics/bridge.html"]').count() == 1
-            assert [e for e in events if e["type"] == "pageview"] == [
-                {"type": "pageview", "tool": expected}
-            ], (path, events)
+            payload = {"type": "pageview", "tool": expected}
+            if expected == "site":
+                payload["page"] = sha256(path.encode()).hexdigest()[:16]
+            assert [e for e in events if e["type"] == "pageview"] == [payload], (path, events)
             if path == "/v1/":
                 page.locator("[data-featured-grid]").scroll_into_view_if_needed()
                 page.wait_for_function("document.querySelector('[data-featured-grid]').dataset.metricsBound === 'true'")
