@@ -1,3 +1,4 @@
+import {ownerFetch} from './session.mjs';
 import {elapsed} from './report-time.mjs';
 const reportUrl = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/collector-outcomes.json';
 const reportApi = 'https://api.github.com/repos/jsdyer/jsdyer.github.io/contents/collector-outcomes.json?ref=collector-outcomes-log';
@@ -245,11 +246,11 @@ export function snapshotDescription(report, now=Date.now()) {
 }
 
 export async function requestOutcomeCheck(session, fetcher=fetch) {
-  if(!session?.token)throw Error('Sign in with a token that has Actions write access to jsdyer.github.io, or use Run workflow on GitHub.');
-  const response=await fetcher(dispatchUrl, {method:'POST', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
+  if(!session?.token&&!session?.saved)throw Error('Sign in with a token that has Actions write access to jsdyer.github.io, or use Run workflow on GitHub.');
+  const response=await ownerFetch(session,'/admin/saved/check',dispatchUrl, {method:'POST', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
     signal:AbortSignal.any([session.signal,AbortSignal.timeout(20000)]),
     headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+session.token,'X-GitHub-Api-Version':'2026-03-10','Content-Type':'application/json'},
-    body:JSON.stringify({ref:'main'})});
+    body:JSON.stringify({ref:'main'})},fetcher);
   if(response.status===401){session.lock?.();throw Error('GitHub sign-in expired. Sign in again to request a check.');}
   if(response.status===403)throw Error('GitHub denied the request (403). Edit the token used to unlock this admin: include jsdyer/jsdyer.github.io and set repository Actions to Read and write. Save, lock this admin, sign in again and retry. The watchdog App is separate. You can also use Run workflow on GitHub.');
   if(response.status!==200 && response.status!==204)throw Error('GitHub did not accept the check request (HTTP '+response.status+'). Open Observation runs to investigate.');
@@ -270,7 +271,7 @@ export async function loadOutcomeReport(session, signal, fetcher=fetch) {
   // Read the branch through GitHub's API; never send this credential to raw/CDN URLs.
   const headers={Accept:'application/vnd.github.raw+json','X-GitHub-Api-Version':'2026-03-10'};
   if(session?.token)headers.Authorization='Bearer '+session.token;
-  const response=await fetcher(reportApi+'&check='+Date.now(),{signal,headers,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store'});
+  const response=await ownerFetch(session,'/admin/saved/outcomes',reportApi+'&check='+Date.now(),{signal,headers,credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store'},fetcher);
   if(response.status===401){session.lock?.();throw Error('GitHub sign-in expired. Sign in again to load the report.');}
   if(!response.ok)throw Error(response.status===404?'The outcome report is unavailable. Open Observation runs to check publication.':'The current report could not be read from GitHub (HTTP '+response.status+'). Retry Load saved report; a cached copy has not been substituted.');
   return validateReport(await response.json());

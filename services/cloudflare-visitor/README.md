@@ -36,6 +36,12 @@ not mark the Worker integration complete.
 
 See [the complete tool lifecycle](../../docs/tool-lifecycle.md).
 
+## Remembered owner access
+
+Keep the existing D1 binding and add the service binding `ADMIN_METRICS` to `coolcode-admin-metrics` in production. The metrics service retains its existing `COLLECTOR` binding for its own independent owner check. Code-only uploads preserve both. The saved dashboard uses this private service route for the on-demand Cloudflare report. Tab-only access continues to use the original HTTPS endpoint.
+
+Edit `admin-session.js` and `worker.template.js`, then regenerate with `python3 scripts/sync_operations.py`. Only the owner can start a saved session. D1 creates the encrypted session table on the first successful opt-in. See [site administration](../../docs/site-administration.md) for expiry, revocation and browser requirements. Never log authorization or cookie headers.
+
 ## Site page counts
 
 Run `python3 scripts/build.py` to generate the public page list and its ID allowlist from eligible static pages. The ID is the first 16 hex digits of SHA-256 of the published route. The counter reads a fixed tag and sends no visitor URL, query, fragment or account. Tool pages still send the tool ID alone. Admin, report forms, previews, redirects and tool opt-outs remain excluded. When adding a new public section, include it in `scripts/site_pages.py` and check the built coverage test.

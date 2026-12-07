@@ -14,6 +14,8 @@ const cacheControl = 'no-store';
 
 /* PUBLIC_API_GATEWAY */
 
+/* OWNER_SESSIONS */
+
 async function body(request, limit) {
   if (Number(request.headers.get('content-length')) > limit) throw new RangeError();
   if (!request.body) throw new SyntaxError();
@@ -558,13 +560,26 @@ async function handle(request,env,ctx) {
     await db.prepare('SELECT counts.day, limits.bucket, reports.id, salts.day FROM counts, limits, reports, salts LIMIT 0').all();
     return {body: {ok: true}};
   }
-  if (!publicPath && !adminPath) return errorResponse(404, 'Unknown endpoint.');
+  const savedPath=path==='/admin/session'||path.startsWith('/admin/saved/');
+  if (!publicPath && !adminPath && !savedPath) return errorResponse(404, 'Unknown endpoint.');
   if ((publicPath && origin!==ORIGIN) || (origin && origin!==ORIGIN)) return errorResponse(403,'Origin is not allowed.');
   if (request.method==='OPTIONS') return {status:204};
   if (path==='/poll') return communityPoll(request,db,url);
-  if (adminPath) {
-    const denied=await owner(request);
-    if (denied) return denied;
+  if (adminPath||savedPath) {
+    const useCookie=request.headers.get('X-CoolCode-Session')==='1';
+    if((useCookie||savedPath)&&(origin!==ORIGIN||!useCookie))return errorResponse(403,'Dashboard origin and session header required.');
+    if(path==='/admin/session')return changeSession(request,db);
+    const restored=useCookie?await restoredOwner(request,db):null;
+    if(useCookie&&!restored)return {...errorResponse(401,'Sign in again.'),headers:cookieHeader('')};
+    const denied=await owner(restored?new Request(ORIGIN,{headers:{Authorization:restored.auth}}):request);
+    if(denied){
+      if(restored&&[401,403].includes(denied.status)){
+        await db.prepare('DELETE FROM owner_sessions WHERE id=?').bind(restored.id).run();
+        return {...denied,headers:cookieHeader('')};
+      }
+      return denied;
+    }
+    if(savedPath)return ownerService(request,path,restored.auth,env.ADMIN_METRICS);
     if (path==='/admin/homepage') return manageHomepage(request,db);
     if (path==='/admin/errors'&&request.method==='POST') {
       const result=await inspectionDrill(db);
@@ -611,6 +626,11 @@ export default {
       headers['Access-Control-Allow-Origin']=ORIGIN;
       headers['Access-Control-Allow-Methods']='GET, POST, PATCH, OPTIONS';
       headers['Access-Control-Allow-Headers']='Authorization, Content-Type';
+      if(new URL(request.url).pathname.startsWith('/admin/')){
+        headers['Access-Control-Allow-Credentials']='true';
+        headers['Access-Control-Allow-Headers']='Authorization, Content-Type, X-CoolCode-Session';
+        headers['Access-Control-Allow-Methods']='GET, POST, PATCH, DELETE, OPTIONS';
+      }
       headers['Access-Control-Max-Age']='600';
       headers['Access-Control-Expose-Headers']='Retry-After, X-CoolCode-Fetched-At';
     }

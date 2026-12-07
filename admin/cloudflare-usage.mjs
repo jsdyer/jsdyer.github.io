@@ -1,3 +1,4 @@
+import {ownerFetch} from './session.mjs';
 const endpoint = 'https://coolcode-admin-metrics.jeffdyer.workers.dev/admin/cloudflare';
 const numbers = new Intl.NumberFormat('en-CA');
 
@@ -73,7 +74,7 @@ export function initializeCloudflareUsage(session) {
       const probe = await fetch(endpoint, options);
       if (probe.status !== 401 || (await probe.json()).error !== 'Owner sign-in required.') throw Error();
       if (session.signal.aborted) return;
-      const response = await fetch(endpoint, {...options, headers: {Authorization: 'Bearer ' + session.token}});
+      const response = await ownerFetch(session,'/admin/saved/metrics',endpoint, {...options, headers: {Authorization: 'Bearer ' + session.token}});
       if (response.status === 401) return session.lock();
       if (!response.ok) {
         const detail = await response.json().catch(() => null);

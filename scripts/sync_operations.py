@@ -231,6 +231,9 @@ def outputs(root, tools, registry, overrides):
         raise ValueError('Worker template must have exactly one tool-list marker')
     if template.count('/* PUBLIC_API_GATEWAY */') != 1:
         raise ValueError('Worker template must have exactly one public API marker')
+    if template.count('/* OWNER_SESSIONS */') != 1:
+        raise ValueError('Worker template must have exactly one owner session marker')
+    template = template.replace('/* OWNER_SESSIONS */', (root / 'services/cloudflare-visitor/admin-session.js').read_text())
     gateway_modules = ('gateway.js', 'halifax-gateway.js', 'inspection-gateway.js', 'parcel-corporate-gateway.js', 'screenplaces-gateway.js', 'planehere-gateway.js', 'second-batch-gateway.js', 'shieldcheck-gateway.js')
     gateway_source = '\n\n'.join((root / 'services/cloudflare-visitor' / name).read_text() for name in gateway_modules)
     template = template.replace('/* PUBLIC_API_GATEWAY */', gateway_source)

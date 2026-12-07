@@ -13,21 +13,25 @@
 <header><div class="bar"><a href="/" class="brand">CoolCode.ca</a></div></header>
 <main id="main">
 <h1>Site administration</h1>
-<p id="new-build" hidden>A newer dashboard is available. <a id="new-build-link">Reload and sign in again</a> after saving your work.</p>
+<p id="new-build" hidden>A newer dashboard is available. <a id="new-build-link">Reload the dashboard</a> after saving your work.</p>
 <section id="gate" aria-label="Owner sign-in">
 <form id="sign-in">
 <label for="owner-token">Owner GitHub token</label>
 <input type="password" id="owner-token" required autocomplete="off" spellcheck="false">
+<label for="remember-owner"><input id="remember-owner" type="checkbox"> Keep me signed in for 30 days on this trusted browser</label>
+<p>Leave unchecked on shared computers. Lock admin signs this browser out. Expiring or revoking the GitHub token also ends access.</p>
 <button id="unlock" type="submit" disabled>Unlock admin</button>
 <p>Sign in to see current problems, traffic and reports. The overview reads private reports from CoolCode and the saved public workflow report from GitHub using your token.</p>
-<details><summary>Token permissions and where it goes</summary><p>This tab sends your token to the CoolCode collector to verify your GitHub identity. Even a read-only GitHub token for the owner can manage polls, announcements, links and V2 selections through the collector. For optional GitHub changes, use a fine-grained token that includes jsdyer/jsdyer.github.io. Contents read/write publishes V1 lineups. Actions read/write enables Check GitHub now. The Linux watchdog’s GitHub App is a separate credential. Opening Cloudflare usage also sends the token to CoolCode’s admin metrics Worker for the same owner check. Reading tool outcome reports, publishing V1 lineups, Check GitHub now and optional repository traffic lookups send the token directly to GitHub. Repository traffic requires Administration read access to the selected repository.</p></details>
+<details><summary>Token permissions and where it goes</summary><p>The collector checks the GitHub owner on each private request. Without a saved session the token stays in this tab. With one, Cloudflare holds an encrypted copy and the browser holds the separate key in a protected cookie. The dashboard stores only a sign-in preference in local storage. Your browser must allow partitioned cookies for the collector.</p>
+<p>The collector, GitHub and the CoolCode admin metrics Worker handle requests that need the token. Saved sessions route these requests through the collector. Even a read-only owner token can manage polls, announcements, links and V2 selections. For optional changes use a fine-grained token for jsdyer/jsdyer.github.io. Contents read/write publishes V1 lineups. Actions read/write enables Check GitHub now. Repository traffic needs Administration read permission on each selected repository. The Linux watchdog uses a separate GitHub App.</p></details>
+<button type="button" id="forget-owner" hidden>Finish signing out</button>
 <p id="sign-in-status" role="status"></p>
 </form>
 <noscript>Enable JavaScript to sign in.</noscript>
 </section>
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
-<div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><button type="button" id="sign-out">Lock admin</button></div>
+<div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>

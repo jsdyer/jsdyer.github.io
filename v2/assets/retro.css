@@ -62,5 +62,6 @@ html[data-mode=classic] .trial-strip{border:2px inset silver;padding:.35rem}
 .quick-link p{margin:.6rem 0;max-width:75ch}
 .quick-link label{display:grid;gap:.3rem;max-width:32rem;font-weight:600}
 #link-preview{display:inline-flex;align-items:center;gap:.7rem;margin:1rem 0}
-#link-preview:before{content:"";flex:none;width:88px;height:31px;background:url(../link/buttons/canada@2x.png) center/contain no-repeat}
+#link-preview:before{content:"";flex:none;width:88px;height:31px;background:url(../link/buttons/bookmarks@2x.png) center/contain no-repeat}
 .quick-link label{grid-template-columns:minmax(0,1fr)}.quick-link select{width:100%;min-width:0}.quick-link,.link-actions{overflow-wrap:anywhere}
+.link-actions [data-copy="badge"] img{vertical-align:middle;margin:.12rem .3rem .12rem 0}

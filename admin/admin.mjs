@@ -1,3 +1,4 @@
+import {ownerFetch} from './session.mjs';
 import {initializeOverview,openSection} from './overview.mjs';
 import {sameSettings, makeSettings} from './lineup.mjs';
 import {initializeStats} from './stats.mjs';
@@ -49,17 +50,17 @@ export async function openDashboard(session, initialMetrics) {
     try {
       const next = settings();
       if (sameSettings(next,baseline)) throw Error('The selected lineups already match the published configuration.');
-      if (!token) return;
+      if (!token && !session.saved) return;
       $('controls').disabled=true;
       const headers={Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28'};
       const request={headers,cache:'no-store',referrerPolicy:'no-referrer',credentials:'omit',redirect:'error',signal:session.signal};
-      const response=await fetch(api+'?ref=main',request);
+      const response=await ownerFetch(session,'/admin/saved/featured',api+'?ref=main',request);
       if(response.status===401) return session.lock();
       if(!response.ok) throw Error('GitHub could not read the current configuration (HTTP '+response.status+').');
       const current=await response.json();
       const remote=JSON.parse(atob(current.content.replace(/\s/g,'')));
       if(!sameSettings(remote,baseline)) throw Error('The repository configuration changed after this page was published. Refresh after the latest deployment before saving.');
-      const res=await fetch(api,{...request,method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({branch:'main',sha:current.sha,message:'Update homepage featured tools',content:btoa(formatted(next))})});
+      const res=await ownerFetch(session,'/admin/saved/featured',api,{...request,method:'PUT',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({branch:'main',sha:current.sha,message:'Update homepage featured tools',content:btoa(formatted(next))})});
       if(res.status===401) return session.lock();
       if(res.status===403) throw Error('GitHub declined publishing. Use the GitHub editor or sign in with Contents write access to the catalogue repository.');
       if(!res.ok) throw Error(res.status===409?'Another edit was saved first. Reload after deployment.':'GitHub declined the save (HTTP '+res.status+'). Check the repository permission or use its editor.');

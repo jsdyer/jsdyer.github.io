@@ -1,3 +1,4 @@
+import {ownerFetch} from './session.mjs';
 export function genreUsage(catalog, rows) {
   const views = new Map(rows.map(row => [row.tool, row.views]));
   const groups = new Map();
@@ -47,12 +48,13 @@ export async function gitTraffic(repo, metric, session, signal) {
   if (!/^[a-z0-9][a-z0-9.-]*$/i.test(repo) || !['views','clones'].includes(metric)) {
     throw Error('Unsupported repository or traffic metric.');
   }
-  const response = await fetch('https://api.github.com/repos/jsdyer/' + repo + '/traffic/' + metric, {
+  const response = await ownerFetch(session,'/admin/saved/traffic/'+repo+'/'+metric,'https://api.github.com/repos/jsdyer/' + repo + '/traffic/' + metric, {
     headers:{Accept:'application/vnd.github+json',Authorization:'Bearer ' + session.token},
     signal:AbortSignal.any([signal, session.signal, AbortSignal.timeout(12000)]),
     cache:'no-store', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
   });
   if (!response.ok) {
+    if (response.status === 401) session.lock?.();
     if (response.status === 429 || response.headers.get('x-ratelimit-remaining') === '0')
       throw Error('GitHub rate limit reached. Retry later.');
     if ([403,404].includes(response.status))

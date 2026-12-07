@@ -1,6 +1,10 @@
 # Site administration
 
-Open [the owner dashboard](https://coolcode.ca/admin/) and enter the owner’s GitHub token once. The collector verifies the owner with GitHub before the dashboard opens. Reports load automatically. The token stays in tab memory until you lock the dashboard, reload or leave the page.
+Open [the owner dashboard](https://coolcode.ca/admin/) and enter the owner’s GitHub token once. The collector verifies the owner with GitHub before the dashboard opens. Reports load automatically. By default the token stays in tab memory until you lock the dashboard, reload or leave the page.
+
+On a private computer, tick **Keep me signed in for 30 days** when unlocking. Returning to Admin restores access across reloads, tabs and browser restarts. The 30 days run from sign-in. The browser must keep site data and allow partitioned cookies. A GitHub token that expires or is revoked stops working sooner. Use **Lock admin** to revoke this browser’s session and lock its other open dashboard tabs. If offline, reconnect and finish signing out. Revoke the token on GitHub if you lose the device.
+
+Local storage holds only a preference. A secure, HttpOnly, partitioned cookie holds a random key. D1 holds its digest and the encrypted authorization, authenticated with the expiry time. Each private request checks the GitHub owner ID again. Sign-out deletes the row. Expired rows cannot authenticate and are removed on access or the next saved sign-in. Dashboard operations use fixed destinations and the browser never receives the saved token back.
 
 ## Start with the overview
 
@@ -38,7 +42,7 @@ Open [V2 homepage](https://coolcode.ca/admin/#v2-home) with the same owner sign-
 
 Open [V1 featured tools](https://coolcode.ca/admin/#featured) to set four featured tools in display order on the [original homepage](https://coolcode.ca/v1/). Fixed mode always serves lineup A. A/B mode splits new browser tabs approximately evenly between A and B and keeps a tab’s choice for the experiment. Visitors with disabled JavaScript see the server-rendered A lineup. An active-lineup change in the dashboard generates a new experiment identifier.
 
-A read-only token covers statistics and the issue inbox. To publish V1 lineups from the same session, sign in with a fine-grained token limited to this repository with Contents read/write. To use **Check GitHub now**, that same admin token also needs **Actions: read and write** with `jsdyer/jsdyer.github.io` included in its repository access. This is separate from the Linux watchdog’s GitHub App. The collector receives that token for owner verification, and the dashboard sends it directly to GitHub to read saved tool outcomes on sign-in, publish edits or explicitly request a check. The dashboard checks for overlapping changes. You can also copy the configuration into GitHub’s editor. A commit triggers the existing Pages build. If the branch uses required reviews, use the GitHub editor to open a pull request. Manual edits to data/featured.json should give a changed test a fresh experiment ID.
+A read-only token covers statistics and the issue inbox. To publish V1 lineups from the same session, sign in with a fine-grained token limited to this repository with Contents read/write. To use **Check GitHub now**, that same admin token also needs **Actions: read and write** with `jsdyer/jsdyer.github.io` included in its repository access. This is separate from the Linux watchdog’s GitHub App. The collector receives that token for owner verification, and the dashboard sends it to GitHub (through the collector for saved sessions) to read saved tool outcomes on sign-in, publish edits or explicitly request a check. The dashboard checks for overlapping changes. You can also copy the configuration into GitHub’s editor. A commit triggers the existing Pages build. If the branch uses required reviews, use the GitHub editor to open a pull request. Manual edits to data/featured.json should give a changed test a fresh experiment ID.
 
 The statistics panel distinguishes tool page opens, featured-card impressions and clicks, and Google organic clicks. Reloading a tool counts as another open when measurement is active. A card impression is counted when it enters the viewport and a click is counted once per card per page load. Browsers that disable JavaScript, opt out, or block the counter can be absent from these totals. The independently deployed tools send only their catalogue ID. A tool visit can originate anywhere.
 
@@ -215,14 +219,14 @@ observations** shows problems, recoveries, changed counts and new workflow attem
 A second failed attempt is recorded even when the tool remains in Needs attention. The branch's Git
 history retains earlier reports. A report older than three hours is visibly
 stale. The normal schedule is **hourly at :37 UTC**, subject to GitHub delays.
-**Load saved report** reads that snapshot directly from GitHub’s Contents API with
+**Load saved report** reads that snapshot from GitHub’s Contents API with
 cache disabled and a distinct request URL. It does not use the raw branch URL, which
 can keep serving an older file after an observer finishes. The download link saves
 the exact report currently displayed. Its timestamp, age in minutes,
 and each workflow's observation time explain why later runs may be missing.
 
 **Check GitHub now** explicitly dispatches `service-monitor.yml` on `main` using
-the current in-memory admin token. It requires **Actions: read and write** for
+the current admin credential. It requires **Actions: read and write** for
 `jsdyer/jsdyer.github.io`; reading the saved report needs no extra permission.
 If GitHub returns 403, open [Fine-grained personal access tokens](https://github.com/settings/personal-access-tokens), edit the token used to unlock this admin, ensure its repository access includes `jsdyer/jsdyer.github.io`, and set repository **Actions → Read and write**. Save the change, lock the admin and sign in again with the token. There is no need to grant Actions write to every tool repository or change the watchdog App. You can alternatively use **Run workflow** on the linked Observation runs page.
 The dispatch request uses GitHub API version `2026-03-10` and accepts its HTTP 200 run receipt as well as the legacy 204 response. Acceptance still means queued, not completed.
@@ -237,9 +241,9 @@ A successful observation job means it produced a report, even when that report
 contains individual tool failures.
 
 Only public repository identities, run links and summarized public metadata are
-saved. The admin sends the existing in-memory owner token only to the fixed GitHub
-API endpoint when loading the report, avoiding the anonymous API rate limit during
-polling. It never forwards the token to the raw-content host or another origin.
+saved. The dashboard reads the report from a fixed GitHub API endpoint. Saved
+sessions make that request through the collector. Neither path sends the
+credential to the raw-content host.
 A failed API read is shown explicitly, without silently using an older copy. No
 new account, secret, server timer, Cloudflare deployment or duplicate tool list
 is required. The existing registry automatically includes newly registered
@@ -268,7 +272,7 @@ Choose **Check from across Canada** for fresh results from public Globalping pro
 
 **Cloudflare usage** queries Cloudflare for the visitor API’s request count, runtime outcomes and outbound subrequests, plus queries and rows read or written for the reporting database. Counts cover a rolling UTC window. Health checks and administrative requests can contribute. Use **Tool traffic** for per-tool opens. Each provider dataset can load independently.
 
-The on-demand metrics Worker is maintained in `services/cloudflare-admin/worker.mjs` and uses the name `coolcode-admin-metrics` on the same Cloudflare account. Its `COLLECTOR` service binding targets `coolcode-visitor-api` and delegates owner verification to the existing private stats route. Its `ANALYTICS_SQL` Analytics SQL binding queries fixed aggregate statements. `REPORTS_DATABASE_ID` selects the UUID of `coolcode-reports`. The dashboard sends the current tab's credential only when you open or refresh this panel. Locking the admin clears the session. Deploy changes to this companion separately from GitHub Pages.
+The on-demand metrics Worker is maintained in `services/cloudflare-admin/worker.mjs` and uses the name `coolcode-admin-metrics` on the same Cloudflare account. Its `COLLECTOR` service binding targets `coolcode-visitor-api` and delegates owner verification to the existing private stats route. Its `ANALYTICS_SQL` Analytics SQL binding queries fixed aggregate statements. `REPORTS_DATABASE_ID` selects the UUID of `coolcode-reports`. Opening or refreshing this panel requests metrics. Tab-only sessions call the companion directly. Saved sessions use the collector’s ADMIN_METRICS service binding to the same companion. Locking the admin clears the session. Deploy changes to this companion separately from GitHub Pages.
 
 ### Fix a 503 after deploying the metrics Worker
 
@@ -322,7 +326,7 @@ The same steps work with `py services/cloudflare-admin/deploy.py` in a current c
 
 After signing in, **Stats & reports → Genre usage and GitHub interest** ranks the current catalogue genres by recorded browser-tool opens in the selected reporting period. Active tools have at least one open. The leading tool’s share uses all opens in that genre as the denominator, and ties are indicated. A dash means there is no denominator. Install-only projects do not contribute to the browser-tool totals.
 
-Use **Compare tool opens with GitHub interest**, choose a genre and tool, then **Load GitHub traffic**. The browser requests the selected repository’s 14-day views, unique visitors, full clones and unique cloners directly from GitHub with the signed-in token. The repository must be included in a fine-grained token with **Administration: read**. The genre table uses the existing reporting permissions. Shared-repository tools show repository-wide traffic and install-only projects have no CoolCode pageview measure. Counts are independent and are not joined across visitors or added together.
+Use **Compare tool opens with GitHub interest**, choose a genre and tool, then **Load GitHub traffic**. The browser requests the selected repository’s 14-day views, unique visitors, full clones and unique cloners from GitHub (through the collector for saved sessions) with the signed-in token. The repository must be included in a fine-grained token with **Administration: read**. The genre table uses the existing reporting permissions. Shared-repository tools show repository-wide traffic and install-only projects have no CoolCode pageview measure. Counts are independent and are not joined across visitors or added together.
 
 Expand **Daily GitHub traffic** after loading a repository to see the reported UTC dates for views and full clones, their daily unique counts and the busiest dates. Missing figures appear as a dash.
 

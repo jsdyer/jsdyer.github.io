@@ -1,3 +1,4 @@
+import {ownerFetch} from './session.mjs';
 import { dailyTraffic, genreUsage, repoFromSource, gitTraffic } from "./interest.mjs";
 import { publicIssues } from "./public-issues.mjs";
 import { readQueryReport, readSearchReport } from "./search-report.mjs";
@@ -653,7 +654,7 @@ export async function privateRequest(path, session, init = {}) {
   const { SERVICE } = await import("../assets/service.mjs");
   const base = new URL(SERVICE);
   if (base.protocol !== "https:") throw new Error("The private reporting service is unavailable.");
-  const response = await fetch(new URL(path, base), {
+  const response = await ownerFetch(session,path,new URL(path, base), {
     method: init.method || "GET", body: init.body, credentials: "omit", cache: "no-store",
     redirect: "error", referrerPolicy: "no-referrer", signal: AbortSignal.any([session.signal, AbortSignal.timeout(15000)]),
     headers: { Authorization: "Bearer " + session.token, ...(init.body && { "Content-Type": "application/json" }) },

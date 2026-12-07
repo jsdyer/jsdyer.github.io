@@ -113,6 +113,7 @@ def check_buttons(browser, base):
         page.locator('[data-copy="badge"]').click()
         code = page.evaluate('window.copied')
         assert 'href="https://coolcode.ca/obsiledger/"' in code and 'width="88" height="31"' in code
+        assert 'buttons/bookmarks.png' in code and 'buttons/bookmarks@2x.png 2x' in code
         page.select_option('#link-target','/businesssurvival/')
         page.locator('[data-copy="url"]').click()
         assert page.evaluate('window.copied')=='https://coolcode.ca/businesssurvival/'
