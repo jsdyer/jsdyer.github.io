@@ -42,6 +42,9 @@ def exercise_errors(page, calls, sample_requests):
     expect(page.locator("#attention-list")).to_contain_text("Could not read this report")
     expect(page.locator("#attention-list")).to_contain_text("No open submissions")
     expect(page.locator("#attention-list")).to_contain_text("1 retained test in Live errors")
+    expect(page.locator('#attention-list li:has([data-source="samples"]) strong')).to_have_text('1 failed')
+    expect(page.locator('#attention-list li:has([data-source="worker"]) strong')).to_have_text('2 groups')
+    expect(page.locator('#monitor-delay')).to_be_visible()
     assert calls == [7] and len(sample_requests)==1
     assert not page.locator("#dashboard > section > details[open]").count()
     page.set_viewport_size({"width":320, "height":900})
@@ -55,6 +58,7 @@ def exercise_errors(page, calls, sample_requests):
     panel = page.locator("#errors")
     expect(panel).to_contain_text("5 recorded failures")
     assert "Inspection Trail" in panel.inner_text() and "Later success recorded" in panel.inner_text()
+    assert "Headline Vault and Old News Oddities" in panel.inner_text()
     assert "Order unknown" in panel.inner_text()
     expect(page.locator("#errors-tests")).to_contain_text("Deployed Worker test")
     page.get_by_text("Test Inspection Trail error logging",exact=True).click()

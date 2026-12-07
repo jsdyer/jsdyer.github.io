@@ -1,3 +1,4 @@
+import {elapsed} from './report-time.mjs';
 const reportUrl = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/collector-outcomes.json';
 const reportApi = 'https://api.github.com/repos/jsdyer/jsdyer.github.io/contents/collector-outcomes.json?ref=collector-outcomes-log';
 const statuses = {attention:'Needs attention', running:'Running', limited:'Limited verification', workflow_only:'Workflow-only check', checked:'Checks passed'};
@@ -237,9 +238,10 @@ const dispatchUrl = 'https://api.github.com/repos/jsdyer/jsdyer.github.io/action
 
 export function snapshotDescription(report, now=Date.now()) {
   const age = reportAge(report,now);
-  const minutes = Math.max(0,Math.floor((now-Date.parse(report.checked_at))/60000));
-  return 'Saved report: '+time(report.checked_at)+' · '+minutes+' minutes old. Later runs are not included. '+
-    (age==='stale'?'Report is over 3 hours old; current tool health is unknown.':age==='future'?'Report time is ahead of this browser; check the clock.':'Scheduled hourly at :37; GitHub may delay it.');
+  const stamp='Saved '+time(report.checked_at);
+  if(age==='future')return stamp+'. The report time is ahead of this browser. Check the clock.';
+  return stamp+' · '+elapsed(report.checked_at,now)+' old. Later runs are not included. '+
+    (age==='stale'?'Overdue. The report is over 3 hours old, so current tool health is unknown.':'Scheduled hourly at 37 minutes past the hour. GitHub may delay it.');
 }
 
 export async function requestOutcomeCheck(session, fetcher=fetch) {
@@ -274,7 +276,7 @@ export async function loadOutcomeReport(session, signal, fetcher=fetch) {
   return validateReport(await response.json());
 }
 
-export function initializeOutcomes(session,notify=()=>{}) {
+export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{}) {
   // Use the session only for fixed GitHub API URLs, including public-report reads.
   const sessionSignal=session.signal;
   const panel=document.getElementById('outcomes-panel'), root=document.getElementById('outcomes-body');
@@ -285,6 +287,7 @@ export function initializeOutcomes(session,notify=()=>{}) {
     const toolbar=node('div');toolbar.className='stats-toolbar';
     const label=node('label','Results '), filter=node('select');filter.setAttribute('aria-label','Outcome results');
     for(const [value,text] of [['review','Needs review'],['issues','Problems beyond a late run'],['late','Late run, recent published check'],['attention','Failed, overdue or unreadable'],['','All workflows'],['limited','Limited verification'],['running','Running'],['workflow_only','Workflow-only checks'],['checked','Checks passed']])filter.add(new Option(text,value));
+    const labels=Array.from(filter.options,o=>o.textContent);
     label.append(filter);
     const searchLabel=node('label','Find tool '),search=node('input');search.type='search';search.setAttribute('aria-label','Find tool outcome');searchLabel.append(search);
     const refresh=node('button','Load saved report');refresh.type='button';
@@ -302,8 +305,9 @@ export function initializeOutcomes(session,notify=()=>{}) {
     sessionSignal.addEventListener('abort',()=>{clearTimeout(timer);clearInterval(ageTimer);request?.abort();if(downloadUrl)URL.revokeObjectURL(downloadUrl);},{once:true});
     function describeReport() {
       if(!report)return;
-      const summary=Object.entries(statuses).map(([key,label])=>report.rows.filter(r=>r.status===key).length+' '+label.toLowerCase()).join(' · ');
-      status.textContent=snapshotDescription(report)+' '+summary;
+      const n=key=>report.rows.filter(r=>r.status===key).length;
+      const summary=(n('attention')+n('limited'))+' to review · '+n('attention')+' flagged · '+n('limited')+' with incomplete evidence';
+      status.textContent=summary+'\n'+n('running')+' running · '+n('workflow_only')+' workflow only · '+n('checked')+' passed · '+report.rows.length+' total\n'+snapshotDescription(report);
     }
     function render() {
       if(!report)return;
@@ -323,15 +327,16 @@ export function initializeOutcomes(session,notify=()=>{}) {
       refresh.disabled=true;status.textContent='Loading the latest saved outcome report…';
       try {
         const next=await loadOutcomeReport(session,signal);if(signal.aborted)return;report=next;notify(report);
+        Array.from(filter.options).forEach((o,i)=>{o.textContent=labels[i]+' ('+matchingOutcomes(report.rows,o.value,'').length+')';});
         if(downloadUrl)URL.revokeObjectURL(downloadUrl);
         downloadUrl=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
         const download=links.querySelector('a');download.href=downloadUrl;download.download='coolcode-collector-outcomes.json';
         history.replaceChildren(renderOutcomeHistory(report));render();
         if(requestedAt!==undefined && includesFreshCheck(report,requestedAt)) {
           requested.textContent='A fresh check has finished. The table now shows the new saved report.';
-          requestedAt=undefined;clearTimeout(timer);check.disabled=false;
+          requestedAt=undefined;clearTimeout(timer);check.disabled=false;onFresh();
         }
-      } catch(error) {if(!signal.aborted || error.name==='TimeoutError'){content.replaceChildren();history.replaceChildren();report=null;notify(null);status.textContent=error.name==='TimeoutError'?'Outcome report request timed out; retry or open the observation runs.':error.message;}}
+      } catch(error) {if(!signal.aborted || error.name==='TimeoutError'){content.replaceChildren();history.replaceChildren();report=null;notify(null);Array.from(filter.options).forEach((o,i)=>{o.textContent=labels[i];});status.textContent=error.name==='TimeoutError'?'Outcome report request timed out; retry or open the observation runs.':error.message;}}
       finally {if(!sessionSignal.aborted)refresh.disabled=false;}
     }
     async function poll() {

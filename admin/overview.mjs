@@ -1,3 +1,4 @@
+import {elapsed,sampleDetail} from './report-time.mjs';
 import {lateOnly,reportAge} from './tool-outcomes.mjs';
 
 const names = {
@@ -10,7 +11,11 @@ const priority = {urgent:0,review:1,waiting:2,quiet:3};
 const count = (n,one,many=one+'s') => n+' '+(n===1?one:many);
 const when = value => new Date(value).toISOString().slice(0,16).replace('T',' ')+' UTC';
 const examples = values => values.slice(0,3).join('\n')+(values.length>3?'\n'+(values.length-3)+' more':'');
-const result = (level,label,text,note='') => ({level,label,text,note});
+const result = (level,label,text,note='',warning='') => ({level,label,text,note,warning});
+function warning(age,at,now) {
+  if(age==='future')return 'Check the clock. The saved time is in the future.';
+  return age==='stale'?'Overdue · Last check '+elapsed(at,now)+' ago. Counts are from that check.':'';
+}
 
 // Summarize evidence independently. A later 200 is a clue, never proof that
 // the original search recovered. Old observations must not appear all clear.
@@ -20,22 +25,24 @@ export function describe(key,data,now=Date.now()) {
   if (key==='samples') {
     const bad=data.checks.filter(x=>!x.ok);
     const age=now-Date.parse(data.checked_at);
-    const note='Sampled '+when(data.checked_at);
-    const detail=bad.length ? examples(bad.map(x=>x.name+' ('+(x.status===null?x.detail:'HTTP '+x.status+' · '+x.detail)+')')) :
-      'All '+data.checks.length+' examples passed.';
-    if (age>7200000 || age< -300000) return result('review',age>0?'Overdue':'Check clock','Current status unknown. Last sample · '+detail,note);
-    return bad.length ? result('urgent',count(bad.length,'failure'),detail,note) : result('quiet','Passed',detail,note);
+    const alert=warning(age>7200000?'stale':age< -300000?'future':'recent',data.checked_at,now);
+    const detail=bad.length ? examples(bad.map(x=>x.name+' ('+sampleDetail(x)+')')) :
+      'All examples passed at the last check.';
+    return result(alert?'review':bad.length?'urgent':'quiet',bad.length+' failed',detail,
+      count(data.checks.length,'lookup')+' tested · '+when(data.checked_at),alert);
   }
   if (key==='worker') {
     const open=data.rows.filter(x=>!x.last_ok_at || Date.parse(x.last_ok_at)<=Date.parse(x.last_at));
     const tests=data.tests?.length ? ' · '+count(data.tests.length,'retained test')+' in Live errors' : '';
     const note=(data.days===1?'Today UTC':data.days+' UTC days')+' · Read '+when(data.generated_at)+tests;
-    if (open.length) return result('urgent','Verify',count(open.length,'failure group')+' without a later success.\n'+
-      examples(open.map(x=>x.route+' · HTTP '+x.status+' × '+x.count)),note);
-    if (data.truncated) return result('review','Partial','Only the latest groups are visible. Try a shorter window.',note);
-    return result('quiet',data.rows.length?'Later success':'Quiet',data.rows.length ?
-      'Each failed route answered later. Check the original query if the problem persists.' :
-      'No recorded failures on monitored routes in this period.',note);
+    const total=data.rows.reduce((sum,x)=>sum+x.count,0);
+    const summary=(data.truncated?'At least ':'')+count(total,'failed request')+' across '+count(data.rows.length,'group')+'.';
+    const label=(data.truncated?'≥ ':'')+count(open.length,'group');
+    const detail=open.length ? count(open.length,'failure group')+' without a later success.\n'+
+      examples(open.map(x=>x.route+' · HTTP '+x.status+' · '+count(x.count,'request'))) :
+      data.rows.length?'Every listed route answered later. The original lookup may still fail.':'No failures recorded in this period.';
+    return result(open.length?'urgent':data.truncated?'review':'quiet',label,detail,
+      (total?summary+' ':'')+note,data.truncated?'Partial log. Try a shorter period.':'');
   }
   if (key==='outcomes') {
     const bad=data.rows.filter(x=>x.status==='attention');
@@ -43,14 +50,19 @@ export function describe(key,data,now=Date.now()) {
     const limited=data.rows.filter(x=>x.status==='limited').length;
     const running=data.rows.filter(x=>x.status==='running').length;
     const age=reportAge(data,now);
-    const note=['Observed '+when(data.checked_at),late && count(late,'late run')+' with recent published checks',running && running+' running',limited && limited+' with limited evidence'].filter(Boolean).join(' · ');
+    const alert=warning(age,data.checked_at,now);
+    const review=bad.length+limited;
+    const note=[count(data.rows.length,'workflow'),late && count(late,'late run')+' with recent published checks',
+      running && running+' running',when(data.checked_at)].filter(Boolean).join(' · ');
     const detail=issues.length ? examples(issues.map(x=>(x.titles[0] || x.repo.split('/')[1])+(x.reasons[0]?' — '+x.reasons[0]:''))) :
-      late ? 'Check delayed runs and watchdog retries. Published checks are still within their expected age.' : 'No updates flagged among '+data.rows.length+' workflows.';
-    if (age!=='recent') return result('review',age==='future'?'Check clock':'Overdue','Current status unknown. Last report · '+detail,note);
-    return result(issues.length?'urgent':late||limited?'review':'quiet',bad.length?bad.length+' flagged':limited?'Verify':'Quiet',detail,note);
+      late ? 'Check delayed runs and watchdog retries. Published checks are still within their expected age.' : '';
+    const summary=review ? bad.length+' flagged · '+limited+' with incomplete evidence.' :
+      'No workflows needed review at the last check.';
+    return result(alert?'review':issues.length?'urgent':review?'review':'quiet',review+' to review',
+      [summary,detail].filter(Boolean).join('\n'),note,alert);
   }
   const open=data.filter(x=>x.status!=='resolved');
-  return result(open.length?'review':'quiet',open.length?open.length+' open':'Quiet',
+  return result(open.length?'review':'quiet',open.length+' open',
     open.length ? 'Read the open submissions and mark resolved items.' : 'No open submissions in the loaded inbox.',
     count(data.length,'recent report')+' loaded');
 }
@@ -68,7 +80,9 @@ export function initializeOverview(session) {
     const li=node('li'), body=node('div'), link=node('a',action);
     link.href='#'+anchor;
     link.dataset.source=key;
-    body.append(node('b',name),node('span'),node('small'));
+    const alert=node('div');
+    alert.className='report-warning';
+    body.append(node('b',name),alert,node('span'),node('small'));
     li.append(node('strong'),body,link);
     list.append(li);
     rows[key]=li;
@@ -76,11 +90,15 @@ export function initializeOverview(session) {
   function render() {
     if (session.signal.aborted) return;
     const keys=Object.keys(names);
+    let delayed=false;
     for (const key of keys) {
-      const {level,label,text,note}=describe(key,evidence[key]);
+      const {level,label,text,note,warning}=describe(key,evidence[key]);
+      if ((key==='samples' || key==='outcomes') && warning && Date.parse(evidence[key]?.checked_at)<Date.now()) delayed=true;
       const row=rows[key];
-      if(row.dataset.level===level && row.querySelector('span').textContent===text && row.querySelector('small').textContent===note && row.querySelector('strong').textContent===label)continue;
+      const alert=row.querySelector('.report-warning');
+      if(row.dataset.level===level && alert.textContent===warning && row.querySelector('span').textContent===text && row.querySelector('small').textContent===note && row.querySelector('strong').textContent===label)continue;
       row.dataset.level=level;
+      alert.textContent=warning;
       row.querySelector('strong').textContent=label;
       row.querySelector('span').textContent=text;
       row.querySelector('small').textContent=note;
@@ -93,6 +111,7 @@ export function initializeOverview(session) {
     const issues=keys.filter(k=>priority[rows[k].dataset.level]<=1).length;
     const message=issues ? count(issues,'area')+' to review' : pending ? 'Reading saved reports' : 'Nothing flagged in the loaded reports';
     const summary=message+(pending?' · '+pending+' pending':'');
+    document.getElementById('monitor-delay').hidden=!delayed;
     if(status.textContent!==summary)status.textContent=summary;
   }
   const timer=setInterval(render,60000);

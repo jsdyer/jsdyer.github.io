@@ -31,7 +31,8 @@
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
-<p class="desk-note">Refresh reads saved results. One incident can show up in several places. Open a row for evidence and history.</p>
+<p id="monitor-delay" hidden>The same GitHub workflow checks hourly lookups and tool updates. An overdue report leaves their current status unknown. Open <a href="#outcomes">Tool outcomes</a> and select <b>Check GitHub now</b> to request both.</p>
+<p class="desk-note">Refresh overview reads saved results. The same failed lookup can appear in both the Worker log and hourly checks.</p>
 </section>
 <nav aria-label="Admin navigation"><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#v2-home">V2 homepage</a><a href="#featured">V1 featured tools</a></nav>
 <h2>Investigate</h2>
@@ -63,7 +64,7 @@
 </section>
 <section id="outcomes"><details id="outcomes-panel"><summary>Tool outcomes <small>Find failed updates, overdue data or missing evidence</small></summary>
 <p>A successful workflow can publish a mix of new and previously verified records. Check each warning for the affected source and its last successful check.</p>
-<p>Load saved report reads the latest results. Check GitHub now requests a new inspection and can take several minutes. Neither retries a failed update.</p>
+<p>Load saved report reads the latest results. Check GitHub now requests new hourly samples and a workflow inspection. This can take several minutes. Neither button retries failed tool updates. Limited verification means the report lacks evidence for some steps. Those rows are included in Needs review.</p>
 
 <div id="outcomes-body"></div>
 <details><summary>What these checks verify</summary>

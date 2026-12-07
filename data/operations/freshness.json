@@ -4529,6 +4529,9 @@
       }
     ]
   },
+  "jsdyer/jsdyer.github.io/service-monitor.yml": {
+    "cooldown_minutes": 60
+  },
   "jsdyer/municipalballot/refresh.yml": {
     "freshness": [
       {

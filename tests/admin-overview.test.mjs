@@ -10,12 +10,12 @@ test('unknown, stale and future reports cannot display a clean result',()=>{
   }
   const samples={checked_at:at,checks:[{ok:true}],events:[{ok:false}]};
   assert.equal(describe('samples',samples,now).level,'quiet');
-  assert.equal(describe('samples',samples,now+7200001).label,'Overdue');
-  assert.equal(describe('samples',samples,now-301000).label,'Check clock');
+  assert.equal(describe('samples',samples,now+7200001).warning.startsWith('Overdue'),true);
+  assert.equal(describe('samples',samples,now-301000).warning.startsWith('Check the clock'),true);
   samples.checks.push({name:'Example',ok:false,status:200,detail:'Invalid rows'});
   assert.match(describe('samples',samples,now).text,/HTTP 200.*Invalid rows/);
   assert.equal(describe('samples',samples,now).level,'urgent');
-  assert.equal(describe('outcomes',{checked_at:at,rows:[]},now+10800001).label,'Overdue');
+  assert.equal(describe('outcomes',{checked_at:at,rows:[]},now+10800001).warning.startsWith('Overdue'),true);
 });
 
 test('separate retained tests, simultaneous successes and later successes',()=>{
@@ -25,7 +25,7 @@ test('separate retained tests, simultaneous successes and later successes',()=>{
   worker.rows.push({route:'/api/test',last_at:at,last_ok_at:at,status:502,count:2});
   assert.equal(describe('worker',worker).level,'urgent');
   worker.rows[0].last_ok_at='2026-12-04T10:01:00Z';
-  assert.equal(describe('worker',worker).label,'Later success');
+  assert.equal(describe('worker',worker).label,'0 groups');
   worker.truncated=true;
   assert.equal(describe('worker',worker).level,'review');
 });
@@ -51,4 +51,35 @@ test('late runs with recent data stay visible without displacing a failed downlo
   assert.equal(summary.level,'urgent');
   assert.match(summary.text,/Lobby Trail/);
   assert.match(summary.note,/1 late run/);
+});
+
+test('overdue evidence keeps numerical counts and cannot imply a current outage or recovery',()=>{
+  const later=now+290*60000;
+  const sample=describe('samples',{checked_at:at,checks:[{name:'Archive',ok:false,status:504,detail:'HTTP 504'}]},later);
+  assert.equal(sample.label,'1 failed');
+  assert.equal(sample.text,'Archive (HTTP 504)');
+  assert.match(sample.warning,/Overdue.*4h 50m/);
+  const rows=Array.from({length:5},(_,i)=>({status:'attention',titles:['Tool '+i],reasons:[]}));
+  rows.push(...Array(6).fill({status:'limited'}),{status:'running'},{status:'checked'});
+  const old=describe('outcomes',{checked_at:at,rows},later);
+  assert.equal(old.label,'11 to review');
+  assert.match(old.text,/5 flagged · 6 with incomplete evidence/);
+  assert.match(old.note,/13 workflows · 1 running/);
+  assert.equal(old.label,describe('outcomes',{checked_at:at,rows},now).label);
+  assert.match(old.warning,/Overdue/);
+  assert.equal(describe('outcomes',{checked_at:at,rows:[{status:'limited'}]},now).label,'1 to review');
+  const passed=describe('outcomes',{checked_at:at,rows:[{status:'checked'}]},later);
+  assert.equal(passed.level,'review');
+  assert.equal(passed.label,'0 to review');
+  assert.match(passed.warning,/Overdue/);
+});
+
+test('worker group count stays distinct from attempts and stored tests',()=>{
+  const row={route:'/api/archive',last_at:at,last_ok_at:null,status:504,count:6};
+  const data={generated_at:at,days:7,rows:[row,{...row,count:28,last_ok_at:'2026-12-05T10:00:00Z'}],tests:[{},{}]};
+  const summary=describe('worker',data,now);
+  assert.equal(summary.label,'1 group');
+  assert.match(summary.note,/34 failed requests across 2 groups/);
+  assert.match(summary.note,/2 retained tests/);
+  assert.equal(describe('worker',{...data,truncated:true},now).label,'≥ 1 group');
 });

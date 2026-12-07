@@ -31,12 +31,15 @@ def check_outcomes(browser, base, screenshots):
         # The dispatch may fall back to the browser clock when CORS hides the Date header.
         page.clock.set_fixed_time(now)
         context.route('**/admin/sign-in.mjs*',lambda route:route.fulfill(content_type='text/javascript',body='''
+          import {initializeOverview} from './overview.mjs';
           import {initializeOutcomes} from './tool-outcomes.mjs';
           document.getElementById('gate').hidden=true;
           const root=document.getElementById('dashboard');
           root.replaceChildren(document.getElementById('dashboard-layout').content.cloneNode(true));
           root.hidden=false;
-          initializeOutcomes({signal:new AbortController().signal,token:'browser-fixture-token'});
+          const session={signal:new AbortController().signal,token:'browser-fixture-token'};
+          const overview=initializeOverview(session);
+          initializeOutcomes(session,overview.observe('outcomes'),()=>document.body.dataset.reloaded='yes');
         '''))
         cached=json.dumps(report);raw_reads=[]
         def raw_report(route):
@@ -105,6 +108,7 @@ def check_outcomes(browser, base, screenshots):
         for item in report['rows']:item['observed_at']=report['checked_at']
         page.get_by_role('button',name='Load saved report').click()
         expect(page.locator('.outcome-request')).to_contain_text('fresh check has finished')
+        expect(page.locator('body')).to_have_attribute('data-reloaded','yes')
         expect(page.get_by_role('button',name='Check GitHub now')).to_be_enabled()
         page.get_by_label('Outcome results').select_option('review')
         page.get_by_label('Find tool outcome').fill('Census')
@@ -162,6 +166,11 @@ def check_outcomes(browser, base, screenshots):
         report['checked_at']=(now-timedelta(hours=5)).isoformat().replace('+00:00','Z')
         page.get_by_role('button',name='Load saved report').click()
         expect(page.locator('#outcomes-body [role=status]').first).to_contain_text('current tool health is unknown')
+        overview=page.locator('#attention-list li:has([data-source="outcomes"])')
+        expect(overview.locator('strong')).to_have_text('4 to review')
+        expect(overview).to_contain_text('3 flagged · 1 with incomplete evidence')
+        expect(overview).to_contain_text('Overdue')
+        expect(page.locator('#outcomes-body option[value=review]')).to_have_text('Needs review (4)')
         report['rows']=[{'bad':'result'}]
         page.get_by_role('button',name='Load saved report').click()
         expect(page.locator('#outcomes-body [role=status]').first).to_contain_text('invalid tool result')

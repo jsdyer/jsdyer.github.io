@@ -24,6 +24,14 @@ A newly added repository must also be accessible to the existing GitHub App inst
 | A browser-only calculator or private installable tool is added | No target or server change; there is no public collector to dispatch. |
 | The watchdog program, dependencies or systemd service changes | Pull the reviewed update and rerun the installer using the runtime-upgrade instructions below. Automatic target updates do not install new program code. |
 
+## December 7 update for hourly service checks
+
+One workflow, `service-monitor.yml`, publishes both the hourly lookup samples and the tool update report. A single timed-out lookup can fail the run even when both reports were saved. If GitHub misses subsequent scheduled runs, the old six-hour recovery interval could leave both reports overdue.
+
+The watchdog can now retry this monitor one hour after its last recovery attempt. The normal schedule grace, active-run checks, dispatch budget and GitHub rate limits still apply. Other workflows keep their existing retry intervals. This changes how often the watchdog can request a new inspection. It does not retry individual tool updates or clear earlier failures.
+
+The current watchdog picks up the per-workflow interval on its next successful registry sync and recalculates any pending retry from the last dispatch attempt. No install, timer restart or state reset is needed for this change.
+
 ## December 4 update for hourly service checks
 
 **Upgrade the VPS runtime once** using [the installer steps below](#install-this-runtime-update). The expected version is `2026-12-04-service-samples`. The existing timer and credentials are sufficient.

@@ -87,7 +87,7 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}) {
   const status = el('errors-status'), filters = el('errors-filters'), find = el('errors-find');
   const show = el('errors-show'), count = el('errors-count'), list = el('errors-list');
   const titles = new Map(catalog.map(tool => [tool.id,tool.title]));
-  const title = row => titles.get(row.route.split('/')[2]) || 'Worker route';
+  const title = row => row.route==='/api/newspapers/search' ? 'Headline Vault and Old News Oddities' : titles.get(row.route.split('/')[2]) || 'Worker route';
   const tests=el('errors-tests');
   const controls=node('details'), run=node('button','Run and record a 502 test'), result=node('p');
   result.setAttribute('role','status');

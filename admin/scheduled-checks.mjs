@@ -1,3 +1,4 @@
+import {sampleDetail} from './report-time.mjs';
 import { SERVICE } from '../assets/service.mjs';
 
 const feed = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json';
@@ -42,7 +43,7 @@ function source(row) {
   return document.createTextNode(row.name);
 }
 
-const detail = row => (row.status !== null ? 'HTTP ' + row.status : 'No HTTP response') + ' · ' + row.detail;
+const detail = sampleDetail;
 
 export function sampleRoute(row) {
   if (!row.tool) return 'Site check';

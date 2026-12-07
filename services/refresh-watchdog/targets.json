@@ -3237,7 +3237,8 @@
       "crons": [
         "37 * * * *"
       ],
-      "inputs": {}
+      "inputs": {},
+      "cooldown_minutes": 60
     },
     {
       "repo": "jsdyer/lakeprofiles",

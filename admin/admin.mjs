@@ -78,9 +78,9 @@ export async function openDashboard(session, initialMetrics) {
   const overview=initializeOverview(session);
   const reports=initializeStats(catalog, session, initialMetrics, loaded[2],overview.observe('inbox'));
   initializeActivity(session.signal);
-  const outcomes=initializeOutcomes(session,overview.observe('outcomes'));
   const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
   const errors=initializeErrors(session, catalog, samples,overview.observe('worker'));
+  const outcomes=initializeOutcomes(session,overview.observe('outcomes'),()=>Promise.allSettled([samples(true),errors()]));
   errors();
   samples();
   overview.bind([reports,outcomes,errors,()=>samples(true)]);

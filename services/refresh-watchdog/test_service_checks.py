@@ -1,6 +1,7 @@
 """The public hourly report is evidence only. Recovery still uses workflow history."""
 import datetime as dt
 import json
+from pathlib import Path
 import unittest
 
 import watchdog as w
@@ -18,6 +19,31 @@ def monitored():
 
 
 class ServiceChecks(unittest.TestCase):
+    def test_hourly_monitor_shortens_existing_retry_without_duplicate_dispatch(self):
+        registry = json.loads(Path(__file__).with_name('targets.json').read_text())
+        target = next(t for t in registry['targets'] if w.target_key(t) == w.SERVICE_TARGET)
+        current = {'version': 1, 'targets': [target]}
+        state = {}
+        # Simulate the stored six-hour wait from a dispatch before the registry update.
+        before = w.run(monitored(), state, Fake(public=feed()), NOW, apply=True)
+        self.assertEqual(before['targets'][0]['retry_after'], w.stamp(NOW + dt.timedelta(hours=6)))
+        failed = dict(completed(event='workflow_dispatch', created=w.stamp(NOW)), conclusion='failure')
+
+        def check(minutes, runs, status):
+            http = Fake(runs=runs, public=feed(ok=False, status=504))
+            report = w.run(current, state, http, NOW + dt.timedelta(minutes=minutes), apply=True)
+            self.assertEqual(report['targets'][0]['status'], status)
+            self.assertEqual(len(http.writes), 1 if status == 'dispatch_requested' else 0)
+            self.assertEqual(report['service_checks']['status'], 'failed')
+            return report['targets'][0]
+
+        waiting = check(59, [failed], 'cooldown')
+        self.assertEqual(waiting['retry_after'], w.stamp(NOW + dt.timedelta(hours=1)))
+        check(60, [dict(failed, status='in_progress', conclusion=None)], 'pending')
+        check(61, [failed], 'dispatch_requested')
+        check(62, [failed], 'cooldown')
+        check(63, [completed(created=w.stamp(NOW + dt.timedelta(minutes=61)))], 'current')
+
     def test_current_failures_are_visible_without_dispatch_or_heartbeat_failure(self):
         for status in (200, 502, None):
             with self.subTest(status=status):
