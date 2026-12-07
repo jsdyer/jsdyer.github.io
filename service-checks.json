@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-07T14:16:03.549Z",
-  "run_id": "47839701034",
-  "ok": true,
+  "checked_at": "2026-12-07T14:49:13.361Z",
+  "run_id": "47846343168",
+  "ok": false,
   "checks": [
     {
       "id": "homepage",
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 354,
+      "ms": 376,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 20,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 21,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 262,
+      "ms": 151,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 260,
+      "ms": 158,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 334,
+      "ms": 238,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1618,
+      "ms": 386,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 11,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 12,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1236,
+      "ms": 950,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 727,
+      "ms": 596,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -110,10 +110,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 729,
+      "ms": 481,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 587,
+      "ms": 701,
       "since": "2026-12-04T17:54:28.191Z",
-      "consecutive": 95,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 96,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": "2026-12-04T16:33:38.307Z"
     },
     {
@@ -138,10 +138,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 741,
+      "ms": 282,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -152,10 +152,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 754,
+      "ms": 278,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -166,10 +166,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 784,
+      "ms": 222,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -177,14 +177,14 @@
       "tool": "nightfinder",
       "name": "Night Finder · Open-Meteo",
       "url": "https://api.open-meteo.com/v1/forecast?latitude=44.65&longitude=-63.57&hourly=cloud_cover&forecast_days=7&timezone=GMT&timeformat=unixtime",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "ms": 520,
-      "since": "2026-12-06T23:06:34.588Z",
-      "consecutive": 19,
+      "ok": false,
+      "status": 429,
+      "detail": "HTTP 429",
+      "ms": 221,
+      "since": "2026-12-07T14:49:13.361Z",
+      "consecutive": 1,
       "last_ok": "2026-12-07T14:16:03.549Z",
-      "last_failure": "2026-12-06T23:03:46.575Z"
+      "last_failure": "2026-12-07T14:49:13.361Z"
     },
     {
       "id": "cad",
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1326,
+      "ms": 222,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 648,
+      "ms": 309,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -221,11 +221,11 @@
       "url": "https://api.crossref.org/works?query.title=Canada&rows=2",
       "ok": true,
       "status": 200,
-      "detail": "Timed out after 25 s on first attempt. Retry · Passed",
-      "ms": 31300,
+      "detail": "Passed",
+      "ms": 15367,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     },
     {
@@ -236,14 +236,23 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 819,
+      "ms": 468,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 111,
-      "last_ok": "2026-12-07T14:16:03.549Z",
+      "consecutive": 112,
+      "last_ok": "2026-12-07T14:49:13.361Z",
       "last_failure": null
     }
   ],
   "events": [
+    {
+      "id": "clouds",
+      "name": "Night Finder · Open-Meteo",
+      "at": "2026-12-07T14:49:13.361Z",
+      "ok": false,
+      "status": 429,
+      "detail": "HTTP 429",
+      "run_id": "47846343168"
+    },
     {
       "id": "domain-archive",
       "name": "Domain Biography · CIRA homepage captures",
