@@ -34,12 +34,18 @@ def check_astronomy(browser, base):
     assert panel.evaluate("el => el.scrollWidth <= el.clientWidth")
     days.select_option(private["date"])
     assert panel.locator("#astro-story").get_attribute("href") == private["page_url"]
-    assert panel.locator("img").get_attribute("src") == earth["image"]
-    assert "November 30" in panel.locator("figcaption").inner_text()
+    assert panel.locator("figure").is_hidden() and not panel.locator("img").count()
+    assert "A photographer" in panel.locator("#astro-credit").inner_text()
+    assert panel.locator("#astro-credit a").get_attribute("href") == private["url"]
+    assert "Nebula" in panel.locator("#astro-story").inner_text()
+    assert earth["image"] not in requested
     days.select_option(video["date"])
     assert "Watch" in panel.locator("#astro-story").inner_text()
     assert not panel.locator("iframe").count()
-    assert private["url"] not in requested
+    assert private["url"] not in requested and panel.locator("figure").is_hidden()
+    days.select_option(photo["date"])
+    assert panel.locator("img").get_attribute("src")==photo["url"]
+    assert panel.locator("#astro-credit").inner_text()==""
     page.route("**/nasa/data/index.json", lambda r: r.fulfill(status=503))
     page.reload()
     assert panel.locator('#astro-story').get_attribute('href') == nasa+"apod/"

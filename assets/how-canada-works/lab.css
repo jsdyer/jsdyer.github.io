@@ -264,8 +264,9 @@ details {
 article img {
   width: 100%;
   display: block;
-  aspect-ratio: 1.6;
-  object-fit: cover;
+  aspect-ratio: auto;
+  height: auto;
+  object-fit: contain;
   border-bottom: 1px solid var(--rule);
 }
 article a {

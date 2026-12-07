@@ -9897,7 +9897,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the Statistics Canada Azure example. The first filing names Azure and explains its connection to the census. Follow the procurement ID to see two changes that a product search misses. Try Copilot to see which suppliers appear in the paperwork."
+      "note": "Open the Statistics Canada Azure example. The first filing names Azure and explains its connection to the census. Follow the procurement ID to see two changes that a product search misses. Try Copilot to see which suppliers appear in the paperwork. Compare the filings with four fiscal years of SSC-wide cloud consumption. Expand the chart for exact amounts and separate brokering fees."
     },
     "task_label": "Federal Cloud and IT Contract Search",
     "use_cases": [
@@ -18212,6 +18212,43 @@
     "task_label": "Explore Fediverse Servers and Active Accounts"
   },
   {
+    "id": "radioid",
+    "title": "Radio ID",
+    "description": "Read a Canadian IC certification number and explore published equipment records, hardware names and frequency ranges.",
+    "category": "liminal-tools",
+    "tags": [
+      "Canada",
+      "ISED",
+      "IC number",
+      "Radio Equipment List",
+      "Raspberry Pi",
+      "ESP32",
+      "Ubiquiti",
+      "Wi-Fi",
+      "electronics"
+    ],
+    "icon": "radio-tower",
+    "url": "/radioid/",
+    "source": "https://github.com/jsdyer/radioid",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Radio ID searches a selection of published Canadian certificates and manufacturer labels. Each result identifies its evidence. Check current listing details with Innovation, Science and Economic Development Canada (ISED)."
+    },
+    "sync_manifest": true,
+    "task_label": "Read a Canadian IC number",
+    "readme": {
+      "note": "Find the IC number on a Canadian wireless product. Try 20953-RPI5 to split the label into its company and product numbers, read the published certificate and explore its listed frequencies. A manufacturer entry leads back to the original product table. The search runs in your browser."
+    },
+    "dataset": {
+      "title": "Selected Canadian radio certificates",
+      "file": "certificates.json",
+      "format": "JSON",
+      "section": "sources"
+    }
+  },
+  {
     "id": "maplelabel",
     "title": "Maple Label",
     "description": "Compare Canadian product labels, ingredient origins, factories and ownership. Keep one item while you search for another, try the quiz or look up a meat inspection number.",
@@ -24497,6 +24534,34 @@
     },
     "readme": {
       "note": "Compare your bill with a Canadian study price. Pick a speed or mobile data level and select a year or area in the charts. The earlier study includes broadband back to 2008 and three northern cities in 2023."
+    }
+  },
+  {
+    "id": "applianceplate",
+    "title": "Appliance Plate",
+    "description": "Compare Canadian refrigerator models by rated electricity use, capacity and running cost.",
+    "category": "money",
+    "tags": [
+      "Canada",
+      "ENERGY STAR",
+      "refrigerators",
+      "appliance model lookup",
+      "electricity cost",
+      "energy labels"
+    ],
+    "icon": "wallet",
+    "url": "/applianceplate/",
+    "source": "https://github.com/jsdyer/applianceplate",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Appliance Plate reads Tariff Bench’s Canadian-market ENERGY STAR refrigeration catalogue and compares published ratings at a price you choose. A small dated sample is available if the catalogue cannot load."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare fridge running costs",
+    "readme": {
+      "note": "Search the model printed on the label, then compare a second fridge with a similar volume and freezer layout. Change the electricity price and purchase difference to see when the cheaper model changes. Open either model in Tariff Bench for a household estimate."
     }
   },
   {

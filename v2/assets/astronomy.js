@@ -13,14 +13,6 @@
     return null;
   };
 
-  // On video days or when reuse is unclear, keep the daily article and
-  // identify the separate Earth photograph by instrument and observation date.
-  function earthPhoto(earth) {
-    const date = earth?.taken?.slice(0,10);
-    if (!validDate(date) || !nasa(earth.image) || !nasa(earth.full)) return null;
-    return {date, title:'Earth from DSCOVR', copyright:'NASA EPIC team',
-      page_url:earth.full, url:earth.image};
-  }
   function licence(item) {
     const credit = item.copyright || '';
     if (/^(NASA|NASA Goddard Space Flight Center|Public Domain)$/i.test(credit.trim())) return true;
@@ -29,21 +21,30 @@
     return 'https://creativecommons.org/licenses/' + cc[1].toLowerCase() + '/' + cc[2] + (cc[3] ? '/igo/' : '/');
   }
   const canShow = a => a.media_type === 'image' && nasa(a.url) && licence(a);
-  function plate(item, separate) {
+  function plate(item) {
     const figure = find('figure'), link = find('#astro-photo'), caption = find('figcaption');
-    if (!item) { figure.hidden = true; link.replaceChildren(); return; }
+    // Never substitute a different day's photo, even if a previous image fails late.
+    figure.hidden = true;
+    link.replaceChildren();
+    link.removeAttribute('href');
+    caption.replaceChildren();
+    if (!canShow(item)) return;
     const url = nasa(item.url);
     if (url.hostname === 'assets.science.nasa.gov' && url.pathname.startsWith('/dynamicimage/')) {
       url.search = 'w=900&fit=clip';
     }
     const image = new Image();
-    image.alt = item.title + (separate ? ' · open the full image' : ' · open the NASA article');
+    image.alt = item.title + ' · open the NASA article';
     image.loading = 'lazy';
     image.referrerPolicy = 'no-referrer';
-    image.onerror = () => { if (link.firstChild === image) figure.hidden = true; };
+    image.onerror = () => { if (link.firstChild === image) {
+      figure.hidden = true;
+      link.replaceChildren();
+      find('#astro-credit').textContent = (item.copyright || '') + ' · Preview unavailable. Open the original at NASA.';
+    } };
     link.href = nasa(item.page_url);
     link.replaceChildren(image);
-    caption.replaceChildren((separate ? 'Earth observation · ' + item.title + ' · ' + dateFormat.format(new Date(item.date)) + ' · ' : '') + item.copyright);
+    caption.replaceChildren(item.copyright);
     if (typeof licence(item) === 'string') {
       const terms = document.createElement('a');
       terms.href = licence(item);
@@ -53,7 +54,7 @@
     figure.hidden = false;
     image.src = url.href;
   }
-  function show(item, earth) {
+  function show(item) {
     const story = find('#astro-story');
     find('#astro-title').textContent = item.title;
     const summary = (item.explanation || '').replace(/\s+([,.!?])/g, '$1').split(/Tomorrow.s picture/i)[0].trim();
@@ -62,10 +63,18 @@
     const lead = summary.length <= 225 ? summary : stop > 45 ? excerpt.slice(0,stop+1) : excerpt.replace(/\s+\S*$/, '') + '…';
     find('#astro-summary').textContent = dateFormat.format(new Date(item.date)) + (lead ? ' · ' + lead : '');
     story.href = nasa(item.page_url);
-    story.textContent = item.media_type === 'video' ? 'Watch at NASA ↗' : 'See the full picture and explanation at NASA ↗';
-    const photo = canShow(item) ? item : earth;
-    find('#astro-credit').textContent = photo !== item && item.copyright ? 'Daily feature credit · ' + item.copyright : '';
-    plate(photo, photo !== item);
+    const video = item.media_type === 'video';
+    story.textContent = (video ? 'Watch ' : 'View ') + item.title + ' at NASA ↗';
+    find('#astro-credit').textContent = canShow(item) ? '' :
+      [item.copyright, video ? 'Video opens at NASA.' : 'Reuse permission unconfirmed.'].filter(Boolean).join(' · ');
+    const original = !video && !canShow(item) && nasa(item.hdurl || item.url);
+    if (original) {
+      const direct = document.createElement('a');
+      direct.href = original.href;
+      direct.textContent = 'Open the original image ↗';
+      find('#astro-credit').append(' ', direct);
+    }
+    plate(item);
   }
   async function read(path) {
     const result = await fetch('/nasa/data/' + path, {signal:AbortSignal.timeout(9000)});
@@ -81,11 +90,10 @@
         const entries = data.apod.filter(a => a && validDate(a.date) && typeof a.title === 'string' &&
           a.title.trim() && nasa(a.page_url)).sort((a,b) => b.date.localeCompare(a.date));
         if (!entries.length) continue;
-        const earth = earthPhoto(data.earth);
-        show(entries[0], earth);
+        show(entries[0]);
         days.replaceChildren(...entries.map(a => new Option(dateFormat.format(new Date(a.date)), a.date)));
         days.parentElement.hidden = entries.length < 2;
-        days.onchange = () => show(entries[days.selectedIndex], earth);
+        days.onchange = () => show(entries[days.selectedIndex]);
         return;
       } catch { /* Try the preceding successful capture. */ }
     }

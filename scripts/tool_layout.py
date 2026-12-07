@@ -153,9 +153,24 @@ def write_layout(stage, root, tools):
         counter = re.sub(r"(?m)^[ \t]+", "", counter)
     if counter.count("/*COUNT_ROUTES*/null") != 1:
         raise ValueError("Missing coverage placeholder in tool-metrics.js")
-    counter = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))
-    legacy.write_text(layout + "\n" + counter)
-    (stage / "assets/page-views.js").write_text(counter)
+    standalone = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))
+    (stage / "assets/page-views.js").write_text(standalone)
+
+    # The combined include already has the entire catalogue. Share it inside
+    # a private scope, preserving the two tools that opt out of measurement.
+    declaration = "const {settings, groups, tools, stories} = /*LAYOUT*/null;"
+    if source.count(declaration) != 1:
+        raise ValueError("Missing shared layout declaration")
+    sections = json.dumps(COUNT_SECTIONS, separators=(",", ":"))
+    excluded = json.dumps(sorted(NO_COUNTER), separators=(",", ":"))
+    shared = f"{{sections:{sections},tools:tools.filter(id=>!{excluded}.includes(id))}}"
+    legacy.write_text("\n".join((
+        "(() => {",
+        declaration.replace("/*LAYOUT*/null", payload),
+        source.replace(declaration, ""),
+        counter.replace("/*COUNT_ROUTES*/null", shared),
+        "})();",
+    )))
 
     # Editorial pages keep their own footer. The interface remains independent of counts.
     include = '<script defer src="/assets/tool-layout.js" referrerpolicy="no-referrer"></script>'

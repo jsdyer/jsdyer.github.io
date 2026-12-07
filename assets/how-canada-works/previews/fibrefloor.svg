@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 516" width="600" height="516">
+  <rect width="600" height="516" fill="#11263a" />
+  <g transform="translate(20 33)">
+    <path d="M74 130 C154 48 172 78 204 202 S303 331 335 202 S410 52 486 130" fill="none" stroke="#061324" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M74 130 C154 48 172 78 204 202 S303 331 335 202 S410 52 486 130" fill="none" stroke="#456780" stroke-width="25" stroke-linecap="round" stroke-linejoin="round" />
+    <path id="cable" d="M74 130 C154 48 172 78 204 202 S303 331 335 202 S410 52 486 130" fill="none" stroke="#70e1c9" stroke-width="4" stroke-dasharray="8 6" />
+    <g transform="translate(57 0) scale(1)">
+      <rect x="-48" y="85" width="96" height="90" rx="10" fill="#70e1c9" />
+      <rect x="-40" y="94" width="80" height="64" rx="4" fill="#11263a" />
+      <rect x="-28" y="105" width="56" height="10" rx="2" fill="#54738b" />
+      <circle cx="-19" cy="110" r="3" fill="#70e1c9" />
+      <rect x="-28" y="121" width="56" height="10" rx="2" fill="#54738b" />
+      <circle cx="-19" cy="126" r="3" fill="#70e1c9" />
+      <rect x="-28" y="137" width="56" height="10" rx="2" fill="#54738b" />
+      <circle cx="-19" cy="142" r="3" fill="#70e1c9" />
+      <text x="0" y="58" class="" text-anchor="middle" style="font:600 19px system-ui;letter-spacing:normal;fill:rgb(255, 255, 255)">Home</text>
+      <text x="0" y="201" class="tag" text-anchor="middle" style="font:700 16px ui-monospace, monospace;letter-spacing:0.6px;fill:rgb(255, 255, 255)">Send</text>
+    </g>
+    <g transform="translate(503 0) scale(1)">
+      <rect x="-48" y="85" width="96" height="90" rx="10" fill="#ffcc68" />
+      <rect x="-40" y="94" width="80" height="64" rx="4" fill="#11263a" />
+      <rect x="-28" y="105" width="56" height="10" rx="2" fill="#54738b" />
+      <circle cx="-19" cy="110" r="3" fill="#ffcc68" />
+      <rect x="-28" y="121" width="56" height="10" rx="2" fill="#54738b" />
+      <circle cx="-19" cy="126" r="3" fill="#ffcc68" />
+      <rect x="-28" y="137" width="56" height="10" rx="2" fill="#54738b" />
+      <circle cx="-19" cy="142" r="3" fill="#ffcc68" />
+      <text x="0" y="58" class="" text-anchor="middle" style="font:600 19px system-ui;letter-spacing:normal;fill:rgb(255, 255, 255)">Host</text>
+      <text x="0" y="201" class="tag" text-anchor="middle" style="font:700 16px ui-monospace, monospace;letter-spacing:0.6px;fill:rgb(255, 255, 255)">Reply</text>
+    </g>
+    <text x="280" y="40" class="big" text-anchor="middle" style="font:700 30px Georgia;letter-spacing:normal;fill:rgb(255, 255, 255)">5,000 km</text>
+    <text x="280" y="66" class="tag" text-anchor="middle" style="font:700 16px ui-monospace, monospace;letter-spacing:0.6px;fill:rgb(255, 255, 255)">ONE WAY</text>
+    <g id="pulse" transform="translate(253.60977172851562 292.0969543457031)">
+      <circle cx="0" cy="0" r="24" fill="#ffd77955" />
+      <circle cx="0" cy="0" r="13" fill="#ffcc68" />
+      <circle cx="0" cy="0" r="6" fill="#fff8dc" />
+    </g>
+    <g transform="translate(56 349) scale(1)">
+      <rect x="-53" y="-23" width="106" height="54" rx="8" fill="#27475d" stroke="none" stroke-width="4" />
+      <text x="0" y="6" class="tag" text-anchor="middle" style="font:700 16px ui-monospace, monospace;letter-spacing:0.6px;fill:rgb(255, 255, 255)">Send</text>
+    </g>
+    <g transform="translate(168 349) scale(1)">
+      <rect x="-53" y="-23" width="106" height="54" rx="8" fill="#27475d" stroke="#ffcc68" stroke-width="4" />
+      <text x="0" y="6" class="tag" text-anchor="middle" style="font:700 16px ui-monospace, monospace;letter-spacing:0.6px;fill:rgb(255, 255, 255)">Travel</text>
+    </g>
+    <g transform="translate(280 349) scale(1)">
+      <rect x="-53" y="-23" width="106" height="54" rx="8" fill="#27475d" stroke="none" stroke-width="4" />
+      <text x="0" y="6" class="tag" text-anchor="middle" style="font:700 16px ui-monospace, monospace;letter-spacing:0.6px;fill:rgb(255, 255, 255)">Wait</text>
+    </g>
+    <g transform="translate(392 349) scale(1)">
+      <rect x="-53" y="-23" width="106" height="54" rx="8" fill="#27475d" stroke="none" stroke-width="4" />
+      <text x="0" y="6" class="tag" text-anchor="middle" style="font:700 16px ui-monospace, monospace;letter-spacing:0.6px;fill:rgb(255, 255, 255)">Reply</text>
+    </g>
+    <g transform="translate(504 349) scale(1)">
+      <rect x="-53" y="-23" width="106" height="54" rx="8" fill="#27475d" stroke="none" stroke-width="4" />
+      <text x="0" y="6" class="tag" text-anchor="middle" style="font:700 16px ui-monospace, monospace;letter-spacing:0.6px;fill:rgb(255, 255, 255)">Return</text>
+    </g>
+    <rect x="4" y="399" width="552" height="2" rx="0" fill="#557287" />
+    <text x="280" y="433" class="big" text-anchor="middle" style="font:700 30px Georgia;letter-spacing:normal;fill:rgb(255, 255, 255)">52.24 ms round trip</text>
+  </g>
+</svg>

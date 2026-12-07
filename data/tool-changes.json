@@ -44,6 +44,11 @@
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/apiarchaeology/commit/ca887a49c070df1937d742b59adbd7ed09a0d0f0"
   },
+  "applianceplate": {
+    "date": "2026-12-07",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/applianceplate/commit/a34fdd81e0bcc952d917d024bb72caa68e3987d7"
+  },
   "archive-shelf": {
     "date": "2026-12-06",
     "path": "archive-shelf/index.html",
@@ -337,9 +342,9 @@
     "url": "https://github.com/jsdyer/clamground/commit/0f1615ed9a552f395c962b283e555496d269ce4e"
   },
   "cloud-ledger": {
-    "date": "2026-12-06",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/cloud-ledger/commit/b8a3cabb9195708e54fa48bd0f772e1f8853d6a4"
+    "date": "2026-12-07",
+    "path": "scripts/stories.py",
+    "url": "https://github.com/jsdyer/cloud-ledger/commit/336ddfd4fb7174805c5adc649e7bade564ffa1d1"
   },
   "coalbelow": {
     "date": "2026-12-06",
@@ -598,8 +603,8 @@
   },
   "flightweather": {
     "date": "2026-12-07",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/flightweather/commit/caa6dd1c876e9c67ab99c89f7c9d588f8a12d32d"
+    "path": "scripts/refresh.py",
+    "url": "https://github.com/jsdyer/flightweather/commit/dc3fdaa9c0f18bc4a22d33a047d91d3416d0ce31"
   },
   "flybyfiles": {
     "date": "2026-12-06",
@@ -1362,6 +1367,11 @@
     "path": "web/index.html",
     "url": "https://github.com/jsdyer/radarscope/commit/3bc396666660d5153fddec2417e61d3332e93bda"
   },
+  "radioid": {
+    "date": "2026-12-07",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/radioid/commit/dbb2a845c67e4d884d695ea48c87183b8900ed52"
+  },
   "radonregions": {
     "date": "2026-12-07",
     "path": "scripts/profiles.py",
@@ -1717,7 +1727,7 @@
   "tariffbench": {
     "date": "2026-12-07",
     "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/tariffbench/commit/04510da5eeb9963e650e59247cde4d9743864177"
+    "url": "https://github.com/jsdyer/tariffbench/commit/97508ecc993e6e0e92fba97bb16bbea0139097cc"
   },
   "tariffxray": {
     "date": "2026-12-06",

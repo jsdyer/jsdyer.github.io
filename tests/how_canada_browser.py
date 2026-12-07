@@ -11,6 +11,15 @@ def check_lessons(browser, url):
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base)
         assert page.locator("article").count() >= 4
+        for card in page.locator("article img").all():
+            card.scroll_into_view_if_needed()
+            card.evaluate("img => img.decode()")
+            assert card.evaluate("""img => {
+                const box = img.getBoundingClientRect();
+                return Math.abs(box.height - box.width * img.naturalHeight / img.naturalWidth) < 2 &&
+                       box.right <= innerWidth && getComputedStyle(img).objectFit === 'contain';
+            }""")
+        assert page.locator('img[src*="/how-canada-works/previews/"]').count() == 9
         for name in ("applianceplate", "fibrefloor", "riversection", "marginlab"):
             page.goto(base + name + "/")
             page.wait_for_selector("#result strong")

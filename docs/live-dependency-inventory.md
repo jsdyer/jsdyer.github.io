@@ -26,6 +26,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | accessreceipt | - | - | Saved results and local imports |
 | airpair | - | Open-Meteo | Optional air quality |
 | apiarchaeology | - | - | Archived examples and local imports |
+| applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
 | arttimeline | - | Met, Art Institute of Chicago, Cleveland Museum of Art | Collection searches |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
 | atlanticdial | - | - | Saved station guide, playback excluded |

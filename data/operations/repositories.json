@@ -144,6 +144,12 @@
     ]
   },
   {
+    "repo": "jsdyer/applianceplate",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/arttimeline",
     "branch": "main",
     "workflows": [],
@@ -3906,6 +3912,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/radioid",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/radonregions",

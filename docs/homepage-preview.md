@@ -26,8 +26,8 @@ existing capture workflow and check its public `/nasa/data/index.json`.
 The browser requests a lazy image directly from a NASA host. The panel credits
 the supplied creator, links to the dated article and only previews images with
 recognized NASA, public domain or supported Creative Commons credits. Other
-entries open at NASA. A separate Earth portrait, when available, carries its own
-EPIC date and credit. Video players never load here. Review new credit formats
+entries open at NASA. Where available, a direct link opens the selected original
+image there. Never display a different image in its place. Video players never load here. Review new credit formats
 in `v2/assets/astronomy.js` before expanding the allowlist. Run the hub build
 and browser checks, then publish through the normal Pages workflow.
 
@@ -403,3 +403,15 @@ after checking every service, destination and qualification. Update the dated
 browser fixture too. Old dates disappear after Christmas, while the official
 link and editable arrival calculator remain available. The browser smoke suite
 checks the seasonal boundaries and gift tag printing.
+
+## How Canada Works covers
+
+The [experiment index](../topics/how-canada-works/index.html) uses the complete
+diagram from each lesson. After changing the default inputs or artwork, run
+`python scripts/build.py`, then `python scripts/render_lesson_previews.py`.
+Review the four SVGs under `assets/how-canada-works/previews/`. The second
+group uses individual diagrams from five related tools. To refresh them, build
+the corresponding sibling checkouts and run `python scripts/render_related_previews.py`.
+Both commands use Playwright Chromium. Rebuild and check the cards at desktop
+and phone widths before publishing. Keep the source aspect ratio and leave
+room for all labels. The wider social sharing images are separate.

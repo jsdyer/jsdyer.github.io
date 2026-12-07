@@ -1,4 +1,8 @@
 {
+  "applianceplate": {
+    "status": "live",
+    "reason": "Reads the existing Tariff Bench refrigeration catalogue on demand. Its monthly collection is monitored there. An explicitly dated local sample covers outages."
+  },
   "arttimeline": {
     "status": "curated",
     "reason": "Museum APIs search live. Introductory collections and Montréal selections require review of image rights and captions."
@@ -130,6 +134,10 @@
   "pwncheck-kanon": {
     "status": "live",
     "reason": "Pwned Passwords supplies a current hash range on demand. Matching runs locally."
+  },
+  "radioid": {
+    "status": "curated",
+    "reason": "Review certificate numbers, hardware versions, frequency rows and manufacturer cross-references before adding labels."
   },
   "radonregions": {
     "status": "edition",
