@@ -1,0 +1,4479 @@
+{
+  "dates": [
+    "2026-11-04",
+    "2026-12-02"
+  ],
+  "sources": [
+    {
+      "observedAt": "2026-11-08T21:15:35Z",
+      "evidence": "https://web.archive.org/web/20261108211535id_/https://www.canada.ca/content/dam/ircc/documents/json/data-ptime-en.json",
+      "sha256": "0b4317d7d3c02eedb24093a06a599812b48102bf47b2b5e77ab8a8f24a068a15"
+    },
+    {
+      "observedAt": "2026-12-03T15:51:30Z",
+      "evidence": "https://www.canada.ca/content/dam/ircc/documents/json/data-ptime-en.json",
+      "sha256": "86e5929be1dc4e0dbb372d3815c66790d891b154ce39e6f00a1bf290220e67de"
+    }
+  ],
+  "programs": {
+    "visitor-outside-canada": "Visitor visa",
+    "supervisa": "Super visa",
+    "study": "Study permit",
+    "work": "Work permit"
+  },
+  "units": "Visitor and super visas in days. Study and work permits in weeks. Null means no numbered estimate.",
+  "places": {
+    "AF": {
+      "name": "Afghanistan",
+      "values": {
+        "visitor-outside-canada": [
+          33,
+          29
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          3,
+          3
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AL": {
+      "name": "Albania",
+      "values": {
+        "visitor-outside-canada": [
+          46,
+          41
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "DZ": {
+      "name": "Algeria",
+      "values": {
+        "visitor-outside-canada": [
+          19,
+          15
+        ],
+        "supervisa": [
+          56,
+          48
+        ],
+        "study": [
+          8,
+          5
+        ],
+        "work": [
+          12,
+          9
+        ]
+      }
+    },
+    "AD": {
+      "name": "Andorra",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AO": {
+      "name": "Angola",
+      "values": {
+        "visitor-outside-canada": [
+          228,
+          366
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AI": {
+      "name": "Anguilla",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AG": {
+      "name": "Antigua and Barbuda",
+      "values": {
+        "visitor-outside-canada": [
+          20,
+          24
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AR": {
+      "name": "Argentina",
+      "values": {
+        "visitor-outside-canada": [
+          19,
+          13
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AM": {
+      "name": "Armenia",
+      "values": {
+        "visitor-outside-canada": [
+          28,
+          30
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AW": {
+      "name": "Aruba",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AU": {
+      "name": "Australia",
+      "values": {
+        "visitor-outside-canada": [
+          9,
+          9
+        ],
+        "supervisa": [
+          58,
+          65
+        ],
+        "study": [
+          3,
+          3
+        ],
+        "work": [
+          8,
+          7
+        ]
+      }
+    },
+    "AT": {
+      "name": "Austria",
+      "values": {
+        "visitor-outside-canada": [
+          38,
+          31
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AZ": {
+      "name": "Azerbaijan",
+      "values": {
+        "visitor-outside-canada": [
+          57,
+          56
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          7
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BS": {
+      "name": "Bahamas",
+      "values": {
+        "visitor-outside-canada": [
+          46,
+          36
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          3
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BH": {
+      "name": "Bahrain",
+      "values": {
+        "visitor-outside-canada": [
+          59,
+          51
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BD": {
+      "name": "Bangladesh",
+      "values": {
+        "visitor-outside-canada": [
+          31,
+          27
+        ],
+        "supervisa": [
+          53,
+          46
+        ],
+        "study": [
+          8,
+          4
+        ],
+        "work": [
+          33,
+          5
+        ]
+      }
+    },
+    "BB": {
+      "name": "Barbados",
+      "values": {
+        "visitor-outside-canada": [
+          14,
+          19
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BY": {
+      "name": "Belarus",
+      "values": {
+        "visitor-outside-canada": [
+          15,
+          19
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BE": {
+      "name": "Belgium",
+      "values": {
+        "visitor-outside-canada": [
+          36,
+          30
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          2
+        ],
+        "work": [
+          2,
+          3
+        ]
+      }
+    },
+    "BZ": {
+      "name": "Belize",
+      "values": {
+        "visitor-outside-canada": [
+          16,
+          17
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BJ": {
+      "name": "Benin",
+      "values": {
+        "visitor-outside-canada": [
+          91,
+          98
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          18,
+          20
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BM": {
+      "name": "Bermuda",
+      "values": {
+        "visitor-outside-canada": [
+          37,
+          48
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BT": {
+      "name": "Bhutan",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BO": {
+      "name": "Bolivia",
+      "values": {
+        "visitor-outside-canada": [
+          26,
+          27
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BQ": {
+      "name": "Bonaire",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BA": {
+      "name": "Bosnia and Herzegovina",
+      "values": {
+        "visitor-outside-canada": [
+          35,
+          35
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BW": {
+      "name": "Botswana",
+      "values": {
+        "visitor-outside-canada": [
+          479,
+          127
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BR": {
+      "name": "Brazil",
+      "values": {
+        "visitor-outside-canada": [
+          25,
+          20
+        ],
+        "supervisa": [
+          23,
+          20
+        ],
+        "study": [
+          3,
+          3
+        ],
+        "work": [
+          3,
+          3
+        ]
+      }
+    },
+    "IO": {
+      "name": "British Virgin Islands",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BN": {
+      "name": "Brunei",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BG": {
+      "name": "Bulgaria",
+      "values": {
+        "visitor-outside-canada": [
+          38,
+          34
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BF": {
+      "name": "Burkina Faso",
+      "values": {
+        "visitor-outside-canada": [
+          35,
+          31
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          5,
+          5
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MM": {
+      "name": "Burma (Myanmar)",
+      "values": {
+        "visitor-outside-canada": [
+          42,
+          41
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          7,
+          6
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "BI": {
+      "name": "Burundi",
+      "values": {
+        "visitor-outside-canada": [
+          88,
+          114
+        ],
+        "supervisa": [
+          66,
+          62
+        ],
+        "study": [
+          6,
+          8
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "KH": {
+      "name": "Cambodia",
+      "values": {
+        "visitor-outside-canada": [
+          42,
+          40
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          7,
+          7
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CM": {
+      "name": "Cameroon",
+      "values": {
+        "visitor-outside-canada": [
+          43,
+          43
+        ],
+        "supervisa": [
+          107,
+          90
+        ],
+        "study": [
+          9,
+          12
+        ],
+        "work": [
+          9,
+          13
+        ]
+      }
+    },
+    "CA": {
+      "name": "Canada",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          8,
+          5
+        ],
+        "work": [
+          16,
+          16
+        ]
+      }
+    },
+    "CV": {
+      "name": "Cabo Verde",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "KY": {
+      "name": "Cayman Islands",
+      "values": {
+        "visitor-outside-canada": [
+          44,
+          52
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CF": {
+      "name": "Central African Republic",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          120
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "TD": {
+      "name": "Chad",
+      "values": {
+        "visitor-outside-canada": [
+          112,
+          65
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CL": {
+      "name": "Chile",
+      "values": {
+        "visitor-outside-canada": [
+          18,
+          16
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          6
+        ],
+        "work": [
+          8,
+          8
+        ]
+      }
+    },
+    "CN": {
+      "name": "China (People’s Republic of)",
+      "values": {
+        "visitor-outside-canada": [
+          51,
+          43
+        ],
+        "supervisa": [
+          89,
+          79
+        ],
+        "study": [
+          12,
+          12
+        ],
+        "work": [
+          5,
+          6
+        ]
+      }
+    },
+    "CO": {
+      "name": "Colombia",
+      "values": {
+        "visitor-outside-canada": [
+          15,
+          14
+        ],
+        "supervisa": [
+          78,
+          122
+        ],
+        "study": [
+          6,
+          4
+        ],
+        "work": [
+          4,
+          4
+        ]
+      }
+    },
+    "KM": {
+      "name": "Comoros Island",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CR": {
+      "name": "Costa Rica",
+      "values": {
+        "visitor-outside-canada": [
+          20,
+          22
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CI": {
+      "name": "Côte d’Ivoire",
+      "values": {
+        "visitor-outside-canada": [
+          33,
+          69
+        ],
+        "supervisa": [
+          34,
+          26
+        ],
+        "study": [
+          8,
+          5
+        ],
+        "work": [
+          12,
+          10
+        ]
+      }
+    },
+    "HR": {
+      "name": "Croatia",
+      "values": {
+        "visitor-outside-canada": [
+          23,
+          26
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CU": {
+      "name": "Cuba",
+      "values": {
+        "visitor-outside-canada": [
+          22,
+          21
+        ],
+        "supervisa": [
+          57,
+          57
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CY": {
+      "name": "Cyprus",
+      "values": {
+        "visitor-outside-canada": [
+          36,
+          34
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CZ": {
+      "name": "Czech Republic",
+      "values": {
+        "visitor-outside-canada": [
+          42,
+          34
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CD": {
+      "name": "Democratic Republic of Congo (Kinshasa)",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "DK": {
+      "name": "Denmark",
+      "values": {
+        "visitor-outside-canada": [
+          56,
+          30
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "DJ": {
+      "name": "Djibouti",
+      "values": {
+        "visitor-outside-canada": [
+          113,
+          114
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "DM": {
+      "name": "Dominica",
+      "values": {
+        "visitor-outside-canada": [
+          15,
+          20
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "DO": {
+      "name": "Dominican Republic",
+      "values": {
+        "visitor-outside-canada": [
+          26,
+          27
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          7
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "EC": {
+      "name": "Ecuador",
+      "values": {
+        "visitor-outside-canada": [
+          26,
+          16
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          7
+        ],
+        "work": [
+          7,
+          8
+        ]
+      }
+    },
+    "EG": {
+      "name": "Egypt",
+      "values": {
+        "visitor-outside-canada": [
+          56,
+          47
+        ],
+        "supervisa": [
+          55,
+          57
+        ],
+        "study": [
+          8,
+          7
+        ],
+        "work": [
+          9,
+          6
+        ]
+      }
+    },
+    "SV": {
+      "name": "El Salvador",
+      "values": {
+        "visitor-outside-canada": [
+          24,
+          22
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "GQ": {
+      "name": "Equatorial Guinea",
+      "values": {
+        "visitor-outside-canada": [
+          115,
+          112
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ER": {
+      "name": "Eritrea",
+      "values": {
+        "visitor-outside-canada": [
+          137,
+          118
+        ],
+        "supervisa": [
+          261,
+          242
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "EE": {
+      "name": "Estonia",
+      "values": {
+        "visitor-outside-canada": [
+          15,
+          23
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ET": {
+      "name": "Ethiopia",
+      "values": {
+        "visitor-outside-canada": [
+          131,
+          111
+        ],
+        "supervisa": [
+          121,
+          23
+        ],
+        "study": [
+          5,
+          6
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "FJ": {
+      "name": "Fiji",
+      "values": {
+        "visitor-outside-canada": [
+          9,
+          9
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "FI": {
+      "name": "Finland",
+      "values": {
+        "visitor-outside-canada": [
+          18,
+          16
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "FR": {
+      "name": "France",
+      "values": {
+        "visitor-outside-canada": [
+          35,
+          27
+        ],
+        "supervisa": [
+          99,
+          99
+        ],
+        "study": [
+          3,
+          2
+        ],
+        "work": [
+          3,
+          2
+        ]
+      }
+    },
+    "GA": {
+      "name": "Gabon",
+      "values": {
+        "visitor-outside-canada": [
+          48,
+          40
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "GM": {
+      "name": "Gambia",
+      "values": {
+        "visitor-outside-canada": [
+          60,
+          68
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          5,
+          6
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "GE": {
+      "name": "Georgia",
+      "values": {
+        "visitor-outside-canada": [
+          83,
+          92
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "DE": {
+      "name": "Germany",
+      "values": {
+        "visitor-outside-canada": [
+          39,
+          31
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          5,
+          4
+        ],
+        "work": [
+          11,
+          8
+        ]
+      }
+    },
+    "GH": {
+      "name": "Ghana",
+      "values": {
+        "visitor-outside-canada": [
+          77,
+          98
+        ],
+        "supervisa": [
+          25,
+          21
+        ],
+        "study": [
+          14,
+          15
+        ],
+        "work": [
+          20,
+          24
+        ]
+      }
+    },
+    "GR": {
+      "name": "Greece",
+      "values": {
+        "visitor-outside-canada": [
+          41,
+          36
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "GD": {
+      "name": "Grenada",
+      "values": {
+        "visitor-outside-canada": [
+          18,
+          21
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "GT": {
+      "name": "Guatemala",
+      "values": {
+        "visitor-outside-canada": [
+          22,
+          21
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          1,
+          1
+        ]
+      }
+    },
+    "GN": {
+      "name": "Guinea",
+      "values": {
+        "visitor-outside-canada": [
+          71,
+          69
+        ],
+        "supervisa": [
+          null,
+          39
+        ],
+        "study": [
+          6,
+          3
+        ],
+        "work": [
+          null,
+          11
+        ]
+      }
+    },
+    "GW": {
+      "name": "Guinea-Bissau",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "GY": {
+      "name": "Guyana",
+      "values": {
+        "visitor-outside-canada": [
+          16,
+          21
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "HT": {
+      "name": "Haiti",
+      "values": {
+        "visitor-outside-canada": [
+          26,
+          25
+        ],
+        "supervisa": [
+          32,
+          30
+        ],
+        "study": [
+          5,
+          6
+        ],
+        "work": [
+          6,
+          7
+        ]
+      }
+    },
+    "VA": {
+      "name": "Holy See",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "HN": {
+      "name": "Honduras",
+      "values": {
+        "visitor-outside-canada": [
+          25,
+          23
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          1,
+          2
+        ]
+      }
+    },
+    "HK": {
+      "name": "Hong Kong SAR",
+      "values": {
+        "visitor-outside-canada": [
+          23,
+          22
+        ],
+        "supervisa": [
+          57,
+          34
+        ],
+        "study": [
+          6,
+          4
+        ],
+        "work": [
+          14,
+          14
+        ]
+      }
+    },
+    "HU": {
+      "name": "Hungary",
+      "values": {
+        "visitor-outside-canada": [
+          42,
+          31
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "IS": {
+      "name": "Iceland",
+      "values": {
+        "visitor-outside-canada": [
+          79,
+          46
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "IN": {
+      "name": "India",
+      "values": {
+        "visitor-outside-canada": [
+          32,
+          34
+        ],
+        "supervisa": [
+          85,
+          90
+        ],
+        "study": [
+          8,
+          7
+        ],
+        "work": [
+          10,
+          9
+        ]
+      }
+    },
+    "ID": {
+      "name": "Indonesia",
+      "values": {
+        "visitor-outside-canada": [
+          25,
+          21
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          5,
+          5
+        ],
+        "work": [
+          13,
+          10
+        ]
+      }
+    },
+    "IR": {
+      "name": "Iran",
+      "values": {
+        "visitor-outside-canada": [
+          76,
+          77
+        ],
+        "supervisa": [
+          231,
+          175
+        ],
+        "study": [
+          31,
+          29
+        ],
+        "work": [
+          57,
+          45
+        ]
+      }
+    },
+    "IQ": {
+      "name": "Iraq",
+      "values": {
+        "visitor-outside-canada": [
+          68,
+          49
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "IE": {
+      "name": "Ireland",
+      "values": {
+        "visitor-outside-canada": [
+          21,
+          22
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "IL": {
+      "name": "Israel",
+      "values": {
+        "visitor-outside-canada": [
+          30,
+          30
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          5,
+          null
+        ]
+      }
+    },
+    "IT": {
+      "name": "Italy",
+      "values": {
+        "visitor-outside-canada": [
+          41,
+          37
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          7
+        ],
+        "work": [
+          10,
+          11
+        ]
+      }
+    },
+    "JM": {
+      "name": "Jamaica",
+      "values": {
+        "visitor-outside-canada": [
+          41,
+          41
+        ],
+        "supervisa": [
+          46,
+          28
+        ],
+        "study": [
+          4,
+          4
+        ],
+        "work": [
+          7,
+          3
+        ]
+      }
+    },
+    "JP": {
+      "name": "Japan",
+      "values": {
+        "visitor-outside-canada": [
+          54,
+          43
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          3,
+          1
+        ],
+        "work": [
+          4,
+          6
+        ]
+      }
+    },
+    "JO": {
+      "name": "Jordan",
+      "values": {
+        "visitor-outside-canada": [
+          55,
+          47
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          8,
+          6
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "KZ": {
+      "name": "Kazakhstan",
+      "values": {
+        "visitor-outside-canada": [
+          25,
+          32
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          5,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "KE": {
+      "name": "Kenya",
+      "values": {
+        "visitor-outside-canada": [
+          121,
+          93
+        ],
+        "supervisa": [
+          154,
+          158
+        ],
+        "study": [
+          3,
+          6
+        ],
+        "work": [
+          6,
+          11
+        ]
+      }
+    },
+    "KI": {
+      "name": "Kiribati",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "XK": {
+      "name": "Kosovo",
+      "values": {
+        "visitor-outside-canada": [
+          45,
+          33
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "KW": {
+      "name": "Kuwait",
+      "values": {
+        "visitor-outside-canada": [
+          62,
+          55
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          7
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "KG": {
+      "name": "Kyrgyzstan",
+      "values": {
+        "visitor-outside-canada": [
+          14,
+          23
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          2,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "LA": {
+      "name": "Laos",
+      "values": {
+        "visitor-outside-canada": [
+          42,
+          42
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "LV": {
+      "name": "Latvia",
+      "values": {
+        "visitor-outside-canada": [
+          27,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "LB": {
+      "name": "Lebanon",
+      "values": {
+        "visitor-outside-canada": [
+          45,
+          30
+        ],
+        "supervisa": [
+          29,
+          61
+        ],
+        "study": [
+          6,
+          7
+        ],
+        "work": [
+          5,
+          6
+        ]
+      }
+    },
+    "LS": {
+      "name": "Lesotho",
+      "values": {
+        "visitor-outside-canada": [
+          84,
+          93
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "LR": {
+      "name": "Liberia",
+      "values": {
+        "visitor-outside-canada": [
+          105,
+          112
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          18,
+          19
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "LY": {
+      "name": "Libya",
+      "values": {
+        "visitor-outside-canada": [
+          32,
+          24
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          3,
+          3
+        ],
+        "work": [
+          2,
+          2
+        ]
+      }
+    },
+    "LI": {
+      "name": "Liechtenstein",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "LT": {
+      "name": "Lithuania",
+      "values": {
+        "visitor-outside-canada": [
+          22,
+          23
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "LU": {
+      "name": "Luxembourg",
+      "values": {
+        "visitor-outside-canada": [
+          37,
+          37
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MO": {
+      "name": "Macao SAR",
+      "values": {
+        "visitor-outside-canada": [
+          21,
+          19
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MK": {
+      "name": "Macedonia",
+      "values": {
+        "visitor-outside-canada": [
+          39,
+          32
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MG": {
+      "name": "Madagascar",
+      "values": {
+        "visitor-outside-canada": [
+          91,
+          114
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          16,
+          12
+        ],
+        "work": [
+          38,
+          30
+        ]
+      }
+    },
+    "MW": {
+      "name": "Malawi",
+      "values": {
+        "visitor-outside-canada": [
+          148,
+          281
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MY": {
+      "name": "Malaysia",
+      "values": {
+        "visitor-outside-canada": [
+          21,
+          21
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          7
+        ],
+        "work": [
+          9,
+          null
+        ]
+      }
+    },
+    "MV": {
+      "name": "Maldives",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ML": {
+      "name": "Mali",
+      "values": {
+        "visitor-outside-canada": [
+          65,
+          65
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          5,
+          6
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MT": {
+      "name": "Malta",
+      "values": {
+        "visitor-outside-canada": [
+          34,
+          37
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MH": {
+      "name": "Marshall Islands",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MQ": {
+      "name": "Martinique",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MR": {
+      "name": "Mauritania",
+      "values": {
+        "visitor-outside-canada": [
+          93,
+          98
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MU": {
+      "name": "Mauritius",
+      "values": {
+        "visitor-outside-canada": [
+          91,
+          78
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          11,
+          null
+        ],
+        "work": [
+          11,
+          11
+        ]
+      }
+    },
+    "MX": {
+      "name": "Mexico",
+      "values": {
+        "visitor-outside-canada": [
+          14,
+          15
+        ],
+        "supervisa": [
+          78,
+          83
+        ],
+        "study": [
+          2,
+          3
+        ],
+        "work": [
+          2,
+          2
+        ]
+      }
+    },
+    "FM": {
+      "name": "Micronesia (Federated States of)",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MD": {
+      "name": "Moldova",
+      "values": {
+        "visitor-outside-canada": [
+          47,
+          41
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MC": {
+      "name": "Monaco",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MN": {
+      "name": "Mongolia",
+      "values": {
+        "visitor-outside-canada": [
+          26,
+          24
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          3,
+          3
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ME": {
+      "name": "Montenegro",
+      "values": {
+        "visitor-outside-canada": [
+          36,
+          36
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "MA": {
+      "name": "Morocco",
+      "values": {
+        "visitor-outside-canada": [
+          27,
+          39
+        ],
+        "supervisa": [
+          22,
+          20
+        ],
+        "study": [
+          8,
+          9
+        ],
+        "work": [
+          8,
+          10
+        ]
+      }
+    },
+    "MZ": {
+      "name": "Mozambique",
+      "values": {
+        "visitor-outside-canada": [
+          389,
+          360
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "NA": {
+      "name": "Namibia",
+      "values": {
+        "visitor-outside-canada": [
+          228,
+          353
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "NR": {
+      "name": "Nauru",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "NP": {
+      "name": "Nepal",
+      "values": {
+        "visitor-outside-canada": [
+          42,
+          42
+        ],
+        "supervisa": [
+          57,
+          68
+        ],
+        "study": [
+          6,
+          7
+        ],
+        "work": [
+          10,
+          8
+        ]
+      }
+    },
+    "NL": {
+      "name": "Netherlands",
+      "values": {
+        "visitor-outside-canada": [
+          32,
+          26
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "NC": {
+      "name": "New Caledonia",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "NZ": {
+      "name": "New Zealand",
+      "values": {
+        "visitor-outside-canada": [
+          9,
+          9
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "NI": {
+      "name": "Nicaragua",
+      "values": {
+        "visitor-outside-canada": [
+          21,
+          21
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          8,
+          11
+        ]
+      }
+    },
+    "NE": {
+      "name": "Niger",
+      "values": {
+        "visitor-outside-canada": [
+          81,
+          69
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "NG": {
+      "name": "Nigeria",
+      "values": {
+        "visitor-outside-canada": [
+          103,
+          94
+        ],
+        "supervisa": [
+          33,
+          27
+        ],
+        "study": [
+          11,
+          11
+        ],
+        "work": [
+          10,
+          9
+        ]
+      }
+    },
+    "KP": {
+      "name": "North Korea",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "NO": {
+      "name": "Norway",
+      "values": {
+        "visitor-outside-canada": [
+          41,
+          17
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "OM": {
+      "name": "Oman",
+      "values": {
+        "visitor-outside-canada": [
+          58,
+          50
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          4
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "PK": {
+      "name": "Pakistan",
+      "values": {
+        "visitor-outside-canada": [
+          58,
+          43
+        ],
+        "supervisa": [
+          101,
+          126
+        ],
+        "study": [
+          5,
+          4
+        ],
+        "work": [
+          9,
+          10
+        ]
+      }
+    },
+    "PS": {
+      "name": "Palestine (Gaza)",
+      "values": {
+        "visitor-outside-canada": [
+          1,
+          1001
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "WB": {
+      "name": "Palestine (West Bank)",
+      "values": {
+        "visitor-outside-canada": [
+          1,
+          1001
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "PA": {
+      "name": "Panama",
+      "values": {
+        "visitor-outside-canada": [
+          27,
+          20
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "PG": {
+      "name": "Papua New Guinea",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "PY": {
+      "name": "Paraguay",
+      "values": {
+        "visitor-outside-canada": [
+          20,
+          20
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "PE": {
+      "name": "Peru",
+      "values": {
+        "visitor-outside-canada": [
+          27,
+          28
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          5,
+          5
+        ],
+        "work": [
+          6,
+          6
+        ]
+      }
+    },
+    "PH": {
+      "name": "Philippines",
+      "values": {
+        "visitor-outside-canada": [
+          24,
+          20
+        ],
+        "supervisa": [
+          109,
+          64
+        ],
+        "study": [
+          6,
+          6
+        ],
+        "work": [
+          9,
+          10
+        ]
+      }
+    },
+    "PL": {
+      "name": "Poland",
+      "values": {
+        "visitor-outside-canada": [
+          23,
+          26
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "PT": {
+      "name": "Portugal",
+      "values": {
+        "visitor-outside-canada": [
+          35,
+          29
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "PR": {
+      "name": "Puerto Rico",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "QA": {
+      "name": "Qatar",
+      "values": {
+        "visitor-outside-canada": [
+          59,
+          52
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          7
+        ],
+        "work": [
+          10,
+          14
+        ]
+      }
+    },
+    "CG": {
+      "name": "Republic of Congo (Brazzaville)",
+      "values": {
+        "visitor-outside-canada": [
+          35,
+          28
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          8,
+          6
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "KR": {
+      "name": "Republic of Korea",
+      "values": {
+        "visitor-outside-canada": [
+          56,
+          44
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          2,
+          1
+        ],
+        "work": [
+          21,
+          35
+        ]
+      }
+    },
+    "RO": {
+      "name": "Romania",
+      "values": {
+        "visitor-outside-canada": [
+          36,
+          29
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "RU": {
+      "name": "Russia",
+      "values": {
+        "visitor-outside-canada": [
+          35,
+          38
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          4
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "RW": {
+      "name": "Rwanda",
+      "values": {
+        "visitor-outside-canada": [
+          62,
+          71
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          13
+        ],
+        "work": [
+          10,
+          10
+        ]
+      }
+    },
+    "WS": {
+      "name": "Samoa",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SM": {
+      "name": "San Marino",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ST": {
+      "name": "Sao Tome and Principe",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SA": {
+      "name": "Saudi Arabia",
+      "values": {
+        "visitor-outside-canada": [
+          41,
+          36
+        ],
+        "supervisa": [
+          87,
+          null
+        ],
+        "study": [
+          4,
+          4
+        ],
+        "work": [
+          5,
+          4
+        ]
+      }
+    },
+    "SN": {
+      "name": "Senegal",
+      "values": {
+        "visitor-outside-canada": [
+          64,
+          68
+        ],
+        "supervisa": [
+          34,
+          25
+        ],
+        "study": [
+          7,
+          4
+        ],
+        "work": [
+          11,
+          11
+        ]
+      }
+    },
+    "RS": {
+      "name": "Serbia",
+      "values": {
+        "visitor-outside-canada": [
+          41,
+          33
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SC": {
+      "name": "Seychelles",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SL": {
+      "name": "Sierra Leone",
+      "values": {
+        "visitor-outside-canada": [
+          105,
+          113
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          18,
+          20
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SG": {
+      "name": "Singapore",
+      "values": {
+        "visitor-outside-canada": [
+          21,
+          23
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          10,
+          12
+        ],
+        "work": [
+          9,
+          9
+        ]
+      }
+    },
+    "SK": {
+      "name": "Slovakia",
+      "values": {
+        "visitor-outside-canada": [
+          25,
+          26
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SI": {
+      "name": "Slovenia",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SB": {
+      "name": "Solomon Islands",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SO": {
+      "name": "Somalia",
+      "values": {
+        "visitor-outside-canada": [
+          113,
+          34
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ZA": {
+      "name": "South Africa",
+      "values": {
+        "visitor-outside-canada": [
+          155,
+          110
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          18,
+          13
+        ],
+        "work": [
+          17,
+          7
+        ]
+      }
+    },
+    "SS": {
+      "name": "South Sudan",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ES": {
+      "name": "Spain",
+      "values": {
+        "visitor-outside-canada": [
+          34,
+          27
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          3,
+          2
+        ],
+        "work": [
+          2,
+          2
+        ]
+      }
+    },
+    "LK": {
+      "name": "Sri Lanka",
+      "values": {
+        "visitor-outside-canada": [
+          31,
+          25
+        ],
+        "supervisa": [
+          36,
+          25
+        ],
+        "study": [
+          8,
+          5
+        ],
+        "work": [
+          10,
+          8
+        ]
+      }
+    },
+    "KN": {
+      "name": "St. Kitts and Nevis",
+      "values": {
+        "visitor-outside-canada": [
+          25,
+          27
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "LC": {
+      "name": "St. Lucia",
+      "values": {
+        "visitor-outside-canada": [
+          18,
+          20
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "VC": {
+      "name": "St. Vincent and the Grenadines",
+      "values": {
+        "visitor-outside-canada": [
+          20,
+          19
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SD": {
+      "name": "Sudan",
+      "values": {
+        "visitor-outside-canada": [
+          70,
+          65
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SR": {
+      "name": "Suriname",
+      "values": {
+        "visitor-outside-canada": [
+          19,
+          27
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SZ": {
+      "name": "Eswatini",
+      "values": {
+        "visitor-outside-canada": [
+          139,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SE": {
+      "name": "Sweden",
+      "values": {
+        "visitor-outside-canada": [
+          49,
+          37
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "CH": {
+      "name": "Switzerland",
+      "values": {
+        "visitor-outside-canada": [
+          37,
+          28
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          3,
+          4
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "SY": {
+      "name": "Syria",
+      "values": {
+        "visitor-outside-canada": [
+          89,
+          32
+        ],
+        "supervisa": [
+          652,
+          227
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "PF": {
+      "name": "Tahiti",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "TW": {
+      "name": "Taiwan",
+      "values": {
+        "visitor-outside-canada": [
+          49,
+          41
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          5
+        ],
+        "work": [
+          4,
+          5
+        ]
+      }
+    },
+    "TJ": {
+      "name": "Tajikistan",
+      "values": {
+        "visitor-outside-canada": [
+          16,
+          38
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "TZ": {
+      "name": "Tanzania",
+      "values": {
+        "visitor-outside-canada": [
+          56,
+          68
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          7,
+          8
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "TH": {
+      "name": "Thailand",
+      "values": {
+        "visitor-outside-canada": [
+          40,
+          39
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          5,
+          6
+        ],
+        "work": [
+          12,
+          12
+        ]
+      }
+    },
+    "TL": {
+      "name": "Timor-Leste (Timor oriental)",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "TG": {
+      "name": "Togo",
+      "values": {
+        "visitor-outside-canada": [
+          106,
+          92
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          18,
+          19
+        ],
+        "work": [
+          19,
+          28
+        ]
+      }
+    },
+    "TO": {
+      "name": "Tonga",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "TT": {
+      "name": "Trinidad and Tobago",
+      "values": {
+        "visitor-outside-canada": [
+          18,
+          20
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          6,
+          null
+        ],
+        "work": [
+          3,
+          3
+        ]
+      }
+    },
+    "TN": {
+      "name": "Tunisia",
+      "values": {
+        "visitor-outside-canada": [
+          34,
+          27
+        ],
+        "supervisa": [
+          19,
+          61
+        ],
+        "study": [
+          4,
+          3
+        ],
+        "work": [
+          5,
+          5
+        ]
+      }
+    },
+    "TR": {
+      "name": "Türkiye",
+      "values": {
+        "visitor-outside-canada": [
+          56,
+          24
+        ],
+        "supervisa": [
+          75,
+          69
+        ],
+        "study": [
+          7,
+          5
+        ],
+        "work": [
+          11,
+          5
+        ]
+      }
+    },
+    "TM": {
+      "name": "Turkmenistan",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "TC": {
+      "name": "Turks and Caicos Islands",
+      "values": {
+        "visitor-outside-canada": [
+          39,
+          44
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "TV": {
+      "name": "Tuvalu",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "UG": {
+      "name": "Uganda",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "UA": {
+      "name": "Ukraine",
+      "values": {
+        "visitor-outside-canada": [
+          28,
+          27
+        ],
+        "supervisa": [
+          63,
+          null
+        ],
+        "study": [
+          6,
+          6
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "AE": {
+      "name": "United Arab Emirates",
+      "values": {
+        "visitor-outside-canada": [
+          53,
+          42
+        ],
+        "supervisa": [
+          50,
+          43
+        ],
+        "study": [
+          5,
+          5
+        ],
+        "work": [
+          8,
+          7
+        ]
+      }
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "values": {
+        "visitor-outside-canada": [
+          23,
+          21
+        ],
+        "supervisa": [
+          104,
+          92
+        ],
+        "study": [
+          4,
+          3
+        ],
+        "work": [
+          5,
+          7
+        ]
+      }
+    },
+    "US": {
+      "name": "United States of America",
+      "values": {
+        "visitor-outside-canada": [
+          18,
+          21
+        ],
+        "supervisa": [
+          75,
+          86
+        ],
+        "study": [
+          4,
+          4
+        ],
+        "work": [
+          3,
+          4
+        ]
+      }
+    },
+    "UY": {
+      "name": "Uruguay",
+      "values": {
+        "visitor-outside-canada": [
+          15,
+          13
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "VI": {
+      "name": "US Virgin Islands",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "UZ": {
+      "name": "Uzbekistan",
+      "values": {
+        "visitor-outside-canada": [
+          31,
+          36
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          4,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "VU": {
+      "name": "Vanuatu",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "VE": {
+      "name": "Venezuela",
+      "values": {
+        "visitor-outside-canada": [
+          28,
+          17
+        ],
+        "supervisa": [
+          null,
+          56
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "VN": {
+      "name": "Vietnam",
+      "values": {
+        "visitor-outside-canada": [
+          39,
+          25
+        ],
+        "supervisa": [
+          46,
+          45
+        ],
+        "study": [
+          5,
+          4
+        ],
+        "work": [
+          5,
+          3
+        ]
+      }
+    },
+    "YE": {
+      "name": "Yemen",
+      "values": {
+        "visitor-outside-canada": [
+          51,
+          50
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ZM": {
+      "name": "Zambia",
+      "values": {
+        "visitor-outside-canada": [
+          329,
+          320
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          12,
+          12
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "ZW": {
+      "name": "Zimbabwe",
+      "values": {
+        "visitor-outside-canada": [
+          224,
+          236
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          28,
+          35
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    },
+    "GL": {
+      "name": "Greenland",
+      "values": {
+        "visitor-outside-canada": [
+          null,
+          null
+        ],
+        "supervisa": [
+          null,
+          null
+        ],
+        "study": [
+          null,
+          null
+        ],
+        "work": [
+          null,
+          null
+        ]
+      }
+    }
+  }
+}

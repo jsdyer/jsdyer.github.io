@@ -40,5 +40,21 @@ def check_retro(browser, base):
         assert cards.count() == 0
         page.locator('#news-search button[type=reset]').click()
         assert cards.count() == total
+        check_processing_note(page, base)
     finally:
         page.context.close()
+
+
+def check_processing_note(page, base):
+    page.set_viewport_size({"width": 320, "height": 740})
+    page.goto(base + "/field-notes/ircc-processing-times-by-country/")
+    page.locator("#picker").wait_for()
+    assert page.locator("#place option").count() == 212
+    page.locator("#filter").fill("Bangladesh")
+    assert "28 weeks shorter" in page.locator("#editions").text_content()
+    assert "country=BD" in page.locator("#editions a").last.get_attribute("href")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#filter").fill("zzz-no-place")
+    assert page.locator("#comparison").is_hidden()
+    page.locator('button[data-code="PH"]').click()
+    assert "45 days shorter" in page.locator("#editions").text_content()

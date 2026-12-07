@@ -91,6 +91,15 @@ class FactPagesTest(unittest.TestCase):
             self.assertGreaterEqual(sum(row["id"] in selected for row in collections[slug]), 2)
             self.assertEqual(sum("prompt" in row for row in collections[slug]), 1)
 
+    def test_processing_comparison_reproduces_from_the_linked_editions(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, root / "facts/miners/processing-times.py"], check=True)
+        cards = json.loads((root / "facts/data/processing-times.json").read_text())
+        self.assertEqual(len(cards), 5)
+        for card in cards:
+            self.assertTrue(card["input"].endswith("/facts/inputs/processing-times-2026-12-02.json"))
+            self.assertTrue(card["evidence"][-1]["url"].endswith("/field-notes/ircc-processing-times-by-country/"))
+
     def test_threshold_examples_reproduce_from_reviewed_inputs(self):
         root = Path(__file__).resolve().parents[1]
         subprocess.run([sys.executable, root / "facts/miners/fees.py", "--check"], check=True)

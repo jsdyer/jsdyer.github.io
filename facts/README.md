@@ -169,3 +169,11 @@ the fields and assumptions in scripts/public_questions.py, add its calculation
 to assets/question-models.mjs and cover it in tests/question-models.test.mjs.
 Keep the answer and source links usable without scripting. Run scripts/build.py,
 the Node tests and tests/browser_smoke.py before publishing.
+
+### Canadian visa and permit estimates
+
+Run `python facts/miners/processing-times.py` to verify the saved two-edition comparison offline.
+To rebuild it, pass `--source /path/to/processinghistory` at commit
+`0c709057b5278853512669b153415280a84c10b4`. The extract records the source URLs,
+capture times and hashes. The quiz and Field Note compare only numbered pairs for
+each program. Each application location counts once regardless of application volume.

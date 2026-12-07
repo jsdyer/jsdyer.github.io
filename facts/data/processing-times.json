@@ -1,0 +1,197 @@
+[
+  {
+    "id": "ircc-india",
+    "topic": "Canadian visa and permit estimates",
+    "title": "Did every estimate for India move together?",
+    "fact": "For applications from India, both visa estimates rose while both permit estimates fell between November 4 and December 2, 2026.",
+    "method": "Compare the two published estimates for the same application location and program. These figures cannot predict the decision date for an individual application.",
+    "question": "Which two estimates for India fell by a week each?",
+    "options": [
+      "Visitor and super visas",
+      "Study and work permits",
+      "Visitor visas and work permits",
+      "Super visas and study permits"
+    ],
+    "answer": "Study and work permits",
+    "record": "https://coolcode.ca/processinghistory/?program=study&country=IN&baseline=2026-11-04",
+    "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
+    "publisher": "Immigration, Refugees and Citizenship Canada",
+    "snapshot": "IRCC editions dated November 4 and December 2, 2026. The live timeline can include newer estimates.",
+    "input": "https://coolcode.ca/facts/inputs/processing-times-2026-12-02.json",
+    "evidence": [
+      {
+        "label": "Visitor visa",
+        "value": "32 to 34 days"
+      },
+      {
+        "label": "Super visa",
+        "value": "85 to 90 days"
+      },
+      {
+        "label": "Study permit",
+        "value": "8 to 7 weeks"
+      },
+      {
+        "label": "Work permit",
+        "value": "10 to 9 weeks"
+      },
+      {
+        "label": "Compare all four programs",
+        "value": "Choose a place",
+        "url": "https://coolcode.ca/field-notes/ircc-processing-times-by-country/"
+      }
+    ]
+  },
+  {
+    "id": "ircc-visitor",
+    "topic": "Canadian visa and permit estimates",
+    "title": "Where did visitor visa estimates fall?",
+    "fact": "Visitor visa estimates fell in 95 of 168 comparable locations over four weeks ending December 2, 2026.",
+    "method": "Count each application location once if both editions give a number. Exclude missing estimates. A small office and a large one have equal weight, so these counts cannot tell us how many applicants waited longer.",
+    "question": "How many of the 168 comparable places had a shorter visitor visa estimate?",
+    "options": [
+      "15",
+      "58",
+      "95",
+      "168"
+    ],
+    "answer": "95",
+    "record": "https://coolcode.ca/processinghistory/?program=visitor-outside-canada&country=IN&baseline=2026-11-04",
+    "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
+    "publisher": "Immigration, Refugees and Citizenship Canada",
+    "snapshot": "IRCC editions dated November 4 and December 2, 2026. The live timeline can include newer estimates.",
+    "input": "https://coolcode.ca/facts/inputs/processing-times-2026-12-02.json",
+    "evidence": [
+      {
+        "label": "Shorter",
+        "value": "95 places"
+      },
+      {
+        "label": "Unchanged",
+        "value": "15 places"
+      },
+      {
+        "label": "Longer",
+        "value": "58 places"
+      },
+      {
+        "label": "Compare all four programs",
+        "value": "Choose a place",
+        "url": "https://coolcode.ca/field-notes/ircc-processing-times-by-country/"
+      }
+    ]
+  },
+  {
+    "id": "ircc-study",
+    "topic": "Canadian visa and permit estimates",
+    "title": "An even split for study permits",
+    "fact": "Study permit estimates rose in 29 places and fell in exactly as many between November 4 and December 2, 2026.",
+    "method": "Count each application location once if both editions give a number. Exclude missing estimates. A small office and a large one have equal weight, so these counts cannot tell us how many applicants waited longer.",
+    "question": "Of 79 comparable places, how many had an unchanged study permit estimate?",
+    "options": [
+      "21",
+      "29",
+      "50",
+      "58"
+    ],
+    "answer": "21",
+    "record": "https://coolcode.ca/processinghistory/?program=study&country=PH&baseline=2026-11-04",
+    "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
+    "publisher": "Immigration, Refugees and Citizenship Canada",
+    "snapshot": "IRCC editions dated November 4 and December 2, 2026. The live timeline can include newer estimates.",
+    "input": "https://coolcode.ca/facts/inputs/processing-times-2026-12-02.json",
+    "evidence": [
+      {
+        "label": "Shorter",
+        "value": "29 places"
+      },
+      {
+        "label": "Unchanged",
+        "value": "21 places"
+      },
+      {
+        "label": "Longer",
+        "value": "29 places"
+      },
+      {
+        "label": "Compare all four programs",
+        "value": "Choose a place",
+        "url": "https://coolcode.ca/field-notes/ircc-processing-times-by-country/"
+      }
+    ]
+  },
+  {
+    "id": "ircc-philippines",
+    "topic": "Canadian visa and permit estimates",
+    "title": "Which estimate fell by 45 days in the Philippines?",
+    "fact": "The super visa estimate for the Philippines fell from 109 to 64 days over four weeks. The study permit estimate held at six weeks.",
+    "method": "Compare the two published estimates for the same application location and program. These figures cannot predict the decision date for an individual application.",
+    "question": "Which estimate for the Philippines went from 109 to 64 days?",
+    "options": [
+      "Work permit",
+      "Study permit",
+      "Visitor visa",
+      "Super visa"
+    ],
+    "answer": "Super visa",
+    "record": "https://coolcode.ca/processinghistory/?program=supervisa&country=PH&baseline=2026-11-04",
+    "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
+    "publisher": "Immigration, Refugees and Citizenship Canada",
+    "snapshot": "IRCC editions dated November 4 and December 2, 2026. The live timeline can include newer estimates.",
+    "input": "https://coolcode.ca/facts/inputs/processing-times-2026-12-02.json",
+    "evidence": [
+      {
+        "label": "November 4",
+        "value": "109 days"
+      },
+      {
+        "label": "December 2",
+        "value": "64 days"
+      },
+      {
+        "label": "Study permit in both editions",
+        "value": "6 weeks"
+      },
+      {
+        "label": "Compare all four programs",
+        "value": "Choose a place",
+        "url": "https://coolcode.ca/field-notes/ircc-processing-times-by-country/"
+      }
+    ]
+  },
+  {
+    "id": "ircc-bangladesh",
+    "topic": "Canadian visa and permit estimates",
+    "title": "How far can a work permit estimate move in four weeks?",
+    "fact": "For Bangladesh, the work permit estimate fell from 33 weeks to five between November 4 and December 2, 2026.",
+    "method": "Compare the two published estimates for the same application location and program. These figures cannot predict the decision date for an individual application. The figures alone do not explain the change.",
+    "question": "How much did the published work permit estimate for Bangladesh fall?",
+    "options": [
+      "5 weeks",
+      "28 weeks",
+      "33 weeks",
+      "38 weeks"
+    ],
+    "answer": "28 weeks",
+    "record": "https://coolcode.ca/processinghistory/?program=work&country=BD&baseline=2026-11-04",
+    "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/check-processing-times.html",
+    "publisher": "Immigration, Refugees and Citizenship Canada",
+    "snapshot": "IRCC editions dated November 4 and December 2, 2026. The live timeline can include newer estimates.",
+    "input": "https://coolcode.ca/facts/inputs/processing-times-2026-12-02.json",
+    "evidence": [
+      {
+        "label": "November 4",
+        "value": "33 weeks"
+      },
+      {
+        "label": "December 2",
+        "value": "5 weeks"
+      },
+      {
+        "label": "Compare all four programs",
+        "value": "Choose a place",
+        "url": "https://coolcode.ca/field-notes/ircc-processing-times-by-country/"
+      }
+    ]
+  }
+]

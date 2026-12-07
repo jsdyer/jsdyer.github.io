@@ -1075,6 +1075,8 @@
       },
       {
         "tool": "processinghistory",
+        "field_note": {"slug": "ircc-processing-times-by-country", "label": "Compare four estimates for any of 212 application locations"},
+        "fact": "ircc-india",
         "label": "How have Canadian visa and permit estimates changed for applicants in India?",
         "help": "Compare visitor, study and work estimates for the same application country. Check the observation date and units before opening the official IRCC tool.",
         "record": "in"
