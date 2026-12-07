@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlaceFile · CoolCode.ca</title>
+<meta name="description" content="Look up a Canadian community, compare its census profile and follow local links into broadband coverage, housing, inspections and public records.">
+<link rel="canonical" href="https://coolcode.ca/places/"><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/desk.css"><link rel="stylesheet" href="/assets/records.css">
+<script type="module" src="./places.mjs"></script></head>
+<body class="places"><header><div class="bar"><a class="brand" href="/">CoolCode.ca</a><nav aria-label="Site"><a href="/census-lens/">Census Lens</a><a href="/sources/">SourceWatch</a><a href="/#directory">All tools</a></nav></div></header>
+<main><p class="eyebrow">Canadian communities / 2021 Census</p><h1>PlaceFile</h1>
+<p class="intro">Start with a place. Choose its census geography, compare the numbers and follow the records that cover it.</p>
+<div class="controls">
+<label>Community, province code or census ID<input id="query" type="search" autocomplete="off" placeholder="Try Langley or Halifax"></label>
+<label>Choose the geography<select id="place" disabled></select></label></div>
+<div class="actions" id="examples"></div>
+<p id="status" role="status">Loading the Census Lens edition…</p>
+<noscript>Enable JavaScript for the comparison, or visit <a href="/census-lens/">Census Lens</a>.</noscript>
+<div id="file" hidden>
+<div class="spread"><section class="profile"><p id="level" class="eyebrow"></p><h2 id="name"></h2>
+<div id="facts"></div><p id="quality"></p>
+<a id="original">Statistics Canada profile ↗</a> · <a id="share">Link to this place</a></section>
+<section><h2>Follow the records</h2><div id="links"></div></section></div>
+<section class="compare"><h2>How does it compare?</h2><label>Compare with<select id="other"></select></label>
+<p>Each line compares one measure on its own scale. The circle marks your selection and the diamond marks the comparison. Missing figures stay blank.</p>
+<div id="rulers"></div><a id="census">See both profiles and quality notes in Census Lens →</a></section></div>
+<details><summary>Coverage and matching</summary><p>This page reads the same <a href="/census-lens/data/edition.json">Statistics Canada edition</a> as Census Lens. Census subdivisions can include cities, districts and other municipal equivalents. Metro areas cover wider regions. Published counts may be rounded or suppressed. Check profile flags before comparing.</p>
+<p>Broadband links use a unique matching place name and province in the <a href="/broadbandatlas/data/places.json">coverage gazetteer</a>. That point can serve several municipalities. Selected regional links are labelled separately. Missing links indicate gaps in this guide. Search text stays in your browser. Shared links use census identifiers.</p></details>
+<footer><a href="/datasets/">Datasets</a><a href="https://github.com/jsdyer/jsdyer.github.io/tree/main/places">Source code</a><a href="/report/">Report an issue</a></footer></main></body></html>

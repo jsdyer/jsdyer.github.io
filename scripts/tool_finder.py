@@ -232,13 +232,15 @@ def write_index(stage, root, tools):
             contexts[curiosity.href(slug)].append(exhibit.tool)
     for card in read(data / "visual-gallery.json", {}).get("cards", []):
         add(card["href"], card["title"], card["project"], card["action"], card["description"], kind="gallery")
-    for path, title in (("about", "About CoolCode"), ("facts", "Facts and quizzes"),
+    for path, title in (("places", "PlaceFile"), ("sources", "SourceWatch"), ("about", "About CoolCode"), ("facts", "Facts and quizzes"),
                         ("facts/questions", "Questions worth asking"), ("facts/try", "Curiosity Cabinet"), ("connections", "Connections"),
                         ("field-notes", "Field Notes"), ("ask", "Ask the Record"),
                         ("topics/how-canada-works", "How Canada Works"),
                         ("topics/interactive-canada", "Interactive Canada"), ("results", "Common questions")):
         if (stage / path / "index.html").is_file():
-            add("/" + path + "/", title, "CoolCode", kind=section_kind(path + "/"))
+            aliases = {"places": ["place file", "look up a place", "community profile", "city census"],
+                       "sources": ["source watch", "collection status", "data freshness", "source dates"]}
+            add("/" + path + "/", title, "CoolCode", aliases=aliases.get(path, ()), kind=section_kind(path + "/"))
             if path == "about":
                 add("/about/#counting", "What counts as a CoolCode pageview?", "About CoolCode",
                     aliases=["what counts as a pageview", "page views", "visitor statistics"], kind="site")

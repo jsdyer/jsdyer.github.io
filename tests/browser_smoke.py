@@ -55,6 +55,7 @@ from home_selected_browser import check_selected_exhibits
 from home_source_browser import check_home_sources
 from quick_lookups_browser import check_quick_lookups
 from report_browser import check_report
+from records_browser import check_records
 from owner_browser import check_owner_session
 from tool_commitments_browser import check_tool_commitments, check_page_views
 from packet_detour_starlink_browser import check_starlink
@@ -389,6 +390,7 @@ def main():
             check_quick_lookups(browser, url)
             print("Starting check_outcomes", flush=True)
             check_outcomes(browser, url, screenshots)
+            check_records(browser, url)
             check_report(browser, url)
             check_owner_session(browser)
             check_picker(browser, url)

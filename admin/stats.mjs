@@ -1,3 +1,4 @@
+import {catalogueLink} from './tool-link.mjs';
 import {ownerFetch} from './session.mjs';
 import { dailyTraffic, genreUsage, repoFromSource, gitTraffic } from "./interest.mjs";
 import { publicIssues } from "./public-issues.mjs";
@@ -68,20 +69,8 @@ function table(caption, columns, records) {
   return wrap;
 }
 
-// Only the local catalogue supplies destinations. Historical IDs and imported
-// CSV values must never become arbitrary URLs in the signed-in dashboard.
 function toolLink(tools, id) {
-  const tool = tools.get(id);
-  if (!tool) return id;
-  const path = tool.url ?? "/" + id + "/";
-  if (!/^\/[a-z0-9]+(?:-[a-z0-9]+)*\/$/.test(path)) return tool.title;
-  const link = el("a", tool.title);
-  link.href = path;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.referrerPolicy = "no-referrer";
-  link.title = "Open " + tool.title + " in a new tab";
-  return link;
+  return catalogueLink(tools.get(id), id);
 }
 
 function searchConsole(parent, catalog, tools) {
@@ -545,7 +534,7 @@ function renderExperiments(target, rows, cards, tools) {
   }
 }
 
-export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}) {
+export function initializeStats(catalog, session, initialMetrics, unlisted = [], notify = () => {}, refreshNames = () => {}) {
   const root = document.getElementById("statistics");
   root.replaceChildren(el("h2", "Statistics and issue reports"));
   const tools = new Map([...catalog.filter(t => t.access === "browser"), ...unlisted].map(t => [t.id, t]));
@@ -609,8 +598,10 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
     notice.textContent = "Loading private reports…";
     results.replaceChildren();
     try {
-      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied), getReports(session)]);
+      const [metrics, reports] = await Promise.all([savedMetrics || getMetrics(session, applied), getReports(session), savedMetrics ? null : refreshNames()]);
       if (serial !== request || session.signal.aborted) return;
+      tools.clear();
+      for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
       const traffic = section(results, "Pageviews");
       showWindow(traffic, metrics, () => {
         period.value = "1";

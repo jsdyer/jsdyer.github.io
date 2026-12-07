@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = ('install', 'field-note', 'topic', 'connection', 'fact', 'interactive', 'gallery', 'record', 'ask')
 SECTIONS = {'field-notes':'field-note', 'topics':'topic', 'facts':'fact', 'connections':'connection',
-            'datasets':'record', 'results':'ask', 'ask':'ask', 'directory':'topic'}
+            'places':'connection', 'sources':'record', 'datasets':'record', 'results':'ask', 'ask':'ask', 'directory':'topic'}
 
 def group_icon(kind):
     return '/assets/result-icons/' + kind + '.svg' if kind in GROUPS else '/favicon.svg'

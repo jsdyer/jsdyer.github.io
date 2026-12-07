@@ -1,3 +1,4 @@
+import {catalogueLink} from './tool-link.mjs';
 import {ownerFetch} from './session.mjs';
 import {elapsed} from './report-time.mjs';
 const reportUrl = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/collector-outcomes.json';
@@ -86,10 +87,17 @@ function addFederalReceipt(output, row) {
   output.append(evidence);
 }
 
-export function renderOutcome(row) {
+export function renderOutcome(row, catalog=[]) {
   const tr=node('tr');
   const tool=node('th'); tool.scope='row';
-  tool.append(node('span',row.titles.join(' / ') || row.repo.split('/')[1]), node('p',row.repo));
+  const names=node('span');
+  const matches=catalog.filter(t=>t.access==='browser' && t.source?.split('/').slice(0,5).join('/')==='https://github.com/'+row.repo);
+  (row.titles.length ? row.titles : [row.repo.split('/')[1]]).forEach((title,i)=>{
+    if(i) names.append(' / ');
+    const entry=matches.find(t=>t.title===title) || (matches.length===1 && row.titles.length<=1 ? matches[0] : null);
+    names.append(catalogueLink(entry,title));
+  });
+  tool.append(names,node('p',row.repo));
   const execution=node('td');
   execution.append(link(row.workflow,workflowURL(row)));
   if (row.execution.state && row.execution.state !== 'active') execution.append(node('p', 'Workflow ' + readable(row.execution.state)));
@@ -277,7 +285,7 @@ export async function loadOutcomeReport(session, signal, fetcher=fetch) {
   return validateReport(await response.json());
 }
 
-export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{}) {
+export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=[],refreshNames=()=>{}) {
   // Use the session only for fixed GitHub API URLs, including public-report reads.
   const sessionSignal=session.signal;
   const panel=document.getElementById('outcomes-panel'), root=document.getElementById('outcomes-body');
@@ -320,14 +328,14 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{}) {
       if(!rows.length){content.append(node('p','No workflows match this filter.'));return;}
       const table=node('table');table.tabIndex=0;table.setAttribute('aria-label','Workflow and published-output comparison');table.append(node('caption',rows.length+(rows.length===1?' workflow':' workflows')+' · Results observed at the report time'));
       const head=node('thead'),headers=node('tr');for(const text of ['Tool','Result','Workflow execution','Published output evidence']){const th=node('th',text);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
-      const body=node('tbody');for(const row of rows)body.append(renderOutcome(row));table.append(body);content.append(table);
+      const body=node('tbody');for(const row of rows)body.append(renderOutcome(row,catalog));table.append(body);content.append(table);
     }
     async function load() {
       request?.abort();request=new AbortController();
       const signal=AbortSignal.any([request.signal,sessionSignal,AbortSignal.timeout(20000)]);
       refresh.disabled=true;status.textContent='Loading the latest saved outcome report…';
       try {
-        const next=await loadOutcomeReport(session,signal);if(signal.aborted)return;report=next;notify(report);
+        const [next]=await Promise.all([loadOutcomeReport(session,signal),refreshNames()]);if(signal.aborted)return;report=next;notify(report);
         Array.from(filter.options).forEach((o,i)=>{o.textContent=labels[i]+' ('+matchingOutcomes(report.rows,o.value,'').length+')';});
         if(downloadUrl)URL.revokeObjectURL(downloadUrl);
         downloadUrl=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));

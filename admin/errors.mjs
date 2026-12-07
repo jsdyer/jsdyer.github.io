@@ -1,3 +1,4 @@
+import {catalogueLink} from './tool-link.mjs';
 import {privateRequest} from './stats.mjs';
 
 const el = id => document.getElementById(id);
@@ -34,7 +35,9 @@ export function validateErrors(data, days) {
 function failure(row, title) {
   const card = node('article', undefined, 'error-row');
   const description = node('div');
-  description.append(node('h4', title), node('code', row.route),
+  const heading=node('h4');
+  heading.append(title);
+  description.append(heading, node('code', row.route),
     node('p', 'HTTP ' + row.status + ' · ' + number(row.count) + (row.count === 1 ? ' failure' : ' failures')),
     node('code', row.code));
   const dates = node('dl');
@@ -82,12 +85,12 @@ function testHistory(rows) {
   }
 }
 
-export function initializeErrors(session, catalog, samples, notify=()=>{}) {
+export function initializeErrors(session, catalog, samples, notify=()=>{}, refreshNames=()=>{}) {
   const panel = el('errors-panel'), days = el('errors-days'), button = el('errors-refresh');
   const status = el('errors-status'), filters = el('errors-filters'), find = el('errors-find');
   const show = el('errors-show'), count = el('errors-count'), list = el('errors-list');
-  const titles = new Map(catalog.map(tool => [tool.id,tool.title]));
-  const title = row => row.route==='/api/newspapers/search' ? 'Headline Vault and Old News Oddities' : titles.get(row.route.split('/')[2]) || 'Worker route';
+  const entry = row => row.route==='/api/newspapers/search' ? null : catalog.find(t=>t.access==='browser' && t.id===row.route.split('/')[2]);
+  const title = row => row.route==='/api/newspapers/search' ? 'Headline Vault and Old News Oddities' : entry(row)?.title || 'Worker route';
   const tests=el('errors-tests');
   const controls=node('details'), run=node('button','Run and record a 502 test'), result=node('p');
   result.setAttribute('role','status');
@@ -116,7 +119,7 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}) {
       [title(row),row.route,row.status,row.code].join(' ').toLowerCase().includes(query));
     count.textContent = matches.length ? 'Showing ' + number(matches.length) + ' of ' + number(rows.length) +
       (rows.length === 1 ? ' group' : ' groups') + ', latest failure first.' : 'No groups match these filters.';
-    list.replaceChildren(...matches.map(row => failure(row,title(row))));
+    list.replaceChildren(...matches.map(row => failure(row,catalogueLink(entry(row),title(row)))));
   }
   async function load() {
     if (button.disabled || session.signal.aborted) return;
@@ -128,7 +131,8 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}) {
     count.textContent = '';
     list.replaceChildren();
     try {
-      const data = validateErrors(await privateRequest('/admin/errors?days=' + days.value,session), Number(days.value));
+      const [payload] = await Promise.all([privateRequest('/admin/errors?days=' + days.value,session),refreshNames()]);
+      const data = validateErrors(payload, Number(days.value));
       if (session.signal.aborted) return;
       rows = data.rows;
       testHistory(data.tests || []);

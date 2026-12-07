@@ -8,7 +8,7 @@ import re
 from xml.etree import ElementTree
 
 
-EDITORIAL = ("about", "directory", "field-notes", "topics", "datasets", "results")
+EDITORIAL = ("places", "sources", "about", "directory", "field-notes", "topics", "datasets", "results")
 COUNT_SECTIONS = (*EDITORIAL, "facts", "ask")
 # Both tools promise to avoid background measurement. Keep their exceptions
 # independent of navigation preferences in tool-layout.json.
@@ -226,7 +226,7 @@ def write_finder(stage, root, tools, home_sections):
                          .replace("/*HIGHLIGHTS*/[]", json.dumps(highlights, ensure_ascii=False, separators=(",", ":")))
                          .replace("/*HINTS*/{}", json.dumps(hints, ensure_ascii=False, separators=(",", ":"))))
     names.update({section: "Explore" for section in sorted(home_sections)})
-    names.update({"about": "About", "directory": "Community directory", "field-notes": "Field Notes",
+    names.update({"places": "PlaceFile", "sources": "SourceWatch", "about": "About", "directory": "Community directory", "field-notes": "Field Notes",
                   "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",
                   "ask": "Ask", "connections": "Connections", "updates": "Updates",
                   "v1": "Classic directory", "news": "Site News"})

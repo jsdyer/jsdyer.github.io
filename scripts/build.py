@@ -38,7 +38,7 @@ RESULT_SEGMENT = r"[a-z0-9]+(?:(?:-+|\.)[a-z0-9]+)*"
 RESULT_PATH = rf"(?:{RESULT_SEGMENT}/)*{RESULT_SEGMENT}(?:/|\.html)"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
-PUBLIC_PATHS = {"rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
+PUBLIC_PATHS = {"places", "sources", "rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
 RESERVED = PUBLIC_PATHS | {"connections", "v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
@@ -502,6 +502,24 @@ def render(categories, tools, template, *, featured=None, root=ROOT):
     return template
 
 
+def source_registry(tools):
+    """Reuse reviewed public evidence fields. Private monitoring stays in admin."""
+    records = []
+    for tool in tools:
+        info = tool.get("data_info", {})
+        if tool["access"] != "browser" or not info.get("probes"):
+            continue
+        probes = []
+        for probe in info["probes"]:
+            require(probe["url"].startswith("https://coolcode.ca/"), "Unexpected evidence origin")
+            fields = {k: probe[k] for k in ("label", "url", "value", "end_value", "count", "notice", "unavailable") if k in probe}
+            fields["unit"] = probe.get("count_at", {}).get("unit", "")
+            probes.append(fields)
+        records.append(dict(id=tool["id"], title=tool["title"], url=tool["url"],
+                            detail=info.get("detail", ""), probes=probes))
+    return sorted(records, key=lambda row: row["title"].casefold())
+
+
 def render_datasets(template, tools):
     entries = []
     for tool in sorted((t for t in tools if "dataset" in t), key=lambda t: t["dataset"]["title"]):
@@ -645,7 +663,7 @@ def write_search_files(stage, tools, gallery=None):
                       if t["access"] == "browser" and t["hosting"] in {"local", "project"}}
     if (stage / "about/index.html").is_file():
         routes.add("/about/")
-    for section in ("v1", "ask", "datasets", "directory", "results", "updates"):
+    for section in ("places", "sources", "v1", "ask", "datasets", "directory", "results", "updates"):
         if (stage / section / "index.html").is_file():
             routes.add(f"/{section}/")
     for tool in tools:
@@ -756,6 +774,8 @@ def build(root=ROOT):
         (stage / "admin/activity-tools.json").write_text(json.dumps(activity_tools, ensure_ascii=False), encoding="utf-8")
         shutil.copyfile(root / "data/featured.json", stage / "admin/featured.json")
         version_admin(stage / "admin")
+        if (stage / "sources/index.html").exists():
+            (stage / "sources/registry.json").write_text(json.dumps(source_registry(tools), ensure_ascii=False), encoding="utf-8")
         (stage / "datasets").mkdir()
         dataset_template = (root / "templates/datasets.html").read_text(encoding="utf-8")
         (stage / "datasets/index.html").write_text(render_datasets(dataset_template, tools), encoding="utf-8")

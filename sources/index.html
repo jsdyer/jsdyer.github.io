@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SourceWatch · CoolCode.ca</title>
+<meta name="description" content="Check Canadian data editions, coverage dates and CoolCode collection results. Follow each date back to the public evidence behind it.">
+<link rel="canonical" href="https://coolcode.ca/sources/"><link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/desk.css"><link rel="stylesheet" href="/assets/records.css">
+<script type="module" src="./sources.mjs"></script></head>
+<body class="sources"><header><div class="bar"><a class="brand" href="/">CoolCode.ca</a><nav aria-label="Site"><a href="/updates/">Updates</a><a href="/datasets/">Datasets</a><a href="/places/">PlaceFile</a></nav></div></header>
+<main><p class="eyebrow">Public data / Collection history</p><h1>SourceWatch</h1>
+<p class="intro">When did the data change? A check today can still point to a report from last quarter. Follow each date to its evidence.</p>
+<section class="monitor"><h2>How are collections running?</h2>
+<p>Start with saved catalogue dates below. To see which CoolCode jobs need attention, load the latest public report from GitHub. This sends a request to GitHub without your search terms.</p>
+<button id="load" disabled>Load collection results</button> <a href="https://github.com/jsdyer/jsdyer.github.io/blob/collector-outcomes-log/collector-outcomes.json">Public report ↗</a>
+<p id="checked" role="status">Collection results have not been loaded.</p><div id="totals" class="actions"></div></section>
+<div class="controls"><label>Tool, source or subject<input type="search" id="query" placeholder="Try Same Flight, Surrey or census"></label>
+<label>Show<select id="filter"><option value="">All listed tools</option><option value="notes">Catalogue notices</option></select></label></div>
+<p id="status" role="status">Loading saved dates…</p><noscript>Enable JavaScript to filter dates, or open <a href="/updates/">Updates</a>.</noscript>
+<div id="records"></div><button id="more" hidden>Show more tools</button>
+<details><summary>How to read the checks</summary><p>Dates and counts come from the <a href="./registry.json">published catalogue snapshot</a>. Its coverage is limited to browser tools with configured evidence fields. Values can describe a retrieval, an edition or the last event in the data. Counts have different units. Follow a tool for its methodology and publisher.</p>
+<p>The optional report describes CoolCode collection jobs. A failed job can reflect our code, access, scheduling or a publisher change. A successful check cannot rule out missing years or a changed definition. Some projects have multiple jobs. Static references may have none. For older reports see the <a href="https://github.com/jsdyer/jsdyer.github.io/commits/collector-outcomes-log/collector-outcomes.json">report history</a>.</p></details>
+<footer><a href="/datasets/">Datasets</a><a href="https://github.com/jsdyer/jsdyer.github.io/tree/main/sources">Source code</a><a href="/report/">Report an issue</a></footer></main></body></html>

@@ -39,7 +39,7 @@ def check_outcomes(browser, base, screenshots):
           root.hidden=false;
           const session={signal:new AbortController().signal,token:'browser-fixture-token'};
           const overview=initializeOverview(session);
-          initializeOutcomes(session,overview.observe('outcomes'),()=>document.body.dataset.reloaded='yes');
+          initializeOutcomes(session,overview.observe('outcomes'),()=>document.body.dataset.reloaded='yes',await (await fetch('/assets/tool-catalog.json')).json());
         '''))
         cached=json.dumps(report);raw_reads=[]
         def raw_report(route):
@@ -58,6 +58,7 @@ def check_outcomes(browser, base, screenshots):
         context.route('https://api.github.com/repos/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml/dispatches',dispatch)
         page.goto(base+'/admin/#outcomes')
         expect(page.locator('#outcomes-body tbody tr')).to_have_count(1)
+        expect(page.locator('#outcomes-body tbody a[href="/lobbytrail/"]')).to_have_text('Lobby Trail')
         expect(page.locator('#outcomes-body')).to_contain_text('Published check is recent')
         expect(page.locator('#outcomes-body')).to_contain_text('270,514')
         expect(page.get_by_text('Next scheduled time at last check · 2026-11-26 10:00:00 UTC')).to_be_visible()

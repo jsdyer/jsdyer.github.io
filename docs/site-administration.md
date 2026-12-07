@@ -364,3 +364,14 @@ Google reads the dataset descriptions and download links on each linked [CoolCod
 ### Sentry browser errors
 
 When a visitor [opts in for the tab](https://coolcode.ca/about/#browser-errors), the public catalogue, Release Receipt, Policy Rate Scorecard, Export Neighbours, Metro Economy, Pantry Prices, Well Layers and Halifax Time Lens send selected JavaScript errors to the CoolCode Sentry project. Open that project’s **Issues** view and filter by tool. Reports use a known source file and line number. The filter discards exception messages, form data and URL query strings. The admin, report form and local-file utilities are outside this rollout. The shared browser code respects Do Not Track and Global Privacy Control. [Public site privacy information](https://coolcode.ca/about/)
+
+
+## New catalogue entries in an open dashboard
+
+Refresh reports, the Worker error log or the saved collection outcomes to pick up newly published tool names and links. These requests share a public catalogue read without the owner credential. If that read fails the previous names remain usable. A historical ID without a trusted local destination stays plain text. Unsaved featured choices are retained when names change.
+
+## PlaceFile and SourceWatch
+
+Both are site pages in this repository, published by the normal Pages build and counted under Connections and Datasets respectively. They need no standalone repositories, Worker tool IDs or VPS jobs. Run `python scripts/build.py` and the catalogue browser tests after changes.
+
+PlaceFile reads the published Census Lens, Broadband Atlas and Housing Pulse editions on demand. Maintain reviewed geography links by census ID in `places/places.mjs`. SourceWatch uses `source_registry` in the site builder to project public catalogue evidence fields into the static page. The optional GitHub request reads the existing public collection report. Workflow status alone cannot diagnose a publisher outage. Search text stays local.

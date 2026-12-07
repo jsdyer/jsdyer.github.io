@@ -68,20 +68,48 @@ export async function openDashboard(session, initialMetrics) {
     } catch(err) { if (!session.signal.aborted) $('save-status').textContent=err.message; }
     finally { if (!session.signal.aborted) $('controls').disabled=!baseline; }
   });
-  const responses=await Promise.all(['/assets/tool-catalog.json','./featured.json','./measurement-tools.json'].map(path=>fetch(path,{cache:'no-cache',signal:session.signal})));
+  const responses=await Promise.all(['/assets/tool-catalog.json','./featured.json','./measurement-tools.json'].map(path=>fetch(path,{cache:'no-store',credentials:'omit',signal:session.signal})));
   if(responses.some(r=>!r.ok)) throw Error('Catalogue data is unavailable. Reload to try again.');
   const loaded=await Promise.all(responses.map(r=>r.json()));
   [catalog,baseline]=loaded;
   if (session.signal.aborted) return;
-  const browser=catalog.filter(t=>t.access==='browser').length;
-  $('health').textContent=catalog.length+' catalogue tools · '+browser+' available in the browser · '+(catalog.length-browser)+' install-only projects';
+  function describe() {
+    const browser=catalog.filter(t=>t.access==='browser').length;
+    $('health').textContent=catalog.length+' catalogue tools · '+browser+' available in the browser · '+(catalog.length-browser)+' install-only projects';
+  }
+  describe();
   bind();
+  // Reports and collector outcomes can refresh together in a long-lived tab.
+  // Share the request and keep the last usable names during a failed deployment.
+  let pending;
+  function refreshNames() {
+    return pending ??= (async () => {
+      try {
+        const signal=AbortSignal.any([session.signal,AbortSignal.timeout(5000)]);
+        const response=await fetch('/assets/tool-catalog.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal});
+        if(!response.ok) return;
+        const next=await response.json();
+        if(signal.aborted || !Array.isArray(next) || !next.length ||
+          !next.every(t=>t && typeof t.id==='string' && typeof t.title==='string' && typeof t.url==='string') ||
+          JSON.stringify(next)===JSON.stringify(catalog)) return;
+        catalog.splice(0,catalog.length,...next);
+        describe();
+        const sorted=catalog.filter(x=>x.access==='browser').sort((a,b)=>a.title.localeCompare(b.title,'en-CA'));
+        valid=new Set(sorted.map(t=>t.id));
+        for(const input of [...fields.a,...fields.b]) {
+          const selected=input.value;
+          input.replaceChildren(...sorted.map(t=>new Option(t.title,t.id)));
+          input.value=selected;
+        }
+      } catch { /* Private reporting still works with the previous catalogue. */ }
+    })().finally(()=>{pending=undefined;});
+  }
   const overview=initializeOverview(session);
-  const reports=initializeStats(catalog, session, initialMetrics, loaded[2],overview.observe('inbox'));
+  const reports=initializeStats(catalog, session, initialMetrics, loaded[2],overview.observe('inbox'),refreshNames);
   initializeActivity(session.signal);
   const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
-  const errors=initializeErrors(session, catalog, samples,overview.observe('worker'));
-  const outcomes=initializeOutcomes(session,overview.observe('outcomes'),()=>Promise.allSettled([samples(true),errors()]));
+  const errors=initializeErrors(session, catalog, samples,overview.observe('worker'),refreshNames);
+  const outcomes=initializeOutcomes(session,overview.observe('outcomes'),()=>Promise.allSettled([samples(true),errors()]),catalog,refreshNames);
   errors();
   samples();
   overview.bind([reports,outcomes,errors,()=>samples(true)]);

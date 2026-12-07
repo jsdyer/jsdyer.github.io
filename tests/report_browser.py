@@ -64,6 +64,7 @@ def check_admin_traffic(browser, url):
         page.route("**/assets/service.mjs", lambda route: route.fulfill(
             content_type="text/javascript", body='export const SERVICE = "https://collector.test";'))
 
+        new_tool = False
         requests = []
 
         def collector(route):
@@ -78,6 +79,8 @@ def check_admin_traffic(browser, url):
             if "/admin/stats?" in route.request.url:
                 from traffic_browser import metrics_fixture
                 payload = metrics_fixture(route.request.url)
+                if new_tool:
+                    payload["tools"].append({"tool":"fresh-tool","views":2})
             else:
                 payload = {"reports": []}
             route.fulfill(json=payload, headers=headers)
@@ -303,6 +306,21 @@ def check_admin_traffic(browser, url):
         assert not any("/admin/homepage" in path for path in requests)
         from admin_homepage_browser import exercise_homepage
         exercise_homepage(page)
+        page.get_by_role("link", name="Stats & reports", exact=True).first.click()
+        def latest(route):
+            assert not route.request.headers.get("authorization")
+            rows = route.fetch().json()
+            rows.append(dict(id="fresh-tool",title="Fresh Tool",access="browser",url="/fresh-tool/",
+                             source="https://github.com/jsdyer/fresh-tool",genre=rows[0]["genre"]))
+            route.fulfill(json=rows)
+        new_tool = True
+        page.route("**/assets/tool-catalog.json",latest)
+        for attempt in range(2):
+            page.get_by_role("button", name="Refresh reports", exact=True).click()
+            expect(page.locator('#statistics a[href="/fresh-tool/"]').first).to_have_text("Fresh Tool")
+            page.route("**/assets/tool-catalog.json",lambda route:route.fulfill(status=503))
+        new_tool = False
+        page.unroute("**/assets/tool-catalog.json")
         page.get_by_role("button", name="Lock admin").click()
         assert key.is_visible() and page.locator("#lineup").count() == 0
         key.fill("test-credential")
