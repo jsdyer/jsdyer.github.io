@@ -1,13 +1,14 @@
 {
   "modified": "2026-12-07",
   "featured": [
-    "play-dialup",
-    "play-checkout",
+    "cancon-playing-time",
+    "internetbills",
     "play-starwheel"
   ],
   "groups": {
     "play": "Interactive Canada",
     "health": "Health and accessibility",
+    "arts": "Arts and education",
     "travel": "Travel and planning",
     "maps": "Maps and local history",
     "public-records": "Public records",
@@ -17,6 +18,30 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "cancon-playing-time",
+      "group": "arts",
+      "kind": "time",
+      "href": "/cancon-atlas/#playing-time",
+      "image": "cancon-atlas.webp",
+      "project": "CanCon Atlas",
+      "title": "How long were recordings in each decade?",
+      "description": "Compare median playing times and the middle half of durations in the CRTC index. Filter by language or artist and see how many rows have usable times.",
+      "action": "Explore playing times",
+      "alt": "Dots and red bands show median times and the middle half of timed recordings by decade."
+    },
+    {
+      "id": "school-attendance",
+      "group": "arts",
+      "kind": "time",
+      "href": "/schoolhouseledger/#attendance",
+      "image": "schoolhouseledger.webp",
+      "project": "Schoolhouse Ledger",
+      "title": "How many pupils came to school on an average day?",
+      "description": "Compare two schools near Langley and Surrey from 1889–90 to 1894–95. Switch between enrolment, daily attendance and the daily average per 100 enrolled.",
+      "action": "Compare school years",
+      "alt": "Paired bars compare Langley East and Langley across six school years."
+    },
     {
       "id": "elevatordiary",
       "group": "health",
@@ -79,7 +104,7 @@
     },
     {
       "id": "charttimemachine",
-      "group": "play",
+      "group": "arts",
       "kind": "time",
       "href": "/charttimemachine/",
       "image": "charttimemachine.webp",
@@ -1915,7 +1940,7 @@
     },
     {
       "id": "tuitiontrail",
-      "group": "money",
+      "group": "arts",
       "href": "/tuitiontrail/records/law/ontario/#tuition-bands",
       "image": "search-tuitiontrail.webp",
       "project": "Tuition Trail · Domestic undergraduates",
