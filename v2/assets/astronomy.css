@@ -7,7 +7,12 @@
 #astronomy img {display:block; width:100%; height:clamp(16rem,29vw,23rem); object-fit:contain; background:#060e17; border-radius:.35rem}
 #astronomy figcaption {font-size:.82rem; margin-top:.55rem; color:#d3dfe7}
 .astro-copy {padding:clamp(1.1rem,3vw,2.4rem)}
-#astronomy figure[hidden]+.astro-copy {grid-column:1/-1}
+#astro-credit:empty {display:none}
+#astro-latest {border-bottom:1px solid #486174; padding-bottom:1rem}
+#astro-other {margin-top:1rem}
+#astro-other summary {cursor:pointer; color:#a9e6ff}
+#astro-other ul {padding-left:1.25rem}
+#astro-other li+li {margin-top:.5rem}
 #astronomy h2 {margin:0; font:650 .85rem/1.5 var(--body); letter-spacing:.09em; text-transform:uppercase; color:#ffd296}
 #astronomy h3 {margin:.5rem 0; font:620 clamp(1.65rem,3vw,2.65rem)/1.05 var(--body); letter-spacing:-.045em}
 #astronomy p {max-width:61ch; margin:.8rem 0}

@@ -42,9 +42,19 @@ function refreshAfterDue(execution) {
   return execution.refresh_since_due ?? (Date.parse(execution.latest_refresh?.at) >= Date.parse(execution.due_at));
 }
 
+const failedRun = row => row.execution.latest?.conclusion === 'failure';
+
+export function outcomeSummary(rows) {
+  const count = key => rows.filter(row => row.status === key).length;
+  const failed = rows.filter(failedRun).length;
+  return count('checked')+' checks passed out of '+rows.length+' monitored workflows · '+count('workflow_only')+' workflow only · '+count('running')+' running\n'+
+    count('attention')+' flagged · '+count('limited')+' with incomplete evidence. A late run or retained data can also trigger a warning.\n'+
+    'Latest GitHub run failed for '+failed+' of '+rows.length+' workflows. This count is included in the groups above.';
+}
+
 export function matchingOutcomes(rows, filter, query) {
   const q = query.trim().toLocaleLowerCase('en-CA');
-  return rows.filter(row => (!filter || (filter==='late' ? lateOnly(row) : filter==='issues' ? row.status==='attention' && !lateOnly(row) : filter==='review' ? ['attention','limited'].includes(row.status) : row.status === filter)) &&
+  return rows.filter(row => (!filter || (filter==='failed' ? failedRun(row) : filter==='late' ? lateOnly(row) : filter==='issues' ? row.status==='attention' && !lateOnly(row) : filter==='review' ? ['attention','limited'].includes(row.status) : row.status === filter)) &&
     [row.repo, row.workflow, ...row.titles].join(' ').toLocaleLowerCase('en-CA').includes(q))
     .sort((a,b) => a.repo.localeCompare(b.repo) || a.workflow.localeCompare(b.workflow));
 }
@@ -295,7 +305,7 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
   function setup() {
     const toolbar=node('div');toolbar.className='stats-toolbar';
     const label=node('label','Results '), filter=node('select');filter.setAttribute('aria-label','Outcome results');
-    for(const [value,text] of [['review','Needs review'],['issues','Problems beyond a late run'],['late','Late run, recent published check'],['attention','Failed, overdue or unreadable'],['','All workflows'],['limited','Limited verification'],['running','Running'],['workflow_only','Workflow-only checks'],['checked','Checks passed']])filter.add(new Option(text,value));
+    for(const [value,text] of [['review','Needs review'],['failed','Latest GitHub run failed'],['issues','Problems beyond a late run'],['late','Late run, recent published check'],['attention','Failed, overdue or unreadable'],['','All workflows'],['limited','Limited verification'],['running','Running'],['workflow_only','Workflow-only checks'],['checked','Checks passed']])filter.add(new Option(text,value));
     const labels=Array.from(filter.options,o=>o.textContent);
     label.append(filter);
     const searchLabel=node('label','Find tool '),search=node('input');search.type='search';search.setAttribute('aria-label','Find tool outcome');searchLabel.append(search);
@@ -314,9 +324,7 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
     sessionSignal.addEventListener('abort',()=>{clearTimeout(timer);clearInterval(ageTimer);request?.abort();if(downloadUrl)URL.revokeObjectURL(downloadUrl);},{once:true});
     function describeReport() {
       if(!report)return;
-      const n=key=>report.rows.filter(r=>r.status===key).length;
-      const summary=(n('attention')+n('limited'))+' to review · '+n('attention')+' flagged · '+n('limited')+' with incomplete evidence';
-      status.textContent=summary+'\n'+n('running')+' running · '+n('workflow_only')+' workflow only · '+n('checked')+' passed · '+report.rows.length+' total\n'+snapshotDescription(report);
+      status.textContent=outcomeSummary(report.rows)+'\n'+snapshotDescription(report);
     }
     function render() {
       if(!report)return;
@@ -326,7 +334,7 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
       if(['review','attention'].includes(filter.value))rows.sort((a,b)=>rank(a)-rank(b));
       content.replaceChildren();
       if(!rows.length){content.append(node('p','No workflows match this filter.'));return;}
-      const table=node('table');table.tabIndex=0;table.setAttribute('aria-label','Workflow and published-output comparison');table.append(node('caption',rows.length+(rows.length===1?' workflow':' workflows')+' · Results observed at the report time'));
+      const table=node('table');table.tabIndex=0;table.setAttribute('aria-label','Workflow and published-output comparison');table.append(node('caption','Showing '+rows.length+' of '+report.rows.length+' workflows · '+labels[filter.selectedIndex]+' · Results observed at the report time'));
       const head=node('thead'),headers=node('tr');for(const text of ['Tool','Result','Workflow execution','Published output evidence']){const th=node('th',text);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
       const body=node('tbody');for(const row of rows)body.append(renderOutcome(row,catalog));table.append(body);content.append(table);
     }

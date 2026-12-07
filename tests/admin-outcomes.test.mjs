@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {validateReport,matchingOutcomes,reportAge,snapshotDescription,requestOutcomeCheck,includesFreshCheck,loadOutcomeReport} from '../admin/tool-outcomes.mjs';
+import {outcomeSummary,validateReport,matchingOutcomes,reportAge,snapshotDescription,requestOutcomeCheck,includesFreshCheck,loadOutcomeReport} from '../admin/tool-outcomes.mjs';
 const row={repo:'jsdyer/example',workflow:'refresh.yml',titles:['Example'],status:'attention',execution:{latest:{id:42,at:'2026-11-24T11:00:00Z',conclusion:'failure'}},output:{status:'recent',checks:[]},counts:[],reasons:[]};
 const report={version:1,checked_at:'2026-11-24T12:00:00Z',rows:[row]};
 test('older reports with a recorded refresh since the due time stay out of the late-only filter',()=>{
@@ -97,4 +97,13 @@ test('report read errors do not fall back to an old CDN report',async()=>{
   assert.equal(calls,1);assert.equal(locked,false);
   await assert.rejects(loadOutcomeReport(session,new AbortController().signal,async()=>new Response(null,{status:401})),/expired/);
   assert.equal(locked,true);
+});
+
+test('only a failed latest run counts as a GitHub failure, even in the review view',()=>{
+  const rows=[row,{...row,execution:{latest:{conclusion:'success'}}},
+    {...row,status:'limited',execution:{}},{...row,status:'running',execution:{latest:{conclusion:null}}},
+    {...row,status:'checked',execution:{latest:{conclusion:'success'}}}];
+  assert.deepEqual(matchingOutcomes(rows,'failed',''),[row]);
+  assert.equal(matchingOutcomes(rows,'review','').length,3);
+  assert.match(outcomeSummary(rows),/Latest GitHub run failed for 1 of 5 workflows/);
 });

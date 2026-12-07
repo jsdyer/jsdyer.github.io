@@ -23,13 +23,19 @@ up to two earlier successful captures and always prints the article date. Both
 permanent links work without scripts. To refresh the source, run NASA Overhead’s
 existing capture workflow and check its public `/nasa/data/index.json`.
 
-The browser requests a lazy image directly from a NASA host. The panel credits
-the supplied creator, links to the dated article and only previews images with
-recognized NASA, public domain or supported Creative Commons credits. Other
-entries open at NASA. Where available, a direct link opens the selected original
-image there. Never display a different image in its place. Video players never load here. Review new credit formats
-in `v2/assets/astronomy.js` before expanding the allowlist. Run the hub build
-and browser checks, then publish through the normal Pages workflow.
+The picker opens on the newest illustrated date. Recognized NASA, public domain
+and supported Creative Commons originals load lazily from NASA. For selected
+dates a reviewed view of the same object can illustrate the story. The caption
+identifies it separately and links to its source. The original remains linked.
+Match both date and title in `v2/assets/astronomy.js`, verify reuse terms and
+credit, and store the supplied preview unchanged in `assets/astronomy/`.
+If permission arrives for an original, replace the companion with that approved
+version and its credit. Do not extend permission to other dates or creators.
+
+Other dates, including failed image loads, remain linked at NASA. The newest
+article stays prominent even if it has no preview. If nothing can be illustrated,
+a labelled GALEX archive photograph remains available, including without scripts.
+Video players never load here. Run the hub build and browser checks before release.
 
 ## Optional community features
 

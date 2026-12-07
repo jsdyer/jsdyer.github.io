@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/service-monitor.yml'
+      - 'admin/tool-outcomes.mjs'
       - 'admin/service-checks.mjs'
       - 'admin/scheduled-checks.mjs'
       - 'assets/service.mjs'

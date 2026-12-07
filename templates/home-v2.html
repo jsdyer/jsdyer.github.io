@@ -277,16 +277,21 @@
       </section>
       {{CHRISTMAS_STRIP}}
       <section id="astronomy" aria-labelledby="astro-heading" data-no-print>
-        <figure hidden><a id="astro-photo"></a><figcaption></figcaption></figure>
+        <figure>
+          <a id="astro-photo" href="https://science.nasa.gov/photojournal/andromeda/"><img loading="lazy" src="/assets/astronomy/galex-m31.jpg" alt="The blue spiral arms of Andromeda seen in ultraviolet by GALEX"></a>
+          <figcaption>Andromeda in ultraviolet · <a href="https://science.nasa.gov/photojournal/andromeda/">NASA/JPL-Caltech · GALEX</a></figcaption>
+        </figure>
         <div class="astro-copy">
           <h2 id="astro-heading">NASA · Astronomy Picture of the Day</h2>
+          <p id="astro-latest" hidden></p>
           <div aria-live="polite" aria-atomic="true">
-            <h3 id="astro-title">Explore the sky with NASA</h3>
-            <p id="astro-summary">Each day, astronomers pick a view of the universe and explain what you’re seeing.</p>
+            <h3 id="astro-title">Andromeda in ultraviolet</h3>
+            <p id="astro-summary">This view from NASA’s Galaxy Evolution Explorer traces young, hot stars along Andromeda’s spiral arms. Explore NASA’s daily selection below.</p>
             <p id="astro-credit"></p>
             <a id="astro-story" href="https://science.nasa.gov/apod/">See the picture at NASA ↗</a>
           </div>
-          <label hidden>Browse recent days <select id="astro-days"></select></label>
+          <label hidden>Browse illustrated dates <select id="astro-days"></select></label>
+          <details id="astro-other" hidden><summary>More dates at NASA</summary><ul></ul></details>
           <p class="astro-more"><a href="/nasa/">NASA Overhead →</a> Check Canadian aurora forecasts, asteroid flybys and solar activity.</p>
         </div>
       </section>
