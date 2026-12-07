@@ -58,6 +58,8 @@ def check_quick_lookups(browser, base):
             ("request", '  "Québec & rail" + fees  ', "/atip/", None),
             ("facility", "Pizza & pasta", "/inspectiontrail/", "NS"),
             ("facility", "Café", "/inspectiontrail/", "TO"),
+            ("facility", "Pizza", "/inspectiontrail/", "SU"),
+            ("facility", "Montréal & café", "/inspectiontrail/", "QC"),
         ]
         for name, value, path, area in cases:
             page.goto(base + "/v2/orbit/#quick-lookups")

@@ -316,14 +316,14 @@
             <div class="quick-heading">
               <h3><a href="https://coolcode.ca/inspectiontrail/"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="currentColor"/><path d="m8 13 3 3 5-6"/></svg><span>Inspection Trail</span></a></h3>
               <select form="quick-inspect" name="jurisdiction" aria-label="Inspection records" hidden>
-                <option value="NS">Nova Scotia</option><option value="TO">Toronto</option>
+                <option value="NS">Nova Scotia</option><option value="SU">Surrey, BC</option><option value="TO">Toronto</option><option value="QC">Québec · convictions</option>
               </select>
             </div>
             <form id="quick-inspect" action="https://coolcode.ca/inspectiontrail/" hidden>
               <input type="hidden" name="lookup" value="1">
               <label for="quick-facility">Restaurant or facility name</label>
               <div><input type="search" id="quick-facility" name="q" placeholder="Try pizza" minlength="2" maxlength="120" required enterkeyhint="search">
-                <button aria-label="Find inspection reports">Find →</button></div>
+                <button aria-label="Find food records">Find →</button></div>
             </form>
           </section>
           <section>
@@ -380,7 +380,7 @@
           </section>
         </div>
         <div id="quick-test-panel" hidden></div>
-        <small>Search words appear in the results address. Inspection Trail sends Nova Scotia searches to the provincial directory.</small>
+        <small>Search words appear in the results address. Nova Scotia searches go to the provincial directory. Surrey and Toronto show inspections. Québec shows food convictions.</small>
         <noscript>Open any tool by its title for all search options.</noscript>
       </section>
       <section id="homelab" class="home-shelf" aria-labelledby="questions-title" data-no-print>
@@ -429,7 +429,7 @@
             <div class="link-actions" hidden>
               <button type="button" data-copy="url">Copy site link</button>
               <button type="button" data-native hidden>Share…</button>
-              <button type="button" data-copy="badge"><img width="88" height="31" src="/v2/link/buttons/bookmarks.png" srcset="/v2/link/buttons/bookmarks@2x.png 2x" alt=""> Copy bookmark button HTML</button>
+              <button type="button" data-copy="badge"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/v2/link/buttons/aurora.gif"><img width="88" height="31" src="/v2/link/buttons/aurora.png" srcset="/v2/link/buttons/aurora@2x.png 2x" alt=""></picture> Copy Northern Lights button HTML</button>
               <small role="status"></small>
               <textarea readonly hidden aria-label="Link to copy"></textarea>
             </div>
@@ -439,7 +439,7 @@
               <a href="/v2/link/#button-halifaxtimelens" title="Get the Halifax Time Lens button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/halifaxtimelens.png" srcset="/v2/link/buttons/halifaxtimelens@2x.png 2x" alt="Halifax Time Lens"></a>
               <a href="/v2/link/#button-harbour" title="Get the Harbour Lights button"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/v2/link/buttons/harbour.gif"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/harbour.png" srcset="/v2/link/buttons/harbour@2x.png 2x" alt="Harbour Lights"></picture></a>
               <a href="/v2/link/#button-salmonlines" title="Get the Salmon Lines button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/salmonlines.png" srcset="/v2/link/buttons/salmonlines@2x.png 2x" alt="Salmon Lines"></a>
-              <a href="/v2/link/#button-aurora" title="Get the Northern lights button"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/v2/link/buttons/aurora.gif"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/aurora.png" srcset="/v2/link/buttons/aurora@2x.png 2x" alt="Northern lights"></picture></a>
+              <a href="/v2/link/#button-bookmarks" title="Get the Worth a bookmark button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/bookmarks.png" srcset="/v2/link/buttons/bookmarks@2x.png 2x" alt="CoolCode.ca · Worth a bookmark"></a>
               <a href="/v2/link/#button-no-ads" title="Get the No ads button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/no-ads.png" srcset="/v2/link/buttons/no-ads@2x.png 2x" alt="No ads"></a>
               <a href="/v2/link/#button-lakeprofiles" title="Get the Lake Profiles button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/lakeprofiles.png" srcset="/v2/link/buttons/lakeprofiles@2x.png 2x" alt="Lake Profiles"></a>
               <a href="/v2/link/#button-curiosity" title="Get the Best viewed with curiosity button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/curiosity.png" srcset="/v2/link/buttons/curiosity@2x.png 2x" alt="Best viewed with curiosity"></a>

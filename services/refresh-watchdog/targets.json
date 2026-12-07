@@ -1768,6 +1768,29 @@
       ]
     },
     {
+      "repo": "jsdyer/elevatordiary",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "17 11 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh Ontario elevator records"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/elevatordiary/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "TSSA export checked",
+          "max_age_seconds": 1036800
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/enforcementledger",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -5789,6 +5812,38 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/shortagediary",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "41 13 5,12 * *"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh Canadian shortage records"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/shortagediary/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Shortage archive checked",
+          "max_age_seconds": 3628800
+        },
+        {
+          "url": "https://coolcode.ca/shortagediary/data/status.json",
+          "json_path": [
+            "edition"
+          ],
+          "precision": "date",
+          "label": "Archived report edition",
+          "max_age_seconds": 4492800
         }
       ]
     },

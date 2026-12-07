@@ -63,6 +63,10 @@
     "status": "curated",
     "reason": "Archive captures search live. Selected Canadian redirect histories require editorial review."
   },
+  "internetbills": {
+    "status": "curated",
+    "reason": "Reviewed ISED price tables. Annual editions change service thresholds, samples and geography. Preserve each edition after checking definitions and table labels."
+  },
   "labelcompare": {
     "status": "live",
     "reason": "Open Food Facts barcode checks run on demand. Starter labels are dated examples and private comparisons use local data."

@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-07T12:25:54+00:00",
+  "checked_at": "2026-12-07T14:03:13+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 373,
-  "public_repositories": 381,
+  "catalogue_tools": 376,
+  "public_repositories": 386,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 364,
+  "listed_source_repositories": 367,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -58,6 +58,7 @@
     "canadaanalytics",
     "canadaboard",
     "canadapulse",
+    "canadian78s",
     "cancon-atlas",
     "canopycensus",
     "carbench",
@@ -185,6 +186,7 @@
     "jsdyer",
     "jsdyer.github.io",
     "labelcompare",
+    "labnextdoor",
     "lakeprofiles",
     "langleychanges",
     "langleytrades",
@@ -203,6 +205,7 @@
     "mainstreetcensus",
     "malwarelineage",
     "manualshelf",
+    "maplegarage",
     "maplehosting",
     "maplelabel",
     "maplephish",
@@ -210,6 +213,7 @@
     "marketshadows",
     "masspeaks",
     "measurebench",
+    "measuredhere",
     "mediaechoes",
     "memberledger",
     "metermath",
@@ -301,6 +305,7 @@
     "restroomreach",
     "retrocomputerstore",
     "rfctrail",
+    "rinkweather",
     "riverpulse",
     "roadpulse",
     "routearchaeologist",
@@ -405,6 +410,12 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "canadian78s",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
@@ -417,12 +428,6 @@
       "reviewed_at": "2026-11-27"
     },
     {
-      "repo": "elevatordiary",
-      "status": "template",
-      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
-      "reviewed_at": "2026-12-07"
-    },
-    {
       "repo": "funapps-ca",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -433,12 +438,6 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "internetbills",
-      "status": "template",
-      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
-      "reviewed_at": "2026-12-07"
     },
     {
       "repo": "jeffrey-dyer",
@@ -465,6 +464,24 @@
       "reviewed_at": "2026-11-28"
     },
     {
+      "repo": "labnextdoor",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "repo": "maplegarage",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "repo": "measuredhere",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
       "repo": "nethush-com",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -477,7 +494,7 @@
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "shortagediary",
+      "repo": "rinkweather",
       "status": "template",
       "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
       "reviewed_at": "2026-12-07"

@@ -229,6 +229,11 @@
         "record": "eastlink-vs-bell-aliant",
         "label": "Which network records do Eastlink and Bell Aliant have in common?",
         "help": "Compare RIPE’s observed neighbours with PeeringDB’s exchange and facility listings. Check whether both networks report the same address family for a shared entry."
+      },
+      {
+        "tool": "internetbills",
+        "label": "How does my internet bill compare?",
+        "help": "Pick a speed or mobile data allowance. Compare study areas, follow prices over time and enter your own monthly charge privately."
       }
     ]
   },
@@ -1321,6 +1326,11 @@
         "tool": "fsaprofile",
         "label": "How many Canada Child Benefit recipients lived in these postal areas?",
         "help": "Compare two forward sortation areas for the same benefit period. Read the payment units, source rounding and suppression notes."
+      },
+      {
+        "tool": "elevatordiary",
+        "label": "How long was the elevator out?",
+        "help": "Look up an Ontario address, compare two buildings and see how the reported days split across elevators."
       }
     ]
   },
@@ -1877,6 +1887,11 @@
         "label": "Does the same medicine appear in different provincial formularies?",
         "help": "Follow one eight-digit Drug Identification Number across provincial listings. Open the source to check the conditions attached to each entry.",
         "example": "formulary/ozempic-02471469/"
+      },
+      {
+        "tool": "shortagediary",
+        "label": "Has this medicine had a shortage before?",
+        "help": "Follow one Canadian DIN through manufacturer reports. Distinguish a resolved shortage from a warning or discontinuation and check the snapshot date."
       }
     ]
   },

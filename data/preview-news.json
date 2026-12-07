@@ -1,5 +1,33 @@
 [
   {
+    "id": "internetbills",
+    "published": "2026-12-07T07:01:51-07:00",
+    "title": "Internet Bills · How does my internet bill compare?",
+    "summary": "Pick a speed or mobile data allowance. Compare study areas, follow prices over time and enter your own monthly charge privately.",
+    "path": "/internetbills/"
+  },
+  {
+    "id": "shortagediary",
+    "published": "2026-12-07T07:01:51-07:00",
+    "title": "Shortage Diary · Has this medicine had a shortage before?",
+    "summary": "Follow one Canadian DIN through manufacturer reports. Distinguish a resolved shortage from a warning or discontinuation and check the snapshot date.",
+    "path": "/shortagediary/"
+  },
+  {
+    "id": "elevatordiary",
+    "published": "2026-12-07T07:01:51-07:00",
+    "title": "Elevator Diary · How long was the elevator out?",
+    "summary": "Look up an Ontario address, compare two buildings and see how the reported days split across elevators.",
+    "path": "/elevatordiary/"
+  },
+  {
+    "id": "drug-plan-comparison",
+    "published": "2026-12-07T07:01:51-07:00",
+    "title": "Compare provincial drug records",
+    "summary": "Pin a DIN in DIN Compare, check another product against the same five provincial files and follow a number into Shortage Diary.",
+    "path": "/dincompare/#provincial"
+  },
+  {
     "id": "businesssurvival",
     "published": "2026-12-07T05:25:36-07:00",
     "title": "Business Survival · How many of 100 new businesses last ten years?",

@@ -7,6 +7,7 @@
   ],
   "groups": {
     "play": "Interactive Canada",
+    "health": "Health and accessibility",
     "travel": "Travel and planning",
     "maps": "Maps and local history",
     "public-records": "Public records",
@@ -16,6 +17,66 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "elevatordiary",
+      "group": "health",
+      "kind": "time",
+      "href": "/elevatordiary/",
+      "image": "elevatordiary.webp",
+      "project": "Elevator Diary",
+      "title": "How long was the elevator out?",
+      "description": "Look up an Ontario address, compare two buildings and see how the reported days split across elevators.",
+      "action": "Compare buildings",
+      "alt": "Bars show days out by installation and the dates of individual outages."
+    },
+    {
+      "id": "shortagediary",
+      "group": "health",
+      "kind": "time",
+      "href": "/shortagediary/",
+      "image": "shortagediary.webp",
+      "project": "Shortage Diary",
+      "title": "Has this medicine had a shortage before?",
+      "description": "Follow one Canadian DIN through manufacturer reports. Distinguish a resolved shortage from a warning or discontinuation and check the snapshot date.",
+      "action": "Read a timeline",
+      "alt": "Dated reports for a digoxin product show resolved intervals and a filing marker."
+    },
+    {
+      "id": "internetbills",
+      "group": "internet",
+      "kind": "compare",
+      "href": "/internetbills/",
+      "image": "internetbills.webp",
+      "project": "Internet Bills",
+      "title": "How does my internet bill compare?",
+      "description": "Pick a speed or mobile data allowance. Compare study areas, follow prices over time and enter your own monthly charge privately.",
+      "action": "Compare bills",
+      "alt": "Two bar charts show Canadian broadband prices by year and study area."
+    },
+    {
+      "id": "dincompare",
+      "group": "health",
+      "kind": "compare",
+      "href": "/dincompare/#provincial",
+      "image": "dincompare.webp",
+      "project": "DIN Compare",
+      "title": "Where does this drug number appear?",
+      "description": "Pin a DIN and compare five provincial formulary snapshots. Open a tile for the actual record and its restrictions. A match alone cannot establish eligibility.",
+      "action": "Compare drug records",
+      "alt": "Two rows of tiles show where two DINs appear in five provincial records."
+    },
+    {
+      "id": "waitatlas",
+      "group": "health",
+      "kind": "time",
+      "href": "/waitatlas/?province=BC&procedure=Cataract+Surgery",
+      "image": "waitatlas.webp",
+      "project": "Wait Atlas · British Columbia",
+      "title": "How far apart are typical and longer surgery waits?",
+      "description": "Compare the median with the time by which nine in ten patients had their operation. Start with BC cataract surgery and follow the gap across quarters.",
+      "action": "Explore surgery waits",
+      "alt": "Paired quarterly bars show median and 90th percentile waits in weeks for cataract surgery in British Columbia."
+    },
     {
       "id": "charttimemachine",
       "group": "play",
@@ -1206,7 +1267,7 @@
     },
     {
       "id": "respiratoryseasons",
-      "group": "public-records",
+      "group": "health",
       "href": "/respiratoryseasons/?mode=virus&season=2025-26&area=Canada&virus=flu&otherVirus=rsv#results",
       "project": "Respiratory Seasons · Canada",
       "title": "Which peaked first, flu or RSV?",

@@ -99,6 +99,7 @@
     link.replaceWith(button);
   }
   const choices = [...gallery.children];
+  const defaultChoice = choices.find(button => button.dataset.slug === 'aurora') || choices[0];
   function filter() {
     for (const button of groups.children) {
       button.setAttribute('aria-pressed', String(button.textContent === group));
@@ -148,7 +149,7 @@
   function restore() {
     const match = choices.find(button => key(button) === location.hash);
     if (!match && location.hash) return;
-    const button = match || choices[0];
+    const button = match || defaultChoice;
     if (button.hidden) {
       group = 'All';
       animatedOnly.checked = false;
@@ -196,7 +197,7 @@
     }
   });
   byId('filters').hidden = false;
-  select(choices[0], false);
+  select(defaultChoice, false);
   filter();
   restore();
 })();

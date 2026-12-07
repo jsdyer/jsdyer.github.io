@@ -17380,7 +17380,7 @@
       ]
     },
     "readme": {
-      "note": "A Drug Identification Number (DIN) is the eight-digit number beside DIN on a Canadian medicine package. Try Ozempic to see how one name can match several products. Pick the number on your package to compare BC, Saskatchewan, Ontario, New Brunswick and Nova Scotia listings. Use the same number in the Health Canada search, then submit to compare product details. Each result shows the provincial source edition and retrieval date. BC preserves active plan rows and Special Authority flags. Ontario retains its October 30, 2026 search edition and links its restriction criteria. Nova Scotia shows the vendor workbook’s benefit codes, combined program letters, exception status and blank fields for matched DINs. Saskatchewan identifies Exception Drug Status. New Brunswick shows plan letters, special authorization markers and the PDF page to check. A missing DIN supplies no provincial decision. Download the exact result or share its URL. The provincial guide walks through the same DIN for Ozempic, Eliquis, Peridex and Myalepta. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts."
+      "note": "A Drug Identification Number (DIN) is the eight-digit number beside DIN on a Canadian medicine package. Try Ozempic to see how one name can match several products. Pick the number on your package to compare BC, Saskatchewan, Ontario, New Brunswick and Nova Scotia listings. Pin a row of province tiles to compare another DIN. A tile counts any captured record, including a non-benefit entry. Follow the selected DIN into Shortage Diary for manufacturer reports. Use the same number in the Health Canada search, then submit to compare product details. Each result shows the provincial source edition and retrieval date. BC preserves active plan rows and Special Authority flags. Ontario retains its October 30, 2026 search edition and links its restriction criteria. Nova Scotia shows the vendor workbook’s benefit codes, combined program letters, exception status and blank fields for matched DINs. Saskatchewan identifies Exception Drug Status. New Brunswick shows plan letters, special authorization markers and the PDF page to check. A missing DIN supplies no provincial decision. Download the exact result or share its URL. The provincial guide walks through the same DIN for Ozempic, Eliquis, Peridex and Myalepta. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts."
     },
     "sync_manifest": true,
     "task_label": "Drug Identification Number and Provincial Formulary Search",
@@ -22339,6 +22339,59 @@
     ]
   },
   {
+    "id": "shortagediary",
+    "title": "Shortage Diary",
+    "description": "Look up a Canadian drug by name, ingredient or DIN. See when manufacturers reported shortages, resolutions and discontinuations.",
+    "category": "field-kit",
+    "tags": [
+      "Canada",
+      "medication",
+      "shortages",
+      "discontinuations",
+      "DIN",
+      "pharmacy",
+      "history"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/shortagediary/",
+    "source": "https://github.com/jsdyer/shortagediary",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Health Product Shortages Canada manufacturer reports, from the dated original snapshot preserved by SORCShortages.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Shortage archive checked",
+          "url": "https://coolcode.ca/shortagediary/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "reports"
+          },
+          "value": "2026-12-07",
+          "count": 30310
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Find Canadian drug shortage reports",
+    "dataset": {
+      "title": "Canadian shortage report manifest with dated compressed data files",
+      "file": "data/status.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Search a Canadian medicine by name or DIN and open a report on its timeline. Filter by status or filing year, then follow the report to the publisher. The snapshot date matters because local pharmacy supply can differ."
+    }
+  },
+  {
     "id": "namewaves",
     "title": "Name Waves",
     "description": "Look up a first name in Canada and seven provinces. Compare peak years, see annual counts and explore historical rankings in Manitoba and Newfoundland and Labrador.",
@@ -24290,6 +24343,43 @@
     }
   },
   {
+    "id": "internetbills",
+    "title": "Internet Bills",
+    "description": "Compare your home internet or mobile bill with Canadian price studies. Explore what different speeds and data allowances cost across regions and years.",
+    "category": "money",
+    "tags": [
+      "Canada",
+      "broadband",
+      "mobile",
+      "wireless",
+      "prices",
+      "internet",
+      "bills",
+      "ISED",
+      "history"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/internetbills/",
+    "source": "https://github.com/jsdyer/internetbills",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Innovation, Science and Economic Development Canada, historical telecommunications price comparisons and regional service baskets."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare internet and mobile bills",
+    "dataset": {
+      "title": "ISED internet and mobile study prices in cents",
+      "file": "data/prices.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Compare your bill with a Canadian study price. Pick a speed or mobile data level and select a year or area in the charts. The earlier study includes broadband back to 2008 and three northern cities in 2023."
+    }
+  },
+  {
     "id": "enforcementledger",
     "title": "Enforcement Ledger",
     "description": "Explore federal environmental convictions by place, law or year. Read what happened, see what the court ordered and open the original registry entry.",
@@ -25245,6 +25335,60 @@
       "title": "NWT winter road and ice crossing seasons",
       "file": "data/winter-road-seasons.csv",
       "format": "CSV"
+    }
+  },
+  {
+    "id": "elevatordiary",
+    "title": "Elevator Diary",
+    "description": "Search Ontario residential and long-term care elevator outages by address, postal code or installation number. Compare two buildings and see when each elevator was out.",
+    "category": "places",
+    "tags": [
+      "Ontario",
+      "TSSA",
+      "elevator",
+      "outages",
+      "accessibility",
+      "apartment",
+      "condo",
+      "housing"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/elevatordiary/",
+    "source": "https://github.com/jsdyer/elevatordiary",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Ontario Technical Standards and Safety Authority, owner-reported elevator outage records.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "TSSA export checked",
+          "url": "https://coolcode.ca/elevatordiary/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "reports"
+          },
+          "value": "2026-12-07",
+          "count": 1275
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Compare elevator outages by address",
+    "dataset": {
+      "title": "Ontario elevator outage records",
+      "file": "data/outages.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Try 150 Dan Leckie, open an outage and pin the address. Search a second Ontario building to compare timelines. The days count overlapping intervals once per installation."
     }
   }
 ]

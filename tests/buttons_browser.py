@@ -22,8 +22,9 @@ def check_buttons(browser, base):
             return images.every(img => img.width === 88 && img.height === 31 &&
                 img.currentSrc.endsWith(img.closest('[data-gif]') ? '.gif' : '@2x.png') && getComputedStyle(img).imageRendering !== 'pixelated')
         }""")
-        assert 'srcset="https://coolcode.ca/v2/link/buttons/canada@2x.png 2x"' in snippet.input_value()
-        assert page.locator("#gif").is_hidden()
+        assert 'srcset="https://coolcode.ca/v2/link/buttons/aurora@2x.png 2x"' in snippet.input_value()
+        assert page.locator("#gif").is_visible()
+        assert 'buttons/aurora.gif' in snippet.input_value()
         orbit = '#gallery [data-slug="orbit"]'
         assert image_url(orbit + " img").endswith("orbit.gif")
         page.locator(orbit).click()
@@ -113,7 +114,9 @@ def check_buttons(browser, base):
         page.locator('[data-copy="badge"]').click()
         code = page.evaluate('window.copied')
         assert 'href="https://coolcode.ca/obsiledger/"' in code and 'width="88" height="31"' in code
-        assert 'buttons/bookmarks.png' in code and 'buttons/bookmarks@2x.png 2x' in code
+        assert 'buttons/aurora.png' in code and 'buttons/aurora@2x.png 2x' in code
+        assert '<picture><source media="(prefers-reduced-motion: no-preference)"' in code
+        assert 'buttons/aurora.gif' in code and ' · Northern lights' in code
         page.select_option('#link-target','/businesssurvival/')
         page.locator('[data-copy="url"]').click()
         assert page.evaluate('window.copied')=='https://coolcode.ca/businesssurvival/'

@@ -19,9 +19,10 @@
     button.onclick = async () => {
       reset();
       const {url, title} = destination();
-      const img = root + '/v2/link/buttons/bookmarks';
-      const badge = '<img src="' + img + '.png" srcset="' + img +
-        '@2x.png 2x" width="88" height="31" alt="' + clean(title + ' · Worth a bookmark') + '" referrerpolicy="no-referrer">';
+      const img = root + '/v2/link/buttons/aurora';
+      const badge = '<picture><source media="(prefers-reduced-motion: no-preference)" srcset="' + img + '.gif">' +
+        '<img src="' + img + '.png" srcset="' + img +
+        '@2x.png 2x" width="88" height="31" alt="' + clean(title + ' · Northern lights') + '" referrerpolicy="no-referrer"></picture>';
       const kind = button.dataset.copy;
       const value = kind === 'url' ? url : '<a href="' + clean(url) + '">' +
         (kind === 'badge' ? badge : clean(title)) + '</a>';
