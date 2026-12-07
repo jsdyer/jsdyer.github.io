@@ -55,7 +55,7 @@
   mount.append(form);
   if (document.getElementById('discuss-view')) {
     const link = el('a','Discuss this poll →');
-    link.href = '/v2/community/#thread-poll';
+    link.href = '/community/#thread-poll';
     mount.append(link);
   }
 

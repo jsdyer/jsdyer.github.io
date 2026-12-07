@@ -130,6 +130,10 @@ export function initializeOverview(session) {
 }
 
 export function openSection(hash) {
+  if(hash==='#v2-home'){
+    hash='#main-home';
+    history.replaceState(history.state,'',hash);
+  }
   const id=hash.slice(1);
   const target=document.getElementById(id) || (id==='feedback' && document.getElementById('statistics'));
   if(!target || !target.closest('#dashboard'))return false;

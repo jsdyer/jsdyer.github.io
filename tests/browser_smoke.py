@@ -365,7 +365,7 @@ def main():
             check_fact_postcards(browser, url)
             print("Starting check_community", flush=True)
             check_community(browser, url)
-            if (ROOT / "dist/v2/webring/index.html").exists():
+            if (ROOT / "dist/webring/index.html").exists():
                 check_webring(browser, url)
             check_indie(browser, url)
             check_beacon_storage(browser, url)

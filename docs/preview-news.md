@@ -1,6 +1,6 @@
 # Editing Site News and RSS
 
-The [public, searchable news archive](https://coolcode.ca/v2/news/) and its three latest homepage
+The [public, searchable news archive](https://coolcode.ca/news/) and its three latest homepage
 headlines are built from two sources.
 
 * Add product announcements to [data/preview-news.json](../data/preview-news.json).
@@ -19,16 +19,16 @@ those dates. Routine dataset checks never create announcements.
 
 | Subscription | URL |
 | --- | --- |
-| Everything | <https://coolcode.ca/v2/news/feed.xml> |
-| Product announcements | <https://coolcode.ca/v2/news/releases.xml> |
+| Everything | <https://coolcode.ca/news/feed.xml> |
+| Product announcements | <https://coolcode.ca/news/releases.xml> |
 | Field Notes | <https://coolcode.ca/field-notes/feed.xml> |
 
 Run `python3 -m unittest discover -s tests -p test_news_preview.py`, then
 `python3 scripts/build.py` and `python3 -m http.server 8000 --directory dist`.
-Open `/v2/news/` locally. Check the latest dates, destinations and both generated
-XML files under `dist/v2/news/`. Subscription links use the live domain so a
+Open `/news/` locally. Check the latest dates, destinations and both generated
+XML files under `dist/news/`. Subscription links use the live domain so a
 reader can fetch them from another device.
 
-Publish source changes through the regular catalogue Pages workflow. The archive is in the sitemap and site finder. Its /v2/news/ address stays stable for readers. The original homepage at /v1/ also picks up the two most recent Field Notes automatically.
+Publish source changes through the regular catalogue Pages workflow. The archive is in the sitemap and site finder. Share /news/ and its feed addresses. The build also serves the feeds at the original subscription URLs. The original homepage at /v1/ also picks up the two most recent Field Notes automatically.
 If the page moves, preserve both subscription URLs or redirect them to the
 new feeds, and keep item identifiers stable.

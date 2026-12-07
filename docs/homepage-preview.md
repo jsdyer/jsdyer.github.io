@@ -1,18 +1,22 @@
-# Editing the unlisted homepage
+# Editing the homepage
 
-The hub build publishes the alternate landing page at `/v2/`. Its built-in opening visual is **Halifax shopfronts**, with 80 Upper Water Street selected in the 1890–91 directory. The picker groups the exhibits by subject. Every exhibit also has a direct address, such as `/v2/shopfronts/` or `/v2/lakes/`, with its own title, introductory question, rendered example and source links. The tool directory below the exhibits uses the main homepage’s catalogue.
+The hub build publishes the homepage at `/`. Its built-in opening visual is **Halifax shopfronts**, with 80 Upper Water Street selected in the 1890–91 directory. The picker groups the exhibits by subject. Every exhibit also has a direct address, such as `/shopfronts/` or `/lakes/`, with its own title, introductory question, rendered example and source links. The tool directory below the exhibits uses the main homepage’s catalogue.
 
-Anyone with a preview address can open it. Each preview route carries `noindex,nofollow,noarchive`. Keep those routes out of the public homepage, navigation, directory listings and sitemaps. Older links such as `/v2/?view=orbit` open the corresponding exhibit in browsers with JavaScript.
+The homepage and Site News have their own search listings. Individual views of the same homepage keep their existing indexing rules. Link to each section directly, for example `/news/`, `/link/` or `/latest/`. The classic directory stays at `/v1/`.
 
-## Choose the V2 homepage
+The build assembles optional sections in a temporary folder before publishing them at the site root. Keep source paths such as `v2/assets/` in the repository. The build rejects collisions with other tools and shared assets. See `scripts/home_routes.py`.
 
-Open [V2 homepage in Admin](https://coolcode.ca/admin/#v2-home). Choose the opening visual, up to four shortcuts beside the main question and up to four browser tools below the opening section. Empty lists hide the corresponding section. The original homepage retains its separate four-tool lineup. Shared announcements, pinned links and the poll still apply to both layouts.
+GitHub Pages serves a small forwarding document at each former HTML address under `/v2/`. JavaScript preserves query strings and fragments. Without JavaScript the fallback goes to the section landing page. Feeds, downloads, buttons and other embeds keep a working copy at the earlier address. The separate postcard rendering step also creates these copies for generated cards. Keep both sets of addresses working when updating the build. Site News retains its historical counter ID across the move.
 
-Saved selections take effect on the next visit without rebuilding Pages. Direct visual links keep their own selection. When settings cannot load, the static page still offers Halifax shopfronts, Popular records and 100 barrels. The build writes `/v2/visuals.json` from `EXHIBITS` for the editor. The homepage resolves the selected IDs against its own picker and tool catalogue. After changing those sources, rebuild the site, run the browser tests and publish through Pages.
+## Choose the opening visual
+
+Open [Main homepage in Admin](https://coolcode.ca/admin/#main-home). Choose the opening visual, up to four shortcuts beside the main question and up to four browser tools below the opening section. Empty lists hide the corresponding section. The original homepage retains its separate four-tool lineup. Shared announcements, pinned links and the poll still apply to both layouts.
+
+Saved selections take effect on the next visit without rebuilding Pages. Direct visual links keep their own selection. When settings cannot load, the static page still offers Halifax shopfronts, Popular records and 100 barrels. The build writes `/visuals.json` from `EXHIBITS` for the editor. The homepage resolves the selected IDs against its own picker and tool catalogue. After changing those sources, rebuild the site, run the browser tests and publish through Pages.
 
 ## Astronomy Picture of the Day
 
-The [astronomy section](https://coolcode.ca/v2/#astronomy) reads the NASA Overhead
+The [astronomy section](https://coolcode.ca/#astronomy) reads the NASA Overhead
 index and one dated capture on page load. Its daily job supplies the date picker.
 There is no extra key or hub rebuild. If the latest capture fails, the panel tries
 up to two earlier successful captures and always prints the article date. Both
@@ -59,17 +63,17 @@ the page again. Keep horizontal gestures, browser zoom and the picker native.
 
 ## Early web features
 
-Open [Classic mode](https://coolcode.ca/v2/?mode=classic) to try the desktop styling.
-Light, Dark and Classic share one browser preference across V2. Print visual
+Open [Classic mode](https://coolcode.ca/?mode=classic) to try the desktop styling.
+Light, Dark and Classic share one browser preference across the homepage and its sections. Print visual
 keeps the active selection and its sources. Print these tools prints the
-current directory page. The searchable [site map](https://coolcode.ca/v2/site-map/)
+current directory page. The searchable [site map](https://coolcode.ca/site-map/)
 lists the full catalogue by subject and can print a filtered list. The public
 homepage stays at its original address during the trial.
 
 * [Latest in the data](latest.md) explains how the preview selects dated developments and refreshes its separate feed.
 * [News and RSS](preview-news.md) covers the combined feed and release announcements.
 * [Canadian Webring](webring.md) uses sample stops until external sites opt in.
-* [Link to us](https://coolcode.ca/v2/link/) offers 88×31 artwork. See
+* [Link to us](https://coolcode.ca/link/) offers 88×31 artwork. See
   `scripts/button_art.py` to regenerate it with Inkscape, Pillow and the Liberation fonts.
   The normal site build uses the checked-in files. Keep existing badge URLs working
   if the gallery moves. Use the shared vector leaf in `v2/assets/maple-leaf.svg`
@@ -88,7 +92,7 @@ homepage stays at its original address during the trial.
 
 ## Maintaining the button wall
 
-The homepage samples link directly to `/v2/link/#button-<slug>`. Keep slugs
+The homepage samples link directly to `/link/#button-<slug>`. Keep slugs
 stable so saved links and existing embeds continue to work. For a new tool
 illustration, add the drawing and its catalogue ID, accessible label and
 frame timings in the appropriate `scripts/buttons_*.py` collection. Use an
@@ -104,7 +108,7 @@ test the return to the wall. Use the normal build and preview checks below.
 
 ## What the twelve new exhibits cover
 
-| Route under `/v2/` | Source and scope |
+| Route under `/` | Source and scope |
 | --- | --- |
 | `shopfronts/` | Shopfront Diary transcriptions of McAlpine’s Halifax directories. Twenty-one printed Upper Water Street addresses or address ranges appear across the 1890–91 and 1899–1900 editions. A documented vacancy and an address missing from an edition have separate labels. Start at 70, 72 and 80 with the hat shop selected. Changing editions keeps the same doors in view. Let readers walk to the next listing themselves. Keep the hint and answer optional, including in print. The Hat shop stop resets the puzzle. The expandable story also links three intermediate editions reviewed separately in the scans. Recheck PDF pages 534 (1891–92), 120 (1895–96), 624 and 83 (1898–99), and 274 and 102 (1899–1900) when updating that story. Compare both directory transcriptions and open their scan pages. The street is an illustration in printed address order. |
 | `lakes/` | Lake Profiles uses HRM LakeWatchers dissolved oxygen and temperature readings at measured depths. The saved edition covers 77 stations with at least two visits, including Lake Banook (five), Kearney Lake (six) and Bayers Lake (six). Each comparison uses two actual visits to the same station. |
@@ -181,7 +185,7 @@ Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` from the hub
 
 ## Picture club, postcards and the first web garden
 
-Keep these trials unlisted. The Picture Club keeps its original `/v2/indie/` address and assignment links. Photo walk is its weekly activity. Web garden has its own workshop at `/v2/garden/`. The club is a guide and
+Keep these trials unlisted. The Picture Club keeps its original `/indie/` address and assignment links. Photo walk is its weekly activity. Web garden has its own workshop at `/garden/`. The club is a guide and
 a personal photo challenge. It has no submission service, member list or
 third-party image feed. Review external links periodically. The twelve
 assignments live in reading order in `v2/indie/index.html`. Keep their IDs
@@ -198,7 +202,7 @@ edition, crop and source links in the saved PNG and on screen. The editor
 renders a new image locally. Never put a personal picture, signature or
 message in a URL, log or shared store. No card is sent automatically.
 
-The small lighthouse in `/v2/garden/light/` is a standalone 250 × 250 page.
+The small lighthouse in `/garden/light/` is a standalone 250 × 250 page.
 It has its own styles and uses no shared navigation, storage or measurement.
 Keep its six options in sync with `templates/v2-lights.html`. The browser
 test compares their data and timings. Check the workshop embed on a separate
@@ -228,7 +232,7 @@ later, review incoming links before displaying them.
 
 ## CoolCode Coast
 
-The unlisted designer lives at `/v2/beacons/`. Keep its invented lights separate
+The unlisted designer lives at `/beacons/`. Keep its invented lights separate
 from the published Canadian light records in the garden and Lightkeeper.
 The editor and viewer share `scene.js`. After changing the starting artwork,
 serialize the initial lit `#scene-art` SVG with XMLSerializer and refresh
@@ -259,20 +263,20 @@ All personal drafts, reading trails and the illustrated postcard maker live in t
 
 - Edit the tagline, short GitHub introduction, reasons for building tools, selected tools and dated workbench notes in `data/preview-personal.json`. Give the latest note a short optional `teaser`. Pick links use catalogue IDs and existing example paths. The homepage and exhibit introductions are text only. The workbench byline is text only. The builder omits the old portrait from the published assets.
 - Edit the thank-you letter and technology credits in `templates/personal-thanks.html`. Describe concrete help and link to public work.
-- Add a short, specific invitation by tool ID in `data/personal-tool-notes.json`. Other V2 cards use an opening from the existing guide or description. Expand **About this tool** for more context, available source dates, code and corrections. A recorded date alone does not guarantee that a feed is currently working.
-- Choose trails and oddities in `scripts/personal_detours.py` using existing fact IDs. The random choice and `/v2/fact-postcards/` use reviewed findings from the facts library. Keep the archival photo editor at `/v2/postcards/` separate. “Send as a postcard” opens the current fact from the V2 fact bar. The illustrated card maker exports locally. Native file sharing, copying the image, saving and printing include the personal note. Link sharing, email and social composers carry only the public discovery and unsigned design. External composers open only on a visitor’s click. Exercise the browser tests with mocked share and clipboard APIs before publishing.
-- Pages runs `python3 scripts/render_postcard_previews.py` after the ordinary build and Chromium installation. To reproduce locally, install `tests/browser-requirements.txt` and Playwright Chromium, start with a fresh `python3 scripts/build.py`, then run the renderer before `python3 tests/browser_smoke.py`. It uses the built illustrations and reviewed facts offline, generating a static HTML landing page and 1,200 × 630 JPEG per unsigned design under `dist/v2/fact-postcards/share/`. Keep these generated files out of Git and the sitemap. Until rendering finishes, offline builds share direct editor links. Existing query links still open the editor.
+- Add a short, specific invitation by tool ID in `data/personal-tool-notes.json`. Other homepage cards use an opening from the existing guide or description. Expand **About this tool** for more context, available source dates, code and corrections. A recorded date alone does not guarantee that a feed is currently working.
+- Choose trails and oddities in `scripts/personal_detours.py` using existing fact IDs. The random choice and `/fact-postcards/` use reviewed findings from the facts library. Keep the archival photo editor at `/postcards/` separate. “Send as a postcard” opens the current fact from the homepage fact bar. The illustrated card maker exports locally. Native file sharing, copying the image, saving and printing include the personal note. Link sharing, email and social composers carry only the public discovery and unsigned design. External composers open only on a visitor’s click. Exercise the browser tests with mocked share and clipboard APIs before publishing.
+- Pages runs `python3 scripts/render_postcard_previews.py` after the ordinary build and Chromium installation. To reproduce locally, install `tests/browser-requirements.txt` and Playwright Chromium, start with a fresh `python3 scripts/build.py`, then run the renderer before `python3 tests/browser_smoke.py`. It uses the built illustrations and reviewed facts offline, generating a static HTML landing page and 1,200 × 630 JPEG per unsigned design under `dist/fact-postcards/share/`. Keep these generated files out of Git and the sitemap. Until rendering finishes, offline builds share direct editor links. Existing query links still open the editor.
 - To check sharing without accounts, expand “What will Bluesky receive?” and compare the text with the decoded `text` parameter on the [Bluesky composer](https://docs.bsky.app/docs/advanced-guides/intent-links). Open the public card and check its image. Long facts fall back to the title or just the link. X budgets separately for its shortened URL. The preview checks what CoolCode supplies. A signed-in app still controls its final appearance.
 - Email link uses `mailto:` with a subject, fact and public URL. For Gmail attachments use Share PNG when Gmail is a file target, or save the PNG and attach it. Copy image also allows pasting inline where supported. Verify the picture in the draft before sending.
 - Facebook and other apps choose whether to display or cache the preview. The Facebook link opens a link composer. To share the signed image, save the PNG and attach it as a photo. The native Share PNG button offers only a prepared image file when supported. Quick Share on Windows can also accept the saved file directly. Notes never enter public preview files or link parameters.
 
-Run the usual offline build and browser checks in AGENTS.md. Inspect the V2 homepage in all three modes, follow the credits and record links, and save and print a sample card. The existing hub Pages workflow publishes these preview paths. Keep them out of public navigation, feeds and sitemaps until launch.
+Run the usual offline build and browser checks in AGENTS.md. Inspect the Main homepage in all three modes, follow the credits and record links, and save and print a sample card. The existing hub Pages workflow publishes these preview paths. Keep them out of public navigation, feeds and sitemaps until launch.
 
 ## Two windows and floppy disks
 
-`/v2/windows/` compares the same instant in two Canadian cities. The date and slider follow the first city. Each window calculates sunrise and sunset for its own local date. To extend the small set of city centres, add a name, coordinates, IANA zone and illustration key in `v2/assets/windows.js`. Check local clock rules and the GeoNames attribution in `templates/v2-windows.html`. The calculation currently expects both sunrise and sunset on each local date. Handle polar day and night before adding places farther north. Keep the static winter example accurate.
+`/windows/` compares the same instant in two Canadian cities. The date and slider follow the first city. Each window calculates sunrise and sunset for its own local date. To extend the small set of city centres, add a name, coordinates, IANA zone and illustration key in `v2/assets/windows.js`. Check local clock rules and the GeoNames attribution in `templates/v2-windows.html`. The calculation currently expects both sunrise and sunset on each local date. Handle polar day and night before adding places farther north. Keep the static winter example accurate.
 
-`/v2/disks/` uses editable example sizes and line rates in `templates/v2-disks.html`. Edit the preset options there and keep the first example in sync with the static illustration. `v2/assets/disks.js` computes decimal file sizes, 1,457,664 usable bytes per blank FAT12 disk and ideal transfer times.
+`/disks/` uses editable example sizes and line rates in `templates/v2-disks.html`. Edit the preset options there and keep the first example in sync with the static illustration. `v2/assets/disks.js` computes decimal file sizes, 1,457,664 usable bytes per blank FAT12 disk and ideal transfer times.
 
 Run the ordinary build and browser checks, then verify both routes before publishing. The invitation beneath the Explorer uses the existing public address in `templates/home-v2.html`.
 
@@ -280,8 +284,8 @@ Run the ordinary build and browser checks, then verify both routes before publis
 
 Both exhibits load a historical extract only when opened. The regular site build reads the checked-in JSON offline. After a refresh, inspect the new values and examples, run the browser checks and commit the reviewed extract. Update the static starting examples if the opening observations change.
 
-- For `/v2/snow/`, edit `MONTHS` in `scripts/import_preview_snow_names.py` to add a city label, climate ID and calendar month. Run `python3 scripts/import_preview_snow_names.py snow`. Each entry in `data/v2-snow.json` links to its Environment and Climate Change Canada daily records. To replay saved responses, pass `--cache DIRECTORY` containing files named `snow-ID-YYYY-MM.json`. Review new flags or values outside the illustrated scale before extending it. The drawn knob, slot and door top are fixed at 95, 110 and 200 cm.
-- For `/v2/classroom/`, run `python3 scripts/import_preview_snow_names.py classroom --web ../namewaves/web` against the reviewed Name Waves checkout. The initial extract used revision `0af339326c9afc2403f10c0c0283da7871718984`. The importer selects published ranks through five including ties, preserves years with absent ranks, and copies the source and licence links into `data/v2-classroom.json`. Review the population, ranking rules and source wording before adding another area to `AREAS`. Keep classroom gaps distinct from zero and the birth year distinct from school attendance.
+- For `/snow/`, edit `MONTHS` in `scripts/import_preview_snow_names.py` to add a city label, climate ID and calendar month. Run `python3 scripts/import_preview_snow_names.py snow`. Each entry in `data/v2-snow.json` links to its Environment and Climate Change Canada daily records. To replay saved responses, pass `--cache DIRECTORY` containing files named `snow-ID-YYYY-MM.json`. Review new flags or values outside the illustrated scale before extending it. The drawn knob, slot and door top are fixed at 95, 110 and 200 cm.
+- For `/classroom/`, run `python3 scripts/import_preview_snow_names.py classroom --web ../namewaves/web` against the reviewed Name Waves checkout. The initial extract used revision `0af339326c9afc2403f10c0c0283da7871718984`. The importer selects published ranks through five including ties, preserves years with absent ranks, and copies the source and licence links into `data/v2-classroom.json`. Review the population, ranking rules and source wording before adding another area to `AREAS`. Keep classroom gaps distinct from zero and the birth year distinct from school attendance.
 
 ### Harbour clock, Mail room 1874 and Classroom names
 
@@ -289,7 +293,7 @@ These are Explorer panels in the unlisted preview. Halifax shopfronts stays firs
 
 - Harbour clock uses a saved Port Window capture, initially from revision `628fc945cbc9b331327b7945ffbc53289ccae54f`. Run `python3 scripts/import_preview_harbour_mail.py harbour ../portwindow/web/data/index.json` after reviewing a newer capture. Change `PORTS` in that script to include another published port. Check the local date, actual source check time, retained status, complete and partial calls, and any changes to overnight handling. The first minute of maximum overlap wins ties. The illustration uses a generic shoreline and clock colours.
 - Mail room uses Postmark Places revision `c619e08e068d26d3fa75523e6611085d25baddb1`. Run `python3 scripts/import_preview_harbour_mail.py mail ../postmarkplaces/web/postal-directory-1874/edition.json` after reviewing transcription corrections. Repeated names qualify when every entry has a district, a distinct named postmaster and a distinct slot. Way offices share a group with the plain name. Review the Springfield opening letter, page link, province labels and non-script example if the source changes.
-- Commit reviewed JSON with any related template changes. The normal offline build embeds it in the requested panel. Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` before publishing through the usual Pages workflow. Check both the Explorer menu and the direct routes `/v2/harbour/`, `/v2/mail/` and `/v2/classroom/`.
+- Commit reviewed JSON with any related template changes. The normal offline build embeds it in the requested panel. Run `python3 scripts/build.py` and `python3 tests/browser_smoke.py` before publishing through the usual Pages workflow. Check both the Explorer menu and the direct routes `/harbour/`, `/mail/` and `/classroom/`.
 
 ### Quick lookups
 
@@ -341,25 +345,25 @@ Both panels load their own small historical extracts on selection. The site buil
 
 ### Sunset race
 
-The homepage loads the same exhibit as `/v2/sunset/` on demand. It compares sunset at two city centres on one local date in 2026. The plane tracks elapsed distance while the illustrated sky follows the destination. The solver uses the NOAA equations from Two windows, a descending crossing at −0.833°, adapted GeoNames coordinates and a constant speed along a great circle. Source links and assumptions appear below the controls. No external requests are needed for the calculation.
+The homepage loads the same exhibit as `/sunset/` on demand. It compares sunset at two city centres on one local date in 2026. The plane tracks elapsed distance while the illustrated sky follows the destination. The solver uses the NOAA equations from Two windows, a descending crossing at −0.833°, adapted GeoNames coordinates and a constant speed along a great circle. Source links and assumptions appear below the controls. No external requests are needed for the calculation.
 
 To extend the routes, edit `cities` and `routes` in `v2/assets/sunset.js`. Check the local clock rules and confirm a sunset occurs each day between solar noon and solar midnight, with the destination setting later. The current solver assumes those conditions. Run `python scripts/build.py` to regenerate the preview. The browser smoke suite calls `tests/sunset_browser.py` for seasonal timing, midnight rollover, keyboard-compatible controls, layout and the static fallback.
 
 ### Shipwreck days
 
-The chart at `/v2/wrecks/` uses 12 selected dates from the Nova Scotia Marine Heritage Shipwrecks Database. Each date includes all matching NS rows in the saved Shipwreck Explorer snapshot, including records without a chart position. A numbered marker groups nearby positions for selection. The ring follows the individual recorded position. Dates and positions alone cannot establish a common cause.
+The chart at `/wrecks/` uses 12 selected dates from the Nova Scotia Marine Heritage Shipwrecks Database. Each date includes all matching NS rows in the saved Shipwreck Explorer snapshot, including records without a chart position. A numbered marker groups nearby positions for selection. The ring follows the individual recorded position. Dates and positions alone cannot establish a common cause.
 
 To refresh, download [the Shipwreck Explorer snapshot](https://coolcode.ca/shipwrecks/data/wrecks.json) and [its Natural Earth shoreline](https://github.com/jsdyer/shipwrecks/blob/f4178c4fe00900ca6867841c5df6c8f8acf4a39f/web/shoreline.json). Run `python scripts/import_preview_wrecks.py wrecks.json shoreline.json`. Repeat `--day YYYY-MM-DD` to choose different dates, starting with the opening example. Review source dates, the saved CSV digest, licence notices, static Napier example and browser expectations. Run `python -m unittest discover -s tests -p test_preview_wrecks.py`, `python scripts/build.py` and `python tests/browser_smoke.py`. The preview uses its saved extract offline.
 
 ### Holiday calendars
 
-At `/v2/holidays/`, each total counts distinct dates in a provincial or territorial list. A shared date counts once even when the names differ. The observed option uses the collection’s supplied dates. Coverage and workplace rules vary. The opening February example and Nova Scotia note refer specifically to 2026.
+At `/holidays/`, each total counts distinct dates in a provincial or territorial list. A shared date counts once even when the names differ. The observed option uses the collection’s supplied dates. Coverage and workplace rules vary. The opening February example and Nova Scotia note refer specifically to 2026.
 
 To refresh the 2025–28 extract, run `python3 scripts/import_preview_holidays.py ../holidayclock/web/data/canada.json` against a reviewed [Holiday Clock snapshot](https://github.com/jsdyer/holidayclock/blob/38484c5d0fe275db59d13888ba6456a0864e1a51/web/data/canada.json). Check provincial links and recheck the 2026 example against the official lists. Update the opening year, fallback and browser checks together if coverage moves. Commit the regenerated extract and publish with the normal site build. Visitors compare the saved calendars locally.
 
 ## Canadian crude exports
 
-Open `/v2/oil/` or choose **100 barrels**. Pipe Pulse supplies selected annual
+Open `/oil/` or choose **100 barrels**. Pipe Pulse supplies selected annual
 national export shares in its reviewed `web/export-examples.json`. A barrel
 travelling to a port by domestic pipeline and then abroad by ship counts once
 under ship. These are rounded shares at export. They cannot establish a change
@@ -378,7 +382,7 @@ suite before the normal Pages release. No new refresh schedule is required.
 
 ## Popular records and gallery previews
 
-The Popular records exhibit at `/v2/copies/` compares two packages in the October 7, 2026 Treasury Board informal request file. Its bars share the largest of the two values as their full width for the selected measure. The calendars indicate presence only. The same package can appear in several months.
+The Popular records exhibit at `/copies/` compares two packages in the October 7, 2026 Treasury Board informal request file. Its bars share the largest of the two values as their full width for the selected measure. The calendars indicate presence only. The same package can appear in several months.
 
 To review another edition, compare `data/v2-copies.json` with the published ATIP Popularity guide’s `web/examples.json`. Check both references, the month list, counts, peak dates and source links. Update the fixed example, introductory text, fallback, labels and tests together. Keep absent reporting months separate from months without a listed package count.
 

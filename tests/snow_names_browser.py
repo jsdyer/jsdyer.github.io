@@ -106,7 +106,7 @@ def check_snow_names(browser, base):
         assert "2021-07" in page.get_attribute("#fz-source","href")
         for slug, control in [("tides","#tc-slider"),("freeze","#fz-day"),("snow","#sn-day"),("classroom","#cr-slider"),
                               ("mail","#mr-office"),("harbour","#hc-time")]:
-            page.goto(base + "/v2/"+slug+"/")
+            page.goto(base + "/"+slug+"/")
             page.locator(control).wait_for()
             for width in (320,720,1150):
                 page.set_viewport_size({"width":width,"height":850})

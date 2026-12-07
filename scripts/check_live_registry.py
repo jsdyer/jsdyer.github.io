@@ -2,7 +2,7 @@
 """Read-only verification of the deployed visitor Worker's accepted tool and public page IDs."""
 import json
 import re
-from hashlib import sha256
+from site_pages import page_id
 from pathlib import Path
 from urllib.request import Request, urlopen
 from measurement import measurement_ids
@@ -32,9 +32,9 @@ def verify_pages(result, pages):
         raise ValueError('Worker page IDs differ from the published dashboard labels. Check again after the page cache refreshes.')
     for key, page in pages.items():
         path = page.get('path') if isinstance(page, dict) else None
-        if not isinstance(path, str) or sha256(path.encode()).hexdigest()[:16] != key:
+        if not isinstance(path, str) or page_id(path) != key:
             raise ValueError('Invalid published page label')
-    if pages.get(sha256(b'/').hexdigest()[:16], {}).get('path') != '/':
+    if pages.get(page_id('/'), {}).get('path') != '/':
         raise ValueError('Homepage missing from page registry')
 
 

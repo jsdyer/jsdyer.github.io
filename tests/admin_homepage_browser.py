@@ -106,25 +106,25 @@ def exercise_homepage(page):
 
     # V2 saves are independent of the shared announcement draft and V1 lineup.
     panel.get_by_label("Announcement (up to 400 characters)").fill("Unpublished note")
-    page.get_by_role("link", name="V2 homepage", exact=True).click()
-    assert page.url.endswith("#v2-home")
-    v2 = page.locator("#v2-home")
+    page.get_by_role("link", name="Main homepage", exact=True).click()
+    assert page.url.endswith("#main-home")
+    v2 = page.locator("#main-home")
     opening = v2.get_by_label("First visual",exact=True)
     expect(opening).to_have_value("shopfronts")
     assert not v2.locator('#v2-tools-0 option[value="switchboard"]').count()
     opening.select_option("orbit")
-    assert v2.locator("#v2-opening a").get_attribute("href") == "/v2/orbit/"
+    assert v2.locator("#v2-opening a").get_attribute("href") == "/orbit/"
     v2.get_by_label("Tool 3",exact=True).select_option("nightfinder")
     assert v2.locator("#v2-tools a:visible").get_attribute("href") == "/nightfinder/"
     v2.get_by_label("Shortcut 1",exact=True).select_option("oil")
-    save = v2.get_by_role("button",name="Publish V2 settings")
+    save = v2.get_by_role("button",name="Publish homepage settings")
     save.click()
     expect(v2).to_contain_text("Remove duplicate shortcuts")
     v2.get_by_label("Shortcut 2",exact=True).select_option("copies")
     page.set_viewport_size({"width":320,"height":850})
     assert v2.evaluate("el=>el.scrollWidth<=el.clientWidth")
     save.click()
-    expect(v2).to_contain_text("V2 settings published")
+    expect(v2).to_contain_text("Homepage settings published")
     assert state["v2"] == dict(opening="orbit",shortcuts=["oil","copies"],tools=["nightfinder"])
     expect(v2.get_by_label("Tool 1",exact=True)).to_have_value("nightfinder")
     expect(panel.get_by_label("Announcement (up to 400 characters)")).to_have_value("Unpublished note")
@@ -133,12 +133,12 @@ def exercise_homepage(page):
     expect(v2).to_contain_text("Another edit was saved first")
     expect(opening).to_have_value("oil")
     page.once("dialog",lambda d:d.accept())
-    v2.get_by_role("button",name="Reload saved V2 settings").click()
+    v2.get_by_role("button",name="Reload saved homepage settings").click()
     expect(opening).to_have_value("orbit")
     v2.get_by_role("button",name="Load original defaults").click()
     expect(opening).to_have_value("shopfronts")
     assert state["v2"]["opening"] == "orbit"
     save.click()
-    expect(v2).to_contain_text("V2 settings published")
+    expect(v2).to_contain_text("Homepage settings published")
     assert state["v2"] == defaults
     page.set_viewport_size({"width":1280,"height":900})

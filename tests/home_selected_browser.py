@@ -5,7 +5,7 @@ from urllib.parse import parse_qs, urlsplit
 def check_selected_exhibits(browser, base):
     static = browser.new_page(java_script_enabled=False)
     try:
-        static.goto(base + "/v2/shopfronts/")
+        static.goto(base + "/shopfronts/")
         assert static.locator(".sf-number").all_text_contents() == ["70", "72", "80"]
         assert "vacant" not in static.locator("#dd-shopfronts").inner_text().lower()
         static.locator("#sf-story summary").click()

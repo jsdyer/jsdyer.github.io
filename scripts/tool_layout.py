@@ -195,7 +195,7 @@ def canadian_examples(path, names, rows):
     return json.dumps(examples, ensure_ascii=False, separators=(",", ":"))
 
 
-def write_finder(stage, root, tools):
+def write_finder(stage, root, tools, home_sections):
     """Attach navigation independently of page counting and fact preferences."""
     from tool_finder import write_index
 
@@ -225,10 +225,11 @@ def write_finder(stage, root, tools):
     directory.write_text(directory.read_text().replace("/*SUGGESTIONS*/[]", json.dumps(defaults))
                          .replace("/*HIGHLIGHTS*/[]", json.dumps(highlights, ensure_ascii=False, separators=(",", ":")))
                          .replace("/*HINTS*/{}", json.dumps(hints, ensure_ascii=False, separators=(",", ":"))))
+    names.update({section: "Explore" for section in sorted(home_sections)})
     names.update({"about": "About", "directory": "Community directory", "field-notes": "Field Notes",
                   "topics": "Topics", "datasets": "Datasets", "results": "Results", "facts": "Facts",
                   "ask": "Ask", "connections": "Connections", "updates": "Updates",
-                  "v1": "Classic directory", "v2": "Explore"})
+                  "v1": "Classic directory", "news": "Site News"})
     for key in json.loads((root / "data/tool-layout.json").read_text())["excludeTools"]:
         names.pop(key, None)
     source = (root / "templates/tool-finder.js").read_text()

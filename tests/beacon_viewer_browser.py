@@ -19,7 +19,7 @@ def check_beacon_viewer(browser, base):
                       json={'design': design} if found else {'error': 'Unknown light'})
 
     page.route('**/lights/*', read)
-    url = base + '/v2/beacons/light/?id='
+    url = base + '/beacons/light/?id='
     try:
         page.goto(url + public_id)
         page.wait_for_selector('#card')
@@ -43,7 +43,7 @@ def check_beacon_viewer(browser, base):
         assert design['keeper'] in page.locator('#keeper').inner_text()
         assert '0.5 s lit, 0.5 s dark, 1 s lit, 3 s dark' in page.locator('#pattern').inner_text()
         page.keyboard.press('Escape')
-        assert page.locator('#copy').evaluate('a=>a.href') == base + '/v2/beacons/?copy=' + public_id
+        assert page.locator('#copy').evaluate('a=>a.href') == base + '/beacons/?copy=' + public_id
         page.set_viewport_size({'width': 1200, 'height': 900})
         assert page.locator('#summary').is_visible()
         assert page.locator('header .label').text_content() == 'CoolCode Coast'

@@ -79,7 +79,7 @@
 
   // The badge is plain HTML. Its only destinations are this trial's own
   // ID-based routes. Link targets never come from a visitor-supplied URL.
-  const base = 'https://coolcode.ca/v2/webring/';
+  const base = 'https://coolcode.ca/webring/';
   function badge() {
     const id = $('origin').value;
     const index = find(id);

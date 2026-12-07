@@ -2,7 +2,7 @@
 
 This preview is optional. Enable `forum` in `data/preview-features.json` and rebuild before following these instructions. See [homepage settings](homepage-preview.md).
 
-Open [the board](https://coolcode.ca/v2/community/) from the [V2 preview](homepage-preview.md).
+Open [the board](https://coolcode.ca/community/) from the [homepage](homepage-preview.md).
 Anyone with the address can open the demo. Keep its links inside V2, retain
 `noindex,nofollow,noarchive`, and leave it out of the public catalogue and sitemaps.
 
@@ -18,7 +18,7 @@ and avoid personal information. Preview posts must never be uploaded automatical
 
 To try a build, run `python3 scripts/build.py` and
 `python3 -m http.server 8000 --directory dist` from the hub root. Open
-`http://localhost:8000/v2/community/`, start a discussion about a tool, add a
+`http://localhost:8000/community/`, start a discussion about a tool, add a
 reply with a different nickname and reload. A separate browser profile should
 see only the examples. No Cloudflare settings are needed for the demo.
 

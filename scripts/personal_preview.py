@@ -47,19 +47,19 @@ def build(root, preview, catalogue, save_versioned):
       <div id="picks"><h2>Jeffrey’s picks</h2><ul>{"".join(picks)}</ul></div>
     </section>
     <nav class="side-trips" aria-label="Explore something unexpected" data-no-print>
-      <a href="/v2/detours/">Follow a rabbit hole</a>
-      <a href="/v2/detours/#weird">The weird shelf</a>
-      <a href="/v2/detours/#surprise">Surprise me</a>
-      <a href="/v2/fact-postcards/">Make a fact postcard</a>
+      <a href="/detours/">Follow a rabbit hole</a>
+      <a href="/detours/#weird">The weird shelf</a>
+      <a href="/detours/#surprise">Surprise me</a>
+      <a href="/fact-postcards/">Make a fact postcard</a>
     </nav>'''
     latest = date.fromisoformat(notes[0]["date"])
     teaser = escape(notes[0].get("teaser", ""))
     bench = f'''<section class="bench-card" id="workbench-notes" data-no-print>
-      <div><h2><a href="/v2/workbench/">From the workbench</a></h2>
+      <div><h2><a href="/workbench/">From the workbench</a></h2>
       <time datetime="{notes[0]['date']}">{latest.strftime("%B")} {latest.day}, {latest.year}</time>
-      <p>{escape(notes[0]["heading"])} {teaser} {link("Read the notebook →", "/v2/workbench/")}</p></div>
-      <div><h2><a href="/v2/thanks/">A little help along the way</a></h2>
-      <p>The people, public collections and software behind CoolCode. {link("Thank you →", "/v2/thanks/")}</p></div>
+      <p>{escape(notes[0]["heading"])} {teaser} {link("Read the notebook →", "/workbench/")}</p></div>
+      <div><h2><a href="/thanks/">A little help along the way</a></h2>
+      <p>The people, public collections and software behind CoolCode. {link("Thank you →", "/thanks/")}</p></div>
     </section>'''
     folder = preview / "workbench"
     folder.mkdir(exist_ok=True)

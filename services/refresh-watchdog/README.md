@@ -132,7 +132,7 @@ The separate weekly GitHub schedule guards are an immediate mitigation, not a do
 
 ## Published timestamp coverage
 
-Every scheduled data-publishing workflow has a published timestamp check. The catalogue refresh publishes the V2 highlights check time at `/v2/latest/status.json`.
+Every scheduled data-publishing workflow has a published timestamp check. The catalogue refresh publishes the highlights check time at `/latest/status.json`.
 The remaining five jobs monitor or audit existing material and do not publish a
 source-data snapshot:
 

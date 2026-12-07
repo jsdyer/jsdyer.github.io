@@ -22,7 +22,7 @@ def check_weather(browser, base):
             route.fulfill(json={"features": rows}, headers={"Access-Control-Allow-Origin": "*"})
 
         page.route("https://api.weather.gc.ca/**", archive)
-        page.goto(base + "/v2/weather/")
+        page.goto(base + "/weather/")
         page.locator("#wx-snapshot").click()
         assert page.locator("#wx-record").is_hidden()
         assert not requests
@@ -41,7 +41,7 @@ def check_weather(browser, base):
         assert page.locator("#wx-current").is_visible()
         assert "2101310" in page.locator("#wx-coverage").inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.goto(base + "/v2/winterroads/")
+        page.goto(base + "/winterroads/")
         assert "97 days" in page.locator("#wr-compare").inner_text()
         page.locator("#wr-jump").click()
         assert page.locator("#wr-count").inner_text() == "3 of 3"

@@ -14,7 +14,7 @@
       "heading": "Where did the rest of the salmon go?",
       "teaser": "You could only browse the first 45 matches in Salmon Lines. The rest were there all along.",
       "body": "A search in Salmon Lines could find thousands of matches and then stop showing them after the first 45. There’s a next page now. I also fixed what happens when you open a link to a population that’s missing from the current list.",
-      "links": [["Browse Salmon Lines", "/salmonlines/"], ["Explore a sockeye run", "/v2/salmon/"]]
+      "links": [["Browse Salmon Lines", "/salmonlines/"], ["Explore a sockeye run", "/salmon/"]]
     },
     {
       "date": "2026-12-03",
@@ -33,7 +33,7 @@
       "date": "2026-11-30",
       "heading": "Why did the same newspaper search fail?",
       "body": "The Library of Congress sent back Halifax newspaper results when I asked from my computer. The same search from a Cloudflare Worker got a 403. Comparing the two requests gave the Library examples to investigate. On November 30 their team told me they’d changed a rule on their end.",
-      "links": [["Browse Chronicling America", "https://www.loc.gov/collections/chronicling-america/"], ["Meet some of the people who’ve helped", "/v2/thanks/"]]
+      "links": [["Browse Chronicling America", "https://www.loc.gov/collections/chronicling-america/"], ["Meet some of the people who’ve helped", "/thanks/"]]
     }
   ]
 }

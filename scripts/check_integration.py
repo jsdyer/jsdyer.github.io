@@ -42,7 +42,7 @@ def check_built(root, tools):
     dist = root / "dist"
     audit_navigation(page for page in dist.rglob("*.html")
                      if page.relative_to(dist).as_posix() not in isolated
-                     and not page.is_relative_to(dist / "v2/fact-postcards/share"))
+                     and not page.is_relative_to(dist / "fact-postcards/share"))
     published = json.loads((root / 'dist/assets/tool-catalog.json').read_text())
     fields = ('id', 'title', 'access', 'source')
     expected = [{k: t[k] for k in fields} for t in tools]

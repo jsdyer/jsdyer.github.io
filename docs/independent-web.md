@@ -1,6 +1,6 @@
 # A Canadian neighbourhood of independent sites
 
-The [picture club](https://coolcode.ca/v2/indie/) is an unlisted trial. The postcard maker, weekly assignments and lighthouse miniature work now. The projects below are proposals. No external site has been enrolled.
+The [picture club](https://coolcode.ca/indie/) is an unlisted trial. The postcard maker, weekly assignments and lighthouse miniature work now. The projects below are proposals. No external site has been enrolled.
 
 ## Start with a photograph that answers a question
 
@@ -50,4 +50,4 @@ A static roster, reviewed links and scheduled builds can handle the pilot. A Wor
 
 ## Bookmark and share
 
-The homepage at /#bookmark and the button wall share v2/assets/link-back.js. A tool footer opens /v2/link/#tool=SLUG. The picker accepts public project paths from the built catalogue and omits search and fragment state. The HTML uses an Northern Lights button with a still fallback for reduced motion. The gallery below it still offers self-hosted downloads. Native sharing opens only on a click and clipboard failures reveal selectable text. No additional counter event is sent.
+The homepage at /#bookmark and the button wall share v2/assets/link-back.js. A tool footer opens /link/#tool=SLUG. The picker accepts public project paths from the built catalogue and omits search and fragment state. The HTML uses an Northern Lights button with a still fallback for reduced motion. The gallery below it still offers self-hosted downloads. Native sharing opens only on a click and clipboard failures reveal selectable text. No additional counter event is sent.

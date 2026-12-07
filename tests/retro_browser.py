@@ -19,14 +19,14 @@ def check_retro(browser, base):
         assert page.locator("#counter").inner_text().isdigit()
         page.goto(base + first)
         assert page.locator('#' + first.split('#')[1]).count() == 1
-        page.goto(base + "/v2/site-map/")
+        page.goto(base + "/site-map/")
         page.locator("#map-query").fill("Planet Papers")
         assert page.locator(".cc-map li:visible a").first.get_attribute("href").endswith("/planetpapers/")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("#map-query").fill("")
         assert page.locator(".cc-map li:visible").count() > 350
-        page.goto(base + "/v2/news/")
-        assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://coolcode.ca/v2/news/'
+        page.goto(base + "/news/")
+        assert page.locator('link[rel=canonical]').get_attribute('href') == 'https://coolcode.ca/news/'
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         cards = page.locator("article[data-kind]:visible")
         total = cards.count()

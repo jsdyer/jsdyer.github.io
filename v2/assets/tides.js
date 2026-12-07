@@ -72,7 +72,7 @@
   }
   function draw() {
     const i=Number(slider.value), time=Date.parse(day.value+'T07:00:00Z')+i*900000;
-    const link = new URL('/v2/tides/', location.origin);
+    const link = new URL('/tides/', location.origin);
     link.searchParams.set('tide', [pair[0].select.value, pair[1].select.value, day.value, i].join('.'));
     el('link').href = link.href;
     el('status').textContent = '';

@@ -40,7 +40,7 @@ def check_shelves(browser, base):
         page.goto(base + "/facts/questions/")
         expect(page.locator(".reader-question")).to_have_count(total)
         expect(page.locator(".tool-question")).to_have_count(len(pool["tool"]))
-        page.goto(base + "/v2/orbit/#run")
+        page.goto(base + "/orbit/#run")
         expect(page.locator("#run pre")).to_be_visible()
         expect(page.locator(".latest-stories article")).to_have_count(2)
         page.goto(base + "/#field-kit")

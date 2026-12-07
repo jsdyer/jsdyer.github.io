@@ -30,7 +30,7 @@
     const date = new Date(r.when).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
     const time = element('time',date + (r.when.length > 10 ? ' · '+r.when.slice(11,16)+' UTC' : ''));
     time.dateTime = r.when;
-    const permalink = link('', '/v2/latest/#'+r.id);
+    const permalink = link('', '/latest/#'+r.id);
     permalink.title = 'Link to this highlight in the rolling 30-day collection';
     permalink.append(time);
     meta.append(element('span',r.kind),permalink);
@@ -67,7 +67,7 @@
       });
     }
     try {
-      const response = await fetch('/v2/latest/items.json');
+      const response = await fetch('/latest/items.json');
       if (!response.ok) return;
       const edition = await response.json();
       if (edition.checked !== root.dataset.checked) return;
@@ -117,7 +117,7 @@
       grid.replaceChildren(...shown.map(card));
       more.hidden = count <= 3;
       more.textContent = offset+3 >= count ? 'Back to first highlights' : 'More highlights';
-      find('.ld-all').href = '/v2/latest/?days='+days;
+      find('.ld-all').href = '/latest/?days='+days;
       if (count) message = 'Picks '+(offset+1)+'–'+(offset+shown.length)+' of '+count+' highlights across public records and observations.';
     }
     message += days === 1 ? ' Only records with a known time qualify.' : ' Dates without a time are included.';

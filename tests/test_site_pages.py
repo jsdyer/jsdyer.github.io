@@ -13,7 +13,7 @@ class SitePages(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             stage = Path(tmp)
             (stage / "assets").mkdir()
-            for route, meta in {"": "", "v1": "", "field-notes/example": "", "v2/news": "",
+            for route, meta in {"": "", "v1": "", "field-notes/example": "", "news": "",
                                 "facts/questions/example": "", "admin": "", "example-tool": "",
                                 "v2/preview": '<meta name="robots" content="noindex">',
                                 "topics/redirect": '<meta http-equiv="refresh" content="0;url=/">'}.items():
@@ -24,8 +24,9 @@ class SitePages(unittest.TestCase):
             pages = json.loads((stage / "assets/site-pages.json").read_text())
             self.assertEqual(sorted(pages), json.loads((stage / "assets/site-page-ids.json").read_text()))
             self.assertEqual({row["path"] for row in pages.values()},
-                             {"/", "/v1/", "/field-notes/example/", "/facts/questions/example/", "/v2/news/"})
+                             {"/", "/v1/", "/field-notes/example/", "/facts/questions/example/", "/news/"})
             self.assertEqual(pages["8a5edab282632443"]["path"], "/")
+            self.assertEqual(pages["4d90f9eae384bff7"]["path"], "/news/")
             for key, row in pages.items():
                 html = (stage / row["path"].lstrip("/") / "index.html").read_text()
                 self.assertIn(f'content="{key}"', html)

@@ -17,7 +17,7 @@ panel.innerHTML = `
         <input id="public-link" readonly>
         <div class="keep-actions"><button data-copy="public-link">Copy link</button><a id="open-light" target="_blank" rel="noopener noreferrer">View saved light ↗</a></div>
         <details><summary>Put this light in a web garden</summary>
-          <p>This 250 × 250 window follows your saved changes. Keep it on a test page while V2 is unlisted.</p>
+          <p>This 250 × 250 window follows your saved changes.</p>
           <label for="embed-light">HTML for your site</label>
           <textarea id="embed-light" readonly rows="5"></textarea><button data-copy="embed-light">Copy HTML</button>
         </details>
@@ -112,7 +112,7 @@ function select(id,key,name) {
     const item = {name,key};
     lights.set(id,item);
     try {localStorage.setItem(prefix+id,JSON.stringify(item));} catch {warn();}
-    const url = 'https://coolcode.ca/v2/beacons/light/?id='+id;
+    const url = 'https://coolcode.ca/beacons/light/?id='+id;
     $('saved-title').textContent = name + ' · ' + id.slice(0,6);
     $('public-link').value = $('open-light').href = url;
     $('embed-light').value = '<iframe src="'+url+'" width="250" height="250" title="CoolCode Coast lighthouse" loading="lazy" referrerpolicy="no-referrer" style="border:0"></iframe>\n<a href="'+url+'">Visit my lighthouse</a>';

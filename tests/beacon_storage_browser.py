@@ -29,7 +29,7 @@ def check_beacon_storage(browser,base):
         send({'design':design})
     context.route('https://coolcode-beacons.jeffdyer.workers.dev/**',serve)
     try:
-        page.goto(base+'/v2/beacons/?mode=classic')
+        page.goto(base+'/beacons/?mode=classic')
         page.fill('#name','West Wind')
         page.select_option('#extra','whale')
         page.select_option('#preset','triple')

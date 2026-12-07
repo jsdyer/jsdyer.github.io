@@ -30,7 +30,7 @@ class LatestPreview(unittest.TestCase):
             folder = root/'latest'
             for html in [home, (folder/'index.html').read_text()]:
                 self.assertIn('A &amp; B &lt;example&gt;', html)
-                self.assertIn('/v2/latest/#item-demo', html)
+                self.assertIn('/latest/#item-demo', html)
                 self.assertIn('3 Dec 2026', html)
             self.assertEqual(json.loads((folder/'status.json').read_text())['successful'], 1)
             rss = ET.parse(folder/'feed.xml').find('channel/item')

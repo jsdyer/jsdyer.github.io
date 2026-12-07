@@ -38,7 +38,7 @@ def check_v2_opening(browser, base):
         length = page.evaluate("history.length")
         page.locator("#visual-choice").select_option("orbit")
         check(page, "orbit")
-        assert page.url == root + "v2/orbit/"
+        assert page.url == root + "orbit/"
         assert page.title() != home_title
         assert page.evaluate("history.length") == length + 1
         page.go_back()
@@ -48,7 +48,7 @@ def check_v2_opening(browser, base):
         page.close()
 
         # An explicit exhibit or a bookmarked section takes priority.
-        for path, slug in [("v2/orbit/", "orbit"), ("#poll", "shopfronts")]:
+        for path, slug in [("orbit/", "orbit"), ("#poll", "shopfronts")]:
             page = open_page(path, "bus")
             check(page, slug)
             assert page.url == root + path
@@ -86,7 +86,7 @@ def check_v2_opening(browser, base):
         configure(page, "lakes")
         check(page, "lakes")
         page.locator("#lv-station").select_option("BAY_SD")
-        assert page.url == root + "v2/lakes/?lake=BAY_SD"
+        assert page.url == root + "lakes/?lake=BAY_SD"
         page.reload()
         check(page, "lakes")
         expect(page.locator("#lv-station")).to_have_value("BAY_SD")

@@ -4,10 +4,10 @@
 def check_copies(browser, url):
     for width in (320, 1200):
         page = browser.new_page(viewport=dict(width=width, height=850))
-        page.goto(url + ('/' if width == 320 else '/v2/copies/'))
+        page.goto(url + ('/' if width == 320 else '/copies/'))
         if width == 320:
-            page.click('.new-exhibits a[href="/v2/copies/"]')
-            assert page.url.endswith('/v2/copies/')
+            page.click('.new-exhibits a[href="/copies/"]')
+            assert page.url.endswith('/copies/')
         page.wait_for_selector('#cp-years button')
         assert '1,000 requests' in page.inner_text('#cp-bars')
         assert 'February · 999' in page.inner_text('#cp-detail')
@@ -28,6 +28,6 @@ def check_copies(browser, url):
             image.evaluate('img => img.decode()')
         page.close()
     page = browser.new_page(java_script_enabled=False)
-    page.goto(url + '/v2/copies/')
+    page.goto(url + '/copies/')
     assert page.is_visible('#cp-fallback') and not page.is_visible('#cp-compare')
     page.close()

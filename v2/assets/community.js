@@ -63,7 +63,7 @@
   const posts = () => [...state.posts, ...examples];
   const dialog = document.querySelector('dialog');
   const attachment = $('attachment');
-  const groups = [['view','V2 visuals'], ['tool','Tools'], ['fact','Facts and evidence']];
+  const groups = [['view','Homepage visuals'], ['tool','Tools'], ['fact','Facts and evidence']];
   const choices = Object.entries(items).sort((a,b) => a[1][0].localeCompare(b[1][0], 'en-CA'));
   function hint() {
     const item = items[attachment.value];

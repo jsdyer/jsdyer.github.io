@@ -35,7 +35,7 @@
     const png = slug + '.png';
     const retina = slug + '@2x.png';
     const gif = slug + '.gif';
-    const base = local.checked ? '' : 'https://coolcode.ca/v2/link/buttons/';
+    const base = local.checked ? '' : 'https://coolcode.ca/link/buttons/';
     const alt = label === 'CoolCode.ca' ? label : 'CoolCode.ca · ' + label;
     byId('chosen').textContent = label;
     byId('permalink').href = key(active);

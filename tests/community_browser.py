@@ -24,7 +24,7 @@ def check_community(browser, base):
     try:
         page.goto(base + "/")
         community = page.get_by_role("link", name="Forum", exact=True)
-        assert community.evaluate("(a) => a.pathname === '/v2/community/'")
+        assert community.evaluate("(a) => a.pathname === '/community/'")
         for width in (768, 320):
             page.set_viewport_size({"width": width, "height": 800})
             expect(community).to_be_visible()
@@ -62,13 +62,13 @@ def check_community(browser, base):
         # A separate browser profile sharing the same URL sees only the examples.
         visitor = browser.new_page()
         try:
-            visitor.goto(base + "/v2/community/")
+            visitor.goto(base + "/community/")
             visitor.locator("#search").fill("CommunityPreviewTest")
             expect(visitor.get_by_text(title, exact=True)).to_have_count(0)
         finally:
             visitor.close()
 
-        page.goto(base + "/v2/community/")
+        page.goto(base + "/community/")
         page.locator("#filter").select_option(label="Saved")
         expect(page.get_by_text(title, exact=True)).to_be_visible()
         page.get_by_text(title, exact=True).click()
@@ -290,7 +290,7 @@ def check_polls(browser, base):
         assert not errors, errors
 
         if not page.locator("#discuss-view").count():
-            expect(page.locator('a[href*="/v2/community/"]')).to_have_count(0)
+            expect(page.locator('a[href*="/community/"]')).to_have_count(0)
             return False
         href = featured.get_by_role("link", name="Discuss this poll").get_attribute("href")
         board = context.new_page()

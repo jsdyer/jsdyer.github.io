@@ -23,7 +23,7 @@
 <button id="unlock" type="submit" disabled>Unlock admin</button>
 <p>Sign in to see current problems, traffic and reports. The overview reads private reports from CoolCode and the saved public workflow report from GitHub using your token.</p>
 <details><summary>Token permissions and where it goes</summary><p>The collector checks the GitHub owner on each private request. Without a saved session the token stays in this tab. With one, Cloudflare holds an encrypted copy and the browser holds the separate key in a protected cookie. The dashboard stores only a sign-in preference in local storage. Your browser must allow partitioned cookies for the collector.</p>
-<p>The collector, GitHub and the CoolCode admin metrics Worker handle requests that need the token. Saved sessions route these requests through the collector. Even a read-only owner token can manage polls, announcements, links and V2 selections. For optional changes use a fine-grained token for jsdyer/jsdyer.github.io. Contents read/write publishes V1 lineups. Actions read/write enables Check GitHub now. Repository traffic needs Administration read permission on each selected repository. The Linux watchdog uses a separate GitHub App.</p></details>
+<p>The collector, GitHub and the CoolCode admin metrics Worker handle requests that need the token. Saved sessions route these requests through the collector. Even a read-only owner token can manage polls, announcements, links and homepage selections. For optional changes use a fine-grained token for jsdyer/jsdyer.github.io. Contents read/write publishes V1 lineups. Actions read/write enables Check GitHub now. Repository traffic needs Administration read permission on each selected repository. The Linux watchdog uses a separate GitHub App.</p></details>
 <button type="button" id="forget-owner" hidden>Finish signing out</button>
 <p id="sign-in-status" role="status"></p>
 </form>
@@ -38,7 +38,7 @@
 <p id="monitor-delay" hidden>The same GitHub workflow checks hourly lookups and tool updates. An overdue report leaves their current status unknown. Open <a href="#outcomes">Tool outcomes</a> and select <b>Check GitHub now</b> to request both.</p>
 <p class="desk-note">Refresh overview reads saved results. The same failed lookup can appear in both the Worker log and hourly checks.</p>
 </section>
-<nav aria-label="Admin navigation"><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#v2-home">V2 homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <h2>Investigate</h2>
 <section id="errors">
 <details id="errors-panel"><summary>Live errors <small>Inspect failed lookups, recoveries and recorded tests</small></summary>
@@ -97,7 +97,7 @@
 <section id="traffic"><details id="statistics-panel"><summary>Stats &amp; reports <small>Compare tool and site page traffic, read the issue inbox or import Search Console data</small></summary>
 <div id="statistics"><p>Loading the reporting dashboard…</p></div></details></section>
 <section id="homepage"><details id="homepage-panel"><summary>Homepage &amp; polls <small>Read results, ask a new question or publish a notice and links</small></summary>
-<p>Changes appear when visitors load the <a href="/#poll" target="_blank" rel="noopener">homepage</a> or <a href="/v1/#poll" target="_blank" rel="noopener">V1</a>. For separate selections, edit <a href="#v2-home">V2 visuals and tools</a> or <a href="#featured">the four V1 cards</a>.</p>
+<p>Changes appear when visitors load the <a href="/#poll" target="_blank" rel="noopener">homepage</a> or <a href="/v1/#poll" target="_blank" rel="noopener">V1</a>. For separate selections, edit <a href="#main-home">homepage visuals and tools</a> or <a href="#featured">the four V1 cards</a>.</p>
 <button type="button" id="home-refresh">Refresh results and settings</button>
 <p id="home-status" role="status" tabindex="-1"></p>
 <fieldset id="home-edit" hidden>
@@ -121,12 +121,12 @@
 <p role="status" tabindex="-1"></p>
 </form></details>
 </fieldset></details></section>
-<section id="v2-home"><details id="v2-panel"><summary>V2 homepage <small>Choose the opening visual, shortcuts and featured tools</small></summary>
-<p>These choices apply to <a href="/" target="_blank" rel="noopener">the homepage (V2)</a>. Publish here and reload V2 to see the changes. The original homepage keeps its own four cards.</p>
-<button id="v2-reload" type="button">Reload saved V2 settings</button>
+<section id="main-home"><details id="v2-panel"><summary>Main homepage <small>Choose the opening visual, shortcuts and featured tools</small></summary>
+<p>These choices apply to <a href="/" target="_blank" rel="noopener">the homepage</a>. Publish here and reload the homepage to see the changes. The original homepage keeps its own four cards.</p>
+<button id="v2-reload" type="button">Reload saved homepage settings</button>
 <form id="v2-form"><fieldset id="v2-editor" hidden>
 <h3>Opening visual</h3>
-<p>Choose what visitors see when they open V2. A direct link to a specific visual still opens that visual.</p>
+<p>Choose what visitors see when they open the homepage. A direct link to a specific visual still opens that visual.</p>
 <div id="v2-opening"></div>
 <h3>Visual shortcuts</h3>
 <p>Choose up to four links near the introduction, in display order. Leave all four blank to hide the shortcuts.</p>
@@ -134,13 +134,13 @@
 <h3>Featured browser tools</h3>
 <p>Pick up to four tools in display order. Leave all four blank to hide this section. Use the links beside your choices to check each destination before publishing.</p>
 <div id="v2-tools"></div>
-<div class="actions"><button type="submit">Publish V2 settings</button><button type="button" id="v2-defaults">Load original defaults</button></div>
+<div class="actions"><button type="submit">Publish homepage settings</button><button type="button" id="v2-defaults">Load original defaults</button></div>
 <p class="desk-note">Defaults open Halifax shopfronts, link to Popular records and 100 barrels, and leave featured tools empty. Loading defaults changes your draft until you publish.</p>
 </fieldset></form>
 <p id="v2-status" role="status" tabindex="-1"></p>
 </details></section>
 <section id="featured"><details id="featured-panel"><summary>V1 featured tools <small>Edit the four cards on the original homepage or compare two lineups</small></summary>
-<p>These cards appear on <a href="/v1/" target="_blank" rel="noopener">the original homepage (V1)</a>. Publishing saves to GitHub and starts a site build. For the preview, use <a href="#v2-home">V2 visuals and tools</a>.</p>
+<p>These cards appear on <a href="/v1/" target="_blank" rel="noopener">the original homepage (V1)</a>. Publishing saves to GitHub and starts a site build. For the preview, use <a href="#main-home">homepage visuals and tools</a>.</p>
 <form id="lineup"><fieldset disabled id="controls">
 <label for="mode">Homepage display</label><select id="mode"><option value="fixed">Show lineup A to everyone</option><option value="ab">Test A and B, split 50/50 by browser tab</option></select>
 <div class="lineups"><section><h3>Lineup A</h3><div id="a"></div></section><section id="b-panel"><h3>Lineup B</h3><div id="b"></div></section></div>

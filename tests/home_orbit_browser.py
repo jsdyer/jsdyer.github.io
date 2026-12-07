@@ -34,7 +34,7 @@ def check_home_orbit(browser, base):
         context = browser.new_context(viewport={"width": width, "height": 850}, reduced_motion=motion)
         try:
             page = context.new_page()
-            page.goto(base + "/v2/orbit/")
+            page.goto(base + "/orbit/")
             assert page.locator("#dd-sky").is_visible()
             planet = page.locator("#dd-planet")
             slider = page.locator("#dd-clock")

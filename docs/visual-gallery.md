@@ -156,9 +156,9 @@ own race as the maximum.
 
 ## December network, ocean, asteroid and public record previews
 
-V2 starts with the three editorial picks. **Three more visuals** loads a small
+The homepage starts with the three editorial picks. **Three more visuals** loads a small
 index on demand and walks through the remaining cards in file order. The full
-gallery, structured list, sitemap images and V2 index all use `data/visual-gallery.json`.
+gallery, structured list, sitemap images and homepage index all use `data/visual-gallery.json`.
 The first three links and the full gallery remain available without scripts.
 
 Capture these examples in Chromium at device scale 1, light mode and a viewport
@@ -178,13 +178,13 @@ alternative text when replacing the images.
 
 ## Interactive Canada
 
-The public [Interactive Canada collection](https://coolcode.ca/topics/interactive-canada/) links to working examples in independent tools. Its exchange panel reuses the same markup, measurements and controls as the V2 patch panel. The public page has its own canonical address, appears in the topics index and sitemap, and works as a directory without JavaScript.
+The public [Interactive Canada collection](https://coolcode.ca/topics/interactive-canada/) links to working examples in independent tools. Its exchange panel reuses the same markup, measurements and controls as the homepage patch panel. The public page has its own canonical address, appears in the topics index and sitemap, and works as a directory without JavaScript.
 
-Maintain the activities in `scripts/interactive_canada.py` and their searchable previews in `data/visual-gallery.json`. Each participating project provides a full `#play` section and a compact `?embed=1#play` view. V2 mounts only the selected activity and removes it when switching away, so audio and animations stop. A full-size link remains available. The V2 admin picker gets its choices from the build.
+Maintain the activities in `scripts/interactive_canada.py` and their searchable previews in `data/visual-gallery.json`. Each participating project provides a full `#play` section and a compact `?embed=1#play` view. The homepage mounts only the selected activity and removes it when switching away, so audio and animations stop. A full-size link remains available. The homepage admin picker gets its choices from the build.
 
-The collection opens with the activities in `ASTRONOMY`. Turn the night sky uses named stars from the IAU catalogue and links to Sky Archive Explorer and Nightfinder. Catch a planet models a transit with a published radius from the NASA Exoplanet Archive and an adjustable comparison star. Its radial velocity and astrometry views show two projections of the same simulated stellar orbit. Keep their direct links in `METHODS` and their separate sky gallery previews in sync with the simulator. The two astronomy activities appear in the V2 Interactive Canada picker at `/v2/starwheel/` and `/v2/transitlab/`.
+The collection opens with the activities in `ASTRONOMY`. Turn the night sky uses named stars from the IAU catalogue and links to Sky Archive Explorer and Nightfinder. Catch a planet models a transit with a published radius from the NASA Exoplanet Archive and an adjustable comparison star. Its radial velocity and astrometry views show two projections of the same simulated stellar orbit. Keep their direct links in `METHODS` and their separate sky gallery previews in sync with the simulator. The two astronomy activities appear in the Interactive Canada picker at `/starwheel/` and `/transitlab/`.
 
-The DNS activity links to a [saved hour in Manitoba](https://coolcode.ca/anycastcompass/?example=manitoba#map-panel). Keep that link in the collection, V2 and gallery pointed at the same archived example. Capture the full board so the shared IP on the dotted line and all 30 tests are visible together. The main activity continues to use the latest capture. The two stellar motion previews show the Halfway step. Keep the measured shift and the matching point on the graph visible together. Leave changing NASA counts and examples in Planet Papers, where the monthly refresh updates them. Refresh these three previews with `--only manitoba --only velocity --only astrometry`.
+The DNS activity links to a [saved hour in Manitoba](https://coolcode.ca/anycastcompass/?example=manitoba#map-panel). Keep that link in the collection, homepage and gallery pointed at the same archived example. Capture the full board so the shared IP on the dotted line and all 30 tests are visible together. The main activity continues to use the latest capture. The two stellar motion previews show the Halfway step. Keep the measured shift and the matching point on the graph visible together. Leave changing NASA counts and examples in Planet Papers, where the monthly refresh updates them. Refresh these three previews with `--only manitoba --only velocity --only astrometry`.
 
 Run `python scripts/capture_interactive_canada.py` with Playwright and Chromium to refresh the 720 × 450 previews. Pass `--only starwheel --only transitlab` to refresh just the astronomy pair. For a local server with the same project paths pass `--base http://localhost:8000`. Check each crop and its alternative text. Publish the individual projects first, verify both views, sync the catalogue and README, then rebuild and test the hub before publishing it through Pages. No new recurring capture is needed.
 

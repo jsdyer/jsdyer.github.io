@@ -103,7 +103,7 @@ validates the local catalogue, path format and Field Note references.
 
 ## Exploring results
 
-The V2 preview homepage links to the public record picker. The former
+The homepage links to the public record picker. The former
 homepage fraud comparison is retired. The full FraudPulse tool remains
 in the catalogue and the results directory links to its loss comparison.
 

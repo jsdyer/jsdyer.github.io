@@ -24,7 +24,7 @@ def build(root, save_versioned):
       <div class="factbar-story" aria-live="polite" aria-atomic="true">
         <a class="factbar-proof" href="{escape(first['href'])}"><strong>{escape(first['topic'])}</strong> · <span>{escape(first['fact'])}</span> <u>{escape(settings['evidenceLabel'])} →</u></a>
         <a class="factbar-source" referrerpolicy="no-referrer" href="{escape(first['source'])}" aria-label="Original source, {escape(first['publisher'])}">Source ↗</a>
-        <a class="factbar-card" href="/v2/fact-postcards/?fact={escape(first['id'])}">Send as a postcard</a>
+        <a class="factbar-card" href="/fact-postcards/?fact={escape(first['id'])}">Send as a postcard</a>
       </div>
       <button type="button" class="factbar-next" aria-label="{escape(settings['shuffleLabel'])} fact" hidden>↻ {escape(settings['shuffleLabel'])}</button>
       <button type="button" class="factbar-hide" aria-label="Hide this fact" title="Hide this fact" hidden>×</button>

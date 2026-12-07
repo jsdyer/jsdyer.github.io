@@ -173,7 +173,7 @@
     if (settings.questions?.includes(tools.indexOf(tool))) {
       nav.append(link({href:'/facts/questions/?tool='+encodeURIComponent(tool), label:'Questions about this tool'}));
     }
-    nav.append(link({href:'/v2/link/#tool='+tool,label:'Share or link to this tool'}), ...settings.footer.map(link));
+    nav.append(link({href:'/link/#tool='+tool,label:'Share or link to this tool'}), ...settings.footer.map(link));
     bottom.shadowRoot.append(nav);
     body.append(bottom);
   }

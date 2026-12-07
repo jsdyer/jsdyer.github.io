@@ -5,7 +5,7 @@ from urllib.parse import urlsplit
 
 
 def check_postcards(browser, base):
-    url = base + '/v2/postcards/'
+    url = base + '/postcards/'
     page = browser.new_page(viewport={'width': 320, 'height': 780})
     errors, requests = [], []
     page.on('pageerror', lambda error: errors.append(str(error)))

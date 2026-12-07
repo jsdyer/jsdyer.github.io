@@ -10,7 +10,7 @@ projects under `tools/`. Most other tools have their own repositories.
 
 See [what a ZIP, clone or fork includes](docs/copying-coolcode.md) and what to back up separately.
 
-The [interactive homepage](https://coolcode.ca/) and [original layout](https://coolcode.ca/v1/) rebuild from the same catalogue. Edit `templates/home-v2.html` for the homepage and `templates/index.html` for V1. Old /v2/ bookmarks open the homepage. Individual visuals and feeds keep their /v2/ URLs.
+The [interactive homepage](https://coolcode.ca/) and [original layout](https://coolcode.ca/v1/) rebuild from the same catalogue. Edit `templates/home-v2.html` for the homepage and `templates/index.html` for V1. Public sections use direct links such as [Site News](https://coolcode.ca/news/), [Link to CoolCode](https://coolcode.ca/link/) and [Tides](https://coolcode.ca/tides/). Earlier bookmarks, subscriptions and embedded buttons still work.
 
 Edit the public commitments once in `about/index.html`. The homepage build reuses the marked list there. The directory takes each public code link from its catalogue entry. The Latest section includes a readable saved selection and loads the longer edition as readers approach it.
 

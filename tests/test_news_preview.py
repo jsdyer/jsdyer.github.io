@@ -37,7 +37,7 @@ class NewsPreviewTests(unittest.TestCase):
         self.assertEqual(headlines.count("<li>"), 3)
         page = (self.out / "index.html").read_text()
         self.assertNotIn('noindex', page)
-        self.assertIn('rel="canonical" href="https://coolcode.ca/v2/news/"', page)
+        self.assertIn('rel="canonical" href="https://coolcode.ca/news/"', page)
         schema = json.loads(re.search(r'application/ld\+json">(.*?)</script>', page)[1])
         self.assertEqual(schema["dateModified"], newest_timestamp(self.out / "feed.xml"))
         self.assertEqual(schema["mainEntity"]["numberOfItems"], page.count('<article id='))
@@ -47,7 +47,7 @@ class NewsPreviewTests(unittest.TestCase):
         for filename in ("feed.xml", "releases.xml"):
             rss = ET.parse(self.out / filename)
             self.assertEqual(rss.getroot().get("version"), "2.0")
-            address = "https://coolcode.ca/v2/news/" + filename
+            address = "https://coolcode.ca/news/" + filename
             self.assertIn(address, page)
             self.assertEqual(rss.find("channel/{http://www.w3.org/2005/Atom}link").get("href"), address)
             items = rss.findall("channel/item")

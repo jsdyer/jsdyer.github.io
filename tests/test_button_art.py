@@ -52,7 +52,7 @@ class ButtonArtTests(unittest.TestCase):
         for target in gallery.targets.values():
             self.assertIn(target, {root + path for path in allowed})
         home = (ROOT / 'templates/home-v2.html').read_text()
-        shortcuts = re.findall(r'href="/v2/link/#button-([a-z0-9-]+)"', home)
+        shortcuts = re.findall(r'href="/link/#button-([a-z0-9-]+)"', home)
         self.assertTrue(shortcuts)
         self.assertFalse(set(shortcuts) - gallery.targets.keys())
 

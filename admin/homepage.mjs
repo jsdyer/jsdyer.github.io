@@ -239,7 +239,7 @@ export function initializeV2(session,catalog) {
       select.setCustomValidity(select.value && !available ? 'Replace this unavailable selection.' : '');
       link.hidden=!available;
       if (!available) return link.removeAttribute('href');
-      link.href=(group==='tools' ? '/' : '/v2/')+encodeURIComponent(select.value)+'/';
+      link.href='/'+encodeURIComponent(select.value)+'/';
       link.textContent='Open ↗';
       link.setAttribute('aria-label','Open '+select.selectedOptions[0].text+' in a new tab');
     }
@@ -262,11 +262,11 @@ export function initializeV2(session,catalog) {
   async function sync(change) {
     if (busy || session.signal.aborted) return;
     busy=editor.disabled=reload.disabled=true;
-    status.textContent=change ? 'Publishing V2 settings…' : 'Loading V2 settings…';
+    status.textContent=change ? 'Publishing homepage settings…' : 'Loading homepage settings…';
     try {
       const [data,items]=await Promise.all([
         privateRequest('/admin/homepage',session,change ? {method:'POST',body:JSON.stringify(change)} : {}),
-        visuals || fetch('/v2/visuals.json',{cache:'no-cache',signal:session.signal}).then(r=>{
+        visuals || fetch('/visuals.json',{cache:'no-cache',signal:session.signal}).then(r=>{
           if (!r.ok) throw Error();
           return r.json();
         }),
@@ -279,19 +279,19 @@ export function initializeV2(session,catalog) {
       render(data.v2);
       previous=data.v2;
       dirty=false;
-      if (change) tell(status,'V2 settings published. Reload V2 to see them.');
-      else status.textContent='Showing saved V2 settings.';
+      if (change) tell(status,'Homepage settings published. Reload the homepage to see them.');
+      else status.textContent='Showing saved homepage settings.';
     } catch (error) {
       if (session.signal.aborted) return;
       if ([401,403].includes(error.status)) return session.lock();
-      tell(status,error.status===409 ? 'Another edit was saved first. Your draft is still here. Note your choices, then reload saved V2 settings before editing again.'
-        : change ? 'Could not confirm publication. Check the saved V2 settings before trying again.'
-        : 'Could not load V2 settings. Try reloading them.');
+      tell(status,error.status===409 ? 'Another edit was saved first. Your draft is still here. Note your choices, then reload saved homepage settings before editing again.'
+        : change ? 'Could not confirm publication. Check the saved homepage settings before trying again.'
+        : 'Could not load homepage settings. Try reloading them.');
     } finally {
       busy=editor.disabled=reload.disabled=false;
     }
   }
-  form.onchange=()=>{dirty=true; status.textContent='Unpublished V2 changes.';};
+  form.onchange=()=>{dirty=true; status.textContent='Unpublished homepage changes.';};
   form.onsubmit=event=>{
     event.preventDefault();
     const v2={opening:values('opening')[0],shortcuts:values('shortcuts'),tools:values('tools')};
@@ -299,7 +299,7 @@ export function initializeV2(session,catalog) {
       if (new Set(v2[group]).size!==v2[group].length) return tell(status,'Remove duplicate '+group+' before publishing.');
     }
     if (v2.opening===previous.opening && ['shortcuts','tools'].every(k=>v2[k].join()===previous[k].join())) {
-      return tell(status,'These choices already match the saved V2 settings.');
+      return tell(status,'These choices already match the saved homepage settings.');
     }
     sync({action:'v2',previous,v2});
   };
@@ -309,7 +309,7 @@ export function initializeV2(session,catalog) {
     status.textContent='Defaults loaded into your draft. Publish to apply them.';
   };
   reload.onclick=()=>{
-    if (!dirty || confirm('Replace this V2 draft with the saved settings?')) sync();
+    if (!dirty || confirm('Replace this homepage draft with the saved settings?')) sync();
   };
   panel.addEventListener('toggle',()=>{if(panel.open && editor.hidden) sync();},{signal:session.signal});
 }

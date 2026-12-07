@@ -1,6 +1,6 @@
 # Latest in the data
 
-[The preview](https://coolcode.ca/v2/latest/) collects dated developments from public records already held by CoolCode tools. Each card opens an explorer and links to the publisher. Where an explorer cannot open an individual record, the link opens the relevant controls or a filtered list. Some publisher links show a rolling feed. Use the reported date, place or reference to compare the saved observation.
+[Latest in the data](https://coolcode.ca/latest/) collects dated developments from public records already held by CoolCode tools. Each card opens an explorer and links to the publisher. Where an explorer cannot open an individual record, the link opens the relevant controls or a filtered list. Some publisher links show a rolling feed. Use the reported date, place or reference to compare the saved observation.
 
 The homepage starts with three highlights from the past seven UTC calendar dates, giving different subjects a turn. The full page includes the other selections, search, subject filters and a report on each source. The page stays out of public navigation and sitemaps during the preview.
 
@@ -53,7 +53,7 @@ Keep `data/latest.json` between runs. It supplies stable first-seen times and re
 
 A failed adapter discards its partial output. Older eligible items remain, and the per-tool report keeps the last successful read. Inspect the warning in the collection log and compare the tool's published schema and dates before retrying. If every adapter fails, the command exits with an error and leaves the previous file intact. A successful collection replaces the file atomically.
 
-The build writes these files under `dist/v2/latest/` alongside the page.
+The build writes these files under `dist/latest/` alongside the page.
 
 * `items.json` contains dated cards with catalogue names and topics.
 * `status.json` gives the check time, read counts and story count. The page and retained file give individual source results.

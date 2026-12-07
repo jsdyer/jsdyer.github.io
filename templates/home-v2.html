@@ -33,11 +33,11 @@
   <script defer src="./assets/astronomy.js"></script>
   <link rel="stylesheet" href="./assets/latest.css">
   <script defer src="./assets/latest.js"></script>
-  <link rel="alternate" type="application/rss+xml" title="Latest in the data" href="/v2/latest/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="Latest in the data" href="/latest/feed.xml">
   <link rel="stylesheet" href="./assets/personal.css">
   <link rel="stylesheet" href="./assets/factbar.css">
   <script type="module" src="./assets/factbar.js"></script>
-  <link rel="stylesheet" href="./assets/desk.css">
+  <link rel="stylesheet" href="./assets/home-desk.css">
   {{EXHIBIT_STYLES}}
 {{VISUAL_STYLE}}
   <link rel="stylesheet" href="/assets/catalogue-marks.css">
@@ -47,7 +47,7 @@
   <script defer src="./assets/quick-lookups.js"></script>
   <link rel="stylesheet" href="./assets/discovery.css">
   <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="/field-notes/feed.xml">
-  <link rel="alternate" type="application/rss+xml" title="CoolCode updates" href="https://coolcode.ca/v2/news/feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="CoolCode updates" href="https://coolcode.ca/news/feed.xml">
   <link rel="stylesheet" href="./assets/retro.css">
   <link rel="stylesheet" href="/assets/community-poll.css?v=1">
   <script defer src="/assets/community-poll.js?v=2"></script>
@@ -82,7 +82,7 @@
           </div>
         </details>
       </div>
-      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#quick-lookups">Quick lookups</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/v2/community/">Forum</a><!-- endoptional --><a href="#latest">Latest</a><a href="#around">Around the site</a><a href="/v1/">Original site (V1)</a></nav>
+      <nav aria-label="Main navigation"><a href="#directory">Tool directory</a><a href="#quick-lookups">Quick lookups</a><a href="#visual-tools">Visual tools</a><a href="/directory/">Community directory</a><!-- optional:forum --><a href="/community/">Forum</a><!-- endoptional --><a href="#latest">Latest</a><a href="#around">Around the site</a><a href="/v1/">Original site (V1)</a></nav>
     </header>
     {{FACT_BAR}}
     <main id="main">
@@ -92,7 +92,7 @@
           <a class="byline" href="#jeffrey">By Jeffrey Dyer</a> {{LAST_UPDATE}}
           <h1 id="hero-title"><span id="experiment-lead">{{LEAD}}</span> <em id="experiment-accent">{{ACCENT}}</em></h1>
           <p class="intro" id="experiment-intro">{{INTRO}}</p>
-          <nav class="new-exhibits" aria-label="Featured visuals" data-no-print><span>Try a visual</span> <a href="/v2/copies/">Popular records</a> <a href="/v2/oil/">100 barrels</a></nav>
+          <nav class="new-exhibits" aria-label="Featured visuals" data-no-print><span>Try a visual</span> <a href="/copies/">Popular records</a> <a href="/oil/">100 barrels</a></nav>
         </div>
         <div class="instrument-slot"><section id="data-desk" data-home-title="{{HOME_TITLE}}" class="data-desk" aria-label="Interactive data explorer">
   <div class="dd-nav">
@@ -269,8 +269,8 @@
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
       </section>
-      <div class="trial-strip"><a href="/v2/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/v2/link/buttons/canada.png" srcset="/v2/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
-        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the site"><a href="#jeffrey">Meet Jeffrey</a><a href="/v2/news/">Site news</a><a href="/v2/news/feed.xml" class="rss-chip">RSS</a><a href="/v2/beacons/">Make a lighthouse</a><a href="/v2/indie/">The Picture Club</a><!-- optional:webring --><a href="/v2/webring/">Webring</a><!-- endoptional --><a href="#bookmark">Bookmark &amp; share</a><a href="/v2/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/v2/site-map/">Site map</a></nav></div>
+      <div class="trial-strip"><a href="/link/#button-canada" title="Get the Made in Canada button"><img width="88" height="31" src="/link/buttons/canada.png" srcset="/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
+        <a href="#site-stats" class="mini-count"><span id="mini-counter">001730</span> recorded views</a><nav aria-label="Around the site"><a href="#jeffrey">Meet Jeffrey</a><a href="/news/">Site news</a><a href="/news/feed.xml" class="rss-chip">RSS</a><a href="/beacons/">Make a lighthouse</a><a href="/indie/">The Picture Club</a><!-- optional:webring --><a href="/webring/">Webring</a><!-- endoptional --><a href="#bookmark">Bookmark &amp; share</a><a href="/link/">88×31 buttons</a><a href="#poll">Poll</a><a href="/site-map/">Site map</a></nav></div>
       <section class="v2-picks" id="v2-picks" aria-labelledby="v2-picks-title" data-no-print hidden>
         <h2 id="v2-picks-title">Featured tools</h2>
         <div class="v2-picks-grid"></div>
@@ -298,7 +298,7 @@
       <div class="conversation">
         <span>Work at a library, archive, parks office or municipality? If you can help bring a tool like Halifax Time Lens or Camp Calendar to your area, <a href="mailto:jeffrey@coolcode.ca?subject=A%20collection%20for%20CoolCode">tell Jeffrey about your records</a> and what you can share.</span>
         <!-- optional:forum --><span>Have a question or an idea?</span>
-        <a id="discuss-view" href="/v2/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a><!-- otherwise --><a href="/report/">Suggest an idea or correction</a><!-- endoptional -->
+        <a id="discuss-view" href="/community/?view={{DISCUSSION_VIEW}}">Discuss this visual →</a><!-- otherwise --><a href="/report/">Suggest an idea or correction</a><!-- endoptional -->
         <button type="button" data-print>Print visual</button><!-- optional:forum --><small>Community preview · Saved in this browser</small><!-- endoptional --></div>
       <section class="quick-lookups" id="quick-lookups" aria-labelledby="quick-title" data-no-print>
         <h2 id="quick-title">Quick lookups</h2>
@@ -409,7 +409,7 @@
         <h2 id="around-title">Around CoolCode</h2>
         <div class="retro-grid">
           <section class="retro-card"><h3>Site news</h3>{{NEWS}}
-            <div class="retro-links"><a href="/v2/news/">All updates →</a><a class="rss-chip" href="/v2/news/feed.xml">RSS</a></div>
+            <div class="retro-links"><a href="/news/">All updates →</a><a class="rss-chip" href="/news/feed.xml">RSS</a></div>
           </section>
           <section class="retro-card weekly"><h3>Site of the week</h3><small id="week-date">A new pick every Monday</small>
             <h4><a id="week-site" href="/directory/">Canadian Data &amp; Community Directory</a></h4>
@@ -429,43 +429,43 @@
             <div class="link-actions" hidden>
               <button type="button" data-copy="url">Copy site link</button>
               <button type="button" data-native hidden>Share…</button>
-              <button type="button" data-copy="badge"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/v2/link/buttons/aurora.gif"><img width="88" height="31" src="/v2/link/buttons/aurora.png" srcset="/v2/link/buttons/aurora@2x.png 2x" alt=""></picture> Copy Northern Lights button HTML</button>
+              <button type="button" data-copy="badge"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/link/buttons/aurora.gif"><img width="88" height="31" src="/link/buttons/aurora.png" srcset="/link/buttons/aurora@2x.png 2x" alt=""></picture> Copy Northern Lights button HTML</button>
               <small role="status"></small>
               <textarea readonly hidden aria-label="Link to copy"></textarea>
             </div>
             <div class="badge-row">
-              <a href="/v2/link/#button-canada" title="Get the Made in Canada button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/canada.png" srcset="/v2/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
-              <a href="/v2/link/#button-planetpapers" title="Get the Planet Papers button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/planetpapers.png" srcset="/v2/link/buttons/planetpapers@2x.png 2x" alt="Planet Papers"></a>
-              <a href="/v2/link/#button-halifaxtimelens" title="Get the Halifax Time Lens button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/halifaxtimelens.png" srcset="/v2/link/buttons/halifaxtimelens@2x.png 2x" alt="Halifax Time Lens"></a>
-              <a href="/v2/link/#button-harbour" title="Get the Harbour Lights button"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/v2/link/buttons/harbour.gif"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/harbour.png" srcset="/v2/link/buttons/harbour@2x.png 2x" alt="Harbour Lights"></picture></a>
-              <a href="/v2/link/#button-salmonlines" title="Get the Salmon Lines button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/salmonlines.png" srcset="/v2/link/buttons/salmonlines@2x.png 2x" alt="Salmon Lines"></a>
-              <a href="/v2/link/#button-bookmarks" title="Get the Worth a bookmark button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/bookmarks.png" srcset="/v2/link/buttons/bookmarks@2x.png 2x" alt="CoolCode.ca · Worth a bookmark"></a>
-              <a href="/v2/link/#button-no-ads" title="Get the No ads button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/no-ads.png" srcset="/v2/link/buttons/no-ads@2x.png 2x" alt="No ads"></a>
-              <a href="/v2/link/#button-lakeprofiles" title="Get the Lake Profiles button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/lakeprofiles.png" srcset="/v2/link/buttons/lakeprofiles@2x.png 2x" alt="Lake Profiles"></a>
-              <a href="/v2/link/#button-curiosity" title="Get the Best viewed with curiosity button"><img loading="lazy" width="88" height="31" src="/v2/link/buttons/curiosity.png" srcset="/v2/link/buttons/curiosity@2x.png 2x" alt="Best viewed with curiosity"></a>
+              <a href="/link/#button-canada" title="Get the Made in Canada button"><img loading="lazy" width="88" height="31" src="/link/buttons/canada.png" srcset="/link/buttons/canada@2x.png 2x" alt="Made in Canada"></a>
+              <a href="/link/#button-planetpapers" title="Get the Planet Papers button"><img loading="lazy" width="88" height="31" src="/link/buttons/planetpapers.png" srcset="/link/buttons/planetpapers@2x.png 2x" alt="Planet Papers"></a>
+              <a href="/link/#button-halifaxtimelens" title="Get the Halifax Time Lens button"><img loading="lazy" width="88" height="31" src="/link/buttons/halifaxtimelens.png" srcset="/link/buttons/halifaxtimelens@2x.png 2x" alt="Halifax Time Lens"></a>
+              <a href="/link/#button-harbour" title="Get the Harbour Lights button"><picture><source media="(prefers-reduced-motion: no-preference)" srcset="/link/buttons/harbour.gif"><img loading="lazy" width="88" height="31" src="/link/buttons/harbour.png" srcset="/link/buttons/harbour@2x.png 2x" alt="Harbour Lights"></picture></a>
+              <a href="/link/#button-salmonlines" title="Get the Salmon Lines button"><img loading="lazy" width="88" height="31" src="/link/buttons/salmonlines.png" srcset="/link/buttons/salmonlines@2x.png 2x" alt="Salmon Lines"></a>
+              <a href="/link/#button-bookmarks" title="Get the Worth a bookmark button"><img loading="lazy" width="88" height="31" src="/link/buttons/bookmarks.png" srcset="/link/buttons/bookmarks@2x.png 2x" alt="CoolCode.ca · Worth a bookmark"></a>
+              <a href="/link/#button-no-ads" title="Get the No ads button"><img loading="lazy" width="88" height="31" src="/link/buttons/no-ads.png" srcset="/link/buttons/no-ads@2x.png 2x" alt="No ads"></a>
+              <a href="/link/#button-lakeprofiles" title="Get the Lake Profiles button"><img loading="lazy" width="88" height="31" src="/link/buttons/lakeprofiles.png" srcset="/link/buttons/lakeprofiles@2x.png 2x" alt="Lake Profiles"></a>
+              <a href="/link/#button-curiosity" title="Get the Best viewed with curiosity button"><img loading="lazy" width="88" height="31" src="/link/buttons/curiosity.png" srcset="/link/buttons/curiosity@2x.png 2x" alt="Best viewed with curiosity"></a>
             </div>
-            <a href="/v2/link/">Link to a tool or browse buttons →</a>
+            <a href="/link/">Link to a tool or browse buttons →</a>
           </section>
           <!-- optional:webring --><section class="retro-card ring-card"><h3>Canadian Webring</h3>
             <p>Take a trip around six CoolCode projects. Try the ring before we invite other Canadian sites.</p>
-            <div class="retro-links"><a href="/v2/webring/">Take a spin →</a><a href="/v2/webring/#join">How to join</a></div>
+            <div class="retro-links"><a href="/webring/">Take a spin →</a><a href="/webring/#join">How to join</a></div>
           </section><!-- otherwise --><section class="retro-card"><h3>The original homepage</h3>
             <p>Miss the big Slackware monitor? The original layout still has it, along with the full, up-to-date tool list.</p>
             <div class="retro-links"><a href="/v1/">Visit V1 →</a><a href="/?mode=classic">Try Classic mode</a></div>
           </section><!-- endoptional -->
         </div>
         <section class="picture-strip" aria-label="Lighthouse workshop">
-          <a href="/v2/beacons/"><img loading="lazy" width="640" height="400" src="/v2/beacons/sample.svg" alt="A striped lighthouse overlooking a sailboat at sunset"></a>
-          <div><h3><a href="/v2/beacons/">Make your own lighthouse</a></h3>
+          <a href="/beacons/"><img loading="lazy" width="640" height="400" src="/beacons/sample.svg" alt="A striped lighthouse overlooking a sailboat at sunset"></a>
+          <div><h3><a href="/beacons/">Make your own lighthouse</a></h3>
             <p>Pick a coastline, name your light and invent a flash pattern. Save it without an account and give it a little window on your website.</p>
-            <div class="retro-links"><a href="/v2/beacons/">Design a light →</a><a href="/v2/lights/">Compare real signals</a><a href="https://funapps.ca/play/harbour-lights/">Play Harbour Lights on FunApps.ca ↗</a></div>
+            <div class="retro-links"><a href="/beacons/">Design a light →</a><a href="/lights/">Compare real signals</a><a href="https://funapps.ca/play/harbour-lights/">Play Harbour Lights on FunApps.ca ↗</a></div>
           </div>
         </section>
         <section class="picture-strip" aria-label="The Picture Club">
-          <a href="/v2/postcards/?card=niagara"><img loading="lazy" src="/v2/postcards/1s08061.jpg" width="1024" height="532" alt="Make a postcard from a Niagara suspension bridge stereograph"></a>
-          <div><h3><a href="/v2/indie/">The Picture Club</a></h3>
+          <a href="/postcards/?card=niagara"><img loading="lazy" src="/postcards/1s08061.jpg" width="1024" height="532" alt="Make a postcard from a Niagara suspension bridge stereograph"></a>
+          <div><h3><a href="/indie/">The Picture Club</a></h3>
             <p>Send a piece of Canadian history or turn your own photo into a printable postcard. The Niagara view comes from the <a href="/ephemeraatlas/stereo-desk/#bridge">Library of Congress stereo collection</a>.</p>
-            <div class="retro-links"><a href="/v2/postcards/">Make a postcard →</a><a href="/v2/indie/#walk">This week’s photo walk</a><a href="/v2/garden/">Grow a web garden</a></div>
+            <div class="retro-links"><a href="/postcards/">Make a postcard →</a><a href="/indie/#walk">This week’s photo walk</a><a href="/garden/">Grow a web garden</a></div>
           </div>
         </section>
         <script type="application/json" id="weekly-sites">{{SITES}}</script>
@@ -525,7 +525,7 @@ python3 tape_index.py verify "$work/photos" "$work/index.json"</code></pre>
     </main>
     <footer>
       <p><b>CoolCode.ca</b> · {{TAGLINE}}</p>
-      <nav aria-label="Project information"><a href="/about/">About CoolCode</a><a href="https://funapps.ca/">Games on FunApps.ca ↗</a><a href="/v2/workbench/">Workbench</a><a href="/v2/thanks/">Thanks</a><a href="/directory/">Community directory</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="/v1/">Original homepage (V1)</a></nav>
+      <nav aria-label="Project information"><a href="/about/">About CoolCode</a><a href="https://funapps.ca/">Games on FunApps.ca ↗</a><a href="/workbench/">Workbench</a><a href="/thanks/">Thanks</a><a href="/directory/">Community directory</a><a href="/report/">Report a problem</a><a href="https://coolcode.ca/about/">About</a><a href="https://coolcode.ca/field-notes/">Field Notes</a><a href="/v1/">Original homepage (V1)</a></nav>
     </footer>
   </div>
 </body>

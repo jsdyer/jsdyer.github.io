@@ -23,8 +23,16 @@ def check_orbit_bookmarks(browser, base):
     assert page.url == base + "/" + bookmark
     assert page.locator("#directory").is_visible()
     assert page.locator('link[rel="canonical"]').get_attribute("href") == "https://coolcode.ca/"
+    # Shared URLs retain query parameters, selection fragments and the old feed bytes.
+    for path in ("link/#button-aurora", "news/?ref=old%20home#how-canada-works", "garden/light/#sample"):
+        page.goto(base + "/v2/" + path)
+        page.wait_for_url(base + "/" + path)
+    for path in ("news/feed.xml", "news/releases.xml", "latest/feed.xml", "link/buttons/aurora.gif"):
+        old = page.request.get(base + "/v2/" + path)
+        new = page.request.get(base + "/" + path)
+        assert old.ok and new.ok and old.body() == new.body(), path
     page.goto(base + "/v2/?view=orbit")
-    page.wait_for_url("**/v2/orbit/")
+    page.wait_for_url("**/orbit/")
     assert page.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-orbit"
     assert "somewhere else?" in page.locator("h1").inner_text()
     page.get_by_role("tab", name="Lift locks").click()
@@ -41,7 +49,7 @@ def check_orbit_bookmarks(browser, base):
 
 def check_latest(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 780})
-    edition = page.request.get(base + "/v2/latest/items.json").json()
+    edition = page.request.get(base + "/latest/items.json").json()
     page.clock.set_fixed_time(edition["checked"])
     page.goto(base + "/#latest")
     page.locator('.ld-controls').wait_for()
@@ -61,7 +69,7 @@ def check_latest(browser, base):
     if count > 12:
         page.locator('.ld-more').click()
         assert page.locator('.ld-card:visible').count() == min(24, count)
-        page.goto(base + '/v2/latest/#' + edition['items'][-1]['id'])
+        page.goto(base + '/latest/#' + edition['items'][-1]['id'])
         assert page.locator('.ld-card:target').is_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.context.close()
@@ -161,14 +169,14 @@ def check_home_preview(browser, base):
     static.get_by_role("tab", name="Lift locks").click()
     assert static.locator("#lk-scene").is_visible()
     assert static.get_by_role("link", name="Parks Canada lift data").is_visible()
-    static.goto(base + "/v2/licences/")
+    static.goto(base + "/licences/")
     record = json.loads(static.locator("#v2-register-dates").text_content())["tobique"]
     assert static.locator("#rg-static").is_visible()
     assert static.locator("#rg-static li").count() == len(record["years"])
     assert static.locator("#rg-static meter").evaluate_all(
         "(bars) => bars.map(bar => bar.value)") == list(record["years"].values())
     assert static.get_by_role("link", name="Tobique expiry calendar").get_attribute("href").endswith("#calendar-title")
-    static.goto(base + "/v2/orbit/")
+    static.goto(base + "/orbit/")
     assert static.locator('[role="tabpanel"]:visible').get_attribute("id") == "dd-orbit"
     assert static.locator("#dd-sky").is_visible()
     assert "somewhere else?" in static.locator("h1").inner_text()
@@ -320,7 +328,7 @@ def check_tide_link(browser, base):
         page.select_option("#tc-day", "2026-06-21")
         page.fill("#tc-slider", "37")
         page.locator("#tc-link").click()
-        page.wait_for_url("**/v2/tides/?tide=00270.07735.2026-06-21.37")
+        page.wait_for_url("**/tides/?tide=00270.07735.2026-06-21.37")
         page.locator("#tc-play").wait_for()
         assert page.input_value("#tc-slider") == "37"
         assert page.input_value("#tc-day") == "2026-06-21"
@@ -329,7 +337,7 @@ def check_tide_link(browser, base):
         page.select_option("#visual-choice", "shopfronts")
         assert run.text_content() == "Resume tides"
         assert "tide=" not in page.url
-        page.goto(base + "/v2/tides/?tide=bad.07735.2026-06-15.200")
+        page.goto(base + "/tides/?tide=bad.07735.2026-06-15.200")
         page.locator("#tc-play").wait_for()
         assert "Halifax" in page.inner_text("#tc-story")
     finally:

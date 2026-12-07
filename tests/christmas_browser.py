@@ -4,7 +4,7 @@ def check_christmas(browser, base):
     page = browser.new_page(timezone_id='America/Vancouver')
     try:
         page.clock.set_fixed_time('2026-12-05T02:00:00Z')
-        for path, width in [('/v1/', 1250), ('/', 320), ('/v2/orbit/', 320)]:
+        for path, width in [('/v1/', 1250), ('/', 320), ('/orbit/', 320)]:
             page.set_viewport_size(dict(width=width, height=850))
             page.goto(base + path, wait_until='domcontentloaded')
             strip = page.locator('.cc-yule')

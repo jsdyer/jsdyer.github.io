@@ -6,7 +6,7 @@ import json
 from xml.etree import ElementTree as ET
 
 ORIGIN='https://coolcode.ca'
-BASE='/v2/latest/'
+BASE='/latest/'
 TOPICS={
  'Public decisions':['voterecord','oicdiary','consultationwatch','pipeda-findings','bidwindow'],
  'Science and nature':['nasa','hotspotledger','buoybench'],

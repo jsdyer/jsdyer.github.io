@@ -61,9 +61,9 @@ class HomePreviewTests(unittest.TestCase):
             stage = Path(tmp)
             shutil.copytree(ROOT / "v2/assets", stage / "v2/assets")
             write_home_preview(stage, ROOT, categories, tools, features={"forum": True, "webring": True})
-            self.assertEqual(json.loads((stage / "v2/visuals.json").read_text()),
+            self.assertEqual(json.loads((stage / "visuals.json").read_text()),
                              [{"id": slug, "title": label} for slug, label, *_ in EXHIBITS])
-            board = (stage / "v2/community/index.html").read_text()
+            board = (stage / "community/index.html").read_text()
             self.assertIn('content="noindex,nofollow,noarchive"', board)
             self.assertIn("connect-src 'none'", board)
             self.assertIn("form-action 'none'", board)
@@ -86,7 +86,7 @@ class HomePreviewTests(unittest.TestCase):
             self.assertEqual(markup.visible_panels, ["dd-shopfronts"])
             for slug, files in markup.manifest.items():
                 for kind, filename in files.items():
-                    contents = (stage / "v2/assets" / filename).read_bytes()
+                    contents = (stage / "assets" / filename).read_bytes()
                     self.assertEqual(filename.split(".")[-2], sha256(contents).hexdigest()[:12])
                     if kind == "panel":
                         expected = (ROOT / "templates" / f"v2-{slug}.html").read_text()
@@ -107,7 +107,7 @@ class HomePreviewTests(unittest.TestCase):
                                   [slug for members in PICKER_GROUPS.values() for slug in members])
             for view, *_ in EXHIBITS:
                 with self.subTest(view=view):
-                    folder = stage / "v2" / view
+                    folder = stage / view
                     exhibit = PreviewMarkup()
                     exhibit.feed((folder / "index.html").read_text())
                     self.assertIn("noindex", exhibit.robots)
@@ -131,5 +131,6 @@ class HomePreviewTests(unittest.TestCase):
             write_search_files(stage, tools)
             for filename in ("sitemap.xml", "sitemap-pages.xml"):
                 locations = ElementTree.parse(stage / filename).findall(".//{*}loc")
-                published = [loc.text for loc in locations if "/v2/" in loc.text]
-                self.assertEqual(published, ["https://coolcode.ca/v2/news/"] if filename == "sitemap-pages.xml" else [])
+                self.assertFalse(any("/v2/" in loc.text for loc in locations))
+                if filename == "sitemap-pages.xml":
+                    self.assertIn("https://coolcode.ca/news/", [loc.text for loc in locations])

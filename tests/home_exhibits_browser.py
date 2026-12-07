@@ -96,7 +96,7 @@ def check_new_home_exhibits(browser, base):
             ("winterroads", "#wr-count", "2 of 3", "#wr-calendar"),
             ("salmon", "#sl-count", "3,859,976", "#sl-record"),
         ):
-            static.goto(base + "/v2/" + slug + "/")
+            static.goto(base + "/" + slug + "/")
             panel = static.locator('[role="tabpanel"]:visible')
             assert panel.get_attribute("id") == "dd-" + slug
             assert value in panel.locator(reading).inner_text()

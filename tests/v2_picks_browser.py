@@ -21,14 +21,14 @@ def check_v2_picks(browser, base):
         assert [urlsplit(a.get_attribute("href")).path for a in links.all()] == ["/nightfinder/", "/priceatlas/"]
         shortcuts = page.locator(".new-exhibits a")
         expect(shortcuts).to_have_count(2)
-        assert [a.get_attribute("href") for a in shortcuts.all()] == ["/v2/lakes/", "/v2/oil/"]
+        assert [a.get_attribute("href") for a in shortcuts.all()] == ["/lakes/", "/oil/"]
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         shortcuts.first.click()
         expect(page.locator("#visual-choice")).to_have_value("lakes")
         page.go_back()
         expect(page.locator("#visual-choice")).to_have_value("orbit")
         config.update(shortcuts=[], tools=[])
-        page.goto(base + "/v2/oil/")
+        page.goto(base + "/oil/")
         expect(page.locator(".new-exhibits")).to_be_hidden()
         expect(page.locator("#v2-picks")).to_be_hidden()
         expect(page.locator("#visual-choice")).to_have_value("oil")

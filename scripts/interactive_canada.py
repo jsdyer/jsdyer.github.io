@@ -110,7 +110,8 @@ def build(stage, root, tools):
     panel = panel.replace('role="tabpanel" aria-labelledby="dd-tab-patchbay" hidden', 'aria-labelledby="exchange-title"', 1)
     page = (root/"templates/interactive-canada.html").read_text()
     for name in ("desk.css", "patchbay.css", "patchbay.js"):
-        data = (root/"v2/assets"/name).read_bytes()
+        source = "home-desk.css" if name == "desk.css" else name
+        data = (root/"v2/assets"/source).read_bytes()
         filename = sha256(data).hexdigest()[:12] + "-" + name
         (out/filename).write_bytes(data)
         page = page.replace("{{"+name+"}}", filename)

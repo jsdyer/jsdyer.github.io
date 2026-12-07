@@ -62,7 +62,7 @@ def check_quick_lookups(browser, base):
             ("facility", "Montréal & café", "/inspectiontrail/", "QC"),
         ]
         for name, value, path, area in cases:
-            page.goto(base + "/v2/orbit/#quick-lookups")
+            page.goto(base + "/orbit/#quick-lookups")
             if area:
                 box.locator('select[name="jurisdiction"]').select_option(area)
             field = box.locator("#quick-" + name)
@@ -89,7 +89,7 @@ def check_quick_lookups(browser, base):
         with page.expect_navigation():
             box.get_by_role("button", name="Find events →").click()
         assert page.url == "https://coolcode.ca/eventradar/?city=new-city#workbench"
-        page.goto(base + "/v2/orbit/")
+        page.goto(base + "/orbit/")
         expect(box.locator("#quick-price")).to_contain_text("British Columbia $5.00 · Canada $4.00")
         box.locator("#quick-product").select_option("extra")
         box.locator("#quick-area").select_option("CA,NS")

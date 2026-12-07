@@ -43,7 +43,7 @@ def check_interactive_canada(browser, base):
         expect(page.locator(".play-window iframe")).to_have_count(0)
         assert len(requests) == len(paths)
         page.route("**/*?embed=1*",lambda route:route.fulfill(status=404,body="Missing"))
-        page.goto(base+"/v2/checkout/")
+        page.goto(base+"/checkout/")
         expect(page.locator("#dd-checkout .play-window")).to_contain_text("full tool")
         expect(page.locator('#dd-checkout a[href="https://coolcode.ca/priceatlas/#play"]')).to_be_visible()
     finally:

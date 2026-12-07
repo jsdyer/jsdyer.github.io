@@ -11,7 +11,7 @@ def check_garden(browser, base):
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
     try:
-        page.goto(base + '/v2/garden/?mode=classic')
+        page.goto(base + '/garden/?mode=classic')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.wait_for_selector('#first')
         pot = page.frame_locator('iframe')
@@ -30,7 +30,7 @@ def check_garden(browser, base):
             record = 'https://coolcode.ca/lightkeeper/records/' + slug + '/'
             assert pot.locator('#record').get_attribute('href') == record
             code = page.locator('#code').input_value()
-            assert record in code and '/v2/garden/light/#' + slug in code
+            assert record in code and '/garden/light/#' + slug in code
             assert 'no-referrer' in code and '<script' not in code
             assert pot.locator('#play').inner_text() == 'Play'
             elapsed = 0
@@ -50,7 +50,7 @@ def check_garden(browser, base):
         assert not pot.locator('dialog').is_visible()
         page.locator('#format').select_option('link')
         assert '<iframe' not in page.locator('#code').input_value()
-        page.goto(base + '/v2/garden/light/#pac-386')
+        page.goto(base + '/garden/light/#pac-386')
         assert page.locator('#station').input_value() == 'pac-386'
         assert not errors, errors
     finally:
@@ -58,7 +58,7 @@ def check_garden(browser, base):
 
     static = browser.new_page(java_script_enabled=False)
     try:
-        static.goto(base + '/v2/garden/light/')
+        static.goto(base + '/garden/light/')
         assert static.locator('#record').is_visible()
         assert static.locator('noscript a').is_visible()
     finally:

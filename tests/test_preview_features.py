@@ -20,18 +20,18 @@ class OptionalFeatures(unittest.TestCase):
                 for name in ("assets", "indie", "link", "webring"):
                     shutil.copytree(ROOT / "v2" / name, preview / name)
                 write_home_preview(stage, ROOT, categories, tools, features={"forum": forum, "webring": ring})
-                self.assertEqual((preview / "community/index.html").exists(), forum)
-                self.assertEqual((preview / "webring/index.html").exists(), ring)
-                for name in ("index.html", "v2/orbit/index.html"):
+                self.assertEqual((stage / "community/index.html").exists(), forum)
+                self.assertEqual((stage / "webring/index.html").exists(), ring)
+                for name in ("index.html", "orbit/index.html"):
                     html = (stage / name).read_text()
                     self.assertIn("data-featured-poll", html)
                     self.assertIn('href="/directory/"', html)
                     self.assertEqual('id="discuss-view"' in html, forum)
-                    self.assertEqual('href="/v2/webring/"' in html, ring)
-                for path in preview.rglob("*.html"):
+                    self.assertEqual('href="/webring/"' in html, ring)
+                for path in stage.rglob("*.html"):
                     html = path.read_text()
                     self.assertNotIn("<!-- optional:", html)
                     for enabled, slug in ((forum, "community"), (ring, "webring")):
                         if not enabled:
-                            for prefix in ("../", "/v2/"):
+                            for prefix in ("../", "/"):
                                 self.assertNotIn(f'href="{prefix}{slug}/', html)

@@ -7,7 +7,7 @@ def check_buttons(browser, base):
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))
-        page.goto(base + "/v2/link/")
+        page.goto(base + "/link/")
         gallery = page.locator("#gallery")
         snippet = page.locator("#snippet")
 
@@ -22,7 +22,7 @@ def check_buttons(browser, base):
             return images.every(img => img.width === 88 && img.height === 31 &&
                 img.currentSrc.endsWith(img.closest('[data-gif]') ? '.gif' : '@2x.png') && getComputedStyle(img).imageRendering !== 'pixelated')
         }""")
-        assert 'srcset="https://coolcode.ca/v2/link/buttons/aurora@2x.png 2x"' in snippet.input_value()
+        assert 'srcset="https://coolcode.ca/link/buttons/aurora@2x.png 2x"' in snippet.input_value()
         assert page.locator("#gif").is_visible()
         assert 'buttons/aurora.gif' in snippet.input_value()
         orbit = '#gallery [data-slug="orbit"]'
@@ -75,7 +75,7 @@ def check_buttons(browser, base):
         target = "https://coolcode.ca/halifaxtimelens/"
         assert page.locator("#visit").get_attribute("href") == target
         assert target in snippet.input_value() and target in page.locator("#text-link").inner_text()
-        page.goto(base + "/v2/link/#button-planetpapers")
+        page.goto(base + "/link/#button-planetpapers")
         assert page.locator("#visit").get_attribute("href") == "https://coolcode.ca/planetpapers/"
         page.go_back()
         page.wait_for_selector('#gallery [data-slug="halifaxtimelens"][aria-pressed=true]')
@@ -86,7 +86,7 @@ def check_buttons(browser, base):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.locator("#back").click()
         assert page.evaluate("document.activeElement.dataset.slug") == "coffee"
-        page.goto(base + "/v2/link/?mode=classic#button-planetpapers")
+        page.goto(base + "/link/?mode=classic#button-planetpapers")
         assert page.locator("#visit").get_attribute("href") == "https://coolcode.ca/planetpapers/"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert 0 <= page.locator("#chosen").bounding_box()["y"] < 150
@@ -103,13 +103,13 @@ def check_buttons(browser, base):
         page.wait_for_selector("#play")
         assert not page.locator("#play").is_checked()
         assert image_url(orbit + " img").endswith("orbit@2x.png")
-        page.goto(base + "/v2/link/#button-work")
+        page.goto(base + "/link/#button-work")
         page.wait_for_selector('#gallery [data-slug="work"][aria-pressed=true]')
         assert "work.gif" in snippet.input_value()
         assert image_url("#sample").endswith("work@2x.png")
         # Copy only catalogue URLs, even when the referring tool had private inputs.
         page.evaluate("Object.defineProperty(navigator, 'clipboard', {configurable:true,value:{writeText:async s=>window.copied=s}})")
-        page.goto(base + "/v2/link/#tool=obsiledger")
+        page.goto(base + "/link/#tool=obsiledger")
         page.wait_for_function("document.querySelector('#link-target').value==='/obsiledger/'")
         page.locator('[data-copy="badge"]').click()
         code = page.evaluate('window.copied')
@@ -120,7 +120,7 @@ def check_buttons(browser, base):
         page.select_option('#link-target','/businesssurvival/')
         page.locator('[data-copy="url"]').click()
         assert page.evaluate('window.copied')=='https://coolcode.ca/businesssurvival/'
-        page.goto(base + "/v2/link/#tool=unknown%3Fprivate")
+        page.goto(base + "/link/#tool=unknown%3Fprivate")
         page.wait_for_function("document.querySelector('#link-target').value==='/'")
         page.evaluate("Object.defineProperty(navigator, 'clipboard', {value:undefined})")
         page.locator('[data-copy="text"]').click()

@@ -36,7 +36,7 @@ def check_discovery(browser, base):
 
         # A missing index must leave tool results usable and retryable.
         page.route("**/assets/discovery.*.json", lambda route: route.abort(), times=1)
-        page.goto(base + "/v2/orbit/")
+        page.goto(base + "/orbit/")
         page.locator("#directory-query").fill("Halifax")
         expect(page.locator("#discovery-jump")).to_contain_text("Tool search still works")
         expect(page.locator("#directory-results")).to_contain_text("Halifax")

@@ -4,7 +4,7 @@
 def check_print(browser, base):
     page = browser.new_page()
     try:
-        page.goto(base + "/v2/licences/")
+        page.goto(base + "/licences/")
         page.locator("#rg-authority").select_option("cga")
         page.locator('#rg-bars [data-year="2025"]').click()
         page.locator("#directory-query").fill("Halifax")
@@ -42,7 +42,7 @@ def check_print(browser, base):
 
         if not page.locator("#discuss-view").count():
             return
-        page.goto(base + "/v2/community/")
+        page.goto(base + "/community/")
         page.locator("#join").click()
         draft = page.locator("details[open] textarea").first
         draft.fill("Keep this draft out of the printout")

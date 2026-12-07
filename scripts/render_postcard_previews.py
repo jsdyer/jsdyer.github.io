@@ -12,9 +12,11 @@ from pathlib import Path
 import re
 from urllib.parse import quote, urlsplit
 
+from home_routes import keep_bookmark
+
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://coolcode.ca"
-BASE = "/v2/fact-postcards/"
+BASE = "/fact-postcards/"
 MARKER = "<!-- POSTCARD_PREVIEWS -->"
 
 # Keep the same canvas illustration, including the stamp. Set the fact again at
@@ -93,7 +95,7 @@ def publish(folder, row, scene, label, jpeg):
 <meta name="referrer" content="no-referrer">
 <title>{escape(title)}</title>
 {metadata}
-<link rel="icon" href="/v2/assets/favicon.svg">
+<link rel="icon" href="/assets/favicon.svg">
 <style>
 body{{margin:0;background:#f6f5ee;color:#173832;font:1rem/1.5 system-ui,sans-serif}}
 main{{max-width:56rem;margin:2rem auto;padding:0 1rem}}
@@ -165,6 +167,10 @@ def render(site, browser):
                 "Choose a Canadian discovery, illustrate a postcard and send it to a friend.", *sample)
     meta += '\n<meta name="coolcode-postcard-previews" content="ready">'
     page_path.write_text(html.replace(MARKER, meta), encoding="utf-8")
+    # These pages and their images are created after the main build.
+    for current in folder.rglob('*'):
+        if current.is_file():
+            keep_bookmark(site / 'v2' / current.relative_to(site), current, site)
     page.close()
     print(f"Rendered {len(rows) * len(scenes)} unsigned postcard previews.")
 

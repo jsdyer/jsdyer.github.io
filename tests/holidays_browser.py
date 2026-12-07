@@ -26,7 +26,7 @@ def check_holidays(browser, base):
         assert page.locator("#hy-ns").is_hidden()
         page.select_option("#hy-mode", "observed")
         assert page.locator('#hy-days button[value="2027-12-27"]').count() == 1
-        page.goto(base + "/v2/holidays/")
+        page.goto(base + "/holidays/")
         page.locator("#hy-play").wait_for()
         for width in (320, 720, 1150):
             page.set_viewport_size({"width": width, "height": 850})

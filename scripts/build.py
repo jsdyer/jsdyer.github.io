@@ -651,11 +651,11 @@ def write_search_files(stage, tools, gallery=None):
     for tool in tools:
         routes.update(tool["url"] + case["path"] for case in tool.get("use_cases", []))
     modification_dates = {}
-    if (stage / "v2/news/index.html").is_file():
-        routes.add("/v2/news/")
-        modified = newest_timestamp(stage / "v2/news/feed.xml")
+    if (stage / "news/index.html").is_file():
+        routes.add("/news/")
+        modified = newest_timestamp(stage / "news/feed.xml")
         if modified:
-            modification_dates["/v2/news/"] = modified
+            modification_dates["/news/"] = modified
     for folder in ("field-notes", "topics", "facts", "connections"):
         for article in (stage / folder).rglob("index.html"):
             route = "/" + quote(article.parent.relative_to(stage).as_posix()) + "/"
@@ -779,13 +779,13 @@ def build(root=ROOT):
         (result_dir / "index.html").write_text(result_template.replace("{{RESULTS}}", "\n".join(result_sections)), encoding="utf-8")
         write_community_directory(stage, root)
         write_fact_pages(stage, root)
-        write_home_preview(stage, root, categories, tools)
+        home_sections = write_home_preview(stage, root, categories, tools)
         connections.write_connections(stage, root, tools)
         write_topics(stage, tools, root)
         interactive_canada.build(stage, root, tools)
         update_display.write_updates(stage, root, tools)
         write_layout(stage, root, tools)
-        write_finder(stage, root, tools)
+        write_finder(stage, root, tools, home_sections)
         write_search_files(stage, tools, visual_gallery.build(stage, root, tools))
         write_site_pages(stage, tools)
         require((stage / "CNAME").read_text().strip() == "coolcode.ca", "Keep the CoolCode custom domain")

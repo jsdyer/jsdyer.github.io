@@ -19,7 +19,7 @@
     button.onclick = async () => {
       reset();
       const {url, title} = destination();
-      const img = root + '/v2/link/buttons/aurora';
+      const img = root + '/link/buttons/aurora';
       const badge = '<picture><source media="(prefers-reduced-motion: no-preference)" srcset="' + img + '.gif">' +
         '<img src="' + img + '.png" srcset="' + img +
         '@2x.png 2x" width="88" height="31" alt="' + clean(title + ' · Northern lights') + '" referrerpolicy="no-referrer"></picture>';

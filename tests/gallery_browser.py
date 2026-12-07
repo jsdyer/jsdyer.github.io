@@ -18,7 +18,7 @@ def check_gallery(browser, url):
         preview = browser.new_page(viewport=dict(width=width, height=800))
         requests = []
         preview.on('request', lambda r: requests.append(r.url) if 'gallery-picks.' in r.url else None)
-        preview.goto(url + ('/' if width == 320 else '/v2/orbit/'))
+        preview.goto(url + ('/' if width == 320 else '/orbit/'))
         controls = preview.locator('.figure-controls')
         button = controls.locator('button')
         button.wait_for()

@@ -26,7 +26,7 @@ def check_wrecks(browser, base):
         assert page.locator('#wr-vessel option').count() == 9
         page.click('#wr-prev')
         assert '9 of 9' in page.inner_text('#wr-number')
-        page.goto(base + '/v2/wrecks/')
+        page.goto(base + '/wrecks/')
         page.locator('#wr-live').wait_for()
         for width in (320, 720, 1150):
             page.set_viewport_size(dict(width=width, height=850))
@@ -36,7 +36,7 @@ def check_wrecks(browser, base):
         page.close()
     page = browser.new_page(java_script_enabled=False)
     try:
-        page.goto(base + '/v2/wrecks/')
+        page.goto(base + '/wrecks/')
         assert 'Napier' in page.locator('#wr-static:visible').inner_text()
     finally:
         page.close()

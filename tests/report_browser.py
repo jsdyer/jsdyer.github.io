@@ -311,7 +311,7 @@ def check_admin_traffic(browser, url):
         page.reload()
         assert key.is_visible() and key.input_value() == ""
         assert page.locator("meter").count() == 0
-        page.goto(url + "/admin/#v2-home")
+        page.goto(url + "/admin/#main-home")
         key.fill("test-credential")
         unlock.click()
         expect_v2 = page.locator("#v2-opening-0")

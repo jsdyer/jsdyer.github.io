@@ -4,7 +4,7 @@ import re
 
 
 def check_webring(browser, base):
-    url = base + '/v2/webring/'
+    url = base + '/webring/'
     page = browser.new_page(viewport={"width": 320, "height": 790})
     errors = []
     page.on('pageerror', lambda exc: errors.append(str(exc)))
@@ -37,7 +37,7 @@ def check_webring(browser, base):
         assert page.locator('#sample svg path').get_attribute('d') == leaf
         assert leaf in code and '<image' not in code and '<img' not in code
         links = re.findall('href="([^"]+)"', code)
-        assert len(links) == 4 and all(link.startswith('https://coolcode.ca/v2/webring/') for link in links)
+        assert len(links) == 4 and all(link.startswith('https://coolcode.ca/webring/') for link in links)
         assert '<script' not in code and 'Demo' in code
         page.evaluate("""Object.defineProperty(navigator, 'clipboard', {
             configurable:true, value:{writeText: async text => {window.copiedBadge=text;}}

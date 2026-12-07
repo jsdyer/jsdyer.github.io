@@ -8,9 +8,15 @@ SECTIONS = {
     "": "Homepages", "v1": "Homepages", "field-notes": "Field Notes",
     "facts": "Facts", "ask": "Questions", "topics": "Topics",
     "connections": "Connections", "about": "About", "directory": "Directory",
-    "datasets": "Datasets", "results": "Results", "updates": "Updates", "v2": "Site News",
+    "datasets": "Datasets", "results": "Results", "updates": "Updates", "news": "Site News",
 }
 HOME = {"/": "Homepage", "/v1/": "Original homepage (V1)"}
+
+
+def page_id(route):
+    # A move must not split historical page counts or orphan earlier reports.
+    stable = {"/news/": "/v2/news/"}.get(route, route)
+    return sha256(stable.encode()).hexdigest()[:16]
 
 
 def write_site_pages(stage, tools):
@@ -26,9 +32,9 @@ def write_site_pages(stage, tools):
         head = html.partition("</head>")[0]
         if re.search(r'<meta\b[^>]*(?:noindex|http-equiv=["\']refresh)|data-coolcode-redirect', head, re.I):
             continue
-        if section not in SECTIONS or (section == "v2" and route != "/v2/news/"):
+        if section not in SECTIONS or (section == "news" and route != "/news/"):
             raise ValueError("Classify this public page for site counts or explicitly exclude it: " + route)
-        key = sha256(route.encode()).hexdigest()[:16]
+        key = page_id(route)
         if key in pages:
             raise ValueError("Duplicate site counter ID for " + route)
         title = re.search(r"<title>(.*?)</title>", head, re.I | re.S)

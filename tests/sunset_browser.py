@@ -31,7 +31,7 @@ def check_sunset(browser, base):
         page.fill("#sr-speed", "400")
         assert "GMT-2:30" in page.inner_text("#sr-times")
         assert "22" in page.inner_text("#sr-clock")
-        page.goto(base + "/v2/sunset/")
+        page.goto(base + "/sunset/")
         page.locator("#sr-play").wait_for()
         for width in (320, 720, 1150):
             page.set_viewport_size({"width": width, "height": 800})
@@ -42,7 +42,7 @@ def check_sunset(browser, base):
         page.close()
     page = browser.new_page(java_script_enabled=False)
     try:
-        page.goto(base + "/v2/sunset/")
+        page.goto(base + "/sunset/")
         assert page.is_visible("#sr-static")
     finally:
         page.close()

@@ -43,7 +43,7 @@
     const links = [];
     for (const id of new Set(settings.shortcuts.slice(0,4))) {
       const tab = tabs.get(id);
-      if (tab) links.push(link(tab.textContent, "/v2/" + id + "/"));
+      if (tab) links.push(link(tab.textContent, "/" + id + "/"));
     }
     shortcuts.replaceChildren(element("span", "Try a visual"), ...links);
     shortcuts.hidden = !links.length;

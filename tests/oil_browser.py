@@ -20,7 +20,7 @@ def check_oil(browser, base):
         assert page.locator("#oil-history b").all_text_contents() == ["4%", "2%", "2%"]
         page.click("#oil-reset")
         assert not page.locator("#oil-marks .oil-muted").count()
-        page.goto(base + "/v2/oil/?mode=classic")
+        page.goto(base + "/oil/?mode=classic")
         page.wait_for_selector("#oil-stage")
         page.locator('#oil-marks use[data-oil="rail"]').last.click()
         assert page.get_attribute('#oil-modes [data-oil="rail"]', 'aria-pressed') == 'true'
@@ -34,7 +34,7 @@ def check_oil(browser, base):
 
     static = browser.new_page(java_script_enabled=False)
     try:
-        static.goto(base + "/v2/oil/")
+        static.goto(base + "/oil/")
         assert static.locator("#oil-sources table").is_visible()
         assert static.locator("#oil-sources tbody a").count() >= 3
         assert "85%" in static.inner_text("#oil-sources")

@@ -6,7 +6,7 @@ def check_factbar(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 800})
     try:
         bank = {r["permalink"]: r for r in page.request.get(base + "/facts/bank.json").json()}
-        page.goto(base + "/v2/orbit/")
+        page.goto(base + "/orbit/")
         bar = page.locator(".factbar")
         button = bar.get_by_role("button", name="Another fact")
         expect(button).to_be_visible()

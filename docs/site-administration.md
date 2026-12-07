@@ -23,7 +23,7 @@ A build key keeps the dashboard styles and modules together. When the dashboard 
 
 ## Homepage and polls
 
-Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. The existing owner check authorizes these controls, including when the GitHub token has read-only repository access. Changes are saved in the visitor service and appear on the next load of the homepage and V2. No Git commit, deployment or VPS change is needed for each edit. The separate four-card lineup still uses GitHub.
+Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. The existing owner check authorizes these controls, including when the GitHub token has read-only repository access. Changes are saved in the visitor service and appear on the next load of the homepage and V1. No Git commit, deployment or VPS change is needed for each edit. The separate four-card lineup still uses GitHub.
 
 - **Current poll** shows online votes, responses entered by hand and the combined distribution. Use **Refresh results and settings** for the latest counts. Expand **Results to copy** for a plain-text summary of the saved totals.
 - **Save hand-entered counts** records responses you collected elsewhere. Enter cumulative totals for each answer. For example, change 3 to 5 after two more responses. Set a field to zero to correct a mistaken count. Online votes are counted independently.
@@ -32,11 +32,11 @@ Open [Homepage & polls](https://coolcode.ca/admin/#homepage) after signing in. T
 
 If another tab saves first, copy any drafts before refreshing. If a save times out, check the current state before repeating it. Locking the dashboard discards unsaved edits.
 
-## V2 homepage
+## Main homepage
 
-Open [V2 homepage](https://coolcode.ca/admin/#v2-home) with the same owner sign-in used for polls. Choose the opening interactive visual, up to four visual shortcuts and up to four browser tools. The numbered positions set display order. Blank positions are skipped. Leave an entire group blank to hide it. Open the links beside your choices to inspect the destinations.
+Open [Main homepage](https://coolcode.ca/admin/#main-home) with the same owner sign-in used for polls. Choose the opening interactive visual, up to four visual shortcuts and up to four browser tools. The numbered positions set display order. Blank positions are skipped. Leave an entire group blank to hide it. Open the links beside your choices to inspect the destinations.
 
-**Publish V2 settings** saves the selections in the visitor service. Reload [the homepage](https://coolcode.ca/) to see them. No GitHub write permission or site build is needed. Direct exhibit links still open the requested visual. **Load original defaults** prepares the initial selections as a draft. Publish to apply them. **Reload saved V2 settings** discards only the V2 draft after confirmation. Shared announcements, links, polls and V1 cards have separate controls.
+**Publish homepage settings** saves the selections in the visitor service. Reload [the homepage](https://coolcode.ca/) to see them. No GitHub write permission or site build is needed. Direct exhibit links still open the requested visual. **Load original defaults** prepares the initial selections as a draft. Publish to apply them. **Reload saved homepage settings** discards only the homepage draft after confirmation. Shared announcements, links, polls and V1 cards have separate controls.
 
 ## V1 homepage and traffic
 

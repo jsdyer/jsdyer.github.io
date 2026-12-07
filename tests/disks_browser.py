@@ -44,7 +44,7 @@ def check_disks(browser, base):
 
     static = browser.new_page(java_script_enabled=False)
     try:
-        static.goto(base + "/v2/disks/")
+        static.goto(base + "/disks/")
         assert static.is_visible("#fd-count") and static.inner_text("#fd-count") == "4 floppy disks"
         assert static.is_disabled("#fd-example")
     finally:

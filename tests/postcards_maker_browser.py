@@ -16,7 +16,7 @@ def check_fact_postcards(browser, base):
                 writeText:async t=>{window.copied=t},
                 write:async items=>{window.image=await items[0].getType('image/png');document.body.dataset.copied='yes'}
             }});""")
-        page.goto(base + "/v2/fact-postcards/?mode=classic")
+        page.goto(base + "/fact-postcards/?mode=classic")
         assert "noindex" in page.get_attribute('meta[name=robots]', 'content')
         page.wait_for_selector('#pc-save')
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")

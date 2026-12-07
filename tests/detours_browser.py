@@ -3,7 +3,7 @@ from playwright.sync_api import expect
 
 
 def check_detours(browser, base):
-    url = base + "/v2/detours/"
+    url = base + "/detours/"
     page = browser.new_page(viewport={"width": 320, "height": 750})
     errors = []
     page.on("pageerror", lambda exc: errors.append(str(exc)))

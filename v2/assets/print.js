@@ -41,7 +41,7 @@
     root.dataset.printScope = requested || (desk ? (filtered ? 'both' : 'visual') : 'page');
     const panel = desk?.querySelector('[role="tabpanel"]:not([hidden])');
     const view = panel?.id.replace(/^dd-/, '');
-    const path = view && root.dataset.printScope !== 'directory' ? '/v2/' + view + '/' : location.pathname;
+    const path = view && root.dataset.printScope !== 'directory' ? '/' + view + '/' : location.pathname;
     const stamp = label('coolcode.ca' + path + '   ·   Printed ' +
       new Date().toLocaleDateString('en-CA', {dateStyle:'long'}));
     stamp.className = 'paper-stamp';

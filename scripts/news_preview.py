@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 
 ORIGIN = "https://coolcode.ca"
-NEWS = ORIGIN + "/v2/news/"
+NEWS = ORIGIN + "/news/"
 NOTES = ORIGIN + "/field-notes/"
 
 

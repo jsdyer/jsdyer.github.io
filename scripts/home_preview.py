@@ -7,6 +7,7 @@ import update_display
 import curiosity, preview_shelves, preview_discovery, preview_features, preview_factbar
 import personal_preview, personal_thanks, personal_detours, personal_postcards
 import json
+from home_routes import publish_home
 import re
 from html import escape
 from urllib.parse import urljoin, urlsplit
@@ -247,7 +248,7 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     metadata = (root / "templates/home-metadata.html").read_text().rstrip()
     for route in (None, *EXHIBITS):
         selected, title, hero_lead, hero_accent, hero_intro = route or EXHIBITS[0]
-        prefix = "../" if route else "/v2/"
+        prefix = "../" if route else "/"
         folder = preview / (selected if route else "")
         folder.mkdir(exist_ok=True)
         tabs, choices = [], {}
@@ -306,16 +307,4 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     preview_features.apply(preview, flags)
     add_preview_controls(preview, root, save_versioned)
 
-    # Run the shared optional-section and display-mode passes before moving
-    # the landing page. Visuals, feeds and versioned assets keep their URLs.
-    landing = preview / "index.html"
-    (stage / "index.html").write_text(landing.read_text().replace('="./assets/', '="/v2/assets/'), encoding="utf-8")
-    landing.write_text("""<!doctype html>
-<html lang="en-CA"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CoolCode.ca has moved to the homepage</title>
-<link rel="canonical" href="https://coolcode.ca/">
-<script>location.replace('/' + location.search + location.hash)</script>
-<noscript><meta http-equiv="refresh" content="0;url=/"></noscript>
-</head><body data-no-coolcode-layout><a href="/">Continue to CoolCode.ca</a></body></html>
-""", encoding="utf-8")
+    return publish_home(stage, tools)

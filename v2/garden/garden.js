@@ -10,7 +10,7 @@
     anchor.href = base + 'lightkeeper/records/' + id + '/';
     anchor.textContent = name + ' in Lightkeeper';
     const embed = frame.cloneNode(false);
-    embed.src = base + 'v2/garden/light/#' + id;
+    embed.src = base + 'garden/light/#' + id;
     embed.loading = 'lazy';
     embed.style.cssText = 'border:0;max-width:100%';
     $('code').value = ($('format').value === 'frame' ? embed.outerHTML + '\n<br>\n' : '') + anchor.outerHTML;

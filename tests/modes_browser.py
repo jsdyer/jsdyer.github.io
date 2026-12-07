@@ -54,7 +54,7 @@ def check_modes(browser, base):
         if page.locator('.ring-card').count():
             paths.append("webring")
         for path in paths:
-            page.goto(f"{base}/v2/{path}/")
+            page.goto(f"{base}/{path}/")
             expect(root).to_have_attribute("data-mode", "dark")
             choose("Classic")
             choose("Dark")
