@@ -443,6 +443,20 @@ def landing(collections, featured, shelf=""):
         + (shared_credits(collections)) + '</div>')
 
 
+def record_paths(slug, collections, answers):
+    """Connect each record collection to its explanation and the other two quizzes."""
+    series = {"committee-hearings": "train-reliability", "heritage-photos": "cape-spear-two-lighthouses",
+              "tender-notices": "tender-delivery-region"}
+    if slug not in series:
+        return ""
+    question = next(row for row in answers if row["slug"] == series[slug])
+    explanation = anchor("/facts/questions/" + question["slug"] + "/", question["title"])
+    quizzes = [anchor("/facts/quiz/?topic=" + key, collections[key][0]["topic"])
+               for key in series if key != slug]
+    return (f'<nav aria-label="Explore more records"><p>{explanation}</p>'
+            f'<p>Try another five-question quiz · {" · ".join(quizzes)}</p></nav>')
+
+
 def topic_page(slug, rows, related=""):
     title = rows[0]["topic"]
     head = section_head(title, topic_description(slug, rows),
@@ -588,6 +602,7 @@ def write_fact_pages(stage, root):
                     guides.setdefault(subject, {})[key] = guide["title"]
     for slug, rows in collections.items():
         related = curiosity.related(slug) if cabinet else ""
+        related += record_paths(slug, collections, answers)
         for key, title in guides.get(slug, {}).items():
             related += f'<p>Explore the guide · {anchor("/topics/" + key + "/", title)}</p>'
         write(slug, f"{rows[0]['topic']} facts and source records · CoolCode", topic_description(slug, rows), topic_page(slug, rows, related))

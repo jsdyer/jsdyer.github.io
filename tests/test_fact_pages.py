@@ -9,7 +9,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from tool_layout import write_layout
-from fact_pages import discovery_feed, read_collections, write_fact_pages
+from fact_pages import discovery_feed, read_collections, record_paths, write_fact_pages
 
 
 class FactPagesTest(unittest.TestCase):
@@ -83,6 +83,10 @@ class FactPagesTest(unittest.TestCase):
         selected = set(json.loads((root / "facts/discovery-ids.json").read_text()))
         collections = read_collections(root)
         for slug in ("committee-hearings", "heritage-photos", "tender-notices"):
+            links = record_paths(slug, collections, json.loads((root / "facts/answers.json").read_text()))
+            self.assertIn('/facts/questions/', links)
+            self.assertEqual(links.count('/facts/quiz/?topic='), 2)
+            self.assertNotIn('?topic=' + slug, links)
             self.assertEqual(len(collections[slug]), 5)
             self.assertGreaterEqual(sum(row["id"] in selected for row in collections[slug]), 2)
             self.assertEqual(sum("prompt" in row for row in collections[slug]), 1)
