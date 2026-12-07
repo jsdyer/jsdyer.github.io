@@ -4796,5 +4796,21 @@
         "max_age_seconds": 4492800
       }
     ]
+  },
+  "jsdyer/rinkweather/pages.yml": {
+    "collection_steps": [
+      "Check Montreal skating and climate archives"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/rinkweather/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "City archive checked",
+        "max_age_seconds": 3888000
+      }
+    ]
   }
 }

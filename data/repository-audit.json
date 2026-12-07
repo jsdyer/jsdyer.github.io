@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-07T14:03:13+00:00",
+  "checked_at": "2026-12-07T14:45:47+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 376,
+  "catalogue_tools": 378,
   "public_repositories": 386,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 367,
+  "listed_source_repositories": 369,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -470,12 +470,6 @@
       "reviewed_at": "2026-12-07"
     },
     {
-      "repo": "maplegarage",
-      "status": "template",
-      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
-      "reviewed_at": "2026-12-07"
-    },
-    {
       "repo": "measuredhere",
       "status": "template",
       "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
@@ -492,12 +486,6 @@
       "status": "reference-fork",
       "reason": "Contribution/reference fork of public-apis/public-apis, not an independent CoolCode application.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "rinkweather",
-      "status": "template",
-      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
-      "reviewed_at": "2026-12-07"
     },
     {
       "repo": "slash-access",

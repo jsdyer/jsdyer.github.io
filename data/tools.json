@@ -17854,7 +17854,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose the application and where you are applying from. The latest saved estimate sits directly above its chart. Pick an earlier edition below the graph to highlight its observation in orange, see the difference and open the original source. Lines join consecutive days only. The table, downloads, country comparisons and hiring costs follow the chart."
+      "note": "Choose the application and where you are applying from. The latest saved estimate sits directly above its chart. Move across the chart to see the saved date, duration and IRCC edition. Click or tap to keep a reading and open its source. The slider supports arrow keys. Pick an earlier edition below the graph to highlight its observation in orange, see the difference and open the original source. Lines join consecutive days only. The table, downloads, country comparisons and hiring costs follow the chart."
     },
     "use_cases": [
       {
@@ -21119,7 +21119,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving."
+      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving. For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions."
     },
     "task_label": "Canadian recreation map and Toronto drop-in schedules"
   },
@@ -25389,6 +25389,102 @@
     },
     "readme": {
       "note": "Try 150 Dan Leckie, open an outage and pin the address. Search a second Ontario building to compare timelines. The days count overlapping intervals once per installation."
+    }
+  },
+  {
+    "id": "rinkweather",
+    "title": "Rink Weather",
+    "description": "Explore Montréal outdoor skating records, one day at a time. Compare rinks and winters, then see how reported openings lined up with the weather.",
+    "category": "places",
+    "tags": [
+      "Montréal",
+      "Quebec",
+      "outdoor",
+      "skating",
+      "hockey",
+      "patinoires",
+      "rinks",
+      "winter",
+      "weather",
+      "climate",
+      "history"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/rinkweather/",
+    "source": "https://github.com/jsdyer/rinkweather",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Ville de Montréal historical outdoor rink reports and Environment and Climate Change Canada daily observations at Montréal-Trudeau.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "City archive checked",
+          "url": "https://coolcode.ca/rinkweather/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "rink labels"
+          },
+          "value": "2026-12-07",
+          "count": 239
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Compare outdoor skating days and temperatures",
+    "dataset": {
+      "title": "Montréal rink calendar and daily airport weather manifest with compressed JSON",
+      "file": "data/status.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Choose two Montréal rinks and a winter. Move across the daily squares to compare reports, or drag the temperature cutoff to see how often each rink reported opening on warmer days."
+    }
+  },
+  {
+    "id": "maplegarage",
+    "title": "Maple Garage",
+    "description": "Which cars were built in Canada? Browse assembly towns and decades, compare documented vehicles and open the museum or factory record behind each one.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "cars",
+      "automobile",
+      "history",
+      "assembly",
+      "plants",
+      "museum",
+      "Bricklin",
+      "Oshawa",
+      "automotive",
+      "manufacturing"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/maplegarage/",
+    "source": "https://github.com/jsdyer/maplegarage",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Selected Canadian assembly examples from museum collections and dated manufacturer records. Model years and production milestones are labelled separately."
+    },
+    "sync_manifest": true,
+    "task_label": "Look up cars built in Canada",
+    "dataset": {
+      "title": "Canadian vehicle assembly examples and source records",
+      "file": "data/cars.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Find a Canadian assembly town, compare two cars and follow the museum or factory record. In the wheel experiment, advance one camera frame at a time to see why forward motion can look backwards."
     }
   }
 ]

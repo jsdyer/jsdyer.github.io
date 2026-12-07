@@ -2842,6 +2842,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/maplegarage",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/maplehosting",
     "branch": "main",
     "workflows": [
@@ -4147,6 +4153,23 @@
         "inputs": {
           "refresh": "true"
         }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/rinkweather",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "23 12 9 * *"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [

@@ -424,6 +424,11 @@
         "tool": "charttimemachine",
         "label": "What was number one on your birthday?",
         "help": "Compare two dates on Canada’s RPM singles chart, look up an artist and save a chart card."
+      },
+      {
+        "tool": "maplegarage",
+        "label": "Which cars were built in Canada?",
+        "help": "Pick a decade or assembly town. Compare museum cars with factory milestones and follow the evidence for each Canadian example."
       }
     ]
   },
@@ -1810,6 +1815,11 @@
         "label": "Which Canadian airports reported the poorest visibility?",
         "selection": "#across-canada",
         "help": "Choose Shortest measured visibility, check the observation times and open an airport to follow the last day of reports."
+      },
+      {
+        "tool": "rinkweather",
+        "label": "How many days did your rink open?",
+        "help": "Compare two Montréal outdoor rinks, day by day. Move the temperature cutoff to see how often each reported opening on warmer days."
       }
     ]
   },

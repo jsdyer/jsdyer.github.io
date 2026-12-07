@@ -1,8 +1,8 @@
 {
   "modified": "2026-12-07",
   "featured": [
-    "cancon-playing-time",
-    "internetbills",
+    "rinkweather",
+    "wheel",
     "play-starwheel"
   ],
   "groups": {
@@ -18,6 +18,54 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "rinkweather",
+      "group": "sky",
+      "kind": "time",
+      "href": "/rinkweather/",
+      "image": "rinkweather.webp",
+      "project": "Rink Weather",
+      "title": "How many days did your rink open?",
+      "description": "Compare two Montréal outdoor rinks, day by day. Move the temperature cutoff to see how often each reported opening on warmer days.",
+      "action": "Compare winters",
+      "alt": "Daily calendar squares distinguish open, closed, mixed, blank and missing reports for two Montréal rinks in 2024–25."
+    },
+    {
+      "id": "maplegarage",
+      "group": "maps",
+      "kind": "compare",
+      "href": "/maplegarage/",
+      "image": "maplegarage.webp",
+      "project": "Maple Garage",
+      "title": "Which cars were built in Canada?",
+      "description": "Pick a decade or assembly town. Compare museum cars with factory milestones and follow the evidence for each Canadian example.",
+      "action": "Browse Canadian cars",
+      "alt": "A 1975 Bricklin SV-1 card names Saint John, its designer and the museum records."
+    },
+    {
+      "id": "wheel",
+      "group": "arts",
+      "kind": "model",
+      "href": "/maplegarage/#wheel",
+      "image": "wheel.webp",
+      "project": "Maple Garage",
+      "title": "Why do wheels turn backwards on film?",
+      "description": "Step through a rotating wheel one frame at a time. Change the spoke count, wheel speed or frame rate. See the apparent motion and work through the sampling equation.",
+      "action": "Try the wheel experiment",
+      "alt": "A marked spoke advances 52.5 degrees while the closest identical spoke appears to move backwards 7.5 degrees."
+    },
+    {
+      "id": "processinghistory",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/processinghistory/",
+      "image": "processinghistory.webp",
+      "project": "IRCC Processing Time History",
+      "title": "What was the processing estimate then?",
+      "description": "Move along a Canadian visa or permit chart to read the nearest saved estimate, its IRCC edition and its source. Keep a separate date for comparison.",
+      "action": "Inspect the history",
+      "alt": "A date marker and reading follow a saved point on a processing time chart in days."
+    },
     {
       "id": "cancon-playing-time",
       "group": "arts",

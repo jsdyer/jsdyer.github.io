@@ -71,6 +71,10 @@
     "status": "live",
     "reason": "Open Food Facts barcode checks run on demand. Starter labels are dated examples and private comparisons use local data."
   },
+  "maplegarage": {
+    "status": "curated",
+    "reason": "Review each museum object or factory statement for assembly location, year type, rights and source links before adding a car."
+  },
   "marinenames": {
     "status": "live",
     "reason": "The dated collection gives starting examples. Visitors can query the WoRMS register live."
