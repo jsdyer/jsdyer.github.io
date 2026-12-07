@@ -133,7 +133,7 @@ test('only published codes survive, with a fixed public lookup and safe fallback
   const id='1234567890abcdef';
   const read=async(url,options)=>{
     assert.equal(url,'https://coolcode.ca/assets/site-page-ids.json');
-    assert.equal(options.redirect,'error');
+    assert.equal(options.redirect,'manual');
     calls++;
     return Response.json([id]);
   };

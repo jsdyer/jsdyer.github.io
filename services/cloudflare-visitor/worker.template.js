@@ -308,25 +308,38 @@ function recentMaintenance(db,minute) {
 // The optional page dimension shares the otherwise empty experiment column
 // on site pageviews only. This preserves one increment, existing totals and
 // older readers. Never put a caller-supplied path or an unknown ID into D1.
-let publishedPages = new Set(), pageListExpires = 0;
+let publishedPages = new Set(), pageListExpires = 0, pageListIssue = '';
+async function loadPageIds(now, read=fetch) {
+  if (now < pageListExpires) return;
+  let issue='request_failed';
+  try {
+    // This Worker's compatibility date predates redirect:error. Use manual
+    // and accept only a direct 200 so no redirect target is ever contacted.
+    const response=await read(ORIGIN+'/assets/site-page-ids.json',
+      {redirect:'manual',signal:AbortSignal.timeout(4000),cf:{cacheTtl:300}});
+    if (response.status!==200) {
+      issue='http_'+response.status;
+      throw Error('Page list unavailable');
+    }
+    issue='invalid_list';
+    const ids=await response.json();
+    if (!Array.isArray(ids) || !ids.length || ids.length>10000 ||
+        !ids.every(key=>typeof key==='string' && /^[a-f0-9]{16}$/.test(key)) ||
+        new Set(ids).size!==ids.length) throw Error('Invalid page list');
+    publishedPages=new Set(ids);
+    pageListIssue='';
+    pageListExpires=now+300000;
+  } catch {
+    // Keep the last validated set and the combined count. Expose only a
+    // bounded status code to the public deployment check, never response text.
+    pageListIssue=issue;
+    pageListExpires=now+30000;
+  }
+}
+
 async function publishedPage(id, now, read=fetch) {
   if (typeof id!=='string' || !/^[a-f0-9]{16}$/.test(id)) return '';
-  if (now >= pageListExpires) {
-    try {
-      // Fixed public file, no request headers, user input or credentials forwarded.
-      const response=await read(ORIGIN+'/assets/site-page-ids.json',
-        {redirect:'error',signal:AbortSignal.timeout(1800),cf:{cacheTtl:300}});
-      if (!response.ok) throw Error('Page list unavailable');
-      const ids=await response.json();
-      if (!Array.isArray(ids) || !ids.length || ids.length>10000 ||
-          !ids.every(key=>typeof key==='string' && /^[a-f0-9]{16}$/.test(key))) throw Error('Invalid page list');
-      publishedPages=new Set(ids);
-      pageListExpires=now+300000;
-    } catch {
-      // A cold cache or a publication delay must never lose the site total.
-      pageListExpires=now+30000;
-    }
-  }
+  await loadPageIds(now,read);
   return publishedPages.has(id) ? id : '';
 }
 
@@ -532,6 +545,13 @@ async function handle(request,env,ctx) {
   // Public catalogue IDs only: read-only deployment verification, no visitor data or writes.
   if (path === '/registry' && request.method === 'GET') {
     return {body: {schema: 'coolcode.tool-registry.v1', tool_ids: toolList}};
+  }
+  if (path === '/registry/pages' && request.method === 'GET') {
+    // Exercise the same allowlist as /event, without reading or writing counts.
+    await loadPageIds(Date.now());
+    return {body:{schema:'coolcode.page-registry.v1',page_ids:[...publishedPages],
+      state:pageListIssue ? (publishedPages.size ? 'stale' : 'unavailable') : 'ready',
+      issue:pageListIssue || null}};
   }
   if (path === '/health' && request.method === 'GET') {
     // Compile against the expected tables without reading any visitor records.

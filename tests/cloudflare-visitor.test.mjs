@@ -50,7 +50,8 @@ test('invalid UTF-8 is a bad request on Workers as well as Node, while BOM JSON 
 
 test('site event stores an approved label once per time scale and drops arbitrary inputs',async t=>{
   const id='8a5edab282632443', writes=[];
-  t.mock.method(globalThis,'fetch',async url=>{
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    if (init.redirect!=='manual') throw new TypeError('Unsupported or unsafe redirect mode');
     assert.equal(url,'https://coolcode.ca/assets/site-page-ids.json');
     return Response.json([id]);
   });
@@ -67,4 +68,27 @@ test('site event stores an approved label once per time scale and drops arbitrar
     assert.equal(writes.length,2);
     for(const row of writes)assert.deepEqual(row.args.slice(1),[tool,expected,'','pageview']);
   }
+});
+
+test('page registry checks the live event allowlist without a database or a test visit',async t=>{
+  // Isolate the module cache and clock from the other event tests.
+  const {default:service}=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64')+'#page-registry');
+  const id='8a5edab282632443';
+  let now=1, calls=0;
+  t.mock.method(Date,'now',()=>now);
+  t.mock.method(globalThis,'fetch',async (url,init)=>{
+    assert.equal(url,'https://coolcode.ca/assets/site-page-ids.json');
+    assert.equal(init.redirect,'manual');
+    calls++;
+    if(calls===1) return new Response(JSON.stringify([id]),{status:302,headers:{Location:'https://example.org/'}});
+    if(calls===2) return Response.json([id]);
+    return Response.json(['unapproved value']);
+  });
+  const check=async()=> (await service.fetch(new Request('https://worker.example/registry/pages'),{})).json();
+  assert.deepEqual(await check(),{schema:'coolcode.page-registry.v1',page_ids:[],state:'unavailable',issue:'http_302'});
+  now+=31000;
+  assert.deepEqual(await check(),{schema:'coolcode.page-registry.v1',page_ids:[id],state:'ready',issue:null});
+  now+=301000;
+  assert.deepEqual(await check(),{schema:'coolcode.page-registry.v1',page_ids:[id],state:'stale',issue:'invalid_list'});
+  assert.equal(calls,3);
 });

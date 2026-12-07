@@ -16,6 +16,10 @@ def metrics_fixture(url):
                "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
     if "hours" in query:
         hours = int(query["hours"][0])
+        if hours == 1:
+            payload["sitePages"] = []
+        if hours == 2:
+            payload["sitePages"].append({"id":"ffffffffffffffff","views":1})
         start = datetime(2026, 11, 19, 13, 15) - timedelta(hours=hours)
         if hours <= 12:
             minutes = 5 if hours <= 2 else 15
@@ -40,6 +44,12 @@ def check_periods(page):
         period.select_option(f"{hours}h")
         title = "Last 1 hour ·" if hours == 1 else f"Last {hours} hours ·"
         expect(page.locator("#traffic-window")).to_contain_text(title)
+        if hours == 1:
+            expect(page.locator(".site-traffic summary")).to_contain_text("Page unknown 6")
+            expect(page.locator(".site-traffic")).to_contain_text("No page ID saved · 6")
+        if hours == 2:
+            expect(page.locator(".site-traffic")).to_contain_text("Page ID saved but missing from the current page list · 1")
+            expect(page.locator(".site-traffic")).not_to_contain_text("No page ID saved ·")
         minutes = 5 if hours <= 2 else 15
         page.get_by_text(f"{minutes}-minute pageviews ·", exact=False).click()
         chart = page.get_by_role("table", name=f"{minutes}-minute recorded pageviews")

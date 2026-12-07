@@ -42,6 +42,12 @@ Run `python3 scripts/build.py` to generate the public page list and its ID allow
 
 For a site pageview the Worker checks the ID against the public list, cached for five minutes. Missing, invalid or unknown IDs fall back to the original combined count. The otherwise empty experiment dimension on site pageviews stores that ID in the same single daily and minute increments. Featured reports select only clicks and impressions. No database migration or historical rewrite is needed. Deploy the compatible Worker first, then publish the catalogue and check the page labels under **Stats & reports**. New pages in these sections need only a site build.
 
+### Check page attribution
+
+Open the site page breakdown in Admin and choose **Check page counting now**, or run `python3 scripts/check_live_registry.py`. Both compare the collector’s public `GET /registry/pages` response with the published page labels. The existing catalogue audit runs the command too. This check uses the same cached list as event intake, never sends a test visit, and needs no owner token or database read. A failed refresh is reported as stale if a previous list remains usable, otherwise unavailable. Allow for cache propagation immediately after publishing pages.
+
+The original lookup used a redirect mode unsupported by the deployed Worker’s compatibility date. It discarded the ID before saving the aggregate. The December 7, 2026 fix at 11:15 UTC requests manual redirect handling and requires a direct HTTP 200. Never follow redirects on this lookup. The original totals remain valid. A blank ID cannot be reconstructed. The dashboard distinguishes those counts from IDs missing from the current labels.
+
 ## Shared homepage poll, announcements and V2 settings
 
 Both homepages use the same D1 data. Open [Homepage & polls](https://coolcode.ca/admin/#homepage)

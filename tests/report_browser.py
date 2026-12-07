@@ -240,6 +240,21 @@ def check_admin_traffic(browser, url):
         expect(summary).to_contain_text("Homepage 3 · Field Notes 2 · Page unknown 1")
         summary.click()
         expect(site.locator("tbody tr")).to_have_count(3)
+        expect(site).to_contain_text("No page ID saved · 1")
+        ids = list(page.request.get(url + "/assets/site-pages.json").json())
+        checks = []
+        def registry(route):
+            assert route.request.method == "GET"
+            assert "authorization" not in route.request.headers and "referer" not in route.request.headers
+            state = ["ready", "unavailable", "stale", "ready"][len(checks)]
+            checks.append(state)
+            route.fulfill(headers=public_headers, json={"schema":"coolcode.page-registry.v1",
+                "state":state, "page_ids":ids if len(checks) < 4 else ids[1:]})
+        page.route("https://collector.test/registry/pages", registry)
+        for message in ("current page IDs", "cannot load the page list", "last valid copy", "different page lists"):
+            site.get_by_role("button", name="Check page counting now").click()
+            expect(site).to_contain_text(message)
+        assert len(checks) == 4
         expect(site.get_by_role("link", name="Homepage", exact=True)).to_have_attribute("href", "/")
         site.get_by_label("Section", exact=True).select_option("Field Notes")
         expect(site.locator("tbody tr")).to_have_count(1)

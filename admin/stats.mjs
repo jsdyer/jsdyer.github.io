@@ -167,6 +167,43 @@ function searchPhrases(parent) {
   });
 }
 
+// Check the same public list the event handler uses. No owner credentials,
+// visitor information or test events belong in this request.
+function pageCheck(pages) {
+  const bar = el("div");
+  const check = button("Check page counting now");
+  const result = status();
+  check.addEventListener("click", async () => {
+    check.disabled = true;
+    result.textContent = "Checking the collector’s public page list…";
+    try {
+      const { SERVICE } = await import("../assets/service.mjs");
+      const response = await fetch(new URL("/registry/pages", SERVICE), {
+        credentials:"omit", referrerPolicy:"no-referrer", cache:"no-store", redirect:"error",
+        signal:AbortSignal.timeout(8000)
+      });
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      if (data.schema !== "coolcode.page-registry.v1" || !Array.isArray(data.page_ids)) throw Error();
+      const ids = new Set(data.page_ids);
+      if (data.state === "stale") {
+        result.textContent = "The collector could not refresh its page list. It is using the last valid copy.";
+      } else if (data.state !== "ready") {
+        result.textContent = "The collector cannot load the page list. New views may be saved without a page ID.";
+      } else if (ids.size !== pages.length || !pages.every(([id]) => ids.has(id))) {
+        result.textContent = "The collector and dashboard have different page lists. Refresh the report after the publication caches update.";
+      } else {
+        result.textContent = "The collector recognizes all " + number.format(ids.size) +
+          " current page IDs. This check adds no views and cannot recover past page names.";
+      }
+    } catch {
+      result.textContent = "Could not check the collector’s page list. Try again later.";
+    } finally { check.disabled = false; }
+  });
+  bar.append(check,result);
+  return bar;
+}
+
 // Public labels come from the build. Counts come from the private report.
 // A missing label file must leave both the site total and the tool report usable.
 async function renderSitePages(target, metrics, site, state) {
@@ -195,12 +232,20 @@ async function renderSitePages(target, metrics, site, state) {
   for (const row of rows) totals.set(row.group,(totals.get(row.group)||0)+row.views);
   const assigned = rows.reduce((n,r) => n+r.views,0);
   const missing = site-assigned;
+  const recorded = [...counts.values()].reduce((sum,n)=>sum+n,0);
+  const unnamed = recorded-assigned;
+  const untagged = site-recorded;
   const home = rows.find(r=>r.path==="/")?.views || 0;
   heading.textContent = "Site pages · " + number.format(site) + " views";
   const highlights = el("small", "Homepage " + number.format(home) + " · Field Notes " +
     number.format(totals.get("Field Notes")||0) + (missing ? " · Page unknown " + number.format(missing) : ""));
   heading.append(highlights);
-  panel.append(el("p","Individual counts started on December 7, 2026. Earlier views and any views without a matching page stay in “Page unknown”. A zero means no views were attributed to that page in this period."));
+  panel.append(el("p", "Page counts began working on December 7, 2026 at 11:15 UTC. Earlier views only have a combined total. A zero means no views could be attributed to that page in this period."));
+  if (untagged > 0) panel.append(el("p", "No page ID saved · " + number.format(untagged) +
+    ". These views cannot be assigned later. They include older counts and any newer views where the page ID was missing or could not be verified."));
+  if (unnamed > 0) panel.append(el("p", "Page ID saved but missing from the current page list · " + number.format(unnamed) +
+    ". A page may have moved, or the dashboard may need a newer copy of the list."));
+  panel.append(pageCheck(pages));
   const group = choice([["","All site pages ("+number.format(assigned)+")"],
     ...[...totals].sort(([a],[b])=>a.localeCompare(b)).map(([k,n])=>[k,k+" ("+number.format(n)+")"])]);
   group.setAttribute("aria-label","Section");
@@ -225,7 +270,10 @@ async function renderSitePages(target, metrics, site, state) {
       link.href=r.path; link.target="_blank"; link.rel="noopener noreferrer";
       return [link,r.group,number.format(r.views),rate(r.views,site)];
     });
-    if (missing && !group.value && !q) records.push(["Page unknown","—",number.format(missing),rate(missing,site)]);
+    if (!group.value && !q) {
+      if (untagged > 0) records.push(["Page unknown · No ID saved","—",number.format(untagged),rate(untagged,site)]);
+      if (unnamed > 0) records.push(["Page unknown · ID missing from list","—",number.format(unnamed),rate(unnamed,site)]);
+    }
     output.replaceChildren(records.length ? table("Site pageviews · "+labelPeriod(metrics),
       ["Page","Section","Pageviews","Share of site page views"],records) :
       el("p","No matching pages. Choose Every site page to include zero counts."));
