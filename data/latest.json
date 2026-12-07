@@ -1,76 +1,128 @@
 {
-  "checked": "2026-12-06T21:23:41Z",
+  "checked": "2026-12-07T03:31:57Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-06T21:23:41Z",
+      "ok": "2026-12-07T03:31:57Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-3b03193e4ff666b179",
+      "tool": "borderpulse",
+      "when": "2026-12-07T01:34:00Z",
+      "kind": "Border wait reported",
+      "title": "North Portal reported a 45-minute traveller wait",
+      "detail": "At 2026-12-06 19:34 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 34 saved numeric reports for 2026-12-07 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=north-portal&day=2026-12-06#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 2,
+      "first": "2026-12-07T03:31:57Z"
+    },
+    {
+      "id": "item-3442254da0b776386e",
+      "tool": "dockdiary",
+      "when": "2026-12-07T00:58:49Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Robson & Hornby went from 0 to 19 available bikes",
+      "detail": "Dec 06 at 16:56 MST · 0 bikes, 28 return spaces. Dec 06 at 17:58 MST · 19 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=0b543fc4e694fe07a54dac48bb1b3390#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-07T03:31:57Z"
+    },
+    {
+      "id": "item-82b754b648654a5639",
+      "tool": "flightweather",
+      "when": "2026-12-07T00:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 10°C apart",
+      "detail": "At the same observation time, CYVR reported 7°C and CYHZ reported -3°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261207_0000",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2026-12-07T03:31:57Z"
+    },
+    {
+      "id": "item-60d1b610df76ac10b3",
+      "tool": "flightweather",
+      "when": "2026-12-06T23:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 10°C apart",
+      "detail": "At the same observation time, CYVR reported 8°C and CYHZ reported -2°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261206_2300",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2026-12-07T03:31:57Z"
+    },
     {
       "id": "item-7f535c3800bd3c9b88",
       "tool": "dockdiary",
@@ -1268,6 +1320,19 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
+      "id": "item-c66dc8a8cb4adbdfef",
+      "tool": "dockdiary",
+      "when": "2026-11-29T20:52:52Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Hocken Ave / Vaughan Rd went from 0 to 19 available bikes",
+      "detail": "Nov 29 at 14:21 EST · 0 bikes, 19 return spaces. Nov 29 at 15:52 EST · 19 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=d8c6779ffdcc8889412fd4c9b0a08c35#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-04T21:33:23Z"
+    },
+    {
       "id": "item-3de43f206394595ee8",
       "tool": "borderpulse",
       "when": "2026-11-29T20:40:00Z",
@@ -1281,17 +1346,17 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
-      "id": "item-c66dc8a8cb4adbdfef",
+      "id": "item-f441ef6ea8ffa20296",
       "tool": "dockdiary",
-      "when": "2026-11-29T14:51:37Z",
+      "when": "2026-11-29T14:51:21Z",
       "kind": "Bike-share availability",
-      "title": "Toronto, ON · 25 Booth Ave went from 0 to 19 available return spaces",
-      "detail": "Nov 29 at 08:48 EST · 22 bikes, 0 return spaces. Nov 29 at 09:51 EST · 3 bikes, 19 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=59c65f9b8ad030535168838f871d5895#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "title": "Vancouver · Robson & Granville went from 0 to 12 available bikes",
+      "detail": "Nov 29 at 06:49 MST · 0 bikes, 24 return spaces. Nov 29 at 07:51 MST · 12 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=6ddeafa873279951630a00191333c45d#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
+      "first": "2026-12-07T03:31:57Z"
     },
     {
       "id": "item-d76a58ce645818c83f",
@@ -1303,19 +1368,6 @@
       "url": "/roadpulse/#explorer",
       "source": "https://www.drivebc.ca/",
       "publisher": "DriveBC",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-59002a9c19ad40d70d",
-      "tool": "dockdiary",
-      "when": "2026-11-29T13:28:04Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · René-Lévesque / Papineau went from 0 to 32 available return spaces",
-      "detail": "Nov 29 at 07:27 EST · 35 bikes, 0 return spaces. Nov 29 at 08:28 EST · 3 bikes, 32 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=3a31ebec509d0b5f2be993986c8e5efd#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
       "weight": 3,
       "first": "2026-12-04T21:33:23Z"
     },
@@ -3202,32 +3254,6 @@
       "source": "https://www.githubstatus.com/incidents/pyynvrm1vskw",
       "publisher": "GitHub",
       "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-f53be87311708c4319",
-      "tool": "consultationwatch",
-      "when": "2026-11-07",
-      "kind": "Consultation opened",
-      "title": "Share your thoughts: Proposed amendments to the Migratory Birds Regulations, 2022 (MBR 2022)",
-      "detail": "Environment and Climate Change Canada listed 2026-12-06 as the end of the comment period. Check the original consultation for changes.",
-      "url": "/consultationwatch/?scope=all&q=C-0033491",
-      "source": "https://gazette.gc.ca/rp-pr/p1/2026/2026-11-07/html/notice-avis-eng.html#ne3",
-      "publisher": "Federal consultation",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-d0365d5dc2848a4859",
-      "tool": "recallradar",
-      "when": "2026-11-07",
-      "kind": "Safety notice updated",
-      "title": "T&T brand Organic Roasted Black Soybeans recalled due to undeclared milk",
-      "detail": "The notice lists “Milk”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=CFIA#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/tt-brand-organic-roasted-black-soybeans-recalled-due-undeclared-milk",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
       "first": "2026-12-04T21:33:23Z"
     }
   ]
