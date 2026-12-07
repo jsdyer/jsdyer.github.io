@@ -151,6 +151,12 @@
         "example": "routes/"
       },
       {
+        "tool": "spectrum-explorer",
+        "selection": "?mhz=3550&province=NS#sites",
+        "label": "Where does the 3,500 MHz band show up around Halifax?",
+        "help": "Start at 3,550 MHz. Open the local map, pick a radio filing and follow its transmit or receive frequency back to the Canadian allocation table."
+      },
+      {
         "tool": "spectrumatlas",
         "example": "examples/montreal/",
         "label": "Can a rooftop be a cell site?",
@@ -1758,8 +1764,9 @@
       },
       {
         "tool": "flightweather",
-        "label": "What did pilots see in recent airport reports?",
-        "help": "Browse saved aviation weather observations. The rolling archive is useful for recent conditions. Check the available dates at each airport."
+        "label": "Which Canadian airports reported the poorest visibility?",
+        "selection": "#across-canada",
+        "help": "Choose Shortest measured visibility, check the observation times and open an airport to follow the last day of reports."
       }
     ]
   },

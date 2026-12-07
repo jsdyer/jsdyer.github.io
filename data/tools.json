@@ -3406,7 +3406,7 @@
   {
     "id": "spectrumatlas",
     "title": "Spectrum Atlas",
-    "description": "Explore Canadian cell sites and fixed radio records. Filter by carrier, licence holder, technology and structure to distinguish towers, rooftops, poles and indoor equipment.",
+    "description": "Map Canadian cell sites and fixed radio records by carrier, technology and structure. See where each frequency fits and compare its band in Spectrum Explorer.",
     "category": "places",
     "tags": [
       "ised",
@@ -3425,7 +3425,9 @@
       "Vidéotron",
       "Rogers",
       "TELUS",
-      "antenna sites"
+      "antenna sites",
+      "Spectrum Explorer",
+      "frequency allocations"
     ],
     "icon": "radio-tower",
     "url": "/spectrumatlas/",
@@ -3450,14 +3452,14 @@
             "measure": "sum",
             "field": "count"
           },
-          "value": "2026-12-06",
+          "value": "2026-12-07",
           "count": 2311133
         }
       ],
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Start with Langley and choose Purpose-built tower. Compare the count with poles and rooftops. Select a location to move through its matching radio records. Try Bell around Halifax or Vidéotron around Montréal. The provider filter groups familiar names while the exact licensee filter keeps the names on file separate. Switch to fixed radio authorizations to explore stationary radio links."
+      "note": "Start with Langley and choose Purpose-built tower. Compare the count with poles and rooftops. Select a location to move through its matching radio records. Try Bell around Halifax or Vidéotron around Montréal. The provider filter groups familiar names while the exact licensee filter keeps the names on file separate. Select a record to place its transmit and receive frequencies in the Canadian allocation table. Follow either frequency to Spectrum Explorer and compare the same band across provinces and territories."
     },
     "sync_manifest": true,
     "task_label": "Canadian Radio Sites, Licence Holders and Frequencies",
@@ -9039,7 +9041,7 @@
   {
     "id": "spectrum-explorer",
     "title": "Spectrum Explorer",
-    "description": "Explore Canadian frequencies, cell tower notices, mobile fees and auction prices. Find TV transmitters and amateur call signs.",
+    "description": "Explore Canadian radio frequencies, compare regional transmitter counts and map sites in Spectrum Atlas. Check tower notices, auctions, TV and amateur radio.",
     "category": "liminal-tools",
     "tags": [
       "Canada",
@@ -9065,7 +9067,9 @@
       "carrier prices",
       "annual spectrum fees",
       "MHz-pop",
-      "cell tower consultation"
+      "cell tower consultation",
+      "Spectrum Atlas",
+      "transmitter map"
     ],
     "icon": "radio-tower",
     "url": "/spectrum-explorer/",
@@ -9142,7 +9146,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Raise a proposed cell tower to see which neighbours enter the federal default notice area. Compare Calgary application fees for new towers and shared sites. Try the annual mobile spectrum fee calculator. Switch from one licence to a larger group to see how affiliated holdings change the price for exactly the same area. Map what carriers paid in the 2021 auction. Select Toronto and Rogers to see the base and assignment charges separately, then select a frequency block to open the allocation chart. Grouped assignment charges stay together. Tap the full spectrum or drag across a range to zoom. The slider steps through even the narrowest allocations. Open a band to compare neighbouring services, then select a region to see how that band ranks there. Try 3,550 MHz to compare terrestrial licence records across its entire allocation band. At 100 MHz, even a count of zero is compatible with FM reception. The map covers one published licence file. Turn Channel Compass toward an operating digital TV station from Halifax, Vancouver or your own coordinates. Compare the physical RF channel, distance and true bearing with your chosen antenna heading. The transmitter table also includes analog assignments. Your coordinates stay in the browser. Use the allocation search and provincial licence counts for other spectrum questions."
+      "note": "Try 3,550 MHz and choose Nova Scotia. See the region’s share of Canadian transmitter records, then map the band around Halifax in Spectrum Atlas. Choose a site there to follow its exact frequency back to the Canadian allocation. Try 100 MHz to see why a zero in one licence file can coexist with FM reception. Explore auction prices, annual mobile fees, tower consultation rules, television reception and amateur call signs."
     },
     "task_label": "Canadian radio spectrum chart, frequency allocations and licence records",
     "use_cases": [
@@ -13727,7 +13731,7 @@
   {
     "id": "flightweather",
     "title": "Flight Weather",
-    "description": "Compare airport forecasts with later observations across all Canadian provinces and territories. Search by city or airport code and explore related aviation reports.",
+    "description": "Compare wind, gusts, temperature, visibility and cloud ceilings at Canadian airports. Step through a day of reports and see how conditions compared with the forecast.",
     "category": "field-kit",
     "tags": [
       "aviation",
@@ -13745,7 +13749,12 @@
       "Iqaluit",
       "Deer Lake",
       "Sydney",
-      "Strange Skies"
+      "Strange Skies",
+      "airport weather",
+      "wind gusts",
+      "visibility",
+      "cloud ceiling",
+      "temperature"
     ],
     "icon": "plane",
     "url": "/flightweather/",
@@ -13770,14 +13779,14 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-07 03:00 UTC",
-          "count": 4973
+          "value": "2026-12-07 08:52 UTC",
+          "count": 5245
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try YDF for Deer Lake, Halifax or Iqaluit. Search by city, province, IATA or ICAO code. Choose an airport to see its latest report. When enough history exists, use Show the latest forecast with a later observation to compare the prediction against what followed. Strange Skies searches occurrence reports mentioning the code. Terminal Pulse searches annual passenger traffic. The airport directory includes many more facilities without saved weather."
+      "note": "Try the strongest winds or the coldest airport, then select a place to see its last 24 hours. Pick a dot to read the weather in everyday units and check the forecast saved before that report. Search by place, province or airport code. The separate airport directory includes facilities without saved weather."
     },
     "task_label": "Compare Canadian Airport Forecasts and Observations",
     "result_directory": {
@@ -18027,7 +18036,7 @@
   {
     "id": "maplelabel",
     "title": "Maple Label",
-    "description": "Trace ingredients, manufacturing and ownership on selected Canadian products. Try a label quiz, compare two brands or look up a meat inspection number.",
+    "description": "Compare Canadian product labels, ingredient origins, factories and ownership. Keep one item while you search for another, try the quiz or look up a meat inspection number.",
     "task_label": "Compare Canadian Product Labels and Ingredient Origins",
     "category": "explorers",
     "tags": [
@@ -18044,7 +18053,10 @@
       "ownership",
       "meat inspection numbers",
       "Christmas",
-      "Canadian gifts"
+      "Canadian gifts",
+      "Canadian groceries",
+      "household products",
+      "Made in Canada"
     ],
     "icon": "badge-check",
     "url": "/maplelabel/",
@@ -18081,7 +18093,7 @@
             "unit": "products"
           },
           "value": "2026-12-06",
-          "count": 48
+          "count": 60
         },
         {
           "label": "Product evidence reviewed",
@@ -18095,7 +18107,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Filter for records with notes on ingredients, manufacturing or ownership. Read the matching wording in search results, then compare both products one question at a time, even on a phone. Build a gift list from sourced product records. Choose items, share a link or print your picks. Try the label quiz. Earth’s Own makes two drinks in Canada using Canadian oats in one and California almonds in the other. Reveal each answer, open the cited pages or choose another pair. Compare French’s ketchup with Canada Sauce. One maker names the country where its tomatoes grew. The other listing certifies where the ketchup was processed. Search by brand, ingredient or place, then choose Compare to open a related pair. Change either product and follow its sources for details on ingredients, manufacturing and ownership. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
+      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
     },
     "use_cases": [
       {
@@ -18117,6 +18129,10 @@
       {
         "title": "Meat establishment 710",
         "path": "establishments/710/"
+      },
+      {
+        "path": "records/kick-ass-coffee/",
+        "title": "Where does Kicking Horse get the beans for its Kick Ass coffee?"
       }
     ]
   },
@@ -22652,14 +22668,18 @@
   {
     "id": "radonregions",
     "title": "Radon Regions",
-    "description": "Compare the 2009–2011 Health Canada home radon survey across historical health regions and see how many homes were tested.",
+    "description": "Search 121 historical health regions in Health Canada’s 2009–2011 radon survey. Compare the share of homes above the guideline and see how many were tested.",
     "category": "explorers",
     "tags": [
       "Canada",
       "radon",
       "health regions",
       "housing",
-      "survey"
+      "survey",
+      "radon testing",
+      "indoor air",
+      "Durham",
+      "becquerels"
     ],
     "icon": "map",
     "url": "/radonregions/",
@@ -22668,7 +22688,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Health Canada’s 2012 final report and open measurement file from the 2009–2011 Cross-Canada Survey of Radon Concentrations in Homes."
+      "detail": "Health Canada’s 2012 report gives regional home samples and separate population estimates. A 2024 national survey provides newer context."
     },
     "result_directory": {
       "path": "results/",
@@ -22682,7 +22702,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare two regions from Health Canada’s 2009–2011 home radon survey. Each profile shows how many homes contributed to the final report and what share were in each concentration band. The results use 2007 health region boundaries and the original regional samples. Only a home test can establish the radon level in an individual home."
+      "note": "Find a historical region by name or code, filter out small samples and switch between readings above 200 and 600 Bq/m³. Compare two regions and see separate provincial estimates for residents. Even a zero in the survey leaves the level in your own home unknown."
     },
     "task_label": "Historical radon survey by Canadian health region",
     "use_cases": [

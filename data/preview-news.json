@@ -1,5 +1,40 @@
 [
   {
+    "id": "compare-product-origins",
+    "published": "2026-12-07T01:56:25-07:00",
+    "title": "What makes a coffee or chocolate bar Canadian?",
+    "summary": "Compare Kicking Horse coffee with Coffee Crisp. Check where each product is made, where its ingredients come from and who owns the brand. Keep one product on screen while you look for another.",
+    "path": "/maplelabel/?product=kick-ass-coffee&compare=coffee-crisp#comparison"
+  },
+  {
+    "id": "langley-radio-directions",
+    "published": "2026-12-07T01:55:00-07:00",
+    "title": "Three antenna directions on one Langley rooftop",
+    "summary": "Try the compass in the updated Langley Field Note. Follow three TELUS filings at 885 MHz, then widen the map to see how many locations use the same band across B.C.",
+    "path": "/field-notes/langley-cell-sites-and-coverage/#one-frequency"
+  },
+  {
+    "id": "compare-airport-observations",
+    "published": "2026-12-07T01:54:53-07:00",
+    "title": "Which Canadian airports reported the strongest winds?",
+    "summary": "Compare recent reports from 32 monitored airports by wind, visibility, temperature or cloud ceiling. Pick one to follow the last day of observations alongside earlier forecasts.",
+    "path": "/flightweather/#across-canada"
+  },
+  {
+    "id": "compare-radon-samples",
+    "published": "2026-12-07T01:54:38-07:00",
+    "title": "How many homes were behind that radon percentage?",
+    "summary": "Start with Durham and Toronto. Compare sample sizes and concentration ranges, then search 121 historical health regions in the 2009–2011 survey. A regional result cannot tell you the level in your home.",
+    "path": "/radonregions/?a=3530&b=3595#compare"
+  },
+  {
+    "id": "radio-band-map",
+    "published": "2026-12-07T01:54:10-07:00",
+    "title": "Where does 3,550 MHz show up around Halifax?",
+    "summary": "Choose a frequency and province in Spectrum Explorer. Map the whole band in Spectrum Atlas, then open a filing and follow the frequency it sends or receives back to the Canadian allocation table.",
+    "path": "/spectrum-explorer/?mhz=3550&province=NS#sites"
+  },
+  {
     "id": "carecompass-december-guide",
     "published": "2026-12-07T01:32:00-07:00",
     "title": "Make a child-care call list",

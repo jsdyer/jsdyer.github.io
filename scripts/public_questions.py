@@ -75,7 +75,7 @@ TOOL_SUBJECTS = {
     "Costs, education and careers": "researchgrants registrationcheck maplelabel trademarktrail carehomeatlas sunshineledger researchledger businessbench tuitiontrail",
     "Immigration and citizenship": "lmiatrail",
     "Internet and infrastructure": "ghostlinks distropilot openseed fedifootprint packagepulse routearchaeologist atlas-canada govtrackercensus exploitgraveyard malwarelineage tariffxray gearautopsy gridpulse canadaanalytics lastmilepercentile dnslens drivecohort spectrum-explorer protocol-cabinet composediff onionpulse telecompulse",
-    "Space, weather and the ground": "cratershelf quakeecho satpasses weatherarchive planetpapers nightfinder",
+    "Space, weather and the ground": "cratershelf quakeecho satpasses weatherarchive planetpapers nightfinder flightweather radonregions",
     "Maps and movement": "pipepulse depotfinder terminalpulse borderpulse sameflight bridgeledger lastrefill dockdiary roadpulse trailglass strangeskies",
     "How statistics work": "respiratoryseasons violationsheet archive-shelf",
     "Nature and local history": "forgottenplaces beachsheet pollutantledger saraatlas spillledger toxic-ground salmonlines campcalendar shopfrontdiary oldnews-oddities halifaxtimelens",

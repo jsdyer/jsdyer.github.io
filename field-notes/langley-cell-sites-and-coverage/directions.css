@@ -1,0 +1,12 @@
+.bearings fieldset { min-width: 0; padding: 0; border: 0; margin: .7rem 0; }
+.bearings legend { padding: 0; }
+.bearings-layout { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.bearings-layout div { flex: 1 1 13rem; }
+.bearings label { display: flex; align-items: center; gap: .4rem; min-height: 44px; padding: .2rem .4rem; cursor: pointer; }
+.bearings input { accent-color: #a13612; width: 1.15rem; height: 1.15rem; flex-shrink: 0; }
+.bearings label:has(:checked) { background: #fff0d9; color: #742512; font-weight: bold; }
+.bearings svg { width: min(100%, 13rem); margin: auto; }
+.bearings .ray { fill: none; stroke: #506d7a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bearings:has([value="35"]:checked) .r35,
+.bearings:has([value="150"]:checked) .r150,
+.bearings:has([value="250"]:checked) .r250 { stroke: #aa3815; stroke-width: 7; }

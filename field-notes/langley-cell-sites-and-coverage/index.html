@@ -4,21 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Why does one Langley address have 147 radio records? · CoolCode</title>
-  <meta name="description" content="Follow two map pins on 204 Street, count the poles behind local 5G filings and see what a 100% coverage figure means in Langley Township.">
+  <meta name="description" content="Turn the compass through three TELUS antenna directions on one rooftop. Follow 885 MHz across B.C. and see what 100% coverage means in Langley Township.">
   <link rel="canonical" href="https://coolcode.ca/field-notes/langley-cell-sites-and-coverage/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="CoolCode Field Notes" href="../feed.xml">
   <link rel="stylesheet" href="../notes.css">
   <link rel="stylesheet" href="../worked-comparisons.css">
+  <link rel="stylesheet" href="directions.css">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CoolCode">
   <meta property="og:title" content="Why does one Langley address have 147 radio records?">
-  <meta property="og:description" content="Follow two map pins on 204 Street, count the poles behind local 5G filings and see what a 100% coverage figure means in Langley Township.">
+  <meta property="og:description" content="Turn the compass through three TELUS antenna directions on one rooftop. Follow 885 MHz across B.C. and see what 100% coverage means in Langley Township.">
   <meta property="og:url" content="https://coolcode.ca/field-notes/langley-cell-sites-and-coverage/">
   <meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
   <meta property="article:published_time" content="2026-12-06T16:48:00-07:00">
-  <meta property="article:modified_time" content="2026-12-06T16:48:00-07:00">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why does one Langley address have 147 radio records?", "description": "Follow two map pins on 204 Street, count the poles behind local 5G filings and see what a 100% coverage figure means in Langley Township.", "inLanguage": "en-CA", "datePublished": "2026-12-06T16:48:00-07:00", "dateModified": "2026-12-06T16:48:00-07:00", "mainEntityOfPage": "https://coolcode.ca/field-notes/langley-cell-sites-and-coverage/", "author": {"@type": "Person", "@id": "https://coolcode.ca/about/#jeffrey-dyer", "name": "Jeffrey Dyer", "url": "https://coolcode.ca/about/"}, "publisher": {"@type": "Organization", "name": "CoolCode.ca", "url": "https://coolcode.ca/"}, "keywords": ["Langley cell towers", "5G coverage", "TELUS", "Vidéotron", "ISED spectrum licences", "CRTC"], "citation": ["https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/download-sms-data", "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/text-format-spectrum-licence-site-data-upload", "https://open.canada.ca/data/en/dataset/bd41f23a-6dbc-45ee-9419-422153aff567"]}</script>
+  <meta property="article:modified_time" content="2026-12-07T01:54:00-07:00">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why does one Langley address have 147 radio records?", "description": "Turn the compass through three TELUS antenna directions on one rooftop. Follow 885 MHz across B.C. and see what 100% coverage means in Langley Township.", "inLanguage": "en-CA", "datePublished": "2026-12-06T16:48:00-07:00", "dateModified": "2026-12-07T01:54:00-07:00", "mainEntityOfPage": "https://coolcode.ca/field-notes/langley-cell-sites-and-coverage/", "author": {"@type": "Person", "@id": "https://coolcode.ca/about/#jeffrey-dyer", "name": "Jeffrey Dyer", "url": "https://coolcode.ca/about/"}, "publisher": {"@type": "Organization", "name": "CoolCode.ca", "url": "https://coolcode.ca/"}, "keywords": ["Langley cell towers", "5G coverage", "TELUS", "Vidéotron", "ISED spectrum licences", "CRTC"], "citation": ["https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/spectrum-allocation/canadian-table-frequency-allocations-sf10759", "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/download-sms-data", "https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/text-format-spectrum-licence-site-data-upload", "https://open.canada.ca/data/en/dataset/bd41f23a-6dbc-45ee-9419-422153aff567"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -30,13 +31,35 @@
 <header class="article-head">
   <a href="../">Field Notes</a> · Mobile networks
   <h1>Why does one Langley address have 147 radio records?</h1>
-  By Jeffrey Dyer · <time datetime="2026-12-06">6 December 2026</time>
+  By Jeffrey Dyer · <time datetime="2026-12-06">6 December 2026</time> · Updated 7 December
 </header>
 <div class="article-grid">
 <div class="prose">
 <p>Type <strong>5451 204</strong> into the search box on the <a href="/spectrumatlas/?city=langley#compare">Langley radio map</a>. In the December 1, 2026 federal extract, that short search finds 147 records at two points about five metres apart. Both points use the code for equipment on a building exterior or rooftop.</p>
 <p>Open the point with 132 records. The filed names include TELUS Communications Inc. and Telus – Regulatory Affairs. At this one coordinate, 75 rows list 5G New Radio, 54 list LTE and three list HSPA. The other 15 records use a slightly different spelling of the street address and list Vidéotron. On a phone, the two pins can look like one. The list below the map lets you open each separately.</p>
 <p>Try changing <strong>Radio technology</strong> to <strong>5G · both types</strong>. Only the first point remains. The filter changes which filings you see. A licence holder’s name alone cannot tell you who owns the building or which network your phone will use there.</p>
+<h2 id="one-frequency">Why file the same frequency three times?</h2>
+<p><a href="/spectrumatlas/?province=BC&amp;lowKHz=885000&amp;highKHz=885001&amp;city=langley&amp;km=0.4#compare">Open just the three LTE records at 885 MHz</a>. All three list TELUS, the same coordinates and the same antenna height of 23.2 metres. Look at the direction field as you switch records.</p>
+<figure class="worked bearings">
+<figcaption><strong>One rooftop, three directions</strong></figcaption>
+<fieldset><legend>Choose a filing to highlight its direction</legend>
+<div class="bearings-layout"><div><label><input type="radio" name="bearing" value="35" checked> 35° · northeast</label>
+<label><input type="radio" name="bearing" value="150"> 150° · southeast</label>
+<label><input type="radio" name="bearing" value="250"> 250° · west-southwest</label>
+</div>
+<svg viewBox="0 0 200 200" aria-hidden="true">
+<circle cx="100" cy="100" r="75" fill="#faf7ed" stroke="#728790"/>
+<path d="M25 100H175M100 25V175" stroke="#9babae" stroke-dasharray="3 4"/>
+<g text-anchor="middle" fill="#15394b" font-size="15" font-weight="700"><text x="100" y="18">N</text><text x="188" y="105">E</text><text x="100" y="194">S</text><text x="12" y="105">W</text></g>
+<path class="ray r35" transform="rotate(35 100 100)" d="M100 100V39 M92 49L100 39L108 49"/>
+<path class="ray r150" transform="rotate(150 100 100)" d="M100 100V39 M92 49L100 39L108 49"/>
+<path class="ray r250" transform="rotate(250 100 100)" d="M100 100V39 M92 49L100 39L108 49"/>
+<circle cx="100" cy="100" r="6" fill="#143d51"/>
+</svg></div></fieldset>
+<small>Read clockwise from true north. Each arrow shows a filed antenna direction. Its length says nothing about signal range or reception.</small>
+</figure>
+<p>These three filings list a transmit frequency of <a href="/spectrum-explorer/?mhz=885&amp;province=BC#sites">885 MHz</a> and a receive frequency of <a href="/spectrum-explorer/?mhz=840&amp;province=BC#sites">840 MHz</a>. Open either number in Spectrum Explorer. Canada allocates both bands to mobile and fixed services. The filing tells you which technology TELUS listed here. The regional map counts transmit frequencies, so following 840 MHz shows other records that <em>send</em> in that band.</p>
+<p>Try widening the map in two steps. The December 1 extract has <a href="/spectrumatlas/?province=BC&amp;lowKHz=885000&amp;highKHz=885001#compare">1,146 B.C. locations at 885 MHz</a>. Include the <a href="/spectrumatlas/?province=BC&amp;lowKHz=869000&amp;highKHz=890000#compare">whole 869 to 890 MHz band</a> and the count rises to 2,184. A single frequency takes you to a whole band in Explorer. Check the two limits above the map when you return to Atlas.</p>
 <h2>Where are the 5G radios around Langley?</h2>
 <p>Widen the search to <a href="/spectrumatlas/?city=langley&amp;tech=5G#compare">all 5G filings within 25 km</a>. The circle includes the City and Township of Langley and parts of neighbouring municipalities. Spectrum Atlas groups the 17,079 matching rows by coordinates to six decimal places. That leaves <strong>1,275 locations</strong>.</p>
 <figure class="worked">
@@ -64,9 +87,11 @@
 <p>A dropped call is quite compatible with those numbers. The table has no measurement from inside your apartment, no test of the drive between two towns and no guarantee about your particular carrier. To check a neighbourhood, use the filings to find the named operators, then compare their coverage maps with what happens on your own phone.</p>
 <details><summary>How to reproduce these counts in the federal files</summary>
 <p>In the <a href="https://ised-isde.canada.ca/site/spectrum-management-system/en/spectrum-management-system-data/download-sms-data">terrestrial spectrum site extract</a>, use B.C. rows within 25 km of 49.1044° N, 122.6600° W. For the chart keep technologies 5GNR and 5GDSS. Count distinct coordinate pairs for each structure code. For the address example leave technology unrestricted. Search for both 5451 and 204 so that abbreviated street names still match.</p>
+<p>For the compass, use authorization 010284367-001, site BC0064. The narrow map links select transmit centres from 885,000 kHz up to but excluding 885,001 kHz. In this extract every match is exactly 885 MHz. For the province counts, count coordinate pairs once across all technologies. The wider link stops just below 890 MHz.</p>
 <p>In <a href="https://open.canada.ca/data/en/dataset/bd41f23a-6dbc-45ee-9419-422153aff567">CRTC availability Table 9</a>, select B.C., subdivision 5915001 and the false reserve flag. Within each year and area type, divide the population in the NR row by the population in AllDemographics. Keep the years separate. The December 2026 site filings cannot explain when an earlier coverage estimate changed.</p></details>
 </div>
 <aside class="source"><h2>Follow the records</h2><ul>
+<li><a href="https://ised-isde.canada.ca/site/spectrum-management-telecommunications/en/spectrum-allocation/canadian-table-frequency-allocations-sf10759">Canadian Table of Frequency Allocations, 2026</a></li>
 <li><a href="/spectrumatlas/examples/langley/">All structures around Langley</a></li>
 <li><a href="/spectrumatlas/?city=langley&amp;tech=5G#compare">5G locations by licence holder</a></li>
 <li><a href="/telecompulse/areas/bc/5915001/">Langley Township coverage history</a></li>

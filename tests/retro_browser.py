@@ -41,6 +41,11 @@ def check_retro(browser, base):
         page.locator('#news-search button[type=reset]').click()
         assert cards.count() == total
         check_processing_note(page, base)
+        page.goto(base + "/field-notes/langley-cell-sites-and-coverage/#one-frequency")
+        for angle in ("35", "150", "250"):
+            page.locator(f'input[value="{angle}"]').check()
+            assert page.locator(f".ray.r{angle}").evaluate("e => getComputedStyle(e).strokeWidth") == "7px"
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     finally:
         page.context.close()
 
