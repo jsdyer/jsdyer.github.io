@@ -4419,8 +4419,13 @@
       {
         "title": "Summer and winter dark hours in 13 Canadian capitals",
         "path": "canadian-dark-hours/"
+      },
+      {
+        "path": "explain-the-light/",
+        "title": "Reconstruct the 2022 Ontario fireball from London"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "satpasses",
@@ -11473,6 +11478,10 @@
       {
         "path": "compare/",
         "title": "Compare K-root instance answers from Canadian probes"
+      },
+      {
+        "path": "resolvers/",
+        "title": "Compare DNS replies from the same Halifax and Vancouver probes"
       }
     ],
     "project_sitemap": true
@@ -12157,6 +12166,10 @@
       {
         "title": "Federal Privacy Act section 27 before and after June 21, 2019",
         "path": "federal/privacy-act/section-27/"
+      },
+      {
+        "path": "federal/privacy-act/section-72/",
+        "title": "Trace the 2019 change to Privacy Act annual reporting"
       }
     ],
     "result_directory": {
@@ -17633,8 +17646,13 @@
       {
         "path": "canadian-makers/radio-receivers/",
         "title": "Canadian radio receivers in museum collections"
+      },
+      {
+        "path": "smithsonian/",
+        "title": "Canadian radio and computing objects at the Smithsonian"
       }
-    ]
+    ],
+    "project_sitemap": true
   },
   {
     "id": "canadian78s",
@@ -21349,7 +21367,14 @@
     "sync_manifest": true,
     "readme": {
       "note": "Choose Halifax or Vancouver, then select a decade and open a record to see why it matched. Check the supplying institution and rights statement before reusing an image. Save records in this browser or export citations. Galway through historic postcards — Start at Salthill, then compare six views of the Spanish Arch. Look for changes in the people, framing and colour before trying to put the cards in order."
-    }
+    },
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "galway/",
+        "title": "Explore Galway postcards with copyable archive credits"
+      }
+    ]
   },
   {
     "id": "railcrossings",
