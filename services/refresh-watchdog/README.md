@@ -539,3 +539,20 @@ Water Notice checks the provincial collection run, the last successful Nova Scot
 retrieval and the complete Québec regional refresh separately. A provincial outage
 can leave older records on display while other lists advance. Check the individual
 dates and source warnings when investigating a stale result.
+
+### Toronto pet names
+
+Pet Name Waves checks the current Toronto CSV monthly on the sixth at 12:37 UTC.
+The watchdog reads the new target automatically. Its public check timestamp is
+[status.json](https://coolcode.ca/petnamewaves/data/status.json). The next private
+server report should include `jsdyer/petnamewaves`. If the watchdog GitHub App is
+limited to selected repositories, grant it access to that repository with the
+existing Actions read/write permission. No runtime upgrade is needed for this addition.
+
+```sh
+sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 petnamewaves
+```
+
+OBSI Ledger uses reviewed report tables and case links. Retro Computer Store
+uses reviewed historical configurations. Yesterday’s Groceries uses fixed
+historical price editions. Their repositories have no scheduled collectors.

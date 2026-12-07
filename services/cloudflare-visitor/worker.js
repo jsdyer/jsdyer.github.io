@@ -208,6 +208,7 @@ const toolList = [
   "nasa",
   "nightfinder",
   "noticeguide",
+  "obsiledger",
   "occurrenceatlas",
   "oceanobservatory",
   "offshorerecords",
@@ -232,6 +233,7 @@ const toolList = [
   "paygrid",
   "payments",
   "pdfsigning",
+  "petnamewaves",
   "phishintel",
   "photolab",
   "pickupday",
@@ -279,6 +281,7 @@ const toolList = [
   "researchledger",
   "respiratoryseasons",
   "restroomreach",
+  "retrocomputerstore",
   "rfctrail",
   "riverpulse",
   "roadpulse",
@@ -367,7 +370,8 @@ const toolList = [
   "wikitrails",
   "winterroadcalendar",
   "wordweave",
-  "wrongdoings"
+  "wrongdoings",
+  "yesterdaysgroceries"
 ];
 
 const ORIGIN = 'https://coolcode.ca';

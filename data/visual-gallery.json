@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-06",
+  "modified": "2026-12-07",
   "featured": [
     "play-dialup",
     "play-checkout",
@@ -16,6 +16,54 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "obsiledger",
+      "group": "public-records",
+      "kind": "compare",
+      "href": "/obsiledger/",
+      "image": "obsiledger.webp",
+      "project": "OBSI Ledger",
+      "title": "How many complaints did OBSI open for my bank?",
+      "description": "Compare annual firm figures and copy a citation with the PDF page. Search example cases by topic.",
+      "action": "Compare banks",
+      "alt": "Royal Bank of Canada’s 2025 figures alongside a bar chart of opened cases by firm."
+    },
+    {
+      "id": "retrocomputerstore",
+      "group": "internet",
+      "kind": "model",
+      "href": "/retrocomputerstore/",
+      "image": "retrocomputerstore.webp",
+      "project": "Retro Computer Store",
+      "title": "Could you afford a Commodore 64?",
+      "description": "Put vintage computers in an imaginary order. Compare their documented prices in a common year’s dollars and look up their manuals.",
+      "action": "Browse the store",
+      "alt": "A Commodore 64 at its historical US price beside a spending limit in 2025 dollars."
+    },
+    {
+      "id": "yesterdaysgroceries",
+      "group": "play",
+      "kind": "time",
+      "href": "/yesterdaysgroceries/",
+      "image": "yesterdaysgroceries.webp",
+      "project": "Yesterday’s Groceries",
+      "title": "Can you date a Canadian grocery receipt?",
+      "description": "Shop at published historical prices, change quantities or play a round with the year hidden. Each revealed item links to the source.",
+      "action": "Fill a basket",
+      "alt": "A reconstructed 1947 receipt for five staples beside the grocery counter."
+    },
+    {
+      "id": "petnamewaves",
+      "group": "play",
+      "kind": "time",
+      "href": "/petnamewaves/",
+      "image": "petnamewaves.webp",
+      "project": "Pet Name Waves",
+      "title": "Was Luna more popular with cat or dog owners?",
+      "description": "Compare two names across Toronto licence years. Select a year to see each list and its original city file.",
+      "action": "Look up a pet name",
+      "alt": "Purple and orange bars compare cat and dog licences for Luna beside the Toronto rankings."
+    },
     {
       "id": "committeereceipt",
       "group": "public-records",

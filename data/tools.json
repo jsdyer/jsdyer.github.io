@@ -17502,6 +17502,43 @@
     ]
   },
   {
+    "id": "retrocomputerstore",
+    "title": "Retro Computer Store",
+    "description": "Shop a shelf of vintage computers at their original US prices. Set a budget, pick machines and see the bill in inflation-adjusted dollars.",
+    "category": "projects",
+    "tags": [
+      "retro",
+      "computers",
+      "Commodore",
+      "Apple",
+      "IBM",
+      "history",
+      "nostalgia",
+      "hardware",
+      "inflation"
+    ],
+    "icon": "library-big",
+    "url": "/retrocomputerstore/",
+    "source": "https://github.com/jsdyer/retrocomputerstore",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Historical US prices from museum records and manufacturers, with US Bureau of Labor Statistics inflation data."
+    },
+    "sync_manifest": true,
+    "task_label": "Vintage computer prices and budgets",
+    "dataset": {
+      "title": "Vintage computer prices by model and market",
+      "file": "data/machines.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Start with the US$595 Commodore 64, add it to an imaginary order and change the spending limit. Switch markets for four documented Canadian Apple prices. Each market uses its own annual CPI."
+    }
+  },
+  {
     "id": "signalrelics",
     "title": "Signal Relics",
     "description": "Explore historical modems, computers, telephones and radio equipment through museum records, dates, makers and image rights.",
@@ -24180,6 +24217,42 @@
     }
   },
   {
+    "id": "yesterdaysgroceries",
+    "title": "Yesterday’s Groceries",
+    "description": "Fill a grocery basket at historical Canadian prices. Print a period receipt or hide the date and see if you can guess the year.",
+    "category": "money",
+    "tags": [
+      "groceries",
+      "Canada",
+      "inflation",
+      "food",
+      "history",
+      "receipts",
+      "quiz",
+      "prices"
+    ],
+    "icon": "wallet",
+    "url": "/yesterdaysgroceries/",
+    "source": "https://github.com/jsdyer/yesterdaysgroceries",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Statistics Canada urban food surveys, national monthly retail prices and annual all-items CPI."
+    },
+    "sync_manifest": true,
+    "task_label": "Historical grocery receipts and a year guessing game",
+    "dataset": {
+      "title": "Historical Canadian urban grocery prices, 1914–1970",
+      "file": "data/urban.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Build a period receipt or play Guess the year. In the Year Book collection one of each matched package totals $3.15 in 1935 and $55.04 in 2008. The supermarket offers 51 groceries from January 1995 to February 2022."
+    }
+  },
+  {
     "id": "enforcementledger",
     "title": "Enforcement Ledger",
     "description": "Explore federal environmental convictions by place, law or year. Read what happened, see what the court ordered and open the original registry entry.",
@@ -24753,6 +24826,97 @@
         "title": "Bloom and Brandon grain deliveries · Prairie Grain"
       }
     ]
+  },
+  {
+    "id": "obsiledger",
+    "title": "OBSI Ledger",
+    "description": "Compare Canadian bank complaints by firm and year. Follow a number back to the report or find a published case like yours.",
+    "category": "explorers",
+    "tags": [
+      "bank",
+      "complaints",
+      "RBC",
+      "TD",
+      "BMO",
+      "CIBC",
+      "Scotiabank",
+      "finance",
+      "ombudsman"
+    ],
+    "icon": "messages-square",
+    "url": "/obsiledger/",
+    "source": "https://github.com/jsdyer/obsiledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "OBSI annual firm tables and selected banking case studies."
+    },
+    "sync_manifest": true,
+    "task_label": "Banking complaints by firm and year",
+    "dataset": {
+      "title": "Canadian banking complaints by firm and report year",
+      "file": "data/reports.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Missing years have no reported row."
+    }
+  },
+  {
+    "id": "petnamewaves",
+    "title": "Pet Name Waves",
+    "description": "Look up a pet name in Toronto’s licence records. See when it peaked, compare cats with dogs and explore the favourites each year.",
+    "category": "explorers",
+    "tags": [
+      "Toronto",
+      "pets",
+      "dogs",
+      "cats",
+      "names",
+      "licences",
+      "rankings",
+      "Ontario"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/petnamewaves/",
+    "source": "https://github.com/jsdyer/petnamewaves",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "City of Toronto Animal Services publishes historical name counts and annual rankings for licensed dogs and cats.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Toronto name lists checked",
+          "url": "https://coolcode.ca/petnamewaves/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "name, species and year entries"
+          },
+          "value": "2026-12-07",
+          "count": 6090
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Toronto dog and cat names by year",
+    "dataset": {
+      "title": "Toronto licensed cat and dog name rankings",
+      "file": "data/names.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Try Luna beside Charlie and select a year to see Toronto’s favourite cat and dog names. Earlier rankings include ties. A blank means the spelling is absent from the displayed list. The current year can change."
+    }
   },
   {
     "id": "herringshore",

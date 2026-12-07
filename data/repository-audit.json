@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-06T16:00:42+00:00",
+  "checked_at": "2026-12-07T11:50:04+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 367,
-  "public_repositories": 372,
+  "catalogue_tools": 371,
+  "public_repositories": 381,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 358,
+  "listed_source_repositories": 362,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -53,6 +53,7 @@
     "buoybench",
     "burstboard",
     "businessbench",
+    "businesssurvival",
     "campcalendar",
     "canadaanalytics",
     "canadaboard",
@@ -68,6 +69,7 @@
     "channelqueue",
     "chargegaps",
     "charityflows",
+    "charttimemachine",
     "chirproom",
     "civiclookup",
     "civicrevision",
@@ -110,6 +112,7 @@
     "dutycheck",
     "edge-map",
     "eidesk",
+    "elevatordiary",
     "enforcementledger",
     "ephemeraatlas",
     "eventradar",
@@ -172,6 +175,7 @@
     "inflation-basket",
     "insolvencyatlas",
     "inspectiontrail",
+    "internetbills",
     "ipsnapshot",
     "ispreportcard",
     "ix-ledger",
@@ -224,6 +228,7 @@
     "nethush-com",
     "nightfinder",
     "noticeguide",
+    "obsiledger",
     "occurrenceatlas",
     "oceanobservatory",
     "offshorerecords",
@@ -247,6 +252,7 @@
     "paygrid",
     "payments",
     "pdfsigning",
+    "petnamewaves",
     "phishintel",
     "photolab",
     "pickupday",
@@ -293,6 +299,7 @@
     "researchledger",
     "respiratoryseasons",
     "restroomreach",
+    "retrocomputerstore",
     "rfctrail",
     "riverpulse",
     "roadpulse",
@@ -319,6 +326,7 @@
     "shieldcheck",
     "shipwrecks",
     "shopfrontdiary",
+    "shortagediary",
     "sightlines",
     "signalrelics",
     "signalwalk",
@@ -379,7 +387,8 @@
     "wikitrails",
     "winterroadcalendar",
     "wordweave",
-    "wrongdoings"
+    "wrongdoings",
+    "yesterdaysgroceries"
   ],
   "needs_review": [],
   "excluded": [
@@ -396,6 +405,18 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "businesssurvival",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
+      "repo": "charttimemachine",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
@@ -408,6 +429,12 @@
       "reviewed_at": "2026-11-27"
     },
     {
+      "repo": "elevatordiary",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
+    },
+    {
       "repo": "funapps-ca",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -418,6 +445,12 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "internetbills",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
     },
     {
       "repo": "jeffrey-dyer",
@@ -454,6 +487,12 @@
       "status": "reference-fork",
       "reason": "Contribution/reference fork of public-apis/public-apis, not an independent CoolCode application.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "shortagediary",
+      "status": "template",
+      "reason": "The project still contains the uninitialized CoolCode browser tool template. Review again when the tool is published.",
+      "reviewed_at": "2026-12-07"
     },
     {
       "repo": "slash-access",

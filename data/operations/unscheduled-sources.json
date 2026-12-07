@@ -83,6 +83,10 @@
     "status": "live",
     "reason": "The browser calculates positions. Visitors can request the current Open-Meteo forecast."
   },
+  "obsiledger": {
+    "status": "curated",
+    "reason": "Firm columns, reporting scope, published totals and selected case links are reviewed for each OBSI edition."
+  },
   "oceanobservatory": {
     "status": "edition",
     "reason": "DOI-linked historical instrument deployments use explicit observation windows selected for comparison."
@@ -110,6 +114,10 @@
   "rentaldesk": {
     "status": "curated",
     "reason": "The reference requires reading each jurisdiction’s legal and administrative sources before changing its review date."
+  },
+  "retrocomputerstore": {
+    "status": "curated",
+    "reason": "Historical configurations, market prices and citations are individually checked. Both CPI series use the same fixed comparison year."
   },
   "scamtrace": {
     "status": "curated",
@@ -142,5 +150,9 @@
   "wordweave": {
     "status": "live",
     "reason": "The browser handles analysis and sends optional word searches to Datamuse on demand."
+  },
+  "yesterdaysgroceries": {
+    "status": "edition",
+    "reason": "Reconstructed receipts use fixed historical surveys, a Year Book comparison and a discontinued monthly table."
   }
 }

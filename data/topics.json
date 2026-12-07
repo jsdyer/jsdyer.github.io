@@ -119,6 +119,11 @@
         "tool": "paygrid",
         "label": "What annual salary applied at my federal level and step?",
         "help": "Search for an occupation such as nursing or engineering. Compare annual salary steps on the same date or find the closest step to a target."
+      },
+      {
+        "tool": "obsiledger",
+        "label": "How many complaints did OBSI open for my bank?",
+        "help": "Compare annual firm figures and copy a citation with the PDF page. Search example cases by topic."
       }
     ]
   },
@@ -404,6 +409,11 @@
         "record": "boulevard-saint-laurent",
         "label": "How did boulevard Saint-Laurent get its name?",
         "help": "Follow the Montréal naming record, its date and the city’s account of the boulevard."
+      },
+      {
+        "tool": "petnamewaves",
+        "label": "Was Luna more popular with cat or dog owners?",
+        "help": "Compare two names across Toronto licence years. Select a year to see each list and its original city file."
       }
     ]
   },
@@ -933,6 +943,16 @@
         "label": "What happened in the Cineplex online booking fee case?",
         "help": "Follow the Bureau application, Tribunal finding, appeal decision and Supreme Court leave filings.",
         "record": "cineplex-online-booking"
+      },
+      {
+        "tool": "retrocomputerstore",
+        "label": "Could you afford a Commodore 64?",
+        "help": "Put vintage computers in an imaginary order. Compare their documented prices in a common year’s dollars and look up their manuals."
+      },
+      {
+        "tool": "yesterdaysgroceries",
+        "label": "Can you date a Canadian grocery receipt?",
+        "help": "Shop at published historical prices, change quantities or play a round with the year hidden. Each revealed item links to the source."
       }
     ]
   },
@@ -1081,7 +1101,10 @@
       },
       {
         "tool": "processinghistory",
-        "field_note": {"slug": "ircc-processing-times-by-country", "label": "Compare four estimates for any of 212 application locations"},
+        "field_note": {
+          "slug": "ircc-processing-times-by-country",
+          "label": "Compare four estimates for any of 212 application locations"
+        },
         "fact": "ircc-india",
         "label": "How have Canadian visa and permit estimates changed for applicants in India?",
         "help": "Read the latest estimate above the chart. Select an earlier point, then compare visitor, study and work estimates for the same country. Check dates and units against IRCC.",

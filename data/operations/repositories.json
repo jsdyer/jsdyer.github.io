@@ -3118,6 +3118,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/obsiledger",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/occurrenceatlas",
     "branch": "main",
     "workflows": [
@@ -3445,6 +3451,23 @@
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/petnamewaves",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "37 12 6 * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/phishintel",
@@ -4070,6 +4093,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/retrocomputerstore",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/rfctrail",
@@ -5325,5 +5354,11 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/yesterdaysgroceries",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   }
 ]

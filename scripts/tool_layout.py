@@ -142,6 +142,11 @@ def write_layout(stage, root, tools):
     legacy = stage / "assets/tool-metrics.js"
     routes = dict(sections=COUNT_SECTIONS, tools=sorted(set(ids) - NO_COUNTER))
     counter = re.sub(r"(?m)^[ \t]*// .*$", "", legacy.read_text())
+    # This counter ships on every tool visit. Omit source indentation while
+    # retaining line boundaries. Leave whitespace intact if a future version
+    # contains template literals or continued strings.
+    if "`" not in counter and "\\\n" not in counter:
+        counter = re.sub(r"(?m)^[ \t]+", "", counter)
     if counter.count("/*COUNT_ROUTES*/null") != 1:
         raise ValueError("Missing coverage placeholder in tool-metrics.js")
     counter = counter.replace("/*COUNT_ROUTES*/null", json.dumps(routes, separators=(",", ":")))

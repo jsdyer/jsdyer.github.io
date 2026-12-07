@@ -3906,6 +3906,22 @@
       }
     ]
   },
+  "jsdyer/petnamewaves/pages.yml": {
+    "collection_steps": [
+      "Refresh Toronto licence rankings"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/petnamewaves/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "City licence rankings checked",
+        "max_age_seconds": 4147200
+      }
+    ]
+  },
   "jsdyer/namewaves/pages.yml": {
     "collection_steps": [
       "Refresh official source records"
