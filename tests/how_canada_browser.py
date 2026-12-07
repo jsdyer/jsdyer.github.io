@@ -1,6 +1,9 @@
 """Exercise the public experiments and shared input links using the built pages."""
 
 
+from browser_images import check_image
+
+
 def check_lessons(browser, url):
     base = url + "/topics/how-canada-works/"
     for width in (320, 1280):
@@ -12,8 +15,7 @@ def check_lessons(browser, url):
         page.goto(base)
         assert page.locator("article").count() >= 4
         for card in page.locator("article img").all():
-            card.scroll_into_view_if_needed()
-            card.evaluate("img => img.decode()")
+            check_image(card)
             assert card.evaluate("""img => {
                 const box = img.getBoundingClientRect();
                 return Math.abs(box.height - box.width * img.naturalHeight / img.naturalWidth) < 2 &&

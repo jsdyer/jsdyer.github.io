@@ -341,18 +341,13 @@ def main():
             assert issues.count() > 0
             assert all(issue.locator("a").count() == 2 for issue in issues.all())
             context.close()
-            print("Starting check_featured", flush=True)
-            check_featured(browser, url)
-            check_gallery(browser, url)
-            check_lessons(browser, url)
-            check_interactive_canada(browser, url)
-            check_christmas(browser, url)
-            check_christmas_tags(browser, url)
-            check_bill_votes(browser, url)
-            check_network_replies(browser, url)
-            check_copies(browser, url)
-            check_orion(browser, url)
-            check_oil(browser, url)
+            for check in (
+                check_featured, check_gallery, check_lessons, check_interactive_canada,
+                check_christmas, check_christmas_tags, check_bill_votes,
+                check_network_replies, check_copies, check_orion, check_oil,
+            ):
+                print(f"Starting {check.__name__}", flush=True)
+                check(browser, url)
             print("Starting check_home_preview", flush=True)
             check_home_preview(browser, url)
             check_v2_opening(browser, url)

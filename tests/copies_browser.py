@@ -1,6 +1,9 @@
 """Check the V2 comparison on direct visits and when opened from the desk."""
 
 
+from browser_images import check_image
+
+
 def check_copies(browser, url):
     for width in (320, 1200):
         page = browser.new_page(viewport=dict(width=width, height=850))
@@ -24,8 +27,7 @@ def check_copies(browser, url):
         cards = page.locator('.recent-figures a')
         assert cards.count() == 3
         for image in cards.locator('img').all():
-            image.scroll_into_view_if_needed()
-            image.evaluate('img => img.decode()')
+            check_image(image)
         page.close()
     page = browser.new_page(java_script_enabled=False)
     page.goto(url + '/copies/')

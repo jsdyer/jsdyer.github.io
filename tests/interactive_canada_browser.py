@@ -2,6 +2,9 @@
 from playwright.sync_api import expect
 
 
+from browser_images import check_image
+
+
 def check_interactive_canada(browser, base):
     page = browser.new_page(viewport={"width":320, "height":780})
     requests = []
@@ -21,7 +24,7 @@ def check_interactive_canada(browser, base):
         assert sky.first.bounding_box()["y"] == sky.last.bounding_box()["y"]
         page.set_viewport_size({"width":320, "height":780})
         for image in cards.locator("img").all():
-            image.evaluate("img => img.decode()")
+            check_image(image)
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.select_option("#pb-exchange","863")
         page.locator("#pb-ports button").last.click()

@@ -1,6 +1,9 @@
 """Exercise the gallery on a phone, on desktop and without scripting."""
 
 
+from browser_images import check_image
+
+
 def check_gallery(browser, url):
     path = url + '/topics/visual-data-tools/'
     for width in (320, 1280):
@@ -34,8 +37,7 @@ def check_gallery(browser, url):
         changed = links.evaluate_all('links => links.map(link => link.href)')
         assert len(set(changed)) == 3 and not set(changed).intersection(featured)
         for image in links.locator('img').all():
-            image.scroll_into_view_if_needed()
-            image.evaluate('img => img.decode()')
+            check_image(image)
         button.press('Enter')
         assert len(requests) == 2
         assert preview.evaluate('document.documentElement.scrollWidth <= innerWidth')
