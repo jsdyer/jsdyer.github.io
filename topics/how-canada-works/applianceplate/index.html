@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Appliance Plate · What does a fridge cost to run? · CoolCode</title>
+    <meta
+      name="description"
+      content="Open two fridges from the Natural Resources Canada listings. Change the electricity price and see when a more efficient model earns back its premium."
+    />
+    <link
+      rel="canonical"
+      href="https://coolcode.ca/topics/how-canada-works/applianceplate/"
+    />
+    <meta
+      property="og:title"
+      content="Appliance Plate · What does a fridge cost to run?"
+    />
+    <meta
+      property="og:description"
+      content="Open two fridges from the Natural Resources Canada listings. Change the electricity price and see when a more efficient model earns back its premium."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://coolcode.ca/topics/how-canada-works/applianceplate/"
+    />
+    <meta
+      property="og:image"
+      content="https://coolcode.ca/assets/visual-data-tools/applianceplate.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="Two illustrated fridges show their capacity, annual energy use and cost at the selected rate."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="../../../assets/how-canada-works/lab.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": "Appliance Plate · What does a fridge cost to run?",
+        "description": "Open two fridges from the Natural Resources Canada listings. Change the electricity price and see when a more efficient model earns back its premium.",
+        "url": "https://coolcode.ca/topics/how-canada-works/applianceplate/",
+        "inLanguage": "en-CA",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <script
+      type="module"
+      src="../../../assets/how-canada-works/lab.mjs"
+    ></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="/">CoolCode.ca</a>
+      <nav aria-label="Browse">
+        <a href="/topics/how-canada-works/">How Canada Works</a
+        ><a href="/topics/visual-data-tools/">Visual data tools</a
+        ><a href="/topics/">Topics</a>
+      </nav>
+    </header>
+    <main id="main">
+      <p class="kicker">Appliance Plate / Energy · Four published models</p>
+      <h1>What does a fridge cost to run?</h1>
+      <p class="intro">
+        Will the lower energy rating pay for a $100 premium? Try the two 454 L
+        models at 15¢ per kWh, then halve the rate.
+      </p>
+      <noscript
+        >Enable JavaScript to change the diagram. The explanation and sources
+        are available below.</noscript
+      >
+      <section id="bench" aria-label="Appliance Plate experiment">
+        <figure>
+          <small>Annual ratings · Illustrative cabinets</small
+          ><svg id="scene" viewBox="0 0 560 450" aria-hidden="true"></svg>
+          <figcaption>
+            The drawing scales by listed capacity. The shelves are imaginary.
+            Both prices use the same flat electricity rate.
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <form id="controls" data-lesson="applianceplate">
+            <fieldset>
+              <legend>Change the experiment</legend>
+              <label>Fridge A<select id="one"></select></label
+              ><label>Fridge B<select id="two"></select></label
+              ><label
+                >Electricity · <span id="rateValue"></span
+                ><input
+                  type="range"
+                  id="rate"
+                  data-unit="¢/kWh"
+                  min="0"
+                  max="80"
+                  step="0.5"
+                  value="15" /></label
+              ><label
+                >Time in use · <span id="yearsValue"></span
+                ><input
+                  type="range"
+                  id="years"
+                  data-unit="years"
+                  min="1"
+                  max="25"
+                  step="1"
+                  value="10" /></label
+              ><label
+                >Extra purchase cost of B (CAD)<input
+                  id="premium"
+                  type="number"
+                  min="0"
+                  max="99999"
+                  step=".01"
+                  value="100"
+                  required
+              /></label>
+            </fieldset>
+          </form>
+          <div id="result" role="status" aria-atomic="true"></div>
+          <div class="row">
+            <button id="share" type="button">Copy experiment link</button
+            ><button id="reset" type="button">Reset</button>
+          </div>
+          <span id="feedback" role="status"></span>
+        </div>
+      </section>
+      <div class="notes">
+        <section>
+          <h2>How it works</h2>
+          <p>
+            The label gives energy used over a year under test conditions.
+            Multiply by the price of one kilowatt-hour. The first pair differs
+            by 84 kWh a year, worth $12.60 at 15¢. A $100 price difference takes
+            almost eight years to recover.
+          </p>
+          <details>
+            <summary>Average power and simple payback</summary>
+            <p id="math"></p>
+          </details>
+        </section>
+        <section id="sources">
+          <h2>Assumptions and sources</h2>
+          <p>
+            These examples use four selected AEG listings. Compare capacity and
+            appliance type before choosing. Room temperature, use, tiered rates
+            and future prices can change the bill. The calculation holds the
+            rate fixed and leaves out financing, repairs, taxes and fixed fees.
+          </p>
+          <div id="sourceLinks"></div>
+          <ul>
+            <li>
+              <a
+                href="https://natural-resources.canada.ca/energy-efficiency/product-energy-ratings/energuide/reading-label-energuide"
+                >Read an EnerGuide label</a
+              >
+            </li>
+            <li>
+              <a href="https://spl-lpi.nrcan-rncan.gc.ca/en-US/product/"
+                >Search the NRCan product directory</a
+              >
+            </li>
+            <li>
+              <a href="/tariffbench/">Try provincial rates in Tariff Bench</a>
+            </li>
+          </ul>
+        </section>
+      </div>
+      <nav aria-label="More experiments">
+        <a href="../">All experiments</a
+        ><a href="../fibrefloor/">Try Fibre Floor →</a>
+      </nav>
+    </main>
+    <footer>
+      <a href="/">CoolCode.ca</a><a href="/about/">About the project</a
+      ><a
+        href="https://github.com/jsdyer/jsdyer.github.io/tree/main/assets/how-canada-works"
+        >Source code on GitHub</a
+      >
+    </footer>
+  </body>
+</html>

@@ -1,8 +1,16 @@
 # Visual gallery
 
-Edit `data/visual-gallery.json` and update its editorial date when the collection changes. Choose three distinct featured cards. Link each preview to a registered browser tool or public data connection and open the illustrated selection whenever possible. Check links after source changes. The build renders all cards as ordinary links. Filters share a canonical page.
+Edit `data/visual-gallery.json` and update its editorial date when the collection changes. Choose three distinct featured cards. Link each preview to a registered browser tool, public data connection or published How Canada Works experiment and open the illustrated selection whenever possible. Check links after source changes. The build renders all cards as ordinary links. Filters share a canonical page.
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
+
+## How Canada Works
+
+Edit the collection and individual lessons in `topics/how-canada-works/`. The lesson pages contain the questions, controls, assumptions and source links. Keep calculation functions and the selected NRCan listings in `assets/how-canada-works/model.mjs`. Append new fridge rows after checking the model, capacity, kWh/year and listing ID against NRCan. Keep the existing order so saved links still select the same models. The controls read this list directly. Update the introduction when the selection changes. The other examples use teaching inputs. They need no scheduled downloads.
+
+The SVG illustrations live in `art.mjs`. The controls, explanations and URL fragments live in `lab.mjs`. Add each new lesson to the collection, gallery and browser checks. For a preview, open the default example at 1080 CSS pixels wide and capture the top of `#bench` with a 10 pixel margin. Use the same crop on `#turntable` in Canadian 78s, `#experiment` in Lab Next Door and `#desk` in Measured Here.
+
+Run `node --test tests/how-canada-works.test.mjs`, `python scripts/build.py` and `python tests/browser_smoke.py`. The normal Pages workflow publishes the built site on main. Verify the gallery, lesson links, saved inputs and sitemap after publication.
 
 ## Earthquake and crossing examples
 

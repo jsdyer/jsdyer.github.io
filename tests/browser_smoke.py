@@ -32,6 +32,7 @@ from postcards_maker_browser import check_fact_postcards
 from result_picker_browser import check_picker
 from featured_browser import check_featured
 from gallery_browser import check_gallery
+from how_canada_browser import check_lessons
 from interactive_canada_browser import check_interactive_canada
 from christmas_browser import check_christmas
 from christmas_tags_browser import check_christmas_tags
@@ -289,6 +290,10 @@ def main():
             gallery = nojs.locator(".instruments a.instrument")
             registered = {tool["url"] + case["path"] for tool in tools for case in tool.get("use_cases", [])}
             registered.update(tool["url"] for tool in tools if tool["access"] == "browser")
+            for lesson in (ROOT / "topics/how-canada-works").glob("*/index.html"):
+                path = lesson.relative_to(ROOT)
+                assert (ROOT / "dist" / path).is_file()
+                registered.add("/" + path.parent.as_posix() + "/")
             for guide in (ROOT / "connections").glob("*/info.json"):
                 assert (ROOT / "dist/connections" / guide.parent.name / "index.html").is_file()
                 registered.add("/connections/" + guide.parent.name + "/")
@@ -338,6 +343,7 @@ def main():
             print("Starting check_featured", flush=True)
             check_featured(browser, url)
             check_gallery(browser, url)
+            check_lessons(browser, url)
             check_interactive_canada(browser, url)
             check_christmas(browser, url)
             check_christmas_tags(browser, url)

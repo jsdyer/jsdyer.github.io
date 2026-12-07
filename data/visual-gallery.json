@@ -1,8 +1,8 @@
 {
   "modified": "2026-12-07",
   "featured": [
-    "rinkweather",
-    "wheel",
+    "canadian78s",
+    "riversection",
     "play-starwheel"
   ],
   "groups": {
@@ -18,6 +18,90 @@
     "money": "Energy, money and prices"
   },
   "cards": [
+    {
+      "id": "canadian78s",
+      "group": "arts",
+      "kind": "time",
+      "href": "/canadian78s/",
+      "image": "canadian78s.webp",
+      "project": "Canadian 78s",
+      "title": "What did a Canadian record sound like?",
+      "description": "Pick a release, follow the recording to Library and Archives Canada and try changing the speed of an illustrated turntable.",
+      "action": "Browse records",
+      "alt": "A Victor label turns beside the catalogue entry for a 1927 release."
+    },
+    {
+      "id": "labnextdoor",
+      "group": "arts",
+      "kind": "model",
+      "href": "/labnextdoor/",
+      "image": "labnextdoor.webp",
+      "project": "Lab Next Door",
+      "title": "What happens inside a Canadian research lab?",
+      "description": "Put a truck in a wind tunnel, scan a faded portrait, listen for a tagged crab or count particles. Follow each experiment to a real study.",
+      "action": "Try a lab",
+      "alt": "Air lines bend over a truck model in the Ottawa wind tunnel illustration. A gold arrow shows drag."
+    },
+    {
+      "id": "measuredhere",
+      "group": "coasts",
+      "kind": "model",
+      "href": "/measuredhere/",
+      "image": "measuredhere.webp",
+      "project": "Measured Here",
+      "title": "What does zero mean on a tide gauge?",
+      "description": "Move the reference line while the boat stays put. Inspect a published water level, airport temperature or clock difference and download your calculation.",
+      "action": "Trace a reading",
+      "alt": "A Halifax gauge shows the observed water level and a second reference line beside a boat."
+    },
+    {
+      "id": "marginlab",
+      "group": "money",
+      "kind": "model",
+      "href": "/topics/how-canada-works/marginlab/",
+      "image": "marginlab.webp",
+      "project": "How Canada Works · Margin Lab",
+      "title": "Why does a 25% markup give a 20% margin?",
+      "description": "Change the cost and the price on a receipt. Two dials show what happens when the same profit is divided by different amounts.",
+      "action": "Try Margin Lab",
+      "alt": "A receipt shows a $20 gross profit. Two circular scales compare it with the $100 selling price and the $80 cost."
+    },
+    {
+      "id": "riversection",
+      "group": "coasts",
+      "kind": "model",
+      "href": "/topics/how-canada-works/riversection/",
+      "image": "riversection.webp",
+      "project": "How Canada Works · River Section",
+      "title": "How much water passes each second?",
+      "description": "Cut across a river, change its channel and watch the flow arrows from above. Work out the discharge one strip at a time.",
+      "action": "Try River Section",
+      "alt": "A river cross-section shows two shallow banks and a deeper channel. Arrows below show one second of travel."
+    },
+    {
+      "id": "fibrefloor",
+      "group": "internet",
+      "kind": "model",
+      "href": "/topics/how-canada-works/fibrefloor/",
+      "image": "fibrefloor.webp",
+      "project": "How Canada Works · Fibre Floor",
+      "title": "How fast can a ping come back?",
+      "description": "Follow a pulse along a fibre route. Change the distance, packet size and link rate, then replay the round trip in slow motion.",
+      "action": "Try Fibre Floor",
+      "alt": "A gold pulse travels along a curved fibre between two computers. Five stages show where the time goes."
+    },
+    {
+      "id": "applianceplate",
+      "group": "money",
+      "kind": "model",
+      "href": "/topics/how-canada-works/applianceplate/",
+      "image": "applianceplate.webp",
+      "project": "How Canada Works · Appliance Plate",
+      "title": "What does a fridge cost to run?",
+      "description": "Open two fridges from the Natural Resources Canada listings. Change the electricity price and see when a more efficient model earns back its premium.",
+      "action": "Try Appliance Plate",
+      "alt": "Two illustrated fridges show their capacity, annual energy use and cost at the selected rate."
+    },
     {
       "id": "rinkweather",
       "group": "sky",

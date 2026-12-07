@@ -235,6 +235,7 @@ def write_index(stage, root, tools):
     for path, title in (("about", "About CoolCode"), ("facts", "Facts and quizzes"),
                         ("facts/questions", "Questions worth asking"), ("facts/try", "Curiosity Cabinet"), ("connections", "Connections"),
                         ("field-notes", "Field Notes"), ("ask", "Ask the Record"),
+                        ("topics/how-canada-works", "How Canada Works"),
                         ("topics/interactive-canada", "Interactive Canada"), ("results", "Common questions")):
         if (stage / path / "index.html").is_file():
             add("/" + path + "/", title, "CoolCode", kind=section_kind(path + "/"))

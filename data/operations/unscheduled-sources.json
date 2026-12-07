@@ -11,6 +11,10 @@
     "status": "curated",
     "reason": "Reviewed ISED editions and a fixed Statistics Canada cohort study. Population, table layout and definitions require review for each new edition."
   },
+  "canadian78s": {
+    "status": "curated",
+    "reason": "Check each selected recording, catalogue entry, format and archive player before adding it to the cabinet."
+  },
   "certtrail": {
     "status": "live",
     "reason": "Certificate results come from the live crt.sh query or an imported local file."
@@ -71,6 +75,10 @@
     "status": "live",
     "reason": "Open Food Facts barcode checks run on demand. Starter labels are dated examples and private comparisons use local data."
   },
+  "labnextdoor": {
+    "status": "curated",
+    "reason": "Review each facility, study, teaching diagram and visitor link together before publication."
+  },
   "maplegarage": {
     "status": "curated",
     "reason": "Review each museum object or factory statement for assembly location, year type, rights and source links before adding a car."
@@ -82,6 +90,10 @@
   "measurebench": {
     "status": "live",
     "reason": "Unit calculations are local and optional Wolfram Alpha requests run on demand."
+  },
+  "measuredhere": {
+    "status": "edition",
+    "reason": "Fixed dated observations illustrate a calculation. Review a new series, reference, units and source together before adding it."
   },
   "mediaechoes": {
     "status": "live",

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>River Section · How much water passes each second? · CoolCode</title>
+    <meta
+      name="description"
+      content="Cut across a river, change its channel and watch the flow arrows from above. Work out the discharge one strip at a time."
+    />
+    <link
+      rel="canonical"
+      href="https://coolcode.ca/topics/how-canada-works/riversection/"
+    />
+    <meta
+      property="og:title"
+      content="River Section · How much water passes each second?"
+    />
+    <meta
+      property="og:description"
+      content="Cut across a river, change its channel and watch the flow arrows from above. Work out the discharge one strip at a time."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://coolcode.ca/topics/how-canada-works/riversection/"
+    />
+    <meta
+      property="og:image"
+      content="https://coolcode.ca/assets/visual-data-tools/riversection.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="A river cross-section shows two shallow banks and a deeper channel. Arrows below show one second of travel."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="../../../assets/how-canada-works/lab.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": "River Section · How much water passes each second?",
+        "description": "Cut across a river, change its channel and watch the flow arrows from above. Work out the discharge one strip at a time.",
+        "url": "https://coolcode.ca/topics/how-canada-works/riversection/",
+        "inLanguage": "en-CA",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <script
+      type="module"
+      src="../../../assets/how-canada-works/lab.mjs"
+    ></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="/">CoolCode.ca</a>
+      <nav aria-label="Browse">
+        <a href="/topics/how-canada-works/">How Canada Works</a
+        ><a href="/topics/visual-data-tools/">Visual data tools</a
+        ><a href="/topics/">Topics</a>
+      </nav>
+    </header>
+    <main id="main">
+      <p class="kicker">River Section / Hydrology · Simulated cross-section</p>
+      <h1>How much water passes each second?</h1>
+      <p class="intro">
+        Stop the current in the middle. Will the gauge still report flow? Now
+        double the centre depth and halve its speed.
+      </p>
+      <noscript
+        >Enable JavaScript to change the diagram. The explanation and sources
+        are available below.</noscript
+      >
+      <section id="bench" aria-label="River Section experiment">
+        <figure>
+          <small>Across the channel and looking down</small
+          ><svg id="scene" viewBox="0 0 560 488" aria-hidden="true"></svg>
+          <figcaption>
+            Each bank strip is 5 m wide, 0.5 m deep and flows at 0.4 m/s. Gold
+            arrows show distance travelled in one second. Depth is exaggerated.
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <form id="controls" data-lesson="riversection">
+            <fieldset>
+              <legend>Change the experiment</legend>
+              <label
+                >Centre width · <span id="wideValue"></span
+                ><input
+                  type="range"
+                  id="wide"
+                  data-unit="m"
+                  min="2"
+                  max="22"
+                  step="1"
+                  value="10" /></label
+              ><label
+                >Centre depth · <span id="deepValue"></span
+                ><input
+                  type="range"
+                  id="deep"
+                  data-unit="m"
+                  min="0.5"
+                  max="4"
+                  step="0.1"
+                  value="2" /></label
+              ><label
+                >Centre mean speed · <span id="speedValue"></span
+                ><input
+                  type="range"
+                  id="speed"
+                  data-unit="m/s"
+                  min="0"
+                  max="3"
+                  step="0.05"
+                  value="1"
+              /></label>
+            </fieldset>
+          </form>
+          <div id="result" role="status" aria-atomic="true"></div>
+          <div class="row">
+            <button id="share" type="button">Copy experiment link</button
+            ><button id="reset" type="button">Reset</button>
+          </div>
+          <span id="feedback" role="status"></span>
+        </div>
+      </section>
+      <div class="notes">
+        <section>
+          <h2>How it works</h2>
+          <p>
+            Picture a slice of water moving through the section each second.
+            Width times depth gives its area. Multiply by speed to get the
+            volume passing each second. Add the three strips. The two shallow
+            edges keep carrying water even when the middle stops.
+          </p>
+          <details>
+            <summary>From strips to an area integral</summary>
+            <p id="math"></p>
+          </details>
+        </section>
+        <section id="sources">
+          <h2>Assumptions and sources</h2>
+          <p>
+            In the limit of thin strips, discharge is Q = ∫ v̄(x) d(x) dx. Here v̄
+            is the depth-averaged velocity perpendicular to the section and d is
+            depth. Real beds are uneven. A gauge height needs a site-specific
+            relationship to estimate discharge, and ice or a changed channel can
+            alter it.
+          </p>
+          <div id="sourceLinks"></div>
+          <ul>
+            <li>
+              <a
+                href="https://open.canada.ca/data/en/dataset/9d9daae1-b379-4c92-b96d-6a81455caa74"
+                >Water Survey of Canada hydrometric data</a
+              >
+            </li>
+            <li>
+              <a
+                href="https://www.usgs.gov/water-science-school/science/how-streamflow-measured?qt-science_center_objects=0"
+                >USGS guide to measuring streamflow</a
+              >
+            </li>
+            <li>
+              <a href="/riverpulse/"
+                >Inspect real Canadian gauges in River Pulse</a
+              >
+            </li>
+          </ul>
+        </section>
+      </div>
+      <nav aria-label="More experiments">
+        <a href="../">All experiments</a
+        ><a href="../marginlab/">Try Margin Lab →</a>
+      </nav>
+    </main>
+    <footer>
+      <a href="/">CoolCode.ca</a><a href="/about/">About the project</a
+      ><a
+        href="https://github.com/jsdyer/jsdyer.github.io/tree/main/assets/how-canada-works"
+        >Source code on GitHub</a
+      >
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Margin Lab · Why does a 25% markup give a 20% margin? · CoolCode
+    </title>
+    <meta
+      name="description"
+      content="Change the cost and the price on a receipt. Two dials show what happens when the same profit is divided by different amounts."
+    />
+    <link
+      rel="canonical"
+      href="https://coolcode.ca/topics/how-canada-works/marginlab/"
+    />
+    <meta
+      property="og:title"
+      content="Margin Lab · Why does a 25% markup give a 20% margin?"
+    />
+    <meta
+      property="og:description"
+      content="Change the cost and the price on a receipt. Two dials show what happens when the same profit is divided by different amounts."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://coolcode.ca/topics/how-canada-works/marginlab/"
+    />
+    <meta
+      property="og:image"
+      content="https://coolcode.ca/assets/visual-data-tools/marginlab.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="A receipt shows a $20 gross profit. Two circular scales compare it with the $100 selling price and the $80 cost."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="../../../assets/how-canada-works/lab.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": "Margin Lab · Why does a 25% markup give a 20% margin?",
+        "description": "Change the cost and the price on a receipt. Two dials show what happens when the same profit is divided by different amounts.",
+        "url": "https://coolcode.ca/topics/how-canada-works/marginlab/",
+        "inLanguage": "en-CA",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <script
+      type="module"
+      src="../../../assets/how-canada-works/lab.mjs"
+    ></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="/">CoolCode.ca</a>
+      <nav aria-label="Browse">
+        <a href="/topics/how-canada-works/">How Canada Works</a
+        ><a href="/topics/visual-data-tools/">Visual data tools</a
+        ><a href="/topics/">Topics</a>
+      </nav>
+    </header>
+    <main id="main">
+      <p class="kicker">Margin Lab / Business maths · Simulated sale</p>
+      <h1>Why does a 25% markup give a 20% margin?</h1>
+      <p class="intro">
+        You buy an item for $80 and add 25%. Do you keep 25 cents of every
+        dollar sold? Change the price until the left dial reaches 25%.
+      </p>
+      <noscript
+        >Enable JavaScript to change the diagram. The explanation and sources
+        are available below.</noscript
+      >
+      <section id="bench" aria-label="Margin Lab experiment">
+        <figure>
+          <small>One receipt · Two denominators</small
+          ><svg id="scene" viewBox="0 0 560 488" aria-hidden="true"></svg>
+          <figcaption>
+            Each ring measures the same gain or loss against a different amount.
+            Green shows a gain and coral shows a loss. An outer line marks one
+            or more full turns. The inner arc shows the remainder.
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <form id="controls" data-lesson="marginlab">
+            <fieldset>
+              <legend>Change the experiment</legend>
+              <div class="pair">
+                <label
+                  >Unit cost (CAD)<input
+                    id="cost"
+                    type="number"
+                    min="0.01"
+                    max="99999"
+                    step=".01"
+                    value="80"
+                    required /></label
+                ><label
+                  >Sale price (CAD)<input
+                    id="price"
+                    type="number"
+                    min="0.01"
+                    max="99999"
+                    step=".01"
+                    value="100"
+                    required
+                /></label>
+              </div>
+              <label
+                >Target gross margin · <span id="goalValue"></span
+                ><input
+                  type="range"
+                  id="goal"
+                  data-unit="%"
+                  min="0"
+                  max="95"
+                  step="1"
+                  value="25"
+              /></label>
+            </fieldset>
+          </form>
+          <div id="result" role="status" aria-atomic="true"></div>
+          <div class="row">
+            <button id="share" type="button">Copy experiment link</button
+            ><button id="reset" type="button">Reset</button>
+          </div>
+          <span id="feedback" role="status"></span>
+        </div>
+      </section>
+      <div class="notes">
+        <section>
+          <h2>How it works</h2>
+          <p>
+            There is $20 left from the $100 sale before other expenses. That is
+            one fifth of the selling price and one quarter of the cost. The
+            dollars stay the same. The question changes which amount counts as
+            100%.
+          </p>
+          <details>
+            <summary>Solve backwards for the selling price</summary>
+            <p id="math"></p>
+          </details>
+        </section>
+        <section id="sources">
+          <h2>Assumptions and sources</h2>
+          <p>
+            This example uses a positive unit cost and selling price, both
+            before sales tax. A loss gives negative percentages. Gross profit
+            still has to cover other expenses. Business Bench includes
+            business-level measures, so check the definition of profit before
+            comparing.
+          </p>
+          <div id="sourceLinks"></div>
+          <ul>
+            <li>
+              <a
+                href="https://ised-isde.canada.ca/site/ised/en/financial-performance-data"
+                >ISED Financial Performance Data</a
+              >
+            </li>
+            <li>
+              <a href="/businessbench/"
+                >Compare Canadian small businesses in Business Bench</a
+              >
+            </li>
+          </ul>
+        </section>
+      </div>
+      <nav aria-label="More experiments">
+        <a href="../">All experiments</a
+        ><a href="../applianceplate/">Try Appliance Plate →</a>
+      </nav>
+    </main>
+    <footer>
+      <a href="/">CoolCode.ca</a><a href="/about/">About the project</a
+      ><a
+        href="https://github.com/jsdyer/jsdyer.github.io/tree/main/assets/how-canada-works"
+        >Source code on GitHub</a
+      >
+    </footer>
+  </body>
+</html>

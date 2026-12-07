@@ -17637,6 +17637,45 @@
     ]
   },
   {
+    "id": "canadian78s",
+    "title": "Canadian 78s",
+    "description": "Browse early Canadian recordings by release year, performer, composer or label. Pick a record and listen at Library and Archives Canada.",
+    "category": "media",
+    "tags": [
+      "music",
+      "archives",
+      "discs",
+      "gramophone",
+      "recordings",
+      "Quebec",
+      "chansons",
+      "78rpm",
+      "phonograph",
+      "labels",
+      "composers"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/canadian78s/",
+    "source": "https://github.com/jsdyer/canadian78s",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Selected catalogue metadata from the Library and Archives Canada gramophone and phonograph collection. Audio and scans stay with the archive."
+    },
+    "sync_manifest": true,
+    "task_label": "Find early Canadian recordings",
+    "dataset": {
+      "title": "Selected historical recording metadata and archive links",
+      "file": "data/records.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Search by title, performer, composer, label or release year. Surprise me chooses another matching record. Listen in the Library and Archives Canada viewer or try changing the speed of an illustrated disc."
+    }
+  },
+  {
     "id": "benefitcalendar",
     "title": "Canada Benefit Payment Dates",
     "description": "Find published Canadian benefit payment dates and subscribe to calendars for the programs you follow.",
@@ -22389,6 +22428,86 @@
     },
     "readme": {
       "note": "Search a Canadian medicine by name or DIN and open a report on its timeline. Filter by status or filing year, then follow the report to the publisher. The snapshot date matters because local pharmacy supply can differ."
+    }
+  },
+  {
+    "id": "labnextdoor",
+    "title": "Lab Next Door",
+    "description": "Explore four Canadian research instruments. Try a measurement, meet the facility behind it and follow a real study or a visitor programme.",
+    "category": "field-kit",
+    "tags": [
+      "science",
+      "laboratories",
+      "research",
+      "tours",
+      "Canada",
+      "TRIUMF",
+      "Saskatoon",
+      "wind",
+      "tunnel",
+      "glider",
+      "physics",
+      "schools"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/labnextdoor/",
+    "source": "https://github.com/jsdyer/labnextdoor",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Reviewed facility descriptions, research reports and visitor information. Teaching diagrams use illustrative inputs."
+    },
+    "sync_manifest": true,
+    "task_label": "Explore Canadian labs and experiments",
+    "dataset": {
+      "title": "Canadian facilities, experiments, studies and access links",
+      "file": "data/labs.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Pick a truck, photograph, tagged animal or cold material. Change the illustrated experiment, then read the actual finding and check public tours or research access with the Canadian facility."
+    }
+  },
+  {
+    "id": "measuredhere",
+    "title": "Measured Here",
+    "description": "Trace a harbour height, an airport temperature or Canada’s clock offset back to its published value. Change one assumption and download the calculation.",
+    "category": "field-kit",
+    "tags": [
+      "Canada",
+      "measurement",
+      "science",
+      "clocks",
+      "UTC",
+      "gauges",
+      "Halifax",
+      "Vancouver",
+      "Montreal",
+      "data",
+      "uncertainty",
+      "rounding"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/measuredhere/",
+    "source": "https://github.com/jsdyer/measuredhere",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Fixed teaching examples from Fisheries and Oceans Canada, Environment and Climate Change Canada and BIPM Circular T. Every reading links to the original source."
+    },
+    "sync_manifest": true,
+    "task_label": "Trace a measurement to its source",
+    "dataset": {
+      "title": "Selected Canadian water, temperature and clock observations with source references",
+      "file": "data/readings.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Move a harbour reference line, change the precision of an airport reading or shift the Canadian clock. Pick a real observation and download its published fields and your calculation together."
     }
   },
   {

@@ -429,6 +429,11 @@
         "tool": "maplegarage",
         "label": "Which cars were built in Canada?",
         "help": "Pick a decade or assembly town. Compare museum cars with factory milestones and follow the evidence for each Canadian example."
+      },
+      {
+        "tool": "canadian78s",
+        "label": "What did a Canadian record sound like?",
+        "help": "Pick a release, follow the recording to Library and Archives Canada and try changing the speed of an illustrated turntable."
       }
     ]
   },
@@ -1659,6 +1664,11 @@
         "tool": "spillledger",
         "label": "How much of a marine pollution claim was recovered?",
         "help": "Choose a British Columbia or Nova Scotia incident. Trace the claim, offer and recovery amounts separately and open the report behind each figure."
+      },
+      {
+        "tool": "measuredhere",
+        "label": "What does zero mean on a tide gauge?",
+        "help": "Move the reference line while the boat stays put. Inspect a published water level, airport temperature or clock difference and download your calculation."
       }
     ]
   },
@@ -1774,6 +1784,11 @@
         "label": "Where can I read a paper?",
         "help": "Explore open copies and check the publication record for corrections or newer versions.",
         "example": "open-copies/"
+      },
+      {
+        "tool": "labnextdoor",
+        "label": "What happens inside a Canadian research lab?",
+        "help": "Put a truck in a wind tunnel, scan a faded portrait, listen for a tagged crab or count particles. Follow each experiment to a real study."
       }
     ]
   },

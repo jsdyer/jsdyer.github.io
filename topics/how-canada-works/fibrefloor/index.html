@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fibre Floor · How fast can a ping come back? · CoolCode</title>
+    <meta
+      name="description"
+      content="Follow a pulse along a fibre route. Change the distance, packet size and link rate, then replay the round trip in slow motion."
+    />
+    <link
+      rel="canonical"
+      href="https://coolcode.ca/topics/how-canada-works/fibrefloor/"
+    />
+    <meta
+      property="og:title"
+      content="Fibre Floor · How fast can a ping come back?"
+    />
+    <meta
+      property="og:description"
+      content="Follow a pulse along a fibre route. Change the distance, packet size and link rate, then replay the round trip in slow motion."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://coolcode.ca/topics/how-canada-works/fibrefloor/"
+    />
+    <meta
+      property="og:image"
+      content="https://coolcode.ca/assets/visual-data-tools/fibrefloor.webp"
+    />
+    <meta
+      property="og:image:alt"
+      content="A gold pulse travels along a curved fibre between two computers. Five stages show where the time goes."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="../../../assets/how-canada-works/lab.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": "Fibre Floor · How fast can a ping come back?",
+        "description": "Follow a pulse along a fibre route. Change the distance, packet size and link rate, then replay the round trip in slow motion.",
+        "url": "https://coolcode.ca/topics/how-canada-works/fibrefloor/",
+        "inLanguage": "en-CA",
+        "isAccessibleForFree": true
+      }
+    </script>
+    <script
+      type="module"
+      src="../../../assets/how-canada-works/lab.mjs"
+    ></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="/">CoolCode.ca</a>
+      <nav aria-label="Browse">
+        <a href="/topics/how-canada-works/">How Canada Works</a
+        ><a href="/topics/visual-data-tools/">Visual data tools</a
+        ><a href="/topics/">Topics</a>
+      </nav>
+    </header>
+    <main id="main">
+      <p class="kicker">Fibre Floor / Networks · Simulated route</p>
+      <h1>How fast can a ping come back?</h1>
+      <p class="intro">
+        On a 5,000 km route, would upgrading from 100 Mbps to 1 Gbps cut your
+        ping in half? Try it, then halve the cable length.
+      </p>
+      <noscript
+        >Enable JavaScript to change the diagram. The explanation and sources
+        are available below.</noscript
+      >
+      <section id="bench" aria-label="Fibre Floor experiment">
+        <figure>
+          <small>Last bit of the packet · Slow replay</small
+          ><svg id="scene" viewBox="0 0 560 450" aria-hidden="true"></svg>
+          <div class="row">
+            <button id="play" type="button">Play round trip</button
+            ><button id="step" type="button">Next stage</button>
+          </div>
+          <label
+            >Replay position<input
+              type="range"
+              id="progress"
+              min="0"
+              max="10000000000"
+              value="2250000000"
+          /></label>
+          <p id="elapsed"></p>
+          <figcaption>
+            The dot follows the last bit. One replay takes ten seconds on
+            screen. Very short stages can pass between frames. Use Next stage to
+            inspect them.
+          </figcaption>
+        </figure>
+        <div class="controls">
+          <form id="controls" data-lesson="fibrefloor">
+            <fieldset>
+              <legend>Change the experiment</legend>
+              <label
+                >One-way cable length · <span id="kmValue"></span
+                ><input
+                  type="range"
+                  id="km"
+                  data-unit="km"
+                  min="10"
+                  max="12000"
+                  step="10"
+                  value="5000" /></label
+              ><label
+                >Link rate in both directions<select id="mb">
+                  <option value="1">1 Mbps</option>
+                  <option value="10">10 Mbps</option>
+                  <option value="100" selected>100 Mbps</option>
+                  <option value="1000">1,000 Mbps</option>
+                  <option value="3000">3,000 Mbps</option>
+                  <option value="10000">10,000 Mbps</option>
+                  <option value="100000">100,000 Mbps</option>
+                </select></label
+              ><label
+                >Each packet · <span id="bytesValue"></span
+                ><input
+                  type="range"
+                  id="bytes"
+                  data-unit="bytes"
+                  min="64"
+                  max="9000"
+                  step="1"
+                  value="1500" /></label
+              ><label
+                >Other round-trip delay · <span id="extraValue"></span
+                ><input
+                  type="range"
+                  id="extra"
+                  data-unit="ms"
+                  min="0"
+                  max="100"
+                  step="0.1"
+                  value="2"
+              /></label>
+            </fieldset>
+          </form>
+          <div id="result" role="status" aria-atomic="true"></div>
+          <div class="row">
+            <button id="share" type="button">Copy experiment link</button
+            ><button id="reset" type="button">Reset</button>
+          </div>
+          <span id="feedback" role="status"></span>
+        </div>
+      </section>
+      <div class="notes">
+        <section>
+          <h2>How it works</h2>
+          <p>
+            A wider link lets you put the bits onto the fibre sooner. Distance
+            sets how long the light spends travelling. At about 200 km per
+            millisecond, 5,000 km each way already takes 50 ms for the round
+            trip.
+          </p>
+          <details>
+            <summary>Separate propagation and transmission</summary>
+            <p id="math"></p>
+          </details>
+        </section>
+        <section id="sources">
+          <h2>Assumptions and sources</h2>
+          <p>
+            The route is hypothetical. Use the length of the fibre, which can
+            exceed the distance on a map. This model assumes equal request and
+            reply sizes, one link each way, a reply after full receipt and a
+            fixed speed in glass. Include headers in the packet size. Use the
+            extra delay for equipment, queueing and processing. Real paths can
+            differ by direction.
+          </p>
+          <div id="sourceLinks"></div>
+          <ul>
+            <li>
+              <a
+                href="https://www.cisco.com/c/en/us/td/docs/solutions/Enterprise/Data_Center/DCI/4-0/EMC/dciEmc.pdf#page=12"
+                >Cisco engineering guide on distance and latency (PDF)</a
+              >
+            </li>
+            <li>
+              <a href="/backbonecompare/"
+                >Compare Canadian network connections in Backbone Compare</a
+              >
+            </li>
+          </ul>
+        </section>
+      </div>
+      <nav aria-label="More experiments">
+        <a href="../">All experiments</a
+        ><a href="../riversection/">Try River Section →</a>
+      </nav>
+    </main>
+    <footer>
+      <a href="/">CoolCode.ca</a><a href="/about/">About the project</a
+      ><a
+        href="https://github.com/jsdyer/jsdyer.github.io/tree/main/assets/how-canada-works"
+        >Source code on GitHub</a
+      >
+    </footer>
+  </body>
+</html>

@@ -742,6 +742,12 @@
     ]
   },
   {
+    "repo": "jsdyer/canadian78s",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/cancon-atlas",
     "branch": "main",
     "workflows": [
@@ -2544,6 +2550,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/labnextdoor",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/lakeprofiles",
     "branch": "main",
     "workflows": [
@@ -2929,6 +2941,12 @@
   },
   {
     "repo": "jsdyer/measurebench",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/measuredhere",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

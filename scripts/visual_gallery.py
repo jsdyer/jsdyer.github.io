@@ -42,6 +42,8 @@ def build(stage, root, tools):
     known = {t['url'] + suffix for t in tools if t['access']=='browser'
              for suffix in ['', *(case['path'] for case in t.get('use_cases', []))]}
     known.update(guide['href'] for guide in connections.guides(root))
+    known.update("/" + page.parent.relative_to(root).as_posix() + "/"
+                 for page in (root / "topics/how-canada-works").glob("*/index.html"))
     cards = {}
     destinations = set()
     for r in data['cards']:
