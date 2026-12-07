@@ -88,3 +88,9 @@ pre code { font-size: inherit; overflow-wrap: normal; }
 .note-table caption { text-align: left; font-weight: 650; padding-bottom: .55rem; }
 .note-table th, .note-table td { text-align: right; vertical-align: top; padding: .45rem; border-bottom: 1px solid var(--line); }
 .note-table th:first-child { text-align: left; }
+
+.archive-view { margin: 1.5rem 0; max-width: 34rem; }
+.archive-view img { display: block; width: 100%; height: auto; }
+.archive-view figcaption { font-size: .96rem; margin-top: .6rem; }
+.plate-examples { display: flex; flex-wrap: wrap; gap: .7rem; }
+.plate-examples code { white-space: pre; color: #203a60; background: #fff; border: 2px solid; border-radius: .4rem; padding: .45rem .7rem; font: bold 1.35rem monospace; }

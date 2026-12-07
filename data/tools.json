@@ -4411,7 +4411,7 @@
       "detail": "Sun, Moon and target positions are calculated locally. Optional cloud forecasts come from Open-Meteo only when requested."
     },
     "readme": {
-      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo."
+      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. Explain the Light — A light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station?"
     },
     "sync_manifest": true,
     "task_label": "Stargazing and Night Photography Planner",
@@ -7143,7 +7143,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day."
+      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -11461,7 +11461,7 @@
       ]
     },
     "readme": {
-      "note": "Press Play both tests to follow two envelopes to the same address. The replies can name different cities even when both devices are in one province. Pause, move through the four steps or try another region. On the Canada map, switch devices and follow the dashed line. The address stays fixed at 193.0.14.129 even when a different city answers. A dashed region button opens a coverage note when no test was recorded there. Read across each row to see whether the same city answered that device all hour. Compare rows to see whether another device got a different city. Select a result to see the server name and round-trip time. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach. Try hosting a K-root copy, changing the route and using cached directions. Compare the host’s own expenses with RIPE NCC’s separate DNS budget. Open IX Ledger from the K-root explanation or hosting example to compare Canadian exchange listings for AS25152. A probe’s reply identifies its answering server."
+      "note": "Press Play both tests to follow two envelopes to the same address. The replies can name different cities even when both devices are in one province. Pause, move through the four steps or try another region. On the Canada map, switch devices and follow the dashed line. The address stays fixed at 193.0.14.129 even when a different city answers. A dashed region button opens a coverage note when no test was recorded there. Read across each row to see whether the same city answered that device all hour. Compare rows to see whether another device got a different city. Select a result to see the server name and round-trip time. K-root is one of 13 DNS root services. Many servers share its address through anycast. For example, ca-van in a K-root reply identifies Vancouver in the operator’s directory. Compare dates to see which probes received different city codes. These samples cannot reveal the packet path or predict which server your own resolver would reach. Try hosting a K-root copy, changing the route and using cached directions. Compare the host’s own expenses with RIPE NCC’s separate DNS budget. Open IX Ledger from the K-root explanation or hosting example to compare Canadian exchange listings for AS25152. A probe’s reply identifies its answering server. Public DNS from Halifax and Vancouver — How quickly did the same probes hear back from two resolvers? Compare replies and usable answers separately. A resolver can refuse a query very quickly."
     },
     "sync_manifest": true,
     "task_label": "DNS Root Server Locations Observed from Canada",
@@ -12125,7 +12125,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Open Manitoba’s response comparison to see 30 days change to 45 in section 11. In Nova Scotia, compare the 1993 Act with the replacement and check its commencement date. Five provinces have searchable indexes and the other five have selected sources. Paste any two passages into the local editor to mark changed words. The BC watchlist compares full sections of four privacy laws. The federal Privacy Act chart links directly to dated comparisons such as section 27 in June 2019."
+      "note": "Open Manitoba’s response comparison to see 30 days change to 45 in section 11. In Nova Scotia, compare the 1993 Act with the replacement and check its commencement date. Five provinces have searchable indexes and the other five have selected sources. Paste any two passages into the local editor to mark changed words. The BC watchlist compares full sections of four privacy laws. The federal Privacy Act chart links directly to dated comparisons such as section 27 in June 2019. Follow the 2019 amendments to Privacy Act sections 27 and 72 through the annual statute and Canada Gazette, Part III."
     },
     "sync_manifest": true,
     "task_label": "Search Provincial Laws and Compare Selected Changes",
@@ -17380,7 +17380,7 @@
       ]
     },
     "readme": {
-      "note": "A Drug Identification Number (DIN) is the eight-digit number beside DIN on a Canadian medicine package. Try Ozempic to see how one name can match several products. Pick the number on your package to compare BC, Saskatchewan, Ontario, New Brunswick and Nova Scotia listings. Pin a row of province tiles to compare another DIN. A tile counts any captured record, including a non-benefit entry. Follow the selected DIN into Shortage Diary for manufacturer reports. Use the same number in the Health Canada search, then submit to compare product details. Each result shows the provincial source edition and retrieval date. BC preserves active plan rows and Special Authority flags. Ontario retains its October 30, 2026 search edition and links its restriction criteria. Nova Scotia shows the vendor workbook’s benefit codes, combined program letters, exception status and blank fields for matched DINs. Saskatchewan identifies Exception Drug Status. New Brunswick shows plan letters, special authorization markers and the PDF page to check. A missing DIN supplies no provincial decision. Download the exact result or share its URL. The provincial guide walks through the same DIN for Ozempic, Eliquis, Peridex and Myalepta. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts."
+      "note": "A Drug Identification Number (DIN) is the eight-digit number beside DIN on a Canadian medicine package. Try Ozempic to see how one name can match several products. Pick the number on your package to compare BC, Saskatchewan, Ontario, New Brunswick and Nova Scotia listings. Pin a row of province tiles to compare another DIN. A tile counts any captured record, including a non-benefit entry. Follow the selected DIN into Shortage Diary for manufacturer reports. Use the same number in the Health Canada search, then submit to compare product details. Each result shows the provincial source edition and retrieval date. BC preserves active plan rows and Special Authority flags. Ontario retains its October 30, 2026 search edition and links its restriction criteria. Nova Scotia shows the vendor workbook’s benefit codes, combined program letters, exception status and blank fields for matched DINs. Saskatchewan identifies Exception Drug Status. New Brunswick shows plan letters, special authorization markers and the PDF page to check. A missing DIN supplies no provincial decision. Download the exact result or share its URL. The provincial guide walks through the same DIN for Ozempic, Eliquis, Peridex and Myalepta. Use the natural-health lookup for an eight-digit NPN or DIN-HM; it searches a separate Health Canada product licence database and does not indicate provincial formulary coverage. Use the DIN or brand to check the linked Health Product Shortages Canada service for manufacturer reports. The directory does not supply pharmacy stock counts. Read the dated manufacturer shortage report beside an exact DIN in the plan lookup, product results or comparison. Open the official report to check for changes."
     },
     "sync_manifest": true,
     "task_label": "Drug Identification Number and Provincial Formulary Search",
@@ -17617,7 +17617,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue."
+      "note": "Search the captured collection by object, maker or material, filter overlapping museum date ranges, compare two objects and save a local shortlist. Every object links to its source and every displayed preview retains its individual image licence. Browse Canadian makers separately by city, compare Ontario computers or trace Canadian radio receivers in Ingenium’s catalogue. From a peanut tube to a BlackBerry — Follow ten Canadian connections through the Smithsonian’s radio, telephone and computing collections. A connection might be the maker, the place of manufacture or the programmer."
     },
     "sync_manifest": true,
     "task_label": "Historical Computer, Modem and Telephone Museum Search",
@@ -20990,7 +20990,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose any Canadian province or territory and a topic: deposits, rent changes or dispute preparation. Compare a second jurisdiction, check the scope and exceptions, follow the official forms, and export or print a practical checklist. The starting example compares BC and Nova Scotia deposits. Thirteen source-backed guides are pre-rendered for search. Every summary has a manual review date; Yukon’s December 1, 2026 transition and older territorial guide editions are explicit. No legal deadline calculator, filing or rent-withholding recommendation."
+      "note": "Choose any Canadian province or territory and a topic: deposits, rent changes or dispute preparation. Compare a second jurisdiction, check the scope and exceptions, follow the official forms, and export or print a practical checklist. The starting example compares BC and Nova Scotia deposits. Thirteen source-backed guides are pre-rendered for search. Every summary has a manual review date; Yukon’s December 1, 2026 transition and older territorial guide editions are explicit. No legal deadline calculator, filing or rent-withholding recommendation. Use the address search to open Building Report with the city and street already selected. Compare Toronto evaluations or check Vancouver’s outstanding rental issues."
     },
     "task_label": "Rental Deposits, Notices and Forms Across Canada",
     "result_directory": {
@@ -21348,7 +21348,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Halifax or Vancouver, then select a decade and open a record to see why it matched. Check the supplying institution and rights statement before reusing an image. Save records in this browser or export citations."
+      "note": "Choose Halifax or Vancouver, then select a decade and open a record to see why it matched. Check the supplying institution and rights statement before reusing an image. Save records in this browser or export citations. Galway through historic postcards — Start at Salthill, then compare six views of the Spanish Arch. Look for changes in the people, framing and colour before trying to put the cards in order."
     }
   },
   {
@@ -22464,7 +22464,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Search a Canadian medicine by name or DIN and open a report on its timeline. Filter by status or filing year, then follow the report to the publisher. The snapshot date matters because local pharmacy supply can differ. Compare histories across DINs whose latest filings use the same ingredient wording. A match does not establish interchangeability."
+      "note": "Search a Canadian medicine by name or DIN and open a report on its timeline. Filter by status or filing year, then follow the report to the publisher. The snapshot date matters because local pharmacy supply can differ. Compare histories across DINs whose latest filings use the same ingredient wording. A match does not establish interchangeability. DIN Compare now reads a compact summary from the same edition."
     }
   },
   {
@@ -23990,7 +23990,7 @@
       ]
     },
     "readme": {
-      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer."
+      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures."
     },
     "sync_manifest": true,
     "task_label": "Federal Tenders, Buyers and Closing Date Changes",
