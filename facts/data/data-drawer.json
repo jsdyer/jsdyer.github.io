@@ -1,0 +1,497 @@
+[
+  {
+    "id": "drawer-winter",
+    "topic": "Data Drawer",
+    "title": "How much of the Great Lakes was ice-covered at the 2024 winter peak?",
+    "browseQuestion": true,
+    "fact": "At the winter peak, ice covered 92.3% of the Great Lakes in 2014 and 16% in 2024.",
+    "method": "The basin peaks on a single day. Each lake can reach its own maximum on a different date. Read series bas for 2014 and 2024. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "How much of the Great Lakes was ice-covered at the 2024 winter peak?",
+    "answer": "16%",
+    "options": [
+      "16%",
+      "38.4%",
+      "58.3%",
+      "92.3%"
+    ],
+    "evidence": [
+      {
+        "label": "2014 · bas",
+        "value": "92.3% of surface covered",
+        "url": "https://coolcode.ca/datadrawer/?drawer=lakeice&id=bas&from=2014-01&to=2024-01#explore"
+      },
+      {
+        "label": "2024 · bas",
+        "value": "16% of surface covered",
+        "url": "https://coolcode.ca/datadrawer/?drawer=lakeice&id=bas&from=2014-01&to=2024-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=lakeice&id=bas&from=2014-01&to=2024-01#explore",
+    "source": "https://www.glerl.noaa.gov/data/ice/",
+    "publisher": "NOAA Great Lakes Environmental Research Laboratory",
+    "snapshot": "Data Drawer edition checked 2026-12-08. NOAA Great Lakes Environmental Research Laboratory · NOAA public information · adapted annual figures. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-landlines",
+    "topic": "Data Drawer",
+    "title": "How many fixed telephone subscriptions did Canada have per 100 people in 2024?",
+    "browseQuestion": true,
+    "fact": "Canada went from 67.7 fixed phone subscriptions per 100 people in 2001 to 27.6 in 2024.",
+    "method": "Businesses can have many lines. A family can share one. Fixed service can also use newer internet or wireless technology. Read series CAN for 2001 and 2024. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "How many fixed telephone subscriptions did Canada have per 100 people in 2024?",
+    "answer": "27.6 lines per 100 people",
+    "options": [
+      "7.9 lines per 100 people",
+      "48.3 lines per 100 people",
+      "67.7 lines per 100 people",
+      "27.6 lines per 100 people"
+    ],
+    "evidence": [
+      {
+        "label": "2001 · CAN",
+        "value": "67.6820859076805 subscriptions per 100 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=phones&id=CAN&from=2001-01&to=2024-01#explore"
+      },
+      {
+        "label": "2024 · CAN",
+        "value": "27.5989666459751 subscriptions per 100 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=phones&id=CAN&from=2001-01&to=2024-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=phones&id=CAN&from=2001-01&to=2024-01#explore",
+    "source": "https://data.worldbank.org/indicator/IT.MLT.MAIN.P2",
+    "publisher": "World Bank · World Development Indicators",
+    "snapshot": "Data Drawer edition checked 2026-12-08. World Bank · World Development Indicators · CC BY 4.0 · adapted for charting. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-maple",
+    "topic": "Data Drawer",
+    "title": "How many gallons of maple syrup equivalent did Canada produce in 2024?",
+    "browseQuestion": true,
+    "fact": "Canada’s maple production more than doubled between 2014 and 2024, from 9.5 to 19.9 million gallons of syrup equivalent.",
+    "method": "Statistics Canada converts products such as maple butter, sugar and taffy to their syrup equivalents before adding them up. Read series v47941 for 2014 and 2024. Divide by 1,000,000 to express the figures in millions. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "How many gallons of maple syrup equivalent did Canada produce in 2024?",
+    "answer": "19.9 million gallons",
+    "options": [
+      "9.5 million gallons",
+      "14.3 million gallons",
+      "19.9 million gallons",
+      "4.2 million gallons"
+    ],
+    "evidence": [
+      {
+        "label": "2014 · v47941",
+        "value": "9,484,000 gallons equivalent",
+        "url": "https://coolcode.ca/datadrawer/?drawer=maple&id=v47941&from=2014-01&to=2024-01#explore"
+      },
+      {
+        "label": "2024 · v47941",
+        "value": "19,897,000 gallons equivalent",
+        "url": "https://coolcode.ca/datadrawer/?drawer=maple&id=v47941&from=2014-01&to=2024-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=maple&id=v47941&from=2014-01&to=2024-01#explore",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035401",
+    "publisher": "Statistics Canada · Table 32-10-0354-01",
+    "snapshot": "Data Drawer edition checked 2026-12-08. Statistics Canada · Table 32-10-0354-01 · Statistics Canada Open Licence. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-online",
+    "topic": "Data Drawer",
+    "title": "What share of people in Canada used the internet in 2000?",
+    "browseQuestion": true,
+    "fact": "In Canada, internet use climbed from 4.2% of the population in 1995 to 51.3% in 2000.",
+    "method": "The ITU measure covers people who used the internet in the previous three months. Several people can use the same subscription. Read series CAN for 1995 and 2000. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "What share of people in Canada used the internet in 2000?",
+    "answer": "51.3%",
+    "options": [
+      "80.3%",
+      "51.3%",
+      "15.1%",
+      "24.9%"
+    ],
+    "evidence": [
+      {
+        "label": "1995 · CAN",
+        "value": "4.16% of population",
+        "url": "https://coolcode.ca/datadrawer/?drawer=internet&id=CAN&from=1995-01&to=2000-01#explore"
+      },
+      {
+        "label": "2000 · CAN",
+        "value": "51.3% of population",
+        "url": "https://coolcode.ca/datadrawer/?drawer=internet&id=CAN&from=1995-01&to=2000-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=internet&id=CAN&from=1995-01&to=2000-01#explore",
+    "source": "https://data.worldbank.org/indicator/IT.NET.USER.ZS",
+    "publisher": "World Bank · World Development Indicators",
+    "snapshot": "Data Drawer edition checked 2026-12-08. World Bank · World Development Indicators · CC BY 4.0 · adapted for charting. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-langley",
+    "topic": "Data Drawer",
+    "title": "How many people did BC Stats estimate lived in Langley Township in 2025?",
+    "browseQuestion": true,
+    "fact": "BC Stats put Langley Township’s population at 105,033 in 2010 and 163,879 in 2025.",
+    "method": "Choose District Municipality in the BC file. Langley City has a separate entry. Population estimates can change between editions. Read series 15001 for 2010 and 2025. The linked chart can incorporate later revisions.",
+    "question": "How many people did BC Stats estimate lived in Langley Township in 2025?",
+    "answer": "163,879 people",
+    "options": [
+      "163,879 people",
+      "33,450 people",
+      "119,200 people",
+      "186,000 people"
+    ],
+    "evidence": [
+      {
+        "label": "2010 · 15001",
+        "value": "105,033 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=bcmun&id=15001&from=2010-01&to=2025-01#explore"
+      },
+      {
+        "label": "2025 · 15001",
+        "value": "163,879 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=bcmun&id=15001&from=2010-01&to=2025-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=bcmun&id=15001&from=2010-01&to=2025-01#explore",
+    "source": "https://catalogue.data.gov.bc.ca/dataset/86839277-986a-4a29-9f70-fa9b1166f6cb",
+    "publisher": "BC Stats",
+    "snapshot": "Data Drawer edition checked 2026-12-08. BC Stats · Open Government Licence – BC. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-airlines",
+    "topic": "Data Drawer",
+    "title": "How many passengers did Canadian-registered airlines carry in 2021?",
+    "browseQuestion": true,
+    "fact": "Canadian-registered airlines carried 93.4 million passengers in 2019 and 25 million in 2021.",
+    "method": "ICAO groups traffic by the airline’s country of registration. One person can make several journeys, including trips abroad. Read series CAN for 2019 and 2021. Divide by 1,000,000 to express the figures in millions. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "How many passengers did Canadian-registered airlines carry in 2021?",
+    "answer": "25 million passengers",
+    "options": [
+      "12.1 million passengers",
+      "66.9 million passengers",
+      "88.6 million passengers",
+      "25 million passengers"
+    ],
+    "evidence": [
+      {
+        "label": "2019 · CAN",
+        "value": "93,352,000 passengers",
+        "url": "https://coolcode.ca/datadrawer/?drawer=air&id=CAN&from=2019-01&to=2021-01#explore"
+      },
+      {
+        "label": "2021 · CAN",
+        "value": "24,951,000 passengers",
+        "url": "https://coolcode.ca/datadrawer/?drawer=air&id=CAN&from=2019-01&to=2021-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=air&id=CAN&from=2019-01&to=2021-01#explore",
+    "source": "https://data.worldbank.org/indicator/IS.AIR.PSGR",
+    "publisher": "World Bank · World Development Indicators",
+    "snapshot": "Data Drawer edition checked 2026-12-08. World Bank · World Development Indicators · CC BY 4.0 · adapted for charting. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-cinema",
+    "topic": "Data Drawer",
+    "title": "How many paid admissions did surveyed Canadian cinemas report in 2024?",
+    "browseQuestion": true,
+    "fact": "Surveyed Canadian cinemas reported 96 million paid admissions in 2018 and 63.9 million in 2024.",
+    "method": "The survey runs every two years. Repeat visits count each time, and some small operators may be outside the survey. Read series v105964800 for 2018 and 2024. Divide by 1,000,000 to express the figures in millions. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "How many paid admissions did surveyed Canadian cinemas report in 2024?",
+    "answer": "63.9 million admissions",
+    "options": [
+      "99.4 million admissions",
+      "120.1 million admissions",
+      "63.9 million admissions",
+      "32.4 million admissions"
+    ],
+    "evidence": [
+      {
+        "label": "2018 · v105964800",
+        "value": "96,010,598 admissions",
+        "url": "https://coolcode.ca/datadrawer/?drawer=movies&id=v105964800&from=2018-01&to=2024-01#explore"
+      },
+      {
+        "label": "2024 · v105964800",
+        "value": "63,929,889 admissions",
+        "url": "https://coolcode.ca/datadrawer/?drawer=movies&id=v105964800&from=2018-01&to=2024-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=movies&id=v105964800&from=2018-01&to=2024-01#explore",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=2110018001",
+    "publisher": "Statistics Canada · Table 21-10-0180-01",
+    "snapshot": "Data Drawer edition checked 2026-12-08. Statistics Canada · Table 21-10-0180-01 · Statistics Canada Open Licence. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-sun",
+    "topic": "Data Drawer",
+    "title": "What was the annual mean International Sunspot Number in 2024?",
+    "browseQuestion": true,
+    "fact": "The annual mean International Sunspot Number rose from 3.6 in 2019 to 154.7 in 2024.",
+    "method": "SILSO’s version 2 index combines groups and individual spots. A decimal annual average is possible even when observers count whole spots. Read series sun for 2019 and 2024. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "What was the annual mean International Sunspot Number in 2024?",
+    "answer": "154.7",
+    "options": [
+      "220.1",
+      "154.7",
+      "8.8",
+      "69.8"
+    ],
+    "evidence": [
+      {
+        "label": "2019 · sun",
+        "value": "3.6 sunspot number",
+        "url": "https://coolcode.ca/datadrawer/?drawer=sun&id=sun&from=2019-01&to=2024-01#explore"
+      },
+      {
+        "label": "2024 · sun",
+        "value": "154.7 sunspot number",
+        "url": "https://coolcode.ca/datadrawer/?drawer=sun&id=sun&from=2019-01&to=2024-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=sun&id=sun&from=2019-01&to=2024-01#explore",
+    "source": "https://www.sidc.be/SILSO/datafiles",
+    "publisher": "SILSO, Royal Observatory of Belgium, Brussels",
+    "snapshot": "Data Drawer edition checked 2026-12-08. SILSO, Royal Observatory of Belgium, Brussels · SILSO data credit and conditions. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-main-street",
+    "topic": "Data Drawer",
+    "title": "How many 2025 Vancouver licence rows did Licence Streets retain for Main Street?",
+    "browseQuestion": true,
+    "fact": "Vancouver’s Main Street had 1,130 licence rows in 2010 and 1,216 in 2025 in the Licence Streets archive.",
+    "method": "The archive includes all statuses for named businesses at numbered addresses. A renewal can appear again. One address can have several licences. Read series MAIN ST for 2010 and 2025. The linked chart can incorporate later revisions.",
+    "question": "How many 2025 Vancouver licence rows did Licence Streets retain for Main Street?",
+    "answer": "1,216 licence rows",
+    "options": [
+      "1,216 licence rows",
+      "620 licence rows",
+      "950 licence rows",
+      "1,550 licence rows"
+    ],
+    "evidence": [
+      {
+        "label": "2010 · MAIN ST",
+        "value": "1,130 licence rows",
+        "url": "https://coolcode.ca/datadrawer/?drawer=streets&id=MAIN+ST&from=2010-01&to=2025-01#explore"
+      },
+      {
+        "label": "2025 · MAIN ST",
+        "value": "1,216 licence rows",
+        "url": "https://coolcode.ca/datadrawer/?drawer=streets&id=MAIN+ST&from=2010-01&to=2025-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=streets&id=MAIN+ST&from=2010-01&to=2025-01#explore",
+    "source": "https://opendata.vancouver.ca/explore/dataset/business-licences/",
+    "publisher": "City of Vancouver · Licence Streets",
+    "snapshot": "Data Drawer edition checked 2026-12-08. City of Vancouver · Licence Streets · Contains information licensed under Open Government Licence – Vancouver. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-births",
+    "topic": "Data Drawer",
+    "title": "How many live births did Nova Scotia record for Halifax County residents in 2025?",
+    "browseQuestion": true,
+    "fact": "Halifax County residents accounted for 3,997 live births in 2019 and 3,843 in 2025.",
+    "method": "Nova Scotia assigns births by the mother’s county of residence. A baby born in a Halifax hospital may count in another county. Read series HALIFAX-live births for 2019 and 2025. The linked chart can incorporate later revisions.",
+    "question": "How many live births did Nova Scotia record for Halifax County residents in 2025?",
+    "answer": "3,843 live births",
+    "options": [
+      "2,250 live births",
+      "4,875 live births",
+      "5,500 live births",
+      "3,843 live births"
+    ],
+    "evidence": [
+      {
+        "label": "2019 · HALIFAX-live births",
+        "value": "3,997 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=nsbirth&id=HALIFAX-live+births&from=2019-01&to=2025-01#explore"
+      },
+      {
+        "label": "2025 · HALIFAX-live births",
+        "value": "3,843 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=nsbirth&id=HALIFAX-live+births&from=2019-01&to=2025-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=nsbirth&id=HALIFAX-live+births&from=2019-01&to=2025-01#explore",
+    "source": "https://data.novascotia.ca/d/r794-fttm",
+    "publisher": "Service Nova Scotia · Vital Statistics",
+    "snapshot": "Data Drawer edition checked 2026-12-08. Service Nova Scotia · Vital Statistics · Open Government Licence – Nova Scotia. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-broadband",
+    "topic": "Data Drawer",
+    "title": "How many fixed broadband subscriptions per 100 people did Canada have in 2024?",
+    "browseQuestion": true,
+    "fact": "Canada went from 21.6 fixed broadband subscriptions per 100 people in 2005 to 42.5 in 2024.",
+    "method": "A single connection can serve a household or a business. The ITU series includes connections much slower than many current plans. Read series CAN for 2005 and 2024. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "How many fixed broadband subscriptions per 100 people did Canada have in 2024?",
+    "answer": "42.5 subscriptions per 100 people",
+    "options": [
+      "21.6 subscriptions per 100 people",
+      "56.2 subscriptions per 100 people",
+      "42.5 subscriptions per 100 people",
+      "12.4 subscriptions per 100 people"
+    ],
+    "evidence": [
+      {
+        "label": "2005 · CAN",
+        "value": "21.5905137127351 subscriptions per 100 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=broadband&id=CAN&from=2005-01&to=2024-01#explore"
+      },
+      {
+        "label": "2024 · CAN",
+        "value": "42.5238215177079 subscriptions per 100 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=broadband&id=CAN&from=2005-01&to=2024-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=broadband&id=CAN&from=2005-01&to=2024-01#explore",
+    "source": "https://data.worldbank.org/indicator/IT.NET.BBND.P2",
+    "publisher": "World Bank · World Development Indicators",
+    "snapshot": "Data Drawer edition checked 2026-12-08. World Bank · World Development Indicators · CC BY 4.0 · adapted for charting. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-library",
+    "topic": "Data Drawer",
+    "title": "How many visits did Toronto’s Albion library record in 2020?",
+    "browseQuestion": true,
+    "fact": "Toronto Public Library recorded 337,559 visits to its Albion branch in 2019 and 83,718 in 2020.",
+    "method": "A visitor can enter many times. Branch closures and changes in service affect annual traffic. Read series AB for 2019 and 2020. The linked chart can incorporate later revisions.",
+    "question": "How many visits did Toronto’s Albion library record in 2020?",
+    "answer": "83,718 visits",
+    "options": [
+      "337,559 visits",
+      "83,718 visits",
+      "165,000 visits",
+      "257,000 visits"
+    ],
+    "evidence": [
+      {
+        "label": "2019 · AB",
+        "value": "337,559 visits",
+        "url": "https://coolcode.ca/datadrawer/?drawer=tpl&id=AB&from=2019-01&to=2020-01#explore"
+      },
+      {
+        "label": "2020 · AB",
+        "value": "83,718 visits",
+        "url": "https://coolcode.ca/datadrawer/?drawer=tpl&id=AB&from=2019-01&to=2020-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=tpl&id=AB&from=2019-01&to=2020-01#explore",
+    "source": "https://open.toronto.ca/dataset/library-visits/",
+    "publisher": "Toronto Public Library",
+    "snapshot": "Data Drawer edition checked 2026-12-08. Toronto Public Library · Open Government Licence – Toronto. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-rail",
+    "topic": "Data Drawer",
+    "title": "How far did rail passengers travel in Canada in 2020, measured in passenger-kilometres?",
+    "browseQuestion": true,
+    "fact": "Canadian rail travel went from 1,731 million passenger-kilometres in 2019 to 229 million in 2020.",
+    "method": "Distance matters. Ten passengers travelling 100 kilometres each add 1,000 passenger-kilometres. Read series CAN for 2019 and 2020. The linked chart can incorporate later revisions.",
+    "question": "How far did rail passengers travel in Canada in 2020, measured in passenger-kilometres?",
+    "answer": "229 million passenger-km",
+    "options": [
+      "229 million passenger-km",
+      "536 million passenger-km",
+      "970 million passenger-km",
+      "1,731 million passenger-km"
+    ],
+    "evidence": [
+      {
+        "label": "2019 · CAN",
+        "value": "1,731 million passenger-km",
+        "url": "https://coolcode.ca/datadrawer/?drawer=rail&id=CAN&from=2019-01&to=2020-01#explore"
+      },
+      {
+        "label": "2020 · CAN",
+        "value": "229 million passenger-km",
+        "url": "https://coolcode.ca/datadrawer/?drawer=rail&id=CAN&from=2019-01&to=2020-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=rail&id=CAN&from=2019-01&to=2020-01#explore",
+    "source": "https://data.worldbank.org/indicator/IS.RRS.PASG.KM",
+    "publisher": "World Bank · World Development Indicators",
+    "snapshot": "Data Drawer edition checked 2026-12-08. World Bank · World Development Indicators · CC BY 4.0 · adapted for charting. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-mobile",
+    "topic": "Data Drawer",
+    "title": "How many mobile subscriptions per 100 people did Canada have in 2005?",
+    "browseQuestion": true,
+    "fact": "Canada went from 8.8 mobile subscriptions per 100 people in 1995 to 52.5 in 2005.",
+    "method": "The ITU series counts voice subscriptions, including active prepaid accounts. A single person can have several. Read series CAN for 1995 and 2005. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "How many mobile subscriptions per 100 people did Canada have in 2005?",
+    "answer": "52.5 subscriptions per 100 people",
+    "options": [
+      "15.4 subscriptions per 100 people",
+      "28.3 subscriptions per 100 people",
+      "75.5 subscriptions per 100 people",
+      "52.5 subscriptions per 100 people"
+    ],
+    "evidence": [
+      {
+        "label": "1995 · CAN",
+        "value": "8.842031473 subscriptions per 100 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=mobile&id=CAN&from=1995-01&to=2005-01#explore"
+      },
+      {
+        "label": "2005 · CAN",
+        "value": "52.4553306173799 subscriptions per 100 people",
+        "url": "https://coolcode.ca/datadrawer/?drawer=mobile&id=CAN&from=1995-01&to=2005-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=mobile&id=CAN&from=1995-01&to=2005-01#explore",
+    "source": "https://data.worldbank.org/indicator/IT.CEL.SETS.P2",
+    "publisher": "World Bank · World Development Indicators",
+    "snapshot": "Data Drawer edition checked 2026-12-08. World Bank · World Development Indicators · CC BY 4.0 · adapted for charting. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  },
+  {
+    "id": "drawer-honey",
+    "topic": "Data Drawer",
+    "title": "How many pounds of honey did Canada produce in 2024?",
+    "browseQuestion": true,
+    "fact": "Canada produced 34.2 million pounds of honey in 1934 and 74.2 million in 2024. The series goes back to 1924.",
+    "method": "The production column measures weight. Prices, colony counts and the number of beekeepers have separate series. Read series v47879 for 1934 and 2024. Divide by 1,000,000 to express the figures in millions. Displayed answers are rounded to one decimal place. The linked chart can incorporate later revisions.",
+    "question": "How many pounds of honey did Canada produce in 2024?",
+    "answer": "74.2 million pounds",
+    "options": [
+      "45.2 million pounds",
+      "101.6 million pounds",
+      "74.2 million pounds",
+      "16.8 million pounds"
+    ],
+    "evidence": [
+      {
+        "label": "1934 · v47879",
+        "value": "34,216,000 lb",
+        "url": "https://coolcode.ca/datadrawer/?drawer=honey&id=v47879&from=1934-01&to=2024-01#explore"
+      },
+      {
+        "label": "2024 · v47879",
+        "value": "74,249,000 lb",
+        "url": "https://coolcode.ca/datadrawer/?drawer=honey&id=v47879&from=1934-01&to=2024-01#explore"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?drawer=honey&id=v47879&from=1934-01&to=2024-01#explore",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3210035301",
+    "publisher": "Statistics Canada · Table 32-10-0353-01",
+    "snapshot": "Data Drawer edition checked 2026-12-08. Statistics Canada · Table 32-10-0353-01 · Statistics Canada Open Licence. Each saved sample gives the year, original value and edition hash.",
+    "input": "/facts/inputs/data-drawer-2026-12-08.json"
+  }
+]

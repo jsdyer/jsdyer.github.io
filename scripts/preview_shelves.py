@@ -1,7 +1,7 @@
 """Reuse catalogue examples, installation links and the Field Notes feed in V2."""
 from html import escape
 import json
-from fact_pages import read_collections
+from fact_pages import read_collections, browse_prompt
 import public_questions
 
 import news_preview
@@ -14,8 +14,8 @@ def shelves(root, catalogue, tools):
     pools = {
         "answer": [[row["href"], "Read answer · " + row["names"][0], row["title"]] for row in answers],
         "tool": [[row["href"], "Open tool · " + row["name"], row["title"]] for row in examples],
-        "fact": [[row["permalink"], "Read fact · " + row.get("toolName", row["topic"]), row["prompt"]]
-                 for rows in read_collections(root).values() for row in rows if row.get("prompt")],
+        "fact": [[row["permalink"], "Read fact · " + row.get("toolName", row["topic"]), browse_prompt(row)]
+                 for rows in read_collections(root).values() for row in rows if browse_prompt(row)],
     }
     first = pools["answer"][:1] + pools["tool"][:1] + pools["fact"][:1] + pools["tool"][1:2]
     if len(first) < 4:

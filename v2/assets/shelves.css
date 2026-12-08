@@ -41,3 +41,12 @@
 .figure-controls button:hover {text-decoration:underline}
 .figure-controls button[aria-busy=true] {cursor:progress}
 .figure-controls [role=status] {color:var(--muted)}
+
+.drawer-shelf .drawer-years,.drawer-more {display:flex;flex-wrap:wrap;align-items:end;gap:.8rem 1.25rem;margin:1rem 0}
+.drawer-years label {display:grid;gap:.25rem;font-weight:600}
+.drawer-years input,.drawer-years button {box-sizing:border-box;font:inherit;min-height:44px;border-radius:.4rem;padding:.45rem .8rem}
+.drawer-years input {width:7.2rem;background:white;color:#112f38;border:1px solid #657775}
+.drawer-years button {background:#104c48;color:white;border:1px solid #104c48;cursor:pointer;font-weight:650}
+.drawer-more a {font-weight:650}
+.drawer-shelf .ending h2 {font-family:var(--body);color:white}
+.drawer-shelf .ending small {color:#d4e3e6}

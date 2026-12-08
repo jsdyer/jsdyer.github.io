@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "data-drawer": "Try questions about changing places, technology, harvests and weather. Open a chart to see the years between the two readings.",
     "committee-hearings": "What did MPs hear about plugging in cruise ships, second-hand IKEA furniture, VIA Rail reliability, a week of email and a $10 internet offer? Check each reply in the transcript.",
     "heritage-photos": "Read five photographs alongside Canadian historic designations. Trace salmon from Fort Langley to Hawaii, find a town before a fire and see what moved between two lighthouses.",
     "processing-times": "Compare two IRCC editions four weeks apart. See where visitor visa, super visa, work permit and study permit estimates rose or fell.",
@@ -113,7 +114,7 @@ TOPIC_DESCRIPTIONS = {
     "weather": "Find the extremes and changes in Canadian weather station records.",
 }
 # Put this edition first on the library page. Every subject stays in the directory.
-SPOTLIGHT = ("processing-times", "heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
+SPOTLIGHT = ("data-drawer", "processing-times", "heritage-photos", "committee-hearings", "tender-notices", "lightkeepers", "transit-timing", "inspections", "offshore", "atip-requests")
 TOPIC_STARTERS = {
     "lightkeepers": "keepers-work",
     "transit-timing": "transit-timing-bridge",
@@ -345,9 +346,13 @@ def proof_links(row, *, featured=False):
 def fact_card(row):
     title = escape(row.get("prompt", row["title"]))
     input_link = anchor(row["input"], "Inspect the input snapshot") if row.get("input") else ""
+    play_link = ""
+    if row.get("topicSlug") == "data-drawer":
+        game = "/datadrawer/yearbook/?play=" + row["id"].removeprefix("drawer-") + "#guess"
+        play_link = anchor(game, "Play this chart")
     return f'''<article class="fact-item" data-terms="{escape(row['title'])}" id="{row['id']}" data-fact-card>
       <h3><a href="#{row['id']}">{title}</a></h3><p class="statement">{escape(row['fact'])}</p>
-      {proof_links(row)}
+      {proof_links(row)}{play_link}
       <details class="working"><summary>Check the evidence</summary>
         <p>{escape(row['method'])}</p>{evidence_list(row)}
         <p class="edition">{escape(row['snapshot'])}</p>{input_link}
@@ -380,8 +385,13 @@ def topic_description(slug, rows):
     return TOPIC_DESCRIPTIONS.get(slug, f"Explore {rows[0]['topic'].lower()} through the records.")
 
 
+def browse_prompt(row):
+    """The library can include several reviewed questions while tool headers keep one."""
+    return row.get("prompt") or (row["question"] if row.get("browseQuestion") else None)
+
+
 def reader_questions(bank, answers=(), examples=()):
-    rows = [r for r in bank if r.get("prompt")]
+    rows = [r for r in bank if browse_prompt(r)]
     priority = {slug: i for i, slug in enumerate(SPOTLIGHT)}
     rows.sort(key=lambda r: (priority.get(r["topicSlug"], len(priority)), r["topic"]))
     head = section_head("Questions worth asking",
@@ -396,7 +406,7 @@ def reader_questions(bank, answers=(), examples=()):
         cards.append(f'''<details class="reader-question" data-group="{escape(questions.GROUPS.get(row['topicSlug'], 'Everyday records'))}" data-fact-card data-terms="{escape(row['topic'] + ' ' + row['question'] + ' ' + owner)}">
           <summary><span class="reader-label"><span class="finder-preview" aria-hidden="true"
             data-finder-kind="fact" data-finder-tool="{escape(owner)}"></span>{escape(label)}</span>
-            {escape(row["prompt"])}</summary>
+            {escape(browse_prompt(row))}</summary>
           <p>{escape(row["fact"])}</p>
           <p>{anchor(row["permalink"], "Check the evidence")} · {anchor(row["record"], "Explore the record")}</p>
           </details>''')
@@ -462,6 +472,8 @@ def record_paths(slug, collections, answers):
 
 def topic_page(slug, rows, related=""):
     title = rows[0]["topic"]
+    if slug == "data-drawer":
+        related += '<nav class="trail" aria-label="Explore the archive"><a href="/datadrawer/yearbook/">Compare two years</a> · <a href="/datadrawer/yearbook/#guess">Guess the ending</a> · <a href="/datadrawer/#find">Search all charts</a></nav>'
     head = section_head(title, topic_description(slug, rows),
                         quiz_action(f"/facts/quiz/?topic={slug}", "Quiz me on this subject"))
     return head + f'''<div class="wrap content">
@@ -586,7 +598,7 @@ def write_fact_pages(stage, root):
     tools = json.loads(catalogue.read_text()) if catalogue.exists() else []
     answers = questions.load(root, tools)
     examples = questions.explorations(root, tools)
-    if answers or examples or any(row.get("prompt") for row in bank):
+    if answers or examples or any(browse_prompt(row) for row in bank):
         write("questions", "Questions worth asking · CoolCode", "Can you buy Canadian citizenship? Who measures tides? Explore everyday questions with short answers, interactive examples and original sources.", reader_questions(bank, answers, examples))
     for row in answers:
         write("questions/" + row["slug"], row["title"] + " · CoolCode", row["answer"][0], questions.page(row, answers))

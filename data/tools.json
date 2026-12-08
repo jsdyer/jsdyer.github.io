@@ -25744,7 +25744,7 @@
   {
     "id": "datadrawer",
     "title": "Data Drawer",
-    "description": "Search historical charts by place or subject. Compare dates, download the records and follow each graph into related CoolCode tools.",
+    "description": "Search historical charts by place or subject. Compare two years across the archive, guess how a graph ends and follow the figures into related tools.",
     "category": "explorers",
     "tags": [
       "historical",
@@ -25804,7 +25804,17 @@
       "mergers",
       "electricity",
       "outages",
-      "storefronts"
+      "storefronts",
+      "yearbook",
+      "trivia",
+      "quiz",
+      "questions",
+      "facts",
+      "Great Lakes",
+      "ice cover",
+      "landlines",
+      "fixed broadband",
+      "birth year"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -25829,8 +25839,8 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-08 22:34 UTC",
-          "count": 61
+          "value": "2026-12-08 22:55 UTC",
+          "count": 64
         }
       ]
     },
@@ -25842,8 +25852,14 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
-    }
+      "note": "Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
+    },
+    "use_cases": [
+      {
+        "path": "yearbook/",
+        "title": "Compare two years and guess how a historical chart ends"
+      }
+    ]
   },
   {
     "id": "warningreplay",

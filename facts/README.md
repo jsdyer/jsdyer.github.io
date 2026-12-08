@@ -4,6 +4,14 @@ Search across subjects by tool name, publisher, place or wording on the facts in
 
 The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry has a stable fragment on its subject page, a calculation, a dated input edition, a CoolCode record and the original publisher. The quiz draws its questions and answers from those same entries. A mixed five-question set visits each available subject before drawing from it again.
 
+## Data Drawer
+
+The homepage opens one chart each UTC day and visitors can play any of the other questions. The chart, fact cards and quiz share one reviewed file. The normal site build works offline. Guesses stay in the page. Comparing years opens Data Drawer with the two selected years in the URL.
+
+Run `python3 facts/miners/data-drawer.py --check` for the saved edition. Add `--checkout ../datadrawer` to compare both the inputs and the two browser assets to the pinned Git revision. In that revision, `python3 scripts/rounds.py` checks the values against the original rows and hashes. Each plotted sample contains its reporting year, value in the source units and archive hash.
+
+For another edition update REV and EDITION in the miner, point the homepage data-file at the new edition, run the miner with --checkout and without --check, and review the statements, licences, question links, prompts and discovery IDs. Preserve published answers and links when a provider revises a series. The interactive Yearbook follows the latest selected editions. The quiz stays on its stated edition.
+
 ## Choose facts for the shared page header
 
 Edit `facts/discovery-ids.json` to rotate the selection. Use an existing reviewed ID once. Pick statements that make sense without their card title, keep each to 160 characters and include each subject. Keep dates, coverage and units in the original finding. When replacing a source edition, review these selections too.

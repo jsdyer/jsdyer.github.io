@@ -43,6 +43,8 @@
   <link rel="stylesheet" href="/assets/catalogue-marks.css">
   <link rel="stylesheet" href="./assets/catalogue.css">
   <link rel="stylesheet" href="./assets/shelves.css">
+  <link rel="stylesheet" href="./assets/drawer-ending.css">
+  <script type="module" src="./assets/drawer-ending.js"></script>
   <link rel="stylesheet" href="./assets/quick-lookups.css">
   <script defer src="./assets/quick-lookups.js"></script>
   <link rel="stylesheet" href="./assets/discovery.css">
@@ -264,7 +266,7 @@
             <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" aria-describedby="search-hint" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
             <p id="search-hint" class="finder-note">Search tools, facts, Field Notes and the community directory.</p>
           </form>
-          <p><a class="full-index" href="/places/">Look up a place</a> · <a class="full-index" href="/sources/">Check source dates</a> · <a class="full-index" href="/topics/interactive-canada/">Play Interactive Canada</a> · <a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#quick-lookups">Try a quick lookup</a></p>
+          <p><a class="full-index" href="#data-drawer">Play with historical charts</a> · <a class="full-index" href="/places/">Look up a place</a> · <a class="full-index" href="/sources/">Check source dates</a> · <a class="full-index" href="/topics/interactive-canada/">Play Interactive Canada</a> · <a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#quick-lookups">Try a quick lookup</a></p>
           <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> · <a class="full-index" href="#install">Install yourself</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
@@ -369,6 +371,21 @@
         <div id="quick-test-panel" hidden></div>
         <small>Search words appear in the results address. Nova Scotia searches go to the provincial directory. Surrey and Toronto show inspections. Québec shows food convictions.</small>
         <noscript>Open any tool by its title for all search options.</noscript>
+      </section>
+      <section id="data-drawer" class="home-shelf drawer-shelf" aria-labelledby="drawer-title" data-no-print>
+        <header><h2 id="drawer-title"><a href="/datadrawer/">Data Drawer</a></h2><a href="/datadrawer/#find">Search the archive →</a></header>
+        <p>I keep historical records here so you can explore a question even when it only needs one graph. Some collections grow into tools of their own.</p>
+        <p>What changed since you first went online? Compare two years across phone lines, maple harvests, winter ice and more. Open a chart to see the years in between.</p>
+        <form action="/datadrawer/yearbook/" class="drawer-years">
+          <label>First year <input type="number" name="first" value="1995" min="1601" max="2100" required></label>
+          <label>Second year <input type="number" name="last" value="2024" min="1601" max="2100" required></label>
+          <button>Compare years →</button>
+        </form>
+        <div class="ending" data-ending data-file="/facts/inputs/data-drawer-2026-12-08.json" aria-label="Guess the ending">
+          <h3><a href="/datadrawer/yearbook/#guess">Guess the ending</a></h3>
+          <p>Where does the line go next? Try a chart from the archive, then reveal the recorded values.</p>
+        </div>
+        <nav class="drawer-more" aria-label="More from Data Drawer"><a href="/facts/data-drawer/">Read the findings</a><a href="/facts/quiz/?topic=data-drawer">Take a five-question quiz</a><a href="/datadrawer/changes/">Monthly discoveries and RSS</a></nav>
       </section>
       <section id="homelab" class="home-shelf" aria-labelledby="questions-title" data-no-print>
         <header><h2 id="questions-title">Start with a question</h2><button type="button" id="more-questions" aria-controls="example-questions" hidden>Four more questions ↻</button></header>

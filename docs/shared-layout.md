@@ -61,7 +61,7 @@ In `facts/prompts.json`, map a reviewed fact ID to a short everyday question.
 Read it beside the fact alone. The first sentence should answer the question
 without requiring quiz choices or a guess about the source. Keep the date,
 geography and any important qualification visible. Use one opening question
-per tool. A fact linked to an editorial comparison can still have a question
+per tool. A reviewed fact with `browseQuestion` also appears as a question in the public library and homepage rotation. This lets multi-collection tools such as Data Drawer offer more questions while keeping one opening on the tool itself. A fact linked to an editorial comparison can still have a question
 on its fact page without appearing on a tool homepage.
 
 The build includes the question, answer and evidence link in that tool’s

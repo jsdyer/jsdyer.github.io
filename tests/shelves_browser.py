@@ -37,6 +37,16 @@ def check_shelves(browser, base):
         for mode in ("light", "dark", "classic"):
             page.locator(f'.mode-picker button[value="{mode}"]').click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        game = page.locator("#data-drawer [data-ending]")
+        game.scroll_into_view_if_needed()
+        game.locator("select").select_option("winter")
+        game.locator("input").press("End")
+        game.locator(".end-reveal").click()
+        expect(game.locator('[role="status"]')).to_contain_text("16%")
+        expect(game.locator('a[href*="/facts/data-drawer/#drawer-winter"]')).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator(".drawer-years input[name=first]").fill("1985")
+        assert page.locator(".drawer-years").get_attribute("action") == "/datadrawer/yearbook/"
         page.goto(base + "/facts/questions/")
         expect(page.locator(".reader-question")).to_have_count(total)
         expect(page.locator(".tool-question")).to_have_count(len(pool["tool"]))
