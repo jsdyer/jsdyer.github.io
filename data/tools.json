@@ -10865,7 +10865,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Compare scheduled bus arrivals, predictions and vehicle sightings in Halifax and Langley. Calculate what developers pay TransLink.",
+    "description": "Compare scheduled bus arrivals, predictions, vehicle sightings and archived service alerts in Halifax and Langley. Calculate what developers pay TransLink.",
     "category": "places",
     "tags": [
       "transit",
@@ -10880,7 +10880,9 @@
       "schedule",
       "bus stop",
       "development cost charges",
-      "transit funding"
+      "transit funding",
+      "service alerts",
+      "detours"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -10889,7 +10891,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Sampled bus predictions, available vehicle sightings and dated GTFS timetables for Halifax and Carvolth Exchange, plus a Canadian feed directory.",
+      "detail": "Sampled bus predictions, service alerts, available vehicle sightings and dated GTFS timetables for Halifax and Carvolth Exchange, plus a Canadian feed directory.",
       "cadence": "Hourly sampling windows. The Canadian feed directory and dated TransLink development charge examples are reviewed manually.",
       "probes": [
         {
@@ -10906,16 +10908,16 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-08 19:06 UTC",
-          "count": 28994
+          "value": "2026-12-08 19:57 UTC",
+          "count": 29115
         }
       ]
     },
     "readme": {
-      "note": "Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit."
+      "note": "Open a recent trip to see saved service alerts beside the vehicle sighting. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit."
     },
     "sync_manifest": true,
-    "task_label": "Compare Bus Schedules, Predictions and Sightings in Halifax or Langley",
+    "task_label": "Compare Bus Predictions, Sightings and Service Alerts in Halifax or Langley",
     "result_directory": {
       "path": "feeds/",
       "title": "Canadian transit data feeds by provider",
@@ -11114,13 +11116,13 @@
             "unit": "homepages",
             "measure": "length"
           },
-          "value": "2026-12-08 11:27 UTC",
-          "count": 44
+          "value": "2026-12-08 20:25 UTC",
+          "count": 227
         }
       ]
     },
     "readme": {
-      "note": "Choose Municipal for city and regional homepages including Halifax, Vancouver and the Township of Langley. Provincial and Territorial include each main government portal. A blocked visit stays visible. Open Compare dates to follow Google Analytics, Adobe, a domain or a cookie across saved visits. Check how many homepages were available both times. Choose an institution to compare what appeared on each date, or open a chart cell for the recorded requests. A request alone cannot establish tracking."
+      "note": "Search the expanded sample by institution, service or cookie. Choose Municipal for city and regional homepages including Halifax, Vancouver and the Township of Langley. Provincial and Territorial include each main government portal. A blocked visit stays visible. Open Compare dates to follow Google Analytics, Adobe, a domain or a cookie across saved visits. Check how many homepages were available both times. Choose an institution to compare what appeared on each date, or open a chart cell for the recorded requests. A request alone cannot establish tracking."
     },
     "sync_manifest": true,
     "task_label": "Compare Federal, Provincial, Territorial and Municipal Website Requests",
@@ -24254,7 +24256,7 @@
   {
     "id": "registrationcheck",
     "title": "Registration Check",
-    "description": "Search FINTRAC’s Canadian money services business registry by legal name, operating name, registration number or submitted website. Compare the published status and dates.",
+    "description": "Search FINTRAC money services businesses and Bank of Canada payment providers by name. Check registrations, applications, refusals and revocations in the official records.",
     "category": "disclosures",
     "tags": [
       "FINTRAC",
@@ -24268,7 +24270,12 @@
       "PayPal",
       "Wise",
       "money services business",
-      "bank transfer"
+      "bank transfer",
+      "Bank of Canada",
+      "payment service provider",
+      "PSP",
+      "retail payments",
+      "RPAA"
     ],
     "icon": "badge-check",
     "url": "/registrationcheck/",
@@ -24277,7 +24284,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "FINTRAC publishes the money services business registry monthly. The lookup shows the source status and the dates printed on each row.",
+      "detail": "Weekly checks of FINTRAC’s money services registry and the Bank of Canada’s payment provider lists. Each source keeps its own status and verification date.",
       "probes": [
         {
           "label": "FINTRAC registry checked",
@@ -24292,7 +24299,7 @@
             ],
             "unit": "registry entries"
           },
-          "value": "2026-12-08 03:31 UTC",
+          "value": "2026-12-08 20:26 UTC",
           "count": 9273
         },
         {
@@ -24301,15 +24308,33 @@
           "path": [
             "file_modified_at"
           ],
-          "value": "2026-12-03"
+          "value": "2026-12-08"
+        },
+        {
+          "label": "Bank of Canada payment lists checked",
+          "url": "https://coolcode.ca/registrationcheck/data/status.json",
+          "path": [
+            "bank",
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "bank",
+              "record_count"
+            ],
+            "unit": "payment records"
+          },
+          "value": "2026-12-08 20:26 UTC",
+          "count": 2413
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try PayPal to compare registration numbers under the same legal name. Each status applies to its own record. The withdrawal guide explains where to look for the sender of a bank deposit. FINTRAC lists businesses and services without identifying individual payments or endorsing a provider."
+      "note": "Search Wise across both registers. Filter by regulator and open the official record to distinguish applications, registrations, refusals and revocations. Try PayPal to compare registration numbers under the same legal name. Each status applies to its own record. The withdrawal guide explains where to look for the sender of a bank deposit. FINTRAC lists businesses and services without identifying individual payments or endorsing a provider."
     },
-    "task_label": "Check a Canadian Money Services Business",
+    "task_label": "Check a Canadian Money Services Business or Payment Provider",
     "use_cases": [
       {
         "path": "guide/",
@@ -25707,7 +25732,7 @@
   {
     "id": "datadrawer",
     "title": "Data Drawer",
-    "description": "Search historical charts by place or subject. Compare dates and download the records behind each graph, from local ferry trips to global Internet use.",
+    "description": "Search historical charts by place or subject. Compare dates, download the records and follow each graph into related CoolCode tools.",
     "category": "explorers",
     "tags": [
       "historical",
@@ -25765,7 +25790,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source."
+      "note": "Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source."
     }
   },
   {

@@ -5253,6 +5253,16 @@
           "precision": "timestamp",
           "label": "FINTRAC registry checked",
           "max_age_seconds": 1209600
+        },
+        {
+          "url": "https://coolcode.ca/registrationcheck/data/status.json",
+          "json_path": [
+            "bank",
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Bank of Canada payment lists checked",
+          "max_age_seconds": 1209600
         }
       ]
     },
