@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-08T03:04:26Z",
+  "checked": "2026-12-08T09:32:28Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-08T03:04:26Z",
+      "ok": "2026-12-08T09:32:28Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-23e09a4bbb201a1c36",
+      "tool": "roadpulse",
+      "when": "2026-12-08T08:25:49Z",
+      "kind": "Road reports compared",
+      "title": "Alberta road listings rose from 168 to 186",
+      "detail": "Compare the 08 Dec 02:14 and 08 Dec 08:25 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/alberta/#explorer",
+      "source": "https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477",
+      "publisher": "Alberta 511 via Esri Canada",
+      "weight": 3,
+      "first": "2026-12-08T09:32:28Z"
+    },
+    {
+      "id": "item-645d546bc7a525b118",
+      "tool": "dockdiary",
+      "when": "2026-12-08T07:50:39Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Frederick St / King St E went from 0 to 19 available return spaces",
+      "detail": "Dec 08 at 01:50 EST · 45 bikes, 0 return spaces. Dec 08 at 02:50 EST · 26 bikes, 19 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=db9bcdbd258af5174a3e6d725807957e#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-08T09:32:28Z"
+    },
+    {
+      "id": "item-9172bbd7d5ee3490f6",
+      "tool": "buoybench",
+      "when": "2026-12-08T03:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 5 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 2.30 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261208/WXO-DD/observations/swob-ml/marine/moored-buoys/20261208/4400150/2026-12-08-0305-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-08T03:04:26Z"
+    },
     {
       "id": "item-c296de2624ca012a17",
       "tool": "buoybench",
@@ -80,19 +119,6 @@
       "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.05 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
       "source": "https://dd.weather.gc.ca/20261208/WXO-DD/observations/swob-ml/marine/moored-buoys/20261208/4400258/2026-12-08-0005-4400258-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 5,
-      "first": "2026-12-08T03:04:26Z"
-    },
-    {
-      "id": "item-9172bbd7d5ee3490f6",
-      "tool": "buoybench",
-      "when": "2026-12-08T00:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 4.9 m at La Have Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 2.25 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261208/WXO-DD/observations/swob-ml/marine/moored-buoys/20261208/4400150/2026-12-08-0005-4400150-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-08T03:04:26Z"
@@ -1316,19 +1342,6 @@
       "url": "/buoybench/#station",
       "source": "https://dd.weather.gc.ca/20261130/WXO-DD/observations/swob-ml/marine/moored-buoys/20261130/4400258/2026-11-30-2305-4400258-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-7a6888c218c6fd9920",
-      "tool": "dockdiary",
-      "when": "2026-11-30T20:53:49Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Ted Rogers Way / Bloor St E went from 0 to 23 available bikes",
-      "detail": "Nov 30 at 14:49 EST · 0 bikes, 27 return spaces. Nov 30 at 15:53 EST · 23 bikes, 4 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=501cea9e754b07ac8713b850ea9b13f2#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
       "weight": 3,
       "first": "2026-12-04T21:33:23Z"
     },
