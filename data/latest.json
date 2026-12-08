@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-08T09:32:28Z",
+  "checked": "2026-12-08T15:32:49Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-08T09:32:28Z",
+      "ok": "2026-12-08T15:32:49Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-53e0051498346f9531",
+      "tool": "dockdiary",
+      "when": "2026-12-08T14:49:23Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · de Maisonneuve / Aylmer (ouest) went from 0 to 32 available bikes",
+      "detail": "Dec 08 at 08:51 EST · 0 bikes, 36 return spaces. Dec 08 at 09:49 EST · 32 bikes, 4 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=014e10dba2d92bd20c826b88864dc6b6#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-08T15:32:49Z"
+    },
+    {
+      "id": "item-e985e980d397c7a5d8",
+      "tool": "dockdiary",
+      "when": "2026-12-08T13:19:33Z",
+      "kind": "Bike-share availability",
+      "title": "Hamilton, ON · McMaster McKay went from 0 to 14 available bikes",
+      "detail": "Dec 08 at 07:17 EST · 0 bikes, 11 return spaces. Dec 08 at 08:19 EST · 14 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=sobi-hamilton&station=fcad722feba55f60aa8ef94f271d32bc#station-name",
+      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-08T15:32:49Z"
+    },
     {
       "id": "item-23e09a4bbb201a1c36",
       "tool": "roadpulse",
@@ -82,19 +108,6 @@
       "source": "https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477",
       "publisher": "Alberta 511 via Esri Canada",
       "weight": 3,
-      "first": "2026-12-08T09:32:28Z"
-    },
-    {
-      "id": "item-645d546bc7a525b118",
-      "tool": "dockdiary",
-      "when": "2026-12-08T07:50:39Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Frederick St / King St E went from 0 to 19 available return spaces",
-      "detail": "Dec 08 at 01:50 EST · 45 bikes, 0 return spaces. Dec 08 at 02:50 EST · 26 bikes, 19 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=db9bcdbd258af5174a3e6d725807957e#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
       "first": "2026-12-08T09:32:28Z"
     },
     {
@@ -122,6 +135,19 @@
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-08T03:04:26Z"
+    },
+    {
+      "id": "item-ef356cb49c4d4b6a47",
+      "tool": "exploitgraveyard",
+      "when": "2026-12-08",
+      "kind": "Notice updated",
+      "title": "TeamViewer security advisory",
+      "detail": "Canada’s Cyber Centre updated AV26-1237.",
+      "url": "/exploitgraveyard/?ca=AV26-1237",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/teamviewer-security-advisory-av26-1237",
+      "publisher": "Canadian Cyber Centre",
+      "weight": 2,
+      "first": "2026-12-08T15:32:49Z"
     },
     {
       "id": "item-dace3d5185493086ae",
@@ -163,13 +189,39 @@
       "first": "2026-12-08T03:04:26Z"
     },
     {
+      "id": "item-5b44dcc152ae7f9d5b",
+      "tool": "hotspotledger",
+      "when": "2026-12-07T22:52:00Z",
+      "kind": "Bird checklist",
+      "title": "Inglewood Bird Sanctuary · Mallard count of 500",
+      "detail": "An eBird checklist in Calgary reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=ab&b=west",
+      "source": "https://ebird.org/checklist/S415805227",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 4,
+      "first": "2026-12-08T15:32:49Z"
+    },
+    {
+      "id": "item-bad334ae72f376ad85",
+      "tool": "hotspotledger",
+      "when": "2026-12-07T21:47:00Z",
+      "kind": "Bird checklist",
+      "title": "Wascana Lake · Canada Goose count of 299",
+      "detail": "An eBird checklist in Regina reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=sk&b=west",
+      "source": "https://ebird.org/checklist/S415830900",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2026-12-08T15:32:49Z"
+    },
+    {
       "id": "item-c89fd61080dfa43066",
       "tool": "statusledger",
       "when": "2026-12-07T20:09:21Z",
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with GitHub Actions",
       "detail": "GitHub reported critical impact affecting Actions, Pages. Its recorded start and resolution were 40 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A53t083fsgv4t#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A53t083fsgv4t#detail",
       "source": "https://www.githubstatus.com/incidents/53t083fsgv4t",
       "publisher": "GitHub",
       "weight": 5,
@@ -200,19 +252,6 @@
       "publisher": "DriveBC",
       "weight": 3,
       "first": "2026-12-07T15:39:00Z"
-    },
-    {
-      "id": "item-2ec5da8d5c9a33d609",
-      "tool": "hotspotledger",
-      "when": "2026-12-07T11:27:00Z",
-      "kind": "Bird checklist",
-      "title": "Hartlen Point · European Starling count of 150",
-      "detail": "An eBird checklist in Eastern Passage reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=east&b=west",
-      "source": "https://ebird.org/checklist/S415708901",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
-      "weight": 2,
-      "first": "2026-12-08T03:04:26Z"
     },
     {
       "id": "item-2fc36bd229758ad449",
@@ -254,17 +293,43 @@
       "first": "2026-12-07T03:31:57Z"
     },
     {
+      "id": "item-c8bd6e79e4eb35f552",
+      "tool": "voterecord",
+      "when": "2026-12-07",
+      "kind": "House vote",
+      "title": "Commons vote 240 splits 169 to 154 on C-40",
+      "detail": "Time allocation for Bill C-40, An Act respecting production, procurement and investment in relation to national defence and… · Agreed To. 6 paired. The narrowest margin among 3 recorded votes that day.",
+      "url": "/voterecord/#q=45-1+%23240",
+      "source": "https://www.ourcommons.ca/members/en/votes/45/1/240",
+      "publisher": "House of Commons",
+      "weight": 4,
+      "first": "2026-12-08T15:32:49Z"
+    },
+    {
       "id": "item-6df10970cd1db664c3",
       "tool": "exploitgraveyard",
       "when": "2026-12-07",
       "kind": "Notice updated",
-      "title": "Cyber Centre updates 5 notices including an advisory on Atlassian",
-      "detail": "Canada’s Cyber Centre updated AV26-1166 and 4 other notices, including notices on Microsoft and Red Hat. The US known-exploited catalogue includes 0 of the 4 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1166",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/atlassian-security-advisory-av26-1166",
+      "title": "Cyber Centre updates 5 notices including an advisory on Microsoft",
+      "detail": "Canada’s Cyber Centre updated AV26-1236 and 4 other notices, including notices on Red Hat and Apache. The US known-exploited catalogue includes 1 of the 4 distinct CVE identifiers cited across these updates.",
+      "url": "/exploitgraveyard/?ca=AV26-1236",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/microsoft-security-advisory-av26-1236",
       "publisher": "Canadian Cyber Centre",
-      "weight": 2,
+      "weight": 4,
       "first": "2026-12-08T03:04:26Z"
+    },
+    {
+      "id": "item-fa5322603004e564de",
+      "tool": "patchsignal",
+      "when": "2026-12-07",
+      "kind": "Catalogue addition",
+      "title": "CISA lists a known exploited flaw in Microsoft Exchange Server",
+      "detail": "CISA describes CVE-2026-145693 as “Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability”.",
+      "url": "/patchsignal/#cve=CVE-2026-145693",
+      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-145693",
+      "publisher": "US CISA",
+      "weight": 3,
+      "first": "2026-12-08T15:32:49Z"
     },
     {
       "id": "item-60d1b610df76ac10b3",
@@ -390,7 +455,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · Managed Kubernetes Worker Node Connectivity",
       "detail": "DigitalOcean reported minor impact affecting Global, Cloud Firewall. Its recorded start and resolution were 58 h 54 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=digitalocean%3Aincident%3Axwt4pl9m092s#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=digitalocean%3Aincident%3Axwt4pl9m092s#detail",
       "source": "https://status.digitalocean.com/incidents/xwt4pl9m092s",
       "publisher": "DigitalOcean",
       "weight": 3,
@@ -650,7 +715,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Actions",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 1 h 30 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Av78mpshn6902#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Av78mpshn6902#detail",
       "source": "https://www.githubstatus.com/incidents/v78mpshn6902",
       "publisher": "GitHub",
       "weight": 2,
@@ -832,7 +897,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported critical impact affecting Copilot AI Model Providers. Its recorded start and resolution were 28 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A1hp0szvgfvx1#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A1hp0szvgfvx1#detail",
       "source": "https://www.githubstatus.com/incidents/1hp0szvgfvx1",
       "publisher": "GitHub",
       "weight": 5,
@@ -1001,7 +1066,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 42 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Afz3np48rbd0h#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Afz3np48rbd0h#detail",
       "source": "https://www.githubstatus.com/incidents/fz3np48rbd0h",
       "publisher": "GitHub",
       "weight": 2,
@@ -1040,7 +1105,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks and Actions",
       "detail": "GitHub reported critical impact affecting Webhooks, Issues, Pull Requests. Its recorded start and resolution were 4 h 25 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A121bhnw0ptrb#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A121bhnw0ptrb#detail",
       "source": "https://www.githubstatus.com/incidents/121bhnw0ptrb",
       "publisher": "GitHub",
       "weight": 5,
@@ -1183,7 +1248,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Increased latency for GitHub notifications",
       "detail": "GitHub reported major impact. Its recorded start and resolution were 1 h 46 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Ar2ffm5ty5sfc#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Ar2ffm5ty5sfc#detail",
       "source": "https://www.githubstatus.com/incidents/r2ffm5ty5sfc",
       "publisher": "GitHub",
       "weight": 4,
@@ -1196,7 +1261,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Intermittent Issues with Release Downloads",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 1 h 40 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A6j7gctcffjyj#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A6j7gctcffjyj#detail",
       "source": "https://www.githubstatus.com/incidents/6j7gctcffjyj",
       "publisher": "GitHub",
       "weight": 2,
@@ -1560,7 +1625,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Actions",
       "detail": "GitHub reported minor impact affecting Actions. Its recorded start and resolution were 26 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A0fj57jwq889s#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A0fj57jwq889s#detail",
       "source": "https://www.githubstatus.com/incidents/0fj57jwq889s",
       "publisher": "GitHub",
       "weight": 2,
@@ -1872,7 +1937,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · LFS degradation for some customers",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 1 h 36 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Am0wvf9pt3l0l#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Am0wvf9pt3l0l#detail",
       "source": "https://www.githubstatus.com/incidents/m0wvf9pt3l0l",
       "publisher": "GitHub",
       "weight": 2,
@@ -2002,7 +2067,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Investigating degraded experiences across GitHub products",
       "detail": "GitHub reported critical impact affecting Git Operations, Webhooks, API Requests. Its recorded start and resolution were 57 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Aqn8mfv6q5hlx#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Aqn8mfv6q5hlx#detail",
       "source": "https://www.githubstatus.com/incidents/qn8mfv6q5hlx",
       "publisher": "GitHub",
       "weight": 5,
@@ -2028,7 +2093,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with Code Completions and Next Edit Suggestions",
       "detail": "GitHub reported critical impact. Its recorded start and resolution were 1 h 7 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Am0wx9qml7yjh#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Am0wx9qml7yjh#detail",
       "source": "https://www.githubstatus.com/incidents/m0wx9qml7yjh",
       "publisher": "GitHub",
       "weight": 5,
@@ -2171,7 +2236,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Degraded Availability for MAI Code 2 in Copilot",
       "detail": "GitHub reported minor impact affecting Copilot AI Model Providers. Its recorded start and resolution were 30 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Ad56dzxzzlw0b#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Ad56dzxzzlw0b#detail",
       "source": "https://www.githubstatus.com/incidents/d56dzxzzlw0b",
       "publisher": "GitHub",
       "weight": 2,
@@ -2548,7 +2613,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with some GitHub services",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 1 h 11 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Am310qbkfm3ww#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Am310qbkfm3ww#detail",
       "source": "https://www.githubstatus.com/incidents/m310qbkfm3ww",
       "publisher": "GitHub",
       "weight": 2,
@@ -2561,7 +2626,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · Increased Error Rates in SFO3",
       "detail": "DigitalOcean reported minor impact affecting SFO3. Its recorded start and resolution were 13 h 27 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=digitalocean%3Aincident%3Abdr1xgf08wsr#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=digitalocean%3Aincident%3Abdr1xgf08wsr#detail",
       "source": "https://status.digitalocean.com/incidents/bdr1xgf08wsr",
       "publisher": "DigitalOcean",
       "weight": 3,
@@ -2665,7 +2730,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Degraded Availability for MAI Code 2 Flash in Copilot",
       "detail": "GitHub reported minor impact affecting Copilot AI Model Providers. Its recorded start and resolution were 34 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A891rm8181xdf#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A891rm8181xdf#detail",
       "source": "https://www.githubstatus.com/incidents/891rm8181xdf",
       "publisher": "GitHub",
       "weight": 2,
@@ -2860,7 +2925,7 @@
       "kind": "Incident resolved",
       "title": "DigitalOcean · App Platform Accessibility in Cloud Panel",
       "detail": "DigitalOcean logged an incident. Its recorded start and resolution were 2 h 29 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=digitalocean%3Aincident%3Afdvp47jv22nl#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=digitalocean%3Aincident%3Afdvp47jv22nl#detail",
       "source": "https://status.digitalocean.com/incidents/fdvp47jv22nl",
       "publisher": "DigitalOcean",
       "weight": 2,
@@ -2873,7 +2938,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Pull Requests",
       "detail": "GitHub reported minor impact affecting Pull Requests, Actions. Its recorded start and resolution were 4 h 27 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A2zfqmghmg3s3#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A2zfqmghmg3s3#detail",
       "source": "https://www.githubstatus.com/incidents/2zfqmghmg3s3",
       "publisher": "GitHub",
       "weight": 3,
@@ -2990,7 +3055,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Copilot experiencing degraded model availability for some GPT models",
       "detail": "GitHub reported minor impact affecting Copilot AI Model Providers. Its recorded start and resolution were 1 h 14 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A51drrqvsv66g#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A51drrqvsv66g#detail",
       "source": "https://www.githubstatus.com/incidents/51drrqvsv66g",
       "publisher": "GitHub",
       "weight": 2,
@@ -3003,7 +3068,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Pull Requests",
       "detail": "GitHub reported major impact affecting Pull Requests. Its recorded start and resolution were 2 h 42 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A1xzmt89vv61l#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A1xzmt89vv61l#detail",
       "source": "https://www.githubstatus.com/incidents/1xzmt89vv61l",
       "publisher": "GitHub",
       "weight": 5,
@@ -3094,7 +3159,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Disruption with Email Delivery",
       "detail": "GitHub reported minor impact. Its recorded start and resolution were 2 h 7 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Anwbjzl7nfrc2#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Anwbjzl7nfrc2#detail",
       "source": "https://www.githubstatus.com/incidents/nwbjzl7nfrc2",
       "publisher": "GitHub",
       "weight": 3,
@@ -3107,7 +3172,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks API",
       "detail": "GitHub reported minor impact affecting Webhooks. Its recorded start and resolution were 51 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Agl7yhd7jx00v#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Agl7yhd7jx00v#detail",
       "source": "https://www.githubstatus.com/incidents/gl7yhd7jx00v",
       "publisher": "GitHub",
       "weight": 2,
@@ -3198,7 +3263,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Impact across multiple GitHub products including Actions, Pages, and Copilot products.",
       "detail": "GitHub reported critical impact affecting Webhooks, Actions, Pages. Its recorded start and resolution were 33 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Advy0t3mvh1lg#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Advy0t3mvh1lg#detail",
       "source": "https://www.githubstatus.com/incidents/dvy0t3mvh1lg",
       "publisher": "GitHub",
       "weight": 5,
@@ -3211,7 +3276,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks",
       "detail": "GitHub reported minor impact affecting Webhooks. Its recorded start and resolution were 4 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A1h2wbly1y72t#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A1h2wbly1y72t#detail",
       "source": "https://www.githubstatus.com/incidents/1h2wbly1y72t",
       "publisher": "GitHub",
       "weight": 2,
@@ -3224,7 +3289,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Git Operations and Pull Requests",
       "detail": "GitHub reported critical impact affecting Pull Requests, Actions. Its recorded start and resolution were 1 h 44 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Ahnf21m9jkl3c#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Ahnf21m9jkl3c#detail",
       "source": "https://www.githubstatus.com/incidents/hnf21m9jkl3c",
       "publisher": "GitHub",
       "weight": 5,
@@ -3237,7 +3302,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Degraded availability for GPT-5.3 Codex and GPT-5.6 models in Copilot",
       "detail": "GitHub reported major impact affecting Copilot, Copilot AI Model Providers. Its recorded start and resolution were 49 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3A6jm5k16vyhfg#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3A6jm5k16vyhfg#detail",
       "source": "https://www.githubstatus.com/incidents/6jm5k16vyhfg",
       "publisher": "GitHub",
       "weight": 4,
@@ -3315,7 +3380,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Actions and Checks API",
       "detail": "GitHub reported critical impact affecting Webhooks, Actions, Pages. Its recorded start and resolution were 47 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Atp8cghg7tlc4#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Atp8cghg7tlc4#detail",
       "source": "https://www.githubstatus.com/incidents/tp8cghg7tlc4",
       "publisher": "GitHub",
       "weight": 5,
@@ -3328,7 +3393,7 @@
       "kind": "Incident resolved",
       "title": "GitHub · Incident with Webhooks and Actions",
       "detail": "GitHub reported major impact affecting Webhooks, Actions. Its recorded start and resolution were 1 h 50 min apart.",
-      "url": "/statusledger/?capture=2026-12-08T03%3A00%3A08Z&report=github%3Aincident%3Axxb3l2bm76dr#detail",
+      "url": "/statusledger/?capture=2026-12-08T15%3A22%3A38Z&report=github%3Aincident%3Axxb3l2bm76dr#detail",
       "source": "https://www.githubstatus.com/incidents/xxb3l2bm76dr",
       "publisher": "GitHub",
       "weight": 4,
