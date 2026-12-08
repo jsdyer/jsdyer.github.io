@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-08T15:32:49Z",
+  "checked": "2026-12-08T18:35:59Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-08T15:32:49Z",
+      "ok": "2026-12-08T18:35:59Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-56f36d9bd9fa85c9a9",
+      "tool": "bidwindow",
+      "when": "2026-12-08T17:27:27Z",
+      "kind": "Deadline changes observed",
+      "title": "CanadaBuys shows 26 changed deadlines, with 1 brought forward",
+      "detail": "Compared with the 2026-12-07 file, 25 moved later. “Sub-Compact Agricultural Tractor” moved from 2027-01-08 14:00 to 2027-01-07 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-315-10883394#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=202605490",
+      "publisher": "CanadaBuys",
+      "weight": 4,
+      "first": "2026-12-08T18:35:59Z"
+    },
+    {
+      "id": "item-645d546bc7a525b118",
+      "tool": "dockdiary",
+      "when": "2026-12-08T16:47:13Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Queens Quay E / Lower Jarvis St went from 0 to 20 available return spaces",
+      "detail": "Dec 08 at 10:36 EST · 48 bikes, 0 return spaces. Dec 08 at 11:47 EST · 28 bikes, 20 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=4dfdc5c6787715be844afb1361edacbb#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-08T18:35:59Z"
+    },
     {
       "id": "item-53e0051498346f9531",
       "tool": "dockdiary",
@@ -82,19 +108,6 @@
       "source": "https://api.citybik.es/v2/networks/bixi-montreal",
       "publisher": "CityBikes · current network feed",
       "weight": 3,
-      "first": "2026-12-08T15:32:49Z"
-    },
-    {
-      "id": "item-e985e980d397c7a5d8",
-      "tool": "dockdiary",
-      "when": "2026-12-08T13:19:33Z",
-      "kind": "Bike-share availability",
-      "title": "Hamilton, ON · McMaster McKay went from 0 to 14 available bikes",
-      "detail": "Dec 08 at 07:17 EST · 0 bikes, 11 return spaces. Dec 08 at 08:19 EST · 14 bikes, 0 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=sobi-hamilton&station=fcad722feba55f60aa8ef94f271d32bc#station-name",
-      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
       "first": "2026-12-08T15:32:49Z"
     },
     {
@@ -330,6 +343,19 @@
       "publisher": "US CISA",
       "weight": 3,
       "first": "2026-12-08T15:32:49Z"
+    },
+    {
+      "id": "item-05b6885bae03ecc95c",
+      "tool": "bidwindow",
+      "when": "2026-12-07",
+      "kind": "Tender published",
+      "title": "Intensive Care Unit Beds",
+      "detail": "Government of the Northwest Territories (GNWT) listed this opportunity among 35 notices in the open file with this publication date. The file gives a closing time of 2026-12-18 16:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-92-43017251#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=EV9528",
+      "publisher": "CanadaBuys",
+      "weight": 2,
+      "first": "2026-12-08T18:35:59Z"
     },
     {
       "id": "item-60d1b610df76ac10b3",
@@ -818,7 +844,7 @@
       "when": "2026-12-04",
       "kind": "Tender published",
       "title": "EW699-270554B Remediation Work Rocher River Townsite, Northwest Territories",
-      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 43 notices in the open file with this publication date. The file gives a closing time of 2027-01-14 14:00 UTC−05:00.",
+      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 44 notices in the open file with this publication date. The file gives a closing time of 2027-01-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=WS6013977278-Doc6013977352#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS6013977278",
       "publisher": "CanadaBuys",
@@ -1221,7 +1247,7 @@
       "when": "2026-12-02",
       "kind": "Tender published",
       "title": "Engraving System",
-      "detail": "Department of National Defence (DND) listed this opportunity among 31 notices in the open file with this publication date. The file gives a closing time of 2026-12-16 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 30 notices in the open file with this publication date. The file gives a closing time of 2026-12-16 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-472-80712997#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-270864%2FB",
       "publisher": "CanadaBuys",
@@ -1533,7 +1559,7 @@
       "when": "2026-11-30",
       "kind": "Tender published",
       "title": "Soda Lime",
-      "detail": "Department of National Defence (DND) listed this opportunity among 32 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 31 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-549-9593872#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8482-275856%2FA",
       "publisher": "CanadaBuys",
@@ -1871,7 +1897,7 @@
       "when": "2026-11-27",
       "kind": "Tender published",
       "title": "GASKET",
-      "detail": "Department of National Defence (DND) listed this opportunity among 31 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 30 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-871-12705531#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8482-275277%2FB",
       "publisher": "CanadaBuys",
@@ -2040,7 +2066,7 @@
       "when": "2026-11-26",
       "kind": "Tender published",
       "title": "Truck, Medium",
-      "detail": "Department of National Defence (DND) listed this opportunity among 30 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 29 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-977-10781397#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8476-26N070%2FA",
       "publisher": "CanadaBuys",
@@ -2196,7 +2222,7 @@
       "when": "2026-11-25",
       "kind": "Tender published",
       "title": "LMT Tools",
-      "detail": "Department of National Defence (DND) listed this opportunity among 37 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 36 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-86-12576233#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8485-279721",
       "publisher": "CanadaBuys",
@@ -2339,7 +2365,7 @@
       "when": "2026-11-24",
       "kind": "Tender published",
       "title": "Enclosed trailer for Fogo Bay satellite office",
-      "detail": "Department of Fisheries and Oceans (DFO) listed this opportunity among 24 notices in the open file with this publication date. The file gives a closing time of 2026-12-10 14:00 UTC−05:00.",
+      "detail": "Department of Fisheries and Oceans (DFO) listed this opportunity among 23 notices in the open file with this publication date. The file gives a closing time of 2026-12-10 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-801-37451460#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=30008544",
       "publisher": "CanadaBuys",
@@ -2586,7 +2612,7 @@
       "when": "2026-11-20",
       "kind": "Tender published",
       "title": "Acquisition of a broadband dielectric measurement system",
-      "detail": "National Research Council of Canada (NRC) listed this opportunity among 24 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
+      "detail": "National Research Council of Canada (NRC) listed this opportunity among 23 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-38-55280054#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=26-58218-B",
       "publisher": "CanadaBuys",
@@ -2716,7 +2742,7 @@
       "when": "2026-11-19",
       "kind": "Tender published",
       "title": "Licence Plate",
-      "detail": "Department of National Defence (DND) listed this opportunity among 26 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 24 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-824-86003362#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-271062%2FA",
       "publisher": "CanadaBuys",
@@ -2911,7 +2937,7 @@
       "when": "2026-11-17",
       "kind": "Tender published",
       "title": "CNC Lathe",
-      "detail": "Department of National Defence (DND) listed this opportunity among 21 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 20 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-175-54732496#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W6399-27-SS30",
       "publisher": "CanadaBuys",
@@ -3015,7 +3041,7 @@
       "when": "2026-11-16",
       "kind": "Tender published",
       "title": "Truck Crane",
-      "detail": "Department of National Defence (DND) listed this opportunity among 24 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 25 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-486-79134921#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8476-277243%2FA",
       "publisher": "CanadaBuys",
@@ -3145,7 +3171,7 @@
       "when": "2026-11-13",
       "kind": "Tender published",
       "title": "Study of Global Navigation Satellite Systems Disruption in the Energy Sector",
-      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 12 notices in the open file with this publication date. The file gives a closing time of 2026-12-18 14:00 UTC−05:00.",
+      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 10 notices in the open file with this publication date. The file gives a closing time of 2026-12-18 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=WS5980553072-Doc5984330067#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5980553072",
       "publisher": "CanadaBuys",
@@ -3249,7 +3275,7 @@
       "when": "2026-11-12",
       "kind": "Tender published",
       "title": "Phone Booth - Furniture",
-      "detail": "Statistics Canada (StatCan) listed this opportunity among 19 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
+      "detail": "Statistics Canada (StatCan) listed this opportunity among 18 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-55-30050482#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=J100482",
       "publisher": "CanadaBuys",
@@ -3366,7 +3392,7 @@
       "when": "2026-11-10",
       "kind": "Tender published",
       "title": "CN Van and Build",
-      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 23 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
+      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 20 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=WS5894416508-Doc5894925882#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5894416508",
       "publisher": "CanadaBuys",
@@ -3496,7 +3522,7 @@
       "when": "2026-11-09",
       "kind": "Tender published",
       "title": "Hydrophones",
-      "detail": "Department of National Defence (DND) listed this opportunity among 21 notices in the open file with this publication date. The file gives a closing time of 2026-12-08 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 16 notices in the open file with this publication date. The file gives a closing time of 2026-12-08 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-511-40176808#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8482-275673%2FA",
       "publisher": "CanadaBuys",

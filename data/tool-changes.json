@@ -407,6 +407,16 @@
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/crossingrecord/commit/7f62ef097fdd949e927073e9628a46d64e606d34"
   },
+  "crtcfile": {
+    "date": "2026-12-08",
+    "path": "scripts/collect.py",
+    "url": "https://github.com/jsdyer/crtcfile/commit/bf64283b5bcf5737aba5c722f4471dbcdb48255e"
+  },
+  "datadrawer": {
+    "date": "2026-12-08",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/57ec99217a4ee034f59cc8a314b16b7841ccb70b"
+  },
   "datasetdiff": {
     "date": "2026-11-26",
     "path": "web/index.html",
@@ -465,7 +475,13 @@
   "dockdiary": {
     "date": "2026-12-07",
     "path": "web/scooters/index.html",
+    "through": "dea58ba6c97f94827b72053dcd6d8e26c9d7d1f6",
     "url": "https://github.com/jsdyer/dockdiary/commit/969473f60070f76755e068d9ee82ab0501828c03"
+  },
+  "documenttrail": {
+    "date": "2026-12-08",
+    "path": "scripts/collect.py",
+    "url": "https://github.com/jsdyer/documenttrail/commit/c8281be65ad8b2ddb0a51fda03766554741c4d74"
   },
   "domain-biography": {
     "date": "2026-12-06",
@@ -966,9 +982,9 @@
     "url": "https://github.com/jsdyer/maplehosting/commit/0abaf6c6d8efeec9dee186983315bdf3f5f4a824"
   },
   "maplelabel": {
-    "date": "2026-12-07",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/maplelabel/commit/167cb5c09f73c02f02970b3b76db05037e025d8d"
+    "date": "2026-12-08",
+    "path": "scripts/local_shelves.py",
+    "url": "https://github.com/jsdyer/maplelabel/commit/4826a4c37d962c06f1888e25898c0976aed68394"
   },
   "maplephish": {
     "date": "2026-11-26",
@@ -1872,6 +1888,11 @@
     "date": "2026-12-06",
     "path": "scripts/results.py",
     "url": "https://github.com/jsdyer/waitatlas/commit/b0208535b4943f1942c29da2f5bbefd46a115da2"
+  },
+  "warningreplay": {
+    "date": "2026-12-08",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/warningreplay/commit/1b936aa1afa9eeec729afb04bdb865cedc4cddc6"
   },
   "waternotice": {
     "date": "2026-12-06",
