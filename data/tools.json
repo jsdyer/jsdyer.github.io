@@ -603,7 +603,9 @@
       "coverage",
       "providers",
       "canada",
-      "funding"
+      "funding",
+      "revisions",
+      "history"
     ],
     "icon": "network",
     "url": "/broadbandatlas/",
@@ -621,7 +623,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-01",
+          "value": "2026-12-08",
           "count_at": {
             "path": [
               "regions"
@@ -642,7 +644,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address."
+      "note": "Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address. Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline."
     },
     "sync_manifest": true,
     "task_label": "Canadian Broadband Coverage Map"
@@ -3096,7 +3098,9 @@
       "used car",
       "vehicle recall",
       "used vehicle",
-      "recall trends"
+      "recall trends",
+      "expansions",
+      "edits"
     ],
     "icon": "shield-alert",
     "url": "/recallradar/",
@@ -3138,10 +3142,10 @@
           "count": 6
         }
       ],
-      "cadence": "Daily current notices; weekly child-seat source check; historical vehicle archive refreshed manually"
+      "cadence": "Daily notices, weekly child-seat source check and monthly vehicle history"
     },
     "readme": {
-      "note": "Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices."
+      "note": "Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Open Expanded recalls to search older titles or compare product wording between daily checks. Confirm affected lots in the official notice."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Recall Trends and Search Notices",
@@ -10218,7 +10222,9 @@
       "CIRA",
       "RIPE K-root",
       "Nutrien",
-      "OVHcloud"
+      "OVHcloud",
+      "price",
+      "history"
     ],
     "icon": "network",
     "url": "/ix-ledger/",
@@ -10265,7 +10271,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network."
+      "note": "Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -10579,7 +10585,8 @@
       "weekly pay",
       "GDP growth",
       "cost of living",
-      "wage growth"
+      "wage growth",
+      "vintages"
     ],
     "icon": "receipt-text",
     "url": "/releasereceipt/",
@@ -10624,7 +10631,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try January 2026 in goods-producing industries. Statistics Canada initially reported growth, raised its estimate and then reported a decline for that same month. Select a dot to open its bulletin. Filter the comparison to find other reversals or months that returned to the original figure. The pay and prices chart compares annual changes in weekly earnings and CPI across Canada. Follow the underlying series by RSS or check a public vector on your device."
+      "note": "Try January 2026 in goods-producing industries. Statistics Canada initially reported growth, raised its estimate and then reported a decline for that same month. Select a dot to open its bulletin. Filter the comparison to find other reversals or months that returned to the original figure. The pay and prices chart compares annual changes in weekly earnings and CPI across Canada. Follow the underlying series by RSS or check a public vector on your device. Choose a cutoff date to replay GDP releases and rankings. CPI and earnings use the date each version was first saved here."
     },
     "task_label": "Statistics Canada Releases and Series Watchlist"
   },
@@ -11148,7 +11155,10 @@
       "Microsoft",
       "reseller",
       "software licences",
-      "contract comments"
+      "contract comments",
+      "contractgrowth",
+      "amendments",
+      "revisions"
     ],
     "icon": "history",
     "url": "/contractpatterns/",
@@ -11181,7 +11191,7 @@
       ]
     },
     "readme": {
-      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled."
+      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Contract Awards and Amendments"
@@ -23986,7 +23996,9 @@
       "small business",
       "government bids",
       "supply arrangements",
-      "closing dates"
+      "closing dates",
+      "extensions",
+      "deadlines"
     ],
     "icon": "calendar-days",
     "source": "https://github.com/jsdyer/bidwindow",
@@ -23994,7 +24006,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The daily CanadaBuys open file supplies notices and closing times. Matching references across the last two distinct files reveal deadline changes.",
+      "detail": "The daily CanadaBuys open file supplies notices and closing times. Compare the latest pair or trace deadline changes across the retained editions.",
       "cadence": "Daily",
       "probes": [
         {
@@ -24025,7 +24037,7 @@
       ]
     },
     "readme": {
-      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures."
+      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures. Open Deadline history to see the share extended by buyer and follow each change to a closing time."
     },
     "sync_manifest": true,
     "task_label": "Federal Tenders, Buyers and Closing Date Changes",
@@ -25771,7 +25783,22 @@
       "solar eclipses",
       "Groundhog Day",
       "Nova Scotia",
-      "Calgary"
+      "Calgary",
+      "RSS",
+      "monthly",
+      "smoke",
+      "calendar",
+      "PM2.5",
+      "service",
+      "standards",
+      "tuition",
+      "courses",
+      "swim",
+      "fees",
+      "employment",
+      "beforeyou",
+      "organizationfile",
+      "recordchanges"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -25780,7 +25807,26 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated municipal, provincial, federal and international records. Each collection gives its publisher, units, coverage and last check."
+      "detail": "Dated municipal, provincial, federal and international records. Each collection gives its publisher, units, coverage and last check.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/datadrawer/data/status.json",
+          "path": [
+            "attempted"
+          ],
+          "precision": "minute",
+          "label": "Latest collection attempt",
+          "count_at": {
+            "path": [
+              "drawers"
+            ],
+            "measure": "length",
+            "unit": "collections"
+          },
+          "value": "2026-12-08 21:34 UTC",
+          "count": 56
+        }
+      ]
     },
     "task_label": "Search historical charts by place or subject",
     "sync_manifest": true,
@@ -25790,7 +25836,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source."
+      "note": "Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Langley air calendar, compare Vancouver pool admission or follow federal hiring. Before you links one company name to four public searches. Monthly discoveries has a free RSS feed."
     }
   },
   {
@@ -25908,5 +25954,224 @@
     "readme": {
       "note": "Open the TELUS device unlocking file, follow the intervention links and read the decision. Open the annual chart to compare posting years for a company and select a bar to see its files."
     }
+  },
+  {
+    "id": "bankfamily",
+    "title": "Bank Family",
+    "description": "Look up a banking name, compare possible legal institutions and follow each one into the federal register and complaint records.",
+    "category": "money",
+    "tags": [
+      "banks",
+      "brand",
+      "trade",
+      "name",
+      "OSFI",
+      "CDIC",
+      "legal",
+      "institution",
+      "trust",
+      "complaints",
+      "OBSI"
+    ],
+    "icon": "badge-check",
+    "url": "/bankfamily/",
+    "source": "https://github.com/jsdyer/bankfamily",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "OSFI institution names are checked weekly. Selected trade names are reviewed against CDIC separately.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/bankfamily/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Source files checked",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "institutions"
+          },
+          "value": "2026-12-08 21:45 UTC",
+          "count": 148
+        }
+      ]
+    },
+    "readme": {
+      "note": "Try Oaken Financial to see why one brand can point to two legal issuers. Use the name on your agreement to check which institution applies."
+    },
+    "task_label": "Find the institution behind a banking brand",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Federal bank, loan and trust institution names",
+      "file": "data/institutions.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "deviceledger",
+    "title": "Device Ledger",
+    "description": "Find a Health Canada licence by number, listed company, licence name or exact device identifier. Compare active and archived entries.",
+    "category": "field-kit",
+    "tags": [
+      "MDALL",
+      "medical",
+      "devices",
+      "manufacturer",
+      "licence",
+      "identifier",
+      "Health",
+      "Canada",
+      "archived",
+      "class"
+    ],
+    "icon": "hand-heart",
+    "url": "/deviceledger/",
+    "source": "https://github.com/jsdyer/deviceledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Health Canada MDALL licence, company and identifier exports are checked daily. Verify the current entry at Health Canada.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/deviceledger/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Source files checked",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "sources"
+            ],
+            "measure": "sum",
+            "field": "licences",
+            "unit": "licence rows"
+          },
+          "value": "2026-12-08 21:47 UTC",
+          "count": 74556
+        }
+      ]
+    },
+    "readme": {
+      "note": "Try an exact identifier from the label. Multiple licences can match. Compare the company and dates, and check Health Canada for current status and safety notices."
+    },
+    "task_label": "Check active and archived medical device licences",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Health Canada licence names and status files",
+      "file": "data/licences.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "foodlicence",
+    "title": "Food Licence",
+    "description": "Search the federal food licence register by legal name or number. Check Nova Scotia premises separately, or search an official federal CSV on your device.",
+    "category": "disclosures",
+    "tags": [
+      "CFIA",
+      "food",
+      "licence",
+      "permit",
+      "establishment",
+      "restaurant",
+      "federal",
+      "Canada",
+      "Nova",
+      "Scotia",
+      "inspection",
+      "register"
+    ],
+    "icon": "file-check-2",
+    "url": "/foodlicence/",
+    "source": "https://github.com/jsdyer/foodlicence",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Federal searches open CFIA. The optional CSV stays local. Nova Scotia permit rows come from the provincial open data file checked weekly.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/foodlicence/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Source files checked",
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "provincial permit rows"
+          },
+          "value": "2026-12-08 21:50 UTC",
+          "count": 7142
+        },
+        {
+          "url": "https://coolcode.ca/foodlicence/data/status.json",
+          "path": [
+            "updated"
+          ],
+          "label": "Nova Scotia data updated",
+          "value": "2025-09-08"
+        }
+      ]
+    },
+    "readme": {
+      "note": "Start with the legal operator on the package. For trade names and included establishments you can open the CFIA export locally. A provincial permit answers a separate question about premises."
+    },
+    "task_label": "Check a food licence or premises permit",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Nova Scotia food permit records",
+      "file": "data/premises.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "noticegarage",
+    "title": "Notice Garage",
+    "description": "Build a small garage by make, model and year. Compare Canadian recall histories and open the original checks without entering a VIN.",
+    "category": "disclosures",
+    "tags": [
+      "vehicle",
+      "car",
+      "recalls",
+      "transport",
+      "canada",
+      "model",
+      "year",
+      "history",
+      "comparison"
+    ],
+    "icon": "shield-alert",
+    "url": "/noticegarage/",
+    "source": "https://github.com/jsdyer/noticegarage",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "live",
+      "detail": "Reads Transport Canada records from Recall Radar when you choose a make. The date on screen identifies its monthly file.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/recallradar/vehicle-history/data/index.json",
+          "path": [
+            "retrieved"
+          ],
+          "label": "Vehicle history retrieved",
+          "value": "2026-12-08"
+        }
+      ]
+    },
+    "readme": {
+      "note": "Try two model years side by side. Save the list on this device only if useful. Confirm exact applicability and outstanding repairs with the manufacturer."
+    },
+    "task_label": "Compare recalls across vehicles and model years",
+    "sync_manifest": true
   }
 ]

@@ -115,4 +115,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | welllayers | - | Ontario well records | Well logs |
 | wikitrails | - | Wikipedia | Article search |
 | wordweave | - | Datamuse | Word search |
+| bankfamily | - | - | Saved OSFI names and selected CDIC trade names. External checks open by choice. |
+| foodlicence | - | - | Provincial snapshot and local CSV. Submitting the federal form opens the CFIA registry. |
+| noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
 <!-- routes:end -->

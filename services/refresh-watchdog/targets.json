@@ -425,6 +425,29 @@
       ]
     },
     {
+      "repo": "jsdyer/bankfamily",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "17 8 * * 2"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/bankfamily/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Federal bank, loan and trust institution names checked",
+          "max_age_seconds": 777600
+        }
+      ],
+      "collection_steps": [
+        "Check official data and prepare the public lookup"
+      ]
+    },
+    {
       "repo": "jsdyer/bankrates",
       "branch": "main",
       "workflow": "pages.yml",
@@ -1563,6 +1586,29 @@
       ]
     },
     {
+      "repo": "jsdyer/deviceledger",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 11 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/deviceledger/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Health Canada licence names and status files checked",
+          "max_age_seconds": 172800
+        }
+      ],
+      "collection_steps": [
+        "Check official data and prepare the public lookup"
+      ]
+    },
+    {
       "repo": "jsdyer/dincompare",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -2270,6 +2316,29 @@
           "precision": "timestamp",
           "max_age_seconds": 777600
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/foodlicence",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "47 8 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/foodlicence/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Nova Scotia food permit records checked",
+          "max_age_seconds": 777600
+        }
+      ],
+      "collection_steps": [
+        "Check official data and prepare the public lookup"
       ]
     },
     {
@@ -5139,6 +5208,15 @@
           ],
           "label": "Data retrieved",
           "precision": "timestamp"
+        },
+        {
+          "url": "https://coolcode.ca/recallradar/vehicle-history/data/index.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "label": "Full vehicle history retrieved",
+          "precision": "date",
+          "max_age_seconds": 3456000
         }
       ]
     },

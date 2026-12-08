@@ -1,8 +1,8 @@
 {
   "worker": "coolcode-visitor-api",
-  "source_sha256": "bb039eae4cb3eafeef254ae5d58263354ca3465b1535499549797f0459e4e386",
-  "verified_at": "2026-12-08T18:21:55+00:00",
-  "method": "Verified the downloaded active module byte for byte against the generated Worker, the four archive IDs in the public registry and the deployment at 100% traffic.",
-  "version_id": "532ccd76-7d6d-4745-ae8a-4959e67c4b6b",
-  "previous_version_id": "f06f29f5-1f17-47e3-90fb-a847d664a985"
+  "source_sha256": "f12d066e9a49d4d4a3b62960da832b49a7b6c84de00370a6070c3a43156e86b4",
+  "verified_at": "2026-12-08T21:48:40+00:00",
+  "method": "Uploaded module content only. Downloaded active bytes match the generated Worker. Verified 100% traffic and all 391 measured IDs in the public registry.",
+  "version_id": "596610c9-5805-4743-ba25-d400a607bbbf",
+  "previous_version_id": "532ccd76-7d6d-4745-ae8a-4959e67c4b6b"
 }

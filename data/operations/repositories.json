@@ -357,6 +357,23 @@
     ]
   },
   {
+    "repo": "jsdyer/bankfamily",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "17 8 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/bankrates",
     "branch": "main",
     "workflows": [
@@ -1274,6 +1291,23 @@
     ]
   },
   {
+    "repo": "jsdyer/deviceledger",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "23 11 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/diagrambench",
     "branch": "main",
     "workflows": [],
@@ -1842,6 +1876,23 @@
     ],
     "guarded_paths": [
       ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/foodlicence",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "47 8 * * 3"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -3223,6 +3274,12 @@
   },
   {
     "repo": "jsdyer/nightfinder",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/noticegarage",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

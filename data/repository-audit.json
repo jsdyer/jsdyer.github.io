@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-08T18:21:30+00:00",
+  "checked_at": "2026-12-08T21:45:39+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 387,
+  "catalogue_tools": 391,
   "public_repositories": 396,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 378,
+  "listed_source_repositories": 382,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -420,34 +420,16 @@
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "bankfamily",
-      "status": "template",
-      "reason": "Contains the uninitialized CoolCode browser tool template.",
-      "reviewed_at": "2026-12-07"
-    },
-    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "deviceledger",
-      "status": "template",
-      "reason": "Contains the uninitialized CoolCode browser tool template.",
-      "reviewed_at": "2026-12-07"
-    },
-    {
       "repo": "donair-pizza",
       "status": "personal-or-business-site",
       "reason": "Independent recipe and fan site published at donairpizza.com.",
       "reviewed_at": "2026-11-27"
-    },
-    {
-      "repo": "foodlicence",
-      "status": "template",
-      "reason": "Contains the uninitialized CoolCode browser tool template.",
-      "reviewed_at": "2026-12-07"
     },
     {
       "repo": "funapps-ca",
@@ -490,12 +472,6 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "noticegarage",
-      "status": "template",
-      "reason": "Contains the uninitialized CoolCode browser tool template.",
-      "reviewed_at": "2026-12-07"
     },
     {
       "repo": "public-apis",
