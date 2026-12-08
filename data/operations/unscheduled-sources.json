@@ -51,6 +51,10 @@
     "status": "curated",
     "reason": "Inquiry and legal casefiles are selected, sourced and updated by editorial review."
   },
+  "doctorcompass": {
+    "status": "curated",
+    "reason": "Reviewed official care and licensing routes. Intake stays with providers."
+  },
   "donairafterdark": {
     "status": "curated",
     "reason": "The scheduled workflow flags changing restaurant pages. Prices and portions require manual review."
@@ -90,6 +94,10 @@
   "marinenames": {
     "status": "live",
     "reason": "The dated collection gives starting examples. Visitors can query the WoRMS register live."
+  },
+  "marketweekend": {
+    "status": "curated",
+    "reason": "Market schedules and holiday closures are checked against each operator before extending the calendar."
   },
   "measurebench": {
     "status": "live",
@@ -134,6 +142,10 @@
   "pwncheck-kanon": {
     "status": "live",
     "reason": "Pwned Passwords supplies a current hash range on demand. Matching runs locally."
+  },
+  "radarscenes": {
+    "status": "edition",
+    "reason": "Eight fixed 2022 radar acquisitions. Review alignment, attribution and dates before adding scenes."
   },
   "radioid": {
     "status": "curated",

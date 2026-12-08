@@ -84,10 +84,12 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | packet-detour | - | - | Saved traces and local paste |
 | parcelbench | parcelbench | - | Canada Post |
 | patchsignal | - | CVE records, FIRST EPSS | Published records |
+| petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
 | planehere | planehere | - | Community ADS-B observations |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |
 | podcastroute | podcastroute | - | Podcast Index |
+| powerreturn | - | - | Saved Hydro-Québec observations and nearby labels. Entered restoration times stay in the tab. |
 | protocol-cabinet | - | Visitor-selected HTTP sources, Google DNS | Also accepts local imports |
 | pwncheck-kanon | - | Have I Been Pwned | Private interactive use |
 | rackexpiry | - | - | Saved release history and local inventory |

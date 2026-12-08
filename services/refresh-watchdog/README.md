@@ -49,6 +49,10 @@ For details, visit [Service status](https://coolcode.ca/admin/#services) or open
 
 A sample finding contributes one error to overall report health. Reading the summary never dispatches anything or changes the execution heartbeat. A green Healthchecks ping can therefore coexist with failed lookups. This update adds no notification destination. For independent alerts see the [monitoring guide](../../docs/external-checks.md).
 
+## December 8 petition, street, merger and outage histories
+
+The registry checks Power Return hourly, Petition Pulse daily, and Licence Streets and Merger Diary weekly. The timer picks up the published registry automatically. If the GitHub App has selected access, include `powerreturn`, `petitionpulse`, `licencestreets` and `mergerdiary`. Check the next server report for access failures. No runtime upgrade is needed. Radar Scenes, Doctor Compass and Market Weekend use reviewed editions.
+
 ## December 8 licence, bank and vehicle lookups
 
 The generated targets add daily Device Ledger checks and weekly Bank Family and Food Licence checks. Notice Garage reads Recall Radar’s monthly vehicle file. Its retrieval date has a separate 40-day freshness check on the existing Recall Radar job. The VPS runtime is unchanged. If the App uses selected repositories, check access for `deviceledger`, `bankfamily` and `foodlicence` in the next server report.

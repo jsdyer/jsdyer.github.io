@@ -1394,6 +1394,12 @@
     ]
   },
   {
+    "repo": "jsdyer/doctorcompass",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/documenttrail",
     "branch": "main",
     "workflows": [
@@ -2812,6 +2818,23 @@
     ]
   },
   {
+    "repo": "jsdyer/licencestreets",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "37 10 * * 6"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/lightkeeper",
     "branch": "main",
     "workflows": [
@@ -3031,6 +3054,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/marketweekend",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/masspeaks",
     "branch": "main",
     "workflows": [
@@ -3079,6 +3108,23 @@
     ],
     "guarded_paths": [
       ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/mergerdiary",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "23 12 * * 4"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -3626,6 +3672,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/petitionpulse",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "19 9 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/petnamewaves",
     "branch": "main",
     "workflows": [
@@ -3845,6 +3908,23 @@
     ]
   },
   {
+    "repo": "jsdyer/powerreturn",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "43 * * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/prairiegrain",
     "branch": "main",
     "workflows": [
@@ -4003,6 +4083,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/radarscenes",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/radarscope",

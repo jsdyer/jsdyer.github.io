@@ -3720,6 +3720,29 @@
       ]
     },
     {
+      "repo": "jsdyer/licencestreets",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "37 10 * * 6"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/licencestreets/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Vancouver licence rows by street and year checked",
+          "max_age_seconds": 792000
+        }
+      ],
+      "collection_steps": [
+        "Refresh official records"
+      ]
+    },
+    {
       "repo": "jsdyer/lightkeeper",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -4011,6 +4034,29 @@
           "label": "Published source snapshot checked",
           "max_age_seconds": 4147200
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/mergerdiary",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 12 * * 4"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/mergerdiary/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Competition Bureau review records checked",
+          "max_age_seconds": 792000
+        }
+      ],
+      "collection_steps": [
+        "Refresh official records"
       ]
     },
     {
@@ -4615,6 +4661,29 @@
       ]
     },
     {
+      "repo": "jsdyer/petitionpulse",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "19 9 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/petitionpulse/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Tracked House petition totals and regional counts checked",
+          "max_age_seconds": 172800
+        }
+      ],
+      "collection_steps": [
+        "Refresh official records"
+      ]
+    },
+    {
       "repo": "jsdyer/petnamewaves",
       "branch": "main",
       "workflow": "pages.yml",
@@ -4861,6 +4930,29 @@
           "label": "Data retrieved",
           "precision": "date"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/powerreturn",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "43 * * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/powerreturn/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Sampled Québec outage estimates · non-commercial reuse checked",
+          "max_age_seconds": 18000
+        }
+      ],
+      "collection_steps": [
+        "Refresh official records"
       ]
     },
     {

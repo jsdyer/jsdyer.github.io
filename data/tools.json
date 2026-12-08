@@ -25798,7 +25798,13 @@
       "employment",
       "beforeyou",
       "organizationfile",
-      "recordchanges"
+      "recordchanges",
+      "petitions",
+      "radar",
+      "mergers",
+      "electricity",
+      "outages",
+      "storefronts"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -25823,8 +25829,8 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-08 21:34 UTC",
-          "count": 56
+          "value": "2026-12-08 22:34 UTC",
+          "count": 61
         }
       ]
     },
@@ -25836,7 +25842,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Langley air calendar, compare Vancouver pool admission or follow federal hiring. Before you links one company name to four public searches. Monthly discoveries has a free RSS feed."
+      "note": "Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
     }
   },
   {
@@ -26173,5 +26179,356 @@
     },
     "task_label": "Compare recalls across vehicles and model years",
     "sync_manifest": true
+  },
+  {
+    "id": "petitionpulse",
+    "title": "Petition Pulse",
+    "description": "Follow selected House of Commons e-petitions from opening day to a government response. Compare signature counts across saved checks and provinces.",
+    "category": "disclosures",
+    "tags": [
+      "petitions",
+      "signatures",
+      "parliament",
+      "deadlines",
+      "responses",
+      "MPs"
+    ],
+    "icon": "scroll-text",
+    "url": "/petitionpulse/",
+    "source": "https://github.com/jsdyer/petitionpulse",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "House of Commons petition details are checked daily for the watchlist.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/petitionpulse/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "label": "Source check",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "petitions"
+          },
+          "value": "2026-12-08 22:27 UTC",
+          "count": 17
+        }
+      ]
+    },
+    "readme": {
+      "note": "Try e-7000 to follow a petition through presentation and a government response. Select a more recent petition to watch its validated total grow across successful captures."
+    },
+    "task_label": "Track Canadian petition signatures and deadlines",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Tracked House petition totals and regional counts",
+      "file": "data/index.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "radarscenes",
+    "title": "Radar Scenes",
+    "description": "Slide between two Sentinel-1 radar passes over the Red River south of Winnipeg. Follow the changing river corridor from April into July 2022.",
+    "category": "explorers",
+    "tags": [
+      "Manitoba",
+      "Red",
+      "River",
+      "flood",
+      "satellite",
+      "SAR",
+      "imagery",
+      "Earth",
+      "observation",
+      "Copernicus"
+    ],
+    "icon": "satellite",
+    "url": "/radarscenes/",
+    "source": "https://github.com/jsdyer/radarscenes",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Eight terrain-corrected Sentinel-1 acquisitions share an extent, orbit and brightness scale."
+    },
+    "readme": {
+      "note": "Compare April 3 with May 9 near Morris. Move the divider, then tap the same point to compare returns. Open the dated GeoTIFFs to inspect the underlying values."
+    },
+    "task_label": "Compare Red River flood satellite images from 2022",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Red River Sentinel-1 scene dates and radar returns",
+      "file": "data/index.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "doctorcompass",
+    "title": "Doctor Compass",
+    "description": "Choose a province or territory to find the official route to primary care. Check a physician separately with the regulator that covers the practice.",
+    "category": "places",
+    "tags": [
+      "doctor",
+      "family",
+      "physician",
+      "registration",
+      "licences",
+      "primary",
+      "care",
+      "waitlist",
+      "nurse",
+      "practitioner"
+    ],
+    "icon": "hand-heart",
+    "url": "/doctorcompass/",
+    "source": "https://github.com/jsdyer/doctorcompass",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Reviewed provincial and territorial links open official care services and professional registers.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/doctorcompass/config.json",
+          "path": [
+            "reviewed"
+          ],
+          "label": "Guide reviewed",
+          "count_at": {
+            "path": [
+              "regions"
+            ],
+            "measure": "length",
+            "unit": "regions"
+          },
+          "value": "2026-12-08",
+          "count": 13
+        }
+      ]
+    },
+    "readme": {
+      "note": "Compare BC and Nova Scotia. Open the matching service for each, then switch to verification to find the physician register or licensing contact. Availability must be confirmed with the practice."
+    },
+    "task_label": "Find a family doctor and check physician registration",
+    "sync_manifest": true
+  },
+  {
+    "id": "marketweekend",
+    "title": "Market Weekend",
+    "description": "Pick a date to see published farmers’ market hours in Vancouver, Ottawa and Halifax. Check closures and save a visit to your calendar.",
+    "category": "places",
+    "tags": [
+      "farmers",
+      "markets",
+      "local",
+      "food",
+      "weekends",
+      "produce",
+      "holidays",
+      "Vancouver",
+      "Halifax",
+      "Ottawa"
+    ],
+    "icon": "shopping-basket",
+    "url": "/marketweekend/",
+    "source": "https://github.com/jsdyer/marketweekend",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Market operators publish seasonal dates, regular hours and holiday closures.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/marketweekend/config.json",
+          "path": [
+            "reviewed"
+          ],
+          "label": "Guide reviewed",
+          "count_at": {
+            "path": [
+              "markets"
+            ],
+            "measure": "length",
+            "unit": "markets"
+          },
+          "value": "2026-12-08",
+          "count": 5
+        }
+      ]
+    },
+    "readme": {
+      "note": "Try December 26, 2026. Riley Park lists a holiday closure. Select the next published date or save a planned visit with the operator link."
+    },
+    "task_label": "Find farmers’ market dates and holiday closures",
+    "sync_manifest": true
+  },
+  {
+    "id": "licencestreets",
+    "title": "Licence Streets",
+    "description": "Choose a Vancouver street and compare two licence years, one address at a time. Follow a storefront through the city’s annual records.",
+    "category": "places",
+    "tags": [
+      "Vancouver",
+      "street",
+      "business",
+      "licence",
+      "history",
+      "shops",
+      "storefronts",
+      "addresses",
+      "openings"
+    ],
+    "icon": "building-2",
+    "url": "/licencestreets/",
+    "source": "https://github.com/jsdyer/licencestreets",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "City of Vancouver business licence files cover three overlapping publication periods.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/licencestreets/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "label": "Source check",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "licence rows"
+          },
+          "value": "2026-12-08 22:33 UTC",
+          "count": 1031037
+        }
+      ]
+    },
+    "readme": {
+      "note": "Try Main Street in 1998 and 2025. Open an address history to see the intervening licence rows. A missing name can reflect a move or a revised licence."
+    },
+    "task_label": "Explore Vancouver business licence history by street",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Vancouver licence rows by street and year",
+      "file": "data/annual.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "mergerdiary",
+    "title": "Merger Diary",
+    "description": "Search the Competition Bureau’s current and archived merger tables. Follow the parties, the review dates and the recorded outcome.",
+    "category": "disclosures",
+    "tags": [
+      "mergers",
+      "acquisitions",
+      "competition",
+      "bureau",
+      "reviews",
+      "companies",
+      "remedies",
+      "transactions",
+      "NAICS"
+    ],
+    "icon": "workflow",
+    "url": "/mergerdiary/",
+    "source": "https://github.com/jsdyer/mergerdiary",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Competition Bureau review tables are checked weekly. Older records give the conclusion month.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/mergerdiary/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "label": "Source check",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "review rows"
+          },
+          "value": "2026-12-08 22:33 UTC",
+          "count": 2607
+        }
+      ]
+    },
+    "readme": {
+      "note": "Search Rogers, then filter to consent agreements or a particular year. A concluded review describes the Bureau’s action. Verify completion of the transaction separately."
+    },
+    "task_label": "Search Canadian merger reviews and outcomes",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Competition Bureau review records",
+      "file": "data/index.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "powerreturn",
+    "title": "Power Return",
+    "description": "Follow sampled Hydro-Québec estimates as they change. Enter a confirmed return time to see how early or late each forecast was.",
+    "category": "explorers",
+    "tags": [
+      "electricity",
+      "outage",
+      "power",
+      "restoration",
+      "forecasts",
+      "estimates",
+      "Hydro",
+      "Québec",
+      "utility",
+      "history"
+    ],
+    "icon": "activity",
+    "url": "/powerreturn/",
+    "source": "https://github.com/jsdyer/powerreturn",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Hourly checks sample Hydro-Québec outage estimates. You supply the actual return time locally.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/powerreturn/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "label": "Source check",
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "matched outages in the latest sample"
+          },
+          "value": "2026-12-08 22:30 UTC",
+          "count": 68
+        }
+      ]
+    },
+    "readme": {
+      "note": "Pick an outage and compare each saved estimate with a return time you know. A missing marker is inconclusive. The separate calculator handles any utility and explicit time-zone offsets."
+    },
+    "task_label": "Compare power restoration estimates with actual return times",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Sampled Québec outage estimates · non-commercial reuse",
+      "file": "data/index.json",
+      "format": "JSON"
+    }
   }
 ]
