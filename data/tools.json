@@ -18339,7 +18339,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised."
+      "note": "Pick an illustrated pair or choose Keep to compare beside a product. Search again, then choose Compare both. See which maker identifies Canadian wheat, where Nestlé makes Coffee Crisp and how Kicking Horse describes its beans and its connection to Lavazza. Filter by ingredients, manufacturing or ownership. Try the label quiz or build a printable gift list. Each product record links to its evidence. Search the CFIA meat-establishment number on a package, such as 051, to find the listed operator and city. The number identifies a facility and does not by itself establish where an animal was raised. Browse local grocery shelves for all provinces and territories, or explore honey across Canada. The regional pages distinguish product-specific origin evidence from general local-food directories and link to buying guides where available."
     },
     "use_cases": [
       {
@@ -18365,6 +18365,14 @@
       {
         "path": "records/kick-ass-coffee/",
         "title": "Where does Kicking Horse get the beans for its Kick Ass coffee?"
+      },
+      {
+        "path": "records/local-shelves/",
+        "title": "Discover local food from every Canadian province and territory"
+      },
+      {
+        "path": "records/local-shelves/honey/",
+        "title": "Explore Canadian honey by province and territory"
       }
     ]
   },
