@@ -4,7 +4,7 @@ import json
 import re
 from string import Template
 import unicodedata
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
 
@@ -33,6 +33,20 @@ def related_links(record):
     return '<p class="related"><span>On CoolCode</span> ' + ' <span aria-hidden="true">·</span> '.join(anchors) + '</p>'
 
 
+def check_tools(entry, tool_paths):
+    """Every listing needs its own reviewed route, even with JavaScript off."""
+    seen = set()
+    for link in entry.get('related', []):
+        url = link['url']
+        path = unquote(urlsplit(url).path)
+        if (not any(path == root or path.startswith(root.rstrip('/') + '/') for root in tool_paths)
+                or '..' in path.split('/') or '\\' in path or url in seen):
+            raise ValueError(f"Unknown or duplicate directory tool on {entry['name']}: {url}")
+        seen.add(url)
+    if not seen:
+        raise ValueError(f"Choose a related CoolCode tool for {entry['name']}")
+
+
 def render_entry(entry, anchor):
     name = escape(entry['name'])
     url = entry['url']
@@ -50,6 +64,8 @@ def render_entry(entry, anchor):
 def write_community_directory(stage, root):
     data = json.loads((root / 'data/community-directory.json').read_text(encoding='utf-8'))
     categories, entries = data['categories'], data['entries']
+    tools = json.loads((root / 'data/tools.json').read_text(encoding='utf-8'))
+    tool_paths = {urlsplit(t['url']).path for t in tools if t['url'].startswith('/')}
     sections = {category['id']: [] for category in categories}
     if not entries or not sections or len(sections) != len(categories):
         raise ValueError('The directory requires resources and distinct subjects')
@@ -68,6 +84,7 @@ def write_community_directory(stage, root):
             raise ValueError(f"Invalid or duplicate directory resource: {entry['name']}")
         anchors.add(anchor)
         urls.add(entry['url'])
+        check_tools(entry, tool_paths)
         sections[entry['category']].append(render_entry(entry, anchor))
     navigation, groups = [], []
     for category in categories:

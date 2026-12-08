@@ -13,6 +13,9 @@ def check_community_directory(browser, url):
             field.wait_for()
             visible = page.locator('.resource:visible')
             total = visible.count()
+            assert page.locator('.resource:has(.related a)').count() == total
+            field.fill('Anycast Compass')
+            assert visible.locator('a[href="/anycastcompass/resolvers/"]').count() == 1
             for button in page.locator('.directory-ideas button').all():
                 button.click()
                 assert button.get_attribute('aria-pressed') == 'true'
@@ -39,6 +42,7 @@ def check_community_directory(browser, url):
     try:
         page.goto(base)
         assert page.locator('.resource:visible').count() == total
+        assert page.locator('.resource:has(.related a:visible)').count() == total
         assert page.locator('#directory-search').is_hidden()
     finally:
         page.close()

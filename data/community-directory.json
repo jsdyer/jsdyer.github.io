@@ -283,35 +283,81 @@
       "category": "access",
       "name": "BC Freedom of Information and Privacy Association (BC FIPA)",
       "url": "https://fipa.bc.ca/get-help/",
-      "description": "Find freedom-of-information (FOI) request guides for B.C. and federal records, including what to do if access is refused."
+      "description": "Find freedom-of-information (FOI) request guides for B.C. and federal records, including what to do if access is refused.",
+      "related": [
+        {
+          "label": "ATIP Records Explorer",
+          "url": "/atip/"
+        },
+        {
+          "label": "ATIP Decision Lens",
+          "url": "/atipdecisions/"
+        }
+      ]
     },
     {
       "id": "canlii",
       "category": "access",
       "name": "Canadian Legal Information Institute (CanLII)",
       "url": "https://www.canlii.org/en/",
-      "description": "Search Canadian court and tribunal decisions, statutes and regulations by jurisdiction or citation."
+      "description": "Search Canadian court and tribunal decisions, statutes and regulations by jurisdiction or citation.",
+      "related": [
+        {
+          "label": "Law Delta",
+          "url": "/lawdelta/"
+        },
+        {
+          "label": "PIPEDA Findings",
+          "url": "/pipeda-findings/"
+        }
+      ]
     },
     {
       "id": "centre-for-free-expression",
       "category": "access",
       "name": "Centre for Free Expression",
       "url": "https://cfe.torontomu.ca/initiatives/improving-access-information",
-      "description": "Find research and recommendations on how Canada’s access-to-information systems work and where they fall short."
+      "description": "Find research and recommendations on how Canada’s access-to-information systems work and where they fall short.",
+      "related": [
+        {
+          "label": "ATIP Metrics",
+          "url": "/atipmetrics/"
+        },
+        {
+          "label": "ATIP Decision Lens",
+          "url": "/atipdecisions/"
+        }
+      ]
     },
     {
       "id": "democracy-watch",
       "category": "access",
       "name": "Democracy Watch",
       "url": "https://democracywatch.ca/campaigns/",
-      "description": "Follow Canadian campaigns on lobbying, government ethics, political financing and public accountability."
+      "description": "Follow Canadian campaigns on lobbying, government ethics, political financing and public accountability.",
+      "related": [
+        {
+          "label": "Lobby Trail",
+          "url": "/lobbytrail/"
+        },
+        {
+          "label": "Disclosure Atlas",
+          "url": "/disclosureatlas/"
+        }
+      ]
     },
     {
       "id": "first-nations-information-governance-centre",
       "category": "access",
       "name": "First Nations Information Governance Centre",
       "url": "https://fnigc.ca/ocap-training/",
-      "description": "Learn how the First Nations principles of OCAP® address ownership, control, access and possession of First Nations data."
+      "description": "Learn how the First Nations principles of OCAP® address ownership, control, access and possession of First Nations data.",
+      "related": [
+        {
+          "label": "Government Memory Map for federal record descriptions",
+          "url": "/governmentmemory/"
+        }
+      ]
     },
     {
       "id": "federal-ati-summaries",
@@ -344,91 +390,221 @@
       "category": "access",
       "name": "Office of the Information and Privacy Commissioner for British Columbia",
       "url": "https://www.oipc.bc.ca/advanced-search/",
-      "description": "Search orders, investigation reports and guidance on access and privacy in British Columbia."
+      "description": "Search orders, investigation reports and guidance on access and privacy in British Columbia.",
+      "related": [
+        {
+          "label": "Law Delta",
+          "url": "/lawdelta/"
+        },
+        {
+          "label": "ATIP Decision Lens",
+          "url": "/atipdecisions/"
+        }
+      ]
     },
     {
       "id": "nova-scotia-information-privacy",
       "category": "access",
       "name": "Office of the Information and Privacy Commissioner for Nova Scotia",
       "url": "https://oipc.novascotia.ca/node/6",
-      "description": "Check which provincial and municipal bodies hold records, how to request them and how to ask for a review of the response."
+      "description": "Check which provincial and municipal bodies hold records, how to request them and how to ask for a review of the response.",
+      "related": [
+        {
+          "label": "Government Memory Map",
+          "url": "/governmentmemory/"
+        },
+        {
+          "label": "ATIP Records Explorer",
+          "url": "/atip/"
+        }
+      ]
     },
     {
       "id": "oic-decisions",
       "category": "access",
       "name": "Office of the Information Commissioner of Canada",
       "url": "https://www.oic-ci.gc.ca/en/decisions",
-      "description": "Search published decisions on federal access complaints to see how the Commissioner assessed a refusal, delay or exemption."
+      "description": "Search published decisions on federal access complaints to see how the Commissioner assessed a refusal, delay or exemption.",
+      "related": [
+        {
+          "label": "ATIP Decision Lens",
+          "url": "/atipdecisions/"
+        },
+        {
+          "label": "ATIP Metrics",
+          "url": "/atipmetrics/"
+        }
+      ]
     },
     {
       "id": "openparliament",
       "category": "access",
       "name": "openparliament.ca",
       "url": "https://openparliament.ca/",
-      "description": "Look up MPs, debates, bills and recorded votes in Canada’s House of Commons."
+      "description": "Look up MPs, debates, bills and recorded votes in Canada’s House of Commons.",
+      "related": [
+        {
+          "label": "Vote Record",
+          "url": "/voterecord/"
+        },
+        {
+          "label": "Bill Clock",
+          "url": "/billclock/"
+        }
+      ]
     },
     {
       "id": "public-interest-advocacy-centre",
       "category": "access",
       "name": "Public Interest Advocacy Centre",
       "url": "https://www.piac.ca/",
-      "description": "Read consumer advocacy research and regulatory submissions on telecommunications and other public services."
+      "description": "Read consumer advocacy research and regulatory submissions on telecommunications and other public services.",
+      "related": [
+        {
+          "label": "CCTS Ledger",
+          "url": "/ccts-ledger/"
+        },
+        {
+          "label": "CRTC File",
+          "url": "/crtcfile/"
+        }
+      ]
     },
     {
       "id": "open-data-society",
       "category": "civic-tech",
       "name": "Canadian Open Data Society",
       "url": "https://directory.opendatasociety.ca/",
-      "description": "Use the society’s bilingual directory to discover Canadian open-data publishers and communities, or suggest a resource for inclusion."
+      "description": "Use the society’s bilingual directory to discover Canadian open-data publishers and communities, or suggest a resource for inclusion.",
+      "related": [
+        {
+          "label": "The Government Dataset Explorer",
+          "url": "/datasetexplorer/"
+        },
+        {
+          "label": "Dataset Diff",
+          "url": "/datasetdiff/"
+        }
+      ]
     },
     {
       "id": "civic-tech-toronto",
       "category": "civic-tech",
       "name": "Civic Tech Toronto",
       "url": "https://civictech.ca/events/",
-      "description": "Find Toronto hacknights where residents, public servants and developers work on civic projects."
+      "description": "Find Toronto hacknights where residents, public servants and developers work on civic projects.",
+      "related": [
+        {
+          "label": "Toronto Fire Plates",
+          "url": "/torontofireplates/"
+        },
+        {
+          "label": "Building Report",
+          "url": "/buildingreport/"
+        }
+      ]
     },
     {
       "id": "civic-tech-vancouver",
       "category": "civic-tech",
       "name": "Civic Tech Vancouver",
       "url": "https://github.com/CivicTechVancouver",
-      "description": "Explore this Vancouver community’s public projects on civic issues, design and technology."
+      "description": "Explore this Vancouver community’s public projects on civic issues, design and technology.",
+      "related": [
+        {
+          "label": "Bike Counts",
+          "url": "/bikecounts/"
+        },
+        {
+          "label": "Sightlines",
+          "url": "/sightlines/"
+        }
+      ]
     },
     {
       "id": "canada-open-government",
       "category": "civic-tech",
       "name": "Government of Canada Open Government Portal",
       "url": "https://search.open.canada.ca/opendata/",
-      "description": "Search federal datasets and publications across departments and open the original files listed by each publisher."
+      "description": "Search federal datasets and publications across departments and open the original files listed by each publisher.",
+      "related": [
+        {
+          "label": "The Government Dataset Explorer",
+          "url": "/datasetexplorer/"
+        },
+        {
+          "label": "Government Data Gap Detector",
+          "url": "/govdatagaps/"
+        }
+      ]
     },
     {
       "id": "new-brunswick-data-collective",
       "category": "civic-tech",
       "name": "New Brunswick Data Collective",
       "url": "https://www.nbdata.ca/opendata",
-      "description": "Find provincial, municipal and federal data sources for New Brunswick through a community-maintained list."
+      "description": "Find provincial, municipal and federal data sources for New Brunswick through a community-maintained list.",
+      "related": [
+        {
+          "label": "Census Lens",
+          "url": "/census-lens/"
+        },
+        {
+          "label": "Fuel Window",
+          "url": "/fuelwindow/"
+        }
+      ]
     },
     {
       "id": "open-north",
       "category": "civic-tech",
       "name": "Open North",
       "url": "https://opennorth.ca/resources/",
-      "description": "Find Canadian research and practical guides on municipal open data, data governance and public participation."
+      "description": "Find Canadian research and practical guides on municipal open data, data governance and public participation.",
+      "related": [
+        {
+          "label": "Municipal Ballot",
+          "url": "/municipalballot/"
+        },
+        {
+          "label": "Dataset Diff",
+          "url": "/datasetdiff/"
+        }
+      ]
     },
     {
       "id": "open-north-represent",
       "category": "civic-tech",
       "name": "Open North — Represent",
       "url": "https://represent.opennorth.ca/",
-      "description": "Find elected representatives by address or postal code, download district boundaries or use the same data in an application."
+      "description": "Find elected representatives by address or postal code, download district boundaries or use the same data in an application.",
+      "related": [
+        {
+          "label": "Civic Lookup",
+          "url": "/civiclookup/"
+        },
+        {
+          "label": "Vote Record",
+          "url": "/voterecord/"
+        }
+      ]
     },
     {
       "id": "statistics-canada",
       "category": "civic-tech",
       "name": "Statistics Canada",
       "url": "https://www150.statcan.gc.ca/n1/en/type/data",
-      "description": "Browse statistical tables by subject and geography, then open a table to choose indicators and download the underlying numbers."
+      "description": "Browse statistical tables by subject and geography, then open a table to choose indicators and download the underlying numbers.",
+      "related": [
+        {
+          "label": "Data Drawer",
+          "url": "/datadrawer/"
+        },
+        {
+          "label": "Release Receipt",
+          "url": "/releasereceipt/"
+        }
+      ]
     },
     {
       "id": "alberta-water-wells",
@@ -448,63 +624,157 @@
       "category": "regional-data",
       "name": "BC Data Catalogue",
       "url": "https://catalogue.data.gov.bc.ca/",
-      "description": "Look up provincial datasets by topic or publisher, then follow the record to its licence, web service or download."
+      "description": "Look up provincial datasets by topic or publisher, then follow the record to its licence, web service or download.",
+      "related": [
+        {
+          "label": "BC Place Names Explorer",
+          "url": "/bcplacenames/"
+        },
+        {
+          "label": "Well Layers",
+          "url": "/welllayers/"
+        }
+      ]
     },
     {
       "id": "vancouver-open-data",
       "category": "regional-data",
       "name": "City of Vancouver Open Data Portal",
       "url": "https://opendata.vancouver.ca/pages/home/",
-      "description": "Browse Vancouver municipal datasets as maps or tables and download records for your own analysis."
+      "description": "Browse Vancouver municipal datasets as maps or tables and download records for your own analysis.",
+      "related": [
+        {
+          "label": "Data Drawer · Vancouver business licences",
+          "url": "/datadrawer/?drawer=licences&id=city%7CIssued#explore"
+        },
+        {
+          "label": "Building Report",
+          "url": "/buildingreport/"
+        },
+        {
+          "label": "Rental Desk · Look up a rental building",
+          "url": "/rentaldesk/#building"
+        }
+      ]
     },
     {
       "id": "creative-bc",
       "category": "regional-data",
       "name": "Creative BC — BC Film Commission",
       "url": "https://creativebc.com/bc-film-commission/in-production/",
-      "description": "Find film and television projects listed as in production in British Columbia."
+      "description": "Find film and television projects listed as in production in British Columbia.",
+      "related": [
+        {
+          "label": "Screen Places",
+          "url": "/screenplaces/"
+        },
+        {
+          "label": "Screen Radar",
+          "url": "/screenradar/"
+        }
+      ]
     },
     {
       "id": "engage-nova-scotia",
       "category": "regional-data",
       "name": "Engage Nova Scotia",
       "url": "https://www.engagenovascotia.ca/wellbeing-mapping-tool",
-      "description": "Map regional responses to the 2019 Nova Scotia Quality of Life Survey and compare how residents described wellbeing in different places."
+      "description": "Map regional responses to the 2019 Nova Scotia Quality of Life Survey and compare how residents described wellbeing in different places.",
+      "related": [
+        {
+          "label": "Census Lens",
+          "url": "/census-lens/"
+        },
+        {
+          "label": "Data Drawer · Nova Scotia trends",
+          "url": "/datadrawer/?drawer=ns#explore"
+        }
+      ]
     },
     {
       "id": "halifax-open-data",
       "category": "regional-data",
       "name": "Halifax Data, Mapping and Analytics Hub",
       "url": "https://data-hrm.hub.arcgis.com/datasets",
-      "description": "Find and map municipal datasets for Halifax Regional Municipality, from streets and boundaries to community facilities."
+      "description": "Find and map municipal datasets for Halifax Regional Municipality, from streets and boundaries to community facilities.",
+      "related": [
+        {
+          "label": "Lake Profiles",
+          "url": "/lakeprofiles/"
+        },
+        {
+          "label": "Halifax Time Lens",
+          "url": "/halifaxtimelens/"
+        }
+      ]
     },
     {
       "id": "nwt-community-data",
       "category": "regional-data",
       "name": "Northwest Territories Bureau of Statistics",
       "url": "https://www.statsnwt.ca/en/Community_Data",
-      "description": "Compare NWT communities in a downloadable statistical summary or open a community’s poster from the territorial survey."
+      "description": "Compare NWT communities in a downloadable statistical summary or open a community’s poster from the territorial survey.",
+      "related": [
+        {
+          "label": "Census Lens",
+          "url": "/census-lens/"
+        },
+        {
+          "label": "Data Drawer · Population trends",
+          "url": "/datadrawer/?drawer=pop#explore"
+        }
+      ]
     },
     {
       "id": "nova-scotia-open-data",
       "category": "regional-data",
       "name": "Nova Scotia Open Data",
       "url": "https://data.novascotia.ca/",
-      "description": "Browse provincial data on Nova Scotia communities, health, transport and the environment and open the underlying tables."
+      "description": "Browse provincial data on Nova Scotia communities, health, transport and the environment and open the underlying tables.",
+      "related": [
+        {
+          "label": "Inspection Trail",
+          "url": "/inspectiontrail/"
+        },
+        {
+          "label": "Coal Below",
+          "url": "/coalbelow/"
+        }
+      ]
     },
     {
       "id": "open-data-new-brunswick",
       "category": "regional-data",
       "name": "Open Data New Brunswick",
       "url": "https://gnb.socrata.com/",
-      "description": "Search provincial datasets and download New Brunswick government records for local research."
+      "description": "Search provincial datasets and download New Brunswick government records for local research.",
+      "related": [
+        {
+          "label": "Road Pulse",
+          "url": "/roadpulse/"
+        },
+        {
+          "label": "Fuel Window",
+          "url": "/fuelwindow/"
+        }
+      ]
     },
     {
       "id": "langley-open-data",
       "category": "regional-data",
       "name": "Township of Langley Open Data",
       "url": "https://data-tol.opendata.arcgis.com/",
-      "description": "Find Township datasets and maps for exploring Langley properties, infrastructure and local geography."
+      "description": "Find Township datasets and maps for exploring Langley properties, infrastructure and local geography.",
+      "related": [
+        {
+          "label": "Langley Changes",
+          "url": "/langleychanges/"
+        },
+        {
+          "label": "Municipal Ballot",
+          "url": "/municipalballot/"
+        }
+      ]
     },
     {
       "id": "langley-development",
@@ -524,42 +794,102 @@
       "category": "maps-archives",
       "name": "Artefacts Canada",
       "url": "https://www.canada.ca/en/services/culture/history-heritage/museology-conservation/research-tools.html",
-      "description": "Use the federal heritage research index to find Artefacts Canada, museum collection records and other research tools."
+      "description": "Use the federal heritage research index to find Artefacts Canada, museum collection records and other research tools.",
+      "related": [
+        {
+          "label": "Museum Atlas",
+          "url": "/museumatlas/"
+        },
+        {
+          "label": "Signal Relics",
+          "url": "/signalrelics/"
+        }
+      ]
     },
     {
       "id": "bc-geographical-names",
       "category": "maps-archives",
       "name": "BC Geographical Names",
       "url": "https://apps.gov.bc.ca/pub/bcgnws/web/",
-      "description": "Look up official B.C. place names and read the histories recorded for individual features."
+      "description": "Look up official B.C. place names and read the histories recorded for individual features.",
+      "related": [
+        {
+          "label": "BC Place Names Explorer",
+          "url": "/bcplacenames/"
+        },
+        {
+          "label": "Names That Time Forgot",
+          "url": "/namesforget/"
+        }
+      ]
     },
     {
       "id": "banq-advitam",
       "category": "maps-archives",
       "name": "Bibliothèque et Archives nationales du Québec — Advitam",
       "url": "https://advitam.banq.qc.ca/",
-      "description": "Search archival holdings across Québec’s BAnQ centres and identify the collection that holds a record."
+      "description": "Search archival holdings across Québec’s BAnQ centres and identify the collection that holds a record.",
+      "related": [
+        {
+          "label": "Address Chronicle",
+          "url": "/addresschronicle/"
+        },
+        {
+          "label": "Town Heritage",
+          "url": "/townheritage/"
+        }
+      ]
     },
     {
       "id": "canadiana",
       "category": "maps-archives",
       "name": "Canadiana",
       "url": "https://www.canadiana.ca/",
-      "description": "Search digitized early Canadian books, periodicals and government publications by title, creator or subject."
+      "description": "Search digitized early Canadian books, periodicals and government publications by title, creator or subject.",
+      "related": [
+        {
+          "label": "Book Graveyard",
+          "url": "/bookgraveyard/"
+        },
+        {
+          "label": "Postmark Places · 1874 postal directory",
+          "url": "/postmarkplaces/postal-directory-1874/"
+        }
+      ]
     },
     {
       "id": "city-of-vancouver-archives",
       "category": "maps-archives",
       "name": "City of Vancouver Archives",
       "url": "https://vancouver.ca/your-government/city-of-vancouver-archives.aspx",
-      "description": "Search Vancouver civic and community records, maps and photographs."
+      "description": "Search Vancouver civic and community records, maps and photographs.",
+      "related": [
+        {
+          "label": "Address Chronicle",
+          "url": "/addresschronicle/"
+        },
+        {
+          "label": "Sightlines",
+          "url": "/sightlines/"
+        }
+      ]
     },
     {
       "id": "dalhousie-gis",
       "category": "maps-archives",
       "name": "Dalhousie Libraries GIS Centre",
       "url": "https://libraries.dal.ca/hours-locations/gis-centre.html",
-      "description": "Find geospatial data sources, mapping help and GIS resources through Dalhousie’s library in Halifax."
+      "description": "Find geospatial data sources, mapping help and GIS resources through Dalhousie’s library in Halifax.",
+      "related": [
+        {
+          "label": "Lake Profiles",
+          "url": "/lakeprofiles/"
+        },
+        {
+          "label": "Halifax Time Lens",
+          "url": "/halifaxtimelens/"
+        }
+      ]
     },
     {
       "id": "halifax-municipal-archives",
@@ -571,6 +901,10 @@
         {
           "label": "Halifax Time Lens",
           "url": "/halifaxtimelens/"
+        },
+        {
+          "label": "Address Chronicle",
+          "url": "/addresschronicle/"
         }
       ]
     },
@@ -579,14 +913,34 @@
       "category": "maps-archives",
       "name": "Halifax Public Libraries — Local & Family History",
       "url": "https://www.halifaxpubliclibraries.ca/local-and-family-history/",
-      "description": "Find local newspapers, city directories, family-history resources and help researching Halifax."
+      "description": "Find local newspapers, city directories, family-history resources and help researching Halifax.",
+      "related": [
+        {
+          "label": "Address Chronicle",
+          "url": "/addresschronicle/"
+        },
+        {
+          "label": "Halifax Time Lens",
+          "url": "/halifaxtimelens/"
+        }
+      ]
     },
     {
       "id": "ingenium",
       "category": "maps-archives",
       "name": "Ingenium Collection",
       "url": "https://collections.ingenium.ca/en/",
-      "description": "Search objects and archival records from Canada’s science and technology museums and follow each record to its collection context."
+      "description": "Search objects and archival records from Canada’s science and technology museums and follow each record to its collection context.",
+      "related": [
+        {
+          "label": "Signal Relics",
+          "url": "/signalrelics/"
+        },
+        {
+          "label": "Museum Atlas",
+          "url": "/museumatlas/"
+        }
+      ]
     },
     {
       "id": "library-of-congress-chronicling-america",
@@ -606,175 +960,421 @@
       "category": "maps-archives",
       "name": "National Centre for Truth and Reconciliation Archives",
       "url": "https://nctr.ca/archives-and-collections/",
-      "description": "Search public archival descriptions about residential schools or find guidance for Survivors, families and community researchers seeking records."
+      "description": "Search public archival descriptions about residential schools or find guidance for Survivors, families and community researchers seeking records.",
+      "related": [
+        {
+          "label": "Government Memory Map for federal records",
+          "url": "/governmentmemory/"
+        },
+        {
+          "label": "ATIP Records Explorer",
+          "url": "/atip/"
+        }
+      ]
     },
     {
       "id": "nova-scotia-archives",
       "category": "maps-archives",
       "name": "Nova Scotia Archives",
       "url": "https://archives.novascotia.ca/research-holdings/",
-      "description": "Search descriptions and research guides for Nova Scotia government, business and community records."
+      "description": "Search descriptions and research guides for Nova Scotia government, business and community records.",
+      "related": [
+        {
+          "label": "Halifax Time Lens",
+          "url": "/halifaxtimelens/"
+        },
+        {
+          "label": "Address Chronicle",
+          "url": "/addresschronicle/"
+        }
+      ]
     },
     {
       "id": "peels-prairie-provinces",
       "category": "maps-archives",
       "name": "Peel’s Prairie Provinces",
       "url": "https://archive.org/details/peel/",
-      "description": "Browse historical newspapers, maps, books and postcards from western Canada in the University of Alberta Library’s digital collection."
+      "description": "Browse historical newspapers, maps, books and postcards from western Canada in the University of Alberta Library’s digital collection.",
+      "related": [
+        {
+          "label": "Headline Vault",
+          "url": "/headlinevault/"
+        },
+        {
+          "label": "Postmark Places · 1874 postal directory",
+          "url": "/postmarkplaces/postal-directory-1874/"
+        }
+      ]
     },
     {
       "id": "salishan-place",
       "category": "maps-archives",
       "name": "salishan Place by the River",
       "url": "https://collections.tol.ca/museum/Portal/default.aspx",
-      "description": "Search the Township of Langley’s photographs, oral history recordings and museum objects for a person, place or event."
+      "description": "Search the Township of Langley’s photographs, oral history recordings and museum objects for a person, place or event.",
+      "related": [
+        {
+          "label": "Postmark Places · Two offices named Langley Prairie",
+          "url": "/postmarkplaces/records/names/langley-prairie/"
+        },
+        {
+          "label": "Schoolhouse Ledger",
+          "url": "/schoolhouseledger/"
+        }
+      ]
     },
     {
       "id": "sfu-library-geospatial",
       "category": "maps-archives",
       "name": "Simon Fraser University Library — Geospatial databases",
       "url": "https://databases.lib.sfu.ca/browse?contentTypes=Geospatial",
-      "description": "Browse the library’s geospatial database catalogue to locate map collections and geographic datasets."
+      "description": "Browse the library’s geospatial database catalogue to locate map collections and geographic datasets.",
+      "related": [
+        {
+          "label": "Trailglass",
+          "url": "/trailglass/"
+        },
+        {
+          "label": "Dataset Diff",
+          "url": "/datasetdiff/"
+        }
+      ]
     },
     {
       "id": "ubc-library-bc-maps",
       "category": "maps-archives",
       "name": "UBC Library — British Columbia Maps and Geospatial Data",
       "url": "https://guides.library.ubc.ca/bc-maps-data/home",
-      "description": "Find historic maps, provincial datasets and library sources for mapping British Columbia."
+      "description": "Find historic maps, provincial datasets and library sources for mapping British Columbia.",
+      "related": [
+        {
+          "label": "BC Place Names Explorer",
+          "url": "/bcplacenames/"
+        },
+        {
+          "label": "Plume Diary",
+          "url": "/plumediary/"
+        }
+      ]
     },
     {
       "id": "canadian-association-journalists",
       "category": "journalism",
       "name": "Canadian Association of Journalists",
       "url": "https://caj.ca/advocacy/",
-      "description": "Follow Canadian press-freedom and access-to-information issues raised by journalists and newsrooms."
+      "description": "Follow Canadian press-freedom and access-to-information issues raised by journalists and newsrooms.",
+      "related": [
+        {
+          "label": "ATIP Records Explorer",
+          "url": "/atip/"
+        },
+        {
+          "label": "Evidence Lab",
+          "url": "/evidencelab/"
+        }
+      ]
     },
     {
       "id": "canadian-geographic",
       "category": "journalism",
       "name": "Canadian Geographic",
       "url": "https://rcgs.org/programs/canadian-geographic/",
-      "description": "Discover the Royal Canadian Geographical Society’s magazine covering Canadian places, people and exploration."
+      "description": "Discover the Royal Canadian Geographical Society’s magazine covering Canadian places, people and exploration.",
+      "related": [
+        {
+          "label": "Names That Time Forgot",
+          "url": "/namesforget/"
+        },
+        {
+          "label": "Lightkeeper",
+          "url": "/lightkeeper/"
+        }
+      ]
     },
     {
       "id": "canadian-geographic-education",
       "category": "journalism",
       "name": "Canadian Geographic Education",
       "url": "https://cangeoeducation.ca/en/resources/",
-      "description": "Find map activities, lesson plans and classroom materials for teaching Canadian geography."
+      "description": "Find map activities, lesson plans and classroom materials for teaching Canadian geography.",
+      "related": [
+        {
+          "label": "Census Lens",
+          "url": "/census-lens/"
+        },
+        {
+          "label": "Ice Weeks",
+          "url": "/iceweeks/"
+        }
+      ]
     },
     {
       "id": "carleton-journalism",
       "category": "journalism",
       "name": "Carleton University Journalism",
       "url": "https://carleton.ca/sjc/journalism/",
-      "description": "Explore journalism programs, reporting projects and events at Carleton’s journalism school in Ottawa."
+      "description": "Explore journalism programs, reporting projects and events at Carleton’s journalism school in Ottawa.",
+      "related": [
+        {
+          "label": "Evidence Lab",
+          "url": "/evidencelab/"
+        },
+        {
+          "label": "ATIP Records Explorer",
+          "url": "/atip/"
+        }
+      ]
     },
     {
       "id": "the-logic",
       "category": "journalism",
       "name": "The Logic",
       "url": "https://thelogic.co/",
-      "description": "Read Canadian business and technology reporting on companies, policy and the infrastructure behind them. Some reporting requires a subscription."
+      "description": "Read Canadian business and technology reporting on companies, policy and the infrastructure behind them. Some reporting requires a subscription.",
+      "related": [
+        {
+          "label": "Cloud Ledger",
+          "url": "/cloud-ledger/"
+        },
+        {
+          "label": "Contract Patterns",
+          "url": "/contractpatterns/"
+        }
+      ]
     },
     {
       "id": "kings-signal",
       "category": "journalism",
       "name": "The Signal at the University of King’s College",
       "url": "https://signalhfx.ca/",
-      "description": "Read Halifax and Nova Scotia reporting produced by King’s journalism students."
+      "description": "Read Halifax and Nova Scotia reporting produced by King’s journalism students.",
+      "related": [
+        {
+          "label": "Halifax Time Lens",
+          "url": "/halifaxtimelens/"
+        },
+        {
+          "label": "Lobby Trail",
+          "url": "/lobbytrail/"
+        }
+      ]
     },
     {
       "id": "45drives",
       "category": "internet",
       "name": "45Drives Knowledge Base",
       "url": "https://knowledgebase.45drives.com/",
-      "description": "Read hands-on documentation on storage servers, filesystems and managing disk arrays from the Nova Scotia storage company."
+      "description": "Read hands-on documentation on storage servers, filesystems and managing disk arrays from the Nova Scotia storage company.",
+      "related": [
+        {
+          "label": "Drive Cohort",
+          "url": "/drivecohort/"
+        },
+        {
+          "label": "Rack Recipes",
+          "url": "/rack-recipes/"
+        }
+      ]
     },
     {
       "id": "caida-peeringdb",
       "category": "internet",
       "name": "CAIDA — PeeringDB archive",
       "url": "https://www.caida.org/catalog/datasets/peeringdb/",
-      "description": "Find historical snapshots of PeeringDB for research on how network interconnection has changed."
+      "description": "Find historical snapshots of PeeringDB for research on how network interconnection has changed.",
+      "related": [
+        {
+          "label": "IX Ledger",
+          "url": "/ix-ledger/"
+        },
+        {
+          "label": "Backbone Compare",
+          "url": "/backbonecompare/"
+        }
+      ]
     },
     {
       "id": "canix",
       "category": "internet",
       "name": "Canada’s Internet Exchanges",
       "url": "https://canix.ca/members/",
-      "description": "Browse CANIX’s member list by exchange to see which networks interconnect at its Canadian locations."
+      "description": "Browse CANIX’s member list by exchange to see which networks interconnect at its Canadian locations.",
+      "related": [
+        {
+          "label": "IX Ledger",
+          "url": "/ix-ledger/"
+        },
+        {
+          "label": "Boomerang Meter",
+          "url": "/boomerang-meter/"
+        }
+      ]
     },
     {
       "id": "c4ds",
       "category": "internet",
       "name": "Canadians for Digital Sovereignty",
       "url": "https://c4ds.ca/resources/",
-      "description": "Explore reading on Canadian control of digital infrastructure, technology policy and public-sector technology choices."
+      "description": "Explore reading on Canadian control of digital infrastructure, technology policy and public-sector technology choices.",
+      "related": [
+        {
+          "label": "Maple Hosting Index",
+          "url": "/maplehosting/"
+        },
+        {
+          "label": "Gov Tracker Census",
+          "url": "/govtrackercensus/"
+        }
+      ]
     },
     {
       "id": "cira-exchanges",
       "category": "internet",
       "name": "CIRA — Canadian internet exchange guide",
       "url": "https://www.cira.ca/en/net-good/network-resilience/ixps/",
-      "description": "Find local internet exchanges across Canada and learn how they let participating networks exchange traffic closer to home."
+      "description": "Find local internet exchanges across Canada and learn how they let participating networks exchange traffic closer to home.",
+      "related": [
+        {
+          "label": "IX Ledger",
+          "url": "/ix-ledger/"
+        },
+        {
+          "label": "Backbone Compare",
+          "url": "/backbonecompare/"
+        }
+      ]
     },
     {
       "id": "cira-traceroute",
       "category": "internet",
       "name": "CIRA — Canadian Traceroute Database",
       "url": "https://www.cira.ca/en/net-good/ctrd-psc/",
-      "description": "Explore CIRA’s research on the routes Canadian internet traffic takes between networks."
+      "description": "Explore CIRA’s research on the routes Canadian internet traffic takes between networks.",
+      "related": [
+        {
+          "label": "Atlas Canada",
+          "url": "/atlas-canada/"
+        },
+        {
+          "label": "Packet Detour",
+          "url": "/packet-detour/"
+        }
+      ]
     },
     {
       "id": "cira-ipt",
       "category": "internet",
       "name": "CIRA — Internet Performance Test",
       "url": "https://www.cira.ca/en/net-good/internet-performance-test/",
-      "description": "Measure a Canadian internet connection and explore CIRA’s explanation of speed, latency and the measurements behind its results."
+      "description": "Measure a Canadian internet connection and explore CIRA’s explanation of speed, latency and the measurements behind its results.",
+      "related": [
+        {
+          "label": "Canadian Internet Speed Test & ISP Comparison",
+          "url": "/lastmilepercentile/"
+        },
+        {
+          "label": "Broadband Atlas",
+          "url": "/broadbandatlas/"
+        }
+      ]
     },
     {
       "id": "ccts-reports",
       "category": "internet",
       "name": "Commission for Complaints for Telecom-television Services (CCTS)",
       "url": "https://www.ccts-cprst.ca/codes-stats-and-reports/ccts-reports/annual-and-mid-year-reports/",
-      "description": "Read annual and mid-year reports on Canadian customers’ complaints about phone, internet and television services."
+      "description": "Read annual and mid-year reports on Canadian customers’ complaints about phone, internet and television services.",
+      "related": [
+        {
+          "label": "CCTS Ledger",
+          "url": "/ccts-ledger/"
+        },
+        {
+          "label": "Internet Bills",
+          "url": "/internetbills/"
+        }
+      ]
     },
     {
       "id": "measurement-lab",
       "category": "internet",
       "name": "Measurement Lab",
       "url": "https://www.measurementlab.net/data/",
-      "description": "Use the data catalogue to find public internet measurement datasets, test definitions and access instructions."
+      "description": "Use the data catalogue to find public internet measurement datasets, test definitions and access instructions.",
+      "related": [
+        {
+          "label": "Canadian Internet Speed Test & ISP Comparison",
+          "url": "/lastmilepercentile/"
+        }
+      ]
     },
     {
       "id": "openmedia",
       "category": "internet",
       "name": "OpenMedia",
       "url": "https://openmedia.org/",
-      "description": "Read digital-rights campaigns and background on internet affordability, online privacy and access in Canada."
+      "description": "Read digital-rights campaigns and background on internet affordability, online privacy and access in Canada.",
+      "related": [
+        {
+          "label": "CRTC File",
+          "url": "/crtcfile/"
+        },
+        {
+          "label": "Telecom Pulse",
+          "url": "/telecompulse/"
+        }
+      ]
     },
     {
       "id": "peeringdb",
       "category": "internet",
       "name": "PeeringDB",
       "url": "https://www.peeringdb.com/",
-      "description": "Look up internet exchanges, networks and interconnection facilities, including locations across Canada."
+      "description": "Look up internet exchanges, networks and interconnection facilities, including locations across Canada.",
+      "related": [
+        {
+          "label": "Backbone Compare",
+          "url": "/backbonecompare/"
+        },
+        {
+          "label": "IX Ledger",
+          "url": "/ix-ledger/"
+        }
+      ]
     },
     {
       "id": "ripe-atlas",
       "category": "internet",
       "name": "RIPE Atlas",
       "url": "https://atlas.ripe.net/",
-      "description": "Explore measurements from a network of probes, including Canadian probes, to study reachability, latency and the paths packets travel."
+      "description": "Explore measurements from a network of probes, including Canadian probes, to study reachability, latency and the paths packets travel.",
+      "related": [
+        {
+          "label": "Anycast Compass · Halifax and Vancouver DNS measurements",
+          "url": "/anycastcompass/resolvers/"
+        },
+        {
+          "label": "Atlas Canada",
+          "url": "/atlas-canada/"
+        }
+      ]
     },
     {
       "id": "ripe-labs",
       "category": "internet",
       "name": "RIPE Labs",
       "url": "https://labs.ripe.net/",
-      "description": "Read network operators’ and researchers’ accounts of routing, connectivity and internet measurement."
+      "description": "Read network operators’ and researchers’ accounts of routing, connectivity and internet measurement.",
+      "related": [
+        {
+          "label": "Route Archaeologist",
+          "url": "/routearchaeologist/"
+        },
+        {
+          "label": "Boomerang Meter",
+          "url": "/boomerang-meter/"
+        }
+      ]
     },
     {
       "id": "torix",
@@ -786,6 +1386,10 @@
         {
           "label": "Backbone Compare",
           "url": "/backbonecompare/"
+        },
+        {
+          "label": "IX Ledger",
+          "url": "/ix-ledger/"
         }
       ]
     },
@@ -794,14 +1398,34 @@
       "category": "internet",
       "name": "Vancouver Internet Exchange",
       "url": "https://vanix.ca/",
-      "description": "Explore community internet peering in Vancouver, including exchange locations and participating networks."
+      "description": "Explore community internet peering in Vancouver, including exchange locations and participating networks.",
+      "related": [
+        {
+          "label": "IX Ledger",
+          "url": "/ix-ledger/"
+        },
+        {
+          "label": "Backbone Compare",
+          "url": "/backbonecompare/"
+        }
+      ]
     },
     {
       "id": "vanlug",
       "category": "developers",
       "name": "Vancouver Linux Users Group",
       "url": "https://vanlug.ca/",
-      "description": "Find talks and community activities for Linux users and open-source contributors in Greater Vancouver."
+      "description": "Find talks and community activities for Linux users and open-source contributors in Greater Vancouver.",
+      "related": [
+        {
+          "label": "Distro Pilot",
+          "url": "/distropilot/"
+        },
+        {
+          "label": "Selfhost Finder",
+          "url": "/selfhostfinder/"
+        }
+      ]
     },
     {
       "id": "canadensys",
@@ -821,49 +1445,119 @@
       "category": "science",
       "name": "Canadian Astronomy Data Centre",
       "url": "https://www1.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/search/",
-      "description": "Search telescope archives by object name or sky position and filter observations by instrument or wavelength."
+      "description": "Search telescope archives by object name or sky position and filter observations by instrument or wavelength.",
+      "related": [
+        {
+          "label": "Sky Archive Explorer",
+          "url": "/skyarchive/"
+        },
+        {
+          "label": "Planet Papers",
+          "url": "/planetpapers/"
+        }
+      ]
     },
     {
       "id": "climate-atlas-canada",
       "category": "science",
       "name": "Climate Atlas of Canada",
       "url": "https://climateatlas.ca/data/",
-      "description": "Choose a municipality, First Nation or Inuit community to compare historical climate data and projections for measures such as hot days."
+      "description": "Choose a municipality, First Nation or Inuit community to compare historical climate data and projections for measures such as hot days.",
+      "related": [
+        {
+          "label": "Data Drawer · Global temperature history",
+          "url": "/datadrawer/?drawer=temp&id=global#explore"
+        },
+        {
+          "label": "Weather Archive",
+          "url": "/weatherarchive/"
+        }
+      ]
     },
     {
       "id": "datastream",
       "category": "science",
       "name": "DataStream",
       "url": "https://datastream.org/en-ca/platform",
-      "description": "Find a monitoring site and compare water-quality measurements shared by community groups and researchers across five Canadian regional hubs."
+      "description": "Find a monitoring site and compare water-quality measurements shared by community groups and researchers across five Canadian regional hubs.",
+      "related": [
+        {
+          "label": "Lake Profiles",
+          "url": "/lakeprofiles/"
+        },
+        {
+          "label": "Water Notice",
+          "url": "/waternotice/"
+        }
+      ]
     },
     {
       "id": "ebird-canada",
       "category": "science",
       "name": "eBird Canada",
       "url": "https://www.birdscanada.org/ebird-canada",
-      "description": "Find bird sightings and local hotspots through Birds Canada’s guide to eBird, and learn how to contribute a checklist."
+      "description": "Find bird sightings and local hotspots through Birds Canada’s guide to eBird, and learn how to contribute a checklist.",
+      "related": [
+        {
+          "label": "Hotspot Ledger",
+          "url": "/hotspotledger/"
+        },
+        {
+          "label": "Dawn Chorus",
+          "url": "/dawnchorus/"
+        }
+      ]
     },
     {
       "id": "gbif-canada",
       "category": "science",
       "name": "GBIF — Canada country report (PDF)",
       "url": "https://analytics-files.gbif.org/country/CA/GBIF_CountryReport_CA.pdf",
-      "description": "Read the Global Biodiversity Information Facility’s summary of records about Canada, contributing institutions and research use."
+      "description": "Read the Global Biodiversity Information Facility’s summary of records about Canada, contributing institutions and research use.",
+      "related": [
+        {
+          "label": "Museum Drawer",
+          "url": "/museumdrawer/"
+        },
+        {
+          "label": "Fossil Neighbours",
+          "url": "/fossilneighbours/"
+        }
+      ]
     },
     {
       "id": "ocean-networks-canada",
       "category": "science",
       "name": "Ocean Networks Canada",
       "url": "https://www.oceannetworks.ca/data/find-data/",
-      "description": "Locate ocean instruments and explore the temperature, currents and other observations available from each station."
+      "description": "Locate ocean instruments and explore the temperature, currents and other observations available from each station.",
+      "related": [
+        {
+          "label": "Ocean Observatory",
+          "url": "/oceanobservatory/"
+        },
+        {
+          "label": "Buoy Bench",
+          "url": "/buoybench/"
+        }
+      ]
     },
     {
       "id": "ontario-breeding-bird-atlas",
       "category": "science",
       "name": "Ontario Breeding Bird Atlas",
       "url": "https://www.birdsontario.org/",
-      "description": "Explore province-wide surveys of breeding birds and find atlas maps, publications and field resources."
+      "description": "Explore province-wide surveys of breeding birds and find atlas maps, publications and field resources.",
+      "related": [
+        {
+          "label": "Dawn Chorus",
+          "url": "/dawnchorus/"
+        },
+        {
+          "label": "Hotspot Ledger",
+          "url": "/hotspotledger/"
+        }
+      ]
     },
     {
       "id": "rasc-dark-sky",
@@ -875,6 +1569,10 @@
         {
           "label": "Sky Archive Explorer",
           "url": "/skyarchive/"
+        },
+        {
+          "label": "Nightfinder",
+          "url": "/nightfinder/"
         }
       ]
     },
@@ -883,14 +1581,30 @@
       "category": "industry",
       "name": "Backblaze Drive Stats",
       "url": "https://www.backblaze.com/cloud-storage/resources/hard-drive-test-data",
-      "description": "Download drive-level records from Backblaze’s storage fleet to study failures and the number of days each model was in service."
+      "description": "Download drive-level records from Backblaze’s storage fleet to study failures and the number of days each model was in service.",
+      "related": [
+        {
+          "label": "Drive Cohort",
+          "url": "/drivecohort/"
+        }
+      ]
     },
     {
       "id": "booknet-biblioshare",
       "category": "industry",
       "name": "BookNet Canada BiblioShare",
       "url": "https://booknetcanada.ca/biblioshare/",
-      "description": "Learn how Canadian publishers and booksellers exchange book metadata and cover images through BiblioShare."
+      "description": "Learn how Canadian publishers and booksellers exchange book metadata and cover images through BiblioShare.",
+      "related": [
+        {
+          "label": "Book Graveyard",
+          "url": "/bookgraveyard/"
+        },
+        {
+          "label": "Library Workbench",
+          "url": "/libraryworkbench/"
+        }
+      ]
     },
     {
       "id": "cihi-wait-times",
@@ -936,7 +1650,17 @@
       "category": "industry",
       "name": "Payments Canada",
       "url": "https://www.payments.ca/insights/news-research?field_article_type=219",
-      "description": "Find research on how Canadians pay, including reports on trends in cards, cash and electronic transfers."
+      "description": "Find research on how Canadians pay, including reports on trends in cards, cash and electronic transfers.",
+      "related": [
+        {
+          "label": "Paper Cheque Trail",
+          "url": "/paperchequetrail/"
+        },
+        {
+          "label": "Registration Check",
+          "url": "/registrationcheck/"
+        }
+      ]
     },
     {
       "id": "bc-ai-fraser-valley",
@@ -1008,7 +1732,17 @@
       "category": "developers",
       "name": "Halifax Indie Devs Play and Tell",
       "url": "https://www.meetup.com/halifax-indie-devs-play-and-tell/",
-      "description": "Find Halifax events where independent game developers demonstrate work in progress and play each other’s games."
+      "description": "Find Halifax events where independent game developers demonstrate work in progress and play each other’s games.",
+      "related": [
+        {
+          "label": "The Unreleased Worlds Index",
+          "url": "/unreleased/"
+        },
+        {
+          "label": "Media Echoes",
+          "url": "/mediaechoes/"
+        }
+      ]
     },
     {
       "id": "linux-association-of-canada",
@@ -1054,7 +1788,17 @@
       "category": "developers",
       "name": "Vancouver Hack Space",
       "url": "https://vanhack.ca/start",
-      "description": "Explore a member-run makerspace, its equipment and opportunities to visit or work on a project."
+      "description": "Explore a member-run makerspace, its equipment and opportunities to visit or work on a project.",
+      "related": [
+        {
+          "label": "Gear Autopsy",
+          "url": "/gearautopsy/"
+        },
+        {
+          "label": "Library Workbench",
+          "url": "/libraryworkbench/"
+        }
+      ]
     },
     {
       "id": "vancouver-php",
@@ -1087,7 +1831,17 @@
       "category": "developers",
       "name": "Windsor Hackforge",
       "url": "https://www.hackf.org/",
-      "description": "Find workshops and community projects in Windsor, Ontario, including programming and open technology events."
+      "description": "Find workshops and community projects in Windsor, Ontario, including programming and open technology events.",
+      "related": [
+        {
+          "label": "Library Workbench",
+          "url": "/libraryworkbench/"
+        },
+        {
+          "label": "Lost Code",
+          "url": "/lostcode/"
+        }
+      ]
     },
     {
       "id": "qgis-canada-user-group",
@@ -1120,14 +1874,34 @@
       "category": "maps-archives",
       "name": "University of Victoria Historic Computing Lab",
       "url": "https://hclab.library.uvic.ca/about.php",
-      "description": "Explore how researchers recover files from obsolete media, including material from Canada’s Telidon videotex system."
+      "description": "Explore how researchers recover files from obsolete media, including material from Canada’s Telidon videotex system.",
+      "related": [
+        {
+          "label": "Library Workbench",
+          "url": "/libraryworkbench/"
+        },
+        {
+          "label": "Lost Code",
+          "url": "/lostcode/"
+        }
+      ]
     },
     {
       "id": "university-of-waterloo-computer-museum",
       "category": "maps-archives",
       "name": "University of Waterloo Computer Museum",
       "url": "https://uwaterloo.ca/computer-museum/",
-      "description": "Browse the history of computing through hardware, software and stories preserved at Waterloo."
+      "description": "Browse the history of computing through hardware, software and stories preserved at Waterloo.",
+      "related": [
+        {
+          "label": "Retro Computer Store",
+          "url": "/retrocomputerstore/"
+        },
+        {
+          "label": "Signal Relics · Ten Canadian connections at the Smithsonian",
+          "url": "/signalrelics/smithsonian/"
+        }
+      ]
     },
     {
       "id": "canadian-vintage-computer-federation",
@@ -1173,7 +1947,17 @@
       "category": "maps-archives",
       "name": "Canadian Research Knowledge Network",
       "url": "https://www.crkn-rcdr.ca/",
-      "description": "Explore Canadian library digitization and preservation projects, including the Canadiana collections."
+      "description": "Explore Canadian library digitization and preservation projects, including the Canadiana collections.",
+      "related": [
+        {
+          "label": "Book Graveyard",
+          "url": "/bookgraveyard/"
+        },
+        {
+          "label": "Archive Shelf",
+          "url": "/archive-shelf/"
+        }
+      ]
     },
     {
       "id": "cbc-archives",
@@ -1380,6 +2164,10 @@
         {
           "label": "Nightfinder",
           "url": "/nightfinder/"
+        },
+        {
+          "label": "Nightfinder · Replay the Ontario fireball",
+          "url": "/nightfinder/explain-the-light/"
         }
       ]
     },
@@ -1583,7 +2371,17 @@
       "category": "travel",
       "name": "VIA Rail Canada — Annual and quarterly reports",
       "url": "https://corpo.viarail.ca/en/annual-and-quarterly-reports",
-      "description": "Read operating reports for ridership, performance and changes to Canadian passenger rail service."
+      "description": "Read operating reports for ridership, performance and changes to Canadian passenger rail service.",
+      "related": [
+        {
+          "label": "Data Drawer · Canadian passenger-kilometres",
+          "url": "/datadrawer/?drawer=rail&id=CAN#explore"
+        },
+        {
+          "label": "Rail Crossings",
+          "url": "/railcrossings/"
+        }
+      ]
     },
     {
       "id": "trans-canada-trail",
@@ -1616,7 +2414,17 @@
       "category": "regional-data",
       "name": "BC Assessment",
       "url": "https://www.bcassessment.ca/",
-      "description": "Look up a British Columbia property assessment and check the valuation date attached to it."
+      "description": "Look up a British Columbia property assessment and check the valuation date attached to it.",
+      "related": [
+        {
+          "label": "Housing Pulse",
+          "url": "/housing-pulse/"
+        },
+        {
+          "label": "Rental Desk · Look up a rental building",
+          "url": "/rentaldesk/#building"
+        }
+      ]
     },
     {
       "id": "bc-hydro-power-outages",
@@ -1654,6 +2462,10 @@
         {
           "label": "FSA Profile",
           "url": "/fsaprofile/"
+        },
+        {
+          "label": "Postmark Places · Search national postal cards",
+          "url": "/postmarkplaces/#national"
         }
       ]
     },
@@ -1732,6 +2544,10 @@
         {
           "label": "Housing Pulse",
           "url": "/housing-pulse/"
+        },
+        {
+          "label": "Rental Desk · Look up a rental building",
+          "url": "/rentaldesk/#building"
         }
       ]
     },
@@ -1766,7 +2582,17 @@
       "category": "industry",
       "name": "Numeris",
       "url": "https://www.numeris.ca/",
-      "description": "Read how radio and television audiences are measured in Canada. Detailed audience products may require a subscription."
+      "description": "Read how radio and television audiences are measured in Canada. Detailed audience products may require a subscription.",
+      "related": [
+        {
+          "label": "Data Drawer · Radio industry history",
+          "url": "/datadrawer/?drawer=radio&id=v41617286#explore"
+        },
+        {
+          "label": "Aircheck Diary for station playlists",
+          "url": "/aircheckdiary/"
+        }
+      ]
     },
     {
       "id": "gs1-canada-industry-managed-solutions",
@@ -1791,6 +2617,121 @@
         {
           "label": "Pantry Prices",
           "url": "/pantryprices/"
+        }
+      ]
+    },
+    {
+      "id": "lac-postal-cards",
+      "category": "maps-archives",
+      "name": "Library and Archives Canada — Post offices and postmasters",
+      "url": "https://www.canada.ca/en/library-archives/collection/research-help/postal-heritage/post-offices-postmasters.html",
+      "description": "Search historical office cards by place or postmaster. An office could change names, and another office could take its old name.",
+      "related": [
+        {
+          "label": "Postmark Places · Search national postal cards",
+          "url": "/postmarkplaces/#national"
+        },
+        {
+          "label": "Postmark Places · Two offices named Langley Prairie",
+          "url": "/postmarkplaces/records/names/langley-prairie/"
+        }
+      ]
+    },
+    {
+      "id": "galway-greene",
+      "category": "maps-archives",
+      "name": "Galway City Museum — The Greene Collection",
+      "url": "https://galwaycitymuseum.ie/blog/the-greene-collection/",
+      "description": "Explore early views of Galway and the people who preserved them. Check the collection credit and each image’s reuse terms.",
+      "related": [
+        {
+          "label": "Town Heritage · Galway photographs and postcards",
+          "url": "/townheritage/galway/"
+        }
+      ]
+    },
+    {
+      "id": "smithsonian-open-access",
+      "category": "maps-archives",
+      "name": "Smithsonian Open Access",
+      "url": "https://www.si.edu/openaccess",
+      "description": "Search museum objects and check which images and records carry a CC0 designation. Canadian examples include telephone equipment and early computers.",
+      "related": [
+        {
+          "label": "Signal Relics · Ten Canadian connections at the Smithsonian",
+          "url": "/signalrelics/smithsonian/"
+        },
+        {
+          "label": "Museum Atlas",
+          "url": "/museumatlas/"
+        }
+      ]
+    },
+    {
+      "id": "health-product-shortages",
+      "category": "industry",
+      "name": "Health Product Shortages Canada",
+      "url": "https://healthproductshortages.ca/",
+      "description": "Look up manufacturer reports by product or Drug Identification Number (DIN). A national report cannot tell you what a particular pharmacy has in stock.",
+      "related": [
+        {
+          "label": "DIN Compare",
+          "url": "/dincompare/"
+        },
+        {
+          "label": "Shortage Diary",
+          "url": "/shortagediary/"
+        }
+      ]
+    },
+    {
+      "id": "canada-gazette-acts",
+      "category": "access",
+      "name": "Canada Gazette — Acts of Parliament, 2019",
+      "url": "https://gazette.gc.ca/rp-pr/p3/2019/index-eng.html",
+      "description": "Find the published Acts for 2019 in Part III. Follow a Privacy Act amendment from its section number to the chapter that changed it.",
+      "related": [
+        {
+          "label": "Law Delta · Trace a Privacy Act amendment",
+          "url": "/lawdelta/federal/privacy-act/section-27/"
+        },
+        {
+          "label": "Bill Clock",
+          "url": "/billclock/"
+        }
+      ]
+    },
+    {
+      "id": "nasa-ontario-fireball",
+      "category": "science",
+      "name": "NASA — The 2022 Ontario fireball",
+      "url": "https://www.nasa.gov/solar-system/asteroids/nasa-program-predicted-impact-of-small-asteroid-over-ontario-canada/",
+      "description": "Read how astronomers tracked asteroid 2022 WJ1 before it entered the atmosphere over southern Ontario. Reconstruct the view from London and check which spacecraft were above the horizon.",
+      "related": [
+        {
+          "label": "Nightfinder · Replay the Ontario fireball",
+          "url": "/nightfinder/explain-the-light/"
+        },
+        {
+          "label": "Fireball Ledger",
+          "url": "/fireballledger/"
+        }
+      ]
+    },
+    {
+      "id": "canadabuys-notices",
+      "category": "civic-tech",
+      "name": "CanadaBuys — Tender notices",
+      "url": "https://open.canada.ca/data/en/dataset/6abd20d4-7a1c-4b38-baa2-9525d0bb2fd2",
+      "description": "Download federal tender notices. Try the English and French title filter for digitization, microfilming and document scanning. Confirm deadlines on the original notice.",
+      "related": [
+        {
+          "label": "Bid Window · Digitization and scanning tenders",
+          "url": "/bidwindow/?focus=archives#matches"
+        },
+        {
+          "label": "Contract Patterns",
+          "url": "/contractpatterns/"
         }
       ]
     }

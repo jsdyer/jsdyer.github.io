@@ -698,6 +698,8 @@ is required for browsing CoolCode or building its homepage. See the
 
 Edit the public listings in [data/community-directory.json](data/community-directory.json). Each entry has a subject, public name, destination URL, description and stable ID. Keep the ID when changing a name or URL so links to that listing keep working. Run `python3 scripts/build.py` to preview the directory in `dist/directory/`. The Pages workflow publishes it with the rest of the site. [View the directory](https://coolcode.ca/directory/).
 
+Give every listing at least one reviewed `related` link. Include the tool name in its label so a visitor can search for it. Prefer a specific graph, comparison or record when it fits. The build checks each link against the catalogue and rejects missing links, unknown tool routes and duplicates. Check the actual destination and its selected filters in a browser.
+
 The subject links open matching starter lists in Feed Harbour and Channel Queue. When adding a subject, use the same directory ID in Feed Harbour’s `web/data/feed-directory.json` and Channel Queue’s `web/config.json`. After both lists work, add their `?subject=` links to the category’s related links here.
 
 ## Add or maintain a tool

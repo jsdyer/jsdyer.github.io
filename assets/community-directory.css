@@ -45,7 +45,12 @@
 .resource h3 a { text-decoration-color: #9fafa2; }
 .resource h3 a:hover, .resource h3 a:focus-visible { text-decoration-color: currentColor; }
 .resource p { margin: 0; font-size: 1rem; line-height: 1.5; }
-.resource p.related { margin-top: .8rem; font-size: .87rem; }
+.resource { display: flex; flex-direction: column; }
+.resource p.related { margin-top: auto; padding-top: .9rem; font-size: .93rem; }
+.resource .related > span:first-child { display: block; border-top: 1px solid #d6dfd8; padding-top: .65rem; }
+.resource .related [aria-hidden] { display: none; }
+.resource .related a { display: block; width: fit-content; padding: .29rem 0; color: #21563c; text-underline-offset: .16em; overflow-wrap: anywhere; }
+.resource .related a:is(:hover, :focus-visible) { color: #123720; text-decoration-thickness: 2px; }
 #no-results { margin-block: 1rem 4rem; }
 @media (max-width: 56rem) {
   .directory-layout { grid-template-columns: minmax(10rem, 12rem) minmax(0,1fr); gap: 1.35rem; }
