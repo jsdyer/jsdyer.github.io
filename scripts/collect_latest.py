@@ -106,6 +106,8 @@ def collect(previous,now,sources=SOURCES,read=fetch):
 if __name__=='__main__':
     previous=json.loads(PATH.read_text()) if PATH.exists() else {}
     result=collect(previous,datetime.now(timezone.utc))
+    import apod_panel
+    result['apod']=apod_panel.refresh(previous.get('apod',[]))
     tmp=PATH.with_suffix('.tmp')
     tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     tmp.replace(PATH)

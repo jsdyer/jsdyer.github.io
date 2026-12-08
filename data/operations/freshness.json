@@ -4812,5 +4812,69 @@
         "max_age_seconds": 3888000
       }
     ]
+  },
+  "jsdyer/crtcfile/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/crtcfile/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Part 1 applications, decisions and register history checked",
+        "max_age_seconds": 172800
+      }
+    ],
+    "collection_steps": [
+      "Collect and validate public records"
+    ]
+  },
+  "jsdyer/datadrawer/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/datadrawer/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Data Drawer collections and dated archive indexes checked",
+        "max_age_seconds": 14400
+      }
+    ],
+    "collection_steps": [
+      "Collect and validate public records"
+    ]
+  },
+  "jsdyer/documenttrail/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/documenttrail/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Government document editions and saved text checked",
+        "max_age_seconds": 172800
+      }
+    ],
+    "collection_steps": [
+      "Collect and validate public records"
+    ]
+  },
+  "jsdyer/warningreplay/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/warningreplay/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Environment Canada bulletin replay index checked",
+        "max_age_seconds": 18000
+      }
+    ],
+    "collection_steps": [
+      "Collect and validate public records"
+    ]
   }
 }

@@ -27,3 +27,4 @@
   #astronomy figure {padding-bottom:0}
   #astronomy img {height:clamp(13rem,65vw,20rem)}
 }
+#astronomy #astro-photo:not(:has(img)){display:grid;place-items:center;min-height:12rem;border:1px solid #52718c;border-radius:.4rem;background:#071625;padding:1rem} #astronomy h2 a{color:inherit} #astronomy select{min-width:0}

@@ -16,26 +16,9 @@ Saved selections take effect on the next visit without rebuilding Pages. Direct 
 
 ## Astronomy Picture of the Day
 
-The [astronomy section](https://coolcode.ca/#astronomy) reads the NASA Overhead
-index and one dated capture on page load. Its daily job supplies the date picker.
-There is no extra key or hub rebuild. If the latest capture fails, the panel tries
-up to two earlier successful captures and always prints the article date. Both
-permanent links work without scripts. To refresh the source, run NASA Overhead’s
-existing capture workflow and check its public `/nasa/data/index.json`.
+The [astronomy section](https://coolcode.ca/#astronomy) displays the newest dated Astronomy Picture of the Day (APOD) with the supplied creator credit and a link to the same NASA entry. The APOD editors confirmed this use in the named, linked APOD context on December 8, 2026. Individual creators retain their rights. This does not grant independent use elsewhere.
 
-The picker opens on the newest illustrated date. Recognized NASA, public domain
-and supported Creative Commons originals load lazily from NASA. For selected
-dates a reviewed view of the same object can illustrate the story. The caption
-identifies it separately and links to its source. The original remains linked.
-Match both date and title in `v2/assets/astronomy.js`, verify reuse terms and
-credit, and store the supplied preview unchanged in `assets/astronomy/`.
-If permission arrives for an original, replace the companion with that approved
-version and its credit. Do not extend permission to other dates or creators.
-
-Other dates, including failed image loads, remain linked at NASA. The newest
-article stays prominent even if it has no preview. If nothing can be illustrated,
-a labelled GALEX archive photograph remains available, including without scripts.
-Video players never load here. Run the hub build and browser checks before release.
+The existing six-hour highlights job reads NASA’s APOD Basic feed in `scripts/apod_panel.py` and saves recent metadata in `data/latest.json`. The offline build renders the latest entry and a date picker. Still previews load from NASA on demand, using the credited hdurl and a smaller width for dynamic images. The HTML fragment may reference a different photo. Videos, missing credits and unavailable images keep the dated NASA link. A failed feed read retains the previous dated list. Test a still, a video and the image error path before release.
 
 ## Optional community features
 

@@ -171,6 +171,8 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
                           ("WINTERROADS_DATA", "v2-winterroads.json")):
         raw = (root / "data" / filename).read_text(encoding="utf-8")
         tokens[key] = raw.replace("<", "\\u003c").replace(">", "\\u003e")
+    import apod_panel
+    tokens["APOD"] = apod_panel.render(json.loads((root / "data/latest.json").read_text()).get("apod", []))
     tokens["TOBIQUE_YEAR_SPLIT"] = tobique_year_split(json.loads(tokens["REGISTER_DATA"])["tobique"])
     tokens.update(preview_shelves.shelves(root, catalogue, tools))
     # Keep the public promises identical on the landing page and About.

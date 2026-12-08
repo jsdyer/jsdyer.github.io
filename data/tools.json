@@ -25703,5 +25703,172 @@
     "readme": {
       "note": "Find a Canadian assembly town, compare two cars and follow the museum or factory record. In the wheel experiment, advance one camera frame at a time to see why forward motion can look backwards."
     }
+  },
+  {
+    "id": "datadrawer",
+    "title": "Data Drawer",
+    "description": "Search historical charts by place or subject. Compare dates and download the records behind each graph, from local ferry trips to global Internet use.",
+    "category": "explorers",
+    "tags": [
+      "historical",
+      "data",
+      "archive",
+      "snapshots",
+      "parking",
+      "Victoria",
+      "buildings",
+      "BC",
+      "Vancouver",
+      "business",
+      "licences",
+      "jobs",
+      "websites",
+      "charts",
+      "Halifax",
+      "Langley",
+      "population",
+      "Internet",
+      "sunspots",
+      "climate",
+      "libraries",
+      "ferries",
+      "international",
+      "exchange rates"
+    ],
+    "icon": "database",
+    "url": "/datadrawer/",
+    "source": "https://github.com/jsdyer/datadrawer",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Dated municipal, provincial, federal and international records. Each collection gives its publisher, units, coverage and last check."
+    },
+    "task_label": "Search historical charts by place or subject",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Data Drawer collections and dated archive indexes",
+      "file": "data/status.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Search Langley to distinguish the Township and City, or Canada to see population, Internet use, life expectancy and electricity together. Open any chart to inspect the dates and download the series."
+    }
+  },
+  {
+    "id": "warningreplay",
+    "title": "Warning Replay",
+    "description": "Play Environment Canada bulletins in the order they were issued. Follow a place as the wording, warning area or status changes.",
+    "category": "places",
+    "tags": [
+      "weather",
+      "alerts",
+      "storms",
+      "warnings",
+      "Environment",
+      "Canada",
+      "ECCC",
+      "CAP",
+      "history",
+      "map",
+      "snow",
+      "rain",
+      "wind"
+    ],
+    "icon": "map",
+    "url": "/warningreplay/",
+    "source": "https://github.com/jsdyer/warningreplay",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Public Environment and Climate Change Canada CAP messages. The archive can have gaps and must never be used for live safety decisions."
+    },
+    "task_label": "Replay Canadian weather alerts on a map",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Environment Canada bulletin replay index",
+      "file": "data/status.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Play a sequence or step one bulletin at a time. Read what changed for one area and check the source message. Use WeatherCAN or the official alerts page for current warnings."
+    }
+  },
+  {
+    "id": "documenttrail",
+    "title": "Document Trail",
+    "description": "Choose two saved versions of a government document. See the exact wording added and removed, when we observed it and where it came from.",
+    "category": "disclosures",
+    "tags": [
+      "government",
+      "documents",
+      "privacy",
+      "notices",
+      "policy",
+      "revisions",
+      "PDFs",
+      "differences",
+      "Canada",
+      "change",
+      "history"
+    ],
+    "icon": "files",
+    "url": "/documenttrail/",
+    "source": "https://github.com/jsdyer/documenttrail",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Selected official Canadian HTML pages, PDFs and public document histories. Observation times and publisher dates are recorded separately."
+    },
+    "task_label": "Compare government document revisions",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Government document editions and saved text",
+      "file": "data/status.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Compare two editions of an Environment Canada guide. Search for CRA, NEXUS, passports, bank complaints or the Wireless Code. A first capture becomes comparable when the wording changes."
+    }
+  },
+  {
+    "id": "crtcfile",
+    "title": "CRTC File",
+    "description": "Follow a CRTC application from its posting to the intervention deadline, public submissions and any linked decisions. Search by company, subject or file number.",
+    "category": "disclosures",
+    "tags": [
+      "CRTC",
+      "Part",
+      "1",
+      "telecommunications",
+      "broadcasting",
+      "decisions",
+      "applications",
+      "interventions",
+      "Bell",
+      "TELUS",
+      "Rogers"
+    ],
+    "icon": "radio-tower",
+    "url": "/crtcfile/",
+    "source": "https://github.com/jsdyer/crtcfile",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "CRTC Public Proceedings and linked Commission records. Dates and status follow the saved register. Check the official file before participating."
+    },
+    "task_label": "Trace CRTC applications and decisions",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Part 1 applications, decisions and register history",
+      "file": "data/status.json",
+      "format": "JSON"
+    },
+    "readme": {
+      "note": "Open the TELUS device unlocking file, follow the intervention links and read the decision. Open the annual chart to compare posting years for a company and select a bar to see its files."
+    }
   }
 ]

@@ -1456,6 +1456,52 @@
       ]
     },
     {
+      "repo": "jsdyer/crtcfile",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "19 13 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/crtcfile/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Part 1 applications, decisions and register history checked",
+          "max_age_seconds": 172800
+        }
+      ],
+      "collection_steps": [
+        "Collect and validate public records"
+      ]
+    },
+    {
+      "repo": "jsdyer/datadrawer",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "13,43 * * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/datadrawer/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Data Drawer collections and dated archive indexes checked",
+          "max_age_seconds": 14400
+        }
+      ],
+      "collection_steps": [
+        "Collect and validate public records"
+      ]
+    },
+    {
       "repo": "jsdyer/datasetexplorer",
       "branch": "main",
       "workflow": "pages.yml",
@@ -1625,6 +1671,29 @@
           "label": "Data retrieved",
           "precision": "timestamp"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/documenttrail",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "41 9 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/documenttrail/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Government document editions and saved text checked",
+          "max_age_seconds": 172800
+        }
+      ],
+      "collection_steps": [
+        "Collect and validate public records"
       ]
     },
     {
@@ -6764,6 +6833,29 @@
       ],
       "collection_steps": [
         "Run python3 scripts/refresh.py"
+      ]
+    },
+    {
+      "repo": "jsdyer/warningreplay",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 * * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/warningreplay/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Environment Canada bulletin replay index checked",
+          "max_age_seconds": 18000
+        }
+      ],
+      "collection_steps": [
+        "Collect and validate public records"
       ]
     },
     {
