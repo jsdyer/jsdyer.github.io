@@ -7723,7 +7723,7 @@
   {
     "id": "sciencearcade",
     "title": "Science Arcade",
-    "description": "Build a quantum computer, teleport a qubit, make an Einstein ring or shrink a black hole. Play short challenges and explore the Canadian science behind them.",
+    "description": "Build a quantum computer, hear a black hole pair spiral together or fit a dark halo to real galaxy measurements. Play short challenges and explore Canadian science.",
     "category": "field-kit",
     "tags": [
       "physics",
@@ -7767,7 +7767,24 @@
       "quantum computing",
       "quantum gates",
       "Grover algorithm",
-      "quantum simulator"
+      "quantum simulator",
+      "quantum tunnelling",
+      "stellar aberration",
+      "near light speed",
+      "dark matter",
+      "galaxy rotation curves",
+      "SPARC",
+      "DDO 154",
+      "gravitational waves",
+      "black hole chirp",
+      "BB84",
+      "quantum cryptography",
+      "Gilles Brassard",
+      "stellar aberration simulator",
+      "quantum tunneling",
+      "galaxy rotation",
+      "black hole sound",
+      "quantum keys"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -7775,13 +7792,33 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "local",
-      "detail": "Equations and simulated observations run in your browser. Each experiment explains its assumptions and links to the science."
+      "mode": "reference",
+      "detail": "Equations, audio and simulations run in your browser. Galaxy rotation uses a fixed copy of the 2016 SPARC measurements. Each experiment links to its sources and assumptions."
     },
     "sync_manifest": true,
     "task_label": "Play interactive physics and science experiments",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "galaxy-rotation/",
+        "title": "Fit a dark halo to measurements from 175 galaxies"
+      },
+      {
+        "path": "tunnelling/",
+        "title": "Send electrons through a quantum barrier"
+      },
+      {
+        "path": "starflight/",
+        "title": "See the sky near light speed"
+      },
+      {
+        "path": "chirp/",
+        "title": "Hear a simulated gravitational wave from two black holes"
+      },
+      {
+        "path": "bb84/",
+        "title": "Try the BB84 quantum key exchange"
+      },
       {
         "path": "quantum-computer/",
         "title": "Build a three-qubit quantum circuit and measure it"
@@ -7840,7 +7877,7 @@
       }
     ],
     "readme": {
-      "note": "Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
+      "note": "Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
     }
   },
   {

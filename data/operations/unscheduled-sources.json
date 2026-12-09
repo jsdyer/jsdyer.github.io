@@ -183,6 +183,10 @@
     "status": "curated",
     "reason": "Case timelines are manually selected and reviewed against published notices."
   },
+  "sciencearcade": {
+    "status": "edition",
+    "reason": "Reviewed teaching models run locally. The 2016 SPARC rotation curves are a fixed, credited edition. Revisit sources and examples when editing the experiments."
+  },
   "screenradar": {
     "status": "live",
     "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
