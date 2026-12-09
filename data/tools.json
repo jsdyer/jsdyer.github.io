@@ -7723,7 +7723,7 @@
   {
     "id": "sciencearcade",
     "title": "Science Arcade",
-    "description": "Play with quantum interference, race Einstein’s clocks and shrink a black hole. Try a challenge or follow Canadian scientists from Waterloo to Sudbury.",
+    "description": "Build a quantum computer, teleport a qubit, make an Einstein ring or shrink a black hole. Play short challenges and explore the Canadian science behind them.",
     "category": "field-kit",
     "tags": [
       "physics",
@@ -7754,7 +7754,20 @@
       "Canadian science",
       "Arthur McDonald",
       "MOST telescope",
-      "string theory"
+      "string theory",
+      "quantum computer simulator",
+      "quantum circuits",
+      "qubits",
+      "quantum teleportation",
+      "quantum error correction",
+      "Grover search",
+      "Hadamard",
+      "CNOT",
+      "Sisi Zhou",
+      "quantum computing",
+      "quantum gates",
+      "Grover algorithm",
+      "quantum simulator"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -7769,6 +7782,22 @@
     "task_label": "Play interactive physics and science experiments",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "quantum-computer/",
+        "title": "Build a three-qubit quantum circuit and measure it"
+      },
+      {
+        "path": "error-correction/",
+        "title": "Can a quantum error correction code fix two flips?"
+      },
+      {
+        "path": "teleportation/",
+        "title": "Teleport a qubit using an entangled pair and two ordinary bits"
+      },
+      {
+        "path": "grover/",
+        "title": "Find the best time to stop a Grover search"
+      },
       {
         "path": "canada/",
         "title": "Follow Canadian science from BlackBerry to black holes"
@@ -7811,7 +7840,7 @@
       }
     ],
     "readme": {
-      "note": "Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
+      "note": "Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
     }
   },
   {
@@ -25944,7 +25973,11 @@
       "transits",
       "microlensing",
       "Antarctic ozone hole",
-      "Dobson units"
+      "Dobson units",
+      "Perimeter Institute annual reports",
+      "Waterloo physics",
+      "PIRSA",
+      "research seminars"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -25982,7 +26015,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
+      "note": "Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
     },
     "use_cases": [
       {
