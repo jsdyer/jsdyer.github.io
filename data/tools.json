@@ -3344,7 +3344,7 @@
   {
     "id": "weatherarchive",
     "title": "Weather Archive",
-    "description": "Compare Canadian station weather or see Shubenacadie Sam’s 25 predictions beside the next 42 days of temperature and snow observations.",
+    "description": "Compare Canadian station weather, explore Christmas or a birthday across decades, and check the weather after Shubenacadie Sam’s predictions.",
     "category": "places",
     "tags": [
       "eccc",
@@ -3369,7 +3369,9 @@
       "montréal",
       "st. john’s",
       "Weather Loom",
-      "weather visualization"
+      "weather visualization",
+      "white Christmas",
+      "birthday weather"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -3381,11 +3383,15 @@
       "detail": "ECCC supplies live station queries and historical comparisons. Nova Scotia’s 1999–2023 groundhog predictions are paired with 42 archived days each."
     },
     "readme": {
-      "note": "Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions."
+      "note": "Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
     "use_cases": [
+      {
+        "path": "christmas/",
+        "title": "Was it a white Christmas? Explore weather on your birthday or any calendar day"
+      },
       {
         "path": "weather-loom/",
         "title": "Weather Loom: 25 winters of Halifax temperatures and snow depth"
@@ -18448,7 +18454,7 @@
     "task_label": "Simulate dial-up speeds and find websites that work without JavaScript",
     "sync_manifest": true,
     "readme": {
-      "note": "Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
+      "note": "Try What fits in ten minutes? A 4 MB photo comes close at 53.2 kb/s. Change the time, choose another size or send your example to the simulated modem. Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
     },
     "use_cases": [
       {
@@ -25818,7 +25824,16 @@
       "random charts",
       "guess the ending",
       "graphs",
-      "visual history"
+      "visual history",
+      "mystery chart",
+      "draw the ending",
+      "similar shapes",
+      "Christmas snow",
+      "Toronto Island",
+      "food availability",
+      "Central England",
+      "night lights",
+      "time zones"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -25856,9 +25871,13 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
+      "note": "Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
     },
     "use_cases": [
+      {
+        "path": "play/",
+        "title": "Five charts a day · draw the ending, name a chart and find similar shapes"
+      },
       {
         "path": "yearbook/",
         "title": "Compare two years and guess how a historical chart ends"
@@ -26548,6 +26567,110 @@
     "dataset": {
       "title": "Sampled Québec outage estimates · non-commercial reuse",
       "file": "data/index.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "clockchanges",
+    "title": "Clock Changes",
+    "description": "Watch clocks jump, repeat an hour or skip a date. Compare local time in three places at the same instant.",
+    "category": "places",
+    "tags": [
+      "time zones",
+      "daylight saving time",
+      "Newfoundland",
+      "Yukon",
+      "UTC",
+      "date line",
+      "clocks"
+    ],
+    "icon": "history",
+    "url": "/clockchanges/",
+    "source": "https://github.com/jsdyer/clockchanges",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "IANA time zone rules reconstruct clock changes. Earlier records can be incomplete and future rules can change."
+    },
+    "readme": {
+      "note": "Start in St. John’s on October 30, 1988. Press Replay jump and watch Sunday turn back into Saturday. Check the suggested local time to see both matching UTC instants. Try Samoa to find a missing Friday. Choose another zone and year to see every transition in that year."
+    },
+    "task_label": "Replay a clock change or check a missing local time",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Civil time transitions and city shortcuts",
+      "file": "zones.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "eclipseatlas",
+    "title": "Eclipse Atlas",
+    "description": "Choose a place to find local solar eclipses from 1601 to 2100. Replay the Moon crossing the Sun and follow the shadow across Earth.",
+    "category": "field-kit",
+    "tags": [
+      "solar eclipse",
+      "totality",
+      "annular",
+      "Moon",
+      "astronomy",
+      "Canada",
+      "shadow",
+      "history"
+    ],
+    "icon": "telescope",
+    "url": "/eclipseatlas/",
+    "source": "https://github.com/jsdyer/eclipseatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "NASA eclipse predictions support local geometric estimates. Timing and the edge of totality are approximate."
+    },
+    "readme": {
+      "note": "Start in Montréal on April 8, 2024. Jump to the start of totality, then switch to Halifax and compare how much Sun remains. Replay the moving shadow, pick a city or enter coordinates. The local list finds previous and future total eclipses around a date you choose. Times are approximate Universal Time. For city selections and examples in 1900–2050 the browser also estimates local civil time. Open that instant in Clock Changes to compare clocks. Follow NASA’s eye safety guidance for observing a real eclipse."
+    },
+    "task_label": "Find and replay solar eclipses at a chosen location",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Solar eclipse elements, 1601–2100",
+      "file": "events.json",
+      "format": "JSON"
+    }
+  },
+  {
+    "id": "cityglow",
+    "title": "City Glow",
+    "description": "Slide between NASA night maps, find your region and explore how the light seen from space changes over time.",
+    "category": "explorers",
+    "tags": [
+      "night lights",
+      "Black Marble",
+      "VIIRS",
+      "Langley",
+      "Halifax",
+      "urban growth",
+      "satellite",
+      "radiance"
+    ],
+    "icon": "satellite",
+    "url": "/cityglow/",
+    "source": "https://github.com/jsdyer/cityglow",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "NASA night maps show two composite years. Brightness can change with lighting, weather and processing."
+    },
+    "readme": {
+      "note": "Slide across Langley to follow the Fraser, then switch to Halifax and blink between the two maps. For Canadian areas, open the matching mean series in Data Drawer through your selected year. Search two reporting areas below the map and move the year slider. Try comparing the mean with the median to see how strongly a few bright places influence the regional average. The annual chart covers the named administrative area, which can be much larger than the picture."
+    },
+    "task_label": "Compare night maps and satellite light readings",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "World Bank Black Marble reporting areas and annual field index",
+      "file": "regions/index.json",
       "format": "JSON"
     }
   }

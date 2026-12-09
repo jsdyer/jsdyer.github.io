@@ -31,9 +31,17 @@
     "status": "edition",
     "reason": "Closed historical RPM chart series. Changes to annual indexes and archive date matches require review."
   },
+  "cityglow": {
+    "status": "curated",
+    "reason": "Reviewed NASA night composites for 2012 and 2016 and World Bank annual Black Marble statistics for 2012–24. Review area matches before replacing a release."
+  },
   "civiclookup": {
     "status": "edition",
     "reason": "The result and census layers refer to the 2025 federal election and 2021 census. Representative lookup uses Open North on demand."
+  },
+  "clockchanges": {
+    "status": "curated",
+    "reason": "Reviewed IANA rules and GeoNames selection. Recompile and check examples when adopting another timezone edition."
   },
   "committeereceipt": {
     "status": "curated",
@@ -58,6 +66,10 @@
   "donairafterdark": {
     "status": "curated",
     "reason": "The scheduled workflow flags changing restaurant pages. Prices and portions require manual review."
+  },
+  "eclipseatlas": {
+    "status": "curated",
+    "reason": "Fixed NASA eclipse elements for 1601–2100 with reviewed GeoNames places and Natural Earth outlines. Results are calculated in the browser."
   },
   "ephemeraatlas": {
     "status": "edition",

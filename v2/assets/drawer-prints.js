@@ -76,6 +76,11 @@ async function start() {
           credit,
         );
         open.href = path;
+        const play = document.getElementById("play-print");
+        if (play) {
+          play.hidden = !r.game;
+          play.href = "/datadrawer/play/?mode=draw&card=" + r.slug;
+        }
         last = r.slug;
         button.hidden = cards.length < 2;
         button.disabled = false;

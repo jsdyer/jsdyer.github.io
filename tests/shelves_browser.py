@@ -7,7 +7,7 @@ def check_shelves(browser, base):
     try:
         # The chart feed is published by another repository. Exercise a full
         # rotation offline, including the link to the exact illustrated series.
-        cards = [dict(slug=slug, title=slug, label="Units", note="Read the dates",
+        cards = [dict(slug=slug, game=slug=="first", title=slug, label="Units", note="Read the dates",
                       topic="Space", range="1900–2000", fact="A dated reading",
                       source="https://example.org/data", publisher="Example",
                       terms="Terms", licence="https://example.org/terms")
@@ -55,8 +55,17 @@ def check_shelves(browser, base):
         turn = page.locator("#another-print")
         expect(turn).to_be_visible()
         first_chart = page.locator("#open-print").get_attribute("href")
+        def check_draw_link():
+            play=page.locator("#play-print")
+            if page.locator("#open-print").get_attribute("href").endswith("=first"):
+                expect(play).to_be_visible()
+                expect(play).to_have_attribute("href","/datadrawer/play/?mode=draw&card=first")
+            else:
+                expect(play).to_be_hidden()
+        check_draw_link()
         turn.click()
         expect(page.locator("#open-print")).not_to_have_attribute("href", first_chart)
+        check_draw_link()
         expect(page.locator("#drawer-picture h3 a")).to_have_attribute(
             "href", page.locator("#open-print").get_attribute("href"))
         expect(page.locator(".drawer-search")).to_have_attribute("action", "/datadrawer/")
