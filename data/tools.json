@@ -591,7 +591,7 @@
   {
     "id": "broadbandatlas",
     "title": "Broadband Atlas",
-    "description": "Explore reported coverage, funding and nearby radio licences, with provincial plan prices.",
+    "description": "Check mobile providers by road segment, compare broadband coverage over time and explore funding, nearby radio licences and regional prices.",
     "category": "liminal-tools",
     "tags": [
       "ised",
@@ -605,7 +605,11 @@
       "canada",
       "funding",
       "revisions",
-      "history"
+      "history",
+      "mobile",
+      "road segments",
+      "wireless",
+      "ISP Roads"
     ],
     "icon": "network",
     "url": "/broadbandatlas/",
@@ -614,7 +618,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED maps broadband coverage and funded projects across Canada’s provinces and territories.",
+      "detail": "ISED publishes mobile provider listings by road segment and broadband coverage and project estimates by grid cell.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -623,7 +627,7 @@
             "built"
           ],
           "label": "Snapshot generated",
-          "value": "2026-12-08",
+          "value": "2026-12-09",
           "count_at": {
             "path": [
               "regions"
@@ -640,14 +644,22 @@
           ],
           "label": "Coverage file date",
           "value": "2026-05-05"
+        },
+        {
+          "url": "https://coolcode.ca/broadbandatlas/data/mobile/index.json",
+          "path": [
+            "processed"
+          ],
+          "label": "Mobile road files processed",
+          "value": "2026-12-09"
         }
       ]
     },
     "readme": {
-      "note": "Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address. Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline."
+      "note": "Open the mobile road map below the search form. Try Langley or Halifax, tap a road and filter by provider. The ISP Roads file identifies reported mobile availability. It leaves the mobile speed field empty and groups mobile generations together. Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address. Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Broadband Coverage Map"
+    "task_label": "Check mobile providers by road and broadband by community"
   },
   {
     "id": "telecompulse",
@@ -7707,6 +7719,76 @@
         "path": "records/planets/wasp-47-d/"
       }
     ]
+  },
+  {
+    "id": "sciencearcade",
+    "title": "Science Arcade",
+    "description": "Play with quantum interference, bend light around a mass, race Einstein’s clocks and test your predictions in interactive science experiments.",
+    "category": "field-kit",
+    "tags": [
+      "physics",
+      "quantum mechanics",
+      "Einstein",
+      "relativity",
+      "science games",
+      "simulation",
+      "double slit",
+      "entanglement",
+      "gravity",
+      "climate",
+      "circuits",
+      "chaos",
+      "probability",
+      "polarization",
+      "extra dimensions",
+      "orbits",
+      "computer science"
+    ],
+    "icon": "activity",
+    "url": "/sciencearcade/",
+    "source": "https://github.com/jsdyer/sciencearcade",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Equations and simulated observations run in your browser. Each experiment explains its assumptions and links to the science."
+    },
+    "sync_manifest": true,
+    "task_label": "Play interactive physics and science experiments",
+    "project_sitemap": true,
+    "use_cases": [
+      {
+        "path": "double-slit/",
+        "title": "Build a double-slit pattern one dot at a time"
+      },
+      {
+        "path": "lens/",
+        "title": "Turn two images into an Einstein ring"
+      },
+      {
+        "path": "bell/",
+        "title": "Try to beat Bell’s classical limit"
+      },
+      {
+        "path": "gravity-clock/",
+        "title": "Compare clocks near a black hole"
+      },
+      {
+        "path": "transit/",
+        "title": "Hide a planet in a light curve"
+      },
+      {
+        "path": "warming/",
+        "title": "Explore warming after a CO₂ increase"
+      },
+      {
+        "path": "string-duality/",
+        "title": "Explore a hypothetical string theory model"
+      }
+    ],
+    "readme": {
+      "note": "Play Guess five for a daily round, or start with the double slit. Send individual simulated arrivals, then mark the paths and watch the stripes disappear. Try a prediction, change the sliders and copy a link that restores your settings. Each experiment explains its assumptions and links to the underlying science. The hidden dimension is a hypothetical example. All diagrams are calculated locally."
+    }
   },
   {
     "id": "masspeaks",
@@ -25833,7 +25915,12 @@
       "food availability",
       "Central England",
       "night lights",
-      "time zones"
+      "time zones",
+      "exoplanet discovery methods",
+      "transits",
+      "microlensing",
+      "Antarctic ozone hole",
+      "Dobson units"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -25871,7 +25958,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
+      "note": "Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
     },
     "use_cases": [
       {

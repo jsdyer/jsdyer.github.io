@@ -326,6 +326,7 @@ const toolList = [
   "scanreceipt",
   "schoolcompass",
   "schoolhouseledger",
+  "sciencearcade",
   "scorecard",
   "screenplaces",
   "screenradar",

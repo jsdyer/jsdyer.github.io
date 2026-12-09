@@ -310,6 +310,14 @@
         ],
         "precision": "date",
         "label": "Source snapshot generated"
+      },
+      {
+        "url": "https://coolcode.ca/broadbandatlas/data/mobile/index.json",
+        "json_path": [
+          "processed"
+        ],
+        "precision": "date",
+        "label": "Mobile road files processed"
       }
     ]
   },
