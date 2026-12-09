@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-09T09:32:56Z",
+  "checked": "2026-12-09T12:59:43Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-09T09:32:56Z",
+      "ok": "2026-12-09T12:59:43Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-dba772ba0bad29528a",
+      "tool": "dockdiary",
+      "when": "2026-12-09T12:37:25Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Duke / Nazareth went from 0 to 19 available return spaces",
+      "detail": "Dec 09 at 06:47 EST · 37 bikes, 0 return spaces. Dec 09 at 07:37 EST · 18 bikes, 19 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=42dc8ba2d4e836ca6cc2a453202c539c#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-09T12:59:43Z"
+    },
+    {
+      "id": "item-fd81f595544fb4453e",
+      "tool": "buoybench",
+      "when": "2026-12-09T11:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.1 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.30 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261209/WXO-DD/observations/swob-ml/marine/moored-buoys/20261209/4600131/2026-12-09-1105-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-09T12:59:43Z"
+    },
     {
       "id": "item-645d546bc7a525b118",
       "tool": "dockdiary",
@@ -167,7 +193,7 @@
       "tool": "hotspotledger",
       "when": "2026-12-08T16:55:00Z",
       "kind": "Bird checklist",
-      "title": "Wascana Lake · Canada Goose count of 1,500",
+      "title": "Wascana Lake · Cackling Goose count of 2,000",
       "detail": "An eBird checklist in Regina reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
       "url": "/hotspotledger/?a=sk&b=west",
       "source": "https://ebird.org/checklist/S415953117",
@@ -226,6 +252,19 @@
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-08T03:04:26Z"
+    },
+    {
+      "id": "item-4109eee07a120fc91b",
+      "tool": "voterecord",
+      "when": "2026-12-08",
+      "kind": "House vote",
+      "title": "Commons vote 245 splits 169 to 156 on C-40",
+      "detail": "Concurrence at report stage of Bill C-40, An Act respecting production, procurement and investment in relation to national… · Agreed To. 6 paired. The narrowest margin among 8 recorded votes that day.",
+      "url": "/voterecord/#q=45-1+%23245",
+      "source": "https://www.ourcommons.ca/members/en/votes/45/1/245",
+      "publisher": "House of Commons",
+      "weight": 4,
+      "first": "2026-12-09T12:59:43Z"
     },
     {
       "id": "item-ef356cb49c4d4b6a47",
@@ -1255,6 +1294,19 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
+      "id": "item-a9fd42f28d9711141a",
+      "tool": "dockdiary",
+      "when": "2026-12-02T04:42:16Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · de la Commune / Nazareth went from 0 to 12 available return spaces",
+      "detail": "Dec 01 at 22:29 EST · 19 bikes, 0 return spaces. Dec 01 at 23:42 EST · 7 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=5f462acfd90871dd996460ef16c841c7#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-04T21:33:23Z"
+    },
+    {
       "id": "item-54b912a70a11c22316",
       "tool": "flightweather",
       "when": "2026-12-02T03:00:00Z",
@@ -1277,19 +1329,6 @@
       "url": "/roadpulse/#explorer",
       "source": "https://www.drivebc.ca/",
       "publisher": "DriveBC",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-a9fd42f28d9711141a",
-      "tool": "dockdiary",
-      "when": "2026-12-02T00:58:20Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Métro Mont-Royal (Rivard) went from 0 to 22 available bikes",
-      "detail": "Dec 01 at 18:49 EST · 0 bikes, 43 return spaces. Dec 01 at 19:58 EST · 22 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=f4a596070c6cf2eaa06e124d95aba826#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
       "weight": 3,
       "first": "2026-12-04T21:33:23Z"
     },
