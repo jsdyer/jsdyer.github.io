@@ -4828,7 +4828,10 @@
       "Interactive Canada",
       "Grocery checkout",
       "Nutrition North",
-      "food subsidies"
+      "food subsidies",
+      "Vynn",
+      "GroceryPulse",
+      "weekly grocery prices"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -4837,7 +4840,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. A separate March 2025 Government of Nunavut survey covers 25 communities. Federal subsidy rates have a separate review date.",
+      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. A separate March 2025 Government of Nunavut survey covers 25 communities. Federal subsidy rates have a separate review date. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index.",
       "probes": [
         {
           "url": "https://coolcode.ca/priceatlas/snapshot.json",
@@ -4872,7 +4875,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area."
+      "note": "See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -4883,7 +4886,8 @@
       "additional_paths": [
         "nunavut-food-price-survey/",
         "receipt-time-machine/",
-        "nutrition-north/"
+        "nutrition-north/",
+        "grocery-watch/"
       ]
     },
     "dataset": {
@@ -4893,6 +4897,10 @@
       "section": "sources"
     },
     "use_cases": [
+      {
+        "path": "grocery-watch/",
+        "title": "Compare GroceryPulse baskets by city and explore the weekly Vynn grocery index"
+      },
       {
         "path": "nutrition-north/",
         "title": "How much does Nutrition North pay per kilogram of groceries?"
@@ -7784,7 +7792,10 @@
       "quantum tunneling",
       "galaxy rotation",
       "black hole sound",
-      "quantum keys"
+      "quantum keys",
+      "science for beginners",
+      "guided experiments",
+      "plain language physics"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -7799,6 +7810,10 @@
     "task_label": "Play interactive physics and science experiments",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "clocks/",
+        "title": "Start with two clocks and try time travel in three guided steps"
+      },
       {
         "path": "galaxy-rotation/",
         "title": "Fit a dark halo to measurements from 175 galaxies"
@@ -7877,7 +7892,7 @@
       }
     ],
     "readme": {
-      "note": "Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
+      "note": "Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
     }
   },
   {

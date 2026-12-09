@@ -5025,6 +5025,33 @@
           ],
           "precision": "timestamp",
           "label": "Price table retrieved"
+        },
+        {
+          "url": "https://coolcode.ca/priceatlas/grocery-watch/data.json",
+          "json_path": [
+            "index",
+            "accessed"
+          ],
+          "precision": "date",
+          "label": "Vynn weekly index retrieved"
+        },
+        {
+          "url": "https://coolcode.ca/priceatlas/grocery-watch/data.json",
+          "json_path": [
+            "week",
+            "accessed"
+          ],
+          "precision": "date",
+          "label": "GroceryPulse weekly baskets retrieved"
+        },
+        {
+          "url": "https://coolcode.ca/priceatlas/grocery-watch/data.json",
+          "json_path": [
+            "month",
+            "accessed"
+          ],
+          "precision": "date",
+          "label": "GroceryPulse monthly baskets retrieved"
         }
       ]
     },

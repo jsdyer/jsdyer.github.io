@@ -1623,9 +1623,13 @@
       "id": "grocerypulse",
       "category": "industry",
       "name": "GroceryPulse.ca",
-      "url": "https://grocerypulse.ca/data",
-      "description": "Compare the scope, coverage and publication schedule of Canadian grocery basket and price datasets.",
+      "url": "https://grocerypulse.ca/free-data",
+      "description": "Compare dated 50-item grocery baskets across chains and see how many prices were estimated.",
       "related": [
+        {
+          "label": "Price Atlas · Compare baskets in your city",
+          "url": "/priceatlas/grocery-watch/"
+        },
         {
           "label": "Canadian Grocery Price Comparison",
           "url": "/priceatlas/"
@@ -2611,9 +2615,13 @@
       "id": "vynn-ai",
       "category": "industry",
       "name": "Vynn.AI",
-      "url": "https://vynn.ai/",
-      "description": "Explore Canadian grocery price data and check which products and retailers the API covers.",
+      "url": "https://vynn.ai/index",
+      "description": "Follow weekly price changes for the same grocery items at the same Canadian stores.",
       "related": [
+        {
+          "label": "Price Atlas · Explore the weekly Vynn index",
+          "url": "/priceatlas/grocery-watch/"
+        },
         {
           "label": "Pantry Prices",
           "url": "/pantryprices/"
