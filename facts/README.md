@@ -4,6 +4,10 @@ Search across subjects by tool name, publisher, place or wording on the facts in
 
 The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry has a stable fragment on its subject page, a calculation, a dated input edition, a CoolCode record and the original publisher. The quiz draws its questions and answers from those same entries. A mixed five-question set visits each available subject before drawing from it again.
 
+## Inside the charts
+
+Five [Data Drawer questions](https://coolcode.ca/facts/inside-charts/) open specific dates on the interactive charts. The quizzes use a fixed edition so later revisions stay distinguishable. Run `python3 facts/miners/inside-charts.py --check` offline. Add `--checkout ../datadrawer` to reconstruct the extract from the pinned Git revision. For a new edition, review dates, attribution, source links, answers and choices before changing the revision and dated input path. The charts and their controls follow the regular Data Drawer checks independently.
+
 ## Data Drawer
 
 The illustrated chart above the game reads /datadrawer/feed/front.json and its SVG files when the section comes into view. Data Drawer publishes these on its own schedule. The homepage builds offline and keeps a local 1700–2025 SILSO illustration, caption and credit in case the feed cannot load. To replace that fallback, copy a reviewed illustration from the Data Drawer build into assets and update the matching dates, links and credit in templates/home-v2.html. Test Another chart, a topic search and the direct link to Guess first on the published homepage.

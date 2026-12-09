@@ -1,0 +1,271 @@
+{
+  "revision": "d79ed2dee91192c8be189b1b4cd2276344410fe3",
+  "ontariomonths": {
+    "url": "https://data.ontario.ca/en/dataset/vital-events-data-by-month",
+    "publisher": "Ontario Registrar General · ServiceOntario",
+    "attribution": "Contains information licensed under the Open Government Licence – Ontario. Adapted from Vital Events Data by Month, Office of the Registrar General.",
+    "licence": "https://www.ontario.ca/page/open-government-licence-ontario",
+    "2020-01": {
+      "observed": "2026-12-09T21:27:30Z",
+      "hash": "6eae9970d91536c73d16b3d0b9d792d195c07a911c4bf8301b9419099150bc69",
+      "source": "https://data.ontario.ca/dataset/e100b1d5-b7fb-40fd-b7a0-50289d13c574/resource/97622ce6-c06a-4970-afe5-be540c748f24/download/vital_events_data_by_month_1994-2026.csv",
+      "series": "marriages",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/ontariomonths/2020s.json",
+      "jan_to_dec": [
+        2258,
+        3308,
+        1829,
+        597,
+        1142,
+        2109,
+        3562,
+        7061,
+        6644,
+        6767,
+        2797,
+        2554
+      ]
+    },
+    "2023-01": {
+      "observed": "2026-12-09T21:27:30Z",
+      "hash": "9a2fa62912da4f9a1eeeb7c8ca39bc86663a57732cf3a7ba1b0633d65a5a0cc0",
+      "source": "https://data.ontario.ca/dataset/e100b1d5-b7fb-40fd-b7a0-50289d13c574/resource/97622ce6-c06a-4970-afe5-be540c748f24/download/vital_events_data_by_month_1994-2026.csv",
+      "series": "births",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/ontariomonths/2020s.json",
+      "jan_to_dec": [
+        10919,
+        10100,
+        11336,
+        11108,
+        11875,
+        11878,
+        12295,
+        12321,
+        12264,
+        12358,
+        11601,
+        11652
+      ]
+    }
+  },
+  "usnotes": {
+    "url": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+    "publisher": "Board of Governors of the Federal Reserve System",
+    "attribution": "Figures from the Federal Reserve Board’s Currency in Circulation tables for volume and value. CoolCode compares the numerical totals.",
+    "licence": "https://www.federalreserve.gov/paymentsystems/coin_data.htm",
+    "2005-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "1c1ffcd28714d794ded925b3e92e1a67374fb55f7aed17c2a6bacaa88bc1ea6f",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2000s.json",
+      "ones_billions": 8.8,
+      "hundreds_billions": 5.4
+    },
+    "2006-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "c9d1812e268697433db665b3cccc93b6a6a90edb5427136647e1b01fc3008eac",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2000s.json",
+      "ones_billions": 9.0,
+      "hundreds_billions": 5.6
+    },
+    "2007-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "8356cd3bc474ca031a520b3190fc87afe6b8b15e352b6e100cde41438ebebebc",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2000s.json",
+      "ones_billions": 9.3,
+      "hundreds_billions": 5.7
+    },
+    "2008-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "fc177fb269fbcb4739fe7e18ee3fededf1053665c34f12a8f6d795539c35545c",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2000s.json",
+      "ones_billions": 9.5,
+      "hundreds_billions": 6.3
+    },
+    "2009-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "c1132c19ad2d9f3c91f2486d862ed23f56a3332b494384bf962638ec8bc35673",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2000s.json",
+      "ones_billions": 9.6,
+      "hundreds_billions": 6.6
+    },
+    "2010-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "dc6e5782f7155bdc9be164e70fb02c7688e9fa5cdc7397609642aaa8a3ca5d36",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2010s.json",
+      "ones_billions": 9.7,
+      "hundreds_billions": 7.0
+    },
+    "2011-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "8860c38d8ae444512bd99ab9641da5d95fb6c25e0444c4f2c1b390cae6a1bd86",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2010s.json",
+      "ones_billions": 10.0,
+      "hundreds_billions": 7.8
+    },
+    "2012-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "12f207351c208d688419d89e8bf3ce19e526d3744646be420a75fd57970d7328",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2010s.json",
+      "ones_billions": 10.3,
+      "hundreds_billions": 8.6
+    },
+    "2013-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "70ff789c1eecd8436bdfae8753321b003aa08f2b17e12f5edf0397f0c1ed8990",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2010s.json",
+      "ones_billions": 10.6,
+      "hundreds_billions": 9.2
+    },
+    "2014-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "5a5f11ebb381fa7b3a37fc391db60cf4fe47e5ba59215b3285dce5b43c95b54d",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2010s.json",
+      "ones_billions": 11.0,
+      "hundreds_billions": 10.1
+    },
+    "2015-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "78eec0d2dbbabcc60678405820c191dfdafdaeb09391e3c5babb2a6cc3a04a0c",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2010s.json",
+      "ones_billions": 11.4,
+      "hundreds_billions": 10.8
+    },
+    "2016-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "f59cfe527d01a6f3ab21c41efa213ceefff4ae5857e556383d3c24f1cd5f3b56",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2010s.json",
+      "ones_billions": 11.7,
+      "hundreds_billions": 11.5
+    },
+    "2017-01": {
+      "observed": "2026-12-09T21:28:53Z",
+      "hash": "bf1cfd8b090f31f957a063234417fd445c2327a89c8558be77c5c19812c47bcb",
+      "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+      "series": "100",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/usnotes/2010s.json",
+      "ones_billions": 12.1,
+      "hundreds_billions": 12.5
+    }
+  },
+  "moonlight": {
+    "url": "https://svs.gsfc.nasa.gov/5691/",
+    "publisher": "NASA’s Scientific Visualization Studio",
+    "attribution": "Calculations from Moon Phase and Libration by NASA’s Scientific Visualization Studio, Ernie Wright. CoolCode draws the disk.",
+    "licence": "https://svs.gsfc.nasa.gov/help/",
+    "2027-01-22": {
+      "observed": "2026-12-09T21:28:36Z",
+      "hash": "0cb2a6f06b56b5d24ccd12f7a8794f5c851f7b2b356b53878b130e385decddb7",
+      "source": "https://svs.gsfc.nasa.gov/vis/a000000/a005600/a005691/mooninfo_2027.json",
+      "series": "diameter",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/moonlight/2027-01.json",
+      "km": 357630,
+      "lit": 99.98,
+      "arcseconds": 2004.1
+    },
+    "2027-07-18": {
+      "observed": "2026-12-09T21:28:36Z",
+      "hash": "409721785fe85a055e1dd45434893b9fd48ea7076c3e74b256c5c0bdd5627488",
+      "source": "https://svs.gsfc.nasa.gov/vis/a000000/a005600/a005691/mooninfo_2027.json",
+      "series": "diameter",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/moonlight/2027-07.json",
+      "km": 405885,
+      "lit": 99.96,
+      "arcseconds": 1765.8
+    }
+  },
+  "fremont": {
+    "url": "https://data.seattle.gov/d/65db-xm6k",
+    "publisher": "Seattle Department of Transportation",
+    "attribution": "Computed from the City of Seattle’s Fremont Bridge combined bicycle and scooter counter, both sidewalk sensors.",
+    "licence": "https://data.seattle.gov/api/views/65db-xm6k.json",
+    "2025-07": {
+      "observed": "2026-12-09T21:28:13Z",
+      "hash": "2b750fd2759d637b70bb9f8512c3c5acc96cf9d5fc0098e8d58bcbeee60fd895",
+      "source": "https://data.seattle.gov/api/views/65db-xm6k/rows.csv?accessType=DOWNLOAD",
+      "series": "weekday",
+      "archive": "https://github.com/jsdyer/datadrawer/blob/d79ed2dee91192c8be189b1b4cd2276344410fe3/web/data/fremont/2020s.json",
+      "days_mon_fri_sat_sun": [
+        23,
+        8
+      ],
+      "hourly_totals_mon_fri_sat_sun": [
+        [
+          285,
+          139,
+          73,
+          135,
+          320,
+          1011,
+          3297,
+          9087,
+          14539,
+          8402,
+          4610,
+          3541,
+          3455,
+          3557,
+          3841,
+          5096,
+          7712,
+          9398,
+          6583,
+          4758,
+          3618,
+          2579,
+          1466,
+          639
+        ],
+        [
+          320,
+          170,
+          97,
+          42,
+          45,
+          96,
+          234,
+          437,
+          735,
+          1083,
+          1276,
+          1602,
+          1830,
+          1780,
+          1938,
+          2111,
+          1904,
+          1857,
+          1513,
+          1426,
+          1082,
+          959,
+          458,
+          337
+        ]
+      ]
+    }
+  }
+}

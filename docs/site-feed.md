@@ -50,3 +50,7 @@ python -m http.server 8000 --directory dist
 ```
 
 Preview /feed/ at phone and desktop widths. The browser tests substitute project assets where the local server has no sibling project. Commit the reviewed sources on main using the documented noreply identities. Pages builds the catalogue, feed, site search and sitemap together. The public page registry updates through the existing Worker cache. Verify the homepage link, /feed/?item=science-clocks, /feed/?item=chart-radar, source links, Back and the filters on the live domain. Run python scripts/check_live_registry.py once the page registry refreshes.
+
+### Looking inside a chart
+
+Data Drawer owns the date controls and the calculations for Moon size, Ontario births and marriages, Seattle bridge hours and US banknotes. The Feed loads the same chart file and renderer. Moving a date updates the comparison and its source together. To add another interactive breakdown, keep the values on the original dated edition and test the same date in both places. A chart can appear as soon as Data Drawer publishes it. Reviewed quiz answers use a fixed edition so they stay reproducible when the chart changes. See the Inside the charts instructions in `facts/README.md`.

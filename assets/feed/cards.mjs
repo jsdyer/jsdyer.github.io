@@ -409,12 +409,15 @@ async function chart(host, r, state, go, signal) {
       document.head.append(css);
     }
     const before = el("div"),
+      beside = el("div"),
       after = el("div", null, "extra");
     plot.before(before);
+    slider.after(beside);
     host.append(after);
     updateExtra = attach({
       card: { k: r.owner, id: r.series, group: r.group },
       data: d,
+      beside,
       before,
       after,
       select: (i) => {

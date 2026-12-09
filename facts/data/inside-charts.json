@@ -1,0 +1,167 @@
+[
+  {
+    "id": "inside-ontario-births",
+    "topic": "Inside the charts",
+    "title": "Which month averaged the most live births per day in Ontario in 2023?",
+    "browseQuestion": true,
+    "fact": "Ontario recorded the most births in October 2023. September led per day, averaging 408.8 births against October’s 398.6.",
+    "method": "Divide each of the twelve registration totals by that month’s calendar days. Compare before rounding. The monthly totals cannot identify a particular birthday.",
+    "question": "Which month averaged the most live births per day in Ontario in 2023?",
+    "answer": "September",
+    "options": [
+      "June",
+      "August",
+      "September",
+      "October"
+    ],
+    "evidence": [
+      {
+        "label": "September",
+        "value": "12,264 births over 30 days",
+        "url": "https://coolcode.ca/datadrawer/?card=ontario-births&at=2023-01"
+      },
+      {
+        "label": "October",
+        "value": "12,358 births over 31 days",
+        "url": "https://coolcode.ca/datadrawer/?card=ontario-births&at=2023-01"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=ontario-births&at=2023-01",
+    "source": "https://data.ontario.ca/en/dataset/vital-events-data-by-month",
+    "publisher": "Ontario Registrar General · ServiceOntario",
+    "snapshot": "Data Drawer collected this edition on December 9, 2026. Contains information licensed under the Open Government Licence – Ontario. Adapted from Vital Events Data by Month, Office of the Registrar General.",
+    "input": "/facts/inputs/inside-charts-2026-12-09.json"
+  },
+  {
+    "id": "inside-moon-size",
+    "topic": "Inside the charts",
+    "title": "On January 22 and July 18, 2027 the Moon will look nearly full. How much wider does NASA predict it will look in January at noon UTC?",
+    "browseQuestion": true,
+    "fact": "NASA predicts the Moon will look 13.5% wider at noon UTC on January 22 than on July 18, 2027. Both disks are over 99.9% lit.",
+    "method": "Divide the January width by the July width, subtract one and multiply by 100. An arcsecond is 1/3,600 of a degree. These calculations use Earth’s centre and describe apparent diameter.",
+    "question": "On January 22 and July 18, 2027 the Moon will look nearly full. How much wider does NASA predict it will look in January at noon UTC?",
+    "answer": "About 13.5%",
+    "options": [
+      "About 1%",
+      "About 5%",
+      "About 13.5%",
+      "About 30%"
+    ],
+    "evidence": [
+      {
+        "label": "2027-01-22",
+        "value": "2,004.1 arcseconds at 357,630 km, 99.98% lit",
+        "url": "https://coolcode.ca/datadrawer/?card=moon-size&at=2027-01-22"
+      },
+      {
+        "label": "2027-07-18",
+        "value": "1,765.8 arcseconds at 405,885 km, 99.96% lit",
+        "url": "https://coolcode.ca/datadrawer/?card=moon-size&at=2027-07-18"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=moon-size&at=2027-01-22",
+    "source": "https://svs.gsfc.nasa.gov/5691/",
+    "publisher": "NASA’s Scientific Visualization Studio",
+    "snapshot": "Data Drawer collected this edition on December 9, 2026. Calculations from Moon Phase and Libration by NASA’s Scientific Visualization Studio, Ernie Wright. CoolCode draws the disk.",
+    "input": "/facts/inputs/inside-charts-2026-12-09.json"
+  },
+  {
+    "id": "inside-dollar-bills",
+    "topic": "Inside the charts",
+    "title": "Starting in 2005, which year first ended with more US $100 bills than $1 bills in circulation?",
+    "browseQuestion": true,
+    "fact": "At the end of 2017 there were about 12.5 billion US $100 bills in circulation and 12.1 billion $1 bills.",
+    "method": "Compare the Federal Reserve’s rounded December 31 counts each year starting in 2005. Notes can be stored or held abroad. These counts cannot tell us which bills people spend more often.",
+    "question": "Starting in 2005, which year first ended with more US $100 bills than $1 bills in circulation?",
+    "answer": "2017",
+    "options": [
+      "2007",
+      "2012",
+      "2017",
+      "2022"
+    ],
+    "evidence": [
+      {
+        "label": "2016",
+        "value": "11.5 billion hundreds and 11.7 billion ones",
+        "url": "https://coolcode.ca/datadrawer/?card=dollar-bills&at=2016-01"
+      },
+      {
+        "label": "2017",
+        "value": "12.5 billion hundreds and 12.1 billion ones",
+        "url": "https://coolcode.ca/datadrawer/?card=dollar-bills&at=2017-01"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=dollar-bills&at=2017-01",
+    "source": "https://www.federalreserve.gov/paymentsystems/coin_currcircvolume.htm",
+    "publisher": "Board of Governors of the Federal Reserve System",
+    "snapshot": "Data Drawer collected this edition on December 9, 2026. Figures from the Federal Reserve Board’s Currency in Circulation tables for volume and value. CoolCode compares the numerical totals.",
+    "input": "/facts/inputs/inside-charts-2026-12-09.json"
+  },
+  {
+    "id": "inside-fremont-hours",
+    "topic": "Inside the charts",
+    "title": "When did bike and scooter crossings peak on Seattle’s Fremont Bridge in July 2025, first on weekdays and then on weekends?",
+    "browseQuestion": true,
+    "fact": "In July 2025 the busiest hour on Seattle’s Fremont Bridge bike and scooter counters began at 8 am on weekdays and 3 pm on weekends.",
+    "method": "Combine both sidewalk counters. Average each local hour across complete days within its group. A round trip can count twice. Holidays stay in their usual day of the week.",
+    "question": "When did bike and scooter crossings peak on Seattle’s Fremont Bridge in July 2025, first on weekdays and then on weekends?",
+    "answer": "8 am and 3 pm",
+    "options": [
+      "7 am and noon",
+      "8 am and 3 pm",
+      "5 pm and 10 am",
+      "6 pm and 6 pm"
+    ],
+    "evidence": [
+      {
+        "label": "Monday to Friday",
+        "value": "8 am to 9 am averaged 632.1 crossings over 23 days",
+        "url": "https://coolcode.ca/datadrawer/?card=fremont-hours&at=2025-07"
+      },
+      {
+        "label": "Saturday and Sunday",
+        "value": "3 pm to 4 pm averaged 263.9 crossings over 8 days",
+        "url": "https://coolcode.ca/datadrawer/?card=fremont-hours&at=2025-07"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=fremont-hours&at=2025-07",
+    "source": "https://data.seattle.gov/d/65db-xm6k",
+    "publisher": "Seattle Department of Transportation",
+    "snapshot": "Data Drawer collected this edition on December 9, 2026. Computed from the City of Seattle’s Fremont Bridge combined bicycle and scooter counter, both sidewalk sensors.",
+    "input": "/facts/inputs/inside-charts-2026-12-09.json"
+  },
+  {
+    "id": "inside-wedding-season",
+    "topic": "Inside the charts",
+    "title": "Which month had the fewest recorded marriages in Ontario in 2020?",
+    "browseQuestion": true,
+    "fact": "Ontario recorded 597 marriages in April 2020 and 7,061 in August, the lowest and highest monthly totals that year.",
+    "method": "Compare all twelve monthly marriage registration counts. Switch to other years on the chart to see how the pattern changes. Counts can be revised and cannot explain the reasons for the timing.",
+    "question": "Which month had the fewest recorded marriages in Ontario in 2020?",
+    "answer": "April",
+    "options": [
+      "January",
+      "April",
+      "July",
+      "November"
+    ],
+    "evidence": [
+      {
+        "label": "April",
+        "value": "597 marriages",
+        "url": "https://coolcode.ca/datadrawer/?card=wedding-season&at=2020-01"
+      },
+      {
+        "label": "August",
+        "value": "7,061 marriages",
+        "url": "https://coolcode.ca/datadrawer/?card=wedding-season&at=2020-01"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=wedding-season&at=2020-01",
+    "source": "https://data.ontario.ca/en/dataset/vital-events-data-by-month",
+    "publisher": "Ontario Registrar General · ServiceOntario",
+    "snapshot": "Data Drawer collected this edition on December 9, 2026. Contains information licensed under the Open Government Licence – Ontario. Adapted from Vital Events Data by Month, Office of the Registrar General.",
+    "input": "/facts/inputs/inside-charts-2026-12-09.json"
+  }
+]

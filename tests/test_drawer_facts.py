@@ -11,6 +11,23 @@ from fact_pages import read_collections, browse_prompt, fact_card
 
 
 class DrawerFacts(unittest.TestCase):
+    def test_inside_charts_has_dated_links_and_reproducible_answers(self):
+        subprocess.run(
+            [sys.executable, ROOT / "facts/miners/inside-charts.py", "--check"],
+            check=True,
+        )
+        rows = read_collections(ROOT)["inside-charts"]
+        self.assertEqual([r["answer"] for r in rows], [
+            "September", "About 13.5%", "2017", "8 am and 3 pm", "April"
+        ])
+        for row in rows:
+            link = urlsplit(row["record"])
+            self.assertEqual(link.path, "/datadrawer/")
+            self.assertEqual(set(parse_qs(link.query)), {"card", "at"})
+            self.assertIn(row["answer"], row["options"])
+            self.assertEqual(len(row["evidence"]), 2)
+            self.assertTrue(all("at=" in x["url"] for x in row["evidence"]))
+
     def test_reviewed_games_match_questions_and_chart_windows(self):
         subprocess.run(
             [sys.executable, ROOT / "facts/miners/data-drawer.py", "--check"],
