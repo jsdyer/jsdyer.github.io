@@ -17,6 +17,7 @@
   if (!body || (!home && !isTool && !editorial) || settings.excludeTools.includes(tool) ||
       body.hasAttribute('data-no-coolcode-layout') || body.hasAttribute('data-cc-layout')) return;
   body.setAttribute('data-cc-layout', '');
+  const discovery = !document.querySelector('[data-no-coolcode-discovery]');
 
   function element(tag, text) {
     const node = document.createElement(tag);
@@ -108,7 +109,7 @@
   // Some tools write their default filters into the address before this runs.
   // Use the incoming navigation to distinguish a saved query from those defaults.
   const arrival = performance.getEntriesByType('navigation')[0]?.name || location.href;
-  if (heading && settings.examples[tools.indexOf(tool)] === '1' &&
+  if (discovery && heading && settings.examples[tools.indexOf(tool)] === '1' &&
       atRoot && !new URL(arrival).search && !location.hash) {
     fetch('/assets/examples/' + tool + '.json', {credentials:'omit', referrerPolicy:'no-referrer'})
       .then(r => r.ok ? r.json() : [])
@@ -177,15 +178,16 @@
     bottom.shadowRoot.append(nav);
     body.append(bottom);
   }
+  if (!discovery && !settings.announcement) return;
   const facts = Object.entries(groups).flatMap(([slug, [topic, cards]]) =>
     cards.map(([id, fact]) => ({topic, fact, href: '/facts/' + slug + '/#' + id})));
-  const guides = isTool && atRoot ? settings.connections.filter(row => row[2].includes(tools.indexOf(tool))) : [];
+  const guides = discovery && isTool && atRoot ? settings.connections.filter(row => row[2].includes(tools.indexOf(tool))) : [];
   if (!guides.length && !settings.announcement && !(settings.showFacts && facts.length)) return;
   const top = panel('cc-discovery');
   const bar = element('aside');
   bar.setAttribute('aria-label', 'Discover CoolCode');
   top.shadowRoot.append(bar);
-  if (stories[tool] && atRoot) {
+  if (discovery && stories[tool] && atRoot) {
     const story = link(stories[tool]);
     story.className = 'announcement';
     story.textContent = 'Try it · ' + story.textContent + ' →';
@@ -201,7 +203,7 @@
     note.className = 'announcement';
     bar.append(note);
   }
-  if (settings.showFacts && facts.length) {
+  if (discovery && settings.showFacts && facts.length) {
     const row = element('div');
     row.className = 'row';
     const brand = link(settings.header);

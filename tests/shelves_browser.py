@@ -68,7 +68,9 @@ def check_shelves(browser, base):
         check_draw_link()
         expect(page.locator("#drawer-picture h3 a")).to_have_attribute(
             "href", page.locator("#open-print").get_attribute("href"))
-        expect(page.locator('#data-drawer a[href="/datadrawer/?stream=1&via=tools"]')).to_be_visible()
+        expect(page.locator('#data-drawer a[href*="via=tools"]')).to_have_count(0)
+        expect(page.locator('#data-drawer header a[href="/datadrawer/?stream=1"]')).to_be_visible()
+        expect(page.locator('#site-feed a[href="/feed/?item=chart-radar"]')).to_be_visible()
         expect(page.locator(".drawer-search")).to_have_attribute("action", "/datadrawer/")
         expect(page.locator('.drawer-note a[href="/datadrawer/?guess=1"]')).to_be_visible()
         game = page.locator("#data-drawer [data-ending]")

@@ -41,6 +41,10 @@ def check_tool_commitments(browser, built):
                                  content_type="text/html")
         if path == "/archive-shelf/":
             return route.fulfill(path=built / "archive-shelf/index.html", content_type="text/html")
+        if path == "/datadrawer/":
+            return route.fulfill(body='<script src="/assets/tool-metrics.js"></script>'
+                                 '<main data-no-coolcode-discovery><h1>Charts</h1></main>',
+                                 content_type="text/html")
         if path == "/bankrates/?saved=1":
             return route.fulfill(body='<script src="/assets/tool-metrics.js"></script><h1>Saved</h1>', content_type="text/html")
         if path in ("/bankrates/", "/bankrates/example/", "/report/", "/sunledger/", "/sunledger/cities/", "/granttrail/", "/surplus-crown/"):
@@ -109,6 +113,13 @@ def check_tool_commitments(browser, built):
             assert page.locator('cc-links a[href="/facts/broadband/"]').is_visible()
         else:
             assert not strip.count()
+    requests.clear()
+    page.goto("https://coolcode.ca/datadrawer/")
+    page.locator("cc-finder").wait_for()
+    assert page.locator("cc-links").is_visible()
+    assert page.locator("cc-notice").is_visible()
+    assert not page.locator("cc-discovery .fact").count()
+    assert "/assets/examples/datadrawer.json" not in requests
     requests.clear()
     page.goto("https://coolcode.ca/bankrates/?saved=1")
     assert page.locator('cc-notice').is_visible()

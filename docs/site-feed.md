@@ -1,6 +1,6 @@
 # The Feed
 
-[The Feed](https://coolcode.ca/feed/) is a browse page in the homepage repository. Data Drawer owns its archive, charts and chart-only scroll. No extra account, API key, scheduled job, Worker code or VPS configuration is needed.
+[The Feed](https://coolcode.ca/feed/) is a browse page in the homepage repository. Data Drawer owns its archive, charts and chart-only scroll. The homepage gives each a separate section. The alternate spelling /feeed/ forwards to /feed/ and keeps shared selections with JavaScript enabled. Only /feed/ appears in search, counts and the sitemap. No extra account, API key, scheduled job, Worker code or VPS configuration is needed.
 
 ## What appears
 
@@ -10,7 +10,7 @@
 * Facts use the same questions, options, evidence links and answers as the facts library.
 * The NASA panel uses the homepage's dated APOD selection. Only credited stills from the existing selection can display inline. Videos open at NASA. Keep the creator credit, APOD name and dated link together. Never substitute a different image.
 * Science Arcade illustrations link to the original demonstrations and retain their evidence labels. The clocks preview computes elapsed time for constant relative speed, with the assumptions and reference on the card.
-* The browser reads the current Data Drawer chart index from the same site. Only explicitly reviewed public-source groups qualify. One chart file supplies each visible graph, with the date, units, publisher and original tool link. The optional Data Drawer module adds its own checks, dated links and matching images or tables. A temporary outage leaves the rest of the feed usable. The homepage build needs no live imports.
+* The browser reads the current Data Drawer chart index from the same site. Only explicitly reviewed public-source groups qualify. One chart file supplies each visible graph, with the date, units, publisher and original tool link. The optional Data Drawer module adds its own checks, dated links and matching images or tables. Those extra views live in The Feed. From a Data Drawer chart, expand the details for a link to the matching view at the selected date. A temporary outage leaves the rest of the feed usable. The homepage build needs no live imports.
 
 ## Expand or customize
 

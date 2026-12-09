@@ -28,6 +28,11 @@ and typed results. A content security policy can block an otherwise correct incl
 
 ## Shared header and footer settings
 
+For a page with its own focused collection, put `data-no-coolcode-discovery`
+on its main element. Data Drawer uses this on the chart wall. It skips the
+random fact, suggestions and example request while retaining search, notices,
+dates, announcements and footer navigation. Other pages keep their usual layout.
+
 Edit [data/tool-layout.json](../data/tool-layout.json) and publish the catalogue on
 main. The Pages build updates every participating tool on its next uncached load.
 You can change the fact label and link, button wording, injected commitments

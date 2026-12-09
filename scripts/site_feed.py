@@ -262,3 +262,20 @@ def write_feed(stage, root, tools, categories):
     ).hexdigest()[:12]
     page = page.replace("{{VERSION}}", version)
     (folder / "index.html").write_text(page, encoding="utf-8")
+    # Accept the extra e in typed links. Keep one indexed page and one count.
+    alias = stage / "feeed"
+    alias.mkdir(exist_ok=True)
+    (alias / "index.html").write_text(
+        """<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://coolcode.ca/feed/">
+<title>The Feed · CoolCode</title>
+<script>location.replace("/feed/" + location.search + location.hash)</script>
+<noscript><meta http-equiv="refresh" content="0;url=/feed/"></noscript>
+</head><body data-no-coolcode-layout><a href="/feed/">Open The Feed</a></body></html>
+""",
+        encoding="utf-8",
+    )

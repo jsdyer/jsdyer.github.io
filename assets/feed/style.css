@@ -565,6 +565,12 @@ input[type="range"] {
   background: #7bffd4;
   box-shadow: 0 0 8px #41ffb354;
 }
+/* Let the next cards take the footer's place when a batch arrives. */
+#more,
+#end,
+footer {
+  overflow-anchor: none;
+}
 #more,
 #end {
   width: 100%;
