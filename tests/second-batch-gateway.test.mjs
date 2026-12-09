@@ -244,12 +244,12 @@ test('catalogues send a fixed search, keep attribution and omit restricted image
 });
 test('Numista detail requires a fresh matching one-use ticket and an open credited photo',async t=>{
  const env={...environment(),NUMISTA_API_KEY:'test-secret'};
- stub(t,async target=>Response.json(target.includes('/types/12?')?{id:12,weight:2.5,obverse:{thumbnail:'https://en.numista.com/open.jpg',picture_copyright:'Creator',license_url:'https://creativecommons.org/licenses/by/4.0/'},reverse:{thumbnail:'https://en.numista.com/restricted.jpg',picture_copyright:'Private'}}:{types:[{id:12,title:'Coin'}]}));
+ stub(t,async target=>Response.json(target.includes('/types/12?')?{id:12,weight:2.5,obverse:{thumbnail:'https://en.numista.com/open.jpg',picture_copyright:'Creator',license_url:'http://creativecommons.org/licenses/by/4.0'},reverse:{thumbnail:'https://en.numista.com/restricted.jpg',picture_copyright:'Private'}}:{types:[{id:12,title:'Coin'}]}));
  const ticket=(await (await ask(env,'mintmarks/search',{q:'coin'})).text()).match(/data-ticket="([^"]+)"/)[1];
  const detail=id=>ask(env,'mintmarks/detail',{id,ticket});
  assert.equal((await detail(13)).status,403);
  env.sql.exec("UPDATE discovery_budget SET expiry=0 WHERE id='mint-gap'");
  const r=await detail(12);assert.equal(r.status,200);const text=await r.text();
- assert.match(text,/2.5 g/);assert.match(text,/open.jpg/);assert.match(text,/Creator/);assert.doesNotMatch(text,/restricted/);
+ assert.match(text,/2.5 g/);assert.match(text,/open.jpg/);assert.match(text,/Creator/);assert.match(text,/Back photo at Numista · Private/);assert.match(text,/https:\/\/creativecommons.org/);assert.doesNotMatch(text,/restricted/);
  assert.equal((await detail(12)).status,403);
 });

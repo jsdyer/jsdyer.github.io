@@ -1978,33 +1978,41 @@ function coinDetails(x) {
         .join(", "),
     ),
   ].filter(Boolean);
-  let html =
-    '<p>Source <a href="https://en.numista.com/' +
-    x.id +
-    '">Numista N#' +
-    x.id +
-    "</a></p><p>" +
-    coinEscape(
-      facts.join(" · ") || "See the catalogue record for specifications.",
-    ) +
-    "</p>";
+  let photos = "";
   for (const [side, label] of [
     ["obverse", "Front"],
     ["reverse", "Back"],
   ]) {
     const face = x[side];
     if (!face) continue;
-    const image = catURL(face.thumbnail || face.picture, /(^|\.)numista\.com$/);
+    const image = catURL(
+      String(face.thumbnail || face.picture).replace(/^http:/, "https:"),
+      /(^|\.)numista\.com$/,
+    );
     const credit = catText(face.picture_copyright, 500),
-      licence = catURL(face.license_url, /^(www\.)?creativecommons\.org$/);
+      licence = catURL(
+        String(face.license_url).replace(/^http:/, "https:"),
+        /^(www\.)?creativecommons\.org$/,
+      );
     const owner = catURL(face.picture_copyright_url, /./);
     const open =
       licence &&
-      /^\/(licenses\/by(-sa)?|publicdomain\/(zero|mark))\/[0-9.]+\//.test(
+      /^\/(licenses\/by(-sa)?|publicdomain\/(zero|mark))\/[0-9]+\.[0-9]+(?:\/|$)/.test(
         new URL(licence).pathname,
       );
+    // Keep the photographer and stated terms visible even when only the source can show the picture.
+    if (credit && !(image && open))
+      facts.push(
+        label +
+          " photo at Numista · " +
+          credit +
+          " · " +
+          (catText(face.license_name) ||
+            licence ||
+            "Check rights on the record"),
+      );
     if (image && credit && open)
-      html +=
+      photos +=
         '<span data-photo="' +
         coinEscape(image) +
         '" data-side="' +
@@ -2019,7 +2027,18 @@ function coinDetails(x) {
         coinEscape(catText(face.license_name) || licence) +
         '"></span>';
   }
-  return html;
+  const summary =
+    facts.join(" · ") || "See the catalogue record for specifications.";
+  return (
+    '<p>Source <a href="https://en.numista.com/' +
+    x.id +
+    '">Numista N#' +
+    x.id +
+    "</a></p><p>" +
+    coinEscape(summary) +
+    "</p>" +
+    photos
+  );
 }
 
 
