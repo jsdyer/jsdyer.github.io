@@ -5,9 +5,98 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import site_feed
+import sync_feed
+from hashlib import sha256
 
 
 class Feed(unittest.TestCase):
+    def test_public_requires_both_publisher_and_exact_host(self):
+        pairs = {"example.gov": ["Agency"]}
+
+        def match(url, name="Agency"):
+            return site_feed.public_record(dict(source=url, publisher=name), pairs)
+
+        self.assertTrue(match("https://example.gov/a"))
+        self.assertFalse(match("https://example.gov/a", "Other"))
+        for url in [
+            "http://example.gov/a",
+            "https://example.gov.other.org/",
+            "https://example.gov@other.org/",
+        ]:
+            self.assertFalse(match(url))
+
+    def test_evidence_for_this_edition_only(self):
+        with tempfile.TemporaryDirectory() as folder:
+            stage = Path(folder)
+            for value in ["17", "18"]:
+                proof = dict(
+                    method="Count",
+                    rows=[dict(label="Year", value=value)],
+                    archive="/input.json",
+                )
+                item = dict(
+                    id="fact-test",
+                    kind="facts",
+                    topic="Test",
+                    title="How many?",
+                    url="/test/",
+                    links=[["Source", "/test/"]],
+                    proof=proof,
+                )
+                with patch.object(site_feed, "records", return_value=[item]):
+                    site_feed.write_feed(stage, ROOT, [], [])
+                record = site_feed.read(stage / "feed/cards.json")[0]
+                path = stage / record["proof"].lstrip("/")
+                self.assertEqual(path.stem, sha256(path.read_bytes()).hexdigest())
+                self.assertEqual(site_feed.read(path), proof)
+            self.assertEqual(len(list((stage / "feed/evidence").glob("*.json"))), 2)
+
+    def test_new_experiments_sync_and_incomplete_import_keeps_previous(self):
+        first = dict(
+            slug="one",
+            title="What?",
+            intro="Try it",
+            label="Model",
+            references=[["Paper", "https://example.org/paper"]],
+        )
+        second = dict(first, slug="two")
+        inputs = {}
+
+        def offer(rows, slugs=("one", "two")):
+            inputs[sync_feed.ARCADE + "feed.json"] = json.dumps(
+                dict(schema="coolcode.science.v1", items=rows)
+            )
+            links = "".join(
+                "<url><loc>" + sync_feed.ARCADE + k + "/</loc></url>" for k in slugs
+            )
+            inputs[sync_feed.ARCADE + "sitemap.xml"] = (
+                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                + links
+                + "</urlset>"
+            )
+
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "models.json"
+            path.write_text(json.dumps([first]))
+            offer([first, second])
+            sync_feed.sync(path, inputs.__getitem__)
+            self.assertEqual(site_feed.read(path), [first, second])
+            original = path.read_bytes()
+            for rows, slugs in [
+                ([first], ["one"]),
+                ([first, second], ["one"]),
+                ([first, second, second], ["one", "two"]),
+                ([first, dict(second, references=[])], ["one", "two"]),
+                (
+                    [first, dict(second, references=[["Bad", "javascript:bad"]])],
+                    ["one", "two"],
+                ),
+            ]:
+                offer(rows, slugs)
+                with self.assertRaises(ValueError):
+                    sync_feed.sync(path, inputs.__getitem__)
+                self.assertEqual(path.read_bytes(), original)
+
     def test_collections_and_new_catalogue_entry(self):
         read = site_feed.read
         with tempfile.TemporaryDirectory() as folder:

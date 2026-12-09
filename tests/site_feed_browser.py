@@ -9,6 +9,7 @@ def check_feed(browser, base):
         viewport={"width": 320, "height": 820}, reduced_motion="reduce"
     )
     errors = []
+    evidence = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.add_init_script(
         "Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})"
@@ -16,6 +17,10 @@ def check_feed(browser, base):
 
     def route(r):
         u = r.request.url
+        if "/feed/evidence/" in u:
+            evidence.append(u)
+            if len(evidence) == 1:
+                return r.fulfill(status=503, body="Temporarily unavailable")
         if not u.startswith(base + "/") or r.request.method != "GET":
             return r.abort()
         if "/datadrawer/feed/index.json" in u:
@@ -100,9 +105,46 @@ def check_feed(browser, base):
         slider.press("End")
         expect(first.locator("output")).to_contain_text("2002")
         expect(first.locator(".go")).to_have_attribute("href", re.compile("at=2002-01"))
+        page.goto(url + "?sources=public&kind=facts&item=fact-ages-terrace-tie")
+        expect(page.locator("#publicOnly")).to_have_attribute("aria-pressed", "true")
+        expect(first.locator(".publisher")).to_have_attribute(
+            "href", re.compile(r"^https://www150\.statcan\.gc\.ca/")
+        )
+        expect(first.locator(".share")).to_have_attribute(
+            "href", re.compile("sources=public&item=fact-ages-terrace-tie")
+        )
+        assert not evidence
+        proof = first.locator(".factEvidence")
+        summary = proof.locator("summary")
+        summary.click()
+        expect(proof.locator("a")).to_have_attribute("href", re.compile("/facts/ages/"))
+        summary.click()
+        summary.click()
+        expect(proof.locator("dd").first).to_have_text(
+            "3,564 aged 0–14 · 3,564 aged 65+"
+        )
+        expect(proof).to_contain_text("3,800 pairs")
+        expect(proof.locator("a").last).to_have_attribute(
+            "href", re.compile("age-estimates.json")
+        )
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        page.click("#publicOnly")
+        expect(page.locator("#publicOnly")).to_have_attribute("aria-pressed", "false")
+        page.go_back()
+        expect(page.locator("#publicOnly")).to_have_attribute("aria-pressed", "true")
+        expect(proof.locator("dd").first).to_be_visible()
+        page.goto(url + "?sources=public&item=tool-census-lens")
+        expect(page.locator("#notice")).to_contain_text("no longer in this selection")
+        assert not page.locator('#cards [data-id="tool-census-lens"]').count()
+        page.goto(url + "?item=tool-census-lens")
+        first.locator(".example a").click()
+        expect(first.locator(".factEvidence")).to_be_visible()
         page.goto(base + "/feeed/?item=science-clocks&step=0#stream")
         expect(page).to_have_url(url + "?item=science-clocks&step=0#stream")
         expect(first.locator(".dial").last).to_have_text("10.00")
+        expect(first.locator(".readings a").first).to_have_attribute(
+            "href", re.compile("einstein-online")
+        )
         first.locator("input[type=range]").press("End")
         expect(first.locator(".dial").last).to_have_text("0.45")
         first.locator(".share").focus()

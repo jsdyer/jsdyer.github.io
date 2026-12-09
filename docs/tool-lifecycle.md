@@ -72,6 +72,10 @@ Application source imports still belong in the individual tool repositories.
    Remove the review when registering a scheduled freshness probe.
 5. **Generate dependent outputs.** Synchronize guides/manifests and README, regenerate
    operations files and audit, then build the site. Review all diffs together.
+   Check the new project in [The Feed](site-feed.md). Keep the direct tool useful
+   on its own. For a discovery worth sharing, publish a worked question, chart or
+   visual with the original record, date, limits and credit in its usual collection.
+   The Feed picks it up there. Data Drawer keeps its own chart scroll.
    For search changes, follow `docs/search-discovery.md`: descriptive titles, truthful
    build-time structured data, crawlable guide links, feed and sitemap consistency.
 6. **Deploy affected services.** Deploy a changed visitor Worker preserving its existing

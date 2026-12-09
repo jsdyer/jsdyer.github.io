@@ -10,6 +10,7 @@ from hashlib import sha256
 import apod_panel
 import curiosity
 import news_preview
+import sync_feed
 import update_display
 from interactive_canada import OBSERVATION_CREDITS
 from visual_gallery import ASSETS, KINDS
@@ -24,6 +25,24 @@ def local(url):
         url.removeprefix("https://coolcode.ca")
         if url.startswith("https://coolcode.ca/")
         else url
+    )
+
+
+def public_record(row, publishers):
+    """Only the reviewed publisher and HTTPS host together qualify."""
+    url = urlsplit(row["source"])
+    return url.scheme == "https" and row["publisher"] in publishers.get(url.netloc, [])
+
+
+def destination(url):
+    parsed = urlsplit(url)
+    return not any(c.isspace() or c == "\\" for c in url) and (
+        (url.startswith("/") and not url.startswith("//"))
+        or (
+            parsed.scheme == "https"
+            and bool(parsed.hostname)
+            and parsed.username is None
+        )
     )
 
 
@@ -55,6 +74,27 @@ def records(root, stage, tools, categories):
     changes = update_display.load_changes(root)
     gallery = read(data / "visual-gallery.json")
     pictures = {r["href"]: r for r in gallery["cards"]}
+    publishers = read(data / "feed-public-publishers.json")
+    facts = read(stage / "facts/bank.json")
+    # A question from the same project is a separate worked example.
+    # Never present its source as proof of the whole project or a different image.
+    examples = {}
+    for fact in facts:
+        path = urlsplit(local(fact["record"]))
+        if path.netloc or not public_record(fact, publishers):
+            continue
+        project = "/" + path.path.strip("/").split("/")[0] + "/"
+        if project in {"/facts/", "/topics/", "/connections/"}:
+            continue
+        examples.setdefault(project, []).append(fact)
+
+    def example(url, key):
+        path = urlsplit(local(url))
+        choices = examples.get("/" + path.path.strip("/").split("/")[0] + "/")
+        if path.netloc or not choices:
+            return {}
+        fact = choices[int(sha256(key.encode()).hexdigest()[:8], 16) % len(choices)]
+        return {"example": ["fact-" + fact["id"], fact["question"]]}
 
     def preview(row):
         return dict(
@@ -90,6 +130,7 @@ def records(root, stage, tools, categories):
             source=t["source"],
             publisher="Source code",
             tags=" ".join(t.get("tags", [])),
+            **example(url, key),
             **extra,
         )
     for r in gallery["cards"]:
@@ -102,6 +143,7 @@ def records(root, stage, tools, categories):
             text=r["description"],
             url=r["href"],
             action=r["action"],
+            **example(r["href"], r["id"]),
             **preview(r),
         )
     for key, ex in curiosity.EXHIBITS.items():
@@ -123,10 +165,10 @@ def records(root, stage, tools, categories):
             links=[[names[ex.tool], "/" + ex.tool + "/"]],
             **extra,
         )
-    for r in read(data / "feed-experiments.json"):
+    experiments = read(data / "feed-experiments.json")
+    sync_feed.validate(experiments)
+    for r in experiments:
         key = r["slug"]
-        if not re.fullmatch("[a-z0-9-]+", key):
-            raise ValueError("Invalid experiment path")
         extra = {"play": "clocks"} if key == "clocks" else {}
         yield dict(
             id="science-" + key,
@@ -134,13 +176,15 @@ def records(root, stage, tools, categories):
             topic=r["label"],
             title=r["title"],
             owner="sciencearcade",
+            text=r["intro"],
+            references=r["references"],
             image="/sciencearcade/pictures/" + key + ".svg",
             url="/sciencearcade/" + key + "/",
             action="Try the experiment",
             links=[["Science Arcade", "/sciencearcade/"]],
             **extra,
         )
-    for r in read(stage / "facts/bank.json"):
+    for r in facts:
         yield dict(
             id="fact-" + r["id"],
             kind="facts",
@@ -154,6 +198,8 @@ def records(root, stage, tools, categories):
             source=r["source"],
             publisher=r["publisher"],
             context=r["snapshot"],
+            publicSource=public_record(r, publishers),
+            proof=dict(method=r["method"], rows=r["evidence"], archive=r["input"]),
             links=[["Evidence and method", r["permalink"]]],
         )
     for r in read(data / "latest.json").get("apod", []):
@@ -167,6 +213,7 @@ def records(root, stage, tools, categories):
             kind="space",
             title=r["title"],
             topic="NASA Astronomy Picture of the Day",
+            publicSource=True,
             date=r["date"],
             image=photo,
             credit=r.get("credit", ""),
@@ -204,6 +251,7 @@ def records(root, stage, tools, categories):
             source=r["source"],
             publisher=r["publisher"],
             owner=r["tool"],
+            publicSource=public_record(r, publishers),
             links=[["Latest in the data", "/latest/"]],
         )
 
@@ -211,10 +259,26 @@ def records(root, stage, tools, categories):
 def write_feed(stage, root, tools, categories):
     rows = list(records(root, stage, tools, categories))
     ids = set()
+    proofs = {}
     for r in rows:
         if r["id"] in ids or not r["title"] or not r["url"]:
             raise ValueError("Check feed item " + r["id"])
         ids.add(r["id"])
+        if proof := r.get("proof"):
+            if (
+                not proof["method"]
+                or not proof["rows"]
+                or not destination(proof["archive"])
+            ):
+                raise ValueError("Incomplete fact evidence " + r["id"])
+            if any("url" in v and not destination(v["url"]) for v in proof["rows"]):
+                raise ValueError("Invalid evidence link " + r["id"])
+            # Fetch only when opened. A stale page cannot silently display
+            # numbers from a newer edition of the same question.
+            body = json.dumps(proof, ensure_ascii=False, separators=(",", ":"))
+            name = sha256(body.encode()).hexdigest() + ".json"
+            proofs[name] = body
+            r["proof"] = "/feed/evidence/" + name
         for url in [
             r["url"],
             r.get("source"),
@@ -222,16 +286,17 @@ def write_feed(stage, root, tools, categories):
             r.get("commit"),
             *(v for _, v in r.get("links", [])),
             *(v for _, v in r.get("credits", [])),
+            *(v for _, v in r.get("references", [])),
         ]:
-            if url and not (
-                url.startswith("/")
-                and not url.startswith("//")
-                or urlsplit(url).scheme == "https"
-                and urlsplit(url).hostname
-            ):
+            if url and not destination(url):
                 raise ValueError(f"Invalid feed destination {url}")
+    if any(r["example"][0] not in ids for r in rows if "example" in r):
+        raise ValueError("Missing example question")
     folder = stage / "feed"
     folder.mkdir(exist_ok=True)
+    (folder / "evidence").mkdir(exist_ok=True)
+    for name, body in proofs.items():
+        (folder / "evidence" / name).write_text(body, encoding="utf-8")
     payload = json.dumps(rows, ensure_ascii=False, separators=(",", ":"))
     (folder / "cards.json").write_text(payload, encoding="utf-8")
     page = (root / "templates/site-feed.html").read_text()
@@ -260,6 +325,11 @@ def write_feed(stage, root, tools, categories):
     version = sha256(
         b"".join(p.read_bytes() for p in sorted((stage / "assets/feed").glob("*")))
     ).hexdigest()[:12]
+    # Keep the entry point and its imports on the same cache key. In
+    # particular, an older selector would silently ignore the source filter.
+    for module in (stage / "assets/feed").glob("*.mjs"):
+        code = re.sub(r'"(\./[a-z-]+\.mjs)"', rf'"\1?v={version}"', module.read_text())
+        module.write_text(code, encoding="utf-8")
     page = page.replace("{{VERSION}}", version)
     (folder / "index.html").write_text(page, encoding="utf-8")
     # Accept the extra e in typed links. Keep one indexed page and one count.

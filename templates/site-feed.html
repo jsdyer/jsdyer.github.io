@@ -24,7 +24,7 @@
 <aside aria-label="Browse the feed">
 <header>
 <a class="brand" href="/feed/"><img src="/assets/feed/mark.svg" width="48" height="48" alt=""><h1>The Feed</h1></a>
-<p>One scroll through {{TOOLS}} tools, real data, science and curious finds.</p>
+<p>An experiment in browsing CoolCode. Explore {{TOOLS}} tools, try a question and follow the numbers back to the people who published them.</p>
 <div class="controls" hidden><button id="filters" aria-controls="panel" aria-expanded="false">Filter</button><button id="shuffle">↻ Shuffle</button><button id="jump">Next ↓</button></div>
 </header>
 <section id="panel" aria-label="Choose what to see" hidden>
@@ -46,8 +46,9 @@
 <a href="?item=cabinet-broadband">Light up 100 modems</a>
 </details>
 <details><summary>How the mix works</summary>
+<p>The <strong>Public sources only</strong> filter includes Data Drawer’s reviewed public collections, questions and observations with a listed publisher and matching source website, and NASA’s dated astronomy entries. Some public records reach us through an archive. CoolCode writes the questions and draws the charts. A source can revise an estimate or correct a record.</p>
+<p>The full mix also includes independent projects, site news and demonstrations. A science illustration shows what a model predicts under its assumptions. A project link takes you to the tool. A link labelled Source code opens the software.</p>
 <p>Each shuffle rotates subjects and kinds of cards. Small collections can come around again on long visits. Use Next to skip a card or pause to load a few at a time.</p>
-<p>Data Drawer contributes charts from its public-source selection. Tools can use other sources. A model illustrates an idea. A dated observation describes what the source recorded then. Follow the links for the evidence, assumptions and limits.</p>
 <p>Open a kind of card to narrow the mix. Share copies a link to the selected card. A shared quiz starts unanswered.</p>
 <p>Images from NASA load from NASA as you approach them. Saves stay in this browser. There’s no account or personalized ranking.</p>
 <a href="/about/#our-commitments">How CoolCode works</a> · <a href="/updates/">Tool changes</a> · <a href="/news/feed.xml">News RSS</a>
@@ -55,7 +56,8 @@
 </section>
 </aside>
 <main id="stream" tabindex="-1">
-<div id="summary" hidden><strong id="label">Everything</strong><span id="count" role="status"></span><a href="#" id="top">Back to top ↑</a></div>
+<div id="summary" hidden><button id="publicOnly" aria-pressed="false" aria-controls="cards">Public sources only</button><strong id="label">Everything</strong><span id="count" role="status"></span><a href="#" id="top">Back to top ↑</a></div>
+<p id="publicNote" hidden>Each card links to a public source. Open a question’s numbers to see how CoolCode worked out the answer.</p>
 <p id="notice" role="status" hidden></p>
 <section id="fallback"><h2>Explore CoolCode</h2><p>Open any of these directly. The shuffled feed and its interactive cards use JavaScript.</p><ul>{{FALLBACK}}<li><a href="/datadrawer/?stream=1">Explore public data charts</a></li></ul></section>
 <div id="cards" aria-label="Discoveries"></div>

@@ -17,6 +17,7 @@ let saved = readSaved(),
   sourcesPending = true,
   chartIssue = false;
 let kind = "all",
+  publicOnly = false,
   q = "",
   pin = "",
   seed,
@@ -35,6 +36,9 @@ const pageSize = 6;
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 function panel(open) {
   $("panel").hidden = mobile.matches && !open;
+  // Keep the source switch within reach on long scrolls, including in the
+  // phone filter menu. On first arrival it sits above the cards on phones.
+  ($("panel").hidden ? $("summary") : $("panel")).prepend($("publicOnly"));
   $("filters").setAttribute("aria-expanded", String(!$("panel").hidden));
 }
 mobile.onchange = () => panel(false);
@@ -45,6 +49,7 @@ $("filters").onclick = () => {
 function locationState() {
   const p = new URLSearchParams(location.search);
   kind = Object.hasOwn(labels, p.get("kind")) ? p.get("kind") : "all";
+  publicOnly = p.get("sources") === "public";
   q = (p.get("q") || "").slice(0, 120);
   pin = p.get("item") || "";
   seed = history.state?.seed ?? fresh();
@@ -53,6 +58,7 @@ function locationState() {
 }
 function urlFor(r, state) {
   const u = new URL("/feed/", location.origin);
+  if (publicOnly) u.searchParams.set("sources", "public");
   if (r) {
     u.searchParams.set("item", r.id);
     if (state.at) u.searchParams.set("at", state.at);
@@ -125,6 +131,7 @@ function choose(k) {
   $("stream").focus({ preventScroll: true });
 }
 function clear() {
+  publicOnly = false;
   q = "";
   $("query").value = "";
   choose("all");
@@ -143,6 +150,17 @@ $("query").onkeydown = (e) => {
   }
 };
 $("reset").onclick = clear;
+$("publicOnly").onclick = () => {
+  publicOnly = !publicOnly;
+  if (
+    publicOnly &&
+    kind !== "saved" &&
+    kind !== "charts" &&
+    !select(items, kind, "", saved, true).length
+  )
+    kind = "all";
+  change();
+};
 $("shuffle").onclick = () => {
   panel(false);
   change(true, entries[0]?.r.id);
@@ -156,15 +174,21 @@ $("top").onclick = (e) => {
   $("shuffle").focus({ preventScroll: true });
 };
 function tabs() {
+  $("publicOnly").setAttribute("aria-pressed", String(publicOnly));
+  $("publicNote").hidden = !publicOnly;
+  document.querySelector(".starters").hidden = publicOnly;
   const totals = { all: 0, saved: 0 };
-  for (const r of select(items, "all", q, saved)) {
+  for (const r of select(items, "all", q, saved, publicOnly)) {
     totals.all++;
     totals[r.kind] = (totals[r.kind] || 0) + 1;
     if (saved.has(r.id)) totals.saved++;
   }
   $("types").replaceChildren(
     ...Object.entries(labels).map(([k, label]) => {
-      const b = button(label, () => choose(k));
+      const b = button(
+        publicOnly && k === "all" ? "All public cards" : label,
+        () => choose(k),
+      );
       b.append(
         el(
           "span",
@@ -174,10 +198,18 @@ function tabs() {
         ),
       );
       b.setAttribute("aria-pressed", String(k === kind));
+      if (
+        publicOnly &&
+        !totals[k] &&
+        !["all", "saved", "charts", kind].includes(k)
+      )
+        b.hidden = true;
       return b;
     }),
   );
-  $("label").textContent = labels[kind] + (q ? " · " + q : "");
+  $("label").textContent =
+    (publicOnly && kind === "all" ? "Public sources" : labels[kind]) +
+    (q ? " · " + q : "");
   $("count").textContent =
     (totals[kind] || 0).toLocaleString("en-CA") +
     " matching" +
@@ -371,7 +403,7 @@ function reset({ resume = false, extend = false, avoid = "" } = {}) {
     entries = [];
     grid.replaceChildren();
   }
-  const hits = select(items, kind, q, saved);
+  const hits = select(items, kind, q, saved, publicOnly);
   const state = resume ? history.state : null;
   if (state?.ids?.length) {
     const allowed = new Set(hits.map((r) => r.id));

@@ -1,142 +1,398 @@
 [
   {
     "slug": "tunnelling",
+    "title": "Can an electron get through a barrier it can’t climb?",
     "label": "Quantum physics · Tested result",
-    "title": "Can an electron get through a barrier it can’t climb?"
+    "intro": "Picture a ball rolling towards a hill it cannot climb. An electron behaves differently. Even below the top it can sometimes turn up on the far side.",
+    "references": [
+      [
+        "OpenStax · potential barriers",
+        "https://openstax.org/books/university-physics-volume-3/pages/7-6-the-quantum-tunneling-of-particles-through-potential-barriers"
+      ]
+    ]
   },
   {
     "slug": "starflight",
+    "title": "Where do the stars go near light speed?",
     "label": "Relativity · Tested result",
-    "title": "Where do the stars go near light speed?"
+    "intro": "Both circles show the whole sky. Imagine flying straight towards the centre dot. A star on the dashed ring is directly beside you.",
+    "references": [
+      [
+        "University of Alberta · stellar aberration example (PDF)",
+        "https://sites.ualberta.ca/~gingrich/textbooks/phys200.pdf#page=150"
+      ]
+    ]
   },
   {
     "slug": "chirp",
+    "title": "What does a pair of black holes sound like?",
     "label": "Astronomy · Illustrative model",
-    "title": "What does a pair of black holes sound like?"
+    "intro": "Two black holes circle each other faster and faster as they draw closer. We turn the ripples they make in space into a rising note you can hear.",
+    "references": [
+      [
+        "LIGO and Virgo · the basic physics of GW150914 (PDF)",
+        "https://dcc.ligo.org/public/0126/P1600161/016/BBHBasicsANDPFullAuth.pdf"
+      ]
+    ]
   },
   {
     "slug": "galaxy-rotation",
+    "title": "What keeps the outside of a galaxy moving so fast?",
     "label": "Astronomy · Observations and model",
-    "title": "What keeps the outside of a galaxy moving so fast?"
+    "intro": "Each gold dot shows how fast material moves around a galaxy. Farther right means farther from the centre. See if you can make the green prediction reach the dots.",
+    "references": [
+      [
+        "SPARC",
+        "https://astroweb.cwru.edu/SPARC/"
+      ],
+      [
+        "Archived data",
+        "https://zenodo.org/records/16284118"
+      ],
+      [
+        "CC BY 4.0",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      [
+        "Read the paper",
+        "https://doi.org/10.3847/0004-6256/152/6/157"
+      ]
+    ]
   },
   {
     "slug": "bb84",
+    "title": "Can reading a photon give you away?",
     "label": "Quantum computing · Illustrative model",
-    "title": "Can reading a photon give you away?"
+    "intro": "Alice sends a secret pattern using tiny packets of light. Bob tries to read them. Eve listens in. Look along the bottom row for exclamation marks.",
+    "references": [
+      [
+        "Bennett and Brassard’s original 1984 paper",
+        "https://arxiv.org/abs/2003.06557"
+      ]
+    ]
   },
   {
     "slug": "quantum-computer",
+    "title": "Can you make three qubits agree?",
     "label": "Quantum computing · Illustrative model",
-    "title": "Can you make three qubits agree?"
+    "intro": "Read each row as three switches called A, B and C. A measurement gives one row of zeros and ones. A longer green bar means that row is more likely.",
+    "references": [
+      [
+        "John Watrous at Waterloo · quantum circuits (PDF)",
+        "https://cs.uwaterloo.ca/~watrous/Papers/IntroductionQuantumCircuits.pdf"
+      ],
+      [
+        "Grover search (PDF)",
+        "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.12.pdf"
+      ]
+    ]
   },
   {
     "slug": "double-slit",
+    "title": "How do single dots turn into stripes?",
     "label": "Quantum physics · Tested result",
-    "title": "How do single dots turn into stripes?"
+    "intro": "Imagine sending light through two narrow openings, one tiny arrival at a time. Each arrival leaves one dot. Look for stripes as the dots add up.",
+    "references": [
+      [
+        "OpenStax · two-slit diffraction",
+        "https://openstax.org/books/university-physics-volume-3/pages/4-3-double-slit-diffraction"
+      ],
+      [
+        "Stanford Encyclopedia · decoherence",
+        "https://plato.stanford.edu/entries/qm-decoherence/"
+      ]
+    ]
   },
   {
     "slug": "lens",
+    "title": "Can gravity turn a distant light into a ring?",
     "label": "Physics · Illustrative model",
-    "title": "Can gravity turn a distant light into a ring?"
+    "intro": "Gravity bends light. Imagine a distant light behind a heavy object. The bright shapes are different views of that one light.",
+    "references": [
+      [
+        "a Hubble observation involving multiple galaxies",
+        "https://science.nasa.gov/missions/hubble/nasa-hubble-finds-double-einstein-ring/"
+      ],
+      [
+        "a lecture on gravitational lensing (PDF)",
+        "https://www.resceu.s.u-tokyo.ac.jp/workshops/resceu24s/docs/Intro_lensing2_AnupreetaMore_Kanazawa2024.pdf"
+      ]
+    ]
   },
   {
     "slug": "bell",
+    "title": "Can two faraway players beat the limit of a shared plan?",
     "label": "Quantum physics · Tested result",
-    "title": "Can two faraway players beat the limit of a shared plan?"
+    "intro": "Two players can plan together, then play in separate rooms. Each gets a red or blue card from a fair, independent draw. Each answers yes or no. They win if their answers match, except when both cards are blue. Then they must disagree.",
+    "references": [
+      [
+        "Nobel Prize · experiments with entangled photons",
+        "https://www.nobelprize.org/uploads/2023/10/advanced-physicsprize2022-4.pdf"
+      ],
+      [
+        "IBM · CHSH inequality",
+        "https://quantum.cloud.ibm.com/docs/en/tutorials/chsh-inequality"
+      ]
+    ]
   },
   {
     "slug": "clocks",
+    "title": "Can ten years pass on Earth while you age five?",
     "label": "Physics · Tested result",
-    "title": "Can ten years pass on Earth while you age five?"
+    "intro": "You take a fast spaceship trip. A friend stays on Earth. Compare how much time passes on your two clocks during ten Earth years.",
+    "references": [
+      [
+        "Einstein Online · light clocks",
+        "https://www.einstein-online.info/en/spotlight/light-clocks-time-dilation/"
+      ]
+    ]
   },
   {
     "slug": "gravity-clock",
+    "title": "How much of an hour passes near a black hole?",
     "label": "Physics · Tested result",
-    "title": "How much of an hour passes near a black hole?"
+    "intro": "Put one clock far from a black hole. Hold another at a fixed spot nearby. How many minutes does the nearby clock count during one distant hour?",
+    "references": [
+      [
+        "Einstein Online · gravitational redshift",
+        "https://www.einstein-online.info/en/explandict/redshift-gravitational/"
+      ]
+    ]
   },
   {
     "slug": "polarizers",
+    "title": "Can adding a filter let more light through?",
     "label": "Physics · Tested result",
-    "title": "Can adding a filter let more light through?"
+    "intro": "Think of each filter as letting light through along one direction. The two outside filters are turned at right angles. Can adding another filter brighten the far side?",
+    "references": [
+      [
+        "OpenStax · polarization",
+        "https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization"
+      ]
+    ]
   },
   {
     "slug": "circle",
+    "title": "What if space had a tiny loop in it?",
     "label": "Frontier physics · Hypothetical physics",
-    "title": "What if space had a tiny loop in it?"
+    "intro": "Imagine a tiny extra direction that loops back on itself. A wave going round must meet itself smoothly. This is a thought experiment.",
+    "references": [
+      [
+        "CERN · searches for extra dimensions",
+        "https://home.cern/science/physics/extra-dimensions-gravitons-and-tiny-black-holes"
+      ],
+      [
+        "Cambridge · string theory background",
+        "https://www.cambridge.org/core/books/supersymmetry-and-string-theory/compactification-of-string-theory-i-tori-and-orbifolds/53A3E770973ACA48F130215576C845E2"
+      ]
+    ]
   },
   {
     "slug": "orbit",
+    "title": "How fast do you have to fall sideways to miss a planet?",
     "label": "Astronomy · Illustrative model",
-    "title": "How fast do you have to fall sideways to miss a planet?"
+    "intro": "Throw something sideways above a planet. Gravity keeps pulling it down. If the surface curves away fast enough, the object keeps missing the planet.",
+    "references": [
+      [
+        "OpenStax · planetary motion",
+        "https://openstax.org/books/university-physics-volume-1/pages/13-5-keplers-laws-of-planetary-motion"
+      ]
+    ]
   },
   {
     "slug": "chaos",
+    "title": "How long can two nearly identical worlds agree?",
     "label": "Maths · Mathematics",
-    "title": "How long can two nearly identical worlds agree?"
+    "intro": "Start two calculations just a millionth apart. Give them exactly the same rule. Follow the two lines from left to right.",
+    "references": [
+      [
+        "Wolfram MathWorld · logistic map at r = 4",
+        "https://mathworld.wolfram.com/LogisticMapR%3D4.html"
+      ]
+    ]
   },
   {
     "slug": "warming",
+    "title": "If CO₂ stopped rising, could warming continue?",
     "label": "Climate · Illustrative model",
-    "title": "If CO₂ stopped rising, could warming continue?"
+    "intro": "Imagine turning up a thermostat. The room takes time to warm. Here the oceans help explain why Earth also takes time to respond.",
+    "references": [
+      [
+        "IPCC AR6 · energy balance and sensitivity (PDF)",
+        "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_Chapter07.pdf"
+      ],
+      [
+        "Evidence for human influence (PDF)",
+        "https://www.ipcc.ch/report/ar6/wg1/downloads/report/IPCC_AR6_WGI_SPM.pdf"
+      ]
+    ]
   },
   {
     "slug": "charge",
+    "title": "Can a resistor slow a clock?",
     "label": "Engineering · Tested result",
-    "title": "Can a resistor slow a clock?"
+    "intro": "Imagine filling a small tank through a narrow pipe. Here electricity builds up in a part called a capacitor. A timer goes off when the rising line reaches 3 volts.",
+    "references": [
+      [
+        "OpenStax · RC circuits",
+        "https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits"
+      ]
+    ]
   },
   {
     "slug": "pi",
+    "title": "Can random dots tell you the value of π?",
     "label": "Maths · Mathematics",
-    "title": "Can random dots tell you the value of π?"
+    "intro": "Drop dots at random into a square with a circle inside it. Roughly three quarters land in the circle. Multiply the fraction inside by four to estimate π.",
+    "references": [
+      [
+        "NIST · more ways to test statistical calculations",
+        "https://www.nist.gov/itl/sed/statistical-reference-datasets"
+      ]
+    ]
   },
   {
     "slug": "test",
+    "title": "How can a good test produce mostly false alarms?",
     "label": "Medicine · Illustrative model",
-    "title": "How can a good test produce mostly false alarms?"
+    "intro": "Imagine testing 10,000 people for a fictional condition. Green shows correct positive results. Gold shows false alarms. Which group is bigger?",
+    "references": [
+      [
+        "NCBI Bookshelf · test performance measures",
+        "https://www.ncbi.nlm.nih.gov/books/NBK550207/"
+      ]
+    ]
   },
   {
     "slug": "detour",
+    "title": "When does a longer route get you there faster?",
     "label": "Computer science · Algorithm",
-    "title": "When does a longer route get you there faster?"
+    "intro": "Cross the map from the top left to the bottom right. Each ordinary square takes one minute. Gold squares are slow spots.",
+    "references": [
+      [
+        "Red Blob Games · pathfinding",
+        "https://www.redblobgames.com/pathfinding/a-star/introduction.html"
+      ]
+    ]
   },
   {
     "slug": "transit",
+    "title": "Could you spot a planet by the light it hides?",
     "label": "Astronomy · Illustrative model",
-    "title": "Could you spot a planet by the light it hides?"
+    "intro": "A distant planet is too small to see here. Instead, watch the star’s brightness as the planet passes in front. Look for a dip in the line.",
+    "references": [
+      [
+        "NASA · transits",
+        "https://science.nasa.gov/exoplanets/whats-a-transit/"
+      ]
+    ]
   },
   {
     "slug": "string-duality",
+    "title": "Could a large circle and a tiny one give the same answer?",
     "label": "Frontier physics · Hypothetical physics",
-    "title": "Could a large circle and a tiny one give the same answer?"
+    "intro": "Imagine a string moving around a loop. It can also wrap around the loop like thread on a spool. Watch the green and gold parts of the two bars.",
+    "references": [
+      [
+        "David Tong · string theory lecture notes (PDF)",
+        "https://www.damtp.cam.ac.uk/user/dt281/string/string8.pdf"
+      ],
+      [
+        "Cambridge · strings on circles and T-duality",
+        "https://www.cambridge.org/core/books/abs/dbranes/strings-on-circles-and-tduality/A19D1E48A658E3E9C245C17D0478FA65"
+      ]
+    ]
   },
   {
     "slug": "absorption",
+    "title": "If one layer lets half the light through, what do three layers let through?",
     "label": "Earth science · Illustrative model",
-    "title": "If one layer lets half the light through, what do three layers let through?"
+    "intro": "Imagine each identical layer lets half the incoming light through. Start with 100 units of light. How much reaches the far side?",
+    "references": [
+      [
+        "NASA Ozone Watch · Dobson units",
+        "https://ozonewatch.gsfc.nasa.gov/facts/dobson_NH.html"
+      ],
+      [
+        "IUPAC · Beer–Lambert law",
+        "https://goldbook.iupac.org/terms/view/B00626"
+      ]
+    ]
   },
   {
     "slug": "hawking",
+    "title": "Can a black hole be warmer than the night sky?",
     "label": "Frontier physics · Theoretical prediction",
-    "title": "Can a black hole be warmer than the night sky?"
+    "intro": "Stephen Hawking predicted that black holes give off faint heat. The surprising part is which ones would be hottest. Compare each with the leftover glow of the early universe.",
+    "references": [
+      [
+        "Hawking’s 1975 calculation",
+        "https://doi.org/10.1007/BF02345020"
+      ],
+      [
+        "NASA’s COBE measurement",
+        "https://science.nasa.gov/svs/cobe-celebrates-35th-launch-anniversary/"
+      ],
+      [
+        "NASA mass comparisons (PDF)",
+        "https://science.nasa.gov/wp-content/uploads/2023/09/Modeling-the-Sun-Earth-Moon-System.pdf"
+      ]
+    ]
   },
   {
     "slug": "neutrinos",
+    "title": "Where did the missing neutrinos go?",
     "label": "Quantum physics · Illustrative model",
-    "title": "Where did the missing neutrinos go?"
+    "intro": "Neutrinos are tiny particles that come in different kinds. Imagine sending out only the blue kind. Move a detector and count how many would show up as gold.",
+    "references": [
+      [
+        "Duke lecture on oscillations (PDF)",
+        "https://webhome.phy.duke.edu/~schol/sk_intro/sk_intro4_06.pdf"
+      ],
+      [
+        "SNOLAB history",
+        "https://www.snolab.ca/about/about-snolab/"
+      ]
+    ]
   },
   {
     "slug": "teleportation",
+    "title": "Can Bob recreate Alice’s quantum state with a two-digit message?",
     "label": "Quantum computing · Illustrative model",
-    "title": "Can Bob recreate Alice’s quantum state with a two-digit message?"
+    "intro": "Alice wants a quantum bit at Bob’s end to match hers. Compare the two sets of bars. When all three pairs match, Bob has recovered the state.",
+    "references": [
+      [
+        "Waterloo lecture · teleportation (PDF)",
+        "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.04.pdf"
+      ]
+    ]
   },
   {
     "slug": "error-correction",
+    "title": "Can you find a wrong bit just by checking which neighbours agree?",
     "label": "Quantum computing · Illustrative model",
-    "title": "Can you find a wrong bit just by checking which neighbours agree?"
+    "intro": "Imagine three lights that should agree. You can ask whether neighbours match without asking which lights are on. Can you work out which switch went wrong?",
+    "references": [
+      [
+        "Waterloo lecture · error correction (PDF)",
+        "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.16.pdf"
+      ]
+    ]
   },
   {
     "slug": "grover",
+    "title": "Can a quantum search run for too long?",
     "label": "Quantum computing · Illustrative model",
-    "title": "Can a quantum search run for too long?"
+    "intro": "Imagine one winning box among 16. A quantum search changes the odds each round. The gold point shows your chance if you stop and look now.",
+    "references": [
+      [
+        "Waterloo lecture · Grover search (PDF)",
+        "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.12.pdf"
+      ],
+      [
+        "Brassard, Høyer, Mosca and Tapp · amplitude amplification",
+        "https://arxiv.org/abs/quant-ph/0005055"
+      ]
+    ]
   }
 ]

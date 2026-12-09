@@ -18,6 +18,7 @@ on:
       - 'scripts/refresh_tool_changes.py'
       - 'scripts/save_refresh_history.py'
       - 'scripts/sync_guides.py'
+      - 'scripts/sync_feed.py'
       - 'scripts/sync_manifests.py'
 
 concurrency:
@@ -63,6 +64,10 @@ jobs:
         id: highlights
         continue-on-error: true
         run: python3 scripts/collect_latest.py
+      - name: Read published Science Arcade questions and references
+        id: experiments
+        continue-on-error: true
+        run: python3 scripts/sync_feed.py
       - name: Regenerate the catalogue and run its checks
         run: |
           python3 scripts/sync_readme.py
@@ -72,16 +77,19 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! git diff --quiet -- data/tools.json data/tool-changes.json data/latest.json README.md; then
+          if ! git diff --quiet -- data/tools.json data/tool-changes.json data/latest.json data/feed-experiments.json README.md; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add data/tools.json data/tool-changes.json data/latest.json README.md
+            git add data/tools.json data/tool-changes.json data/latest.json data/feed-experiments.json README.md
             git commit -m "Refresh catalogue and dated public highlights"
             git push origin HEAD:main
             gh workflow run pages.yml --ref main || { sleep 15; gh workflow run pages.yml --ref main; }
           elif [ "${GITHUB_RUN_ATTEMPT}" -gt 1 ]; then
             gh workflow run pages.yml --ref main || { sleep 15; gh workflow run pages.yml --ref main; }
           fi
+      - name: Report an incomplete Science Arcade import
+        if: steps.experiments.outcome == 'failure'
+        run: exit 1
       - name: Report a failed highlights collection
         if: steps.highlights.outcome == 'failure'
         run: exit 1

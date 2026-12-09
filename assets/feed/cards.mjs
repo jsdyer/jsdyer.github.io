@@ -59,7 +59,51 @@ function picture(r) {
   }
   return box;
 }
-function quiz(r, state) {
+function evidence(r, state, signal) {
+  const details = el("details", null, "factEvidence"),
+    panel = el("div");
+  panel.setAttribute("aria-live", "polite");
+  details.append(
+    el("summary", "Check the numbers and method (includes the answer)"),
+    panel,
+  );
+  let loaded = false;
+  details.ontoggle = async () => {
+    state.evidence = details.open;
+    if (!details.open || loaded || signal.aborted) return;
+    loaded = true;
+    panel.textContent = "Opening the evidence…";
+    try {
+      const proof = await get(r.proof, signal);
+      if (signal.aborted) return;
+      const list = el("dl");
+      for (const row of proof.rows) {
+        const name = el("dt");
+        name.append(row.url ? link(row.label, row.url) : row.label);
+        list.append(name, el("dd", row.value));
+      }
+      panel.replaceChildren(
+        el("p", r.context, "edition"),
+        list,
+        el("p", proof.method),
+        link("Check with " + r.publisher, r.source),
+        el("br"),
+        link("Open the data used for this question", proof.archive),
+      );
+    } catch {
+      if (signal.aborted) return;
+      loaded = false;
+      panel.replaceChildren(
+        "Couldn’t open this copy. ",
+        link("Read the evidence on the facts page", r.links[0][1]),
+        " or reopen this panel to retry.",
+      );
+    }
+  };
+  details.open = !!state.evidence;
+  return details;
+}
+function quiz(r, state, signal) {
   const area = el("div", null, "quiz"),
     answers = el("div", null, "answers"),
     result = el("div", null, "result");
@@ -74,6 +118,8 @@ function quiz(r, state) {
     state.pick = pick;
     reveal.hidden = true;
     result.hidden = false;
+    const summary = area.querySelector(".factEvidence summary");
+    if (summary) summary.textContent = "Check the numbers and method";
     verdict.textContent =
       (pick === r.answer ? "You got it. " : pick ? "The answer was " : "") +
       r.answer;
@@ -97,6 +143,7 @@ function quiz(r, state) {
   result.append(el("p", r.text), el("small", r.context));
   result.hidden = true;
   area.append(answers, reveal, verdict, result);
+  if (r.proof) area.append(evidence(r, state, signal));
   if (state.pick != null) show(state.pick);
   return area;
 }
@@ -145,10 +192,6 @@ function clocks(state) {
     el(
       "small",
       "Special relativity model. The ship cruises at constant speed relative to Earth. We leave out gravity and acceleration. The ship’s time is ten years multiplied by √(1 − speed²/light speed²). ",
-    ),
-    link(
-      "Einstein Online · Light clocks and time dilation",
-      "https://www.einstein-online.info/en/spotlight/light-clocks-time-dilation/",
     ),
   );
   return area;
@@ -453,9 +496,16 @@ export function render(host, r, state, actions, signal) {
   if (r.date) cap.append(el("time", dateText(r.date)));
   heading.append(link(r.title, r.kind === "facts" ? r.links[0][1] : r.url));
   const body = el("div", null, "body");
+  const origin = [];
+  if (r.source && r.kind !== "tools")
+    origin.push(link("Source · " + r.publisher, r.source, "publisher"));
+  if (r.kind === "space")
+    origin.push(link("Dated entry at NASA", r.url, "publisher"));
+  if (r.kind === "science")
+    body.append(el("small", "Science Arcade demonstration"));
   if (r.label) body.append(el("small", r.label));
   if (r.image && !r.play) body.append(picture(r));
-  if (r.kind === "facts") body.append(quiz(r, state));
+  if (r.kind === "facts") body.append(quiz(r, state, signal));
   else if (r.kind === "tools") body.append(tool(r));
   else if (r.kind === "charts") {
     body.append(el("p", "Opening chart…"));
@@ -474,14 +524,26 @@ export function render(host, r, state, actions, signal) {
   if (r.play === "clocks") body.append(clocks(state));
   if (r.play === "lake") body.append(lake(r, state));
   if (r.play === "broadband") body.append(broadband(r, state));
+  if (r.references?.length) {
+    const refs = el("div", null, "readings");
+    refs.append(el("strong", "Background reading"));
+    for (const [name, url] of r.references) refs.append(link(name, url));
+    body.append(refs);
+  }
+  if (r.example) {
+    const box = el("div", null, "example");
+    box.append(
+      el("small", "A question from this project"),
+      link(r.example[1], "/feed/?item=" + encodeURIComponent(r.example[0])),
+    );
+    body.append(box);
+  }
   const links = el("div", null, "links");
   links.append(go);
   if (r.kind !== "tools")
     for (const [label, url] of r.links || []) links.append(link(label, url));
-  if (r.source)
-    links.append(
-      link((r.kind === "tools" ? "" : "Source · ") + r.publisher, r.source),
-    );
+  if (r.kind === "tools" && r.source)
+    links.append(link("Source code", r.source));
   const save = button("☆ Save", actions.save, "save");
   const share = el("a", "Share", "share");
   share.href = actions.url();
@@ -508,5 +570,5 @@ export function render(host, r, state, actions, signal) {
   };
   const bar = el("div", null, "bar");
   bar.append(save, share, button("Next ↓", actions.next), message);
-  host.replaceChildren(cap, heading, body, links, bar);
+  host.replaceChildren(cap, heading, ...origin, body, links, bar);
 }

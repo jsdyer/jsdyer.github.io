@@ -213,6 +213,57 @@ main {
 #top {
   margin-left: auto;
 }
+#panel #publicOnly {
+  display: block;
+  width: 100%;
+  margin-bottom: 0.8rem;
+}
+#publicOnly[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+#publicOnly[aria-pressed="true"]::before {
+  content: "✓ ";
+}
+#publicNote {
+  margin: 0 0 1rem;
+  font-size: 0.93rem;
+}
+.publisher {
+  display: inline-block;
+  margin-bottom: 0.7rem;
+  font-size: 0.93rem;
+  font-weight: 650;
+}
+.result:not([hidden]) + .factEvidence .edition {
+  display: none;
+}
+.factEvidence,
+.example {
+  background: #f3f6fc;
+  border-radius: 0.65rem;
+  padding: 0.85rem 1rem;
+}
+.factEvidence dl {
+  border-left: 0.2rem solid var(--tone);
+  padding-left: 0.8rem;
+}
+.factEvidence dd {
+  font-weight: 670;
+  margin: 0.14rem 0 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.readings,
+.example {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.36rem;
+  font-size: 0.95rem;
+}
+.example a {
+  font-weight: 650;
+}
 #fallback,
 #end,
 #notice {

@@ -31,7 +31,8 @@ export function shuffle(input, rnd) {
 export function charts(index) {
   return index.cards
     .filter(
-      (c) => index.groups[c.k]?.publicSource && /^[a-z0-9-]+$/.test(c.slug),
+      (c) =>
+        index.groups[c.k]?.publicSource === true && /^[a-z0-9-]+$/.test(c.slug),
     )
     .map((c) => {
       const g = index.groups[c.k];
@@ -47,6 +48,7 @@ export function charts(index) {
         group: g,
         title: c.title,
         source: g.url,
+        publicSource: true,
         publisher: g.publisher,
         tags: [c.words, g.name, g.keywords].join(" "),
         url: "/datadrawer/?stream=1&card=" + c.slug,
@@ -74,6 +76,7 @@ export function prepare(rows) {
         r.tags,
         r.owner,
         r.publisher,
+        ...(r.references || []).map((x) => x[0]),
         r.credit,
         r.action,
         r.date,
@@ -84,12 +87,13 @@ export function prepare(rows) {
     ),
   }));
 }
-export function select(rows, kind, q, saved) {
+export function select(rows, kind, q, saved, publicOnly = false) {
   const words = clean(q || "")
     .split(" ")
     .filter(Boolean);
   return rows.filter(
     (r) =>
+      (!publicOnly || r.publicSource === true) &&
       (kind === "all" ||
         r.kind === kind ||
         (kind === "saved" && saved.has(r.id))) &&

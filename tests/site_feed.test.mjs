@@ -86,10 +86,12 @@ test("only explicit public charts enter and search respects accent, kind and sav
     groups: {
       a: { publicSource: true, name: "Québec", topic: "Travel" },
       b: { name: "Other" },
+      c: { publicSource: "false", name: "Unchecked" },
     },
     cards: [
       { k: "a", id: "n", slug: "n", title: "Tides" },
       { k: "b", slug: "private" },
+      { k: "c", slug: "unchecked" },
       { k: "a", slug: "../bad" },
     ],
   };
@@ -104,6 +106,16 @@ test("only explicit public charts enter and search respects accent, kind and sav
     "tools2",
   );
   assert.equal(select(rows, "tools", "tides", new Set()).length, 0);
+  const saved = new Set(["tools2", "chart-n"]);
+  assert.deepEqual(
+    select(rows, "saved", "Quebec", saved, true).map((r) => r.id),
+    ["chart-n"],
+  );
+  assert.deepEqual(
+    select(rows, "all", "", saved, true).map((r) => r.id),
+    ["chart-n"],
+  );
+  assert.equal(select(rows, "saved", "", saved).length, 2);
 });
 test("a dated filter starts newest and Shuffle can lead with an older card", () => {
   const dates = make("space", 8).map((r, i) => ({
