@@ -43,6 +43,10 @@
     "status": "curated",
     "reason": "Reviewed IANA rules and GeoNames selection. Recompile and check examples when adopting another timezone edition."
   },
+  "collectorcatalogue": {
+    "status": "live",
+    "reason": "The inventory stays in the browser. Visitors can request temporary Numista matches and save a reference link. There is no scheduled catalogue import."
+  },
   "committeereceipt": {
     "status": "curated",
     "reason": "The selected transcripts and linked written replies need editorial matching and review."

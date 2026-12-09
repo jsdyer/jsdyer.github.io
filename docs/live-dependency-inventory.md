@@ -35,6 +35,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | bookgraveyard | - | Open Library, HathiTrust | Books, editions and linked volumes |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
 | budgetmirror | - | - | Published spending tables |
+| collectorcatalogue | mintmarks | - | Optional Numista search shares the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | ccts-ledger | - | - | Published reports and local files |
 | certtrail | - | crt.sh | Certificate records |
 | channelqueue | channelqueue | - | YouTube |

@@ -1937,12 +1937,16 @@
       "id": "trove-national-library-of-australia",
       "category": "maps-archives",
       "name": "Trove — National Library of Australia",
-      "url": "https://www.library.gov.au/research/guides-and-resources/start-researching/using-trove",
-      "description": "Use the national library’s guide to search digitized Australian newspapers, photographs and other historical collections.",
+      "url": "https://trove.nla.gov.au/",
+      "description": "Search Australia’s historic newspapers, books and photographs in Trove. Check the holding institution and rights on the individual record. Explore other newspaper archives below.",
       "related": [
         {
           "label": "Headline Vault",
           "url": "/headlinevault/"
+        },
+        {
+          "label": "Old News Oddities",
+          "url": "/oldnews-oddities/"
         }
       ]
     },
@@ -2740,6 +2744,44 @@
         {
           "label": "Contract Patterns",
           "url": "/contractpatterns/"
+        }
+      ]
+    },
+    {
+      "id": "harvard-art-museums",
+      "name": "Harvard Art Museums",
+      "category": "maps-archives",
+      "url": "https://harvardartmuseums.org/collections",
+      "description": "Search the museum’s objects, artists and exhibitions. Open an object to check its date, material and image credit. Explore other collections in Art Timeline.",
+      "related": [
+        {
+          "label": "Art Timeline",
+          "url": "/arttimeline/"
+        },
+        {
+          "label": "Collector Catalogue",
+          "url": "/collectorcatalogue/"
+        }
+      ]
+    },
+    {
+      "id": "data-gov-us",
+      "name": "Data.gov · United States",
+      "category": "civic-tech",
+      "url": "https://catalog.data.gov/",
+      "description": "Find US public datasets and follow each record to its publisher and reuse terms. Try NOAA’s climate divisional database. Data Drawer charts its state temperatures and precipitation.",
+      "related": [
+        {
+          "label": "US temperatures",
+          "url": "/datadrawer/?group=ustemp"
+        },
+        {
+          "label": "US precipitation",
+          "url": "/datadrawer/?group=usrain"
+        },
+        {
+          "label": "Explore Canadian datasets",
+          "url": "/datasetexplorer/"
         }
       ]
     }

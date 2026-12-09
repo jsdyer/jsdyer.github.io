@@ -7895,7 +7895,7 @@
       }
     ],
     "readme": {
-      "note": "Every experiment starts with one question. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
+      "note": "Each of the 28 experiments starts with one question. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
     }
   },
   {
@@ -8962,7 +8962,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Run the optional M-Lab test or enter a speed in Mbps. Choose a month, city and network. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests. The separate single-day chart samples Canadian downloads on Tuesdays and Fridays. Search a city, network name or AS number. Each bar represents at least 100 voluntary tests."
+      "note": "Run the optional M-Lab test or enter a speed in Mbps. Choose a month, city and network. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests. The separate single-day chart normally covers Sunday and Wednesday downloads, collected two days later on Tuesdays and Fridays. Browsing the saved samples never triggers a Google query. Search a city, network name or AS number. Each bar represents at least 100 voluntary tests."
     },
     "task_label": "Canadian Internet Speed Test and City Comparison",
     "brand_name": "Last-Mile Percentile",
@@ -26044,7 +26044,12 @@
       "loonie",
       "unemployment",
       "industrial production",
-      "yield curve"
+      "yield curve",
+      "egg prices",
+      "gasoline",
+      "housing starts",
+      "labour force",
+      "UBC courses"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -26082,7 +26087,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Search for FRED to find the Canadian dollar, US jobs, industrial production and Treasury yields. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
+      "note": "Search for FRED to find egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
     },
     "use_cases": [
       {
@@ -26898,7 +26903,9 @@
       "nickel",
       "dime",
       "mintage",
-      "Numista"
+      "Numista",
+      "loonie",
+      "toonie"
     ],
     "icon": "wallet",
     "url": "/mintmarks/",
@@ -26910,7 +26917,7 @@
       "detail": "Selected Royal Canadian Mint circulation figures, checked December 9, 2026. Optional searches use Numista on request."
     },
     "readme": {
-      "note": "Compare the 1991 quarter with 1990 and 1992. Switch to other denominations in the same year, guess the smallest run or enter your own search for a live Numista catalogue match. Mintage alone cannot value a coin."
+      "note": "Compare the 1991 quarter with 1990 and 1992, the first loonie in 1987 or the first toonie in 1996. The selected Mint circulation totals are independent of the live search quota. Type any year in the separate Numista search. Switch to other denominations in the same year, guess the smallest run or enter your own search for a live Numista catalogue match. Mintage alone cannot value a coin."
     },
     "task_label": "Look up a Canadian coin by year",
     "sync_manifest": true
@@ -26946,7 +26953,7 @@
   {
     "id": "collectorcatalogue",
     "title": "Collector Catalogue",
-    "description": "Record what you own, what you paid and where you found it. Search your shelves and export a backup from this browser.",
+    "description": "Keep a personal inventory, look up coins on Numista, record purchase costs and export a backup.",
     "category": "projects",
     "tags": [
       "inventory",
@@ -26955,7 +26962,8 @@
       "stamps",
       "coins",
       "banknotes",
-      "personal catalogue"
+      "personal catalogue",
+      "Numista"
     ],
     "icon": "list-ordered",
     "url": "/collectorcatalogue/",
@@ -26963,11 +26971,11 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "local",
-      "detail": "Your entries stay in this browser. You can save a JSON backup and merge it on another device."
+      "mode": "mixed",
+      "detail": "Entries stay in this browser. Optional coin searches send the words you enter to CoolCode and Numista. You can keep a reference link."
     },
     "readme": {
-      "note": "Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. Nothing is uploaded to a collection server."
+      "note": "Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. An optional Numista search sends only your separate search terms as lookup input. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
     },
     "task_label": "Keep an inventory of a personal collection",
     "sync_manifest": true
