@@ -56,9 +56,9 @@
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/c0331245495ba18b4b0a42608b718ef4fa2c53a5"
   },
   "arttimeline": {
-    "date": "2026-11-29",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/arttimeline/commit/b5e6784eb35cdfb18c2145d1fb383dcbc71faf19"
+    "date": "2026-12-09",
+    "path": "web/catalogue.mjs",
+    "url": "https://github.com/jsdyer/arttimeline/commit/44b59f1bdab9a8e1fd0a6ae90f90a7a1e0f80416"
   },
   "asn-canada": {
     "date": "2026-12-06",
@@ -318,9 +318,9 @@
     "url": "https://github.com/jsdyer/charityflows/commit/f03f699539d47abd89f215b8a14b3fc8799ecdea"
   },
   "charttimemachine": {
-    "date": "2026-12-07",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/charttimemachine/commit/ee0de4188e5a26a5fefb933a8524a84a383d5c6b"
+    "date": "2026-12-09",
+    "path": "integrations/listening.mjs",
+    "url": "https://github.com/jsdyer/charttimemachine/commit/d6587e2993596159da06455325ef01017fd0c5a0"
   },
   "chirproom": {
     "date": "2026-12-07",
@@ -369,8 +369,8 @@
   },
   "collectorcatalogue": {
     "date": "2026-12-09",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/collectorcatalogue/commit/d0b549ddb9047ca01f6bf36fe642679c701148c8"
+    "path": "web/index.html",
+    "url": "https://github.com/jsdyer/collectorcatalogue/commit/b751a4d0d7f42e9d6b62c91b5879b9f787d475f4"
   },
   "collisionledger": {
     "date": "2026-11-28",
@@ -434,8 +434,8 @@
   },
   "datadrawer": {
     "date": "2026-12-09",
-    "path": "scripts/collect.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/53b97ac8a6142a320b3978220899a6d342dc68b3"
+    "path": "scripts/drawers/fred.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/bd928db0f8afcaf1b29e116946842994798d5231"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -443,9 +443,9 @@
     "url": "https://github.com/jsdyer/datasetdiff/commit/7703375ff6a8aab653b806d89c653e38f77b2ce8"
   },
   "datasetexplorer": {
-    "date": "2026-12-04",
-    "path": "web/app.js",
-    "url": "https://github.com/jsdyer/datasetexplorer/commit/5d3b3cb2cfe5b8349e329d9f9b25fc4e55c875f5"
+    "date": "2026-12-09",
+    "path": "web/catalogue.mjs",
+    "url": "https://github.com/jsdyer/datasetexplorer/commit/1ed8a5586e4cc7704415b66f9de79fa610a27390"
   },
   "dawnchorus": {
     "date": "2026-12-04",
@@ -887,9 +887,9 @@
     "url": "https://github.com/jsdyer/internetbills/commit/1b7f324460d5065b04efaf23eefa74c3271702c0"
   },
   "ipsnapshot": {
-    "date": "2026-12-06",
-    "path": "web/privacy/index.html",
-    "url": "https://github.com/jsdyer/ipsnapshot/commit/374a4ba001ec09ad0c6109d84f3f560b16194566"
+    "date": "2026-12-09",
+    "path": "integrations/reports.mjs",
+    "url": "https://github.com/jsdyer/ipsnapshot/commit/852183050e33bf82291185399d15c1bbdb3b6fb1"
   },
   "ispreportcard": {
     "date": "2026-12-04",
@@ -934,8 +934,8 @@
   },
   "lastmilepercentile": {
     "date": "2026-12-09",
-    "path": "web/daily.mjs",
-    "url": "https://github.com/jsdyer/lastmilepercentile/commit/776149a9c7f524117384a7f1f6cee604d061db4d"
+    "path": "scripts/estimate_ideas.py",
+    "url": "https://github.com/jsdyer/lastmilepercentile/commit/557e4301e233a1ea488b1b4d9408218b6b901411"
   },
   "lastrefill": {
     "date": "2026-12-06",
@@ -1105,8 +1105,8 @@
   },
   "mintmarks": {
     "date": "2026-12-09",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/mintmarks/commit/9b3db50fc7b6cf622504dc5cfb0393c003d79e2c"
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/mintmarks/commit/81c307944e09aadd3c71f90d6906e8890ef070fa"
   },
   "missionmedia": {
     "date": "2026-12-06",
@@ -1649,8 +1649,8 @@
   },
   "sciencearcade": {
     "date": "2026-12-09",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/sciencearcade/commit/6978caec55539916055bfb3adc2729436c412192"
+    "path": "web/checkpoints.mjs",
+    "url": "https://github.com/jsdyer/sciencearcade/commit/4a5858448f24938138c3ded920e6eac7be5fd3f0"
   },
   "scorecard": {
     "date": "2026-12-06",
