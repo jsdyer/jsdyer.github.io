@@ -7723,7 +7723,7 @@
   {
     "id": "sciencearcade",
     "title": "Science Arcade",
-    "description": "Play with quantum interference, bend light around a mass, race Einstein’s clocks and test your predictions in interactive science experiments.",
+    "description": "Play with quantum interference, race Einstein’s clocks and shrink a black hole. Try a challenge or follow Canadian scientists from Waterloo to Sudbury.",
     "category": "field-kit",
     "tags": [
       "physics",
@@ -7742,7 +7742,19 @@
       "polarization",
       "extra dimensions",
       "orbits",
-      "computer science"
+      "computer science",
+      "Stephen Hawking",
+      "Perimeter Institute",
+      "University of Waterloo",
+      "BlackBerry",
+      "Mike Lazaridis",
+      "neutrinos",
+      "Sudbury",
+      "SNOLAB",
+      "Canadian science",
+      "Arthur McDonald",
+      "MOST telescope",
+      "string theory"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -7757,6 +7769,18 @@
     "task_label": "Play interactive physics and science experiments",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "canada/",
+        "title": "Follow Canadian science from BlackBerry to black holes"
+      },
+      {
+        "path": "hawking/",
+        "title": "Try Stephen Hawking’s black hole temperature prediction"
+      },
+      {
+        "path": "neutrinos/",
+        "title": "Explore changing neutrinos and the Sudbury discovery"
+      },
       {
         "path": "double-slit/",
         "title": "Build a double-slit pattern one dot at a time"
@@ -7787,7 +7811,7 @@
       }
     ],
     "readme": {
-      "note": "Play Guess five for a daily round, or start with the double slit. Send individual simulated arrivals, then mark the paths and watch the stripes disappear. Try a prediction, change the sliders and copy a link that restores your settings. Each experiment explains its assumptions and links to the underlying science. The hidden dimension is a hypothetical example. All diagrams are calculated locally."
+      "note": "Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
     }
   },
   {
