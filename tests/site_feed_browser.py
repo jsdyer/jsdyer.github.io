@@ -1,0 +1,133 @@
+"""Exercise the hub independently of the public project sites."""
+
+import re
+from playwright.sync_api import expect
+
+
+def check_feed(browser, base):
+    page = browser.new_page(
+        viewport={"width": 320, "height": 820}, reduced_motion="reduce"
+    )
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.add_init_script(
+        "Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})"
+    )
+
+    def route(r):
+        u = r.request.url
+        if not u.startswith(base + "/") or r.request.method != "GET":
+            return r.abort()
+        if "/datadrawer/feed/index.json" in u:
+            return r.fulfill(
+                json={
+                    "groups": {
+                        "demo": {
+                            "publicSource": True,
+                            "name": "Demo",
+                            "topic": "Testing",
+                            "publisher": "Example",
+                            "url": "https://example.org/table",
+                            "rate": "year",
+                        }
+                    },
+                    "cards": [
+                        {
+                            "k": "demo",
+                            "slug": "example",
+                            "id": "one",
+                            "title": "Test series",
+                            "words": "test",
+                            "featured": True,
+                        }
+                    ],
+                }
+            )
+        if u.endswith("/example.json"):
+            return r.fulfill(
+                json=dict(
+                    slug="example",
+                    label="Number",
+                    range="2001–02",
+                    points=[["2001-01", 2], ["2002-01", 4]],
+                    pos=[[10, 100], [500, 30]],
+                    legend=[],
+                    unit="items",
+                    record="?drawer=demo",
+                    fact="Two years",
+                )
+            )
+        if "/sciencearcade/pictures/" in u or u.endswith("/example.svg"):
+            return r.fulfill(
+                content_type="image/svg+xml",
+                body='<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"/>',
+            )
+        if u.endswith("/datadrawer/feed-card.mjs"):
+            return r.fulfill(status=404, body="Optional project module absent")
+        return r.continue_()
+
+    page.route("**/*", route)
+    url = base + "/feed/"
+    first = page.locator("#cards article").first
+    try:
+        page.goto(url)
+        expect(first.locator("h2")).to_be_visible()
+        expect(page.locator("#count")).not_to_contain_text("loading")
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        for n in (12, 18, 24):
+            page.locator("#more").evaluate("e=>e.scrollIntoView()")
+            page.wait_for_function(
+                "n=>document.querySelectorAll('#cards article').length>=n", arg=n
+            )
+        ids = page.locator("#cards article").evaluate_all(
+            "rows=>rows.map(x=>x.dataset.id)"
+        )
+        assert len(ids) == len(set(ids))
+        assert page.locator("#cards h2").count() < 15
+        page.click("#filters")
+        page.click("#pause")
+        page.locator("#types button").filter(has_text="Facts & quizzes").click()
+        first.locator(".answers button").first.click()
+        expect(first.locator(".result")).to_be_visible()
+        first.locator(".save").click()
+        page.click("#filters")
+        page.locator("#types button").filter(has_text="Saved").click()
+        expect(page.locator("#cards article")).to_have_count(1)
+        page.reload()
+        expect(first.locator(".save")).to_have_attribute("aria-pressed", "true")
+        page.goto(url + "?kind=charts")
+        slider = first.locator("input[type=range]")
+        slider.press("End")
+        expect(first.locator("output")).to_contain_text("2002")
+        expect(first.locator(".go")).to_have_attribute("href", re.compile("at=2002-01"))
+        page.goto(url + "?item=science-clocks&step=0")
+        expect(first.locator(".dial").last).to_have_text("10.00")
+        first.locator("input[type=range]").press("End")
+        expect(first.locator(".dial").last).to_have_text("0.45")
+        first.locator(".share").focus()
+        assert "step=999" in first.locator(".share").get_attribute("href")
+        page.goto(url + "?item=cabinet-lake")
+        first.locator("input").press("End")
+        expect(first.locator("output")).to_contain_text("11.5")
+        page.set_viewport_size({"width": 1220, "height": 850})
+        page.fill("#query", "no such feed record zzxx")
+        expect(page.locator("#end")).to_be_visible()
+        page.click("#reset")
+        page.locator("#types button").filter(has_text="Tools").first.click()
+        expect(first.locator(".go")).to_be_visible()
+        page.goto(url + "?kind=visuals")
+        target = page.locator("#cards article").nth(3)
+        target.evaluate("e=>e.scrollIntoView()")
+        target.locator("h2").wait_for()
+        ident = target.get_attribute("data-id")
+        page.goto(url + "?kind=news")
+        page.go_back()
+        expect(target).to_have_attribute("data-id", ident)
+        expect(target).to_be_in_viewport()
+        page.route("**/datadrawer/feed/index.json", lambda r: r.abort())
+        page.goto(url + "?kind=tools")
+        expect(page.locator("#notice")).to_contain_text("Other collections")
+        expect(first.locator(".go")).to_be_visible()
+        assert not errors, errors
+    finally:
+        page.close()

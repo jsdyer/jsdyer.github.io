@@ -9,7 +9,7 @@ SECTIONS = {
     "facts": "Facts", "ask": "Questions", "topics": "Topics",
     "connections": "Connections", "about": "About", "directory": "Directory",
     "places": "Connections", "sources": "Datasets",
-    "datasets": "Datasets", "results": "Results", "updates": "Updates", "news": "Site News",
+    "datasets": "Datasets", "results": "Results", "feed": "Feed", "updates": "Updates", "news": "Site News",
 }
 HOME = {"/": "Homepage", "/v1/": "Original homepage (V1)"}
 

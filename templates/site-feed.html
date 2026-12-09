@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Feed · CoolCode</title>
+<meta name="description" content="Scroll through CoolCode. Try a science experiment, guess a fact, explore a public data chart or find a tool you’ve never seen. Each card leads to the record or project.">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://coolcode.ca/feed/">
+<link rel="icon" href="/assets/feed/mark.svg" type="image/svg+xml">
+<meta property="og:title" content="The Feed · Explore CoolCode">
+<meta property="og:description" content="A shuffled scroll of charts, photographs, experiments, facts and tools.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://coolcode.ca/feed/">
+<meta property="og:image" content="https://coolcode.ca/assets/coolcode-share.png">
+<link rel="alternate" type="application/rss+xml" title="CoolCode news" href="/news/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Latest in the data" href="/latest/feed.xml">
+<link rel="stylesheet" href="/assets/catalogue-marks.css">
+<link rel="stylesheet" href="/assets/feed/style.css?v={{VERSION}}">
+<script type="module" src="/assets/feed/page.mjs?v={{VERSION}}"></script>
+</head>
+<body>
+<a class="skip" href="#stream">Skip to the cards</a>
+<div class="layout">
+<aside aria-label="Browse the feed">
+<header>
+<a class="brand" href="/feed/"><img src="/assets/feed/mark.svg" width="48" height="48" alt=""><h1>The Feed</h1></a>
+<p>One scroll through {{TOOLS}} tools, real data, science and curious finds.</p>
+<div class="controls" hidden><button id="filters" aria-controls="panel" aria-expanded="false">Filter</button><button id="shuffle">↻ Shuffle</button><button id="jump">Next ↓</button></div>
+</header>
+<section id="panel" aria-label="Choose what to see" hidden>
+<label for="query">Find a subject or tool</label>
+<input id="query" type="search" placeholder="Try Halifax, space, groceries…" maxlength="120" autocomplete="off">
+<div id="types" role="group" aria-label="Kinds of cards"></div>
+<div class="settings">
+<button id="pause" aria-pressed="false">Pause auto-load</button>
+<button id="reset">Clear filters</button>
+</div>
+<details class="starters"><summary>Try something interactive</summary>
+<a href="?item=science-clocks">Slow a spaceship clock</a>
+<a href="?item=chart-radar">Step through Red River radar</a>
+<a href="?item=cabinet-lake">Dive into Chocolate Lake</a>
+<a href="?item=chart-bread-price">Shop for groceries in 1914</a>
+<a href="?item=chart-langley-glow">Compare Langley at night</a>
+<a href="?item=cabinet-broadband">Light up 100 modems</a>
+</details>
+<details><summary>How the mix works</summary>
+<p>Each shuffle rotates subjects and kinds of cards. Small collections can come around again on long visits. Use Next to skip a card or pause to load a few at a time.</p>
+<p>Data Drawer contributes charts from its public-source selection. Tools can use other sources. A model illustrates an idea. A dated observation describes what the source recorded then. Follow the links for the evidence, assumptions and limits.</p>
+<p>Open a kind of card to narrow the mix. Share copies a link to the selected card. A shared quiz starts unanswered.</p>
+<p>Images from NASA load from NASA as you approach them. Saves stay in this browser. There’s no account or personalized ranking.</p>
+<a href="/about/#our-commitments">How CoolCode works</a> · <a href="/updates/">Tool changes</a> · <a href="/news/feed.xml">News RSS</a>
+</details>
+</section>
+</aside>
+<main id="stream" tabindex="-1">
+<div id="summary" hidden><strong id="label">Everything</strong><span id="count" role="status"></span><a href="#" id="top">Back to top ↑</a></div>
+<p id="notice" role="status" hidden></p>
+<section id="fallback"><h2>Explore CoolCode</h2><p>Open any of these directly. The shuffled feed and its interactive cards use JavaScript.</p><ul>{{FALLBACK}}<li><a href="/datadrawer/?stream=1">Explore public data charts</a></li></ul></section>
+<div id="cards" aria-label="Discoveries"></div>
+<button id="more" hidden>Load more ↓</button>
+<div id="end" hidden><p></p><button>Try another mix</button></div>
+<footer><nav><a href="/">CoolCode.ca</a> · <a href="/#directory">All tools</a> · <a href="/datadrawer/?stream=1">Just charts</a> · <a href="/news/">News</a> · <a href="/facts/">Facts</a></nav>
+<p>By Jeffrey Dyer · No account · No ads · <a href="https://github.com/jsdyer/jsdyer.github.io/tree/main/assets/feed">Source code</a></p></footer>
+</main></div></body></html>

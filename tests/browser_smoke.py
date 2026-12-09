@@ -23,6 +23,7 @@ from facts_browser import check_facts
 from curiosity_browser import check_curiosity
 from exchanges_browser import check_exchanges
 from shelves_browser import check_shelves
+from site_feed_browser import check_feed
 from factbar_browser import check_factbar
 from discovery_browser import check_discovery
 from community_directory_browser import check_community_directory
@@ -357,6 +358,7 @@ def main():
             check_community_directory(browser, url)
             check_factbar(browser, url)
             check_shelves(browser, url)
+            check_feed(browser, url)
             check_detours(browser, url)
             check_fact_postcards(browser, url)
             print("Starting check_community", flush=True)

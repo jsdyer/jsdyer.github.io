@@ -24,6 +24,7 @@ import connections
 import curiosity
 import interactive_canada
 import visual_gallery
+import site_feed
 import update_display
 from measurement import unlisted_tools
 
@@ -40,7 +41,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 # Retain the existing public files, including downloadable examples and tool source.
 PUBLIC_PATHS = {"places", "sources", "rackrecipes", "v2", "admin", "report", "metrics", "about", "ask", "assets", "field-notes", "topics", "tools", "favicon.svg", "CNAME",
                 ".nojekyll", "README.md", "SECURITY.md"}
-RESERVED = PUBLIC_PATHS | {"connections", "v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
+RESERVED = PUBLIC_PATHS | {"feed", "connections", "v1", "datasets", "directory", "facts", "results", "data", "templates", "scripts", "tests", "dist", "index.html"}
 
 
 def require(condition, message):
@@ -663,7 +664,7 @@ def write_search_files(stage, tools, gallery=None):
                       if t["access"] == "browser" and t["hosting"] in {"local", "project"}}
     if (stage / "about/index.html").is_file():
         routes.add("/about/")
-    for section in ("places", "sources", "v1", "ask", "datasets", "directory", "results", "updates"):
+    for section in ("feed", "places", "sources", "v1", "ask", "datasets", "directory", "results", "updates"):
         if (stage / section / "index.html").is_file():
             routes.add(f"/{section}/")
     for tool in tools:
@@ -804,6 +805,7 @@ def build(root=ROOT):
         write_topics(stage, tools, root)
         interactive_canada.build(stage, root, tools)
         update_display.write_updates(stage, root, tools)
+        site_feed.write_feed(stage, root, tools, categories)
         write_layout(stage, root, tools)
         write_finder(stage, root, tools, home_sections)
         write_search_files(stage, tools, visual_gallery.build(stage, root, tools))

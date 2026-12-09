@@ -245,6 +245,10 @@ def write_index(stage, root, tools):
                 add("/about/#counting", "What counts as a CoolCode pageview?", "About CoolCode",
                     aliases=["what counts as a pageview", "page views", "visitor statistics"], kind="site")
 
+    if (stage / "feed/index.html").is_file():
+        add("/feed/", "The Feed", "CoolCode", "Scroll through the whole site",
+            aliases=["endless scroll", "site feed", "random tools", "surprise me", "charts facts news APOD"], kind="site")
+
     if (stage / "news/index.html").is_file():
         add("/news/", "Site News and Field Notes", "CoolCode",
             "Search announcements, new tools and stories, or subscribe to RSS feeds.",
