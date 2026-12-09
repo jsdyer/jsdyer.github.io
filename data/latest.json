@@ -1,88 +1,114 @@
 {
-  "checked": "2026-12-09T03:32:01Z",
+  "checked": "2026-12-09T09:32:56Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-09T03:32:01Z",
+      "ok": "2026-12-09T09:32:56Z",
       "failed": false
     }
   },
   "items": [
     {
+      "id": "item-645d546bc7a525b118",
+      "tool": "dockdiary",
+      "when": "2026-12-09T04:52:31Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · 1141 Eastern Ave went from 21 to 0 available bikes",
+      "detail": "Dec 08 at 22:51 EST · 21 bikes, 1 return spaces. Dec 08 at 23:52 EST · 0 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=f0df41f1d8f60e38b7d534556f750b13#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-08T18:35:59Z"
+    },
+    {
       "id": "item-a602f1408ad3baa903",
       "tool": "flightweather",
-      "when": "2026-12-09T00:00:00Z",
+      "when": "2026-12-09T04:00:00Z",
       "kind": "Airport observations",
-      "title": "Vancouver and Halifax were 10°C apart",
-      "detail": "At the same observation time, CYVR reported 9°C and CYHZ reported -1°C. These are airport temperatures.",
+      "title": "Vancouver and Halifax were 11°C apart",
+      "detail": "At the same observation time, CYVR reported 8°C and CYHZ reported -3°C. These are airport temperatures.",
       "url": "/flightweather/?airport=CYVR#workspace",
-      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261209_0000",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261209_0400",
       "publisher": "NOAA Aviation Weather Center",
       "weight": 2,
       "first": "2026-12-09T03:32:01Z"
+    },
+    {
+      "id": "item-5e049ca8690c49010d",
+      "tool": "dockdiary",
+      "when": "2026-12-08T23:54:41Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Alexander & Main went from 0 to 12 available return spaces",
+      "detail": "Dec 08 at 15:51 MST · 20 bikes, 0 return spaces. Dec 08 at 16:54 MST · 7 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=cb6fddfdac7d350d25be475c7ab9e05a#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-09T09:32:56Z"
     },
     {
       "id": "item-55968d341093262074",
@@ -148,19 +174,6 @@
       "publisher": "eBird contributors · Cornell Lab of Ornithology",
       "weight": 4,
       "first": "2026-12-09T03:32:01Z"
-    },
-    {
-      "id": "item-645d546bc7a525b118",
-      "tool": "dockdiary",
-      "when": "2026-12-08T16:47:13Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Queens Quay E / Lower Jarvis St went from 0 to 20 available return spaces",
-      "detail": "Dec 08 at 10:36 EST · 48 bikes, 0 return spaces. Dec 08 at 11:47 EST · 28 bikes, 20 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=4dfdc5c6787715be844afb1361edacbb#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-08T18:35:59Z"
     },
     {
       "id": "item-53e0051498346f9531",
@@ -1281,6 +1294,19 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
+      "id": "item-620f727cefa7ff0c67",
+      "tool": "dockdiary",
+      "when": "2026-12-02T00:57:08Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Howard St / Sherbourne St went from 0 to 17 available bikes",
+      "detail": "Dec 01 at 18:55 EST · 0 bikes, 28 return spaces. Dec 01 at 19:57 EST · 17 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=908d3c912d6d67c7a5e2bb94d1ae7df3#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-04T21:33:23Z"
+    },
+    {
       "id": "item-a35439dfa872d88fdc",
       "tool": "voterecord",
       "when": "2026-12-02",
@@ -1382,19 +1408,6 @@
       "source": "https://www.githubstatus.com/incidents/r2ffm5ty5sfc",
       "publisher": "GitHub",
       "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-620f727cefa7ff0c67",
-      "tool": "dockdiary",
-      "when": "2026-12-01T22:58:16Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Temperance St / Bay St went from 18 to 0 available bikes",
-      "detail": "Dec 01 at 16:21 EST · 18 bikes, 0 return spaces. Dec 01 at 17:58 EST · 0 bikes, 18 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=d21421de2283d1ef48895cf1810b0200#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     },
     {
@@ -3493,6 +3506,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-09",
+      "title": "Gaia Discovers Thousands of Potential Exoplanets",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
+      "credit": "ESA/Gaia/DPAC; Acknowledgement: Patryk Kropacz (Adam Mickiewicz University, Poznań), Lukasz Wyrzykowski (Astronomical Observatory, University of Warsaw, Poland/NCBJ, Warsaw, Poland)",
+      "video": true,
+      "photo": ""
+    },
+    {
       "date": "2026-12-08",
       "title": "Carina Nebula Complex from Roman Space Telescope",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
@@ -3595,14 +3616,6 @@
       "credit": "Ignacio Fernández",
       "video": false,
       "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/Milky_Way_Lencois.jpg?w=1050&fit=clip"
-    },
-    {
-      "date": "2026-11-25",
-      "title": "SPHEREx Seeing Through Dust",
-      "page": "https://science.nasa.gov/image-article/apod-2026-november-25-spherex-seeing-through-dust/",
-      "credit": "Credit: NASA/JPL-Caltech SPHEREx; data from NASA/IPAC IRSA. Processing: The Bright Nobles (Muhammet Mücahit Soylu, Serdar Aydın, Furkan Küpeli), ChronosphereX (chronospherex.com).",
-      "video": true,
-      "photo": ""
     }
   ]
 }
