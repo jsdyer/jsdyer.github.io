@@ -25961,7 +25961,7 @@
   {
     "id": "datadrawer",
     "title": "Data Drawer",
-    "description": "Shuffle through historical charts by subject or place. Guess how a graph ends, compare years and follow a surprising result to its source.",
+    "description": "Scroll through a surprise mix of charts from public sources, follow one subject or guess the ending. Pick a date to check the numbers.",
     "category": "explorers",
     "tags": [
       "historical",
@@ -26066,7 +26066,14 @@
       "UBC courses",
       "coffee",
       "electricity prices",
-      "factory hours"
+      "factory hours",
+      "endless scroll",
+      "public sources",
+      "Seattle",
+      "library checkouts",
+      "Canadian crops",
+      "canola",
+      "wheat"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -26091,12 +26098,12 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-09 15:02 UTC",
-          "count": 85
+          "value": "2026-12-09 17:54 UTC",
+          "count": 87
         }
       ]
     },
-    "task_label": "Shuffle historical charts and guess the ending",
+    "task_label": "Scroll through surprise charts and check the numbers",
     "sync_manifest": true,
     "dataset": {
       "title": "Data Drawer collections and dated archive indexes",
@@ -26104,7 +26111,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Search for FRED to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
+      "note": "Choose Endless scroll for a different subject with each swipe while the mix allows. Public sources is the default. Open Filters to stay with one topic, or choose All sources to include independent collections. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library rows behind the count. Compare the land Canadian farmers planted with wheat and canola back to the first overlapping year. Search for FRED to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
     },
     "use_cases": [
       {
