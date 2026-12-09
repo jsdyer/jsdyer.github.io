@@ -217,3 +217,39 @@ test('Canadian preset narrows denomination and date and links the catalogue numb
  const r=await worker.fetch(new Request('https://worker.invalid/api/mintmarks/search',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({q:'Canada 25 cents 1991'})}),env);
  const html=await r.text();assert.match(html,/N#2 · Canada · 25 Cents · 1990–1992/);assert.doesNotMatch(html,/N#1|N#3/);
 });
+
+const ask=(env,path,input)=>worker.fetch(new Request('https://worker.invalid/api/'+path,{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify(input)}),env);
+test('catalogues send a fixed search, keep attribution and omit restricted images, article text and credentials',async t=>{
+ const env={...environment(),HARVARD_ART_MUSEUMS_API_KEY:'museum-secret',TROVE_API_KEY:'newspaper-secret',DATA_GOV_API_KEY:'data-secret'};
+ stub(t,async(target,opts)=>{
+  const u=new URL(target);
+  if(u.hostname==='api.trove.nla.gov.au'){
+   assert.equal(opts.headers['X-API-KEY'],env.TROVE_API_KEY);
+   assert.equal(u.searchParams.get('reclevel'),'brief');
+   return Response.json({category:[{code:'newspaper',records:{article:[{id:'12',heading:'News',snippet:'restricted',title:{title:'Paper'}}]}}]});
+  }
+  if(u.hostname==='api.gsa.gov'){
+   assert.equal(opts.headers['X-Api-Key'],env.DATA_GOV_API_KEY);
+   return Response.json({results:[{slug:'a',publisher:'Agency',title:u.searchParams.get('q')},{slug:'../',title:'restricted'}]});
+  }
+  assert.equal(u.searchParams.get('apikey'),env.HARVARD_ART_MUSEUMS_API_KEY);
+  return Response.json({records:[{id:10,title:'Painting',creditline:'Museum',imagepermissionlevel:2,primaryimageurl:'https://images.harvardartmuseums.org/restricted'}]});
+ });
+ for(const [route,match] of [['arttimeline/harvard',/Museum/],['headlinevault/trove',/Paper/],['datasetexplorer/us',/Agency/]]){
+  assert.equal((await ask(env,route,{q:'art',url:'evil'})).status,400);
+  const r=await ask(env,route,{q:'art'});assert.equal(r.status,200);assert.match(r.headers.get('cache-control'),/no-store/);
+  const text=await r.text();assert.match(text,match);assert.doesNotMatch(text,/restricted|secret/);
+ }
+ assert.equal((await ask(env,'datasetexplorer/us',{q:'data-secret'})).status,502);
+});
+test('Numista detail requires a fresh matching one-use ticket and an open credited photo',async t=>{
+ const env={...environment(),NUMISTA_API_KEY:'test-secret'};
+ stub(t,async target=>Response.json(target.includes('/types/12?')?{id:12,weight:2.5,obverse:{thumbnail:'https://en.numista.com/open.jpg',picture_copyright:'Creator',license_url:'https://creativecommons.org/licenses/by/4.0/'},reverse:{thumbnail:'https://en.numista.com/restricted.jpg',picture_copyright:'Private'}}:{types:[{id:12,title:'Coin'}]}));
+ const ticket=(await (await ask(env,'mintmarks/search',{q:'coin'})).text()).match(/data-ticket="([^"]+)"/)[1];
+ const detail=id=>ask(env,'mintmarks/detail',{id,ticket});
+ assert.equal((await detail(13)).status,403);
+ env.sql.exec("UPDATE discovery_budget SET expiry=0 WHERE id='mint-gap'");
+ const r=await detail(12);assert.equal(r.status,200);const text=await r.text();
+ assert.match(text,/2.5 g/);assert.match(text,/open.jpg/);assert.match(text,/Creator/);assert.doesNotMatch(text,/restricted/);
+ assert.equal((await detail(12)).status,403);
+});

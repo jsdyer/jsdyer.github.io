@@ -265,6 +265,7 @@ async function allowed(db, request, now, kind) {
   const addr = request.headers.get('CF-Connecting-IP') || 'shared';
   const raw = await crypto.subtle.digest('SHA-256',encoder.encode(salt+'|'+addr+'|'+kind));
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
+  if(kind==='catalogue') return takeLimit(db,ms,kind,client,60000,12);
   if(kind==='poll') return takeLimit(db,ms,kind,client,300000,24);
   if(kind==='shield') return takeLimit(db,ms,kind,client,60000,30);
   return takeLimit(db,ms,kind,client,kind==='report'?3600000:300000,kind==='report'?8:240);
@@ -441,7 +442,7 @@ const monitoredRoutes = new Set([
   '/api/channelqueue/search','/api/channelqueue/videos','/api/corporateghosts/corporation',
   '/api/distropilot/project','/api/domain-biography/archive','/api/feedharbour/feed',
   '/api/halifaxnext/realtime','/api/inspectiontrail/report','/api/inspectiontrail/search',
-  '/api/measurebench/answer','/api/mintmarks/search','/api/newspapers/search','/api/parcelbench/office',
+  '/api/measurebench/answer','/api/mintmarks/search','/api/mintmarks/detail','/api/arttimeline/harvard','/api/headlinevault/trove','/api/datasetexplorer/us','/api/newspapers/search','/api/parcelbench/office',
   '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
   '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
@@ -617,10 +618,11 @@ async function handle(request,env,ctx) {
 
 export default {
   async fetch(request,env,ctx) {
-    if (new URL(request.url).pathname===mintRoute) {
-      const response=await mintSearch(request,env);
+    const lookupPath=new URL(request.url).pathname;
+    if (lookupPath===mintRoute||lookupPath===mintDetailRoute||publicCatalogues.has(lookupPath)) {
+      const response=publicCatalogues.has(lookupPath)?await publicCatalogue(request,env,lookupPath):await mintSearch(request,env);
       if(ctx?.waitUntil && request.method==='POST' && request.headers.get('Origin')===ORIGIN)
-        ctx.waitUntil(recordOutcome(env.DB,mintRoute,response.status,response.status===429?'quota_wait':undefined,new Date()).catch(()=>{}));
+        ctx.waitUntil(recordOutcome(env.DB,lookupPath,response.status,response.status===429?'quota_wait':undefined,new Date()).catch(()=>{}));
       return response;
     }
     if(request.method==='POST' && env.LOC_DIAGNOSTIC_CONFIG){

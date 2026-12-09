@@ -400,3 +400,15 @@ It shares the six-hour archive cache. Historical failures stay in the incident l
 ## Mint Marks
 
 POST /api/mintmarks/search accepts one short search from the CoolCode page. Set NUMISTA_API_KEY in the Worker’s encrypted secrets. The reviewed free plan allows 2,000 calls per month. A shared atomic counter stops at 1,900 in a UTC calendar month and spaces calls two seconds apart. Failed attempts can consume quota. No image matching, prices, pagination or bulk export are offered. Canadian circulation presets narrow issuer, denomination and year. Check the linked N# for the specific issue. The transient HTML response credits Numista and forbids caching. Monitoring records only route and outcome. Never log or persist queries, results or credentials. Recheck terms and quota before expanding.
+
+Collector Catalogue can also POST a matched number and single-use ticket to /api/mintmarks/detail. The Worker keeps only a digest for up to 15 minutes, expiring at the UTC day boundary at the latest. Up to eight previews can follow a search. Each spends one call from the same quota. Display specifications temporarily. Show a photo only with an eligible open licence and credit. Never copy the response into saved inventory.
+
+## Optional collection searches
+
+All three routes accept a short search by explicit POST from CoolCode. Store keys only as Worker secrets. Search results are temporary, limited to ten links, and excluded from exports. The Worker limits each client to 12 requests a minute across these routes and each source to 30 requests a minute and 1,500 a day. Keep monitoring to paths and outcomes.
+
+| Path | Secret | Display |
+| --- | --- | --- |
+| /api/arttimeline/harvard | HARVARD_ART_MUSEUMS_API_KEY | Credited object details and dates. Images open on the Harvard Art Museums site. |
+| /api/headlinevault/trove | TROVE_API_KEY | National Library of Australia newspaper references only. Omit snippets, scans and article text. |
+| /api/datasetexplorer/us | DATA_GOV_API_KEY | Data.gov records. Check individual publisher licences before reuse. |

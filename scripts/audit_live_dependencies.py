@@ -40,7 +40,7 @@ def inventory(catalogue, document, template):
     if not allowlist:
         raise ValueError('Cannot read monitoredRoutes in the Worker template')
     monitored = set(re.findall(r"""['"]/api/([\w-]+)/""", allowlist[1]))
-    mapped = {worker for worker, _, _ in reviewed.values() if worker}
+    mapped = {name.strip() for worker, _, _ in reviewed.values() if worker for name in worker.split(',')}
     if mapped != monitored:
         raise ValueError(f'Worker groups missing from inventory {sorted(monitored - mapped)}, '
                          f'missing from monitoredRoutes {sorted(mapped - monitored)}')

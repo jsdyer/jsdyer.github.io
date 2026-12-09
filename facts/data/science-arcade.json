@@ -130,5 +130,38 @@
       }
     ],
     "input": "https://github.com/jsdyer/sciencearcade/blob/6978cae/web/walkthroughs.mjs"
+  },
+  {
+    "id": "arcade-layers",
+    "topic": "Science Arcade",
+    "title": "If each layer lets half the incoming light through, how much gets through three layers?",
+    "browseQuestion": true,
+    "fact": "Three identical layers that each let half the incoming light through together transmit one eighth of the original light.",
+    "method": "Start with 100 units of light. The first layer passes 50, the second passes 25 and the third passes 12.5. The example assumes the same transmission fraction for each layer.",
+    "question": "If each layer lets half the incoming light through, how much gets through three layers?",
+    "answer": "12.5%",
+    "options": [
+      "12.5%",
+      "0%",
+      "25%",
+      "50%"
+    ],
+    "record": "https://coolcode.ca/sciencearcade/absorption/",
+    "source": "https://goldbook.iupac.org/terms/view/B00626",
+    "publisher": "IUPAC Gold Book",
+    "snapshot": "Science Arcade teaching model, December 9, 2026. The settings below reproduce this example.",
+    "evidence": [
+      {
+        "label": "One layer",
+        "value": "50%",
+        "url": "https://coolcode.ca/sciencearcade/absorption/#v=100,50"
+      },
+      {
+        "label": "Three layers",
+        "value": "12.5%",
+        "url": "https://coolcode.ca/sciencearcade/absorption/#v=300,50"
+      }
+    ],
+    "input": "https://github.com/jsdyer/sciencearcade/blob/4a58584/web/walkthroughs.mjs"
   }
 ]

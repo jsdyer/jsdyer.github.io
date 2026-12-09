@@ -317,7 +317,9 @@
       "shodan",
       "osint",
       "exposure",
-      "ports"
+      "ports",
+      "GreyNoise",
+      "VirusTotal"
     ],
     "icon": "scan-line",
     "url": "/ipsnapshot/",
@@ -329,7 +331,7 @@
       "detail": "Shodan InternetDB returns observations for one public IP without observation dates."
     },
     "readme": {
-      "note": "Open an address from ASN Canada or enter a public IP. Choose Look up for InternetDB observations, or open the separate DShield report for an IPv4 address. Neither missing reports nor exposed services establish whether an address is safe."
+      "note": "Open an address from ASN Canada or enter a public IP. Choose Look up for InternetDB observations, or follow a link to an existing VirusTotal report. IPv4 addresses also have GreyNoise and DShield links. Each site receives the address only when you open its link. Neither missing reports nor exposed services establish whether an address is safe."
     },
     "sync_manifest": true,
     "task_label": "Public IP Exposure Lookup"
@@ -2249,7 +2251,7 @@
   {
     "id": "datasetexplorer",
     "title": "The Government Dataset Explorer",
-    "description": "Search Canada’s Open Government catalogue in English or French. Find dataset licences, download links and previews of small CSV or JSON files.",
+    "description": "Search Canadian government datasets in English or French, preview small files and find related U.S. records on Data.gov.",
     "category": "explorers",
     "tags": [
       "catalogue",
@@ -2258,7 +2260,9 @@
       "government",
       "open data",
       "Canada",
-      "datasets"
+      "datasets",
+      "Data.gov",
+      "United States"
     ],
     "icon": "database",
     "url": "/datasetexplorer/",
@@ -2266,8 +2270,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Canada’s Open Government Portal lists each dataset’s publisher and available file formats.",
+      "mode": "mixed",
+      "detail": "A daily Canadian catalogue with optional live searches of Canada’s Open Government Portal and U.S. Data.gov. Check reuse terms on each record.",
       "probes": [
         {
           "url": "https://coolcode.ca/datasetexplorer/data/manifest.json",
@@ -2296,7 +2300,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose Groundwater or Railways to see matching catalogue entries. Open a title for the publisher, licence and file links. The search box checks the daily copy in your browser as you type. To check newer listings, choose Check live portal. This sends the same words to Canada’s portal without the local filters."
+      "note": "Choose Groundwater or Railways to see matching catalogue entries. Open a title for the publisher, licence and file links. The search box checks the daily copy in your browser as you type. To check newer listings, choose Check live portal. This sends the same words to Canada’s portal without the local filters. Look for U.S. datasets on Data.gov from the optional panel beside the main search. Compare the same topic across the border. Open a U.S. record for files, dates and reuse terms from the publisher. Canadian filters and counts stay separate."
     },
     "sync_manifest": true,
     "task_label": "Canadian Open Dataset Search"
@@ -4831,7 +4835,9 @@
       "food subsidies",
       "Vynn",
       "GroceryPulse",
-      "weekly grocery prices"
+      "weekly grocery prices",
+      "50 items",
+      "package sizes"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -7731,7 +7737,7 @@
   {
     "id": "sciencearcade",
     "title": "Science Arcade",
-    "description": "Build a quantum computer, hear a black hole pair spiral together or fit a dark halo to real galaxy measurements. Play short challenges and explore Canadian science.",
+    "description": "Try 28 guided science experiments. Explore quantum computers, black holes and everyday physics. Each picture comes with a hint and a question you can try.",
     "category": "field-kit",
     "tags": [
       "physics",
@@ -7798,7 +7804,9 @@
       "plain language physics",
       "beginner science",
       "three-step experiments",
-      "science quiz"
+      "science quiz",
+      "high school science",
+      "beginner physics"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -7895,7 +7903,7 @@
       }
     ],
     "readme": {
-      "note": "Each of the 28 experiments starts with one question. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
+      "note": "Each of the 28 experiments starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
     }
   },
   {
@@ -8920,7 +8928,8 @@
       "bandwidth",
       "daily downloads",
       "city medians",
-      "BigQuery"
+      "BigQuery",
+      "speed history"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/lastmilepercentile/",
@@ -8929,7 +8938,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Measurement Lab publishes monthly speed percentiles and test counts by city and network.",
+      "detail": "Compare with monthly M-Lab results. A separate twice-weekly sample shows Canadian download speeds by city and network. Download the visible groups as CSV.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -8962,7 +8971,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Run the optional M-Lab test or enter a speed in Mbps. Choose a month, city and network. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests. The separate single-day chart normally covers Sunday and Wednesday downloads, collected two days later on Tuesdays and Fridays. Browsing the saved samples never triggers a Google query. Search a city, network name or AS number. Each bar represents at least 100 voluntary tests."
+      "note": "Run the optional M-Lab test or enter a speed in Mbps. Choose a month, city and network. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests. The separate single-day chart normally covers Sunday and Wednesday downloads, collected two days later on Tuesdays and Fridays. Browsing the saved samples never triggers a Google query. Search a city, network name or AS number. Each bar represents at least 100 voluntary tests. Download filtered groups as CSV. New samples include the middle half of speeds so you can see how much they vary."
     },
     "task_label": "Canadian Internet Speed Test and City Comparison",
     "brand_name": "Last-Mile Percentile",
@@ -13023,14 +13032,16 @@
   {
     "id": "arttimeline",
     "title": "Art Timeline",
-    "description": "Explore six museum collections through time, compare art and materials, and size open images for printing.",
+    "description": "Explore art across centuries, compare works and search Harvard Art Museums for related pieces.",
     "category": "media",
     "tags": [
       "art",
       "museums",
       "public domain",
       "timeline",
-      "culture"
+      "culture",
+      "Harvard Art Museums",
+      "paintings"
     ],
     "icon": "library-big",
     "url": "/arttimeline/",
@@ -13039,12 +13050,12 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Met, Chicago and Cleveland searches plus dated NGA, Getty and Montréal selections with individual image rights.",
+      "detail": "Search the Met, Chicago, Cleveland and Harvard live. Dated selections include NGA, Getty and Montréal. Check image rights on each record.",
       "cadence": "Live museum searches; opening collection and Montréal selection refreshed manually"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json."
+      "note": "Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json. Explore Harvard Art Museums from the optional panel beside the main search. Look for the same artist or subject at Harvard. Sort the matches by starting year. Open a title to view available images and rights at Harvard. These works stay outside your saved comparison."
     },
     "task_label": "Museum Art Search and Print Size Calculator",
     "result_directory": {
@@ -13082,14 +13093,16 @@
   {
     "id": "headlinevault",
     "title": "Headline Vault",
-    "description": "Browse historic newspapers by date, town and paper, search OCR and copy source-linked page citations.",
+    "description": "Browse historic U.S. newspapers and search Australian headlines through Trove. Open the original pages and follow a story across borders.",
     "category": "media",
     "tags": [
       "newspapers",
       "archives",
       "history",
       "research",
-      "OCR"
+      "OCR",
+      "Trove",
+      "Australian newspapers"
     ],
     "icon": "folder-search",
     "url": "/headlinevault/",
@@ -13098,11 +13111,11 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Library of Congress searches plus dated, configurable starting-search captures."
+      "detail": "Live Library of Congress searches, saved starting examples and Australian newspaper references from the National Library of Australia."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s."
+      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive."
     },
     "task_label": "Historical Newspaper Page and OCR Search",
     "use_cases": [
@@ -17780,7 +17793,8 @@
       "nostalgia",
       "Canada",
       "songs",
-      "radio"
+      "radio",
+      "Last.fm"
     ],
     "icon": "library-big",
     "url": "/charttimemachine/",
@@ -17800,7 +17814,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches."
+      "note": "Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches. Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm."
     }
   },
   {
@@ -26049,7 +26063,10 @@
       "gasoline",
       "housing starts",
       "labour force",
-      "UBC courses"
+      "UBC courses",
+      "coffee",
+      "electricity prices",
+      "factory hours"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -26087,7 +26104,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Search for FRED to find egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
+      "note": "Search for FRED to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
     },
     "use_cases": [
       {
@@ -26953,7 +26970,7 @@
   {
     "id": "collectorcatalogue",
     "title": "Collector Catalogue",
-    "description": "Keep a personal inventory, look up coins on Numista, record purchase costs and export a backup.",
+    "description": "Keep a personal inventory, track purchase costs and look up coin specifications and available photos on Numista.",
     "category": "projects",
     "tags": [
       "inventory",
@@ -26963,7 +26980,8 @@
       "coins",
       "banknotes",
       "personal catalogue",
-      "Numista"
+      "Numista",
+      "coin photos"
     ],
     "icon": "list-ordered",
     "url": "/collectorcatalogue/",
@@ -26972,10 +26990,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Entries stay in this browser. Optional coin searches send the words you enter to CoolCode and Numista. You can keep a reference link."
+      "detail": "Entries stay in your browser. Optional searches and previews contact Numista through CoolCode. Only a chosen reference link goes into your inventory."
     },
     "readme": {
-      "note": "Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. An optional Numista search sends only your separate search terms as lookup input. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
+      "note": "Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. An optional Numista search sends your separate search terms. Open a result for measurements, materials, mints and eligible credited photos. Each preview uses one additional request. Only the selected reference goes into a saved entry. Check the design and choose a reference number. Your inventory, purchase costs and notes stay local."
     },
     "task_label": "Keep an inventory of a personal collection",
     "sync_manifest": true

@@ -30,6 +30,13 @@ class LiveDependencyTests(unittest.TestCase):
         self.assertEqual({r['id']: r['channel'] for r in rows},
                          {'one': 'both', 'two': 'no_live_lookup_seen', 'three': 'unreviewed'})
 
+    def test_one_tool_can_use_two_monitored_groups(self):
+        table = TABLE.replace('| sample |', '| sample, extra |')
+        worker = WORKER.replace("'/api/sample/search'", "'/api/sample/search','/api/extra/search'")
+        self.assertEqual(next(inventory(self.tools, table, worker))['channel'], 'both')
+        with self.assertRaisesRegex(ValueError, 'Worker groups'):
+            list(inventory(self.tools, table, WORKER))
+
     def test_new_live_tools_require_review(self):
         for mode in ('live', 'mixed'):
             with self.subTest(mode=mode), self.assertRaisesRegex(ValueError, 'Missing'):

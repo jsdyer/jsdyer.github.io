@@ -4,7 +4,7 @@ A successful page load can hide a failed lookup. Inspection Trail can still show
 
 This review covers the main data interactions in the [catalogue](../data/tools.json), including optional lookups. On 4 December 2026 we reviewed the live and mixed entries, plus two exceptions found in other modes. Evidence comes from tool guides, public entry pages, first-party scripts and the [gateway handlers](../services/cloudflare-visitor/). This is a routing inventory. It makes no uptime claim.
 
-- **Shared Worker** names the route group under `/api/`. An incident there may come from the adapter, an upstream service or an intermediate relay. Check the actual response and whether a fallback was served.
+- **Shared Worker** names the route group or comma-separated groups under `/api/`. An incident there may come from the adapter, an upstream service or an intermediate relay. Check the actual response and whether a fallback was served.
 - **Browser lookup** names representative sources called outside that Worker, including other CoolCode services. A server check can succeed even when browsers cannot read the response. For important flows, exercise the UI from the deployed origin with a fixed public example and assert a meaningful result. Keep private inputs, uploads, visitor-selected destinations and paid operations out of routine checks.
 - **Two dashes** mean we found no primary live data lookup in the reviewed flow. Saved data can still go stale. Keep checking the published capture dates and the jobs that produce them. A tool can use both saved data and a live lookup.
 - **Unreviewed** tools appear in the JSON report. Catalogue modes describe how a tool works and can miss optional live calls. Generic visitor events, outbound links, ordinary map tiles, media playback, embeds, CDN assets and site features outside the catalogue are outside this review. Dynamically configured providers and secondary pages can be missed.
@@ -27,7 +27,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | airpair | - | Open-Meteo | Optional air quality |
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
-| arttimeline | - | Met, Art Institute of Chicago, Cleveland Museum of Art | Collection searches |
+| arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
 | atlanticdial | - | - | Saved station guide, playback excluded |
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
@@ -35,7 +35,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | bookgraveyard | - | Open Library, HathiTrust | Books, editions and linked volumes |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
 | budgetmirror | - | - | Published spending tables |
-| collectorcatalogue | mintmarks | - | Optional Numista search shares the Mint Marks quota. Only a chosen reference link enters the local inventory. |
+| collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | ccts-ledger | - | - | Published reports and local files |
 | certtrail | - | crt.sh | Certificate records |
 | channelqueue | channelqueue | - | YouTube |
@@ -45,6 +45,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | commonslens | - | Wikimedia Commons | Media search |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | dependencyxray | - | Package metadata, OSV | Package details |
+| datasetexplorer | datasetexplorer | Open Government Canada | Optional Data.gov search through the Worker alongside the Canadian catalogue |
 | dincompare | - | Health Canada | Drug records |
 | distropilot | distropilot | - | Repology project lookup |
 | dnslens | - | Google, Cloudflare, RDAP | DNS and registration records |
@@ -61,11 +62,11 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | halifaxnext | halifaxnext | - | Halifax Transit realtime |
 | halifaxtimelens | - | NRCan, Halifax ArcGIS | Historical imagery is the main result |
 | harbournow | - | Separate CoolCode harbour service | VPS collects AIS observations |
-| headlinevault | newspapers | - | Library of Congress search |
+| headlinevault | newspapers, headlinevault | - | Library of Congress search and Trove Australian newspaper references |
 | holidayclock | - | - | Saved holidays and local rules |
 | hosted-where | - | - | Dated hosting records |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
-| ipsnapshot | - | InternetDB | Public IP records |
+| ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
 | labelcompare | - | Open Food Facts | Barcode lookup |
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
 | lostcode | - | Software Heritage | Archive search |

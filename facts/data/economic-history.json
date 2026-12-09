@@ -135,5 +135,71 @@
       }
     ],
     "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/yieldgap"
+  },
+  {
+    "id": "economy-coffee",
+    "topic": "Economic history",
+    "title": "In which year did the published US city average price of ground roast coffee first pass US$7 a pound in this series?",
+    "browseQuestion": true,
+    "fact": "The US city average price of ground roast coffee rose from US$6.78 a pound in December 2024 to US$7.02 in January 2025.",
+    "method": "Read the first published monthly value above seven dollars in the series starting in 1980. Missing observations stay blank. Prices are rounded here to cents and use dollars of the time.",
+    "question": "In which year did the published US city average price of ground roast coffee first pass US$7 a pound in this series?",
+    "answer": "2025",
+    "options": [
+      "2025",
+      "1980",
+      "2011",
+      "2022"
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=coffee-pound",
+    "source": "https://fred.stlouisfed.org/series/APU0000717311",
+    "publisher": "U.S. Bureau of Labor Statistics via FRED",
+    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "evidence": [
+      {
+        "label": "December 2024",
+        "value": "US$6.776 per pound",
+        "url": "https://coolcode.ca/datadrawer/?card=coffee-pound&at=2024-12"
+      },
+      {
+        "label": "January 2025",
+        "value": "US$7.019 per pound",
+        "url": "https://coolcode.ca/datadrawer/?card=coffee-pound&at=2025-01"
+      }
+    ],
+    "input": "https://github.com/jsdyer/datadrawer/tree/bd928db/web/data/uscoffee"
+  },
+  {
+    "id": "economy-hours",
+    "topic": "Economic history",
+    "title": "How long was the average paid workweek for US manufacturing production and nonsupervisory workers in November 1943?",
+    "browseQuestion": true,
+    "fact": "The average paid week for US manufacturing production and nonsupervisory workers reached 45.7 hours in November 1943.",
+    "method": "Read November 1943 in the seasonally adjusted monthly series. The average includes overtime. Individual schedules varied.",
+    "question": "How long was the average paid workweek for US manufacturing production and nonsupervisory workers in November 1943?",
+    "answer": "45.7 hours",
+    "options": [
+      "45.7 hours",
+      "35.7 hours",
+      "40 hours",
+      "52.5 hours"
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=factory-week",
+    "source": "https://fred.stlouisfed.org/series/AWHMAN",
+    "publisher": "U.S. Bureau of Labor Statistics via FRED",
+    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "evidence": [
+      {
+        "label": "April 1943",
+        "value": "45.1 hours",
+        "url": "https://coolcode.ca/datadrawer/?card=factory-week&at=1943-04"
+      },
+      {
+        "label": "November 1943",
+        "value": "45.7 hours",
+        "url": "https://coolcode.ca/datadrawer/?card=factory-week&at=1943-11"
+      }
+    ],
+    "input": "https://github.com/jsdyer/datadrawer/tree/bd928db/web/data/ushours"
   }
 ]
