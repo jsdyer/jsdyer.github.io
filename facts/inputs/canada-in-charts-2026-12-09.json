@@ -1,0 +1,154 @@
+{
+  "revision": "62a02fb021abc5be07702a69368c44897dc461a0",
+  "dayclock": {
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4510010501",
+    "publisher": "Statistics Canada",
+    "attribution": "Adapted from Statistics Canada, table 45-10-0105-01. This does not constitute an endorsement by Statistics Canada of this product.",
+    "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+    "observed": "2026-12-09T22:22:33Z",
+    "period": "2026-12-09",
+    "series": "coverage",
+    "hash": "67e180c2af661f0d67ad9e2b5d2f3c607a36909a0493b28d36ddcdf047e63886",
+    "archive": "https://github.com/jsdyer/datadrawer/blob/62a02fb021abc5be07702a69368c44897dc461a0/web/data/dayclock/2026-12.json",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4510010501",
+    "values": [
+      [
+        47.6,
+        45.8,
+        49.4
+      ],
+      [
+        61.3,
+        58.4,
+        64.1
+      ]
+    ]
+  },
+  "solarplaces": {
+    "url": "https://open.canada.ca/data/en/dataset/8b434ac7-aedb-4698-90df-ba77424a551f",
+    "publisher": "Natural Resources Canada",
+    "attribution": "CoolCode calculations using Natural Resources Canada · Solar potential across Canada.",
+    "licence": "https://open.canada.ca/en/open-government-licence-canada",
+    "observed": "2026-12-09T22:20:57Z",
+    "period": "2026-12-09",
+    "series": "coverage",
+    "hash": "5162502aecff70cf04cd089b3d59a75566e530f09df8e48ff004aec0f04647a5",
+    "archive": "https://github.com/jsdyer/datadrawer/blob/62a02fb021abc5be07702a69368c44897dc461a0/web/data/solarplaces/2026-12.json",
+    "source": "https://open.canada.ca/data/en/dataset/8b434ac7-aedb-4698-90df-ba77424a551f",
+    "values": {
+      "Langley · British Columbia": [
+        41,
+        121
+      ],
+      "Halifax · Nova Scotia": [
+        65,
+        112
+      ]
+    }
+  },
+  "landmotion": {
+    "url": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/nad83-docs.php",
+    "publisher": "Natural Resources Canada · Canadian Geodetic Survey",
+    "attribution": "Adapted by CoolCode from Natural Resources Canada · Canadian Geodetic Survey, Canadian ground movement. This independent presentation has no government endorsement.",
+    "licence": "https://www.canada.ca/en/transparency/terms.html",
+    "observed": "2026-12-09T22:21:04Z",
+    "period": "2026-12-09",
+    "series": "coverage",
+    "hash": "9da2d689baee0098acaf9d0116fdf3e3300de797a07a4a2b4ef6d6d1a3a8abbf",
+    "archive": "https://github.com/jsdyer/datadrawer/blob/62a02fb021abc5be07702a69368c44897dc461a0/web/data/landmotion/2026-12.json",
+    "source": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/nad83-docs.php",
+    "values": {
+      "lat": 58.769,
+      "lon": -94.165,
+      "north": -1.2,
+      "horizontal": 3.2032639604003914,
+      "up": 9.3,
+      "longitude_component": 2.97,
+      "url": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/CSRS/tools/TRX/vel/geo?frame=NAD83%28CSRS%29&epoch=2010-01-01&x=58.769&y=94.165&z=0&westpos=true"
+    }
+  },
+  "gdprevisions": {
+    "url": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043101",
+    "publisher": "Statistics Canada",
+    "attribution": "Adapted from Statistics Canada, table 36-10-0431-01. This does not constitute an endorsement by Statistics Canada of this product.",
+    "licence": "https://www.statcan.gc.ca/en/terms-conditions/open-licence",
+    "observed": "2026-12-09T22:20:25Z",
+    "period": "2024-07",
+    "series": "first",
+    "hash": "30740071bff93fcfb8a06359a5e873411a69f6002f40ee42494a8d67522eb180",
+    "archive": "https://github.com/jsdyer/datadrawer/blob/62a02fb021abc5be07702a69368c44897dc461a0/web/data/gdprevisions/2020s.json",
+    "source": "https://www150.statcan.gc.ca/n1/tbl/csv/36100431-eng.zip",
+    "values": [
+      [
+        "2024-11-29",
+        0.3
+      ],
+      [
+        "2025-02-28",
+        0.5
+      ],
+      [
+        "2025-05-30",
+        0.6
+      ],
+      [
+        "2025-08-29",
+        0.6
+      ],
+      [
+        "2025-11-28",
+        0.8
+      ],
+      [
+        "2026-02-27",
+        0.8
+      ],
+      [
+        "2026-05-29",
+        0.8
+      ],
+      [
+        "2026-08-28",
+        0.8
+      ],
+      [
+        "2026-11-30",
+        0.9
+      ]
+    ]
+  },
+  "cropmaps": {
+    "url": "https://open.canada.ca/data/en/dataset/ba2645d5-4458-414d-b196-6303ac06c1c9",
+    "publisher": "Agriculture and Agri-Food Canada",
+    "attribution": "CoolCode calculations using Agriculture and Agri-Food Canada · Fields seen from space.",
+    "licence": "https://open.canada.ca/en/open-government-licence-canada",
+    "observed": "2026-12-09T22:23:28Z",
+    "period": "2025-01",
+    "series": "fraser",
+    "hash": "a1d4cde547590f72c4e05004a13f4a8540321fece43bab4e4d3f664bbb45fdc3",
+    "archive": "https://github.com/jsdyer/datadrawer/blob/62a02fb021abc5be07702a69368c44897dc461a0/web/data/cropmaps/2020s.json",
+    "source": "https://agriculture.canada.ca/imagery-images/rest/services/annual_crop_inventory/2025/ImageServer/exportImage?bbox=-122.6%2C49.02%2C-122.45%2C49.17&bboxSR=4326&size=96%2C96&imageSR=4326&format=tiff&interpolation=RSP_NearestNeighbor&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+    "values": {
+      "label": "Pasture/forages",
+      "points": 1805,
+      "total": 9216
+    }
+  },
+  "freezing": {
+    "url": "https://api.weather.gc.ca/collections/climate-daily",
+    "publisher": "Environment and Climate Change Canada · MSC GeoMet",
+    "attribution": "Adapted by CoolCode from Environment and Climate Change Canada daily climate observations, MSC GeoMet. The calculations are independent and have no government endorsement.",
+    "licence": "https://eccc-msc.github.io/open-data/licence/readme_en/",
+    "observed": "2026-12-09T22:37:48Z",
+    "period": "2025-01",
+    "series": "8202251",
+    "hash": "cb2aa9c8de854434569ba3d436929e38370bb0c82d77f7f0806185591601bce5",
+    "archive": "https://github.com/jsdyer/datadrawer/blob/62a02fb021abc5be07702a69368c44897dc461a0/web/data/freezing/2020s.json",
+    "source": "https://api.weather.gc.ca/collections/climate-daily/items?f=json&limit=4000&CLIMATE_IDENTIFIER=8202251&datetime=2025-01-01%2F2025-12-31&properties=CLIMATE_IDENTIFIER%2CSTATION_NAME%2CLOCAL_DATE%2CMIN_TEMPERATURE%2CMAX_TEMPERATURE%2CMIN_TEMPERATURE_FLAG%2CMAX_TEMPERATURE_FLAG",
+    "values": {
+      "days": 365,
+      "paired": 364,
+      "crossings": 90
+    }
+  }
+}

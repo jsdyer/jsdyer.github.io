@@ -81,7 +81,7 @@ test("small filtered mixtures stop and larger ones can keep going", () => {
     600,
   );
 });
-test("only explicit public charts enter and search respects accent, kind and saves", () => {
+test("only reviewed charts enter and search respects accent, kind and saves", () => {
   const index = {
     groups: {
       a: { publicSource: true, name: "Québec", topic: "Travel" },
@@ -124,4 +124,23 @@ test("a dated filter starts newest and Shuffle can lead with an older card", () 
   }));
   assert.equal(mix(dates, 3).next().value.id, "space7");
   assert.notEqual(mix(dates, 3, "", [], "space7").next().value.id, "space7");
+});
+
+test("reviewed independent charts stay in the full mix and reopen there", () => {
+  const rows = prepare(
+    charts({
+      groups: {
+        a: {
+          independent: true,
+          publicSource: false,
+          name: "Crawls",
+          topic: "Technology",
+        },
+      },
+      cards: [{ k: "a", id: "desktop", slug: "dial-up", title: "Modem" }],
+    }),
+  );
+  assert.equal(rows.length, 1);
+  assert.match(rows[0].url, /sources=all/);
+  assert.equal(select(rows, "charts", "", new Set(), true).length, 0);
 });

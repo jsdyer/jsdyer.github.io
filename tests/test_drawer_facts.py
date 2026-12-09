@@ -11,6 +11,20 @@ from fact_pages import read_collections, browse_prompt, fact_card
 
 
 class DrawerFacts(unittest.TestCase):
+    def test_canada_in_charts(self):
+        subprocess.run(
+            [sys.executable, ROOT / "facts/miners/canada-in-charts.py", "--check"],
+            check=True,
+        )
+        rows = read_collections(ROOT)["canada-in-charts"]
+        self.assertEqual([r["answer"] for r in rows], [
+            "60%", "Halifax then Langley", "About 37 cm", "0.9%", "20%", "90"
+        ])
+        for r in rows:
+            self.assertTrue(r["browseQuestion"])
+            self.assertIn(r["answer"], r["options"])
+            self.assertIn("at=", r["record"])
+
     def test_inside_charts_has_dated_links_and_reproducible_answers(self):
         subprocess.run(
             [sys.executable, ROOT / "facts/miners/inside-charts.py", "--check"],

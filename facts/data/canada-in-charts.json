@@ -1,0 +1,200 @@
+[
+  {
+    "id": "canada-chart-dayclock",
+    "topic": "Canada in charts",
+    "title": "At 7 am on weekends, roughly what share of people aged 15 and up reported sleeping in Canada’s 2022–23 time survey?",
+    "browseQuestion": true,
+    "question": "At 7 am on weekends, roughly what share of people aged 15 and up reported sleeping in Canada’s 2022–23 time survey?",
+    "answer": "60%",
+    "options": [
+      "20%",
+      "40%",
+      "60%",
+      "80%"
+    ],
+    "fact": "At 7 am the survey estimated 61.3% asleep on weekends and 47.6% on weekdays, a gap of 13.7 percentage points.",
+    "method": "Read the sleep estimates for all participants at 7 am. The survey covers the ten provinces. The ranges are the published 95% confidence intervals.",
+    "evidence": [
+      {
+        "label": "Weekend",
+        "value": "61.3% (58.4–64.1%)",
+        "url": "https://coolcode.ca/datadrawer/?card=canada-day&at=Total%2C+15+years+and+over%2C+all+persons~Sleep~84"
+      },
+      {
+        "label": "Weekday",
+        "value": "47.6% (45.8–49.4%)",
+        "url": "https://coolcode.ca/datadrawer/?card=canada-day&at=Total%2C+15+years+and+over%2C+all+persons~Sleep~84"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=canada-day&at=Total%2C+15+years+and+over%2C+all+persons~Sleep~84",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=4510010501",
+    "publisher": "Statistics Canada",
+    "snapshot": "Data Drawer saved this edition on December 9, 2026. Adapted from Statistics Canada, table 45-10-0105-01. This does not constitute an endorsement by Statistics Canada of this product.",
+    "input": "/facts/inputs/canada-in-charts-2026-12-09.json"
+  },
+  {
+    "id": "canada-chart-solarplaces",
+    "topic": "Canada in charts",
+    "title": "Which city leads in January and which in July for identical 5 kW panels in Canada’s municipal solar model?",
+    "browseQuestion": true,
+    "question": "Which city leads in January and which in July for identical 5 kW panels in Canada’s municipal solar model?",
+    "answer": "Halifax then Langley",
+    "options": [
+      "Halifax both months",
+      "Langley both months",
+      "Halifax then Langley",
+      "Langley then Halifax"
+    ],
+    "fact": "Halifax leads Langley by 120 kWh in January. Langley leads by 45 kWh in July.",
+    "method": "Multiply the two published monthly estimates per installed kilowatt by five. Both systems face south at a tilt equal to local latitude. Individual roofs and weather vary.",
+    "evidence": [
+      {
+        "label": "January",
+        "value": "Halifax 325 and Langley 205 kWh",
+        "url": "https://coolcode.ca/datadrawer/?card=solar-roofs&at=Langley+%C2%B7+British+Columbia~Halifax+%C2%B7+Nova+Scotia~1~5"
+      },
+      {
+        "label": "July",
+        "value": "Halifax 560 and Langley 605 kWh",
+        "url": "https://coolcode.ca/datadrawer/?card=solar-roofs&at=Langley+%C2%B7+British+Columbia~Halifax+%C2%B7+Nova+Scotia~1~5"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=solar-roofs&at=Langley+%C2%B7+British+Columbia~Halifax+%C2%B7+Nova+Scotia~1~5",
+    "source": "https://open.canada.ca/data/en/dataset/8b434ac7-aedb-4698-90df-ba77424a551f",
+    "publisher": "Natural Resources Canada",
+    "snapshot": "Data Drawer saved this edition on December 9, 2026. CoolCode calculations using Natural Resources Canada · Solar potential across Canada.",
+    "input": "/facts/inputs/canada-in-charts-2026-12-09.json"
+  },
+  {
+    "id": "canada-chart-landmotion",
+    "topic": "Canada in charts",
+    "title": "At the modelled vertical rate near Churchill, Manitoba, how far would the ground rise in 40 years?",
+    "browseQuestion": true,
+    "question": "At the modelled vertical rate near Churchill, Manitoba, how far would the ground rise in 40 years?",
+    "answer": "About 37 cm",
+    "options": [
+      "About 4 mm",
+      "About 4 cm",
+      "About 37 cm",
+      "About 4 m"
+    ],
+    "fact": "The ground rises 37.2 cm in this constant-rate example.",
+    "method": "Multiply the model’s vertical rate by 40 and divide millimetres by ten. The reference is the NAD83(CSRS) ellipsoid. Local sea level can move separately.",
+    "evidence": [
+      {
+        "label": "Model rate",
+        "value": "9.3 mm up each year",
+        "url": "https://coolcode.ca/datadrawer/?card=moving-ground&at=Churchill~1"
+      },
+      {
+        "label": "40 years",
+        "value": "37.2 cm up",
+        "url": "https://coolcode.ca/datadrawer/?card=moving-ground&at=Churchill~40"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=moving-ground&at=Churchill~40",
+    "source": "https://webapp.csrs-scrs.nrcan-rncan.gc.ca/geod/tools-outils/nad83-docs.php",
+    "publisher": "Natural Resources Canada · Canadian Geodetic Survey",
+    "snapshot": "Data Drawer saved this edition on December 9, 2026. Adapted by CoolCode from Natural Resources Canada · Canadian Geodetic Survey, Canadian ground movement. This independent presentation has no government endorsement.",
+    "input": "/facts/inputs/canada-in-charts-2026-12-09.json"
+  },
+  {
+    "id": "canada-chart-gdprevisions",
+    "topic": "Canada in charts",
+    "title": "Canada first reported 0.3% real GDP growth for July to September 2024. What did the November 2026 release say about that quarter?",
+    "browseQuestion": true,
+    "question": "Canada first reported 0.3% real GDP growth for July to September 2024. What did the November 2026 release say about that quarter?",
+    "answer": "0.9%",
+    "options": [
+      "−0.3%",
+      "0.3%",
+      "0.6%",
+      "0.9%"
+    ],
+    "fact": "The estimate changed from 0.3% to 0.9% growth, a revision of 0.6 percentage points.",
+    "method": "Compare two releases for the same quarter. Both measure the seasonally adjusted change in real GDP from the previous quarter. Later releases may revise it again.",
+    "evidence": [
+      {
+        "label": "2024-11-29",
+        "value": "0.3%",
+        "url": "https://coolcode.ca/datadrawer/?card=first-estimate&at=2024-07"
+      },
+      {
+        "label": "2026-11-30",
+        "value": "0.9%",
+        "url": "https://coolcode.ca/datadrawer/?card=first-estimate&at=2024-07"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=first-estimate&at=2024-07",
+    "source": "https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=3610043101",
+    "publisher": "Statistics Canada",
+    "snapshot": "Data Drawer saved this edition on December 9, 2026. Adapted from Statistics Canada, table 36-10-0431-01. This does not constitute an endorsement by Statistics Canada of this product.",
+    "input": "/facts/inputs/canada-in-charts-2026-12-09.json"
+  },
+  {
+    "id": "canada-chart-cropmaps",
+    "topic": "Canada in charts",
+    "title": "About what share of the Fraser Valley sample points did the 2025 crop map classify as pasture or forage?",
+    "browseQuestion": true,
+    "question": "About what share of the Fraser Valley sample points did the 2025 crop map classify as pasture or forage?",
+    "answer": "20%",
+    "options": [
+      "5%",
+      "20%",
+      "45%",
+      "80%"
+    ],
+    "fact": "The map labelled 1,805 of 9,216 samples as pasture or forage (19.6%).",
+    "method": "Count one class in the displayed 96 by 96 grid. This describes a selected window of satellite classifications. It cannot establish the acreage of the whole Fraser Valley.",
+    "evidence": [
+      {
+        "label": "Class",
+        "value": "Pasture/forages",
+        "url": "https://coolcode.ca/datadrawer/?card=fraser-fields&at=2025-01"
+      },
+      {
+        "label": "Sample",
+        "value": "1,805 of 9,216",
+        "url": "https://coolcode.ca/datadrawer/?card=fraser-fields&at=2025-01"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=fraser-fields&at=2025-01",
+    "source": "https://open.canada.ca/data/en/dataset/ba2645d5-4458-414d-b196-6303ac06c1c9",
+    "publisher": "Agriculture and Agri-Food Canada",
+    "snapshot": "Data Drawer saved this edition on December 9, 2026. CoolCode calculations using Agriculture and Agri-Food Canada · Fields seen from space.",
+    "input": "/facts/inputs/canada-in-charts-2026-12-09.json"
+  },
+  {
+    "id": "canada-chart-freezing",
+    "topic": "Canada in charts",
+    "title": "On how many recorded days in 2025 did the air go both below and above freezing at Halifax Stanfield station 8202251?",
+    "browseQuestion": true,
+    "question": "On how many recorded days in 2025 did the air go both below and above freezing at Halifax Stanfield station 8202251?",
+    "answer": "90",
+    "options": [
+      "30",
+      "60",
+      "90",
+      "120"
+    ],
+    "fact": "Halifax Stanfield recorded 90 days with temperatures both above and below 0 °C in 2025.",
+    "method": "Count each day once using both air temperature readings. Touching zero alone does not count. A day can cross zero more than once.",
+    "evidence": [
+      {
+        "label": "Paired readings",
+        "value": "364 of 365 days",
+        "url": "https://coolcode.ca/datadrawer/?card=halifax-freezing&at=2025-01"
+      },
+      {
+        "label": "Both sides of zero",
+        "value": "90 days",
+        "url": "https://coolcode.ca/datadrawer/?card=halifax-freezing&at=2025-01"
+      }
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=halifax-freezing&at=2025-01",
+    "source": "https://api.weather.gc.ca/collections/climate-daily",
+    "publisher": "Environment and Climate Change Canada · MSC GeoMet",
+    "snapshot": "Data Drawer saved this edition on December 9, 2026. Adapted by CoolCode from Environment and Climate Change Canada daily climate observations, MSC GeoMet. The calculations are independent and have no government endorsement.",
+    "input": "/facts/inputs/canada-in-charts-2026-12-09.json"
+  }
+]

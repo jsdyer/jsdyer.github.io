@@ -303,6 +303,16 @@ async function chart(host, r, state, go, signal) {
   const base = "/datadrawer/feed/" + r.slug;
   const d = await get(base + ".json", signal);
   if (signal.aborted) return;
+  if (d.exhibit && d.slug === r.slug && d.exhibit === r.owner) {
+    const { exhibit } = await import("/datadrawer/exhibits.mjs");
+    if (signal.aborted) return;
+    host.replaceChildren(el("small", d.range));
+    await exhibit(host, d, r.group, signal, state.at, (value) => {
+      state.at = value;
+      go.href = r.url + "&at=" + encodeURIComponent(value);
+    });
+    return;
+  }
   if (
     !d.points?.length ||
     d.slug !== r.slug ||
@@ -336,6 +346,8 @@ async function chart(host, r, state, go, signal) {
       dot.style.left = d.pos[i][0] / 5.4 + "%";
       dot.style.top = d.pos[i][1] / 2.6 + "%";
       let date = r.group.rate === "year" ? t.slice(0, 4) : t;
+      if (r.group.rate === "quarter")
+        date = t.slice(0, 4) + " Q" + Math.ceil(Number(t.slice(5, 7)) / 3);
       if (["parkcounts", "fees"].includes(r.owner))
         date += "–" + String(+date + 1).slice(-2);
       if (r.group.preliminary?.includes(t)) date += " (preliminary)";
@@ -496,6 +508,8 @@ export function render(host, r, state, actions, signal) {
     button(labels[r.kind], () => actions.kind(r.kind), "type"),
     el("span", r.topic),
   );
+  if (r.kind === "charts" && r.group.independent)
+    cap.append(el("span", "Independent collection"));
   if (r.date) cap.append(el("time", dateText(r.date)));
   heading.append(link(r.title, r.kind === "facts" ? r.links[0][1] : r.url));
   const body = el("div", null, "body");

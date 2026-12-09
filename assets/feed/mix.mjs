@@ -32,7 +32,9 @@ export function charts(index) {
   return index.cards
     .filter(
       (c) =>
-        index.groups[c.k]?.publicSource === true && /^[a-z0-9-]+$/.test(c.slug),
+        (index.groups[c.k]?.publicSource === true ||
+          index.groups[c.k]?.independent === true) &&
+        /^[a-z0-9-]+$/.test(c.slug),
     )
     .map((c) => {
       const g = index.groups[c.k];
@@ -48,10 +50,13 @@ export function charts(index) {
         group: g,
         title: c.title,
         source: g.url,
-        publicSource: true,
+        publicSource: g.publicSource === true,
         publisher: g.publisher,
         tags: [c.words, g.name, g.keywords].join(" "),
-        url: "/datadrawer/?stream=1&card=" + c.slug,
+        url:
+          "/datadrawer/?stream=1&card=" +
+          c.slug +
+          (g.publicSource ? "" : "&sources=all"),
         action: "Explore in Data Drawer",
       };
     });

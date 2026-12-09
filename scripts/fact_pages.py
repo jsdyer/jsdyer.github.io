@@ -83,6 +83,7 @@ TOPIC_DESCRIPTIONS = {
     "museums": "Compare online collections and subject coverage across Canadian museums, archives and heritage institutions in the 2022–23 survey.",
     "music": "Explore the CRTC music database through Canadian artists, song lengths, genres and Canadian content decisions for individual entries.",
     "quakes": "Explore earthquake clusters, depths and felt reports around Canadian communities using USGS records from 2016 to 2025.",
+    "canada-in-charts": "Play a day in Canada, follow a GDP revision, compare solar estimates and check the station readings and maps behind six answers.",
     "sunlight": "Compare winter and summer solar energy in six Canadian cities using monthly NASA POWER averages for 2001–2020.",
     "ages": "Compare the numbers of children and seniors in Canadian communities using Statistics Canada’s annual population estimates.",
     "aviation-reports": "Compare animal and vehicle runway incursions, find the peak month for bird strike reports and see why two counts of unusual sightings differ.",
