@@ -3492,6 +3492,26 @@
     {
       "repo": "jsdyer/lastmilepercentile",
       "branch": "main",
+      "workflow": "nightly.yml",
+      "crons": [
+        "17 12 * * 2,5"
+      ],
+      "inputs": {
+        "mode": "automatic"
+      },
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/lastmilepercentile/data/daily-check.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "label": "Canadian city download sample retrieved"
+        }
+      ]
+    },
+    {
+      "repo": "jsdyer/lastmilepercentile",
+      "branch": "main",
       "workflow": "pages.yml",
       "crons": [
         "23 7 * * 2"

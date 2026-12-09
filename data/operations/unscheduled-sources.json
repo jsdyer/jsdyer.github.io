@@ -123,6 +123,10 @@
     "status": "live",
     "reason": "Internet Archive searches run live. The Prelinger selection is a dated introduction."
   },
+  "mintmarks": {
+    "status": "curated",
+    "reason": "Selected Mint circulation tables are reviewed by hand. Optional Numista lookups are live and never archived."
+  },
   "missionmedia": {
     "status": "curated",
     "reason": "NASA media searches run live. Curated collections require review of IDs, media types and dates."
@@ -190,6 +194,10 @@
   "screenradar": {
     "status": "live",
     "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
+  },
+  "stampshelf": {
+    "status": "curated",
+    "reason": "A dated historical advertisement. Recheck transcription when adding another edition."
   },
   "streamatlas": {
     "status": "live",

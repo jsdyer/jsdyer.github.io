@@ -367,6 +367,11 @@
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/coalbelow/commit/7269e0ea27269302d3740fae465bd24a920632f3"
   },
+  "collectorcatalogue": {
+    "date": "2026-12-09",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/collectorcatalogue/commit/d0b549ddb9047ca01f6bf36fe642679c701148c8"
+  },
   "collisionledger": {
     "date": "2026-11-28",
     "path": "scripts/explorer.py",
@@ -429,8 +434,8 @@
   },
   "datadrawer": {
     "date": "2026-12-09",
-    "path": "web/tools.mjs",
-    "url": "https://github.com/jsdyer/datadrawer/commit/8558c3598c38d7d8c50d5a5c35c3557d964775c3"
+    "path": "scripts/collect.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/53b97ac8a6142a320b3978220899a6d342dc68b3"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -928,9 +933,9 @@
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/93e026d5f6cb1190b86911db465b08b304e0abec"
   },
   "lastmilepercentile": {
-    "date": "2026-12-06",
-    "path": "scripts/comparisons.py",
-    "url": "https://github.com/jsdyer/lastmilepercentile/commit/7d4aa564ed651ed34ad6efcedfcc47a7fb1a7e07"
+    "date": "2026-12-09",
+    "path": "web/daily.mjs",
+    "url": "https://github.com/jsdyer/lastmilepercentile/commit/b6f48df961337fdc10fd07a5ce778a1b6d44400b"
   },
   "lastrefill": {
     "date": "2026-12-06",
@@ -1054,9 +1059,9 @@
     "url": "https://github.com/jsdyer/masspeaks/commit/30cc10095d36fd773193ffe1fd00ae3d16dc806a"
   },
   "measurebench": {
-    "date": "2026-11-26",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/measurebench/commit/f48cb2e5ce3891182d160fbeb0dd4e08fb24fda9"
+    "date": "2026-12-09",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/measurebench/commit/8cf09f58564f552ea6c8f9d59e3ea345ba401b7e"
   },
   "measuredhere": {
     "date": "2026-12-07",
@@ -1097,6 +1102,11 @@
     "date": "2026-12-04",
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/ministersays/commit/cbeeb0b56bf8746626af06df54a21a426979fffc"
+  },
+  "mintmarks": {
+    "date": "2026-12-09",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/mintmarks/commit/9b3db50fc7b6cf622504dc5cfb0393c003d79e2c"
   },
   "missionmedia": {
     "date": "2026-12-06",
@@ -1623,9 +1633,9 @@
     "url": "https://github.com/jsdyer/scamtrace/commit/cd15fc63020b96eeb7a1d1978da1e2fb353433f9"
   },
   "scanreceipt": {
-    "date": "2026-12-04",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/scanreceipt/commit/061d3b4182dd9a3ce6d4a4eac06e288e7bbb19bd"
+    "date": "2026-12-09",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/scanreceipt/commit/d67a37b91a42480005729cad50a086b85d671639"
   },
   "schoolcompass": {
     "date": "2026-12-06",
@@ -1636,6 +1646,11 @@
     "date": "2026-12-07",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/schoolhouseledger/commit/f702d0740ca737450f4fba5facda3e402e45c43a"
+  },
+  "sciencearcade": {
+    "date": "2026-12-09",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/sciencearcade/commit/6978caec55539916055bfb3adc2729436c412192"
   },
   "scorecard": {
     "date": "2026-12-06",
@@ -1746,6 +1761,11 @@
     "date": "2026-12-06",
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/splittab/commit/90b08bef917130f36e0af858e12638e278ee40a1"
+  },
+  "stampshelf": {
+    "date": "2026-12-09",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/stampshelf/commit/926b652610711bf73dfbeead9e5970f79bcd4d6f"
   },
   "statusledger": {
     "date": "2026-12-04",

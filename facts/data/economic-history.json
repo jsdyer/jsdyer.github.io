@@ -1,0 +1,139 @@
+[
+  {
+    "id": "economy-loonie",
+    "topic": "Economic history",
+    "title": "About how many Canadian dollars bought US$100 in July 2011 at the average reference rate?",
+    "browseQuestion": true,
+    "fact": "At average reference rates, US$100 cost about C$96 in July 2011 and C$140 in April 2020, before fees.",
+    "method": "Average the available daily Canadian dollar quotes in each month, multiply by 100 and round to the nearest dollar.",
+    "question": "About how many Canadian dollars bought US$100 in July 2011 at the average reference rate?",
+    "answer": "C$96",
+    "options": [
+      "C$96",
+      "C$105",
+      "C$122",
+      "C$140"
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=dollar-parity",
+    "source": "https://fred.stlouisfed.org/series/DEXCAUS",
+    "publisher": "Federal Reserve Board via FRED",
+    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "evidence": [
+      {
+        "label": "July 2011",
+        "value": "0.95532",
+        "url": "https://coolcode.ca/datadrawer/?card=dollar-parity"
+      },
+      {
+        "label": "April 2020",
+        "value": "1.4048",
+        "url": "https://coolcode.ca/datadrawer/?card=dollar-parity"
+      }
+    ],
+    "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/loonie"
+  },
+  {
+    "id": "economy-usjobs",
+    "topic": "Economic history",
+    "title": "How high did the US unemployment rate reach in April 2020?",
+    "browseQuestion": true,
+    "fact": "The seasonally adjusted US unemployment rate rose from 3.5% in February 2020 to 14.8% just two months later.",
+    "method": "Read the two monthly shares of the US civilian labour force. Subtracting gives a rise of 11.3 percentage points.",
+    "question": "How high did the US unemployment rate reach in April 2020?",
+    "answer": "14.8%",
+    "options": [
+      "14.8%",
+      "8.1%",
+      "3.5%",
+      "11.3%"
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=us-unemployment",
+    "source": "https://fred.stlouisfed.org/series/UNRATE",
+    "publisher": "US Bureau of Labor Statistics via FRED",
+    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "evidence": [
+      {
+        "label": "February 2020",
+        "value": "3.5%",
+        "url": "https://coolcode.ca/datadrawer/?card=us-unemployment"
+      },
+      {
+        "label": "April 2020",
+        "value": "14.8%",
+        "url": "https://coolcode.ca/datadrawer/?card=us-unemployment"
+      }
+    ],
+    "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/usjobs"
+  },
+  {
+    "id": "economy-factory",
+    "topic": "Economic history",
+    "title": "About how much did US industrial production rise from January 1941 to January 1944?",
+    "browseQuestion": true,
+    "fact": "US industrial production climbed about 66% in the three years from January 1941 to January 1944.",
+    "method": "Divide the later seasonally adjusted index by the earlier one, subtract one and multiply by 100. The index covers manufacturing, mining and utilities, with the 2022 average set to 100.",
+    "question": "About how much did US industrial production rise from January 1941 to January 1944?",
+    "answer": "66%",
+    "options": [
+      "66%",
+      "16%",
+      "39%",
+      "106%"
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=factory-floor",
+    "source": "https://fred.stlouisfed.org/series/INDPRO",
+    "publisher": "Federal Reserve Board via FRED",
+    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "evidence": [
+      {
+        "label": "January 1941",
+        "value": "9.8888",
+        "url": "https://coolcode.ca/datadrawer/?card=factory-floor"
+      },
+      {
+        "label": "January 1944",
+        "value": "16.4282",
+        "url": "https://coolcode.ca/datadrawer/?card=factory-floor"
+      }
+    ],
+    "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/factory"
+  },
+  {
+    "id": "economy-yieldgap",
+    "topic": "Economic history",
+    "title": "Which US Treasury yield was higher on average in July 2023, the two-year or the ten-year?",
+    "browseQuestion": true,
+    "fact": "In July 2023 the US two-year Treasury yield averaged about 0.93 percentage points above the ten-year yield. By December 2024 the order had flipped.",
+    "method": "Subtract the two-year yield (FRED series DGS2) from the ten-year yield (DGS10) on matching dates, then average each month. A negative result means the two-year yield was higher.",
+    "question": "Which US Treasury yield was higher on average in July 2023, the two-year or the ten-year?",
+    "answer": "Two-year",
+    "options": [
+      "Two-year",
+      "Ten-year",
+      "Exactly tied",
+      "Neither was published"
+    ],
+    "record": "https://coolcode.ca/datadrawer/?card=upside-down-rates",
+    "source": "https://fred.stlouisfed.org/series/DGS10",
+    "publisher": "Federal Reserve Board via FRED",
+    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "evidence": [
+      {
+        "label": "July 2023",
+        "value": "−0.929 percentage points",
+        "url": "https://coolcode.ca/datadrawer/?card=upside-down-rates"
+      },
+      {
+        "label": "December 2024",
+        "value": "+0.16571 percentage points",
+        "url": "https://coolcode.ca/datadrawer/?card=upside-down-rates"
+      },
+      {
+        "label": "Two-year series",
+        "value": "DGS2",
+        "url": "https://fred.stlouisfed.org/series/DGS2"
+      }
+    ],
+    "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/yieldgap"
+  }
+]

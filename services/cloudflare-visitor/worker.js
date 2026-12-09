@@ -74,6 +74,7 @@ const toolList = [
   "clockchanges",
   "cloud-ledger",
   "coalbelow",
+  "collectorcatalogue",
   "collisionledger",
   "colocheck",
   "committeereceipt",
@@ -219,6 +220,7 @@ const toolList = [
   "metroeconomy",
   "mimecabinet",
   "ministersays",
+  "mintmarks",
   "missionmedia",
   "movebench",
   "municipalballot",
@@ -349,6 +351,7 @@ const toolList = [
   "spectrumatlas",
   "spillledger",
   "splittab",
+  "stampshelf",
   "statusledger",
   "stormtracks",
   "strangeskies",
@@ -1724,6 +1727,48 @@ async function secondBatchApiHandle(request,env,ctx) {
   }
 }
 
+// A transient, first-page citation list. Neither searches nor results enter D1.
+const mintRoute="/api/mintmarks/search";
+async function mintSearch(request,env) {
+  const headers={'Cache-Control':'private, no-store','CDN-Cache-Control':'no-store',Vary:'Origin',
+    'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Type':'text/html; charset=utf-8',
+    'Content-Security-Policy':"default-src 'none'; frame-ancestors 'none'; base-uri 'none'"};
+  const reply=(status,html=null)=>new Response(html,{status,headers});
+  if(request.headers.get('Origin')!==ORIGIN)return reply(403);
+  Object.assign(headers,{'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type'});
+  if(request.method==='OPTIONS')return reply(204);
+  if(request.method!=='POST')return reply(405);
+  if(new URL(request.url).search||!/^application\/json(?:;|$)/i.test(request.headers.get('Content-Type')||''))return reply(400);
+  let data;
+  try{data=await body(request,1024);}catch{return reply(400);}
+  const q=typeof data?.q==='string'?data.q.trim():'';
+  if(q.length<2||q.length>100||/[\u0000-\u001f\u007f]/u.test(q)||Object.keys(data).length!==1)return reply(400);
+  const db=env.DB;
+  if(!db||!env.NUMISTA_API_KEY)return reply(503);
+  try{
+    await sbSchema(db);
+    const now=Date.now(),date=new Date(now),month=date.toISOString().slice(0,7);
+    // A shared two-second gap and an eight-second upstream timeout keep concurrent calls below ten.
+    const slot=await db.prepare("INSERT INTO discovery_budget(id,hits,expiry) VALUES('mint-gap',1,?) ON CONFLICT(id) DO UPDATE SET expiry=excluded.expiry WHERE expiry<=? RETURNING hits").bind(now+2000,now).first();
+    if(!slot)return reply(429);
+    await sbBudget(db,'mint-month:'+month,now,Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1),1900);
+    const target=new URL('https://api.numista.com/v3/types');
+    const canadian=/^Canada (1|5|10|25) cents? (\d{4})$/i.exec(q);
+    const options=canadian?{q:canadian[1]+(canadian[1]==='1'?' cent':' cents'),issuer:'canada',year:canadian[2],count:'40'}:{q,count:'8'};
+    target.search=new URLSearchParams({...options,lang:'en'}).toString();
+    const result=await sbJson(target.href,{'Numista-API-Key':env.NUMISTA_API_KEY,Accept:'application/json'},500000,8000);
+    if(!Array.isArray(result.types))return reply(502);
+    const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+    let html='<p>Catalogue information from <a href="https://en.numista.com/">Numista</a></p>';
+    const matches=canadian?result.types.filter(row=>row.issuer?.name==='Canada' && new RegExp('^'+canadian[1]+' cents?\\b','i').test(row.title) && (!row.min_year||row.min_year<=+canadian[2]) && (!row.max_year||row.max_year>=+canadian[2])):result.types;
+    for(const row of matches.slice(0,8)){
+      if(!Number.isSafeInteger(row.id)||row.id<=0||typeof row.title!=='string'||row.title.includes(env.NUMISTA_API_KEY))continue;
+      html+='<p><a data-n="'+row.id+'" href="https://en.numista.com/'+row.id+'">N#'+row.id+' · '+escape([row.issuer?.name,row.title,row.min_year&&[row.min_year,row.max_year!==row.min_year?row.max_year:null].filter(Boolean).join('–')].filter(Boolean).join(' · ').slice(0,220))+'</a></p>';
+    }
+    return reply(200,html);
+  }catch(e){return reply(e?.status===429?429:502);}
+}
+
 
 // One opt-in comparison. Keep names out of URLs, logs, storage and cache keys.
 // These IDs match jsdyer/shieldcheck/web/config.json. Never accept a destination,
@@ -2462,7 +2507,7 @@ const monitoredRoutes = new Set([
   '/api/channelqueue/search','/api/channelqueue/videos','/api/corporateghosts/corporation',
   '/api/distropilot/project','/api/domain-biography/archive','/api/feedharbour/feed',
   '/api/halifaxnext/realtime','/api/inspectiontrail/report','/api/inspectiontrail/search',
-  '/api/measurebench/answer','/api/newspapers/search','/api/parcelbench/office',
+  '/api/measurebench/answer','/api/mintmarks/search','/api/newspapers/search','/api/parcelbench/office',
   '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
   '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
@@ -2638,6 +2683,12 @@ async function handle(request,env,ctx) {
 
 export default {
   async fetch(request,env,ctx) {
+    if (new URL(request.url).pathname===mintRoute) {
+      const response=await mintSearch(request,env);
+      if(ctx?.waitUntil && request.method==='POST' && request.headers.get('Origin')===ORIGIN)
+        ctx.waitUntil(recordOutcome(env.DB,mintRoute,response.status,response.status===429?'quota_wait':undefined,new Date()).catch(()=>{}));
+      return response;
+    }
     if(request.method==='POST' && env.LOC_DIAGNOSTIC_CONFIG){
       const diagnostic=await newspaperDiagnostic(request,env);
       if(diagnostic) return diagnostic;

@@ -74,6 +74,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | marinenames | - | World Register of Marine Species | Species lookup |
 | measurebench | measurebench | - | Wolfram Alpha |
 | mediaechoes | - | Internet Archive | Collection search |
+| mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
 | missionmedia | - | NASA | Media search |
 | movebench | - | - | Published spending tables |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |

@@ -7795,7 +7795,10 @@
       "quantum keys",
       "science for beginners",
       "guided experiments",
-      "plain language physics"
+      "plain language physics",
+      "beginner science",
+      "three-step experiments",
+      "science quiz"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -7892,7 +7895,7 @@
       }
     ],
     "readme": {
-      "note": "Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
+      "note": "Every experiment starts with one question. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
     }
   },
   {
@@ -8914,7 +8917,10 @@
       "ASN",
       "ISP",
       "M-Lab",
-      "bandwidth"
+      "bandwidth",
+      "daily downloads",
+      "city medians",
+      "BigQuery"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/lastmilepercentile/",
@@ -8956,7 +8962,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Run the optional M-Lab test or enter a speed in Mbps. Choose a month, city and network. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests."
+      "note": "Run the optional M-Lab test or enter a speed in Mbps. Choose a month, city and network. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests. The separate single-day chart samples Canadian downloads on Tuesdays and Fridays. Search a city, network name or AS number. Each bar represents at least 100 voluntary tests."
     },
     "task_label": "Canadian Internet Speed Test and City Comparison",
     "brand_name": "Last-Mile Percentile",
@@ -17274,14 +17280,18 @@
   {
     "id": "measurebench",
     "title": "Measure Bench",
-    "description": "Calculate transfer times, storage, energy use and everyday unit conversions locally.",
+    "description": "Race a download against a deadline, convert units locally or compare answers to editable Wolfram Alpha questions.",
     "category": "projects",
     "tags": [
       "calculator",
       "units",
       "storage",
       "transfer",
-      "energy"
+      "energy",
+      "Wolfram Alpha",
+      "download deadline",
+      "Wi-Fi wavelength",
+      "dial-up"
     ],
     "icon": "percent",
     "url": "/measurebench/",
@@ -17293,7 +17303,7 @@
       "detail": "Local unit definitions and calculations; optional Wolfram Alpha short answers through a quota-limited proxy."
     },
     "readme": {
-      "note": "Try `100 GB at 100 Mbps`: the ideal transfer takes 2 hours, 13 minutes and 20 seconds. Lower the useful-throughput percentage to model overhead. GB and GiB differ; B means bytes and b means bits. Energy estimates include only the energy charge, not fixed fees or taxes."
+      "note": "Race a download against a deadline. Choose one of twelve editable questions and keep a Wolfram answer beside your next result. Try `100 GB at 100 Mbps`: the ideal transfer takes 2 hours, 13 minutes and 20 seconds. Lower the useful-throughput percentage to model overhead. GB and GiB differ; B means bytes and b means bits. Energy estimates include only the energy charge, not fixed fees or taxes."
     },
     "sync_manifest": true,
     "task_label": "Download Time, Storage and Unit Calculator",
@@ -26029,7 +26039,12 @@
       "Perimeter Institute annual reports",
       "Waterloo physics",
       "PIRSA",
-      "research seminars"
+      "research seminars",
+      "FRED",
+      "loonie",
+      "unemployment",
+      "industrial production",
+      "yield curve"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -26067,7 +26082,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
+      "note": "Search for FRED to find the Canadian dollar, US jobs, industrial production and Treasury yields. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed."
     },
     "use_cases": [
       {
@@ -26869,5 +26884,92 @@
       "file": "regions/index.json",
       "format": "JSON"
     }
+  },
+  {
+    "id": "mintmarks",
+    "title": "Mint Marks",
+    "description": "Pick a coin and a year. See how many Canada made, compare nearby years and try a pocket change quiz.",
+    "category": "money",
+    "tags": [
+      "numismatics",
+      "coins",
+      "quarter",
+      "penny",
+      "nickel",
+      "dime",
+      "mintage",
+      "Numista"
+    ],
+    "icon": "wallet",
+    "url": "/mintmarks/",
+    "source": "https://github.com/jsdyer/mintmarks",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Selected Royal Canadian Mint circulation figures, checked December 9, 2026. Optional searches use Numista on request."
+    },
+    "readme": {
+      "note": "Compare the 1991 quarter with 1990 and 1992. Switch to other denominations in the same year, guess the smallest run or enter your own search for a live Numista catalogue match. Mintage alone cannot value a coin."
+    },
+    "task_label": "Look up a Canadian coin by year",
+    "sync_manifest": true
+  },
+  {
+    "id": "stampshelf",
+    "title": "Stamp Shelf",
+    "description": "Spend an imaginary dollar at a London, Ontario stamp dealer in the winter of 1891–92. Build an order from the original advertised packets.",
+    "category": "explorers",
+    "tags": [
+      "philately",
+      "stamps",
+      "postal history",
+      "Canadian Philatelist",
+      "collectibles",
+      "1892"
+    ],
+    "icon": "mail",
+    "url": "/stampshelf/",
+    "source": "https://github.com/jsdyer/stampshelf",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Selected advertised packet prices from page two of the January 1892 Canadian Philatelist."
+    },
+    "readme": {
+      "note": "Try to spend exactly one 1892 dollar on at least three stamp packets. Sort by cost per variety, compare Canadian postage with revenue stamps and check the original London, Ontario advertisement."
+    },
+    "task_label": "Spend a dollar at an 1892 stamp dealer",
+    "sync_manifest": true
+  },
+  {
+    "id": "collectorcatalogue",
+    "title": "Collector Catalogue",
+    "description": "Record what you own, what you paid and where you found it. Search your shelves and export a backup from this browser.",
+    "category": "projects",
+    "tags": [
+      "inventory",
+      "collections",
+      "collectibles",
+      "stamps",
+      "coins",
+      "banknotes",
+      "personal catalogue"
+    ],
+    "icon": "list-ordered",
+    "url": "/collectorcatalogue/",
+    "source": "https://github.com/jsdyer/collectorcatalogue",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Your entries stay in this browser. You can save a JSON backup and merge it on another device."
+    },
+    "readme": {
+      "note": "Add any collectible with a quantity, optional purchase cost, notes and reference. Search your shelves, edit an entry or save a JSON backup. Different currencies stay separate. Nothing is uploaded to a collection server."
+    },
+    "task_label": "Keep an inventory of a personal collection",
+    "sync_manifest": true
   }
 ]

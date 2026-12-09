@@ -1452,6 +1452,17 @@
       }
     ]
   },
+  "jsdyer/lastmilepercentile/nightly.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/lastmilepercentile/data/daily-check.json",
+        "json_path": [
+          "retrieved"
+        ],
+        "label": "Canadian city download sample retrieved"
+      }
+    ]
+  },
   "jsdyer/lastmilepercentile/pages.yml": {
     "freshness": [
       {

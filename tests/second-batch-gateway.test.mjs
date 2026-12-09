@@ -189,3 +189,31 @@ test('actor credit payload cannot silently identify a different person',async t=
   const response=await get('/api/screenradar/person?wikidata=Q42',env);
   assert.equal(response.status,502);assert.equal(env.sql.prepare('SELECT COUNT(*) n FROM discovery_cache').get().n,0);
 });
+test('Numista accepts only explicit site searches, escapes citations and spends a shared budget without storing results',async t=>{
+  const env={...environment(),NUMISTA_API_KEY:'private-test-key'};
+  const send=(o=origin,q='Canada quarter')=>worker.fetch(new Request('https://worker.invalid/api/mintmarks/search',{method:'POST',headers:{Origin:o,'Content-Type':'application/json'},body:JSON.stringify({q})}),env);
+  assert.equal((await send('https://example.org')).status,403);
+  assert.equal((await send(origin,'x')).status,400);
+  const mock=t.mock.method(globalThis,'fetch',async (url,opts)=>{
+    assert.equal(new URL(url).searchParams.get('q'),'Canada quarter');
+    assert.equal(opts.headers['Numista-API-Key'],env.NUMISTA_API_KEY);
+    return Response.json({types:[{id:123,title:'Coin <script>'},{id:'bad',title:'skip'}]});
+  });
+  const r=await send();assert.equal(r.status,200);assert.match(r.headers.get('Cache-Control'),/no-store/);
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'),origin);
+  const html=await r.text();assert.match(html,/N#123 · Coin &lt;script&gt;/);assert.doesNotMatch(html,/private-test-key|skip/);
+  assert.equal((await send()).status,429);
+  env.sql.exec("UPDATE discovery_budget SET expiry=0 WHERE id='mint-gap'; UPDATE discovery_budget SET hits=1900 WHERE id LIKE 'mint-month:%'");
+  assert.equal((await send()).status,429);assert.equal(mock.mock.callCount(),1);
+  assert.equal(env.sql.prepare('SELECT count(*) AS n FROM discovery_cache').get().n,0);
+});
+test('Canadian preset narrows denomination and date and links the catalogue number',async t=>{
+ const env={...environment(),NUMISTA_API_KEY:'private-test-key'};
+ t.mock.method(globalThis,'fetch',async url=>{
+   const params=new URL(url).searchParams;
+   assert.equal(params.get('issuer'),'canada');assert.equal(params.get('year'),'1991');
+   return Response.json({types:[{id:1,title:'1 Cent',issuer:{name:'Canada'}},{id:2,title:'25 Cents',issuer:{name:'Canada'},min_year:1990,max_year:1992},{id:3,title:'25 Cents',issuer:{name:'Canada'},max_year:1970}]});
+ });
+ const r=await worker.fetch(new Request('https://worker.invalid/api/mintmarks/search',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:JSON.stringify({q:'Canada 25 cents 1991'})}),env);
+ const html=await r.text();assert.match(html,/N#2 · Canada · 25 Cents · 1990–1992/);assert.doesNotMatch(html,/N#1|N#3/);
+});

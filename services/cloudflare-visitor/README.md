@@ -396,3 +396,7 @@ Run `node --test tests/second-batch-gateway.test.mjs tests/service-checks.test.m
 after the hub build. The hourly check requests the fixed public CIRA homepage
 example, validates dates and exact hosts, and accepts a disclosed lower bound.
 It shares the six-hour archive cache. Historical failures stay in the incident log.
+
+## Mint Marks
+
+POST /api/mintmarks/search accepts one short search from the CoolCode page. Set NUMISTA_API_KEY in the Worker’s encrypted secrets. The reviewed free plan allows 2,000 calls per month. A shared atomic counter stops at 1,900 in a UTC calendar month and spaces calls two seconds apart. Failed attempts can consume quota. No image matching, prices, pagination or bulk export are offered. Canadian circulation presets narrow issuer, denomination and year. Check the linked N# for the specific issue. The transient HTML response credits Numista and forbids caching. Monitoring records only route and outcome. Never log or persist queries, results or credentials. Recheck terms and quota before expanding.

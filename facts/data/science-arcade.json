@@ -1,0 +1,134 @@
+[
+  {
+    "id": "arcade-clock",
+    "topic": "Science Arcade",
+    "title": "If ten years pass on Earth, how much time passes aboard a ship moving at 80% of light speed?",
+    "browseQuestion": true,
+    "fact": "At 80% of light speed, a travelling clock records six years while ten years pass on Earth.",
+    "method": "Multiply ten years by the square root of 1 minus 0.8 squared. This example compares steady motion in the Earth frame and ignores time spent accelerating.",
+    "question": "If ten years pass on Earth, how much time passes aboard a ship moving at 80% of light speed?",
+    "answer": "6 years",
+    "options": [
+      "6 years",
+      "2 years",
+      "8 years",
+      "10 years"
+    ],
+    "record": "https://coolcode.ca/sciencearcade/clocks/",
+    "source": "https://www.einstein-online.info/en/spotlight/light-clocks-time-dilation/",
+    "publisher": "Einstein Online",
+    "snapshot": "Science Arcade teaching model, December 9, 2026. The settings below reproduce this example.",
+    "evidence": [
+      {
+        "label": "At rest",
+        "value": "10 years",
+        "url": "https://coolcode.ca/sciencearcade/clocks/#v=0"
+      },
+      {
+        "label": "At 80% of light speed",
+        "value": "6 years",
+        "url": "https://coolcode.ca/sciencearcade/clocks/#v=80"
+      }
+    ],
+    "input": "https://github.com/jsdyer/sciencearcade/blob/6978cae/web/walkthroughs.mjs"
+  },
+  {
+    "id": "arcade-filters",
+    "topic": "Science Arcade",
+    "title": "How much unpolarized light gets through three ideal filters set at 0°, 45° and 90°?",
+    "browseQuestion": true,
+    "fact": "Two crossed polarizing filters block light. Slip a third between them at 45° and one eighth of the original unpolarized light gets through in the ideal model.",
+    "method": "The first filter passes half. Each 45° change passes half of what reaches it. Multiply one half by itself three times.",
+    "question": "How much unpolarized light gets through three ideal filters set at 0°, 45° and 90°?",
+    "answer": "One eighth",
+    "options": [
+      "One eighth",
+      "None",
+      "One half",
+      "One quarter"
+    ],
+    "record": "https://coolcode.ca/sciencearcade/polarizers/",
+    "source": "https://openstax.org/books/university-physics-volume-3/pages/1-7-polarization",
+    "publisher": "OpenStax University Physics",
+    "snapshot": "Science Arcade teaching model, December 9, 2026. The settings below reproduce this example.",
+    "evidence": [
+      {
+        "label": "Crossed pair",
+        "value": "0%",
+        "url": "https://coolcode.ca/sciencearcade/polarizers/#v=0,45"
+      },
+      {
+        "label": "Add the diagonal filter",
+        "value": "12.5%",
+        "url": "https://coolcode.ca/sciencearcade/polarizers/#v=1,45"
+      }
+    ],
+    "input": "https://github.com/jsdyer/sciencearcade/blob/6978cae/web/walkthroughs.mjs"
+  },
+  {
+    "id": "arcade-transit",
+    "topic": "Science Arcade",
+    "title": "If a planet doubles in width, how much deeper is the dip as it crosses a uniformly bright star?",
+    "browseQuestion": true,
+    "fact": "A planet one tenth as wide as a uniformly bright star blocks 1% of its light when fully in front. Double the planet’s width and it blocks 4%.",
+    "method": "Compare the areas of the two disks. Square the width ratio. Real stars often look dimmer near the edge.",
+    "question": "If a planet doubles in width, how much deeper is the dip as it crosses a uniformly bright star?",
+    "answer": "Four times",
+    "options": [
+      "Four times",
+      "Twice",
+      "Eight times",
+      "The same depth"
+    ],
+    "record": "https://coolcode.ca/sciencearcade/transit/",
+    "source": "https://science.nasa.gov/exoplanets/whats-a-transit/",
+    "publisher": "NASA",
+    "snapshot": "Science Arcade teaching model, December 9, 2026. The settings below reproduce this example.",
+    "evidence": [
+      {
+        "label": "10% as wide",
+        "value": "1% dip",
+        "url": "https://coolcode.ca/sciencearcade/transit/#v=10,0,0"
+      },
+      {
+        "label": "20% as wide",
+        "value": "4% dip",
+        "url": "https://coolcode.ca/sciencearcade/transit/#v=20,0,0"
+      }
+    ],
+    "input": "https://github.com/jsdyer/sciencearcade/blob/6978cae/web/walkthroughs.mjs"
+  },
+  {
+    "id": "arcade-search",
+    "topic": "Science Arcade",
+    "title": "In a perfect Grover search with one winner among 16 boxes, roughly how often do three rounds find it?",
+    "browseQuestion": true,
+    "fact": "In a simulated quantum search of 16 boxes, three rounds raise the chance of picking the winner from about 6% to 96%. More rounds can make the odds worse.",
+    "method": "Start with equally likely boxes. After three rounds the winning probability is the square of sin(7 × arcsin(1/4)). The model assumes perfect operations.",
+    "question": "In a perfect Grover search with one winner among 16 boxes, roughly how often do three rounds find it?",
+    "answer": "96%",
+    "options": [
+      "96%",
+      "6%",
+      "25%",
+      "50%"
+    ],
+    "record": "https://coolcode.ca/sciencearcade/grover/",
+    "source": "https://cs.uwaterloo.ca/~watrous/QC-notes/QC-notes.12.pdf",
+    "publisher": "John Watrous, University of Waterloo",
+    "snapshot": "Science Arcade teaching model, December 9, 2026. The settings below reproduce this example.",
+    "evidence": [
+      {
+        "label": "Before any rounds",
+        "value": "1 in 16",
+        "url": "https://coolcode.ca/sciencearcade/grover/#v=4,0"
+      },
+      {
+        "label": "After three rounds",
+        "value": "About 96 in 100",
+        "url": "https://coolcode.ca/sciencearcade/grover/#v=4,3"
+      }
+    ],
+    "input": "https://github.com/jsdyer/sciencearcade/blob/6978cae/web/walkthroughs.mjs"
+  }
+]

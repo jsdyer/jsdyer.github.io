@@ -187,3 +187,7 @@ To rebuild it, pass `--source /path/to/processinghistory` at commit
 `0c709057b5278853512669b153415280a84c10b4`. The extract records the source URLs,
 capture times and hashes. The quiz and Field Note compare only numbered pairs for
 each program. Each application location counts once regardless of application volume.
+
+## Science Arcade and economic history
+
+The December 9 collection adds four worked demonstrations and four historical comparisons. Each card links a pinned input revision and a live experiment or chart. For a new edition, replay the two linked settings or open the two monthly observations, recompute the stated result, and check the model assumptions and attribution. Keep a small selection in discovery-ids.json to limit the shared download. All eight cards remain in the full quiz and topic pages.

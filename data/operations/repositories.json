@@ -1074,6 +1074,12 @@
     ]
   },
   {
+    "repo": "jsdyer/collectorcatalogue",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/collisionledger",
     "branch": "main",
     "workflows": [
@@ -2743,6 +2749,15 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "nightly.yml",
+        "crons": [
+          "17 12 * * 2,5"
+        ],
+        "inputs": {
+          "mode": "automatic"
+        }
+      },
+      {
         "workflow": "pages.yml",
         "crons": [
           "23 7 * * 2"
@@ -2751,6 +2766,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/nightly.yml",
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
@@ -3202,6 +3218,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/mintmarks",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/missionmedia",
@@ -4979,6 +5001,12 @@
   },
   {
     "repo": "jsdyer/splittab",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/stampshelf",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
