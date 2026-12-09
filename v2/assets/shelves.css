@@ -50,3 +50,17 @@
 .drawer-more a {font-weight:650}
 .drawer-shelf .ending h2 {font-family:var(--body);color:white}
 .drawer-shelf .ending small {color:#d4e3e6}
+
+.drawer-pair {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.1rem,3vw,2.8rem);align-items:start;margin:1rem 0 1.5rem}
+.drawer-print {min-width:0;border:1px solid var(--muted);border-radius:.8rem;padding:1rem;overflow-wrap:anywhere}
+.drawer-print :is(small,strong) {display:block;margin:.55rem 0}
+.drawer-print h3,.drawer-note h3 {font-size:clamp(1.2rem,2vw,1.55rem);line-height:1.2;margin:.4rem 0}
+.drawer-print img {display:block;width:100%;max-height:none;height:auto;border-radius:.35rem}
+.drawer-print p,.drawer-note p {margin:.6rem 0}
+.drawer-turn,.drawer-search {display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
+.drawer-turn button,.drawer-search button,.drawer-search input {box-sizing:border-box;border-radius:.4rem;min-height:44px;font:inherit;padding:.45rem .75rem}
+.drawer-turn button,.drawer-search button {background:#104c48;color:#fff;border:1px solid #648985;cursor:pointer;font-weight:650}
+.drawer-search input {min-width:0;width:100%;flex:1 1 13rem;border:1px solid #657775;color:#112f38;background:white}
+.drawer-note {min-width:0}
+.drawer-note .drawer-more {margin:1rem 0 1.8rem}
+@media(max-width:760px){.drawer-pair{grid-template-columns:minmax(0,1fr)}}

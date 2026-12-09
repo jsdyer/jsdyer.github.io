@@ -6,7 +6,9 @@ The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry
 
 ## Data Drawer
 
-The homepage opens one chart each UTC day and visitors can play any of the other questions. The chart, fact cards and quiz share one reviewed file. The normal site build works offline. Guesses stay in the page. Comparing years opens Data Drawer with the two selected years in the URL.
+The illustrated chart above the game reads /datadrawer/feed/front.json and its SVG files when the section comes into view. Data Drawer publishes these on its own schedule. The homepage builds offline and keeps a local 1700–2025 SILSO illustration, caption and credit in case the feed cannot load. To replace that fallback, copy a reviewed illustration from the Data Drawer build into assets and update the matching dates, links and credit in templates/home-v2.html. Test Another chart, a topic search and the direct link to Guess first on the published homepage.
+
+The homepage game opens one chart each UTC day and visitors can play any of the other questions. The chart, fact cards and quiz share one reviewed file. The normal site build works offline. Guesses stay in the page. Comparing years opens Data Drawer with the two selected years in the URL.
 
 Run `python3 facts/miners/data-drawer.py --check` for the saved edition. Add `--checkout ../datadrawer` to compare both the inputs and the two browser assets to the pinned Git revision. In that revision, `python3 scripts/rounds.py` checks the values against the original rows and hashes. Each plotted sample contains its reporting year, value in the source units and archive hash.
 

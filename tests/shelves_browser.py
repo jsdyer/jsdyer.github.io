@@ -5,6 +5,20 @@ from playwright.sync_api import expect
 def check_shelves(browser, base):
     page = browser.new_page(viewport={"width": 320, "height": 800})
     try:
+        # The chart feed is published by another repository. Exercise a full
+        # rotation offline, including the link to the exact illustrated series.
+        cards = [dict(slug=slug, title=slug, label="Units", note="Read the dates",
+                      topic="Space", range="1900–2000", fact="A dated reading",
+                      source="https://example.org/data", publisher="Example",
+                      terms="Terms", licence="https://example.org/terms")
+                 for slug in ("first", "second")]
+        def charts(route):
+            if route.request.url.endswith("front.json"):
+                route.fulfill(json=cards)
+            else:
+                route.fulfill(content_type="image/svg+xml",
+                              body='<svg xmlns="http://www.w3.org/2000/svg" width="540" height="260"/>')
+        page.route("**/datadrawer/feed/*", charts)
         page.goto(base + "/#workbench")
         expect(page.locator("#directory-heading")).to_be_in_viewport()
         links = page.locator("#example-questions li:visible a")
@@ -37,6 +51,16 @@ def check_shelves(browser, base):
         for mode in ("light", "dark", "classic"):
             page.locator(f'.mode-picker button[value="{mode}"]').click()
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.locator("#drawer-print").scroll_into_view_if_needed()
+        turn = page.locator("#another-print")
+        expect(turn).to_be_visible()
+        first_chart = page.locator("#open-print").get_attribute("href")
+        turn.click()
+        expect(page.locator("#open-print")).not_to_have_attribute("href", first_chart)
+        expect(page.locator("#drawer-picture h3 a")).to_have_attribute(
+            "href", page.locator("#open-print").get_attribute("href"))
+        expect(page.locator(".drawer-search")).to_have_attribute("action", "/datadrawer/")
+        expect(page.locator('.drawer-note a[href="/datadrawer/?guess=1"]')).to_be_visible()
         game = page.locator("#data-drawer [data-ending]")
         game.scroll_into_view_if_needed()
         game.locator("select").select_option("winter")

@@ -45,6 +45,7 @@
   <link rel="stylesheet" href="./assets/shelves.css">
   <link rel="stylesheet" href="./assets/drawer-ending.css">
   <script type="module" src="./assets/drawer-ending.js"></script>
+  <script type="module" src="./assets/drawer-prints.js"></script>
   <link rel="stylesheet" href="./assets/quick-lookups.css">
   <script defer src="./assets/quick-lookups.js"></script>
   <link rel="stylesheet" href="./assets/discovery.css">
@@ -266,7 +267,7 @@
             <div class="find-row"><span class="search-icon" aria-hidden="true"></span><input id="tool-search" aria-describedby="search-hint" type="search" autocomplete="off" enterkeyhint="search" placeholder="Try Halifax, tuition or DNS"><button type="submit">Search</button></div>
             <p id="search-hint" class="finder-note">Search tools, facts, Field Notes and the community directory.</p>
           </form>
-          <p><a class="full-index" href="#data-drawer">Play with historical charts</a> · <a class="full-index" href="/places/">Look up a place</a> · <a class="full-index" href="/sources/">Check source dates</a> · <a class="full-index" href="/topics/interactive-canada/">Play Interactive Canada</a> · <a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#quick-lookups">Try a quick lookup</a></p>
+          <p><a class="full-index" href="#data-drawer">Shuffle historical charts</a> · <a class="full-index" href="/places/">Look up a place</a> · <a class="full-index" href="/sources/">Check source dates</a> · <a class="full-index" href="/topics/interactive-canada/">Play Interactive Canada</a> · <a class="full-index" href="/results/#discover">Surprise me with a public record</a> · <a class="full-index" href="#quick-lookups">Try a quick lookup</a></p>
           <a class="full-index" href="#directory">Browse all {{COUNT}} tools</a> · <a class="full-index" href="#install">Install yourself</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/">Browse interesting facts</a> <span aria-hidden="true">·</span> <a class="full-index" href="https://coolcode.ca/facts/try/">Try the Curiosity Cabinet</a>
           <p class="finder-note">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
         </div>
@@ -373,14 +374,36 @@
         <noscript>Open any tool by its title for all search options.</noscript>
       </section>
       <section id="data-drawer" class="home-shelf drawer-shelf" aria-labelledby="drawer-title" data-no-print>
-        <header><h2 id="drawer-title"><a href="/datadrawer/">Data Drawer</a></h2><a href="/datadrawer/#find">Search the archive →</a></header>
-        <p>I keep historical records here so you can explore a question even when it only needs one graph. Some collections grow into tools of their own.</p>
-        <p>What changed since you first went online? Compare two years across phone lines, maple harvests, winter ice and more. Open a chart to see the years in between.</p>
+        <header><h2 id="drawer-title"><a href="/datadrawer/">Data Drawer</a></h2><a href="/datadrawer/">Browse all charts →</a></header>
+        <div class="drawer-pair">
+          <div class="drawer-print" id="drawer-print">
+            <div aria-live="polite" aria-atomic="true" id="drawer-picture">
+              <small>Space · 1700 – 2025</small>
+              <h3><a href="/datadrawer/?card=sunspots">Can you see the Sun’s eleven-year rhythm?</a></h3>
+              <p>Annual mean sunspot number</p>
+              <a href="/datadrawer/?card=sunspots"><img loading="lazy" width="540" height="260" src="/assets/drawer-sun-1700-2025.svg" alt="Annual sunspot numbers rise and fall in repeated cycles. The highest mean shown was 269.3 in 1957."></a>
+              <p>Count the peaks in a century. Their spacing varies, and some cycles are much stronger than others.</p>
+              <small>Adapted from <a href="https://www.sidc.be/SILSO/datafiles">SILSO, Royal Observatory of Belgium, Brussels</a> · <a href="https://www.sidc.be/SILSO/infosnytot">Credit and conditions</a></small>
+            </div>
+            <div class="drawer-turn"><button id="another-print" type="button" hidden>Another chart</button><a id="open-print" href="/datadrawer/?card=sunspots">Explore this chart →</a></div>
+          </div>
+          <div class="drawer-note">
+            <h3>What are you curious about?</h3>
+            <p>I like opening a graph I’d never think to search for. You can see the seasons in <a href="/datadrawer/?card=ferry">Halifax ferry traffic</a>, then jump to <a href="/datadrawer/?card=eclipses">five centuries of eclipses</a>. That’s why I keep these collections together.</p>
+            <form class="drawer-search" action="/datadrawer/" role="search" aria-label="Search Data Drawer">
+              <input type="search" name="q" placeholder="Try Langley, vinyl or honey" aria-label="Subject or place for a chart">
+              <button>Find charts</button>
+            </form>
+            <nav class="drawer-more" aria-label="Browse historical charts"><a href="/datadrawer/?guess=1">Guess before you look</a><a href="/datadrawer/?period=century">100+ years</a><a href="/datadrawer/?shelf=stories">Hand-picked stories</a><a href="/datadrawer/?view=archive#find">Full archive</a></nav>
+            <h3>What changed in your lifetime?</h3>
+            <p>Pick two years. Compare the same places and measurements across the archive.</p>
         <form action="/datadrawer/yearbook/" class="drawer-years">
           <label>First year <input type="number" name="first" value="1995" min="1601" max="2100" required></label>
           <label>Second year <input type="number" name="last" value="2024" min="1601" max="2100" required></label>
           <button>Compare years →</button>
         </form>
+          </div>
+        </div>
         <div class="ending" data-ending data-file="/facts/inputs/data-drawer-2026-12-08.json" aria-label="Guess the ending">
           <h3><a href="/datadrawer/yearbook/#guess">Guess the ending</a></h3>
           <p>Where does the line go next? Try a chart from the archive, then reveal the recorded values.</p>
