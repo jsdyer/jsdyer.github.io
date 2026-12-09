@@ -84,6 +84,19 @@ def check_feed(browser, base):
             page.wait_for_function(
                 "n=>document.querySelectorAll('#cards article').length>=n", arg=n
             )
+        # Keep More inside the loading margin across successive batches.
+        # There may be no new intersection edge when someone scrolls quickly.
+        page.evaluate("""() => {
+            const grid = document.getElementById("cards");
+            const follow = () => {
+                if (grid.children.length >= 42) observer.disconnect();
+                else document.getElementById("more").scrollIntoView();
+            };
+            const observer = new MutationObserver(follow);
+            observer.observe(grid, {childList: true});
+            follow();
+        }""")
+        page.wait_for_function("document.querySelectorAll('#cards article').length >= 42")
         ids = page.locator("#cards article").evaluate_all(
             "rows=>rows.map(x=>x.dataset.id)"
         )

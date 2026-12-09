@@ -311,11 +311,23 @@ grid.addEventListener("focusout", (e) => {
 const bottom = able
   ? new IntersectionObserver(
       (changes) => {
-        if (!paused && !ended && changes.some((x) => x.isIntersecting)) add();
+        if (
+          !paused &&
+          !ended &&
+          !sourcesPending &&
+          changes.at(-1)?.isIntersecting
+        )
+          add();
       },
       { rootMargin: "860px 0px" },
     )
   : null;
+function watchEnd() {
+  // Fast scrolling can keep More inside the margin across successive batches.
+  // Ask for its initial position again even if it never crossed the boundary.
+  bottom?.disconnect();
+  if (!paused && !ended && !sourcesPending) bottom?.observe($("more"));
+}
 function controls() {
   $("pause").hidden = !able;
   $("pause").textContent = paused ? "Resume auto-load" : "Pause auto-load";
@@ -365,6 +377,7 @@ function add(n = pageSize) {
     append(r, state);
   }
   controls();
+  watchEnd();
   track();
 }
 function advance(i) {
@@ -388,8 +401,7 @@ $("pause").onclick = () => {
   paused = !paused;
   controls();
   remember();
-  bottom?.disconnect();
-  if (!paused) bottom?.observe($("more"));
+  watchEnd();
 };
 function reset({ resume = false, extend = false, avoid = "" } = {}) {
   clearTimeout(timer);
@@ -446,7 +458,7 @@ function reset({ resume = false, extend = false, avoid = "" } = {}) {
     align();
     requestAnimationFrame(align);
   } else if (!extend) hydrate(entries[0]);
-  if (!paused && !sourcesPending) bottom?.observe($("more"));
+  watchEnd();
   track();
 }
 function start() {
