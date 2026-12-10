@@ -46,6 +46,7 @@ export function charts(index) {
         series: c.id,
         slug: c.slug,
         featured: c.featured,
+        world: c.world === true,
         game: c.game,
         group: g,
         title: c.title,

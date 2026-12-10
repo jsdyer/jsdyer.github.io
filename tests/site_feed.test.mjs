@@ -144,3 +144,24 @@ test("reviewed independent charts stay in the full mix and reopen there", () => 
   assert.match(rows[0].url, /sources=all/);
   assert.equal(select(rows, "charts", "", new Set(), true).length, 0);
 });
+
+import { breakdown, narrow, selections, byKind } from "../assets/feed/breakdown.mjs";
+
+test("breakdowns count actual cards and intersect collection, source and subject", () => {
+  const rows = charts({
+    groups: {
+      first: { name:"Bread", topic:"Prices", publisher:"Office", publicSource:true, url:"https://a.org/1" },
+      second: { name:"Rice", topic:"Prices", publisher:"Office", publicSource:true, url:"https://a.org/2" },
+      extra: { name:"Crops", topic:"Land", publisher:"Archive", independent:true, url:"https://b.org/" },
+    },
+    cards: ["first","first","second","extra"].map((k,i)=>({k,slug:"c"+i,world:i===0})),
+  });
+  assert.deepEqual(Object.keys(byKind).sort(),Object.keys(labels).sort());
+  assert.deepEqual(breakdown(rows,{}, "publisher"), [["Office",3],["Archive",1]]);
+  const f = selections("charts",new URLSearchParams("website=a.org&collection=Rice&access=Install"));
+  assert.deepEqual(f,{website:"a.org",collection:"Rice"});
+  assert.deepEqual(breakdown(rows,f,"collection"),[["Bread",2],["Rice",1]]);
+  assert.deepEqual(narrow(rows,f),[rows[2]]);
+  assert.deepEqual(narrow(rows,{selection:"World Tour"}),[rows[0]]);
+  assert.deepEqual(breakdown([],f,"collection"),[]);
+});

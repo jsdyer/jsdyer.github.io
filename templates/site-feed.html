@@ -30,6 +30,7 @@
 <section id="panel" aria-label="Choose what to see" hidden>
 <label for="query">Find a subject or tool</label>
 <input id="query" type="search" placeholder="Try Halifax, space, groceries…" maxlength="120" autocomplete="off">
+<small>Available cards before breakdown</small>
 <div id="types" role="group" aria-label="Kinds of cards"></div>
 <div class="settings">
 <button id="pause" aria-pressed="false">Pause auto-load</button>
@@ -37,6 +38,7 @@
 </div>
 <p><a href="/datadrawer/?stream=1">Just charts in Data Drawer →</a></p>
 <details class="starters"><summary>Try something interactive</summary>
+<a href="?kind=charts&amp;selection=World+Tour">Travel through the World Tour charts</a>
 <a href="?item=chart-canada-day">Compare weekdays and weekends</a>
 <a href="?item=chart-halifax-freezing">Find days above and below freezing in Halifax</a>
 <a href="/facts/quiz/?topic=canada-in-charts">Try six Canadian questions</a>
@@ -67,6 +69,18 @@
 </aside>
 <main id="stream" tabindex="-1">
 <div id="summary" hidden><button id="publicOnly" aria-pressed="false" aria-controls="cards">Public sources only</button><strong id="label">Everything</strong><span id="count" role="status"></span><a href="#" id="top">Back to top ↑</a></div>
+<section id="browse" hidden aria-label="Card breakdown">
+<div id="picks"></div>
+<details id="breakdown">
+<summary>Browse by subject and source</summary>
+<div class="breakControls">
+<label>Break down by <select id="dimension"></select></label>
+<label id="findGroup">Find a group <input id="groupSearch" type="search" autocomplete="off"></label>
+</div>
+<p id="groupHint"></p>
+<div id="groups" role="group" aria-label="Filter by group"></div>
+</details>
+</section>
 <p id="publicNote" hidden>Each card links to a public source. Open a question’s numbers to see how CoolCode worked out the answer.</p>
 <p id="notice" role="status" hidden></p>
 <section id="fallback"><h2>Explore CoolCode</h2><p>Open any of these directly. The shuffled feed and its interactive cards use JavaScript.</p><ul>{{FALLBACK}}<li><a href="/datadrawer/?stream=1">Explore public data charts</a></li></ul></section>

@@ -240,7 +240,7 @@ def check_admin_traffic(browser, url):
         assert page.get_by_text("10 recorded pageviews in all.", exact=False).is_visible()
         site = page.locator(".site-traffic")
         summary = site.locator("summary")
-        expect(summary).to_contain_text("Homepage 3 · Field Notes 2 · Page unknown 1")
+        expect(summary).to_contain_text("Homepage 3 · The Feed 0 · Field Notes 2 · Page unknown 1")
         summary.click()
         expect(site.locator("tbody tr")).to_have_count(3)
         expect(site).to_contain_text("No page ID saved · 1")

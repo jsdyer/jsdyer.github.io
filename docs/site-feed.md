@@ -54,3 +54,11 @@ Preview /feed/ at phone and desktop widths. The browser tests substitute project
 ### Looking inside a chart
 
 Data Drawer owns the date controls and the calculations for Moon size, Ontario births and marriages, Seattle bridge hours and US banknotes. The Feed loads the same chart file and renderer. Moving a date updates the comparison and its source together. To add another interactive breakdown, keep the values on the original dated edition and test the same date in both places. A chart can appear as soon as Data Drawer publishes it. Reviewed quiz answers use a fixed edition so they stay reproducible when the chart changes. See the Inside the charts instructions in `facts/README.md`.
+
+## Card counts and page visits
+
+The menu counts cards matching the search and public-source switch before any further breakdown. Select a kind, then open the breakdown above the first card. Tools use catalogue subjects. Data Drawer supports exact publisher labels, source websites, collection names, time scales and the World Tour selection. A publisher can label different datasets separately. Website groups combine records sharing a host. Other kinds offer their own subjects, dates, media or evidence labels. Bars show each group's share under the other active filters. Select another value to replace one filter, or combine different fields. The URL preserves selections. Switching kinds clears that kind's breakdown. Sharing an individual card keeps its own clean link.
+
+For another grouping, define its value and label in assets/feed/breakdown.mjs and include its key in byKind. Keep each card in one group per field. Counts update from the current records and the separately loaded Data Drawer index. Run node --test tests/site_feed.test.mjs, python scripts/build.py and python tests/browser_smoke.py before publishing main.
+
+Admin statistics list reported Feed page loads in Site pages. The summary includes The Feed even for zero recorded views. The tool subject selector totals tool pageviews using current catalogue categories. The private counts cannot identify a chart someone scrolled past or the source they selected. No extra request is made when filtering.

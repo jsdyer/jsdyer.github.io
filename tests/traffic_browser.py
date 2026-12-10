@@ -39,6 +39,8 @@ def metrics_fixture(url):
 
 
 def check_periods(page):
+    expect(page.locator(".site-traffic summary")).to_contain_text("The Feed")
+    expect(page.get_by_label("Tool subject")).to_be_visible()
     period = page.get_by_label("Reporting period")
     for hours in (1, 2, 4, 8, 12):
         period.select_option(f"{hours}h")

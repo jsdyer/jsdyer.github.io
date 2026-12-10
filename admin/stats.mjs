@@ -227,7 +227,8 @@ async function renderSitePages(target, metrics, site, state) {
   const untagged = site-recorded;
   const home = rows.find(r=>r.path==="/")?.views || 0;
   heading.textContent = "Site pages · " + number.format(site) + " views";
-  const highlights = el("small", "Homepage " + number.format(home) + " · Field Notes " +
+  const highlights = el("small", "Homepage " + number.format(home) + " · The Feed " +
+    number.format(rows.find(r=>r.path==="/feed/")?.views || 0) + " · Field Notes " +
     number.format(totals.get("Field Notes")||0) + (missing ? " · Page unknown " + number.format(missing) : ""));
   heading.append(highlights);
   panel.append(el("p", "Page counts began working on December 7, 2026 at 11:15 UTC. Earlier views only have a combined total. A zero means no views could be attributed to that page in this period."));
@@ -235,6 +236,7 @@ async function renderSitePages(target, metrics, site, state) {
     ". These views cannot be assigned later. They include older counts and any newer views where the page ID was missing or could not be verified."));
   if (unnamed > 0) panel.append(el("p", "Page ID saved but missing from the current page list · " + number.format(unnamed) +
     ". A page may have moved, or the dashboard may need a newer copy of the list."));
+  panel.append(el("p", "The Feed counts reported loads of /feed/. Scrolling, filtering and opening another card on that page add no views. Its public menu counts available cards. Data Drawer visits are grouped under the tool."));
   panel.append(pageCheck(pages));
   const group = choice([["","All site pages ("+number.format(assigned)+")"],
     ...[...totals].sort(([a],[b])=>a.localeCompare(b)).map(([k,n])=>[k,k+" ("+number.format(n)+")"])]);
@@ -283,6 +285,7 @@ function renderTraffic(target, metrics, tools, pageState) {
   const values = new Map(rows.map(row => [row.tool, row.views]));
   const all = [...new Set([...tools.keys(), ...values.keys()])].map(id => ({
     id, title: tools.get(id)?.title || id, views: values.get(id) || 0,
+    subject: tools.get(id)?.genre || "Other or unlisted",
   })).sort((a, b) => b.views - a.views || a.title.localeCompare(b.title));
   const total = rows.reduce((sum, row) => sum + row.views, 0);
   target.append(el("p", `${number.format(total + site)} recorded pageviews in all. The homepage and public information pages contributed ${number.format(site)} combined.`));
@@ -292,7 +295,14 @@ function renderTraffic(target, metrics, tools, pageState) {
   search.type = "search";
   const display = choice([["active", "Tools with activity"], ["all", "Every tool"]]);
   const output = el("div"), bar = el("div", undefined, "stats-toolbar");
-  bar.append(field("Find a tool", search), field("Show", display));
+  const subjects = new Map();
+  for (const row of all) subjects.set(row.subject, (subjects.get(row.subject) || 0) + row.views);
+  const subject = choice([["", "All subjects (" + number.format(total) + " views)"],
+    ...[...subjects].sort(([a,x],[b,y]) => y-x || a.localeCompare(b))
+      .map(([k,n]) => [k,k + " (" + number.format(n) + " views)"])]);
+  subject.value = subjects.has(pageState.subject) ? pageState.subject : "";
+  subject.addEventListener("change", () => { pageState.subject = subject.value; show(); });
+  bar.append(field("Tool subject", subject), field("Find a tool", search), field("Show", display));
   const note = el("p", "Each reported page load counts once. Changing a filter adds no view if the page stays open without reloading, even when the address changes. Tool links here open in a new tab and can add a view. ");
   const explanation = el("a", "How counting works");
   explanation.href = "/about/#counting";
@@ -300,11 +310,12 @@ function renderTraffic(target, metrics, tools, pageState) {
   target.append(bar, note, output);
   function show() {
     const q = search.value.trim().toLocaleLowerCase("en-CA");
-    const filtered = all.filter(row => (display.value === "all" || row.views)
+    const filtered = all.filter(row => (!subject.value || row.subject === subject.value)
+      && (display.value === "all" || row.views)
       && (row.title + " " + row.id).toLocaleLowerCase("en-CA").includes(q));
     if (filtered.length) output.replaceChildren(table("Recorded tool pageviews · " + labelPeriod(metrics), ["Tool", "Pageviews", "Share of tool views"],
       filtered.map(r => [toolLink(tools, r.id), number.format(r.views), rate(r.views, total)])));
-    else output.replaceChildren(el("p", q ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
+    else output.replaceChildren(el("p", q || subject.value ? "No matching tools in this view. Choose Every tool to include zero counts." : "No tool pageviews were recorded in this period."));
   }
   display.addEventListener("change", show);
   search.addEventListener("input", show);

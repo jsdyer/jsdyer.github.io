@@ -1,6 +1,8 @@
 import { labels, charts, prepare, select, mix } from "./mix.mjs";
 import { button, el, get, render } from "./cards.mjs";
 
+import { byKind, fieldName, selections, narrow, breakdown } from "./breakdown.mjs";
+
 const $ = (id) => document.getElementById(id);
 const key = "coolcode:feed:saved";
 const fresh = () => crypto.getRandomValues(new Uint32Array(1))[0];
@@ -17,6 +19,8 @@ let saved = readSaved(),
   sourcesPending = true,
   chartIssue = false;
 let kind = "all",
+  filters = {},
+  dimension = "",
   publicOnly = false,
   q = "",
   pin = "",
@@ -49,6 +53,9 @@ $("filters").onclick = () => {
 function locationState() {
   const p = new URLSearchParams(location.search);
   kind = Object.hasOwn(labels, p.get("kind")) ? p.get("kind") : "all";
+  filters = selections(kind, p);
+  dimension = byKind[kind].includes(p.get("by")) ? p.get("by") : byKind[kind][0];
+  $("groupSearch").value = "";
   publicOnly = p.get("sources") === "public";
   q = (p.get("q") || "").slice(0, 120);
   pin = p.get("item") || "";
@@ -66,6 +73,8 @@ function urlFor(r, state) {
   } else {
     if (kind !== "all") u.searchParams.set("kind", kind);
     if (q) u.searchParams.set("q", q);
+    for (const [key, value] of Object.entries(filters)) u.searchParams.set(key, value);
+    if (dimension !== byKind[kind][0]) u.searchParams.set("by", dimension);
   }
   return u.href;
 }
@@ -125,12 +134,20 @@ function change(push = true, avoid = "") {
   reset({ avoid });
 }
 function choose(k) {
+  if (kind !== k) {
+    filters = {};
+    dimension = byKind[k][0];
+    $("groupSearch").value = "";
+  }
   kind = k;
   panel(false);
   change();
   $("stream").focus({ preventScroll: true });
 }
 function clear() {
+  filters = {};
+  dimension = "type";
+  $("groupSearch").value = "";
   publicOnly = false;
   q = "";
   $("query").value = "";
@@ -157,8 +174,7 @@ $("publicOnly").onclick = () => {
     kind !== "saved" &&
     kind !== "charts" &&
     !select(items, kind, "", saved, true).length
-  )
-    kind = "all";
+  ) return choose("all");
   change();
 };
 $("shuffle").onclick = () => {
@@ -173,6 +189,60 @@ $("top").onclick = (e) => {
   window.scrollTo(0, 0);
   $("shuffle").focus({ preventScroll: true });
 };
+let candidates = [];
+const countText = n => n.toLocaleString("en-CA");
+function pick(key, value) {
+  if (filters[key] === value) delete filters[key];
+  else filters[key] = value;
+  $("groupSearch").value = "";
+  $("breakdown").open = false;
+  panel(false);
+  change();
+  $("breakdown").querySelector("summary").focus({ preventScroll: true });
+}
+function drawGroups() {
+  if (!$("breakdown").open) return;
+  const rows = breakdown(candidates, filters, dimension);
+  const find = $("groupSearch");
+  $("findGroup").hidden = rows.length <= 10;
+  const q = $("findGroup").hidden ? "" : find.value.trim().toLowerCase();
+  const total = rows.reduce((sum, [, n]) => sum + n, 0);
+  $("groupHint").textContent = countText(total) + " cards across " + countText(rows.length)
+    + " groups. Choose one to browse it. Other filters stay in place.";
+  const list = $("groups");
+  list.replaceChildren();
+  for (const [value, n] of rows) {
+    if (!value.toLowerCase().includes(q)) continue;
+    const b = button("", () => pick(dimension, value));
+    b.setAttribute("aria-pressed", String(filters[dimension] === value));
+    b.style.setProperty("--share", (100 * n / total) + "%");
+    b.append(el("span", value), el("strong", countText(n)));
+    list.append(b);
+  }
+  if (!list.childElementCount) list.append(el("p", "No matching groups."));
+}
+function showBreakdown() {
+  $("browse").hidden = false;
+  const keys = byKind[kind];
+  $("breakdown").querySelector("summary").textContent =
+    "Break down by " + keys.map(k => fieldName(k).toLowerCase()).slice(0, 3).join(", ") +
+    (keys.length > 3 ? " and more" : "");
+  $("dimension").replaceChildren(...keys.map(k => new Option(fieldName(k), k)));
+  $("dimension").value = dimension;
+  $("picks").replaceChildren(...Object.entries(filters).map(([key, value]) => {
+    const b = button(fieldName(key) + " · " + value + " ×", () => pick(key, value));
+    b.setAttribute("aria-label", "Remove " + fieldName(key) + " filter " + value);
+    return b;
+  }));
+  drawGroups();
+}
+$("breakdown").ontoggle = drawGroups;
+$("dimension").onchange = () => {
+  dimension = $("dimension").value;
+  $("groupSearch").value = "";
+  drawGroups();
+};
+$("groupSearch").oninput = drawGroups;
 function tabs() {
   $("publicOnly").setAttribute("aria-pressed", String(publicOnly));
   $("publicNote").hidden = !publicOnly;
@@ -210,9 +280,11 @@ function tabs() {
   $("label").textContent =
     (publicOnly && kind === "all" ? "Public sources" : labels[kind]) +
     (q ? " · " + q : "");
+  candidates = select(items, kind, q, saved, publicOnly);
+  showBreakdown();
   $("count").textContent =
-    (totals[kind] || 0).toLocaleString("en-CA") +
-    " matching" +
+    countText(narrow(candidates, filters).length) +
+    " matching cards" +
     (sourcesPending ? " · loading charts…" : "");
 }
 function setSaved(entry) {
@@ -415,7 +487,7 @@ function reset({ resume = false, extend = false, avoid = "" } = {}) {
     entries = [];
     grid.replaceChildren();
   }
-  const hits = select(items, kind, q, saved, publicOnly);
+  const hits = narrow(select(items, kind, q, saved, publicOnly), filters);
   const state = resume ? history.state : null;
   if (state?.ids?.length) {
     const allowed = new Set(hits.map((r) => r.id));
