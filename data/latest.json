@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-09T21:30:41Z",
+  "checked": "2026-12-10T03:32:00Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-09T21:30:41Z",
+      "ok": "2026-12-10T03:32:00Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-dba772ba0bad29528a",
+      "tool": "dockdiary",
+      "when": "2026-12-10T02:50:03Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Métro St-Laurent (de Maisonneuve / St-Laurent) went from 0 to 22 available return spaces",
+      "detail": "Dec 09 at 20:49 EST · 24 bikes, 0 return spaces. Dec 09 at 21:50 EST · 2 bikes, 22 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=eb0fd4c2ab7be34b815978bb8ebfbe65#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-09T21:08:31Z"
+    },
+    {
+      "id": "item-8f9e61e52c6be1efdb",
+      "tool": "roadpulse",
+      "when": "2026-12-10T02:26:59Z",
+      "kind": "Road reports compared",
+      "title": "Alberta road listings fell from 164 to 145",
+      "detail": "Compare the 09 Dec 20:26 and 10 Dec 02:26 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/alberta/#explorer",
+      "source": "https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477",
+      "publisher": "Alberta 511 via Esri Canada",
+      "weight": 3,
+      "first": "2026-12-10T03:32:00Z"
+    },
+    {
+      "id": "item-d83c9241c49259a705",
+      "tool": "flightweather",
+      "when": "2026-12-10T02:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 13°C apart",
+      "detail": "At the same observation time, CYVR reported 11°C and CYHZ reported -2°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261210_0200",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2026-12-10T03:32:00Z"
+    },
     {
       "id": "item-a1633c1dd28a9f258f",
       "tool": "nasa",
@@ -82,19 +121,6 @@
       "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2494690",
       "publisher": "NASA JPL",
       "weight": 2,
-      "first": "2026-12-09T21:08:31Z"
-    },
-    {
-      "id": "item-dba772ba0bad29528a",
-      "tool": "dockdiary",
-      "when": "2026-12-09T18:49:02Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Ontario / Poupart went from 21 to 0 available bikes",
-      "detail": "Dec 09 at 12:51 EST · 21 bikes, 1 return spaces. Dec 09 at 13:49 EST · 0 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=9296bb5fe28051ac91ab19cc8b9c4ffb#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
       "first": "2026-12-09T21:08:31Z"
     },
     {
@@ -137,6 +163,32 @@
       "first": "2026-12-09T12:59:43Z"
     },
     {
+      "id": "item-16d0aba820b3ef034a",
+      "tool": "hotspotledger",
+      "when": "2026-12-09T11:38:00Z",
+      "kind": "Bird checklist",
+      "title": "Hartlen Point · European Starling count of 150",
+      "detail": "An eBird checklist in Eastern Passage reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=east&b=west",
+      "source": "https://ebird.org/checklist/S416092822",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 2,
+      "first": "2026-12-10T03:32:00Z"
+    },
+    {
+      "id": "item-645d546bc7a525b118",
+      "tool": "dockdiary",
+      "when": "2026-12-09T04:52:31Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · 1141 Eastern Ave went from 21 to 0 available bikes",
+      "detail": "Dec 08 at 22:51 EST · 21 bikes, 1 return spaces. Dec 08 at 23:52 EST · 0 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=f0df41f1d8f60e38b7d534556f750b13#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-10T03:32:00Z"
+    },
+    {
       "id": "item-a602f1408ad3baa903",
       "tool": "flightweather",
       "when": "2026-12-09T04:00:00Z",
@@ -148,6 +200,19 @@
       "publisher": "NOAA Aviation Weather Center",
       "weight": 2,
       "first": "2026-12-09T03:32:01Z"
+    },
+    {
+      "id": "item-a85729913bb1c387de",
+      "tool": "exploitgraveyard",
+      "when": "2026-12-09",
+      "kind": "Notice updated",
+      "title": "AL26-030 - Critical vulnerability impacting Microsoft .NET Framework and ASP.NET - CVE-2026-142748",
+      "detail": "Canada’s Cyber Centre updated AL26-030 and 10 other notices, including notices on Grafana and Fortra. The US known-exploited catalogue includes 0 of the 5 distinct CVE identifiers cited across these updates.",
+      "url": "/exploitgraveyard/?ca=AL26-030",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/al26-030-critical-vulnerability-impacting-microsoft-net-framework-aspnet-cve-2026-142748",
+      "publisher": "Canadian Cyber Centre",
+      "weight": 4,
+      "first": "2026-12-10T03:32:00Z"
     },
     {
       "id": "item-5e049ca8690c49010d",
@@ -310,8 +375,8 @@
       "tool": "exploitgraveyard",
       "when": "2026-12-08",
       "kind": "Notice updated",
-      "title": "Cyber Centre updates 7 notices including an advisory on Ivanti",
-      "detail": "Canada’s Cyber Centre updated AV26-1242 and 6 other notices, including notices on Microsoft and Qualcomm. The US known-exploited catalogue includes 0 of the 2 distinct CVE identifiers cited across these updates.",
+      "title": "Cyber Centre updates 6 notices including an advisory on Ivanti",
+      "detail": "Canada’s Cyber Centre updated AV26-1242 and 5 other notices, including notices on Qualcomm and Android. The US known-exploited catalogue includes 0 of the 2 distinct CVE identifiers cited across these updates.",
       "url": "/exploitgraveyard/?ca=AV26-1242",
       "source": "https://www.cyber.gc.ca/en/alerts-advisories/ivanti-security-advisory-av26-1242",
       "publisher": "Canadian Cyber Centre",
@@ -3487,97 +3552,6 @@
       "url": "/statusledger/?capture=2026-12-09T15%3A26%3A36Z&report=github%3Aincident%3A1h2wbly1y72t#detail",
       "source": "https://www.githubstatus.com/incidents/1h2wbly1y72t",
       "publisher": "GitHub",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-beb621a9e3de8c8e83",
-      "tool": "statusledger",
-      "when": "2026-11-10T17:55:03Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Incident with Git Operations and Pull Requests",
-      "detail": "GitHub reported critical impact affecting Pull Requests, Actions. Its recorded start and resolution were 1 h 44 min apart.",
-      "url": "/statusledger/?capture=2026-12-09T15%3A26%3A36Z&report=github%3Aincident%3Ahnf21m9jkl3c#detail",
-      "source": "https://www.githubstatus.com/incidents/hnf21m9jkl3c",
-      "publisher": "GitHub",
-      "weight": 5,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-097b93b3d493a0c157",
-      "tool": "statusledger",
-      "when": "2026-11-10T00:05:52Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Degraded availability for GPT-5.3 Codex and GPT-5.6 models in Copilot",
-      "detail": "GitHub reported major impact affecting Copilot, Copilot AI Model Providers. Its recorded start and resolution were 49 min apart.",
-      "url": "/statusledger/?capture=2026-12-09T15%3A26%3A36Z&report=github%3Aincident%3A6jm5k16vyhfg#detail",
-      "source": "https://www.githubstatus.com/incidents/6jm5k16vyhfg",
-      "publisher": "GitHub",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-750bbfe29548cb7ba2",
-      "tool": "patchsignal",
-      "when": "2026-11-10",
-      "kind": "Catalogue addition",
-      "title": "CISA lists a known exploited flaw in Barracuda Networks Barracuda Email Security Gateway (ESG)",
-      "detail": "CISA describes CVE-2026-116606 as “Email Security Gateway (ESG) Authentication Bypass Using an Alternate Path or Channel Vulnerability”. CISA added 6 vulnerabilities across 5 vendors that day.",
-      "url": "/patchsignal/#cve=CVE-2026-116606",
-      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-116606",
-      "publisher": "US CISA",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-35789eb7822f4b2dff",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-10",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 5 notices including an advisory on IBM",
-      "detail": "Canada’s Cyber Centre updated AV26-1135 and 4 other notices, including notices on Ivanti and [Control systems] Siemens. The US known-exploited catalogue includes 1 of the 4 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1135",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/ibm-security-advisory-av26-1135",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-54ac716393babef05a",
-      "tool": "recallradar",
-      "when": "2026-11-10",
-      "kind": "Safety notice updated",
-      "title": "Surfacer® Inside-Out® Access Catheter System",
-      "detail": "The notice lists “Performance”. This was one of 3 notices from Medical devices with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/surfacerr-inside-outr-access-catheter-system",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-e281ae686fcbcb7f96",
-      "tool": "oicdiary",
-      "when": "2026-11-10",
-      "kind": "Order approved",
-      "title": "Salary order to Deputy Ministers",
-      "detail": "Cabinet approved P.C. 2026-1080. Salary order (Deputy Ministers).",
-      "url": "/oicdiary/#at=2026-12-07T23%3A12%3A16Z&order=2026-1080",
-      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49293&lang=en&pc-number=2026-1080",
-      "publisher": "Privy Council Office",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-9056db42285a131b01",
-      "tool": "bidwindow",
-      "when": "2026-11-10",
-      "kind": "Tender published",
-      "title": "DTB Security Services",
-      "detail": "Department of Health (HC) listed this opportunity among 18 notices in the open file with this publication date. The file gives a closing time of 2026-12-09 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-208-67681971#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=1000274954",
-      "publisher": "CanadaBuys",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     }
