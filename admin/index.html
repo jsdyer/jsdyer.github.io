@@ -41,23 +41,28 @@
 <nav aria-label="Admin navigation"><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <h2>Investigate</h2>
 <section id="errors">
-<details id="errors-panel"><summary>Live errors <small>Inspect failed lookups, recoveries and recorded tests</small></summary>
+<details id="errors-panel"><summary>Live errors <small>Lookups made while using a tool, plus hourly samples</small></summary>
 <button type="button" id="errors-refresh">Refresh errors</button>
 <h3>Hourly checks across CoolCode and external sources</h3>
 <p>GitHub tries fixed public examples, including services that tools contact directly. These checks can catch broken or stale answers even when a request succeeds. They cannot see individual visitors’ direct requests.</p>
 <div id="errors-samples" aria-live="polite"></div>
 <p><a href="#services">All samples and up to 100 recent changes</a></p>
-<h3 id="worker-log">Requests through the shared Worker</h3>
-<p>Monitored tool routes include visitor requests and scheduled samples. This log groups server errors (5xx), shared limits and refresh waits (429) and newspaper source denials (401 or 403) by route, status and code. Times are rounded down to the UTC minute.</p>
+<h3 id="worker-log">Live lookup failures by tool</h3>
+<p>When someone searches a tool, the browser can ask the CoolCode Worker for data. Each lookup address is called a route. The log also includes automated checks. Times are rounded to the UTC minute.</p>
 <div class="stats-toolbar">
 <label>Worker log period
 <select id="errors-days"><option value="1">Today</option><option value="7" selected>Last 7 days</option><option value="30">Last 30 days</option></select></label>
 </div>
+<div id="errors-traffic"></div>
+<h4>Recorded failures</h4>
 <p id="errors-status" role="status"></p>
+<p>A later success means the route answered after its latest failure. A different search or a cached reply may have worked. Filters narrow the reasons shown. Route totals and status use the full selected period.</p>
+<div id="errors-totals" class="triage" aria-label="Filter by later success"></div>
 <div id="errors-filters" class="stats-toolbar" hidden>
 <label>Filter by tool, route or error <input type="search" id="errors-find" autocomplete="off"></label>
+<label>Likely cause<select id="errors-cause"><option value="">All causes</option></select></label>
 <label>Show failures
-<select id="errors-show"><option value="all">All groups</option><option value="open">No later success recorded</option><option value="limited">Shared limits (429)</option></select></label>
+<select id="errors-show"><option value="all">All routes</option><option value="open">No later success recorded</option><option value="later">Route answered later</option><option value="limited">Limits and waits (429)</option></select></label>
 </div>
 <p id="errors-count" aria-live="polite"></p>
 <div id="errors-list"></div>
@@ -66,9 +71,9 @@
 <p>Recording began when monitoring was enabled. Entries are best effort and cover up to 30 UTC calendar days including today. Outages that prevent logging can leave gaps. A scheduled request through the Worker can appear in both sections. <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/inspection-trail-replay.md">See an example of a 502 and recovery</a>.</p></details>
 </details>
 </section>
-<section id="outcomes"><details id="outcomes-panel"><summary>Tool outcomes <small>Find failed updates, overdue data or missing evidence</small></summary>
-<p>A successful workflow can publish a mix of new and previously verified records. Check each warning for the affected source and its last successful check.</p>
-<p>Load saved report reads the latest results. Check GitHub now requests new hourly samples and a workflow inspection. This can take several minutes. Neither button retries failed tool updates. Limited verification means the report lacks evidence for some steps. Those rows are included in Needs review.</p>
+<section id="outcomes"><details id="outcomes-panel"><summary>Tool outcomes <small>Scheduled collections and what readers can still use</small></summary>
+<p>Each row tracks one scheduled update. A late run can leave recent data online. A failed source can affect just one region. Start with the reason below, then open the run or published evidence.</p>
+<p>Load saved report reads the latest results. Check GitHub now requests new hourly samples and a workflow inspection. This can take several minutes. Neither button retries failed tool updates. Each flagged update appears under one main reason. The GitHub failure filter includes failures across those groups.</p>
 
 <div id="outcomes-body"></div>
 <details><summary>What these checks verify</summary>

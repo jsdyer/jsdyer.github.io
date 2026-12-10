@@ -35,3 +35,27 @@ test('hourly examples distinguish external lookups from Worker routes and site c
   assert.equal(sampleRoute({tool:null,url:SERVICE+'/health'}),'Site check');
   assert.equal(sampleRoute({tool:'unknown'}),'Tool check');
 });
+
+import {groupLookups,lookupState,explainLookup} from '../admin/lookup-diagnosis.mjs';
+import {sumLookups,trafficNote,validTotals} from '../admin/lookup-totals.mjs';
+test('group by route, distinguish shared refresh waits and keep ambiguous failures visible',()=>{
+  const later={...error,last_ok_at:'2026-12-04T04:02:00Z'};
+  const tied={...error,code:'invalid_source',last_ok_at:now};
+  const other={...later,route:'/api/planehere/nearby',code:'refresh_in_progress',status:429};
+  const groups=groupLookups([other,later,tied]);
+  assert.equal(groups.length,2);
+  assert.equal(groups[0].count,4);
+  assert.equal(groups[0].open,2);
+  assert.equal(lookupState(groups[0].rows[0]),'tied');
+  assert.equal(explainLookup(tied).kind,'format');
+  assert.match(explainLookup(other).title,/already running/);
+  assert.equal(explainLookup({...error,code:'new_code'}).kind,'unknown');
+});
+test('count only measured outcomes and label older failures without assigning traffic',()=>{
+  const daily={day:now.slice(0,10),first_at:now,hits:1,route:error.route,code:error.code,status:502,sample:1,elapsed_ms:700};
+  const rows=[daily,{...daily,hits:3,status:200,code:'ok',sample:0,elapsed_ms:900}];
+  assert.ok(validTotals(rows));
+  assert.equal(validTotals([{...daily,hits:-1}]),false);
+  assert.deepEqual(sumLookups(rows),{hits:4,ok:3,failed:1,samples:1,elapsed:1600,first:now});
+  assert.match(trafficNote(rows,error),/1 without a breakdown/);
+});

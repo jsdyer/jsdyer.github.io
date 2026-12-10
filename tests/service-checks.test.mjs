@@ -5,6 +5,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {updateReport} from '../scripts/check_services.mjs';
+import {SERVICE} from '../assets/service.mjs';
 import {runChecks} from '../admin/service-checks.mjs';
 
 test('checks the built site and health payload without event writes or credentials', async () => {
@@ -81,6 +82,7 @@ async function sample(replies) {
     assert.equal(init.method,'GET');
     assert.equal(init.credentials,'omit');
     assert.equal(init.headers.Origin,'https://coolcode.ca');
+    assert.equal(init.headers['X-CoolCode-Sample'],url.startsWith(SERVICE+'/api/')?'service-check':undefined);
     if (item instanceof Response) return item;
     if (item instanceof Uint8Array) return new Response(item,{headers:cors});
     return Response.json(item,{headers:{'Access-Control-Allow-Origin':'https://coolcode.ca'}});

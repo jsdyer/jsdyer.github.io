@@ -59,3 +59,34 @@ main:has(#dashboard) h1 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:1rem
 #dashboard .site-traffic summary small { display:block; margin:.25rem 0 0 1.15rem }
 #dashboard .site-traffic table { width:100% }
 #dashboard .site-traffic th[scope=row] { min-width:11rem }
+
+/* These counts filter the existing results. Keep labels readable when zoomed. */
+#dashboard .triage:not([hidden]):not(:empty) {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));
+  gap:.55rem;margin:1rem 0
+}
+#dashboard .triage button {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;
+  gap:.3rem;text-align:left;padding:.75rem .85rem;background:#fff;color:#173b32;
+  border:1px solid #abc3b8;border-radius:.5rem;line-height:1.35;min-width:0
+}
+#dashboard .triage button:hover { background:#eaf3ef }
+#dashboard .triage button[aria-pressed=true] { color:#fff;background:#164e40;border-color:#164e40 }
+#dashboard .triage button:focus-visible { outline:3px solid #9d5514;outline-offset:2px }
+#dashboard .triage b { font-size:1.65rem;line-height:1;font-variant-numeric:tabular-nums }
+#dashboard .triage small { font-size:.86rem;color:inherit }
+#dashboard .signal { display:inline-block;padding:.18rem .47rem;border-radius:.3rem;background:#f9e0d6;color:#752d17;font-size:.92rem }
+#dashboard .signal.quiet { color:#175539;background:#e2f1e8 }
+#dashboard :is([data-kind=delay],[data-kind=proof]) .signal { color:#214969;background:#e3eff9 }
+#dashboard :is([data-kind=source],[data-kind=retained]) .signal { color:#684500;background:#fff1cf }
+#outcomes-body td { vertical-align:top;line-height:1.45 }
+#outcomes-body td .advice { padding-left:.65rem;border-left:3px solid #78a197;color:#254c3c }
+#outcomes-body td details { margin:.5rem 0 }
+#outcomes-body :is(td,th) { overflow-wrap:anywhere }
+#outcomes-body select { max-width:100% }
+@media(min-width:55rem) {
+  #outcomes-body table { width:100%;table-layout:fixed }
+  #outcomes-body thead th:first-child { width:17% }
+  #outcomes-body thead th:nth-child(2) { width:32% }
+  #outcomes-body thead th:nth-child(3) { width:24% }
+}

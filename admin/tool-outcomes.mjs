@@ -12,7 +12,11 @@ export function validateReport(data) {
   if (data?.version !== 1 || !Number.isFinite(Date.parse(data.checked_at)) || !Array.isArray(data.rows) || !data.rows.length || data.rows.length > 1000) throw Error('The outcome report has an unsupported format.');
   const keys = new Set();
   for (const row of data.rows) {
-    if (!/^jsdyer\/[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(row.repo) || !/^[\w.-]+\.ya?ml$/.test(row.workflow) || !Object.hasOwn(statuses, row.status) || !Object.hasOwn(outputs, row.output?.status) || !Array.isArray(row.output.checks) || !row.execution || !Array.isArray(row.counts) || !Array.isArray(row.titles) || !row.titles.every(x=>typeof x==='string') || !Array.isArray(row.reasons)) throw Error('The outcome report contains an invalid tool result.');
+    if (!/^jsdyer\/[A-Za-z0-9][A-Za-z0-9_.-]*$/.test(row.repo) || !/^[\w.-]+\.ya?ml$/.test(row.workflow) || !Object.hasOwn(statuses, row.status) || !Object.hasOwn(outputs, row.output?.status) || !Array.isArray(row.output.checks) || !row.execution || !Array.isArray(row.counts) || !Array.isArray(row.titles) || !row.titles.every(x=>typeof x==='string') || !Array.isArray(row.reasons) || !row.reasons.every(x=>typeof x==='string')) throw Error('The outcome report contains an invalid tool result.');
+    const jobs=row.execution.failed_jobs;
+    if(jobs!==undefined && (!Array.isArray(jobs)||!jobs.every(j=>Number.isSafeInteger(j?.id)&&j.id>0&&
+        (j.reviewed===undefined||typeof j.reviewed==='string')&&
+        (j.http_codes===undefined||Array.isArray(j.http_codes)&&j.http_codes.every(c=>/^[45]\d\d$/.test(c))))))throw Error('The outcome report contains invalid job evidence.');
     for(const check of row.output.checks)if(typeof check.label!=='string'||typeof check.url!=='string'||(check.timestamp&&!Number.isFinite(Date.parse(check.timestamp))))throw Error('The outcome report contains invalid published evidence.');
     for(const count of row.counts)if(typeof count.label!=='string'||(!count.error&&(!Number.isSafeInteger(count.value)||count.value<0||typeof count.unit!=='string')))throw Error('The outcome report contains an invalid record count.');
     for(const run of [row.execution.latest,row.execution.latest_refresh,row.execution.latest_collection,row.execution.unreadable_step_run,row.execution.incomplete_due_check?.run])if(run&&(!Number.isSafeInteger(run.id)||run.id<1||!Number.isFinite(Date.parse(run.at))))throw Error('The outcome report contains an invalid workflow run.');
@@ -44,18 +48,78 @@ function refreshAfterDue(execution) {
 
 const failedRun = row => row.execution.latest?.conclusion === 'failure';
 
+// Each review item has one primary reason. Keep the underlying GitHub and
+// publication statuses independently visible, including simultaneous problems.
+export const reviewKinds={
+  inspect:'Inspect the run', source:'Source trouble', retained:'Older copies in use',
+  proof:'Verification limited', delay:'Late, data still recent'
+};
+export function diagnosis(row) {
+  const e=row.execution||{},o=row.output||{},r=row.reasons||[];
+  const step=e.failed_steps?.join(', ')||e.latest_step_check?.steps?.find(x=>x.conclusion==='failure')?.name;
+  const job=e.failed_jobs?.find(x=>x.reviewed)||e.failed_jobs?.find(x=>x.http_codes?.length);
+  const details=job?.reviewed||'';
+  const ports=o.port_coverage||{};
+  const kept=[...(o.retained_areas||[]),...(ports.retained||[])];
+  const issue=(kind,why,next)=>({kind,why,next});
+  if(!['attention','limited'].includes(row.status))return issue('',r[0]||'','');
+  if(lateOnly(row))return issue('delay','No run was seen for the due time. The published check is still recent.',
+    'Allow time for GitHub or the watchdog. Reload the report before starting another run.');
+  if(e.error||e.step_read_error||e.state && e.state!=='active'||o.source_status_error)
+    return issue('inspect',r.join(' ')||'Monitoring could not confirm the result.',
+      'Check workflow access and the published status file. The source may still be working.');
+  if(row.status==='attention' && (kept.length||ports.unavailable?.length)){
+    const missing=ports.unavailable?.length?'No readable schedule for '+ports.unavailable.join(', ')+'. ':'';
+    return issue('retained',missing+(kept.length?'Earlier copies remain online for '+kept.join(', ')+'.':''),
+      'Check the affected dates. Compare the official source if the next update keeps the same copies.');
+  }
+  if(row.status==='limited'){
+    if(o.blocked_retries?.length)return issue('proof',o.blocked_retries.length+' blocked retries used earlier verified readings.',
+      'Use the individual reading times below. A successful retry of the workflow can reuse those readings.');
+    return issue('proof',r[0]||'The last check could not verify every step.',
+      'Compare the collection steps and published dates before retrying.');
+  }
+  const failedSources=o.sources?.filter(s=>s.status==='failed')||[];
+  if(failedSources.length)return issue('source',failedSources.map(s=>s.name+' — '+s.detail).join(' · '),
+    'Compare the affected sources and their last successful dates with the next report.');
+  if(details||job?.http_codes?.length){
+    const why=details||'The failed job reported HTTP '+job.http_codes.join(', ')+'. '+(step||'');
+    const next=/403/.test(why)?'Check access if denials continue. A separate download can update the site while GitHub remains blocked.':
+      /502|503|504/.test(why)?'Compare the next run and check the reported service if this repeats.':
+      'Check the original file or page if this repeats. Keep validation in place until the source is complete.';
+    return issue(details?'source':'inspect',why,next);
+  }
+  if(step && /deploy|publish pages|upload artifact/i.test(step))return issue('inspect','Publication step failed · '+step,
+    'Check whether collection finished and the saved build can be published again.');
+  if(step && /test|browser|build|lint/i.test(step))return issue('inspect','Application check failed · '+step,
+    'Inspect the failing test or build before retrying publication.');
+  if(step)return issue('inspect','Failed step · '+step,
+    'Open the failed job for the exact error. The step name alone cannot establish the cause.');
+  if(o.status==='stale')return issue('inspect','A published check is past its expected age.',
+    'Compare the last collection with the live dates to see which source or deployment is behind.');
+  return issue('inspect',r[0]||'Check the last run and the published dates.',
+    'Open the run and compare its result with what is online.');
+}
+
+export function reviewCounts(rows) {
+  const counts=Object.fromEntries(Object.keys(reviewKinds).map(k=>[k,0]));
+  for(const r of rows){const kind=diagnosis(r).kind;if(kind)counts[kind]++;}
+  return counts;
+}
+
 export function outcomeSummary(rows) {
   const count = key => rows.filter(row => row.status === key).length;
   const failed = rows.filter(failedRun).length;
-  return count('checked')+' checks passed out of '+rows.length+' monitored workflows · '+count('workflow_only')+' workflow only · '+count('running')+' running\n'+
-    count('attention')+' flagged · '+count('limited')+' with incomplete evidence. A late run or retained data can also trigger a warning.\n'+
-    'Latest GitHub run failed for '+failed+' of '+rows.length+' workflows. This count is included in the groups above.';
+  return count('checked')+' passed · '+count('workflow_only')+' workflow only · '+count('running')+' running. '+
+    'Latest GitHub run failed for '+failed+' of '+rows.length+' workflows.';
 }
 
 export function matchingOutcomes(rows, filter, query) {
   const q = query.trim().toLocaleLowerCase('en-CA');
-  return rows.filter(row => (!filter || (filter==='failed' ? failedRun(row) : filter==='late' ? lateOnly(row) : filter==='issues' ? row.status==='attention' && !lateOnly(row) : filter==='review' ? ['attention','limited'].includes(row.status) : row.status === filter)) &&
-    [row.repo, row.workflow, ...row.titles].join(' ').toLocaleLowerCase('en-CA').includes(q))
+  return rows.filter(row => (!filter || (filter.startsWith('reason-') ? diagnosis(row).kind===filter.slice(7) : filter==='failed' ? failedRun(row) : filter==='late' ? lateOnly(row) : filter==='issues' ? row.status==='attention' && !lateOnly(row) : filter==='review' ? ['attention','limited'].includes(row.status) : row.status === filter)) &&
+    (!q || [row.repo,row.workflow,...row.titles,...row.reasons,...(row.execution.failed_steps||[]),
+      ...Object.values(diagnosis(row)),...row.output.checks.map(x=>x.label),
+      ...(row.output.blocked_retries||[]).map(x=>x.name),...(row.output.older_checks||[])].join(' ').toLocaleLowerCase('en-CA').includes(q)))
     .sort((a,b) => a.repo.localeCompare(b.repo) || a.workflow.localeCompare(b.workflow));
 }
 
@@ -114,6 +178,17 @@ export function renderOutcome(row, catalog=[]) {
   if (row.execution.error) execution.append(node('p','Could not inspect workflow: ' + readable(row.execution.error)));
   for (const step of row.execution.failed_steps || []) execution.append(node('p','Failed step: '+step));
   addRun(execution,'Latest run',row.execution.latest,row.repo);
+  const deployed=row.execution.passed_deploy_job;
+  if(Number.isSafeInteger(deployed)&&deployed>0&&row.execution.latest?.id){
+    const p=node('p');
+    p.append(link('Deploy job passed ↗','https://github.com/'+row.repo+'/actions/runs/'+row.execution.latest.id+'/job/'+deployed),
+      '. Another part of this workflow failed. Check the dates for each source.');
+    execution.append(p);
+  }
+  for(const job of row.execution.failed_jobs||[]){
+    if(Number.isSafeInteger(job.id)&&job.id>0&&row.execution.latest?.id)
+      execution.append(link('Open failed job ↗','https://github.com/'+row.repo+'/actions/runs/'+row.execution.latest.id+'/job/'+job.id));
+  }
   const extra=node('details');extra.append(node('summary','Run details'));
   if (Number.isFinite(Date.parse(row.execution.next_schedule))) {
     const next=node('p','Next scheduled time at last check · '+time(row.execution.next_schedule));
@@ -160,7 +235,7 @@ export function renderOutcome(row, catalog=[]) {
     const checked = row.output.checks.find(check => check.status === 'fresh' && check.timestamp);
     if (checked) alerts.push('The published CRTC check is dated '+checked.timestamp.slice(0,10)+'. The latest GitHub workflow failed.');
   }
-  for(const retry of row.output.blocked_retries || [])output.append(node('p',retry.name+' · Retry blocked · Last successful reading '+time(retry.checked)+'.'));
+
   if (row.output.note) output.append(node('p',row.output.note));
   for (const check of row.output.checks) {
     const p=node('p'); const url=evidenceURL(check.url);
@@ -199,12 +274,32 @@ export function renderOutcome(row, catalog=[]) {
   }
   // Keep the specific overdue source visible even when the full evidence is closed.
   for (const alert of alerts.reverse()) output.firstElementChild.after(node('p',alert));
-  const result=node('td'); result.append(node('strong',statuses[row.status]));
-  if(lateOnly(row)) result.append(node('p','Run overdue. The published check is still within its expected age. Next look for a delayed run or watchdog retry.'));
-  else for (const reason of row.reasons) {
-    const legacy=reason.startsWith('No scheduled/manual run observed') && refreshAfterDue(row.execution);
-    result.append(node('p',legacy ? 'A run was recorded. Open Run details to check which collection steps could be verified.' : reason));
+  const result=node('td'),d=diagnosis(row);
+  if(d.kind){
+    tr.dataset.kind=d.kind;
+    const badge=node('strong',reviewKinds[d.kind]);badge.className='signal';
+    result.append(badge,node('p',d.why));
+    const next=node('p',d.next);next.className='advice';result.append(next);
+    const reasons=row.reasons.filter(x=>x!==d.why);
+    if(reasons.length){
+      const notes=node('details');notes.append(node('summary',statuses[row.status]+' · report notes'));
+      for(const reason of reasons)notes.append(node('p',reason));
+      result.append(notes);
+    }
+    const dated=row.output.checks.filter(x=>Number.isFinite(Date.parse(x.timestamp)))
+      .sort((a,b)=>Date.parse(a.timestamp)-Date.parse(b.timestamp));
+    if(dated.length && dated[0].status!=='stale'){
+      const c=dated[0];
+      output.firstElementChild.after(node('p',(dated.length>1?'Oldest check · ':'Checked ')+
+        (c.precision==='date'?c.timestamp.slice(0,10):time(c.timestamp))));
+    }
+    if(row.status==='attention' && row.execution.latest?.conclusion==='failure' && !row.execution.failed_steps?.length && !row.execution.failed_jobs?.length)result.append(node('p','The report has no failed step details. Open the GitHub run to investigate.'));
+  }else{
+    result.append(node('strong',statuses[row.status]));
+    for(const reason of row.reasons)result.append(node('p',reason));
   }
+  for(const retry of row.output.blocked_retries || [])
+    result.append(node('p',retry.name+' · Retry blocked · Last successful reading '+time(retry.checked)+'.'));
   for(const check of row.output.port_coverage?.targeted || []) {
     result.append(node('p',check.area+' · Schedule verified separately '+time(check.checked_at)+'. The latest collection kept that copy.'));
   }
@@ -308,9 +403,10 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
     const toolbar=node('div');toolbar.className='stats-toolbar';
     const label=node('label','Results '), filter=node('select');filter.setAttribute('aria-label','Outcome results');
     for(const [value,text] of [['review','Needs review'],['failed','Latest GitHub run failed'],['issues','Problems beyond a late run'],['late','Late run, recent published check'],['attention','Failed, overdue or unreadable'],['','All workflows'],['limited','Limited verification'],['running','Running'],['workflow_only','Workflow-only checks'],['checked','Checks passed']])filter.add(new Option(text,value));
+    for(const [key,label] of Object.entries(reviewKinds))filter.add(new Option(label,'reason-'+key));
     const labels=Array.from(filter.options,o=>o.textContent);
     label.append(filter);
-    const searchLabel=node('label','Find tool '),search=node('input');search.type='search';search.setAttribute('aria-label','Find tool outcome');searchLabel.append(search);
+    const searchLabel=node('label','Tool, source or error '),search=node('input');search.type='search';search.setAttribute('aria-label','Find tool outcome');searchLabel.append(search);
     const refresh=node('button','Load saved report');refresh.type='button';
     const check=node('button','Check GitHub now');check.type='button';toolbar.append(label,searchLabel,refresh,check);
     const status=node('p');status.setAttribute('role','status');
@@ -320,7 +416,15 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
     const permissions=node('p','Check GitHub now needs Actions: Read and write on jsdyer/jsdyer.github.io for the token used to unlock this admin. Viewing the saved report does not. ');
     permissions.append(link('Edit fine-grained token permissions','https://github.com/settings/personal-access-tokens'),' · ',link('Run the check on GitHub',observationRuns));
     const help=node('details');help.append(node('summary','Permissions for requesting a new check'),permissions);
-    root.replaceChildren(toolbar,status,requested,content,history,links,help);
+    const buckets=node('div');buckets.className='triage';
+    for(const [key,label] of Object.entries({review:'All to review',...reviewKinds})){
+      const button=node('button');button.type='button';button.value=key==='review'?key:'reason-'+key;
+      button.append(node('span',label),node('b','–'));
+      button.addEventListener('click',()=>{filter.value=button.value;search.value='';render();});
+      buckets.append(button);
+    }
+    buckets.hidden=true;
+    root.replaceChildren(status,buckets,toolbar,requested,content,history,links,help);
     let report,request,timer,requestedAt,deadline,downloadUrl;
     const ageTimer=setInterval(()=>{if(panel.open && !refresh.disabled)describeReport();},60000);
     sessionSignal.addEventListener('abort',()=>{clearTimeout(timer);clearInterval(ageTimer);request?.abort();if(downloadUrl)URL.revokeObjectURL(downloadUrl);},{once:true});
@@ -332,12 +436,19 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
       if(!report)return;
       describeReport();
       const rows=matchingOutcomes(report.rows,filter.value,search.value);
-      const rank=row=>lateOnly(row)?1:row.status==='attention'?0:2;
+      buckets.hidden=false;
+      const counts=reviewCounts(report.rows);
+      for(const button of buckets.children){
+        const key=button.value.slice(7);
+        button.querySelector('b').textContent=button.value==='review'?Object.values(counts).reduce((a,b)=>a+b,0):counts[key];
+        button.setAttribute('aria-pressed',String(filter.value===button.value));
+      }
+      const rank=row=>Object.keys(reviewKinds).indexOf(diagnosis(row).kind);
       if(['review','attention'].includes(filter.value))rows.sort((a,b)=>rank(a)-rank(b));
       content.replaceChildren();
       if(!rows.length){content.append(node('p','No workflows match this filter.'));return;}
       const table=node('table');table.tabIndex=0;table.setAttribute('aria-label','Workflow and published-output comparison');table.append(node('caption','Showing '+rows.length+' of '+report.rows.length+' workflows · '+labels[filter.selectedIndex]+' · Results observed at the report time'));
-      const head=node('thead'),headers=node('tr');for(const text of ['Tool','Result','Workflow execution','Published output evidence']){const th=node('th',text);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
+      const head=node('thead'),headers=node('tr');for(const text of ['Tool','What happened and what to do','GitHub run','What is online']){const th=node('th',text);th.scope='col';headers.append(th);}head.append(headers);table.append(head);
       const body=node('tbody');for(const row of rows)body.append(renderOutcome(row,catalog));table.append(body);content.append(table);
     }
     async function load() {
@@ -355,7 +466,7 @@ export function initializeOutcomes(session,notify=()=>{},onFresh=()=>{},catalog=
           requested.textContent='A fresh check has finished. The table now shows the new saved report.';
           requestedAt=undefined;clearTimeout(timer);check.disabled=false;onFresh();
         }
-      } catch(error) {if(!signal.aborted || error.name==='TimeoutError'){content.replaceChildren();history.replaceChildren();report=null;notify(null);Array.from(filter.options).forEach((o,i)=>{o.textContent=labels[i];});status.textContent=error.name==='TimeoutError'?'Outcome report request timed out; retry or open the observation runs.':error.message;}}
+      } catch(error) {if(!signal.aborted || error.name==='TimeoutError'){content.replaceChildren();history.replaceChildren();buckets.hidden=true;report=null;notify(null);Array.from(filter.options).forEach((o,i)=>{o.textContent=labels[i];});status.textContent=error.name==='TimeoutError'?'Outcome report request timed out; retry or open the observation runs.':error.message;}}
       finally {if(!sessionSignal.aborted)refresh.disabled=false;}
     }
     async function poll() {

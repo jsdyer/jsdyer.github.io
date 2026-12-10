@@ -204,6 +204,7 @@ export async function runChecks(signal, request = fetch, {includeExternal = fals
       // Node's fetch has no browser CORS enforcement. Ask for the public site's
       // origin and check the returned permission explicitly on cross-origin reads.
       const headers = tool ? {Origin:site, 'User-Agent':'CoolCode-ServiceChecks/1.0 (+https://coolcode.ca/about/)'} : {};
+      if(includeExternal && url.startsWith(SERVICE+'/api/'))headers['X-CoolCode-Sample']='service-check';
       const response = await request(url, {signal: AbortSignal.any([timeout, signal]), method:'GET', headers,
         credentials:'omit', redirect:'error', cache:'no-store', referrerPolicy:'no-referrer'});
       status = response.status;

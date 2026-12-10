@@ -436,6 +436,17 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertEqual(row['status'],'attention')
         self.assertEqual(row['execution']['latest_collection']['id'],42)
         self.assertIn('collection was skipped',' '.join(row['reasons']))
+    def test_successful_deploy_job_does_not_clear_a_failed_workflow(self):
+        class Partial(StepEvidence):
+            def request(self,method,path,**kwargs):
+                result=super().request(method,path,**kwargs)
+                if '/43/jobs?' in path:
+                    result['jobs'].append(dict(id=81,name='Deploy',conclusion='success'))
+                return result
+        row=observe(self.target(),TOOLS,NOW,Partial(latest_result='failure'))
+        self.assertEqual(row['execution']['passed_deploy_job'],81)
+        self.assertEqual(row['status'],'attention')
+
     def test_download_success_is_kept_when_a_later_job_step_fails(self):
         class BrowserFailure(StepEvidence):
             def request(self,method,path,**kwargs):
@@ -786,5 +797,25 @@ class ReviewedOutcomeTests(unittest.TestCase):
         next_row=observe(target,TOOLS,NOW+dt.timedelta(hours=1),http,first,fresh=True)
         self.assertFalse(next_row['output']['checks'][0]['cached'])
         self.assertEqual(next_row['counts'][0]['value'],9)
+
+
+
+class FailedJobEvidenceTests(unittest.TestCase):
+    def test_review_is_attempt_specific_and_annotations_never_copy_raw_text(self):
+        from report_outcomes import failed_job_evidence
+        class Annotations:
+            def request(self,method,path):
+                return [dict(annotation_level='failure',message='HTTP Error 502: private content'),
+                        dict(annotation_level='notice',message='HTTP 403')]
+        latest=dict(id=48525233509,attempt=1)
+        jobs=[dict(id=149078117700,conclusion='failure')]
+        def read():
+            return failed_job_evidence(Annotations(),'jsdyer/lawdelta',latest,jobs)[0]
+        self.assertIn('BC Laws',read()['reviewed'])
+        latest['attempt']=2
+        self.assertEqual(read(),dict(id=149078117700,http_codes=['502']))
+        latest['attempt']=1
+        jobs[0]['id']+=1
+        self.assertNotIn('reviewed',read())
 
 if __name__=='__main__':unittest.main()

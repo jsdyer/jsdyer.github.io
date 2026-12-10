@@ -1,5 +1,6 @@
+import {explainLookup,groupLookups} from './lookup-diagnosis.mjs';
 import {elapsed,sampleDetail} from './report-time.mjs';
-import {lateOnly,reportAge} from './tool-outcomes.mjs';
+import {lateOnly,reportAge,reviewCounts,diagnosis} from './tool-outcomes.mjs';
 
 const names = {
   samples:['Hourly lookups','errors','Check samples'],
@@ -36,11 +37,12 @@ export function describe(key,data,now=Date.now()) {
     const tests=data.tests?.length ? ' · '+count(data.tests.length,'retained test')+' in Live errors' : '';
     const note=(data.days===1?'Today UTC':data.days+' UTC days')+' · Read '+when(data.generated_at)+tests;
     const total=data.rows.reduce((sum,x)=>sum+x.count,0);
-    const summary=(data.truncated?'At least ':'')+count(total,'failed request')+' across '+count(data.rows.length,'group')+'.';
-    const label=(data.truncated?'≥ ':'')+count(open.length,'group');
+    const groups=groupLookups(data.rows),unresolved=groups.filter(g=>g.open);
+    const summary=(data.truncated?'At least ':'')+count(total,'failed request')+' across '+count(groups.length,'route')+'.';
+    const label=(data.truncated?'≥ ':'')+count(unresolved.length,'route')+' to check';
     const detail=open.length ? count(open.length,'failure group')+' without a later success.\n'+
-      examples(open.map(x=>x.route+' · HTTP '+x.status+' · '+count(x.count,'request'))) :
-      data.rows.length?'Every listed route answered later. The original lookup may still fail.':'No failures recorded in this period.';
+      examples(unresolved.map(g=>g.route+' · '+explainLookup(g.rows[0]).title)) :
+      total?'All listed routes answered later. A different search may have succeeded.':'No failures recorded in this period.';
     return result(open.length?'urgent':data.truncated?'review':'quiet',label,detail,
       (total?summary+' ':'')+note,data.truncated?'Partial log. Try a shorter period.':'');
   }
@@ -52,13 +54,16 @@ export function describe(key,data,now=Date.now()) {
     const age=reportAge(data,now);
     const alert=warning(age,data.checked_at,now);
     const review=bad.length+limited;
-    const note=[count(data.rows.length,'workflow'),late && count(late,'late run')+' with recent published checks',
+    const note=[review+' in the full review list',count(data.rows.length,'workflow'),
       running && running+' running',when(data.checked_at)].filter(Boolean).join(' · ');
-    const detail=issues.length ? examples(issues.map(x=>(x.titles[0] || x.repo.split('/')[1])+(x.reasons[0]?' — '+x.reasons[0]:''))) :
-      late ? 'Check delayed runs and watchdog retries. Published checks are still within their expected age.' : '';
-    const summary=review ? bad.length+' flagged · '+limited+' with incomplete evidence.' :
+    const c=reviewCounts(data.rows);
+    const detail=issues.length ? examples(issues.map(x=>(x.titles?.[0] || x.repo?.split('/')[1] || 'Workflow')+' — '+diagnosis(x).why)) :
+      late ? 'The published checks are still recent. Allow time for delayed runs and watchdog retries.' : '';
+    const summary=review ? [c.inspect && c.inspect+' to inspect',c.source && c.source+' with source trouble',
+      c.retained && c.retained+' using older copies',c.delay && c.delay+' late with recent data',
+      c.proof && c.proof+' with incomplete evidence'].filter(Boolean).join(' · ') :
       'No workflows needed review at the last check.';
-    return result(alert?'review':issues.length?'urgent':review?'review':'quiet',review+' to review',
+    return result(alert?'review':issues.length?'urgent':review?'review':'quiet',issues.length?count(issues.length,'issue'):limited?'Check evidence':late?'Timing only':'None flagged',
       [summary,detail].filter(Boolean).join('\n'),note,alert);
   }
   const open=data.filter(x=>x.status!=='resolved');

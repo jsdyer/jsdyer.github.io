@@ -13,3 +13,29 @@
 #errors .error-row code { font-size:.94rem }
 #scheduled-checks { overflow-wrap:anywhere }
 :is(#scheduled-checks,#errors-samples) li { margin:.7rem 0 }
+#errors .lookup-card { margin:1rem 0;padding:clamp(.7rem,2vw,1.2rem);border:1px solid #c3d4cb;border-radius:.65rem;background:white }
+.lookup-head,.lookup-reason summary { display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.3rem 1rem }
+#errors .lookup-head h4 { margin:0;font-size:1.1rem }
+#errors .lookup-card > code { display:block;margin:.3rem 0 .6rem }
+#errors .lookup-card p { margin:.35rem 0 }
+#errors .muted { color:#486156;font-size:.91rem }
+#errors .lookup-reason { margin:.6rem 0 0;padding:.55rem 0 0;border-top:1px solid #dae4de }
+#errors .lookup-reason summary { padding:.3rem 0;cursor:pointer }
+#errors .lookup-reason summary b::before { content:'＋ ';color:#205a47 }
+#errors .lookup-reason[open] summary b::before { content:'− ' }
+#errors .lookup-reason summary span { color:#42594f;font-size:.9rem;font-weight:400 }
+#errors-traffic { background:#f2f7f4;border:1px solid #c3d4cb;border-radius:.6rem;padding:1rem;margin-top:1rem }
+#errors-traffic:empty { display:none }
+#errors-traffic h4 { margin:0 }
+.lookup-metrics { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.7rem;margin:1rem 0 }
+.lookup-metrics dd { font-size:1.5rem;font-weight:700;color:#174639;margin:0;font-variant-numeric:tabular-nums }
+#errors .lookup-trend { width:100%;min-width:0;margin-top:.6rem;font-variant-numeric:tabular-nums }
+#errors .lookup-trend :is(th,td) { padding:.4rem;text-align:left;white-space:normal }
+#errors .rate-bar { display:block;background:#ae4526;height:.42rem;border-radius:.3rem;overflow:hidden;margin:.18rem 0 }
+#errors .rate-bar span { display:block;height:100%;background:#197552 }
+@media(max-width:32rem) {
+  .lookup-metrics { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  #errors .lookup-trend { font-size:.82rem;table-layout:fixed }
+  #errors .lookup-trend :is(th,td) { padding:.2rem }
+  #errors .lookup-trend thead th:nth-child(2) { width:32% }
+}

@@ -30,6 +30,13 @@ def mock_errors(page):
         days = int(route.request.url.split("?days=")[1])
         calls.append(days)
         report = dict(days=days,generated_at=AFTER,rows=rows if days != 1 else [],truncated=days == 30,tests=tests)
+        if days==30:
+            # Filtering for the older refusal must not hide a newer timeout.
+            paper=dict(rows[-1],last_at=BEFORE)
+            report.update(rows=[row, paper, dict(rows[-1],status=504,code='loc_timeout')])
+        if days==7:
+            metric=dict(day=AT[:10],route=row['route'],sample=1,status=200,code='ok',hits=9,elapsed_ms=1800,first_at=AT)
+            report['daily']=[metric,dict(metric,status=502,code=row['code'],hits=1,elapsed_ms=600,sample=0)]
         route.fulfill(headers=HEADERS,json=report if len(calls) != 5 else {"error":"Unexpected"})
 
     page.route("https://collector.test/admin/errors**", read)
@@ -43,7 +50,7 @@ def exercise_errors(page, calls, sample_requests):
     expect(page.locator("#attention-list")).to_contain_text("No open submissions")
     expect(page.locator("#attention-list")).to_contain_text("1 retained test in Live errors")
     expect(page.locator('#attention-list li:has([data-source="samples"]) strong')).to_have_text('1 failed')
-    expect(page.locator('#attention-list li:has([data-source="worker"]) strong')).to_have_text('2 groups')
+    expect(page.locator('#attention-list li:has([data-source="worker"]) strong')).to_have_text('2 routes to check')
     expect(page.locator('#monitor-delay')).to_be_visible()
     assert calls == [7] and len(sample_requests)==1
     assert not page.locator("#dashboard > section > details[open]").count()
@@ -70,6 +77,15 @@ def exercise_errors(page, calls, sample_requests):
     assert "Overdue" in samples.inner_text() and "1 of 2 checks failed" in samples.inner_text()
     assert "Failed sample" in samples.inner_text() and "Recovered" in samples.inner_text()
     assert not samples.locator("img").count() and "Passing samples" not in samples.inner_text()
+    expect(panel.locator('.lookup-metrics')).to_contain_text('90.0%')
+    expect(panel.locator('.lookup-metrics')).to_contain_text('240 ms')
+    page.get_by_label('Traffic',exact=True).select_option('1')
+    expect(panel.locator('.lookup-metrics')).to_contain_text('100%')
+    page.get_by_text('Daily results in UTC',exact=True).click()
+    expect(panel.locator('.lookup-trend')).to_contain_text('No recorded requests')
+    page.locator('#errors-cause').select_option('format')
+    expect(page.locator('#errors-list article')).to_have_count(1)
+    page.locator('#errors-totals button[value="all"]').click()
     large_type = page.add_style_tag(content="#errors { font-size: 120% }")
     for width in (320,375,1280):
         page.set_viewport_size({"width":width, "height":900})
@@ -91,6 +107,11 @@ def exercise_errors(page, calls, sample_requests):
     expect(panel).to_contain_text("No non-test Worker failures")
     page.select_option("#errors-days","30")
     expect(panel).to_contain_text("At least 5 recorded failures")
+    page.select_option('#errors-show','all')
+    page.fill('#errors-find','loc_http_403')
+    expect(page.locator('#errors-list')).to_contain_text('No confirmed success after the latest failure')
+    page.select_option('#errors-show','later')
+    expect(page.locator('#errors-list article')).to_have_count(0)
     assert len(sample_requests) == 1
     page.click("#errors-refresh")
     expect(panel).to_contain_text("Error log unavailable")

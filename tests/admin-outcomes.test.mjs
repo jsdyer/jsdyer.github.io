@@ -107,3 +107,25 @@ test('only a failed latest run counts as a GitHub failure, even in the review vi
   assert.equal(matchingOutcomes(rows,'review','').length,3);
   assert.match(outcomeSummary(rows),/Latest GitHub run failed for 1 of 5 workflows/);
 });
+
+import {diagnosis,reviewCounts} from '../admin/tool-outcomes.mjs';
+test('one primary group per workflow, with separate access to failed runs and search by cause',()=>{
+  const source={...row,execution:{...row.execution,failed_jobs:[{id:3,reviewed:'Provider refused HTTP 403'}]}};
+  const kept={...row,output:{...row.output,retained_areas:['Yukon']}};
+  const late={...row,execution:{due_unobserved:true},reasons:['No scheduled/manual run observed for the latest due time']};
+  const limited={...row,status:'limited'};
+  const rows=[source,kept,late,limited,row];
+  assert.deepEqual(reviewCounts(rows),{inspect:1,source:1,retained:1,proof:1,delay:1});
+  assert.deepEqual(matchingOutcomes(rows,'review','403'),[source]);
+  assert.deepEqual(matchingOutcomes(rows,'reason-retained','yukon'),[kept]);
+  assert.equal(diagnosis({...source,status:'checked'}).kind,'');
+});
+
+test('reject malformed job evidence and surface named failed sources',()=>{
+  const entry={...row,execution:{...row.execution,failed_jobs:[{id:101,http_codes:['503']}]},
+    output:{...row.output,sources:[{name:'Archive',status:'failed',detail:'No readable rows'}]}};
+  const data={...report,rows:[entry]};
+  assert.match(diagnosis(validateReport(data).rows[0]).why,/Archive.*No readable rows/);
+  entry.execution.failed_jobs[0].http_codes=['private text'];
+  assert.throws(()=>validateReport(data),/job evidence/);
+});

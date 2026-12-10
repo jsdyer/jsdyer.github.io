@@ -459,9 +459,18 @@ const outcomeSchema = `CREATE TABLE IF NOT EXISTS api_outcomes (
   day TEXT NOT NULL, route TEXT NOT NULL, status INTEGER NOT NULL, code TEXT NOT NULL,
   hits INTEGER NOT NULL, first_at TEXT NOT NULL, last_at TEXT NOT NULL,
   PRIMARY KEY(day,route,status,code)) WITHOUT ROWID`;
+// Older success markers contain no counts. Keep the measured population
+// separate so no historical failure is divided by a partial success total.
+const dailySchema = `CREATE TABLE IF NOT EXISTS api_lookup_daily (
+  day TEXT NOT NULL, route TEXT NOT NULL, sample INTEGER NOT NULL,
+  status INTEGER NOT NULL, code TEXT NOT NULL, hits INTEGER NOT NULL,
+  elapsed_ms INTEGER NOT NULL, first_at TEXT NOT NULL,
+  PRIMARY KEY(day,route,sample,status,code)) WITHOUT ROWID`;
 const outcomeStart = (now,days) => dayOf(new Date(now.getTime()-(days-1)*86400000));
 function outcomeMaintenance(db,now) {
-  return [db.prepare(outcomeSchema),
+  return [db.prepare(dailySchema),
+    db.prepare('DELETE FROM api_lookup_daily WHERE day < ?').bind(outcomeStart(now,30)),
+    db.prepare(outcomeSchema),
     db.prepare('DELETE FROM api_outcomes WHERE day < ?').bind(outcomeStart(now,30))];
 }
 
@@ -472,7 +481,7 @@ const testSchema = `CREATE TABLE IF NOT EXISTS api_error_tests (
   status INTEGER NOT NULL, code TEXT NOT NULL, tested_at TEXT NOT NULL,
   recovered_at TEXT) WITHOUT ROWID`;
 
-async function recordOutcome(db,route,status,reason,now,testId=null) {
+async function recordOutcome(db,route,status,reason,now,testId=null,sample=false,elapsed=0) {
   const success=status>=200 && status<300;
   if (!monitoredRoutes.has(route)) return;
   const archiveRefusal=route==='/api/newspapers/search' && [401,403].includes(status) && reason==='loc_http_'+status;
@@ -495,7 +504,13 @@ async function recordOutcome(db,route,status,reason,now,testId=null) {
     last_at=MAX(api_outcomes.last_at,excluded.last_at)
     WHERE excluded.hits>0 OR excluded.last_at>api_outcomes.last_at`)
     .bind(dayOf(now),route,success?200:status,code,success?0:1,minute,minute);
-  await db.batch([...outcomeMaintenance(db,now),upsert]);
+  const totals=db.prepare(`INSERT INTO api_lookup_daily(day,route,sample,status,code,hits,elapsed_ms,first_at)
+    VALUES(?,?,?,?,?,1,?,?) ON CONFLICT(day,route,sample,status,code) DO UPDATE SET
+    hits=api_lookup_daily.hits+1,
+    elapsed_ms=api_lookup_daily.elapsed_ms+excluded.elapsed_ms,
+    first_at=MIN(api_lookup_daily.first_at,excluded.first_at)`)
+    .bind(dayOf(now),route,sample?1:0,success?200:status,code,Math.max(0,elapsed),minute);
+  await db.batch([...outcomeMaintenance(db,now),upsert,totals]);
 }
 
 // Exercise the production parser with an incomplete listing. The fixture
@@ -532,10 +547,15 @@ async function outcomeReport(db,url,now) {
     GROUP BY r.route,r.status,r.code,g.last_ok_at
     ORDER BY MAX(r.last_at) DESC,r.route,r.status,r.code LIMIT 251`)
     .bind(outcomeStart(now,days),dayOf(now));
-  const result=await db.batch([...outcomeMaintenance(db,now),query,db.prepare(testSchema),
-    db.prepare('SELECT origin,route,status,code,tested_at,recovered_at FROM api_error_tests ORDER BY tested_at DESC')]);
-  const rows=result[2].results;
-  return {body:{generated_at:now.toISOString(),days,tests:result[4].results,rows:rows.slice(0,250),truncated:rows.length>250}};
+  const totals=db.prepare(`SELECT day,route,sample,status,code,hits,elapsed_ms,first_at
+    FROM api_lookup_daily WHERE day BETWEEN ? AND ? ORDER BY day,route,sample,status,code LIMIT 6001`)
+    .bind(outcomeStart(now,days),dayOf(now));
+  const result=await db.batch([...outcomeMaintenance(db,now),db.prepare(testSchema),query,
+    db.prepare('SELECT origin,route,status,code,tested_at,recovered_at FROM api_error_tests ORDER BY tested_at DESC'),totals]);
+  const [failures,tests,daily]=result.slice(-3).map(x=>x.results);
+  const partial=daily.length>6000;
+  return {body:{generated_at:now.toISOString(),days,tests,rows:failures.slice(0,250),truncated:failures.length>250,
+    daily:partial?[]:daily,daily_truncated:partial}};
 }
 
 async function handle(request,env,ctx) {
@@ -618,11 +638,14 @@ async function handle(request,env,ctx) {
 
 export default {
   async fetch(request,env,ctx) {
+    const started=Date.now();
+    // A public hint for attribution only. It never affects access, quota or logging eligibility.
+    const sample=request.headers.get('X-CoolCode-Sample')==='service-check';
     const lookupPath=new URL(request.url).pathname;
     if (lookupPath===mintRoute||lookupPath===mintDetailRoute||publicCatalogues.has(lookupPath)) {
       const response=publicCatalogues.has(lookupPath)?await publicCatalogue(request,env,lookupPath):await mintSearch(request,env);
       if(ctx?.waitUntil && request.method==='POST' && request.headers.get('Origin')===ORIGIN)
-        ctx.waitUntil(recordOutcome(env.DB,lookupPath,response.status,response.status===429?'quota_wait':undefined,new Date()).catch(()=>{}));
+        ctx.waitUntil(recordOutcome(env.DB,lookupPath,response.status,response.status===429?'quota_wait':undefined,new Date(),null,sample,Date.now()-started).catch(()=>{}));
       return response;
     }
     if(request.method==='POST' && env.LOC_DIAGNOSTIC_CONFIG){
@@ -655,7 +678,7 @@ export default {
     if (ctx?.waitUntil && request.method!=='OPTIONS' && monitoredRoutes.has(route)) {
       const status=result.rawResponse?.status ?? result.status ?? 200;
       const reason=result.body?.error?.code;
-      ctx.waitUntil(recordOutcome(env.DB,route,status,reason,new Date()).catch(()=>{
+      ctx.waitUntil(recordOutcome(env.DB,route,status,reason,new Date(),null,sample,Date.now()-started).catch(()=>{
         console.warn('CoolCode API outcome storage unavailable');
       }));
     }

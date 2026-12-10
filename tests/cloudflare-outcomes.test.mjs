@@ -183,3 +183,35 @@ test('only the owner can run a retained production drill and tests survive the t
   assert.deepEqual(JSON.parse(JSON.stringify(future.body.tests)),report.tests);
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM api_outcomes').get().n,0);
 });
+
+test('measured successes, durations and sample counts exclude older markers and expire together',async t=>{
+  const {db,sql}=storage(t);
+  const at=new Date('2026-12-10T10:01:15Z');
+  const log=(status,sample,ms)=>recordOutcome(db,route,status,'source_timeout',at,null,sample,ms);
+  await log(200,false,100);
+  await log(204,false,400);
+  await log(504,true,2000);
+  await log(400,false,90);
+  await recordOutcome(db,route,502,'inspection_source_changed',at,'fixture');
+  sql.exec("UPDATE api_outcomes SET hits=17 WHERE status=504");
+  const data=(await outcomeReport(db,url('/admin/errors?days=7'),at)).body;
+  assert.equal(data.rows[0].count,17);
+  assert.equal(data.tests.length,1);
+  assert.deepEqual(data.daily.map(x=>[x.hits,x.status,x.sample,x.elapsed_ms,x.first_at]),[
+    [2,200,0,500,'2026-12-10T10:01:00.000Z'],[1,504,1,2000,'2026-12-10T10:01:00.000Z']]);
+  await outcomeReport(db,url('/admin/errors?days=30'),new Date('2027-01-09T12:00:00Z'));
+  assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM api_lookup_daily').get().n,0);
+});
+
+test('the public sample hint only selects an aggregate bucket',async t=>{
+  const {db,sql}=storage(t),pending=[];
+  for(const marker of ['service-check','private-name']){
+    const res=await worker.fetch(new Request(url('/api/podcastroute/search?q=private-example'),{
+      headers:{Origin:origin,'X-CoolCode-Sample':marker}}),{DB:db},{waitUntil:p=>pending.push(p)});
+    assert.equal(res.status,503);
+  }
+  await Promise.all(pending);
+  const rows=sql.prepare('SELECT * FROM api_lookup_daily ORDER BY sample').all();
+  assert.deepEqual(rows.map(x=>x.sample),[0,1]);
+  assert.doesNotMatch(JSON.stringify(rows),/private-example|private-name/);
+});

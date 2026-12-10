@@ -366,6 +366,46 @@ def classify(row):
     return 'checked', ['Workflow and configured published checks are available']
 
 
+# Reviewed against the linked public job, keyed to one attempt. Never carry a
+# diagnosis into a rerun. The report publishes fixed prose, never raw log text.
+REVIEWED_FAILURES = {
+    ('jsdyer/gc-domain-graveyard', 48529628291, 1): (149093353640, 'The Library and Archives Canada highlights failed the format check again. Check the response for missing entries or a changed layout.'),
+    ('jsdyer/abusepulse', 48521008209, 1): (149063431794, 'The CRTC refused the English and French report requests from GitHub (HTTP 403).'),
+    ('jsdyer/lobbytrail', 48509346865, 1): (149023300429, 'The federal lobbying registry refused both download attempts from GitHub (HTTP 403).'),
+    ('jsdyer/lawdelta', 48525233509, 1): (149078117700, 'The BC Laws document request returned HTTP 502. The collector kept the previous edition.'),
+    ('jsdyer/gridpulse', 48525233093, 1): (149078112994, 'The November 2026 NB Power file failed the minimum hourly record count. Grid Pulse kept the saved New Brunswick data.'),
+    ('jsdyer/gc-domain-graveyard', 48524511667, 1): (149075594918, 'The collector found fewer than six expected highlights on the Library and Archives Canada page. An incomplete response or a layout change could explain this.'),
+}
+
+
+def failed_job_evidence(http, repo, latest, jobs):
+    """Expose useful evidence without copying arbitrary annotations or private URLs."""
+    reviewed = REVIEWED_FAILURES.get((repo, latest['id'], latest['attempt']))
+    result = []
+    for job in jobs:
+        identifier = job.get('id')
+        if job.get('conclusion') != 'failure' or type(identifier) is not int or identifier <= 0:
+            continue
+        item = {'id': identifier}
+        if reviewed and reviewed[0] == identifier:
+            item['reviewed'] = reviewed[1]
+        # GitHub often reports only an exit code. In that case show the failed
+        # step and link, leaving the underlying cause unknown.
+        try:
+            annotations = http.request('GET', f'/repos/{repo}/check-runs/{identifier}/annotations?per_page=30')
+            if isinstance(annotations, list):
+                codes = {code for a in annotations if isinstance(a, dict) and a.get('annotation_level') == 'failure'
+                         for code in re.findall(r'\bHTTP(?: Error| status)?[ :]+([45]\d\d)\b', str(a.get('message','')), re.I)}
+                if codes:
+                    item['http_codes'] = sorted(codes)[:5]
+        except wd.SafeError:
+            pass
+        result.append(item)
+        if len(result) == 4:
+            break
+    return result
+
+
 def observe(target, tools, now, http, previous=None, fresh=False):
     repo, workflow = target['repo'], str(target['workflow'])
     row = {'repo': repo, 'workflow': workflow, 'titles': [t['title'] for t in tools],
@@ -464,6 +504,14 @@ def observe(target, tools, now, http, previous=None, fresh=False):
         if latest and latest.get('conclusion') in FAILED:
             try:
                 jobs = http.request('GET', f"/repos/{repo}/actions/runs/{latest['id']}/jobs?filter=latest&per_page=100")
+                # A later quality check can fail even after Pages deployed.
+                # Only describe the job result. Live data has independent checks.
+                for job in jobs.get('jobs', []):
+                    if (str(job.get('name', '')).lower() in ('deploy', 'deploy pages', 'deploy to github pages')
+                            and job.get('conclusion') == 'success' and type(job.get('id')) is int and job['id'] > 0):
+                        row['execution']['passed_deploy_job'] = job['id']
+                        break
+                row['execution']['failed_jobs'] = failed_job_evidence(http, repo, latest, jobs.get('jobs', []))
                 row['execution']['failed_steps'] = [str(step['name'])[:200] for job in jobs.get('jobs', [])
                     for step in (job.get('steps') or []) if step.get('conclusion')=='failure'][:10]
             except (wd.SafeError, KeyError, TypeError, ValueError):

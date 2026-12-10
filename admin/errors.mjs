@@ -1,3 +1,5 @@
+import {renderTraffic,trafficNote,validTotals} from './lookup-totals.mjs';
+import {explainLookup,groupLookups,lookupKinds,lookupState} from './lookup-diagnosis.mjs';
 import {catalogueLink} from './tool-link.mjs';
 import {privateRequest} from './stats.mjs';
 
@@ -5,8 +7,6 @@ const el = id => document.getElementById(id);
 const number = value => value.toLocaleString('en-CA');
 const validTime = value => typeof value === 'string' && Number.isFinite(Date.parse(value));
 const time = value => new Date(value).toISOString().slice(0,16).replace('T',' ') + ' UTC';
-const later = row => row.last_ok_at !== null && Date.parse(row.last_ok_at) > Date.parse(row.last_at);
-
 function node(tag, text, className) {
   const element = document.createElement(tag);
   if (text !== undefined) element.textContent = text;
@@ -32,38 +32,42 @@ export function validateErrors(data, days) {
   return data;
 }
 
-function failure(row, title) {
-  const card = node('article', undefined, 'error-row');
-  const description = node('div');
-  const heading=node('h4');
-  heading.append(title);
-  description.append(heading, node('code', row.route),
-    node('p', 'HTTP ' + row.status + ' · ' + number(row.count) + (row.count === 1 ? ' failure' : ' failures')),
-    node('code', row.code));
-  const dates = node('dl');
-  for (const [label, date] of [['First failure',row.first_at], ['Latest failure',row.last_at],
-                               ['Latest success on this route',row.last_ok_at]]) {
-    dates.append(node('dt', label), node('dd', date ? time(date) : 'None recorded in this period'));
+function routeCard(group,entry,title,catalog,records,visible) {
+  const card=node('article',undefined,'lookup-card');
+  const head=node('div',undefined,'lookup-head'),heading=node('h4');
+  if(group.route==='/api/newspapers/search'){
+    for(const [i,id] of ['headlinevault','oldnews-oddities'].entries()){
+      if(i)heading.append(' and ');
+      heading.append(catalogueLink(catalog.find(t=>t.id===id),i?'Old News Oddities':'Headline Vault'));
+    }
+  }else heading.append(catalogueLink(entry,title));
+  head.append(heading,node('strong',number(group.count)+(group.count===1?' failure':' failures')+' on this route'));
+  const ok=group.rows.map(r=>r.last_ok_at).filter(Boolean).sort((a,b)=>Date.parse(b)-Date.parse(a))[0];
+  const state=group.open?'No confirmed success after the latest failure':'Later success recorded';
+  card.append(head,node('code',group.route),node('strong',state,group.open?'signal watch':'signal quiet'),
+    node('p','Last failure '+time(group.last_at)+' · Last route success '+(ok?time(ok):'unrecorded in this period'),'muted'));
+  for(const row of visible){
+    const {kind,title,why,next}=explainLookup(row);
+    const box=node('details',undefined,'lookup-reason');
+    const summary=node('summary');
+    summary.append(node('b',number(row.count)+' × '+title),node('span',lookupKinds[kind]+' · HTTP '+row.status));
+    const state=lookupState(row);
+    if(state==='tied')summary.append(node('span','Success in the same minute. Order unknown.'));
+    if(state==='open' && group.rows.length>1)summary.append(node('span','No later success recorded'));
+    box.append(summary,node('p',why),node('p',next),node('code',row.code),
+      node('p','First '+time(row.first_at)+' · Last '+time(row.last_at),'muted'));
+    const split=trafficNote(records,row);
+    if(split)box.append(node('p',split,'muted'));
+    box.open=state!=='later' || group.rows.length===1;
+    card.append(box);
   }
-  const state = node('div');
-  const sameMinute = row.last_ok_at && Date.parse(row.last_ok_at) === Date.parse(row.last_at);
-  state.append(later(row) ? node('strong','Later success recorded','later') :
-    node('strong',sameMinute ? 'Success in the same minute. Order unknown.' : 'No later success recorded'));
-  state.append(node('p', row.code === 'refresh_in_progress' ?
-    'Another request was refreshing this area. Plane Here retries once. Check persistent waits if the same lookup still fails.' :
-    row.status === 429 ? 'Check the shared quota and retry window.' :
-    [401,403].includes(row.status) ? 'The newspaper source denied this request. Check its availability and access terms.' :
-    row.status === 504 ? 'Check how long the source takes to respond.' :
-    row.status === 502 ? 'Try the source directly. Check its response format and the CoolCode parser.' :
-    'Repeat the lookup and check the Worker and its data source.'));
-  card.append(description,dates,state);
   return card;
 }
 
 function testHistory(rows) {
   const box=el('errors-tests');
   const heading=node('h4','Recorded tests · '+number(rows.length));
-  const note=node('p','Tests stay here across all time ranges. They are excluded from visitor incident totals.');
+  const note=node('p','Tests stay here across all time ranges. They are excluded from the request failure counts.');
   const item=row=>{
     const local=row.origin==='local';
     const card=node('article',undefined,'error-row');
@@ -91,7 +95,8 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}, refre
   const show = el('errors-show'), count = el('errors-count'), list = el('errors-list');
   const entry = row => row.route==='/api/newspapers/search' ? null : catalog.find(t=>t.access==='browser' && t.id===row.route.split('/')[2]);
   const title = row => row.route==='/api/newspapers/search' ? 'Headline Vault and Old News Oddities' : entry(row)?.title || 'Worker route';
-  const tests=el('errors-tests');
+  const tests=el('errors-tests'),cause=el('errors-cause'),totals=el('errors-totals');
+  for(const [key,label] of Object.entries(lookupKinds))cause.add(new Option(label,key));
   const controls=node('details'), run=node('button','Run and record a 502 test'), result=node('p');
   result.setAttribute('role','status');
   run.type='button';
@@ -111,30 +116,56 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}, refre
       result.textContent='Could not confirm the test. Refresh the history before trying again.';
     } finally { run.disabled=false; }
   });
-  let rows = [], started = false;
+  const traffic=el('errors-traffic');
+  let rows = [], daily=[], started = false;
   function render() {
     const query = find.value.trim().toLowerCase();
-    const matches = rows.filter(row =>
-      (show.value !== 'open' || !later(row)) && (show.value !== 'limited' || row.status === 429) &&
-      [title(row),row.route,row.status,row.code].join(' ').toLowerCase().includes(query));
-    count.textContent = matches.length ? 'Showing ' + number(matches.length) + ' of ' + number(rows.length) +
-      (rows.length === 1 ? ' group' : ' groups') + ', latest failure first.' : 'No groups match these filters.';
-    list.replaceChildren(...matches.map(row => failure(row,catalogueLink(entry(row),title(row)))));
+    // Keep the full route history when filtering individual reasons. A search
+    // for an older failure must never hide a newer failure in the route status.
+    const groups=groupLookups(rows).filter(g=>show.value==='open'?g.open:show.value==='later'?!g.open:true);
+    const visible=new Map();
+    for(const g of groups){
+      const reasons=g.rows.filter(row=>{
+        const why=explainLookup(row);
+        return (show.value!=='limited'||row.status===429) && (!cause.value||cause.value===why.kind) &&
+        [title(row),row.route,'HTTP '+row.status,row.code,lookupKinds[why.kind],why.title,why.why,why.next].join(' ').toLowerCase().includes(query);
+      });
+      if(reasons.length)visible.set(g,reasons);
+    }
+    const matches=Array.from(visible.values()).flat();
+    count.textContent=matches.length?'Showing '+number(matches.reduce((sum,r)=>sum+r.count,0))+
+      ' matching failures across '+visible.size+(visible.size===1?' route':' routes')+
+      '. Routes without a confirmed later success come first. Expand any reason for the code and next step.':'No groups match these filters.';
+    list.replaceChildren(...Array.from(visible,([g,reasons])=>routeCard(g,entry(g),title(g),catalog,daily.filter(r=>r.route===g.route),reasons)));
+    for(const button of totals.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.value===show.value));
+  }
+  function breakdown() {
+    totals.replaceChildren();
+    for(const [value,label] of [['all','All recorded'],['open','No later success'],['later','Route answered later']]){
+      const set=groupLookups(rows).filter(g=>value==='all'||Boolean(g.open)===(value==='open'));
+      const button=node('button');button.type='button';button.value=value;
+      const n=set.length;
+      button.append(node('span',label),node('b',number(n)+(n===1?' route':' routes')),
+        node('small',number(set.reduce((sum,r)=>sum+r.count,0))+' failed requests'));
+      button.addEventListener('click',()=>{show.value=value;cause.value='';find.value='';render();});
+      totals.append(button);
+    }
   }
   async function load() {
     if (button.disabled || session.signal.aborted) return;
     started = true;
     button.disabled = days.disabled = true;
     status.textContent = 'Loading the private error log…';
-    rows = [];
-    filters.hidden = true;
+    rows = [];daily=[];traffic.replaceChildren();
+    filters.hidden = true;totals.replaceChildren();
     count.textContent = '';
     list.replaceChildren();
     try {
       const [payload] = await Promise.all([privateRequest('/admin/errors?days=' + days.value,session),refreshNames()]);
       const data = validateErrors(payload, Number(days.value));
       if (session.signal.aborted) return;
-      rows = data.rows;
+      rows = data.rows;daily=validTotals(data.daily)&&!data.daily_truncated?data.daily:[];
+      renderTraffic(traffic,data,title);
       testHistory(data.tests || []);
       notify(data);
       const total = rows.reduce((sum,row) => sum + row.count,0);
@@ -145,7 +176,7 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}, refre
         'No non-test Worker failures in this period. '+number(data.tests.length)+' recorded test'+(data.tests.length===1?'':'s')+' below.' : summary) + ' Checked ' + time(data.generated_at) + '.' +
         (data.truncated ? ' Only the latest groups are shown. Choose a shorter period for more detail.' : '');
       if (rows.length) {
-        filters.hidden = false;
+        filters.hidden = false;breakdown();
         render();
       }
     } catch (error) {
@@ -158,6 +189,7 @@ export function initializeErrors(session, catalog, samples, notify=()=>{}, refre
       if (!session.signal.aborted) button.disabled = days.disabled = false;
     }
   }
+  cause.addEventListener('change',render);
   find.addEventListener('input', render);
   show.addEventListener('change', render);
   button.addEventListener('click', () => { samples(true); load(); });
