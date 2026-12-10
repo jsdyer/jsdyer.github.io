@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-10T04:21:21Z",
+  "checked": "2026-12-10T09:31:42Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-10T04:21:21Z",
+      "ok": "2026-12-10T09:31:42Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-206aea139dc2737c2b",
+      "tool": "dockdiary",
+      "when": "2026-12-10T07:49:41Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Queen's Park / Bloor St W went from 0 to 20 available bikes",
+      "detail": "Dec 10 at 01:51 EST · 0 bikes, 21 return spaces. Dec 10 at 02:49 EST · 20 bikes, 1 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=195c1a917f697ab4b4fb52431e921423#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-10T09:31:42Z"
+    },
+    {
+      "id": "item-ca7dc2e96aea6b5697",
+      "tool": "buoybench",
+      "when": "2026-12-10T07:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.6 m at Halibut Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.75 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261210/WXO-DD/observations/swob-ml/marine/moored-buoys/20261210/4600146/2026-12-10-0705-4600146-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-10T09:31:42Z"
+    },
+    {
+      "id": "item-d83c9241c49259a705",
+      "tool": "flightweather",
+      "when": "2026-12-10T06:00:00Z",
+      "kind": "Airport observations",
+      "title": "Vancouver and Halifax were 14°C apart",
+      "detail": "At the same observation time, CYVR reported 11°C and CYHZ reported -3°C. These are airport temperatures.",
+      "url": "/flightweather/?airport=CYVR#workspace",
+      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261210_0600",
+      "publisher": "NOAA Aviation Weather Center",
+      "weight": 2,
+      "first": "2026-12-10T03:32:00Z"
+    },
     {
       "id": "item-dba772ba0bad29528a",
       "tool": "dockdiary",
@@ -95,19 +134,6 @@
       "source": "https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477",
       "publisher": "Alberta 511 via Esri Canada",
       "weight": 3,
-      "first": "2026-12-10T03:32:00Z"
-    },
-    {
-      "id": "item-d83c9241c49259a705",
-      "tool": "flightweather",
-      "when": "2026-12-10T02:00:00Z",
-      "kind": "Airport observations",
-      "title": "Vancouver and Halifax were 13°C apart",
-      "detail": "At the same observation time, CYVR reported 11°C and CYHZ reported -2°C. These are airport temperatures.",
-      "url": "/flightweather/?airport=CYVR#workspace",
-      "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261210_0200",
-      "publisher": "NOAA Aviation Weather Center",
-      "weight": 2,
       "first": "2026-12-10T03:32:00Z"
     },
     {
@@ -1203,6 +1229,19 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
+      "id": "item-2df1956f381a4907ac",
+      "tool": "dockdiary",
+      "when": "2026-12-03T04:27:53Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Métro / REM Édouard-Montpetit (Vincent-d'Indy) went from 0 to 20 available bikes",
+      "detail": "Dec 02 at 22:27 EST · 0 bikes, 23 return spaces. Dec 02 at 23:27 EST · 20 bikes, 3 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=821d333fb3260ad80f971658114fee04#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-10T09:31:42Z"
+    },
+    {
       "id": "item-7fd5ad3f1a9086cca9",
       "tool": "roadpulse",
       "when": "2026-12-03T02:24:21Z",
@@ -1239,19 +1278,6 @@
       "source": "https://aviationweather.gov/api/data/metar?ids=CYVR,CYHZ&format=json&date=20261203_0200",
       "publisher": "NOAA Aviation Weather Center",
       "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-3a2b9e3204bfc587ac",
-      "tool": "dockdiary",
-      "when": "2026-12-03T00:55:02Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · St. George St / Willcocks St went from 21 to 0 available bikes",
-      "detail": "Dec 02 at 18:57 EST · 21 bikes, 10 return spaces. Dec 02 at 19:55 EST · 0 bikes, 31 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=c53d12128be1f1022c4b78518cca7675#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
       "first": "2026-12-04T21:33:23Z"
     },
     {
@@ -3584,6 +3610,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-10",
+      "title": "Toward the Galactic Center with Roman",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
+      "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg?w=1050&fit=clip"
+    },
+    {
       "date": "2026-12-09",
       "title": "Gaia Discovers Thousands of Potential Exoplanets",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-9-gaia-discovers-thousands-of-potential-exoplanets/",
@@ -3686,14 +3720,6 @@
       "credit": "Marcella Pace",
       "video": false,
       "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/Plenilunio1_2048r.jpg?w=1050&fit=clip"
-    },
-    {
-      "date": "2026-11-26",
-      "title": "Eye in the Sky: The Milky Way over Lençóis",
-      "page": "https://science.nasa.gov/image-article/apod-2026-november-26-eye-in-the-sky-the-milky-way-over-lencois/",
-      "credit": "Ignacio Fernández",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/Milky_Way_Lencois.jpg?w=1050&fit=clip"
     }
   ]
 }
