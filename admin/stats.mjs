@@ -1,4 +1,5 @@
 import {catalogueLink} from './tool-link.mjs';
+import {countCheck} from './count-check.mjs';
 import {ownerFetch} from './session.mjs';
 import { dailyTraffic, genreUsage, repoFromSource, gitTraffic } from "./interest.mjs";
 import { publicIssues } from "./public-issues.mjs";
@@ -288,7 +289,7 @@ function renderTraffic(target, metrics, tools, pageState) {
     subject: tools.get(id)?.genre || "Other or unlisted",
   })).sort((a, b) => b.views - a.views || a.title.localeCompare(b.title));
   const total = rows.reduce((sum, row) => sum + row.views, 0);
-  target.append(el("p", `${number.format(total + site)} recorded pageviews in all. The homepage and public information pages contributed ${number.format(site)} combined.`));
+  target.append(el("p", `${number.format(total + site)} recorded pageviews in this period. The homepage and public information pages contributed ${number.format(site)} combined.`));
   target.append(el("p", `${number.format(total)} tool pageviews across ${number.format(rows.filter(r => r.views > 0).length)} tools with activity. A zero means this collector received no pageview for that tool during the time covered.`));
   renderSitePages(target, metrics, site, pageState);
   const search = el("input");
@@ -614,6 +615,8 @@ export function initializeStats(catalog, session, initialMetrics, unlisted = [],
       tools.clear();
       for (const tool of [...unlisted, ...catalog.filter(t => t.access === "browser")]) tools.set(tool.id, tool);
       const traffic = section(results, "Pageviews");
+      countCheck(traffic, metrics);
+      traffic.append(el("h4", "Selected reporting period"));
       showWindow(traffic, metrics, () => {
         period.value = "1";
         selectPeriod();

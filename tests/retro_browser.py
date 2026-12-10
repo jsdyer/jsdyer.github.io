@@ -1,5 +1,45 @@
 """Check the weekly rollover, preview map and the explicit Classic entry link."""
+from pathlib import Path
+from playwright.sync_api import expect
+
+
+def check_counter(browser):
+    # Exercise the production origin guard without reporting a visit or going online.
+    root = Path(__file__).resolve().parents[1] / "dist"
+    page = browser.new_page()
+    reads = []
+    def serve(route):
+        url = route.request.url
+        if url == "https://coolcode-preview-counter.jeffdyer.workers.dev/total":
+            reads.append(url)
+            assert route.request.method == "GET" and "referer" not in route.request.headers
+            route.fulfill(status=200 if len(reads) == 1 else 503,
+                          headers={"Access-Control-Allow-Origin":"https://coolcode.ca"},
+                          json={"first":"2026-11-19","last":"2026-12-10","views":8123})
+        elif url == "https://coolcode.ca/":
+            route.fulfill(path=root / "index.html")
+        elif (url.startswith("https://coolcode.ca/assets/retro.") and url.endswith(".js")
+              or url == "https://coolcode.ca/assets/page-count.mjs"):
+            route.fulfill(path=root / "assets" / url.split("?")[0].split("/")[-1],
+                          content_type="text/javascript")
+        else:
+            route.fulfill(status=204,body="")
+    try:
+        page.route("**/*",serve)
+        page.goto("https://coolcode.ca/")
+        for selector in ("#counter","#mini-counter"):
+            expect(page.locator(selector)).to_have_text("008123")
+        assert len(reads) == 1
+        page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+        expect(page.locator("#count-note")).to_contain_text("unavailable")
+        for selector in ("#counter","#mini-counter"):
+            expect(page.locator(selector)).to_have_text("—")
+    finally:
+        page.close()
+
+
 def check_retro(browser, base):
+    check_counter(browser)
     page = browser.new_page(viewport={"width": 375, "height": 800})
     try:
         page.add_init_script("Date.now = () => Date.parse('2026-12-06T23:59:59Z')")
@@ -16,7 +56,7 @@ def check_retro(browser, base):
         total = page.locator("#weekly-sites").evaluate("el => JSON.parse(el.textContent).length")
         assert len({move(i) for i in range(total)}) == total
         assert move(total) == first
-        assert page.locator("#counter").inner_text().isdigit()
+        assert page.locator("#counter").inner_text() == "—"
         page.goto(base + first)
         assert page.locator('#' + first.split('#')[1]).count() == 1
         page.goto(base + "/site-map/")

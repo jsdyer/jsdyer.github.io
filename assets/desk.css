@@ -18,3 +18,8 @@
 #discover-random{font-weight:650}
 
 #discover .lineups{gap:.25rem 1rem}
+
+#counter-check{border:1px solid currentColor;border-radius:.6rem;padding:1rem;margin:1rem 0;overflow-wrap:anywhere}
+#counter-check h4{margin:0 0 .5rem}
+#counter-check small{display:block;margin-top:.35rem}
+#counter-check [role=alert]{display:block;margin-top:.5rem;border-left:4px solid;padding:.5rem}

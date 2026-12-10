@@ -13,6 +13,9 @@ def metrics_fixture(url):
                          {"tool": "site", "views": 6}], "openReports": 0,
                "sitePages": [{"id": sha256(path.encode()).hexdigest()[:16], "views": n}
                              for path, n in [("/", 3), ("/field-notes/checking-langley-permits/", 2)]],
+               "totalViews": 10,
+               "lifetime": {"views":30,"tools":18,"site":12,"first":"2026-10-01","last":"2026-11-19",
+                            "outside":None if "hours" in query else 20,"requestedAt":"2026-11-19T13:15:00Z"},
                "experiments": [lineup], "cards": [dict(lineup, tool="nightfinder")]}
     if "hours" in query:
         hours = int(query["hours"][0])

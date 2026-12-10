@@ -2745,6 +2745,13 @@ async function stats(db,url,now) {
   const run=sql=>db.prepare(sql).bind(start,end);
   const slotMinutes=range.hours<=2 ? 5 : range.hours<=12 ? 15 : 60;
   const maintenance=rolling ? recentMaintenance(db,end) : [];
+  // Same lifetime population as the public /total. Keep unnamed site pages,
+  // retired tools and older daily records. Never add the minute copy to it.
+  const outside=rolling ? "NULL" : "COALESCE(SUM(CASE WHEN day BETWEEN ? AND ? THEN 0 ELSE total END),0)";
+  const lifetime=db.prepare("SELECT MIN(day) first, MAX(day) last, COALESCE(SUM(total),0) views, "+
+    "COALESCE(SUM(CASE WHEN tool='site' THEN total ELSE 0 END),0) site, "+
+    "COALESCE(SUM(CASE WHEN tool<>'site' THEN total ELSE 0 END),0) tools, "+
+    outside+" outside FROM counts WHERE type='pageview'");
   const results=await db.batch([
     ...maintenance,
     run("SELECT tool,SUM(total) views FROM "+source+" AND type='pageview' GROUP BY tool ORDER BY views DESC,tool"),
@@ -2755,12 +2762,14 @@ async function stats(db,url,now) {
     run("SELECT experiment id,SUM(total) views FROM "+source+" AND tool='site' AND type='pageview' AND experiment<>'' GROUP BY experiment ORDER BY views DESC,experiment"),
     db.prepare("SELECT COUNT(*) count FROM reports WHERE status='open'"),
     db.prepare(rolling ? "SELECT MIN(first_minute) first FROM count_coverage" : "SELECT MIN(day) first FROM counts"),
+    rolling ? lifetime : lifetime.bind(start,end),
   ]);
-  const [tools,trend,experiments,cards,sitePages,reportCount,coverage]=results.slice(maintenance.length);
+  const [tools,trend,experiments,cards,sitePages,reportCount,coverage,all]=results.slice(maintenance.length);
   const first=coverage.results[0].first;
   const available_from=rolling && first!==null ? new Date(first*minuteMs).toISOString() : first;
   const series=rolling ? hourlySeries(trend.results,slotMinutes) : {daily:trend.results};
   return {body:{...range,available_from,totalViews:tools.results.reduce((n,row)=>n+row.views,0),openReports:reportCount.results[0].count,tools:tools.results,
+    lifetime:{...all.results[0],requestedAt:now.toISOString()},
     ...series,sitePages:sitePages.results,experiments:experiments.results,cards:cards.results}};
 }
 

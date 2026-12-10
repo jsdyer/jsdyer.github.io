@@ -19,14 +19,27 @@
 
   // Reading the cached total is independent of the optional page view counter.
   if (location.origin !== 'https://coolcode.ca') return;
-  fetch('https://coolcode-preview-counter.jeffdyer.workers.dev/total',{
-    credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'
-  }).then(r => r.ok ? r.json() : null).then(row => {
-    if (!Number.isSafeInteger(row?.views) || row.views < 0) return;
-    const range = [row.first,row.last].map(d=>format.format(new Date(d+'T00:00:00Z'))).join(' – ');
-    $('counter').textContent = String(row.views).padStart(6,'0');
-    $('mini-counter').textContent = $('counter').textContent;
-    $('counter').setAttribute('aria-label',row.views.toLocaleString('en-CA')+' recorded page views');
-    $('count-note').textContent = 'Recorded page views · '+range+' UTC · Cached up to 15 minutes';
-  }).catch(()=>{ /* The dated snapshot remains visible when offline. */ });
+  let pending = false;
+  async function refreshCounter() {
+    if (pending || document.hidden) return;
+    pending = true;
+    try {
+      const {publicCount} = await import('/assets/page-count.mjs');
+      const row = await publicCount();
+      const range = [row.first,row.last].map(d=>format.format(new Date(d+'T00:00:00Z'))).join(' – ');
+      $('counter').textContent = String(row.views).padStart(6,'0');
+      $('counter').setAttribute('aria-label',row.views.toLocaleString('en-CA')+' all-time recorded page views');
+      $('count-note').textContent = 'All recorded page views · '+range+' UTC. Read '+row.readAt.slice(0,16).replace('T',' ')+' UTC. The total can be cached for 15 minutes.';
+    } catch {
+      $('counter').textContent = '—';
+      $('counter').setAttribute('aria-label','All-time page views unavailable');
+      $('count-note').textContent = 'All-time page views unavailable. The counter will try again.';
+    } finally {
+      $('mini-counter').textContent = $('counter').textContent;
+      pending = false;
+    }
+  }
+  refreshCounter();
+  document.addEventListener('visibilitychange', refreshCounter);
+  setInterval(refreshCounter, 900000);
 })();

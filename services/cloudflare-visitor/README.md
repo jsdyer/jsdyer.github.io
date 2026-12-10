@@ -136,6 +136,13 @@ unavailable alongside successful answers. Check both direct and relay modes.
 
 ## Traffic periods
 
+The owner report includes `lifetime` alongside the selected period. The daily
+pageview sum matches the public counter definition. Site and tool subtotals
+include historical and unnamed rows. For day ranges, `outside` is an independent
+sum of the other dates. For rolling windows it is null because minute coverage
+is shorter and omits the current minute. The two storage tables represent the
+same loads at different resolutions. See [the counter check](../preview-counter/README.md).
+
 Owner-only GET `/admin/stats` accepts one of `days` (whole numbers 1–365, default 7), `months=3` or `hours` (whole numbers 1–48). Daily ranges include today in UTC. The three-month start is three calendar months before tomorrow, clamped to a valid date. Daily totals keep their existing schema and history.
 
 Rolling windows cover completed UTC minutes, from the inclusive `from` timestamp up to the exclusive `through` timestamp. The `hourly` trend uses 60-minute slots starting at `from`. Short reports also return `intervals` on the same time origin, with `slotMinutes` of 5 for 1–2 hours and 15 for 3–12 hours. `available_from` gives the first observed date or minute for the selected resolution, or null before counts exist. A late start means partial coverage. Never apportion earlier daily counts across hours.

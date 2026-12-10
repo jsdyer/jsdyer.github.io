@@ -85,6 +85,12 @@ def check_admin_traffic(browser, url):
                 payload = {"reports": []}
             route.fulfill(json=payload, headers=headers)
 
+        public_headers = {"Access-Control-Allow-Origin": "*"}
+        def counter(route):
+            assert route.request.method == "GET"
+            assert not {"authorization","referer","cookie"}.intersection(route.request.headers)
+            route.fulfill(headers=public_headers, json={"first":"2026-10-01","last":"2026-11-19","views":28})
+        page.route("https://coolcode-preview-counter.jeffdyer.workers.dev/total", counter)
         page.route("https://collector.test/**", collector)
         from admin_errors_browser import exercise_errors, mock_samples, mock_errors
         sample_requests = []
@@ -106,7 +112,6 @@ def check_admin_traffic(browser, url):
         page.get_by_text("Private reports loaded.").wait_for(state="attached")
         exercise_errors(page, calls, sample_requests)
         # Monitor requests are public. Only the normal owner routes receive a key.
-        public_headers = {"Access-Control-Allow-Origin": "*"}
         def public_probe(route):
             assert "authorization" not in route.request.headers
             route.fulfill(status=503, headers=public_headers, body="unavailable")
@@ -237,7 +242,10 @@ def check_admin_traffic(browser, url):
         assert tab.evaluate("!window.opener && !document.referrer")
         tab.close()
         assert page.get_by_label("Find a tool").input_value() == "nightfinder"
-        assert page.get_by_text("10 recorded pageviews in all.", exact=False).is_visible()
+        assert page.get_by_text("10 recorded pageviews in this period.", exact=False).is_visible()
+        comparison = page.locator("#counter-check")
+        expect(comparison).to_contain_text("18 tool views + 12 site page views = 30")
+        expect(comparison).to_contain_text("2 lower than the lifetime report")
         site = page.locator(".site-traffic")
         summary = site.locator("summary")
         expect(summary).to_contain_text("Homepage 3 · The Feed 0 · Field Notes 2 · Page unknown 1")

@@ -20,10 +20,20 @@ the JSON and CORS header after deploying. Publishing GitHub Pages alone does
 not update the Worker.
 
 The production homepage reads this aggregate without credentials or a
-referrer. Reading the total is separate from reporting a page view. If unavailable, the page retains the
-dated snapshot from completed UTC days through 2 December 2026. To refresh the
-fallback, sum the same counts for complete days and update both displayed
-numbers, the accessible label and the coverage dates in templates/home-v2.html.
+referrer using `assets/page-count.mjs`. Both counters share the response.
+The page checks again after 15 minutes and on returning to a visible tab.
+Failures show an unavailable message and a dash. No saved number is substituted.
+The displayed read time is when the response arrived. The underlying count can be cached.
+
+In Admin → Stats & reports → Pageviews, the lifetime comparison reads the
+same public endpoint. The private side independently sums all daily pageviews
+and partitions them between site and tool records in the same D1 batch as the
+selected window. Changing the window or filtering the tool list never limits
+the lifetime sum. A public snapshot can be behind or ahead of the report if
+they were read at different times. If a gap persists, refresh both, check the
+first and last UTC dates, verify both bindings point at coolcode-reports and
+compare the fixed SQL above with the private lifetime query. Never adjust a
+count just to make the displays agree.
 
 ## Homepage change on December 6, 2026
 

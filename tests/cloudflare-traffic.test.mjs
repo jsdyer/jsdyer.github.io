@@ -44,6 +44,11 @@ test('rolling counts include complete minutes, preserve daily counts and separat
   assert.equal(day.through,'2026-12-04T10:37:00.000Z');
   assert.equal(day.available_from,'2026-12-02T10:36:00.000Z');
   assert.equal(day.totalViews,4);
+  assert.deepEqual(day.lifetime,{first:'2026-12-02',last:'2026-12-04',views:8,
+    site:7,tools:1,outside:null,requestedAt:'2026-12-04T10:37:49.000Z'});
+  const today=await read('?days=1');
+  assert.equal(today.lifetime.outside,4);
+  assert.equal(today.totalViews+today.lifetime.outside,day.lifetime.views);
   assert.equal(day.openReports,1);
   assert.deepEqual(day.tools.map(row=>[row.tool,row.views]),[['site',3],['atip',1]]);
   assert.deepEqual(day.hourly.map(row=>[row.slot,row.views]),[[0,1],[23,3]]);
@@ -63,6 +68,8 @@ test('rolling windows never backfill historical totals or lose the first coverag
   const empty=await read('?hours=24');
   assert.equal(empty.available_from,null);
   assert.equal(empty.totalViews,0);
+  assert.equal(empty.lifetime.views,400);
+  assert.equal(empty.lifetime.first,'2026-12-03');
   await add('2026-12-04T09:45:32Z');
   await add('2026-12-04T09:43:00Z');
   const partial=await read('?hours=48');
@@ -70,6 +77,8 @@ test('rolling windows never backfill historical totals or lose the first coverag
   assert.equal(partial.totalViews,2);
   const historical=await read('?months=3');
   assert.equal(historical.totalViews,402);
+  assert.equal(historical.lifetime.views,402);
+  assert.equal(historical.lifetime.tools+historical.lifetime.site,402);
   assert.equal(historical.available_from,'2026-12-03');
   assert.equal(historical.from,'2026-09-05');
   assert.equal(historical.days,91);
