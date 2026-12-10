@@ -183,7 +183,7 @@
   "borderpulse": {
     "date": "2026-12-04",
     "path": "scripts/build.py",
-    "through": "482be76bab0ec569554147d3daf0aa5fe0aa997d",
+    "through": "dc3b4ced9e794e532c43da2951f83db9d0f366d6",
     "url": "https://github.com/jsdyer/borderpulse/commit/93fbf83d04951fb1dfceaa086ec470377e97ad0a"
   },
   "bridgeledger": {
@@ -434,8 +434,8 @@
   },
   "datadrawer": {
     "date": "2026-12-10",
-    "path": "scripts/drawers/crawl.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/ae53037538ade397bb9d2e22f12277c755b07af8"
+    "path": "scripts/drawers/historical.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/a84dbdb1c2157f8fd5e9d25b610ec71a85020342"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -1827,6 +1827,7 @@
   "takedown-watcher": {
     "date": "2026-12-04",
     "path": "scripts/build.py",
+    "through": "4a6d9a904a7273e5924e67ef1eb1ea3ccbd1628b",
     "url": "https://github.com/jsdyer/takedown-watcher/commit/36ef58bc7b6dad70e4e9bd369c29c3ca8c241d23"
   },
   "tape-index": {
@@ -1935,7 +1936,7 @@
   "translink": {
     "date": "2026-11-26",
     "path": "web/index.html",
-    "through": "9b78907d2a08757b89e818c56d94c39cc0e90dd5",
+    "through": "d3246e5e2a5a585e693a8c32992ce3568f224ee9",
     "url": "https://github.com/jsdyer/translink/commit/0595b009ef0505e3c5544ec9ea8c3ca40fe995b7"
   },
   "trawldeck": {

@@ -1,84 +1,123 @@
 {
-  "checked": "2026-12-10T15:30:20Z",
+  "checked": "2026-12-10T21:29:35Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-10T15:30:20Z",
+      "ok": "2026-12-10T21:29:35Z",
       "failed": false
     }
   },
   "items": [
     {
+      "id": "item-ee18389c60ec82b2c9",
+      "tool": "borderpulse",
+      "when": "2026-12-10T20:40:00Z",
+      "kind": "Border wait reported",
+      "title": "Pacific Highway reported a 40-minute traveller wait",
+      "detail": "At 2026-12-10 13:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 103 saved numeric reports for 2026-12-10 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=pacific-highway&day=2026-12-10#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 2,
+      "first": "2026-12-10T21:29:35Z"
+    },
+    {
+      "id": "item-c1bb5f5ab3fba29231",
+      "tool": "bidwindow",
+      "when": "2026-12-10T17:24:44Z",
+      "kind": "Deadline changes observed",
+      "title": "CanadaBuys shows 26 changed deadlines",
+      "detail": "Compared with the 2026-12-09 file, 26 moved later. “Communications Equipment – Hardware and Abrasives – UNSPSC 31160000” moved from 2026-12-15 14:00 to 2027-01-12 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-286-11127230#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W847L-270179",
+      "publisher": "CanadaBuys",
+      "weight": 3,
+      "first": "2026-12-10T21:29:35Z"
+    },
+    {
+      "id": "item-206aea139dc2737c2b",
+      "tool": "dockdiary",
+      "when": "2026-12-10T16:47:36Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Church St / Wood St went from 0 to 21 available bikes",
+      "detail": "Dec 10 at 10:53 EST · 0 bikes, 26 return spaces. Dec 10 at 11:47 EST · 21 bikes, 5 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=524590c5d3e31674dbdbda29cf6a13c6#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-10T09:31:42Z"
+    },
+    {
       "id": "item-80edd10b4252b592c6",
       "tool": "dockdiary",
-      "when": "2026-12-10T13:50:51Z",
+      "when": "2026-12-10T16:33:06Z",
       "kind": "Bike-share availability",
-      "title": "Montréal, QC · McTavish / Sherbrooke went from 0 to 21 available bikes",
-      "detail": "Dec 10 at 07:31 EST · 0 bikes, 53 return spaces. Dec 10 at 08:50 EST · 21 bikes, 32 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=4dfba1c78f4c98769c58749cb8f10472#station-name",
+      "title": "Montréal, QC · de la Commune / McGill went from 0 to 32 available return spaces",
+      "detail": "Dec 10 at 10:50 EST · 54 bikes, 0 return spaces. Dec 10 at 11:33 EST · 22 bikes, 32 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=189bb3895ea960f86f4f883b9c3778f4#station-name",
       "source": "https://api.citybik.es/v2/networks/bixi-montreal",
       "publisher": "CityBikes · current network feed",
       "weight": 3,
@@ -109,19 +148,6 @@
       "publisher": "NOAA Aviation Weather Center",
       "weight": 4,
       "first": "2026-12-10T03:32:00Z"
-    },
-    {
-      "id": "item-206aea139dc2737c2b",
-      "tool": "dockdiary",
-      "when": "2026-12-10T07:49:41Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Queen's Park / Bloor St W went from 0 to 20 available bikes",
-      "detail": "Dec 10 at 01:51 EST · 0 bikes, 21 return spaces. Dec 10 at 02:49 EST · 20 bikes, 1 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=195c1a917f697ab4b4fb52431e921423#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-10T09:31:42Z"
     },
     {
       "id": "item-ca7dc2e96aea6b5697",
@@ -291,6 +317,19 @@
       "publisher": "Bank of Canada",
       "weight": 4,
       "first": "2026-12-10T15:30:20Z"
+    },
+    {
+      "id": "item-890da11eb5717da5eb",
+      "tool": "bidwindow",
+      "when": "2026-12-09",
+      "kind": "Tender published",
+      "title": "Transoceanic Submarine Telecommunications Cable Market Study",
+      "detail": "Department of Industry (ISED) listed this opportunity among 28 notices in the open file with this publication date. The file gives a closing time of 2026-12-24 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-564-22858141#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=ISED218537",
+      "publisher": "CanadaBuys",
+      "weight": 3,
+      "first": "2026-12-10T21:29:35Z"
     },
     {
       "id": "item-5e049ca8690c49010d",
@@ -1403,7 +1442,7 @@
       "when": "2026-12-03",
       "kind": "Tender published",
       "title": "EZ897-270508 - Geotechnical Support Services for Faro Mine Remediation Project",
-      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 40 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
+      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 41 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=WS5809709460-Doc6010938681#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5809709460",
       "publisher": "CanadaBuys",
@@ -1754,7 +1793,7 @@
       "when": "2026-12-01",
       "kind": "Tender published",
       "title": "Wattmeter",
-      "detail": "Royal Canadian Mounted Police (RCMP) listed this opportunity among 44 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
+      "detail": "Royal Canadian Mounted Police (RCMP) listed this opportunity among 43 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-633-6841762#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=202703049%2FA",
       "publisher": "CanadaBuys",
@@ -2573,7 +2612,7 @@
       "when": "2026-11-25",
       "kind": "Tender published",
       "title": "LMT Tools",
-      "detail": "Department of National Defence (DND) listed this opportunity among 36 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 34 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-86-12576233#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8485-279721",
       "publisher": "CanadaBuys",
@@ -2716,7 +2755,7 @@
       "when": "2026-11-24",
       "kind": "Tender published",
       "title": "Enclosed trailer for Fogo Bay satellite office",
-      "detail": "Department of Fisheries and Oceans (DFO) listed this opportunity among 22 notices in the open file with this publication date. The file gives a closing time of 2026-12-10 14:00 UTC−05:00.",
+      "detail": "Department of Fisheries and Oceans (DFO) listed this opportunity among 18 notices in the open file with this publication date. The file gives a closing time of 2026-12-10 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-801-37451460#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=30008544",
       "publisher": "CanadaBuys",
@@ -3197,7 +3236,7 @@
       "when": "2026-11-18",
       "kind": "Tender published",
       "title": "Table Top Folder Inserters",
-      "detail": "Canada Revenue Agency (CRA) listed this opportunity among 16 notices in the open file with this publication date. The file gives a closing time of 2027-01-05 14:00 UTC−05:00.",
+      "detail": "Canada Revenue Agency (CRA) listed this opportunity among 15 notices in the open file with this publication date. The file gives a closing time of 2027-01-05 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-228-96192749#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=1000549828",
       "publisher": "CanadaBuys",
@@ -3288,7 +3327,7 @@
       "when": "2026-11-17",
       "kind": "Tender published",
       "title": "CNC Lathe",
-      "detail": "Department of National Defence (DND) listed this opportunity among 18 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 16 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-175-54732496#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W6399-27-SS30",
       "publisher": "CanadaBuys",
@@ -3626,7 +3665,7 @@
       "when": "2026-11-12",
       "kind": "Tender published",
       "title": "Phone Booth - Furniture",
-      "detail": "Statistics Canada (StatCan) listed this opportunity among 16 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
+      "detail": "Statistics Canada (StatCan) listed this opportunity among 15 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-55-30050482#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=J100482",
       "publisher": "CanadaBuys",
@@ -3667,7 +3706,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-december-10-toward-the-galactic-center-with-roman/",
       "credit": "Image: NASA, STScI, Caltech/IPAC; Image Processing: Alyssa Pagan (STScI), Joseph DePasquale (STScI), Robert Hurt (Caltech/IPAC), Dario Fadda (STScI), Maxime Rizzo (NASA-GSFC)",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/STScI-01M91239P2E7R443PXVB8R7Y3H.jpg"
     },
     {
       "date": "2026-12-09",
@@ -3683,7 +3722,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-december-8-carina-nebula-complex-from-roman-space-telescope/",
       "credit": "NASA, STScI, Caltech/IPAC; Processing: J. DePasquale (STScI), A. Pagan (STScI), R. Hurt (Caltech/IPAC), D. Fadda (STScI), M. Rizzo (NASA-GSFC)",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Carina_Roman_2000.jpg"
     },
     {
       "date": "2026-12-07",
@@ -3691,7 +3730,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-december-7-deep-andromeda/",
       "credit": "Kay Ogetay",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/M31Deep_Kayali_1824.jpg"
     },
     {
       "date": "2026-12-06",
@@ -3707,7 +3746,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-december-5-messengers-first-day/",
       "credit": "NASA/JHU APL/CIW",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg"
     },
     {
       "date": "2026-12-04",
@@ -3715,7 +3754,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
       "credit": "ESA/BepiColombo/MTM License: CC BY-SA 3.0 IGO",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg"
     },
     {
       "date": "2026-12-03",
@@ -3723,7 +3762,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-december-3-the-dragons-egg/",
       "credit": "Anirudh Shastry",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/dragon_egg.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/dragon_egg.jpg"
     },
     {
       "date": "2026-12-02",
@@ -3731,7 +3770,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-december-2-the-curious-case-of-abell-35/",
       "credit": "Aldo Zanetti",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/Abell35.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Abell35.jpg"
     },
     {
       "date": "2026-12-01",
@@ -3739,7 +3778,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
       "credit": "ESA, Hera mission",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/december/DimorphosDidymos_Hera_960.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/DimorphosDidymos_Hera_960.jpg"
     },
     {
       "date": "2026-11-30",
@@ -3747,7 +3786,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-november-30-supermoon-before-star-cluster/",
       "credit": "Zubuyer Kaolin",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/BeaverMoon_Keolin_3200.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/november/BeaverMoon_Keolin_3200.jpg"
     },
     {
       "date": "2026-11-29",
@@ -3755,7 +3794,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-november-29-barnard-68-dark-molecular-cloud/",
       "credit": "FORS Team, 8.2-meter VLT Antu, ESO",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/barnard68v2_vlt_4000.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/november/barnard68v2_vlt_4000.jpg"
     },
     {
       "date": "2026-11-28",
@@ -3763,7 +3802,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-november-28-apollo-17-vip-site-anaglyph/",
       "credit": "Gene Cernan, Apollo 17, NASA; Anaglyph by Erik van Meijgaarden",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/a17anaglyph_vanMeijgaarden_f.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/november/a17anaglyph_vanMeijgaarden_f.jpg"
     },
     {
       "date": "2026-11-27",
@@ -3771,7 +3810,7 @@
       "page": "https://science.nasa.gov/image-article/apod-2026-november-27-the-moon-watchers/",
       "credit": "Marcella Pace",
       "video": false,
-      "photo": "https://assets.science.nasa.gov/dynamicimage/assets/science/cds/apod/apod/2026/november/Plenilunio1_2048r.jpg?w=1050&fit=clip"
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/november/Plenilunio1_2048r.jpg"
     }
   ]
 }
