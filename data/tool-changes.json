@@ -433,9 +433,9 @@
     "url": "https://github.com/jsdyer/crtcfile/commit/bf64283b5bcf5737aba5c722f4471dbcdb48255e"
   },
   "datadrawer": {
-    "date": "2026-12-09",
-    "path": "web/wall.mjs",
-    "url": "https://github.com/jsdyer/datadrawer/commit/768c79f545dd28d0061cafa4682682cc266c506a"
+    "date": "2026-12-10",
+    "path": "scripts/drawers/crawl.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/ae53037538ade397bb9d2e22f12277c755b07af8"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -777,7 +777,7 @@
   "gridpulse": {
     "date": "2026-12-07",
     "path": "web/app.mjs",
-    "through": "55443c0130116bdc2a899b509045acc2a15effee",
+    "through": "a4b8f323bb9d828f77269a5299f90d1febdaccca",
     "url": "https://github.com/jsdyer/gridpulse/commit/ecf5f0fd7ca9bf3f52768349529b1240039a4cea"
   },
   "gridreceipt": {
@@ -832,9 +832,9 @@
     "url": "https://github.com/jsdyer/hiddenwater/commit/58f97e4e9a60326a633e14dfe4e434f5d0dfe121"
   },
   "highwayframe": {
-    "date": "2026-12-07",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/highwayframe/commit/cb37f749180b5a43567ed477d51e09b3f5e399e3"
+    "date": "2026-12-10",
+    "path": "scripts/refresh.py",
+    "url": "https://github.com/jsdyer/highwayframe/commit/f77fa4aba53415e4db953d3fdcbeddc53bf51f33"
   },
   "holidayclock": {
     "date": "2026-12-06",
@@ -1262,7 +1262,7 @@
   "parkready": {
     "date": "2026-12-02",
     "path": "scripts/alberta.py",
-    "through": "f964b3412d68e6b44fcea493da5907fe35e26b5b",
+    "through": "61d86f97a3fb422851bd55d5ee85cd4104ff1f02",
     "url": "https://github.com/jsdyer/parkready/commit/20ef51068c504d43dbca3b673987659790d67b18"
   },
   "parkvisits": {
@@ -1946,6 +1946,7 @@
   "tripbrief": {
     "date": "2026-12-06",
     "path": "scripts/entry_pages.py",
+    "through": "1f036311fb13aa9a19e6266e0c0f1ca52ff0e465",
     "url": "https://github.com/jsdyer/tripbrief/commit/aaec13633db3df5abdf8e08a70a96eb52e7da309"
   },
   "tuitiontrail": {
@@ -1986,6 +1987,7 @@
   "warningreplay": {
     "date": "2026-12-08",
     "path": "web/app.mjs",
+    "through": "a4bba11bbee52936f7de48f82ae44df56a07061d",
     "url": "https://github.com/jsdyer/warningreplay/commit/1b936aa1afa9eeec729afb04bdb865cedc4cddc6"
   },
   "waternotice": {
