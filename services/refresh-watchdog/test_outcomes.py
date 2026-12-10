@@ -25,6 +25,68 @@ class HTTP:
         return {'state':'active'}
 
 class OutcomeTests(unittest.TestCase):
+    def test_mlab_skipped_record_keeps_actual_sample_and_due_check(self):
+        target=dict(TARGET, repo='jsdyer/lastmilepercentile', workflow='nightly.yml')
+        class Sample(HTTP):
+            earlier='2026-11-24T11:22:00Z'
+            result='success'
+            def request(self,method,path,**kwargs):
+                if '/jobs?' in path:
+                    return {'jobs':[dict(name='query',conclusion='success'),
+                                    dict(name='record',conclusion='skipped' if '/42/' in path else self.result)]}
+                value=super().request(method,path,**kwargs)
+                if '/runs?' in path:
+                    value['workflow_runs'].append(dict(value['workflow_runs'][0],id=41,created_at=self.earlier,
+                                                       conclusion=self.result))
+                return value
+        http=Sample(stamp='2026-11-24T11:23:00Z')
+        row=observe(target,[],NOW,http)
+        self.assertTrue(row['execution']['latest_step_check']['no_sample'])
+        self.assertEqual(row['execution']['latest_collection']['id'],41)
+        self.assertEqual(row['status'],'checked',row['reasons'])
+        http.result='failure'
+        self.assertEqual(observe(target,[],NOW,http)['status'],'attention')
+        http.result='success'
+        http.earlier='2026-11-20T10:00:00Z'
+        self.assertTrue(observe(target,[],NOW,http)['execution']['due_unobserved'])
+
+    def test_document_retry_shows_original_time_and_keeps_failures_visible(self):
+        class Documents(HTTP):
+            errors=[]
+            def request(self,method,path,**kwargs):
+                value=super().request(method,path,**kwargs)
+                if kwargs.get('public'):
+                    item=dict(name='CRTC proceedings',checked=self.stamp,retry_note='Retry blocked')
+                    value.update(documents={'crtc':item},errors=self.errors)
+                return value
+        target=dict(TARGET,repo='jsdyer/documenttrail')
+        http=Documents()
+        row=observe(target,[],NOW,http)
+        self.assertEqual(row['status'],'limited')
+        self.assertEqual(row['output']['blocked_retries'],[dict(name='CRTC proceedings',checked=http.stamp)])
+        http.errors=['failed']
+        self.assertEqual(observe(target,[],NOW,http,row)['status'],'attention')
+
+    def test_highwayframe_fresh_overall_date_cannot_clear_a_retained_list(self):
+        class Cameras(HTTP):
+            retained=True
+            def request(self,method,path,**kwargs):
+                value=super().request(method,path,**kwargs)
+                if kwargs.get('public'):
+                    value['areas']={k:dict(retained=self.retained if k=='ns' else False,retrieved=self.stamp)
+                                    for k in 'bc van surrey toronto calgary ns nl'.split()}
+                return value
+        target=dict(TARGET,repo='jsdyer/highwayframe')
+        http=Cameras()
+        row=observe(target,[],NOW,http)
+        self.assertEqual(row['status'],'attention')
+        self.assertEqual(row['output']['retained_areas'],['Nova Scotia'])
+        self.assertEqual(row['output']['retained_checks'][0]['checked_at'],http.stamp)
+        http.retained=False
+        self.assertEqual(observe(target,[],NOW,http,row)['status'],'checked')
+        http.retained=None
+        self.assertEqual(observe(target,[],NOW,http)['status'],'attention')
+
     def test_regulator_partial_refresh_names_earlier_registers_and_detects_recovery(self):
         class Registers(HTTP):
             failed = ['mgcb', 'acma']
@@ -539,6 +601,20 @@ class ReviewedOutcomeTests(unittest.TestCase):
         self.assertEqual(row['output']['run_alignment'], 'same_day_edition')
         self.assertEqual(row['output']['checks'][0]['timestamp'], http.stamp)
         self.assertEqual(row['status'], 'checked')
+        for name in ('pollutantledger','saraatlas','terminalpulse','occurrenceatlas'):
+            other=copy.deepcopy(target)
+            other['repo']='jsdyer/'+name
+            path='data/index.json'
+            if name=='occurrenceatlas':
+                other['workflow']='refresh-feature.yml'
+                path='pipeline-incidents/status.json'
+                http.save_name='Publish checked records'
+            other['freshness'][0]['url']=f'https://coolcode.ca/{name}/{path}'
+            self.assertEqual(observe(other,[],NOW,http)['status'],'checked')
+            http.mismatch=True
+            self.assertEqual(observe(other,[],NOW,http)['status'],'limited')
+            http.mismatch=False
+        http.save_name='Save verified capture'
         ballot = copy.deepcopy(target)
         ballot['repo'] = 'jsdyer/ballothistory'
         ballot['freshness'][0]['url'] = 'https://coolcode.ca/ballothistory/data/index.json'

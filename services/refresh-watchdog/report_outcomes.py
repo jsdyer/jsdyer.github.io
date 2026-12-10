@@ -29,6 +29,10 @@ FAILED = {'failure', 'timed_out', 'cancelled', 'action_required', 'startup_failu
 # These collectors keep the first timestamp when a repeat check on the same
 # UTC day keeps the same edition. Scope the exception to the reviewed file.
 DAILY_EDITION = {
+    ('jsdyer/occurrenceatlas', 'refresh-feature.yml'): ('pipeline-incidents/status.json', 'Publish checked records'),
+    ('jsdyer/pollutantledger', 'pages.yml'): ('data/index.json', 'Save verified capture'),
+    ('jsdyer/saraatlas', 'pages.yml'): ('data/index.json', 'Save verified capture'),
+    ('jsdyer/terminalpulse', 'pages.yml'): ('data/index.json', 'Save verified capture'),
     ('jsdyer/ballothistory', 'pages.yml'): ('data/index.json', 'Save verified capture'),
     ('jsdyer/burstboard', 'pages.yml'): ('data/status.json', 'Save verified catalogue check'),
     ('jsdyer/consultationwatch', 'pages.yml'): ('data/index.json', 'Save verified capture'),
@@ -112,6 +116,24 @@ class PublicDocuments:
         return self.documents[url]
 
 
+MLAB_JOBS = ('query', 'record')
+
+
+def sample_jobs(run, jobs):
+    """Only a completed record job can confirm an M-Lab sample was saved."""
+    steps = [{'name': job['name'], 'conclusion': job.get('conclusion')} for job in jobs]
+    if run.get('conclusion') in FAILED or any(step['conclusion'] in FAILED for step in steps):
+        return {'status': 'failure', 'steps': steps}
+    if sorted(step['name'] for step in steps) != list(MLAB_JOBS):
+        return {'status': 'unavailable', 'error': 'unrecognized_sample_jobs'}
+    results = {step['name']: step['conclusion'] for step in steps}
+    if run.get('conclusion') == 'success' and results == dict(query='success', record='success'):
+        return {'status': 'success', 'steps': steps}
+    if results == dict(query='success', record='skipped'):
+        return {'status': 'skipped', 'steps': steps, 'no_sample': True}
+    return {'status': 'unavailable', 'error': 'unverified_sample_jobs'}
+
+
 def collection_check(http, repo, run, names, save_step=None):
     """Only reviewed source steps can prove that a push performed collection."""
     if not run or run['status'] != 'completed':
@@ -120,6 +142,8 @@ def collection_check(http, repo, run, names, save_step=None):
         jobs = http.request('GET', f"/repos/{repo}/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
         if not isinstance(jobs, dict) or not isinstance(jobs.get('jobs'), list):
             return {'status': 'unavailable', 'error': 'invalid_job_response'}
+        if repo == 'jsdyer/lastmilepercentile' and names == MLAB_JOBS:
+            return sample_jobs(run, jobs['jobs'])
         steps = [step for job in jobs['jobs'] for step in (job.get('steps') or [])
                  if step.get('name') in names]
         missing = sorted(set(names) - {step['name'] for step in steps})
@@ -321,8 +345,12 @@ def classify(row):
                 reason += f' All reviewed steps passed together in the {day} UTC run.'
             return 'limited', [reason]
         if latest_check.get('status') == 'skipped':
+            if latest_check.get('no_sample'):
+                return 'limited', ['The record job was skipped. No saved sample was confirmed in the inspected runs.']
             return 'limited', ['The latest build skipped collection. None of the inspected runs confirmed all current steps. Check the next collection run.']
         return 'limited', ['Could not verify all configured collection steps from GitHub']
+    if output.get('blocked_retries'):
+        return 'limited', ['Document Trail reused earlier readings after blocked retries. The dates below show when each source was last read.']
     if output.get('run_alignment') == 'mixed':
         return 'limited', ['Some published source checks predate the collection run: ' + ', '.join(output['older_checks'])]
     if output.get('run_alignment') == 'predates_success':
@@ -333,6 +361,8 @@ def classify(row):
         return 'limited', ['The collector could not read the schedule for ' + ', '.join(ports['unavailable']) + '.']
     if output.get('run_alignment') == 'same_day_edition':
         return 'checked', ['Collection passed. The published status matches the repository and keeps an earlier check time from the same UTC day.']
+    if latest_check.get('no_sample'):
+        return 'checked', ['The latest run saved no sample. The displayed date belongs to the last recorded sample.']
     return 'checked', ['Workflow and configured published checks are available']
 
 
@@ -376,6 +406,8 @@ def observe(target, tools, now, http, previous=None, fresh=False):
         row['execution']['due_unobserved'] = schedule_due and not any(wd.timestamp(r['created_at']) >= due for r in due_runs)
         latest = row['execution']['latest']
         names = target.get('collection_steps', [])
+        if (repo, workflow) == ('jsdyer/lastmilepercentile', 'nightly.yml'):
+            names = MLAB_JOBS
         if names:
             collection, collection_result = None, None
             latest_evidence = {'status': 'unavailable'}
@@ -449,7 +481,7 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     # Unresolved evidence must be re-read: a separate publication workflow or
     # a verified local import can repair it without changing this workflow's ID.
     # Read timestamps and coverage from the same edition of each small status document.
-    reread = fresh or bool(daily) or repo in ('jsdyer/portwindow', 'jsdyer/gamblingregulatorwatch', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
+    reread = fresh or bool(daily) or repo in ('jsdyer/documenttrail', 'jsdyer/highwayframe', 'jsdyer/portwindow', 'jsdyer/gamblingregulatorwatch', 'jsdyer/carecompass', 'jsdyer/corporateghosts', 'jsdyer/waitatlas', 'jsdyer/dincompare', 'jsdyer/inspectiontrail') or (previous or {}).get('status') in ('attention', 'limited')
     row['probe_cache'] = {} if reread else copy.deepcopy((previous or {}).get('probe_cache', {}))
     checks = wd.freshness_checks(target, documents, now, cadence, cache=row['probe_cache'], refresh_marker=marker, due=row['execution']['due_at'])
     for result, probe in zip(checks, probes):
@@ -458,6 +490,40 @@ def observe(target, tools, now, http, previous=None, fresh=False):
     status = ('not_configured' if not checks else 'invalid' if 'future_timestamp' in states
               else 'unavailable' if 'error' in states else 'stale' if 'stale' in states else 'recent')
     row['output'] = {'status': status, 'checks': checks}
+    if repo == 'jsdyer/documenttrail' and checks:
+        try:
+            status_doc = documents.documents[probes[0]['url']]
+            if status_doc['errors'] != [] or not status_doc['documents']:
+                raise ValueError('Incomplete document check')
+            reused = []
+            for item in status_doc['documents'].values():
+                if item.get('error'):
+                    raise ValueError('Document check failed')
+                if item.get('retry_note'):
+                    reused.append(dict(name=item['name'], checked=wd.stamp(wd.timestamp(item['checked']))))
+            if reused:
+                row['output']['blocked_retries'] = reused
+        except (AttributeError, KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
+    if repo == 'jsdyer/highwayframe' and checks:
+        labels = dict(ns='Nova Scotia', nl='Newfoundland and Labrador', bc='British Columbia',
+                      van='Vancouver', surrey='Surrey', toronto='Toronto', calgary='Calgary')
+        try:
+            areas = documents.documents[probes[0]['url']]['areas']
+            if not isinstance(areas, dict) or not labels.keys() <= areas.keys():
+                raise ValueError('Missing camera areas')
+            kept = []
+            for code, area in areas.items():
+                if not isinstance(area.get('retained'), bool):
+                    raise ValueError('Missing camera retention status')
+                checked = wd.timestamp(area['retrieved'])
+                if checked > now:
+                    raise ValueError('Future camera check')
+                if area['retained']:
+                    kept.append(dict(area=labels.get(code, code), checked_at=wd.stamp(checked)))
+            row['output'].update(retained_checks=kept, retained_areas=[item['area'] for item in kept])
+        except (AttributeError, KeyError, TypeError, ValueError):
+            row['output']['source_status_error'] = True
     if repo == 'jsdyer/gamblingregulatorwatch' and checks:
         try:
             row['output'].update(regulator_coverage(documents.documents[probes[0]['url']], now))
@@ -631,6 +697,7 @@ def observation_signature(row):
             **({'port_coverage':row['output']['port_coverage']} if row['output'].get('port_coverage') else {}),
             **({'retained_areas':row['output']['retained_areas']} if row['output'].get('retained_areas') else {}),
             **({'retained_checks':row['output']['retained_checks']} if row['output'].get('retained_checks') else {}),
+            **({'blocked_retries':row['output']['blocked_retries']} if row['output'].get('blocked_retries') else {}),
             'source_status_error': row['output'].get('source_status_error'),
             'federal_export_receipt': row['output'].get('federal_export_receipt'),
             'collection_result': row['execution'].get('collection_result'),

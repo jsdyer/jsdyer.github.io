@@ -127,6 +127,19 @@ def check_outcomes(browser, base, screenshots):
         page.get_by_text('Run details',exact=True).click()
         expect(page.get_by_text('Retrieve profile · success',exact=True)).to_be_visible()
         expect(page.get_by_text('Retrieve age estimates · skipped',exact=True)).to_be_visible()
+        census.update(repo='jsdyer/lastmilepercentile',titles=['Last Mile'],workflow='nightly.yml')
+        census['execution']['latest_step_check']={'status':'skipped','no_sample':True}
+        page.get_by_role('button',name='Load saved report').click()
+        page.get_by_label('Find tool outcome').fill('Last Mile')
+        expect(page.locator('#outcomes-body')).to_contain_text('No new M-Lab sample was saved.')
+        census.update(repo='jsdyer/documenttrail',titles=['Document Trail'],workflow='pages.yml')
+        census['execution']['latest_step_check']={'status':'success'}
+        census['output']['blocked_retries']=[dict(name='CRTC proceedings',checked='2026-11-25T10:11:00Z')]
+        page.get_by_role('button',name='Load saved report').click()
+        page.get_by_label('Find tool outcome').fill('Document Trail')
+        page.get_by_text('Dates, counts and evidence',exact=True).click()
+        expect(page.locator('#outcomes-body')).to_contain_text('Retry blocked · Last successful reading 2026-11-25 10:11:00 UTC')
+        del census['output']['blocked_retries']
         census.update(repo='jsdyer/portwindow',titles=['Port Window'],reasons=['Some schedules are unavailable.'])
         census['execution'].update(collection_started_at=at, latest_step_check={'status':'success'})
         census['output'].update(run_alignment='predates_success',

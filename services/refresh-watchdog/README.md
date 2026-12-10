@@ -24,6 +24,18 @@ A newly added repository must also be accessible to the existing GitHub App inst
 | A browser-only calculator or private installable tool is added | No target or server change; there is no public collector to dispatch. |
 | The watchdog program, dependencies or systemd service changes | Pull the reviewed update and rerun the installer using the runtime-upgrade instructions below. Automatic target updates do not install new program code. |
 
+## December 10 update for stuck GitHub queues
+
+[Install the runtime once](#install-this-runtime-update) to get version `2026-12-10-queued-runs`. Registry sync alone cannot install this change.
+
+GitHub can keep a manual run queued for days with zero jobs, even after the same workflow runs again. When recovery is due, the watchdog can set aside that listing only if all these checks pass.
+
+* The first attempt of a scheduled or manual run is still queued and unchanged for at least a day and beyond the configured run duration.
+* A later scheduled or manual run on that branch completed with success or failure.
+* GitHub reports exactly zero jobs across all attempts and a second read confirms the unchanged queue entry.
+
+The report records those IDs in `superseded_empty_queue_ids` when evaluating recovery. No run is cancelled, deleted or counted as a success. Other active work still blocks dispatch. Normal cooldowns, dispatch limits and publication checks apply.
+
 ## December 7 update for hourly service checks
 
 One workflow, `service-monitor.yml`, publishes both the hourly lookup samples and the tool update report. A single timed-out lookup can fail the run even when both reports were saved. If GitHub misses subsequent scheduled runs, the old six-hour recovery interval could leave both reports overdue.
@@ -34,7 +46,7 @@ The current watchdog picks up the per-workflow interval on its next successful r
 
 ## December 4 update for hourly service checks
 
-**Upgrade the VPS runtime once** using [the installer steps below](#install-this-runtime-update). The expected version is `2026-12-04-service-samples`. The existing timer and credentials are sufficient.
+This change first shipped in `2026-12-04-service-samples`. The existing timer and credentials are sufficient.
 
 Older installations already monitor `service-monitor.yml` as a scheduled workflow when it appears in the registry. A failed sample fails that run. The normal due time, grace period, active-run checks and recovery cooldown apply. A successful run in the same due window can still satisfy the scheduler. A workflow verdict alone cannot identify the failing lookup.
 
@@ -226,10 +238,15 @@ Automatic target updates **do not install program changes**. From your existing
 `services/refresh-watchdog` checkout on the VPS:
 
 ```bash
-git pull --ff-only
-sudo systemctl stop coolcode-watchdog.timer coolcode-watchdog.service
-sudo bash ./install.sh
-sudo journalctl -u coolcode-watchdog.service -n 60 --no-pager
+git pull --ff-only && sudo bash -e <<'SH'
+systemctl stop coolcode-watchdog.timer
+trap 'systemctl start coolcode-watchdog.timer' EXIT
+while systemctl show -p ActiveState --value coolcode-watchdog.service | grep -Eq '^(activating|active|deactivating)$'; do
+  sleep 5
+done
+bash ./install.sh
+SH
+sudo systemctl is-active coolcode-watchdog.timer
 ```
 
 The installer preserves credentials, heartbeat URL and retry history. It restarts
@@ -239,7 +256,7 @@ the timer and starts a pass. After that pass completes, verify the installed pol
 sudo python3 -c 'import json; r=json.load(open("/var/lib/coolcode-watchdog/report.json")); print({k:r.get(k) for k in ("runtime_version","checked_at","completed","watchdog_health","watchdog_errors","collector_errors","target_errors","service_errors","service_checks","attention","heartbeat")})'
 ```
 
-Expect `runtime_version: 2026-12-04-service-samples`, a newer `checked_at` and a `service_checks` result.
+Expect `runtime_version: 2026-12-10-queued-runs`, a newer `checked_at` and a `service_checks` result.
 Keep the existing five-minute Healthchecks period and twenty-minute grace.
 No new key, port, monitor, database or Cloudflare deployment is required.
 If installation fails, correct it and rerun the installer; do not leave the timer
@@ -266,14 +283,7 @@ The report includes `recovery_attempts` and `retry_after` for recovery dispatche
 cooldowns. Previously exhausted targets resume under the six-hour policy using their
 saved last-dispatch time; do not delete `state.json` to upgrade.
 
-This is a **runtime update**: the automatically downloaded target list alone does not
-install it. From your existing `services/refresh-watchdog` checkout on the server, run:
-
-```bash
-git pull --ff-only
-sudo systemctl stop coolcode-watchdog.timer coolcode-watchdog.service
-sudo bash ./install.sh
-```
+This change is included in the [current runtime upgrade](#install-this-runtime-update).
 
 The installer preserves your GitHub App credentials, heartbeat URL and retry history,
 then re-enables the timer and starts a pass. Inspect the next report for
@@ -518,14 +528,22 @@ AbusePulse's initial GitHub Actions source check and retry received HTTP 403 fro
 Prairie Grain's hosted runs timed out on both the Canada.ca publication index and the Canadian Grain Commission's alternate index. Independent checks matched both official publications to the saved 2024–25 CSV. The live tool retains that edition and its verified check date until another check succeeds.
 
 
+### What an update actually saved
+
+The admin report checks the M-Lab query and record jobs separately. A preview or an already sampled day can skip recording. In that case the report looks back for a successful record job and checks its schedule and public timestamp. A missed sample or failed run remains visible. This changes reporting only and makes no BigQuery requests.
+
+Document Trail keeps blocked retries visible under limited verification, with the last successful reading for each affected document. Failed checks still require attention.
+
+Highway Frame reports any camera areas carried forward, with the last check for each. A single out-of-order camera on a freshly verified operator list is a separate condition shown in the tool.
+
 ### Repeated checks on the same day
 
 The GitHub observer shows the next configured UTC schedule as of the report.
 GitHub can start later. A push that skips collection leaves the earlier evidence visible.
 
-Ballot History, Consultation Watch, Research Grants, Grid Pulse monthly generation and Library
-Workbench provincial statistics keep their first check time when a second
-collection on the same UTC day yields identical records. For these five files,
+Ballot History, Burst Board, Consultation Watch, Research Grants, Grid Pulse monthly generation, Library
+Workbench provincial statistics, Occurrence Atlas pipeline incidents, Pollutant Ledger, SARA Atlas and Terminal Pulse keep their first check time when a second
+collection on the same UTC day yields identical records. For these files,
 the observer requires successful collection, save and workflow results and
 compares the freshly read live status JSON with the corresponding file on main.
 It displays the original time. A mismatch, unavailable comparison or earlier

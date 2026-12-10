@@ -122,14 +122,15 @@ export function renderOutcome(row, catalog=[]) {
   }
   addRun(extra,'Scheduled/manual run',row.execution.latest_refresh,row.repo);
   const reviewed=row.execution.latest_step_check;
+  if(reviewed?.no_sample) execution.append(node('p','No new M-Lab sample was saved. A preview or a day already on file can skip the record job. The published date stays with the last recorded sample.'));
   if(reviewed) {
-    extra.append(node('p','Reviewed steps in the latest run · '+readable(reviewed.status)));
+    extra.append(node('p',(row.repo==='jsdyer/lastmilepercentile' && row.workflow==='nightly.yml'?'Sample jobs':'Reviewed steps')+' in the latest run · '+readable(reviewed.status)));
     const steps=node('ul');
     for(const step of reviewed.steps || [])steps.append(node('li',step.name+' · '+readable(step.conclusion)));
     for(const name of reviewed.missing_steps || [])steps.append(node('li',name+' · no matching step'));
     if(steps.children.length)extra.append(steps);
   }
-  if(row.execution.latest_collection && row.execution.latest_collection.id !== row.execution.latest_refresh?.id)addRun(extra,row.output.status==='not_configured'?'Verified check steps':'Verified collection steps',row.execution.latest_collection,row.repo);
+  if(row.execution.latest_collection && row.execution.latest_collection.id !== row.execution.latest_refresh?.id)addRun(extra,reviewed?.no_sample && row.execution.collection_result==='success'?'Last recorded sample':row.output.status==='not_configured'?'Verified check steps':'Verified collection steps',row.execution.latest_collection,row.repo);
   const unreadable=row.execution.unreadable_step_run;
   if(unreadable && unreadable.id!==row.execution.latest?.id && unreadable.id!==row.execution.latest_refresh?.id)addRun(extra,'Run with unreadable check steps',unreadable,row.repo);
   if(row.observed_at)extra.append(node('p','Workflow checked '+time(row.observed_at)));
@@ -159,6 +160,7 @@ export function renderOutcome(row, catalog=[]) {
     const checked = row.output.checks.find(check => check.status === 'fresh' && check.timestamp);
     if (checked) alerts.push('The published CRTC check is dated '+checked.timestamp.slice(0,10)+'. The latest GitHub workflow failed.');
   }
+  for(const retry of row.output.blocked_retries || [])output.append(node('p',retry.name+' · Retry blocked · Last successful reading '+time(retry.checked)+'.'));
   if (row.output.note) output.append(node('p',row.output.note));
   for (const check of row.output.checks) {
     const p=node('p'); const url=evidenceURL(check.url);

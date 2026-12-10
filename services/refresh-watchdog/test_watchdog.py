@@ -283,6 +283,49 @@ class Decisions(unittest.TestCase):
         self.assertEqual(r['dispatch_attempts'],1);self.assertEqual(r['dispatches'],0)
         self.assertEqual(r['targets'][1]['status'],'dispatch_budget');self.assertTrue(snapshots)
         self.assertIn('retry_after',next(iter(snapshots[0]['targets'].values())))
+    def test_only_superseded_verified_empty_queue_can_allow_recovery(self):
+        old='2026-11-20T10:00:00Z'
+        queued=dict(completed('workflow_dispatch',old),id=8,run_attempt=1,
+                    updated_at=old,status='queued',conclusion=None)
+        later=completed(created='2026-11-21T10:00:00Z')
+        class Queue(Fake):
+            jobs={'total_count':0,'jobs':[]}
+            change={}
+            def request(self,method,path,*args,**kwargs):
+                if path.endswith('/8/jobs?filter=all&per_page=1'):return self.jobs
+                if path.endswith('/8'):return dict(self.runs[0],**self.change)
+                return super().request(method,path,*args,**kwargs)
+        for conclusion in ('success','failure'):
+            f=Queue(runs=[queued,dict(later,conclusion=conclusion)])
+            state={}
+            row=w.run(config(),state,f,NOW,True)['targets'][0]
+            self.assertEqual(row['status'],'dispatch_requested')
+            self.assertEqual(row['superseded_empty_queue_ids'],[8])
+            self.assertEqual(w.run(config(),state,f,NOW,True)['targets'][0]['status'],'cooldown')
+            self.assertEqual(len(f.writes),1)
+            self.assertTrue(f.writes[0][1].endswith('/dispatches'))
+        for runs in ([queued], [queued,dict(later,head_branch='other')],
+                     [queued,dict(later,event='push')],[queued,later,dict(queued,id=9,status='in_progress')],
+                     *([dict(queued,**delta),later] for delta in
+                       ({'status':'waiting'},{'status':'in_progress'},{'run_attempt':2},
+                        {'updated_at':'2026-11-23T09:00:00Z'},{'id':None},
+                        {'created_at':'2026-11-23T01:00:00Z','updated_at':'2026-11-23T01:00:00Z'}))):
+            f=Queue(runs=runs)
+            w.run(config(),{},f,NOW,True)
+            self.assertFalse(f.writes)
+        for jobs in ({}, {'jobs':[]}, {'total_count':1,'jobs':[]}, {'total_count':0,'jobs':[{}]}):
+            f=Queue(runs=[queued,later])
+            f.jobs=jobs
+            w.run(config(),{},f,NOW,True)
+            self.assertFalse(f.writes)
+        f=Queue(runs=[queued,later])
+        f.change={'status':'in_progress'}
+        w.run(config(),{},f,NOW,True)
+        self.assertFalse(f.writes)
+        f=Queue(runs=[queued,later])
+        w.run(config(max_run_minutes=6000),{},f,NOW,True)
+        self.assertFalse(f.writes)
+
     def test_stalled_run_is_error_without_duplicate(self):
         f=Fake(runs=[dict(completed(created='2026-11-20T08:00:00Z',event='push'),status='in_progress')])
         r=w.run(config(),{},f,NOW,True);self.assertEqual(r['targets'][0]['status'],'stalled_run');self.assertFalse(f.writes)

@@ -24,7 +24,7 @@ UTC = dt.timezone.utc
 API = 'https://api.github.com'
 ACTIVE = {'queued', 'in_progress', 'requested', 'waiting', 'pending'}
 REFRESH_EVENTS = {'schedule', 'workflow_dispatch'}
-RUNTIME_VERSION = '2026-12-04-service-samples'
+RUNTIME_VERSION = '2026-12-10-queued-runs'
 SERVICE_TARGET = 'jsdyer/jsdyer.github.io|main|service-monitor.yml'
 SERVICE_REPORT = 'https://raw.githubusercontent.com/jsdyer/jsdyer.github.io/collector-outcomes-log/service-checks.json'
 REQUEST_BUDGET_SECONDS = 600  # Leave time to persist/report before systemd's 15-minute limit.
@@ -409,6 +409,35 @@ def get_runs(http, prefix, branch, due):
     return collected,True
 
 
+def superseded_empty_queue(http, repo, run, runs, now, max_minutes):
+    """A stale queue listing can outlive later executions. Never cancel it."""
+    cutoff = now - dt.timedelta(minutes=max(1440, max_minutes))
+    run_id = run.get('id')
+    if (run.get('status') != 'queued' or run.get('event') not in REFRESH_EVENTS
+            or run.get('run_attempt') != 1 or type(run_id) is not int or run_id <= 0):
+        return False
+    try:
+        created = timestamp(run['created_at'])
+        updated = timestamp(run['updated_at'])
+        if not created <= updated < cutoff:
+            return False
+        # get_runs already scopes the history to this workflow and branch.
+        if not any(r.get('event') in REFRESH_EVENTS and r.get('status') == 'completed'
+                   and r.get('conclusion') in ('success', 'failure')
+                   and updated < timestamp(r['created_at']) <= now for r in runs):
+            return False
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return False
+    path = f'/repos/{repo}/actions/runs/{run_id}'
+    jobs = http.request('GET', path + '/jobs?filter=all&per_page=1')
+    if (not isinstance(jobs, dict) or type(jobs.get('total_count')) is not int
+            or jobs['total_count'] != 0 or jobs.get('jobs') != []):
+        return False
+    current = http.request('GET', path)
+    fields = ('id', 'status', 'head_branch', 'event', 'created_at', 'updated_at', 'run_attempt')
+    return isinstance(current, dict) and all(current.get(k) == run[k] for k in fields)
+
+
 def observe_services(client, now):
     """Read only the public summary. No request details or arbitrary text enter the journal."""
     try:
@@ -553,10 +582,17 @@ def run(config, state, http, now, apply=False, persist=None, progress=None):
                 for field in ('attempts','attempt_due','retry_after'):
                     record.pop(field,None)
                 continue
+            max_run=target.get('max_run_minutes',config.get('max_run_minutes',180))
+            blocking=[]
+            for candidate in active:
+                if superseded_empty_queue(http,target['repo'],candidate,runs,now,max_run):
+                    row.setdefault('superseded_empty_queue_ids',[]).append(candidate['id'])
+                else:
+                    blocking.append(candidate)
+            active=blocking
             if active:
                 row.update(status='pending',severity='warning',reason='A workflow run is already queued or active; no duplicate dispatch')
                 row['active_runs']=len(active)
-                max_run=target.get('max_run_minutes',config.get('max_run_minutes',180))
                 for active_run in active:
                     try:
                         if timestamp(active_run['created_at']) < now-dt.timedelta(minutes=max_run):
