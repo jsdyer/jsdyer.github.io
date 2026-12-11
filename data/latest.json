@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-11T00:25:42Z",
+  "checked": "2026-12-11T03:29:58Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-11T00:25:42Z",
+      "ok": "2026-12-11T03:29:58Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-84f33ec15e6a333ad8",
+      "tool": "roadpulse",
+      "when": "2026-12-11T02:24:17Z",
+      "kind": "Road reports compared",
+      "title": "Alberta road listings fell from 129 to 113",
+      "detail": "Compare the 10 Dec 22:59 and 11 Dec 02:24 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/alberta/#explorer",
+      "source": "https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477",
+      "publisher": "Alberta 511 via Esri Canada",
+      "weight": 3,
+      "first": "2026-12-11T03:29:58Z"
+    },
+    {
+      "id": "item-ab1eca62cd65761c31",
+      "tool": "dockdiary",
+      "when": "2026-12-11T00:16:07Z",
+      "kind": "Bike-share availability",
+      "title": "Hamilton, ON · Athletic Centre Bike Racks went from 0 to 11 available return spaces",
+      "detail": "Dec 10 at 18:17 EST · 18 bikes, 0 return spaces. Dec 10 at 19:16 EST · 4 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=sobi-hamilton&station=c69415f5cf37a8a62db54c80ec72eebf#station-name",
+      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-11T03:29:58Z"
+    },
     {
       "id": "item-7f57b90792eda1bd34",
       "tool": "nasa",

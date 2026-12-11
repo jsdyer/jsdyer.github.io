@@ -219,7 +219,7 @@
   "buoybench": {
     "date": "2026-11-26",
     "path": "web/index.html",
-    "through": "5d9f957f2d6086e3aff49527bfbcb23d15bd83a3",
+    "through": "5687aa05b5f6388a6f338168274caa07dc97a330",
     "url": "https://github.com/jsdyer/buoybench/commit/48a58131d99d2e95aacba583adde281ebcafdb3a"
   },
   "burstboard": {
@@ -340,6 +340,7 @@
   "civicrevision": {
     "date": "2026-12-04",
     "path": "web/app.mjs",
+    "through": "73f6b28cca1e4b92fd33ce425c13e55f0e6d015f",
     "url": "https://github.com/jsdyer/civicrevision/commit/439cd2955934b9c55b6ec75b7b115c87c8436aba"
   },
   "clamcounter": {
@@ -433,9 +434,9 @@
     "url": "https://github.com/jsdyer/crtcfile/commit/bf64283b5bcf5737aba5c722f4471dbcdb48255e"
   },
   "datadrawer": {
-    "date": "2026-12-10",
-    "path": "scripts/drawers/historical.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/a84dbdb1c2157f8fd5e9d25b610ec71a85020342"
+    "date": "2026-12-11",
+    "path": "scripts/archive.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/61b678714ccb7dea5a9e135c3ba77197ee51bb36"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -677,6 +678,7 @@
   "forecastreceipt": {
     "date": "2026-12-04",
     "path": "scripts/airport_pages.py",
+    "through": "06133819c7efd786cd0698613e473d1a5e365199",
     "url": "https://github.com/jsdyer/forecastreceipt/commit/175951c07712b6608ecd5a732a3c29556da7c362"
   },
   "forgottenplaces": {
