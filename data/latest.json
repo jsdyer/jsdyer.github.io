@@ -1,76 +1,154 @@
 {
-  "checked": "2026-12-11T16:37:13Z",
+  "checked": "2026-12-11T21:29:30Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-11T16:37:13Z",
+      "ok": "2026-12-11T21:29:30Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-37bd03052cfecf08cf",
+      "tool": "borderpulse",
+      "when": "2026-12-11T21:00:00Z",
+      "kind": "Border wait reported",
+      "title": "St-Bernard-de-Lacolle reported a 45-minute traveller wait",
+      "detail": "At 2026-12-11 16:00 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 212 saved numeric reports for 2026-12-11 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "url": "/borderpulse/?crossing=st-bernard-de-lacolle&day=2026-12-11#quick",
+      "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
+      "publisher": "CBSA wait reports",
+      "weight": 2,
+      "first": "2026-12-11T21:29:30Z"
+    },
+    {
+      "id": "item-84f33ec15e6a333ad8",
+      "tool": "roadpulse",
+      "when": "2026-12-11T20:25:35Z",
+      "kind": "Road reports compared",
+      "title": "Alberta road listings rose from 110 to 132",
+      "detail": "Compare the 11 Dec 15:19 and 11 Dec 20:25 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/alberta/#explorer",
+      "source": "https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477",
+      "publisher": "Alberta 511 via Esri Canada",
+      "weight": 3,
+      "first": "2026-12-11T03:29:58Z"
+    },
+    {
+      "id": "item-4abfba6561ed29eb28",
+      "tool": "dockdiary",
+      "when": "2026-12-11T18:50:58Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Stanley Park - Information Booth went from 0 to 15 available bikes",
+      "detail": "Dec 11 at 10:49 MST · 0 bikes, 30 return spaces. Dec 11 at 11:50 MST · 15 bikes, 15 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=82c794442f54fabf9db6e392ca1fac0f#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-11T21:29:30Z"
+    },
+    {
+      "id": "item-bcc12532ec68d7a686",
+      "tool": "buoybench",
+      "when": "2026-12-11T18:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 4.5 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.75 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261211/WXO-DD/observations/swob-ml/marine/moored-buoys/20261211/4400150/2026-12-11-1805-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-11T09:31:34Z"
+    },
+    {
+      "id": "item-2aec93791405519d6f",
+      "tool": "bidwindow",
+      "when": "2026-12-11T17:27:06Z",
+      "kind": "Deadline changes observed",
+      "title": "CanadaBuys shows 23 changed deadlines",
+      "detail": "Compared with the 2026-12-10 file, 23 moved later. “21C31-268293 RFSO Denim fabric” moved from 2026-12-15 14:00 to 2027-01-15 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=WS5935204941-Doc5935288253#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5935204941",
+      "publisher": "CanadaBuys",
+      "weight": 3,
+      "first": "2026-12-11T21:29:30Z"
+    },
+    {
+      "id": "item-e66880099752fde9fb",
+      "tool": "buoybench",
+      "when": "2026-12-11T17:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.7 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.85 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261211/WXO-DD/observations/swob-ml/marine/moored-buoys/20261211/4400258/2026-12-11-1705-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-11T15:32:05Z"
+    },
     {
       "id": "item-594bb50a26ed329eda",
       "tool": "dockdiary",
@@ -80,45 +158,6 @@
       "detail": "Dec 11 at 09:50 EST · 44 bikes, 0 return spaces. Dec 11 at 10:50 EST · 27 bikes, 17 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
       "url": "/dockdiary/?network=bixi-toronto&station=e99bed859a8958b67c57848ecbf63b31#station-name",
       "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-11T09:31:34Z"
-    },
-    {
-      "id": "item-bcc12532ec68d7a686",
-      "tool": "buoybench",
-      "when": "2026-12-11T15:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 4.2 m at La Have Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.40 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261211/WXO-DD/observations/swob-ml/marine/moored-buoys/20261211/4400150/2026-12-11-1505-4400150-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 5,
-      "first": "2026-12-11T09:31:34Z"
-    },
-    {
-      "id": "item-e66880099752fde9fb",
-      "tool": "buoybench",
-      "when": "2026-12-11T15:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 2 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.85 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261211/WXO-DD/observations/swob-ml/marine/moored-buoys/20261211/4400258/2026-12-11-1505-4400258-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-11T15:32:05Z"
-    },
-    {
-      "id": "item-622a69f8a9ad7df931",
-      "tool": "dockdiary",
-      "when": "2026-12-11T14:46:49Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Métro Frontenac (Ontario / du Havre) went from 19 to 0 available bikes",
-      "detail": "Dec 11 at 08:33 EST · 19 bikes, 2 return spaces. Dec 11 at 09:46 EST · 0 bikes, 22 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=04f6eaaa0d7993020973687c13f41663#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-11T09:31:34Z"
@@ -135,19 +174,6 @@
       "publisher": "Ontario 511 via Esri Canada",
       "weight": 3,
       "first": "2026-12-11T09:31:34Z"
-    },
-    {
-      "id": "item-84f33ec15e6a333ad8",
-      "tool": "roadpulse",
-      "when": "2026-12-11T02:24:17Z",
-      "kind": "Road reports compared",
-      "title": "Alberta road listings fell from 129 to 113",
-      "detail": "Compare the 10 Dec 22:59 and 11 Dec 02:24 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
-      "url": "/roadpulse/alberta/#explorer",
-      "source": "https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477",
-      "publisher": "Alberta 511 via Esri Canada",
-      "weight": 3,
-      "first": "2026-12-11T03:29:58Z"
     },
     {
       "id": "item-fca0523c4b79a9a833",
@@ -408,6 +434,19 @@
       "publisher": "US CISA",
       "weight": 3,
       "first": "2026-12-11T09:31:34Z"
+    },
+    {
+      "id": "item-2eee21ad048aedd14d",
+      "tool": "bidwindow",
+      "when": "2026-12-10",
+      "kind": "Tender published",
+      "title": "Lockers",
+      "detail": "Royal Canadian Mounted Police (RCMP) listed this opportunity among 28 notices in the open file with this publication date. The file gives a closing time of 2027-01-06 16:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-602-3767484#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=202703320",
+      "publisher": "CanadaBuys",
+      "weight": 2,
+      "first": "2026-12-11T21:29:30Z"
     },
     {
       "id": "item-a1633c1dd28a9f258f",
@@ -2534,7 +2573,7 @@
       "when": "2026-11-27",
       "kind": "Tender published",
       "title": "GASKET",
-      "detail": "Department of National Defence (DND) listed this opportunity among 29 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 27 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-871-12705531#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8482-275277%2FB",
       "publisher": "CanadaBuys",
@@ -2703,7 +2742,7 @@
       "when": "2026-11-26",
       "kind": "Tender published",
       "title": "Truck, Medium",
-      "detail": "Department of National Defence (DND) listed this opportunity among 28 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 26 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-977-10781397#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8476-26N070%2FA",
       "publisher": "CanadaBuys",
@@ -2859,7 +2898,7 @@
       "when": "2026-11-25",
       "kind": "Tender published",
       "title": "LMT Tools",
-      "detail": "Department of National Defence (DND) listed this opportunity among 34 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 30 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-86-12576233#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8485-279721",
       "publisher": "CanadaBuys",
@@ -3001,10 +3040,10 @@
       "tool": "bidwindow",
       "when": "2026-11-24",
       "kind": "Tender published",
-      "title": "Enclosed trailer for Fogo Bay satellite office",
-      "detail": "Department of Fisheries and Oceans (DFO) listed this opportunity among 18 notices in the open file with this publication date. The file gives a closing time of 2026-12-10 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-801-37451460#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=30008544",
+      "title": "Information Technology and Operational Technology Cybersecurity Source List",
+      "detail": "Defence Construction Canada / Construction de Défense Canada listed this opportunity among 14 notices in the open file with this publication date. The file gives a closing time of 2027-01-12 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=MX-243100884220#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=MPDAES39_86747",
       "publisher": "CanadaBuys",
       "weight": 3,
       "first": "2026-12-04T21:33:23Z"
@@ -3145,7 +3184,7 @@
       "when": "2026-11-23",
       "kind": "Tender published",
       "title": "Enclosed Trailer",
-      "detail": "Department of National Defence (DND) listed this opportunity among 17 notices in the open file with this publication date. The file gives a closing time of 2026-12-16 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 16 notices in the open file with this publication date. The file gives a closing time of 2026-12-16 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-328-4667041#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8476-26N207%2FA",
       "publisher": "CanadaBuys",
@@ -3249,7 +3288,7 @@
       "when": "2026-11-20",
       "kind": "Tender published",
       "title": "Acquisition of a broadband dielectric measurement system",
-      "detail": "National Research Council of Canada (NRC) listed this opportunity among 22 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
+      "detail": "National Research Council of Canada (NRC) listed this opportunity among 21 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-38-55280054#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=26-58218-B",
       "publisher": "CanadaBuys",
@@ -3379,7 +3418,7 @@
       "when": "2026-11-19",
       "kind": "Tender published",
       "title": "Licence Plate",
-      "detail": "Department of National Defence (DND) listed this opportunity among 23 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 22 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-824-86003362#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-271062%2FA",
       "publisher": "CanadaBuys",
@@ -3483,7 +3522,7 @@
       "when": "2026-11-18",
       "kind": "Tender published",
       "title": "Table Top Folder Inserters",
-      "detail": "Canada Revenue Agency (CRA) listed this opportunity among 15 notices in the open file with this publication date. The file gives a closing time of 2027-01-05 14:00 UTC−05:00.",
+      "detail": "Canada Revenue Agency (CRA) listed this opportunity among 14 notices in the open file with this publication date. The file gives a closing time of 2027-01-08 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-228-96192749#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=1000549828",
       "publisher": "CanadaBuys",
@@ -3574,7 +3613,7 @@
       "when": "2026-11-17",
       "kind": "Tender published",
       "title": "CNC Lathe",
-      "detail": "Department of National Defence (DND) listed this opportunity among 16 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 15 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-175-54732496#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W6399-27-SS30",
       "publisher": "CanadaBuys",
@@ -3678,7 +3717,7 @@
       "when": "2026-11-16",
       "kind": "Tender published",
       "title": "Truck Crane",
-      "detail": "Department of National Defence (DND) listed this opportunity among 24 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 22 notices in the open file with this publication date. The file gives a closing time of 2026-12-21 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-486-79134921#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8476-277243%2FA",
       "publisher": "CanadaBuys",
@@ -3808,7 +3847,7 @@
       "when": "2026-11-13",
       "kind": "Tender published",
       "title": "Study of Global Navigation Satellite Systems Disruption in the Energy Sector",
-      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 8 notices in the open file with this publication date. The file gives a closing time of 2027-01-14 14:00 UTC−05:00.",
+      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 6 notices in the open file with this publication date. The file gives a closing time of 2027-01-14 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=WS5980553072-Doc5984330067#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5980553072",
       "publisher": "CanadaBuys",

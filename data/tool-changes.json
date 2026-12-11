@@ -435,8 +435,8 @@
   },
   "datadrawer": {
     "date": "2026-12-11",
-    "path": "scripts/drawers/historical.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/26ec16e740c5fc508bf02dccf672eaee7514aa56"
+    "path": "scripts/drawers/experiments.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/155bed71ec72050a85f21e53af74b505845bea20"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -657,7 +657,7 @@
   "flightweather": {
     "date": "2026-12-07",
     "path": "scripts/refresh.py",
-    "through": "12fbc59ea5fd2b8aa66304a4c62aa01d22198f31",
+    "through": "429f00024b70413d50398abf39321e54a25af3bb",
     "url": "https://github.com/jsdyer/flightweather/commit/dc3fdaa9c0f18bc4a22d33a047d91d3416d0ce31"
   },
   "flybyfiles": {
@@ -1385,7 +1385,7 @@
   "powerreturn": {
     "date": "2026-12-08",
     "path": "web/app.mjs",
-    "through": "6c1dbf974df919990f681ad83ad406e3f33f8252",
+    "through": "85ea501db8132cd9ea6b9e8b2755c0e6fdff3bdc",
     "url": "https://github.com/jsdyer/powerreturn/commit/a4ea4cdd2bd7b1b112d86a3c0c3e60cae23a4d93"
   },
   "prairiegrain": {
