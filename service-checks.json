@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-11T04:19:18.839Z",
-  "run_id": "48712278781",
-  "ok": false,
+  "checked_at": "2026-12-11T05:20:51.407Z",
+  "run_id": "48719954553",
+  "ok": true,
   "checks": [
     {
       "id": "homepage",
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 716,
+      "ms": 431,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 61,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 62,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 391,
+      "ms": 320,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 387,
+      "ms": 307,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 389,
+      "ms": 435,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1299,
+      "ms": 788,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 52,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 53,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1641,
+      "ms": 2170,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -93,13 +93,13 @@
       "tool": "halifaxnext",
       "name": "Halifax Next · vehicle feed",
       "url": "https://coolcode-visitor-api.jeffdyer.workers.dev/api/halifaxnext/realtime?feed=vehicles",
-      "ok": false,
-      "status": 503,
-      "detail": "HTTP 503",
-      "ms": 12584,
-      "since": "2026-12-11T00:11:57.922Z",
-      "consecutive": 6,
-      "last_ok": "2026-12-10T23:15:51.059Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "ms": 1104,
+      "since": "2026-12-11T05:20:51.407Z",
+      "consecutive": 1,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": "2026-12-11T04:19:18.839Z"
     },
     {
@@ -110,10 +110,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1230,
+      "ms": 1169,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1095,
+      "ms": 1667,
       "since": "2026-12-04T17:54:28.191Z",
-      "consecutive": 136,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 137,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": "2026-12-04T16:33:38.307Z"
     },
     {
@@ -138,10 +138,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 732,
+      "ms": 440,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -152,10 +152,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 768,
+      "ms": 433,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -166,10 +166,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 777,
+      "ms": 448,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -180,10 +180,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 787,
+      "ms": 289,
       "since": "2026-12-07T14:53:21.225Z",
-      "consecutive": 40,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 41,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": "2026-12-07T14:49:13.361Z"
     },
     {
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 855,
+      "ms": 304,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1031,
+      "ms": 589,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1178,
+      "ms": 605,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     },
     {
@@ -236,14 +236,23 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1191,
+      "ms": 485,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 152,
-      "last_ok": "2026-12-11T04:19:18.839Z",
+      "consecutive": 153,
+      "last_ok": "2026-12-11T05:20:51.407Z",
       "last_failure": null
     }
   ],
   "events": [
+    {
+      "id": "halifax-vehicles",
+      "name": "Halifax Next · vehicle feed",
+      "at": "2026-12-11T05:20:51.407Z",
+      "ok": true,
+      "status": 200,
+      "detail": "Passed",
+      "run_id": "48719954553"
+    },
     {
       "id": "halifax-vehicles",
       "name": "Halifax Next · vehicle feed",
