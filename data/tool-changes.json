@@ -183,7 +183,7 @@
   "borderpulse": {
     "date": "2026-12-04",
     "path": "scripts/build.py",
-    "through": "dc3b4ced9e794e532c43da2951f83db9d0f366d6",
+    "through": "3467e71511dcf59a4e633d151db408bda067f02f",
     "url": "https://github.com/jsdyer/borderpulse/commit/93fbf83d04951fb1dfceaa086ec470377e97ad0a"
   },
   "bridgeledger": {
@@ -435,8 +435,8 @@
   },
   "datadrawer": {
     "date": "2026-12-11",
-    "path": "scripts/drawers/experiments.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/e6c5c9bf8df0f1bf3604c3e4200ec0637356493a"
+    "path": "scripts/drawers/historical.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/26ec16e740c5fc508bf02dccf672eaee7514aa56"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -501,7 +501,7 @@
   "dockdiary": {
     "date": "2026-12-07",
     "path": "web/scooters/index.html",
-    "through": "4bfbdd63219315c1b50d29d081b8a8f3629fb460",
+    "through": "581873e6df64ed1c0646b13e7bfb6ea7535ed083",
     "url": "https://github.com/jsdyer/dockdiary/commit/969473f60070f76755e068d9ee82ab0501828c03"
   },
   "doctorcompass": {
@@ -785,7 +785,7 @@
   "gridreceipt": {
     "date": "2026-11-30",
     "path": "scripts/demand_example.py",
-    "through": "aa3ac2a80b9cb43c8deeb3c78acc098a35f0833c",
+    "through": "c21ec00ce8639cd64a761410b41df42cc072c1ae",
     "url": "https://github.com/jsdyer/gridreceipt/commit/479850eb7439ce454b7687a3177da54fc2556308"
   },
   "halifaxnext": {
