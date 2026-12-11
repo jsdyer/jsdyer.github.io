@@ -435,8 +435,8 @@
   },
   "datadrawer": {
     "date": "2026-12-11",
-    "path": "scripts/archive.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/61b678714ccb7dea5a9e135c3ba77197ee51bb36"
+    "path": "scripts/drawers/experiments.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/e6c5c9bf8df0f1bf3604c3e4200ec0637356493a"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -931,7 +931,7 @@
   "lanwatch": {
     "date": "2026-11-12",
     "path": "tools/lanwatch/lanwatch.py",
-    "through": "9ae58f2411d781a008ee6ebb08029f8ff7dc058f",
+    "through": "35c6e7b2227858230da82c39badb53febb6f5c4a",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/93e026d5f6cb1190b86911db465b08b304e0abec"
   },
   "lastmilepercentile": {
@@ -987,7 +987,7 @@
   "logbook": {
     "date": "2026-11-12",
     "path": "tools/logbook/logbook.php",
-    "through": "9ae58f2411d781a008ee6ebb08029f8ff7dc058f",
+    "through": "35c6e7b2227858230da82c39badb53febb6f5c4a",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/d35cd430fba5b8bacebee991e1e781adde6f2e7a"
   },
   "lostcode": {
@@ -1238,7 +1238,7 @@
   "packet-detour": {
     "date": "2026-12-06",
     "path": "packet-detour/index.html",
-    "through": "9ae58f2411d781a008ee6ebb08029f8ff7dc058f",
+    "through": "35c6e7b2227858230da82c39badb53febb6f5c4a",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/89370136610e0bb7f052b9ab81988a65dba8bcb9"
   },
   "packetpocket": {
@@ -1421,7 +1421,7 @@
   "protocol-cabinet": {
     "date": "2026-12-06",
     "path": "protocol-cabinet/cabinet.css",
-    "through": "9ae58f2411d781a008ee6ebb08029f8ff7dc058f",
+    "through": "35c6e7b2227858230da82c39badb53febb6f5c4a",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/89370136610e0bb7f052b9ab81988a65dba8bcb9"
   },
   "publicartatlas": {
@@ -1823,7 +1823,7 @@
   "switchboard": {
     "date": "2026-11-12",
     "path": "tools/switchboard/public/index.php",
-    "through": "9ae58f2411d781a008ee6ebb08029f8ff7dc058f",
+    "through": "35c6e7b2227858230da82c39badb53febb6f5c4a",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/d35cd430fba5b8bacebee991e1e781adde6f2e7a"
   },
   "takedown-watcher": {
@@ -1835,7 +1835,7 @@
   "tape-index": {
     "date": "2026-11-12",
     "path": "tools/tape-index/tape_index.py",
-    "through": "9ae58f2411d781a008ee6ebb08029f8ff7dc058f",
+    "through": "35c6e7b2227858230da82c39badb53febb6f5c4a",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/d35cd430fba5b8bacebee991e1e781adde6f2e7a"
   },
   "tariffbench": {
@@ -1876,7 +1876,7 @@
   "timefold": {
     "date": "2026-11-19",
     "path": "tools/timefold/app/archive.php",
-    "through": "9ae58f2411d781a008ee6ebb08029f8ff7dc058f",
+    "through": "35c6e7b2227858230da82c39badb53febb6f5c4a",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/1b65768fffae387e6b9a3c2175529fea9caea1a5"
   },
   "torontofireplates": {
@@ -2006,7 +2006,7 @@
   "waystation": {
     "date": "2026-11-19",
     "path": "tools/waystation/internal/viewer/static/index.html",
-    "through": "9ae58f2411d781a008ee6ebb08029f8ff7dc058f",
+    "through": "35c6e7b2227858230da82c39badb53febb6f5c4a",
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/1b65768fffae387e6b9a3c2175529fea9caea1a5"
   },
   "weatherarchive": {
