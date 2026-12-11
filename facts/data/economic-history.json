@@ -5,7 +5,7 @@
     "title": "About how many Canadian dollars bought US$100 in July 2011 at the average reference rate?",
     "browseQuestion": true,
     "fact": "At average reference rates, US$100 cost about C$96 in July 2011 and C$140 in April 2020, before fees.",
-    "method": "Average the available daily Canadian dollar quotes in each month, multiply by 100 and round to the nearest dollar.",
+    "method": "Average the daily Canadian dollar quotes in H.10 series RXI_N.B.CA for each month with data. Multiply by 100 and round to the nearest dollar.",
     "question": "About how many Canadian dollars bought US$100 in July 2011 at the average reference rate?",
     "answer": "C$96",
     "options": [
@@ -15,22 +15,27 @@
       "C$140"
     ],
     "record": "https://coolcode.ca/datadrawer/?card=dollar-parity",
-    "source": "https://fred.stlouisfed.org/series/DEXCAUS",
-    "publisher": "Federal Reserve Board via FRED",
-    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "source": "https://www.federalreserve.gov/releases/h10/",
+    "publisher": "Board of Governors of the Federal Reserve System",
+    "snapshot": "Data Drawer retrieved the agency file on December 11, 2026 (UTC). The publisher may revise these figures.",
     "evidence": [
       {
         "label": "July 2011",
         "value": "0.95532",
-        "url": "https://coolcode.ca/datadrawer/?card=dollar-parity"
+        "url": "https://coolcode.ca/datadrawer/?card=dollar-parity&at=2011-07"
       },
       {
         "label": "April 2020",
         "value": "1.4048",
-        "url": "https://coolcode.ca/datadrawer/?card=dollar-parity"
+        "url": "https://coolcode.ca/datadrawer/?card=dollar-parity&at=2020-04"
+      },
+      {
+        "label": "Agency file",
+        "value": "RXI_N.B.CA",
+        "url": "https://www.federalreserve.gov/releases/h10/data/FRB_h10_xml.zip"
       }
     ],
-    "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/loonie"
+    "input": "https://github.com/jsdyer/datadrawer/tree/61b678714ccb7dea5a9e135c3ba77197ee51bb36/web/data/loonie"
   },
   {
     "id": "economy-usjobs",
@@ -38,7 +43,7 @@
     "title": "How high did the US unemployment rate reach in April 2020?",
     "browseQuestion": true,
     "fact": "The seasonally adjusted US unemployment rate rose from 3.5% in February 2020 to 14.8% just two months later.",
-    "method": "Read the two monthly shares of the US civilian labour force. Subtracting gives a rise of 11.3 percentage points.",
+    "method": "Read the two monthly shares of the US civilian labour force. Subtracting gives a rise of 11.3 percentage points. Use BLS series LNS14000000.",
     "question": "How high did the US unemployment rate reach in April 2020?",
     "answer": "14.8%",
     "options": [
@@ -48,22 +53,27 @@
       "11.3%"
     ],
     "record": "https://coolcode.ca/datadrawer/?card=us-unemployment",
-    "source": "https://fred.stlouisfed.org/series/UNRATE",
-    "publisher": "US Bureau of Labor Statistics via FRED",
-    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "source": "https://data.bls.gov/timeseries/LNS14000000",
+    "publisher": "US Bureau of Labor Statistics",
+    "snapshot": "Data Drawer retrieved the agency file on December 11, 2026 (UTC). The publisher may revise these figures.",
     "evidence": [
       {
         "label": "February 2020",
         "value": "3.5%",
-        "url": "https://coolcode.ca/datadrawer/?card=us-unemployment"
+        "url": "https://coolcode.ca/datadrawer/?card=us-unemployment&at=2020-02"
       },
       {
         "label": "April 2020",
         "value": "14.8%",
-        "url": "https://coolcode.ca/datadrawer/?card=us-unemployment"
+        "url": "https://coolcode.ca/datadrawer/?card=us-unemployment&at=2020-04"
+      },
+      {
+        "label": "Agency file",
+        "value": "LNS14000000",
+        "url": "https://download.bls.gov/pub/time.series/ln/ln.data.1.AllData"
       }
     ],
-    "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/usjobs"
+    "input": "https://github.com/jsdyer/datadrawer/tree/61b678714ccb7dea5a9e135c3ba77197ee51bb36/web/data/usjobs"
   },
   {
     "id": "economy-factory",
@@ -71,7 +81,7 @@
     "title": "About how much did US industrial production rise from January 1941 to January 1944?",
     "browseQuestion": true,
     "fact": "US industrial production climbed about 66% in the three years from January 1941 to January 1944.",
-    "method": "Divide the later seasonally adjusted index by the earlier one, subtract one and multiply by 100. The index covers manufacturing, mining and utilities, with the 2022 average set to 100.",
+    "method": "Use the seasonally adjusted G.17 series IP.B50001.S. Divide the later index by the earlier one, subtract one and multiply by 100. The index covers manufacturing, mining and utilities, with the 2022 average set to 100.",
     "question": "About how much did US industrial production rise from January 1941 to January 1944?",
     "answer": "66%",
     "options": [
@@ -81,22 +91,27 @@
       "106%"
     ],
     "record": "https://coolcode.ca/datadrawer/?card=factory-floor",
-    "source": "https://fred.stlouisfed.org/series/INDPRO",
-    "publisher": "Federal Reserve Board via FRED",
-    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "source": "https://www.federalreserve.gov/releases/g17/",
+    "publisher": "Board of Governors of the Federal Reserve System",
+    "snapshot": "Data Drawer retrieved the agency file on December 11, 2026 (UTC). The publisher may revise these figures.",
     "evidence": [
       {
         "label": "January 1941",
         "value": "9.8888",
-        "url": "https://coolcode.ca/datadrawer/?card=factory-floor"
+        "url": "https://coolcode.ca/datadrawer/?card=factory-floor&at=1941-01"
       },
       {
         "label": "January 1944",
         "value": "16.4282",
-        "url": "https://coolcode.ca/datadrawer/?card=factory-floor"
+        "url": "https://coolcode.ca/datadrawer/?card=factory-floor&at=1944-01"
+      },
+      {
+        "label": "Agency file",
+        "value": "IP.B50001.S",
+        "url": "https://www.federalreserve.gov/releases/g17/data/FRB_g17_xml.zip"
       }
     ],
-    "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/factory"
+    "input": "https://github.com/jsdyer/datadrawer/tree/61b678714ccb7dea5a9e135c3ba77197ee51bb36/web/data/factory"
   },
   {
     "id": "economy-yieldgap",
@@ -104,7 +119,7 @@
     "title": "Which US Treasury yield was higher on average in July 2023, the two-year or the ten-year?",
     "browseQuestion": true,
     "fact": "In July 2023 the US two-year Treasury yield averaged about 0.93 percentage points above the ten-year yield. By December 2024 the order had flipped.",
-    "method": "Subtract the two-year yield (FRED series DGS2) from the ten-year yield (DGS10) on matching dates, then average each month. A negative result means the two-year yield was higher.",
+    "method": "Subtract the US Treasury two-year yield (RIFLGFCY02_N.B) from the ten-year yield (RIFLGFCY10_N.B) on matching days in the Board’s H.15 release. Average those differences by month. A negative result means the two-year yield was higher.",
     "question": "Which US Treasury yield was higher on average in July 2023, the two-year or the ten-year?",
     "answer": "Two-year",
     "options": [
@@ -114,27 +129,27 @@
       "Neither was published"
     ],
     "record": "https://coolcode.ca/datadrawer/?card=upside-down-rates",
-    "source": "https://fred.stlouisfed.org/series/DGS10",
-    "publisher": "Federal Reserve Board via FRED",
-    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "source": "https://www.federalreserve.gov/releases/h15/",
+    "publisher": "Board of Governors of the Federal Reserve System",
+    "snapshot": "Data Drawer retrieved the agency file on December 11, 2026 (UTC). The publisher may revise these figures.",
     "evidence": [
       {
         "label": "July 2023",
         "value": "−0.929 percentage points",
-        "url": "https://coolcode.ca/datadrawer/?card=upside-down-rates"
+        "url": "https://coolcode.ca/datadrawer/?card=upside-down-rates&at=2023-07"
       },
       {
         "label": "December 2024",
         "value": "+0.16571 percentage points",
-        "url": "https://coolcode.ca/datadrawer/?card=upside-down-rates"
+        "url": "https://coolcode.ca/datadrawer/?card=upside-down-rates&at=2024-12"
       },
       {
-        "label": "Two-year series",
-        "value": "DGS2",
-        "url": "https://fred.stlouisfed.org/series/DGS2"
+        "label": "Agency file",
+        "value": "RIFLGFCY10_N.B and RIFLGFCY02_N.B",
+        "url": "https://www.federalreserve.gov/releases/h15/data/FRB_h15_xml.zip"
       }
     ],
-    "input": "https://github.com/jsdyer/datadrawer/tree/53b97ac/web/data/yieldgap"
+    "input": "https://github.com/jsdyer/datadrawer/tree/61b678714ccb7dea5a9e135c3ba77197ee51bb36/web/data/yieldgap"
   },
   {
     "id": "economy-coffee",
@@ -142,7 +157,7 @@
     "title": "In which year did the published US city average price of ground roast coffee first pass US$7 a pound in this series?",
     "browseQuestion": true,
     "fact": "The US city average price of ground roast coffee rose from US$6.78 a pound in December 2024 to US$7.02 in January 2025.",
-    "method": "Read the first published monthly value above seven dollars in the series starting in 1980. Missing observations stay blank. Prices are rounded here to cents and use dollars of the time.",
+    "method": "Read the first published monthly value above seven dollars in the series starting in 1980. Missing observations stay blank. Prices are rounded here to cents and use dollars of the time. Use BLS series APU0000717311.",
     "question": "In which year did the published US city average price of ground roast coffee first pass US$7 a pound in this series?",
     "answer": "2025",
     "options": [
@@ -152,9 +167,9 @@
       "2022"
     ],
     "record": "https://coolcode.ca/datadrawer/?card=coffee-pound",
-    "source": "https://fred.stlouisfed.org/series/APU0000717311",
-    "publisher": "U.S. Bureau of Labor Statistics via FRED",
-    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "source": "https://data.bls.gov/timeseries/APU0000717311",
+    "publisher": "US Bureau of Labor Statistics",
+    "snapshot": "Data Drawer retrieved the agency file on December 11, 2026 (UTC). The publisher may revise these figures.",
     "evidence": [
       {
         "label": "December 2024",
@@ -165,9 +180,14 @@
         "label": "January 2025",
         "value": "US$7.019 per pound",
         "url": "https://coolcode.ca/datadrawer/?card=coffee-pound&at=2025-01"
+      },
+      {
+        "label": "Agency file",
+        "value": "APU0000717311",
+        "url": "https://download.bls.gov/pub/time.series/ap/ap.data.3.Food"
       }
     ],
-    "input": "https://github.com/jsdyer/datadrawer/tree/bd928db/web/data/uscoffee"
+    "input": "https://github.com/jsdyer/datadrawer/tree/61b678714ccb7dea5a9e135c3ba77197ee51bb36/web/data/uscoffee"
   },
   {
     "id": "economy-hours",
@@ -175,7 +195,7 @@
     "title": "How long was the average paid workweek for US manufacturing production and nonsupervisory workers in November 1943?",
     "browseQuestion": true,
     "fact": "The average paid week for US manufacturing production and nonsupervisory workers reached 45.7 hours in November 1943.",
-    "method": "Read November 1943 in the seasonally adjusted monthly series. The average includes overtime. Individual schedules varied.",
+    "method": "Read November 1943 in the seasonally adjusted monthly series. The average includes overtime. Individual schedules varied. Use BLS series CES3000000007.",
     "question": "How long was the average paid workweek for US manufacturing production and nonsupervisory workers in November 1943?",
     "answer": "45.7 hours",
     "options": [
@@ -185,9 +205,9 @@
       "52.5 hours"
     ],
     "record": "https://coolcode.ca/datadrawer/?card=factory-week",
-    "source": "https://fred.stlouisfed.org/series/AWHMAN",
-    "publisher": "U.S. Bureau of Labor Statistics via FRED",
-    "snapshot": "Data Drawer, December 9, 2026. Figures can be revised. This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.",
+    "source": "https://data.bls.gov/timeseries/CES3000000007",
+    "publisher": "US Bureau of Labor Statistics",
+    "snapshot": "Data Drawer retrieved the agency file on December 11, 2026 (UTC). The publisher may revise these figures.",
     "evidence": [
       {
         "label": "April 1943",
@@ -198,8 +218,13 @@
         "label": "November 1943",
         "value": "45.7 hours",
         "url": "https://coolcode.ca/datadrawer/?card=factory-week&at=1943-11"
+      },
+      {
+        "label": "Agency file",
+        "value": "CES3000000007",
+        "url": "https://download.bls.gov/pub/time.series/ce/ce.data.30c.Manufacturing.ProductionEmployeeHoursAndEarnings"
       }
     ],
-    "input": "https://github.com/jsdyer/datadrawer/tree/bd928db/web/data/ushours"
+    "input": "https://github.com/jsdyer/datadrawer/tree/61b678714ccb7dea5a9e135c3ba77197ee51bb36/web/data/ushours"
   }
 ]

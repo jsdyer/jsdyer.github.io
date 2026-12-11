@@ -12,7 +12,7 @@ ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
     "science-arcade": "Guess how much time passes on a spaceship, or how a third filter can let more light through. Change the settings in each experiment to check your answer.",
-    "economic-history": "Find a time when the Canadian dollar bought more than a US dollar. Explore jobs, industry and interest rates in four historical charts.",
+    "economic-history": "Find a time when the Canadian dollar bought more than a US dollar. Explore jobs, factory hours, coffee prices, industry and interest rates in historical charts.",
     "data-drawer": "Try questions about changing places, technology, harvests and weather. Open a chart to see the years between the two readings.",
     "committee-hearings": "What did MPs hear about plugging in cruise ships, second-hand IKEA furniture, VIA Rail reliability, a week of email and a $10 internet offer? Check each reply in the transcript.",
     "heritage-photos": "Read five photographs alongside Canadian historic designations. Trace salmon from Fort Langley to Hawaii, find a town before a fire and see what moved between two lighthouses.",
