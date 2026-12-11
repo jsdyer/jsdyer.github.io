@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-11T15:32:05Z",
+  "checked": "2026-12-11T16:37:13Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-11T15:32:05Z",
+      "ok": "2026-12-11T16:37:13Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-594bb50a26ed329eda",
+      "tool": "dockdiary",
+      "when": "2026-12-11T15:50:47Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Front St W / Yonge St (Hockey Hall of Fame) went from 0 to 17 available return spaces",
+      "detail": "Dec 11 at 09:50 EST · 44 bikes, 0 return spaces. Dec 11 at 10:50 EST · 27 bikes, 17 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=e99bed859a8958b67c57848ecbf63b31#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-11T09:31:34Z"
+    },
     {
       "id": "item-bcc12532ec68d7a686",
       "tool": "buoybench",
@@ -106,19 +119,6 @@
       "detail": "Dec 11 at 08:33 EST · 19 bikes, 2 return spaces. Dec 11 at 09:46 EST · 0 bikes, 22 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
       "url": "/dockdiary/?network=bixi-montreal&station=04f6eaaa0d7993020973687c13f41663#station-name",
       "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-11T09:31:34Z"
-    },
-    {
-      "id": "item-594bb50a26ed329eda",
-      "tool": "dockdiary",
-      "when": "2026-12-11T13:47:30Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Church St / Wood St went from 0 to 15 available bikes",
-      "detail": "Dec 11 at 07:49 EST · 0 bikes, 24 return spaces. Dec 11 at 08:47 EST · 15 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=524590c5d3e31674dbdbda29cf6a13c6#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
       "first": "2026-12-11T09:31:34Z"

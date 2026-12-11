@@ -1875,7 +1875,7 @@
             "sourceUpdated"
           ],
           "label": "Source updated",
-          "value": "2026-12-10"
+          "value": "2026-12-11"
         }
       ],
       "cadence": "Daily"
@@ -2286,7 +2286,7 @@
             "unit": "catalogue entries"
           },
           "value": "2026-12-11",
-          "count": 20833
+          "count": 48538
         },
         {
           "url": "https://coolcode.ca/datasetexplorer/data/manifest.json",
@@ -2294,7 +2294,7 @@
             "publisherDate"
           ],
           "label": "Source updated",
-          "value": "2026-12-10"
+          "value": "2026-12-11"
         }
       ],
       "cadence": "Daily"
@@ -4613,7 +4613,7 @@
             "unit": "daily captures",
             "measure": "length"
           },
-          "value": "2026-12-11 06:34 UTC",
+          "value": "2026-12-11 15:23 UTC",
           "count": 19
         }
       ]
@@ -11123,8 +11123,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-11 15:20 UTC",
-          "count": 34653
+          "value": "2026-12-11 15:59 UTC",
+          "count": 34774
         }
       ]
     },
@@ -11788,8 +11788,8 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-11 15:27 UTC",
-          "count": 29
+          "value": "2026-12-11 16:22 UTC",
+          "count": 30
         }
       ]
     },
@@ -11929,7 +11929,7 @@
             ],
             "unit": "aggregate cohorts"
           },
-          "value": "2026-12-11 07:11 UTC",
+          "value": "2026-12-11 16:31 UTC",
           "count": 12
         }
       ]
@@ -13846,8 +13846,8 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-11 14:52 UTC",
-          "count": 1807
+          "value": "2026-12-11 15:52 UTC",
+          "count": 1808
         }
       ]
     },
@@ -14052,8 +14052,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-11 14:52 UTC",
-          "count": 9697
+          "value": "2026-12-11 15:53 UTC",
+          "count": 9754
         }
       ]
     },
@@ -14867,8 +14867,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-11 14:56 UTC",
-          "count": 1197
+          "value": "2026-12-11 16:29 UTC",
+          "count": 1020
         },
         {
           "label": "Network",
@@ -14985,7 +14985,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-11 14:34 UTC",
+          "value": "2026-12-11 15:26 UTC",
           "count": 8
         }
       ]
@@ -15242,7 +15242,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-11 14:54 UTC",
+          "value": "2026-12-11 15:55 UTC",
           "count": 1037
         },
         {
@@ -16002,7 +16002,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-11 15:08 UTC",
+          "value": "2026-12-11 16:11 UTC",
           "count": 230
         },
         {
@@ -17169,7 +17169,7 @@
             ],
             "unit": "saved revisions"
           },
-          "value": "2026-12-11 14:43 UTC",
+          "value": "2026-12-11 15:41 UTC",
           "count": 152
         }
       ]
@@ -19990,8 +19990,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-11 14:53 UTC",
-          "count": 168
+          "value": "2026-12-11 15:53 UTC",
+          "count": 169
         },
         {
           "label": "PEI gauge archive",
@@ -20102,8 +20102,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-11 14:53 UTC",
-          "count": 108
+          "value": "2026-12-11 15:53 UTC",
+          "count": 109
         },
         {
           "label": "Monthly utility and industrial generation",
@@ -20994,7 +20994,7 @@
             ],
             "unit": "advisory records"
           },
-          "value": "2026-12-11 06:47 UTC",
+          "value": "2026-12-11 15:50 UTC",
           "count": 534
         },
         {
@@ -21054,7 +21054,7 @@
           ],
           "precision": "minute",
           "label": "Nova Scotia last successful source check",
-          "value": "2026-12-11 06:47 UTC"
+          "value": "2026-12-11 15:50 UTC"
         },
         {
           "url": "https://coolcode.ca/waternotice/data/status.json",
@@ -21070,7 +21070,7 @@
             "unit": "listed orders"
           },
           "precision": "minute",
-          "value": "2026-12-11 06:47 UTC",
+          "value": "2026-12-11 15:50 UTC",
           "count": 2
         },
         {
@@ -21087,7 +21087,7 @@
             "unit": "past orders"
           },
           "precision": "minute",
-          "value": "2026-12-11 06:47 UTC",
+          "value": "2026-12-11 15:50 UTC",
           "count": 169
         },
         {
@@ -26186,7 +26186,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-11 15:04 UTC",
+          "value": "2026-12-11 15:52 UTC",
           "count": 241
         }
       ]
@@ -26882,8 +26882,8 @@
             ],
             "unit": "matched outages in the latest sample"
           },
-          "value": "2026-12-11 15:19 UTC",
-          "count": 22
+          "value": "2026-12-11 16:20 UTC",
+          "count": 25
         }
       ]
     },
