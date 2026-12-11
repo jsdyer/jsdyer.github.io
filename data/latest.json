@@ -1,83 +1,96 @@
 {
-  "checked": "2026-12-10T21:29:35Z",
+  "checked": "2026-12-11T00:25:42Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-10T21:29:35Z",
+      "ok": "2026-12-11T00:25:42Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-7f57b90792eda1bd34",
+      "tool": "nasa",
+      "when": "2026-12-10T23:02:00Z",
+      "kind": "Calculated close approach",
+      "title": "871399 (2017 RD15) · 21,652,180 km from Earth",
+      "detail": "NASA’s saved orbit estimate put this approach at 56.30 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-10 snapshot.",
+      "url": "/nasa/?capture=2026-12-10#asteroids",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2871399",
+      "publisher": "NASA JPL",
+      "weight": 2,
+      "first": "2026-12-11T00:25:42Z"
+    },
     {
       "id": "item-ee18389c60ec82b2c9",
       "tool": "borderpulse",
       "when": "2026-12-10T20:40:00Z",
       "kind": "Border wait reported",
       "title": "Pacific Highway reported a 40-minute traveller wait",
-      "detail": "At 2026-12-10 13:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 103 saved numeric reports for 2026-12-10 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-10 13:40 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 122 saved numeric reports for 2026-12-10 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=pacific-highway&day=2026-12-10#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -319,6 +332,19 @@
       "first": "2026-12-10T15:30:20Z"
     },
     {
+      "id": "item-c77f2a3dd4b6a44522",
+      "tool": "recallradar",
+      "when": "2026-12-09",
+      "kind": "Safety notice updated",
+      "title": "ORB Factory toys recalled due to asbestos contamination",
+      "detail": "The notice lists “Chemical hazard”. This was one of 2 notices from Consumer product safety with this update date. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=other#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/orb-factory-toys-recalled-due-asbestos-contamination",
+      "publisher": "Government of Canada recalls",
+      "weight": 3,
+      "first": "2026-12-11T00:25:42Z"
+    },
+    {
       "id": "item-890da11eb5717da5eb",
       "tool": "bidwindow",
       "when": "2026-12-09",
@@ -330,6 +356,19 @@
       "publisher": "CanadaBuys",
       "weight": 3,
       "first": "2026-12-10T21:29:35Z"
+    },
+    {
+      "id": "item-3fdd607378d0a241ae",
+      "tool": "recallradar",
+      "when": "2026-12-09",
+      "kind": "Safety notice updated",
+      "title": "Various brands of walnuts recalled due to shell fragments",
+      "detail": "The notice lists “Extraneous Material”. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=CFIA#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/various-brands-walnuts-recalled-due-shell-fragments",
+      "publisher": "Government of Canada recalls",
+      "weight": 3,
+      "first": "2026-12-11T00:25:42Z"
     },
     {
       "id": "item-5e049ca8690c49010d",
@@ -709,6 +748,19 @@
       "first": "2026-12-08T15:32:49Z"
     },
     {
+      "id": "item-b5186cedfe539f1d66",
+      "tool": "recallradar",
+      "when": "2026-12-07",
+      "kind": "Safety notice updated",
+      "title": "Transport Canada Recall - 2026562 - VOLVO TRUCKS",
+      "detail": "The notice lists “Steering”. This was one of 2 notices from TC with this update date. Check the original notice for affected products and instructions.",
+      "url": "/recallradar/?issuer=TC#results-title",
+      "source": "https://recalls-rappels.canada.ca/en/alert-recall/transport-canada-recall-2026562-volvo-trucks",
+      "publisher": "Government of Canada recalls",
+      "weight": 3,
+      "first": "2026-12-11T00:25:42Z"
+    },
+    {
       "id": "item-9ed4f644d6e3ae985c",
       "tool": "recallradar",
       "when": "2026-12-07",
@@ -717,19 +769,6 @@
       "detail": "The notice lists “Choking hazard”. Check the original notice for affected products and instructions.",
       "url": "/recallradar/?issuer=other#results-title",
       "source": "https://recalls-rappels.canada.ca/en/alert-recall/baby-rattle-and-teether-toy-set-recalled-due-choking-hazard",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-09T03:32:01Z"
-    },
-    {
-      "id": "item-0b7c4e9bbfb629963c",
-      "tool": "recallradar",
-      "when": "2026-12-07",
-      "kind": "Safety notice updated",
-      "title": "Extra Strength Muscle & Back Pain Relief with ASA: Out of Specifications (Impurity)",
-      "detail": "The notice lists “Product quality”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/extra-strength-muscle-back-pain-relief-asa-out-specifications-impurity",
       "publisher": "Government of Canada recalls",
       "weight": 3,
       "first": "2026-12-09T03:32:01Z"
@@ -3669,32 +3708,6 @@
       "url": "/bidwindow/?ref=cb-55-30050482#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=J100482",
       "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-880fb7eceeb859fbb5",
-      "tool": "statusledger",
-      "when": "2026-11-11T21:21:39Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Impact across multiple GitHub products including Actions, Pages, and Copilot products.",
-      "detail": "GitHub reported critical impact affecting Webhooks, Actions, Pages. Its recorded start and resolution were 33 min apart.",
-      "url": "/statusledger/?capture=2026-12-10T15%3A25%3A50Z&report=github%3Aincident%3Advy0t3mvh1lg#detail",
-      "source": "https://www.githubstatus.com/incidents/dvy0t3mvh1lg",
-      "publisher": "GitHub",
-      "weight": 5,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-112d8681b77171c8b4",
-      "tool": "statusledger",
-      "when": "2026-11-11T20:26:23Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Incident with Webhooks",
-      "detail": "GitHub reported minor impact affecting Webhooks. Its recorded start and resolution were 4 min apart.",
-      "url": "/statusledger/?capture=2026-12-10T15%3A25%3A50Z&report=github%3Aincident%3A1h2wbly1y72t#detail",
-      "source": "https://www.githubstatus.com/incidents/1h2wbly1y72t",
-      "publisher": "GitHub",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     }
