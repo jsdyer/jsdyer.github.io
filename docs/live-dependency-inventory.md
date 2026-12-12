@@ -101,9 +101,10 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | radarscenes | - | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public Sentinel-1 scene search, image layers and place lookup |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
-| researchledger | - | Crossref, OpenAlex | Research records |
+| researchledger | - | Crossref, OpenAlex, PubMed | Research records, citation links and custom publication trends |
 | riverpulse | - | Environment and Climate Change Canada | Water observations |
-| routearchaeologist | - | RIPEstat | Routing history |
+| roadpulse | - | WSDOT ArcGIS and WZDx, OpenStreetMap tiles | Washington border waits and work zones alongside saved corridor times |
+| routearchaeologist | - | RIPEstat | Routing history alongside saved RouteViews collector comparisons |
 | rpkiguard | - | RIPEstat | Routing records |
 | sameflight | - | - | Saved decisions and local imports |
 | scamtrace | - | - | Saved notices and local timeline |

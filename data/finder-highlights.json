@@ -3483,5 +3483,113 @@
       "FP7 Canada",
       "Horizon 2020 Canada"
     ]
+  },
+  {
+    "href": "/roadpulse/?view=washington",
+    "title": "Check northbound Washington to BC border waits",
+    "aliases": [
+      "Peace Arch waits",
+      "Aldergrove crossing",
+      "Pacific Highway wait",
+      "WSDOT border",
+      "Sumas border"
+    ]
+  },
+  {
+    "href": "/roadpulse/?view=routes",
+    "title": "Compare travel times on Washington highways",
+    "aliases": [
+      "Seattle travel times",
+      "WSDOT routes",
+      "I-5 delays",
+      "Washington traffic"
+    ]
+  },
+  {
+    "href": "/roadpulse/?view=work-zones",
+    "title": "Map Washington road construction and work zones",
+    "aliases": [
+      "Washington roadwork",
+      "Washington construction",
+      "WZDx",
+      "WSDOT lane closures"
+    ]
+  },
+  {
+    "href": "/skygeometry/?view=variables",
+    "title": "Find when two variable stars are visible together",
+    "aliases": [
+      "AAVSO targets",
+      "variable stars",
+      "observing times",
+      "stargazing planner"
+    ]
+  },
+  {
+    "href": "/routearchaeologist/?view=collectors",
+    "title": "Replay a decade of Internet routing observations",
+    "aliases": [
+      "RouteViews collectors",
+      "IPv4 versus IPv6",
+      "routing table growth",
+      "BGP observations"
+    ]
+  },
+  {
+    "href": "/researchledger/?view=trends",
+    "title": "Compare research topics across a decade of publications",
+    "aliases": [
+      "PubMed trends",
+      "SciX trends",
+      "publication year",
+      "paper counts"
+    ]
+  },
+  {
+    "href": "/researchledger/?view=trails",
+    "title": "Find papers that two studies both cite",
+    "aliases": [
+      "shared citations",
+      "compare DOIs",
+      "references in common",
+      "Semantic Scholar"
+    ]
+  },
+  {
+    "href": "/datadrawer/?drawer=medtitles&id=microplastics#explore",
+    "title": "Chart microplastics in PubMed paper titles",
+    "aliases": [
+      "microplastics papers",
+      "PubMed charts",
+      "medical research trends"
+    ]
+  },
+  {
+    "href": "/datadrawer/?drawer=scititles&id=wildfire#explore",
+    "title": "Track wildfire research in SciX paper titles",
+    "aliases": [
+      "wildfire papers",
+      "SciX charts",
+      "publication trends"
+    ]
+  },
+  {
+    "href": "/datadrawer/?drawer=routetables&id=route-views.linx#explore",
+    "title": "Chart IPv6 prefixes seen from different networks",
+    "aliases": [
+      "IPv6 charts",
+      "RouteViews graphs",
+      "IPv6 growth"
+    ]
+  },
+  {
+    "href": "/govgrade/performance/?order=faster&apart=4",
+    "title": "Find the government sites that sped up or slowed down",
+    "aliases": [
+      "website speed changes",
+      "government website speed",
+      "CrUX history",
+      "slow government sites"
+    ]
   }
 ]

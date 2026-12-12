@@ -2451,10 +2451,20 @@
         "precision": "timestamp",
         "label": "Open research copy locations checked",
         "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/researchledger/data/trail-status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Research topic history and citation links checked",
+        "max_age_seconds": 864000
       }
     ],
     "collection_steps": [
-      "Capture the Crossref sample"
+      "Capture the Crossref sample",
+      "Check publication trends and citation trails"
     ]
   },
   "jsdyer/restroomreach/pages.yml": {
@@ -2549,6 +2559,15 @@
         ],
         "label": "New Brunswick capture",
         "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/roadpulse/data/wa/archive.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Washington border and route readings checked",
+        "max_age_seconds": 86400
       }
     ],
     "collection_steps": [
@@ -2556,7 +2575,24 @@
       "Collect Manitoba 511 observations",
       "Collect Ontario 511 observations",
       "Collect Alberta 511 observations",
-      "Collect New Brunswick 511 observations"
+      "Collect New Brunswick 511 observations",
+      "Sample Washington border waits, routes and work zones"
+    ]
+  },
+  "jsdyer/routearchaeologist/routeviews.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/routearchaeologist/collectors/status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "RouteViews collector history checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Refresh RouteViews observations"
     ]
   },
   "jsdyer/routemirror/refresh.yml": {
@@ -2763,6 +2799,22 @@
         "precision": "date",
         "label": "MAST observations retrieved"
       }
+    ]
+  },
+  "jsdyer/skygeometry/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/skygeometry/variables.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "AAVSO target list checked",
+        "max_age_seconds": 259200
+      }
+    ],
+    "collection_steps": [
+      "Collect AAVSO observing targets"
     ]
   },
   "jsdyer/snowcourses/refresh.yml": {

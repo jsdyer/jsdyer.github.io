@@ -442,7 +442,7 @@
   {
     "id": "routearchaeologist",
     "title": "Route Archaeologist",
-    "description": "Replay the 2008 YouTube routing incident and explore which networks announced an address. Compare observed BGP paths and follow changes over time.",
+    "description": "Compare internet routing tables over time, replay the 2008 YouTube incident and see which networks announced an address.",
     "category": "liminal-tools",
     "tags": [
       "bgp",
@@ -462,11 +462,30 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "live",
-      "detail": "RIPEstat supplies historical route observations for your selected dates."
+      "mode": "mixed",
+      "detail": "RIPEstat supplies live lookups. Saved RouteViews observations compare IPv4 and IPv6 prefixes and peers across collectors at midnight UTC.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/routearchaeologist/collectors/status.json",
+          "path": [
+            "checked"
+          ],
+          "label": "RouteViews collector history checked",
+          "count_at": {
+            "path": [
+              "samples"
+            ],
+            "unit": "sample dates"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 06:40 UTC",
+          "count": 57
+        }
+      ],
+      "cadence": "Weekly collector checks"
     },
     "readme": {
-      "note": "Replay the 2008 YouTube incident and watch two networks announce the same address block. Switch off the smallest routes to see why the answer can differ across networks. For a live example, select a public DNS address and compare two paths. ASN Canada lists Canadian registrations and counts their addresses. Route Archaeologist follows routing announcements worldwide."
+      "note": "Replay the 2008 YouTube incident and watch two networks announce the same address block. Switch off the smallest routes to see why the answer can differ across networks. For a live example, select a public DNS address and compare two paths. Compare collectors shows how many address blocks each observed. Choose 1M IPv4 prefixes to see the first saved sample over a million at LINX and in Singapore. Try a different target, then switch to IPv6 or count the peers supplying each view."
     },
     "sync_manifest": true,
     "task_label": "Trace Internet Routing History and Replay the YouTube Outage",
@@ -12130,7 +12149,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive. In Web performance, search Canadian agencies or enter a public web address and press Check. Check another site to compare real phone loading times over matching 28-day periods. Live results stay in this tab. Save site keeps a shortcut on this device."
+      "note": "Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive. In Web performance, sort by Biggest speedups or Biggest slowdowns to find changes over 4, 12 or 24 weeks. Tap the chart or move its slider to compare the same dates. Search Canadian agencies or enter a public web address and press Check. Check another site to compare real phone loading times over matching 28-day periods. Live results stay in this tab. Save site keeps a shortcut on this device."
     },
     "sync_manifest": true,
     "task_label": "CoolCode Website Report Archive"
@@ -12787,7 +12806,7 @@
   {
     "id": "researchledger",
     "title": "Research Ledger",
-    "description": "Browse Canadian research by topic or university. Follow shared awards and related papers, check for corrections and open copies, or search Crossref by title, author or DOI.",
+    "description": "Find Canadian research, compare the papers two studies cite and chart a decade of topic trends in SciX and PubMed.",
     "category": "explorers",
     "tags": [
       "research",
@@ -12803,7 +12822,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Crossref live search and weekly Canadian research samples, plus exact-DOI open-location metadata from OpenAlex.",
+      "detail": "Weekly Crossref samples, SciX and PubMed title counts, with live Crossref, PubMed and OpenAlex checks. Semantic Scholar helps choose starting papers.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -12836,12 +12855,28 @@
           },
           "value": "2026-12-07",
           "count": 5
+        },
+        {
+          "url": "https://coolcode.ca/researchledger/data/trail-status.json",
+          "path": [
+            "checked"
+          ],
+          "label": "Research topic history and citation links checked",
+          "count_at": {
+            "path": [
+              "references"
+            ],
+            "unit": "distinct references"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 06:39 UTC",
+          "count": 1433
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Only a live search sends those terms to Crossref."
+      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Live searches send terms to the selected index and do not start weekly collection."
     },
     "task_label": "Research Paper, Funding and Update Search",
     "use_cases": [
@@ -13178,7 +13213,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Open Full collection to check your own topic over any available 12 weeks. Check full collection sends your words and period through CoolCode to Media Cloud once. It does not start tracking a topic. Sample comparisons stay on your device. The sample and the two saved examples refresh weekly, keeping the latest twelve complete weeks."
+      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Open Full collection to check your own topic over any available 12 weeks. Keep the result in this tab and compare a second topic across the same weeks. Check full collection sends your words and period through CoolCode to Media Cloud once. It does not start tracking a topic. Sample comparisons stay on your device. The sample and the two saved examples refresh weekly, keeping the latest twelve complete weeks."
     },
     "task_label": "Historical Newspaper Page and OCR Search",
     "use_cases": [
@@ -13623,7 +13658,7 @@
   {
     "id": "roadpulse",
     "title": "Road Pulse",
-    "description": "Map road reports across Alberta, BC, Manitoba, New Brunswick and Ontario. Pick a road to see what changed between saved checks.",
+    "description": "Compare saved Canadian road reports, check northbound BC border waits, compare Washington trips and map work zones.",
     "category": "places",
     "tags": [
       "roads",
@@ -13645,8 +13680,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "DriveBC and four provincial 511 feeds via Esri Canada. Each archive has separate capture dates, report types and source terms.",
+      "mode": "mixed",
+      "detail": "DriveBC, four provincial 511 feeds via Esri Canada and WSDOT. Washington combines saved waits and travel estimates with on-demand border and roadwork checks.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -13748,12 +13783,21 @@
           },
           "value": "2026-12-12 02:23 UTC",
           "count": 97
+        },
+        {
+          "url": "https://coolcode.ca/roadpulse/data/wa/archive.json",
+          "path": [
+            "checked"
+          ],
+          "label": "Washington border and route readings checked",
+          "precision": "minute",
+          "value": "2026-12-12 06:39 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately."
+      "note": "Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. In Washington State, compare the same lane type at Peace Arch, Pacific Highway, Lynden and Sumas. Check WSDOT now reads the latest public report for the northbound lanes. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
     },
     "task_label": "Compare Road Reports in BC, Alberta, Manitoba, Ontario and New Brunswick",
     "use_cases": [
@@ -16924,7 +16968,7 @@
   {
     "id": "skygeometry",
     "title": "Sky Geometry",
-    "description": "Turn a star map over Canadian cities, follow a target through the night and convert sky coordinates to compass bearings.",
+    "description": "Turn the star wheel, compare two variable stars through the night and convert sky coordinates to compass bearings.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -16950,11 +16994,29 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "local",
-      "detail": "Astronomy Engine calculates fixed sky-coordinate transformations locally from your location, date and selected coordinate system."
+      "mode": "snapshot",
+      "detail": "AAVSO observing targets are checked daily. Astronomy Engine calculates positions locally for your date and location.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/skygeometry/variables.json",
+          "path": [
+            "checked"
+          ],
+          "label": "AAVSO target list checked",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "target positions"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 06:38 UTC",
+          "count": 1682
+        }
+      ]
     },
     "readme": {
-      "note": "Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
+      "note": "Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally. Open Variable stars and try a winter evening in Langley. Find Pollux and search for Betelgeuse in the second box. Select Best together to see the time when the lower star is highest in the dark. Change to Halifax to see how the observing window moves. The curves show height above the horizon. A star’s listed magnitude range gives no prediction of its exact brightness tonight."
     },
     "sync_manifest": true,
     "task_label": "RA and Declination to Altitude and Azimuth Calculator"
@@ -22370,7 +22432,7 @@
   {
     "id": "researchgrants",
     "title": "Research Grants",
-    "description": "Trace Canadian research payments by researcher and university. Search EU projects by topic or country and compare funding across two project teams.",
+    "description": "Trace Canadian research payments by researcher and university. Explore EU projects by topic, compare funding and find which countries work together.",
     "category": "disclosures",
     "icon": "file-check-2",
     "tags": [
@@ -22392,7 +22454,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Canadian fiscal payments from NSERC, SSHRC and CIHR, plus EU project records from CORDIS.",
+      "detail": "Canadian fiscal payments from NSERC, SSHRC and CIHR. CoolCode checks CORDIS Horizon Europe monthly. The separate Canadian collaboration list changes when a new file is imported.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -22470,7 +22532,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Compare four Dalhousie engineering projects. Select a year to read the NSERC award summary or see who else worked on the project. Jason Gu’s training grant appears under two versions of his name. The application number connects four annual amounts of $300,000. For any result, open Funding by year to combine saved rows with the same agency and file number across locations. Totals cover the available fiscal years only. Select a recipient to search the same name locally. A name can refer to several people. Under EU research projects, select Horizon Europe, try “ocean”, choose Canadian partners and select a start year on the chart. Compare two projects, then open either title to check its CORDIS record. Choose Canada across EU programmes for older projects. Choose a second country to find collaborators. EU amounts are the maximum for each entire project, while Canadian fiscal records show reported payments."
+      "note": "Compare four Dalhousie engineering projects. Select a year to read the NSERC award summary or see who else worked on the project. Jason Gu’s training grant appears under two versions of his name. The application number connects four annual amounts of $300,000. For any result, open Funding by year to combine saved rows with the same agency and file number across locations. Totals cover the available fiscal years only. Select a recipient to search the same name locally. A name can refer to several people. Under EU research projects, select Horizon Europe, try “ocean”, choose Canadian partners and select a start year on the chart. Compare two projects, then open either title to check its CORDIS record. Choose Canada across EU programmes for older projects. Select Horizon 2020, open Top partners for Canada and choose a country to see shared projects. Check the file date above each search. EU amounts are the maximum for each entire project, while Canadian fiscal records show reported payments."
     },
     "dataset": {
       "title": "Canadian research grant fiscal payments by agency",
@@ -26292,7 +26354,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool."
+      "note": "Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
     },
     "use_cases": [
       {
@@ -26715,10 +26777,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Eight saved Red River passes and two radar and elevation studies. Search the Sentinel-1 catalogue by area and compare NASA imagery for the same dates."
+      "detail": "Explore eight saved 2022 Red River passes and two historical radar and elevation studies, or search recent Sentinel-1 passes and compare NASA imagery for matching days."
     },
     "readme": {
-      "note": "Slide between April 3 and May 9 near Morris, Manitoba. Choose Find scenes to search your own town and dates. In Radar & elevation, tap either radar view to compare heights along the same latitude."
+      "note": "Follow the 2022 Red River flood near Morris, Manitoba, or choose Find scenes to search the past six weeks over Langley, BC or your own town. Slide between dates or step through passes with the same viewing angle. In Radar & elevation, tap either radar view to compare heights along the same latitude."
     },
     "task_label": "Compare Red River flood satellite images from 2022",
     "sync_manifest": true,
