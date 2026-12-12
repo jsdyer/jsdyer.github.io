@@ -32,13 +32,13 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
 <p id="monitor-delay" hidden>The same GitHub workflow checks hourly lookups and tool updates. An overdue report leaves their current status unknown. Open <a href="#outcomes">Tool outcomes</a> and select <b>Check GitHub now</b> to request both.</p>
 <p class="desk-note">Refresh overview reads saved results. The same failed lookup can appear in both the Worker log and hourly checks.</p>
 </section>
-<nav aria-label="Admin navigation"><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <h2>Investigate</h2>
 <section id="errors">
 <details id="errors-panel"><summary>Live errors <small>Lookups made while using a tool, plus hourly samples</small></summary>
