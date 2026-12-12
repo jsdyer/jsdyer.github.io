@@ -4269,10 +4269,18 @@
           "37 10 * * *"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "ridb-refresh.yml",
+        "crons": [
+          "19 9 * * 2"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/dropin-refresh.yml",
+      ".github/workflows/ridb-refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -4354,7 +4362,9 @@
         "crons": [
           "41 9 4 * *"
         ],
-        "inputs": {}
+        "inputs": {
+          "cordis_check": "false"
+        }
       }
     ],
     "guarded_paths": [

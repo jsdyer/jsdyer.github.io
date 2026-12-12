@@ -388,3 +388,79 @@ test('the newspaper diagnostic uses its private configuration only for the exact
   assert.equal(response.headers.get('Cache-Control'),'no-store');
   assert.deepEqual(await response.json(),{receiver_status:202,capture_id:'sample-capture'});
 });
+
+const history='/api/govgrade/history', counts='/api/headlinevault/counts';
+function chartRequest(path,input,env,site=origin) {
+  return worker.fetch(new Request('https://worker.example'+path,{method:'POST',
+    headers:{'Content-Type':'application/json','Origin':site},body:JSON.stringify(input)}),env);
+}
+test('chart routes refuse foreign origins, extra fields, URLs, raw operators and incomplete dates', async t=>{
+  const env=environment();
+  stub(t,()=>{throw Error('unexpected network')});
+  const site={origin:'https://www.halifax.ca'};
+  assert.equal((await chartRequest(history,site,env,'https://example.com')).status,403);
+  assert.equal((await run(history,env)).status,405);
+  assert.equal((await chartRequest(history,site,env)).status,503);
+  assert.equal((await chartRequest(counts,{query:'river levels',mode:'all'},env)).status,503);
+  for(const s of ['https://user@www.example.org','http://127.0.0.1','https://host.invalid','https://coolcode.ca/path']) {
+    assert.equal((await chartRequest(history,{origin:s},env)).status,400);
+  }
+  assert.equal((await chartRequest(history,{...site,url:origin},env)).status,400);
+  for(const q of [{query:'*'},{query:'source:ads'},{query:'   '},{end:'2099-01-01'},{cs:'other'}]){
+    assert.equal((await chartRequest(counts,{query:'climate',mode:'any',...q},env)).status,400);
+  }
+  assert.equal((await chartRequest(counts,{query:'a'.repeat(1060)},env)).status,413);
+  const pre=await worker.fetch(new Request('https://worker.example'+counts,{method:'OPTIONS',headers:{Origin:origin}}),env);
+  assert.equal(pre.status,204);assert.match(pre.headers.get('Access-Control-Allow-Methods'),/POST/);
+});
+test('CrUX uses a fixed Google POST, omits missing p75s, caches only numeric history',async t=>{
+  const env={...environment(),GOOGLE_WEB_PERF_API_KEY:'test-google-token'}, input={origin:'https://www.halifax.ca'};
+  let calls=0,options,url;
+  stub(t,async (u,init)=>{
+    calls++;options=init;url=String(u);
+    const d=day=>({year:2026,month:1,day});
+    return Response.json({record:{key:{...input,formFactor:'PHONE'},metrics:{largest_contentful_paint:{percentilesTimeseries:{p75s:['2143','NaN']}}},
+      collectionPeriods:[{firstDate:d(1),lastDate:d(28)},{firstDate:d(8),lastDate:{...d(4),month:2}}]},raw:'test-google-token'});
+  });
+  for(let i=0;i<2;i++){
+    const r=await chartRequest(history,input,env);assert.equal(r.status,200);
+    const txt=await r.text();assert.ok(!txt.includes('test-google-token'));
+    assert.deepEqual(JSON.parse(txt).data,{...input,rows:[['2026-01-01','2026-01-28',2143]]});
+  }
+  assert.equal(calls,1);assert.equal(url,'https://chromeuxreport.googleapis.com/v1/records:queryHistoryRecord');
+  assert.equal(new Headers(options.headers).get('x-goog-api-key'),'test-google-token');
+  assert.equal(options.method,'POST');assert.equal(options.redirect,'manual');
+  assert.equal(JSON.parse(options.body).formFactor,'PHONE');
+  assert.doesNotMatch(JSON.stringify(env.sql.prepare('SELECT * FROM gateway_cache').all()),/halifax|test-google-token/);
+});
+test('Media Cloud returns 12 complete weeks, protects query text and paces cache misses',async t=>{
+  const env={...environment(),MEDIA_CLOUD_API_KEY:'test-news-token'};
+  const q={query:'river levels',mode:'all'};let calls=0,url,init;
+  stub(t,async (u,i)=>{
+    calls++;url=new URL(u);init=i;
+    const start=Date.parse(url.searchParams.get('start'));
+    return Response.json({count_over_time:{counts:Array.from({length:84},(_,n)=>({date:new Date(start+n*86400000).toISOString(),count:'3',total_count:20})).reverse()}});
+  });
+  for(let i=0;i<2;i++){
+    const r=await chartRequest(counts,q,env);assert.equal(r.status,200);
+    const txt=await r.text();assert.doesNotMatch(txt,/river|test-news-token/);
+    const data=JSON.parse(txt).data;
+    assert.equal(data.collection,34412234);assert.equal(data.rows.length,12);
+    assert.deepEqual(data.rows[0],[url.searchParams.get('start'),21,140]);
+  }
+  assert.equal(url.hostname,'search.mediacloud.org');assert.equal(url.searchParams.get('q'),'"river" AND "levels"');
+  assert.equal(new Headers(init.headers).get('authorization'),'Token test-news-token');
+  const busy=await chartRequest(counts,{...q,query:'floods'},env);assert.equal(busy.status,429);
+  assert.equal(calls,1);
+  assert.doesNotMatch(JSON.stringify(env.sql.prepare('SELECT * FROM gateway_cache').all()),/river|test-news-token/);
+});
+test('Upstream redirects, secrets and incomplete weeks are never passed through',async t=>{
+  const env={...environment(),MEDIA_CLOUD_API_KEY:'test-news-token',GOOGLE_WEB_PERF_API_KEY:'test-google-token'};
+  stub(t,async (u,i)=>i.method==='GET'?Response.json({count_over_time:{counts:[]}}):
+    new Response('test-google-token',{status:302,headers:{Location:'https://www.example.com'}}));
+  for(const [path,input] of [[history,{origin:'https://www.halifax.ca'}],[counts,{query:'river levels',mode:'phrase'}]]){
+    const r=await chartRequest(path,input,env);assert.equal(r.status,502);
+    assert.doesNotMatch(await r.text(),/token|example.com|levels/);
+  }
+  assert.equal(env.sql.prepare('SELECT count(*) AS n FROM gateway_cache').get().n,0);
+});

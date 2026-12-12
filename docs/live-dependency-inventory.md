@@ -59,10 +59,11 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | formatshift | - | MusicBrainz | Release search |
 | fxreceipt | - | Bank of Canada, Frankfurter | Exchange rates |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
+| govgrade | govgrade | - | Visitor lookups for phone LCP history alongside the saved weekly directory |
 | halifaxnext | halifaxnext | - | Halifax Transit realtime |
 | halifaxtimelens | - | NRCan, Halifax ArcGIS | Historical imagery is the main result |
 | harbournow | - | Separate CoolCode harbour service | VPS collects AIS observations |
-| headlinevault | newspapers, headlinevault | - | Library of Congress search and Trove Australian newspaper references |
+| headlinevault | newspapers, headlinevault | - | Library of Congress, Trove and weekly U.S. Media Cloud counts |
 | holidayclock | - | - | Saved holidays and local rules |
 | hosted-where | - | - | Dated hosting records |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
@@ -97,6 +98,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | protocol-cabinet | - | Visitor-selected HTTP sources, Google DNS | Also accepts local imports |
 | pwncheck-kanon | - | Have I Been Pwned | Private interactive use |
 | rackexpiry | - | - | Saved release history and local inventory |
+| radarscenes | - | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public Sentinel-1 scene search, image layers and place lookup |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
 | researchledger | - | Crossref, OpenAlex | Research records |

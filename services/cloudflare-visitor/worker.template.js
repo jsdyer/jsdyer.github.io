@@ -267,6 +267,8 @@ async function allowed(db, request, now, kind) {
   const client = Array.from(new Uint8Array(raw).slice(0,16),b=>b.toString(16).padStart(2,'0')).join('');
   if(kind==='catalogue') return takeLimit(db,ms,kind,client,60000,12);
   if(kind==='poll') return takeLimit(db,ms,kind,client,300000,24);
+  if(kind==='news-counts') return takeLimit(db,ms,kind,client,300000,5);
+  if(kind==='crux-history') return takeLimit(db,ms,kind,client,300000,20);
   if(kind==='shield') return takeLimit(db,ms,kind,client,60000,30);
   return takeLimit(db,ms,kind,client,kind==='report'?3600000:300000,kind==='report'?8:240);
 }
@@ -447,6 +449,7 @@ async function reports(db,url) {
 // Keep this list explicit. A new route must never put arbitrary path segments,
 // query strings, response bodies or provider messages in the operations log.
 const monitoredRoutes = new Set([
+  '/api/govgrade/history','/api/headlinevault/counts',
   '/api/browserreceipt/connection','/api/channelqueue/channel','/api/channelqueue/playlist',
   '/api/channelqueue/search','/api/channelqueue/videos','/api/corporateghosts/corporation',
   '/api/distropilot/project','/api/domain-biography/archive','/api/feedharbour/feed',

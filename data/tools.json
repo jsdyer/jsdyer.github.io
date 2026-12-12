@@ -3094,7 +3094,7 @@
   {
     "id": "recallradar",
     "title": "Recall Radar",
-    "description": "Compare Canadian recall and safety notices over the same months in three years. Explore the Salmonella spike or check a vehicle or child car seat.",
+    "description": "Explore Canadian recalls by model, brand and date. Search U.S. product recalls and warnings or chart public incident reports by category.",
     "category": "disclosures",
     "tags": [
       "health",
@@ -3125,7 +3125,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date.",
+      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month.",
       "probes": [
         {
           "url": "https://coolcode.ca/recallradar/data-status.json",
@@ -3139,7 +3139,7 @@
             ],
             "unit": "notices"
           },
-          "value": "2026-12-11",
+          "value": "2026-12-12",
           "count": 34516
         },
         {
@@ -3156,12 +3156,42 @@
           },
           "value": "2026-12-11",
           "count": 6
+        },
+        {
+          "url": "https://coolcode.ca/recallradar/us/data/status.json",
+          "path": [
+            "checked"
+          ],
+          "label": "U.S. recalls and warnings checked",
+          "count_at": {
+            "path": [
+              "notices"
+            ],
+            "unit": "notices"
+          },
+          "value": "2026-12-12",
+          "count": 10577
+        },
+        {
+          "url": "https://coolcode.ca/recallradar/us/data/reports.json",
+          "path": [
+            "checked"
+          ],
+          "label": "SaferProducts totals checked",
+          "count_at": {
+            "path": [
+              "reports"
+            ],
+            "unit": "reports in the covered period"
+          },
+          "value": "2026-12-12",
+          "count": 1722
         }
       ],
       "cadence": "Daily notices, weekly child-seat source check and monthly vehicle history"
     },
     "readme": {
-      "note": "Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Open Expanded recalls to search older titles or compare product wording between daily checks. Confirm affected lots in the official notice."
+      "note": "Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Open Expanded recalls to search older titles or compare product wording between daily checks. Confirm affected lots in the official notice. Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Recall Trends and Search Notices",
@@ -12039,7 +12069,7 @@
   {
     "id": "govgrade",
     "title": "Gov Grade",
-    "description": "Browse weekly website report cards for CoolCode and Jeffrey Dyer’s other domains, or compare a saved MDN report privately.",
+    "description": "Browse weekly security reports for CoolCode and Jeffrey Dyer’s other domains, compare a saved MDN report privately or check phone loading times for public websites.",
     "category": "security",
     "tags": [
       "canada",
@@ -12053,8 +12083,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "MDN Observatory reports for the developer’s domains. Government entries have no grades. Compare weekly CrUX phone histories by site or federal department. Open a public URL in Google’s CrUX or PageSpeed tools.",
+      "mode": "mixed",
+      "detail": "MDN Observatory grades cover the developer’s domains. Compare weekly Canadian and live worldwide phone histories from Google’s Chrome UX Report where data is available.",
       "probes": [
         {
           "url": "https://coolcode.ca/govgrade/data/index.json",
@@ -12079,12 +12109,28 @@
           "value": "2026-12-06 16:35 UTC",
           "notice": "Government entries are placeholders",
           "count": 11
+        },
+        {
+          "url": "https://coolcode.ca/govgrade/performance/captures/freshness.json",
+          "path": [
+            "crux"
+          ],
+          "label": "Weekly phone histories checked",
+          "value": "2026-12-12"
+        },
+        {
+          "url": "https://coolcode.ca/govgrade/performance/captures/freshness.json",
+          "path": [
+            "pagespeed"
+          ],
+          "label": "Mobile lab test saved",
+          "value": "2026-12-12"
         }
       ],
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive. In Web performance, search by agency or site and compare two phone loading histories over matching 28-day windows. Save a site on this device or enter a public address to open Google’s phone history or a PageSpeed test."
+      "note": "Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive. In Web performance, search Canadian agencies or enter a public web address and press Check. Check another site to compare real phone loading times over matching 28-day periods. Live results stay in this tab. Save site keeps a shortcut on this device."
     },
     "sync_manifest": true,
     "task_label": "CoolCode Website Report Archive"
@@ -13093,7 +13139,7 @@
   {
     "id": "headlinevault",
     "title": "Headline Vault",
-    "description": "Browse historic U.S. newspapers and search Australian headlines through Trove. Open the original pages and follow a story across borders.",
+    "description": "Browse historic U.S. and Australian newspapers, compare modern U.S. headlines and chart coverage of your own topic.",
     "category": "media",
     "tags": [
       "newspapers",
@@ -13111,11 +13157,28 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Library of Congress searches, saved starting examples and Australian newspaper references from the National Library of Australia. Media Cloud provides weekly U.S. headline samples for local topic comparisons and full collection counts for two example queries."
+      "detail": "Library of Congress and Trove supply historic newspaper references. Media Cloud provides U.S. headline samples for local comparisons and indexed story counts for saved examples and optional visitor searches.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/headlinevault/coverage/captures/freshness.json",
+          "path": [
+            "through"
+          ],
+          "label": "Weekly headline sample through",
+          "count_at": {
+            "path": [
+              "headlines"
+            ],
+            "unit": "sampled headlines"
+          },
+          "value": "2026-12-06",
+          "count": 12000
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Housing & wildfire uses all indexed stories for two separate examples."
+      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Open Full collection to check your own topic over any available 12 weeks. Check full collection sends your words and period through CoolCode to Media Cloud once. It does not start tracking a topic. Sample comparisons stay on your device. The sample and the two saved examples refresh weekly, keeping the latest twelve complete weeks."
     },
     "task_label": "Historical Newspaper Page and OCR Search",
     "use_cases": [
@@ -21391,7 +21454,7 @@
   {
     "id": "recreationatlas",
     "title": "Recreation Atlas",
-    "description": "Map sports and recreation facilities across Canada by community and activity. Check published Toronto drop-in swim and skate times.",
+    "description": "Map recreation facilities across Canada, check Toronto drop-in times or find US campgrounds and parks on Recreation.gov.",
     "category": "places",
     "tags": [
       "sports",
@@ -21411,7 +21474,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada’s national facility inventory and the City of Toronto’s drop-in schedules cover different places and dates. Toronto times come from the city’s dated swim and skate sections.",
+      "detail": "Canadian facilities come from Statistics Canada, Toronto swim and skate schedules from the city, and US listings from Recreation.gov’s weekly directory snapshot.",
       "probes": [
         {
           "url": "https://coolcode.ca/recreationatlas/places/toronto-drop-in/status.json",
@@ -21425,8 +21488,23 @@
             ],
             "unit": "dated swim and skate sessions"
           },
-          "value": "2026-12-11",
+          "value": "2026-12-12",
           "count": 15430
+        },
+        {
+          "url": "https://coolcode.ca/recreationatlas/us-data/status.json",
+          "path": [
+            "exportDate"
+          ],
+          "label": "U.S. recreation directory edition",
+          "count_at": {
+            "path": [
+              "withMap"
+            ],
+            "unit": "mapped listings"
+          },
+          "value": "2026-12-11",
+          "count": 15909
         }
       ]
     },
@@ -21450,7 +21528,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving. For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions."
+      "note": "Choose Load street map to see all matching locations. Select a number to zoom in or browse records at the same spot. Use Fit results to return to the full set. Find a facility across Canada or open the Toronto drop-in schedule. Filter the city’s published times by date, activity, district or facility and check the course title and ages. Times use the Toronto time zone. Confirm cancellations and admission with the city before leaving. For historical outdoor skating reports in Montréal, open Rink Weather and compare two parks by winter. Check the city for today’s conditions. Switch to US · Recreation.gov to search by park, town, activity or listing ID. Filter by state, agency, activity or listing type. Find nearby starts a new search around the selected point. Distances are straight-line miles. Check dates, access and availability on Recreation.gov."
     },
     "task_label": "Canadian recreation map and Toronto drop-in schedules"
   },
@@ -22292,7 +22370,7 @@
   {
     "id": "researchgrants",
     "title": "Research Grants",
-    "description": "Trace Canadian research funding by project, researcher and university. Compare fiscal payments and open NSERC award summaries or SSHRC and CIHR source files.",
+    "description": "Trace Canadian research payments by researcher and university. Search EU projects by topic or country and compare funding across two project teams.",
     "category": "disclosures",
     "icon": "file-check-2",
     "tags": [
@@ -22314,7 +22392,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Official fiscal payment records published by NSERC, SSHRC and CIHR.",
+      "detail": "Canadian fiscal payments from NSERC, SSHRC and CIHR, plus EU project records from CORDIS.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -22330,6 +22408,21 @@
           },
           "value": "2026-12-04",
           "count": 155453
+        },
+        {
+          "url": "https://coolcode.ca/researchgrants/cordis/edition.json",
+          "path": [
+            "edition"
+          ],
+          "label": "Horizon Europe edition",
+          "count_at": {
+            "path": [
+              "projects"
+            ],
+            "unit": "EU projects"
+          },
+          "value": "2026-11-27",
+          "count": 24628
         }
       ]
     },
@@ -22377,7 +22470,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Compare four Dalhousie engineering projects. Select a year to read the NSERC award summary or see who else worked on the project. Jason Gu’s training grant appears under two versions of his name. The application number connects four annual amounts of $300,000. For any result, open Funding by year to combine saved rows with the same agency and file number across locations. Totals cover the available fiscal years only. Select a recipient to search the same name locally. A name can refer to several people."
+      "note": "Compare four Dalhousie engineering projects. Select a year to read the NSERC award summary or see who else worked on the project. Jason Gu’s training grant appears under two versions of his name. The application number connects four annual amounts of $300,000. For any result, open Funding by year to combine saved rows with the same agency and file number across locations. Totals cover the available fiscal years only. Select a recipient to search the same name locally. A name can refer to several people. Under EU research projects, select Horizon Europe, try “ocean”, choose Canadian partners and select a start year on the chart. Compare two projects, then open either title to check its CORDIS record. Choose Canada across EU programmes for older projects. Choose a second country to find collaborators. EU amounts are the maximum for each entire project, while Canadian fiscal records show reported payments."
     },
     "dataset": {
       "title": "Canadian research grant fiscal payments by agency",
@@ -26601,7 +26694,7 @@
   {
     "id": "radarscenes",
     "title": "Radar Scenes",
-    "description": "Slide between two Sentinel-1 radar passes over the Red River south of Winnipeg. Follow the changing river corridor from April into July 2022.",
+    "description": "Compare Sentinel-1 radar passes over the Red River, search other places by date, or trace elevation across two Canadian river valleys.",
     "category": "explorers",
     "tags": [
       "Manitoba",
@@ -26621,11 +26714,11 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Eight terrain-corrected Sentinel-1 acquisitions share an extent, orbit and brightness scale."
+      "mode": "mixed",
+      "detail": "Eight saved Red River passes and two radar and elevation studies. Search the Sentinel-1 catalogue by area and compare NASA imagery for the same dates."
     },
     "readme": {
-      "note": "Compare April 3 with May 9 near Morris. Move the divider, then tap the same point to compare returns. Open the dated GeoTIFFs to inspect the underlying values."
+      "note": "Slide between April 3 and May 9 near Morris, Manitoba. Choose Find scenes to search your own town and dates. In Radar & elevation, tap either radar view to compare heights along the same latitude."
     },
     "task_label": "Compare Red River flood satellite images from 2022",
     "sync_manifest": true,

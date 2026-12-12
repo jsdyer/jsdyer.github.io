@@ -3325,14 +3325,17 @@
   },
   {
     "href": "/govgrade/performance/",
-    "title": "Compare phone loading times for Canadian public websites",
+    "title": "Compare phone loading times for Canadian and international sites",
     "aliases": [
       "CrUX",
       "PageSpeed Insights",
       "Gov Grade web performance",
       "Core Web Vitals",
       "website speed",
-      "Largest Contentful Paint"
+      "Largest Contentful Paint",
+      "live website speed",
+      "check a website",
+      "mobile page performance"
     ]
   },
   {
@@ -3405,6 +3408,80 @@
       "companion APIs",
       "API endpoints",
       "public data sources"
+    ]
+  },
+  {
+    "href": "/headlinevault/coverage/?view=full",
+    "title": "Search any topic across 12 weeks of U.S. news",
+    "aliases": [
+      "full collection search",
+      "Media Cloud story counts",
+      "live news coverage",
+      "news topic share"
+    ]
+  },
+  {
+    "href": "/radarscenes/?view=explore",
+    "title": "Find radar scenes and compare satellite images by place",
+    "aliases": [
+      "Sentinel-1 search",
+      "Copernicus radar",
+      "satellite images",
+      "NASA GIBS",
+      "Planetary Computer"
+    ]
+  },
+  {
+    "href": "/radarscenes/?view=terrain",
+    "title": "Compare radar and terrain in Manitoba and British Columbia",
+    "aliases": [
+      "NASADEM",
+      "OpenTopography",
+      "radar elevation",
+      "Sentinel Hub",
+      "Copernicus DEM"
+    ]
+  },
+  {
+    "href": "/recallradar/us/",
+    "title": "Look up U.S. product recalls, warnings and incident reports",
+    "aliases": [
+      "SaferProducts",
+      "US product recalls",
+      "CPSC",
+      "product safety warnings",
+      "consumer product reports"
+    ]
+  },
+  {
+    "href": "/recreationatlas/?view=us",
+    "title": "Find U.S. recreation areas and campgrounds on a map",
+    "aliases": [
+      "Recreation.gov",
+      "RIDB",
+      "US campgrounds",
+      "Yosemite",
+      "U.S. recreation areas"
+    ]
+  },
+  {
+    "href": "/researchgrants/?view=europe",
+    "title": "Search European research projects and funding partners",
+    "aliases": [
+      "Horizon Europe",
+      "CORDIS",
+      "European research grants",
+      "EU project funding"
+    ]
+  },
+  {
+    "href": "/researchgrants/?view=europe&eu=canada",
+    "title": "Find Canadian teams in European research programmes",
+    "aliases": [
+      "Canadian teams in Europe",
+      "Canada EU research",
+      "FP7 Canada",
+      "Horizon 2020 Canada"
     ]
   }
 ]

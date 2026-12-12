@@ -2357,6 +2357,24 @@
         "label": "Full vehicle history retrieved",
         "precision": "date",
         "max_age_seconds": 3456000
+      },
+      {
+        "url": "https://coolcode.ca/recallradar/us/data/status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "U.S. recall and warning notices checked",
+        "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/recallradar/us/data/reports.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "SaferProducts incident report totals checked",
+        "max_age_seconds": 259200
       }
     ]
   },
@@ -3922,6 +3940,15 @@
         "precision": "timestamp",
         "label": "Official source capture checked",
         "max_age_seconds": 4147200
+      },
+      {
+        "url": "https://coolcode.ca/researchgrants/cordis/edition.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Horizon Europe project archive checked",
+        "max_age_seconds": 3456000
       }
     ],
     "collection_steps": [
@@ -4320,6 +4347,22 @@
         "precision": "timestamp",
         "max_age_seconds": 259200
       }
+    ]
+  },
+  "jsdyer/recreationatlas/ridb-refresh.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/recreationatlas/us-data/status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Recreation.gov facilities and recreation areas checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Refresh Recreation.gov directory"
     ]
   },
   "jsdyer/depotfinder/refresh.yml": {

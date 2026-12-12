@@ -318,6 +318,15 @@ Unlisted tools can participate in aggregate statistics without becoming public c
 
 Browser Receipt can explicitly request `GET /api/browserreceipt/connection` with the CoolCode Origin. It returns only the visitor connection IP and available Cloudflare ASN/organization/country/edge/protocol fields; missing values are null. It accepts no query arguments, stores none of these fields, contacts no external provider and sends `private, no-store`. The shared log counts route outcomes and timing only. These are connection observations, not proof of a complete DNS resolver chain.
 
+### Visitor charts
+
+Set the following secrets directly on the visitor Worker. Keep the separate Actions secrets in place for weekly collection. The Worker cannot change a GitHub tracking list. A missing key disables only the relevant live lookup.
+
+- GovGrade uses `GOOGLE_WEB_PERF_API_KEY` with the Chrome UX Report API. `POST /api/govgrade/history` takes a public HTTP(S) origin. Only Google receives the request. The result contains up to 40 overlapping 28-day periods and the phone LCP p75 in milliseconds. A 404 means no usable history. Limit new provider queries to 12 per minute globally and requests to 20 per client per five minutes.
+- Headline Vault uses `MEDIA_CLOUD_API_KEY`. `POST /api/headlinevault/counts` takes `query`, `mode` (all, any or phrase) and an optional `end` Sunday. Quote one to eight words and request only collection 34412234. Return weekly matches and totals for 12 complete weeks. Pause 32 seconds between uncached provider calls across all locations and cap these at 450 per UTC day, with five lookups per client per five minutes.
+
+Both routes accept up to 1 KiB of JSON from the CoolCode origin. The provider sees the submitted site or words. CoolCode keeps search text out of the URL and operations logs. D1 caches only dated numeric results and capture time under a salted digest for up to six hours of reuse. Clients should keep saved data available when a lookup fails and respect Retry-After. The status flags are `govgrade` and `headlinevault_counts`. Validate with `node --test tests/cloudflare-gateway.test.mjs` and a submitted chart on each page.
+
 ### Live newspaper searches
 
 Headline Vault and Old News Oddities use `GET /api/newspapers/search` for interactive Chronicling America searches. In the existing Worker's **Settings → Variables and Secrets**, add the encrypted secret `LOC_USER_AGENT`. Use the complete single-line value issued by the Library, exactly as in the two repositories' Actions secrets. Deploy the generated `worker.js` with the existing DB binding. `GET /api/status` exposes only the `newspapers` configuration boolean.
