@@ -1396,7 +1396,7 @@
             "unit": "months"
           },
           "precision": "minute",
-          "value": "2026-12-12 08:38 UTC",
+          "value": "2026-12-12 10:02 UTC",
           "count": 71
         }
       ]
@@ -3543,7 +3543,7 @@
             "unit": "forecast frames"
           },
           "precision": "minute",
-          "value": "2026-12-12 08:45 UTC",
+          "value": "2026-12-12 10:10 UTC",
           "count": 73
         }
       ],
@@ -7772,7 +7772,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline."
+      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver."
     },
     "task_label": "Monthly Solar Energy by Canadian City",
     "result_directory": {
@@ -9896,7 +9896,7 @@
   {
     "id": "housing-pulse",
     "title": "Housing Pulse",
-    "description": "Compare Canadian rents, construction and BC transfers, or explore UK house prices and sales by area.",
+    "description": "Compare Canadian rents, construction and BC transfers, explore UK prices or track new home price growth across both countries.",
     "category": "money",
     "tags": [
       "housing",
@@ -9916,7 +9916,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Canadian surveys and BC transfer counts retain their original geography and dates. The UK House Price Index supplies area prices and sales. Company ownership files are compared by total row counts for England and Wales.",
+      "detail": "Canadian surveys, BC transfers and UK prices retain their original areas and dates. New home price changes use matching months. Company file totals cover England and Wales.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -9997,7 +9997,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags. Open UK prices to compare London and Manchester. Switch to first-time buyers or look for places near £250,000. Move the month slider to see which areas were closest then. Company ownership shows how many rows HM Land Registry reports in its England and Wales files."
+      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags. Open UK prices to compare London and Manchester. Switch to first-time buyers or look for places near £250,000. Move the month slider to see which areas were closest then. Company ownership shows how many rows HM Land Registry reports in its England and Wales files. Open Canada vs UK to compare changes in new home prices in Vancouver and Glasgow. Try Edinburgh or look for a UK area where prices changed by a similar percentage over the same months."
     },
     "task_label": "Canadian Rent, Earnings and Housing Construction",
     "result_directory": {
@@ -11319,8 +11319,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-12 09:04 UTC",
-          "count": 36279
+          "value": "2026-12-12 09:59 UTC",
+          "count": 36341
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/status.json",
@@ -11329,7 +11329,7 @@
           ],
           "label": "Transit route samples checked",
           "precision": "minute",
-          "value": "2026-12-12 08:55 UTC"
+          "value": "2026-12-12 09:49 UTC"
         }
       ]
     },
@@ -11415,8 +11415,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-12 08:36 UTC",
-          "count": 887
+          "value": "2026-12-12 09:49 UTC",
+          "count": 900
         }
       ]
     },
@@ -12014,7 +12014,7 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-12 09:26 UTC",
+          "value": "2026-12-12 09:58 UTC",
           "count": 28
         }
       ]
@@ -12206,7 +12206,7 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-12 08:29 UTC",
+          "value": "2026-12-12 09:47 UTC",
           "count": 2985
         }
       ]
@@ -13486,7 +13486,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Compare dated WoRMS classifications by common name. Open either record for other names, reported places and sources, or search the register live.",
+      "detail": "Compare saved WoRMS names, search the live register or explore yearly OBIS records for two coasts. Worldwide place search uses Open-Meteo.",
       "probes": [
         {
           "url": "https://coolcode.ca/marinenames/data/index.json",
@@ -13512,7 +13512,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick two familiar marine names or try Surprise me. The diagram finds the most specific group that appears in both saved classifications. Try the two Dungeness crab names to see how an older name leads to the same accepted species. Copy a link to your pair, open either record or search the full register by scientific name or AphiaID. Reported places are incomplete and cannot confirm where a species lives today."
+      "note": "Pick two familiar marine names or try Surprise me. The diagram finds the most specific group that appears in both saved classifications. Try the two Dungeness crab names to see how an older name leads to the same accepted species. Copy a link to your pair, open either record or search the full register by scientific name or AphiaID. Choose Compare coasts to see when observers recorded harbour seals near Vancouver and Glasgow. Search for another town or open a different species from the register. Counts reflect survey effort and may be incomplete."
     },
     "task_label": "Compare Marine Species and Their Family Trees"
   },
@@ -13721,7 +13721,7 @@
             "captured_at"
           ],
           "precision": "minute",
-          "value": "2026-12-12 00:40 UTC"
+          "value": "2026-12-12 09:29 UTC"
         }
       ]
     },
@@ -13878,7 +13878,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 08:23 UTC",
+          "value": "2026-12-12 09:42 UTC",
           "count": 328
         },
         {
@@ -13898,7 +13898,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 08:24 UTC",
+          "value": "2026-12-12 09:42 UTC",
           "count": 86
         },
         {
@@ -13918,8 +13918,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 08:24 UTC",
-          "count": 92
+          "value": "2026-12-12 09:42 UTC",
+          "count": 94
         },
         {
           "label": "Alberta capture",
@@ -13938,7 +13938,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 08:24 UTC",
+          "value": "2026-12-12 09:43 UTC",
           "count": 154
         },
         {
@@ -13958,7 +13958,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 08:24 UTC",
+          "value": "2026-12-12 09:43 UTC",
           "count": 97
         },
         {
@@ -13968,7 +13968,7 @@
           ],
           "label": "Washington border and route readings checked",
           "precision": "minute",
-          "value": "2026-12-12 08:24 UTC"
+          "value": "2026-12-12 09:43 UTC"
         }
       ]
     },
@@ -14130,7 +14130,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-12 08:49 UTC",
+          "value": "2026-12-12 09:52 UTC",
           "count": 1808
         }
       ]
@@ -14204,8 +14204,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-12 08:20 UTC",
-          "count": 1951
+          "value": "2026-12-12 09:37 UTC",
+          "count": 1955
         }
       ]
     },
@@ -14218,7 +14218,7 @@
   {
     "id": "orbitalcensus",
     "title": "Orbital Census",
-    "description": "Find a satellite’s launch companions, explore the changing catalogue or compare how many times satellites circle Earth while you sleep.",
+    "description": "Find a satellite’s launch companions or compare how often two named objects or groups circle Earth while you sleep.",
     "category": "field-kit",
     "tags": [
       "satellites",
@@ -14243,7 +14243,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated CelesTrak SATCAT captures link objects to launches. Grouped USSPACECOM records from Space-Track.org compare orbit times by owner, object type and launch year.",
+      "detail": "CelesTrak SATCAT captures supply launch records and individual orbit times. USSPACECOM via Space-Track.org supplies separate group comparisons.",
       "cadence": "Daily",
       "probes": [
         {
@@ -14295,7 +14295,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Alouette I and II, Hubble and Webb, or the first ISS module. Choose Browse to inspect the other objects associated with a launch. The catalogue also lets you filter by year, owner and object type or compare dated captures. In Orbit times, compare a short orbit with a day-long one, run the clock or compare Canadian and worldwide payloads."
+      "note": "Try Alouette I and II, Hubble and Webb, or the first ISS module. Choose Browse to inspect the other objects associated with a launch. The catalogue also lets you filter by year, owner and object type or compare dated captures. Orbit times lets you compare the International Space Station with Nimiq 2 or search for your own pair. Switch to groups to compare the median orbit times of Canadian and worldwide payloads."
     },
     "task_label": "Satellite Catalogue by Launch and Owner",
     "use_cases": [
@@ -14356,8 +14356,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-12 08:50 UTC",
-          "count": 10533
+          "value": "2026-12-12 09:53 UTC",
+          "count": 10574
         }
       ]
     },
@@ -14931,7 +14931,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canada Holidays records and local date-holidays rules compare calendars; custom working-day assumptions stay in your browser.",
+      "detail": "Canada Holidays, GOV.UK bank holidays and local date-holidays rules show working dates shared by two calendars.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -15171,8 +15171,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-12 08:47 UTC",
-          "count": 143
+          "value": "2026-12-12 09:56 UTC",
+          "count": 53
         },
         {
           "label": "Network",
@@ -15289,7 +15289,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-12 08:30 UTC",
+          "value": "2026-12-12 09:47 UTC",
           "count": 8
         }
       ]
@@ -15546,7 +15546,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-12 08:52 UTC",
+          "value": "2026-12-12 09:55 UTC",
           "count": 1037
         },
         {
@@ -16306,7 +16306,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-12 09:09 UTC",
+          "value": "2026-12-12 10:08 UTC",
           "count": 230
         },
         {
@@ -17514,7 +17514,7 @@
             ],
             "unit": "saved revisions"
           },
-          "value": "2026-12-12 08:44 UTC",
+          "value": "2026-12-12 09:53 UTC",
           "count": 153
         }
       ]
@@ -20360,8 +20360,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-12 08:51 UTC",
-          "count": 183
+          "value": "2026-12-12 09:53 UTC",
+          "count": 184
         },
         {
           "label": "PEI gauge archive",
@@ -20472,8 +20472,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-12 08:51 UTC",
-          "count": 122
+          "value": "2026-12-12 09:53 UTC",
+          "count": 123
         },
         {
           "label": "Monthly utility and industrial generation",
@@ -26607,7 +26607,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-12 09:06 UTC",
+          "value": "2026-12-12 09:33 UTC",
           "count": 262
         }
       ]
@@ -26695,7 +26695,7 @@
             "unit": "publication changes"
           },
           "precision": "minute",
-          "value": "2026-12-12 09:03 UTC",
+          "value": "2026-12-12 09:45 UTC",
           "count": 1
         },
         {
