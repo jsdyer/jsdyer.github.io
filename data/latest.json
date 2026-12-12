@@ -1,76 +1,128 @@
 {
-  "checked": "2026-12-11T21:29:30Z",
+  "checked": "2026-12-12T03:29:08Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-11T21:29:30Z",
+      "ok": "2026-12-12T03:29:08Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-8b4acdfb3e0dfbe9b5",
+      "tool": "roadpulse",
+      "when": "2026-12-12T02:23:41Z",
+      "kind": "Road reports compared",
+      "title": "Alberta road listings rose from 132 to 154",
+      "detail": "Compare the 11 Dec 20:25 and 12 Dec 02:23 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/alberta/#explorer",
+      "source": "https://www.arcgis.com/home/item.html?id=092290a24e14457fad68ca404f00b477",
+      "publisher": "Alberta 511 via Esri Canada",
+      "weight": 3,
+      "first": "2026-12-12T03:29:08Z"
+    },
+    {
+      "id": "item-4ba2549ab90c149bfa",
+      "tool": "buoybench",
+      "when": "2026-12-12T02:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.6 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.70 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261212/WXO-DD/observations/swob-ml/marine/moored-buoys/20261212/4400258/2026-12-12-0205-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-12T03:29:08Z"
+    },
+    {
+      "id": "item-e66880099752fde9fb",
+      "tool": "buoybench",
+      "when": "2026-12-11T23:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.8 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.15 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261211/WXO-DD/observations/swob-ml/marine/moored-buoys/20261211/4400258/2026-12-11-2305-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-11T15:32:05Z"
+    },
+    {
+      "id": "item-bcc12532ec68d7a686",
+      "tool": "buoybench",
+      "when": "2026-12-11T22:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 4.7 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 2.75 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261211/WXO-DD/observations/swob-ml/marine/moored-buoys/20261211/4400150/2026-12-11-2205-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-11T09:31:34Z"
+    },
     {
       "id": "item-37bd03052cfecf08cf",
       "tool": "borderpulse",
@@ -111,19 +163,6 @@
       "first": "2026-12-11T21:29:30Z"
     },
     {
-      "id": "item-bcc12532ec68d7a686",
-      "tool": "buoybench",
-      "when": "2026-12-11T18:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 4.5 m at La Have Bank",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.75 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261211/WXO-DD/observations/swob-ml/marine/moored-buoys/20261211/4400150/2026-12-11-1805-4400150-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 5,
-      "first": "2026-12-11T09:31:34Z"
-    },
-    {
       "id": "item-2aec93791405519d6f",
       "tool": "bidwindow",
       "when": "2026-12-11T17:27:06Z",
@@ -135,19 +174,6 @@
       "publisher": "CanadaBuys",
       "weight": 3,
       "first": "2026-12-11T21:29:30Z"
-    },
-    {
-      "id": "item-e66880099752fde9fb",
-      "tool": "buoybench",
-      "when": "2026-12-11T17:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 2.7 m at Halifax Harbour",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.85 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261211/WXO-DD/observations/swob-ml/marine/moored-buoys/20261211/4400258/2026-12-11-1705-4400258-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-11T15:32:05Z"
     },
     {
       "id": "item-594bb50a26ed329eda",
@@ -1346,19 +1372,6 @@
       "first": "2026-12-05T15:32:03Z"
     },
     {
-      "id": "item-bef80a7bfdf8ca4823",
-      "tool": "dockdiary",
-      "when": "2026-12-04T20:50:55Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Ted Rogers Way / Bloor St E went from 0 to 20 available bikes",
-      "detail": "Dec 04 at 14:44 EST · 0 bikes, 27 return spaces. Dec 04 at 15:50 EST · 20 bikes, 7 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=501cea9e754b07ac8713b850ea9b13f2#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
       "id": "item-3d45e05912fb1d1f0f",
       "tool": "hotspotledger",
       "when": "2026-12-04T20:02:00Z",
@@ -1396,6 +1409,19 @@
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-04T21:33:23Z"
+    },
+    {
+      "id": "item-bdeafa3108731cfa7f",
+      "tool": "dockdiary",
+      "when": "2026-12-04T14:50:10Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Davie & Beach went from 0 to 17 available return spaces",
+      "detail": "Dec 04 at 06:51 MST · 30 bikes, 0 return spaces. Dec 04 at 07:50 MST · 13 bikes, 17 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=e75e83499d3fa2e174dc2a8ffd238119#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-12T03:29:08Z"
     },
     {
       "id": "item-55a64636bd65a62bc8",
@@ -3852,110 +3878,6 @@
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5980553072",
       "publisher": "CanadaBuys",
       "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-3fa51ce5041bb132f8",
-      "tool": "statusledger",
-      "when": "2026-11-12T21:43:56Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Disruption with Email Delivery",
-      "detail": "GitHub reported minor impact. Its recorded start and resolution were 2 h 7 min apart.",
-      "url": "/statusledger/?capture=2026-12-11T15%3A26%3A09Z&report=github%3Aincident%3Anwbjzl7nfrc2#detail",
-      "source": "https://www.githubstatus.com/incidents/nwbjzl7nfrc2",
-      "publisher": "GitHub",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-cae326bf9d0894773f",
-      "tool": "statusledger",
-      "when": "2026-11-12T19:33:54Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Incident with Webhooks API",
-      "detail": "GitHub reported minor impact affecting Webhooks. Its recorded start and resolution were 51 min apart.",
-      "url": "/statusledger/?capture=2026-12-11T15%3A26%3A09Z&report=github%3Aincident%3Agl7yhd7jx00v#detail",
-      "source": "https://www.githubstatus.com/incidents/gl7yhd7jx00v",
-      "publisher": "GitHub",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-d0fb86b8edc557cf67",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-12",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 19 notices including an advisory on Barracuda Networks",
-      "detail": "Canada’s Cyber Centre updated AV26-1112 and 18 other notices, including notices on Cisco and Google. The US known-exploited catalogue includes 5 of the 16 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1112",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-networks-security-advisory-av26-1112",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-592dbe11f4b9101e3e",
-      "tool": "bankrates",
-      "when": "2026-11-12",
-      "kind": "Rate published",
-      "title": "Canadian price of US$1 reaches C$1.4255, its highest in 20 readings",
-      "detail": "The previous reading was C$1.4181. The 20 published observations since 2026-10-15 range from C$1.3960 to C$1.4255.",
-      "url": "/bankrates/?view=fx&series=FXUSDCAD&compare=&from=2026-10-15&through=2026-11-12",
-      "source": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-10-15&end_date=2026-11-12",
-      "publisher": "Bank of Canada",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-dd8d512444d29e7e17",
-      "tool": "recallradar",
-      "when": "2026-11-12",
-      "kind": "Safety notice updated",
-      "title": "Health Canada warns about unauthorized peptides, including contaminated injectable peptides sold by Sage & Summit Wellness…",
-      "detail": "The notice lists “Unauthorized product - Contamination”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-about-unauthorized-peptides-including-contaminated-injectable",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-b56bd2b62a88badaa2",
-      "tool": "recallradar",
-      "when": "2026-11-12",
-      "kind": "Safety notice updated",
-      "title": "Spectra Optia™ Apheresis System-Main Unit Software V 12.1",
-      "detail": "The notice lists “Performance”. This was one of 6 notices from Medical devices with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/spectra-optiatm-apheresis-system-main-unit-software-v-121",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-7d0a1e4c29da697878",
-      "tool": "oicdiary",
-      "when": "2026-11-12",
-      "kind": "Order approved",
-      "title": "Canada - Federative Republic of Brazil ** Treaty on Extradition**",
-      "detail": "Cabinet approved P.C. 2026-1085, one of 5 orders in this collection approved that day. Order authorizing the Prime Minister, the Minister of Foreign Affairs, or a delegate, to sign, on behalf of the Government of Canada, subject to ratification, the…",
-      "url": "/oicdiary/#at=2026-12-07T23%3A12%3A16Z&order=2026-1085",
-      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49288&lang=en&pc-number=2026-1085",
-      "publisher": "Privy Council Office",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-1e14f0b7d63f803f1f",
-      "tool": "bidwindow",
-      "when": "2026-11-12",
-      "kind": "Tender published",
-      "title": "Phone Booth - Furniture",
-      "detail": "Statistics Canada (StatCan) listed this opportunity among 15 notices in the open file with this publication date. The file gives a closing time of 2026-12-14 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-55-30050482#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=J100482",
-      "publisher": "CanadaBuys",
-      "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     }
   ],
