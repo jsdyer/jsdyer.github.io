@@ -1101,6 +1101,24 @@
         ],
         "label": "Captured",
         "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/govgrade/performance/captures/freshness.json",
+        "json_path": [
+          "crux"
+        ],
+        "precision": "timestamp",
+        "label": "CrUX phone history checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/govgrade/performance/captures/freshness.json",
+        "json_path": [
+          "pagespeed"
+        ],
+        "precision": "timestamp",
+        "label": "PageSpeed mobile lab test saved",
+        "max_age_seconds": 864000
       }
     ]
   },
@@ -3652,6 +3670,44 @@
       "Refresh official source records"
     ]
   },
+  "jsdyer/gridpulse/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/gridpulse/market-data/captures/aeso.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Alberta pool price checked",
+        "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/gridpulse/market-data/captures/europe.json",
+        "json_path": [
+          "load",
+          "NL",
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Dutch electricity demand checked",
+        "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/gridpulse/market-data/captures/europe.json",
+        "json_path": [
+          "forecast",
+          "FR",
+          "checked"
+        ],
+        "precision": "date",
+        "label": "French day-ahead load forecast checked",
+        "max_age_seconds": 345600
+      }
+    ],
+    "collection_steps": [
+      "Collect public source tables"
+    ]
+  },
   "jsdyer/gridpulse/refresh-atlantic.yml": {
     "freshness": [
       {
@@ -3774,6 +3830,22 @@
     ],
     "collection_steps": [
       "Refresh official collection"
+    ]
+  },
+  "jsdyer/headlinevault/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/headlinevault/coverage/captures/freshness.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Media Cloud story totals and weekly sample checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Collect public source tables"
     ]
   },
   "jsdyer/headlinevault/refresh-feature.yml": {

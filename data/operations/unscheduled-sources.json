@@ -148,8 +148,8 @@
     "reason": "Firm columns, reporting scope, published totals and selected case links are reviewed for each OBSI edition."
   },
   "oceanobservatory": {
-    "status": "edition",
-    "reason": "DOI-linked historical instrument deployments use explicit observation windows selected for comparison."
+    "status": "live",
+    "reason": "The world view requests monthly Copernicus Marine maps and point readings on demand. Canadian sensor records use fixed deployment dates. The optional offline archive is a manual snapshot."
   },
   "phishintel": {
     "status": "curated",

@@ -3203,7 +3203,7 @@
   {
     "id": "patentattic",
     "title": "Patent Attic",
-    "description": "Look up a stamped patent number, identify Canadian historical grants, and search the weekly pre-grant queue by applicant, title or classification.",
+    "description": "Look up a stamped patent number, search Canadian applications and compare publication dates across patent offices.",
     "category": "disclosures",
     "tags": [
       "cipo",
@@ -3223,7 +3223,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CIPO’s weekly pre-grant queue, 22 technology publications and two historical grants support exact Canadian number searches.",
+      "detail": "CIPO’s weekly pre-grant queue, 22 technology publications and two historical grants support Canadian searches. A growing sample links Canadian applications to EPO patent families.",
       "probes": [
         {
           "label": "Pre-grant workbook",
@@ -3244,7 +3244,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Search 3016489 to inspect the Gearing System application in the November 17, 2026 pre-grant edition, or G01S to find applications in its IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus."
+      "note": "Choose Patent families and search 3016489 to compare publication dates for the Gearing System in Canada and 11 other offices. Choose an office in the chart to filter comparisons, or use Espacenet to look up a different invention worldwide. In Canadian patents, enter G01S to find applications in that IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus."
     },
     "sync_manifest": true,
     "task_label": "Canadian Patent Application Search",
@@ -12054,7 +12054,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "MDN Observatory reports for the developer’s domains. Government entries have no grades. The performance directory uses CrUX phone histories and a separate PageSpeed lab test. Visitors can open a public URL in Google PageSpeed.",
+      "detail": "MDN Observatory reports for the developer’s domains. Government entries have no grades. Compare weekly CrUX phone histories by site or federal department. Open a public URL in Google’s CrUX or PageSpeed tools.",
       "probes": [
         {
           "url": "https://coolcode.ca/govgrade/data/index.json",
@@ -12084,7 +12084,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive. In Web performance, search Canadian sites by name, filter by government level or sort by phone loading time. Enter another public URL to open a separate Google PageSpeed test."
+      "note": "Choose coolcode.ca and switch the capture date to compare weekly reports. The public archive covers Jeffrey Dyer’s domains. A parked domain can have a grade if its server responds. Government entries are placeholders. A saved MDN report for another site can be compared privately in the current tab. Imports never enter the public archive. In Web performance, search by agency or site and compare two phone loading histories over matching 28-day windows. Save a site on this device or enter a public address to open Google’s phone history or a PageSpeed test."
     },
     "sync_manifest": true,
     "task_label": "CoolCode Website Report Archive"
@@ -12501,7 +12501,7 @@
   {
     "id": "museumdrawer",
     "title": "Museum Drawer",
-    "description": "Open a local cabinet of historic specimens and modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax.",
+    "description": "Open a local cabinet of historic specimens and modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax. Search natural history books by author, subject or year.",
     "category": "places",
     "tags": [
       "biodiversity",
@@ -12525,7 +12525,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated GBIF samples compare historic preserved specimens with modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax; source totals, licences and sampling limits stay visible.",
+      "detail": "Dated GBIF samples compare historic preserved specimens with modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax. The Biodiversity Heritage Library catalogue links scientific names to digitized pages.",
       "probes": [
         {
           "url": "https://coolcode.ca/museumdrawer/data/index.json",
@@ -12555,7 +12555,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose Langley, Edmonton, Winnipeg, Toronto, Montréal or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend."
+      "note": "Choose Langley, Edmonton, Winnipeg, Toronto, Montréal or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend. Choose Nature library to search the Biodiversity Heritage Library by title, author, subject and year. Open a local specimen and follow its name to find digitized pages. A page mention alone cannot establish a local sighting."
     },
     "sync_manifest": true,
     "task_label": "Canadian Museum Specimens and Biodiversity Records"
@@ -13111,11 +13111,11 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Library of Congress searches, saved starting examples and Australian newspaper references from the National Library of Australia. Media Cloud provides weekly U.S. headline samples for local searches and full collection counts for two example queries."
+      "detail": "Live Library of Congress searches, saved starting examples and Australian newspaper references from the National Library of Australia. Media Cloud provides weekly U.S. headline samples for local topic comparisons and full collection counts for two example queries."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, enter words to see how often they appeared together in weekly samples of U.S. national headlines. Open Housing & wildfire for two hand-picked searches across all indexed stories."
+      "note": "Search any topic with dates, publication place or a newspaper LCCN; pin useful pages and save a JSON receipt or CSV. Saved starting searches load instantly; live searches query the Library of Congress. If a browser cannot read its response, open the exact source JSON and import it locally with its search URL. OCR matches and newspaper claims need checking against the original page. Use This day 100 years ago to browse the same calendar date a century earlier; select a reference date, newspaper or town, then search OCR words if needed. A blank query is allowed with a date or publication filter. Copy page citations with their original Library of Congress links, or copy a search link that restores filters without searching automatically. The retained collection is shared through data/newspapers.json for other CoolCode newspaper tools. Coverage remains digitized U.S. newspapers, including cross-border reporting; it is not a Canadian newspaper collection. Coverage counts digitized issues for the three named titles. A missing day can reflect publication schedules or gaps in the digitized collection. UBC hosts the scans and full-text search, and each issue carries its own rights statement. To see how many issues survive from a decade, select the town and search the decade label such as 1910s. Search Australian newspapers with Trove from the optional panel beside the main search. How did Australian papers cover the same story? The National Library of Australia supplies these references through Trove. Open a headline to read the page and check its rights. The U.S. filters apply only to the U.S. archive. In Modern news coverage, compare two topics in the same samples of U.S. national headlines. Choose all or any words per topic and check how many headlines matched both. Housing & wildfire uses all indexed stories for two separate examples."
     },
     "task_label": "Historical Newspaper Page and OCR Search",
     "use_cases": [
@@ -19975,7 +19975,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada publishes monthly electricity supply and wind energy. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show wholesale pool prices, demand, load and the timing of gas notices.",
+      "detail": "Statistics Canada publishes monthly electricity supply and wind energy. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates.",
       "probes": [
         {
           "label": "Nova Scotia load and wind reports",
@@ -20118,7 +20118,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Select an Alberta hour, a Dutch load hour or a publication date for European gas notices."
+      "note": "Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date."
     },
     "task_label": "Compare Canadian electricity generation, demand and supply",
     "result_directory": {
@@ -20210,7 +20210,7 @@
   {
     "id": "oceanobservatory",
     "title": "Ocean Observatory",
-    "description": "Follow oxygen and water temperature readings from Canadian ocean sensors. Pick a point on the chart, find the highest or lowest saved reading and compare sites by depth.",
+    "description": "Explore Canadian sensor readings or compare monthly ocean temperature and salinity worldwide at 1 m and 100 m.",
     "category": "explorers",
     "tags": [
       "ocean",
@@ -20232,15 +20232,15 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Historical Ocean Networks Canada ERDDAP samples include corrected oxygen, available water temperatures and deployment citations.",
+      "mode": "mixed",
+      "detail": "Historical Ocean Networks Canada ERDDAP readings and monthly Copernicus Marine estimates at 1 m and 100 m. World ocean uses public map requests or a saved snapshot.",
       "probes": [
         {
           "url": "https://coolcode.ca/oceanobservatory/data/series.json",
           "path": [
             "captured"
           ],
-          "label": "Data retrieved",
+          "label": "Canadian sensor data retrieved",
           "count_at": {
             "path": [
               "series"
@@ -20255,7 +20255,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start at Endeavour South, where the sensor recorded oxygen about every 40 minutes. Follow the line, tap a dot or use Highest and Lowest to inspect the exact values. Turn off Connect readings for dots alone. Share a selected reading or compare sites on a common date."
+      "note": "Choose Canadian sensors to inspect individual oxygen and temperature readings. On World ocean, tap any offshore point or enter coordinates. Choose a month, switch between 1 m and 100 m, then plot a year of temperature or salinity and download the values."
     },
     "task_label": "Canadian Ocean Oxygen and Temperature Records",
     "result_directory": {

@@ -81,6 +81,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | movebench | - | - | Published spending tables |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
 | nightfinder | - | Open-Meteo | Optional forecast |
+| oceanobservatory | - | Copernicus Marine WMTS | World ocean requests public monthly map tiles and readings for the selected point, depth and month. Canadian sensor records are saved locally. |
 | oldnews-oddities | newspapers | - | Library of Congress search |
 | outagescope | - | Georgia Tech IODA | Outage observations |
 | packagepulse | - | npm, jsDelivr | Package statistics |

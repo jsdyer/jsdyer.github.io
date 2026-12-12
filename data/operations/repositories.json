@@ -2242,6 +2242,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "pages.yml",
+        "crons": [
+          "27 9 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "refresh-atlantic.yml",
         "crons": [
           "46 11 * * *"
@@ -2264,6 +2271,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/pages.yml",
       ".github/workflows/refresh-atlantic.yml",
       ".github/workflows/refresh-feature.yml",
       ".github/workflows/refresh-ns.yml",
@@ -2366,6 +2374,15 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "pages.yml",
+        "crons": [
+          "39 7 * * 4"
+        ],
+        "inputs": {
+          "refresh_data": "true"
+        }
+      },
+      {
         "workflow": "refresh-feature.yml",
         "crons": [
           "11 9 5 * *"
@@ -2374,6 +2391,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/pages.yml",
       ".github/workflows/refresh-feature.yml",
       ".github/workflows/schedule-guard.yml"
     ]
