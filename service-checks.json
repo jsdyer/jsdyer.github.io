@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-12T16:12:57.850Z",
-  "run_id": "48996110699",
-  "ok": true,
+  "checked_at": "2026-12-12T17:12:40.858Z",
+  "run_id": "49002269707",
+  "ok": false,
   "checks": [
     {
       "id": "homepage",
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 536,
+      "ms": 402,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 107,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 108,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 288,
+      "ms": 255,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 285,
+      "ms": 265,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 295,
+      "ms": 348,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 676,
+      "ms": 801,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 98,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 99,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1582,
+      "ms": 2556,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     },
     {
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 857,
+      "ms": 1091,
       "since": "2026-12-11T05:20:51.407Z",
-      "consecutive": 46,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 47,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": "2026-12-11T04:19:18.839Z"
     },
     {
@@ -110,10 +110,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 839,
+      "ms": 962,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     },
     {
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 501,
+      "ms": 747,
       "since": "2026-12-04T17:54:28.191Z",
-      "consecutive": 182,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 183,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": "2026-12-04T16:33:38.307Z"
     },
     {
@@ -138,10 +138,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 315,
+      "ms": 383,
       "since": "2026-12-12T11:08:15.707Z",
-      "consecutive": 8,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 9,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": "2026-12-12T11:04:58.857Z"
     },
     {
@@ -152,10 +152,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 321,
+      "ms": 388,
       "since": "2026-12-12T11:08:15.707Z",
-      "consecutive": 8,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 9,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": "2026-12-12T11:04:58.857Z"
     },
     {
@@ -166,10 +166,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 321,
+      "ms": 377,
       "since": "2026-12-12T11:08:15.707Z",
-      "consecutive": 8,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 9,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": "2026-12-12T11:04:58.857Z"
     },
     {
@@ -177,14 +177,14 @@
       "tool": "nightfinder",
       "name": "Night Finder · Open-Meteo",
       "url": "https://api.open-meteo.com/v1/forecast?latitude=44.65&longitude=-63.57&hourly=cloud_cover&forecast_days=7&timezone=GMT&timeformat=unixtime",
-      "ok": true,
-      "status": 200,
-      "detail": "Passed",
-      "ms": 400,
-      "since": "2026-12-12T00:13:48.578Z",
-      "consecutive": 26,
+      "ok": false,
+      "status": 429,
+      "detail": "HTTP 429",
+      "ms": 178,
+      "since": "2026-12-12T17:12:40.858Z",
+      "consecutive": 1,
       "last_ok": "2026-12-12T16:12:57.850Z",
-      "last_failure": "2026-12-11T23:10:40.183Z"
+      "last_failure": "2026-12-12T17:12:40.858Z"
     },
     {
       "id": "cad",
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 433,
+      "ms": 320,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 578,
+      "ms": 633,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1112,
+      "ms": 642,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     },
     {
@@ -236,14 +236,23 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 651,
+      "ms": 453,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 198,
-      "last_ok": "2026-12-12T16:12:57.850Z",
+      "consecutive": 199,
+      "last_ok": "2026-12-12T17:12:40.858Z",
       "last_failure": null
     }
   ],
   "events": [
+    {
+      "id": "clouds",
+      "name": "Night Finder · Open-Meteo",
+      "at": "2026-12-12T17:12:40.858Z",
+      "ok": false,
+      "status": 429,
+      "detail": "HTTP 429",
+      "run_id": "49002269707"
+    },
     {
       "id": "weather",
       "name": "Weather Window · Halifax conditions",
