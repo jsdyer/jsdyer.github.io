@@ -3322,5 +3322,89 @@
       "inline traffic cameras",
       "DriveBC Langley webcams"
     ]
+  },
+  {
+    "href": "/govgrade/performance/",
+    "title": "Compare phone loading times for Canadian public websites",
+    "aliases": [
+      "CrUX",
+      "PageSpeed Insights",
+      "Gov Grade web performance",
+      "Core Web Vitals",
+      "website speed",
+      "Largest Contentful Paint"
+    ]
+  },
+  {
+    "href": "/headlinevault/coverage/",
+    "title": "Compare two topics in recent US headlines",
+    "aliases": [
+      "Media Cloud",
+      "news coverage",
+      "search news topics",
+      "headline trends"
+    ]
+  },
+  {
+    "href": "/gridpulse/market-data/europe/",
+    "title": "Compare European electricity demand by country and date",
+    "aliases": [
+      "Energy-Charts",
+      "European load",
+      "Netherlands electricity",
+      "Germany France power demand",
+      "Grid Pulse Europe"
+    ]
+  },
+  {
+    "href": "/gridpulse/market-data/europe/?kind=forecast",
+    "title": "Compare European day-ahead electricity forecasts",
+    "aliases": [
+      "ENTSO-E",
+      "electricity bidding zones",
+      "European load forecast"
+    ]
+  },
+  {
+    "href": "/museumdrawer/library/",
+    "title": "Search the Biodiversity Heritage Library by author, subject or year",
+    "aliases": [
+      "BHL",
+      "Museum Drawer nature library",
+      "natural history books",
+      "species literature"
+    ]
+  },
+  {
+    "href": "/oceanobservatory/?view=world",
+    "title": "Map ocean temperature and salinity worldwide",
+    "aliases": [
+      "Copernicus Marine",
+      "World ocean",
+      "sea temperature",
+      "ocean salinity",
+      "ocean depth"
+    ]
+  },
+  {
+    "href": "/patentattic/?view=families",
+    "title": "Find patent families and compare publication dates",
+    "aliases": [
+      "EPO",
+      "European Patent Office",
+      "Espacenet",
+      "international patents",
+      "Canadian patent families"
+    ]
+  },
+  {
+    "href": "/datadrawer/?view=archive&apis=1#updates",
+    "title": "Search the API register for other CoolCode tools",
+    "aliases": [
+      "Data Drawer API register",
+      "companion APIs",
+      "API endpoints",
+      "public data sources"
+    ]
   }
 ]
