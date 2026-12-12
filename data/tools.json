@@ -685,7 +685,7 @@
   {
     "id": "telecompulse",
     "title": "Telecom Pulse",
-    "description": "Compare local broadband and mobile coverage, then compare regional prices for the same plan. See which communities supplied the offers behind each CRTC average.",
+    "description": "Compare Canadian broadband and mobile coverage, plan prices and surveyed towns. Explore internet use and subscriptions across countries and regions.",
     "category": "liminal-tools",
     "tags": [
       "crtc",
@@ -715,7 +715,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CRTC coverage estimates use census areas. Plan prices come from offers in named survey communities.",
+      "detail": "CRTC local coverage and regional plan prices. World Bank and ITU annual figures via Data Drawer.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -730,13 +730,13 @@
             ],
             "unit": "coverage areas"
           },
-          "value": "2026-12-08",
+          "value": "2026-12-12",
           "count": 6634
         }
       ]
     },
     "readme": {
-      "note": "Compare Langley Township with Halifax. Zoom in to see small coverage differences. For the 2025 urban 50/10 Mbps plan, the BC offers came from Victoria and the Nova Scotia offers came from Halifax. Choose a survey year and open the offers to see who quoted each price."
+      "note": "Compare Langley Township with Halifax. Zoom in to see small coverage differences. For the 2025 urban 50/10 Mbps plan, the BC offers came from Victoria and the Nova Scotia offers came from Halifax. Choose a survey year and open the offers to see who quoted each price. Switch to World comparisons to see how internet use or subscriptions differ between two places in the same year."
     },
     "sync_manifest": true,
     "task_label": "Canadian Broadband Availability and Plan Prices",
@@ -1689,7 +1689,7 @@
           "path": [
             "checked_at"
           ],
-          "value": "2026-12-07"
+          "value": "2026-12-12"
         }
       ],
       "cadence": "Monthly"
@@ -1905,7 +1905,7 @@
             "unit": "briefing notes"
           },
           "value": "2026-12-12",
-          "count": 163264
+          "count": 163267
         },
         {
           "url": "https://coolcode.ca/briefings/data/manifest.json",
@@ -1913,7 +1913,7 @@
             "sourceUpdated"
           ],
           "label": "Source updated",
-          "value": "2026-12-11"
+          "value": "2026-12-12"
         }
       ],
       "cadence": "Daily"
@@ -2331,7 +2331,7 @@
             "unit": "catalogue entries"
           },
           "value": "2026-12-12",
-          "count": 48538
+          "count": 48540
         },
         {
           "url": "https://coolcode.ca/datasetexplorer/data/manifest.json",
@@ -2339,7 +2339,7 @@
             "publisherDate"
           ],
           "label": "Source updated",
-          "value": "2026-12-11"
+          "value": "2026-12-12"
         }
       ],
       "cadence": "Daily"
@@ -2768,7 +2768,7 @@
   {
     "id": "lobbytrail",
     "title": "Lobby Trail",
-    "description": "Search Canada’s federal in-house lobbying reports and Toronto’s municipal registrations and communications.",
+    "description": "Search Canadian federal and Toronto lobbying records or compare U.S. quarterly lobbying filings since 2020.",
     "category": "disclosures",
     "tags": [
       "lobbying",
@@ -2786,7 +2786,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Federal in-house communication reports and separate City of Toronto subject registrations, registered firms and dated communication entries.",
+      "detail": "Canadian federal in-house reports, Toronto registrations and communications, and separate U.S. quarterly counts of standard reports, no-activity reports and amendments.",
       "probes": [
         {
           "url": "https://coolcode.ca/lobbytrail/index.json",
@@ -2839,14 +2839,14 @@
             ],
             "unit": "dated communication entries"
           },
-          "value": "2026-12-11",
-          "count": 128740
+          "value": "2026-12-12",
+          "count": 128757
         }
       ],
-      "cadence": "Federal weekly; Toronto daily"
+      "cadence": "Canadian federal weekly, Toronto and U.S. daily"
     },
     "readme": {
-      "note": "Choose the federal or Toronto registry. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each report counts once even when several subjects are named; consultant registrations are outside this index."
+      "note": "Choose Canada, Toronto or U.S. filings. In the U.S. view, select a quarter to compare report counts or the share declaring no activity with a prior quarter or year. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each federal report counts once even when several subjects are named. This Canadian index excludes consultant registrations."
     },
     "sync_manifest": true,
     "task_label": "Federal and Toronto lobbying records",
@@ -3562,7 +3562,7 @@
             "unit": "forecast frames"
           },
           "precision": "minute",
-          "value": "2026-12-12 10:56 UTC",
+          "value": "2026-12-12 17:56 UTC",
           "count": 73
         },
         {
@@ -3581,7 +3581,7 @@
             "unit": "atmospheric models"
           },
           "precision": "minute",
-          "value": "2026-12-12 10:56 UTC",
+          "value": "2026-12-12 17:56 UTC",
           "count": 5
         },
         {
@@ -4710,7 +4710,7 @@
             "retrieved"
           ],
           "label": "Data retrieved",
-          "value": "2026-12-12 14:25 UTC",
+          "value": "2026-12-12 18:25 UTC",
           "precision": "minute",
           "count_at": {
             "path": [
@@ -5631,7 +5631,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "The time machine compares fixed GitHub file listings. Software Heritage handles live archive searches. A weekly collection checks five federal departments’ Open Resource Exchange listings against GitHub.",
+      "detail": "Compare historic GitHub files or search Software Heritage live. Each week we check GitHub status and archive snapshots for Open Resource Exchange listings from five Canadian departments.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -5653,7 +5653,7 @@
       ]
     },
     "readme": {
-      "note": "Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. The live lookup marks repeated archive observations with the same snapshot ID. The federal collection follows repository addresses and IDs across five departments."
+      "note": "Open the software time machine to compare Apollo 11’s two computers, find a donkey game in MS-DOS or browse Git’s first 11 files. Select a chart label to filter paths, then open either copy. The live lookup marks repeated archive observations with the same snapshot ID. Open Canadian archive coverage and choose a department or visit year to see which federal projects have a full Software Heritage snapshot. Follow a saved tree link to inspect the actual copy."
     },
     "sync_manifest": true,
     "task_label": "Explore Historic Source Code and Find Archived Repositories",
@@ -7577,8 +7577,8 @@
             "measure": "length"
           },
           "precision": "minute",
-          "value": "2026-12-12 14:24 UTC",
-          "count": 598
+          "value": "2026-12-12 20:23 UTC",
+          "count": 637
         },
         {
           "url": "https://coolcode.ca/forecastreceipt/data/index.json",
@@ -7593,7 +7593,7 @@
             "unit": "forecast points"
           },
           "value": "2026-11-19",
-          "count": 22672
+          "count": 23816
         }
       ]
     },
@@ -9809,7 +9809,7 @@
             ],
             "unit": "published prefixes"
           },
-          "value": "2026-12-12 07:14 UTC",
+          "value": "2026-12-12 16:50 UTC",
           "count": 14507
         }
       ]
@@ -11429,8 +11429,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-12 15:03 UTC",
-          "count": 36714
+          "value": "2026-12-12 21:04 UTC",
+          "count": 37314
         },
         {
           "url": "https://coolcode.ca/transitreceipt/data/world/status.json",
@@ -11439,7 +11439,7 @@
           ],
           "label": "Transit route samples checked",
           "precision": "minute",
-          "value": "2026-12-12 14:53 UTC"
+          "value": "2026-12-12 20:55 UTC"
         }
       ]
     },
@@ -11528,8 +11528,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-12 14:39 UTC",
-          "count": 913
+          "value": "2026-12-12 20:37 UTC",
+          "count": 926
         }
       ]
     },
@@ -11585,8 +11585,8 @@
             ],
             "unit": "saved receipts"
           },
-          "value": "2026-12-12 14:17 UTC",
-          "count": 625
+          "value": "2026-12-12 20:16 UTC",
+          "count": 630
         }
       ]
     },
@@ -12133,7 +12133,7 @@
             "unit": "crossings",
             "measure": "length"
           },
-          "value": "2026-12-12 15:27 UTC",
+          "value": "2026-12-12 21:27 UTC",
           "count": 29
         }
       ]
@@ -12274,7 +12274,7 @@
             ],
             "unit": "aggregate cohorts"
           },
-          "value": "2026-12-12 07:08 UTC",
+          "value": "2026-12-12 16:30 UTC",
           "count": 12
         }
       ]
@@ -12288,7 +12288,7 @@
   {
     "id": "shieldcheck",
     "title": "Shield Check",
-    "description": "See where CIRA Canadian Shield, Cloudflare and Quad9 disagree on the same domains. Compare phishing and malware feeds, then inspect the DNS replies.",
+    "description": "Compare CIRA Canadian Shield, Cloudflare and Quad9 on familiar sites or your own hostnames. Inspect their DNS replies side by side.",
     "category": "security",
     "tags": [
       "dns",
@@ -12309,7 +12309,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Six-hourly measurements use OpenPhish and URLhaus when available. Check a hostname directly, through the optional CoolCode relay or in the selected saved sample.",
+      "detail": "Every six hours Shield Check measures a fixed list of familiar sites and, when available, a separate URLhaus sample. Check a hostname directly, through the optional CoolCode relay or in a saved sample.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -12325,14 +12325,14 @@
             ],
             "unit": "threat domains tracked"
           },
-          "value": "2026-12-12 14:31 UTC",
-          "count": 3015
+          "value": "2026-12-12 21:26 UTC",
+          "count": 0
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose two filters and switch between OpenPhish and URLhaus. The comparison counts only domains with usable replies from both filters. Select a bar to see which names both flagged, only one flagged or neither flagged. Share the dated comparison while it remains in the archive. For a familiar example, open the saved www.google.com replies and look for a SafeSearch alias. Try the browser check. If it shows Unknown, the comparison was inconclusive. The optional CoolCode relay sends the hostname for a separate check from Cloudflare’s network. A successful lookup cannot establish that a site is safe."
+      "note": "Compare two filters on familiar sites or, when available, a separate URLhaus sample. The comparison counts only domains with usable replies from both filters. Select a bar to see which names both flagged, only one flagged or neither flagged. Share the dated comparison while it remains in the archive. For a familiar example, open the saved www.google.com replies and look for a SafeSearch alias. Try the browser check. If it shows Unknown, the comparison was inconclusive. The optional CoolCode relay sends the hostname for a separate check from Cloudflare’s network. A successful lookup cannot establish that a site is safe."
     },
     "task_label": "Phishing and Malware DNS Filter Comparison"
   },
@@ -12370,7 +12370,7 @@
             ],
             "unit": "scan receipts"
           },
-          "value": "2026-12-12 07:17 UTC",
+          "value": "2026-12-12 16:59 UTC",
           "count": 30
         }
       ]
@@ -13980,7 +13980,7 @@
             "lastSuccessfulAt"
           ],
           "precision": "minute",
-          "value": "2026-12-12 07:46 UTC"
+          "value": "2026-12-12 21:00 UTC"
         }
       ]
     },
@@ -14062,8 +14062,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 14:25 UTC",
-          "count": 310
+          "value": "2026-12-12 20:24 UTC",
+          "count": 306
         },
         {
           "label": "Manitoba capture",
@@ -14082,8 +14082,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 14:25 UTC",
-          "count": 87
+          "value": "2026-12-12 20:24 UTC",
+          "count": 86
         },
         {
           "label": "Ontario capture",
@@ -14102,8 +14102,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 14:25 UTC",
-          "count": 95
+          "value": "2026-12-12 20:24 UTC",
+          "count": 98
         },
         {
           "label": "Alberta capture",
@@ -14122,8 +14122,8 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 14:25 UTC",
-          "count": 154
+          "value": "2026-12-12 20:24 UTC",
+          "count": 151
         },
         {
           "label": "New Brunswick capture",
@@ -14142,7 +14142,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-12 14:25 UTC",
+          "value": "2026-12-12 20:24 UTC",
           "count": 97
         },
         {
@@ -14152,7 +14152,7 @@
           ],
           "label": "Washington border and route readings checked",
           "precision": "minute",
-          "value": "2026-12-12 14:25 UTC"
+          "value": "2026-12-12 20:24 UTC"
         }
       ]
     },
@@ -14314,7 +14314,7 @@
             "field": "stations",
             "unit": "stations"
           },
-          "value": "2026-12-12 14:49 UTC",
+          "value": "2026-12-12 20:51 UTC",
           "count": 1808
         }
       ]
@@ -14388,8 +14388,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-12 14:21 UTC",
-          "count": 1974
+          "value": "2026-12-12 20:20 UTC",
+          "count": 1999
         }
       ]
     },
@@ -14540,8 +14540,8 @@
             ],
             "unit": "observations"
           },
-          "value": "2026-12-12 14:50 UTC",
-          "count": 10778
+          "value": "2026-12-12 20:51 UTC",
+          "count": 11003
         }
       ]
     },
@@ -15386,8 +15386,8 @@
             "unit": "buses out"
           },
           "precision": "minute",
-          "value": "2026-12-12 14:53 UTC",
-          "count": 0
+          "value": "2026-12-12 20:55 UTC",
+          "count": 836
         },
         {
           "label": "Network",
@@ -15504,7 +15504,7 @@
             ],
             "unit": "watched targets"
           },
-          "value": "2026-12-12 14:32 UTC",
+          "value": "2026-12-12 20:31 UTC",
           "count": 8
         }
       ]
@@ -15761,7 +15761,7 @@
             ],
             "unit": "protected areas"
           },
-          "value": "2026-12-12 14:52 UTC",
+          "value": "2026-12-12 20:53 UTC",
           "count": 1037
         },
         {
@@ -16521,7 +16521,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-12 15:09 UTC",
+          "value": "2026-12-12 21:09 UTC",
           "count": 230
         },
         {
@@ -16847,7 +16847,7 @@
           ],
           "label": "ECCC APIs and place directory checked",
           "precision": "minute",
-          "value": "2026-12-12 02:35 UTC"
+          "value": "2026-12-12 17:34 UTC"
         }
       ]
     },
@@ -16898,7 +16898,7 @@
           ],
           "label": "Nova Scotia fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-12 09:23 UTC"
+          "value": "2026-12-12 21:24 UTC"
         },
         {
           "url": "https://coolcode.ca/fuelwindow/data/prices.json",
@@ -16909,7 +16909,7 @@
           ],
           "label": "PEI fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-12 09:23 UTC"
+          "value": "2026-12-12 21:24 UTC"
         },
         {
           "label": "Monthly city gasoline prices checked",
@@ -16924,7 +16924,7 @@
             ],
             "unit": "cities and urban areas"
           },
-          "value": "2026-12-12 09:23 UTC",
+          "value": "2026-12-12 21:24 UTC",
           "count": 18
         },
         {
@@ -16938,7 +16938,7 @@
           ],
           "label": "New Brunswick fuel prices checked",
           "precision": "minute",
-          "value": "2026-12-12 09:23 UTC"
+          "value": "2026-12-12 21:24 UTC"
         }
       ],
       "cadence": "Twice daily"
@@ -17549,7 +17549,7 @@
             ],
             "unit": "archived days"
           },
-          "value": "2026-12-12 08:18 UTC",
+          "value": "2026-12-12 18:28 UTC",
           "count": 4182
         },
         {
@@ -17727,7 +17727,7 @@
             ],
             "unit": "saved revisions"
           },
-          "value": "2026-12-12 14:41 UTC",
+          "value": "2026-12-12 20:38 UTC",
           "count": 153
         }
       ]
@@ -17871,10 +17871,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Local unit definitions and calculations; optional Wolfram Alpha short answers through a quota-limited proxy."
+      "detail": "Calculate locally or request a live Wolfram|Alpha answer. Each external answer links to its calculation and stays off the server cache."
     },
     "readme": {
-      "note": "Race a download against a deadline. Choose one of twelve editable questions and keep a Wolfram answer beside your next result. Try `100 GB at 100 Mbps`: the ideal transfer takes 2 hours, 13 minutes and 20 seconds. Lower the useful-throughput percentage to model overhead. GB and GiB differ; B means bytes and b means bits. Energy estimates include only the energy charge, not fixed fees or taxes."
+      "note": "Race a download against a deadline. Choose one of twelve editable questions and compare two live answers. Each answer links to its calculation on Wolfram|Alpha. Try `100 GB at 100 Mbps`: the ideal transfer takes 2 hours, 13 minutes and 20 seconds. Lower the useful-throughput percentage to model overhead. GB and GiB differ; B means bytes and b means bits. Energy estimates include only the energy charge, not fixed fees or taxes."
     },
     "sync_manifest": true,
     "task_label": "Download Time, Storage and Unit Calculator",
@@ -20283,7 +20283,7 @@
             ],
             "unit": "mapped fire records"
           },
-          "value": "2026-11-28",
+          "value": "2026-12-12",
           "count": 914
         },
         {
@@ -20596,8 +20596,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-12 14:50 UTC",
-          "count": 189
+          "value": "2026-12-12 16:54 UTC",
+          "count": 191
         },
         {
           "label": "PEI gauge archive",
@@ -20708,8 +20708,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-12 14:50 UTC",
-          "count": 128
+          "value": "2026-12-12 15:53 UTC",
+          "count": 129
         },
         {
           "label": "Monthly utility and industrial generation",
@@ -21611,7 +21611,7 @@
             ],
             "unit": "advisory records"
           },
-          "value": "2026-12-12 06:45 UTC",
+          "value": "2026-12-12 15:50 UTC",
           "count": 531
         },
         {
@@ -21671,7 +21671,7 @@
           ],
           "precision": "minute",
           "label": "Nova Scotia last successful source check",
-          "value": "2026-12-12 06:45 UTC"
+          "value": "2026-12-12 15:50 UTC"
         },
         {
           "url": "https://coolcode.ca/waternotice/data/status.json",
@@ -21687,7 +21687,7 @@
             "unit": "listed orders"
           },
           "precision": "minute",
-          "value": "2026-12-12 06:45 UTC",
+          "value": "2026-12-12 15:50 UTC",
           "count": 2
         },
         {
@@ -21704,7 +21704,7 @@
             "unit": "past orders"
           },
           "precision": "minute",
-          "value": "2026-12-12 06:45 UTC",
+          "value": "2026-12-12 15:50 UTC",
           "count": 169
         },
         {
@@ -23392,7 +23392,7 @@
             ],
             "unit": "reports"
           },
-          "value": "2026-12-07",
+          "value": "2026-12-12",
           "count": 30310
         }
       ]
@@ -24919,8 +24919,8 @@
             ],
             "unit": "notices"
           },
-          "value": "2026-12-12 07:45 UTC",
-          "count": 978
+          "value": "2026-12-12 17:28 UTC",
+          "count": 986
         },
         {
           "label": "CanadaBuys source file modified",
@@ -24929,7 +24929,7 @@
             "source_modified_at"
           ],
           "precision": "minute",
-          "value": "2026-12-11 11:20 UTC"
+          "value": "2026-12-12 11:20 UTC"
         }
       ]
     },
@@ -26878,7 +26878,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-12 13:07 UTC",
+          "value": "2026-12-12 20:33 UTC",
           "count": 262
         }
       ]
@@ -26970,7 +26970,7 @@
             "unit": "publication changes"
           },
           "precision": "minute",
-          "value": "2026-12-12 15:02 UTC",
+          "value": "2026-12-12 21:03 UTC",
           "count": 2
         },
         {
@@ -27632,8 +27632,8 @@
             ],
             "unit": "matched outages in the latest sample"
           },
-          "value": "2026-12-12 15:19 UTC",
-          "count": 15
+          "value": "2026-12-12 21:20 UTC",
+          "count": 17
         }
       ]
     },
