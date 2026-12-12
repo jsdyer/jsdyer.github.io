@@ -1,10 +1,10 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-09T08:51:06+00:00",
+  "checked_at": "2026-12-12T08:52:39+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
   "catalogue_tools": 405,
-  "public_repositories": 410,
+  "public_repositories": 412,
   "private_repositories_omitted": 0,
   "listed_source_repositories": 396,
   "public_repository_names": [
@@ -173,6 +173,7 @@
     "halifaxtimelens",
     "hansardlines",
     "harbournow",
+    "harvestcompare",
     "headerautopsy",
     "headlinevault",
     "heatbench",
@@ -350,6 +351,7 @@
     "seabusclock",
     "selfhostfinder",
     "sessionharbour",
+    "setlistatlas",
     "shieldcheck",
     "shipwrecks",
     "shopfrontdiary",
@@ -458,6 +460,12 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "harvestcompare",
+      "status": "template",
+      "reason": "The public manifest still identifies CoolCode Tool Starter. Review again when the project is initialized.",
+      "reviewed_at": "2026-12-12"
+    },
+    {
       "repo": "jeffrey-dyer",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -492,6 +500,12 @@
       "status": "reference-fork",
       "reason": "Contribution/reference fork of public-apis/public-apis, not an independent CoolCode application.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "setlistatlas",
+      "status": "template",
+      "reason": "The public manifest still identifies CoolCode Tool Starter. Review again when the project is initialized.",
+      "reviewed_at": "2026-12-12"
     },
     {
       "repo": "slash-access",

@@ -88,9 +88,9 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | packagepulse | - | npm, jsDelivr | Package statistics |
 | packet-detour | - | - | Saved traces and local paste |
 | parcelbench | parcelbench | - | Canada Post |
-| patchsignal | - | CVE records, FIRST EPSS | Published records |
+| patchsignal | - | CVE records, FIRST EPSS | Published records and saved NVD monthly totals |
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
-| planehere | planehere | - | Community ADS-B observations |
+| planehere | planehere | - | Community ADS-B observations and saved Statistics Canada airport traffic |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |
 | podcastroute | podcastroute | - | Podcast Index |
@@ -119,7 +119,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
 | tripbrief | - | - | Saved advisories and local itinerary |
-| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station observations, gridded estimates and optional place search alongside saved UK weather |
+| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station observations, gridded estimates and optional place search alongside saved UK weather, Europe maps and global ERA5 grids |
 | weatherwindow | - | Environment and Climate Change Canada | Weather observations |
 | welllayers | - | Ontario well records | Well logs |
 | wikitrails | - | Wikipedia | Article search |

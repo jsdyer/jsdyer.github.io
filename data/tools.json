@@ -1336,7 +1336,10 @@
       "Ubuntu",
       "Canada",
       "Cyber Centre",
-      "Canadian advisories"
+      "Canadian advisories",
+      "NVD",
+      "publication history",
+      "CISA monthly totals"
     ],
     "icon": "crosshair",
     "url": "/patchsignal/",
@@ -1345,7 +1348,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "CISA KEV shortlist matching runs locally; individual CVE records and FIRST EPSS estimates load on request.",
+      "detail": "Compare weekly NVD publication totals by month with daily CISA catalogue updates. Check the saved shortlist locally and request CVE or FIRST EPSS details on demand.",
       "cadence": "Daily",
       "probes": [
         {
@@ -1361,8 +1364,8 @@
             "unit": "KEV entries",
             "measure": "length"
           },
-          "value": "2026-12-11",
-          "count": 1825
+          "value": "2026-12-12",
+          "count": 1826
         },
         {
           "url": "https://coolcode.ca/patchsignal/kev.json",
@@ -1370,7 +1373,7 @@
             "kevDate"
           ],
           "label": "Source published",
-          "value": "2026-12-10"
+          "value": "2026-12-11"
         },
         {
           "url": "https://coolcode.ca/patchsignal/kev.json",
@@ -1379,11 +1382,27 @@
           ],
           "label": "EPSS score date",
           "value": "2026-12-11"
+        },
+        {
+          "url": "https://coolcode.ca/patchsignal/months.json",
+          "path": [
+            "checked"
+          ],
+          "label": "NVD totals checked",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "months"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 08:38 UTC",
+          "count": 71
         }
       ]
     },
     "readme": {
-      "note": "Try Log4Shell to count Canadian notices that print its CVE and open the most recently updated notice. Pick php2shell to compare both identifiers. The saved cards show known exploitation and a dated 30-day estimate. Open a live lookup for affected versions, or follow the notice history in Exploit Graveyard. Try the sample worksheet to review several bugs and export decisions."
+      "note": "In Publication history, pick two months and compare daily averages. Switch to CISA to see when records entered its catalogue. Try Log4Shell to count Canadian notices that print its CVE and open the most recently updated notice. Pick php2shell to compare both identifiers. The saved cards show known exploitation and a dated 30-day estimate. Open a live lookup for affected versions, or follow the notice history in Exploit Graveyard. Try the sample worksheet to review several bugs and export decisions."
     },
     "sync_manifest": true,
     "task_label": "CVE Patch and Advisory Checker",
@@ -3409,7 +3428,7 @@
   {
     "id": "weatherarchive",
     "title": "Weather Archive",
-    "description": "Compare weather stations in Canada and worldwide, replay UK observations by the hour, or look up Christmas and birthday weather across decades.",
+    "description": "Compare stations in Canada and worldwide, replay UK observations, watch European forecasts change or look up Christmas and birthday weather.",
     "category": "places",
     "tags": [
       "eccc",
@@ -3436,7 +3455,19 @@
       "Weather Loom",
       "weather visualization",
       "white Christmas",
-      "birthday weather"
+      "birthday weather",
+      "NOAA",
+      "ERA5",
+      "UK",
+      "Met Office",
+      "wind speed",
+      "visibility",
+      "global climate",
+      "European forecasts",
+      "cloud cover",
+      "pressure",
+      "temperature change",
+      "Met Office maps"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -3445,7 +3476,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canadian ECCC and global NOAA station lookups, archived hourly Met Office reports and global climate comparisons. ERA5 values are model estimates.",
+      "detail": "Compare Canadian ECCC and global NOAA stations, replay UK Met Office reports and model maps, or compare monthly ERA5 temperature estimates.",
       "probes": [
         {
           "url": "https://coolcode.ca/weatherarchive/uk/data/status.json",
@@ -3476,14 +3507,50 @@
             "unit": "stations"
           },
           "precision": "minute",
-          "value": "2026-12-12 07:31 UTC",
+          "value": "2026-12-12 08:23 UTC",
           "count": 132790
+        },
+        {
+          "url": "https://coolcode.ca/weatherarchive/climate/layers.json",
+          "path": [
+            "checked"
+          ],
+          "label": "ERA5 temperature maps checked",
+          "count_at": {
+            "path": [
+              "months"
+            ],
+            "measure": "length",
+            "unit": "months"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 08:23 UTC",
+          "count": 23
+        },
+        {
+          "url": "https://coolcode.ca/weatherarchive/uk/data/models.json",
+          "path": [
+            "MAP_IMAGES",
+            "checked"
+          ],
+          "label": "European forecast maps checked",
+          "count_at": {
+            "path": [
+              "MAP_IMAGES",
+              "frames"
+            ],
+            "measure": "length",
+            "unit": "forecast frames"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 08:45 UTC",
+          "count": 73
         }
       ],
-      "cadence": "Daily UK checks and weekly global checks"
+      "cadence": "Twice-daily European maps, daily UK stations and weekly global checks"
     },
     "readme": {
-      "note": "Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or see what a model estimated between stations."
+      "note": "Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
@@ -3515,6 +3582,18 @@
       {
         "path": "groundhog/",
         "title": "Shubenacadie Sam’s predictions and six weeks of observed weather"
+      },
+      {
+        "path": "climate/",
+        "title": "Explore monthly global temperatures and weather stations"
+      },
+      {
+        "path": "europe/",
+        "title": "Compare two European weather forecasts at the same hour"
+      },
+      {
+        "path": "uk/",
+        "title": "Look up UK weather observations by station"
       }
     ],
     "project_sitemap": true
@@ -9817,14 +9896,18 @@
   {
     "id": "housing-pulse",
     "title": "Housing Pulse",
-    "description": "Compare Canadian rents, earnings, construction and monthly BC property transfers by jurisdiction.",
+    "description": "Compare Canadian rents, construction and BC transfers, or explore UK house prices and sales by area.",
     "category": "money",
     "tags": [
       "housing",
       "rent",
       "vacancy",
       "construction",
-      "CMHC"
+      "CMHC",
+      "UK house prices",
+      "HM Land Registry",
+      "first-time buyers",
+      "company ownership"
     ],
     "icon": "building-2",
     "url": "/housing-pulse/",
@@ -9833,7 +9916,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CMHC housing surveys and Statistics Canada rent CPI, earnings and rent estimates retain exact geography and observation dates. Measures include BC Finance municipal market and residential transfer counts by month.",
+      "detail": "Canadian surveys and BC transfer counts retain their original geography and dates. The UK House Price Index supplies area prices and sales. Company ownership files are compared by total row counts for England and Wales.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -9884,12 +9967,37 @@
           },
           "value": "2026-12-02",
           "count": 241
+        },
+        {
+          "url": "https://coolcode.ca/housing-pulse/data/uk-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "UK house prices checked",
+          "count_at": {
+            "path": [
+              "areas"
+            ],
+            "unit": "UK areas"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 08:37 UTC",
+          "count": 405
+        },
+        {
+          "url": "https://coolcode.ca/housing-pulse/data/uk-catalogue.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "England and Wales company file totals checked",
+          "precision": "minute",
+          "value": "2026-12-12 08:37 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags."
+      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags. Open UK prices to compare London and Manchester. Switch to first-time buyers or look for places near £250,000. Move the month slider to see which areas were closest then. Company ownership shows how many rows HM Land Registry reports in its England and Wales files."
     },
     "task_label": "Canadian Rent, Earnings and Housing Construction",
     "result_directory": {
@@ -9908,6 +10016,10 @@
       {
         "path": "bc-property-transfers/",
         "title": "Compare Langley City and Township property transfers"
+      },
+      {
+        "path": "uk/",
+        "title": "Compare UK house prices, property types and sales"
       }
     ]
   },
@@ -11802,13 +11914,17 @@
   {
     "id": "sanctionsledger",
     "title": "Sanctions Ledger",
-    "description": "Keep a dated record of Canada’s consolidated sanctions entries. Inspect listed identities, regulatory references and changes between captures.",
+    "description": "Search Canada’s sanctions records and compare how much international lists overlap across dates and record types.",
     "category": "disclosures",
     "tags": [
       "sanctionsledger",
       "disclosures",
       "public data",
-      "history"
+      "history",
+      "OpenSanctions",
+      "sanctions list overlap",
+      "international",
+      "Global Affairs Canada"
     ],
     "icon": "history",
     "url": "/sanctionsledger/",
@@ -11817,7 +11933,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated snapshots and changes in Global Affairs Canada’s consolidated sanctions XML.",
+      "detail": "Daily Global Affairs Canada captures and aggregate comparisons of OpenSanctions sources.",
       "cadence": "Daily",
       "probes": [
         {
@@ -11834,13 +11950,30 @@
             "unit": "list entries",
             "measure": "length"
           },
-          "value": "2026-12-10 12:16 UTC",
-          "count": 5823
+          "value": "2026-12-12 08:37 UTC",
+          "count": 5830
+        },
+        {
+          "url": "https://coolcode.ca/sanctionsledger/data/world.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "International sanctions lists checked",
+          "count_at": {
+            "path": [
+              "editions"
+            ],
+            "measure": "length",
+            "unit": "weekly editions"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 08:37 UTC",
+          "count": 5
         }
       ]
     },
     "readme": {
-      "note": "Open an entry to inspect its identity fields and linked regulation. The diary reports additions, absences and changed source entries between captures. An absence from the consolidated XML is not by itself proof of legal delisting."
+      "note": "Open an entry to inspect its identity fields and linked regulation. The diary reports additions, absences and changed source entries between captures. An absence from the consolidated file is not by itself proof of legal delisting. In Compare world lists, compare Canada with the UK. Switch from all records to vessels, then pick a date or another publisher to see how many records cite both sources."
     },
     "sync_manifest": true,
     "task_label": "Canadian Sanctions List and Change History"
@@ -14085,7 +14218,7 @@
   {
     "id": "orbitalcensus",
     "title": "Orbital Census",
-    "description": "Look up a satellite by name to see what shared its launch. Compare spacecraft, rocket parts and debris, or track changes in the satellite catalogue.",
+    "description": "Find a satellite’s launch companions, explore the changing catalogue or compare how many times satellites circle Earth while you sleep.",
     "category": "field-kit",
     "tags": [
       "satellites",
@@ -14097,7 +14230,11 @@
       "RADARSAT",
       "Hubble",
       "James Webb",
-      "ISS"
+      "ISS",
+      "Space-Track",
+      "orbit times",
+      "orbital period",
+      "USSPACECOM"
     ],
     "icon": "telescope",
     "url": "/orbitalcensus/",
@@ -14106,7 +14243,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated CelesTrak SATCAT captures provide international designators, object types, owner codes and decay fields for launch comparisons.",
+      "detail": "Dated CelesTrak SATCAT captures link objects to launches. Grouped USSPACECOM records from Space-Track.org compare orbit times by owner, object type and launch year.",
       "cadence": "Daily",
       "probes": [
         {
@@ -14137,12 +14274,28 @@
           },
           "value": "2026-12-11 22:04 UTC",
           "count": 71644
+        },
+        {
+          "url": "https://coolcode.ca/orbitalcensus/data/periods.json",
+          "path": [
+            "checkedAt"
+          ],
+          "label": "Orbital periods checked",
+          "count_at": {
+            "path": [
+              "objects"
+            ],
+            "unit": "grouped objects"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 08:26 UTC",
+          "count": 32627
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Alouette I and II, Hubble and Webb, or the first ISS module. Choose Browse to inspect the other objects associated with a launch. The catalogue also lets you filter by year, owner and object type or compare dated captures."
+      "note": "Try Alouette I and II, Hubble and Webb, or the first ISS module. Choose Browse to inspect the other objects associated with a launch. The catalogue also lets you filter by year, owner and object type or compare dated captures. In Orbit times, compare a short orbit with a day-long one, run the clock or compare Canadian and worldwide payloads."
     },
     "task_label": "Satellite Catalogue by Launch and Owner",
     "use_cases": [
@@ -17222,7 +17375,7 @@
   {
     "id": "planehere",
     "title": "Plane Here",
-    "description": "Identify nearby aircraft from dated observations, decode common airliner type codes and compare aircraft sizes.",
+    "description": "Identify nearby aircraft, compare Canadian airport traffic by month and explore common airliner sizes.",
     "category": "field-kit",
     "tags": [
       "aircraft",
@@ -17234,7 +17387,10 @@
       "aircraft type codes",
       "wingspan",
       "regional jets",
-      "NAV CANADA fees"
+      "NAV CANADA fees",
+      "airport traffic",
+      "aircraft movements",
+      "Langley"
     ],
     "icon": "plane",
     "url": "/planehere/",
@@ -17243,8 +17399,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract. The dated NAV CANADA guide supplies separate flight fee examples.",
-      "cadence": "Nearby observations on demand; civil register checked weekly",
+      "detail": "Community ADS-B provides five-minute area snapshots and individual position times. The FAA supplies representative dimensions for selected civil airliners. Transport Canada supplies a separate weekly civil registration make/model extract. The dated NAV CANADA guide supplies separate flight fee examples. Statistics Canada reports monthly airport movements by class of operation.",
+      "cadence": "Nearby observations on demand. Civil register and monthly airport figures checked weekly.",
       "probes": [
         {
           "label": "Civil aircraft register checked",
@@ -17260,11 +17416,27 @@
           },
           "value": "2026-12-11",
           "count": 19175
+        },
+        {
+          "label": "Canadian airport movements checked",
+          "url": "https://coolcode.ca/planehere/airport-traffic/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "airports"
+            ],
+            "unit": "airports in the series"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 08:33 UTC",
+          "count": 126
         }
       ]
     },
     "readme": {
-      "note": "Compare the reported types in your filtered list with two saved December 2026 examples. A type can suggest a common use, but the observations cannot establish the purpose of a trip. Toronto opens with nearby aircraft already requested. To change areas or use a saved viewpoint, choose Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark. Compare NAV CANADA charges by route and jet weight. Reverse a cross-border flight to see why the Canadian departure fee disappears. These dated examples run locally and are independent of nearby aircraft observations."
+      "note": "Open Airport traffic and compare Langley with Vancouver International. Switch from all movements to local share to see why training and low approaches can change the comparison. Pick any month in the chart or play the airport guessing game. Compare the reported types in your filtered list with two saved December 2026 examples. A type can suggest a common use, but the observations cannot establish the purpose of a trip. Toronto opens with nearby aircraft already requested. To change areas or use a saved viewpoint, choose Find aircraft. The list shows aircraft nearest first; bearing points from you toward the reported position, while track describes the aircraft's movement. Area observations may be cached for five minutes, and positions older than 15 minutes are hidden. Barometric altitude is not height above your building. Coverage is incomplete; this is a discovery tool, not aviation navigation. Follow a linked civil airliner model to read its FAA dimensions, or compare two type codes by length, wingspan and engine count. City viewpoints include every Canadian province and territory. Canadian registration marks link to the Transport Canada register. Enter a full mark or its first three letters in the registration lookup. Choose a match to see the common make and model in the weekly Transport Canada extract and share the exact mark. A flight callsign alone cannot supply a mark. Compare NAV CANADA charges by route and jet weight. Reverse a cross-border flight to see why the Canadian departure fee disappears. These dated examples run locally and are independent of nearby aircraft observations."
     },
     "sync_manifest": true,
     "task_label": "Aircraft Near Me",
@@ -17295,6 +17467,10 @@
       {
         "path": "registration/",
         "title": "Look up a Canadian civil aircraft registration"
+      },
+      {
+        "path": "airport-traffic/",
+        "title": "Compare aircraft movements at two Canadian airports"
       }
     ]
   },
@@ -19832,7 +20008,7 @@
   {
     "id": "firefootprints",
     "title": "Fire Footprints",
-    "description": "Compare historical Canadian wildfire maps side by side. Choose a year and distance to see which fire perimeters came closest to two communities.",
+    "description": "Compare historical wildfire perimeters near Canadian communities or replay recent satellite heat detections around any point worldwide.",
     "category": "places",
     "tags": [
       "wildfire history",
@@ -19847,7 +20023,12 @@
       "Fort McMurray",
       "Upper Tantallon",
       "Kelowna",
-      "Halifax"
+      "Halifax",
+      "NASA FIRMS",
+      "satellite hotspots",
+      "NOAA-20",
+      "VIIRS",
+      "thermal anomalies"
     ],
     "icon": "map-pin",
     "url": "/firefootprints/",
@@ -19856,8 +20037,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Natural Resources Canada’s Canadian National Fire Database supplies fire perimeters and agency cause codes. Federal geographical names supply the community reference points.",
-      "cadence": "Monthly",
+      "detail": "Natural Resources Canada’s Canadian National Fire Database supplies fire perimeters and agency cause codes. Federal geographical names supply the community reference points. NASA LANCE FIRMS provides daily NOAA-20 VIIRS hotspot detections worldwide. GeoNames and Natural Earth supply place names and map outlines.",
+      "cadence": "Daily satellite checks and monthly Canadian archive checks",
       "probes": [
         {
           "label": "Archive checked",
@@ -19873,6 +20054,22 @@
           },
           "value": "2026-11-28",
           "count": 914
+        },
+        {
+          "label": "Satellite detections checked",
+          "url": "https://coolcode.ca/firefootprints/data/firms/status.json",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "satellite detections"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 08:26 UTC",
+          "count": 319417
         }
       ]
     },
@@ -19886,7 +20083,7 @@
     "task_label": "Compare Wildfire History Near Two Canadian Communities",
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Upper Tantallon to see how the same mapped fire can appear near two communities. Choose a year, change the distance or highlight a shared perimeter on both maps. Open either community to search by fire name or agency reference. The map and table narrow together. Census Lens links lead to the relevant municipalities. Coverage varies by agency and year and includes prescribed burns."
+      "note": "Compare Halifax and Upper Tantallon to see how the same mapped fire can appear near two communities. Choose a year, change the distance or highlight a shared perimeter on both maps. Open either community to search by fire name or agency reference. The map and table narrow together. Census Lens links lead to the relevant municipalities. Coverage varies by agency and year and includes prescribed burns. Open Satellite hotspots for a separate worldwide map. Pick any town or coordinates, try a daytime or nighttime pass and play the daily counts. Click a pixel location to inspect nearby readings or download the filtered CSV. Repeated detections may come from one heat source. This map must never guide emergency decisions."
     },
     "use_cases": [
       {
@@ -19900,6 +20097,10 @@
       {
         "title": "Kelowna and Kamloops wildfire comparison",
         "path": "compare/kelowna-and-kamloops/"
+      },
+      {
+        "path": "hotspots/",
+        "title": "Search a week of satellite heat detections near a place"
       }
     ]
   },
@@ -26376,7 +26577,12 @@
       "USACE Great Lakes waterborne freight",
       "EPA TRI and NPRI methanol air releases",
       "ASIC short positions and company liquidations",
-      "ACMA Australian television content"
+      "ACMA Australian television content",
+      "monthly airport movements",
+      "UK house prices",
+      "compare places",
+      "chart APIs",
+      "snapshot comparisons"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -26401,7 +26607,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-12 06:45 UTC",
+          "value": "2026-12-12 08:32 UTC",
           "count": 262
         }
       ]
@@ -26414,7 +26620,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
+      "note": "Open Compare places to race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
     },
     "use_cases": [
       {
@@ -26424,6 +26630,26 @@
       {
         "path": "yearbook/",
         "title": "Compare two years and guess how a historical chart ends"
+      },
+      {
+        "path": "chart-apis/",
+        "title": "Find the API behind a Data Drawer chart"
+      },
+      {
+        "path": "tool-apis/",
+        "title": "Look up services used in other CoolCode tools"
+      },
+      {
+        "path": "compare-places/",
+        "title": "Compare two airports or two UK housing markets"
+      },
+      {
+        "path": "snapshots/",
+        "title": "Compare domain drops, places and property counts"
+      },
+      {
+        "path": "new-charts/",
+        "title": "Explore satellite images, jobs and power prices"
       }
     ]
   },

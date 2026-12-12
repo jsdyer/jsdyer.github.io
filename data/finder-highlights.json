@@ -3401,16 +3401,6 @@
     ]
   },
   {
-    "href": "/datadrawer/?view=archive&apis=1#updates",
-    "title": "Search the API register for other CoolCode tools",
-    "aliases": [
-      "Data Drawer API register",
-      "companion APIs",
-      "API endpoints",
-      "public data sources"
-    ]
-  },
-  {
     "href": "/headlinevault/coverage/?view=full",
     "title": "Search any topic across 12 weeks of U.S. news",
     "aliases": [
@@ -3673,6 +3663,111 @@
       "UK weather stations",
       "Met Office observations",
       "British weather stations"
+    ]
+  },
+  {
+    "href": "/datadrawer/chart-apis/",
+    "title": "Find the services behind Data Drawer charts",
+    "aliases": [
+      "Data Drawer chart APIs",
+      "Data Drawer sources",
+      "chart API list",
+      "Data Drawer API register",
+      "public data sources"
+    ]
+  },
+  {
+    "href": "/datadrawer/tool-apis/",
+    "title": "Look up API integrations in other CoolCode tools",
+    "aliases": [
+      "CoolCode API directory",
+      "companion APIs",
+      "tool API register",
+      "API reuse",
+      "API endpoints"
+    ]
+  },
+  {
+    "href": "/datadrawer/compare-places/",
+    "title": "Race two places over the same months",
+    "aliases": [
+      "Compare places challenge",
+      "airport growth",
+      "UK housing challenge"
+    ]
+  },
+  {
+    "href": "/datadrawer/snapshots/",
+    "title": "Compare domain drops, place names and BC property counts",
+    "aliases": [
+      "Data Drawer snapshots",
+      "CIRA domain drops",
+      "GeoNames comparison"
+    ]
+  },
+  {
+    "href": "/firefootprints/hotspots/",
+    "title": "Replay a week of satellite heat detections",
+    "aliases": [
+      "FIRMS hotspots",
+      "VIIRS",
+      "thermal detections"
+    ]
+  },
+  {
+    "href": "/housing-pulse/uk/",
+    "title": "Compare home prices across the UK",
+    "aliases": [
+      "UK house prices",
+      "UK House Price Index",
+      "Land Registry",
+      "UK home values"
+    ]
+  },
+  {
+    "href": "/orbitalcensus/?view=periods",
+    "title": "Explore orbit times and launch years",
+    "aliases": [
+      "Satellite orbit periods",
+      "Space-Track",
+      "orbits per day"
+    ]
+  },
+  {
+    "href": "/patchsignal/?view=history",
+    "title": "Compare monthly NVD publications and CISA catalogue additions",
+    "aliases": [
+      "NVD publication history",
+      "CISA monthly totals",
+      "publication calendar"
+    ]
+  },
+  {
+    "href": "/planehere/airport-traffic/",
+    "title": "Compare aircraft movements at Canadian airports",
+    "aliases": [
+      "Canadian airport traffic",
+      "local flights",
+      "Langley airport",
+      "aircraft movements"
+    ]
+  },
+  {
+    "href": "/sanctionsledger/?view=world",
+    "title": "See which international sanctions lists overlap",
+    "aliases": [
+      "Sanctions list overlap",
+      "OpenSanctions",
+      "international sanctions"
+    ]
+  },
+  {
+    "href": "/weatherarchive/europe/",
+    "title": "Compare European weather maps and forecast runs",
+    "aliases": [
+      "European forecast maps",
+      "Met Office map images",
+      "Europe weather maps"
     ]
   }
 ]

@@ -1526,6 +1526,16 @@
           "precision": "timestamp",
           "label": "Data Drawer collections and dated archive indexes checked",
           "max_age_seconds": 14400
+        },
+        {
+          "url": "https://coolcode.ca/datadrawer/data/landsatscenes/counts.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "timestamp",
+          "label": "Landsat scene counts checked",
+          "max_age_seconds": 1382400,
+          "cache_max_age_seconds": 1209600
         }
       ],
       "collection_steps": [
@@ -2240,6 +2250,29 @@
           "label": "Data retrieved",
           "precision": "timestamp"
         }
+      ]
+    },
+    {
+      "repo": "jsdyer/firefootprints",
+      "branch": "main",
+      "workflow": "firms.yml",
+      "crons": [
+        "17 8 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/firefootprints/data/firms/status.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "timestamp",
+          "label": "NOAA-20 VIIRS detections checked",
+          "max_age_seconds": 172800
+        }
+      ],
+      "collection_steps": [
+        "Collect and check global VIIRS detections"
       ]
     },
     {
@@ -3229,7 +3262,9 @@
       "crons": [
         "27 8 20 * *"
       ],
-      "inputs": {},
+      "inputs": {
+        "uk_only": "false"
+      },
       "freshness": [
         {
           "url": "https://coolcode.ca/housing-pulse/data/status.json",
@@ -3256,10 +3291,30 @@
           "precision": "timestamp",
           "label": "BC transfer reports checked",
           "max_age_seconds": 3888000
+        },
+        {
+          "url": "https://coolcode.ca/housing-pulse/data/uk-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "UK house prices checked",
+          "max_age_seconds": 3888000
+        },
+        {
+          "url": "https://coolcode.ca/housing-pulse/data/uk-catalogue.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "England and Wales company file totals checked",
+          "max_age_seconds": 3888000
         }
       ],
       "collection_steps": [
-        "Retrieve and check source files"
+        "Retrieve and check source files",
+        "Refresh the public UK House Price Index",
+        "Check public company file counts"
       ]
     },
     {
@@ -4562,6 +4617,30 @@
     {
       "repo": "jsdyer/orbitalcensus",
       "branch": "main",
+      "workflow": "orbits.yml",
+      "crons": [
+        "37 20 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/orbitalcensus/data/periods.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "precision": "timestamp",
+          "label": "Space-Track orbit period groups checked",
+          "max_age_seconds": 172800,
+          "cache_max_age_seconds": 3900
+        }
+      ],
+      "collection_steps": [
+        "Count orbit periods from Space-Track"
+      ]
+    },
+    {
+      "repo": "jsdyer/orbitalcensus",
+      "branch": "main",
       "workflow": "refresh.yml",
       "crons": [
         "17 10 * * *"
@@ -4576,6 +4655,9 @@
           "label": "Source checked",
           "precision": "timestamp"
         }
+      ],
+      "collection_steps": [
+        "Check and capture SATCAT"
       ]
     },
     {
@@ -4732,6 +4814,32 @@
           "precision": "timestamp",
           "label": "KEV source retrieved"
         }
+      ],
+      "collection_steps": [
+        "Build the static application"
+      ]
+    },
+    {
+      "repo": "jsdyer/patchsignal",
+      "branch": "main",
+      "workflow": "publications.yml",
+      "crons": [
+        "23 8 * * 1"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/patchsignal/months.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "timestamp",
+          "label": "NVD monthly publication totals checked",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Collect monthly NVD publication counts"
       ]
     },
     {
@@ -4920,6 +5028,29 @@
       ],
       "collection_steps": [
         "Validate and project the aircraft table"
+      ]
+    },
+    {
+      "repo": "jsdyer/planehere",
+      "branch": "main",
+      "workflow": "refresh-traffic.yml",
+      "crons": [
+        "38 16 * * 4"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/planehere/airport-traffic/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Canadian airport movements checked",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Refresh monthly airport movements"
       ]
     },
     {
@@ -6054,7 +6185,20 @@
           ],
           "label": "Sources checked",
           "precision": "timestamp"
+        },
+        {
+          "url": "https://coolcode.ca/sanctionsledger/data/world.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "OpenSanctions aggregate list comparisons checked",
+          "max_age_seconds": 172800
         }
+      ],
+      "collection_steps": [
+        "Collect aggregate international list comparisons",
+        "Collect public source evidence"
       ]
     },
     {
@@ -7420,10 +7564,20 @@
           "precision": "timestamp",
           "label": "Global station directory checked",
           "max_age_seconds": 864000
+        },
+        {
+          "url": "https://coolcode.ca/weatherarchive/climate/layers.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "timestamp",
+          "label": "ERA5 monthly temperature fields checked",
+          "max_age_seconds": 864000
         }
       ],
       "collection_steps": [
-        "Refresh NOAA station coverage and monthly comparisons"
+        "Refresh NOAA station coverage and monthly comparisons",
+        "Collect ERA5 monthly grids"
       ]
     },
     {
@@ -7431,9 +7585,11 @@
       "branch": "main",
       "workflow": "uk.yml",
       "crons": [
-        "46 3 * * *"
+        "46 3,15 * * *"
       ],
-      "inputs": {},
+      "inputs": {
+        "scope": "auto"
+      },
       "freshness": [
         {
           "url": "https://coolcode.ca/weatherarchive/uk/data/status.json",
@@ -7442,7 +7598,18 @@
           ],
           "precision": "timestamp",
           "label": "UK weather stations checked",
-          "max_age_seconds": 259200
+          "max_age_seconds": 172800,
+          "cache_max_age_seconds": 86400
+        },
+        {
+          "url": "https://coolcode.ca/weatherarchive/uk/data/models.json",
+          "json_path": [
+            "MAP_IMAGES",
+            "checked"
+          ],
+          "precision": "timestamp",
+          "label": "Met Office European map frames checked",
+          "max_age_seconds": 129600
         }
       ],
       "collection_steps": [

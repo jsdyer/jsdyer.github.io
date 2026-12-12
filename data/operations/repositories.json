@@ -1846,6 +1846,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "firms.yml",
+        "crons": [
+          "17 8 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "refresh.yml",
         "crons": [
           "27 13 12 * *"
@@ -1854,6 +1861,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/firms.yml",
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
@@ -2517,7 +2525,9 @@
         "crons": [
           "27 8 20 * *"
         ],
-        "inputs": {}
+        "inputs": {
+          "uk_only": "false"
+        }
       }
     ],
     "guarded_paths": [
@@ -3532,6 +3542,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "orbits.yml",
+        "crons": [
+          "37 20 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "refresh.yml",
         "crons": [
           "17 10 * * *"
@@ -3540,6 +3557,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/orbits.yml",
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
@@ -3676,10 +3694,18 @@
           "31 12 * * *"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "publications.yml",
+        "crons": [
+          "23 8 * * 1"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/pages.yml",
+      ".github/workflows/publications.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -3844,10 +3870,18 @@
           "17 10 * * 4"
         ],
         "inputs": {}
+      },
+      {
+        "workflow": "refresh-traffic.yml",
+        "crons": [
+          "38 16 * * 4"
+        ],
+        "inputs": {}
       }
     ],
     "guarded_paths": [
       ".github/workflows/refresh-register.yml",
+      ".github/workflows/refresh-traffic.yml",
       ".github/workflows/schedule-guard.yml"
     ]
   },
@@ -5701,9 +5735,11 @@
       {
         "workflow": "uk.yml",
         "crons": [
-          "46 3 * * *"
+          "46 3,15 * * *"
         ],
-        "inputs": {}
+        "inputs": {
+          "scope": "auto"
+        }
       }
     ],
     "guarded_paths": [
