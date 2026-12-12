@@ -5010,19 +5010,8 @@
   {
     "repo": "jsdyer/skygeometry",
     "branch": "main",
-    "workflows": [
-      {
-        "workflow": "pages.yml",
-        "crons": [
-          "27 13 * * *"
-        ],
-        "inputs": {}
-      }
-    ],
-    "guarded_paths": [
-      ".github/workflows/pages.yml",
-      ".github/workflows/schedule-guard.yml"
-    ]
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/slowweb",

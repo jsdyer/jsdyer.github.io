@@ -6679,29 +6679,6 @@
       ]
     },
     {
-      "repo": "jsdyer/skygeometry",
-      "branch": "main",
-      "workflow": "pages.yml",
-      "crons": [
-        "27 13 * * *"
-      ],
-      "inputs": {},
-      "freshness": [
-        {
-          "url": "https://coolcode.ca/skygeometry/variables.json",
-          "json_path": [
-            "checked"
-          ],
-          "precision": "timestamp",
-          "label": "AAVSO target list checked",
-          "max_age_seconds": 259200
-        }
-      ],
-      "collection_steps": [
-        "Collect AAVSO observing targets"
-      ]
-    },
-    {
       "repo": "jsdyer/slowweb",
       "branch": "main",
       "workflow": "refresh.yml",

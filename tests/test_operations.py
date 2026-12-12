@@ -32,6 +32,20 @@ class OperationsTests(unittest.TestCase):
             review_coverage([tool], [target], decisions)
         self.assertEqual(review_coverage([tool], [target], {}), {})
 
+    def test_sky_geometry_uses_local_calculations_without_a_target_refresh(self):
+        tool = next(item for item in self.tools if item['id'] == 'skygeometry')
+        self.assertEqual(tool['data_info']['mode'], 'local')
+        self.assertFalse(tool['data_info'].get('probes'))
+        repo = 'jsdyer/skygeometry'
+        entry = next(item for item in self.registry if item['repo'] == repo)
+        self.assertEqual(entry['workflows'], [])
+        self.assertEqual(entry['guarded_paths'], [])
+        self.assertFalse(any(key.startswith(repo + '/') for key in self.overrides))
+        highlights = json.loads((ROOT / 'data/finder-highlights.json').read_text())
+        links = [item['href'] for item in highlights if item['href'].startswith(tool['url'])]
+        self.assertIn('/skygeometry/#demo=orion', links)
+        self.assertFalse(any('view=variables' in link for link in links))
+
     def test_committed_outputs_are_current(self):
         sync(ROOT, check=True)
 

@@ -2915,22 +2915,6 @@
       }
     ]
   },
-  "jsdyer/skygeometry/pages.yml": {
-    "freshness": [
-      {
-        "url": "https://coolcode.ca/skygeometry/variables.json",
-        "json_path": [
-          "checked"
-        ],
-        "precision": "timestamp",
-        "label": "AAVSO target list checked",
-        "max_age_seconds": 259200
-      }
-    ],
-    "collection_steps": [
-      "Collect AAVSO observing targets"
-    ]
-  },
   "jsdyer/snowcourses/refresh.yml": {
     "freshness": [
       {

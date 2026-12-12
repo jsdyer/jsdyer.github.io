@@ -17392,7 +17392,7 @@
   {
     "id": "skygeometry",
     "title": "Sky Geometry",
-    "description": "Turn the star wheel, compare two variable stars through the night and convert sky coordinates to compass bearings.",
+    "description": "Turn a star map over Canadian cities, follow a target through the night and convert sky coordinates to compass bearings.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -17418,29 +17418,11 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "AAVSO observing targets are checked daily. Astronomy Engine calculates positions locally for your date and location.",
-      "probes": [
-        {
-          "url": "https://coolcode.ca/skygeometry/variables.json",
-          "path": [
-            "checked"
-          ],
-          "label": "AAVSO target list checked",
-          "count_at": {
-            "path": [
-              "count"
-            ],
-            "unit": "target positions"
-          },
-          "precision": "minute",
-          "value": "2026-12-12 06:53 UTC",
-          "count": 1682
-        }
-      ]
+      "mode": "local",
+      "detail": "Astronomy Engine calculates fixed sky-coordinate transformations locally from your location, date and selected coordinate system."
     },
     "readme": {
-      "note": "Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally. Open Variable stars and try a winter evening in Langley. Find Pollux and search for Betelgeuse in the second box. Select Best together to see the time when the lower star is highest in the dark. Change to Halifax to see how the observing window moves. The curves show height above the horizon. A star’s listed magnitude range gives no prediction of its exact brightness tonight."
+      "note": "Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
     },
     "sync_manifest": true,
     "task_label": "RA and Declination to Altitude and Azimuth Calculator"
