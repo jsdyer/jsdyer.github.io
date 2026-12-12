@@ -152,8 +152,8 @@
   },
   "bidwindow": {
     "date": "2026-12-12",
-    "path": "scripts/sam_opportunities.py",
-    "url": "https://github.com/jsdyer/bidwindow/commit/1542faae778556f005f4427ff5158c47ad52d2d1"
+    "path": "web/us-opportunities/index.html",
+    "url": "https://github.com/jsdyer/bidwindow/commit/4559f59381df5653badace6fca789754989fa172"
   },
   "bikecounts": {
     "date": "2026-12-05",
@@ -172,8 +172,8 @@
   },
   "bookgraveyard": {
     "date": "2026-12-12",
-    "path": "scripts/google_books.py",
-    "url": "https://github.com/jsdyer/bookgraveyard/commit/fdae357df64a422df2537f8879014ecf42c887ef"
+    "path": "web/google-books/index.html",
+    "url": "https://github.com/jsdyer/bookgraveyard/commit/165a7dad32ff67c828759c7dcea46f4c9331fcfd"
   },
   "boomerang-meter": {
     "date": "2026-12-08",
@@ -198,8 +198,8 @@
   },
   "broadbandatlas": {
     "date": "2026-12-12",
-    "path": "scripts/fcc_editions.py",
-    "url": "https://github.com/jsdyer/broadbandatlas/commit/a0699a18feae6340c8d7eae9d276b5d15d3b3bae"
+    "path": "scripts/fcc_summary.py",
+    "url": "https://github.com/jsdyer/broadbandatlas/commit/19c1372d1a42920f82ac7c5a635567c1e159a717"
   },
   "browserreceipt": {
     "date": "2026-12-02",
@@ -315,7 +315,7 @@
   "charityflows": {
     "date": "2026-12-12",
     "path": "scripts/uk_directory.py",
-    "url": "https://github.com/jsdyer/charityflows/commit/961d8ca60f49db1df1900c0359551646c6bc45a5"
+    "url": "https://github.com/jsdyer/charityflows/commit/46744d789ed2a24fbca233b392ce28942b0d96ee"
   },
   "charttimemachine": {
     "date": "2026-12-09",
@@ -435,8 +435,8 @@
   },
   "datadrawer": {
     "date": "2026-12-12",
-    "path": "scripts/inputs.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/eeecb4d09d9fe0ffb2fda9ab0c28eeafbc305876"
+    "path": "web/chart-apis/index.html",
+    "url": "https://github.com/jsdyer/datadrawer/commit/35acff59156279e567402090da4a41eccc93863e"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -677,8 +677,8 @@
   },
   "forecastreceipt": {
     "date": "2026-12-12",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/forecastreceipt/commit/43cc6570501219a11be0076acbe6043f7855d6ab"
+    "path": "scripts/collect.py",
+    "url": "https://github.com/jsdyer/forecastreceipt/commit/b6e39baba3301bdaba23d84679961d254668a254"
   },
   "forgottenplaces": {
     "date": "2026-12-06",
@@ -777,8 +777,8 @@
   },
   "gridpulse": {
     "date": "2026-12-12",
-    "path": "scripts/source_views.py",
-    "url": "https://github.com/jsdyer/gridpulse/commit/437c080dfc09c44b17c61d8a09f8aaa33cd19b21"
+    "path": "scripts/europe.py",
+    "url": "https://github.com/jsdyer/gridpulse/commit/7cb4b7f64f041a95d3a15ac0fa39e6d14a9973d2"
   },
   "gridreceipt": {
     "date": "2026-11-30",
@@ -1129,9 +1129,9 @@
     "url": "https://github.com/jsdyer/museumatlas/commit/cd328c109fb47f869f6b44495202f3d51a4cb702"
   },
   "museumdrawer": {
-    "date": "2026-12-04",
-    "path": "scripts/archive.py",
-    "url": "https://github.com/jsdyer/museumdrawer/commit/917bd1238dc1b1b7818a886c16596f1725a83528"
+    "date": "2026-12-12",
+    "path": "scripts/bhl_catalogue.py",
+    "url": "https://github.com/jsdyer/museumdrawer/commit/c60f2831bbdccddb47329399a7c3eac467ddb8e5"
   },
   "mushroomcalendar": {
     "date": "2026-12-04",
@@ -1179,9 +1179,9 @@
     "url": "https://github.com/jsdyer/occurrenceatlas/commit/54e1d0bbee78968d183471faac53b1611a0a30dc"
   },
   "oceanobservatory": {
-    "date": "2026-12-06",
-    "path": "scripts/profiles.py",
-    "url": "https://github.com/jsdyer/oceanobservatory/commit/b1e04af907cb3f133141c693fcc3c86f7053cd26"
+    "date": "2026-12-12",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/oceanobservatory/commit/783630e2e30909fc14058f043377cabbaa9d6c99"
   },
   "offshorerecords": {
     "date": "2026-12-06",
@@ -1276,9 +1276,9 @@
     "url": "https://github.com/jsdyer/patchsignal/commit/7406edf1e83d403813573c04561eaecfbe8b64e7"
   },
   "patentattic": {
-    "date": "2026-12-02",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/patentattic/commit/a4968f15eef6401c070efe1ecfe3f7fd2524a5e0"
+    "date": "2026-12-12",
+    "path": "web/families.mjs",
+    "url": "https://github.com/jsdyer/patentattic/commit/aa2d52d8be462e1e9df4001811d797975462d62d"
   },
   "paygrid": {
     "date": "2026-12-06",
@@ -1924,8 +1924,8 @@
   },
   "transitreceipt": {
     "date": "2026-12-12",
-    "path": "scripts/publish_receipts.py",
-    "url": "https://github.com/jsdyer/transitreceipt/commit/e126aebc01f196c288f47c1b8878ad7f2d67cf4a"
+    "path": "scripts/qc.py",
+    "url": "https://github.com/jsdyer/transitreceipt/commit/54cd141940975a6040906a8e38a9f39f67d8c46c"
   },
   "translationdesk": {
     "date": "2026-11-26",
@@ -1935,7 +1935,7 @@
   "translink": {
     "date": "2026-11-26",
     "path": "web/index.html",
-    "through": "d3246e5e2a5a585e693a8c32992ce3568f224ee9",
+    "through": "bae2bef2da99c9b5f53a8083b453064bdc4d88d7",
     "url": "https://github.com/jsdyer/translink/commit/0595b009ef0505e3c5544ec9ea8c3ca40fe995b7"
   },
   "trawldeck": {
