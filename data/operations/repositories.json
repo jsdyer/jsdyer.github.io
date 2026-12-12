@@ -2372,6 +2372,23 @@
     ]
   },
   {
+    "repo": "jsdyer/harvestcompare",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "refresh.yml",
+        "crons": [
+          "39 11 * * 1"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/refresh.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/headerautopsy",
     "branch": "main",
     "workflows": [],
@@ -4840,6 +4857,12 @@
   },
   {
     "repo": "jsdyer/sessionharbour",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/setlistatlas",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

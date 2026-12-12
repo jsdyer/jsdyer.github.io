@@ -3428,7 +3428,7 @@
   {
     "id": "weatherarchive",
     "title": "Weather Archive",
-    "description": "Compare stations in Canada and worldwide, replay UK observations, watch European forecasts change or look up Christmas and birthday weather.",
+    "description": "Compare Canadian and global weather records, replay UK observations, explore rain forecasts for UK and Irish towns or compare European maps.",
     "category": "places",
     "tags": [
       "eccc",
@@ -3467,7 +3467,13 @@
       "cloud cover",
       "pressure",
       "temperature change",
-      "Met Office maps"
+      "Met Office maps",
+      "Ireland",
+      "Dublin",
+      "Glasgow",
+      "Edinburgh",
+      "rain forecast",
+      "precipitation rate"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -3476,7 +3482,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Compare Canadian ECCC and global NOAA stations, replay UK Met Office reports and model maps, or compare monthly ERA5 temperature estimates.",
+      "detail": "Compare ECCC and NOAA stations, ERA5 temperatures, Met Office UK reports, town precipitation rates and European forecasts.",
       "probes": [
         {
           "url": "https://coolcode.ca/weatherarchive/uk/data/status.json",
@@ -3543,7 +3549,7 @@
             "unit": "forecast frames"
           },
           "precision": "minute",
-          "value": "2026-12-12 10:10 UTC",
+          "value": "2026-12-12 10:56 UTC",
           "count": 73
         },
         {
@@ -3562,14 +3568,31 @@
             "unit": "atmospheric models"
           },
           "precision": "minute",
-          "value": "2026-12-12 10:10 UTC",
+          "value": "2026-12-12 10:56 UTC",
           "count": 5
+        },
+        {
+          "url": "https://coolcode.ca/weatherarchive/uk/data/rain.json",
+          "label": "Met Office town forecasts checked",
+          "path": [
+            "checked"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "places"
+            ],
+            "measure": "length",
+            "unit": "towns and cities"
+          },
+          "value": "2026-12-12 10:56 UTC",
+          "count": 917
         }
       ],
-      "cadence": "Twice-daily European maps, daily UK stations and weekly global checks"
+      "cadence": "Twice-daily European maps, daily UK stations and rain forecasts, weekly global checks"
     },
     "readme": {
-      "note": "Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour."
+      "note": "Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
@@ -3617,6 +3640,10 @@
       {
         "path": "climate/cities/",
         "title": "Compare monthly temperatures in two cities worldwide"
+      },
+      {
+        "path": "rain/",
+        "title": "Compare forecast precipitation rates in two UK or Irish towns"
       }
     ],
     "project_sitemap": true
@@ -12806,7 +12833,7 @@
   {
     "id": "museumdrawer",
     "title": "Museum Drawer",
-    "description": "Open a local cabinet of historic specimens and modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax. Search natural history books by author, subject or year.",
+    "description": "Explore historic specimens and modern records near six Canadian cities. Check species names, trace synonyms and search natural history books.",
     "category": "places",
     "tags": [
       "biodiversity",
@@ -12821,7 +12848,13 @@
       "Toronto",
       "Ontario",
       "Montréal",
-      "Québec"
+      "Québec",
+      "BHL",
+      "natural history books",
+      "Catalogue of Life",
+      "ChecklistBank",
+      "species names",
+      "synonyms"
     ],
     "icon": "library-big",
     "url": "/museumdrawer/",
@@ -12829,8 +12862,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Dated GBIF samples compare historic preserved specimens with modern biodiversity records around Langley, Edmonton, Winnipeg, Toronto, Montréal and Halifax. The Biodiversity Heritage Library catalogue links scientific names to digitized pages.",
+      "mode": "mixed",
+      "detail": "Monthly GBIF samples and Biodiversity Heritage Library records link specimens to digitized pages. Search Catalogue of Life live through ChecklistBank.",
       "probes": [
         {
           "url": "https://coolcode.ca/museumdrawer/data/index.json",
@@ -12860,10 +12893,16 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Choose Langley, Edmonton, Winnipeg, Toronto, Montréal or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend. Choose Nature library to search the Biodiversity Heritage Library by title, author, subject and year. Open a local specimen and follow its name to find digitized pages. A page mention alone cannot establish a local sighting."
+      "note": "Choose Langley, Edmonton, Winnipeg, Toronto, Montréal or Halifax, then compare historic preserved specimens (1700–1999) with modern records (2000 onward). Up to 300 records per time band are retained; these capped API-order samples are not representative surveys. Filter by taxon, source, licence or coordinate quality, inspect an attributed record card, and export the selection. The coarse map and decade chart show only the selected capture’s retained records, not every GBIF match or a population trend. Choose Nature library to search the Biodiversity Heritage Library by title, author, subject and year. Open a local specimen and follow its name to find digitized pages. A page mention alone cannot establish a local sighting. Choose Species names and try Felis concolor to see its link to Puma concolor. Open Branta canadensis to find the English and French names, then choose a city to inspect GBIF records with the same scientific name and kingdom. Search live sends your query to Catalogue of Life through ChecklistBank. A matching name alone cannot confirm a specimen’s identification."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Museum Specimens and Biodiversity Records"
+    "task_label": "Canadian Museum Specimens and Biodiversity Records",
+    "use_cases": [
+      {
+        "path": "names/",
+        "title": "Find accepted names and synonyms for museum specimens"
+      }
+    ]
   },
   {
     "id": "hotspotledger",
@@ -20688,7 +20727,7 @@
   {
     "id": "oceanobservatory",
     "title": "Ocean Observatory",
-    "description": "Explore Canadian sensor readings or compare monthly ocean temperature and salinity worldwide at 1 m and 100 m.",
+    "description": "Explore Canadian ocean sensors, map monthly temperature and salinity worldwide or compare wave forecasts at two offshore points.",
     "category": "explorers",
     "tags": [
       "ocean",
@@ -20702,7 +20741,14 @@
       "ocean oxygen chart",
       "Endeavour South",
       "China Creek",
-      "Ocean Networks Canada"
+      "Ocean Networks Canada",
+      "Copernicus Marine",
+      "salinity",
+      "world ocean map",
+      "wave height",
+      "Open-Meteo Marine",
+      "NOAA GFS Wave",
+      "wave forecasts"
     ],
     "icon": "map",
     "url": "/oceanobservatory/",
@@ -20711,7 +20757,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Historical Ocean Networks Canada ERDDAP readings and monthly Copernicus Marine estimates at 1 m and 100 m. World ocean uses public map requests or a saved snapshot.",
+      "detail": "Historical Ocean Networks Canada readings, monthly Copernicus Marine estimates at 1 m and 100 m, and NOAA GFS Wave forecasts on request via Open-Meteo.",
       "probes": [
         {
           "url": "https://coolcode.ca/oceanobservatory/data/series.json",
@@ -20733,7 +20779,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Canadian sensors to inspect individual oxygen and temperature readings. On World ocean, tap any offshore point or enter coordinates. Choose a month, switch between 1 m and 100 m, then plot a year of temperature or salinity and download the values."
+      "note": "Choose Canadian sensors to inspect individual oxygen and temperature readings. On World ocean, tap any offshore point or enter coordinates. Choose a month, switch between 1 m and 100 m, then plot a year of temperature or salinity and download the values. Under Wave forecasts, choose Largest difference to find the 2.38 m gap in the saved Tofino and Halifax example. Enter two offshore points and choose Compare latest forecast to send them to Open-Meteo for a new 48-hour chart."
     },
     "task_label": "Canadian Ocean Oxygen and Temperature Records",
     "result_directory": {
@@ -22659,7 +22705,7 @@
   {
     "id": "saraatlas",
     "title": "SARA Atlas",
-    "description": "Find Canadian wildlife at risk. Compare flycatchers, see which animals are extinct worldwide or gone from Canada, and separate lost populations from entire species.",
+    "description": "Compare Canadian wildlife populations and global extinction risk. Explore annual GBIF records, regional ranges and federal legal listings.",
     "category": "places",
     "icon": "map",
     "tags": [
@@ -22683,15 +22729,19 @@
       "Passenger Pigeon",
       "grizzly bears",
       "Atlantic salmon",
-      "Not at Risk"
+      "Not at Risk",
+      "IUCN Red List",
+      "GBIF",
+      "global extinction risk",
+      "biodiversity"
     ],
     "url": "/saraatlas/",
     "source": "https://github.com/jsdyer/saraatlas",
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Schedule 1, Parks Canada records and the seven assessment categories in COSEWIC’s May 2025 report.",
+      "mode": "mixed",
+      "detail": "Schedule 1, Parks Canada, COSEWIC’s May 2025 tables, IUCN global categories and on-demand GBIF occurrence counts.",
       "probes": [
         {
           "label": "Official sources checked",
@@ -22705,8 +22755,17 @@
             ],
             "unit": "records"
           },
-          "value": "2026-12-08",
+          "value": "2026-12-12",
           "count": 670
+        },
+        {
+          "url": "https://coolcode.ca/saraatlas/data/global-check.json",
+          "label": "IUCN Red List edition checked",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-12 10:56 UTC"
         }
       ]
     },
@@ -22774,11 +22833,15 @@
       {
         "path": "results/nova-scotia-species-at-risk/",
         "title": "Federally listed species with an assessed range in Nova Scotia"
+      },
+      {
+        "path": "results/global/",
+        "title": "Compare Canadian wildlife populations with global IUCN categories"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Pick two named populations under one common name and compare risk, date and range side by side. Try northern and southern resident killer whales. Compare the Acadian, Grey and Olive-sided Flycatchers. Each has a different Canadian assessment. Open the Extinct table to separate entire species such as the Great Auk from lost populations such as the Ungava grizzly. Extirpated wildlife survives outside Canada. Search all seven scientific categories or use the separate federal list for legal status. Check the assessment date and the population named on each row."
+      "note": "Choose Canada & world to compare a species’ global IUCN category with its Canadian populations. Pick a status bar to see which populations it counts. Try a decade of GBIF records for Canada or another country. These counts reflect reporting effort and cannot tell you how many animals are alive. Pick two named populations under one common name and compare risk, date and range side by side. Try northern and southern resident killer whales. Compare the Acadian, Grey and Olive-sided Flycatchers. Each has a different Canadian assessment. Open the Extinct table to separate entire species such as the Great Auk from lost populations such as the Ungava grizzly. Extirpated wildlife survives outside Canada. Search all seven scientific categories or use the separate federal list for legal status. Check the assessment date and the population named on each row."
     },
     "task_label": "Explore Species at Risk by Region and Population"
   },
@@ -26690,7 +26753,10 @@
       "UK house prices",
       "compare places",
       "chart APIs",
-      "snapshot comparisons"
+      "snapshot comparisons",
+      "crop challenge",
+      "harvests",
+      "FAOSTAT"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -26715,7 +26781,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-12 09:33 UTC",
+          "value": "2026-12-12 10:24 UTC",
           "count": 262
         }
       ]
@@ -26728,7 +26794,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Open Compare places to explore 19 World Bank indicators, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
+      "note": "Open Compare places to explore 19 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
     },
     "use_cases": [
       {
@@ -26749,7 +26815,7 @@
       },
       {
         "path": "compare-places/",
-        "title": "Compare countries, UK housing markets and Canadian airports"
+        "title": "Compare crops, countries, UK housing markets and Canadian airports"
       },
       {
         "path": "snapshots/",
@@ -27679,5 +27745,87 @@
     },
     "task_label": "Keep an inventory of a personal collection",
     "sync_manifest": true
+  },
+  {
+    "id": "harvestcompare",
+    "title": "Harvest Compare",
+    "description": "Compare crop yields, harvested area and production over time across countries or Canadian provinces.",
+    "category": "explorers",
+    "tags": [
+      "agriculture",
+      "crops",
+      "wheat",
+      "canola",
+      "farm production",
+      "harvested area",
+      "FAOSTAT",
+      "Statistics Canada"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/harvestcompare/",
+    "source": "https://github.com/jsdyer/harvestcompare",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Annual FAOSTAT crop records and Statistics Canada field crop estimates are checked weekly.",
+      "probes": [
+        {
+          "label": "Crops checked",
+          "url": "https://coolcode.ca/harvestcompare/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "place, crop and year records"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 10:58 UTC",
+          "count": 767280
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Compare Canadian and British wheat in 2024. Canada grew more wheat, while the United Kingdom harvested more tonnes per hectare. Switch to Canada to explore provinces, then tap a peak or a steep decline to inspect the year."
+    },
+    "task_label": "Compare Crop Yields and Harvests"
+  },
+  {
+    "id": "setlistatlas",
+    "title": "Setlist Atlas",
+    "description": "Compare two concerts by artist, city or tour. See which songs stayed, moved or made the encore.",
+    "category": "media",
+    "tags": [
+      "music",
+      "concerts",
+      "setlists",
+      "songs",
+      "venues",
+      "tours",
+      "cities",
+      "live shows",
+      "setlist.fm",
+      "GeoNames",
+      "Live Music Archive",
+      "Internet Archive"
+    ],
+    "icon": "disc-3",
+    "url": "/setlistatlas/",
+    "source": "https://github.com/jsdyer/setlistatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "live",
+      "detail": "Search Internet Archive recordings or setlist.fm concerts on demand. Optional city lookups use GeoNames via Open-Meteo."
+    },
+    "sync_manifest": true,
+    "readme": {
+      "note": "Start with Godspeed You! Black Emperor in Vancouver and Glasgow. Choose Shared to see two matches among 14 distinct track titles, then try two consecutive nights in Vancouver. To compare your own shows, search Recordings or setlist.fm and choose Use A and Use B, even across different searches. Paste accepts two lists locally. Differences in spelling and recording cuts can hide matches."
+    },
+    "task_label": "Compare Songs from Two Concerts"
   }
 ]

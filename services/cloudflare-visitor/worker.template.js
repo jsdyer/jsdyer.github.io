@@ -449,7 +449,7 @@ async function reports(db,url) {
 // Keep this list explicit. A new route must never put arbitrary path segments,
 // query strings, response bodies or provider messages in the operations log.
 const monitoredRoutes = new Set([
-  '/api/govgrade/history','/api/headlinevault/counts',
+  '/api/govgrade/history','/api/headlinevault/counts','/api/setlistatlas/search',
   '/api/browserreceipt/connection','/api/channelqueue/channel','/api/channelqueue/playlist',
   '/api/channelqueue/search','/api/channelqueue/videos','/api/corporateghosts/corporation',
   '/api/distropilot/project','/api/domain-biography/archive','/api/feedharbour/feed',

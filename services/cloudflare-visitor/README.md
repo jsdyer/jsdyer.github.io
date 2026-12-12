@@ -430,3 +430,11 @@ All three routes accept a short search by explicit POST from CoolCode. Store key
 | /api/arttimeline/harvard | HARVARD_ART_MUSEUMS_API_KEY | Credited object details and dates. Images open on the Harvard Art Museums site. |
 | /api/headlinevault/trove | TROVE_API_KEY | National Library of Australia newspaper references only. Omit snippets, scans and article text. |
 | /api/datasetexplorer/us | DATA_GOV_API_KEY | Data.gov records. Check individual publisher licences before reuse. |
+
+## Setlist Atlas
+
+POST /api/setlistatlas/search from the CoolCode site accepts a JSON object with artistName, tourName, cityName or cityId, venueName, countryCode, date or year, and optional page p. At least one filter is required. See [setlist.fm search](https://api.setlist.fm/docs/1.0/resource__1.0_search_setlists.html) for source fields and [terms](https://www.setlist.fm/help/terms) for display requirements.
+
+Set SETLIST_FM_API_KEY as a secret on coolcode-visitor-api. The GitHub copy is for the optional manual connection check only. The Worker makes a direct request, limits pace and daily use, and returns a no-store response with source links. Neither the search filters nor the concert data go to the gateway cache. Keep them out of logs and examples. Check /api/status for the configured flag, then search from the live page and confirm songs and attribution open correctly. The separate Internet Archive search and local comparison work without this key.
+
+Edit setlist-gateway.js and the dispatch in gateway.js, run python3 scripts/sync_operations.py from the hub root, then node --test tests/setlist-gateway.test.mjs. Follow the content-only Worker deployment procedure and verify the public registry before publishing the hub.

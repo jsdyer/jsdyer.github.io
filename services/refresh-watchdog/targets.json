@@ -3078,6 +3078,29 @@
       ]
     },
     {
+      "repo": "jsdyer/harvestcompare",
+      "branch": "main",
+      "workflow": "refresh.yml",
+      "crons": [
+        "39 11 * * 1"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/harvestcompare/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Annual harvest tables checked",
+          "max_age_seconds": 864000
+        }
+      ],
+      "collection_steps": [
+        "Refresh annual crop records"
+      ]
+    },
+    {
       "repo": "jsdyer/headlinevault",
       "branch": "main",
       "workflow": "pages.yml",
@@ -6251,10 +6274,20 @@
           "precision": "timestamp",
           "label": "Official source capture checked",
           "max_age_seconds": 1382400
+        },
+        {
+          "url": "https://coolcode.ca/saraatlas/data/global-check.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "IUCN Red List edition checked",
+          "max_age_seconds": 1382400
         }
       ],
       "collection_steps": [
-        "Refresh official source records"
+        "Refresh official source records",
+        "Check global categories for Canadian wildlife"
       ]
     },
     {
@@ -7655,10 +7688,20 @@
           "precision": "timestamp",
           "label": "Met Office atmospheric runs checked",
           "max_age_seconds": 129600
+        },
+        {
+          "url": "https://coolcode.ca/weatherarchive/uk/data/rain.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "timestamp",
+          "label": "Met Office town forecasts checked",
+          "max_age_seconds": 144000
         }
       ],
       "collection_steps": [
-        "Archive UK weather and model runs"
+        "Archive UK weather and model runs",
+        "Estimate town precipitation rates from the midnight grid"
       ]
     },
     {

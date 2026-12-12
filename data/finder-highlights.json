@@ -3915,5 +3915,86 @@
       "Dataset DOI search",
       "Sea ice datasets"
     ]
+  },
+  {
+    "href": "/harvestcompare/#source=fao&crop=15&a=33&b=229&metric=yield&year=2024",
+    "title": "Compare wheat yields in Canada and the UK",
+    "aliases": [
+      "Wheat yields",
+      "UK wheat",
+      "FAOSTAT Canada"
+    ]
+  },
+  {
+    "href": "/harvestcompare/#source=ca&crop=16&a=10&b=11&metric=production&year=2026",
+    "title": "Compare canola harvests in Saskatchewan and Alberta",
+    "aliases": [
+      "Canola harvests",
+      "Canola production",
+      "Canada farm crops"
+    ]
+  },
+  {
+    "href": "/setlistatlas/",
+    "title": "Compare two concert setlists and encores",
+    "aliases": [
+      "Concert setlists",
+      "Setlist FM",
+      "Internet Archive live music"
+    ]
+  },
+  {
+    "href": "/museumdrawer/names/#q=Felis+concolor",
+    "title": "Check the scientific name on a museum label",
+    "aliases": [
+      "Museum synonyms",
+      "Felis concolor",
+      "Catalogue of Life"
+    ]
+  },
+  {
+    "href": "/saraatlas/results/global/",
+    "title": "Compare Canadian wildlife assessments with global categories",
+    "aliases": [
+      "IUCN Red List",
+      "Global species risk",
+      "GBIF wildlife records"
+    ]
+  },
+  {
+    "href": "/oceanobservatory/?view=waves",
+    "title": "Compare offshore waves at two locations",
+    "aliases": [
+      "Compare waves",
+      "Wave forecasts",
+      "Ocean swells"
+    ]
+  },
+  {
+    "href": "/weatherarchive/rain/",
+    "title": "Compare UK and Ireland precipitation forecasts",
+    "aliases": [
+      "UK rain forecasts",
+      "Dublin rain",
+      "Glasgow and Edinburgh rain"
+    ]
+  },
+  {
+    "href": "/datadrawer/compare-places/?topic=crops&challenge=1",
+    "title": "Guess which crop yield changed more",
+    "aliases": [
+      "Crop challenge",
+      "Guess the harvest",
+      "Crop quiz"
+    ]
+  },
+  {
+    "href": "/datadrawer/tool-apis/?scope=open",
+    "title": "Find sources you can use without signing up",
+    "aliases": [
+      "No signup APIs",
+      "No key APIs",
+      "Public data sources without registration"
+    ]
   }
 ]

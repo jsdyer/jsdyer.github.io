@@ -83,10 +83,11 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
 | missionmedia | - | NASA | Media search |
 | movebench | - | - | Published spending tables |
+| museumdrawer | - | Catalogue of Life via ChecklistBank | Check accepted names, synonyms and classifications against museum labels |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
 | nightfinder | - | Open-Meteo | Optional forecast |
 | noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
-| oceanobservatory | - | Copernicus Marine WMTS | World ocean requests public monthly map tiles and readings for the selected point, depth and month. Canadian sensor records are saved locally. |
+| oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records are saved locally. |
 | oldnews-oddities | newspapers | - | Library of Congress search |
 | outagescope | - | Georgia Tech IODA | Outage observations |
 | packagepulse | - | npm, jsDelivr | Package statistics |
@@ -111,10 +112,12 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | routearchaeologist | - | RIPEstat | Routing history alongside saved RouteViews collector comparisons |
 | rpkiguard | - | RIPEstat | Routing records |
 | sameflight | - | - | Saved decisions and local imports |
+| saraatlas | - | GBIF | Look up annual totals of public occurrence records. IUCN categories and Canadian assessments are saved separately. |
 | scamtrace | - | - | Saved notices and local timeline |
 | scanreceipt | - | - | Published receipts and imported reports |
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
+| setlistatlas | setlistatlas | Internet Archive, Open-Meteo | Search recordings, locate cities and compare songs with live setlist.fm results. Pasted lists stay local. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or explicit opt-in relay through the Worker |
 | streamatlas | - | Radio Browser | Station search |
 | sunledger | - | SunriseSunset.io, Weather Archive | Daylight curves from city coordinates and saved NASA solar profiles |
@@ -124,7 +127,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
-| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station lookups, city comparisons, saved ERA5 grids, UK observations, model schedules and Europe maps |
+| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station and city comparisons, saved ERA5 grids, UK observations, town precipitation forecasts, model schedules and Europe maps |
 | weatherwindow | - | Environment and Climate Change Canada | Weather observations |
 | welllayers | - | Ontario well records | Well logs |
 | wikitrails | - | Wikipedia | Article search |

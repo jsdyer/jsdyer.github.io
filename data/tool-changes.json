@@ -806,6 +806,11 @@
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/harbournow/commit/ac650b15411028d2f516694763c26bf927a1b7e9"
   },
+  "harvestcompare": {
+    "date": "2026-12-12",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/harvestcompare/commit/6b7cb0e509e16f209b80e1adb3cd522eb3d7dfa3"
+  },
   "headerautopsy": {
     "date": "2026-12-06",
     "path": "web/index.html",
@@ -1130,8 +1135,8 @@
   },
   "museumdrawer": {
     "date": "2026-12-12",
-    "path": "scripts/bhl_catalogue.py",
-    "url": "https://github.com/jsdyer/museumdrawer/commit/c60f2831bbdccddb47329399a7c3eac467ddb8e5"
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/museumdrawer/commit/b5eed16b295bbde445d13d5ecf56f2e40f74cc21"
   },
   "mushroomcalendar": {
     "date": "2026-12-04",
@@ -1180,8 +1185,8 @@
   },
   "oceanobservatory": {
     "date": "2026-12-12",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/oceanobservatory/commit/783630e2e30909fc14058f043377cabbaa9d6c99"
+    "path": "web/index.html",
+    "url": "https://github.com/jsdyer/oceanobservatory/commit/d3573da7dd5703236dda2e9f6cbec07222ff374c"
   },
   "offshorerecords": {
     "date": "2026-12-06",
@@ -1619,9 +1624,9 @@
     "url": "https://github.com/jsdyer/sanctionsledger/commit/5b0076517a8bb126151005f879a6a423f6e835b8"
   },
   "saraatlas": {
-    "date": "2026-12-07",
+    "date": "2026-12-12",
     "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/saraatlas/commit/1730fca2d0b5c3e88b1decdbe729db34dbc59fe3"
+    "url": "https://github.com/jsdyer/saraatlas/commit/d1cfc8c6cde7922fc4b51bf5a87e7b8829cde103"
   },
   "satpasses": {
     "date": "2026-12-06",
@@ -1687,6 +1692,11 @@
     "date": "2026-11-26",
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/sessionharbour/commit/d11943c59c735df0e8306795af0a569b82615382"
+  },
+  "setlistatlas": {
+    "date": "2026-12-12",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/setlistatlas/commit/51464cd526a5930bf8715e9d2cea70c861fced3e"
   },
   "shieldcheck": {
     "date": "2026-12-06",
@@ -2006,8 +2016,8 @@
   },
   "weatherarchive": {
     "date": "2026-12-12",
-    "path": "europe/index.html",
-    "url": "https://github.com/jsdyer/weatherarchive/commit/1239fb98f19583c9b6037095a4fdb5dd2abcce30"
+    "path": "climate/cities/index.html",
+    "url": "https://github.com/jsdyer/weatherarchive/commit/43bc6276f7461bf28b83751c9e6fb7aea825ead1"
   },
   "weatherwindow": {
     "date": "2026-12-05",
