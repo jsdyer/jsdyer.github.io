@@ -3074,10 +3074,20 @@
         ],
         "label": "Sources checked",
         "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/transitreceipt/data/world/status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Transit route samples checked",
+        "max_age_seconds": 21600
       }
     ],
     "collection_steps": [
-      "Collect and preserve source receipts"
+      "Collect and preserve source receipts",
+      "Collect transit route snapshots and directories"
     ]
   },
   "jsdyer/translink/refresh.yml": {
@@ -3131,6 +3141,38 @@
     ],
     "collection_steps": [
       "Refresh official public data"
+    ]
+  },
+  "jsdyer/weatherarchive/era.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/weatherarchive/climate/month.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Global station directory checked",
+        "max_age_seconds": 864000
+      }
+    ],
+    "collection_steps": [
+      "Refresh NOAA station coverage and monthly comparisons"
+    ]
+  },
+  "jsdyer/weatherarchive/uk.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/weatherarchive/uk/data/status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "UK weather stations checked",
+        "max_age_seconds": 259200
+      }
+    ],
+    "collection_steps": [
+      "Archive UK weather and model runs"
     ]
   },
   "jsdyer/weatherwindow/pages.yml": {
@@ -4000,6 +4042,15 @@
         ],
         "precision": "date",
         "label": "Horizon Europe project archive checked",
+        "max_age_seconds": 3456000
+      },
+      {
+        "url": "https://coolcode.ca/researchgrants/cordis/canada-status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "date",
+        "label": "Canadian teams in EU programmes checked",
         "max_age_seconds": 3456000
       }
     ],
@@ -5103,10 +5154,30 @@
         "precision": "timestamp",
         "label": "Environment Canada bulletin replay index checked",
         "max_age_seconds": 18000
+      },
+      {
+        "url": "https://coolcode.ca/warningreplay/data/uk.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "UK warning activity checked",
+        "max_age_seconds": 21600
+      },
+      {
+        "url": "https://coolcode.ca/warningreplay/data/uk-archive.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "UK warning library checked",
+        "max_age_seconds": 864000
       }
     ],
     "collection_steps": [
-      "Collect and validate public records"
+      "Collect and validate public records",
+      "Count Met Office publication changes",
+      "Refresh Met Office library index"
     ]
   },
   "jsdyer/bankfamily/pages.yml": {

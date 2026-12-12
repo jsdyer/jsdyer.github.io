@@ -119,7 +119,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
 | tripbrief | - | - | Saved advisories and local itinerary |
-| weatherarchive | - | Environment and Climate Change Canada | Climate records |
+| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station observations, gridded estimates and optional place search alongside saved UK weather |
 | weatherwindow | - | Environment and Climate Change Canada | Weather observations |
 | welllayers | - | Ontario well records | Well logs |
 | wikitrails | - | Wikipedia | Article search |

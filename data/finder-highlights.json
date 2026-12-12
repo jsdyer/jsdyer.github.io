@@ -3591,5 +3591,88 @@
       "CrUX history",
       "slow government sites"
     ]
+  },
+  {
+    "href": "/transitreceipt/?view=routes&city=stm",
+    "title": "Find Montréal buses and compare routes and stops",
+    "aliases": [
+      "STM bus arrivals",
+      "Montreal buses",
+      "Société de transport de Montréal"
+    ]
+  },
+  {
+    "href": "/transitreceipt/?view=routes&city=sto",
+    "title": "Browse Gatineau bus routes and their schedules",
+    "aliases": [
+      "Gatineau buses",
+      "STO arrivals",
+      "Outaouais transit"
+    ]
+  },
+  {
+    "href": "/transitreceipt/?view=routes&city=london",
+    "title": "Explore London bus lines and service status",
+    "aliases": [
+      "London buses",
+      "TfL buses",
+      "Transport for London"
+    ]
+  },
+  {
+    "href": "/transitreceipt/?view=routes&city=nyc",
+    "title": "Explore New York City bus routes and vehicle reports",
+    "aliases": [
+      "MTA bus time",
+      "New York City bus",
+      "NYC buses"
+    ]
+  },
+  {
+    "href": "/transitreceipt/?view=networks",
+    "title": "Search for transit and shared mobility networks worldwide",
+    "aliases": [
+      "worldwide transit feeds",
+      "Mobility Database",
+      "Transitland",
+      "GTFS directories"
+    ]
+  },
+  {
+    "href": "/transitreceipt/?view=england",
+    "title": "Find published bus timetables across England",
+    "aliases": [
+      "English bus timetables",
+      "BODS",
+      "Bus Open Data Service"
+    ]
+  },
+  {
+    "href": "/warningreplay/?view=uk",
+    "title": "Replay archived UK weather warning changes",
+    "aliases": [
+      "UK warning history",
+      "Met Office warning archive",
+      "British severe weather"
+    ]
+  },
+  {
+    "href": "/weatherarchive/climate/",
+    "title": "Compare a month of weather anywhere in the world",
+    "aliases": [
+      "global weather stations",
+      "GHCN",
+      "NOAA weather stations",
+      "ERA5 air temperature"
+    ]
+  },
+  {
+    "href": "/weatherarchive/uk/",
+    "title": "Explore UK weather observations by station and hour",
+    "aliases": [
+      "UK weather stations",
+      "Met Office observations",
+      "British weather stations"
+    ]
   }
 ]

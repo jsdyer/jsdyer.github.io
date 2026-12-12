@@ -435,8 +435,8 @@
   },
   "datadrawer": {
     "date": "2026-12-12",
-    "path": "scripts/drawers/companions.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/ed543574b6fc0704e855dc2c756f30e4402bd274"
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/datadrawer/commit/b0b46a222a5bbaaaddac32d59c7ed6973e2233ed"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -1460,8 +1460,8 @@
   },
   "radarscenes": {
     "date": "2026-12-12",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/radarscenes/commit/577cddf50bfc59a3e5a0d1ae85d3bee27ee3f4ad"
+    "path": "web/style.css",
+    "url": "https://github.com/jsdyer/radarscenes/commit/2a44ca7b1408acc77660844e73a7bc5e20236286"
   },
   "radarscope": {
     "date": "2026-12-06",
@@ -1540,13 +1540,13 @@
   },
   "researchgrants": {
     "date": "2026-12-12",
-    "path": "web/europe-model.mjs",
-    "url": "https://github.com/jsdyer/researchgrants/commit/a0f8d0989f3d505e22b4222e4a97dc80e16c4037"
+    "path": "scripts/cordis.py",
+    "url": "https://github.com/jsdyer/researchgrants/commit/14aa2de095c6e8a049750d73df929c5fe6338146"
   },
   "researchledger": {
     "date": "2026-12-12",
-    "path": "scripts/trails.py",
-    "url": "https://github.com/jsdyer/researchledger/commit/db3f24b3fedd9354a13ecf8ef79c07c17d8cbee2"
+    "path": "web/trail-model.mjs",
+    "url": "https://github.com/jsdyer/researchledger/commit/a72b67dc8f81f3648967dccd3856f795ce4d27fc"
   },
   "respiratoryseasons": {
     "date": "2026-12-06",
@@ -1923,10 +1923,9 @@
     "url": "https://github.com/jsdyer/transferwindow/commit/affd1c4a58e35ad1d124c94cdb7d4c1ef9c3c12f"
   },
   "transitreceipt": {
-    "date": "2026-12-08",
-    "path": "web/app.mjs",
-    "through": "bc737844d24e297291688232314a31387ebb018f",
-    "url": "https://github.com/jsdyer/transitreceipt/commit/296fb31c7920dbf260615ee51618cee6919012e2"
+    "date": "2026-12-12",
+    "path": "scripts/publish_receipts.py",
+    "url": "https://github.com/jsdyer/transitreceipt/commit/e126aebc01f196c288f47c1b8878ad7f2d67cf4a"
   },
   "translationdesk": {
     "date": "2026-11-26",
@@ -1986,10 +1985,9 @@
     "url": "https://github.com/jsdyer/waitatlas/commit/b0208535b4943f1942c29da2f5bbefd46a115da2"
   },
   "warningreplay": {
-    "date": "2026-12-08",
-    "path": "web/app.mjs",
-    "through": "4f4b835d81b75f6a1ef61a708fb064a357e0ab90",
-    "url": "https://github.com/jsdyer/warningreplay/commit/1b936aa1afa9eeec729afb04bdb865cedc4cddc6"
+    "date": "2026-12-12",
+    "path": "scripts/uk_library.py",
+    "url": "https://github.com/jsdyer/warningreplay/commit/09fdb459f550b7098c85c47e264dc29b22281eed"
   },
   "waternotice": {
     "date": "2026-12-06",
@@ -2008,9 +2006,9 @@
     "url": "https://github.com/jsdyer/jsdyer.github.io/commit/1b65768fffae387e6b9a3c2175529fea9caea1a5"
   },
   "weatherarchive": {
-    "date": "2026-12-09",
-    "path": "christmas/date.css",
-    "url": "https://github.com/jsdyer/weatherarchive/commit/6a318e61361668bba25222c2a5992dbe55acea68"
+    "date": "2026-12-12",
+    "path": "index.html",
+    "url": "https://github.com/jsdyer/weatherarchive/commit/143b7c12dc4110d03f113b9a4d663340ed8f8327"
   },
   "weatherwindow": {
     "date": "2026-12-05",

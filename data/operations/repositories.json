@@ -5690,8 +5690,27 @@
   {
     "repo": "jsdyer/weatherarchive",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "era.yml",
+        "crons": [
+          "27 9 * * 3"
+        ],
+        "inputs": {}
+      },
+      {
+        "workflow": "uk.yml",
+        "crons": [
+          "46 3 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/era.yml",
+      ".github/workflows/schedule-guard.yml",
+      ".github/workflows/uk.yml"
+    ]
   },
   {
     "repo": "jsdyer/weatherwindow",
