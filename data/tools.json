@@ -706,7 +706,11 @@
       "Langley City",
       "Halifax",
       "survey prices",
-      "internet plan comparison"
+      "internet plan comparison",
+      "World Bank",
+      "internet use",
+      "fixed broadband",
+      "mobile subscriptions"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/telecompulse/",
@@ -2777,7 +2781,10 @@
       "federal",
       "influence",
       "toronto",
-      "municipal"
+      "municipal",
+      "U.S. lobbying",
+      "LDA",
+      "quarterly filings"
     ],
     "icon": "messages-square",
     "url": "/lobbytrail/",
@@ -2854,7 +2861,8 @@
       "path": "results/",
       "title": "Toronto lobbying results by registered subject",
       "additional_paths": [
-        "toronto/"
+        "toronto/",
+        "us/"
       ]
     },
     "use_cases": [
@@ -5622,7 +5630,9 @@
       "Linux",
       "WordPress",
       "Python",
-      "PHP"
+      "PHP",
+      "Software Heritage",
+      "archive coverage"
     ],
     "icon": "file-code-2",
     "url": "/lostcode/",
@@ -11444,7 +11454,7 @@
       ]
     },
     "readme": {
-      "note": "Open a recent trip to see saved service alerts beside the vehicle sighting. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. Try Route monitor, choose Montréal and enter 55. Compare scheduled trips across seven days and check the saved stop predictions. Select London to search street names in service notices. Explore the World map by place or choose two towns in England timetables. One published file may cover several routes, so check the source for a direct connection. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit."
+      "note": "Open a recent trip to see saved service alerts beside the vehicle sighting. Langley comparison downloads include the TransLink notice. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. Try Route monitor, choose Montréal and enter 55. Compare scheduled trips across seven days and check the saved stop predictions. Select London to search street names in service notices. Explore the World map by place or choose two towns in England timetables. One published file may cover several routes, so check the source for a direct connection. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit."
     },
     "sync_manifest": true,
     "task_label": "Compare Bus Predictions, Sightings and Service Alerts in Halifax or Langley",
@@ -18673,7 +18683,7 @@
   {
     "id": "processinghistory",
     "title": "IRCC Processing Time History",
-    "description": "Compare Canadian visa and permit estimates by country and date. See earlier highs and lows, learn how IRCC measures processing time and compare temporary hiring fees.",
+    "description": "Compare Canadian visa and permit estimates by country and date. Explore national study permit volumes by month and compare temporary hiring fees.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -18685,7 +18695,9 @@
       "employer compliance fee",
       "wait times",
       "80th percentile",
-      "processing history"
+      "processing history",
+      "IRCC applications",
+      "application volumes"
     ],
     "icon": "calendar-days",
     "url": "/processinghistory/",
@@ -18694,7 +18706,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "IRCC country-based processing estimates with dated independent archive captures and direct observations. Hiring fee examples have a separate review date.",
+      "detail": "Dated IRCC processing estimates, monthly study permit volumes via Data Drawer and separately reviewed hiring fees.",
       "cadence": "Daily",
       "probes": [
         {
@@ -18716,7 +18728,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose the application and where you are applying from. The latest saved estimate sits directly above its chart. Move across the chart to see the saved date, duration and IRCC edition. Click or tap to keep a reading and open its source. The slider follows the same calendar scale as the chart. It snaps to the nearest saved date, and the arrow keys skip gaps one observation at a time. Pick an earlier edition below the graph to highlight its observation in orange, see the difference and open the original source. Lines join consecutive days only. The table, downloads, country comparisons and hiring costs follow the chart."
+      "note": "Choose the application and where you are applying from. The latest saved estimate sits directly above its chart. Move across the chart to see the saved date, duration and IRCC edition. Click or tap to keep a reading and open its source. The slider follows the same calendar scale as the chart. It snaps to the nearest saved date, and the arrow keys skip gaps one observation at a time. Pick an earlier edition below the graph to highlight its observation in orange, see the difference and open the original source. Lines join consecutive days only. The table, downloads, country comparisons and hiring costs follow the chart. Open Study permit volume to compare the same months in two years across Canada."
     },
     "use_cases": [
       {
@@ -26303,7 +26315,7 @@
   {
     "id": "trawldeck",
     "title": "Trawl Deck",
-    "description": "See which research nets brought up cod, lobster, squid or octopus off Nova Scotia. Compare summers, map the catches and read individual tow logs.",
+    "description": "Map research catches off Nova Scotia, read tow logs and compare summers. Explore monthly fishing hours by gear off Canada’s Atlantic and Pacific coasts.",
     "category": "places",
     "tags": [
       "Scotian Shelf",
@@ -26319,7 +26331,10 @@
       "octopus",
       "squid",
       "halibut",
-      "haddock"
+      "haddock",
+      "Global Fishing Watch",
+      "apparent fishing hours",
+      "AIS"
     ],
     "icon": "map",
     "url": "/trawldeck/",
@@ -26328,7 +26343,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Fisheries and Oceans Canada summer research vessel tow and catch tables for the Scotian Shelf, Bay of Fundy and adjacent waters.",
+      "detail": "Fisheries and Oceans Canada research tows and Global Fishing Watch estimates of fishing hours in coastal study areas.",
       "probes": [
         {
           "label": "Survey dates",
@@ -26364,7 +26379,7 @@
       "title": "Maritimes survey tow logs"
     },
     "readme": {
-      "note": "Try American lobster in 1970 and 2023. Pick a bar to change summers, then open the largest recorded weight or choose a dot to read the tow log. Follow any catch table name across the archive. Check how many tows underlie each percentage, especially the two in 2021."
+      "note": "Try American lobster in 1970 and 2023. Pick a bar to change summers, then open the largest recorded weight or choose a dot to read the tow log. Follow any catch table name across the archive. Check how many tows underlie each percentage, especially the two in 2021. For a different view, open Fishing hours and choose a coast, gear type and two years. Tap a month to compare estimated hours in the same rectangle."
     },
     "sync_manifest": true,
     "task_label": "Explore 54 Summers of Atlantic Fish and Lobster Survey Catches",
@@ -26853,7 +26868,11 @@
       "snapshot comparisons",
       "crop challenge",
       "harvests",
-      "FAOSTAT"
+      "FAOSTAT",
+      "canola share",
+      "airport movements",
+      "Canadian participation",
+      "lobbying reports"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -26891,7 +26910,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Open Compare places to explore 19 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
+      "note": "Open Compare places to explore 19 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
     },
     "use_cases": [
       {

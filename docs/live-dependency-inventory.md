@@ -75,13 +75,13 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
 | labelcompare | - | Open Food Facts | Barcode lookup |
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
-| lostcode | - | Software Heritage | Archive search |
+| lostcode | - | Software Heritage | Public origin search. A separate weekly authenticated check writes federal archive coverage. |
 | manualshelf | - | Internet Archive | Manual search |
 | maplegarage | - | NHTSA vPIC | Compare US model years by make ID alongside the Canadian assembly collection. |
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
 | marinenames | - | World Register of Marine Species, OBIS, Open-Meteo | Species names, place search and annual presence records |
-| measurebench | measurebench | - | Wolfram Alpha |
+| measurebench | measurebench | - | Optional Wolfram Alpha short answer, fetched on each request without caching. Results link to Wolfram Alpha. |
 | mediaechoes | - | Internet Archive | Collection search |
 | mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
 | missionmedia | - | NASA | Media search |
@@ -121,7 +121,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
-| shieldcheck | shieldcheck | DNS resolvers | Direct comparison or explicit opt-in relay through the Worker |
+| shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
 | streamatlas | - | Radio Browser | Station search |
 | sunledger | - | SunriseSunset.io, Weather Archive | Daylight curves from city coordinates, saved NASA solar profiles and rooftop estimates from the PVGIS reference period |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |

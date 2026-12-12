@@ -4072,9 +4072,12 @@
       "crons": [
         "47 13 * * *"
       ],
-      "inputs": {},
+      "inputs": {
+        "us_only": "false"
+      },
       "collection_steps": [
-        "Retrieve and validate the official export"
+        "Retrieve and validate the official export",
+        "Count quarterly reports, no-activity reports and amendments"
       ],
       "freshness": [
         {
@@ -4084,6 +4087,15 @@
           ],
           "precision": "timestamp",
           "label": "Published source snapshot checked",
+          "max_age_seconds": 259200
+        },
+        {
+          "url": "https://coolcode.ca/lobbytrail/us/quarterly.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "timestamp",
+          "label": "U.S. quarterly disclosure report counts checked",
           "max_age_seconds": 259200
         }
       ]
@@ -4120,7 +4132,9 @@
       "crons": [
         "37 10 * * 2"
       ],
-      "inputs": {},
+      "inputs": {
+        "heritage_only": "false"
+      },
       "freshness": [
         {
           "url": "https://coolcode.ca/lostcode/data/federal-status.json",
@@ -4130,10 +4144,20 @@
           "precision": "timestamp",
           "label": "Federal repository observations checked",
           "max_age_seconds": 864000
+        },
+        {
+          "url": "https://coolcode.ca/lostcode/data/heritage.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Software Heritage snapshot coverage checked",
+          "max_age_seconds": 864000
         }
       ],
       "collection_steps": [
-        "Refresh federal repository observations"
+        "Refresh federal repository observations",
+        "Check public Software Heritage snapshots"
       ]
     },
     {
@@ -7294,7 +7318,8 @@
         "23 15 10 1,4,7,10 *"
       ],
       "inputs": {
-        "refresh": "true"
+        "refresh": "true",
+        "effort": "false"
       },
       "freshness": [
         {
@@ -7305,10 +7330,20 @@
           "precision": "timestamp",
           "label": "DFO tow archive checked",
           "max_age_seconds": 9072000
+        },
+        {
+          "url": "https://coolcode.ca/trawldeck/data/effort.json",
+          "json_path": [
+            "checked"
+          ],
+          "precision": "date",
+          "label": "Regional apparent fishing hours checked",
+          "max_age_seconds": 9072000
         }
       ],
       "collection_steps": [
-        "Retrieve and validate the DFO tow archive"
+        "Retrieve and validate the DFO tow archive",
+        "Retrieve regional apparent fishing hours"
       ]
     },
     {

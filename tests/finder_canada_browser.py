@@ -50,6 +50,19 @@ def check(browser, built):
         page.goto(origin + path)
         page.locator("cc-finder").wait_for()
         assert not link.is_visible() and page.url == origin + path
+    # Long tool titles can wrap, but leave the site name intact on both sides
+    # of the breakpoint where the search box moves beside the breadcrumb.
+    page.goto(origin + "processinghistory/#permit-volume")
+    brand = page.locator('cc-finder nav a[href="/"]')
+    brand.wait_for()
+    for width in (320, 375, 621, 1280):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert brand.evaluate("""a => {
+            const text = document.createRange();
+            text.selectNodeContents(a);
+            return text.getClientRects().length === 1;
+        }"""), width
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.close()
 
 

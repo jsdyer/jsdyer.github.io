@@ -2974,7 +2974,9 @@
         "crons": [
           "47 13 * * *"
         ],
-        "inputs": {}
+        "inputs": {
+          "us_only": "false"
+        }
       }
     ],
     "guarded_paths": [
@@ -3011,7 +3013,9 @@
         "crons": [
           "37 10 * * 2"
         ],
-        "inputs": {}
+        "inputs": {
+          "heritage_only": "false"
+        }
       }
     ],
     "guarded_paths": [
@@ -5549,7 +5553,8 @@
           "23 15 10 1,4,7,10 *"
         ],
         "inputs": {
-          "refresh": "true"
+          "refresh": "true",
+          "effort": "false"
         }
       }
     ],
