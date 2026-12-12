@@ -582,3 +582,20 @@ sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 pe
 OBSI Ledger uses reviewed report tables and case links. Retro Computer Store
 uses reviewed historical configurations. Yesterday’s Groceries uses fixed
 historical price editions. Their repositories have no scheduled collectors.
+
+### Poetry and US vehicle ratings
+
+Book Graveyard refreshes its Project Gutenberg poetry catalogue at 10:23 UTC on
+the third of each month. The probe checks the last successful retrieval in
+`/bookgraveyard/sources/poetry-status.json`. PoetryDB searches run on demand.
+Car Bench checks US ratings in the existing monthly job and reports their
+last successful retrieval separately in `/carbench/us/status.json`. Check
+the source edition before interpreting either date as a new release.
+
+The timer downloads these targets automatically. For a selected-repositories
+installation, include `jsdyer/bookgraveyard` alongside `jsdyer/carbench`.
+Check the private report after its next pass.
+
+```sh
+sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 -E 'bookgraveyard|carbench'
+```

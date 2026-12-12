@@ -427,10 +427,20 @@
         "label": "Sources checked",
         "precision": "timestamp",
         "max_age_seconds": 3888000
+      },
+      {
+        "url": "https://coolcode.ca/carbench/us/status.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "US fuel ratings checked",
+        "max_age_seconds": 3888000
       }
     ],
     "collection_steps": [
-      "Refresh NRCan ratings"
+      "Refresh NRCan ratings",
+      "Refresh U.S. ratings"
     ]
   },
   "jsdyer/carecompass/pages.yml": {
@@ -5506,6 +5516,22 @@
     ],
     "collection_steps": [
       "Refresh annual crop records"
+    ]
+  },
+  "jsdyer/bookgraveyard/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/bookgraveyard/sources/poetry-status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Gutenberg poetry catalogue checked",
+        "max_age_seconds": 3196800
+      }
+    ],
+    "collection_steps": [
+      "Refresh Gutenberg poetry catalogue"
     ]
   }
 }

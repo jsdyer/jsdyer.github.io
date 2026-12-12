@@ -2289,7 +2289,7 @@
   {
     "id": "datasetexplorer",
     "title": "The Government Dataset Explorer",
-    "description": "Search Canadian government datasets in English or French, preview small files and find related U.S. records on Data.gov.",
+    "description": "Search Canada’s open data in English or French, preview small files and compare two public catalogues around the world.",
     "category": "explorers",
     "tags": [
       "catalogue",
@@ -2300,7 +2300,14 @@
       "Canada",
       "datasets",
       "Data.gov",
-      "United States"
+      "United States",
+      "compare catalogues",
+      "international open data",
+      "CKAN",
+      "Socrata",
+      "Vancouver",
+      "British Columbia",
+      "Données Québec"
     ],
     "icon": "database",
     "url": "/datasetexplorer/",
@@ -2309,7 +2316,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "A daily Canadian catalogue with optional live searches of Canada’s Open Government Portal and U.S. Data.gov. Check reuse terms on each record.",
+      "detail": "A daily federal catalogue plus on-demand searches of Canadian and international portals and U.S. Data.gov. Check reuse terms on each record.",
       "probes": [
         {
           "url": "https://coolcode.ca/datasetexplorer/data/manifest.json",
@@ -2338,10 +2345,16 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose Groundwater or Railways to see matching catalogue entries. Open a title for the publisher, licence and file links. The search box checks the daily copy in your browser as you type. To check newer listings, choose Check live portal. This sends the same words to Canada’s portal without the local filters. Look for U.S. datasets on Data.gov from the optional panel beside the main search. Compare the same topic across the border. Open a U.S. record for files, dates and reuse terms from the publisher. Canadian filters and counts stay separate."
+      "note": "Choose Groundwater or Railways to see matching catalogue entries. Open a title for the publisher, licence and file links. The search box checks the daily copy in your browser as you type. To check newer listings, choose Check live portal. This sends the same words to Canada’s portal without the local filters. Look for U.S. datasets on Data.gov from the optional panel beside the main search. Compare the same topic across the border. Open a U.S. record for files, dates and reuse terms from the publisher. Canadian filters and counts stay separate. Choose Compare catalogues for two live searches. Try water in British Columbia and the UK, or flood in Ontario and inondation in Québec. Pin records to compare their publishers, licences and file formats."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Open Dataset Search"
+    "task_label": "Canadian Open Dataset Search",
+    "use_cases": [
+      {
+        "path": "portals/",
+        "title": "Compare open data catalogues around the world"
+      }
+    ]
   },
   {
     "id": "opendatagraveyard",
@@ -11465,7 +11478,7 @@
   {
     "id": "tidereceipt",
     "title": "Tide Receipt",
-    "description": "Compare saved hourly tide predictions with measured water levels at Canadian gauges from Vancouver to Charlottetown.",
+    "description": "Compare saved Canadian tide predictions with gauge readings, or replay six-minute NOAA tides and measured levels on dates you choose.",
     "category": "places",
     "tags": [
       "tides",
@@ -11479,7 +11492,10 @@
       "Charlottetown",
       "Rimouski",
       "Port aux Basques",
-      "Churchill"
+      "Churchill",
+      "NOAA CO-OPS",
+      "US tides",
+      "MLLW"
     ],
     "icon": "history",
     "url": "/tidereceipt/",
@@ -11487,9 +11503,9 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Canadian Hydrographic Service tide predictions are saved before their target hours and matched to gauge readings.",
-      "cadence": "Every 6 hours",
+      "mode": "mixed",
+      "detail": "Canadian Hydrographic Service receipts match predictions saved in advance to later readings. NOAA CO-OPS supplies historical replays and on-demand comparisons.",
+      "cadence": "Canadian gauges every 6 hours · NOAA on request",
       "probes": [
         {
           "url": "https://coolcode.ca/tidereceipt/data/index.json",
@@ -11511,14 +11527,20 @@
       ]
     },
     "readme": {
-      "note": "Choose a harbour to see how its latest measured water levels compared with predictions saved in advance. Each station summary links back to the gauge and the exact saved comparison. A prediction of 3.2 m followed by a 3.5 m gauge reading gives a −0.3 m signed difference. That residual includes non-tidal effects and is not a storm-surge forecast score."
+      "note": "Choose a harbour to see how its latest measured water levels compared with predictions saved in advance. Each station summary links back to the gauge and the exact saved comparison. A prediction of 3.2 m followed by a 3.5 m gauge reading gives a −0.3 m signed difference. Wind and other non-tidal effects can change the gap. Open US · NOAA replay to explore six-minute readings at The Battery in New York or find a gauge and choose your own dates."
     },
     "sync_manifest": true,
     "task_label": "Canadian Tide Predictions and Gauge Readings",
     "result_directory": {
       "path": "stations/",
       "title": "Canadian tide predictions and gauge readings by station"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "us/",
+        "title": "Replay predicted and observed tides at a US gauge"
+      }
+    ]
   },
   {
     "id": "gridreceipt",
@@ -13366,7 +13388,7 @@
   {
     "id": "packagepulse",
     "title": "Package Pulse",
-    "description": "Graph npm releases by year, compare dependencies and sizes between versions, explore daily CDN requests and check your installed versions.",
+    "description": "Compare release histories across npm, Packagist, NuGet and Hex. Explore npm dependency changes, package sizes and daily CDN requests.",
     "category": "projects",
     "tags": [
       "npm",
@@ -13378,7 +13400,17 @@
       "Vue",
       "Preact",
       "JavaScript",
-      "release history"
+      "release history",
+      "PHP",
+      "Composer",
+      "Packagist",
+      "NuGet",
+      ".NET",
+      "Hex",
+      "Elixir",
+      "Erlang",
+      "Laravel",
+      "Phoenix"
     ],
     "icon": "package-search",
     "url": "/packagepulse/",
@@ -13387,12 +13419,12 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live public npm metadata and jsDelivr CDN usage, with dated default captures, local installed-version watchlists and weekly release RSS.",
+      "detail": "Public package records from npm, Packagist, NuGet and Hex, jsDelivr CDN counts, weekly examples, npm RSS and optional local watchlists.",
       "cadence": "Weekly"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick a year to see what shipped, compare two versions of one package or graph daily jsDelivr requests. The saved examples work immediately. Look up any other public npm package to use the same charts. One person can make many CDN requests. A watchlist stays temporary until you save it in your browser."
+      "note": "Try Compare registries. In 2020, Laravel published 184 versions on 84 different UTC dates. Phoenix had 15 versions on 14 dates. Switch between releases and release days, select a month, then search for another pair. The npm tab also compares dependencies and daily jsDelivr requests."
     },
     "task_label": "Compare npm Releases and Dependencies",
     "project_sitemap": true,
@@ -13400,6 +13432,10 @@
       {
         "path": "release-history/",
         "title": "Compare Vue and Preact release histories"
+      },
+      {
+        "path": "registries/",
+        "title": "Compare software releases across package registries"
       }
     ]
   },
@@ -13748,7 +13784,7 @@
   {
     "id": "bookgraveyard",
     "title": "Book Graveyard",
-    "description": "Read and share passages from Canadian classics, sort by reading time and compare editions in the wider catalogue.",
+    "description": "Read passages from Canadian classics, compare two poems line by line and trace editions across catalogues.",
     "category": "media",
     "tags": [
       "books",
@@ -13757,7 +13793,10 @@
       "literature",
       "technology history",
       "Canadian literature",
-      "Gutenberg"
+      "Gutenberg",
+      "poetry",
+      "PoetryDB",
+      "Project Gutenberg"
     ],
     "icon": "library-big",
     "url": "/bookgraveyard/",
@@ -13766,13 +13805,29 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Selected Gutenberg texts mirrored by Internet Archive supply reading samples alongside live Open Library and HathiTrust lookups. Google Books checks selected editions by exact ISBN."
+      "detail": "Search PoetryDB, Open Library and HathiTrust live. Browse saved Canadian passages and Project Gutenberg poetry records. Google Books checks selected ISBNs.",
+      "probes": [
+        {
+          "url": "https://coolcode.ca/bookgraveyard/sources/poetry-status.json",
+          "label": "Gutenberg poetry catalogue checked",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute"
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. Open Library search uses public access. Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved. Choose an edition on the reading desk to trace its Open Library ISBN into the cross-check view. Enter an ISBN from a printed book, compare the two catalogues, or try a curated Canadian edition."
+      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. Open Library search uses public access. Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved. Choose an edition on the reading desk to trace its Open Library ISBN into the cross-check view. Enter an ISBN from a printed book, compare the two catalogues, or try a curated Canadian edition. Open Poetry to compare two poems. Search a remembered phrase in PoetryDB, use a result for A or B, and jump to the matching line. Find books opens related Project Gutenberg records by language. Try E. Pauline Johnson’s poetry and follow a collection back to Open Library to compare editions."
     },
-    "task_label": "Canadian Author and Public Domain Book Finder"
+    "task_label": "Canadian Author and Public Domain Book Finder",
+    "use_cases": [
+      {
+        "path": "poetry/",
+        "title": "Find a remembered line and compare two poems"
+      }
+    ]
   },
   {
     "id": "formatshift",
@@ -15038,7 +15093,7 @@
   {
     "id": "holidayclock",
     "title": "Holiday Clock",
-    "description": "Count business days, compare holiday calendars and map the names of Canadian holidays on the same observed date across provinces and territories.",
+    "description": "Count business days, map Canadian holidays and compare school breaks or public holidays in two places.",
     "category": "places",
     "tags": [
       "holidays",
@@ -15048,7 +15103,11 @@
       "comparison",
       "scotland",
       "bank-holidays",
-      "united-kingdom"
+      "united-kingdom",
+      "school-holidays",
+      "school-breaks",
+      "openholidays",
+      "half-term"
     ],
     "icon": "history",
     "url": "/holidayclock/",
@@ -15057,7 +15116,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canada Holidays, GOV.UK bank holidays and local date-holidays rules show working dates shared by two calendars.",
+      "detail": "Canada Holidays, GOV.UK and local rules cover working days. OpenHolidays supplies live school and public holiday comparisons.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -15098,7 +15157,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The September 28 to October 2, 2026 example opens with four working days in B.C. and five in Nova Scotia when both endpoints are included. Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule. The comparison explains shared dates with different names. In 2026 all six Nova Scotia general paid holidays fall on dates that British Columbia also lists. Nova Scotia has separate rules for Remembrance Day and retail closings. The Canadian holiday map groups the saved provincial and territorial calendars by observed date. Choose the February Monday to see where Family Day, Louis Riel Day, Islander Day and Heritage Day appear. **Vancouver with Glasgow or Edinburgh** opens shared working days for British Columbia and Scotland. Choose a month to find dates when both places work or see which holiday affects just one. Choose both calendars in the planner for a custom range."
+      "note": "The September 28 to October 2, 2026 example opens with four working days in B.C. and five in Nova Scotia when both endpoints are included. Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule. The comparison explains shared dates with different names. In 2026 all six Nova Scotia general paid holidays fall on dates that British Columbia also lists. Nova Scotia has separate rules for Remembrance Day and retail closings. The Canadian holiday map groups the saved provincial and territorial calendars by observed date. Choose the February Monday to see where Family Day, Louis Riel Day, Islander Day and Heritage Day appear. **Vancouver with Glasgow or Edinburgh** opens shared working days for British Columbia and Scotland. Choose a month to find dates when both places work or see which holiday affects just one. Choose both calendars in the planner for a custom range. **School breaks** finds dates when both places have a listed break. Try Bavaria with South Africa, then select a month to see the names behind the overlap. Switch to public holidays for weekdays clear of full-day listings."
     },
     "task_label": "Canadian Business Day Calculator",
     "use_cases": [
@@ -15113,6 +15172,10 @@
       {
         "path": "canadian-holiday-map.html",
         "title": "Map Canadian holiday names across provinces and territories"
+      },
+      {
+        "path": "school-breaks.html",
+        "title": "Find overlapping school breaks in two regions"
       }
     ],
     "project_sitemap": true
@@ -16741,7 +16804,7 @@
   {
     "id": "weatherwindow",
     "title": "Weather Window",
-    "description": "Check Canadian forecasts, air quality and alerts, then find past weather at nearby stations and compare saved airport forecasts.",
+    "description": "Check Canadian weather, air quality, alerts and past airport forecasts. Explore worldwide temperature and precipitation ranges hour by hour.",
     "category": "places",
     "tags": [
       "weather",
@@ -16750,7 +16813,13 @@
       "alerts",
       "outdoors",
       "weather history",
-      "forecast accuracy"
+      "forecast accuracy",
+      "forecast range",
+      "weather ensemble",
+      "GEM",
+      "forecast uncertainty",
+      "freezing",
+      "Open-Meteo"
     ],
     "icon": "map",
     "url": "/weatherwindow/",
@@ -16759,7 +16828,7 @@
     "access": "browser",
     "data_info": {
       "mode": "live",
-      "detail": "ECCC supplies current reports and the historical station directory. Weather Archive and Forecast Receipt open separately.",
+      "detail": "Canadian conditions and station data from ECCC. The separate worldwide forecast range uses GEM via Open-Meteo and GeoNames place search on demand.",
       "cadence": "Live on demand; daily source checks",
       "probes": [
         {
@@ -16775,9 +16844,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a Canadian place or coordinates and set outdoor limits. In the hourly planner, select one of the next six forecast hours to jump to its temperature, wind, gusts and precipitation probability. Check the separate alerts and air quality reports. Saving a place bookmarks it. Under Past weather, choose a month and open a nearby station in Weather Archive. Compare saved airport predictions with later measurements in Forecast Receipt. These archives cannot replay the city board."
+      "note": "Choose a Canadian place or coordinates and set outdoor limits. In the hourly planner, select one of the next six forecast hours to jump to its temperature, wind, gusts and precipitation probability. Check the separate alerts and air quality reports. Saving a place bookmarks it. Under Past weather, choose a month and open a nearby station in Weather Archive. Compare saved airport predictions with later measurements in Forecast Receipt. These archives cannot replay the city board. Choose Forecast range worldwide to see how many forecasts meet a threshold. Try Langley at freezing, then change to hourly precipitation and find the hour with the most disagreement."
     },
-    "task_label": "Canadian Weather, Alerts and Nearby Station History"
+    "task_label": "Canadian Weather, Alerts and Nearby Station History",
+    "use_cases": [
+      {
+        "path": "outlook/",
+        "title": "See how much weather forecasts agree in your town"
+      }
+    ]
   },
   {
     "id": "fuelwindow",
@@ -17893,14 +17968,19 @@
   {
     "id": "carbench",
     "title": "Car Bench",
-    "description": "Compare Canadian vehicle fuel and electricity costs with NRCan ratings and your driving assumptions.",
+    "description": "Compare vehicle costs with Canadian or U.S. ratings, convert MPG to L/100 km and check U.S. recalls by model.",
     "category": "money",
     "tags": [
       "cars",
       "fuel",
       "electric vehicles",
       "Canada",
-      "costs"
+      "costs",
+      "EPA",
+      "United States",
+      "MPG",
+      "NHTSA",
+      "recalls"
     ],
     "icon": "route",
     "url": "/carbench/",
@@ -17908,8 +17988,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "NRCan fuel and battery-electric vehicle ratings, combined with visitor-entered driving and price assumptions.",
+      "mode": "mixed",
+      "detail": "NRCan and FuelEconomy.gov ratings with local price assumptions. Optional U.S. recall lookups use NHTSA.",
       "probes": [
         {
           "label": "Sources checked",
@@ -17926,12 +18006,20 @@
           },
           "value": "2026-12-02 06:11 UTC",
           "count": 13033
+        },
+        {
+          "url": "https://coolcode.ca/carbench/us/status.json",
+          "label": "US fuel ratings checked",
+          "path": [
+            "checked"
+          ],
+          "precision": "minute"
         }
       ],
-      "cadence": "Monthly"
+      "cadence": "Monthly ratings checks, recalls on request"
     },
     "readme": {
-      "note": "Choose a model year and search any make, model or vehicle class; compare up to three variants. Enter annual kilometres, city driving share, local fuel prices and home/public charging costs. Plug-in hybrids include both electricity and any reported fuel use in charged mode. Add each vehicle's purchase price, expected resale and annual insurance/maintenance to compare an ownership period. Prices begin as editable examples; purchase and other costs begin at zero. Explicitly saved comparisons preserve original source records and capture dates. CSV exports include assumptions."
+      "note": "Under Canadian ratings, choose a model year and search any make, model or class. Compare up to three variants. Enter annual kilometres, city driving share, local fuel prices and home/public charging costs. Plug-in hybrids include both electricity and any reported fuel use in charged mode. Add each vehicle's purchase price, expected resale and annual insurance/maintenance to compare an ownership period. Prices begin as editable examples; purchase and other costs begin at zero. Explicitly saved comparisons preserve original source records and capture dates. CSV exports include assumptions. The U.S. ratings tab compares two EPA vehicles in metric units with local prices. Adjust city share, share a vehicle pair or request U.S. recall campaigns by make, model and year."
     },
     "sync_manifest": true,
     "task_label": "Gas vs Electric Car Cost Calculator",
@@ -17939,6 +18027,10 @@
       {
         "title": "Electric Car Energy Costs in Canada",
         "path": "electric-car-ratings.html"
+      },
+      {
+        "path": "us/",
+        "title": "Compare US fuel economy ratings across model years"
       }
     ]
   },
@@ -20450,7 +20542,7 @@
   {
     "id": "gridpulse",
     "title": "Grid Pulse",
-    "description": "Compare Canadian electricity generation by source and region. Separate utilities from industrial generators, chart local demand and power flows, or try the Ontario factory bill calculators.",
+    "description": "Compare Canadian electricity generation, demand and power flows. Try Ontario factory bills or shift a charge between hours in two British regions.",
     "category": "explorers",
     "tags": [
       "electricity",
@@ -20483,7 +20575,12 @@
       "interties",
       "industrial generation",
       "Canadian electricity mix",
-      "utility generation"
+      "utility generation",
+      "carbon intensity",
+      "Great Britain",
+      "electricity mix",
+      "Scotland",
+      "NESO"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -20491,8 +20588,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Statistics Canada publishes monthly electricity supply and wind energy. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates.",
+      "mode": "mixed",
+      "detail": "Statistics Canada publishes monthly electricity supply and wind energy. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates. The Carbon Intensity API supplies half-hourly forecasts for Great Britain and regional fuel shares.",
       "probes": [
         {
           "label": "Nova Scotia load and wind reports",
@@ -20631,11 +20728,11 @@
           "value": "2026-12-10"
         }
       ],
-      "cadence": "Nova Scotia and Newfoundland snapshots checked hourly, PEI gauges daily. Ontario, Quebec, New Brunswick, Nova Scotia hourly files and federal series checked monthly. Alberta covers 2025. BC and Ontario billing examples are dated captures."
+      "cadence": "Nova Scotia and Newfoundland snapshots checked hourly, PEI gauges daily. Ontario, Quebec, New Brunswick, Nova Scotia hourly files and federal series checked monthly. Alberta covers 2025. BC and Ontario billing examples are dated captures. GB carbon forecasts load on request beside a dated example."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date."
+      "note": "Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example."
     },
     "task_label": "Compare Canadian electricity generation, demand and supply",
     "result_directory": {
@@ -20721,6 +20818,10 @@
       {
         "path": "records/british-columbia/",
         "title": "British Columbia electricity supply and generation"
+      },
+      {
+        "path": "carbon/",
+        "title": "Find a lower carbon time to charge in Great Britain"
       }
     ]
   },
@@ -26509,7 +26610,7 @@
   {
     "id": "maplegarage",
     "title": "Maple Garage",
-    "description": "Which cars were built in Canada? Browse assembly towns and decades, compare documented vehicles and open the museum or factory record behind each one.",
+    "description": "Explore Canadian assembly towns and compare documented cars across decades. Switch to U.S. model years to see how a make’s lineup changed.",
     "category": "places",
     "tags": [
       "Canada",
@@ -26522,7 +26623,11 @@
       "Bricklin",
       "Oshawa",
       "automotive",
-      "manufacturing"
+      "manufacturing",
+      "NHTSA",
+      "vPIC",
+      "U.S. model years",
+      "car models"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/maplegarage/",
@@ -26531,7 +26636,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Selected Canadian assembly examples from museum collections and dated manufacturer records. Model years and production milestones are labelled separately."
+      "detail": "Canadian assembly cards cite museum and factory records. The separate U.S. comparison retrieves manufacturer-reported model lists from NHTSA vPIC on demand."
     },
     "sync_manifest": true,
     "task_label": "Look up cars built in Canada",
@@ -26542,7 +26647,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Find a Canadian assembly town, compare two cars and follow the museum or factory record. In the wheel experiment, advance one camera frame at a time to see why forward motion can look backwards."
+      "note": "Find a Canadian assembly town, compare two cars and follow the museum or factory record. In U.S. model years, compare one make in two years from 1996 onward. Try Toyota in 2008 and 2025 and choose Both years to see which model IDs recur. In the wheel experiment, advance one camera frame at a time to see why forward motion can look backwards."
     }
   },
   {
@@ -27797,7 +27902,7 @@
   {
     "id": "setlistatlas",
     "title": "Setlist Atlas",
-    "description": "Compare two concerts by artist, city or tour. See which songs stayed, moved or made the encore.",
+    "description": "Compare concert setlists across cities and tours. See which songs moved, made the encore or match an album.",
     "category": "media",
     "tags": [
       "music",
@@ -27811,7 +27916,13 @@
       "setlist.fm",
       "GeoNames",
       "Live Music Archive",
-      "Internet Archive"
+      "Internet Archive",
+      "album timelines",
+      "iTunes",
+      "discography",
+      "album tracks",
+      "Phish concerts",
+      "Phish.in"
     ],
     "icon": "disc-3",
     "url": "/setlistatlas/",
@@ -27820,11 +27931,11 @@
     "access": "browser",
     "data_info": {
       "mode": "live",
-      "detail": "Search Internet Archive recordings or setlist.fm concerts on demand. Optional city lookups use GeoNames via Open-Meteo."
+      "detail": "Search Internet Archive, setlist.fm and Phish.in on demand. Compare album tracks via iTunes Search. Optional city lookups use GeoNames via Open-Meteo."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Godspeed You! Black Emperor in Vancouver and Glasgow. Choose Shared to see two matches among 14 distinct track titles, then try two consecutive nights in Vancouver. To compare your own shows, search Recordings or setlist.fm and choose Use A and Use B, even across different searches. Paste accepts two lists locally. Differences in spelling and recording cuts can hide matches."
+      "note": "Start with Godspeed You! Black Emperor in Vancouver and Glasgow. Choose Shared to see two matches among 14 distinct track titles, then try two consecutive nights in Vancouver. To compare your own shows, search Recordings or setlist.fm and choose Use A and Use B, even across different searches. Paste accepts two lists locally. In Phish.in try 30 and 31 December 1997, then look up Phish in Album timeline to match the shows to a release. Differences in spelling and recording cuts can hide matches."
     },
     "task_label": "Compare Songs from Two Concerts"
   }
