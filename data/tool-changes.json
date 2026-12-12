@@ -27,6 +27,7 @@
   "airpair": {
     "date": "2026-11-26",
     "path": "web/index.html",
+    "through": "d3d77edf9b422bc25efea5fee1dbcc275cd812a4",
     "url": "https://github.com/jsdyer/airpair/commit/fbd56b08c6a3ce9330f7b01acda4207af192e1c2"
   },
   "algorithmwatch": {
@@ -183,7 +184,7 @@
   "borderpulse": {
     "date": "2026-12-04",
     "path": "scripts/build.py",
-    "through": "3467e71511dcf59a4e633d151db408bda067f02f",
+    "through": "25d5c15fe04f99cd9a4fe6caf0df5b3c5100c8d1",
     "url": "https://github.com/jsdyer/borderpulse/commit/93fbf83d04951fb1dfceaa086ec470377e97ad0a"
   },
   "bridgeledger": {
@@ -435,8 +436,8 @@
   },
   "datadrawer": {
     "date": "2026-12-12",
-    "path": "scripts/gallery.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/606bf788c69adbeb8fad4fc600e488dfe03327b8"
+    "path": "scripts/publish-capture.sh",
+    "url": "https://github.com/jsdyer/datadrawer/commit/c533f9d301190c30c31fd4a82090e704d699530e"
   },
   "datasetdiff": {
     "date": "2026-11-26",
