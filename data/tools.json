@@ -7783,7 +7783,7 @@
   {
     "id": "sunledger",
     "title": "Sun Ledger",
-    "description": "Compare monthly solar energy in six Canadian cities or follow sunrise, sunset and day length through a year in cities worldwide.",
+    "description": "Compare solar energy in six Canadian cities, explore daylight worldwide or estimate monthly rooftop solar output by city and panel direction.",
     "category": "field-kit",
     "tags": [
       "solar energy",
@@ -7802,7 +7802,10 @@
       "sunset",
       "Glasgow",
       "Vancouver",
-      "Edinburgh"
+      "Edinburgh",
+      "PVGIS",
+      "solar panels",
+      "rooftop solar"
     ],
     "icon": "lightbulb",
     "url": "/sunledger/",
@@ -7811,7 +7814,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Monthly NASA POWER solar energy and live day lengths from SunriseSunset.io at GeoNames city coordinates.",
+      "detail": "Monthly NASA POWER energy, live SunriseSunset.io daylight at GeoNames locations and fixed 2005–2023 PVGIS rooftop estimates.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7844,7 +7847,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver."
+      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try turning the same Langley roof from south to west."
     },
     "task_label": "Monthly Solar Energy by Canadian City",
     "result_directory": {
@@ -7855,6 +7858,10 @@
       {
         "path": "daylight/",
         "title": "Compare daylight in cities around the world"
+      },
+      {
+        "path": "rooftop/",
+        "title": "Compare rooftop solar output by city and roof direction"
       }
     ]
   },
@@ -13107,7 +13114,7 @@
   {
     "id": "researchledger",
     "title": "Research Ledger",
-    "description": "Find Canadian research, compare datasets by country, explore shared citations and chart topic trends in SciX and PubMed.",
+    "description": "Find Canadian research, compare datasets by country, follow citing papers and chart topic trends in SciX and PubMed.",
     "category": "explorers",
     "tags": [
       "research",
@@ -13119,7 +13126,8 @@
       "SciX",
       "Semantic Scholar",
       "DataCite",
-      "datasets"
+      "datasets",
+      "Europe PMC"
     ],
     "icon": "library-big",
     "url": "/researchledger/",
@@ -13128,7 +13136,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Weekly Crossref and DataCite samples, SciX and PubMed trends, and live Crossref, PubMed, OpenAlex and DataCite searches. Semantic Scholar helps select papers.",
+      "detail": "Weekly Crossref and DataCite samples, SciX and PubMed trends, and live Crossref, PubMed, OpenAlex, Europe PMC and DataCite searches. Semantic Scholar helps select papers.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -13191,7 +13199,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Open Datasets to compare research affiliations in two countries, then follow a dataset DOI to its repository. Live searches send terms to the selected index and do not start weekly collection."
+      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Citing papers follows a study forward to papers that cite it or back through its references in Europe PMC. Try Ship noise and orcas. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Open Datasets to compare research affiliations in two countries, then follow a dataset DOI to its repository. Live searches send terms to the selected index and do not start weekly collection."
     },
     "task_label": "Research Paper, Funding and Update Search",
     "use_cases": [
@@ -13813,7 +13821,8 @@
           "path": [
             "checked_at"
           ],
-          "precision": "minute"
+          "precision": "minute",
+          "value": "2026-12-12 12:52 UTC"
         }
       ]
     },
@@ -18013,7 +18022,8 @@
           "path": [
             "checked"
           ],
-          "precision": "minute"
+          "precision": "minute",
+          "value": "2026-12-12 12:54 UTC"
         }
       ],
       "cadence": "Monthly ratings checks, recalls on request"
@@ -20604,8 +20614,8 @@
             ],
             "unit": "point reports"
           },
-          "value": "2026-12-12 09:53 UTC",
-          "count": 184
+          "value": "2026-12-12 11:54 UTC",
+          "count": 186
         },
         {
           "label": "PEI gauge archive",
@@ -20716,8 +20726,8 @@
             ],
             "unit": "snapshots"
           },
-          "value": "2026-12-12 09:53 UTC",
-          "count": 123
+          "value": "2026-12-12 11:54 UTC",
+          "count": 125
         },
         {
           "label": "Monthly utility and industrial generation",

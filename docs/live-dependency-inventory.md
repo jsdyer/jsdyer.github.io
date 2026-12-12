@@ -109,7 +109,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | radarscenes | - | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public Sentinel-1 scene search, image layers and place lookup |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
-| researchledger | - | Crossref, OpenAlex, PubMed, DataCite | Research records, citation links, publication trends and dataset searches |
+| researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Research records, incoming citations, references, publication trends and dataset searches |
 | riverpulse | - | Environment and Climate Change Canada | Water observations |
 | roadpulse | - | WSDOT ArcGIS and WZDx, OpenStreetMap tiles | Washington border waits and work zones alongside saved corridor times |
 | routearchaeologist | - | RIPEstat | Routing history alongside saved RouteViews collector comparisons |
@@ -123,7 +123,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or explicit opt-in relay through the Worker |
 | streamatlas | - | Radio Browser | Station search |
-| sunledger | - | SunriseSunset.io, Weather Archive | Daylight curves from city coordinates and saved NASA solar profiles |
+| sunledger | - | SunriseSunset.io, Weather Archive | Daylight curves from city coordinates, saved NASA solar profiles and rooftop estimates from the PVGIS reference period |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Bundled utility data |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
