@@ -1570,10 +1570,10 @@ async function sbCachePut(db,id,value,ttl,now) {
   ]);
 }
 
-async function sbRead(target,headers,limit=1000000,timeout=12000) {
+async function sbRead(target,headers,limit=1000000,timeout=12000,liveOnly=false) {
   const signal=AbortSignal.timeout(timeout);
   try {
-    const response=await fetch(target,{headers,redirect:'manual',signal});
+    const response=await fetch(target,{headers,redirect:'manual',signal,...(liveOnly?{cache:'no-store'}:{})});
     if(!response.ok){await response.body?.cancel();apiThrow(response.status===429?429:502,'source_unavailable','The upstream source could not complete this request. Try again later.',response.status===429?60:undefined);}
     return await apiRead(response,limit);
   } catch(error) {
@@ -1694,22 +1694,21 @@ async function sbMeasureHandle(request,env,url,db,now) {
   const query=value.query.trim().replace(/\s+/g,' ');
   if(!query||query.length>300||/[\x00-\x1f\x7f]/.test(query)) return apiFailure(400,'invalid_request','Use a query of 1–300 characters.');
   if(!env.WOLFRAM_APP_ID) return apiFailure(503,'not_configured','Optional Wolfram answers are awaiting the site API configuration. Local calculations are ready.');
-  const id=sbVersion+':wolfram:'+await sbHash(query),cached=await sbCacheGet(db,id,now);
-  if(cached) return {body:{...cached,cached:true}};
+  // No answer cache or query hash. Only the two aggregate quota counters persist.
   const date=new Date(now),day=Math.floor(now/sbDay),month=date.toISOString().slice(0,7),monthEnd=Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+1,1);
   // Reserve both limits in one atomic write, including failed provider calls.
   // Rejected daily requests cannot consume the rest of the month's allowance.
   const usage=await db.prepare('INSERT INTO measure_budget(month,hits,day,day_hits,expiry) VALUES(?,1,?,1,?) ON CONFLICT(month) DO UPDATE SET hits=hits+1,day=excluded.day,day_hits=CASE WHEN day=excluded.day THEN day_hits+1 ELSE 1 END WHERE hits<1000 AND CAST(day AS INTEGER)<=CAST(excluded.day AS INTEGER) AND (day<>excluded.day OR day_hits<50) RETURNING hits').bind(month,String(day),monthEnd).first();
   if(!usage) {
     const spent=await db.prepare('SELECT hits FROM measure_budget WHERE month=?').bind(month).first('hits');
-    apiThrow(429,'quota_wait','The shared Wolfram allowance is reached (50 requests per UTC day, 1,000 per calendar month). Cached answers and local calculations remain available.',Math.ceil(((spent>=1000?monthEnd:(day+1)*sbDay)-now)/1000));
+    apiThrow(429,'quota_wait','The shared Wolfram allowance is reached (50 requests per UTC day, 1,000 per calendar month). Local calculations remain available.',Math.ceil(((spent>=1000?monthEnd:(day+1)*sbDay)-now)/1000));
   }
   const target=new URL('https://api.wolframalpha.com/v1/result');
   target.searchParams.set('i',query);target.searchParams.set('appid',env.WOLFRAM_APP_ID);target.searchParams.set('units','metric');target.searchParams.set('timeout','5');
-  const answer=(await sbRead(target.href,{Accept:'text/plain','User-Agent':apiUA},16384,8000)).trim();
+  const answer=(await sbRead(target.href,{Accept:'text/plain','User-Agent':apiUA},16384,8000,true)).trim();
   if(!answer||answer.length>8000||/^(?:Error\b|Invalid appid|Appid missing|<html|<!DOCTYPE)/i.test(answer)||answer.includes(env.WOLFRAM_APP_ID)) apiThrow(502,'no_answer','Wolfram could not provide a short answer for this query.');
-  const captured=Date.now(),result={answer,source:'Wolfram Alpha',cached:false,fetched_at:new Date(captured).toISOString()};
-  await sbCachePut(db,id,result,7*sbDay,captured);return {body:result};
+  return {headers:{'Cache-Control':'private, no-store','CDN-Cache-Control':'no-store'},
+    body:{answer,source:'Wolfram Alpha',cached:false,fetched_at:new Date().toISOString()}};
 }
 
 async function secondBatchApiHandle(request,env,ctx) {

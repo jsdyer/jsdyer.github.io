@@ -44,19 +44,27 @@ test('optional calculation uses POST with explicit same-origin intent',async t=>
   assert.equal(preflight.status,204);assert.match(preflight.headers.get('Access-Control-Allow-Methods'),/POST/);
 });
 
-test('Wolfram cache avoids quota calls, stores no query or AppID, uses fixed upstream',async t=>{
+test('Wolfram answers are live only, with no cache reads, writes or bypass of quotas',async t=>{
   const env=environment();let calls=0;
-  stub(t,async(target,options)=>{calls++;const u=new URL(target);assert.equal(u.origin,'https://api.wolframalpha.com');assert.equal(u.pathname,'/v1/result');assert.equal(u.searchParams.get('appid'),env.WOLFRAM_APP_ID);assert.equal(u.searchParams.get('i'),'convert twelve unusual units');assert.equal(options.redirect,'manual');return new Response('42 metres');});
-  const first=await(await post('convert twelve unusual units',env)).json();assert.equal(first.answer,'42 metres');assert.equal(first.cached,false);
-  const second=await(await post(' convert   twelve unusual units ',env)).json();assert.equal(second.cached,true);assert.equal(calls,1);
-  const stored=JSON.stringify(env.sql.prepare('SELECT * FROM discovery_cache').all());assert.equal(stored.includes('convert twelve'),false);assert.equal(stored.includes(env.WOLFRAM_APP_ID),false);
+  stub(t,async(target,options)=>{calls++;const u=new URL(target);assert.equal(u.origin,'https://api.wolframalpha.com');assert.equal(u.pathname,'/v1/result');assert.equal(u.searchParams.get('appid'),env.WOLFRAM_APP_ID);assert.equal(u.searchParams.get('i'),'convert twelve unusual units');assert.equal(options.redirect,'manual');assert.equal(options.cache,'no-store');return new Response(calls===1?'42 metres':'43 metres');});
+  const response=await post('convert twelve unusual units',env);
+  assert.match(response.headers.get('Cache-Control'),/no-store/);
+  assert.equal(response.headers.get('CDN-Cache-Control'),'no-store');
+  const first=await response.json();assert.equal(first.answer,'42 metres');assert.equal(first.cached,false);
+  assert.equal(env.sql.prepare('SELECT COUNT(*) n FROM discovery_cache').get().n,0);
+  const hash=(await import('node:crypto')).createHash('sha256').update('convert twelve unusual units').digest('hex');
+  env.sql.prepare('INSERT INTO discovery_cache VALUES(?,?,?)').run('second-batch.v1:wolfram:'+hash,'{"answer":"retired"}',Date.now()+60000);
+  const second=await(await post(' convert   twelve unusual units ',env)).json();
+  assert.equal(second.answer,'43 metres');assert.equal(second.cached,false);assert.equal(calls,2);
+  assert.equal(env.sql.prepare('SELECT hits FROM measure_budget').get().hits,2);
+  assert.equal(env.sql.prepare('SELECT payload FROM discovery_cache').get().payload,'{"answer":"retired"}');
 });
 
 test('both quotas are atomic and daily rejection cannot consume monthly slots',async t=>{
   const env=environment();let calls=0;stub(t,async()=>{calls++;return new Response('4');});
   await post('2+2',env);env.sql.prepare('UPDATE measure_budget SET day_hits=50,hits=73').run();
   assert.equal((await post('3+3',env)).status,429);assert.equal(env.sql.prepare('SELECT hits FROM measure_budget').get().hits,73);assert.equal(calls,1);
-  assert.equal((await post('2+2',env)).status,200,'cached answers continue at quota');
+  assert.equal((await post('2+2',env)).status,429,'repeating an earlier query still enforces the quota');
   env.sql.prepare('UPDATE measure_budget SET day_hits=0,hits=1000').run();const monthly=await post('4+4',env);assert.equal(monthly.status,429);assert.equal(calls,1);
   const now=new Date(),expected=(Date.UTC(now.getUTCFullYear(),now.getUTCMonth()+1,1)-Date.now())/1000;assert.ok(Math.abs(Number(monthly.headers.get('Retry-After'))-expected)<3);
 });

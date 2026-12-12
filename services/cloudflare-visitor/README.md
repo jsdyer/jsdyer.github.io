@@ -219,7 +219,7 @@ production verification on November 25, 2026.
 | Plane Here | Optional `ADSBLOL_API_KEY` | `planehere/nearby?lat=&lon=&radius=` |
 | Screen Radar | `TMDB_READ_ACCESS_TOKEN` | `screenradar/person?wikidata=` |
 | Domain Biography | None | `domain-biography/archive?domain=&mode=&from=&to=` |
-| Measure Bench | `WOLFRAM_APP_ID` | POST `measurebench/answer` with JSON `query` |
+| Measure Bench | `WOLFRAM_APP_ID` | POST `measurebench/answer` with JSON `query`. No answer cache. Keep only quota counters and link to each result. |
 
 
 `/api/status` returns configuration booleans only. Successful lookups return
