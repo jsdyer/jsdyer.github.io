@@ -620,7 +620,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ISED publishes mobile provider listings by road segment and broadband coverage and project estimates by grid cell.",
+      "detail": "ISED publishes mobile provider listings by road segment and broadband coverage and project estimates by grid cell. U.S. FCC reporting dates are listed separately.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -658,7 +658,7 @@
       ]
     },
     "readme": {
-      "note": "Open the mobile road map below the search form. Try Langley or Halifax, tap a road and filter by provider. The ISP Roads file identifies reported mobile availability. It leaves the mobile speed field empty and groups mobile generations together. Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address. Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline."
+      "note": "Open the mobile road map below the search form. Try Langley or Halifax, tap a road and filter by provider. The ISP Roads file identifies reported mobile availability. It leaves the mobile speed field empty and groups mobile generations together. Choose a province, search a community or coordinates, and build a location report to compare coverage, nearby projects, spectrum records and provincial pricing. Grid-centre distances and area coverage estimates do not confirm service or speeds at a particular address. Open a grid cell to follow its reported 50/10 coverage band across saved map editions. The first edition is a baseline. Open U.S. filings for the FCC's reporting dates and its map of American service availability."
     },
     "sync_manifest": true,
     "task_label": "Check mobile providers by road and broadband by community"
@@ -2888,7 +2888,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CRA annual T3010 files from 2003 to 2025. The 2025 edition can grow. The 2011 package has no gift recipient file. The spending example uses separately reviewed CRA rules.",
+      "detail": "CRA annual T3010 files from 2003 to 2025. The 2025 edition can grow. The 2011 package has no gift recipient file. The spending example uses separately reviewed CRA rules. Selected England and Wales profiles report figures in GBP.",
       "probes": [
         {
           "url": "https://coolcode.ca/charityflows/manifest.json",
@@ -2931,7 +2931,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Select an amount in the CanadaHelps example to open its exact recipient row. Follow a linked recipient to explore its own filings. Try Halifax in the group reports. Choose a group name to open its map. Pick a province to see the accounts there. Read report opens the written comparison. Sort either year and follow any amount to its filing. Open the spending calculator from a recent return to explore how designation and the average on T3010 line 5900 affect the base disbursement quota."
+      "note": "Select an amount in the CanadaHelps example to open its exact recipient row. Follow a linked recipient to explore its own filings. Try Halifax in the group reports. Choose a group name to open its map. Pick a province to see the accounts there. Read report opens the written comparison. Sort either year and follow any amount to its filing. Open the spending calculator from a recent return to explore how designation and the average on T3010 line 5900 affect the base disbursement quota. The England and Wales section shows three charities' latest reported income and expenditure in pounds."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Charities, Filings and Grants",
@@ -7334,7 +7334,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "One airport per province and territory. Forecasts are saved every six hours and matched to hourly Environment and Climate Change Canada readings. Start dates vary by airport and source.",
+      "detail": "One airport per province and territory. Forecasts are saved every six hours and matched to hourly Environment and Climate Change Canada readings. Start dates vary by airport and source. UK Met Office Global Spot covers the first 24 hours.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -7373,7 +7373,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Halifax Stanfield and compare one to five days ahead. Switch from the average size of a miss to warm or cold bias. Compare two seven-day windows or look for a particular time of day. Follow the same airport into Flight Weather where available."
+      "note": "Try Halifax Stanfield and compare one to five days ahead. Switch from the average size of a miss to warm or cold bias. Compare two seven-day windows or look for a particular time of day. Follow the same airport into Flight Weather where available. Select UK Met Office Global Spot to see the next 24 hours at the same Canadian airports."
     },
     "task_label": "Compare Airport Forecast Errors Over Time",
     "project_sitemap": true,
@@ -13371,11 +13371,11 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Selected Gutenberg texts mirrored by Internet Archive supply reading samples alongside live Open Library and HathiTrust lookups."
+      "detail": "Selected Gutenberg texts mirrored by Internet Archive supply reading samples alongside live Open Library and HathiTrust lookups. Google Books checks selected editions by exact ISBN."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. This tool needs no API key; Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved."
+      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. Open Library search uses public access. Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved. Compare an edition's ISBN at Google Books, or open the three ISBN checks below the reading shelf."
     },
     "task_label": "Canadian Author and Public Domain Book Finder"
   },
@@ -24223,7 +24223,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The daily CanadaBuys open file supplies notices and closing times. Compare the latest pair or trace deadline changes across the retained editions.",
+      "detail": "The daily CanadaBuys open file supplies notices and closing times. Compare the latest pair or trace deadline changes across the retained editions. A separate U.S. section samples SAM.gov solicitations.",
       "cadence": "Daily",
       "probes": [
         {
@@ -24254,7 +24254,7 @@
       ]
     },
     "readme": {
-      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures. Open Deadline history to see the share extended by buyer and follow each change to a closing time."
+      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures. Open Deadline history to see the share extended by buyer and follow each change to a closing time. The U.S. notices section lists a separate SAM.gov sample with links to each solicitation."
     },
     "sync_manifest": true,
     "task_label": "Federal Tenders, Buyers and Closing Date Changes",
