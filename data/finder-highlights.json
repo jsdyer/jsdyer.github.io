@@ -3769,5 +3769,151 @@
       "Met Office map images",
       "Europe weather maps"
     ]
+  },
+  {
+    "href": "/datadrawer/compare-places/?topic=world",
+    "title": "Compare countries across World Bank indicators",
+    "aliases": [
+      "Compare countries",
+      "international indicators",
+      "World Bank comparisons"
+    ]
+  },
+  {
+    "href": "/datadrawer/compare-places/?topic=homes&a=S12000049&b=S12000036",
+    "title": "Compare house prices in Glasgow and Edinburgh",
+    "aliases": [
+      "Scottish house prices",
+      "Scotland house prices",
+      "Glasgow vs Edinburgh"
+    ]
+  },
+  {
+    "href": "/datadrawer/international/#cities",
+    "title": "Explore Vancouver and Scotland across several tools",
+    "aliases": [
+      "Vancouver and Scotland",
+      "international comparisons",
+      "compare cities worldwide"
+    ]
+  },
+  {
+    "href": "/datadrawer/tool-apis/?scope=signup",
+    "title": "Review possible API registrations by tool",
+    "aliases": [
+      "Optional API registrations",
+      "API key ideas"
+    ]
+  },
+  {
+    "href": "/housing-pulse/international/",
+    "title": "Compare new home prices in Canada and the UK",
+    "aliases": [
+      "International home prices",
+      "Vancouver Glasgow housing",
+      "UK and Canada house prices"
+    ]
+  },
+  {
+    "href": "/weatherarchive/climate/cities/",
+    "title": "Compare temperatures near two cities",
+    "aliases": [
+      "Vancouver Glasgow temperatures",
+      "Glasgow weather",
+      "Edinburgh climate",
+      "Edinburg weather",
+      "city climate comparison"
+    ]
+  },
+  {
+    "href": "/weatherarchive/uk/#runs",
+    "title": "Compare Met Office model start times",
+    "aliases": [
+      "Met Office model runs",
+      "UK model times",
+      "atmospheric models"
+    ]
+  },
+  {
+    "href": "/sunledger/daylight/",
+    "title": "Find which city gets more daylight",
+    "aliases": [
+      "Compare daylight",
+      "Sunrise and sunset times",
+      "Glasgow daylight"
+    ]
+  },
+  {
+    "href": "/orbitalcensus/?view=periods&objectA=25544&objectB=27632&hours=8",
+    "title": "Compare time per orbit for the ISS and Nimiq 2",
+    "aliases": [
+      "ISS orbit time",
+      "Nimiq 2",
+      "satellite laps"
+    ]
+  },
+  {
+    "href": "/planehere/world-airports/?a=YVR&b=GLA",
+    "title": "Compare airport runways between Vancouver and Glasgow",
+    "aliases": [
+      "Compare world airports",
+      "YVR GLA",
+      "airport distance",
+      "Glasgow airport"
+    ]
+  },
+  {
+    "href": "/marinenames/#coasts",
+    "title": "Compare marine species records along two coasts",
+    "aliases": [
+      "Compare coasts",
+      "OBIS sightings",
+      "harbour seal records"
+    ]
+  },
+  {
+    "href": "/fossilneighbours/#rocks-28069",
+    "title": "Compare fossil ages with mapped rock layers",
+    "aliases": [
+      "Compare rock ages",
+      "Joggins rocks",
+      "Macrostrat"
+    ]
+  },
+  {
+    "href": "/holidayclock/#vancouver-scotland",
+    "title": "Find shared working days in B.C. and Scotland",
+    "aliases": [
+      "Scottish bank holidays",
+      "Shared working days",
+      "Glasgow holidays"
+    ]
+  },
+  {
+    "href": "/tripbrief/#money",
+    "title": "See what a travel budget buys in two currencies",
+    "aliases": [
+      "Travel money",
+      "Travel exchange rates",
+      "ECB budget"
+    ]
+  },
+  {
+    "href": "/wordweave/#dictionary",
+    "title": "Compare word meanings across languages",
+    "aliases": [
+      "Multilingual dictionary",
+      "Wiktionary definitions",
+      "word pronunciation"
+    ]
+  },
+  {
+    "href": "/researchledger/?view=datasets",
+    "title": "Compare datasets by topic and affiliation",
+    "aliases": [
+      "DataCite datasets",
+      "Dataset DOI search",
+      "Sea ice datasets"
+    ]
   }
 ]

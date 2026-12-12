@@ -28,24 +28,25 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
 | arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. |
-| atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
 | atlanticdial | - | - | Saved station guide, playback excluded |
+| atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
+| bankfamily | - | - | Saved OSFI names and selected CDIC trade names. External checks open by choice. |
 | bcplacenames | - | BC Geographical Names | Place search |
 | bookgraveyard | - | Open Library, HathiTrust | Books, editions and linked volumes |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
 | budgetmirror | - | - | Published spending tables |
-| collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | ccts-ledger | - | - | Published reports and local files |
 | certtrail | - | crt.sh | Certificate records |
 | channelqueue | channelqueue | - | YouTube |
 | civiclookup | - | Open North Represent | Representative search |
 | clamcounter | - | - | Dated menu records and personal quotes |
+| collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | colocheck | - | Cloudflare | Connection measurements |
 | commonslens | - | Wikimedia Commons | Media search |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
-| dependencyxray | - | Package metadata, OSV | Package details |
 | datasetexplorer | datasetexplorer | Open Government Canada | Optional Data.gov search through the Worker alongside the Canadian catalogue |
+| dependencyxray | - | Package metadata, OSV | Package details |
 | dincompare | - | Health Canada | Drug records |
 | distropilot | distropilot | - | Repology project lookup |
 | dnslens | - | Google, Cloudflare, RDAP | DNS and registration records |
@@ -56,7 +57,9 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | eventradar | - | Has Things | City feeds alongside saved listings |
 | feedharbour | feedharbour | - | Feed retrieval |
 | ferryrecord | - | Community BC Ferries API | Sailing data |
+| foodlicence | - | - | Provincial snapshot and local CSV. Submitting the federal form opens the CFIA registry. |
 | formatshift | - | MusicBrainz | Release search |
+| fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
 | fxreceipt | - | Bank of Canada, Frankfurter | Exchange rates |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
 | govgrade | govgrade | - | Visitor lookups for phone LCP history alongside the saved weekly directory |
@@ -64,7 +67,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | halifaxtimelens | - | NRCan, Halifax ArcGIS | Historical imagery is the main result |
 | harbournow | - | Separate CoolCode harbour service | VPS collects AIS observations |
 | headlinevault | newspapers, headlinevault | - | Library of Congress, Trove and weekly U.S. Media Cloud counts |
-| holidayclock | - | - | Saved holidays and local rules |
+| holidayclock | - | - | Saved Canadian holidays and UK bank holidays with local rules |
 | hosted-where | - | - | Dated hosting records |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
@@ -74,7 +77,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | manualshelf | - | Internet Archive | Manual search |
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
-| marinenames | - | World Register of Marine Species | Species lookup |
+| marinenames | - | World Register of Marine Species, OBIS, Open-Meteo | Species names, place search and annual presence records |
 | measurebench | measurebench | - | Wolfram Alpha |
 | mediaechoes | - | Internet Archive | Collection search |
 | mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
@@ -82,6 +85,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | movebench | - | - | Published spending tables |
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
 | nightfinder | - | Open-Meteo | Optional forecast |
+| noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
 | oceanobservatory | - | Copernicus Marine WMTS | World ocean requests public monthly map tiles and readings for the selected point, depth and month. Canadian sensor records are saved locally. |
 | oldnews-oddities | newspapers | - | Library of Congress search |
 | outagescope | - | Georgia Tech IODA | Outage observations |
@@ -90,7 +94,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | parcelbench | parcelbench | - | Canada Post |
 | patchsignal | - | CVE records, FIRST EPSS | Published records and saved NVD monthly totals |
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
-| planehere | planehere | - | Community ADS-B observations and saved Statistics Canada airport traffic |
+| planehere | planehere | AirportMiles | Community ADS-B observations, saved monthly movements and worldwide runway profiles |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |
 | podcastroute | podcastroute | - | Podcast Index |
@@ -101,7 +105,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | radarscenes | - | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public Sentinel-1 scene search, image layers and place lookup |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
-| researchledger | - | Crossref, OpenAlex, PubMed | Research records, citation links and custom publication trends |
+| researchledger | - | Crossref, OpenAlex, PubMed, DataCite | Research records, citation links, publication trends and dataset searches |
 | riverpulse | - | Environment and Climate Change Canada | Water observations |
 | roadpulse | - | WSDOT ArcGIS and WZDx, OpenStreetMap tiles | Washington border waits and work zones alongside saved corridor times |
 | routearchaeologist | - | RIPEstat | Routing history alongside saved RouteViews collector comparisons |
@@ -113,18 +117,16 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or explicit opt-in relay through the Worker |
 | streamatlas | - | Radio Browser | Station search |
+| sunledger | - | SunriseSunset.io, Weather Archive | Daylight curves from city coordinates and saved NASA solar profiles |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Bundled utility data |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
-| tripbrief | - | - | Saved advisories and local itinerary |
-| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station observations, gridded estimates and optional place search alongside saved UK weather, Europe maps and global ERA5 grids |
+| tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
+| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station lookups, city comparisons, saved ERA5 grids, UK observations, model schedules and Europe maps |
 | weatherwindow | - | Environment and Climate Change Canada | Weather observations |
 | welllayers | - | Ontario well records | Well logs |
 | wikitrails | - | Wikipedia | Article search |
-| wordweave | - | Datamuse | Word search |
-| bankfamily | - | - | Saved OSFI names and selected CDIC trade names. External checks open by choice. |
-| foodlicence | - | - | Provincial snapshot and local CSV. Submitting the federal form opens the CFIA registry. |
-| noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
+| wordweave | - | Datamuse, FreeDictionaryAPI.com | Word searches, multilingual definitions and pronunciation |
 <!-- routes:end -->

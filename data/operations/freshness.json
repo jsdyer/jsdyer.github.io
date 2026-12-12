@@ -1231,7 +1231,20 @@
         ],
         "label": "Canadian cache retrieved",
         "precision": "timestamp"
+      },
+      {
+        "url": "https://coolcode.ca/holidayclock/data/uk.json",
+        "json_path": [
+          "retrievedAt"
+        ],
+        "precision": "timestamp",
+        "label": "UK bank holiday calendar checked",
+        "max_age_seconds": 3888000
       }
+    ],
+    "collection_steps": [
+      "Collect and validate Canadian calendar years",
+      "Collect and validate GOV.UK bank holidays"
     ]
   },
   "jsdyer/hosted-where/pages.yml": {
@@ -1302,6 +1315,15 @@
         ],
         "precision": "timestamp",
         "label": "England and Wales company file totals checked",
+        "max_age_seconds": 3888000
+      },
+      {
+        "url": "https://coolcode.ca/housing-pulse/data/new-homes.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Canadian new home prices checked",
         "max_age_seconds": 3888000
       }
     ],
@@ -2519,11 +2541,21 @@
         "precision": "timestamp",
         "label": "Research topic history and citation links checked",
         "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/researchledger/data/datasets.json",
+        "json_path": [
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "DataCite comparison checked",
+        "max_age_seconds": 864000
       }
     ],
     "collection_steps": [
       "Capture the Crossref sample",
-      "Check publication trends and citation trails"
+      "Check publication trends and citation trails",
+      "Refresh the saved DataCite comparison"
     ]
   },
   "jsdyer/restroomreach/pages.yml": {
@@ -3187,7 +3219,8 @@
       }
     ],
     "collection_steps": [
-      "Refresh official travel advisory index"
+      "Refresh official travel advisory index",
+      "Update travel money when a new reference date is expected"
     ]
   },
   "jsdyer/wagewindow/pages.yml": {
@@ -3238,7 +3271,8 @@
     ],
     "collection_steps": [
       "Refresh NOAA station coverage and monthly comparisons",
-      "Collect ERA5 monthly grids"
+      "Collect ERA5 monthly grids",
+      "Update place names independently of weather services"
     ]
   },
   "jsdyer/weatherarchive/uk.yml": {
@@ -3261,6 +3295,16 @@
         ],
         "precision": "timestamp",
         "label": "Met Office European map frames checked",
+        "max_age_seconds": 129600
+      },
+      {
+        "url": "https://coolcode.ca/weatherarchive/uk/data/models.json",
+        "json_path": [
+          "MODELS",
+          "checked"
+        ],
+        "precision": "timestamp",
+        "label": "Met Office atmospheric runs checked",
         "max_age_seconds": 129600
       }
     ],
@@ -4932,7 +4976,8 @@
       }
     ],
     "collection_steps": [
-      "Refresh monthly airport movements"
+      "Refresh monthly airport movements",
+      "Refresh the public AirportMiles directory"
     ]
   },
   "jsdyer/atlanticdial/station-schedules.yml": {

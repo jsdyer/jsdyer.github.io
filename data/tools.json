@@ -3545,6 +3545,25 @@
           "precision": "minute",
           "value": "2026-12-12 10:10 UTC",
           "count": 73
+        },
+        {
+          "url": "https://coolcode.ca/weatherarchive/uk/data/models.json",
+          "path": [
+            "MODELS",
+            "checked"
+          ],
+          "label": "Met Office atmospheric runs checked",
+          "count_at": {
+            "path": [
+              "MODELS",
+              "runs"
+            ],
+            "measure": "length",
+            "unit": "atmospheric models"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 10:10 UTC",
+          "count": 5
         }
       ],
       "cadence": "Twice-daily European maps, daily UK stations and weekly global checks"
@@ -3594,6 +3613,10 @@
       {
         "path": "uk/",
         "title": "Look up UK weather observations by station"
+      },
+      {
+        "path": "climate/cities/",
+        "title": "Compare monthly temperatures in two cities worldwide"
       }
     ],
     "project_sitemap": true
@@ -7639,7 +7662,10 @@
       "sabre-toothed cat",
       "dire wolf",
       "Tiktaalik",
-      "giant beaver"
+      "giant beaver",
+      "Macrostrat",
+      "rock maps",
+      "geological ages"
     ],
     "icon": "layers",
     "url": "/fossilneighbours/",
@@ -7647,8 +7673,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Paleobiology Database collections and occurrences cover Canada, with additional source papers and age comparisons for the Joggins and Haslam formations.",
+      "mode": "mixed",
+      "detail": "Monthly Canadian PBDB collections and fossil records. Compare collection ages with live Macrostrat rock maps at a Canadian collection and a second point worldwide.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7685,7 +7711,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks."
+      "note": "Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks. Open Compare rock maps to check whether the mapped rock matches a fossil collection’s age and compare it with another point worldwide."
     },
     "task_label": "Explore Canadian Fossils by Place, Animal and Age",
     "result_directory": {
@@ -7717,7 +7743,7 @@
   {
     "id": "sunledger",
     "title": "Sun Ledger",
-    "description": "Compare monthly solar energy in six Canadian cities, see how winter compares with summer and explore NASA’s clear-sky estimates.",
+    "description": "Compare monthly solar energy in six Canadian cities or follow sunrise, sunset and day length through a year in cities worldwide.",
     "category": "field-kit",
     "tags": [
       "solar energy",
@@ -7730,7 +7756,13 @@
       "Calgary",
       "Winnipeg",
       "Toronto",
-      "Montréal"
+      "Montréal",
+      "daylight",
+      "sunrise",
+      "sunset",
+      "Glasgow",
+      "Vancouver",
+      "Edinburgh"
     ],
     "icon": "lightbulb",
     "url": "/sunledger/",
@@ -7738,8 +7770,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "NASA POWER provides monthly all-sky and clear-sky solar energy for grid areas around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax.",
+      "mode": "mixed",
+      "detail": "Monthly NASA POWER solar energy and live day lengths from SunriseSunset.io at GeoNames city coordinates.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7778,7 +7810,13 @@
     "result_directory": {
       "path": "cities/",
       "title": "Monthly solar energy profiles for six Canadian cities"
-    }
+    },
+    "use_cases": [
+      {
+        "path": "daylight/",
+        "title": "Compare daylight in cities around the world"
+      }
+    ]
   },
   {
     "id": "planetpapers",
@@ -9907,7 +9945,12 @@
       "UK house prices",
       "HM Land Registry",
       "first-time buyers",
-      "company ownership"
+      "company ownership",
+      "new home prices",
+      "Canada vs UK",
+      "Glasgow",
+      "Edinburgh",
+      "Vancouver"
     ],
     "icon": "building-2",
     "url": "/housing-pulse/",
@@ -9992,6 +10035,22 @@
           "label": "England and Wales company file totals checked",
           "precision": "minute",
           "value": "2026-12-12 08:37 UTC"
+        },
+        {
+          "url": "https://coolcode.ca/housing-pulse/data/new-homes.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Canadian new home prices checked",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "markets and regions"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 10:04 UTC",
+          "count": 40
         }
       ]
     },
@@ -10020,6 +10079,10 @@
       {
         "path": "uk/",
         "title": "Compare UK house prices, property types and sales"
+      },
+      {
+        "path": "international/",
+        "title": "Compare new home price changes in Canada and the UK"
       }
     ]
   },
@@ -12983,14 +13046,19 @@
   {
     "id": "researchledger",
     "title": "Research Ledger",
-    "description": "Find Canadian research, compare the papers two studies cite and chart a decade of topic trends in SciX and PubMed.",
+    "description": "Find Canadian research, compare datasets by country, explore shared citations and chart topic trends in SciX and PubMed.",
     "category": "explorers",
     "tags": [
       "research",
       "Crossref",
       "citations",
       "funding",
-      "evidence"
+      "evidence",
+      "PubMed",
+      "SciX",
+      "Semantic Scholar",
+      "DataCite",
+      "datasets"
     ],
     "icon": "library-big",
     "url": "/researchledger/",
@@ -12999,7 +13067,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Weekly Crossref samples, SciX and PubMed title counts, with live Crossref, PubMed and OpenAlex checks. Semantic Scholar helps choose starting papers.",
+      "detail": "Weekly Crossref and DataCite samples, SciX and PubMed trends, and live Crossref, PubMed, OpenAlex and DataCite searches. Semantic Scholar helps select papers.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -13048,12 +13116,21 @@
           "precision": "minute",
           "value": "2026-12-12 06:39 UTC",
           "count": 1433
+        },
+        {
+          "url": "https://coolcode.ca/researchledger/data/datasets.json",
+          "path": [
+            "checked"
+          ],
+          "label": "DataCite comparison checked",
+          "precision": "minute",
+          "value": "2026-12-12 10:10 UTC"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Live searches send terms to the selected index and do not start weekly collection."
+      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Open Datasets to compare research affiliations in two countries, then follow a dataset DOI to its repository. Live searches send terms to the selected index and do not start weekly collection."
     },
     "task_label": "Research Paper, Funding and Update Search",
     "use_cases": [
@@ -13477,7 +13554,11 @@
       "marine biology",
       "family tree",
       "shellfish",
-      "WoRMS"
+      "WoRMS",
+      "OBIS",
+      "harbour seal",
+      "coastal records",
+      "marine surveys"
     ],
     "icon": "map",
     "url": "/marinenames/",
@@ -14895,7 +14976,10 @@
       "Datamuse",
       "Unicode",
       "text statistics",
-      "slug"
+      "slug",
+      "dictionary",
+      "Wiktionary",
+      "pronunciation"
     ],
     "icon": "scan-text",
     "url": "/wordweave/",
@@ -14904,11 +14988,11 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Datamuse word searches run on demand; text statistics, Unicode inspection and transformations run locally."
+      "detail": "Search Datamuse and compare dictionary entries from Wiktionary via FreeDictionaryAPI.com on demand. Text utilities run locally."
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start with **ocean** and **Similar meaning**, then pin the search and try **river** to inspect shared words. **Spelling pattern** accepts * for any letters and ? for one letter, such as **t??k**. Syllable and word-class filters are local, so they make no additional API request. Comparisons describe only the returned lists, not the entire vocabulary. Your shortlist stays in this tab; download it before closing. Switch to **Text utilities** for word counts and frequency, spacing cleanup, case/slug conversion and Unicode inspection. Transformations preview beside the original; choose **Use output as original** only when you want to replace it."
+      "note": "Start with **ocean** and **Similar meaning**, then pin the search and try **river** to inspect shared words. **Spelling pattern** accepts * for any letters and ? for one letter, such as **t??k**. Syllable and word-class filters are local, so they make no additional API request. Comparisons describe only the returned lists, not the entire vocabulary. Your shortlist stays in this tab; download it before closing. Switch to **Text utilities** for word counts and frequency, spacing cleanup, case/slug conversion and Unicode inspection. Transformations preview beside the original; choose **Use output as original** only when you want to replace it. Choose **Define** on any result or open **Dictionary**. Look up **sea** in English, pin it and compare **mer** in French. Compare individual senses, pronunciations and examples, then explore related words without losing either search. The dictionary accepts other ISO language codes and gives definitions in English."
     },
     "task_label": "Word Finder, Text Statistics and Unicode Tools"
   },
@@ -14922,7 +15006,10 @@
       "calendar",
       "working-days",
       "canada",
-      "comparison"
+      "comparison",
+      "scotland",
+      "bank-holidays",
+      "united-kingdom"
     ],
     "icon": "history",
     "url": "/holidayclock/",
@@ -14950,12 +15037,29 @@
           },
           "value": "2026-12-02 04:22 UTC",
           "count": 4
+        },
+        {
+          "url": "https://coolcode.ca/holidayclock/data/uk.json",
+          "path": [
+            "retrievedAt"
+          ],
+          "label": "UK bank holidays checked",
+          "count_at": {
+            "path": [
+              "divisions"
+            ],
+            "measure": "length",
+            "unit": "UK divisions"
+          },
+          "precision": "minute",
+          "value": "2026-12-12 10:03 UTC",
+          "count": 3
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The September 28 to October 2, 2026 example opens with four working days in B.C. and five in Nova Scotia when both endpoints are included. Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule. The comparison explains shared dates with different names. In 2026 all six Nova Scotia general paid holidays fall on dates that British Columbia also lists. Nova Scotia has separate rules for Remembrance Day and retail closings. The Canadian holiday map groups the saved provincial and territorial calendars by observed date. Choose the February Monday to see where Family Day, Louis Riel Day, Islander Day and Heritage Day appear."
+      "note": "The September 28 to October 2, 2026 example opens with four working days in B.C. and five in Nova Scotia when both endpoints are included. Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule. The comparison explains shared dates with different names. In 2026 all six Nova Scotia general paid holidays fall on dates that British Columbia also lists. Nova Scotia has separate rules for Remembrance Day and retail closings. The Canadian holiday map groups the saved provincial and territorial calendars by observed date. Choose the February Monday to see where Family Day, Louis Riel Day, Islander Day and Heritage Day appear. **Vancouver with Glasgow or Edinburgh** opens shared working days for British Columbia and Scotland. Choose a month to find dates when both places work or see which holiday affects just one. Choose both calendars in the planner for a custom range."
     },
     "task_label": "Canadian Business Day Calculator",
     "use_cases": [
@@ -16306,7 +16410,7 @@
             ],
             "unit": "destinations"
           },
-          "value": "2026-12-12 10:08 UTC",
+          "value": "2026-12-12 10:14 UTC",
           "count": 230
         },
         {
@@ -16327,7 +16431,7 @@
       ]
     },
     "readme": {
-      "note": "Explore the world map or search the destination list. Pick a colour to filter by Canada’s headline advice level. Stripes flag separate regional advice, so follow the official link for affected areas. Choose Caribbean or Europe to see small destinations more clearly. Add stops to see a numbered map in **My trip**. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated. All destination details and offline briefs link to the official entry and exit section and IRCC’s Canadian entry document route. France, Japan and Mexico also have independently dated short-stay summaries for regular Canadian passports."
+      "note": "Explore the world map or search the destination list. Pick a colour to filter by Canada’s headline advice level. Stripes flag separate regional advice, so follow the official link for affected areas. Choose Caribbean or Europe to see small destinations more clearly. Add stops to see a numbered map in **My trip**. Add destinations to your trip, set arrival/departure dates and write notes. The tab keeps these in memory until you explicitly save on this device or export a file. Loading a previously saved trip highlights changes from its saved advisory evidence. Export JSON for later editing, or a self-contained HTML brief to open offline and print to PDF. Delete the device copy separately from clearing the current tab. Advice is checked hourly and every destination links to its official page. The checked time, source edition and individual official update dates mean different things. The summary does not include all regional boundaries, entry rules or health advice. Dates organize your itinerary; they do not predict future conditions or determine visa eligibility. Review full official advice before departure and while travelling. Exported briefs can become outdated. All destination details and offline briefs link to the official entry and exit section and IRCC’s Canadian entry document route. France, Japan and Mexico also have independently dated short-stay summaries for regular Canadian passports. Open **Travel money** to see the same budget in two currencies, compare it with earlier reference rates and split it into daily amounts. Opening it from a dated stop uses both travel dates, including arrival and departure. The amount stays in this tab."
     },
     "sync_manifest": true,
     "task_label": "Map Canadian Travel Advisories and Plan a Trip",
@@ -17471,6 +17575,10 @@
       {
         "path": "airport-traffic/",
         "title": "Compare aircraft movements at two Canadian airports"
+      },
+      {
+        "path": "world-airports/",
+        "title": "Compare airport runways and distance worldwide"
       }
     ]
   },
@@ -26620,7 +26728,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Open Compare places to race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
+      "note": "Open Compare places to explore 19 World Bank indicators, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** at the top to compare Landsat 8 images from two summers at Vancouver and Halifax airports, inspect a week of Alberta wholesale electricity prices, trace U.S. unemployment since 2000, or compare industrial electricity prices in Washington, Texas and California. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Explore New Zealand’s digitised images and newspapers by decade, or open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
     },
     "use_cases": [
       {
@@ -26641,7 +26749,7 @@
       },
       {
         "path": "compare-places/",
-        "title": "Compare two airports or two UK housing markets"
+        "title": "Compare countries, UK housing markets and Canadian airports"
       },
       {
         "path": "snapshots/",
@@ -26650,6 +26758,10 @@
       {
         "path": "new-charts/",
         "title": "Explore satellite images, jobs and power prices"
+      },
+      {
+        "path": "international/",
+        "title": "Explore international comparisons by place and subject"
       }
     ]
   },

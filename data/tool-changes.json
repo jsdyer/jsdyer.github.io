@@ -435,8 +435,8 @@
   },
   "datadrawer": {
     "date": "2026-12-12",
-    "path": "web/chart-apis/index.html",
-    "url": "https://github.com/jsdyer/datadrawer/commit/35acff59156279e567402090da4a41eccc93863e"
+    "path": "scripts/gallery.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/606bf788c69adbeb8fad4fc600e488dfe03327b8"
   },
   "datasetdiff": {
     "date": "2026-11-26",
@@ -691,9 +691,9 @@
     "url": "https://github.com/jsdyer/formatshift/commit/23d6bb22922cc4c0729e54fc589f3ad42f5b3b7a"
   },
   "fossilneighbours": {
-    "date": "2026-12-06",
-    "path": "web/style.css",
-    "url": "https://github.com/jsdyer/fossilneighbours/commit/d93e9c40f62bcc00609514b8f78ff2c4f5a6be66"
+    "date": "2026-12-12",
+    "path": "scripts/nearby_pages.py",
+    "url": "https://github.com/jsdyer/fossilneighbours/commit/1b7d55c0148d9ca3cee93b55e06823b20e8ebef9"
   },
   "fraudpulse": {
     "date": "2026-11-26",
@@ -837,9 +837,9 @@
     "url": "https://github.com/jsdyer/highwayframe/commit/f77fa4aba53415e4db953d3fdcbeddc53bf51f33"
   },
   "holidayclock": {
-    "date": "2026-12-06",
-    "path": "web/paydays.html",
-    "url": "https://github.com/jsdyer/holidayclock/commit/d99152de26544fb4666ea4f3b4b41f5c9e3b63bf"
+    "date": "2026-12-12",
+    "path": "scripts/refresh_uk.py",
+    "url": "https://github.com/jsdyer/holidayclock/commit/69bb26154c646b350a967e4b1c38f33e390b9169"
   },
   "hosted-where": {
     "date": "2026-12-08",
@@ -853,8 +853,8 @@
   },
   "housing-pulse": {
     "date": "2026-12-12",
-    "path": "web/bc-property-transfers/index.html",
-    "url": "https://github.com/jsdyer/housing-pulse/commit/e9d0ed64b8779ea4898b61cb661e5aaff5a90031"
+    "path": "scripts/new_homes.py",
+    "url": "https://github.com/jsdyer/housing-pulse/commit/4101ad859a748631fc32a6075441a69ea3f4001c"
   },
   "iceweeks": {
     "date": "2026-11-26",
@@ -1039,9 +1039,9 @@
     "url": "https://github.com/jsdyer/maplephish/commit/a425a74ee108a0d507425ec3efce208ae6cdf647"
   },
   "marinenames": {
-    "date": "2026-12-04",
-    "path": "scripts/refresh.py",
-    "url": "https://github.com/jsdyer/marinenames/commit/754e87c4ad7d0705e9e99419e0c2e9daeab4fe5f"
+    "date": "2026-12-12",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/marinenames/commit/b85c2afc5ff8947694a8ba1c25bd794f7a9b4973"
   },
   "marketshadows": {
     "date": "2026-12-06",
@@ -1215,8 +1215,8 @@
   },
   "orbitalcensus": {
     "date": "2026-12-12",
-    "path": "web/index.html",
-    "url": "https://github.com/jsdyer/orbitalcensus/commit/9d3f63a39d797acee7450ee8e076d6b275edcc02"
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/orbitalcensus/commit/9f3a38b2a10669185dac9bbc1665ba055e106eb6"
   },
   "otherworldnames": {
     "date": "2026-11-26",
@@ -1337,8 +1337,8 @@
   },
   "planehere": {
     "date": "2026-12-12",
-    "path": "scripts/airliner_guides.py",
-    "url": "https://github.com/jsdyer/planehere/commit/73dd15cc1dba6d7afbf25a67f51727186d27566e"
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/planehere/commit/102c77c5f4c60270d3c52833b8eb44dbaf1260f0"
   },
   "planetpapers": {
     "date": "2026-12-07",
@@ -1545,8 +1545,8 @@
   },
   "researchledger": {
     "date": "2026-12-12",
-    "path": "web/trail-model.mjs",
-    "url": "https://github.com/jsdyer/researchledger/commit/a72b67dc8f81f3648967dccd3856f795ce4d27fc"
+    "path": "scripts/datasets.mjs",
+    "url": "https://github.com/jsdyer/researchledger/commit/9f004ae79e237724a49cc910629d00c1b258ff42"
   },
   "respiratoryseasons": {
     "date": "2026-12-06",
@@ -1804,9 +1804,9 @@
     "url": "https://github.com/jsdyer/subscriptionaudit/commit/c7e9374d146142326f6c90bdc639a05dcee9b1f0"
   },
   "sunledger": {
-    "date": "2026-12-06",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/sunledger/commit/470fbcc4a004c3fd80b9994e45282dce0e7ec6ca"
+    "date": "2026-12-12",
+    "path": "scripts/cities.py",
+    "url": "https://github.com/jsdyer/sunledger/commit/584b5b53fec10a71f7ef6103fb817d925db11b29"
   },
   "sunshineledger": {
     "date": "2026-12-04",
@@ -1852,9 +1852,9 @@
     "url": "https://github.com/jsdyer/telecompulse/commit/15cc3569f377f798315f82ad236926ef37e01cdc"
   },
   "terminalpulse": {
-    "date": "2026-12-07",
-    "path": "scripts/build.py",
-    "url": "https://github.com/jsdyer/terminalpulse/commit/f5490e318078df56544e4e5ce5a2dfa38a078475"
+    "date": "2026-12-12",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/terminalpulse/commit/15d22f6cf04ae9a89779ae8754b2ee6bd9680f9a"
   },
   "tfsaroom": {
     "date": "2026-11-29",
@@ -1944,10 +1944,9 @@
     "url": "https://github.com/jsdyer/trawldeck/commit/323a6218b4e7ddb72e903c842daf4a771aa5fb0e"
   },
   "tripbrief": {
-    "date": "2026-12-06",
-    "path": "scripts/entry_pages.py",
-    "through": "afec34102b2befcc3cb9a5c97ffee3ede4feb661",
-    "url": "https://github.com/jsdyer/tripbrief/commit/aaec13633db3df5abdf8e08a70a96eb52e7da309"
+    "date": "2026-12-12",
+    "path": "scripts/travel_money.py",
+    "url": "https://github.com/jsdyer/tripbrief/commit/deddcbc6e3d250ecc45cb4162b69d2f0f22e2da4"
   },
   "tuitiontrail": {
     "date": "2026-12-06",
@@ -2007,8 +2006,8 @@
   },
   "weatherarchive": {
     "date": "2026-12-12",
-    "path": "scripts/restore_met.py",
-    "url": "https://github.com/jsdyer/weatherarchive/commit/64ca976d6fa8a3a597451d73bdcd4b85833c16d5"
+    "path": "europe/index.html",
+    "url": "https://github.com/jsdyer/weatherarchive/commit/1239fb98f19583c9b6037095a4fdb5dd2abcce30"
   },
   "weatherwindow": {
     "date": "2026-12-05",
@@ -2031,9 +2030,9 @@
     "url": "https://github.com/jsdyer/winterroadcalendar/commit/8b2fe0112414fa5eb9c861c4b3cdaae0693c7f99"
   },
   "wordweave": {
-    "date": "2026-11-26",
-    "path": "web/index.html",
-    "url": "https://github.com/jsdyer/wordweave/commit/b4135da0dda4ab11cc2d495c473ec2697828ad04"
+    "date": "2026-12-12",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/wordweave/commit/927887e6dce40b0b485d333f0c4e0464108bcb81"
   },
   "wrongdoings": {
     "date": "2026-11-26",

@@ -109,7 +109,7 @@
   },
   "marinenames": {
     "status": "live",
-    "reason": "The dated collection gives starting examples. Visitors can query the WoRMS register live."
+    "reason": "Visitors can query WoRMS, look up places with Open-Meteo and compare OBIS records on demand."
   },
   "marketweekend": {
     "status": "curated",
@@ -225,7 +225,7 @@
   },
   "wordweave": {
     "status": "live",
-    "reason": "The browser handles analysis and sends optional word searches to Datamuse on demand."
+    "reason": "The browser handles analysis and sends optional searches to Datamuse and FreeDictionaryAPI.com."
   },
   "yesterdaysgroceries": {
     "status": "edition",
