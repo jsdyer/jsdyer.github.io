@@ -982,6 +982,12 @@
     ]
   },
   {
+    "repo": "jsdyer/chordsteps",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/cityglow",
     "branch": "main",
     "workflows": [],
@@ -3553,6 +3559,12 @@
     ]
   },
   {
+    "repo": "jsdyer/openingdiary",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/openseed",
     "branch": "main",
     "workflows": [
@@ -3853,6 +3865,12 @@
     ]
   },
   {
+    "repo": "jsdyer/pinballyears",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/pipeda-findings",
     "branch": "main",
     "workflows": [
@@ -4096,6 +4114,23 @@
         "workflow": "pages.yml",
         "crons": [
           "44 11 * * 3"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/prizepaths",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "23 9 * * 2"
         ],
         "inputs": {}
       }

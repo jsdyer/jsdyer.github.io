@@ -5597,5 +5597,21 @@
     "collection_steps": [
       "Refresh Gutenberg poetry catalogue"
     ]
+  },
+  "jsdyer/prizepaths/pages.yml": {
+    "collection_steps": [
+      "Refresh laureate records"
+    ],
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/prizepaths/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Nobel Prize records checked",
+        "max_age_seconds": 864000
+      }
+    ]
   }
 }

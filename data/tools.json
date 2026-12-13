@@ -28156,5 +28156,184 @@
       "note": "Start with Godspeed You! Black Emperor in Vancouver and Glasgow. Choose Shared to see two matches among 14 distinct track titles, then try two consecutive nights in Vancouver. To compare your own shows, search Recordings or setlist.fm and choose Use A and Use B, even across different searches. Paste accepts two lists locally. In Phish.in try 30 and 31 December 1997, then look up Phish in Album timeline to match the shows to a release. Differences in spelling and recording cuts can hide matches."
     },
     "task_label": "Compare Songs from Two Concerts"
+  },
+  {
+    "id": "prizepaths",
+    "title": "Prize Paths",
+    "description": "Explore Nobel laureates by birthplace, university, field or decade. Follow the work behind each award and see who shared it.",
+    "category": "explorers",
+    "tags": [
+      "Nobel Prize",
+      "laureates",
+      "university",
+      "Canada",
+      "birthplaces",
+      "discoveries",
+      "physics",
+      "chemistry",
+      "medicine",
+      "peace",
+      "literature",
+      "economics",
+      "research",
+      "Donna Strickland",
+      "insulin",
+      "Nobel Prize winners",
+      "researchers",
+      "scientists",
+      "universities",
+      "peace prize",
+      "award winners",
+      "economics prize"
+    ],
+    "icon": "library-big",
+    "url": "/prizepaths/",
+    "source": "https://github.com/jsdyer/prizepaths",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Nobel Prize Outreach lists birthplaces, prize motivations and affiliations at the time of each award.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source checked",
+          "url": "https://coolcode.ca/prizepaths/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "laureates"
+          },
+          "value": "2026-12-13",
+          "count": 1028
+        }
+      ]
+    },
+    "dataset": {
+      "title": "Nobel laureates, award motivations and affiliations",
+      "section": "sources"
+    },
+    "sync_manifest": true,
+    "task_label": "Explore Nobel laureates and discoveries",
+    "readme": {
+      "note": "Search for insulin to see both the 1923 discovery and later work on its structure. Select a laureate to follow the prize to someone who shared it. Try “Born in Canada” and then “At Canadian institutions” to see how birthplace and affiliation give different answers. Each bar counts laureate and award pairs. A shared prize appears once per recipient."
+    }
+  },
+  {
+    "id": "chordsteps",
+    "title": "Chord Steps",
+    "description": "Choose two guitar chords, see which fingers stay put and hear the change at your own pace.",
+    "category": "media",
+    "tags": [
+      "guitar",
+      "chords",
+      "fretboard",
+      "music",
+      "fingering",
+      "practice",
+      "voicings",
+      "left handed",
+      "strumming",
+      "guitar chords",
+      "finger placement",
+      "change chords",
+      "fret numbers",
+      "guitar practice"
+    ],
+    "icon": "disc-3",
+    "url": "/chordsteps/",
+    "source": "https://github.com/jsdyer/chordsteps",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Open Guitar Chords supplies the shapes. Your browser compares finger positions and plays the notes."
+    },
+    "sync_manifest": true,
+    "task_label": "Learn guitar chord changes on a fretboard",
+    "readme": {
+      "note": "Try C to Am. Your index stays on the B string at fret 1 and your middle finger stays on D at fret 2. Move only your ring finger from the A string at fret 3 to G at fret 2. Switch to Notes to hear how the chord changes, or loop the pair at 50 bpm."
+    }
+  },
+  {
+    "id": "openingdiary",
+    "title": "Opening Diary",
+    "description": "Explore your Chess.com openings, playing habits and win rates by month, colour and time control.",
+    "category": "media",
+    "tags": [
+      "chess",
+      "Chess.com",
+      "PGN",
+      "openings",
+      "win rates",
+      "games",
+      "playing habits",
+      "blitz",
+      "rapid",
+      "Sicilian Defence",
+      "ECO",
+      "chess openings",
+      "win percentage",
+      "opening explorer",
+      "chess statistics",
+      "chess games"
+    ],
+    "icon": "gamepad-2",
+    "url": "/openingdiary/",
+    "source": "https://github.com/jsdyer/openingdiary",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "live",
+      "detail": "Your browser reads public Chess.com games on request or a PGN file you choose."
+    },
+    "sync_manifest": true,
+    "task_label": "Review your chess openings and win rates",
+    "readme": {
+      "note": "Try the Sicilian Defense in the fictional diary. Three wins, a draw and two losses give a 50% win rate. Select a game to replay its moves, or compare the same opening as White and Black in Habits."
+    }
+  },
+  {
+    "id": "pinballyears",
+    "title": "Pinball Years",
+    "description": "Compare pinball machines by decade, manufacturer and collection, then test your memory of release years.",
+    "category": "media",
+    "tags": [
+      "pinball",
+      "arcades",
+      "museum",
+      "Canada",
+      "manufacturers",
+      "decades",
+      "Bally",
+      "Williams",
+      "Stern",
+      "Gottlieb",
+      "CSV",
+      "quiz",
+      "pinball machines",
+      "collections",
+      "pinball history",
+      "release year",
+      "pinball museum"
+    ],
+    "icon": "gamepad-2",
+    "url": "/pinballyears/",
+    "source": "https://github.com/jsdyer/pinballyears",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Selected Canadian, US and Dutch collection lists supply model years. You can also explore your own CSV locally."
+    },
+    "sync_manifest": true,
+    "task_label": "Explore pinball machines by decade and maker",
+    "readme": {
+      "note": "Choose Canada only and search for Eight Ball Deluxe. Two Canadian collections list the same 1981 Bally design, so the chart counts two listings and the results show one model. A listing gives no guarantee of present availability."
+    }
   }
 ]

@@ -41,6 +41,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | ccts-ledger | - | - | Published reports and local files |
 | certtrail | - | crt.sh | Certificate records |
 | channelqueue | channelqueue | - | YouTube |
+| chordsteps | - | - | Reviewed Open Guitar Chords voicings and fret positions are bundled with the page. Practice and playback run in the tab. |
 | civiclookup | - | Open North Represent | Representative search |
 | clamcounter | - | - | Dated menu records and personal quotes |
 | collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
@@ -93,17 +94,20 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
 | oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records are saved locally. |
 | oldnews-oddities | newspapers | - | Library of Congress search |
+| openingdiary | - | Chess.com PubAPI | A username lookup reads the public archive index and monthly games one request at a time. The Lichess opening dictionary, PGN import and move replay run locally. |
 | outagescope | - | Georgia Tech IODA | Outage observations |
 | packagepulse | - | npm, jsDelivr, Packagist, Hex, NuGet | Find packages and compare release histories by registry. |
 | packet-detour | - | - | Saved traces and local paste |
 | parcelbench | parcelbench | - | Canada Post |
 | patchsignal | - | CVE records, FIRST EPSS | Published records and saved NVD monthly totals |
 | petitionpulse | - | - | Saved House counts and dates. A visitor can open an official petition number. |
+| pinballyears | - | - | Curated collection lists and an optional local CSV power the timeline and quiz. No Pinball Map connection. |
 | planehere | planehere | AirportMiles | Community ADS-B observations, saved monthly movements and worldwide runway profiles |
 | plantatlas | - | Canadensys, NRCan | Plant records and geography |
 | platesolvelab | - | Astrometry.net | Visitor-initiated submission |
 | podcastroute | podcastroute | - | Podcast Index |
 | powerreturn | - | - | Saved Hydro-Québec observations and nearby labels. Entered restoration times stay in the tab. |
+| prizepaths | - | - | The page reads a weekly snapshot of the Nobel Prize API. Links open the original award records. |
 | protocol-cabinet | - | Visitor-selected HTTP sources, Google DNS | Also accepts local imports |
 | pwncheck-kanon | - | Have I Been Pwned | Private interactive use |
 | rackexpiry | - | - | Saved release history and local inventory |

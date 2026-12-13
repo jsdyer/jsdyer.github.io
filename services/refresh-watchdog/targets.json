@@ -5448,6 +5448,29 @@
       ]
     },
     {
+      "repo": "jsdyer/prizepaths",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "23 9 * * 2"
+      ],
+      "inputs": {},
+      "collection_steps": [
+        "Refresh laureate records"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/prizepaths/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Nobel Prize records checked",
+          "max_age_seconds": 864000
+        }
+      ]
+    },
+    {
       "repo": "jsdyer/processinghistory",
       "branch": "main",
       "workflow": "pages.yml",

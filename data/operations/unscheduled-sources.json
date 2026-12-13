@@ -27,6 +27,10 @@
     "status": "edition",
     "reason": "Closed historical RPM chart series. Changes to annual indexes and archive date matches require review."
   },
+  "chordsteps": {
+    "status": "edition",
+    "reason": "The fretboard uses a reviewed edition of Open Guitar Chords. Finger movements and audio are calculated locally. Recheck the source if chord shapes change."
+  },
   "cityglow": {
     "status": "curated",
     "reason": "Reviewed NASA night composites for 2012 and 2016 and World Bank annual Black Marble statistics for 2012–24. Review area matches before replacing a release."
@@ -150,6 +154,10 @@
   "phishintel": {
     "status": "curated",
     "reason": "Advisories are selected and reviewed. Figure 7 of the Cyber Centre’s ITSM.30.031 study covers a fixed period from Q1 2023 to Q2 2025."
+  },
+  "pinballyears": {
+    "status": "curated",
+    "reason": "Selected collection listings document machines and their release years. They make no claim about current playability. Local CSV files stay in the browser."
   },
   "platesolvelab": {
     "status": "live",

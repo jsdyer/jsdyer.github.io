@@ -599,3 +599,20 @@ Check the private report after its next pass.
 ```sh
 sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 -E 'bookgraveyard|carbench'
 ```
+
+### Nobel records and three browser tools
+
+Prize Paths checks the Nobel Prize API each Tuesday at 09:23 UTC. The probe
+reads `checked_at` from [/prizepaths/data/status.json](https://coolcode.ca/prizepaths/data/status.json).
+It records when the source was successfully checked. The first and last years
+describe the awards. The timer picks up the target automatically. If the
+GitHub App uses selected repositories, include `jsdyer/prizepaths` and check
+the next report.
+
+```sh
+sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 prizepaths
+```
+
+Opening Diary reads public game archives on request and can read a local PGN.
+Chord Steps uses a reviewed set of guitar shapes. Pinball Years uses selected
+collection records or a local CSV. These three tools have no scheduled jobs.
