@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-13T05:18:06Z",
+  "checked": "2026-12-13T09:32:52Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-13T05:18:06Z",
+      "ok": "2026-12-13T09:32:52Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-ead07cbc2a90a477c7",
+      "tool": "dockdiary",
+      "when": "2026-12-13T07:46:42Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Aylwin / Ontario went from 0 to 23 available return spaces",
+      "detail": "Dec 13 at 01:46 EST · 27 bikes, 0 return spaces. Dec 13 at 02:46 EST · 4 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=342e368b0cb0d387f922fa6fec40b0f3#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-13T09:32:52Z"
+    },
+    {
+      "id": "item-38abf4a3c7b8c4fdae",
+      "tool": "buoybench",
+      "when": "2026-12-13T07:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.4 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.20 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261213/WXO-DD/observations/swob-ml/marine/moored-buoys/20261213/4600131/2026-12-13-0705-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-13T05:18:06Z"
+    },
     {
       "id": "item-ceb90492b251f1d57a",
       "tool": "nasa",
@@ -82,19 +108,6 @@
       "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3638286",
       "publisher": "NASA JPL",
       "weight": 2,
-      "first": "2026-12-13T05:18:06Z"
-    },
-    {
-      "id": "item-38abf4a3c7b8c4fdae",
-      "tool": "buoybench",
-      "when": "2026-12-13T04:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.2 m at Sentry Shoal",
-      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.20 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261213/WXO-DD/observations/swob-ml/marine/moored-buoys/20261213/4600131/2026-12-13-0405-4600131-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
       "first": "2026-12-13T05:18:06Z"
     },
     {
@@ -1424,32 +1437,6 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
-      "id": "item-cfe11b351d561776d1",
-      "tool": "dockdiary",
-      "when": "2026-12-05T23:54:00Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Dundonald St / Church St went from 0 to 20 available bikes",
-      "detail": "Dec 05 at 17:51 EST · 0 bikes, 35 return spaces. Dec 05 at 18:54 EST · 20 bikes, 15 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=deb6cce4318ac072f72c4988efd9dbdf#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-05T15:32:03Z"
-    },
-    {
-      "id": "item-ab8e7eae65881d11da",
-      "tool": "dockdiary",
-      "when": "2026-12-05T23:52:57Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Place Valois (Valois / Ontario) went from 0 to 19 available return spaces",
-      "detail": "Dec 05 at 17:52 EST · 21 bikes, 0 return spaces. Dec 05 at 18:52 EST · 2 bikes, 19 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=707f0ea8ffb8042e9dd22a3c6c3b70d3#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-05T09:17:18Z"
-    },
-    {
       "id": "item-e23b319c98f96126c7",
       "tool": "buoybench",
       "when": "2026-12-05T23:05:00Z",
@@ -1487,6 +1474,19 @@
       "publisher": "eBird contributors · Cornell Lab of Ornithology",
       "weight": 4,
       "first": "2026-12-05T21:22:39Z"
+    },
+    {
+      "id": "item-5f804b7eb884ea4678",
+      "tool": "dockdiary",
+      "when": "2026-12-05T20:36:41Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Beach & Seymour went from 0 to 10 available return spaces",
+      "detail": "Dec 05 at 12:53 MST · 18 bikes, 0 return spaces. Dec 05 at 13:36 MST · 8 bikes, 10 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=9ec4163496363b31ab475cb851b57b21#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-13T09:32:52Z"
     },
     {
       "id": "item-091201ab71f5da6bf6",
