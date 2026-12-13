@@ -6053,7 +6053,10 @@
       "Fraser",
       "British Columbia",
       "surveys",
-      "winter"
+      "winter",
+      "Swiss Alps",
+      "SLF",
+      "snow depth"
     ],
     "icon": "layers",
     "url": "/snowcourses/",
@@ -6062,7 +6065,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Provincial surveyors measure snow courses and automated instruments report readings from Fraser basin stations.",
+      "detail": "B.C. publishes snow surveys and automated readings. SLF provides manual snow depths in Switzerland.",
       "cadence": "Daily",
       "probes": [
         {
@@ -6092,7 +6095,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link."
+      "note": "Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link. In B.C. & the Swiss Alps, choose a B.C. course and find the Swiss plot with the smallest average depth difference across shared visit dates."
     },
     "task_label": "BC Snow Depth and Water Equivalent History",
     "result_directory": {
@@ -8445,7 +8448,12 @@
       "earthquake charts",
       "Sechelt",
       "Vancouver",
-      "shaking intensity"
+      "shaking intensity",
+      "earthquake depth",
+      "GeoNet",
+      "New Zealand",
+      "Iceland",
+      "EPOS"
     ],
     "icon": "activity",
     "url": "/quakeecho/",
@@ -8454,7 +8462,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "USGS supplies community shaking reports and a regional magnitude 3+ catalogue since 2016. Compare the Sunshine Coast event with the Earthquakes Canada bulletin.",
+      "detail": "USGS and Earthquakes Canada document the Sunshine Coast quake. Explore regional USGS events since 2016 and compare depths with GeoNet and Iceland’s EPOS bulletin.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8491,7 +8499,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Choose Highest CDI, Most responses or Nearest to highlight a matching circle. Ties follow the selected sort order. Search Canadian reports by community, such as Walnut Grove. USGS supplies Canadian locality names without postal codes. For U.S. reports, try Point Roberts or its ZIP code 98281. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count."
+      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Choose Highest CDI, Most responses or Nearest to highlight a matching circle. Ties follow the selected sort order. Search Canadian reports by community, such as Walnut Grove. USGS supplies Canadian locality names without postal codes. For U.S. reports, try Point Roberts or its ZIP code 98281. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count. Choose Compare depths to match the Sunshine Coast earthquake with a New Zealand quake of similar magnitude. Try the deepest match, then switch to Saint John and Iceland. You can start from any community event with a non-negative depth or filter either list by place or date. Each pair has a share link and source records. The archives cover different regions and periods, so use them for individual comparisons."
     },
     "task_label": "Compare Earthquake Shaking and Nearby Quakes by Community",
     "result_directory": {
@@ -8518,6 +8526,10 @@
       {
         "path": "community/whitehorse/",
         "title": "Earthquake history near Whitehorse, YT"
+      },
+      {
+        "title": "Compare the depths of Canadian earthquakes with similar magnitudes in New Zealand and Iceland",
+        "path": "depth/"
       }
     ]
   },
@@ -11521,7 +11533,7 @@
   {
     "id": "tidereceipt",
     "title": "Tide Receipt",
-    "description": "Compare saved Canadian tide predictions with gauge readings, or replay six-minute NOAA tides and measured levels on dates you choose.",
+    "description": "Check Canadian tide predictions against actual readings, compare Canadian and Dutch daily ranges, or replay US tides.",
     "category": "places",
     "tags": [
       "tides",
@@ -11538,7 +11550,12 @@
       "Churchill",
       "NOAA CO-OPS",
       "US tides",
-      "MLLW"
+      "MLLW",
+      "Rijkswaterstaat",
+      "Netherlands",
+      "Canadian and Dutch harbours",
+      "tidal range",
+      "daily water level change"
     ],
     "icon": "history",
     "url": "/tidereceipt/",
@@ -11547,8 +11564,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canadian Hydrographic Service receipts match predictions saved in advance to later readings. NOAA CO-OPS supplies historical replays and on-demand comparisons.",
-      "cadence": "Canadian gauges every 6 hours · NOAA on request",
+      "detail": "Canadian Hydrographic Service receipts match saved predictions to later readings. Rijkswaterstaat supplies Dutch observations. NOAA CO-OPS supplies US replays.",
+      "cadence": "Canadian gauges every 6 hours · Dutch gauges daily · NOAA on request",
       "probes": [
         {
           "url": "https://coolcode.ca/tidereceipt/data/index.json",
@@ -11570,7 +11587,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a harbour to see how its latest measured water levels compared with predictions saved in advance. Each station summary links back to the gauge and the exact saved comparison. A prediction of 3.2 m followed by a 3.5 m gauge reading gives a −0.3 m signed difference. Wind and other non-tidal effects can change the gap. Open US · NOAA replay to explore six-minute readings at The Battery in New York or find a gauge and choose your own dates."
+      "note": "Choose a Canadian harbour to check its saved forecast. A prediction of 3.2 m followed by a 3.5 m gauge reading gives a −0.3 m signed difference. In Canada & the Netherlands, find the Dutch gauge with the closest daily range to Vancouver and see whether the highs occurred together. Open US · NOAA replay to explore six-minute readings at The Battery in New York or pick your own station and dates."
     },
     "sync_manifest": true,
     "task_label": "Canadian Tide Predictions and Gauge Readings",
@@ -11582,6 +11599,10 @@
       {
         "path": "us/",
         "title": "Replay predicted and observed tides at a US gauge"
+      },
+      {
+        "title": "Match Canadian and Dutch gauges by daily tidal range and explore each hour",
+        "path": "coasts/"
       }
     ]
   },
@@ -20630,7 +20651,9 @@
       "Denmark",
       "Germany",
       "Energinet",
-      "SMARD"
+      "SMARD",
+      "offshore wind",
+      "onshore wind"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -20782,7 +20805,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Generation mix to compare Canada or any province or territory with two of Denmark, Germany, Spain and Brazil’s interconnected grid. Try wind in Denmark and Germany in 2025. Choose wind, solar, both or hydro and inspect a month or full year. Switch between a share of local generation and GWh to see how grid size changes the comparison. Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example."
+      "note": "Open Generation mix to compare Canada or any province or territory with two of Denmark, Germany, Spain and Brazil’s interconnected grid. Try **Wind on land & at sea** for Denmark in 2025. Find the Canadian wind share closest to Danish offshore wind, then switch to GWh and see which province comes closest by output. Choose wind, solar, both or hydro and inspect a month or full year. Switch between a share of local generation and GWh to see how grid size changes the comparison. Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example."
     },
     "task_label": "Compare Canadian electricity generation, demand and supply",
     "result_directory": {
@@ -20874,7 +20897,7 @@
         "title": "Find a lower carbon time to charge in Great Britain"
       },
       {
-        "title": "Compare Canadian electricity with Denmark, Germany, Spain and Brazil",
+        "title": "Compare Canadian wind generation with onshore and offshore wind in Denmark and Germany",
         "path": "generation-mix/"
       }
     ]
@@ -23574,7 +23597,7 @@
   {
     "id": "namewaves",
     "title": "Name Waves",
-    "description": "Look up a first name in Canada and seven provinces. Compare peak years, see annual counts and explore historical rankings in Manitoba and Newfoundland and Labrador.",
+    "description": "Look up a first name in Canada and seven provinces. Compare peak years, browse historical rankings or find out which names Canada and Iceland shared in 2021.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -23587,7 +23610,11 @@
       "Québec",
       "Manitoba",
       "Newfoundland and Labrador",
-      "baby name rankings"
+      "baby name rankings",
+      "Iceland",
+      "Icelandic names",
+      "Oliver",
+      "2021"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/namewaves/",
@@ -23596,8 +23623,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada and five provinces publish counts. Separate historical lists give ranks for Manitoba and Newfoundland and Labrador.",
-      "cadence": "Monthly count checks, fixed historical rankings",
+      "detail": "Statistics Canada and five provinces publish counts. Manitoba and Newfoundland and Labrador have historical rankings. Compare Canada with Statistics Iceland for babies born in 2021.",
+      "cadence": "Monthly count checks including Iceland’s 2021 tables, fixed provincial rankings",
       "probes": [
         {
           "label": "Name counts checked",
@@ -23640,7 +23667,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Look up Jeffrey in Nova Scotia’s male series or enter another first name. Move the year slider or tap the chart to read a year and jump to its table row. Count bars scale to the highest published count. In a ranking archive the bar shows the best position for that spelling, with first place tallest. Grey marks preserve years without a plotted value. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces. Québec counts children eligible for family benefits, including arrivals from outside the province. Choose Manitoba to browse its 2005–2019 top tens or Newfoundland and Labrador for its 2003–2020 top 100. Try Jackson and select a year to explore other names. A position belongs to the full spelling group. These historical lists provide ranks only. A missing entry means the name was outside the published list and cannot be treated as zero."
+      "note": "Look up Jeffrey in Nova Scotia’s male series or enter another first name. Move the year slider or tap the chart to read a year and jump to its table row. Count bars scale to the highest published count. In a ranking archive the bar shows the best position for that spelling, with first place tallest. Grey marks preserve years without a plotted value. The annual table shows counts, tied ranks and gaps. A gap can mean a suppressed count or a name outside that year’s published list. Cross-region summaries compare each region’s own published peak. Canadian totals include the provinces. Québec counts children eligible for family benefits, including arrivals from outside the province. Choose Manitoba to browse its 2005–2019 top tens or Newfoundland and Labrador for its 2003–2020 top 100. Try Jackson and select a year to explore other names. A position belongs to the full spelling group. These historical lists provide ranks only. A missing entry means the name was outside the published list and cannot be treated as zero. Choose Canada & Iceland to compare babies born in 2021. Oliver in Canada and Óliver in Iceland both ranked ninth in the male lists. Search either spelling, pick a shared name at random or browse each country’s list. Move the slider to follow the Canadian name through other years. The Icelandic comparison stays in 2021. Canadian records omit accents. Icelandic ties and spelling groups stay together."
     },
     "use_cases": [
       {
@@ -27014,7 +27041,14 @@
       "municipal expenses",
       "Cape Town",
       "South Korean birth registrations",
-      "Hong Kong births"
+      "Hong Kong births",
+      "snow crab",
+      "Greenland",
+      "crude oil",
+      "Norway",
+      "Estonian sales",
+      "Faroe Islands",
+      "Pacific fisheries"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -27039,8 +27073,8 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-13 04:45 UTC",
-          "count": 288
+          "value": "2026-12-13 06:27 UTC",
+          "count": 291
         }
       ]
     },
@@ -27052,7 +27086,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Open Canada & the world to compare inflation in Vancouver, Halifax or any province with Canada or Hong Kong. Choose Banknotes to see when $100 bills passed half the value of Canadian notes. City spending compares employee costs in Canadian cities and South African metros over shared fiscal years. Compare rice inflation by household income or switch to mining to see how copper, cobalt and gold production changed in Canada and DR Congo. Malaysia cars shows fuel shares and counts. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households. You can also spot months when Peru and Canada set the same policy rate, or look for a birth season in Canada, Ontario, Hong Kong, five Nordic countries, Estonia and the Netherlands. South Korea records the filing month for birth registrations. Choose the year or date range, inspect a month and share your selection. Open Compare places to explore 25 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
+      "note": "In Canada & the world, compare snow crab landings with Greenland, daily oil production in Newfoundland and Labrador with Norway, or sales to Canada and the U.S. in Estonian filings. Switch series, inspect shared dates and download the figures. Open Canada & the world to compare inflation in Vancouver, Halifax or any province with Canada or Hong Kong. Choose Banknotes to see when $100 bills passed half the value of Canadian notes. City spending compares employee costs in Canadian cities and South African metros over shared fiscal years. Compare rice inflation by household income or switch to mining to see how copper, cobalt and gold production changed in Canada and DR Congo. Malaysia cars shows fuel shares and counts. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households. You can also spot months when Peru and Canada set the same policy rate, or look for a birth season in Canada, Ontario, Hong Kong, five Nordic countries, Estonia and the Netherlands. South Korea records the filing month for birth registrations. Choose the year or date range, inspect a month and share your selection. Open Compare places to explore 25 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
     },
     "use_cases": [
       {
@@ -27088,7 +27122,7 @@
         "title": "Explore international comparisons by place and subject"
       },
       {
-        "title": "Compare Canadian inflation, city spending, banknotes, birth seasons, policy rates and mining with other places",
+        "title": "Compare Canada with other places on fisheries, crude oil, sales to Canada, inflation, spending, banknotes and births",
         "path": "world/"
       },
       {
