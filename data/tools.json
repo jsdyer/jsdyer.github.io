@@ -3449,7 +3449,7 @@
   {
     "id": "weatherarchive",
     "title": "Weather Archive",
-    "description": "Compare hourly weather in Canada and Portugal, explore global climate records, replay UK observations and view European forecasts.",
+    "description": "Find Canadian places with similar climates, compare hourly weather in Portugal and Canada, or replay global records and European forecasts.",
     "category": "places",
     "tags": [
       "eccc",
@@ -3499,7 +3499,14 @@
       "IPMA",
       "Portuguese weather stations",
       "Azores",
-      "Madeira"
+      "Madeira",
+      "Lisbon",
+      "Porto",
+      "hourly weather",
+      "climate match",
+      "climate twins",
+      "climate normals",
+      "similar climates"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -3508,7 +3515,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Compare Canadian and Portuguese stations with IPMA and ECCC reports. Explore NOAA stations, ERA5 temperatures, Met Office UK reports, rain rates and European forecasts.",
+      "detail": "Compare Canadian stations with ECCC 1991–2020 normals, hourly reports with IPMA and ECCC, and global conditions with NOAA, ERA5 and Met Office data.",
       "probes": [
         {
           "url": "https://coolcode.ca/weatherarchive/uk/data/status.json",
@@ -3618,11 +3625,15 @@
       "cadence": "Hourly IPMA and ECCC reports on demand, twice-daily European maps, daily UK stations and rain forecasts, weekly global checks"
     },
     "readme": {
-      "note": "Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours."
+      "note": "Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
     "use_cases": [
+      {
+        "path": "climate/matches/",
+        "title": "Find a Canadian climate match by temperature or precipitation"
+      },
       {
         "path": "christmas/",
         "title": "Was it a white Christmas? Explore weather on your birthday or any calendar day"
@@ -5054,7 +5065,7 @@
   {
     "id": "priceatlas",
     "title": "Canadian Grocery Price Comparison",
-    "description": "Ring up an itemized grocery receipt across Canadian areas and months, compare Nunavut shelf prices and model Nutrition North subsidies by shipment.",
+    "description": "Compare grocery bills in dollars or minutes of work across months and provinces, check Nunavut shelf prices and model Nutrition North subsidies.",
     "category": "money",
     "tags": [
       "statcan",
@@ -5080,7 +5091,9 @@
       "GroceryPulse",
       "weekly grocery prices",
       "50 items",
-      "package sizes"
+      "package sizes",
+      "minutes of work",
+      "hourly wages"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -5089,7 +5102,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. A separate March 2025 Government of Nunavut survey covers 25 communities. Federal subsidy rates have a separate review date. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index.",
+      "detail": "Statistics Canada monthly retail prices for Canada, ten provinces, Whitehorse and Yellowknife. Work time uses monthly national or provincial employee wages. A separate March 2025 Government of Nunavut survey covers 25 communities. Federal subsidy rates have a separate review date. Separate charts show dated GroceryPulse baskets and the weekly Vynn Canadian Grocery Price Index.",
       "probes": [
         {
           "url": "https://coolcode.ca/priceatlas/snapshot.json",
@@ -5124,7 +5137,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area."
+      "note": "See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -5136,7 +5149,8 @@
         "nunavut-food-price-survey/",
         "receipt-time-machine/",
         "nutrition-north/",
-        "grocery-watch/"
+        "grocery-watch/",
+        "work-time/"
       ]
     },
     "dataset": {
@@ -5146,6 +5160,10 @@
       "section": "sources"
     },
     "use_cases": [
+      {
+        "path": "work-time/",
+        "title": "How many minutes of paid work buy the same grocery basket?"
+      },
       {
         "path": "grocery-watch/",
         "title": "Compare GroceryPulse baskets by city and explore the weekly Vynn grocery index"
@@ -6812,7 +6830,7 @@
   {
     "id": "shopfrontdiary",
     "title": "Shopfront Diary",
-    "description": "Compare two historic directories, shop by shop, in Halifax, Montréal, Toronto, Vancouver or Winnipeg. Open the printed page behind each listing.",
+    "description": "Compare historic shops in five Canadian cities. Follow a Vancouver address into modern business licence records.",
     "category": "places",
     "tags": [
       "Halifax",
@@ -6822,7 +6840,9 @@
       "history",
       "Montréal",
       "Toronto",
-      "Winnipeg"
+      "Winnipeg",
+      "business licences",
+      "storefronts"
     ],
     "icon": "map",
     "url": "/shopfrontdiary/",
@@ -6831,7 +6851,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Selected Canadian directory pages from 1842 to 1909 document shops, trades and recorded vacancies. Each city has its own sample of streets and editions.",
+      "detail": "Selected directory pages from 1842 to 1909, plus Vancouver business licences since 1997 via Licence Streets.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6854,7 +6874,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose two editions, then use Next and Previous to walk through the matching addresses. Select an address link to see every sampled edition for that location. What happened to the hat shop at 80 Upper Water in Halifax? Search either Hiseler or Heisler to find both spellings. On the same street, see both listed occupants at number 54, alongside the earlier 54–56 range. Compare Vancouver in 1901 and 1903 to see John Oben listed at 413 Hastings W in both, alongside different second shop addresses. Compare the booksellers at 156 Notre Dame in Montréal, the listings at 48 King East in Toronto or the businesses sharing 370 Main in Winnipeg. Each entry links to its source page."
+      "note": "Choose two editions, then use Next and Previous to walk through the matching addresses. Select an address link to see every sampled edition for that location. What happened to the hat shop at 80 Upper Water in Halifax? Search either Hiseler or Heisler to find both spellings. On the same street, see both listed occupants at number 54, alongside the earlier 54–56 range. Compare Vancouver in 1901 and 1903 to see John Oben listed at 413 Hastings W in both, alongside different second shop addresses. Compare the booksellers at 156 Notre Dame in Montréal, the listings at 48 King East in Toronto or the businesses sharing 370 Main in Winnipeg. Each entry links to its source page. Compare the Provincial Delicatessen Company at 608 Granville in 1908 with the licence rows for Ciao Fashions from 1997 to 2000. A matching street number is a clue, not proof of a continuous business or building."
     },
     "task_label": "Compare Historical Storefronts in Five Canadian Cities",
     "use_cases": [
@@ -7806,7 +7826,7 @@
   {
     "id": "sunledger",
     "title": "Sun Ledger",
-    "description": "Compare solar energy in six Canadian cities, explore daylight worldwide or estimate monthly rooftop solar output by city and panel direction.",
+    "description": "Compare Canadian solar energy and worldwide daylight, or see how panel direction, tilt and capacity change monthly rooftop electricity.",
     "category": "field-kit",
     "tags": [
       "solar energy",
@@ -7828,7 +7848,10 @@
       "Edinburgh",
       "PVGIS",
       "solar panels",
-      "rooftop solar"
+      "rooftop solar",
+      "panel tilt",
+      "panel orientation",
+      "solar production"
     ],
     "icon": "lightbulb",
     "url": "/sunledger/",
@@ -7870,7 +7893,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try turning the same Langley roof from south to west."
+      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season."
     },
     "task_label": "Monthly Solar Energy by Canadian City",
     "result_directory": {
@@ -8008,7 +8031,7 @@
   {
     "id": "sciencearcade",
     "title": "Science Arcade",
-    "description": "Try 28 guided science experiments. Explore quantum computers, black holes and everyday physics. Each picture comes with a hint and a question you can try.",
+    "description": "Try 28 guided science experiments. Find an exoplanet in real Kepler observations, build a quantum circuit or listen to two black holes spiral together.",
     "category": "field-kit",
     "tags": [
       "physics",
@@ -8077,7 +8100,10 @@
       "three-step experiments",
       "science quiz",
       "high school science",
-      "beginner physics"
+      "beginner physics",
+      "exoplanet transit",
+      "Kepler",
+      "light curves"
     ],
     "icon": "activity",
     "url": "/sciencearcade/",
@@ -8086,12 +8112,16 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Equations, audio and simulations run in your browser. Galaxy rotation uses a fixed copy of the 2016 SPARC measurements. Each experiment links to its sources and assumptions."
+      "detail": "Browser simulations with fixed observations from NASA’s Kepler mission, the NASA Exoplanet Archive and the 2016 SPARC galaxy study."
     },
     "sync_manifest": true,
     "task_label": "Play interactive physics and science experiments",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "kepler/",
+        "title": "Find a real exoplanet transit in Kepler observations"
+      },
       {
         "path": "clocks/",
         "title": "Start with two clocks and try time travel in three guided steps"
@@ -8174,7 +8204,7 @@
       }
     ],
     "readme": {
-      "note": "Each of the 28 experiments starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
+      "note": "Start with Find a real transit. Tap two neighbouring dips for TrES-2 to measure an orbit of about 2.47 days. Send the depth back to the model to see how much of the star a planet that size can hide. Each of the 28 experiments starts with one question and a hint about where to look. At the end, try the idea in a different situation. Either answer gives an explanation and you can change your mind. A short reading under the picture explains the result. Jump between any two steps to compare them. The third step explains what you saw. Select Try the controls yourself to open the full experiment. Start with the three-step guide on each picture. The big button changes the experiment and explains what to watch. Back lets you compare. Open the word guide for unfamiliar terms or hide the guide to use the full controls. Try Two clocks first. Try quantum tunnelling, fly near light speed or listen to two black holes spiral together. Fit a halo to real measurements from 175 galaxies. Switch on a listener in the BB84 photon exchange. Use Hold for comparison, change a setting, then Swap setups to see what moved. Comparisons last until you leave the page. Build a three-qubit circuit. Add a gate, replay each step and compare a hundred simulated measurements with the exact odds. Try correcting a bit flip, teleporting a state or stopping a quantum search at its first peak. Take the Canadian tour from BlackBerry and Stephen Hawking in Waterloo to the missing solar neutrinos in Sudbury. Try matching a black hole to the temperature of the microwave sky. Search by city, scientist or subject. Each challenge updates as you move the sliders. Drag directly on the lens, transit, black hole temperature or neutrino diagram. Use the small step buttons for precision, ask for a hint or reveal a working setup. Guess five gives you a daily round. Copy a setup to share your settings."
     }
   },
   {
@@ -8227,7 +8257,7 @@
   {
     "id": "airpair",
     "title": "Air Pair",
-    "description": "Compare measured air quality with models, explore worldwide pollutant forecasts and compare local station files.",
+    "description": "Compare air monitors with models, explore smoke calendars with satellite hotspots and wind, or check forecasts and local files.",
     "category": "places",
     "tags": [
       "air quality",
@@ -8238,7 +8268,12 @@
       "Langley",
       "Nova Scotia",
       "atmospheric science",
-      "science"
+      "science",
+      "smoke",
+      "wildfire",
+      "wind",
+      "NAPS",
+      "satellite hotspots"
     ],
     "icon": "activity",
     "url": "/airpair/",
@@ -8247,7 +8282,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Saved Canadian monitor/model pairs, opt-in worldwide CAMS forecasts and local hourly CSV comparisons. Model estimates remain distinct from observations.",
+      "detail": "Canadian monitors, NAPS particle records and Fire M3 hotspots, with ERA5 winds, worldwide CAMS forecasts and local CSV comparisons.",
       "cadence": "Daily",
       "probes": [
         {
@@ -8289,7 +8324,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare the saved Langley and Lake Major monitor readings with model estimates, then use the broader comparison to explore six pollutants at any two coordinates. Worldwide values are CAMS Global model forecasts. Alternatively, compare two hourly observation CSV files locally, retaining missing hours and calculating differences only where both values exist."
+      "note": "Try the smoke calendar at Lake Major. On May 29, 2023, satellites recorded 76 heat detections within 100 km. On May 30 there were none in that radius, yet the hourly PM2.5 reading reached 71 µg/m³. Switch days and compare the wind. Heat detections count pixels and passes, and a single wind estimate cannot trace smoke. Air comparisons also offers worldwide forecasts and private hourly CSV comparisons."
     },
     "task_label": "Air Quality Monitor and Model Comparison"
   },
@@ -8385,7 +8420,7 @@
   {
     "id": "chirproom",
     "title": "Chirp Room",
-    "description": "Hear two black hole mergers. Compare a LIGO recording with a simulation and see how researchers in Toronto helped scientists recognize the signal.",
+    "description": "Hear two black hole mergers. Test your ear against real detector noise and a simulation, then explore Canada’s role in the discovery.",
     "category": "field-kit",
     "tags": [
       "LIGO",
@@ -8399,7 +8434,9 @@
       "Virgo",
       "Canada",
       "University of Toronto",
-      "numerical relativity"
+      "numerical relativity",
+      "listening challenge",
+      "chirp quiz"
     ],
     "icon": "activity",
     "url": "/chirproom/",
@@ -8430,7 +8467,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Canada’s part in the discovery to overlay the published simulation on Hanford and inspect what remains after subtraction. Choose Hear the chirp and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try Match the waves to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area."
+      "note": "Try the listening challenge at 2×. Compare A and B before choosing the clip with the merger. In the last pair, identify the measured signal among two chirps. Open Canada’s part in the discovery to overlay the published simulation on Hanford and inspect what remains after subtraction. Choose Hear the chirp and press Play. Follow the bright curve on the pitch map. Select the three marked moments to read their strongest frequency bands, then compare an earlier slice or listen to Hanford and Livingston separately. Try Match the waves to see how timing changes the agreement between detectors. Then listen to GW170814 at Hanford, Livingston and Virgo. Compare the same moment across sites and see how Virgo narrowed the search area."
     },
     "task_label": "Gravitational Wave Signal Comparison"
   },
@@ -9209,7 +9246,10 @@
       "daily downloads",
       "city medians",
       "BigQuery",
-      "speed history"
+      "speed history",
+      "download time",
+      "Measure Bench",
+      "Slow Web"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/lastmilepercentile/",
@@ -9251,7 +9291,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Run the optional M-Lab test or enter a speed in Mbps. Choose a month, city and network. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests. The separate single-day chart normally covers Sunday and Wednesday downloads, collected two days later on Tuesdays and Fridays. Browsing the saved samples never triggers a Google query. Search a city, network name or AS number. Each bar represents at least 100 voluntary tests. Download filtered groups as CSV. New samples include the middle half of speeds and, where available, the typical shortest round trip to the test server."
+      "note": "Run the optional M-Lab test or enter a speed in Mbps. At 100 Mbps a 1 GB download takes 80 seconds. Try another size in Measure Bench or replay it against dial-up in Slow Web. Choose a month, city and network to compare with other tests. The orange line marks your speed alongside the published cutoffs. For example, P25 to P50 places your speed between the lower quarter and the median of the selected tests. The separate single-day chart normally covers Sunday and Wednesday downloads, collected two days later on Tuesdays and Fridays. Browsing the saved samples never triggers a Google query. Search a city, network name or AS number. Each bar represents at least 100 voluntary tests. Download filtered groups as CSV. New samples include the middle half of speeds and, where available, the typical shortest round trip to the test server."
     },
     "task_label": "Canadian Internet Speed Test and City Comparison",
     "brand_name": "Last-Mile Percentile",
@@ -11132,7 +11172,12 @@
       "GDP growth",
       "cost of living",
       "wage growth",
-      "vintages"
+      "vintages",
+      "GDP vintages",
+      "real-time data",
+      "historical GDP vintages",
+      "GDP revisions",
+      "2015"
     ],
     "icon": "receipt-text",
     "url": "/releasereceipt/",
@@ -11141,7 +11186,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Archived GDP bulletins, StatCan vector observations and the official release calendar separate publication, reference and capture dates.",
+      "detail": "Statistics Canada GDP releases since March 2015, vector observations and the release calendar separate publication, reference and capture dates.",
       "cadence": "Twice weekly",
       "probes": [
         {
@@ -11177,7 +11222,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try January 2026 in goods-producing industries. Statistics Canada initially reported growth, raised its estimate and then reported a decline for that same month. Select a dot to open its bulletin. Filter the comparison to find other reversals or months that returned to the original figure. The pay and prices chart compares annual changes in weekly earnings and CPI across Canada. Follow the underlying series by RSS or check a public vector on your device. Choose a cutoff date to replay GDP releases and rankings. CPI and earnings use the date each version was first saved here."
+      "note": "Try January 2026 in goods-producing industries. Statistics Canada initially reported growth, raised its estimate and then reported a decline for that same month. Select a dot to open its bulletin. Filter the comparison to find other reversals or months that returned to the original figure. The pay and prices chart compares annual changes in weekly earnings and CPI across Canada. Follow the underlying series by RSS or check a public vector on your device. Choose a cutoff date to replay GDP releases and rankings. CPI and earnings use the date each version was first saved here. Explore releases back to March 2015. Try April 2020, then open a calculation to see how the growth rate follows from the two GDP levels in that release."
     },
     "task_label": "Statistics Canada Releases and Series Watchlist"
   },
@@ -11418,7 +11463,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Compare Halifax and Langley bus predictions with sightings, follow live Finnish trains and explore transit networks worldwide.",
+    "description": "Compare Halifax and Langley bus predictions with sightings, calculate extra waiting after a missed connection, follow Finnish trains and explore transit networks.",
     "category": "places",
     "tags": [
       "transit",
@@ -11451,7 +11496,9 @@
       "trains",
       "Fintraffic",
       "Helsinki",
-      "Digitraffic"
+      "Digitraffic",
+      "missed connection",
+      "transfer wait"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -11492,7 +11539,7 @@
       ]
     },
     "readme": {
-      "note": "Open a recent trip to see saved service alerts beside the vehicle sighting. Langley comparison downloads include the TransLink notice. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. Try Route monitor, choose Montréal and enter 55. Compare scheduled trips across seven days and check the saved stop predictions. Select London to search street names in service notices. Explore the World map by place or choose two towns in England timetables. One published file may cover several routes, so check the source for a direct connection. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit. Open Finland trains, choose Tampere and follow a train through its route. Change the timing window to see how many recorded arrivals fall inside it. The striped bars show estimates."
+      "note": "Open a recent trip to see saved service alerts beside the vehicle sighting. Langley comparison downloads include the TransLink notice. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. Try Route monitor, choose Montréal and enter 55. Compare scheduled trips across seven days and check the saved stop predictions. Select London to search street names in service notices. Explore the World map by place or choose two towns in England timetables. One published file may cover several routes, so check the source for a direct connection. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit. Open Finland trains, choose Tampere and follow a train through its route. Change the timing window to see how many recorded arrivals fall inside it. The striped bars show estimates. In Missed connection, try Late arrival. A four-minute delay takes the wait from two to thirteen minutes. The bus you catch leaves fifteen minutes later. Replace the example with your own times or start with a vehicle sighting."
     },
     "sync_manifest": true,
     "task_label": "Compare Bus Predictions, Sightings and Service Alerts in Halifax or Langley",
@@ -11666,7 +11713,7 @@
   {
     "id": "govtrackercensus",
     "title": "Gov Tracker Census",
-    "description": "Compare Adobe, Google, other domains and cookies on federal, provincial, territorial and municipal homepages. Inspect saved requests and compare visits over time.",
+    "description": "Compare homepage requests and cookies across Canadian governments. Check how real phone loading times changed alongside them.",
     "category": "security",
     "tags": [
       "govtrackercensus",
@@ -11686,7 +11733,11 @@
       "Halifax",
       "Langley",
       "Toronto",
-      "Vancouver"
+      "Vancouver",
+      "CrUX",
+      "visitor performance",
+      "phone loading times",
+      "Core Web Vitals"
     ],
     "icon": "history",
     "url": "/govtrackercensus/",
@@ -11695,7 +11746,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly passive visits to selected federal institutions, the main government portal in every province and territory, and selected municipalities. Blocked or failed visits stay visible.",
+      "detail": "Weekly government homepage visits and GovGrade’s 28-day Chrome phone loading times. Blocked visits stay visible.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -11718,12 +11769,16 @@
       ]
     },
     "readme": {
-      "note": "Search the expanded sample by institution, service or cookie. Choose Municipal for city and regional homepages including Halifax, Vancouver and the Township of Langley. Provincial and Territorial include each main government portal. A blocked visit stays visible. Open Compare dates to follow Google Analytics, Adobe, a domain or a cookie across saved visits. Check how many homepages were available both times. Choose an institution to compare what appeared on each date, or open a chart cell for the recorded requests. A request alone cannot establish tracking."
+      "note": "Search the expanded sample by institution, service or cookie. Choose Municipal for city and regional homepages including Halifax, Vancouver and the Township of Langley. Provincial and Territorial include each main government portal. A blocked visit stays visible. Open Compare dates to follow Google Analytics, Adobe, a domain or a cookie across saved visits. Check how many homepages were available both times. Choose an institution to compare what appeared on each date, or open a chart cell for the recorded requests. A request alone cannot establish tracking. Try Visitor performance and select Information Commissioner. Compare third-party domains on two visits, then check how many days the phone reporting windows share. The phone times cover the full site."
     },
     "sync_manifest": true,
     "task_label": "Compare Federal, Provincial, Territorial and Municipal Website Requests",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "performance/",
+        "title": "Compare tracking changes with Chrome phone loading times"
+      },
       {
         "path": "history/",
         "title": "Compare government homepage requests across two checks"
@@ -11733,7 +11788,7 @@
   {
     "id": "contractpatterns",
     "title": "Contract Patterns",
-    "description": "Follow awards, amendments and repeated vendor relationships. Find patterns worth checking against the original disclosures.",
+    "description": "Trace federal contract growth from award to amendments. Compare increases, reductions and repeated awards to a vendor.",
     "category": "disclosures",
     "tags": [
       "contractpatterns",
@@ -11747,7 +11802,9 @@
       "contract comments",
       "contractgrowth",
       "amendments",
-      "revisions"
+      "revisions",
+      "procurement",
+      "contract growth"
     ],
     "icon": "history",
     "url": "/contractpatterns/",
@@ -11780,7 +11837,7 @@
       ]
     },
     "readme": {
-      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies."
+      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Contract Awards and Amendments"
@@ -17927,7 +17984,9 @@
       "Wolfram Alpha",
       "download deadline",
       "Wi-Fi wavelength",
-      "dial-up"
+      "dial-up",
+      "measured speed",
+      "Last-Mile Percentile"
     ],
     "icon": "percent",
     "url": "/measurebench/",
@@ -17939,7 +17998,7 @@
       "detail": "Calculate locally or request a live Wolfram|Alpha answer. Each external answer links to its calculation and stays off the server cache."
     },
     "readme": {
-      "note": "Race a download against a deadline. Choose one of twelve editable questions and compare two live answers. Each answer links to its calculation on Wolfram|Alpha. Try `100 GB at 100 Mbps`: the ideal transfer takes 2 hours, 13 minutes and 20 seconds. Lower the useful-throughput percentage to model overhead. GB and GiB differ; B means bytes and b means bits. Energy estimates include only the energy charge, not fixed fees or taxes."
+      "note": "Bring a speed from Last-Mile Percentile and race a file against a deadline. At 100 Mbps, a 1 GB file takes 80 seconds and misses a one-minute deadline by 20 seconds. Change the useful speed to model a slowdown. Compare two live answers with links to Wolfram|Alpha. B means bytes and b means bits."
     },
     "sync_manifest": true,
     "task_label": "Download Time, Storage and Unit Calculator",
@@ -19269,7 +19328,10 @@
       "pixel art",
       "Chebucto Community Net",
       "busy signal",
-      "modem pool"
+      "modem pool",
+      "measured speed",
+      "download simulation",
+      "Last-Mile Percentile"
     ],
     "icon": "activity",
     "url": "/slowweb/",
@@ -19308,7 +19370,7 @@
     "task_label": "Simulate dial-up speeds and find websites that work without JavaScript",
     "sync_manifest": true,
     "readme": {
-      "note": "Try What fits in ten minutes? A 4 MB photo comes close at 53.2 kb/s. Change the time, choose another size or send your example to the simulated modem. Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
+      "note": "Bring a rate from Last-Mile Percentile and replay a transfer against dial-up. At 100 Mbps, a 1 GB file takes 80 seconds. Try the same file on a 56K modem, or change its size and the time available. Run a 72-line Halifax modem pool, take caller 73 and try adding a sponsored line. Connect a simulated 56K modem and watch the northern lights arrive in strips. Shuffle through illustrated postcards from every province and territory. Race the same bytes over DSL and fibre, try your own speed or turn on the modem tones. The dated receipts below show which tasks worked with JavaScript off."
     },
     "use_cases": [
       {

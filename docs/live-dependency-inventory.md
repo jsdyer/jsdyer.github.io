@@ -25,7 +25,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | --- | --- | --- | --- |
 | abuse-kit | - | DNS, RDAP, RIPEstat | Optional enrichment |
 | accessreceipt | - | - | Saved results and local imports |
-| airpair | - | Open-Meteo | Optional air quality |
+| airpair | - | Open-Meteo | Air quality and optional ERA5 wind at a public monitor, alongside saved NAPS and Fire M3 records |
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
 | arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. |
@@ -128,7 +128,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
 | streamatlas | - | Radio Browser | Station search |
-| sunledger | - | SunriseSunset.io, Weather Archive | Daylight curves from city coordinates, saved NASA solar profiles and rooftop estimates from the PVGIS reference period |
+| sunledger | - | SunriseSunset.io, Weather Archive | Daylight curves from city coordinates, saved NASA solar profiles and nine PVGIS tilt and direction estimates per location |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Bundled utility data |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
@@ -137,7 +137,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
 | transitreceipt | - | Fintraffic Digitraffic railway API | Finnish stations, train calls, actual and estimated timings requested by the visitor. Canadian receipts and route samples use saved data. |
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
-| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station and city comparisons, saved ERA5 grids, UK observations, town precipitation forecasts, model schedules and Europe maps |
+| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Canadian climate normals, station and city comparisons, saved ERA5 grids, UK observations, town precipitation forecasts, model schedules and Europe maps |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
 | welllayers | - | Ontario well records | Well logs |
 | wikitrails | - | Wikipedia | Article search |
