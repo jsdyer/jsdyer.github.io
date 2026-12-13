@@ -1,72 +1,72 @@
 {
-  "checked": "2026-12-13T21:36:32Z",
+  "checked": "2026-12-13T22:59:26Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-13T21:36:32Z",
+      "ok": "2026-12-13T22:59:26Z",
       "failed": false
     }
   },
@@ -1344,32 +1344,6 @@
       "publisher": "NOAA Aviation Weather Center",
       "weight": 2,
       "first": "2026-12-07T03:31:57Z"
-    },
-    {
-      "id": "item-220aaf963ccbb0ec87",
-      "tool": "dockdiary",
-      "when": "2026-12-06T21:48:39Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · St-Urbain / du Mont-Royal went from 0 to 16 available bikes",
-      "detail": "Dec 06 at 15:34 EST · 0 bikes, 20 return spaces. Dec 06 at 16:48 EST · 16 bikes, 4 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=92719db220e8a1f8312607e95de9ebdc#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-06T15:34:45Z"
-    },
-    {
-      "id": "item-7f535c3800bd3c9b88",
-      "tool": "dockdiary",
-      "when": "2026-12-06T21:48:24Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Front St W / Yonge St (Hockey Hall of Fame) went from 0 to 19 available return spaces",
-      "detail": "Dec 06 at 15:38 EST · 46 bikes, 0 return spaces. Dec 06 at 16:48 EST · 27 bikes, 19 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=e99bed859a8958b67c57848ecbf63b31#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-06T20:39:59Z"
     },
     {
       "id": "item-0d72336f06d64174c0",
