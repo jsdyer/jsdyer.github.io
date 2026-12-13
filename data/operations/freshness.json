@@ -4048,6 +4048,15 @@
         "precision": "timestamp",
         "label": "Quebec hourly demand archive checked",
         "max_age_seconds": 3888000
+      },
+      {
+        "url": "https://coolcode.ca/gridpulse/generation-mix/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Canadian, Spanish and Brazilian power mix checked",
+        "max_age_seconds": 4147200
       }
     ],
     "collection_steps": [
@@ -4056,7 +4065,8 @@
       "Refresh federal monthly electricity balances",
       "Refresh Ontario hourly demand",
       "Refresh New Brunswick hourly demand and flows",
-      "Refresh Quebec hourly demand archive"
+      "Refresh Quebec hourly demand archive",
+      "Refresh Canadian, Spanish and Brazilian generation mix"
     ]
   },
   "jsdyer/gridpulse/refresh-ns.yml": {
@@ -4111,10 +4121,20 @@
         "precision": "timestamp",
         "label": "Media Cloud story totals and weekly sample checked",
         "max_age_seconds": 864000
+      },
+      {
+        "url": "https://coolcode.ca/headlinevault/world/editions.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "GDELT weekly world news sample checked",
+        "max_age_seconds": 864000
       }
     ],
     "collection_steps": [
-      "Collect public source tables"
+      "Collect public source tables",
+      "Collect a complete GDELT sample"
     ]
   },
   "jsdyer/headlinevault/refresh-feature.yml": {
@@ -4721,7 +4741,8 @@
   },
   "jsdyer/bidwindow/pages.yml": {
     "collection_steps": [
-      "Refresh CanadaBuys open notices"
+      "Refresh CanadaBuys open notices",
+      "Refresh Canada and Chile comparison when due"
     ],
     "freshness": [
       {
@@ -4732,6 +4753,15 @@
         "precision": "timestamp",
         "label": "CanadaBuys open notices retrieved",
         "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/bidwindow/sources/chile.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "ChileCompra and CanadaBuys comparison checked",
+        "max_age_seconds": 950400
       }
     ]
   },
