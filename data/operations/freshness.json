@@ -4752,7 +4752,8 @@
   "jsdyer/bidwindow/pages.yml": {
     "collection_steps": [
       "Refresh CanadaBuys open notices",
-      "Refresh Canada and Chile comparison when due"
+      "Refresh Canada and Chile comparison when due",
+      "Refresh Nigerian bidding windows when due"
     ],
     "freshness": [
       {
@@ -4771,6 +4772,15 @@
         ],
         "precision": "timestamp",
         "label": "ChileCompra and CanadaBuys comparison checked",
+        "max_age_seconds": 950400
+      },
+      {
+        "url": "https://coolcode.ca/bidwindow/sources/nigeria.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Nigeria and CanadaBuys bidding windows checked",
         "max_age_seconds": 950400
       }
     ]

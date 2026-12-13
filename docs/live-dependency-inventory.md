@@ -131,6 +131,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
+| transitreceipt | - | Fintraffic Digitraffic railway API | Finnish stations, train calls, actual and estimated timings requested by the visitor. Canadian receipts and route samples use saved data. |
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
 | weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Station and city comparisons, saved ERA5 grids, UK observations, town precipitation forecasts, model schedules and Europe maps |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
