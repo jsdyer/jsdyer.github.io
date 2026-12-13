@@ -5177,6 +5177,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/springclock",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/stampshelf",
     "branch": "main",
     "workflows": [],
@@ -5808,6 +5814,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/watershedjourney",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/weatherarchive",

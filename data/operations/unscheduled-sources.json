@@ -141,7 +141,7 @@
   },
   "nightfinder": {
     "status": "live",
-    "reason": "The browser calculates positions. Visitors can request the current Open-Meteo forecast."
+    "reason": "Local calculations use a fixed ISS example. Optional orbit snapshots come from Satellite Pass, monitored there. Visitors can also request Open-Meteo forecasts."
   },
   "obsiledger": {
     "status": "curated",
@@ -203,6 +203,10 @@
     "status": "live",
     "reason": "TVmaze, Wikidata and optional TMDb queries run on demand. The selected films are entry points."
   },
+  "springclock": {
+    "status": "edition",
+    "reason": "Archived PlantWatch, FrogWatch and IceWatch editions closed August 31, 2026. Seasonal comparisons use saved records."
+  },
   "stampshelf": {
     "status": "curated",
     "reason": "A dated historical advertisement. Recheck transcription when adding another edition."
@@ -226,6 +230,10 @@
   "translationdesk": {
     "status": "live",
     "reason": "Translation uses an on-device model or the server selected by the visitor."
+  },
+  "watershedjourney": {
+    "status": "edition",
+    "reason": "BC Freshwater Atlas and Canadian Hydrospatial Network editions are fixed for connected stream comparisons."
   },
   "webhistory": {
     "status": "edition",

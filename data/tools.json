@@ -4082,7 +4082,10 @@
       "fish species",
       "Yukon",
       "Prince Edward Island",
-      "Northwest Territories"
+      "Northwest Territories",
+      "Yorkson Creek",
+      "downstream",
+      "Watershed Journey"
     ],
     "icon": "map",
     "url": "/hiddenwater/",
@@ -4715,7 +4718,7 @@
   {
     "id": "nightfinder",
     "title": "Nightfinder",
-    "description": "Follow a target through the night, compare 14 nights of Moon-down darkness and plan a photo session around your local horizon.",
+    "description": "Follow a target through the night, compare Moon-down darkness and frame a satellite pass with your camera and local horizon.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -4736,7 +4739,10 @@
       "Halifax",
       "Sky Geometry",
       "altitude",
-      "azimuth"
+      "azimuth",
+      "ISS",
+      "satellite trails",
+      "photography"
     ],
     "icon": "telescope",
     "url": "/nightfinder/",
@@ -4745,10 +4751,10 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Sun, Moon and target positions are calculated locally. Optional cloud forecasts come from Open-Meteo only when requested."
+      "detail": "Local calculations use Astronomy Engine and optional Satellite Pass orbit snapshots. Cloud requests send coordinates to Open-Meteo only when requested."
     },
     "readme": {
-      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. Explain the Light — A light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station?"
+      "note": "Pick a town and open the altitude chart. Jump to a target’s highest sample, compare 14 nights of Moon-down darkness or apply your balcony horizon. Open a fixed target in Sky Geometry to inspect its telescope coordinates and angles. Optional cloud forecasts send the selected coordinates to Open-Meteo. Explain the Light — A light crossed southern Ontario in about 16 seconds on November 19, 2022. From London it started high in the west and ended low in the east. Could it have been the space station? In Photograph a satellite, change the Langley ISS lens from 35 to 300 mm and watch the trail run out of frame. Choose Find passes for my plan to apply your location, date, lens and horizon."
     },
     "sync_manifest": true,
     "task_label": "Stargazing and Night Photography Planner",
@@ -5968,7 +5974,7 @@
   {
     "id": "welllayers",
     "title": "Well Layers",
-    "description": "Compare sampled BC, Nova Scotia and Ontario well layers at the same depth, inspect drilling history and look up another Ontario well.",
+    "description": "Explore the B.C. well map, look up Ontario and B.C. well tags and compare drilling logs with Nova Scotia at the same depth.",
     "category": "places",
     "tags": [
       "geology",
@@ -5978,7 +5984,11 @@
       "depth",
       "groundwater",
       "Ontario",
-      "well records"
+      "well records",
+      "driller",
+      "GWELLS",
+      "well map",
+      "BC"
     ],
     "icon": "layers",
     "url": "/welllayers/",
@@ -5987,7 +5997,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "BC GWELLS, the 2020 Nova Scotia archive and Ontario well-map records; selected historical logs, explicit units and source dates.",
+      "detail": "BC GWELLS, the Nova Scotia 2020 archive and Ontario well records. The B.C. tag map is a dated snapshot.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -6025,7 +6035,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey. At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log."
+      "note": "Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey. At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log. On the B.C. well map, choose a community or enter coordinates. Select a nearby tag and choose which column to replace. Move the slider to compare three wells from their own ground surfaces. A mapped tag can have no usable drilling intervals."
     },
     "task_label": "BC, Nova Scotia and Ontario Well Logs",
     "result_directory": {
@@ -6040,7 +6050,7 @@
   {
     "id": "campcalendar",
     "title": "Camp Calendar",
-    "description": "Find Parks Canada reservation opening dates by campground, or compare how early tent and RV campers booked Nova Scotia provincial parks.",
+    "description": "Find Parks Canada booking dates and compare Nova Scotia campsite bookings by park, equipment and long weekend.",
     "category": "places",
     "tags": [
       "Nova Scotia",
@@ -6051,7 +6061,10 @@
       "RV",
       "Parks Canada",
       "booking dates",
-      "national parks"
+      "national parks",
+      "long weekends",
+      "Labour Day",
+      "Natal Day"
     ],
     "icon": "map",
     "url": "/campcalendar/",
@@ -6095,7 +6108,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit."
+      "note": "Find Parks Canada reservation opening dates across all ten provinces, Yukon and the Northwest Territories. Filter by campground or activity, then save an all-day note with the published time. The separate historical comparison covers Nova Scotia provincial parks. Use the booking season mosaic in any park guide to see which arrival months were busiest and how far ahead campers booked. Select a month for its exact split, filter to RVs on Friday or Saturday, or give all months equal width to inspect the quieter ones. The percentile range covers the middle half of successful bookings. The Nova Scotia BurnSafe map and provincial park rules are linked beside the trip planner for checks on the day of the visit. Choose Long weekends for a year-by-year comparison. At Rissers Beach in 2024, the median booking lead for Labour Day weekend was 52 days, against 12 days on the two neighbouring weekends combined."
     },
     "task_label": "Parks Canada Booking Dates and Nova Scotia Campsite History",
     "result_directory": {
@@ -6114,13 +6127,17 @@
       {
         "path": "booking-dates/",
         "title": "When do Parks Canada reservations open?"
+      },
+      {
+        "path": "weekends/",
+        "title": "Compare Nova Scotia holiday bookings with nearby weekends"
       }
     ]
   },
   {
     "id": "snowcourses",
     "title": "Snow Courses",
-    "description": "Follow a winter at a B.C. snow station and compare snow depth or water equivalent with earlier seasons.",
+    "description": "Compare B.C. snowpack with earlier winters, Swiss snow depths or the rise of the Fraser River at Hope.",
     "category": "places",
     "tags": [
       "snow",
@@ -6131,7 +6148,11 @@
       "winter",
       "Swiss Alps",
       "SLF",
-      "snow depth"
+      "snow depth",
+      "snowmelt",
+      "river flow",
+      "Hope",
+      "ECCC"
     ],
     "icon": "layers",
     "url": "/snowcourses/",
@@ -6140,7 +6161,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "B.C. publishes snow surveys and automated readings. SLF provides manual snow depths in Switzerland.",
+      "detail": "B.C. snow stations, historical ECCC river discharge and Swiss SLF snow depths.",
       "cadence": "Daily",
       "probes": [
         {
@@ -6170,7 +6191,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link. In B.C. & the Swiss Alps, choose a B.C. course and find the Swiss plot with the smallest average depth difference across shared visit dates."
+      "note": "Try Grouse Mountain’s April survey, then select Barkerville under Automated station to compare the same date across earlier winters. Follow the full October–September season against earlier same-period medians, inspect sample sizes and share the station, measurement, date and year in one link. In B.C. & the Swiss Alps, choose a B.C. course and find the Swiss plot with the smallest average depth difference across shared visit dates. In Snow to river, compare Barkerville in 2023 and 2012. Jump to the largest spring flow at Hope and slide back to see how much water was still in the snow. Each year shows its number of days with both observations."
     },
     "task_label": "BC Snow Depth and Water Equivalent History",
     "result_directory": {
@@ -7509,7 +7530,7 @@
   {
     "id": "postmarkplaces",
     "title": "Postmark Places",
-    "description": "Search Canada’s 1874 post-office directory by place or postmaster, and compare dated local histories to an old postmark.",
+    "description": "Search the 1874 postal directory, match an old postmark or trace a BC postal name alongside a geographical naming decision.",
     "category": "places",
     "tags": [
       "Langley",
@@ -7528,7 +7549,9 @@
       "British Columbia",
       "postmarks",
       "Osprey Lake",
-      "Bede"
+      "Bede",
+      "BC Geographical Names",
+      "historic communities"
     ],
     "icon": "map",
     "url": "/postmarkplaces/",
@@ -7559,7 +7582,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911."
+      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -7830,7 +7853,7 @@
   {
     "id": "fossilneighbours",
     "title": "Fossil Neighbours",
-    "description": "Find T. rex, a woolly mammoth or a sabre-toothed cat in Canadian fossil collections. See what else turned up together, compare rock ages or search near a town.",
+    "description": "Explore Canadian dinosaur and mammoth finds, search near a town or match fossils to the age of rocks around the world.",
     "category": "places",
     "tags": [
       "paleontology",
@@ -7854,7 +7877,8 @@
       "giant beaver",
       "Macrostrat",
       "rock maps",
-      "geological ages"
+      "geological ages",
+      "Geological time machine"
     ],
     "icon": "layers",
     "url": "/fossilneighbours/",
@@ -7863,7 +7887,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Monthly Canadian PBDB collections and fossil records. Compare collection ages with live Macrostrat rock maps at a Canadian collection and a second point worldwide.",
+      "detail": "Canadian Paleobiology Database collections and Macrostrat geological maps, with saved examples and optional live point lookups.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7900,7 +7924,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks. Open Compare rock maps to check whether the mapped rock matches a fossil collection’s age and compare it with another point worldwide."
+      "note": "Start at Scotty’s T. rex site in Saskatchewan and follow Triceratops to other Canadian collections. In Yukon, look for the woolly mammoth, mastodon and giant beaver in one Old Crow River collection. Pick a town to search nearby finds or compare the ages of the Joggins and Haslam rocks. Open Compare rock maps to check whether the mapped rock matches a fossil collection’s age and compare it with another point worldwide. In Geological time machine, choose Drumheller and the Horseshoe Canyon Formation. Search for Albertosaurus or move the slider through the age of the layer. Switch to a rock unit in another country to see which Canadian finds overlap its age."
     },
     "task_label": "Explore Canadian Fossils by Place, Animal and Age",
     "result_directory": {
@@ -11975,7 +11999,7 @@
   {
     "id": "contractpatterns",
     "title": "Contract Patterns",
-    "description": "Trace Canadian contract growth and rank suppliers by buyer. Follow U.S. prime contracts to reported Canadian subcontractors.",
+    "description": "Trace federal contracts, compare supplier names with lobbying records and follow Canadian recipients of U.S. subcontracts.",
     "category": "disclosures",
     "tags": [
       "contractpatterns",
@@ -11994,7 +12018,9 @@
       "contract growth",
       "subcontracts",
       "recipients",
-      "USAspending"
+      "USAspending",
+      "lobbying",
+      "communications"
     ],
     "icon": "history",
     "url": "/contractpatterns/",
@@ -12003,7 +12029,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Rolling Canadian federal disclosures and a separate sample of U.S. subcontracts to Canadian recipients.",
+      "detail": "Federal contract disclosures, Canadian in-house communication reports from Lobby Trail and a separate U.S. subcontract sample.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -12027,7 +12053,7 @@
       ]
     },
     "readme": {
-      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats. Open Who gets the contracts? to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients."
+      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats. Open Who gets the contracts? to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients. Open Lobbying records and search for a company or university. Pick a shared name and select a month to inspect separate procurement and in-house communication records. Follow any reference back to the government registers."
     },
     "sync_manifest": true,
     "task_label": "Canadian Federal Contract Awards and Amendments",
@@ -12035,6 +12061,10 @@
       {
         "path": "recipients/",
         "title": "Trace government contracts and reported subcontracts to Canadian recipients"
+      },
+      {
+        "path": "lobbying/",
+        "title": "Find names in both federal contracts and lobbying records"
       }
     ]
   },
@@ -13950,7 +13980,7 @@
   {
     "id": "marinenames",
     "title": "Marine Names",
-    "description": "Compare an octopus with a clam, discover which whales are dolphins and trace older names in the World Register of Marine Species.",
+    "description": "Find species recorded on both coasts, follow marine names through time and compare relatives in the World Register of Marine Species.",
     "category": "places",
     "tags": [
       "marine",
@@ -13970,7 +14000,10 @@
       "OBIS",
       "harbour seal",
       "coastal records",
-      "marine surveys"
+      "marine surveys",
+      "species checklist",
+      "Vancouver",
+      "Halifax"
     ],
     "icon": "map",
     "url": "/marinenames/",
@@ -13979,7 +14012,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Compare saved WoRMS names, search the live register or explore yearly OBIS records for two coasts. Worldwide place search uses Open-Meteo.",
+      "detail": "Saved and live WoRMS names and OBIS species lists. Compare two coastal areas, filter by date or follow a species by year. Open-Meteo finds places.",
       "probes": [
         {
           "url": "https://coolcode.ca/marinenames/data/index.json",
@@ -14005,7 +14038,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick two familiar marine names or try Surprise me. The diagram finds the most specific group that appears in both saved classifications. Try the two Dungeness crab names to see how an older name leads to the same accepted species. Copy a link to your pair, open either record or search the full register by scientific name or AphiaID. Choose Compare coasts to see when observers recorded harbour seals near Vancouver and Glasgow. Search for another town or open a different species from the register. Counts reflect survey effort and may be incomplete."
+      "note": "Pick two familiar marine names or try Surprise me. The diagram finds the most specific group that appears in both saved classifications. Try the two Dungeness crab names to see how an older name leads to the same accepted species. Copy a link to your pair, open either record or search the full register by scientific name or AphiaID. Choose Compare coasts to see when observers recorded harbour seals near Vancouver and Glasgow. Search for another town or open a different species from the register. Counts reflect survey effort and may be incomplete. In What lives here? choose Mammals to see shared Vancouver and Halifax species. Try Bivalves, then use By year to explore when a species was recorded. Change either place and the dates for your own live search."
     },
     "task_label": "Compare Marine Species and Their Family Trees"
   },
@@ -14706,7 +14739,7 @@
   {
     "id": "buoybench",
     "title": "Buoy Bench",
-    "description": "Compare Canadian buoy observations and retained marine forecasts across time.",
+    "description": "Compare Canadian buoy observations with marine outlooks and see how close 6, 12 and 24 hour wave predictions came to measured heights.",
     "category": "places",
     "tags": [
       "buoys",
@@ -14715,7 +14748,9 @@
       "forecasts",
       "Canada",
       "British Columbia",
-      "Nova Scotia"
+      "Nova Scotia",
+      "wave model accuracy",
+      "ECMWF WAM"
     ],
     "icon": "map",
     "url": "/buoybench/",
@@ -14724,7 +14759,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "ECCC buoy observations and marine forecast editions, retained with separate observation, issue and capture times.",
+      "detail": "ECCC buoy observations and area outlooks, with ECMWF WAM point forecasts via Open-Meteo. Model run times and collection dates are distinct.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -14747,7 +14782,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a buoy, comparison buoy and dated capture. Wind is shown in knots, significant wave height in metres, and water temperature in °C; each plotted point is a source observation. Select a retained forecast edition to read what ECCC issued and inspect the later observations. Forecasts describe areas while buoys measure points, so this is a manual comparison rather than an accuracy score. First-run forecasts correctly show that later observations are still awaited. Save a receipt JSON to keep the record outside this tab."
+      "note": "Choose a buoy, comparison buoy and dated capture. Wind is shown in knots, significant wave height in metres, and water temperature in °C; each plotted point is a source observation. Select a retained forecast edition to read what ECCC issued and inspect the later observations. Forecasts describe areas while buoys measure points, so this is a manual comparison rather than an accuracy score. First-run forecasts correctly show that later observations are still awaited. Save a receipt JSON to keep the record outside this tab. Open Wave accuracy. Pick La Have Bank and choose a forecast lead. Slide through the paired heights or find the largest miss. Compare 6 and 24 hours from initialization. This view uses individual ECMWF WAM model runs, separate from the ECCC area text."
     },
     "task_label": "Canadian Marine Buoy and Forecast Comparison"
   },
@@ -23052,7 +23087,7 @@
   {
     "id": "ballothistory",
     "title": "Ballot History",
-    "description": "Find federal, British Columbia and Ontario election results by riding, including candidate votes, winning margins and turnout where reported.",
+    "description": "Search Canadian election results and compare estimated 2021 party votes with 2025 counts on the same 343 federal riding boundaries.",
     "category": "explorers",
     "icon": "landmark",
     "tags": [
@@ -23061,7 +23096,10 @@
       "ridings",
       "votes",
       "turnout",
-      "British-Columbia"
+      "British-Columbia",
+      "Ontario",
+      "redistribution",
+      "transposition"
     ],
     "url": "/ballothistory/",
     "source": "https://github.com/jsdyer/ballothistory",
@@ -23104,11 +23142,15 @@
       {
         "path": "results/ottawa-ontario-election-results-2025/",
         "title": "Ottawa riding results in the 2025 Ontario election"
+      },
+      {
+        "path": "boundaries/",
+        "title": "Compare 2021 estimates with 2025 results on the same riding boundaries"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election."
+      "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election. Open Same boundaries and search Langley. Compare estimated 2021 party shares with the 2025 count inside each new district. Filter to places where different parties came first."
     }
   },
   {
@@ -24441,7 +24483,7 @@
   {
     "id": "beachsheet",
     "title": "Beach Sheet",
-    "description": "Compare E. coli histories at two Ottawa or Metro Vancouver sites, explore individual Toronto and Halifax beach samples and find current local notices.",
+    "description": "Compare beach bacteria records in Toronto, Halifax, Ottawa and Metro Vancouver. Explore what changed after rain in Toronto and Halifax.",
     "category": "places",
     "tags": [
       "beach water quality",
@@ -24461,7 +24503,9 @@
       "Surrey",
       "Petrie Island",
       "False Creek",
-      "Metro Vancouver"
+      "Metro Vancouver",
+      "rain",
+      "precipitation"
     ],
     "icon": "map-pin",
     "url": "/beachsheet/",
@@ -24470,7 +24514,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Weekly checks cover Toronto and Halifax station samples, Ottawa sampling-day means and Metro Vancouver rolling 30-day means. New Brunswick and Manitoba examples are dated excerpts.",
+      "detail": "Weekly municipal beach checks and ECCC daily precipitation for Toronto and Halifax. Ottawa uses sampling-day means and Metro Vancouver uses 30-day means.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -24578,11 +24622,15 @@
       {
         "path": "results/kitsilano-beach-water-quality/",
         "title": "Kitsilano Beach 30-day E. coli history"
+      },
+      {
+        "path": "rain/",
+        "title": "Compare beach bacteria after wet and dry spells"
       }
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Petrie East Bay and Petrie River in Ottawa, or try the east and west sides of White Rock. Pick a point, find the largest difference on a shared date and open the original beach histories. Ottawa combines samples from one day. Metro Vancouver combines 30 days. Toronto and Halifax show individual stations instead. Check current local notices and signs before swimming."
+      "note": "Compare Petrie East Bay and Petrie River in Ottawa, or try the east and west sides of White Rock. Pick a point, find the largest difference on a shared date and open the original beach histories. Ottawa combines samples from one day. Metro Vancouver combines 30 days. Toronto and Halifax show individual stations instead. Check current local notices and signs before swimming. Open After the rain and choose Sunnyside Beach. Compare one and three preceding days at the same wet threshold. Inspect an unusual dot, then open its date for the original samples. A regional weather station may miss local rain."
     },
     "task_label": "Read Beach Water Samples and Find Local Swimming Notices"
   },
@@ -27385,7 +27433,14 @@
       "Norway",
       "Estonian sales",
       "Faroe Islands",
-      "Pacific fisheries"
+      "Pacific fisheries",
+      "spring dates",
+      "snowpack",
+      "camping weekends",
+      "beach samples",
+      "B.C. wells",
+      "riding boundaries",
+      "wave height"
     ],
     "icon": "database",
     "url": "/datadrawer/",
@@ -27423,7 +27478,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "In Canada & the world, compare snow crab landings with Greenland, daily oil production in Newfoundland and Labrador with Norway, or sales to Canada and the U.S. in Estonian filings. Switch series, inspect shared dates and download the figures. Open Canada & the world to compare inflation in Vancouver, Halifax or any province with Canada or Hong Kong. Choose Banknotes to see when $100 bills passed half the value of Canadian notes. City spending compares employee costs in Canadian cities and South African metros over shared fiscal years. Compare rice inflation by household income or switch to mining to see how copper, cobalt and gold production changed in Canada and DR Congo. Malaysia cars shows fuel shares and counts. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households. You can also spot months when Peru and Canada set the same policy rate, or look for a birth season in Canada, Ontario, Hong Kong, five Nordic countries, Estonia and the Netherlands. South Korea records the filing month for birth registrations. Choose the year or date range, inspect a month and share your selection. Open Compare places to explore 25 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
+      "note": "Open New charts and pick Spring to see whether frogs called before the ice disappeared. Compare peak snowpack with peak Fraser River flow, then check how far ahead campers reserved long weekends in Nova Scotia. In Canada & the world, compare snow crab landings with Greenland, daily oil production in Newfoundland and Labrador with Norway, or sales to Canada and the U.S. in Estonian filings. Switch series, inspect shared dates and download the figures. Open Canada & the world to compare inflation in Vancouver, Halifax or any province with Canada or Hong Kong. Choose Banknotes to see when $100 bills passed half the value of Canadian notes. City spending compares employee costs in Canadian cities and South African metros over shared fiscal years. Compare rice inflation by household income or switch to mining to see how copper, cobalt and gold production changed in Canada and DR Congo. Malaysia cars shows fuel shares and counts. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households. You can also spot months when Peru and Canada set the same policy rate, or look for a birth season in Canada, Ontario, Hong Kong, five Nordic countries, Estonia and the Netherlands. South Korea records the filing month for birth registrations. Choose the year or date range, inspect a month and share your selection. Open Compare places to explore 25 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Find Australia’s Medicare services, short positions, liquidations and TV content on the international shelf. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
     },
     "use_cases": [
       {
@@ -27452,7 +27507,7 @@
       },
       {
         "path": "new-charts/",
-        "title": "Explore satellite images, jobs and power prices"
+        "title": "Compare spring dates, snowpack, camping weekends, satellite images and more"
       },
       {
         "path": "international/",
@@ -28876,6 +28931,68 @@
     "task_label": "Explore inspection orders and workplace penalties",
     "readme": {
       "note": "Start with Ontario construction and manufacturing. Compare stop orders as counts, then as a share of the selected order types. Change the postal region, case type or month. Pick a year to see the order mix and seasonal patterns. Switch to British Columbia to compare penalty counts and dollars, then check how the same year changed between two WorkSafeBC editions."
+    }
+  },
+  {
+    "id": "springclock",
+    "title": "Spring Clock",
+    "description": "Compare when Canadians reported flowers, new leaves, frog calls and disappearing ice. Pick a species and two regions, then replay the years they share.",
+    "category": "places",
+    "tags": [
+      "spring",
+      "Canada",
+      "flowers",
+      "frogs",
+      "ice",
+      "plant phenology",
+      "NatureWatch",
+      "seasons"
+    ],
+    "icon": "calendar-days",
+    "url": "/springclock/",
+    "source": "https://github.com/jsdyer/springclock",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Canadian PlantWatch, FrogWatch and IceWatch observations from the NatureWatch archive of August 31, 2026."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare spring dates across Canada",
+    "readme": {
+      "note": "Try bunchberry in Nova Scotia and Newfoundland and Labrador. In 1998, the median first bloom was May 24 in Nova Scotia and June 7 in Newfoundland and Labrador. Press Play to replay the 12 shared years. Switch to Calendar to find events recorded in the same region and year, or Guess first to test yourself before seeing the dates. Each region needs at least five qualifying reports per event and year. Participation varies by site and year."
+    }
+  },
+  {
+    "id": "watershedjourney",
+    "title": "Watershed Journey",
+    "description": "Follow mapped streams downstream in British Columbia and the Maritimes. Pick two waterways and discover where their paths meet.",
+    "category": "places",
+    "tags": [
+      "river",
+      "map",
+      "stream",
+      "watershed",
+      "tributary",
+      "Fraser",
+      "confluence",
+      "Sackville",
+      "downstream"
+    ],
+    "icon": "map",
+    "url": "/watershedjourney/",
+    "source": "https://github.com/jsdyer/watershedjourney",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "BC Freshwater Atlas and Canadian Hydrospatial Network line records trace the mapped main flow through selected regions.",
+      "cadence": "Fixed editions of the reviewed network files"
+    },
+    "sync_manifest": true,
+    "task_label": "Trace a stream to its outlet",
+    "readme": {
+      "note": "In Langley, follow Yorkson Creek and Salmon River to their first common reach on the Fraser. The two routes share about 45.73 km. Try Separate outlets, then compare the two Sackville rivers in Nova Scotia. Search by name or tap a line to start A at a mapped reach. Move the slider to inspect coordinates, swap the two traces, or open the table and download their lengths and source IDs. The dot follows distance, with no estimate of travel time."
     }
   }
 ]
