@@ -3551,7 +3551,11 @@
       "NASA GISTEMP",
       "climate history",
       "monthly climate matches",
-      "warming stripes"
+      "warming stripes",
+      "climatetwins",
+      "freeze thaw calendar",
+      "maple syrup season",
+      "climatetime"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -7959,7 +7963,12 @@
       "mountains",
       "Banff",
       "sunrise time",
-      "mountain shadow"
+      "mountain shadow",
+      "horizon clock",
+      "horizonclock",
+      "terrain sunrise",
+      "annual shade",
+      "ridge shadow"
     ],
     "icon": "lightbulb",
     "url": "/sunledger/",
@@ -8606,7 +8615,12 @@
       "seismograms",
       "earthquake sounds",
       "seismic waves",
-      "CNSN"
+      "CNSN",
+      "quake choir",
+      "quakechoir",
+      "stereo earthquake",
+      "earthquake audio",
+      "station arrival times"
     ],
     "icon": "activity",
     "url": "/quakeecho/",
@@ -17753,7 +17767,12 @@
       "light-years",
       "stellar distances",
       "birth year",
-      "HYG"
+      "HYG",
+      "birth year light",
+      "round trip light",
+      "light years",
+      "Proxima Centauri",
+      "interstellar message"
     ],
     "icon": "moon-star",
     "url": "/skygeometry/",
@@ -20939,7 +20958,12 @@
       "onshore wind",
       "power flows",
       "Canada–US electricity trade",
-      "provincial electricity exchanges"
+      "provincial electricity exchanges",
+      "powerflows",
+      "border power",
+      "cross border electricity",
+      "net electricity imports",
+      "electricity replay"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -28404,7 +28428,14 @@
       "Statistics Canada",
       "crop maps",
       "Annual Crop Inventory",
-      "crop rotation"
+      "crop rotation",
+      "crop history",
+      "crop clock",
+      "cropclock",
+      "harvest history",
+      "Canadian farmland",
+      "field comparison",
+      "Fraser Valley crops"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/harvestcompare/",
@@ -28683,7 +28714,10 @@
       "topographic maps",
       "Welland Canal",
       "survey sheets",
-      "historical map overlays"
+      "historical map overlays",
+      "historic maps",
+      "Toronto Harbour",
+      "old Ontario maps"
     ],
     "icon": "map",
     "url": "/mapeditions/",
@@ -28729,7 +28763,11 @@
       "website size",
       "web performance history",
       "dial-up speeds",
-      "old internet"
+      "old internet",
+      "website history",
+      "JavaScript size",
+      "protocol adoption",
+      "historical page size"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/webhistory/",
@@ -28778,7 +28816,11 @@
       "spelling over time",
       "word frequencies",
       "phrases in books",
-      "Canadian English"
+      "Canadian English",
+      "compare words",
+      "word history",
+      "phrase history",
+      "Ngrams"
     ],
     "icon": "scroll-text",
     "url": "/wordtimeline/",
@@ -28816,7 +28858,11 @@
       "labour",
       "workplace safety orders",
       "Ontario workplace inspections",
-      "worker safety"
+      "worker safety",
+      "stop orders",
+      "workplace inspections",
+      "BC penalties",
+      "Ontario orders"
     ],
     "icon": "file-check-2",
     "url": "/workplacesafety/",
