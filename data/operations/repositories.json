@@ -3185,8 +3185,19 @@
   {
     "repo": "jsdyer/measuredhere",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "37 14 * * 3"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/mediaechoes",

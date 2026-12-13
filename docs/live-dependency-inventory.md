@@ -66,10 +66,11 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | fxreceipt | - | Bank of Canada, Frankfurter | Exchange rates |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
 | govgrade | govgrade | - | Visitor lookups for phone LCP history alongside the saved weekly directory |
-| gridpulse | - | NESO Carbon Intensity | Compare regional half-hour forecasts and electricity generation mixes in Great Britain. |
+| gridpulse | - | NESO Carbon Intensity | Compare British half-hour regional forecasts and generation mixes. Replay saved Canadian generation, monthly exchanges and five hourly New Brunswick connections. |
 | halifaxnext | halifaxnext | - | Halifax Transit realtime |
 | halifaxtimelens | - | NRCan, Halifax ArcGIS | Historical imagery is the main result |
 | harbournow | - | Separate CoolCode harbour service | VPS collects AIS observations |
+| harvestcompare | - | NRCan GeoNames, Agriculture and Agri-Food Canada Annual Crop Inventory | Search a Canadian location and read annual crop pixels. Regional trends and sample fields use saved editions. |
 | headlinevault | newspapers, headlinevault | - | Library of Congress, Trove and weekly U.S. Media Cloud counts |
 | holidayclock | - | OpenHolidays | Compare school breaks and public holidays. Canadian and UK calendars are saved separately. |
 | hosted-where | - | - | Dated hosting records |
@@ -84,6 +85,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | maplephish | - | - | Saved summaries and local imports |
 | marinenames | - | World Register of Marine Species, OBIS, Open-Meteo | Species names, place search and annual presence records |
 | measurebench | measurebench | - | Optional Wolfram Alpha short answer, fetched on each request without caching. Results link to Wolfram Alpha. |
+| measuredhere | - | - | Weekly IERS Earth rotation updates and fixed observation examples use same-site data. Dates and anniversary comparisons stay in the browser. |
 | mediaechoes | - | Internet Archive | Collection search |
 | mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
 | missionmedia | - | NASA | Media search |
@@ -92,7 +94,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | nasa | - | NASA GIBS | Two satellite views for the selected Canadian area and dates alongside a saved daily briefing |
 | nightfinder | - | Open-Meteo | Optional forecast |
 | noticegarage | - | - | Reads the same-site Recall Radar vehicle directory and requested make file. Optional garage storage stays local. |
-| oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records are saved locally. |
+| oceanobservatory | - | Copernicus Marine WMTS, Open-Meteo Marine | Compare NOAA wave forecasts or request monthly ocean layers. Canadian sensor records and World Ocean Atlas 2023 temperature and salinity layers are saved locally. |
 | oldnews-oddities | newspapers | - | Library of Congress search |
 | openingdiary | - | Chess.com PubAPI | A username lookup reads the public archive index and monthly games one request at a time. The Lichess opening dictionary, PGN import and move replay run locally. |
 | outagescope | - | Georgia Tech IODA | Outage observations |
@@ -110,6 +112,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | prizepaths | - | - | The page reads a weekly snapshot of the Nobel Prize API. Links open the original award records. |
 | protocol-cabinet | - | Visitor-selected HTTP sources, Google DNS | Also accepts local imports |
 | pwncheck-kanon | - | Have I Been Pwned | Private interactive use |
+| quakeecho | - | Earthquakes Canada FDSN dataselect | Visitor-initiated requests load station recordings from NRCan. No stored copies. |
 | rackexpiry | - | - | Saved release history and local inventory |
 | radarscenes | radarscenes | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public scene search, image layers and place lookup. The Worker queries Digital Earth Africa for water bodies, outlines and observations on demand. |
 | recipemath | recipemath | - | USDA food records |
@@ -128,7 +131,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
 | streamatlas | - | Radio Browser | Station search |
-| sunledger | - | SunriseSunset.io, Weather Archive | Daylight curves from city coordinates, saved NASA solar profiles and nine PVGIS tilt and direction estimates per location |
+| sunledger | - | SunriseSunset.io, Weather Archive, AWS Terrain Tiles | Compare daylight, NASA solar profiles and PVGIS tilt, direction and terrain estimates. A custom point requests elevation tiles. |
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Bundled utility data |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
@@ -137,7 +140,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
 | transitreceipt | - | Fintraffic Digitraffic railway API | Finnish stations, train calls, actual and estimated timings requested by the visitor. Canadian receipts and route samples use saved data. |
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
-| weatherarchive | - | Environment and Climate Change Canada, NOAA GHCN-Daily, Open-Meteo | Canadian climate normals, station and city comparisons, saved ERA5 grids, UK observations, town precipitation forecasts, model schedules and Europe maps |
+| weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
 | welllayers | - | Ontario well records | Well logs |
 | wikitrails | - | Wikipedia | Article search |

@@ -4337,6 +4337,28 @@
       ]
     },
     {
+      "repo": "jsdyer/measuredhere",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "37 14 * * 3"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/measuredhere/data/rotation-check.json",
+          "json_path": [
+            "checked"
+          ],
+          "label": "IERS series checked",
+          "precision": "date"
+        }
+      ],
+      "collection_steps": [
+        "Check IERS Earth rotation series"
+      ]
+    },
+    {
       "repo": "jsdyer/memberledger",
       "branch": "main",
       "workflow": "refresh.yml",

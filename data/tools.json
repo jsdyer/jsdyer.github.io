@@ -3449,7 +3449,7 @@
   {
     "id": "weatherarchive",
     "title": "Weather Archive",
-    "description": "Find Canadian places with similar climates, compare hourly weather in Portugal and Canada, or replay global records and European forecasts.",
+    "description": "Find Canadian climate matches by month, explore maple season, compare regional temperatures since 1880 or replay weather forecasts and observations.",
     "category": "places",
     "tags": [
       "eccc",
@@ -3506,7 +3506,14 @@
       "climate match",
       "climate twins",
       "climate normals",
-      "similar climates"
+      "similar climates",
+      "maple season",
+      "freeze-thaw",
+      "sap days",
+      "NASA GISTEMP",
+      "climate history",
+      "monthly climate matches",
+      "warming stripes"
     ],
     "icon": "history",
     "url": "/weatherarchive/",
@@ -3515,7 +3522,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Compare Canadian stations with ECCC 1991–2020 normals, hourly reports with IPMA and ECCC, and global conditions with NOAA, ERA5 and Met Office data.",
+      "detail": "Match Canadian 1991–2020 ECCC climate normals, chart daily freeze–thaw runs, replay NASA GISTEMP departures since 1880 and compare weather with IPMA, NOAA, ERA5 and Met Office data.",
       "probes": [
         {
           "url": "https://coolcode.ca/weatherarchive/uk/data/status.json",
@@ -3630,6 +3637,14 @@
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
     "use_cases": [
+      {
+        "path": "climate/history/",
+        "title": "Compare historical temperature anomalies in two regions since 1880"
+      },
+      {
+        "path": "climate/sap/",
+        "title": "Find late-winter and spring freeze–thaw streaks at Canadian stations"
+      },
       {
         "path": "climate/matches/",
         "title": "Find a Canadian climate match by temperature or precipitation"
@@ -7825,7 +7840,7 @@
   {
     "id": "sunledger",
     "title": "Sun Ledger",
-    "description": "Compare Canadian solar energy and worldwide daylight, or see how panel direction, tilt and capacity change monthly rooftop electricity.",
+    "description": "Compare Canadian solar energy, worldwide daylight and rooftop electricity. Find when the Sun clears the local terrain.",
     "category": "field-kit",
     "tags": [
       "solar energy",
@@ -7850,7 +7865,13 @@
       "rooftop solar",
       "panel tilt",
       "panel orientation",
-      "solar production"
+      "solar production",
+      "horizon",
+      "terrain",
+      "mountains",
+      "Banff",
+      "sunrise time",
+      "mountain shadow"
     ],
     "icon": "lightbulb",
     "url": "/sunledger/",
@@ -7859,7 +7880,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Monthly NASA POWER energy, live SunriseSunset.io daylight at GeoNames locations and fixed 2005–2023 PVGIS rooftop estimates.",
+      "detail": "NASA POWER monthly energy, SunriseSunset.io daylight, PVGIS rooftop and horizon profiles, and optional Mapzen terrain tiles.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7892,7 +7913,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season."
+      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season. In Terrain sunrise, try Banff on December 21 and June 21. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone."
     },
     "task_label": "Monthly Solar Energy by Canadian City",
     "result_directory": {
@@ -7900,6 +7921,10 @@
       "title": "Monthly solar energy profiles for six Canadian cities"
     },
     "use_cases": [
+      {
+        "path": "horizon/",
+        "title": "When does direct sunlight clear nearby terrain?"
+      },
       {
         "path": "daylight/",
         "title": "Compare daylight in cities around the world"
@@ -8473,7 +8498,7 @@
   {
     "id": "quakeecho",
     "title": "Quake Echo",
-    "description": "Explore shaking by distance for the 2025 Sunshine Coast earthquake and chart annual earthquake counts near Canadian communities.",
+    "description": "Hear two earthquakes at five BC stations, compare reported shaking on the Sunshine Coast and explore earthquake history near Canadian communities.",
     "category": "places",
     "tags": [
       "Canada",
@@ -8489,7 +8514,11 @@
       "GeoNet",
       "New Zealand",
       "Iceland",
-      "EPOS"
+      "EPOS",
+      "seismograms",
+      "earthquake sounds",
+      "seismic waves",
+      "CNSN"
     ],
     "icon": "activity",
     "url": "/quakeecho/",
@@ -8497,8 +8526,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "USGS and Earthquakes Canada document the Sunshine Coast quake. Explore regional USGS events since 2016 and compare depths with GeoNet and Iceland’s EPOS bulletin.",
+      "mode": "mixed",
+      "detail": "USGS, Earthquakes Canada, GeoNet and EPOS Iceland supply the saved records. Listen loads BC station recordings directly from Natural Resources Canada on request.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8535,7 +8564,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Choose Highest CDI, Most responses or Nearest to highlight a matching circle. Ties follow the selected sort order. Search Canadian reports by community, such as Walnut Grove. USGS supplies Canadian locality names without postal codes. For U.S. reports, try Point Roberts or its ZIP code 98281. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count. Choose Compare depths to match the Sunshine Coast earthquake with a New Zealand quake of similar magnitude. Try the deepest match, then switch to Saint John and Iceland. You can start from any community event with a non-negative depth or filter either list by place or date. Each pair has a share link and source records. The archives cover different regions and periods, so use them for individual comparisons."
+      "note": "Select Sechelt and Vancouver on the shaking chart. Height shows reported intensity, distance runs left to right and circle size shows responses. Choose Highest CDI, Most responses or Nearest to highlight a matching circle. Ties follow the selected sort order. Search Canadian reports by community, such as Walnut Grove. USGS supplies Canadian locality names without postal codes. For U.S. reports, try Point Roberts or its ZIP code 98281. Compare the same towns in the side-by-side chart, then select a year in a community history to see that year’s largest magnitude and individual events. For a regional history, choose a community or enter coordinates, a radius and a minimum magnitude. The USGS snapshot covers magnitude 3 and above from January 2016. Community distance measures epicentral distance. A partial-coverage message appears when any part of the search circle crosses the downloaded rectangle. An absent felt-report total means USGS supplied no count. Choose Compare depths to match the Sunshine Coast earthquake with a New Zealand quake of similar magnitude. Try the deepest match, then switch to Saint John and Iceland. You can start from any community event with a non-negative depth or filter either list by place or date. Each pair has a share link and source records. The archives cover different regions and periods, so use them for individual comparisons. Choose Listen to hear the Sunshine Coast earthquake at five BC stations. Select Load station recordings, then play all stations or solo one. Use Rise and Peak to move the shared clock, then switch to the Orcas Island earthquake to see how the order changes."
     },
     "task_label": "Compare Earthquake Shaking and Nearby Quakes by Community",
     "result_directory": {
@@ -8543,6 +8572,10 @@
       "title": "Earthquake history near Canadian communities"
     },
     "use_cases": [
+      {
+        "path": "choir/",
+        "title": "Listen to the same earthquake at five seismic stations in BC"
+      },
       {
         "path": "felt/",
         "title": "Compare shaking reports in eight BC communities"
@@ -17514,7 +17547,7 @@
   {
     "id": "skygeometry",
     "title": "Sky Geometry",
-    "description": "Turn a star map over Canadian cities, follow a target through the night and convert sky coordinates to compass bearings.",
+    "description": "Find stars that light from your birth year could be reaching. Follow targets on a star wheel and convert sky coordinates to compass bearings.",
     "category": "field-kit",
     "tags": [
       "astronomy",
@@ -17532,7 +17565,11 @@
       "planisphere",
       "night sky map",
       "Interactive Canada",
-      "Turn the night sky"
+      "Turn the night sky",
+      "light-years",
+      "stellar distances",
+      "birth year",
+      "HYG"
     ],
     "icon": "moon-star",
     "url": "/skygeometry/",
@@ -17541,10 +17578,10 @@
     "access": "browser",
     "data_info": {
       "mode": "local",
-      "detail": "Astronomy Engine calculates fixed sky-coordinate transformations locally from your location, date and selected coordinate system."
+      "detail": "Fixed IAU star names, nearby HYG 4.1 stars and local Astronomy Engine position calculations. Your year and searches stay on this device."
     },
     "readme": {
-      "note": "Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
+      "note": "Choose **Birth-year light** to trace light from a year to matching stars and find one on the local sky. Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
     },
     "sync_manifest": true,
     "task_label": "RA and Declination to Altitude and Azimuth Calculator"
@@ -20663,7 +20700,7 @@
   {
     "id": "gridpulse",
     "title": "Grid Pulse",
-    "description": "Compare Canada’s wind, solar and hydro generation with Denmark, Germany, Spain or Brazil. Explore regional demand, Ontario factory bills or British charging times.",
+    "description": "Replay New Brunswick’s hourly power flows. Compare electricity generation, provincial trade and US exchanges across Canada, or explore international generation mixes.",
     "category": "explorers",
     "tags": [
       "electricity",
@@ -20715,7 +20752,10 @@
       "Energinet",
       "SMARD",
       "offshore wind",
-      "onshore wind"
+      "onshore wind",
+      "power flows",
+      "Canada–US electricity trade",
+      "provincial electricity exchanges"
     ],
     "icon": "history",
     "url": "/gridpulse/",
@@ -20724,7 +20764,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Statistics Canada publishes monthly electricity supply and wind energy. Denmark’s Energinet, Germany’s Bundesnetzagentur | SMARD.de, Red Eléctrica de España and Brazil’s ONS provide generation comparisons. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates. The Carbon Intensity API supplies half-hourly forecasts for Great Britain and regional fuel shares.",
+      "detail": "Statistics Canada publishes monthly production, receipts and deliveries. NB Power reports hourly exchanges with three provinces and two US grids. Denmark’s Energinet, Germany’s Bundesnetzagentur | SMARD.de, Red Eléctrica de España and Brazil’s ONS provide generation comparisons. BC Hydro, AESO, Hydro-Québec, IESO, NB Power and Nova Scotia Power supply hourly records with different boundaries. PEI gauges and Newfoundland island demand are snapshots. Ontario bill examples use dated OEB and IESO figures. Market charts show Alberta prices, B.C. demand, European country load from Energy-Charts, ENTSO-E day-ahead forecasts by bidding zone and gas notice dates. The Carbon Intensity API supplies half-hourly forecasts for Great Britain and regional fuel shares.",
       "probes": [
         {
           "label": "Nova Scotia load and wind reports",
@@ -20867,7 +20907,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Generation mix to compare Canada or any province or territory with two of Denmark, Germany, Spain and Brazil’s interconnected grid. Try **Wind on land & at sea** for Denmark in 2025. Find the Canadian wind share closest to Danish offshore wind, then switch to GWh and see which province comes closest by output. Choose wind, solar, both or hydro and inspect a month or full year. Switch between a share of local generation and GWh to see how grid size changes the comparison. Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example."
+      "note": "Open **Power flows** to replay a day on five New Brunswick connections. Try the ISO New England link on November 30, 2026 at 08:00 Atlantic time. Step one hour ahead to watch the arrow reverse. Switch to Generation, Between provinces or Canada–US to replay a year and choose a region for exact monthly figures. Open Generation mix to compare Canada or any province or territory with two of Denmark, Germany, Spain and Brazil’s interconnected grid. Try **Wind on land & at sea** for Denmark in 2025. Find the Canadian wind share closest to Danish offshore wind, then switch to GWh and see which province comes closest by output. Choose wind, solar, both or hydro and inspect a month or full year. Switch between a share of local generation and GWh to see how grid size changes the comparison. Open the Canada comparison for the biggest changes by province and generation source over a month or 12 months. Try Nunavut in October 2024 or the Northwest Territories in September 2026. Choose **Who generated it?** to separate utilities from industrial generators. The solid curve follows the readings through peaks and dips. Switch on **Overall trend** to compare the straight dashed line, or turn both off for dots alone. Choose any province or territory for monthly electricity supply and wind generation. For hourly flows, choose New Brunswick and select the PEI or Nova Scotia connection. Positive readings leave New Brunswick. Compare hourly demand in six provincial archives, checking the dates and grid boundaries beside each chart. Newfoundland snapshots cover the island only. Start with Nova Scotia’s hourly load archive and open the day with the highest saved reading. Switch to actual daily peaks, monthly wind energy or recent load and wind snapshots. Each snapshot averages two minutes and checks can be hours apart. Missing hours stay blank. Select a year, month or day, inspect a dot and export the full selection. PEI’s gauge archive usually samples every 15 minutes. Statistics Canada reports generation from all classes of producer. The total and its component series overlap. Older turbine categories and newer fuel aggregates can cover the same production. Compare a single series over time and use the published total for a provincial total. Blank observations are omitted. The Ontario monthly generation summary compares output in MWh with the same month one year earlier and links to IESO’s hourly demand in MW. Choose two provinces or territories and one month to compare published generation and its share of each local total. See the Quebec and BC hydro comparison for August 2026. Missing series display a dash and the original status flags follow the MWh figures. The Ontario transmission calculator moves one hour of factory demand. Compare the 85% rule and connection charges at equal energy using the fixed January 2026 Ontario Energy Board order. The factory is fictional. In a separate replay, move its load away from five published peak hours and see how this changes four months of Class A Global Adjustment. Jump to the low, middle or high reading and see how many reported observations sit above or below it. Use Market data to compare seven Alberta wholesale price ranges and inspect individual hours. Choose a year of B.C. monthly demand peaks or compare the same month across years. Compare electricity demand between European countries or day-ahead forecasts between bidding zones. Pick two dates for one place, inspect individual UTC hours and switch between megawatts and a percentage of each daily peak. European gas notices are grouped by publication date. Open GB carbon to shift the same charging session between hours in two parts of Great Britain. Compare Scotland with London, try each area’s lowest start and inspect the forecast fuel mix for that half-hour. Load another UTC day or use the saved example."
     },
     "task_label": "Compare Canadian electricity generation, demand and supply",
     "result_directory": {
@@ -20878,6 +20918,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "flows/",
+        "title": "Replay electricity exchanges between Canadian provinces and the US"
+      },
       {
         "path": "records/canada/",
         "title": "Where does Canada generate its electricity and what changed?"
@@ -20967,7 +21011,7 @@
   {
     "id": "oceanobservatory",
     "title": "Ocean Observatory",
-    "description": "Explore Canadian ocean sensors, map monthly temperature and salinity worldwide or compare wave forecasts at two offshore points.",
+    "description": "Explore Canadian sensors, compare ocean temperature and salinity since 1955, map recent conditions or check offshore wave forecasts.",
     "category": "explorers",
     "tags": [
       "ocean",
@@ -20988,7 +21032,10 @@
       "wave height",
       "Open-Meteo Marine",
       "NOAA GFS Wave",
-      "wave forecasts"
+      "wave forecasts",
+      "ocean history",
+      "World Ocean Atlas",
+      "ocean climate"
     ],
     "icon": "map",
     "url": "/oceanobservatory/",
@@ -20997,7 +21044,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Historical Ocean Networks Canada readings, monthly Copernicus Marine estimates at 1 m and 100 m, and NOAA GFS Wave forecasts on request via Open-Meteo.",
+      "detail": "Ocean Networks Canada readings, NOAA World Ocean Atlas 1955–2022 means, recent Copernicus Marine monthly estimates and NOAA wave forecasts via Open-Meteo.",
       "probes": [
         {
           "url": "https://coolcode.ca/oceanobservatory/data/series.json",
@@ -21019,7 +21066,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Canadian sensors to inspect individual oxygen and temperature readings. On World ocean, tap any offshore point or enter coordinates. Choose a month, switch between 1 m and 100 m, then plot a year of temperature or salinity and download the values. Under Wave forecasts, choose Largest difference to find the 2.38 m gap in the saved Tofino and Halifax example. Enter two offshore points and choose Compare latest forecast to send them to Open-Meteo for a new 48-hour chart."
+      "note": "Choose Canadian sensors to inspect individual oxygen and temperature readings. On World ocean, tap any offshore point or enter coordinates. Choose a month, switch between 1 m and 100 m, then plot a year of temperature or salinity and download the values. Choose Ocean history to compare seven climate periods at a single point. Off Nova Scotia, switch from surface to 500 m to see how the change differs with depth. Under Wave forecasts, choose Largest difference to find the 2.38 m gap in the saved Tofino and Halifax example. Enter two offshore points and choose Compare latest forecast to send them to Open-Meteo for a new 48-hour chart."
     },
     "task_label": "Canadian Ocean Oxygen and Temperature Records",
     "result_directory": {
@@ -23619,7 +23666,7 @@
   {
     "id": "measuredhere",
     "title": "Measured Here",
-    "description": "Trace a harbour height, an airport temperature or Canada’s clock offset back to its published value. Change one assumption and download the calculation.",
+    "description": "Find out how long the day you were born lasted. Explore Earth’s rotation, Canadian harbour levels, airport temperatures and official time.",
     "category": "field-kit",
     "tags": [
       "Canada",
@@ -23633,7 +23680,11 @@
       "Montreal",
       "data",
       "uncertainty",
-      "rounding"
+      "rounding",
+      "Earth rotation",
+      "length of day",
+      "IERS",
+      "birthday"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/measuredhere/",
@@ -23641,8 +23692,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "reference",
-      "detail": "Fixed teaching examples from Fisheries and Oceans Canada, Environment and Climate Change Canada and BIPM Circular T. Every reading links to the original source."
+      "mode": "mixed",
+      "detail": "Weekly checks of IERS daily rotation estimates since 1962 alongside fixed CHS, ECCC and BIPM examples. Dates are processed locally."
     },
     "sync_manifest": true,
     "task_label": "Trace a measurement to its source",
@@ -23653,7 +23704,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Move a harbour reference line, change the precision of an airport reading or shift the Canadian clock. Pick a real observation and download its published fields and your calculation together."
+      "note": "Choose Earth rotation to compare any two days since 1962 and trace the same calendar date across years. Move a harbour reference line, change the precision of an airport reading or shift the Canadian clock. Pick a real observation and download its published fields and your calculation together."
     }
   },
   {
@@ -28134,7 +28185,7 @@
   {
     "id": "harvestcompare",
     "title": "Harvest Compare",
-    "description": "Compare crop yields, harvested area and production over time across countries or Canadian provinces.",
+    "description": "Compare yields across generations and places. Explore Canadian crop maps year by year, down to a single location.",
     "category": "explorers",
     "tags": [
       "agriculture",
@@ -28144,7 +28195,10 @@
       "farm production",
       "harvested area",
       "FAOSTAT",
-      "Statistics Canada"
+      "Statistics Canada",
+      "crop maps",
+      "Annual Crop Inventory",
+      "crop rotation"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/harvestcompare/",
@@ -28152,8 +28206,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Annual FAOSTAT crop records and Statistics Canada field crop estimates are checked weekly.",
+      "mode": "mixed",
+      "detail": "Weekly FAOSTAT and Statistics Canada checks, saved Canadian crop maps and optional live place and map lookups.",
       "probes": [
         {
           "label": "Crops checked",
@@ -28175,7 +28229,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Canadian and British wheat in 2024. Canada grew more wheat, while the United Kingdom harvested more tonnes per hectare. Switch to Canada to explore provinces, then tap a peak or a steep decline to inspect the year."
+      "note": "Follow one spot near Langley through the annual crop maps, then compare Saskatchewan and Alberta canola across two generations. See how much of the change in production came with differences in yield and harvested area."
     },
     "task_label": "Compare Crop Yields and Harvests"
   },

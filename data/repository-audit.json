@@ -1,10 +1,10 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-13T08:07:43+00:00",
+  "checked_at": "2026-12-13T09:50:21+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
   "catalogue_tools": 411,
-  "public_repositories": 416,
+  "public_repositories": 420,
   "private_repositories_omitted": 0,
   "listed_source_repositories": 402,
   "public_repository_names": [
@@ -101,6 +101,7 @@
     "datasetdiff",
     "datasetexplorer",
     "dawnchorus",
+    "dayincanada",
     "dependencyxray",
     "depotfinder",
     "deviceledger",
@@ -142,6 +143,7 @@
     "fineprintledger",
     "fireballledger",
     "firefootprints",
+    "firstestimate",
     "flightweather",
     "flybyfiles",
     "foodaccessatlas",
@@ -418,9 +420,11 @@
     "waterrights",
     "weatherarchive",
     "weatherwindow",
+    "webhistory",
     "welllayers",
     "wikitrails",
     "winterroadcalendar",
+    "wordtimeline",
     "wordweave",
     "wrongdoings",
     "yesterdaysgroceries"
@@ -446,10 +450,22 @@
       "reviewed_at": "2026-11-23"
     },
     {
+      "repo": "dayincanada",
+      "status": "template",
+      "reason": "Starter browser template awaiting development and a release review.",
+      "reviewed_at": "2026-12-13"
+    },
+    {
       "repo": "donair-pizza",
       "status": "personal-or-business-site",
       "reason": "Independent recipe and fan site published at donairpizza.com.",
       "reviewed_at": "2026-11-27"
+    },
+    {
+      "repo": "firstestimate",
+      "status": "template",
+      "reason": "Starter browser template awaiting development and a release review.",
+      "reviewed_at": "2026-12-13"
     },
     {
       "repo": "funapps-ca",
@@ -510,6 +526,18 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
+    },
+    {
+      "repo": "webhistory",
+      "status": "template",
+      "reason": "Starter browser template awaiting development and a release review.",
+      "reviewed_at": "2026-12-13"
+    },
+    {
+      "repo": "wordtimeline",
+      "status": "template",
+      "reason": "Starter browser template awaiting development and a release review.",
+      "reviewed_at": "2026-12-13"
     }
   ],
   "stale_exclusions": [],

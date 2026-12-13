@@ -5613,5 +5613,20 @@
         "max_age_seconds": 864000
       }
     ]
+  },
+  "jsdyer/measuredhere/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/measuredhere/data/rotation-check.json",
+        "json_path": [
+          "checked"
+        ],
+        "label": "IERS series checked",
+        "precision": "date"
+      }
+    ],
+    "collection_steps": [
+      "Check IERS Earth rotation series"
+    ]
   }
 }
