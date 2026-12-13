@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "checked_at": "2026-12-13T08:19:45.871Z",
-  "run_id": "49086431324",
+  "checked_at": "2026-12-13T09:12:38.090Z",
+  "run_id": "49091297386",
   "ok": true,
   "checks": [
     {
@@ -12,10 +12,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 644,
+      "ms": 535,
       "since": "2026-12-06T23:03:46.575Z",
-      "consecutive": 129,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 130,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": "2026-12-06T22:56:19.989Z"
     },
     {
@@ -26,10 +26,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 343,
+      "ms": 334,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     },
     {
@@ -40,10 +40,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 339,
+      "ms": 359,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     },
     {
@@ -54,10 +54,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 434,
+      "ms": 399,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     },
     {
@@ -68,10 +68,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1028,
+      "ms": 891,
       "since": "2026-12-07T08:12:11.868Z",
-      "consecutive": 120,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 121,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": "2026-12-07T03:14:47.939Z"
     },
     {
@@ -82,10 +82,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 2284,
+      "ms": 1880,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     },
     {
@@ -96,10 +96,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1321,
+      "ms": 1207,
       "since": "2026-12-11T05:20:51.407Z",
-      "consecutive": 68,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 69,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": "2026-12-11T04:19:18.839Z"
     },
     {
@@ -110,10 +110,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1195,
+      "ms": 917,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     },
     {
@@ -124,10 +124,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 528,
+      "ms": 710,
       "since": "2026-12-04T17:54:28.191Z",
-      "consecutive": 204,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 205,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": "2026-12-04T16:33:38.307Z"
     },
     {
@@ -138,10 +138,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 478,
+      "ms": 456,
       "since": "2026-12-12T20:05:56.316Z",
-      "consecutive": 19,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 20,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": "2026-12-12T19:14:59.393Z"
     },
     {
@@ -152,10 +152,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 483,
+      "ms": 456,
       "since": "2026-12-12T20:05:56.316Z",
-      "consecutive": 19,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 20,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": "2026-12-12T19:14:59.393Z"
     },
     {
@@ -166,10 +166,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 476,
+      "ms": 447,
       "since": "2026-12-12T20:05:56.316Z",
-      "consecutive": 19,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 20,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": "2026-12-12T19:14:59.393Z"
     },
     {
@@ -180,10 +180,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 345,
+      "ms": 270,
       "since": "2026-12-12T18:12:10.050Z",
-      "consecutive": 21,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 22,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": "2026-12-12T17:12:40.858Z"
     },
     {
@@ -194,10 +194,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 406,
+      "ms": 368,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     },
     {
@@ -208,10 +208,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 709,
+      "ms": 632,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     },
     {
@@ -222,10 +222,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 1414,
+      "ms": 2704,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     },
     {
@@ -236,10 +236,10 @@
       "ok": true,
       "status": 200,
       "detail": "Passed",
-      "ms": 717,
+      "ms": 541,
       "since": "2026-12-04T09:58:06.856Z",
-      "consecutive": 220,
-      "last_ok": "2026-12-13T08:19:45.871Z",
+      "consecutive": 221,
+      "last_ok": "2026-12-13T09:12:38.090Z",
       "last_failure": null
     }
   ],
