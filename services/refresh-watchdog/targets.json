@@ -4138,6 +4138,19 @@
       "inputs": {},
       "collection_steps": [
         "Update the DOJ index and verify matches"
+      ],
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/lobbytrail/fara/records.json",
+          "json_path": [
+            "files",
+            0,
+            "edition"
+          ],
+          "label": "DOJ foreign principal and registration document edition",
+          "precision": "date",
+          "max_age_seconds": 604800
+        }
       ]
     },
     {
