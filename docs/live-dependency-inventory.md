@@ -10,6 +10,7 @@ This review covers the main data interactions in the [catalogue](../data/tools.j
 - **Unreviewed** tools appear in the JSON report. Catalogue modes describe how a tool works and can miss optional live calls. Generic visitor events, outbound links, ordinary map tiles, media playback, embeds, CDN assets and site features outside the catalogue are outside this review. Dynamically configured providers and secondary pages can be missed.
 
 On 7 December we checked the new browser lookups in Maple Hosting and NASA Overhead. Both keep their saved data available when the optional lookup fails.
+On 12 December we checked the Radar Scenes water explorer in a browser. Its five dated examples load locally. The live search and refresh use three read-only Worker routes for Digital Earth Africa.
 
 See [scheduled service checks](external-checks.md) for active coverage. Adding a row here does not start traffic or send reports.
 
@@ -106,7 +107,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | protocol-cabinet | - | Visitor-selected HTTP sources, Google DNS | Also accepts local imports |
 | pwncheck-kanon | - | Have I Been Pwned | Private interactive use |
 | rackexpiry | - | - | Saved release history and local inventory |
-| radarscenes | - | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public Sentinel-1 scene search, image layers and place lookup |
+| radarscenes | radarscenes | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public scene search, image layers and place lookup. The Worker queries Digital Earth Africa for water bodies, outlines and observations on demand. |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
 | researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Research records, incoming citations, references, publication trends and dataset searches |
