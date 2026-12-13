@@ -464,3 +464,39 @@ test('Upstream redirects, secrets and incomplete weeks are never passed through'
   }
   assert.equal(env.sql.prepare('SELECT count(*) AS n FROM gateway_cache').get().n,0);
 });
+
+test('African water queries use fixed read-only services and no search cache',async t=>{
+  const env=environment(),calls=[];
+  const csv='date,area_wet_m2,percent_wet,area_dry_m2\n2020-04-01,25,25,75\n';
+  stub(t,async(url,init)=>{
+    const u=new URL(url);
+    calls.push(u);
+    assert.equal(init.redirect,'manual');
+    assert.match(init.headers['User-Agent'],/CoolCode/);
+    assert.deepEqual(Object.keys(init.headers).sort(),['Accept','User-Agent']);
+    return u.hostname==='api.digitalearth.africa'?new Response(csv):Response.json({type:'FeatureCollection', features:[]});
+  });
+  for(const part of ['nearby?lat=-34.04&lon=19.205&reach=0.1&start=8','outline?uid=k3vwmjdbmc','observations?id=90561']){
+    const r=await run('/api/radarscenes/'+part,env);
+    assert.equal(r.status,200);
+    const b=await r.json();
+    assert.ok(b.fetched_at);
+    if(part.startsWith('observations'))assert.equal(b.data,csv);
+    else assert.deepEqual(b.data.features,[]);
+  }
+  assert.equal(calls[0].host,'geoserver.digitalearth.africa');
+  assert.equal(calls[0].searchParams.get('bbox'),'19.105,-34.14,19.305,-33.94,EPSG:4326');
+  assert.equal(calls[0].searchParams.get('startIndex'),'8');
+  assert.equal(calls[1].searchParams.get('resourceID'),'DEAfrica_Waterbodies.k3vwmjdbmc');
+  assert.equal(calls[2].pathname,'/waterbodies/waterbody/90561/observations/csv');
+  assert.equal(env.sql.prepare('SELECT count(*) AS n FROM gateway_cache').get().n,0);
+});
+test('African water routes reject malformed fields before requests and validate data format',async t=>{
+  const env=environment();let calls=0;
+  stub(t,async()=>{calls++;return new Response('<html>Unexpected response</html>');});
+  for(const part of ['observations?id=0','nearby?lat=-34&lon=18&reach=3','nearby?lat=34&lon=18&reach=1&start=5','outline?uid=k3vwmjdbmc&uid=k3vwmjdbmc','outline?uid=example','observations?id=1&url=test']){
+    assert.equal((await run('/api/radarscenes/'+part,env)).status,400);
+  }
+  assert.equal(calls,0);
+  assert.equal((await run('/api/radarscenes/observations?id=90561',env)).status,502);
+});

@@ -458,6 +458,7 @@ const monitoredRoutes = new Set([
   '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
   '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
+  '/api/radarscenes/nearby','/api/radarscenes/observations','/api/radarscenes/outline',
   '/api/screenplaces/title','/api/screenradar/person','/api/shieldcheck/compare'
 ]);
 const sharedLimits = new Set(['refresh_in_progress','quota_wait','source_pacing','source_cooldown','source_busy',

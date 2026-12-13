@@ -545,7 +545,44 @@ function newspaperResults(data,plan) {
   return result;
 }
 
+// Fixed public Digital Earth Africa requests. Never store visitor search coordinates.
+function waterbodyPlan(url){
+  const invalid=()=>apiThrow(400,'invalid_parameter','Check the waterbody or search area.');
+  const plan={group:'deafrica',maximum:90,window:60000,ttl:0,timeout:18000,
+    headers:{'User-Agent':'CoolCode.ca (https://coolcode.ca/radarscenes/)',Accept:'application/json'}};
+  if(url.pathname==='/api/radarscenes/observations'){
+    const id=apiParams(url,['id'])('id',/^[1-9]\d{0,8}$/);
+    const target=new URL('https://api.digitalearth.africa/waterbodies/waterbody/'+id+'/observations/csv');
+    target.searchParams.set('start_date','1984-01-01');
+    target.searchParams.set('end_date',new Date().toISOString().slice(0,10));
+    plan.headers.Accept='text/csv';
+    return {...plan,target,limit:1000000,waterCSV:true};
+  }
+  const target=new URL('https://geoserver.digitalearth.africa/geoserver/wfs');
+  target.search=new URLSearchParams({
+    service:'WFS',version:'2.0.0',request:'GetFeature',typeNames:'waterbodies:DEAfrica_Waterbodies',
+    outputFormat:'application/json',srsName:'EPSG:4326',count:'8'
+  }).toString();
+  if(url.pathname==='/api/radarscenes/outline'){
+    const uid=apiParams(url,['uid'])('uid',/^[a-z0-9]{10}$/);
+    target.searchParams.set('resourceID','DEAfrica_Waterbodies.'+uid);
+    return {...plan,target,limit:4500000};
+  }
+  if(url.pathname!=='/api/radarscenes/nearby') apiThrow(404,'unknown_endpoint','Unknown waterbody endpoint.');
+  const p=apiParams(url,['lat','lon','reach','start']);
+  const number=name=>Number(p(name,/^-?\d{1,3}(?:\.\d{1,8})?$/));
+  const lat=number('lat'), lon=number('lon'), reach=number('reach'), start=Number(p('start',/^\d{1,7}$/,'0'));
+  if(Math.abs(lat)>90||Math.abs(lon)>180||reach<0.000001||reach>2||start>1000000||start%8!==0)invalid();
+  const bounds=[Math.max(-180,lon-reach),Math.max(-90,lat-reach),Math.min(180,lon+reach),Math.min(90,lat+reach)];
+  target.searchParams.set('bbox',[...bounds.map(x=>Number(x.toFixed(6))),'EPSG:4326'].join(','));
+  target.searchParams.set('sortBy','area_m2 D,wb_id A');
+  target.searchParams.set('propertyName','uid,wb_id,area_m2');
+  target.searchParams.set('startIndex',String(start));
+  return {...plan,target,limit:120000};
+}
+
 function apiRoute(url, env) {
+  if(url.pathname.startsWith('/api/radarscenes/')) return waterbodyPlan(url);
   if(url.pathname==='/api/newspapers/search') return newspaperRoute(url,env);
   const path=url.pathname, plan={ttl:900,limit:2_000_000,headers:{Accept:'application/json','User-Agent':apiUA}};
   let p, target;
@@ -667,11 +704,18 @@ async function apiUpstream(plan,env) {
     await response.body?.cancel(); apiThrow(502,'invalid_source','The newspaper archive returned a web page instead of JSON.');
   }
   const raw=await apiRead(response,plan.limit);
+  if(plan.waterCSV){
+    if(!raw.startsWith('date,area_wet_m2,percent_wet,') || /[<>]/.test(raw))
+      apiThrow(502,'invalid_source','Unexpected waterbody observation format.');
+    return raw;
+  }
   if(plan.feed){
     if(/<!DOCTYPE|<!ENTITY/i.test(raw) || !/^\s*(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<(?:rss\b|feed\b|rdf:RDF\b)/i.test(raw)) apiThrow(502,'invalid_feed','The URL did not return a supported RSS or Atom feed.');
     return {url:current.href,xml:raw};
   }
   let data; try{data=JSON.parse(raw);}catch{apiThrow(502,'invalid_source','The source returned invalid JSON.');}
+  if(plan.group==='deafrica' && (data?.type!=='FeatureCollection'||!Array.isArray(data.features)||data.features.length>8))
+    apiThrow(502,'invalid_source','Unexpected waterbody catalogue format.');
   if(plan.group==='loc-newspapers') return newspaperResults(data,plan);
   if(plan.group==='podcast' && (data.status==='false'||data.status===false)) apiThrow(502,'source_unavailable','Podcast Index could not complete this lookup.');
   if(plan.group==='repology'){
@@ -3056,6 +3100,7 @@ const monitoredRoutes = new Set([
   '/api/parcelbench/offices','/api/parcelbench/rates','/api/parcelbench/tracking',
   '/api/planehere/nearby','/api/podcastroute/episodes','/api/podcastroute/feed',
   '/api/podcastroute/search','/api/recipemath/food','/api/recipemath/search',
+  '/api/radarscenes/nearby','/api/radarscenes/observations','/api/radarscenes/outline',
   '/api/screenplaces/title','/api/screenradar/person','/api/shieldcheck/compare'
 ]);
 const sharedLimits = new Set(['refresh_in_progress','quota_wait','source_pacing','source_cooldown','source_busy',

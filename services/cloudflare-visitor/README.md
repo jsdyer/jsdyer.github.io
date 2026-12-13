@@ -438,3 +438,13 @@ POST /api/setlistatlas/search from the CoolCode site accepts a JSON object with 
 Set SETLIST_FM_API_KEY as a secret on coolcode-visitor-api. The GitHub copy is for the optional manual connection check only. The Worker makes a direct request, limits pace and daily use, and returns a no-store response with source links. Neither the search filters nor the concert data go to the gateway cache. Keep them out of logs and examples. Check /api/status for the configured flag, then search from the live page and confirm songs and attribution open correctly. The separate Internet Archive search and local comparison work without this key.
 
 Edit setlist-gateway.js and the dispatch in gateway.js, run python3 scripts/sync_operations.py from the hub root, then node --test tests/setlist-gateway.test.mjs. Follow the content-only Worker deployment procedure and verify the public registry before publishing the hub.
+
+## African lakes and reservoirs
+
+Radar Scenes serves five dated examples locally. A visitor can ask for a fresh reading or look up a different area. The three public GET routes use Digital Earth Africa’s [Waterbodies service](https://docs.digitalearthafrica.org/en/latest/data_specs/Waterbodies_specs.html) with a named CoolCode client and no key.
+
+* `/api/radarscenes/nearby` takes latitude and longitude (`lat`, `lon`), `reach` in degrees on each side and `start` in multiples of eight. The fixed WFS query returns up to eight matching records ordered by footprint.
+* `/api/radarscenes/outline` takes the WFS feature `uid` and returns its geometry.
+* `/api/radarscenes/observations` takes a numeric waterbody `id` and returns source CSV, from 1984 through today in UTC. Wet area as a percentage of the historical footprint measures surface extent. Cape Town’s storage percentages come from a separate municipal file.
+
+The Worker uses the existing request limiter, a shared 90 requests per minute and an 18-second source timeout. It does not store search coordinates or responses in the gateway cache. Hosts, projections, formats and selected properties are fixed. Requests pass no visitor headers to the provider. Check `tests/cloudflare-gateway.test.mjs` when changing the request or response shape.

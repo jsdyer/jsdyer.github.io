@@ -4295,7 +4295,8 @@
   },
   "jsdyer/bikecounts/refresh.yml": {
     "collection_steps": [
-      "Refresh municipal bicycle counts"
+      "Refresh municipal bicycle counts",
+      "Refresh bike-share trip starts"
     ],
     "freshness": [
       {
@@ -4314,6 +4315,15 @@
         ],
         "precision": "date",
         "label": "Burrard counter and weather records checked",
+        "max_age_seconds": 1382400
+      },
+      {
+        "url": "https://coolcode.ca/bikecounts/data/bike-share.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Toronto and Buenos Aires bike-share trips checked",
         "max_age_seconds": 1382400
       }
     ]
