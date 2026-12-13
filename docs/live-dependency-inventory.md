@@ -34,7 +34,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
 | bankfamily | - | - | Saved OSFI names, CDIC member failures, selected Canadian name changes and FDIC failures. External checks open by choice. |
 | bcplacenames | - | BC Geographical Names | Place search |
-| bookgraveyard | - | Open Library, HathiTrust, PoetryDB | Search books, editions and poetry. Project Gutenberg catalogue entries are saved separately. |
+| bookgraveyard | - | Open Library, HathiTrust, PoetryDB, Seattle Public Library | Book and poetry searches. A submitted title or creator can query Seattle checkouts. The adaptation examples and Gutenberg catalogue are saved. |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
 | budgetmirror | - | - | Published spending tables |
 | carbench | - | NHTSA | Check US recall campaigns for a selected model year, make and model. Canadian and US fuel data are saved separately. |
@@ -118,7 +118,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | radarscenes | radarscenes | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public scene search, image layers and place lookup. The Worker queries Digital Earth Africa for water bodies, outlines and observations on demand. |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
-| researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Research records, incoming citations, references, publication trends and dataset searches |
+| researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Search papers, references and datasets. The project view uses saved NIH funding, patent, publication and DataCite records. |
 | riverpulse | - | Environment and Climate Change Canada | Water observations |
 | roadpulse | - | WSDOT ArcGIS and WZDx, OpenStreetMap tiles | Washington border waits and work zones alongside saved corridor times |
 | routearchaeologist | - | RIPEstat | Routing history alongside saved RouteViews collector comparisons |
@@ -139,7 +139,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
-| transitreceipt | - | Fintraffic Digitraffic railway API | Finnish stations, train calls, actual and estimated timings requested by the visitor. Canadian receipts and route samples use saved data. |
+| transitreceipt | - | Fintraffic Digitraffic railway API | Finnish train calls and timings on request. Canadian receipts, Winnipeg departures and Edmonton timing-point rates use saved data. Connection calculations run locally. |
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
 | weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |

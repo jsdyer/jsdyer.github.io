@@ -678,10 +678,20 @@
           "precision": "timestamp",
           "label": "Gutenberg poetry catalogue checked",
           "max_age_seconds": 3196800
+        },
+        {
+          "url": "https://coolcode.ca/bookgraveyard/sources/borrow-waves-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "label": "Seattle checkout examples checked",
+          "precision": "timestamp",
+          "max_age_seconds": 3196800
         }
       ],
       "collection_steps": [
-        "Refresh Gutenberg poetry catalogue"
+        "Refresh Gutenberg poetry catalogue",
+        "Refresh Seattle checkout histories"
       ]
     },
     {
@@ -2145,10 +2155,20 @@
           ],
           "label": "Interprovincial data retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/exportneighbours/states/edition.json",
+          "json_path": [
+            "checked"
+          ],
+          "label": "Provincial trade with U.S. states checked",
+          "precision": "date",
+          "max_age_seconds": 950400
         }
       ],
       "collection_steps": [
-        "Refresh the published trade edition"
+        "Refresh the published trade edition",
+        "Check provincial trade with U.S. states"
       ]
     },
     {
@@ -5028,6 +5048,15 @@
           ],
           "label": "Data retrieved",
           "precision": "date"
+        },
+        {
+          "url": "https://coolcode.ca/parkvisits/data/international.json",
+          "json_path": [
+            "checked"
+          ],
+          "label": "U.S. park comparison checked",
+          "precision": "date",
+          "max_age_seconds": 3369600
         }
       ]
     },
@@ -7448,6 +7477,15 @@
           "precision": "timestamp",
           "label": "Transit route samples checked",
           "max_age_seconds": 21600
+        },
+        {
+          "url": "https://coolcode.ca/transitreceipt/data/world/performance.json",
+          "json_path": [
+            "checked"
+          ],
+          "label": "Edmonton and Winnipeg bus performance checked",
+          "precision": "timestamp",
+          "max_age_seconds": 950400
         }
       ],
       "collection_steps": [

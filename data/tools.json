@@ -3321,7 +3321,7 @@
   {
     "id": "patentattic",
     "title": "Patent Attic",
-    "description": "Look up a stamped patent number, search Canadian applications and compare publication dates across patent offices.",
+    "description": "Trace inventions from early Canadian patents to modern technology trends, compare patent families or look up a stamp.",
     "category": "disclosures",
     "tags": [
       "cipo",
@@ -3332,7 +3332,16 @@
       "electronics",
       "photography",
       "historical grants",
-      "patent stamps"
+      "patent stamps",
+      "patent families",
+      "epo",
+      "espacenet",
+      "inventions",
+      "Canadian inventors",
+      "technology history",
+      "OECD patents",
+      "triadic families",
+      "telecommunications"
     ],
     "icon": "lightbulb",
     "url": "/patentattic/",
@@ -3341,7 +3350,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CIPO’s weekly pre-grant queue, 22 technology publications and two historical grants support Canadian searches. A growing sample links Canadian applications to EPO patent families.",
+      "detail": "CIPO pre-grant workbooks and EPO family comparisons complement Canadian invention records and dated OECD technology series by inventor country.",
       "probes": [
         {
           "label": "Pre-grant workbook",
@@ -3362,7 +3371,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Choose Patent families and search 3016489 to compare publication dates for the Gearing System in Canada and 11 other offices. Choose an office in the chart to filter comparisons, or use Espacenet to look up a different invention worldwide. In Canadian patents, enter G01S to find applications in that IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus."
+      "note": "Choose Patent families and search 3016489 to compare publication dates for the Gearing System in Canada and 11 other offices. Choose an office in the chart to filter comparisons, or use Espacenet to look up a different invention worldwide. In Canadian patents, enter G01S to find applications in that IPC subclass. Each queue entry identifies the final fee date, applicant, classification and queue position. Enter CA 116463 in the stamped-number finder to read the Robertson screw grant of February 2, 1909. For the historical collection choose Selected technology publications and search Autofocus. Open Inventions through time. Compare telecommunications with computer technology, switch from US grants to patent families, and drag the year control. Follow an individual family to the publication documents."
     },
     "sync_manifest": true,
     "task_label": "Canadian Patent Application Search",
@@ -6637,7 +6646,7 @@
   {
     "id": "pantryprices",
     "title": "Pantry Prices",
-    "description": "Compare Canadian grocery baskets across time, from monthly bread, butter and egg prices in 1940–1959 to modern provincial groceries and coffee.",
+    "description": "Price a Canadian grocery basket across time. Compare nine staples with US and UK prices, or trace coffee from commodity markets to provincial shelves.",
     "category": "money",
     "tags": [
       "Canada",
@@ -6647,7 +6656,12 @@
       "historical groceries",
       "butter",
       "flour",
-      "coffee"
+      "coffee",
+      "international groceries",
+      "BLS",
+      "ONS",
+      "US",
+      "UK"
     ],
     "icon": "wallet",
     "url": "/pantryprices/",
@@ -6656,7 +6670,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Historical surveys and Statistics Canada scanner prices track groceries. World Bank and Bank of Canada monthly data put Arabica and provincial coffee prices on a common baseline.",
+      "detail": "Canadian surveys and scanner prices, World Bank and Bank of Canada coffee inputs, and historical US BLS and UK ONS grocery prices.",
       "cadence": "Twice monthly",
       "probes": [
         {
@@ -6695,6 +6709,17 @@
             "end"
           ],
           "value": "2017-01–2026-10"
+        },
+        {
+          "label": "International comparison months",
+          "url": "https://coolcode.ca/pantryprices/data/international.json",
+          "path": [
+            "start"
+          ],
+          "end_path": [
+            "end"
+          ],
+          "value": "1995-01–2025-01"
         }
       ]
     },
@@ -6706,7 +6731,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open a province basket page to compare the same three packages with the previous year, then adjust the basket in the calculator. The historical calculator also prices one pound each of butter and bread plus a dozen eggs in any two months from January 1940 through December 1959. The 1947 basket rose from 101.4¢ in January to 135.1¢ in December, with butter accounting for 23.2¢ of the 33.7¢ increase. Choose a province to compare its prices, or select an earlier price series to explore the published urban and national records back to 1914. In Commodity to shelf, choose any two of the ten provinces and a base month to see when Arabica and each province’s 340 g retail coffee price first rose or fell by the same percentage."
+      "note": "Price a Canadian basket by province or choose the monthly 1940–1959 series to see how bread, butter and eggs changed during the year. In Canada, US & UK, try Breakfast and see what happens to each percentage change when you leave out eggs. Back to 1995 switches to the earlier national survey. Select a month on the chart to check each package price and source. Commodity to shelf compares the Arabica benchmark with two provinces."
     },
     "task_label": "Canadian Grocery Basket and Coffee Price History",
     "result_directory": {
@@ -7235,7 +7260,7 @@
   {
     "id": "parkvisits",
     "title": "Park Visits",
-    "description": "Find Parks Canada sites near you, compare annual visits and explore filming fees, drone rules, park revenue and federal funding.",
+    "description": "Find nearby Canadian parks, compare visits with US national parks and explore facilities, filming fees and revenue.",
     "category": "explorers",
     "tags": [
       "places",
@@ -7250,7 +7275,14 @@
       "Parks Canada revenue",
       "park leases",
       "federal funding",
-      "drone permits"
+      "drone permits",
+      "Canada vs US",
+      "US National Park Service",
+      "Recreation.gov",
+      "camping",
+      "visitor facilities",
+      "Banff",
+      "Yellowstone"
     ],
     "icon": "landmark",
     "url": "/parkvisits/",
@@ -7259,7 +7291,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Parks Canada publishes attendance by place, agency financial statements and local film permit schedules. The financial examples have separate review dates.",
+      "detail": "Parks Canada fiscal years align with monthly US recreation counts. Preliminary US years, directory dates, agency finances and permit schedules are labelled separately.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -7287,12 +7319,35 @@
             "coverageEnd"
           ],
           "value": "2001-04-01–2026-03-31"
+        },
+        {
+          "label": "International comparison checked",
+          "url": "https://coolcode.ca/parkvisits/data/international.json",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "US national parks"
+          },
+          "value": "2026-12-13",
+          "count": 63
+        },
+        {
+          "label": "US facilities export",
+          "url": "https://coolcode.ca/parkvisits/data/international.json",
+          "path": [
+            "exported"
+          ],
+          "value": "2026-12-11"
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a town such as Langley or Halifax, enter coordinates or allow a one-time device location lookup. The nearest matched sites show the latest fiscal year, including reporting gaps. Open an attendance history or set either side of the comparison chart. Distances use published map points and can differ substantially from travel distances. Annual counts include repeat visits. Explore what a film crew pays at three sites and compare agency-wide revenue, property leases and government funding with visits. Check how adding a drone changes the permits a film crew needs."
+      "note": "Choose a town such as Langley or Halifax, enter coordinates or allow a one-time device location lookup. The nearest matched sites show the latest fiscal year, including reporting gaps. Open an attendance history or set either side of the comparison chart. Distances use published map points and can differ substantially from travel distances. Annual counts include repeat visits. Explore what a film crew pays at three sites and compare agency-wide revenue, property leases and government funding with visits. Check how adding a drone changes the permits a film crew needs. Open Canada vs US and compare Banff with Yellowstone in 2024–25. Move the fiscal-year slider, switch to relative growth or find the closest US visit count. Choose a picnic area or cabin to find matching Canadian sites. Filter the US park’s facilities and check its busiest month."
     },
     "task_label": "Parks Canada Visitor Statistics",
     "result_directory": {
@@ -7303,6 +7358,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "international/",
+        "title": "Compare visits and facilities at Canadian and U.S. national parks"
+      },
       {
         "path": "money/drone-filming/",
         "title": "Can you fly a drone with a Parks Canada film permit?"
@@ -11364,7 +11423,7 @@
   {
     "id": "exportneighbours",
     "title": "Export Neighbours",
-    "description": "Track trade between Canadian provinces and territories, or see where Canada sells products from lobster and maple syrup to cars and natural gas.",
+    "description": "Compare Canadian trade with individual U.S. states since 1990, follow goods to overseas markets and trace trade between provinces.",
     "category": "money",
     "tags": [
       "exports",
@@ -11381,7 +11440,12 @@
       "canola",
       "potash",
       "cars",
-      "merchandise"
+      "merchandise",
+      "U.S. states",
+      "imports",
+      "Michigan",
+      "cross-border trade",
+      "customs"
     ],
     "icon": "chart-candlestick",
     "url": "/exportneighbours/",
@@ -11391,7 +11455,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Weekly",
-      "detail": "Statistics Canada reports monthly merchandise exports abroad, annual interprovincial totals and older province-to-province flows by product.",
+      "detail": "Statistics Canada reports monthly domestic exports and imports by U.S. state, export destinations worldwide and annual interprovincial trade.",
       "probes": [
         {
           "label": "Trade data retrieved",
@@ -11434,6 +11498,25 @@
             "routeLatest"
           ],
           "value": "2023"
+        },
+        {
+          "label": "U.S. state trade checked",
+          "url": "https://coolcode.ca/exportneighbours/states/edition.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-13"
+        },
+        {
+          "label": "U.S. state trade months",
+          "url": "https://coolcode.ca/exportneighbours/states/edition.json",
+          "path": [
+            "start"
+          ],
+          "end_path": [
+            "end"
+          ],
+          "value": "1990-01–2026-10"
         }
       ]
     },
@@ -11444,7 +11527,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals."
+      "note": "Search international goods by name or HS code. Try maple syrup from Quebec or cars from Ontario. Select a destination in the ranking to see its monthly share and share the comparison link. For trade inside Canada, compare Nova Scotia’s exports before and after adjusting for prices, or follow one route such as British Columbia to Alberta. Route estimates arrive later than provincial totals. Open U.S. states to compare two partners over the same months each year. Try Ontario transport equipment, compare Michigan and Ohio, then switch to shares. Move the year slider to inspect individual months. Reverse direction to see imports by Canadian customs clearance. Choose a state or a goods section in the ranking to redraw the history."
     },
     "task_label": "Canadian Provincial Exports by Destination",
     "result_directory": {
@@ -11452,6 +11535,10 @@
       "title": "Canadian export destinations by province and product"
     },
     "use_cases": [
+      {
+        "path": "states/",
+        "title": "Trace Canadian exports and imports by U.S. state since 1990"
+      },
       {
         "title": "Trade between Canadian provinces and territories",
         "path": "interprovincial/"
@@ -11536,7 +11623,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Compare Halifax and Langley bus predictions with sightings, calculate extra waiting after a missed connection, follow Finnish trains and explore transit networks.",
+    "description": "Compare Winnipeg and Edmonton bus departures against the timetable, explore Halifax and Langley stop receipts and calculate missed connections.",
     "category": "places",
     "tags": [
       "transit",
@@ -11571,7 +11658,12 @@
       "Helsinki",
       "Digitraffic",
       "missed connection",
-      "transfer wait"
+      "transfer wait",
+      "Winnipeg",
+      "Edmonton",
+      "on-time performance",
+      "bus reliability",
+      "departures"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -11580,8 +11672,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Canadian stop receipts, route samples, transit directories and live Finnish train boards from Fintraffic.",
-      "cadence": "Hourly samples. Weekly timetable and directory checks. Finnish trains on request.",
+      "detail": "Winnipeg GPS departure records, Edmonton timing-point rates, Canadian stop receipts, route samples, transit directories and live Finnish train boards from Fintraffic.",
+      "cadence": "Hourly samples. Monthly bus data checked daily during backfill, then weekly. Weekly timetable and directory checks. Finnish trains on request.",
       "probes": [
         {
           "url": "https://coolcode.ca/transitreceipt/data/status.json",
@@ -11608,11 +11700,19 @@
           "label": "Transit route samples checked",
           "precision": "minute",
           "value": "2026-12-13 08:55 UTC"
+        },
+        {
+          "label": "Edmonton and Winnipeg bus performance checked",
+          "url": "https://coolcode.ca/transitreceipt/data/world/performance.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-13"
         }
       ]
     },
     "readme": {
-      "note": "Open a recent trip to see saved service alerts beside the vehicle sighting. Langley comparison downloads include the TransLink notice. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. Try Route monitor, choose Montréal and enter 55. Compare scheduled trips across seven days and check the saved stop predictions. Select London to search street names in service notices. Explore the World map by place or choose two towns in England timetables. One published file may cover several routes, so check the source for a direct connection. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit. Open Finland trains, choose Tampere and follow a train through its route. Change the timing window to see how many recorded arrivals fall inside it. The striped bars show estimates. In Missed connection, try Late arrival. A four-minute delay takes the wait from two to thirteen minutes. The bus you catch leaves fifteen minutes later. Replace the example with your own times or start with a vehicle sighting."
+      "note": "Open Compare cities to see how bus departures changed in Winnipeg and Edmonton over the same months. Try a year earlier, then choose a Winnipeg route and switch between weekdays and weekends. A trip can produce several stop records. Edmonton measures selected timing points and does not publish the sample size. Open a recent trip to see saved service alerts beside the vehicle sighting. Langley comparison downloads include the TransLink notice. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. Try Route monitor, choose Montréal and enter 55. Compare scheduled trips across seven days and check the saved stop predictions. Select London to search street names in service notices. Explore the World map by place or choose two towns in England timetables. One published file may cover several routes, so check the source for a direct connection. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit. Open Finland trains, choose Tampere and follow a train through its route. Change the timing window to see how many recorded arrivals fall inside it. The striped bars show estimates. In Missed connection, try Late arrival. A four-minute delay takes the wait from two to thirteen minutes. The bus you catch leaves fifteen minutes later. Replace the example with your own times or start with a vehicle sighting."
     },
     "sync_manifest": true,
     "task_label": "Compare Bus Predictions, Sightings and Service Alerts in Halifax or Langley",
@@ -12296,14 +12396,20 @@
   {
     "id": "borderpulse",
     "title": "Border Pulse",
-    "description": "Check Canada-bound border waits, compare two days at one crossing and find CBSA office hours.",
+    "description": "Check Canada-bound waits, compare local hours and seasons, and explore monthly traffic into Canada and the U.S.",
     "category": "places",
     "tags": [
       "border",
       "travel",
       "Canada",
       "wait times",
-      "history"
+      "history",
+      "Canada Border Services Agency",
+      "border crossings",
+      "US ports",
+      "hourly waits",
+      "traveller volumes",
+      "seasonality"
     ],
     "icon": "history",
     "url": "/borderpulse/",
@@ -12312,8 +12418,8 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CBSA reports supply local wait estimates. Saved observations cover reporting crossings, with an older hourly sample for four BC crossings. Office hours have a separate retrieval date.",
-      "cadence": "Border waits every 30 minutes; CBSA office directory refreshed manually",
+      "detail": "CBSA publishes Canada-bound waits and land traveller counts. Historical comparisons use Canadian waits from 2015–2019, Canadian entries from 2018–2025 and U.S. BTS inbound counts from 1996–2026.",
+      "cadence": "Border waits every 30 minutes. Historical pattern files use fixed editions. CBSA office directory refreshed manually.",
       "probes": [
         {
           "url": "https://coolcode.ca/borderpulse/data/current.json",
@@ -12335,7 +12441,7 @@
       ]
     },
     "readme": {
-      "note": "Choose a crossing for its latest Canada-bound wait. Pick a local report date, then a second day to compare median and highest reported traveller waits. Open either day for individual times. At Peace Arch on November 26 and 27, 2026, both medians were five minutes, but the highest reports were 80 and 40 minutes. No delay means zero to five minutes."
+      "note": "Use Wait reports to compare two dates or find CBSA office hours. Under Waits by hour, select Blue Water Bridge and compare summer and winter weekends at 14:00. Traffic by direction shows how monthly patterns differ. Choose each port separately because reporting areas and traveller definitions vary."
     },
     "sync_manifest": true,
     "task_label": "Explore Canadian Border Waits by Crossing and Date",
@@ -13310,7 +13416,7 @@
   {
     "id": "researchledger",
     "title": "Research Ledger",
-    "description": "Find Canadian research, compare datasets by country, follow citing papers and chart topic trends in SciX and PubMed.",
+    "description": "Follow Canadian research, compare datasets, explore citations and trace papers, patents and datasets back to a shared grant.",
     "category": "explorers",
     "tags": [
       "research",
@@ -13323,7 +13429,12 @@
       "Semantic Scholar",
       "DataCite",
       "datasets",
-      "Europe PMC"
+      "Europe PMC",
+      "NIH RePORTER",
+      "grant connections",
+      "research patents",
+      "awards",
+      "shared funding"
     ],
     "icon": "library-big",
     "url": "/researchledger/",
@@ -13332,7 +13443,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Weekly Crossref and DataCite samples, SciX and PubMed trends, and live Crossref, PubMed, OpenAlex, Europe PMC and DataCite searches. Semantic Scholar helps select papers.",
+      "detail": "Weekly research samples and on-demand scholarly searches. A historical edition joins NIH project and publication tables with DataCite dataset awards.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -13395,7 +13506,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Citing papers follows a study forward to papers that cite it or back through its references in Europe PMC. Try Ship noise and orcas. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Open Datasets to compare research affiliations in two countries, then follow a dataset DOI to its repository. Live searches send terms to the selected index and do not start weekly collection."
+      "note": "Pick salmon, wildfire smoke or another topic to open real papers from the latest weekly sample. Try Surprise me for a single paper, or browse by university, funding award or recorded update. Each count covers this sample only. Open a paper and follow a suggested title to see what it shares with the first one. A matching name can refer to different people. Check the DOI at the publisher, trace a reported award or ask OpenAlex for an open copy. The local filter searches metadata. To go further, try a suggested live search or enter a topic, title, author or DOI. Citing papers follows a study forward to papers that cite it or back through its references in Europe PMC. Try Ship noise and orcas. Paper trails compares reference lists by DOI. Start with a connected pair and replace one paper with a shared reference. Topic trends compares ten complete years of title matches. Try wildfire in SciX and PubMed, then add a PubMed phrase of your own. Open Datasets to compare research affiliations in two countries, then follow a dataset DOI to its repository. Live searches send terms to the selected index and do not start weekly collection. Open Grant connections and try UBC imaging. Switch to Brain interfaces for a project with all three output types. Choose a year to filter publications, or follow a shared record to a second award."
     },
     "task_label": "Research Paper, Funding and Update Search",
     "use_cases": [
@@ -13996,7 +14107,7 @@
   {
     "id": "bookgraveyard",
     "title": "Book Graveyard",
-    "description": "Read passages from Canadian classics, compare two poems line by line and trace editions across catalogues.",
+    "description": "Read Canadian classics, compare poems and editions, and see how Seattle book borrowing changed around film and TV releases.",
     "category": "media",
     "tags": [
       "books",
@@ -14008,7 +14119,11 @@
       "Gutenberg",
       "poetry",
       "PoetryDB",
-      "Project Gutenberg"
+      "Project Gutenberg",
+      "Borrow Waves",
+      "library checkouts",
+      "film adaptations",
+      "Seattle"
     ],
     "icon": "library-big",
     "url": "/bookgraveyard/",
@@ -14017,7 +14132,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Search PoetryDB, Open Library and HathiTrust live. Browse saved Canadian passages and Project Gutenberg poetry records. Google Books checks selected ISBNs.",
+      "detail": "Search Seattle Public Library checkouts live or use monthly examples. Compare PoetryDB, Open Library, HathiTrust, Google Books and saved Canadian and Gutenberg texts.",
       "probes": [
         {
           "url": "https://coolcode.ca/bookgraveyard/sources/poetry-status.json",
@@ -14027,15 +14142,34 @@
           ],
           "precision": "minute",
           "value": "2026-12-12 12:52 UTC"
+        },
+        {
+          "label": "Seattle checkout examples checked",
+          "url": "https://coolcode.ca/bookgraveyard/sources/borrow-waves-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "books"
+          },
+          "value": "2026-12-13",
+          "count": 10
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. Open Library search uses public access. Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved. Choose an edition on the reading desk to trace its Open Library ISBN into the cross-check view. Enter an ISBN from a printed book, compare the two catalogues, or try a curated Canadian edition. Open Poetry to compare two poems. Search a remembered phrase in PoetryDB, use a result for A or B, and jump to the matching line. Find books opens related Project Gutenberg records by language. Try E. Pauline Johnson’s poetry and follow a collection back to Open Library to compare editions."
+      "note": "Search any title, author, subject or set of words, optionally limiting the work's first-publication years and Open Library's access category. The starting searches are editable suggestions, not a fixed collection. Results are paginated. Open **Compare editions** on a work, then choose two publication records to compare publisher, date, language, pages, format and ISBN. Use an edition’s ISBN/OCLC/LCCN to find linked digitized volumes at HathiTrust, or enter an identifier directly. HathiTrust access labels are explicitly US labels; confirm access from your own location. A work groups editions; its first-publication year and reading-access label do not describe every edition. The opening screen uses a small, dated real Open Library capture. **Search books** retrieves live results directly from Open Library; failures preserve the previous results. Add books to a reading shelf, export JSON/CSV, or import a saved search/shelf JSON locally. The shelf stays in the current tab unless **Remember this shelf on this device** is selected. A readable-copy label is not a worldwide public-domain determination, and borrowing can require an Open Library/Internet Archive account. “Graveyard” is a discovery theme, not a claim that titles are forgotten or out of print. **Expand or customize:** edit `web/config.json` to change `defaultSearch`, add any number of `presets`, or change page sizes and timeouts. Each query has `query`, `field` (`all`, `title`, `author`, `subject`), `from`, `to`, `access` (`any`, `public`, `borrowable`, `no_ebook`) and `sort` (`relevance`, `old`, `new`). Visitors can type searches beyond these presets. After changing the opening search, run `python3 scripts/refresh_data.py` once; review `web/data/opening.json`, then run the normal checks and commit to `main`. The Pages workflow builds and publishes the change. Open Library search uses public access. Open Library asks the owner to register the application/use case using the form linked in its API documentation. Try E. Pauline Johnson’s Legends of Vancouver or Nellie McClung’s Sowing Seeds in Danny. Sort by estimated reading time, open a sample from a particular book, then step between passages and share the link. Shelf labels describe a subject or author connection. Reading time divides a counted mirrored text by your chosen words-per-minute rate; it is an estimate, not an audiobook duration. Random passages are preserved, bounded samples of these public-domain-labelled texts, with source links and no invented printed page numbers. EPUB labels describe the specific Archive mirror; the Gutenberg formats link lets you check other editions. Save a separate Canadian reading list locally or export/import JSON; the existing general Open Library shelf is preserved. Choose an edition on the reading desk to trace its Open Library ISBN into the cross-check view. Enter an ISBN from a printed book, compare the two catalogues, or try a curated Canadian edition. Open Poetry to compare two poems. Search a remembered phrase in PoetryDB, use a result for A or B, and jump to the matching line. Find books opens related Project Gutenberg records by language. Try E. Pauline Johnson’s poetry and follow a collection back to Open Library to compare editions. Open Borrow Waves to compare Seattle Public Library checkouts before and after a U.S. film or series premiere. Start with Yann Martel’s Life of Pi, switch between print and e-books or inspect the full history. Choose Find another title or Seattle borrowing on a reading desk result. Select the matching catalogue labels and set any month. Check the creator and format, since near matches can include other works. Only complete periods get a percentage change. These are Seattle checkouts. Timing alone does not explain a change."
     },
     "task_label": "Canadian Author and Public Domain Book Finder",
     "use_cases": [
+      {
+        "path": "borrow-waves/",
+        "title": "Compare Seattle library checkouts before and after a screen adaptation"
+      },
       {
         "path": "poetry/",
         "title": "Find a remembered line and compare two poems"
