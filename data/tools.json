@@ -3670,7 +3670,7 @@
       "cadence": "Hourly IPMA and ECCC reports on demand, twice-daily European maps, daily UK stations and rain forecasts, weekly global checks"
     },
     "readme": {
-      "note": "Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours."
+      "note": "Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
@@ -8001,7 +8001,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season. In Terrain sunrise, try Banff on December 21 and June 21. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone."
+      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season. In Terrain sunrise, try Banff on December 21 and June 21. Open the year comparison below the monthly bars to find the day that loses the most direct sunlight to terrain. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone."
     },
     "task_label": "Monthly Solar Energy by Canadian City",
     "result_directory": {
@@ -17765,7 +17765,7 @@
       "detail": "Fixed IAU star names, nearby HYG 4.1 stars and local Astronomy Engine position calculations. Your year and searches stay on this device."
     },
     "readme": {
-      "note": "Choose **Birth-year light** to trace light from a year to matching stars and find one on the local sky. Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
+      "note": "Choose **Birth-year light** to trace light from a year to matching stars and find one on the local sky. Try a round trip to Proxima Centauri from an event date, then see how the return year changes for Vega. Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
     },
     "sync_manifest": true,
     "task_label": "RA and Declination to Altitude and Azimuth Calculator"
@@ -28435,7 +28435,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Follow one spot near Langley through the annual crop maps, then compare Saskatchewan and Alberta canola across two generations. See how much of the change in production came with differences in yield and harvested area."
+      "note": "Pin a spot near Langley on Crop maps and switch to Morris, Manitoba. Compare the two classifications in every shared year, then compare Saskatchewan and Alberta canola across two generations. See how much of the change in production came with differences in yield and harvested area."
     },
     "task_label": "Compare Crop Yields and Harvests"
   },
@@ -28656,6 +28656,181 @@
     "task_label": "Explore pinball machines by decade and maker",
     "readme": {
       "note": "Choose Canada only and search for Eight Ball Deluxe. Two Canadian collections list the same 1981 Bally design, so the chart counts two listings and the results show one model. A listing gives no guarantee of present availability."
+    }
+  },
+  {
+    "id": "mapeditions",
+    "title": "Map Editions",
+    "description": "Compare historical maps of Ontario. Slide between two editions to see how railways, streets and shorelines changed.",
+    "category": "explorers",
+    "tags": [
+      "Ontario",
+      "historical maps",
+      "old maps",
+      "Toronto",
+      "railways",
+      "harbours",
+      "shorelines",
+      "topographic",
+      "NTS",
+      "Hamilton",
+      "Niagara",
+      "Sudbury",
+      "Ottawa",
+      "Waterloo",
+      "OCUL",
+      "map comparison",
+      "topographic maps",
+      "Welland Canal",
+      "survey sheets",
+      "historical map overlays"
+    ],
+    "icon": "map",
+    "url": "/mapeditions/",
+    "source": "https://github.com/jsdyer/mapeditions",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "The Ontario Council of University Libraries indexes historical topographic maps of Ontario published from 1906 to 1977."
+    },
+    "dataset": {
+      "title": "Ontario historical topographic map index, 1906–1977",
+      "section": "sources"
+    },
+    "sync_manifest": true,
+    "task_label": "Slide between historical Ontario maps",
+    "readme": {
+      "note": "Drag the divider across Toronto Harbour to compare the islands and waterfront in 1909 and 1949. Try Niagara to trace the Welland Canal or Waterloo to follow the street grid. Search by map title or sheet number, choose two editions and move both maps together. A sheet number identifies a mapped area. Map dates are publication labels and can differ from the date of a survey."
+    }
+  },
+  {
+    "id": "webhistory",
+    "title": "Web History",
+    "description": "Compare web page sizes, JavaScript and HTTP adoption over time. Choose two dates and try downloading a page at dial-up speeds.",
+    "category": "explorers",
+    "tags": [
+      "web history",
+      "page weight",
+      "page size",
+      "JavaScript",
+      "HTTP Archive",
+      "HTTP/2",
+      "HTTP/3",
+      "HTTPS",
+      "mobile",
+      "desktop",
+      "technology adoption",
+      "lazy loading",
+      "dial-up",
+      "Slow Web",
+      "service workers",
+      "images",
+      "website size",
+      "web performance history",
+      "dial-up speeds",
+      "old internet"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/webhistory/",
+    "source": "https://github.com/jsdyer/webhistory",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026.",
+      "cadence": "Historical edition"
+    },
+    "dataset": {
+      "title": "Historical desktop and mobile web measures from HTTP Archive",
+      "section": "sources"
+    },
+    "sync_manifest": true,
+    "task_label": "Explore how the web grew at different connection speeds",
+    "readme": {
+      "note": "Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. The sample of sites changes over time."
+    }
+  },
+  {
+    "id": "wordtimeline",
+    "title": "Word Timeline",
+    "description": "Compare words and short phrases across centuries of books. Follow Canadian place names, spelling changes and inventions, or try a pair of your own.",
+    "category": "explorers",
+    "tags": [
+      "words",
+      "language",
+      "books",
+      "English",
+      "French",
+      "Canadian spelling",
+      "Google Books",
+      "Ngram Viewer",
+      "history",
+      "phrases",
+      "vocabulary",
+      "word frequency",
+      "linguistics",
+      "hockey",
+      "lacrosse",
+      "Montréal",
+      "Toronto",
+      "Google Books Ngram",
+      "spelling over time",
+      "word frequencies",
+      "phrases in books",
+      "Canadian English"
+    ],
+    "icon": "scroll-text",
+    "url": "/wordtimeline/",
+    "source": "https://github.com/jsdyer/wordtimeline",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Google Books Ngram Viewer supplies historical frequencies for saved word pairs and optional custom comparisons."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare words and phrases across centuries",
+    "readme": {
+      "note": "Compare Montreal with Toronto in English books. Move the year slider, switch off smoothing or open the table for the original values. Try hockey and lacrosse, then compare Montréal and Québec in French. Enter your own words or short phrases and choose Compare. For searches outside the saved collection, you can load the Google Books chart or follow the direct link."
+    }
+  },
+  {
+    "id": "workplacesafety",
+    "title": "Workplace Safety",
+    "description": "Compare Ontario workplace inspection and order records by industry, postal area and season. Explore the history of WorkSafeBC penalties separately.",
+    "category": "explorers",
+    "tags": [
+      "Ontario",
+      "British Columbia",
+      "WorkSafeBC",
+      "occupational health",
+      "inspections",
+      "investigations",
+      "orders",
+      "employer penalties",
+      "construction",
+      "manufacturing",
+      "postal regions",
+      "NAICS",
+      "labour",
+      "workplace safety orders",
+      "Ontario workplace inspections",
+      "worker safety"
+    ],
+    "icon": "file-check-2",
+    "url": "/workplacesafety/",
+    "source": "https://github.com/jsdyer/workplacesafety",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Ontario publishes field visits from closed cases. WorkSafeBC reports annual enforcement totals and revises penalties after reviews."
+    },
+    "sync_manifest": true,
+    "task_label": "Explore inspection orders and workplace penalties",
+    "readme": {
+      "note": "Start with Ontario construction and manufacturing. Compare stop orders as counts, then as a share of the selected order types. Change the postal region, case type or month. Pick a year to see the order mix and seasonal patterns. Switch to British Columbia to compare penalty counts and dollars, then check how the same year changed between two WorkSafeBC editions."
     }
   }
 ]

@@ -103,6 +103,10 @@
     "status": "curated",
     "reason": "Review each facility, study, teaching diagram and visitor link together before publication."
   },
+  "mapeditions": {
+    "status": "edition",
+    "reason": "Browse the saved index and local comparisons. Additional Ontario topographic scans and original sheets come from the collection."
+  },
   "maplegarage": {
     "status": "curated",
     "reason": "Review each museum object or factory statement for assembly location, year type, rights and source links before adding a car."
@@ -223,9 +227,21 @@
     "status": "live",
     "reason": "Translation uses an on-device model or the server selected by the visitor."
   },
+  "webhistory": {
+    "status": "edition",
+    "reason": "A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator."
+  },
+  "wordtimeline": {
+    "status": "live",
+    "reason": "Historical examples run locally. A custom comparison opens a Google Books chart only on request."
+  },
   "wordweave": {
     "status": "live",
     "reason": "The browser handles analysis and sends optional searches to Datamuse and FreeDictionaryAPI.com."
+  },
+  "workplacesafety": {
+    "status": "edition",
+    "reason": "The tool compares archived Ontario visits and orders. British Columbia penalties have their own separate historical view and link to the official search."
   },
   "yesterdaysgroceries": {
     "status": "edition",

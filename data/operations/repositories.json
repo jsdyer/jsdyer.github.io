@@ -3093,6 +3093,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/mapeditions",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/maplegarage",
     "branch": "main",
     "workflows": [],
@@ -5848,6 +5854,12 @@
     ]
   },
   {
+    "repo": "jsdyer/webhistory",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/welllayers",
     "branch": "main",
     "workflows": [
@@ -5888,7 +5900,19 @@
     ]
   },
   {
+    "repo": "jsdyer/wordtimeline",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/wordweave",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/workplacesafety",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []

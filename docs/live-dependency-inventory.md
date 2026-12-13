@@ -81,6 +81,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | lastrefill | - | - | Saved Vancouver amenities and local routes |
 | lostcode | - | Software Heritage | Public origin search. A separate weekly authenticated check writes federal archive coverage. |
 | manualshelf | - | Internet Archive | Manual search |
+| mapeditions | - | OCUL Scholars Portal | Browse the saved index and local comparisons. Additional Ontario topographic scans and original sheets come from the collection. |
 | maplegarage | - | NHTSA vPIC | Compare US model years by make ID alongside the Canadian assembly collection. |
 | maplehosting | - | Google Public DNS, RIPEstat | Optional domain, routed block and network comparison with the monthly sample |
 | maplephish | - | - | Saved summaries and local imports |
@@ -143,7 +144,10 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
 | weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
+| webhistory | - | - | A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. |
 | welllayers | - | Ontario well records | Well logs |
 | wikitrails | - | Wikipedia | Article search |
+| wordtimeline | - | Google Books Ngram Viewer | Historical examples run locally. A custom comparison opens a Google Books chart only on request. |
 | wordweave | - | Datamuse, FreeDictionaryAPI.com | Word searches, multilingual definitions and pronunciation |
+| workplacesafety | - | - | The tool compares archived Ontario visits and orders. British Columbia penalties have their own separate historical view and link to the official search. |
 <!-- routes:end -->

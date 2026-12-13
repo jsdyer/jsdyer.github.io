@@ -205,6 +205,7 @@ const toolList = [
   "mainstreetcensus",
   "malwarelineage",
   "manualshelf",
+  "mapeditions",
   "maplegarage",
   "maplehosting",
   "maplelabel",
@@ -406,10 +407,13 @@ const toolList = [
   "waystation",
   "weatherarchive",
   "weatherwindow",
+  "webhistory",
   "welllayers",
   "wikitrails",
   "winterroadcalendar",
+  "wordtimeline",
   "wordweave",
+  "workplacesafety",
   "wrongdoings",
   "yesterdaysgroceries"
 ];

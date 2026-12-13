@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-13T09:50:21+00:00",
+  "checked_at": "2026-12-13T12:12:56.355246+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 411,
-  "public_repositories": 420,
+  "catalogue_tools": 415,
+  "public_repositories": 422,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 402,
+  "listed_source_repositories": 406,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -222,6 +222,7 @@
     "mainstreetcensus",
     "malwarelineage",
     "manualshelf",
+    "mapeditions",
     "maplegarage",
     "maplehosting",
     "maplelabel",
@@ -426,6 +427,7 @@
     "winterroadcalendar",
     "wordtimeline",
     "wordweave",
+    "workplacesafety",
     "wrongdoings",
     "yesterdaysgroceries"
   ],
@@ -452,7 +454,7 @@
     {
       "repo": "dayincanada",
       "status": "template",
-      "reason": "Starter browser template awaiting development and a release review.",
+      "reason": "Unused template. Data Drawer already animates daily activities by age and day of week.",
       "reviewed_at": "2026-12-13"
     },
     {
@@ -464,7 +466,7 @@
     {
       "repo": "firstestimate",
       "status": "template",
-      "reason": "Starter browser template awaiting development and a release review.",
+      "reason": "Unused template. Release Receipt and Data Drawer already explore GDP revisions.",
       "reviewed_at": "2026-12-13"
     },
     {
@@ -526,18 +528,6 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "webhistory",
-      "status": "template",
-      "reason": "Starter browser template awaiting development and a release review.",
-      "reviewed_at": "2026-12-13"
-    },
-    {
-      "repo": "wordtimeline",
-      "status": "template",
-      "reason": "Starter browser template awaiting development and a release review.",
-      "reviewed_at": "2026-12-13"
     }
   ],
   "stale_exclusions": [],
