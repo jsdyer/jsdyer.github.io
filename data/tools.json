@@ -2048,7 +2048,7 @@
   {
     "id": "atipmetrics",
     "title": "ATIP Metrics",
-    "description": "Compare institutional workloads, find related records and briefing notes, and build a request draft.",
+    "description": "Compare federal access workloads or explore why request volumes changed in Canada and the UK. Search institutions and build a draft.",
     "category": "explorers",
     "tags": [
       "atip",
@@ -2063,7 +2063,12 @@
       "statistics",
       "processing",
       "times",
-      "overdue"
+      "overdue",
+      "international FOI",
+      "UK Cabinet Office",
+      "National Archives",
+      "IRCC",
+      "access workload"
     ],
     "icon": "activity",
     "url": "/atipmetrics/",
@@ -2072,7 +2077,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Treasury Board workbooks report access and privacy requests by institution and fiscal year.",
+      "detail": "Treasury Board workbooks report access and privacy requests by institution and fiscal year. The historical comparison uses UK Cabinet Office annual returns and four Canadian fiscal years.",
       "probes": [
         {
           "url": "https://coolcode.ca/atipmetrics/data.json",
@@ -2094,7 +2099,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Try the overdue workload example without IRCC. Select a name in the ranking to chart incoming requests and closures, year-end carryovers or the share closed within the legal timeline. Open its profile to compare both Acts and collect public disclosure citations for a request draft."
+      "note": "Try the overdue workload example without IRCC. Select a name in the ranking to chart incoming requests and closures, year-end carryovers or the share closed within the legal timeline. Open its profile to compare both Acts and collect public disclosure citations for a request draft. Compare Canada & UK. Set aside IRCC or the UK National Archives to see how a single office changes the pattern across four reporting years."
     },
     "sync_manifest": true,
     "task_label": "Federal ATIP Request Statistics",
@@ -2414,7 +2419,7 @@
   {
     "id": "canadaanalytics",
     "title": "Canada.ca Pulse",
-    "description": "Explore Canada.ca traffic trends, compare Linux and other operating systems, and rank changes in referrals, locations and page views.",
+    "description": "Explore Canada.ca traffic and compare Canadian and US government website use by device, operating system and referral channel in 2025.",
     "category": "explorers",
     "tags": [
       "government",
@@ -2428,7 +2433,11 @@
       "devices",
       "ChatGPT",
       "unique visitors",
-      "page views"
+      "page views",
+      "US government",
+      "website traffic comparison",
+      "GSA",
+      "digital analytics program"
     ],
     "icon": "chart-no-axes-combined",
     "url": "/canadaanalytics/",
@@ -2437,7 +2446,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Employment and Social Development Canada publishes monthly measures of Canada.ca usage and services.",
+      "detail": "Employment and Social Development Canada publishes monthly measures of Canada.ca usage and services. The 2025 comparison pairs saved ESDC and US GSA reports.",
       "probes": [
         {
           "url": "https://coolcode.ca/canadaanalytics/data/pulse.json",
@@ -2480,7 +2489,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Start with a trend such as GNU/Linux visits. Compare the same month a year apart, then check whether the two full years tell a similar story. Open the chart to compare with total traffic, or rank changes by device, referral or location. Share a comparison link or download the monthly values. Counts describe recorded activity on Canada.ca. A visit can repeat, and the report cannot tell us why a number changed. Try the visit clock. Pause for 29 minutes and then 31 minutes between the same two pages. See why one open tab can contribute two visits, then compare real monthly page views per visit."
+      "note": "Start with a trend such as GNU/Linux visits. Compare the same month a year apart, then check whether the two full years tell a similar story. Open the chart to compare with total traffic, or rank changes by device, referral or location. Share a comparison link or download the monthly values. Counts describe recorded activity on Canada.ca. A visit can repeat, and the report cannot tell us why a number changed. Try the visit clock. Pause for 29 minutes and then 31 minutes between the same two pages. See why one open tab can contribute two visits, then compare real monthly page views per visit. Open Canada & US to compare how people reached government sites in 2025. Switch between device and software views and choose a US department."
     },
     "sync_manifest": true,
     "task_label": "Government of Canada Website Traffic",
@@ -2772,7 +2781,7 @@
   {
     "id": "lobbytrail",
     "title": "Lobby Trail",
-    "description": "Search Canadian federal and Toronto lobbying records or compare U.S. quarterly lobbying filings since 2020.",
+    "description": "Search Canadian federal and Toronto lobbying records, compare U.S. quarterly filings and trace foreign representation in the U.S. since 1942.",
     "category": "disclosures",
     "tags": [
       "lobbying",
@@ -2784,7 +2793,12 @@
       "municipal",
       "U.S. lobbying",
       "LDA",
-      "quarterly filings"
+      "quarterly filings",
+      "united states",
+      "quarterly reports",
+      "fara",
+      "foreign representation",
+      "foreign principals"
     ],
     "icon": "messages-square",
     "url": "/lobbytrail/",
@@ -2793,7 +2807,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Canadian federal in-house reports, Toronto registrations and communications, and separate U.S. quarterly counts of standard reports, no-activity reports and amendments.",
+      "detail": "Federal in-house reports and Toronto communications in Canada. Separate U.S. views show quarterly lobbying counts and FARA foreign principal disclosures with matching Exhibit AB links.",
       "probes": [
         {
           "url": "https://coolcode.ca/lobbytrail/index.json",
@@ -2850,10 +2864,10 @@
           "count": 128757
         }
       ],
-      "cadence": "Canadian federal weekly, Toronto and U.S. daily"
+      "cadence": "Canadian federal weekly, Toronto, U.S. quarterly filings and FARA daily"
     },
     "readme": {
-      "note": "Choose Canada, Toronto or U.S. filings. In the U.S. view, select a quarter to compare report counts or the share declaring no activity with a prior quarter or year. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each federal report counts once even when several subjects are named. This Canadian index excludes consultant registrations."
+      "note": "Start with the federal Canadian registry or choose Toronto, U.S. filings or U.S. foreign representation. The foreign representation view compares two locations by registration or termination date. Select a period to inspect the matching records and open a DOJ exhibit where available. In the U.S. view, select a quarter to compare report counts or the share declaring no activity with a prior quarter or year. In Toronto, search registered firms, compare firm activity in adjacent years and open a subject’s communication timeline. On the transit and zoning pages, select a year in the office-role chart to follow a role count back to dated registry entries. In the federal registry, select an organization, narrow its communication reports by year, institution or subject, and export the matching reports. Select chart bars to apply or remove filters. Copy link keeps your filters and report page. Each federal report counts once even when several subjects are named. This Canadian index excludes consultant registrations."
     },
     "sync_manifest": true,
     "task_label": "Federal and Toronto lobbying records",
@@ -2866,6 +2880,10 @@
       ]
     },
     "use_cases": [
+      {
+        "path": "fara/",
+        "title": "Explore US foreign principal registrations by country and time"
+      },
       {
         "path": "toronto/",
         "title": "Toronto lobbying activity"
@@ -3153,7 +3171,7 @@
   {
     "id": "recallradar",
     "title": "Recall Radar",
-    "description": "Explore Canadian recalls by model, brand and date. Search U.S. product recalls and warnings or chart public incident reports by category.",
+    "description": "Explore Canadian recalls by model, brand and date. Compare product notices with U.S. incident reports or chart complaints before a vehicle recall.",
     "category": "disclosures",
     "tags": [
       "health",
@@ -3175,7 +3193,14 @@
       "used vehicle",
       "recall trends",
       "expansions",
-      "edits"
+      "edits",
+      "CPSC",
+      "SaferProducts",
+      "US product safety",
+      "NHTSA",
+      "vehicle complaints",
+      "product incidents",
+      "recall timelines"
     ],
     "icon": "shield-alert",
     "url": "/recallradar/",
@@ -3184,7 +3209,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month.",
+      "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month. Monthly U.S. vehicle complaint counts by receipt or incident month accompany Canadian and U.S. recall campaigns for model years since 2011.",
       "probes": [
         {
           "url": "https://coolcode.ca/recallradar/data-status.json",
@@ -3255,6 +3280,10 @@
     "sync_manifest": true,
     "task_label": "Compare Canadian Recall Trends and Search Notices",
     "use_cases": [
+      {
+        "path": "timelines/",
+        "title": "Compare vehicle complaints before recalls and explore product incidents"
+      },
       {
         "title": "Ford F-150 Recalls in Canada",
         "path": "ford-f150.html"
@@ -10085,7 +10114,7 @@
   {
     "id": "housing-pulse",
     "title": "Housing Pulse",
-    "description": "Compare Canadian rents, construction and BC transfers, explore UK prices or track new home price growth across both countries.",
+    "description": "Compare Canadian rents, construction and BC transfers. Explore UK price trends and individual home sales in England and Wales.",
     "category": "money",
     "tags": [
       "housing",
@@ -10101,7 +10130,12 @@
       "Canada vs UK",
       "Glasgow",
       "Edinburgh",
-      "Vancouver"
+      "Vancouver",
+      "price paid",
+      "property sales",
+      "street history",
+      "postcodes",
+      "England and Wales"
     ],
     "icon": "building-2",
     "url": "/housing-pulse/",
@@ -10109,8 +10143,8 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "snapshot",
-      "detail": "Canadian surveys, BC transfers and UK prices retain their original areas and dates. New home price changes use matching months. Company file totals cover England and Wales.",
+      "mode": "mixed",
+      "detail": "Monthly snapshots cover Canadian housing, BC transfers, UK prices and six postcode examples. Search HM Land Registry live for residential sales in England and Wales from 1995.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -10207,7 +10241,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags. Open UK prices to compare London and Manchester. Switch to first-time buyers or look for places near £250,000. Move the month slider to see which areas were closest then. Company ownership shows how many rows HM Land Registry reports in its England and Wales files. Open Canada vs UK to compare changes in new home prices in Vancouver and Glasgow. Try Edinburgh or look for a UK area where prices changed by a similar percentage over the same months."
+      "note": "Compare Halifax and Vancouver for a two-bedroom apartment in the second quarter of 2026. Average asking rents were $2,400 and $3,030, while average paid rents were $1,770 and $2,470. Switch to rental housing starts to explore a different source and monthly reporting period. A separate province-matched panel compares rent CPI, average weekly earnings and all-area housing completions over the same complete calendar years. Use the latest-common-years button for a fully numeric three-way comparison; newer unavailable completions remain gaps. Each metro report compares unit types in one quarter, shows available asking and paid rents side by side, and opens the matching selection in the chart. Provincial reports compare complete rent-index and earnings years and date the latest published completion count separately. The rent-increase guide covers British Columbia, Alberta, Ontario and Nova Scotia, with the effective-year rate, notice period and lease exceptions. Each province links to its tenancy authority and city-level asking and paid rents. Compare monthly BC market and residential transfers by jurisdiction. The City and Township of Langley have separate identifiers. A blank observation stays unavailable. Read asking and paid rent side by side for each matched quarter. Select a quarter to inspect the estimates and their quality flags. Open UK prices to compare London and Manchester. Switch to first-time buyers or look for places near £250,000. Move the month slider to see which areas were closest then. Company ownership shows how many rows HM Land Registry reports in its England and Wales files. Open Canada vs UK to compare changes in new home prices in Vancouver and Glasgow. Try Edinburgh or look for a UK area where prices changed by a similar percentage over the same months. In England & Wales sales, choose the York example, inspect an annual price bar and follow one address group through multiple sales. Look up a full postcode or an exact street and postal town to see other transactions."
     },
     "task_label": "Canadian Rent, Earnings and Housing Construction",
     "result_directory": {
@@ -10223,6 +10257,10 @@
       "format": "JSON"
     },
     "use_cases": [
+      {
+        "path": "sales/",
+        "title": "Explore residential sales by postcode or street in England and Wales"
+      },
       {
         "path": "bc-property-transfers/",
         "title": "Compare Langley City and Township property transfers"
@@ -10549,7 +10587,7 @@
   {
     "id": "ccts-ledger",
     "title": "CCTS Ledger",
-    "description": "See what Canadian telecom customers complained about by provider, province and service. Compare common issues, time to closure and resolution rates.",
+    "description": "Explore Canadian telecom complaints by provider, province and service. Compare annual trends with Australia and the US.",
     "category": "explorers",
     "tags": [
       "telecom",
@@ -10561,7 +10599,10 @@
       "wireless",
       "billing",
       "resolution time",
-      "telecom complaints"
+      "telecom complaints",
+      "international",
+      "TIO",
+      "FCC"
     ],
     "icon": "messages-square",
     "url": "/ccts-ledger/",
@@ -10570,7 +10611,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Annual CCTS workbooks supply issue and timing summaries. Compare ten leading providers per report or explore city records privately in your browser.",
+      "detail": "Monthly checks of CCTS reports and workbooks. Separate annual comparisons use reviewed CCTS, Australian TIO and US FCC figures.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -10603,7 +10644,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try wireless complaints in British Columbia. Pick TELUS and see which issues account for a larger share than across all providers. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to one related network in ISP Report Card. Its measurements cover a separate period."
+      "note": "Try wireless complaints in British Columbia. Pick TELUS and see which issues account for a larger share than across all providers. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to one related network in ISP Report Card. Its measurements cover a separate period. International compares national CCTS volumes with Australia’s ombudsman and US FCC submissions. Try the US internet series from 2024 to 2025, then switch to longer Canadian closure history."
     },
     "task_label": "Canadian Telecom Complaint Statistics by Provider"
   },
@@ -11820,7 +11861,7 @@
   {
     "id": "contractpatterns",
     "title": "Contract Patterns",
-    "description": "Trace federal contract growth from award to amendments. Compare increases, reductions and repeated awards to a vendor.",
+    "description": "Trace Canadian contract growth and rank suppliers by buyer. Follow U.S. prime contracts to reported Canadian subcontractors.",
     "category": "disclosures",
     "tags": [
       "contractpatterns",
@@ -11836,7 +11877,10 @@
       "amendments",
       "revisions",
       "procurement",
-      "contract growth"
+      "contract growth",
+      "subcontracts",
+      "recipients",
+      "USAspending"
     ],
     "icon": "history",
     "url": "/contractpatterns/",
@@ -11845,7 +11889,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Federal contract disclosures for a rolling year, with reported amendments and award clusters.",
+      "detail": "Rolling Canadian federal disclosures and a separate sample of U.S. subcontracts to Canadian recipients.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -11869,10 +11913,16 @@
       ]
     },
     "readme": {
-      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats."
+      "note": "Try Adobe or Microsoft to find product mentions in English and French disclosure comments, including purchases through resellers. Older captures can lack comments. Set a 7-, 30- or 90-day window and an amount band to find repeated awards to the same normalized vendor within a department. Open a row for reported amendments; these patterns are leads, not findings of contract splitting. Grant Trail links procurement searches to the corresponding search for federal funding agreements. Rank individual amendments by how far their disclosed total exceeds the original amount, including a filter for totals that at least doubled. Compare the same disclosure between saved dates or follow a possible award and its separately reported amendments. The revision view compares fields recorded in both copies. Open Contract growth timelines to compare total value, change since award and the size of each individual amendment. Try Largest reductions to see decreases. The bars use reporting quarters because the original contract date often repeats. Open Who gets the contracts? to rank suppliers by number of buyers, record count or reported dollars. Choose a recipient, then a buyer to isolate its records. Switch to U.S. subcontracts to Canada to follow an agency through the prime contractor to a Canadian subrecipient. The CSV follows your search filters across all recipients."
     },
     "sync_manifest": true,
-    "task_label": "Canadian Federal Contract Awards and Amendments"
+    "task_label": "Canadian Federal Contract Awards and Amendments",
+    "use_cases": [
+      {
+        "path": "recipients/",
+        "title": "Trace government contracts and reported subcontracts to Canadian recipients"
+      }
+    ]
   },
   {
     "id": "maplehosting",
@@ -25106,7 +25156,7 @@
     "id": "bidwindow",
     "url": "/bidwindow/",
     "title": "Bid Window",
-    "description": "Browse CanadaBuys tenders, trace deadline changes, compare bidding windows with Nigeria and tender trends with Chile, and explore U.S. solicitations.",
+    "description": "Explore CanadaBuys deadlines and tribunal challenges, compare Canada with Chile and Nigeria, and search U.S. solicitations.",
     "category": "disclosures",
     "tags": [
       "tenders",
@@ -25126,7 +25176,10 @@
       "international procurement",
       "Nigeria",
       "NOCOPO",
-      "bidding windows"
+      "bidding windows",
+      "CITT",
+      "bid protests",
+      "judicial review"
     ],
     "icon": "calendar-days",
     "source": "https://github.com/jsdyer/bidwindow",
@@ -25134,7 +25187,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Daily CanadaBuys notices and a SAM.gov sample. Weekly checks of CanadaBuys, ChileCompra and Nigeria’s public procurement records for trends and bidding windows.",
+      "detail": "Daily CanadaBuys and SAM.gov samples. Weekly CITT procurement index and Canada, Chile and Nigeria comparisons.",
       "cadence": "Daily",
       "probes": [
         {
@@ -25165,12 +25218,16 @@
       ]
     },
     "readme": {
-      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures. Open Deadline history to see the share extended by buyer and follow each change to a closing time. Search the U.S. solicitation sample by title, agency or notice ID. Filter by response date and open the official SAM.gov notice to check for amendments. Open Canada & Chile and select a month to compare the two portals with the same month one year earlier. In Chilean regions, choose a buying office region to see how long bidders had. Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results."
+      "note": "Pick Nova Scotia under Delivery, then Buyer to see who is buying there. Choose a bar to open the notices, or let the tool pick one from your matches. Try Closing year to find dates decades away. Open a title to see the buyer’s instructions link, identifiers and related searches. Verify the current deadline with the buyer. Archive scanning tenders checks English and French titles, with links to search for related contract disclosures. Open Deadline history to see the share extended by buyer and follow each change to a closing time. Search the U.S. solicitation sample by title, agency or notice ID. Filter by response date and open the official SAM.gov notice to check for amendments. Open Canada & Chile and select a month to compare the two portals with the same month one year earlier. In Chilean regions, choose a buying office region to see how long bidders had. Open Canada & Nigeria to see how often buyers allowed more than a month. Pick a duration to follow across years and change either buying method to see how the mix affects the results. Open Bid challenges to trace a Canadian International Trade Tribunal procurement file. Choose One bond, two bidders for a paired dispute or What did the court do? to compare selected judicial reviews. The year filter finds matching publications and each file includes its full saved sequence."
     },
     "sync_manifest": true,
     "task_label": "Federal Tenders, Buyers and Closing Date Changes",
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "challenges/",
+        "title": "Follow procurement complaints and reviews of tribunal decisions"
+      },
       {
         "path": "long-deadlines/",
         "title": "Why do some CanadaBuys notices close years from now?"
@@ -25772,7 +25829,7 @@
   {
     "id": "enforcementledger",
     "title": "Enforcement Ledger",
-    "description": "Explore federal environmental convictions by place, law or year. Read what happened, see what the court ordered and open the original registry entry.",
+    "description": "Explore federal environmental convictions by place, law or year. Follow Ontario drinking water inspections, orders and industrial exceedance reports site by site.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -25785,7 +25842,13 @@
       "wildlife trade",
       "PFAS",
       "Nova Scotia Power",
-      "court orders"
+      "court orders",
+      "Ontario",
+      "drinking water inspections",
+      "environmental compliance",
+      "industrial facilities",
+      "wastewater",
+      "air emissions"
     ],
     "icon": "gavel",
     "url": "/enforcementledger/",
@@ -25794,7 +25857,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Dated ECCC registry workbook captures show published corporate convictions within each edition’s five-year window, reconciled to federal record numbers.",
+      "detail": "Dated ECCC registry workbook captures show published corporate convictions within each edition’s five-year window, reconciled to federal record numbers. Separate Ontario histories cover drinking water inspections and orders in 2016–17 to 2024–25 and environmental compliance reports in 2017–2024.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -25824,7 +25887,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try “western chorus frog” to find cases involving a pool installation, an advertising sign and power poles. Choose a bar to narrow the list by location, law, conviction year or court result. Open a federal record for the full sentence. The largest orders view ranks individual entries with reviewed amounts. Several entries can describe the same incident."
+      "note": "Try “western chorus frog” to find cases involving a pool installation, an advertising sign and power poles. Choose a bar to narrow the list by location, law, conviction year or court result. Open a federal record for the full sentence. The largest orders view ranks individual entries with reviewed amounts. Several entries can describe the same incident. Choose Ontario facility histories to follow a system or site. Select a year to inspect the dated source rows. Toronto illustrates how the final inspection rating changed. Kearney Mine illustrates why one ministry action may appear in many reports."
     },
     "task_label": "Search Federal Environmental Convictions",
     "use_cases": [
@@ -26347,7 +26410,7 @@
   {
     "id": "obsiledger",
     "title": "OBSI Ledger",
-    "description": "Compare Canadian bank complaints by firm and year. Follow a number back to the report or find a published case like yours.",
+    "description": "Compare Canadian bank complaints by firm and year. See how banking cases changed alongside UK and US complaint figures.",
     "category": "explorers",
     "tags": [
       "bank",
@@ -26358,7 +26421,11 @@
       "CIBC",
       "Scotiabank",
       "finance",
-      "ombudsman"
+      "ombudsman",
+      "international",
+      "FOS",
+      "FCA",
+      "CFPB"
     ],
     "icon": "messages-square",
     "url": "/obsiledger/",
@@ -26367,7 +26434,7 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "OBSI annual firm tables and selected banking case studies."
+      "detail": "OBSI banking reports and case studies, with annual UK FOS, FCA and US CFPB comparisons."
     },
     "sync_manifest": true,
     "task_label": "Banking complaints by firm and year",
@@ -26378,7 +26445,7 @@
       "section": "sources"
     },
     "readme": {
-      "note": "Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Compare another firm across years, follow a matched ticker into Filing Delta or explore quarterly banking and investment volumes. Missing years have no reported row."
+      "note": "Choose Royal Bank of Canada in 2025 to distinguish 1,377 complaints received from 1,172 opened cases. Copy a citation with the original PDF page, or search separate OBSI examples by topic. Compare another firm across years, follow a matched ticker into Filing Delta or explore quarterly banking and investment volumes. Missing years have no reported row. On International, compare how cases opened changed at OBSI and the UK ombudsman around Canada’s November 2024 coverage expansion. Check the two reporting windows before using a count."
     }
   },
   {
@@ -27397,7 +27464,7 @@
   {
     "id": "bankfamily",
     "title": "Bank Family",
-    "description": "Look up a banking name, compare possible legal institutions and follow each one into the federal register and complaint records.",
+    "description": "Find the institution behind a Canadian banking name. Trace mergers, acquisitions, former names and past failures in Canada and the US.",
     "category": "money",
     "tags": [
       "banks",
@@ -27410,7 +27477,12 @@
       "institution",
       "trust",
       "complaints",
-      "OBSI"
+      "OBSI",
+      "bank failures",
+      "bank mergers",
+      "bank history",
+      "former names",
+      "FDIC"
     ],
     "icon": "badge-check",
     "url": "/bankfamily/",
@@ -27419,7 +27491,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "OSFI institution names are checked weekly. Selected trade names are reviewed against CDIC separately.",
+      "detail": "OSFI institution names are checked weekly. Selected trade names are reviewed against CDIC separately. Historical changes and CDIC and FDIC failures use dated records.",
       "probes": [
         {
           "url": "https://coolcode.ca/bankfamily/data/status.json",
@@ -27440,7 +27512,7 @@
       ]
     },
     "readme": {
-      "note": "Try Oaken Financial to see why one brand can point to two legal issuers. Use the name on your agreement to check which institution applies."
+      "note": "Try Oaken Financial to see why one brand can point to two legal issuers. Use the name on your agreement to check which institution applies. Open Bank history and follow the names that came together under TD. Compare those changes with recorded failures in Canada and the US."
     },
     "task_label": "Find the institution behind a banking brand",
     "sync_manifest": true,

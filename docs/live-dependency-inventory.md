@@ -32,13 +32,13 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | atlanticdial | - | - | Saved station guide, playback excluded |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
-| bankfamily | - | - | Saved OSFI names and selected CDIC trade names. External checks open by choice. |
+| bankfamily | - | - | Saved OSFI names, CDIC member failures, selected Canadian name changes and FDIC failures. External checks open by choice. |
 | bcplacenames | - | BC Geographical Names | Place search |
 | bookgraveyard | - | Open Library, HathiTrust, PoetryDB | Search books, editions and poetry. Project Gutenberg catalogue entries are saved separately. |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
 | budgetmirror | - | - | Published spending tables |
 | carbench | - | NHTSA | Check US recall campaigns for a selected model year, make and model. Canadian and US fuel data are saved separately. |
-| ccts-ledger | - | - | Published reports and local files |
+| ccts-ledger | - | - | Canadian reports and saved Australian TIO and US FCC figures. Source links open by choice. |
 | certtrail | - | crt.sh | Certificate records |
 | channelqueue | channelqueue | - | YouTube |
 | chordsteps | - | - | Reviewed Open Guitar Chords voicings and fret positions are bundled with the page. Practice and playback run in the tab. |
@@ -74,6 +74,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | headlinevault | newspapers, headlinevault | - | Library of Congress, Trove and weekly U.S. Media Cloud counts |
 | holidayclock | - | OpenHolidays | Compare school breaks and public holidays. Canadian and UK calendars are saved separately. |
 | hosted-where | - | - | Dated hosting records |
+| housing-pulse | - | HM Land Registry Price Paid Data | A submitted postcode or street and town goes directly to HM Land Registry. Saved examples omit street addresses. |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
 | labelcompare | - | Open Food Facts | Barcode lookup |

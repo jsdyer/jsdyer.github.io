@@ -2969,6 +2969,13 @@
     "branch": "main",
     "workflows": [
       {
+        "workflow": "fara.yml",
+        "crons": [
+          "17 14 * * *"
+        ],
+        "inputs": {}
+      },
+      {
         "workflow": "refresh.yml",
         "crons": [
           "37 15 * * 2"
@@ -2986,6 +2993,7 @@
       }
     ],
     "guarded_paths": [
+      ".github/workflows/fara.yml",
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml",
       ".github/workflows/toronto.yml"

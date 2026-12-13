@@ -10,6 +10,15 @@ The four featured cards use the same catalogue records. Edit `data/featured.json
 Use four distinct browser tool IDs in each lineup. Fixed mode displays `a`. In `ab` mode each browser tab receives
 one of the two lineups for its session. Set a fresh experiment ID when changing the lineups to keep results interpretable.
 
+## Design for a return visit
+
+Choose a question someone can explore years from now. Lead with the comparison,
+calculation or history. Date each observation or edition, link to the evidence
+and keep examples reproducible with stable filters. Show changes in definitions,
+gaps in coverage and differences in reporting periods beside the results.
+Keep the source check date separate from the period the figures describe.
+A scheduled refresh can add observations while the explanation stays useful.
+
 ## Give the tool its own look
 
 Keep the home link, commitments, sources and controls easy to find. Let the main

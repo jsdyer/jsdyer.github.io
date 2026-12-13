@@ -669,7 +669,20 @@
         ],
         "precision": "timestamp",
         "label": "Source checked"
+      },
+      {
+        "url": "https://coolcode.ca/contractpatterns/data/subcontracts.json",
+        "json_path": [
+          "checked"
+        ],
+        "label": "US subcontracts with Canadian recipients checked",
+        "precision": "date",
+        "max_age_seconds": 950400
       }
+    ],
+    "collection_steps": [
+      "Collect public source evidence",
+      "Refresh US subcontracts to Canadian recipients"
     ]
   },
   "jsdyer/corporateghosts/pages.yml": {
@@ -1335,12 +1348,24 @@
         "precision": "timestamp",
         "label": "Canadian new home prices checked",
         "max_age_seconds": 3888000
+      },
+      {
+        "url": "https://coolcode.ca/housing-pulse/data/sale-examples.json",
+        "json_path": [
+          "places",
+          0,
+          "checked"
+        ],
+        "label": "Residential sale sample in York checked",
+        "precision": "date",
+        "max_age_seconds": 5616000
       }
     ],
     "collection_steps": [
       "Retrieve and check source files",
       "Refresh the public UK House Price Index",
-      "Check public company file counts"
+      "Check public company file counts",
+      "Refresh address-free residential sale examples"
     ]
   },
   "jsdyer/iceweeks/refresh.yml": {
@@ -2466,6 +2491,15 @@
         "precision": "timestamp",
         "label": "SaferProducts incident report totals checked",
         "max_age_seconds": 259200
+      },
+      {
+        "url": "https://coolcode.ca/recallradar/us/data/nhtsa/index.json",
+        "json_path": [
+          "checked"
+        ],
+        "label": "Vehicle complaint and campaign records checked",
+        "precision": "date",
+        "max_age_seconds": 3888000
       }
     ]
   },
@@ -4753,7 +4787,8 @@
     "collection_steps": [
       "Refresh CanadaBuys open notices",
       "Refresh Canada and Chile comparison when due",
-      "Refresh Nigerian bidding windows when due"
+      "Refresh Nigerian bidding windows when due",
+      "Refresh tribunal index when due"
     ],
     "freshness": [
       {
@@ -4781,6 +4816,15 @@
         ],
         "precision": "timestamp",
         "label": "Nigeria and CanadaBuys bidding windows checked",
+        "max_age_seconds": 950400
+      },
+      {
+        "url": "https://coolcode.ca/bidwindow/sources/challenges.json",
+        "json_path": [
+          "checked"
+        ],
+        "label": "Procurement tribunal publications checked",
+        "precision": "date",
         "max_age_seconds": 950400
       }
     ]
@@ -5627,6 +5671,11 @@
     ],
     "collection_steps": [
       "Check IERS Earth rotation series"
+    ]
+  },
+  "jsdyer/lobbytrail/fara.yml": {
+    "collection_steps": [
+      "Update the DOJ index and verify matches"
     ]
   }
 }
