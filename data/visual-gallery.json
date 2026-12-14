@@ -1545,12 +1545,12 @@
     {
       "id": "transitreceipt",
       "group": "travel",
-      "href": "/transitreceipt/#day-title",
-      "project": "Transit Receipt · Halifax and Langley",
-      "title": "How close was the bus to its timetable?",
-      "description": "Bars run left for early sightings and right for late ones. Pick a visit to compare its first recorded sighting near the stop with the saved arrival estimates.",
-      "action": "Inspect a bus visit",
-      "alt": "Halifax bus sightings on both sides of the timetable. Two Route 2 visits fall 12 seconds early and 7 minutes 32 seconds late.",
+      "href": "/transitreceipt/?city=winnipeg&month=2026-10&route=22",
+      "project": "Transit Receipt · Winnipeg",
+      "title": "How often did Route 22 leave on time?",
+      "description": "See how many departures were early, on time or late at Winnipeg bus stops. Choose a different route or month to compare.",
+      "action": "Check a bus route",
+      "alt": "Winnipeg Route 22 in October 2026. Of 32,572 recorded departures, 16.3% were early, 76.5% on time and 7.2% late.",
       "image": "transitreceipt.webp",
       "kind": "compare"
     },
