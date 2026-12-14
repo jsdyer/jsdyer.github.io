@@ -1,0 +1,1700 @@
+{
+  "input": "https://raw.githubusercontent.com/jsdyer/springclock/96bf6944d81366ed74dd47d873f2d0d5d9a957de/web/data/seasons.json",
+  "edition": "2026-08-31",
+  "sources": [
+    {
+      "name": "PlantWatch",
+      "url": "https://www.naturewatch.ca/download_data/xml_export/PlantWatchAll20260831_english.xml",
+      "sha256": "15348847ed51d3246ccacc69bb8d76fc729661ef8bc4572c4c15727ca947719b",
+      "from": "1979-06-03",
+      "to": "2026-05-31",
+      "downloaded": "2026-12-13",
+      "count": 10106
+    },
+    {
+      "name": "FrogWatch",
+      "url": "https://www.naturewatch.ca/download_data/xml_export/FrogWatchAll20260831.xml",
+      "sha256": "e58ac09e287f4748788f3728224197e52f54c56155ee83accd57dfe188d8b809",
+      "from": "1999-03-15",
+      "to": "2026-05-19",
+      "downloaded": "2026-12-13",
+      "count": 15909
+    },
+    {
+      "name": "IceWatch",
+      "url": "https://www.naturewatch.ca/download_data/xml_export/IceWatchAll20260831.xml",
+      "sha256": "64361a2068e588c5912dcdd7f7e371b33111c084bc4c0554ea04fbbdf6200bef",
+      "from": "1900-04-23",
+      "to": "2026-04-27",
+      "downloaded": "2026-12-13",
+      "count": 6261
+    }
+  ],
+  "calendars": {
+    "MB-2001": {
+      "region": "Manitoba",
+      "year": 2001,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Aspen Poplar",
+            "n": 13,
+            "day": 126
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 8,
+            "day": 119.0
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Mountain Avens",
+            "n": 15,
+            "day": 180
+          },
+          {
+            "name": "Prairie Crocus",
+            "n": 13,
+            "day": 116
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 12,
+            "day": 140.5
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 10,
+            "day": 117.5
+          },
+          {
+            "name": "Saskatoon",
+            "n": 10,
+            "day": 135.5
+          },
+          {
+            "name": "Saxifrage, Purple",
+            "n": 10,
+            "day": 147.5
+          }
+        ],
+        "frog": [
+          {
+            "name": "Boreal Chorus Frog",
+            "n": 6,
+            "day": 139.0
+          },
+          {
+            "name": "Gray Treefrog",
+            "n": 6,
+            "day": 228.5
+          }
+        ]
+      },
+      "count": 12
+    },
+    "MB-2002": {
+      "region": "Manitoba",
+      "year": 2002,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Aspen Poplar",
+            "n": 7,
+            "day": 149
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 9,
+            "day": 124
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Prairie Crocus",
+            "n": 22,
+            "day": 122.0
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 16,
+            "day": 141.0
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 12,
+            "day": 155.5
+          },
+          {
+            "name": "Saskatoon",
+            "n": 12,
+            "day": 151.0
+          },
+          {
+            "name": "Dandelion",
+            "n": 9,
+            "day": 141
+          },
+          {
+            "name": "Saxifrage, Purple",
+            "n": 9,
+            "day": 162
+          },
+          {
+            "name": "Mountain Avens",
+            "n": 6,
+            "day": 191.5
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 6,
+            "day": 152.5
+          },
+          {
+            "name": "Labrador tea",
+            "n": 5,
+            "day": 193
+          }
+        ],
+        "frog": [
+          {
+            "name": "Boreal Chorus Frog",
+            "n": 45,
+            "day": 133
+          },
+          {
+            "name": "Gray Treefrog",
+            "n": 34,
+            "day": 176.5
+          },
+          {
+            "name": "Wood Frog",
+            "n": 25,
+            "day": 124
+          }
+        ]
+      },
+      "count": 27
+    },
+    "MB-2004": {
+      "region": "Manitoba",
+      "year": 2004,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Aspen Poplar",
+            "n": 6,
+            "day": 144.0
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 11,
+            "day": 115
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Labrador tea",
+            "n": 23,
+            "day": 197
+          },
+          {
+            "name": "Prairie Crocus",
+            "n": 12,
+            "day": 110.0
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 11,
+            "day": 111
+          },
+          {
+            "name": "Cranberry",
+            "n": 11,
+            "day": 199
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 9,
+            "day": 157
+          },
+          {
+            "name": "Saskatoon",
+            "n": 9,
+            "day": 154
+          },
+          {
+            "name": "Bearberry",
+            "n": 7,
+            "day": 176
+          },
+          {
+            "name": "Mountain Avens",
+            "n": 6,
+            "day": 196.0
+          },
+          {
+            "name": "Saxifrage, Purple",
+            "n": 5,
+            "day": 167
+          }
+        ],
+        "frog": [
+          {
+            "name": "Wood Frog",
+            "n": 6,
+            "day": 122.5
+          }
+        ]
+      },
+      "count": 9
+    },
+    "NS-2003": {
+      "region": "Nova Scotia",
+      "year": 2003,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Maple, Red",
+            "n": 5,
+            "day": 145
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 7,
+            "day": 101
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Strawberry, Wild",
+            "n": 18,
+            "day": 141.0
+          },
+          {
+            "name": "Dandelion",
+            "n": 16,
+            "day": 135.0
+          },
+          {
+            "name": "Coltsfoot",
+            "n": 13,
+            "day": 110
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 13,
+            "day": 156
+          },
+          {
+            "name": "Rhodora",
+            "n": 13,
+            "day": 149
+          },
+          {
+            "name": "Bunchberry",
+            "n": 12,
+            "day": 155.5
+          },
+          {
+            "name": "Maple, Red",
+            "n": 12,
+            "day": 129.5
+          },
+          {
+            "name": "Mayflower",
+            "n": 12,
+            "day": 117.5
+          },
+          {
+            "name": "Starflower",
+            "n": 12,
+            "day": 153.5
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 9,
+            "day": 156
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 6,
+            "day": 122.0
+          },
+          {
+            "name": "Labrador tea",
+            "n": 5,
+            "day": 163
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 28,
+            "day": 133.5
+          }
+        ]
+      },
+      "count": 12
+    },
+    "NS-2004": {
+      "region": "Nova Scotia",
+      "year": 2004,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 6,
+            "day": 136.5
+          },
+          {
+            "name": "Maple, Red",
+            "n": 5,
+            "day": 143
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 7,
+            "day": 109
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Dandelion",
+            "n": 18,
+            "day": 133.0
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 17,
+            "day": 138
+          },
+          {
+            "name": "Bunchberry",
+            "n": 15,
+            "day": 159
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 14,
+            "day": 164.0
+          },
+          {
+            "name": "Rhodora",
+            "n": 14,
+            "day": 153.0
+          },
+          {
+            "name": "Starflower",
+            "n": 13,
+            "day": 153
+          },
+          {
+            "name": "Coltsfoot",
+            "n": 12,
+            "day": 106.0
+          },
+          {
+            "name": "Maple, Red",
+            "n": 12,
+            "day": 128.5
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 10,
+            "day": 157.5
+          },
+          {
+            "name": "Mayflower",
+            "n": 8,
+            "day": 120.5
+          },
+          {
+            "name": "Bluets",
+            "n": 7,
+            "day": 132
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 6,
+            "day": 113.5
+          },
+          {
+            "name": "Larch",
+            "n": 5,
+            "day": 133
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 18,
+            "day": 119.5
+          }
+        ]
+      },
+      "count": 26
+    },
+    "NS-2005": {
+      "region": "Nova Scotia",
+      "year": 2005,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Maple, Red",
+            "n": 7,
+            "day": 147
+          },
+          {
+            "name": "Larch",
+            "n": 5,
+            "day": 132
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 9,
+            "day": 101
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Strawberry, Wild",
+            "n": 20,
+            "day": 133.5
+          },
+          {
+            "name": "Dandelion",
+            "n": 18,
+            "day": 127.5
+          },
+          {
+            "name": "Coltsfoot",
+            "n": 17,
+            "day": 105
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 17,
+            "day": 161
+          },
+          {
+            "name": "Bunchberry",
+            "n": 14,
+            "day": 161.5
+          },
+          {
+            "name": "Maple, Red",
+            "n": 14,
+            "day": 125.0
+          },
+          {
+            "name": "Rhodora",
+            "n": 14,
+            "day": 153.5
+          },
+          {
+            "name": "Starflower",
+            "n": 13,
+            "day": 156
+          },
+          {
+            "name": "Mayflower",
+            "n": 12,
+            "day": 121.0
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 10,
+            "day": 161.0
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 5,
+            "day": 110
+          },
+          {
+            "name": "Bluets",
+            "n": 5,
+            "day": 131
+          },
+          {
+            "name": "Larch",
+            "n": 5,
+            "day": 131
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 22,
+            "day": 115.5
+          }
+        ]
+      },
+      "count": 26
+    },
+    "NS-2007": {
+      "region": "Nova Scotia",
+      "year": 2007,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Maple, Red",
+            "n": 8,
+            "day": 139.0
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 6,
+            "day": 136.0
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 5,
+            "day": 108
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Dandelion",
+            "n": 18,
+            "day": 132.0
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 17,
+            "day": 135
+          },
+          {
+            "name": "Rhodora",
+            "n": 15,
+            "day": 153
+          },
+          {
+            "name": "Starflower",
+            "n": 15,
+            "day": 154
+          },
+          {
+            "name": "Bunchberry",
+            "n": 14,
+            "day": 159.5
+          },
+          {
+            "name": "Maple, Red",
+            "n": 14,
+            "day": 124.5
+          },
+          {
+            "name": "Coltsfoot",
+            "n": 12,
+            "day": 101.0
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 11,
+            "day": 157
+          },
+          {
+            "name": "Mayflower",
+            "n": 11,
+            "day": 118
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 8,
+            "day": 160.0
+          },
+          {
+            "name": "Larch",
+            "n": 6,
+            "day": 128.5
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 5,
+            "day": 123
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 18,
+            "day": 126.5
+          }
+        ]
+      },
+      "count": 24
+    },
+    "ON-2008": {
+      "region": "Ontario",
+      "year": 2008,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Maple, Red",
+            "n": 6,
+            "day": 119.0
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 72,
+            "day": 112.0
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Maple, Red",
+            "n": 6,
+            "day": 108.5
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 288,
+            "day": 124.0
+          },
+          {
+            "name": "American Toad",
+            "n": 162,
+            "day": 131.0
+          },
+          {
+            "name": "Gray Treefrog",
+            "n": 138,
+            "day": 163.0
+          },
+          {
+            "name": "Green Frog",
+            "n": 122,
+            "day": 172.5
+          },
+          {
+            "name": "Boreal Chorus Frog",
+            "n": 105,
+            "day": 122
+          },
+          {
+            "name": "Wood Frog",
+            "n": 86,
+            "day": 113.5
+          },
+          {
+            "name": "Leopard Frog",
+            "n": 41,
+            "day": 128
+          },
+          {
+            "name": "Striped/Western Chorus Frog",
+            "n": 36,
+            "day": 124.5
+          },
+          {
+            "name": "Bullfrog",
+            "n": 34,
+            "day": 174.5
+          },
+          {
+            "name": "Pickerel Frog",
+            "n": 12,
+            "day": 115.5
+          },
+          {
+            "name": "Mink Frog",
+            "n": 5,
+            "day": 128
+          }
+        ]
+      },
+      "count": 11
+    },
+    "ON-2013": {
+      "region": "Ontario",
+      "year": 2013,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Birch, Paper",
+            "n": 9,
+            "day": 181
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 7,
+            "day": 181
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 93,
+            "day": 114
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Dandelion",
+            "n": 7,
+            "day": 128
+          },
+          {
+            "name": "Choke Cherry",
+            "n": 5,
+            "day": 141
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 5,
+            "day": 141
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 5,
+            "day": 136
+          },
+          {
+            "name": "Trillium",
+            "n": 5,
+            "day": 128
+          },
+          {
+            "name": "Yarrow",
+            "n": 5,
+            "day": 164
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 285,
+            "day": 123
+          },
+          {
+            "name": "American Toad",
+            "n": 110,
+            "day": 129.0
+          },
+          {
+            "name": "Gray Treefrog",
+            "n": 88,
+            "day": 142.0
+          },
+          {
+            "name": "Wood Frog",
+            "n": 61,
+            "day": 122
+          },
+          {
+            "name": "Green Frog",
+            "n": 48,
+            "day": 165.0
+          },
+          {
+            "name": "Striped/Western Chorus Frog",
+            "n": 45,
+            "day": 113
+          },
+          {
+            "name": "Leopard Frog",
+            "n": 43,
+            "day": 128
+          },
+          {
+            "name": "Bullfrog",
+            "n": 21,
+            "day": 153
+          },
+          {
+            "name": "Boreal Chorus Frog",
+            "n": 9,
+            "day": 129
+          }
+        ]
+      },
+      "count": 108
+    },
+    "ON-2014": {
+      "region": "Ontario",
+      "year": 2014,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 6,
+            "day": 131.5
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 83,
+            "day": 119
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Coltsfoot",
+            "n": 6,
+            "day": 108.5
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 225,
+            "day": 134
+          },
+          {
+            "name": "Gray Treefrog",
+            "n": 74,
+            "day": 158.5
+          },
+          {
+            "name": "Green Frog",
+            "n": 54,
+            "day": 170.5
+          },
+          {
+            "name": "Wood Frog",
+            "n": 47,
+            "day": 136
+          },
+          {
+            "name": "American Toad",
+            "n": 45,
+            "day": 140
+          },
+          {
+            "name": "Striped/Western Chorus Frog",
+            "n": 23,
+            "day": 124
+          },
+          {
+            "name": "Leopard Frog",
+            "n": 22,
+            "day": 159.5
+          },
+          {
+            "name": "Bullfrog",
+            "n": 14,
+            "day": 178.0
+          }
+        ]
+      },
+      "count": 8
+    },
+    "QC-2003": {
+      "region": "Québec",
+      "year": 2003,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 5,
+            "day": 126
+          },
+          {
+            "name": "Maple, Red",
+            "n": 5,
+            "day": 142
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 9,
+            "day": 119
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Trillium",
+            "n": 12,
+            "day": 132.0
+          },
+          {
+            "name": "Saskatoon",
+            "n": 10,
+            "day": 138.5
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 9,
+            "day": 141
+          },
+          {
+            "name": "Dandelion",
+            "n": 7,
+            "day": 141
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 7,
+            "day": 154
+          },
+          {
+            "name": "Maple, Red",
+            "n": 6,
+            "day": 128.0
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 5,
+            "day": 152
+          },
+          {
+            "name": "Bunchberry",
+            "n": 5,
+            "day": 152
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 47,
+            "day": 125
+          },
+          {
+            "name": "Wood Frog",
+            "n": 14,
+            "day": 117.5
+          },
+          {
+            "name": "Striped/Western Chorus Frog",
+            "n": 10,
+            "day": 124.5
+          },
+          {
+            "name": "American Toad",
+            "n": 6,
+            "day": 139.0
+          }
+        ]
+      },
+      "count": 64
+    },
+    "QC-2004": {
+      "region": "Québec",
+      "year": 2004,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 9,
+            "day": 129
+          },
+          {
+            "name": "Larch",
+            "n": 5,
+            "day": 144
+          },
+          {
+            "name": "Maple, Red",
+            "n": 5,
+            "day": 134
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 5,
+            "day": 132
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 21,
+            "day": 110
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 19,
+            "day": 138
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 18,
+            "day": 134.5
+          },
+          {
+            "name": "Dandelion",
+            "n": 17,
+            "day": 133
+          },
+          {
+            "name": "Trillium",
+            "n": 17,
+            "day": 125
+          },
+          {
+            "name": "Saskatoon",
+            "n": 16,
+            "day": 133.5
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 10,
+            "day": 150.0
+          },
+          {
+            "name": "Bunchberry",
+            "n": 6,
+            "day": 152.5
+          },
+          {
+            "name": "Labrador tea",
+            "n": 5,
+            "day": 164
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 25,
+            "day": 119
+          },
+          {
+            "name": "Wood Frog",
+            "n": 12,
+            "day": 112.0
+          }
+        ]
+      },
+      "count": 64
+    },
+    "QC-2005": {
+      "region": "Québec",
+      "year": 2005,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 7,
+            "day": 130
+          },
+          {
+            "name": "Maple, Red",
+            "n": 6,
+            "day": 137.5
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 19,
+            "day": 109
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Maple, Red",
+            "n": 15,
+            "day": 124
+          },
+          {
+            "name": "Saskatoon",
+            "n": 15,
+            "day": 132
+          },
+          {
+            "name": "Dandelion",
+            "n": 12,
+            "day": 128.5
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 12,
+            "day": 139.0
+          },
+          {
+            "name": "Trillium",
+            "n": 11,
+            "day": 129
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 10,
+            "day": 142.5
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 7,
+            "day": 146
+          },
+          {
+            "name": "Bunchberry",
+            "n": 5,
+            "day": 156
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 10,
+            "day": 111.5
+          },
+          {
+            "name": "Mink Frog",
+            "n": 9,
+            "day": 121
+          },
+          {
+            "name": "Wood Frog",
+            "n": 7,
+            "day": 108
+          },
+          {
+            "name": "American Toad",
+            "n": 5,
+            "day": 149
+          }
+        ]
+      },
+      "count": 64
+    },
+    "QC-2006": {
+      "region": "Québec",
+      "year": 2006,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 6,
+            "day": 124.5
+          },
+          {
+            "name": "Maple, Red",
+            "n": 5,
+            "day": 129
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 10,
+            "day": 105.5
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Strawberry, Wild",
+            "n": 14,
+            "day": 134.0
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 12,
+            "day": 137.5
+          },
+          {
+            "name": "Saskatoon",
+            "n": 11,
+            "day": 125
+          },
+          {
+            "name": "Dandelion",
+            "n": 9,
+            "day": 127
+          },
+          {
+            "name": "Trillium",
+            "n": 9,
+            "day": 122
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 7,
+            "day": 149
+          },
+          {
+            "name": "Maple, Red",
+            "n": 7,
+            "day": 110
+          },
+          {
+            "name": "Bunchberry",
+            "n": 5,
+            "day": 154
+          },
+          {
+            "name": "Labrador tea",
+            "n": 5,
+            "day": 150
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 40,
+            "day": 119.5
+          },
+          {
+            "name": "Wood Frog",
+            "n": 17,
+            "day": 107
+          },
+          {
+            "name": "Striped/Western Chorus Frog",
+            "n": 11,
+            "day": 115
+          },
+          {
+            "name": "Gray Treefrog",
+            "n": 8,
+            "day": 151.0
+          },
+          {
+            "name": "Green Frog",
+            "n": 8,
+            "day": 156.0
+          },
+          {
+            "name": "Bullfrog",
+            "n": 7,
+            "day": 171
+          },
+          {
+            "name": "American Toad",
+            "n": 6,
+            "day": 132.0
+          }
+        ]
+      },
+      "count": 126
+    },
+    "QC-2007": {
+      "region": "Québec",
+      "year": 2007,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Maple, Red",
+            "n": 6,
+            "day": 130.5
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 5,
+            "day": 129
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 8,
+            "day": 111.5
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Saskatoon",
+            "n": 19,
+            "day": 132
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 12,
+            "day": 140.5
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 12,
+            "day": 140.0
+          },
+          {
+            "name": "Dandelion",
+            "n": 10,
+            "day": 128.5
+          },
+          {
+            "name": "Maple, Red",
+            "n": 9,
+            "day": 116
+          },
+          {
+            "name": "Bunchberry",
+            "n": 7,
+            "day": 155
+          },
+          {
+            "name": "Saxifrage, Purple",
+            "n": 7,
+            "day": 130
+          },
+          {
+            "name": "Trillium",
+            "n": 7,
+            "day": 126
+          },
+          {
+            "name": "Bearberry",
+            "n": 6,
+            "day": 146.5
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 6,
+            "day": 156.5
+          },
+          {
+            "name": "Labrador tea",
+            "n": 6,
+            "day": 153.5
+          },
+          {
+            "name": "Mountain Avens",
+            "n": 5,
+            "day": 159
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 34,
+            "day": 140.5
+          },
+          {
+            "name": "Green Frog",
+            "n": 23,
+            "day": 176
+          },
+          {
+            "name": "Gray Treefrog",
+            "n": 16,
+            "day": 166.5
+          },
+          {
+            "name": "Bullfrog",
+            "n": 14,
+            "day": 173.0
+          },
+          {
+            "name": "Wood Frog",
+            "n": 13,
+            "day": 116
+          },
+          {
+            "name": "Mink Frog",
+            "n": 8,
+            "day": 194.5
+          },
+          {
+            "name": "Striped/Western Chorus Frog",
+            "n": 6,
+            "day": 128.5
+          },
+          {
+            "name": "American Toad",
+            "n": 5,
+            "day": 144
+          }
+        ]
+      },
+      "count": 192
+    },
+    "QC-2008": {
+      "region": "Québec",
+      "year": 2008,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Maple, Red",
+            "n": 6,
+            "day": 133.0
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 5,
+            "day": 125
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 8,
+            "day": 111.0
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Saskatoon",
+            "n": 17,
+            "day": 130
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 15,
+            "day": 140
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 14,
+            "day": 135.5
+          },
+          {
+            "name": "Dandelion",
+            "n": 11,
+            "day": 131
+          },
+          {
+            "name": "Bearberry",
+            "n": 10,
+            "day": 146.0
+          },
+          {
+            "name": "Maple, Red",
+            "n": 10,
+            "day": 118.0
+          },
+          {
+            "name": "Bunchberry",
+            "n": 7,
+            "day": 157
+          },
+          {
+            "name": "Saxifrage, Purple",
+            "n": 6,
+            "day": 126.5
+          },
+          {
+            "name": "Trillium",
+            "n": 6,
+            "day": 123.5
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 5,
+            "day": 168
+          },
+          {
+            "name": "Labrador tea",
+            "n": 5,
+            "day": 158
+          },
+          {
+            "name": "Mountain Avens",
+            "n": 5,
+            "day": 146
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 9,
+            "day": 157
+          },
+          {
+            "name": "Green Frog",
+            "n": 8,
+            "day": 181.5
+          },
+          {
+            "name": "Mink Frog",
+            "n": 8,
+            "day": 158.0
+          }
+        ]
+      },
+      "count": 72
+    },
+    "QC-2011": {
+      "region": "Québec",
+      "year": 2011,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 5,
+            "day": 127
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 8,
+            "day": 117.0
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Labrador tea",
+            "n": 8,
+            "day": 174.0
+          },
+          {
+            "name": "Lilac, Common Purple",
+            "n": 8,
+            "day": 143.0
+          },
+          {
+            "name": "Saskatoon",
+            "n": 8,
+            "day": 134.0
+          },
+          {
+            "name": "Blue-bead Lily",
+            "n": 7,
+            "day": 167
+          },
+          {
+            "name": "Maple, Red",
+            "n": 7,
+            "day": 119
+          },
+          {
+            "name": "Saxifrage, Purple",
+            "n": 7,
+            "day": 131
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 7,
+            "day": 142
+          },
+          {
+            "name": "Bearberry",
+            "n": 5,
+            "day": 148
+          },
+          {
+            "name": "Mountain Avens",
+            "n": 5,
+            "day": 155
+          }
+        ],
+        "frog": [
+          {
+            "name": "Spring Peeper",
+            "n": 47,
+            "day": 139
+          },
+          {
+            "name": "American Toad",
+            "n": 23,
+            "day": 143
+          },
+          {
+            "name": "Green Frog",
+            "n": 13,
+            "day": 170
+          },
+          {
+            "name": "Wood Frog",
+            "n": 13,
+            "day": 119
+          }
+        ]
+      },
+      "count": 36
+    },
+    "SK-2012": {
+      "region": "Saskatchewan",
+      "year": 2012,
+      "groups": {
+        "leaf": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 9,
+            "day": 129
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 8,
+            "day": 130.0
+          }
+        ],
+        "ice": [
+          {
+            "name": "Ice off",
+            "n": 5,
+            "day": 103
+          }
+        ],
+        "bloom": [
+          {
+            "name": "Lilac, Common Purple",
+            "n": 15,
+            "day": 142
+          },
+          {
+            "name": "Dandelion",
+            "n": 14,
+            "day": 126.0
+          },
+          {
+            "name": "Saskatoon",
+            "n": 14,
+            "day": 137.0
+          },
+          {
+            "name": "Prairie Crocus",
+            "n": 13,
+            "day": 103
+          },
+          {
+            "name": "Choke Cherry",
+            "n": 10,
+            "day": 148.0
+          },
+          {
+            "name": "Strawberry, Wild",
+            "n": 8,
+            "day": 140.5
+          },
+          {
+            "name": "Aspen Poplar",
+            "n": 7,
+            "day": 103
+          },
+          {
+            "name": "Bedstraw, Northern",
+            "n": 7,
+            "day": 170
+          },
+          {
+            "name": "Wolf Willow",
+            "n": 6,
+            "day": 155.5
+          },
+          {
+            "name": "Solomon's Seal, Star-flowered",
+            "n": 5,
+            "day": 146
+          }
+        ],
+        "frog": [
+          {
+            "name": "Boreal Chorus Frog",
+            "n": 44,
+            "day": 129.5
+          },
+          {
+            "name": "Wood Frog",
+            "n": 9,
+            "day": 142
+          }
+        ]
+      },
+      "count": 40
+    }
+  }
+}

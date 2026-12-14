@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176" width="480" height="176">
+  <defs>
+    <linearGradient id="xp-cover-sky" x2=".35" y2="1">
+      <stop stop-color="#091631"/>
+      <stop offset=".64" stop-color="#264871"/>
+      <stop offset=".87" stop-color="#72678e"/>
+      <stop offset="1" stop-color="#db9c85"/>
+    </linearGradient>
+    <radialGradient id="xp-cover-aurora">
+      <stop stop-color="#4bdec9" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#4bdec9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="xp-cover-glass" x2="1" y2=".8">
+      <stop stop-color="#245069"/><stop offset=".55" stop-color="#467e9a"/><stop offset="1" stop-color="#12243c"/>
+    </linearGradient>
+    <path id="xp-cover-tree" d="M0-44 5-29 3-30 10-16 6-18 14-1 1-3 1 5-1 5-1-3-14-1-6-18-10-16-3-30-5-29Z"/>
+    <path id="xp-cover-flare" d="M0-7 1-1 6 0 1 1 0 7-1 1-6 0-1-1Z"/>
+    <g id="xp-cover-cluster">
+      <circle cx="6" cy="6" r=".7"/><circle cx="27" cy="20" r="1.1"/><circle cx="20" cy="42" r=".6"/>
+      <circle cx="62" cy="26" r=".8"/><circle cx="56" cy="14" r=".9"/><circle cx="44" cy="7" r=".6"/>
+      <circle cx="103" cy="11" r=".7"/><circle cx="95" cy="37" r="1"/><circle cx="41" cy="34" r=".8"/>
+      <circle cx="139" cy="30" r=".9"/><circle cx="127" cy="5" r=".7"/><circle cx="72" cy="3" r=".7"/>
+    </g>
+  </defs>
+  <path fill="url(#xp-cover-sky)" d="M0 0H480V176H0Z"/>
+  <ellipse cx="180" cy="74" rx="350" ry="62" fill="url(#xp-cover-aurora)" transform="rotate(-19 180 74)"/>
+  <g fill="#fff3d7">
+    <use href="#xp-cover-cluster" x="5" y="6"/><use href="#xp-cover-cluster" x="144" y="4"/>
+    <use href="#xp-cover-cluster" x="299" y="11"/><use href="#xp-cover-cluster" x="439" y="-3"/>
+    <use href="#xp-cover-cluster" x="-32" y="51"/><use href="#xp-cover-cluster" x="119" y="44"/>
+    <use href="#xp-cover-cluster" x="275" y="61"/><use href="#xp-cover-cluster" x="423" y="58"/>
+    <use href="#xp-cover-cluster" x="62" y="93"/><use href="#xp-cover-cluster" x="227" y="96"/>
+    <use href="#xp-cover-flare" x="136" y="31"/><use href="#xp-cover-flare" x="56" y="64"/>
+    <use href="#xp-cover-flare" x="316" y="78"/><use href="#xp-cover-flare" x="448" y="25"/>
+  </g>
+  <path d="M0 108 31 114 65 125 153 131 175 121 192 125 200 117 207 121 222 115 231 109 246 115 261 113 283 126 302 117 309 119 348 101 359 106 395 97 437 110 480 94V176H0Z" fill="#354565"/>
+  <path d="m207 121 24-12 15 6 15-2 6 4-11-2-11 4-12-5-6 2 2-3Zm103-2 38-18 11 5 36-9 17 6-17-3-17 8 4-5-24 7-11-6-4 5-5-1Z" fill="#bcc9dd"/>
+  <path d="M0 109Q65 120 137 147T318 143L414 116 480 109V176H0Z" fill="#1c3148"/>
+  <g fill="#0c1b2e">
+    <use href="#xp-cover-tree" transform="translate(9 155) scale(1.45)"/>
+    <use href="#xp-cover-tree" x="31" y="146"/><use href="#xp-cover-tree" x="61" y="158"/>
+    <use href="#xp-cover-tree" transform="translate(390 159) scale(1.1)"/>
+    <use href="#xp-cover-tree" transform="translate(422 160) scale(1.6)"/>
+    <use href="#xp-cover-tree" transform="translate(443 152) scale(1.1)"/>
+    <use href="#xp-cover-tree" transform="translate(465 149) scale(2)"/>
+    <path d="M0 133Q140 143 217 157T480 122V176H0Z"/>
+  </g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M337 15Q278 53 203 93" stroke="#ffb86e" opacity=".21" stroke-width="9"/>
+    <path d="M337 15Q278 53 203 93" stroke="#ffda9a" opacity=".6" stroke-width="4"/>
+    <path d="M337 15Q278 53 203 93" stroke="#fff7d3" stroke-width="2"/>
+  </g>
+  <g transform="translate(110 106)">
+    <path d="M-10 19-48 74H-36L3 20 33 74H46L10 19ZM-4 24H4V75H-4Z" fill="#0b1424"/>
+    <g transform="rotate(-16)">
+      <path d="M-30-13H-19L-16-24H8L11-13H34V16H-30Z" fill="#0d1a2c" stroke="#9fded9" stroke-width="1.5"/>
+      <rect x="-21" y="-8" width="23" height="17" rx="2" fill="url(#xp-cover-glass)" stroke="#61a9ad"/>
+      <path d="M15-17H46L51-22H58V7H51L46 3H15Z" fill="#101f32" stroke="#9fded9"/>
+      <path d="M21-17V3M25-17V3M37-17V3M41-17V3" stroke="#48889b" stroke-width="2"/>
+      <rect x="-7" y="-21" width="10" height="4" rx="1" fill="#5a8896"/>
+      <circle cx="-25" cy="-9" r="1.7" fill="#fe9675"/>
+    </g>
+  </g>
+  <path d="M18 34V15H39M441 15h21v19M18 142v19h21M441 161h21v-19" stroke="#fff4d6" stroke-width="1.5" fill="none"/>
+</svg>

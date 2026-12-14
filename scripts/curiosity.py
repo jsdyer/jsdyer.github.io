@@ -15,6 +15,24 @@ class Exhibit:
 
 
 EXHIBITS = {
+    "exposure": Exhibit("science-arcade", "nightfinder", "Trip the shutter", "Frame the space station",
+        "Try a simulated long exposure over Langley, B.C. Pick a lens and time your shot to catch a streak of light with both ends in the frame.",
+        "Can you catch an entire ISS trail in one shot?"),
+    "postmark": Exhibit("postmarks", "postmarkplaces", "Match the mail", "The postmark that moved overnight",
+        "On May 16, 1911, a new post office in Langley, B.C., took over an old name. Can you pair the envelopes from the same office?",
+        "Two different postmarks. Could they belong to the same office?"),
+    "confluence": Exhibit("salmon", "watershedjourney", "Trace the rivers", "Will these two streams meet?",
+        "Choose a pair of waterways in British Columbia, Nova Scotia or New Brunswick. Guess whether their mapped paths join, then watch the channels light up downstream.",
+        "Can you spot a confluence before the map lights up?"),
+    "spring": Exhibit("weather", "springclock", "Arrange four notes", "Play spring by ear",
+        "Put four signs of spring in order, then hear how the dates volunteers recorded change the tune. Try another year or province and listen for the difference.",
+        "Would you hear a frog before you saw a flower?"),
+    "drill": Exhibit("quakes", "welllayers", "Collect samples", "Two wells, one drill",
+        "Lower two drill bits together in Langley, B.C., and Nova Scotia. Can you find the depth where both wells match the materials on your sample card?",
+        "Find out what’s under your feet on opposite coasts."),
+    "camping": Exhibit("parks", "campcalendar", "Pick a park", "Who booked further ahead?",
+        "Two Nova Scotia parks, one long weekend. Guess which park’s campers made their reservations further in advance. See how many you get right in five rounds.",
+        "Did campers plan their long weekend in April or August?"),
     "exchanges": Exhibit("exchanges", "ix-ledger", "Trace a network", "The Canadian internet exchange patch panel",
         "Pick two Canadian internet exchanges and see which networks appear at both. Select a cable to find the other exchanges that list that network.",
         "Which networks appear at both VANIX and CANIX Halifax?"),
@@ -40,11 +58,29 @@ def href(key):
     return f"/facts/try/{key}/"
 
 
-def cards(exclude=None):
+SHELF_SIZE = 6
+COLLECTIONS = {
+    "Take a guess": ("confluence", "camping", "lake", "broadband"),
+    "Make something": ("exposure", "spring", "sunlight", "names"),
+    "Investigate": ("postmark", "drill", "exchanges", "votes"),
+}
+
+
+def featured():
+    return list(EXHIBITS.items())[:SHELF_SIZE]
+
+
+def cards(exclude=None, limit=None):
+    # Suggest a mix from both shelves without repeating the entire catalogue.
+    keys = list(EXHIBITS)
+    if exclude:
+        start = keys.index(exclude)
+        keys = [keys[(start + n) % len(keys)] for n in (1, 4, 7)]
+    if limit:
+        keys = keys[:limit]
     entries = []
-    for key, item in EXHIBITS.items():
-        if key == exclude:
-            continue
+    for key in keys:
+        item = EXHIBITS[key]
         entries.append(f'''<a class="cab-card cab-{key}" href="{href(key)}">
           <img src="/assets/cab-{key}.svg" alt="" width="480" height="176">
           <span class="cab-copy"><small>{escape(item.action)}</small>
@@ -54,7 +90,7 @@ def cards(exclude=None):
 
 def shelf():
     return f'''<section class="cab-shelf" aria-label="Interactive stories">
-      <h2><a href="/facts/try/">The Curiosity Cabinet →</a></h2>{cards()}</section>'''
+      <h2><a href="/facts/try/">The Curiosity Cabinet · All {len(EXHIBITS)} →</a></h2>{cards(limit=SHELF_SIZE)}</section>'''
 
 
 def related(topic):
@@ -63,11 +99,18 @@ def related(topic):
 
 
 def publish(root, write, collections):
-    intro = ("Trace Canadian internet networks, light up a bank of modems, listen to sunlight or explore a Halifax lake. "
+    intro = ("Photograph a space station pass, trace Canadian streams, sort historic mail or turn spring observations into music. "
              "Each experiment takes you back to the records behind it.")
+    filters = ''.join(f'<button type="button" data-picks="{" ".join(keys)}" aria-pressed="false">{label}</button>'
+                      for label, keys in COLLECTIONS.items())
     write("try", "The Curiosity Cabinet · Interactive Canadian stories · CoolCode", intro,
-          f'''<div class="wrap cab-index"><p class="cab-kicker">CoolCode / Interactive stories</p>
-          <h1>The Curiosity Cabinet</h1><p>Pick something to try. You can check every discovery against the original records.</p>
+          f'''<div class="wrap cab-index"><p class="cab-kicker">{len(EXHIBITS)} interactive stories</p>
+          <h1>The Curiosity Cabinet</h1><p>Pick a puzzle, make something or follow a hunch. Each story takes you back to the records behind it.</p>
+          <div class="cab-picks" hidden>
+            <div role="group" aria-label="Choose an activity"><button type="button" data-picks="" aria-pressed="true">All {len(EXHIBITS)}</button>{filters}</div>
+            <button type="button" id="cab-shuffle">Surprise me →</button>
+          </div>
+          <script type="module" src="/assets/curiosity.mjs"></script>
           {cards()}</div>''', interactive=True)
     for key, item in EXHIBITS.items():
         topic = escape(collections[item.topic][0]["topic"])
@@ -80,5 +123,5 @@ def publish(root, write, collections):
               <nav class="cab-after" aria-label="Keep exploring">
               <a href="/facts/{item.topic}/">{topic} facts</a>
               <a href="/facts/quiz/?topic={item.topic}">Try the five-question quiz</a></nav>
-              <section class="cab-next"><h2>Try something else</h2>{cards(key)}</section></article>''',
+              <section class="cab-next"><h2>Try something else</h2>{cards(key)}<a class="cab-all" href="/facts/try/">See all {len(EXHIBITS)} stories →</a></section></article>''',
               interactive=True, exhibit=key)

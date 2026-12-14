@@ -206,14 +206,14 @@ def write_home_preview(stage, root, categories, catalogue, *, features=None):
     page = page.replace("{{DISCOVERY_INDEX}}", save_versioned("discovery.json", preview_discovery.build(root)))
     page = page.replace("{{FACT_BAR}}", preview_factbar.build(root, save_versioned))
     covers = []
-    for key, item in curiosity.EXHIBITS.items():
+    for key, item in curiosity.featured():
         name = f"cab-{key}.svg"
         cover = save_versioned(name, (root / "assets" / name).read_bytes())
         covers.append(f'<a class="visual-card" href="{urljoin(ORIGIN, curiosity.href(key))}">'
                       f'<img loading="lazy" src="./assets/{cover}" alt="" width="480" height="176">'
                       f'<span class="visual-text"><small>{escape(item.action)}</small>'
                       f'<strong>{escape(item.title)}</strong></span></a>')
-    page = page.replace("{{CABINET}}", "".join(covers))
+    page = page.replace("{{CABINET}}", "".join(covers)).replace("{{CABINET_COUNT}}", str(len(curiosity.EXHIBITS)))
 
     for key, value in personal_preview.build(root, preview, catalogue, save_versioned).items():
         page = page.replace("{{" + key + "}}", value)

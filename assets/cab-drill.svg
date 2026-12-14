@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176">
+ <defs>
+  <linearGradient id="dr-sunset" x2="0" y2="1"><stop stop-color="#89d3da"/><stop offset="1" stop-color="#f9e6af"/></linearGradient>
+  <pattern id="dr-shale" width="18" height="15" patternUnits="userSpaceOnUse"><path d="m0 9 18-7 M0 15l8-3 M12 15l6-2" stroke="#422b3555" stroke-width="2"/></pattern>
+  <pattern id="dr-speckle" width="22" height="18" patternUnits="userSpaceOnUse"><path d="m2 5 6-4 3 6-7 1Z M13 12l3-4 5 7-3 1Z" fill="#ffe5bc77"/><circle cx="6" cy="14" r="2.4" fill="#35292a66"/><circle cx="17" cy="4" r="1.5" fill="#311c2177"/></pattern>
+  <pattern id="dr-dust" width="8" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#4c3a38"/><circle cx="7" cy="6" r="1.1" fill="#ffe6b2"/></pattern>
+  <pattern id="dr-steel" width="14" height="8" patternUnits="userSpaceOnUse"><path fill="#dfebdc" d="M0 0H14V8H0Z"/><path stroke="#496166" stroke-width="4" d="m0 0 14 8"/></pattern>
+  <g id="dr-fir" fill="#183f42"><path d="M0 0 -9 21 -5 19 -13 33 -7 31 -15 45H-2V50H2V45H15L7 31 13 33 5 19 9 21Z"/></g>
+  <g id="dr-tower">
+   <g stroke="#2b4144" stroke-width="1.4" fill="none"><path d="M-41 75 -4 13H3L45 75"/></g>
+   <path fill="#903e2e" d="M-17 75 -5 7H5L17 75Z"/>
+   <path d="M-15 74 11 56 -9 39 6 24 -5 11 M15 74 -11 56 9 39 -6 24 5 11" fill="none" stroke="#ffc160" stroke-width="3"/>
+   <path fill="#1d343d" d="M-8 6H8V13H-8Z M-26 70H26V78H-26Z M14 72V50H42V72Z"/>
+   <path fill="#eba644" d="M16 52H40V63H16Z"/><path fill="#263c43" d="M18 54H31V61H18Z"/>
+   <path stroke="#362827" stroke-width="3" fill="url(#dr-steel)" d="M-6 77H6V123H-6Z"/>
+   <path fill="#3c2b29" d="M-14 119H14V128L0 137 -14 128Z"/>
+   <path fill="#ffbc38" d="M-12 121H12V126L0 134 -12 126Z"/>
+  </g>
+ </defs>
+ <path fill="url(#dr-sunset)" d="M0 0H480V80H0Z"/><circle cx="202" cy="35" r="24" fill="#fff4bf"/>
+ <path fill="#75a8a4" d="M0 18 17 28 42 10 118 65 152 33 180 52 226 38 278 69 346 31 373 33 416 13 480 45V80H0Z"/>
+ <path fill="#3b6e6e" d="M0 49Q47 24 90 54T193 56T313 54T416 44T480 49V80H0Z"/>
+ <use href="#dr-fir" x="15" y="28"/><use href="#dr-fir" x="39" y="40"/><use href="#dr-fir" x="177" y="48"/>
+ <use href="#dr-fir" x="301" y="40"/><use href="#dr-fir" x="320" y="52"/><use href="#dr-fir" x="450" y="40"/><use href="#dr-fir" x="471" y="26"/>
+ <path fill="#493133" d="M0 73Q68 66 128 73T252 71T376 72T480 70V176H0Z"/>
+ <path fill="#d69054" d="M0 79Q59 73 122 79T257 79T370 79T480 78V176H0Z"/>
+ <path fill="#738fa4" d="M0 93Q53 113 126 94T251 107V176H0Z"/>
+ <path fill="url(#dr-shale)" d="M0 93Q53 113 126 94T251 107V176H0Z"/>
+ <path fill="#e2b969" d="M0 163Q51 134 128 153T258 147V176H0Z"/>
+ <path fill="url(#dr-dust)" d="M0 163Q51 134 128 153T258 147V176H0Z"/>
+ <path fill="#d64831" d="M252 79Q290 73 376 79T480 78V176H252Z"/>
+ <path fill="#e7cbb0" d="M245 85H480V113Q412 93 334 108T245 109Z M244 144Q303 133 379 147T480 145V176H244Z"/>
+ <path fill="url(#dr-speckle)" d="M245 85H480V176H245Z"/>
+ <path stroke="#fdf2bf" stroke-width="2" stroke-dasharray="7 5" d="M0 135H480"/>
+ <path fill="#2a3636" d="M229 71H251V176H229Z"/>
+ <path stroke="#f4d39e" stroke-width="3" d="M229 78h16m-16 11h8m-8 12h8m-8 11h16m-16 11h8m-8 12h16m-16 11h8m-8 11h8m-8 11h16"/>
+ <use href="#dr-tower" x="101"/><use href="#dr-tower" x="370"/>
+</svg>

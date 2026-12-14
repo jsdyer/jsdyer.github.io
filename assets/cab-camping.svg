@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 176" width="480" height="176">
+<defs>
+  <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#ce726e"/><stop offset=".5" stop-color="#f8ab69"/><stop offset="1" stop-color="#ffe9aa"/></linearGradient>
+  <path id="pine" d="M0 0 -9 25 -5 23 -16 42 -8 39 -19 59 -13 56 -24 78 -15 74 -26 92 -3 88 -3 103 3 103 3 88 27 93 15 73 24 78 12 55 20 60 9 39 16 42 5 23 10 26Z"/>
+  <g id="grove"><use href="#pine" transform="translate(-3,23) scale(.67)"/><use href="#pine" transform="translate(15,8) scale(.87)"/><use href="#pine" transform="translate(33,25) scale(.64)"/><use href="#pine" x="47"/></g>
+  <g id="canopy"><path d="M0 0 73 6 109 61 40 58Z" fill="#f9ad44"/><path d="M0 0 41 58 -40 63Z" fill="#ffda73"/><path d="M0 0 -24 62 25 59Z" fill="#c14e38"/><path d="M0 0 17 60 -7 61Z" fill="#19363b"/><path d="M-1-3 43 60M71 6 127 61M-1-3 -56 63M39 2 76 61" stroke="#fff6cd" fill="none" stroke-width="1.5"/></g>
+</defs>
+<path fill="url(#dusk)" d="M0 0h480v112H0z"/>
+<circle cx="291" cy="67" r="45" fill="#ffebaa"/>
+<path d="M0 85 53 59 91 65 158 40 200 63 233 64 297 93 377 61 435 44 480 70V120H0Z" fill="#af5b54"/>
+<path d="M0 72 67 52 231 98 316 93 420 66 480 77V124H0Z" fill="#596760"/>
+<path d="M0 88 80 78 231 98 316 95 476 62 480 113H0Z" fill="#2c5651"/>
+<path fill="#65aaa0" d="M0 99H480V176H0Z"/>
+<path fill="#ffdda0" d="m265 99 53 0-3 3h-56zm-10 6h67l-8 3h-53zm11 7h63l-34 4zm-12 9h48l21 2-49 2zm20 8h43l-19 4z"/>
+<g fill="none" stroke="#293e43" stroke-width="2"><path d="M184 19q6-2 10 4 4-8 11-6M207 28q4-2 9 3 2-6 8-7M165 26q6-2 10 4 2-6 7-5"/></g>
+<g fill="#214949"><use href="#grove" transform="translate(416 3) scale(1.22)"/><use href="#grove" transform="translate(356 40) scale(.75)"/><use href="#grove" transform="translate(73 32) scale(.82)"/></g>
+<path d="M480 99Q426 98 344 113L480 129Z" fill="#214949"/>
+<g fill="#113438"><use href="#grove" transform="translate(-19 -42) scale(1.84)"/><use href="#pine" x="104" y="16"/><path d="M0 104Q145 118 267 135L480 151V176H0Z"/></g>
+<use href="#canopy" transform="translate(144 73) scale(1.2)"/>
+<path d="M337 158l21-15m-19 0 21 15" stroke="#b77f51" stroke-linecap="round" stroke-width="6"/>
+<path fill="#f07439" d="M349 150Q328 148 340 125L345 133Q357 120 349 104Q368 123 356 139L363 131Q368 150 349 150Z"/>
+<path fill="#ffdb69" d="M350 151Q339 147 350 131Q359 149 350 151Z"/>
+<g fill="#ffdd8d"><circle cx="342" cy="113" r="1.5"/><circle cx="355" cy="95" r="1.8"/><circle cx="345" cy="100" r="1.3"/></g>
+<use href="#pine" transform="translate(456 -21) scale(1.92)" fill="#113438"/>
+</svg>

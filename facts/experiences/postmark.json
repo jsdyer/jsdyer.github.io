@@ -1,0 +1,168 @@
+{
+  "input": "https://raw.githubusercontent.com/jsdyer/postmarkplaces/bb270ce9efaf960ca5ccbbbe61f8a7452d1eca7b/sources/records.json",
+  "source": "https://web-docs.tol.ca/docs/tol-our-shared-history-1793224170890.pdf#page=65",
+  "offices": [
+    {
+      "id": "station-innes",
+      "start": "1883-11-01",
+      "before": false,
+      "old": "Langley Prairie",
+      "new": "Murrayville",
+      "change": "1911-05-16"
+    },
+    {
+      "id": "station-prairie",
+      "start": "1911-05-16",
+      "before": false,
+      "old": "Langley Prairie",
+      "new": "Langley",
+      "change": "1955-06-01"
+    },
+    {
+      "id": "station-fort",
+      "start": "1872-01-01",
+      "before": true,
+      "old": "Langley",
+      "new": "Fort Langley",
+      "change": "1912-07-01"
+    }
+  ],
+  "deals": [
+    [
+      {
+        "office": 0,
+        "day": "1911-05-15",
+        "name": "Langley Prairie"
+      },
+      {
+        "office": 0,
+        "day": "1911-05-16",
+        "name": "Murrayville"
+      },
+      {
+        "office": 1,
+        "day": "1911-05-16",
+        "name": "Langley Prairie"
+      }
+    ],
+    [
+      {
+        "office": 2,
+        "day": "1912-07-01",
+        "name": "Fort Langley"
+      },
+      {
+        "office": 2,
+        "day": "1912-06-30",
+        "name": "Langley"
+      },
+      {
+        "office": 1,
+        "day": "1912-06-30",
+        "name": "Langley Prairie"
+      }
+    ],
+    [
+      {
+        "office": 1,
+        "day": "1911-05-16",
+        "name": "Langley Prairie"
+      },
+      {
+        "office": 1,
+        "day": "1911-05-17",
+        "name": "Langley Prairie"
+      },
+      {
+        "office": 0,
+        "day": "1911-05-15",
+        "name": "Langley Prairie"
+      }
+    ],
+    [
+      {
+        "office": 1,
+        "day": "1955-06-01",
+        "name": "Langley"
+      },
+      {
+        "office": 1,
+        "day": "1955-05-31",
+        "name": "Langley Prairie"
+      },
+      {
+        "office": 2,
+        "day": "1912-06-30",
+        "name": "Langley"
+      }
+    ],
+    [
+      {
+        "office": 0,
+        "day": "1883-11-01",
+        "name": "Langley Prairie"
+      },
+      {
+        "office": 0,
+        "day": "1911-05-14",
+        "name": "Langley Prairie"
+      },
+      {
+        "office": 1,
+        "day": "1911-05-18",
+        "name": "Langley Prairie"
+      }
+    ],
+    [
+      {
+        "office": 2,
+        "day": "1911-05-16",
+        "name": "Langley"
+      },
+      {
+        "office": 2,
+        "day": "1912-07-02",
+        "name": "Fort Langley"
+      },
+      {
+        "office": 1,
+        "day": "1955-06-02",
+        "name": "Langley"
+      }
+    ],
+    [
+      {
+        "office": 1,
+        "day": "1955-06-02",
+        "name": "Langley"
+      },
+      {
+        "office": 1,
+        "day": "1955-06-01",
+        "name": "Langley"
+      },
+      {
+        "office": 2,
+        "day": "1912-06-29",
+        "name": "Langley"
+      }
+    ],
+    [
+      {
+        "office": 0,
+        "day": "1912-07-01",
+        "name": "Murrayville"
+      },
+      {
+        "office": 0,
+        "day": "1911-05-15",
+        "name": "Langley Prairie"
+      },
+      {
+        "office": 1,
+        "day": "1911-05-17",
+        "name": "Langley Prairie"
+      }
+    ]
+  ]
+}

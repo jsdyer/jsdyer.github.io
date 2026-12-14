@@ -36,3 +36,15 @@
  .fact-site .cab-story { width:100% }
  .cab-card { break-inside:avoid }
 }
+.cab-picks,.cab-picks>div{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.cab-picks{justify-content:space-between;margin-top:1.35rem}
+.cab-picks button{font-size:.94rem;font-weight:650;color:#214c3b;border:1px solid #9baa98;border-radius:2rem;background:transparent;min-height:44px;padding:.52rem 1rem;cursor:pointer}
+.cab-picks [aria-pressed="true"]{color:white;background:#1d4737;border-color:#1d4737}
+#cab-shuffle{background:#f3cf75;border-color:#dfb454;color:#282614}
+.cab-picks button:hover,#cab-shuffle:hover{box-shadow:0 2px 0 #294939}
+.cab-all{display:inline-block;margin-top:1.4rem;font-weight:bold}
+.cab-index .cab-copy{padding:1.05rem 1.12rem 1.3rem}
+.cab-index .cab-copy strong{font-size:clamp(1.45rem,2vw,1.66rem)}
+@media(min-width:965px){.cab-index .cab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:500px){.cab-picks button{font-size:.88rem;padding:.5rem .75rem}.cab-picks{gap:.7rem}}
+@media print{.cab-picks{display:none}}

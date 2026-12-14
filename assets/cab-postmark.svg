@@ -1,0 +1,39 @@
+<svg viewBox="0 0 480 176" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="desk" x2="1" y2="1"><stop stop-color="#214c66"/><stop offset="1" stop-color="#102438"/></linearGradient>
+  <linearGradient id="seal" x2="1" y2="1"><stop stop-color="#e36545"/><stop offset="1" stop-color="#a22b23"/></linearGradient>
+  <linearGradient id="paper" x2=".2" y2="1"><stop stop-color="#fff8de"/><stop offset="1" stop-color="#edce96"/></linearGradient>
+  <pattern id="grain" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M1 1v1m4 3v1" stroke="#f0cea8" opacity=".18"/></pattern>
+  <pattern id="stripe" width="34" height="6" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)"><path stroke="#b43b29" stroke-width="10" d="M5 0v6"/><path stroke="#385371" stroke-width="10" d="M22 0v6"/></pattern>
+  <path id="leaf" d="m0-15-3 6-4-2 2 10-6-4-1 3-4 1 3 3-1 2 11 6-2 3 4-1v5h2v-5l4 1-2-3 11-6-1-2 3-3-4-1-1-3-6 4 2-10-4 2z"/>
+  <g id="envelope">
+   <rect x="5" y="8" width="220" height="124" rx="2" fill="#05131c" opacity=".4"/>
+   <rect width="220" height="124" rx="2" fill="url(#paper)"/>
+   <path fill="url(#stripe)" d="M0 118h220v6H0z"/>
+   <path fill="none" d="M31 77h120m-98 16h126" stroke="#b4976c"/>
+   <path d="M39 71q20-24 14-5t14-5q-4 17 12 3t7 2q2 8 12-1t10-4q3 9 24-1M66 87q6-14 8-6t11 3q18-10 22-2t12-2q5 6 25 0" fill="none" stroke="#1e4766" stroke-width="1.5"/>
+   <path d="M170 9h39v48h-39z" fill="currentColor" stroke="#fffbea" stroke-width="4" stroke-dasharray="3 2"/>
+   <path d="M174 13h31v40h-31z" fill="none" stroke="#fff8e1"/>
+   <use href="#leaf" fill="#fff8e1" transform="translate(190 32) scale(.83)"/>
+  </g>
+  <g id="cancel" fill="none" stroke="#172b46" transform="rotate(-8 131 38)">
+    <circle cx="131" cy="38" r="27" stroke-width="2"/>
+    <circle cx="131" cy="38" r="23"/>
+    <path d="M110 30h42m-42 16h42M155 25q10-4 22 0t20 0t20 0m-59 6q10-4 22 0t20 0t20 0m-62 6q10-4 22 0t20 0t20 0m-62 6q10-4 22 0t20 0t20 0" stroke-width="1.5"/>
+  </g>
+ </defs>
+ <path fill="url(#desk)" d="M0 0h480v176H0z"/><path fill="url(#grain)" d="M0 0h480v176H0z"/>
+ <g transform="translate(20 44) rotate(-9)">
+  <use href="#envelope" color="#1d6958"/><use href="#cancel"/>
+  <text x="131" y="42" font-family="monospace" font-weight="bold" text-anchor="middle" font-size="10.5" fill="#172b46" transform="rotate(-8 131 38)">15 MAY</text>
+ </g>
+ <g transform="translate(221 10) rotate(9)">
+  <use href="#envelope" color="#b03529"/><use href="#cancel"/>
+  <text x="131" y="42" font-family="monospace" font-weight="bold" text-anchor="middle" font-size="10.5" fill="#172b46" transform="rotate(-8 131 38)">16 MAY</text>
+ </g>
+ <g transform="translate(216 117) rotate(10)">
+  <circle r="30" cx="1" cy="5" fill="#061722" opacity=".35"/>
+  <path d="M-30-5q2-27 25-25t31 12q10 11 1 23t-8 17q-16 15-30 6T-30-5" fill="url(#seal)"/>
+  <circle r="22" fill="none" stroke="#f8815d" stroke-width="2"/><use href="#leaf" fill="#ffa276"/>
+ </g>
+</svg>

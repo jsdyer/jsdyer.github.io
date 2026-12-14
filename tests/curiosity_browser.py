@@ -1,6 +1,12 @@
 """End-to-end checks using only the bundled examples, including keyboard and print."""
 from urllib.parse import urljoin
 from playwright.sync_api import expect
+from try_exposure_browser import check_exposure
+from try_postmark_browser import check_postmark
+from try_confluence_browser import check_confluence
+from try_spring_browser import check_spring
+from try_drill_browser import check_drill
+from try_camping_browser import check_camping
 
 
 def check_curiosity(browser, base):
@@ -15,10 +21,18 @@ def check_curiosity(browser, base):
     try:
         page.goto(start)
         fits()
-        assert page.locator('.cab-card img').evaluate_all('images => images.length >= 6 && images.every(i => i.naturalWidth)')
-        keys = ("exchanges", "broadband", "sunlight", "names", "votes", "lake")
+        assert page.locator('.cab-card img').evaluate_all('images => images.length >= 12 && images.every(i => i.naturalWidth)')
+        keys = ("exchanges", "broadband", "sunlight", "names", "votes", "lake",
+                "camping", "drill", "postmark", "exposure", "confluence", "spring")
         for key in keys:
             assert page.locator(f'.cab-card[href="/facts/try/{key}/"]').count() == 1
+        for i in range(1, 4):
+            page.locator('[data-picks]').nth(i).click()
+            expect(page.locator('.cab-card:visible')).to_have_count(4)
+            fits()
+        pool = page.locator('.cab-card:visible').evaluate_all('cards => cards.map(c=>c.href)')
+        page.click('#cab-shuffle')
+        page.wait_for_url(lambda url: url in pool)
         page.goto(start + "broadband/")
         fits()
         page.locator("#bb-slider").press("Home")
@@ -102,6 +116,14 @@ def check_curiosity(browser, base):
                               ('sunlight', '#sun-link'), ('names', '#nw-record')]:
             plain.goto(start + key + '/')
             expect(plain.locator(selector)).to_be_visible()
-            assert plain.locator('.cab-next .cab-card').count() == len(keys) - 1
+            assert plain.locator('.cab-next .cab-card').count() == 3
+            assert plain.locator('.cab-next .cab-all').is_visible()
     finally:
         plain.close()
+
+    check_exposure(browser, base)
+    check_postmark(browser, base)
+    check_confluence(browser, base)
+    check_spring(browser, base)
+    check_drill(browser, base)
+    check_camping(browser, base)

@@ -1,0 +1,67 @@
+#spring-band { color:#193c40; overflow-wrap:anywhere }
+#spring-band [hidden] { display:none !important }
+#spring-band :is(button,select) { border:1px solid #8ca9a5; background:white; color:#163c42; min-height:44px; font-size:1rem; font-weight:650; padding:.48rem .8rem; border-radius:.55rem; cursor:pointer; line-height:1.3 }
+#spring-band :is(button,select):enabled:hover { box-shadow:0 0 0 2px currentColor }
+#spring-band :is(button,select,input):focus-visible { outline:3px solid #b84c08; outline-offset:3px }
+#spring-band h2 { color:inherit; margin:0; font:600 clamp(1.55rem,3vw,2rem)/1.1 Georgia,serif; letter-spacing:-.025em }
+#spring-band p { max-width:72ch; margin:.65rem 0 1.15rem }
+#spring-band > p,#spring-band details { margin:1.3rem 0 }
+#spring-band summary { font-weight:700; cursor:pointer; text-decoration:underline; text-underline-offset:4px }
+#spring-band .sp-settings { display:flex; align-items:flex-end; flex-wrap:wrap; gap:.85rem; margin-bottom:.85rem }
+#spring-band .sp-settings label { flex:0 1 auto; font-weight:650; font-size:.9rem; line-height:1.4; min-width:0 }
+#spring-band .sp-settings select { display:block; margin-top:.25rem; max-width:100% }
+#spring-band .sp-settings button { color:#fff; background:#14655d; border-color:#14655d }
+#spring-band .sp-columns { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); background:#dfece3; border-radius:1rem }
+#spring-band .sp-columns>div { padding:clamp(1rem,2.8vw,1.75rem) }
+#spring-band .sp-tiles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem }
+#spring-band .sp-tiles button { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; padding:.75rem .4rem; font-weight:500; gap:.15rem }
+#spring-band .sp-tiles button[aria-pressed=true] { border-color:#186259; background:#f8fffa; box-shadow:inset 0 0 0 2px #186259 }
+#spring-band .sp-tiles svg { width:3.2rem; height:3.2rem; margin-bottom:.25rem }
+#spring-band .sp-tiles strong { font-size:.94rem; line-height:1.15 }
+#spring-band .sp-tiles span { font-size:.88rem }
+#spring-band .sp-tiles b:not(:empty) { position:absolute; display:grid; place-content:center; width:1.55rem; height:1.55rem; top:.2rem; left:.2rem; border-radius:50%; background:#186259; color:#fff }
+#spring-band .sp-tiles .sp-lit { background:#fff1bf !important }
+#spring-band .sp-tiles button:disabled { opacity:1; cursor:default }
+#spring-band .sp-sheet { display:flex; flex-direction:column; color:#fcf9e7; background:linear-gradient(145deg,#163747,#195357); border-radius:1rem }
+#spring-band .sp-sheet :is(label,p,h2) { color:inherit }
+#sp-notes { display:grid; align-content:center; flex:1; margin:.4rem 0 1.4rem }
+#sp-notes svg { width:100%; overflow:visible }
+#sp-notes .sp-lit circle { stroke-width:6; fill:#fff }
+#spring-band .sp-buttons { display:flex; flex-wrap:wrap; gap:.7rem }
+#spring-band .sp-buttons button { flex:1 1 auto; font-size:.96rem; border-color:transparent; padding-inline:.65rem }
+#spring-band .sp-buttons #sp-check { background:#ffe08d }
+#spring-band .sp-buttons button:focus-visible,#spring-band .sp-sound input:focus-visible { outline-color:#ffe08d }
+#spring-band .sp-buttons button:disabled { cursor:default; color:#bcd2d7; background:#274d5a !important; border-color:#728e8e }
+#spring-band .sp-sound { display:flex; align-items:center; gap:.65rem; margin-top:1rem; cursor:pointer; width:fit-content }
+#spring-band .sp-sound input { width:1.2rem; height:1.2rem; accent-color:#ffc056; margin:0 }
+#spring-band #sp-audio:empty { display:none }
+#sp-score { font:600 1.4rem/1.3 Georgia,serif; color:#15484e; margin:1.1rem 0 .6rem }
+#sp-ledger { margin:0; padding:0; list-style:none }
+#sp-ledger li { display:grid; grid-template-columns:1fr 2fr 1fr 1fr; gap:.35rem .85rem; align-items:center; border-top:1px solid #a9bdb8; margin:0; padding:.65rem .5rem }
+#sp-ledger li.sp-lit { background:#ffe08d }
+#sp-ledger b { text-align:right; font-size:.88rem }
+#spring-band .sp-links { display:flex; align-items:center; flex-wrap:wrap; gap:.65rem 1.55rem; font-weight:650; margin-top:1.4rem }
+@media(max-width:770px) {
+ #spring-band .sp-columns { grid-template-columns:minmax(0,1fr) }
+ #spring-band .sp-settings label { flex:auto }
+ #spring-band .sp-settings select { width:100% }
+ #spring-band .sp-settings button { flex:auto }
+ #spring-band .sp-tiles svg { width:2.4rem; height:2.4rem }
+ #spring-band .sp-tiles button { padding:.6rem .2rem }
+ #sp-notes svg { max-height:150px }
+ #sp-ledger li { grid-template-columns:1fr 1fr }
+ #sp-ledger li span { grid-column:1; grid-row:1 }
+ #sp-ledger li a { grid-column:2; text-align:right }
+}
+@media(max-width:440px) {
+ #spring-band .sp-tiles { gap:.45rem }
+ #spring-band .sp-tiles strong { font-size:.87rem }
+ #spring-band .sp-tiles b:not(:empty) { width:1.22rem; height:1.22rem; font-size:.87rem }
+ #spring-band .sp-columns>div { padding:.78rem }
+}
+@media print {
+ #spring-band .sp-sound,#spring-band .sp-buttons,#spring-band #sp-next,#sp-notes { display:none }
+ #spring-band .sp-sheet { background:white; color:#153741 }
+}
+#sp-copied:empty { display:none }
+#sp-ledger li a { font-weight:700; color:#104c55 }

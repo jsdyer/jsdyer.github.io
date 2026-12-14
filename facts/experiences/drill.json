@@ -1,0 +1,282 @@
+{
+  "captured": "2026-12-04",
+  "source": "https://raw.githubusercontent.com/jsdyer/welllayers/cc4bee86d2d1f6e2a4641366965ae9aa251e75e7/web/data/logs.json",
+  "limit": 100,
+  "cards": [
+    {
+      "tags": [
+        "123889",
+        "170608"
+      ],
+      "targets": [
+        "TILL",
+        "red granite"
+      ],
+      "start": 30,
+      "end": 36
+    },
+    {
+      "tags": [
+        "58644",
+        "080779"
+      ],
+      "targets": [
+        "BLUE CLAY",
+        "red granite"
+      ],
+      "start": 83,
+      "end": 92
+    },
+    {
+      "tags": [
+        "58639",
+        "041339"
+      ],
+      "targets": [
+        "GRAVEL SAND",
+        "brown granite"
+      ],
+      "start": 41,
+      "end": 45
+    },
+    {
+      "tags": [
+        "123889",
+        "080779"
+      ],
+      "targets": [
+        "FINE GREY SILTY SAND",
+        "gray slate"
+      ],
+      "start": 70,
+      "end": 79
+    },
+    {
+      "tags": [
+        "58644",
+        "041339"
+      ],
+      "targets": [
+        "SAND AND GRAVEL",
+        "brown clay"
+      ],
+      "start": 10,
+      "end": 14
+    },
+    {
+      "tags": [
+        "123889",
+        "170608"
+      ],
+      "targets": [
+        "FIRM BLUE CLAY",
+        "red granite"
+      ],
+      "start": 21,
+      "end": 23
+    }
+  ],
+  "wells": {
+    "123889": {
+      "place": "Langley",
+      "layers": [
+        [
+          0,
+          2,
+          "TOP SOIL"
+        ],
+        [
+          2,
+          10,
+          "BROWN CLAY"
+        ],
+        [
+          10,
+          28,
+          "FIRM BLUE CLAY"
+        ],
+        [
+          28,
+          45,
+          "TILL"
+        ],
+        [
+          45,
+          60,
+          "GRAVELLY TILL"
+        ],
+        [
+          60,
+          70,
+          "SILTY SAND AND GRAVEL"
+        ],
+        [
+          70,
+          85,
+          "FINE GREY SILTY SAND"
+        ],
+        [
+          85,
+          99,
+          "FINE BROWN SAND"
+        ],
+        [
+          99,
+          108,
+          "SAND AND GRAVEL"
+        ]
+      ],
+      "province": "BC"
+    },
+    "170608": {
+      "place": "Upper Tantallon",
+      "layers": [
+        [
+          0,
+          8,
+          "brown sand"
+        ],
+        [
+          8,
+          21,
+          "white granite"
+        ],
+        [
+          21,
+          23,
+          "red granite"
+        ],
+        [
+          23,
+          30,
+          "white granite"
+        ],
+        [
+          30,
+          36,
+          "red granite"
+        ],
+        [
+          36,
+          125,
+          "white granite"
+        ]
+      ],
+      "province": "NS"
+    },
+    "58644": {
+      "place": "Langley",
+      "layers": [
+        [
+          0,
+          10,
+          "BROWN CLAY"
+        ],
+        [
+          10,
+          16,
+          "SAND AND GRAVEL"
+        ],
+        [
+          16,
+          198,
+          "BLUE CLAY"
+        ]
+      ],
+      "province": "BC"
+    },
+    "080779": {
+      "place": "Hammonds Plains",
+      "layers": [
+        [
+          0,
+          33,
+          "red silt"
+        ],
+        [
+          33,
+          79,
+          "gray slate"
+        ],
+        [
+          79,
+          83,
+          "gray slate / trace granite"
+        ],
+        [
+          83,
+          92,
+          "red granite"
+        ],
+        [
+          92,
+          120,
+          "gray slate / trace granite"
+        ]
+      ],
+      "province": "NS"
+    },
+    "58639": {
+      "place": "Langley",
+      "layers": [
+        [
+          0,
+          10,
+          "BROWN CLAY"
+        ],
+        [
+          10,
+          19,
+          "GREY CLAY"
+        ],
+        [
+          19,
+          41,
+          "GRAVEL-HARD PACKED"
+        ],
+        [
+          41,
+          60,
+          "GRAVEL SAND"
+        ],
+        [
+          60,
+          77,
+          "SAND AND GRAVEL"
+        ],
+        [
+          77,
+          115,
+          "BROWN SANDY CLAY"
+        ]
+      ],
+      "province": "BC"
+    },
+    "041339": {
+      "place": "Hammonds Plains",
+      "layers": [
+        [
+          0,
+          14,
+          "brown clay"
+        ],
+        [
+          14,
+          40,
+          "gray granite"
+        ],
+        [
+          40,
+          45,
+          "brown granite"
+        ],
+        [
+          45,
+          245,
+          "gray granite"
+        ]
+      ],
+      "province": "NS"
+    }
+  }
+}

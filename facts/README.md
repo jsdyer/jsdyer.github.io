@@ -146,15 +146,34 @@ To feature subjects on the facts index, edit `SPOTLIGHT` in `scripts/fact_pages.
 
 ## The Curiosity Cabinet
 
-The public index at `/facts/try/` leads to six short experiences. Each has a canonical HTML page, a worked example without JavaScript, a link to the underlying tool and a way to check the source. The covers are illustrations. Each experience loads only its own script and measurements. The four Name Waves examples are saved locally. Other spellings load published files from Name Waves when requested. Shared name links include the selected name and year in the fragment.
+The public index at `/facts/try/` leads to twelve short experiences. Each has a canonical HTML page, a worked example without JavaScript, a link to the underlying tool and a way to check the source. The covers are illustrations. Each experience loads only its own script and measurements. The four Name Waves examples are saved locally. Other spellings load published files from Name Waves when requested. Shared name links include the selected name and year in the fragment.
 
 The name print leaves years without comparable counts blank, including suppressed and conflicting records. The slider can inspect every year. Previous and next count skip gaps. Nova Scotia publishes annual top 20 lists by sex, so the print gives the number of appearances and the latest listed count. When refreshing this source, check that the top 20 rule still applies and verify the Jeffrey example in `tests/curiosity_browser.py`.
 
-Edit titles, introductions, topic connections and tool routes in `scripts/curiosity.py`. That list drives the facts shelf, the unlisted V2 shelf and the matching tool landing links in the shared header. Keep V2 out of the sitemap. The public stories enter the ordinary facts sitemap automatically. The four individual renderers live in `scripts/try_*.py`, with controls and styles under `assets/try-*`.
+Edit titles, introductions, topic connections and tool routes in `scripts/curiosity.py`. The first six entries appear on the homepage and the facts shelf. All entries appear on the Cabinet index, in search, in The Feed and in the shared links on their own tools. Put each new key into one activity group in `COLLECTIONS`. The Surprise me button chooses within the active group. Public stories enter the ordinary facts sitemap automatically. Individual renderers live in `scripts/try_*.py`, with controls and styles under `assets/try-*`.
+
+### New exhibits from Canadian tools
+
+| Exhibit | What to try | How to interpret the result |
+| --- | --- | --- |
+| [Frame the space station](https://coolcode.ca/facts/try/exposure/) | Shoot for a trail filling 80% of the height with both ends visible. | Nightfinder models one December 2026 pass over Langley. The background stars are illustrative. |
+| [The postmark that moved overnight](https://coolcode.ca/facts/try/postmark/) | Match the Langley Prairie postmark across May 15 and 16, 1911. | The envelopes illustrate dated office histories. They are reconstructions. |
+| [Will these two streams meet?](https://coolcode.ca/facts/try/confluence/) | Trace Yorkson Creek and Salmon River on their way to the Fraser. | The eight rounds use mapped shared reaches or distinct known outlets. |
+| [Play spring by ear](https://coolcode.ca/facts/try/spring/) | Order four signs of spring and listen to the intervals. | Volunteer records supply the median dates. Equal dates sound together. |
+| [Two wells, one drill](https://coolcode.ca/facts/try/drill/) | Find the same depth that satisfies both targets. | The strips describe individual drilling records, with each log’s material labels. |
+| [Who booked further ahead?](https://coolcode.ca/facts/try/camping/) | Compare campers at two Nova Scotia parks over a long weekend. | The median booking lead covers successful reservations for Friday and Saturday arrivals. It cannot show availability. |
+
+The six activities use a saved edition of their underlying tools. The exposure miner needs Node to regenerate the orbital samples. Controls and saved examples run locally in the visitor’s browser. Run the browser checks for each new story from `tests/curiosity_browser.py` as part of the full browser suite.
 
 To reproduce the saved editions, run these from the hub root. Omit the checkout option to read the pinned GitHub edition directly.
 
 ```sh
+python3 facts/miners/try_exposure.py --checkout ../nightfinder --check
+python3 facts/miners/try_postmark.py --checkout ../postmarkplaces --check
+python3 facts/miners/try_confluence.py --checkout ../watershedjourney --check
+python3 facts/miners/try_spring.py --checkout ../springclock --check
+python3 facts/miners/try_drill.py --checkout ../welllayers --check
+python3 facts/miners/try_camping.py --checkout ../campcalendar --check
 python3 facts/miners/try_sunlight.py --checkout ../sunledger --check
 python3 facts/miners/try_names.py --checkout ../namewaves --check
 python3 facts/miners/try_votes.py --checkout ../ballothistory --check

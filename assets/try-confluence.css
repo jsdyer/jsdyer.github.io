@@ -1,0 +1,78 @@
+#cf-game {
+  --cf-ink:#102f46; --cf-a:#54eee0; --cf-b:#ffbf66; --cf-c:#efff97;
+  color:var(--cf-ink); overflow-wrap:anywhere;
+}
+.cf-header,.cf-status,.cf-names p,.cf-actions,.cf-nav,.cf-complete {display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.cf-header,.cf-status,.cf-complete {justify-content:space-between}
+.cf-header {margin:1.3rem 0 .8rem}
+.cf-header h2,.cf-notes h3 {font:600 clamp(1.4rem,3vw,1.85rem)/1.1 Georgia,serif;margin:0}
+.cf-status {font:700 .9rem/1.5 var(--mono);gap:1.2rem}
+.cf-card {display:grid;grid-template-columns:minmax(0,1.38fr) minmax(0,1fr);border-radius:1.1rem;background:#e3eced;border:1px solid #afd1d5}
+.cf-field {display:flex;align-items:center;color:white;border-radius:1rem;background:
+  repeating-linear-gradient(0deg,#70bcde14 0 1px,transparent 1px 2.7rem),
+  repeating-linear-gradient(90deg,#70bcde14 0 1px,transparent 1px 2.7rem),
+  radial-gradient(ellipse at 60% 40%,#164564,#082137)}
+.cf-map {width:100%;display:block}
+.cf-tributaries,.cf-tracks {stroke:#7db5cd;stroke-width:2.1}
+.cf-letters {font:800 26px system-ui;fill:#042338;text-anchor:middle}
+.cf-pin,.cf-markers {stroke:#092437;stroke-width:3}
+.cf-key {font:700 21px system-ui;fill:#e6f7ff;paint-order:stroke;stroke:#0c3047;stroke-width:4px}
+.cf-markers {fill:white}
+.cf-hit {fill:var(--cf-c)}
+.cf-trace {stroke-width:6.5}
+.cf-trace .cf-a {stroke:var(--cf-a)}
+.cf-trace .cf-b {stroke:var(--cf-b)}
+.cf-trace .cf-common {stroke:var(--cf-c);stroke-width:8}
+.cf-wait .cf-trace {stroke-dasharray:var(--cf-lead,13) 100}
+.cf-wait .cf-trace .cf-common,.cf-wait .cf-markers {visibility:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .cf-running .cf-trace path {animation:cf-trace 1.45s ease-in-out both;stroke-dasharray:100}
+  .cf-running .cf-trace .cf-common {animation:cf-shared .94s 1.42s ease-out both}
+  .cf-running .cf-markers {animation:cf-mark .2s 1.37s linear both}
+  @keyframes cf-trace {from {stroke-dashoffset:calc(100 - var(--cf-lead,13))}to {stroke-dashoffset:0}}
+  @keyframes cf-shared {from {stroke-dashoffset:100}to {stroke-dashoffset:0}}
+  @keyframes cf-mark {from {opacity:0}to {opacity:1}}
+}
+.cf-panel {padding:clamp(1rem,2.7vw,2rem);align-self:center;min-width:0}
+.cf-panel h3 {font:600 clamp(1.6rem,3.2vw,2.2rem)/1.05 Georgia,serif;margin:0 0 1rem}
+.cf-panel p {margin:.4rem 0 .85rem;line-height:1.45}
+.cf-names {border-bottom:1px solid #abc6cb;margin-bottom:.9rem}
+.cf-names p {font-weight:650;font-size:1.04rem;flex-wrap:nowrap;margin:.6rem 0}
+.cf-names b {flex-shrink:0;display:grid;place-content:center;width:1.9rem;height:1.9rem;color:#102f46}
+.cf-names p:first-child b {background:var(--cf-a);border-radius:100%}
+.cf-names p:last-child b {background:var(--cf-b);border-radius:.3rem}
+#cf-game button {cursor:pointer;min-height:44px;border:1px solid #285572;border-radius:.45rem;color:var(--cf-ink);font-weight:700;padding:.65rem .82rem;background:#fffef9;font-size:1rem}
+#cf-game button:is(:hover,[aria-current=true]),#cf-game .cf-next {background:#0c3c5b;color:#fff}
+#cf-game .cf-next:hover {background:#1b5573}
+#cf-game button:focus-visible {outline:3px solid #a63c04}
+.cf-actions button {flex:auto}
+.cf-result h4 {font:700 1.2rem/1.3 var(--sans);margin:0}
+.cf-verdict {color:#005f60}
+.cf-result details {font-size:.95rem}
+.cf-result ul {padding-left:1.4rem}
+.cf-result .cf-open {display:inline-block;margin:.85rem 0}
+#cf-game a {color:#0d536c;text-decoration:underline;text-underline-offset:.16em}
+#cf-game summary {cursor:pointer;font-weight:700}
+.cf-nav {justify-content:center;margin:1rem auto 0;gap:.45rem}
+.cf-nav button {min-width:2.8rem}
+.cf-notes {max-width:75ch;margin:1.7rem 0 0}
+.cf-notes p {margin:.65rem 0}
+.cf-complete {padding:1rem;border:1px solid #afd1d5;border-radius:.65rem;background:#e3eced;margin-top:1rem;font-weight:bold}
+@media (max-width:800px) {
+  .cf-card {display:block;scroll-margin-top:2rem}
+  .cf-field {max-height:25rem}
+  .cf-map {max-height:25rem}
+  .cf-panel h3 {font-size:1.5rem;margin:0}
+  .cf-names p {margin:.35rem 0}
+}
+@media (max-width:500px) {
+  .cf-status {width:100%}
+  .cf-nav {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  #cf-game button {padding:.6rem .45rem}
+  .cf-panel {padding:.9rem .7rem}
+}
+@media (prefers-reduced-motion:reduce) { .cf-replay {display:none} }
+@media print {
+  #cf-game .cf-nav,#cf-game .cf-complete,#cf-game .cf-actions {display:none}
+  .cf-field {print-color-adjust:exact}
+}
