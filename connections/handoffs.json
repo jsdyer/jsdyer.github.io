@@ -169,5 +169,68 @@
     "example": "Check Halifax now",
     "to": "/flightweather/?airport=CYHZ#workspace",
     "from": "/forecastreceipt/?station=halifax&provider=noaa-gfs&capture=2026-12-06T07%3A26%3A49Z&lead=1&limit=0&rule=below&cell=miss#threshold"
+  },
+  {
+    "id": "peggys-light",
+    "label": "A lighthouse",
+    "question": "Which light is at Peggy’s Point?",
+    "action": "Compare the red and green lights over 15 seconds. From the Point, open the daylight planner with the lighthouse coordinates. The tide reference is Halifax.",
+    "example": "Plan the light at Peggy’s Point",
+    "from": "/lightkeeper/#light=atl-487&view=compare&compare=atl-486",
+    "to": "/tide-and-dark/?mode=day&photo_place=peggys-cove"
+  },
+  {
+    "id": "kepler-period",
+    "label": "A planet",
+    "question": "Can two dips predict the third?",
+    "action": "Estimate the next dip in TrES-2’s brightness from the first two. Reveal the Kepler measurements, then see how the published orbital periods compare.",
+    "example": "Compare orbital periods",
+    "from": "/sciencearcade/kepler/#predict=11446443-1",
+    "to": "/planetpapers/?planet=TrES-2+b&metric=orbital-period#measurements"
+  },
+  {
+    "id": "internet-quotes",
+    "label": "A province and service",
+    "question": "Which Internet offer wins after the promotion?",
+    "action": "Try the two quotes over one and two years. Then check complaint topics for the same province and service. Only those two filters travel.",
+    "example": "Explore BC Internet complaints",
+    "from": "/telecompulse/?province=BC&area=5915001-large&other=NS&compare=1209034-large&market=Urban&plan=50%2F10+Mbps&report-year=2025#quotes",
+    "to": "/ccts-ledger/?place=British+Columbia&line=Internet#issues"
+  },
+  {
+    "id": "snow-day",
+    "label": "Two places and a date",
+    "question": "Did two northern cities have the same snow depth?",
+    "action": "On February 19, 2007, Whitehorse and Yellowknife differed by one centimetre. Keep both cities and the day to compare daylight. Sun times refer to the cities, not the weather stations.",
+    "example": "Compare that day’s daylight",
+    "from": "/weatherarchive/?example=whitehorse-yellowknife-snow-depth&day=2007-02-19#archive-pairs",
+    "to": "/sunledger/daylight/?a=6180550&b=6185377&day=2007-02-19"
+  },
+  {
+    "id": "tuition-groceries",
+    "label": "A study destination",
+    "question": "What else could go into a student budget?",
+    "action": "Try a one-time grant and a renewable grant. Open grocery prices for Ontario separately. Tuition and award amounts stay in the worksheet.",
+    "example": "Explore Ontario groceries",
+    "from": "/tuitiontrail/?field=Law&left=Ontario&year=2026%2F2027#tuition-plan",
+    "to": "/priceatlas/?areas=ON&yearArea=ON#year-changes"
+  },
+  {
+    "id": "resale-period",
+    "label": "Two domain extensions",
+    "question": "Does the highest sale change the order?",
+    "action": "Set aside one top sale in each extension. Carry the extensions and time window into a second capture. Check the dates because each tool refreshes independently.",
+    "example": "Open both extensions",
+    "from": "/domainalmanac/?tld=com&compare=ca&also=&period=1y&measure=price_avg#outlier",
+    "to": "/domainsales/?extensions=.com%2C.ca&period=1y#extensions"
+  },
+  {
+    "id": "street-reports",
+    "label": "A street address",
+    "question": "What records appear at the same Toronto address?",
+    "action": "Check dated food inspection details. Then look up the street in the rental building directory. A shared address can cover separate premises and operators.",
+    "example": "Search the same address",
+    "from": "/inspectiontrail/?jurisdiction=TO&id=001Vo000013QnXxIAK&compare=d0ba54bd69a65d1e8ee024c889001964",
+    "to": "/buildingreport/?city=toronto&q=55+Charles+St+W#lookup"
   }
 ]
