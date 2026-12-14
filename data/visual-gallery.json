@@ -1545,10 +1545,10 @@
     {
       "id": "transitreceipt",
       "group": "travel",
-      "href": "/transitreceipt/?agency=translink",
-      "project": "Transit Receipt · Langley",
+      "href": "/transitreceipt/?agency=translink&line=555",
+      "project": "Transit Receipt · TransLink",
       "title": "How often did the 555 run on time?",
-      "description": "Compare three years of on-time results, check the gap between buses at Carvolth Exchange and see when the 555 carried the most passengers.",
+      "description": "Start at Carvolth Exchange or search the whole TransLink bus network by route or stop. Compare scheduled departures, on-time results and passenger counts.",
       "action": "Explore Route 555",
       "alt": "TransLink reports that Route 555 was on time 91.5% of the time in 2025, 91.7% in 2024 and 94.3% in 2023.",
       "image": "transitreceipt.webp",
