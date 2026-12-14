@@ -1,76 +1,115 @@
 {
-  "checked": "2026-12-14T15:53:22Z",
+  "checked": "2026-12-14T21:28:51Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-14T15:53:22Z",
+      "ok": "2026-12-14T21:28:51Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-966dd6cc77ab78605b",
+      "tool": "buoybench",
+      "when": "2026-12-14T20:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.8 m at Sentry Shoal",
+      "detail": "The median of 21 saved readings there in the preceding 24 hours was 0.80 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261214/WXO-DD/observations/swob-ml/marine/moored-buoys/20261214/4600131/2026-12-14-2005-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-14T15:33:20Z"
+    },
+    {
+      "id": "item-687cbd8326b07897ef",
+      "tool": "dockdiary",
+      "when": "2026-12-14T17:34:58Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Yonge St / Dundonald St went from 0 to 20 available bikes",
+      "detail": "Dec 14 at 11:51 EST · 0 bikes, 26 return spaces. Dec 14 at 12:34 EST · 20 bikes, 6 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=8f6bb4bc0821ee48d6965e66171ae550#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-14T09:35:07Z"
+    },
+    {
+      "id": "item-5f503f224338b64ba2",
+      "tool": "nasa",
+      "when": "2026-12-14T17:02:00Z",
+      "kind": "Calculated close approach",
+      "title": "88213 (2001 AF2) · 28,315,834 km from Earth",
+      "detail": "NASA’s saved orbit estimate put this approach at 73.63 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-14 snapshot.",
+      "url": "/nasa/?capture=2026-12-14#asteroids",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=2088213",
+      "publisher": "NASA JPL",
+      "weight": 2,
+      "first": "2026-12-14T21:28:51Z"
+    },
     {
       "id": "item-f870f282805249f2e8",
       "tool": "dockdiary",
@@ -85,38 +124,12 @@
       "first": "2026-12-14T09:35:07Z"
     },
     {
-      "id": "item-966dd6cc77ab78605b",
-      "tool": "buoybench",
-      "when": "2026-12-14T14:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.4 m at Sentry Shoal",
-      "detail": "The median of 23 saved readings there in the preceding 24 hours was 0.60 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261214/WXO-DD/observations/swob-ml/marine/moored-buoys/20261214/4600131/2026-12-14-1405-4600131-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-14T15:33:20Z"
-    },
-    {
-      "id": "item-687cbd8326b07897ef",
-      "tool": "dockdiary",
-      "when": "2026-12-14T13:50:45Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Church St / Alexander St went from 0 to 19 available bikes",
-      "detail": "Dec 14 at 07:48 EST · 0 bikes, 35 return spaces. Dec 14 at 08:50 EST · 19 bikes, 15 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=8f8af40d9388c8a3962559e8681d3db7#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-14T09:35:07Z"
-    },
-    {
       "id": "item-c58a9bdc6647ef8202",
       "tool": "borderpulse",
       "when": "2026-12-14T01:59:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 60-minute traveller wait",
-      "detail": "At 2026-12-13 20:59 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 93 saved numeric reports for 2026-12-14 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-13 20:59 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 129 saved numeric reports for 2026-12-14 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-13#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
@@ -1294,6 +1307,19 @@
       "first": "2026-12-08T15:32:49Z"
     },
     {
+      "id": "item-e402c3f88af2ec4a52",
+      "tool": "dockdiary",
+      "when": "2026-12-07T22:49:44Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · St-Viateur / Casgrain went from 0 to 14 available bikes",
+      "detail": "Dec 07 at 16:48 EST · 0 bikes, 19 return spaces. Dec 07 at 17:49 EST · 14 bikes, 5 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=c4d12bc33535e736155cb59f1c8a83ee#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-07T15:39:00Z"
+    },
+    {
       "id": "item-bad334ae72f376ad85",
       "tool": "hotspotledger",
       "when": "2026-12-07T21:47:00Z",
@@ -1318,19 +1344,6 @@
       "publisher": "GitHub",
       "weight": 5,
       "first": "2026-12-08T03:04:26Z"
-    },
-    {
-      "id": "item-e402c3f88af2ec4a52",
-      "tool": "dockdiary",
-      "when": "2026-12-07T18:54:19Z",
-      "kind": "Bike-share availability",
-      "title": "Montréal, QC · Milton / St-Laurent went from 0 to 16 available bikes",
-      "detail": "Dec 07 at 12:53 EST · 0 bikes, 21 return spaces. Dec 07 at 13:54 EST · 16 bikes, 5 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=914a5d5f7c6dc0a0435fb1b46b554a72#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-07T15:39:00Z"
     },
     {
       "id": "item-abcb83fafc1af44509",
