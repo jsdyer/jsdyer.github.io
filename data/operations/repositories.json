@@ -3220,6 +3220,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/meetbytime",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "47 8 * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/memberledger",
     "branch": "main",
     "workflows": [
@@ -4340,8 +4357,19 @@
   {
     "repo": "jsdyer/rebateroutes",
     "branch": "main",
-    "workflows": [],
-    "guarded_paths": []
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "26 11 * * 2"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
   },
   {
     "repo": "jsdyer/recallradar",
@@ -4921,6 +4949,23 @@
         "workflow": "pages.yml",
         "crons": [
           "53 10 * * 1"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
+    "repo": "jsdyer/servicepromise",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "41 9 5 * *"
         ],
         "inputs": {}
       }

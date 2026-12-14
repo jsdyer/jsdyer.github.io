@@ -9,9 +9,8 @@ from urllib.parse import quote, urlsplit
 ORIGIN = 'https://coolcode.ca'
 BASE = '/connections/'
 TITLE = 'Explore Canadian public data across tools'
-INTRO = ('Trace a federal property by number, explore marine claims and cleanup sites in the same town, '
-         'or compare briefing notes with House debates. Each guide explains what connects the records '
-         'and what you can conclude from the match.')
+INTRO = ('Send a colour from a photo to a painting search, hear a bird from a checklist, '
+         'or compare an MP’s speeches with their votes. Each example shows what the two tools share.')
 
 
 def guides(root):
@@ -42,6 +41,53 @@ def comparisons(root):
                 or not any(href.startswith(url) for _, url in item['tools'])):
             raise ValueError(f'Invalid project comparison path {href}')
     return projects + guides(root)
+
+
+def handoffs(root, tools):
+    """Reviewed example links only. Runtime selections belong to the sending project."""
+    path = root / 'connections/handoffs.json'
+    if not path.is_file():
+        return []
+    browser = {t['url']: t for t in tools if t['access'] == 'browser'}
+    seen, rows = set(), []
+    for entry in json.loads(path.read_text()):
+        key = entry['id']
+        if key in seen or not re.fullmatch('[a-z][a-z0-9-]*', key):
+            raise ValueError('Invalid handoff ID')
+        seen.add(key)
+        data = dict(entry)
+        for side in ('from', 'to'):
+            url = entry[side]
+            # No off-site target, path traversal, encoded paths or runtime redirects.
+            route = urlsplit(url).path
+            if (not re.fullmatch(r'/(?:[a-z0-9-]+/)+', route)
+                    or not url.startswith(route) or not url.isprintable() or chr(92) in url):
+                raise ValueError('Invalid handoff URL')
+            tool = browser.get('/' + route.split('/')[1] + '/')
+            if not tool:
+                raise ValueError('Review handoff catalogue paths')
+            data[side + '_id'] = tool['id']
+            data[side + '_title'] = tool['title']
+        if data['from_id'] == data['to_id'] or not all(
+                entry[field].strip() for field in ('label', 'question', 'action', 'example')):
+            raise ValueError('Invalid handoff example')
+        rows.append(data)
+    return rows
+
+
+def handoff_section(rows):
+    if not rows:
+        return ''
+    examples = []
+    for row in rows:
+        examples.append(
+            f'<article id="pass-{row["id"]}"><p class="kind">{e(row["label"])}</p>'
+            f'<h3>{e(row["question"])}</h3><p>{e(row["action"])}</p>'
+            f'<div><a href="{e(row["from"])}">Start in {e(row["from_title"])}</a>'
+            f'<a href="{e(row["to"])}">{e(row["example"])} in {e(row["to_title"])} →</a></div></article>')
+    return ('<section id="together" class="handoffs"><h2>Take a result to another tool</h2>'
+            '<p>Start with your own selection or jump straight to a worked example.</p>'
+            '<div class="guide-list">' + ''.join(examples) + '</div></section>')
 
 
 def related(root):
@@ -150,7 +196,9 @@ def write_connections(stage, root, tools):
             body += '</section>'
         (target / 'index.html').write_text(page(item['title'], item['description'], item['href'],
                                                 body, listing(pairs), script))
+    examples = handoff_section(handoffs(root, tools))
     body = ('<p class="kind">Public data connections</p><h1>What can two records tell you?</h1>'
-            f'<p class="lead">{INTRO}</p><div class="guide-list">' + ''.join(cards) + '</div>')
+            f'<p class="lead">{INTRO}</p><p><a href="#together">Try two tools together ↓</a> · <a href="#comparisons">Browse comparisons ↓</a></p>'
+            f'{examples}<h2 id="comparisons">Compare public records</h2><div class="guide-list">' + ''.join(cards) + '</div>')
     (folder / 'index.html').write_text(page(TITLE, INTRO, BASE, body,
                                             listing((i['question'], i['href']) for i in items)))

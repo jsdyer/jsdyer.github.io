@@ -4359,7 +4359,9 @@
       "traffic cameras",
       "newfoundland and labrador",
       "vancouver",
-      "surrey"
+      "surrey",
+      "Coquihalla",
+      "Fraser Canyon"
     ],
     "icon": "camera",
     "url": "/highwayframe/",
@@ -4389,7 +4391,7 @@
       ]
     },
     "readme": {
-      "note": "Search Langley, Deerfoot Trail, the Gardiner Expressway or Seal Island. Try Wabush in Labrador, Cambie Street in Vancouver or 152 Street in Surrey to open pictures at the source. Use the checkbox to limit the map and list to pictures shown here. A shared search keeps that choice. Select a map dot or browse the list. Nova Scotia has a list without map pins. Check each picture’s timestamp."
+      "note": "Search Langley, Deerfoot Trail, the Gardiner Expressway or Seal Island. Try Wabush in Labrador, Cambie Street in Vancouver or 152 Street in Surrey to open pictures at the source. Use the checkbox to limit the map and list to pictures shown here. A shared search keeps that choice. Select a map dot or browse the list. Nova Scotia has a list without map pins. Check each picture’s timestamp. For Coquihalla Summit or Boston Bar, open the camera card’s Road Pulse link for a calendar of past incident reports along the same corridor."
     },
     "task_label": "Canadian Highway and Traffic Camera Lookup"
   },
@@ -4948,7 +4950,7 @@
   {
     "id": "photolab",
     "title": "Photo Lab",
-    "description": "Inspect photo metadata, compare file hashes, edit images and verify sanitized JPEG/PNG copies or a batch ZIP locally.",
+    "description": "Inspect metadata, edit and verify clean photos locally, or pick a pixel to find similar colours in Art Timeline.",
     "category": "field-kit",
     "tags": [
       "exif",
@@ -4963,7 +4965,10 @@
       "metadata",
       "sha256",
       "sanitization",
-      "content-credentials"
+      "content-credentials",
+      "colour picker",
+      "art timeline",
+      "hex"
     ],
     "icon": "camera",
     "url": "/photolab/",
@@ -4975,7 +4980,7 @@
       "detail": "Files stay in your browser. JPEG/PNG exports are re-inspected for metadata; Content Credentials detection does not validate signatures. The included Earthrise photograph comes from NASA."
     },
     "readme": {
-      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here."
+      "note": "Open JPEG or PNG photos to inspect EXIF, GPS, text and other metadata in the Privacy desk. Edit a selected photo, then export a copy: Photo Lab re-inspects the actual output and compares its SHA-256 and metadata with the original. For a group of photos, prepare a verified ZIP with neutral filenames. HEIC is identified but cannot be edited or sanitized here. Tap the original photo to sample a colour. Open the Art Timeline link to find three public-domain paintings from different decades. Only the six hex digits travel in the link."
     },
     "sync_manifest": true,
     "task_label": "Photo Metadata Viewer and Remover"
@@ -13156,7 +13161,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Try the Common Loon, a Song Sparrow or a woodpecker. Pick a bird, play one recording on each coast, then change the recording or month. Clear the two-coast filter to hear birds with matches on just one side."
+      "note": "Try the Common Loon, a Song Sparrow or a woodpecker. Pick a bird, play one recording on each coast, then change the recording or month. Clear the two-coast filter to hear birds with matches on just one side. Choose Find in Hotspot Ledger to check recent reports of the selected species. The reports and recordings can be from different places and dates."
     },
     "sync_manifest": true,
     "task_label": "Listen to Canadian Bird Songs and Calls"
@@ -13350,7 +13355,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Start with Iona Beach and Hartlen Point, or choose another pair. Select Reported at both to find birds the two places share. Change the window to seven days and open a checklist to see when someone last reported the species there. The page address remembers your two published hotspots."
+      "note": "Start with Iona Beach and Hartlen Point, or choose another pair. Select Reported at both to find birds the two places share. Change the window to seven days and open a checklist to see when someone last reported the species there. The page address remembers your two published hotspots. Choose Only birds with recordings, then Hear this species to compare sounds in Dawn Chorus."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Bird Sightings by Hotspot"
@@ -13805,7 +13810,7 @@
   {
     "id": "arttimeline",
     "title": "Art Timeline",
-    "description": "Explore art across centuries, compare works and search Harvard Art Museums for related pieces.",
+    "description": "Match a photo colour to Chicago paintings, compare artworks through time and search museum collections.",
     "category": "media",
     "tags": [
       "art",
@@ -13814,7 +13819,10 @@
       "timeline",
       "culture",
       "Harvard Art Museums",
-      "paintings"
+      "paintings",
+      "colour",
+      "Photo Lab",
+      "Chicago"
     ],
     "icon": "library-big",
     "url": "/arttimeline/",
@@ -13823,12 +13831,12 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Search the Met, Chicago, Cleveland and Harvard live. Dated selections include NGA, Getty and Montréal. Check image rights on each record.",
+      "detail": "Search the Met, Chicago, Cleveland and Harvard live. Compare saved Chicago colours and dated records from NGA, Getty and Montréal.",
       "cadence": "Live museum searches; opening collection and Montréal selection refreshed manually"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json. Explore Harvard Art Museums from the optional panel beside the main search. Look for the same artist or subject at Harvard. Sort the matches by starting year. Open a title to view available images and rights at Harvard. These works stay outside your saved comparison."
+      "note": "Search the Met, Chicago or Cleveland live, then compare periods and materials across six museums. The opening selection adds Montréal, NGA and Getty records with individual image rights, verified image pixels and 150/300-PPI print dimensions. Configure opening IDs and live-search presets in web/config.json. Explore Harvard Art Museums from the optional panel beside the main search. Look for the same artist or subject at Harvard. Sort the matches by starting year. Open a title to view available images and rights at Harvard. These works stay outside your saved comparison. Choose a swatch or bring a single hex colour from Photo Lab. Compare the closest Chicago paintings from three different decades and follow a painting’s swatch to the next set."
     },
     "task_label": "Museum Art Search and Print Size Calculator",
     "result_directory": {
@@ -14049,7 +14057,7 @@
   {
     "id": "civiclookup",
     "title": "Civic Lookup",
-    "description": "Find Canadian elected representatives and contacts by postal code or look up a riding by name. See 2025 election results and follow your MP’s House votes.",
+    "description": "Find Canadian elected representatives and contacts by postal code or look up a riding by name. See 2025 election results and follow your MP’s House votes and speeches.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -14077,7 +14085,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup."
+      "note": "Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. A postal code can cross districts, so check the matches. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup. Choose Recent House speeches on a federal card to carry only the public MP identifier into Hansard Lines."
     },
     "task_label": "Find Representatives, Riding Results and MP Votes",
     "use_cases": [
@@ -14408,7 +14416,7 @@
   {
     "id": "roadpulse",
     "title": "Road Pulse",
-    "description": "Compare saved Canadian road reports, check northbound BC border waits, compare Washington trips and map work zones.",
+    "description": "Compare dated Canadian road reports, explore BC highway history, check border waits and map Washington work zones.",
     "category": "places",
     "tags": [
       "roads",
@@ -14422,7 +14430,16 @@
       "construction",
       "road closures",
       "Alberta",
-      "New Brunswick"
+      "New Brunswick",
+      "Washington State",
+      "border waits",
+      "Peace Arch",
+      "WSDOT",
+      "travel times",
+      "work zones",
+      "Coquihalla",
+      "Fraser Canyon",
+      "highway cameras"
     ],
     "icon": "route",
     "url": "/roadpulse/",
@@ -14431,7 +14448,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "DriveBC, four provincial 511 feeds via Esri Canada and WSDOT. Washington combines saved waits and travel estimates with on-demand border and roadwork checks.",
+      "detail": "DriveBC captures and separate annual files for two BC corridors, four 511 feeds via Esri Canada and WSDOT waits, travel estimates and work zones.",
       "cadence": "Every 6 hours",
       "probes": [
         {
@@ -14547,7 +14564,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. In Washington State, compare the same lane type at Peace Arch, Pacific Highway, Lynden and Sumas. Check WSDOT now reads the latest public report for the northbound lanes. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
+      "note": "Open BC highway history and choose the Coquihalla or Fraser Canyon. Compare days with incident updates, planned work or closure mentions. Choose a month and day, then open the nearest listed camera in Highway Frame for a separate current view. Choose one of five provinces. Quick searches show matching counts and adapt to the selected comparison, including reports that disappeared. Each province has its own capture dates, map and event history. Try Highway 1 in BC, HWY-2 in Alberta, HWY-10 in Manitoba, bridge restrictions in New Brunswick or QEW in Ontario. Select a road segment, point or list entry to inspect the report and its schedule. Compare with an earlier capture to see changes. A missing report cannot confirm reopening. Check the provincial road service before travel. DriveBC supplies the BC archive. Alberta, Manitoba, New Brunswick and Ontario use provincial 511 layers republished by Esri Canada. Ontario includes construction projects and event points. Manitoba combines matching event points and lines. Coverage and publisher categories differ, so counts cannot rank provincial road safety. Other road services are linked separately. In Washington State, compare the same lane type at Peace Arch, Pacific Highway, Lynden and Sumas. Check WSDOT now reads the latest public report for the northbound lanes. Try Tacoma under Travel times, select a trip and choose a second route. Compare the minutes above each route’s average. On the map, narrow I-5 to one direction and choose a date within a project’s span."
     },
     "task_label": "Compare Road Reports in BC, Alberta, Manitoba, Ontario and New Brunswick",
     "use_cases": [
@@ -14793,7 +14810,7 @@
   {
     "id": "orbitalcensus",
     "title": "Orbital Census",
-    "description": "Find a satellite’s launch companions or compare how often two named objects or groups circle Earth while you sleep.",
+    "description": "Hear satellite radio signals, find launch companions or compare how many times two objects orbit Earth while you sleep.",
     "category": "field-kit",
     "tags": [
       "satellites",
@@ -14809,7 +14826,8 @@
       "Space-Track",
       "orbit times",
       "orbital period",
-      "USSPACECOM"
+      "USSPACECOM",
+      "SatNOGS"
     ],
     "icon": "telescope",
     "url": "/orbitalcensus/",
@@ -14818,7 +14836,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CelesTrak SATCAT captures supply launch records and individual orbit times. USSPACECOM via Space-Track.org supplies separate group comparisons.",
+      "detail": "CelesTrak SATCAT captures supply launch records and individual orbit times. USSPACECOM via Space-Track.org supplies separate group comparisons. Five fixed SatNOGS observations include radio excerpts and waterfall plots.",
       "cadence": "Daily",
       "probes": [
         {
@@ -14870,7 +14888,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Alouette I and II, Hubble and Webb, or the first ISS module. Choose Browse to inspect the other objects associated with a launch. The catalogue also lets you filter by year, owner and object type or compare dated captures. Orbit times lets you compare the International Space Station with Nimiq 2 or search for your own pair. Switch to groups to compare the median orbit times of Canadian and worldwide payloads."
+      "note": "Try Alouette I and II, Hubble and Webb, or the first ISS module. Choose Browse to inspect the other objects associated with a launch. The catalogue also lets you filter by year, owner and object type or compare dated captures. Orbit times lets you compare the International Space Station with Nimiq 2 or search for your own pair. Switch to groups to compare the median orbit times of Canadian and worldwide payloads. Choose Hear a satellite for a recorded radio sample and its waterfall plot, then find the same object in Satellite Pass."
     },
     "task_label": "Satellite Catalogue by Launch and Owner",
     "use_cases": [
@@ -15557,7 +15575,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The September 28 to October 2, 2026 example opens with four working days in B.C. and five in Nova Scotia when both endpoints are included. Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule. The comparison explains shared dates with different names. In 2026 all six Nova Scotia general paid holidays fall on dates that British Columbia also lists. Nova Scotia has separate rules for Remembrance Day and retail closings. The Canadian holiday map groups the saved provincial and territorial calendars by observed date. Choose the February Monday to see where Family Day, Louis Riel Day, Islander Day and Heritage Day appear. **Vancouver with Glasgow or Edinburgh** opens shared working days for British Columbia and Scotland. Choose a month to find dates when both places work or see which holiday affects just one. Choose both calendars in the planner for a custom range. **School breaks** finds dates when both places have a listed break. Try Bavaria with South Africa, then select a month to see the names behind the overlap. Switch to public holidays for weekdays clear of full-day listings."
+      "note": "The September 28 to October 2, 2026 example opens with four working days in B.C. and five in Nova Scotia when both endpoints are included. Compare any supported countries and first-level regions, with British Columbia and Nova Scotia as the starting pair. Canada can use nominal or observed dates; other calendars retain their own substitute rules. Export a comparison CSV, dated JSON receipt or all-day ICS calendar. The working-day planner uses public holidays, your selected weekend weekdays and extra closure dates, counting each date once. Confirm applicable workplace rules: these community calendars are not statutory or ATIP deadline advice. The biweekly pay calendar lists each payday and can move weekend and observed-holiday payments using your employer’s rule. The comparison explains shared dates with different names. In 2026 all six Nova Scotia general paid holidays fall on dates that British Columbia also lists. Nova Scotia has separate rules for Remembrance Day and retail closings. The Canadian holiday map groups the saved provincial and territorial calendars by observed date. Choose the February Monday to see where Family Day, Louis Riel Day, Islander Day and Heritage Day appear. **Vancouver with Glasgow or Edinburgh** opens shared working days for British Columbia and Scotland. Choose a month to find dates when both places work or see which holiday affects just one. Choose both calendars in the planner for a custom range. **School breaks** finds dates when both places have a listed break. Try Bavaria with South Africa, then select a month to see the names behind the overlap. Switch to public holidays for weekdays clear of full-day listings. **Plan time off together** ranks shared breaks by length with separate leave allowances. Try four days each in BC and Nova Scotia for 2027. Both can take February 13–21 off by booking February 16–19, assuming the listed Monday holiday and a Saturday–Sunday weekend."
     },
     "task_label": "Canadian Business Day Calculator",
     "use_cases": [
@@ -16998,7 +17016,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search 8330 for Spring Garden Road before Dresden Row, or open a ferry-terminal shortcut. Live labels require a fresh source prediction; scheduled times are timetable entries, and a missing position does not mean a trip is cancelled. Last service uses the selected service date, including trips after midnight."
+      "note": "Search 8330 for Spring Garden Road before Dresden Row, or open a ferry-terminal shortcut. Live labels require a fresh source prediction; scheduled times are timetable entries, and a missing position does not mean a trip is cancelled. Last service uses the selected service date, including trips after midnight. Open Meet by Time under Last service to carry the public stop and service date into a two-person trip comparison. Searches, saved stops and coordinates stay behind."
     },
     "task_label": "Halifax Bus and Ferry Departures",
     "use_cases": [
@@ -18942,7 +18960,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose a benefit to see its next published payment and upcoming dates. The Canada-wide view includes CPP, OAS, CCB and the Canada Groceries and Essentials Benefit. Filter provincial schedules for Alberta, Newfoundland and Labrador, or Ontario. Download a calendar or subscribe to its stable ICS address to receive later published dates. Switch to **All published dates** to check a past payment."
+      "note": "Choose a benefit to see its next published payment and upcoming dates. The Canada-wide view includes CPP, OAS, CCB and the Canada Groceries and Essentials Benefit. Filter provincial schedules for Alberta, Newfoundland and Labrador, or Ontario. Download a calendar or subscribe to its stable ICS address to receive later published dates. Switch to **All published dates** to check a past payment. Select Canada child benefit to open the CRA’s digital and paper application results in Service Promise."
     },
     "use_cases": [
       {
@@ -19089,7 +19107,9 @@
       "80th percentile",
       "processing history",
       "IRCC applications",
-      "application volumes"
+      "application volumes",
+      "study permits",
+      "processing volumes"
     ],
     "icon": "calendar-days",
     "url": "/processinghistory/",
@@ -19120,7 +19140,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose the application and where you are applying from. The latest saved estimate sits directly above its chart. Move across the chart to see the saved date, duration and IRCC edition. Click or tap to keep a reading and open its source. The slider follows the same calendar scale as the chart. It snaps to the nearest saved date, and the arrow keys skip gaps one observation at a time. Pick an earlier edition below the graph to highlight its observation in orange, see the difference and open the original source. Lines join consecutive days only. The table, downloads, country comparisons and hiring costs follow the chart. Open Study permit volume to compare the same months in two years across Canada."
+      "note": "Choose the application and where you are applying from. The latest saved estimate sits directly above its chart. Move across the chart to see the saved date, duration and IRCC edition. Click or tap to keep a reading and open its source. The slider follows the same calendar scale as the chart. It snaps to the nearest saved date, and the arrow keys skip gaps one observation at a time. Pick an earlier edition below the graph to highlight its observation in orange, see the difference and open the original source. Lines join consecutive days only. The table, downloads, country comparisons and hiring costs follow the chart. Open Study permit volume to compare the same months in two years across Canada. Follow the selected application into Service Promise to compare national performance with the matching IRCC standard. Only the service and standard identifiers travel with the link."
     },
     "use_cases": [
       {
@@ -20382,7 +20402,7 @@
   {
     "id": "hansardlines",
     "title": "Hansard Lines",
-    "description": "Track how often MPs mentioned tariffs, housing and other topics since 2021. Search recent House debates by phrase, speaker or party.",
+    "description": "Track how often MPs mentioned tariffs, housing and other topics since 2021. Search recent speeches and compare a member’s remarks with recorded votes.",
     "category": "disclosures",
     "tags": [
       "Hansard",
@@ -20474,7 +20494,7 @@
     "task_label": "Track Topics in Canadian House Debates Since 2021",
     "sync_manifest": true,
     "readme": {
-      "note": "Try tariff and tariffs together around March 4, 2025. Compare equal numbers of House sittings on each side, change the cutoff, or switch the trend from years to months. Expand a year to read the official debates. The historical topics span all speakers in the English edition, including translations. Search any wording by speaker or party in the latest 20 sittings."
+      "note": "Try tariff and tariffs together around March 4, 2025. Compare equal numbers of House sittings on each side, change the cutoff, or switch the trend from years to months. Expand a year to read the official debates. The historical topics span all speakers in the English edition, including translations. Search any wording by speaker or party in the latest 20 sittings. Open a linked MP to compare recent interventions and follow a tagged bill to the same member’s votes."
     },
     "use_cases": [
       {
@@ -22251,14 +22271,17 @@
   {
     "id": "rebateroutes",
     "title": "Rebate Routes",
-    "description": "Find home-energy rebate and direct-install program routes, check what must happen before work starts, and build an application checklist.",
+    "description": "Find Canadian home-energy offers, see what changed in the rebate directory and build an application checklist from reviewed routes.",
     "category": "field-kit",
     "tags": [
       "energy",
       "rebates",
       "Canada",
       "home",
-      "heat pumps"
+      "heat pumps",
+      "RebateHub",
+      "condo",
+      "preapproval"
     ],
     "icon": "route",
     "url": "/rebateroutes/",
@@ -22266,12 +22289,31 @@
     "hosting": "project",
     "access": "browser",
     "data_info": {
-      "mode": "reference",
-      "detail": "Dated official program requirements and application sequences for selected home-energy offers in seven provinces, with closed intakes identified."
+      "mode": "mixed",
+      "detail": "Selected official program guides in seven provinces, reviewed separately from weekly checks of the RebateHub.ca directory across Canada.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "RebateHub directory checked",
+          "url": "https://coolcode.ca/rebateroutes/data/rebate-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "programs"
+          },
+          "value": "2026-12-14 01:18 UTC",
+          "count": 181
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Filter home-energy program routes by province, project, role or keyword. See what must happen before work begins, original provider links, approval stages and a practical checklist. This first catalogue contains ten reviewed references across seven provinces and former federal programs; it is not exhaustive Canadian coverage. Closed Québec heat-pump registration and closed federal grant/loan programs are explicitly separated from potential application routes. Select routes to export a checklist, with questions to verify before combining funding. No account, income entry, automatic eligibility decision or rebate total."
+      "note": "Filter home-energy program routes by province, project, role or keyword. See what must happen before work begins, original provider links, approval stages and a practical checklist. The reviewed catalogue contains ten reviewed references across seven provinces and former federal programs; it is not exhaustive Canadian coverage. Closed Québec heat-pump registration and closed federal grant/loan programs are explicitly separated from potential application routes. Select routes to export a checklist, with questions to verify before combining funding. No account, income entry, automatic eligibility decision or rebate total. Open the Canada-wide directory for additional RebateHub listings. Try BC, heat pumps and the explicit condo filter. Review waitlists, intake changes, deadlines and local conditions. Each listing links to its provider and stays separate from the checklist."
     },
     "task_label": "Home-Energy Rebate Application Checklists",
     "result_directory": {
@@ -24332,7 +24374,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Find the EI economic region for your address using the official postal-code lookup, then compare hours and benefit weeks for the stated effective period. The historical view follows program unemployment rates from 2024 onward. Service Canada determines actual eligibility and entitlement, including the effect of insurable hours and previous violations."
+      "note": "Find the EI economic region for your address using the official postal-code lookup, then compare hours and benefit weeks for the stated effective period. The historical view follows program unemployment rates from 2024 onward. Service Canada determines actual eligibility and entitlement, including the effect of insurable hours and previous violations. Under Related reading, open the EI payment and decision standard in Service Promise to see national performance separately from the regional rules."
     },
     "task_label": "EI qualifying hours and rates by region",
     "use_cases": [
@@ -24710,7 +24752,7 @@
   {
     "id": "voterecord",
     "title": "Vote Record",
-    "description": "See how your MP voted in Canada’s House of Commons. Pick a riding or member, search a bill or issue and open the official roll call.",
+    "description": "See how your MP voted in Canada’s House of Commons. Search by riding, member or bill, open the official roll call and check recent speeches.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -24752,7 +24794,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try **Tako Van Popta** or browse MPs by province and riding. Follow the expense link to search Member Ledger for the same name and riding. Try Housing or C-5, then select Yea, Nay or Paired to open the matching decisions. Open a division and filter its roll call by name, riding, province or caucus. The split bar compares yea on the left with nay on the right. Pairing is counted separately. Check the motion before interpreting an amendment as a vote on the whole bill. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP."
+      "note": "Try **Tako Van Popta** or browse MPs by province and riding. Follow the expense link to search Member Ledger for the same name and riding. Try Housing or C-5, then select Yea, Nay or Paired to open the matching decisions. Open a division and filter its roll call by name, riding, province or caucus. The split bar compares yea on the left with nay on the right. Pairing is counted separately. Check the motion before interpreting an amendment as a vote on the whole bill. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP. Choose a member and open their recent remarks in Hansard Lines, or follow the bill link on a division to check for matching debate."
     },
     "task_label": "How Canadian MPs voted in the House of Commons",
     "result_directory": {
@@ -28997,6 +29039,117 @@
     "task_label": "Trace a stream to its outlet",
     "readme": {
       "note": "In Langley, follow Yorkson Creek and Salmon River to their first common reach on the Fraser. The two routes share about 45.73 km. Try Separate outlets, then compare the two Sackville rivers in Nova Scotia. Search by name or tap a line to start A at a mapped reach. Move the slider to inspect coordinates, swap the two traces, or open the table and download their lengths and source IDs. The dot follows distance, with no estimate of travel time."
+    }
+  },
+  {
+    "id": "meetbytime",
+    "title": "Meet by Time",
+    "description": "Compare Halifax and Dartmouth meeting places by bus or ferry. Pick two starting stops and see when both people could arrive.",
+    "category": "places",
+    "tags": [
+      "Halifax",
+      "Dartmouth",
+      "meeting point",
+      "transit",
+      "travel time",
+      "bus",
+      "ferry",
+      "GTFS"
+    ],
+    "icon": "map",
+    "url": "/meetbytime/",
+    "source": "https://github.com/jsdyer/meetbytime",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Daily Halifax Transit schedules supply stop times, routes and service exceptions. The comparison includes initial waits and estimated walks at selected meeting places.",
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "Schedule edition",
+          "url": "https://coolcode.ca/meetbytime/status.json",
+          "path": [
+            "start"
+          ],
+          "end_path": [
+            "through"
+          ],
+          "value": "2026-11-30–2027-02-21"
+        },
+        {
+          "label": "Schedule downloaded",
+          "url": "https://coolcode.ca/meetbytime/status.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "stops"
+            ],
+            "unit": "stops"
+          },
+          "value": "2026-12-14",
+          "count": 2360
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Halifax Transit Meeting Planner",
+    "readme": {
+      "note": "Choose two stops and a Halifax departure time. Compare the longest journey for each meeting place, then open both itineraries to see the scheduled trips, walking estimates and how long the first person waits. Follow a boarding stop to Halifax Next to check departures."
+    }
+  },
+  {
+    "id": "servicepromise",
+    "title": "Service Promise",
+    "description": "Find a Canadian federal service in English or French and compare its published target with results by year and service channel.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "service standards",
+      "GC Service Inventory",
+      "service levels",
+      "passport",
+      "EI",
+      "child benefits",
+      "IRCC",
+      "targets",
+      "performance",
+      "federal services"
+    ],
+    "icon": "calendar-days",
+    "url": "/servicepromise/",
+    "source": "https://github.com/jsdyer/servicepromise",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Treasury Board’s GC Service Inventory supplies annual service records, published targets, reported performance and links to official services.",
+      "cadence": "Monthly",
+      "probes": [
+        {
+          "label": "Federal service results checked",
+          "url": "https://coolcode.ca/servicepromise/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "standards"
+            ],
+            "unit": "standard records"
+          },
+          "value": "2026-12-14 01:21 UTC",
+          "count": 7025
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Federal Service Standards and Results",
+    "readme": {
+      "note": "Choose Passports, By mail and 2024–25. IRCC reported processing 490,138 of 758,062 applications within 20 business days, or 64.66% against a 90% target. Select a year to compare the same standard. Search either official language by service name, department or ID. Open a study permit result to check processing estimates by country. A past result cannot predict an individual wait."
     }
   }
 ]

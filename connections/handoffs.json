@@ -1,0 +1,92 @@
+[
+  {
+    "id": "paint",
+    "label": "A colour",
+    "question": "Which paintings share a colour with your photo?",
+    "from": "/photolab/#drop",
+    "to": "/arttimeline/#colour=487189",
+    "action": "Open a photo or use Earthrise, then tap a pixel in the original. Only the six-digit colour travels. Your photo stays in Photo Lab.",
+    "example": "Try slate blue"
+  },
+  {
+    "id": "birds",
+    "label": "A species",
+    "question": "What does a bird on this checklist sound like?",
+    "from": "/hotspotledger/?bird=Gavia+immer#ledger-title",
+    "to": "/dawnchorus/?bird=Gavia+immer&both=0#comparison-heading",
+    "action": "Choose Hear this species on a recent report. The scientific name finds recordings from other dates and places. Return to the same hotspot pair to compare sightings.",
+    "example": "Hear a Common Loon"
+  },
+  {
+    "id": "meeting",
+    "label": "A transit stop",
+    "question": "Where could two people meet by bus or ferry?",
+    "from": "/halifaxnext/?stop=8640",
+    "to": "/meetbytime/?stop=8640&b=1074&time=12:00",
+    "action": "Choose a departure stop and date in Halifax Next. Under Last service, take both into Meet by Time and add the other person’s stop. The comparison uses scheduled journeys.",
+    "example": "Start at Mumford and Alderney"
+  },
+  {
+    "id": "permits",
+    "label": "An application type",
+    "question": "How often did IRCC meet its target?",
+    "from": "/processinghistory/?program=study&country=IN",
+    "to": "/servicepromise/#service=cic.1428&standard=1714",
+    "action": "Follow a country’s processing estimates into the federal results for that application type. The annual figures cover applications from many countries. The country selection stays behind.",
+    "example": "Check study permit results"
+  },
+  {
+    "id": "orbit",
+    "label": "A satellite number",
+    "question": "When could you see the spacecraft you just heard?",
+    "from": "/orbitalcensus/?norad=48274#radio",
+    "to": "/satpasses/?norad=48274",
+    "action": "Listen to a recorded radio pass, then look for a visible pass of the same object. The satellite number travels with you. Pick a viewing location in Satellite Pass.",
+    "example": "Find a Tiangong pass"
+  },
+  {
+    "id": "roads",
+    "label": "A highway location",
+    "question": "What does this stretch of highway look like today?",
+    "from": "/roadpulse/?view=history&year=2025&road=5&kind=incident&day=01-10",
+    "to": "/highwayframe/#area=bc&q=5+Portia",
+    "action": "Choose a day on the Coquihalla calendar, then follow a report to the nearby camera search. Check the camera timestamp to distinguish the recent view from the historical report.",
+    "example": "Look near Portia"
+  },
+  {
+    "id": "house",
+    "label": "An MP and a bill",
+    "question": "What did the same MP say and vote on?",
+    "from": "/hansardlines/#mp=30552&bill=C-39&session=45-1",
+    "to": "/voterecord/#mp=30552&q=C-39&session=45-1&all=1",
+    "action": "Read a named House intervention and follow the member, bill and parliamentary session into Vote Record. Check each motion and division before drawing conclusions.",
+    "example": "Check C-39 in the 45th Parliament"
+  },
+  {
+    "id": "benefits",
+    "label": "A benefit",
+    "question": "How do child benefit application targets compare with regular payment dates?",
+    "from": "/benefitcalendar/canada-child-benefit-dates/",
+    "to": "/servicepromise/#service=cra-arc.1107",
+    "action": "Start with scheduled payment dates, then see how often the CRA met its application targets for paper and online forms. Neither source predicts a particular family’s payment date.",
+    "example": "Compare application channels"
+  },
+  {
+    "id": "riding",
+    "label": "A riding",
+    "question": "How did the MP for this riding vote?",
+    "from": "/civiclookup/#riding=12006",
+    "to": "/voterecord/#riding=Halifax&province=Nova+Scotia",
+    "action": "Open a federal district in Civic Lookup. Follow the riding name and province to House votes. On a representative card, you can also look up speeches by that MP.",
+    "example": "Look up Halifax"
+  },
+  {
+    "id": "ei",
+    "label": "A service standard",
+    "question": "How often did EI applicants get a payment or a decision on time?",
+    "from": "/eidesk/",
+    "to": "/servicepromise/#service=esdc-edsc.1003&standard=931",
+    "action": "Use EI Desk to check the regional rules, then follow the Service Promise link to compare federal processing results by year. Your hours and regional details stay in EI Desk.",
+    "example": "Compare EI results"
+  }
+]

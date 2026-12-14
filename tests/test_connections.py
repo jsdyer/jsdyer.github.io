@@ -80,6 +80,24 @@ class Connections(unittest.TestCase):
             for path in ('care-types/', 'inspections/ns-care-wllg/', 'communities/'):
                 self.assertEqual(health.count(f'href="/carehomeatlas/{path}"'), 1)
 
+    def test_handoffs_are_direct_local_examples_with_real_tool_ids(self):
+        tools = json.loads((ROOT / 'data/tools.json').read_text())
+        rows = connections.handoffs(ROOT, tools)
+        section = connections.handoff_section(rows)
+        self.assertGreaterEqual(len(rows), 7)
+        self.assertIn('/arttimeline/#colour=487189', section)
+        self.assertIn('/meetbytime/?stop=8640&amp;b=1074', section)
+        self.assertIn('standard=1714', section)
+        for row in rows:
+            self.assertIn('id="pass-' + row['id'] + '"', section)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'connections' / 'handoffs.json'
+            path.parent.mkdir()
+            for url in ['//external.example/', '/arttimeline/../admin/', '/missing/', 'https://external.example/arttimeline/']:
+                path.write_text(json.dumps([dict(rows[0], to=url)]))
+                with self.assertRaises(ValueError):
+                    connections.handoffs(Path(tmp), tools)
+
     def test_unknown_tool_cannot_be_published(self):
         with tempfile.TemporaryDirectory() as folder, self.assertRaisesRegex(ValueError, 'catalogue paths'):
             connections.write_connections(Path(folder), ROOT, [])

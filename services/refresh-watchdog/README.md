@@ -123,6 +123,14 @@ repositories needs access to the six new scheduled repositories listed above.
 The private server report must confirm that access; passing public GitHub CI does
 not prove the server's credentials or installed runtime version.
 
+## Service Promise, Meet by Time and Rebate Routes
+
+The registry checks the Service Promise inventory monthly, the Meet by Time
+Halifax schedule daily and the Rebate Routes directory weekly. The probes read
+the collection time so a new check can succeed even when the edition is unchanged.
+The existing all-repositories installation picks up the three targets automatically.
+Confirm the three collector outcomes in the private report after their next due runs.
+
 ## November 25 discovery batch
 
 The generated registry adds the previously published collectors for Address Chronicle,

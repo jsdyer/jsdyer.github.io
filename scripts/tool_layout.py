@@ -89,6 +89,12 @@ def write_layout(stage, root, tools):
     settings["connections"] = [[item["href"], item["link"],
                                 [ids.index(path.split("/")[1]) for _, path in item["tools"]]]
                                for item in connections.comparisons(root)]
+    # A single link per participating tool. All examples live on the connections page.
+    handoffs = {}
+    for row in connections.handoffs(root, tools):
+        for side in ('from_id', 'to_id'):
+            handoffs.setdefault(ids.index(row[side]), row['id'])
+    settings["handoffs"] = handoffs
     settings["dates"] = [packed_date(by_id[key]) for key in ids]
     # Send only the current tool's examples. Never include visitor input in the URL.
     examples = stage / "assets/examples"

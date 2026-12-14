@@ -167,6 +167,8 @@
     const bottom = panel('cc-links');
     const nav = element('nav');
     nav.setAttribute('aria-label', 'Around CoolCode');
+    const example = settings.handoffs?.[tools.indexOf(tool)];
+    if (example) nav.append(link({label:'Try two tools together →', href:'/connections/#pass-' + example}));
     for (const index of settings.subjects[tools.indexOf(tool)] || []) {
       const slug = Object.keys(groups)[index];
       nav.append(link({href:'/facts/' + slug + '/', label:groups[slug][0] + ' facts and quiz'}));

@@ -32,3 +32,13 @@ h1 {max-width:27ch;font-size:clamp(2rem,5vw,3.3rem);text-wrap:balance}
 #explorer td,#explorer th {min-width:5rem}
 #explorer table {display:table}
 #explorer .timing .axis {background:linear-gradient(to right,#edf2ef calc(50% - 1px),#263e36 calc(50% - 1px) calc(50% + 1px),#f8eee5 calc(50% + 1px))}
+
+.handoffs {margin:2rem 0 3rem;scroll-margin-top:1rem}
+.handoffs>h2,#comparisons {font-size:clamp(1.45rem,4vw,2rem);margin:0 0 .5rem}
+.handoffs .guide-list {margin-top:1rem}
+.handoffs article {background:#f1f6fa;border-color:#bfd0de;border-top-color:#265674;scroll-margin-top:2rem}
+.handoffs article:target {outline:3px solid #9a520c;outline-offset:3px}
+.handoffs h3 {margin:0;font-size:1.26rem;line-height:1.28;text-wrap:balance}
+.handoffs article div {display:grid;gap:.4rem;margin-top:auto}
+.handoffs a {font-weight:650;color:#164c6a;text-underline-offset:.19em}
+.handoffs a:hover,.handoffs a:focus-visible {color:#803c10}

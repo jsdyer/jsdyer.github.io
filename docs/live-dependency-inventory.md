@@ -28,7 +28,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | airpair | - | Open-Meteo | Air quality and optional ERA5 wind at a public monitor, alongside saved NAPS and Fire M3 records |
 | apiarchaeology | - | - | Archived examples and local imports |
 | applianceplate | - | - | Same-site Tariff Bench catalogue with a dated local sample on failure |
-| arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. |
+| arttimeline | arttimeline | Met, Art Institute of Chicago, Cleveland Museum of Art | The Worker searches Harvard Art Museums. Images open at Harvard. Colour matching uses the saved Chicago index on this device. |
 | atlanticdial | - | - | Saved station guide, playback excluded |
 | atlas-canada | - | RIPE Atlas | Optional probe details alongside saved routes |
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
@@ -89,6 +89,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | measurebench | measurebench | - | Optional Wolfram Alpha short answer, fetched on each request without caching. Results link to Wolfram Alpha. |
 | measuredhere | - | - | Weekly IERS Earth rotation updates and fixed observation examples use same-site data. Dates and anniversary comparisons stay in the browser. |
 | mediaechoes | - | Internet Archive | Collection search |
+| meetbytime | - | - | Daily Halifax Transit GTFS snapshot. Both itineraries are calculated locally. |
 | mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
 | missionmedia | - | NASA | Media search |
 | movebench | - | - | Published spending tables |
@@ -117,11 +118,12 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | quakeecho | - | Earthquakes Canada FDSN dataselect | Visitor-initiated requests load station recordings from NRCan. No stored copies. |
 | rackexpiry | - | - | Saved release history and local inventory |
 | radarscenes | radarscenes | Microsoft Planetary Computer, NASA GIBS, Open-Meteo | Public scene search, image layers and place lookup. The Worker queries Digital Earth Africa for water bodies, outlines and observations on demand. |
+| rebateroutes | - | - | Saved RebateHub directory checked weekly alongside separately reviewed program guides. Links open official program pages. |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
 | researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Search papers, references and datasets. The project view uses saved NIH funding, patent, publication and DataCite records. |
 | riverpulse | - | Environment and Climate Change Canada | Water observations |
-| roadpulse | - | WSDOT ArcGIS and WZDx, OpenStreetMap tiles | Washington border waits and work zones alongside saved corridor times |
+| roadpulse | - | WSDOT ArcGIS and WZDx, OpenStreetMap tiles | Washington border waits and work zones alongside saved corridor times and a historical DriveBC event calendar. |
 | routearchaeologist | - | RIPEstat | Routing history alongside saved RouteViews collector comparisons |
 | rpkiguard | - | RIPEstat | Routing records |
 | sameflight | - | - | Saved decisions and local imports |
@@ -130,6 +132,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | scanreceipt | - | - | Published receipts and imported reports |
 | screenplaces | screenplaces | Wikidata | Worker handles TMDb details |
 | screenradar | screenradar | TVmaze, Wikidata | Worker handles TMDb details |
+| servicepromise | - | - | Published GC Service Inventory records. Searches run locally and links lead to official service channels. |
 | setlistatlas | setlistatlas | Internet Archive, Open-Meteo, Apple iTunes, Phish.in | Search recordings, cities, albums and concert setlists. Only setlist.fm uses the Worker. Pasted lists stay local. |
 | shieldcheck | shieldcheck | DNS resolvers | Direct comparison or optional relay. Scheduled samples use familiar sites and URLhaus when available. |
 | streamatlas | - | Radio Browser | Station search |

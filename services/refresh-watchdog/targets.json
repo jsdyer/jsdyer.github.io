@@ -4439,6 +4439,29 @@
       ]
     },
     {
+      "repo": "jsdyer/meetbytime",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "47 8 * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/meetbytime/status.json",
+          "json_path": [
+            "retrieved"
+          ],
+          "precision": "timestamp",
+          "label": "Schedule downloaded",
+          "max_age_seconds": 129600
+        }
+      ],
+      "collection_steps": [
+        "Refresh and validate Halifax meeting schedule"
+      ]
+    },
+    {
       "repo": "jsdyer/memberledger",
       "branch": "main",
       "workflow": "refresh.yml",
@@ -5846,6 +5869,29 @@
       ]
     },
     {
+      "repo": "jsdyer/rebateroutes",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "26 11 * * 2"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/rebateroutes/data/rebate-status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "RebateHub directory checked",
+          "max_age_seconds": 777600
+        }
+      ],
+      "collection_steps": [
+        "Check RebateHub directory"
+      ]
+    },
+    {
       "repo": "jsdyer/recallradar",
       "branch": "main",
       "workflow": "pages.yml",
@@ -6734,6 +6780,29 @@
       ],
       "collection_steps": [
         "Refresh the public catalogue"
+      ]
+    },
+    {
+      "repo": "jsdyer/servicepromise",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "41 9 5 * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/servicepromise/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Federal service results checked",
+          "max_age_seconds": 3456000
+        }
+      ],
+      "collection_steps": [
+        "Refresh and validate federal service data"
       ]
     },
     {

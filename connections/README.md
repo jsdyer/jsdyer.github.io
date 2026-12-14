@@ -55,3 +55,21 @@ The questions at `/connections/company-costs/` are dated editorial examples. Eac
 ## Bank complaints and filings
 
 The comparison reads OBSI Ledger’s reviewed issuer map and annual rows. It uses Filing Delta’s latest capture, compressed issuer file and exact-period model. Verify the bank label, SEC number, units, filing links and dates when either format changes. Check RBC in 2025 and a missing earlier row. No credentials or additional collector are needed.
+
+## Passing a result between tools
+
+The two tools own their links. The sender builds a URL for a fixed CoolCode
+destination using explicit public fields. The receiver validates each value
+against its published records, shows the selection and lets the reader change
+it. Use stable IDs and include the scope that makes them unique, such as a
+parliamentary session for a bill. Match the selected record before displaying
+a link. Handle old links and missing matches explicitly. Never forward a whole
+query string, a file, an address, a private import or a browser history.
+
+Add a pair to `handoffs.json` after both directions that you offer work on the
+published pages. Use a short unique ID, a question, the field that travels,
+a starting link and a fixed example destination. The build validates those
+routes against the catalogue and adds a shortcut to the shared footer. The
+first entry involving a tool is its footer destination. Examples do not track
+clicks or require a central redirect. Keep them stable across refreshes, check
+the generated links on mobile and verify the selected value at both ends.
