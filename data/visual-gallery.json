@@ -1,5 +1,5 @@
 {
-  "modified": "2026-12-07",
+  "modified": "2026-12-13",
   "featured": [
     "canadian78s",
     "riversection",
@@ -1545,12 +1545,12 @@
     {
       "id": "transitreceipt",
       "group": "travel",
-      "href": "/transitreceipt/?city=winnipeg&month=2026-10&route=22",
-      "project": "Transit Receipt · Winnipeg",
-      "title": "How often did Route 22 leave on time?",
-      "description": "See how many departures were early, on time or late at Winnipeg bus stops. Choose a different route or month to compare.",
-      "action": "Check a bus route",
-      "alt": "Winnipeg Route 22 in October 2026. Of 32,572 recorded departures, 16.3% were early, 76.5% on time and 7.2% late.",
+      "href": "/transitreceipt/?agency=translink",
+      "project": "Transit Receipt · Langley",
+      "title": "How often did the 555 run on time?",
+      "description": "Compare three years of on-time results, check the gap between buses at Carvolth Exchange and see when the 555 carried the most passengers.",
+      "action": "Explore Route 555",
+      "alt": "TransLink reports that Route 555 was on time 91.5% of the time in 2025, 91.7% in 2024 and 94.3% in 2023.",
       "image": "transitreceipt.webp",
       "kind": "compare"
     },

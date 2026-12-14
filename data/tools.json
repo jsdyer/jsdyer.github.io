@@ -11670,7 +11670,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "See how often buses left on time in Winnipeg and Edmonton. Look up saved arrival estimates for Halifax and Langley.",
+    "description": "Compare on-time bus service by route or month. Check schedules in Halifax and Langley, see the gap to the next bus and explore crowding on TransLink routes.",
     "category": "places",
     "tags": [
       "transit",
@@ -11710,7 +11710,11 @@
       "Edmonton",
       "on-time performance",
       "bus reliability",
-      "departures"
+      "departures",
+      "Route 555",
+      "crowding",
+      "rush hour",
+      "time of day"
     ],
     "icon": "history",
     "url": "/transitreceipt/",
@@ -11719,8 +11723,8 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Winnipeg GPS departure records, Edmonton’s citywide on-time rate, Halifax Transit and TransLink estimates, route samples, transit directories and live Finnish train boards from Fintraffic.",
-      "cadence": "Hourly samples. Monthly bus data checked daily during backfill, then weekly. Weekly timetable and directory checks. Finnish trains on request.",
+      "detail": "City and agency performance reports, TransLink passenger counts, Halifax and Langley timetables, saved forecasts, regional route samples and Finnish train updates.",
+      "cadence": "Hourly samples. Stop schedules updated daily. Monthly series checked daily during backfill, then weekly. Historical route reports are dated snapshots. Finnish trains on request.",
       "probes": [
         {
           "url": "https://coolcode.ca/transitreceipt/data/status.json",
@@ -11755,14 +11759,23 @@
             "checked"
           ],
           "value": "2026-12-13"
+        },
+        {
+          "label": "Halifax and Langley stop schedules checked",
+          "url": "https://coolcode.ca/transitreceipt/data/schedule-status.json",
+          "path": [
+            "oldest"
+          ],
+          "precision": "minute",
+          "value": "2026-12-14 05:07 UTC"
         }
       ]
     },
     "readme": {
-      "note": "Choose Winnipeg and a month, then try Route 22. See how often the bus left early, on time or late. Each departure at a stop counts separately. Edmonton publishes a citywide percentage for selected stops. Choose Halifax or Langley for official service links and saved estimates. A prediction gives the time the agency expected a bus. A GPS report only places it near a stop. Neither proves the arrival time. Open More transit tools to compare monthly trends, try a missed connection with your own times or explore route schedules."
+      "note": "Choose Langley and Route 555 to see how often it ran on time. Pick a departure from Carvolth Exchange to find out how long you would wait if you missed it. Compare passenger counts by direction and time of day. In Halifax, compare weekday and rush-hour results. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. A timetable shows the plan. A saved estimate shows what the agency expected. Neither tells us exactly when one bus arrived."
     },
     "sync_manifest": true,
-    "task_label": "See How Often Buses Left on Time in Winnipeg and Edmonton",
+    "task_label": "Check Bus Reliability, Timetables and Crowding",
     "result_directory": {
       "path": "feeds/",
       "title": "Canadian transit data feeds by provider",
