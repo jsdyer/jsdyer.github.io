@@ -124,5 +124,50 @@
     "example": "Compare both networks",
     "to": "/ispreportcard/?asn=852&peer=812&iy=2025&place=British+Columbia&line=Internet#explorer",
     "from": "/ccts-ledger/?iy=2025&ip=TELUS+Communications+Inc.&with=Rogers%2FShaw&place=British+Columbia&line=Internet#issues"
+  },
+  {
+    "id": "recipe-packs",
+    "label": "A shopping list",
+    "question": "How many packs of oats will feed 16 people?",
+    "action": "Set the example to 16 servings. The oats increase from 300 g to 1,200 g. Compare packs to see the checkout total and how much you’d have left. Replace the example prices with your own.",
+    "example": "Compare packs for 1,200 g",
+    "to": "/basketmath/#recipe=1200&unit=g",
+    "from": "/recipemath/#shopping-list"
+  },
+  {
+    "id": "vehicle-trip",
+    "label": "Two vehicles",
+    "question": "How much fuel would a hybrid save on the same trip?",
+    "action": "Search the 2025 Canadian ratings for Corolla Cross. Choose the first and third vehicles, then compare one trip. Over 250 km the ratings differ by 4.5 L. Enter a local price to see the cost difference.",
+    "example": "Compare both ratings",
+    "to": "/fuelwindow/#cars=2025.82a3d3f5ee6e9cb8,2025.342f0a171150910c",
+    "from": "/carbench/"
+  },
+  {
+    "id": "mountain-sky",
+    "label": "A mountain skyline",
+    "question": "When does the Orion Nebula clear the ridge in Banff?",
+    "action": "Try Orion over Banff on December 21. Move the time forward from 7:30 to 8 p.m. Mountain time. The nebula rises above the estimated ridge. Nearby trees and buildings can still block the view.",
+    "example": "Try the Banff skyline",
+    "to": "/skygeometry/#lat=51.1784&lon=-115.5708&zone=America%2FEdmonton&at=2026-12-22T02%3A30%3A00.000Z&ra=5.588139&dec=-5.391111&name=Orion+Nebula&skyline=%7B%22format%22%3A%22sunledger-skyline-v1%22%2C%22latitude%22%3A51.1784%2C%22longitude%22%3A-115.5708%2C%22timeZone%22%3A%22America%2FEdmonton%22%2C%22elevationM%22%3A1387%2C%22name%22%3A%22Banff%22%2C%22model%22%3A%22PVGIS%22%2C%22retrieved%22%3A%222026-12-13%22%2C%22credit%22%3A%22Data+and+calculations+based+on+PVGIS+%E2%80%93+%C2%A9+European+Union%2C+Joint+Research+Centre%22%2C%22source%22%3A%22https%3A%2F%2Fre.jrc.ec.europa.eu%2Fapi%2Fv5_3%2Fprinthorizon%3Flat%3D51.1784%26lon%3D-115.5708%26outputformat%3Djson%22%2C%22bearings%22%3A%22degrees-clockwise-from-true-north%22%2C%22heights%22%3A%22degrees-above-horizontal%22%2C%22samples%22%3A%5B%5B0%2C13.8%5D%2C%5B7.5%2C14.5%5D%2C%5B15%2C10.3%5D%2C%5B22.5%2C5.7%5D%2C%5B30%2C5%5D%2C%5B37.5%2C3.4%5D%2C%5B45%2C3.8%5D%2C%5B52.5%2C6.1%5D%2C%5B60%2C6.5%5D%2C%5B67.5%2C8.8%5D%2C%5B75%2C12.2%5D%2C%5B82.5%2C14.1%5D%2C%5B90%2C13.4%5D%2C%5B97.5%2C12.2%5D%2C%5B105%2C10.7%5D%2C%5B112.5%2C8.4%5D%2C%5B120%2C14.1%5D%2C%5B127.5%2C11.5%5D%2C%5B135%2C8%5D%2C%5B142.5%2C3.8%5D%2C%5B150%2C2.7%5D%2C%5B157.5%2C4.2%5D%2C%5B165%2C7.6%5D%2C%5B172.5%2C9.9%5D%2C%5B180%2C11.5%5D%2C%5B187.5%2C13.8%5D%2C%5B195%2C15.7%5D%2C%5B202.5%2C15.3%5D%2C%5B210%2C13%5D%2C%5B217.5%2C10.7%5D%2C%5B225%2C8%5D%2C%5B232.5%2C7.6%5D%2C%5B240%2C3.8%5D%2C%5B247.5%2C4.2%5D%2C%5B255%2C4.6%5D%2C%5B262.5%2C4.6%5D%2C%5B270%2C4.6%5D%2C%5B277.5%2C6.5%5D%2C%5B285%2C9.5%5D%2C%5B292.5%2C11.5%5D%2C%5B300%2C13.4%5D%2C%5B307.5%2C13%5D%2C%5B315%2C9.2%5D%2C%5B322.5%2C8.4%5D%2C%5B330%2C6.9%5D%2C%5B337.5%2C8.8%5D%2C%5B345%2C10.3%5D%2C%5B352.5%2C11.5%5D%5D%7D",
+    "from": "/sunledger/horizon/?place=banff&day=2026-12-21"
+  },
+  {
+    "id": "civic-recalls",
+    "label": "Two model years",
+    "question": "Which recalls do the 2016 and 2017 Civics share?",
+    "action": "Compare the two Civic years and choose Shared. Open either year below a recall to check that model’s history. For your own vehicle, confirm its VIN with the manufacturer.",
+    "example": "See the 2017 Civic",
+    "to": "/recallradar/vehicle-history/?make=HONDA&model=CIVIC&year=2017",
+    "from": "/noticegarage/#civics"
+  },
+  {
+    "id": "airport-hour",
+    "label": "One airport",
+    "question": "Did the Halifax forecast miss a freeze?",
+    "action": "On December 6 at 8 a.m. Atlantic time, the forecast was +0.6°C and the airport measured −0.4°C. Select the missed hour to see earlier forecasts. Follow Halifax to check current airport conditions separately.",
+    "example": "Check Halifax now",
+    "to": "/flightweather/?airport=CYHZ#workspace",
+    "from": "/forecastreceipt/?station=halifax&provider=noaa-gfs&capture=2026-12-06T07%3A26%3A49Z&lead=1&limit=0&rule=below&cell=miss#threshold"
   }
 ]

@@ -1842,7 +1842,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Six federal Info Source inventories describe the records and personal information banks each institution holds.",
+      "detail": "Six federal Info Source inventories plus reviewed CRA privacy assessments for matching personal information banks.",
       "probes": [
         {
           "url": "https://coolcode.ca/governmentmemory/records.json",
@@ -1868,10 +1868,10 @@
           "count": 307
         }
       ],
-      "cadence": "Weekly"
+      "cadence": "Inventories checked weekly. Assessment links reviewed separately."
     },
     "readme": {
-      "note": "Start here when you know the question but need a department’s wording for a new request. Try “Does CRA track who looks at my tax information?” Read the description of CRA PPU 718, check the retention rule and choose Draft a request for editable wording. The code describes a group of records. To find a previous release by request number, use ATIP Records Explorer. Open “Which CoolCode ATIP tool should I use?” to compare all six tools."
+      "note": "Start here when you know the question but need a department’s wording for a new request. Try “Does CRA track who looks at my tax information?” Read the description of CRA PPU 718, check the retention rule and choose Draft a request for editable wording. For EFILE, search CRA PPU 211 and open the CRA privacy assessment. Expand “Where does CRA name this bank?” to verify the reference. The code describes a group of records. To find a previous release by request number, use ATIP Records Explorer. Open “Which CoolCode ATIP tool should I use?” to compare all six tools."
     },
     "sync_manifest": true,
     "task_label": "Find Federal Records to Request and How Long Departments Keep Them"
@@ -2099,7 +2099,7 @@
       "cadence": "Monthly"
     },
     "readme": {
-      "note": "Try the overdue workload example without IRCC. Select a name in the ranking to chart incoming requests and closures, year-end carryovers or the share closed within the legal timeline. Open its profile to compare both Acts and collect public disclosure citations for a request draft. Compare Canada & UK. Set aside IRCC or the UK National Archives to see how a single office changes the pattern across four reporting years."
+      "note": "Select “Check year-end totals” to compare the reported carryover with open requests plus receipts minus closures. Try Canada Revenue Agency in 2024–25 and compare its opening count with the previous close. Open its profile to compare both Acts and collect public disclosure citations for a request draft. Compare Canada & UK. Set aside IRCC or the UK National Archives to see how a single office changes the pattern across four reporting years."
     },
     "sync_manifest": true,
     "task_label": "Federal ATIP Request Statistics",
@@ -7201,7 +7201,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Rank changes by count or percentage, then select a row to see daily averages and the two agencies side by side. Try traffic tickets in January–June 2026. The RCMP accounted for 2,433 of the 3,971 extra tickets. In the district chart, switch to rates per 1,000 residents and see why two tables disagree about Sheet Harbour."
+      "note": "Open Same period in two reports to see where Halifax changed a count. Select either figure to check its PDF page. Try traffic tickets in January–June 2026. The RCMP accounted for 2,433 of the 3,971 extra tickets. In the district chart, switch to rates per 1,000 residents and see why two tables disagree about Sheet Harbour."
     },
     "task_label": "Halifax Police Calls, Traffic Tickets and District Rates",
     "result_directory": {
@@ -7591,7 +7591,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search the 1874 book by place or surname from the front page. For a dated envelope, choose a recorded office name and a date. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change."
+      "note": "Search the 1874 book by place or surname from the front page. For a partial stamp try Langley Prairie in May 1911. Compare the two date ranges, then check May 17 to see the later office alone. Clear the date to see earlier names. If a name has no local match, carry it into the wider directory. Compare the “Langley Prairie” postmark in 1910 and 1912. The earlier office became Murrayville on May 16, 1911, the day a different office took the Langley Prairie name. Browse Dartmouth’s history to see how its post office moved between a general store and a purpose-built building. Follow the name timeline to both office histories, or browse dated events by area. Approximate openings and undocumented closures are labelled on the cards. Follow Pelly to Fort Selkirk across September 21, 1937. O’Neill’s has a month-only opening and year-only closure. Its boundary periods are shown as possible matches. Search Canada’s 1 July 1874 directory by office, district or postmaster in seven provinces, or read its appendix of closures and renamings. Use the postal sorting case to distinguish Kingston’s three directory entries by province, electoral district and postmaster. Try sending $20 and then $20.01 at the 1876 postal counter. See why buying a second money order could save money. Choose a province’s count to find the postmasters marked for that service in the earlier directory. Compare 292 Manitoba office histories on a common year scale. In 1925 both Ruth and Bede are possible matches because the provincial dictionary gives only the year of the change. In BC the postal move from Mazama to Osprey Lake has an exact effective day. Search the national postal cards or trace the two Langley Prairie records through a change of name in 1911. In BC names through time, step from May 15 to May 16, 1911. The stamp Langley Prairie moved to a different office. Try Mazama next to compare its March 1950 map decision with its April postal change."
     },
     "task_label": "Historical Canadian Post Office Lookup",
     "result_directory": {
@@ -7780,7 +7780,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Halifax Stanfield and compare one to five days ahead. Switch from the average size of a miss to warm or cold bias. Compare two seven-day windows or look for a particular time of day. Follow the same airport into Flight Weather where available. Use the Met Office tab for the first 24 hours at a Canadian airport. The source picker gives each archive’s receipt count. Before the first score, the chart explains which forecast hour and airport observation are needed."
+      "note": "Try Halifax Stanfield and compare one to five days ahead. Switch from the average size of a miss to warm or cold bias. Compare two seven-day windows or look for a particular time of day. Follow the same airport into Flight Weather where available. Use the Met Office tab for the first 24 hours at a Canadian airport. The source picker gives each archive’s receipt count. Before the first score, the chart explains which forecast hour and airport observation are needed. Choose a saved forecast and check how often it correctly predicted temperatures below freezing or another limit. Select Misses to see the forecast and thermometer reading for each hour."
     },
     "task_label": "Compare Airport Forecast Errors Over Time",
     "project_sitemap": true,
@@ -8043,7 +8043,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season. In Terrain sunrise, try Banff on December 21 and June 21. Open the year comparison below the monthly bars to find the day that loses the most direct sunlight to terrain. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone."
+      "note": "Compare winter sunlight around Langley, Calgary, Winnipeg, Toronto, Montréal and Halifax. In December the 2001–2020 daily mean was 1.00 kWh/m² in Winnipeg and 1.17 in Toronto. Each city profile includes all twelve monthly averages and compares its latest available reading with the same calendar month in the baseline. The Daylight worldwide tab compares two cities on any date. Jump between June and December or find when Glasgow overtakes Vancouver. Rooftop solar compares monthly electricity from two cities or panel directions. Try Shallow vs steep in Langley. Pick December and June to see how the best of the nine angles can change with the season. In Terrain sunrise, try Banff on December 21 and June 21. Open the year comparison below the monthly bars to find the day that loses the most direct sunlight to terrain. Drag the time slider to see which ridges block direct sun. Pick another place or enter coordinates and choose its time zone. Choose **Try Orion over Banff in Sky Geometry** to follow the nebula over the same ridge. **Save skyline JSON** exports the full circle of terrain heights for another target or a custom site."
     },
     "task_label": "Monthly Solar Energy by Canadian City",
     "result_directory": {
@@ -11670,7 +11670,7 @@
   {
     "id": "transitreceipt",
     "title": "Transit Receipt",
-    "description": "Search TransLink buses by route, stop number or street. Check departures, on-time results and crowding. Explore bus service in Halifax, Winnipeg and Edmonton.",
+    "description": "Search Metro Vancouver’s TransLink buses by route, stop number or street. Check departures, on-time results and crowding. Explore bus service in Halifax, Winnipeg and Edmonton.",
     "category": "places",
     "tags": [
       "transit",
@@ -11782,7 +11782,7 @@
       ]
     },
     "readme": {
-      "note": "Choose TransLink and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, compare weekday and rush-hour results. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. A timetable shows the plan. A saved estimate shows what the agency expected. Neither tells us exactly when one bus arrived."
+      "note": "Choose Vancouver and search for a bus route, stop number or street. Try the 99 to UBC, R1 in Surrey or the 555 at Carvolth Exchange. Choose a departure to see how long you would wait if you missed it. Compare passenger counts by direction and time of day where available. In Halifax, compare weekday and rush-hour results. In Winnipeg, pick a route and see what time of day had the most late departures. In Edmonton, compare the same month across years. A timetable shows the plan. A saved estimate shows what the agency expected. Neither tells us exactly when one bus arrived."
     },
     "sync_manifest": true,
     "task_label": "Find TransLink Buses and Compare Bus Reliability",
@@ -16323,7 +16323,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "For a quick shelf comparison, enter two or three prices and sizes to find the cost per 100 g, litre or sheet. Use the grocery deal planner when a promotion or required quantity affects the checkout total. Basket Math calculates whole packs, checkout cost, unit price and extra quantity, including complete-bundle offers, qualifying per-pack prices and buy-X-get-Y-free deals. Set “Will I finish it?” to compare the cost of what you can use. With a 500 g target, $6 for a twin pack ties $4 for 500 g on unit value once you use 750 g. Enter coupon and tax assumptions explicitly; save or export only when you choose. The starting prices are invented examples, not live store prices. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare laundry detergents by the dose per wash, or pet food by the grams you already feed per day. Each comparison shows cost per use, the whole-package checkout total and what remains. Bring a dated package average from Price Atlas, optionally with your own offer. At $6.49 for 400 g, reaching 500 g takes two packs and costs $12.98 before any deal. Choose a bundle in option 2 to check its effect."
+      "note": "For a quick shelf comparison, enter two or three prices and sizes to find the cost per 100 g, litre or sheet. Use the grocery deal planner when a promotion or required quantity affects the checkout total. Basket Math calculates whole packs, checkout cost, unit price and extra quantity, including complete-bundle offers, qualifying per-pack prices and buy-X-get-Y-free deals. Set “Will I finish it?” to compare the cost of what you can use. With a 500 g target, $6 for a twin pack ties $4 for 500 g on unit value once you use 750 g. Enter coupon and tax assumptions explicitly; save or export only when you choose. The starting prices are invented examples, not live store prices. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare laundry detergents by the dose per wash, or pet food by the grams you already feed per day. Each comparison shows cost per use, the whole-package checkout total and what remains. Bring a dated package average from Price Atlas, optionally with your own offer. At $6.49 for 400 g, reaching 500 g takes two packs and costs $12.98 before any deal. Choose a bundle in option 2 to check its effect. From the RecipeMath shopping list, confirm that a pack has the same edible weight basis. For 1,200 g the example compares three 500 g packs at $3.90 each ($11.70 with 300 g left) with three 400 g packs on a buy-two-get-one-free deal ($6 with none left). Replace both example offers with your own."
     },
     "task_label": "Grocery Unit Price and Household Cost Calculator",
     "use_cases": [
@@ -16738,7 +16738,7 @@
       ]
     },
     "readme": {
-      "note": "Search for an ingredient in English or French and choose the description matching how you use it: raw, cooked, drained or another preparation. Enter grams, a weight unit or one of that food's supported portions. Add as many ingredients as you need, then set servings. For example, a 400 g dish divided into four servings has 100 g per serving; if cooking reduces it to 320 g, enter that finished weight to calculate nutrition per 100 g of the finished dish. This changes concentration, not the total nutrient estimate or cooking losses. Capture a comparison baseline before changing an ingredient, then return to Compare a swap to see the difference. Missing nutrient values remain unknown: a partial subtotal lists the ingredients without data. Save explicitly on your device, export JSON for a backup, and import it in another browser. Source values are saved with the recipe, so future data updates do not silently change it. Multiple tabs merge their saved lists; conflicting edits to the same saved recipe require reopening it first. For a branded food, use optional USDA search or enter a label's verified values per 100 g. This is an estimate for meal planning, not medical advice or a regulatory nutrition label."
+      "note": "Search for an ingredient in English or French and choose the description matching how you use it: raw, cooked, drained or another preparation. Enter grams, a weight unit or one of that food's supported portions. Add as many ingredients as you need, then set servings. For example, a 400 g dish divided into four servings has 100 g per serving; if cooking reduces it to 320 g, enter that finished weight to calculate nutrition per 100 g of the finished dish. This changes concentration, not the total nutrient estimate or cooking losses. Capture a comparison baseline before changing an ingredient, then return to Compare a swap to see the difference. Missing nutrient values remain unknown: a partial subtotal lists the ingredients without data. Save explicitly on your device, export JSON for a backup, and import it in another browser. Source values are saved with the recipe, so future data updates do not silently change it. Multiple tabs merge their saved lists; conflicting edits to the same saved recipe require reopening it first. For a branded food, use optional USDA search or enter a label's verified values per 100 g. This is an estimate for meal planning, not medical advice or a regulatory nutrition label. Open **Shopping list** to scale all ingredients together. For example, 300 g of dry oats for four servings becomes 750 g for ten. The original recipe and nutrition stay unchanged. Check off items or print the list. Choose **Compare pack prices** if the pack gives the same edible weight. Basket Math opens with that target and example offers you can replace."
     },
     "sync_manifest": true,
     "task_label": "Canadian Recipe Nutrition Calculator"
@@ -17377,7 +17377,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below. In New Brunswick, use the self-serve regular or diesel cap for the standard delivery allowance. For older Newfoundland and Labrador prices, choose any published date in the separate 2001–2019 archive and compare the zone rows. Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. The latest-price sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning."
+      "note": "The Canadian city trip calculator compares the cost of the same fuel volume at two published city prices or estimates a trip at one city’s price. Enter kilometres and L/100 km. The monthly city averages come from Statistics Canada, independently of the regulated prices below. In New Brunswick, use the self-serve regular or diesel cap for the standard delivery allowance. For older Newfoundland and Labrador prices, choose any published date in the separate 2001–2019 archive and compare the zone rows. Fuel Window includes all six Nova Scotia pricing zones for self-serve regular gasoline and diesel; PEI adds self/full-serve regular, mid-grade, premium and diesel plus the after-tax furnace-oil maximum. Prices are official regulated limits, not live station quotes or forecasts. Editions and successful check dates are separate. Enter litres, distance and consumption to estimate a budget; optional saved plans retain their original source edition and can be exported/imported as JSON. Calculations and saved plans stay in your browser. The latest-price sources are checked twice daily and an unavailable source retains its prior good prices with a visible warning. In **Compare two vehicles**, enter both rates in L/100 km or select saved vehicle plans. Set one trip distance and one price edition. Choose regulated limits, a price from a saved plan, a monthly city average for self-serve regular gasoline or your own CAD per litre. Both vehicles must use the same grade. Car Bench can open a pair with the latest published Canadian combined ratings. The comparison leaves your saved plans unchanged."
     },
     "task_label": "Canadian city gas prices and Atlantic regulated fuel prices",
     "use_cases": [
@@ -17863,7 +17863,7 @@
       "detail": "Fixed IAU star names, nearby HYG 4.1 stars and local Astronomy Engine position calculations. Your year and searches stay on this device."
     },
     "readme": {
-      "note": "Choose **Birth-year light** to trace light from a year to matching stars and find one on the local sky. Try a round trip to Proxima Centauri from an event date, then see how the return year changes for Vega. Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally."
+      "note": "Choose **Birth-year light** to trace light from a year to matching stars and find one on the local sky. Try a round trip to Proxima Centauri from an event date, then see how the return year changes for Vega. Turn the **star wheel** to follow Orion. Find the teal times when it is up in darkness, switch cities at the same instant and open telescope images in Sky Archive. Try **Follow Orion** from Langley. Select **Highest in darkness** to see when and where to look, then open the same moment in Nightfinder for Moon and photography planning. Compare Andromeda from Langley and Halifax to see why a change of latitude matters. You can also enter catalogue coordinates, reverse a telescope bearing or convert a CSV locally. Try **Orion over Banff** from Sun Ledger’s Terrain sunrise page on December 21, 2026. The nebula starts above level but behind a ridge. Choose **Next point above the ridge** to see when the gap opens. To use your own terrain, select **Load skyline JSON** below the chart."
     },
     "sync_manifest": true,
     "task_label": "RA and Declination to Altitude and Azimuth Calculator"
@@ -18454,7 +18454,7 @@
       "cadence": "Monthly ratings checks, recalls on request"
     },
     "readme": {
-      "note": "Under Canadian ratings, choose a model year and search any make, model or class. Compare up to three variants. Enter annual kilometres, city driving share, local fuel prices and home/public charging costs. Plug-in hybrids include both electricity and any reported fuel use in charged mode. Add each vehicle's purchase price, expected resale and annual insurance/maintenance to compare an ownership period. Prices begin as editable examples; purchase and other costs begin at zero. Explicitly saved comparisons preserve original source records and capture dates. CSV exports include assumptions. The U.S. ratings tab compares two EPA vehicles in metric units with local prices. Adjust city share, share a vehicle pair or request U.S. recall campaigns by make, model and year."
+      "note": "Under Canadian ratings, choose a model year and search any make, model or class. Compare up to three variants. Enter annual kilometres, city driving share, local fuel prices and home/public charging costs. Plug-in hybrids include both electricity and any reported fuel use in charged mode. Add each vehicle's purchase price, expected resale and annual insurance/maintenance to compare an ownership period. Prices begin as editable examples; purchase and other costs begin at zero. Explicitly saved comparisons preserve original source records and capture dates. CSV exports include assumptions. The U.S. ratings tab compares two EPA vehicles in metric units with local prices. Adjust city share, share a vehicle pair or request U.S. recall campaigns by make, model and year. To price one trip, select two Canadian vehicles that use the same grade of regular gasoline, premium gasoline or diesel. Choose **Compare this trip in Fuel Window** to use their latest published combined ratings. Your driving mix, multiplier and personal costs stay in Car Bench. Electric, plug-in and E85 vehicles remain in the ownership comparison."
     },
     "sync_manifest": true,
     "task_label": "Gas vs Electric Car Cost Calculator",
@@ -24263,7 +24263,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open COVID-19 to compare the latest reported week with one week earlier, four weeks earlier and the same surveillance week last season. The chart starts on the latest provisional week. Changing Season selects the preceding season when available. Use Compare with to choose a different year. Under Time shown, limit both curves and their highs to the weeks reached this season. Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons."
+      "note": "Open COVID-19 to compare the latest reported week with one week earlier, four weeks earlier and the same surveillance week last season. The chart starts on the latest provisional week. Changing Season selects the preceding season when available. Use Compare with to choose a different year. Under Time shown, limit both curves and their highs to the weeks reached this season. Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons. Open the BC influenza revision example. Compare the same week in two saved copies of the provisional figures. A revised week can have more detections and a lower percentage when the number of tests grows faster."
     },
     "use_cases": [
       {
@@ -27961,7 +27961,7 @@
       ]
     },
     "readme": {
-      "note": "Try two model years side by side. Save the list on this device only if useful. Confirm exact applicability and outstanding repairs with the manufacturer."
+      "note": "Choose Compare two Civic years. In the combined list, filter to Shared or one year only. Expand a recall for the official lookup or follow a vehicle link to its history in Recall Radar. Save the list on this device only if useful. Confirm exact applicability and outstanding repairs with the manufacturer."
     },
     "task_label": "Compare recalls across vehicles and model years",
     "sync_manifest": true

@@ -4116,5 +4116,105 @@
       "US vehicle efficiency",
       "US fuel ratings"
     ]
+  },
+  {
+    "href": "/transitreceipt/?agency=translink",
+    "title": "Vancouver bus routes and stops",
+    "aliases": [
+      "TransLink bus times",
+      "Metro Vancouver buses",
+      "Surrey bus schedules",
+      "Langley bus schedules",
+      "Vancouver transit"
+    ]
+  },
+  {
+    "href": "/governmentmemory/#query=CRA+PPU+211",
+    "title": "CRA privacy assessment for EFILE Online Services",
+    "aliases": [
+      "CRA PPU 211",
+      "EFILE privacy impact assessment",
+      "CRA EFILE records"
+    ]
+  },
+  {
+    "href": "/noticegarage/#civics",
+    "title": "Shared recalls for two Honda Civic model years",
+    "aliases": [
+      "2016 Civic recalls",
+      "2017 Civic recalls",
+      "compare Honda recalls"
+    ]
+  },
+  {
+    "href": "/recipemath/#shopping-list",
+    "title": "Scale a recipe into a shopping list",
+    "aliases": [
+      "recipe servings",
+      "how many packs to buy",
+      "scale ingredients"
+    ]
+  },
+  {
+    "href": "/fuelwindow/#cars=2025.82a3d3f5ee6e9cb8,2025.342f0a171150910c",
+    "title": "Compare fuel use for a Corolla Cross and a hybrid",
+    "aliases": [
+      "hybrid fuel savings",
+      "compare gas cost",
+      "Corolla Cross 2025"
+    ]
+  },
+  {
+    "href": "/forecastreceipt/?station=halifax&provider=noaa-gfs&capture=2026-12-06T07%3A26%3A49Z&lead=1&limit=0&rule=below&cell=miss#threshold",
+    "title": "Check a missed freezing temperature at Halifax airport",
+    "aliases": [
+      "forecast misses",
+      "false alarms",
+      "Halifax freeze"
+    ]
+  },
+  {
+    "href": "/sunledger/horizon/?place=banff&day=2026-12-21",
+    "title": "Check the mountain skyline in Banff",
+    "aliases": [
+      "Orion Nebula over Banff",
+      "terrain sunrise",
+      "mountain horizon"
+    ]
+  },
+  {
+    "href": "/postmarkplaces/?name=Langley+Prairie&date=1911-05#finder",
+    "title": "Which post office used the Langley Prairie name in May 1911?",
+    "aliases": [
+      "Langley Prairie postmark",
+      "partial postmark date",
+      "Murrayville post office"
+    ]
+  },
+  {
+    "href": "/dispatchledger/?repeat=2025-H1&repeatAgency=Combined&repeatGroup=Service#revisions",
+    "title": "Revised Halifax police calls for the same six months",
+    "aliases": [
+      "Halifax report revisions",
+      "police call count changes"
+    ]
+  },
+  {
+    "href": "/atipmetrics/#law=ati&year=2024-25&trace=Canada+Revenue+Agency&check=1",
+    "title": "Check the CRA access request backlog for 2024–25",
+    "aliases": [
+      "CRA access requests",
+      "ATIP carryover",
+      "ATIP workload"
+    ]
+  },
+  {
+    "href": "/respiratoryseasons/?area=British+Columbia&virus=flu&season=2026-27&compare=2025-26&week=45&from=2026-12-06T19%3A51%3A27Z&to=2026-12-13T02%3A21%3A14Z#revisions",
+    "title": "Why BC flu positivity fell as more cases were counted",
+    "aliases": [
+      "BC influenza revisions",
+      "flu test positivity",
+      "surveillance week revisions"
+    ]
   }
 ]
