@@ -22,9 +22,9 @@
     "label": "A transit stop",
     "question": "Where could two people meet by bus or ferry?",
     "from": "/halifaxnext/?stop=8640",
-    "to": "/meetbytime/?stop=8640&b=1074&time=12:00",
-    "action": "Choose a departure stop and date in Halifax Next. Under Last service, take both into Meet by Time and add the other person’s stop. The comparison uses scheduled journeys.",
-    "example": "Start at Mumford and Alderney"
+    "to": "/meetbytime/?stop=8640&b=1074&time=11:50&sort=fair&delay=10",
+    "action": "Choose a stop and date in Halifax Next and allow time to walk there. In Meet by Time, add the other stop and compare the earliest meeting with a smaller wait. Follow a boarding stop back to its departures.",
+    "example": "Compare waits from Mumford and Alderney"
   },
   {
     "id": "permits",
@@ -88,5 +88,14 @@
     "to": "/servicepromise/#service=esdc-edsc.1003&standard=931",
     "action": "Use EI Desk to check the regional rules, then follow the Service Promise link to compare federal processing results by year. Your hours and regional details stay in EI Desk.",
     "example": "Compare EI results"
+  },
+  {
+    "id": "site-history",
+    "label": "A federal site ID",
+    "question": "How has spending at Port Hope changed over time?",
+    "action": "Look for 00013280 in the Ontario inventory. Choose Check fiscal history to match the exact site in Toxic Ground. Compare retrieval dates before reading the annual amounts. Nearby coordinates stay in the first tab.",
+    "example": "See the Port Hope Area history",
+    "to": "/toxic-ground/?region=ON&id=00013280#detail",
+    "from": "/contaminatedplaces/?province=Ontario&q=00013280&site=00013280#details"
   }
 ]

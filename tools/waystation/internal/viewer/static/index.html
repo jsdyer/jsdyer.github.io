@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#111a1a">
   <title>Waystation · Your pocket internet</title>
   <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/review.js" defer></script>
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
@@ -19,6 +20,14 @@
     <div id="workspace" hidden>
       <div class="controls"><label class="field snapshot-field">CURRENT CAPSULE<select id="snapshot"></select></label><div class="snapshot-detail"><span id="snapshot-date"></span><code id="snapshot-id"></code></div></div>
       <div class="stats"><div><span class="stat-label">PRESERVED</span><strong id="stat-captured">0</strong><small>pages &amp; assets</small></div><div><span class="stat-label">STORED BYTES</span><strong id="stat-bytes">0</strong><small>before deduplication</small></div><div><span class="stat-label">CAPTURE GAPS</span><strong id="stat-errors">0</strong><small id="gap-note">recorded errors</small></div><div class="stat-action"><span class="stat-label">TAKE A LOOK AROUND</span><a id="start-replay" class="primary" href="/missing">Enter the captured site <span aria-hidden="true">↗</span></a><small>Scripts and forms stay inert.</small></div></div>
+      <section class="review" aria-labelledby="review-count">
+        <p class="eyebrow">CAPTURE REVIEW</p>
+        <h2 id="review-count"></h2>
+        <p>Start with the missing files linked by the most captured pages. Counts include links through archived stylesheets. Open a saved page to check the effect offline.</p>
+        <ol id="review-items"></ol>
+        <button type="button" id="review-more" hidden>Show more</button>
+        <p id="review-scope"></p>
+      </section>
       <section class="map-section" aria-labelledby="map-title"><div class="section-heading"><div><p class="eyebrow">01 / THE CONNECTIONS</p><h2 id="map-title">A little constellation.</h2></div><p id="map-caption">Each dot is an address. Follow one into the archive.</p></div><div class="map-wrap"><svg id="graph" viewBox="0 0 1000 320" role="group" aria-label="Captured address connections"></svg><div class="map-key"><span class="dot page"></span>PAGE <span class="dot asset"></span>ASSET <span class="dot gap"></span>GAP <span class="map-key-tail">SELECT A DOT TO EXPLORE</span></div></div></section>
       <section aria-labelledby="addresses-title"><div class="section-heading"><div><p class="eyebrow">02 / THE ADDRESSES</p><h2 id="addresses-title">Everything we brought back.</h2></div><label class="search"><span class="sr-only">Search captured addresses</span><input id="search" type="search" placeholder="Find a title, address, or type…"></label></div><div class="resource-head" aria-hidden="true"><span>ADDRESS / TITLE</span><span>TYPE</span><span>SIZE</span><span>STATE</span></div><ul id="resources" class="resources"></ul><p id="no-results" class="muted" hidden>No matching addresses. Try a different search.</p></section>
       <section class="compare-section" aria-labelledby="compare-title"><div class="section-heading"><div><p class="eyebrow">03 / BETWEEN VISITS</p><h2 id="compare-title">Notice what changed.</h2></div><p>Compare the selected capsule with an earlier visit.</p></div><div class="compare-controls"><label class="field">COMPARE FROM<select id="before"></select></label><span class="compare-arrow" aria-hidden="true">→</span><span id="compare-current"></span><button id="compare" type="button">Compare captures</button></div><p id="diff-summary" class="muted" role="status">Choose another capture to see added, changed, and removed addresses.</p><ul id="changes" class="changes"></ul></section>

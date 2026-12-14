@@ -196,3 +196,27 @@ function readRecipe(text, currentRam) {
   }
   throw Error("Choose a Compose file exported by Rack Recipes.");
 }
+
+// Reserve all selected values before suggesting changes. In a three-way clash,
+// each later service gets its own candidate, even if corrected out of order.
+function portSuggestions(choices) {
+  const taken = new Set(choices.map(c => c.port));
+  const first = new Map(), suggestions = new Map();
+  for (const {id, port} of choices) {
+    if (!Number.isInteger(port) || port < 1 || port > 65535) continue;
+    if (!first.has(port)) {
+      first.set(port, id);
+      continue;
+    }
+    let candidate = Math.max(port, 1023);
+    for (let attempts = 0; attempts < 65535 - 1023; attempts++) {
+      candidate = candidate === 65535 ? 1024 : candidate + 1;
+      if (!taken.has(candidate)) {
+        taken.add(candidate);
+        suggestions.set(id, {other: first.get(port), candidate});
+        break;
+      }
+    }
+  }
+  return suggestions;
+}

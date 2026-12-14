@@ -16,7 +16,7 @@ artifacts; Waystation preserves the websites that give those artifacts context.
 
 ## Capture a real site
 
-Download and extract the [Waystation release for your machine](https://github.com/jsdyer/jsdyer.github.io/releases/tag/waystation-v0.1.2). From that directory you can archive the public CoolCode field notes, or substitute the URL of your own site.
+Download and extract the [Waystation release for your machine](https://github.com/jsdyer/jsdyer.github.io/releases/tag/waystation-v0.2.0). From that directory you can archive the public CoolCode field notes, or substitute the URL of your own site.
 
 ```sh
 ./waystation capture --label "CoolCode field notes" --depth 1 --max-resources 25 https://coolcode.ca/field-notes/
@@ -27,8 +27,11 @@ Download and extract the [Waystation release for your machine](https://github.co
 On Windows use `./waystation.exe` in PowerShell. Open **http://127.0.0.1:8787/**, choose the saved capsule and inspect its captured pages and outgoing links. Capture the same site later and use the two snapshot IDs to compare changes.
 
 <!-- coolcode:guide -->
+Start with Capture review. A missing stylesheet used by five archived pages appears ahead of a link missing from one page. Replay an affected page offline to check the effect.
 Capture a site before and after a change, then compare the two snapshot IDs to see which URLs appeared, disappeared or changed content.
 <!-- /coolcode:guide -->
+
+Review uses the selected snapshot’s stored links without making live requests. Each saved HTML page counts once per missing target, including references through archived CSS. Links to other pages do not inherit those pages’ problems. Separate addresses outside the seed origins do not count as missing. Failed downloads and addresses absent from this capture are labelled separately. A partial capture or the viewer’s limit of 500,000 link visits can leave out references. Counts describe links recorded in a capsule. Always check the actual replay for visual differences.
 
 Runtime requirements: the executable and a writable directory. No database,
 PHP, Node, Docker, browser driver, account, or background service. Linux,

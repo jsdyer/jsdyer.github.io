@@ -16,6 +16,14 @@ def check_rack_recipes(page, url):
     assert page.locator("#download").is_disabled()
     assert page.locator("#share").is_hidden()
     assert "both use host port 9090" in page.locator("#config-error").inner_text()
+    suggestion = page.locator("#linkding-port-help")
+    assert "http://127.0.0.1:9091" in suggestion.inner_text()
+    suggestion.locator("button").press("Enter")
+    assert page.locator("#linkding-port").input_value() == "9091"
+    assert page.locator("#download").is_enabled()
+    suggestion.locator("button").click()
+    assert page.locator("#download").is_disabled()
+    suggestion.locator("button").click()
     page.locator("#freshrss-port").fill("8181")
     page.select_option("#freshrss-storage", "folder")
     page.select_option("#ram", "128")
@@ -48,6 +56,8 @@ def check_rack_recipes(page, url):
         assert page.locator("#ram").input_value() == "128"
         assert page.locator("#freshrss-storage").input_value() == "folder"
         assert page.locator("#linkding").is_checked()
+        assert page.locator("#linkding-port").input_value() == "9091"
+        assert page.locator("#linkding-port-help").is_hidden()
         path.write_text(yaml + "\n# hand edit\n")
         page.locator("#recipe-file").set_input_files(path)
         page.get_by_text("This file differs", exact=False).wait_for()

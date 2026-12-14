@@ -52,12 +52,51 @@ function addSettings(service) {
   storage.add(new Option("Docker volumes", "volume"));
   storage.add(new Option("Project folders", "folder"));
   storageLabel.append(storage);
-  line.append(heading, portLabel, storageLabel);
+  const helper = element("div", "", "port-help");
+  helper.id = service.id + "-port-help";
+  helper.setAttribute("aria-live", "polite");
+  port.setAttribute("aria-describedby", helper.id);
+  line.append(heading, portLabel, storageLabel, helper);
   byId("settings").append(line);
 }
 
 function memoryLabel(mib) {
   return mib >= 1024 && mib % 1024 === 0 ? (mib / 1024) + " GiB" : mib + " MiB";
+}
+
+const portEdits = new Map();
+function showPortOptions(choices) {
+  const suggestions = portSuggestions(choices);
+  for (const {id, port} of choices) {
+    const field = byId(id + "-port");
+    const helper = byId(id + "-port-help");
+    const clash = suggestions.get(id);
+    const edit = portEdits.get(id);
+    helper.replaceChildren();
+    helper.hidden = !clash && !edit;
+    field.setAttribute("aria-invalid", String(Boolean(clash) || !field.value || !field.validity.valid));
+    if (helper.hidden) continue;
+    const candidate = clash?.candidate ?? port;
+    const message = clash
+      ? byId(clash.other + "-title").textContent + " also uses " + port + ". Suggested address"
+      : "Updated address";
+    const action = element("button", clash ? "Use " + candidate : "Undo");
+    action.type = "button";
+    action.setAttribute("aria-label", action.textContent + " for " + byId(id + "-title").textContent);
+    action.addEventListener("click", () => {
+      if (clash) {
+        portEdits.set(id, {previous: port});
+        field.value = candidate;
+      } else {
+        field.value = edit.previous;
+        portEdits.delete(id);
+      }
+      render();
+      field.focus();
+    });
+    helper.append(element("span", message), element("code", "http://127.0.0.1:" + candidate),
+      element("small", "Unused by other services in this plan. Check the host before starting."), action);
+  }
 }
 
 function render() {
@@ -98,6 +137,7 @@ function render() {
   const plan = { version: 1, ram: Number(ram.value), services: active.map(({ id }) => ({
     id, port: byId(id + "-port").valueAsNumber, storage: byId(id + "-storage").value,
   })) };
+  showPortOptions(plan.services);
   let error = "";
   recipe = "";
   if (active.length) {
@@ -151,6 +191,7 @@ for (const group of ["Library", "Operations", "Personal"]) {
   }
 }
 function restorePlan(plan) {
+  portEdits.clear();
   for (const service of services) {
     const choice = plan.services.find((s) => s.id === service.id);
     byId(service.id).checked = Boolean(choice);
@@ -162,7 +203,10 @@ function restorePlan(plan) {
   byId("example-note").textContent = "";
 }
 
-byId("settings").addEventListener("input", render);
+byId("settings").addEventListener("input", event => {
+  if (event.target.id.endsWith("-port")) portEdits.delete(event.target.id.slice(0, -5));
+  render();
+});
 byId("open-recipe").addEventListener("click", () => byId("recipe-file").click());
 byId("recipe-file").addEventListener("change", async (event) => {
   const file = event.target.files[0];

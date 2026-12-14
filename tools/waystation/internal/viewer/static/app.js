@@ -53,7 +53,7 @@ function selectSnapshot(snapshot) {
   $("compare-current").textContent = label(snapshot);
   $("changes").replaceChildren();
   $("diff-summary").textContent = state.snapshots.length < 2 ? "Capture this site again to compare two visits." : "Choose another capture to see added, changed, and removed addresses.";
-  renderResources(); renderGraph();
+  renderResources(); renderGraph(); renderReview(snapshot);
 }
 function renderResources() {
   const term = $("search").value.toLowerCase().trim();
@@ -119,3 +119,34 @@ $("snapshot").addEventListener("change", () => { const selected = state.snapshot
 $("search").addEventListener("input", () => { if (state.current) renderResources(); });
 $("compare").addEventListener("click", compare);
 refresh();
+
+function renderReview(snapshot) {
+  const {rows, excluded, truncated} = captureReview(snapshot);
+  const uncounted = snapshot.truncated || truncated;
+  $("review-count").textContent = rows.length
+    ? rows.length + (rows.length === 1 ? " address" : " addresses") + " to check"
+    : "No missing references found in the links checked.";
+  $("review-scope").textContent = (uncounted ? "Partial review. Counts are minimums. " : "") +
+    excluded + " outside the selected origins or scope unknown. These are excluded. Visual appearance has not been tested.";
+  const list = $("review-items"), more = $("review-more");
+  list.replaceChildren();
+  let shown = 0;
+  function next() {
+    const start = shown;
+    for (const row of rows.slice(start, start + 10)) {
+      const li = element("li");
+      const problem = element("div");
+      problem.append(element("code", "", row.url), element("small", "", row.error));
+      const replay = element("a", "", "Replay " + (row.example.title || addressLabel(row.example.url)));
+      replay.href = replayURL(snapshot, row.example);
+      li.append(element("strong", "", row.count + (row.count === 1 ? " page" : " pages")), problem, replay);
+      list.append(li);
+      shown++;
+    }
+    more.hidden = shown >= rows.length;
+    if (!more.hidden) more.textContent = "Show more (" + (rows.length - shown) + " left)";
+    if (start) list.children[start].querySelector("a").focus();
+  }
+  more.onclick = next;
+  next();
+}

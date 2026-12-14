@@ -3,7 +3,7 @@
 A browser-based Compose planner for a small Linux homelab. Choose among twelve services for a media library, monitoring, development and personal records, budget RAM, assign host ports and choose where each service stores its data. Copy or download the generated YAML. Recipe files stay on your device. You can share selected settings by link.
 
 <!-- coolcode:guide -->
-Plan a media server or monitoring stack from 12 services, change ports and storage, and reopen the exported Compose file later.
+Plan a media server or monitoring stack from 12 services, change ports and storage, and reopen the exported Compose file later. If two services use the same host port, preview the suggested local address beside the second service. Apply or undo the change before exporting. The planner checks only the selected services.
 <!-- /coolcode:guide -->
 
 ## Try it
