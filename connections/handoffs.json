@@ -97,5 +97,32 @@
     "example": "See the Port Hope Area history",
     "to": "/toxic-ground/?region=ON&id=00013280#detail",
     "from": "/contaminatedplaces/?province=Ontario&q=00013280&site=00013280#details"
+  },
+  {
+    "id": "bridge-source",
+    "label": "A changed inspection",
+    "question": "Which page supports this bridge rating?",
+    "action": "Choose Compare bridge inspections and confirm the key. Follow ANN002 to the three rows on page 2 of the earlier release. Check which row reports the Level 1 rating, then use the later PDF link to compare.",
+    "example": "See the three rows",
+    "to": "/evidencelab/?example=ann002&page=2#proof",
+    "from": "/datasetdiff/"
+  },
+  {
+    "id": "store-offer",
+    "label": "A package price",
+    "question": "What will 500 g of cheese cost me at checkout?",
+    "action": "Try $6.49 for a 400 g pack. Choose Send my offer + average. In the same tab, compare the price per 500 g with the cost of buying two whole packs. Your price stays out of the link.",
+    "example": "Open the calculator",
+    "to": "/basketmath/",
+    "from": "/priceatlas/records/block-cheese/british-columbia/"
+  },
+  {
+    "id": "provider-pair",
+    "label": "Two internet providers",
+    "question": "Do providers with similar issue counts look alike on network measurements?",
+    "action": "Compare the two shares for BC internet issues, then follow both providers to the network measurements. Check the dates and sample sizes before drawing conclusions. The return link restores the issue comparison.",
+    "example": "Compare both networks",
+    "to": "/ispreportcard/?asn=852&peer=812&iy=2025&place=British+Columbia&line=Internet#explorer",
+    "from": "/ccts-ledger/?iy=2025&ip=TELUS+Communications+Inc.&with=Rogers%2FShaw&place=British+Columbia&line=Internet#issues"
   }
 ]

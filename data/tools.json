@@ -1957,7 +1957,7 @@
       "detail": "The searchable examples cover matching pairs of inspection rows in Nova Scotia’s June 2020 disclosure. Personal PDFs stay in the browser."
     },
     "readme": {
-      "note": "Search Sackville or open Sheet Harbour to check dates in a Nova Scotia access release. Try the South River example. A bridge inspection record starts on PDF page 19 and continues on page 20. Build the example brief to collect both passages, inspect the highlighted lines and copy the citations for an email. Use your own searchable PDF to do the same with a complaint, report or meeting record."
+      "note": "Check Chute Bridge (ANN006) against the original Level 1 rating on PDF page 2. Anderson Brook Bridge (ANN002) has three rows, so it opens the source page outside the paired directory. For South River, pin passages on pages 19 and 20, then save the citations to restore them with the same PDF."
     },
     "sync_manifest": true,
     "task_label": "Find PDF Passages and Save Page Citations",
@@ -2623,7 +2623,7 @@
   {
     "id": "datasetdiff",
     "title": "Dataset Diff",
-    "description": "Compare CSV or GeoJSON snapshots by record ID and inspect changes to fields and geometry.",
+    "description": "Compare CSV, TSV or GeoJSON snapshots by one or two key fields and inspect changes to fields and geometry.",
     "category": "explorers",
     "tags": [
       "csv",
@@ -2642,11 +2642,11 @@
     "requirements": "Linux and Node.js 24+",
     "data_info": {
       "mode": "local",
-      "detail": "Both CSV or GeoJSON files stay in your browser while it matches records by the ID you choose.",
+      "detail": "Your files stay in the browser. The built-in example links to Nova Scotia’s 2020 and 2023 bridge inspection disclosures.",
       "install_detail": "Your collector stores dated copies of a file or HTTPS feed in SQLite."
     },
     "readme": {
-      "note": "Compare the 2020 and 2023 Nova Scotia bridge releases by record_id. Four of the nine Annapolis County bridges changed Level 1 rating. Open ANN002 to see Anderson Brook Bridge move from 3 to 2."
+      "note": "Load the bridge inspections. Check the four shared columns, then confirm record_id. Four of nine Annapolis County bridges changed Level 1 rating. Follow ANN006 to Chute Bridge in Evidence Lab, or inspect all three ANN002 rows on the original page before comparing the 2020 and 2023 values."
     },
     "sync_manifest": true,
     "task_label": "CSV and GeoJSON Change Comparison"
@@ -3275,7 +3275,7 @@
       "cadence": "Daily notices, weekly child-seat source check and monthly vehicle history"
     },
     "readme": {
-      "note": "Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Open Expanded recalls to search older titles or compare product wording between daily checks. Confirm affected lots in the official notice. Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall."
+      "note": "Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer. Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts. For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices. Save a term to compare visits. The next visit separates new, revised and missing matches. Recorded edits group by notice number, so two edits to the same notice count once. Open the history to see both versions even if an edit was reversed. Confirm affected lots in the official notice. Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian Recall Trends and Search Notices",
@@ -4286,7 +4286,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Search a street to see which permit folders were listed there, then open a folder to compare its issue date with the first and last times CoolCode saw it. Search West Kelowna by permit number or published status. Keep the city’s entry, final and expiration dates separate from the dates this tool observed its status. An issue date is unavailable from this layer."
+      "note": "Choose Willoughby and Watch this search. When you return, expand a project to see which files changed, then mark the check reviewed. Search 08-23-0220 to compare six Township applications with separate source links. Search a street to see which permit folders were listed there, then open a folder to compare its issue date with the first and last times CoolCode saw it. Search West Kelowna by permit number or published status. Keep the city’s entry, final and expiration dates separate from the dates this tool observed its status. An issue date is unavailable from this layer."
     },
     "task_label": "Langley Development Application and Permit Tracker",
     "use_cases": [
@@ -5209,7 +5209,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months."
+      "note": "See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -10750,7 +10750,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try wireless complaints in British Columbia. Pick TELUS and see which issues account for a larger share than across all providers. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to one related network in ISP Report Card. Its measurements cover a separate period. International compares national CCTS volumes with Australia’s ombudsman and US FCC submissions. Try the US internet series from 2024 to 2025, then switch to longer Canadian closure history."
+      "note": "Compare TELUS and Rogers/Shaw in British Columbia in 2024–25. Both had 74 in-mandate internet termination fee issues. That was 4.39% of TELUS issues and 10.45% of Rogers/Shaw issues. Switch to wireless to find a different leading gap. Then check how long complaints took to conclude nationwide or compare leading providers across years. For selected providers, follow the link to compare their related networks in ISP Report Card. Its measurements cover a separate period. International compares national CCTS volumes with Australia’s ombudsman and US FCC submissions. Try the US internet series from 2024 to 2025, then switch to longer Canadian closure history."
     },
     "task_label": "Canadian Telecom Complaint Statistics by Provider"
   },
@@ -11759,7 +11759,7 @@
       ]
     },
     "readme": {
-      "note": "Open Compare cities to see how bus departures changed in Winnipeg and Edmonton over the same months. Try a year earlier, then choose a Winnipeg route and switch between weekdays and weekends. A trip can produce several stop records. Edmonton measures selected timing points and does not publish the sample size. Open a recent trip to see saved service alerts beside the vehicle sighting. Langley comparison downloads include the TransLink notice. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. Try Route monitor, choose Montréal and enter 55. Compare scheduled trips across seven days and check the saved stop predictions. Select London to search street names in service notices. Explore the World map by place or choose two towns in England timetables. One published file may cover several routes, so check the source for a direct connection. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit. Open Finland trains, choose Tampere and follow a train through its route. Change the timing window to see how many recorded arrivals fall inside it. The striped bars show estimates. In Missed connection, try Late arrival. A four-minute delay takes the wait from two to thirteen minutes. The bus you catch leaves fifteen minutes later. Replace the example with your own times or start with a vehicle sighting."
+      "note": "Try How early or late was my bus? At Halifax stop 6107 on December 4, 2026, ten visits had a matched timetable, a sighting and a prediction saved 5 to under 10 minutes ahead. Select the leftmost bar to inspect the three sightings at least three minutes earlier than predicted. Switch to Timetable for the same ten visits. Stripes mark possible trip starts. Open Compare cities to see how bus departures changed in Winnipeg and Edmonton over the same months. Try a year earlier, then choose a Winnipeg route and switch between weekdays and weekends. A trip can produce several stop records. Edmonton measures selected timing points and does not publish the sample size. Open a recent trip to see saved service alerts beside the vehicle sighting. Langley comparison downloads include the TransLink notice. Expand the full agency list to investigate other disruptions. Try the TransLink development cost charge calculator. Change a hypothetical building near Carvolth from 29 to 30 square metres per apartment and see how a qualifying exemption affects the developer’s total. Open a sampled Halifax or Carvolth Exchange stop. Compare the agency’s predicted arrival and the first saved vehicle sighting against the same scheduled arrival. A bus seen near a terminal may still be waiting. The report cannot establish when passengers boarded or when the bus left. Expand saved predictions for individual times or choose a sighting in the daily graph. Try Route monitor, choose Montréal and enter 55. Compare scheduled trips across seven days and check the saved stop predictions. Select London to search street names in service notices. Explore the World map by place or choose two towns in England timetables. One published file may cover several routes, so check the source for a direct connection. The separate Canadian transit-feed directory searches MobilityData catalogue entries by provider and community. The catalogue status is not a live availability check, and each agency sets the terms for its underlying feed. Choose a window around the timetable to count early, nearby and late sightings once per comparable visit. Open Finland trains, choose Tampere and follow a train through its route. Change the timing window to see how many recorded arrivals fall inside it. The striped bars show estimates. In Missed connection, try Late arrival. A four-minute delay takes the wait from two to thirteen minutes. The bus you catch leaves fifteen minutes later. Replace the example with your own times or start with a vehicle sighting."
     },
     "sync_manifest": true,
     "task_label": "Compare Bus Predictions, Sightings and Service Alerts in Halifax or Langley",
@@ -12261,7 +12261,7 @@
       ]
     },
     "readme": {
-      "note": "Compare IPv6 capability, DNSSEC validation and RPKI route authorization separately. Open a provider for dated histories, experiment counts and prefix evidence. Follow a provider into CCTS Ledger to compare common internet issues by province and reporting year. A retail brand can cover several networks. There is no composite grade."
+      "note": "Compare IPv6 capability, DNSSEC validation and RPKI route authorization separately. Choose TELUS, then Rogers under Compare with to limit the charts and CSV to two networks. Open a provider for dated histories, experiment counts and prefix evidence. Follow a provider into CCTS Ledger to compare common internet issues by province and reporting year. A retail brand can cover several networks. There is no composite grade."
     },
     "sync_manifest": true,
     "task_label": "Compare Canadian ISP Networks and Explore CCTS Complaints"
@@ -16300,7 +16300,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "For a quick shelf comparison, enter two or three prices and sizes to find the cost per 100 g, litre or sheet. Use the grocery deal planner when a promotion or required quantity affects the checkout total. Basket Math calculates whole packs, checkout cost, unit price and extra quantity, including complete-bundle offers, qualifying per-pack prices and buy-X-get-Y-free deals. Set “Will I finish it?” to compare the cost of what you can use. With a 500 g target, $6 for a twin pack ties $4 for 500 g on unit value once you use 750 g. Enter coupon and tax assumptions explicitly; save or export only when you choose. The starting prices are invented examples, not live store prices. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare laundry detergents by the dose per wash, or pet food by the grams you already feed per day. Each comparison shows cost per use, the whole-package checkout total and what remains."
+      "note": "For a quick shelf comparison, enter two or three prices and sizes to find the cost per 100 g, litre or sheet. Use the grocery deal planner when a promotion or required quantity affects the checkout total. Basket Math calculates whole packs, checkout cost, unit price and extra quantity, including complete-bundle offers, qualifying per-pack prices and buy-X-get-Y-free deals. Set “Will I finish it?” to compare the cost of what you can use. With a 500 g target, $6 for a twin pack ties $4 for 500 g on unit value once you use 750 g. Enter coupon and tax assumptions explicitly; save or export only when you choose. The starting prices are invented examples, not live store prices. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare laundry detergents by the dose per wash, or pet food by the grams you already feed per day. Each comparison shows cost per use, the whole-package checkout total and what remains. Bring a dated package average from Price Atlas, optionally with your own offer. At $6.49 for 400 g, reaching 500 g takes two packs and costs $12.98 before any deal. Choose a bundle in option 2 to check its effect."
     },
     "task_label": "Grocery Unit Price and Household Cost Calculator",
     "use_cases": [
@@ -20396,7 +20396,7 @@
     "task_label": "Search Federal Grants and Contributions",
     "sync_manifest": true,
     "readme": {
-      "note": "Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. Try Halifax for local matches, Judo Canada for a recipient or solar for a topic. Each example starts a fresh search. Select a bar to search one collection or its title to browse locations. Press Enter in the search box to jump to matches. Narrow the results by collection or province. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding."
+      "note": "Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. Try Judo Canada, then open 1375180. Four original disclosures use that agreement number. Only one reference has a matching amendment in the December 2026 edition. Compare the full values under that reference, or choose Individual rows to inspect the search matches. Each example starts a fresh search. Select a bar to search one collection or its title to browse locations. Press Enter in the search box to jump to matches. Narrow the results by collection or province. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding."
     }
   },
   {
@@ -24752,7 +24752,7 @@
   {
     "id": "voterecord",
     "title": "Vote Record",
-    "description": "See how your MP voted in Canada’s House of Commons. Search by riding, member or bill, open the official roll call and check recent speeches.",
+    "description": "Compare two MPs in Canada’s House of Commons or look up one member. Find disagreements by bill and stage, open the official roll call and check recent speeches.",
     "category": "explorers",
     "tags": [
       "Canada",
@@ -24794,7 +24794,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try **Tako Van Popta** or browse MPs by province and riding. Follow the expense link to search Member Ledger for the same name and riding. Try Housing or C-5, then select Yea, Nay or Paired to open the matching decisions. Open a division and filter its roll call by name, riding, province or caucus. The split bar compares yea on the left with nay on the right. Pairing is counted separately. Check the motion before interpreting an amendment as a vote on the whole bill. Turn on divisions with no member entry to include questions where the House lists neither a vote nor a pairing for that MP. Choose a member and open their recent remarks in Hansard Lines, or follow the bill link on a division to check for matching debate."
+      "note": "Compare **Tako Van Popta** and **Shannon Miedema** on C-5 in session 45-1. Choose **Disagreements** to see three report-stage amendments. They both voted Yea on each part at third reading. The bill code selects 13 divisions. Include the two related procedural votes to see how the count changes. Agreement requires a Yea or Nay from each MP. Pairings and missing entries are separate and cannot establish attendance. Open the roll call to search by riding or caucus, check recent tagged remarks in Hansard Lines or switch to one MP for their Member Ledger expense link."
     },
     "task_label": "How Canadian MPs voted in the House of Commons",
     "result_directory": {
@@ -25614,7 +25614,7 @@
       ]
     },
     "readme": {
-      "note": "Try 423 Yonge Street in Toronto to compare RentSafeTO scores across visits. Higher is better there. In Montréal, try Avenue Atwater and expand the six building parts to see which ones were rated. A 1 is excellent and a 6 is very poor. Vancouver counts outstanding issues and Halifax groups residential orders, including closed ones. Each guide explains what a missing record can mean."
+      "note": "Compare Toronto’s 10 Glen Everest Rd across two visits. The inspection score rose from 91 to 92 in July 2026, but a two-point deduction brought the final score down to 90. Open Questions for a viewing to check the city rows and ask which order or notice affected the score. Higher is better there. In Montréal, try Avenue Atwater and expand the six building parts to see which ones were rated. A 1 is excellent and a 6 is very poor. Vancouver counts outstanding issues and Halifax groups residential orders, including closed ones. Each guide explains what a missing record can mean."
     },
     "sync_manifest": true,
     "task_label": "Look Up Rental Building Records in Vancouver, Halifax, Toronto and Montréal",
