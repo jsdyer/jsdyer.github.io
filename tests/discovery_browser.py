@@ -37,6 +37,10 @@ def check_discovery(browser, base):
         page.locator("#tool-search").fill("Porter")
         first = page.locator("#directory-results li").first
         expect(first.locator('a[href$="/strikewatch/porter-airlines/"]')).to_be_visible()
+        for query, path in (("Canada Post strike", "canada-post"), ("Canada Post strike history", "history"),
+                            ("WestJet strike", "westjet"), ("past Canadian strikes", "history")):
+            page.locator("#directory-query").fill(query)
+            expect(first.locator(f'a[href$="/strikewatch/{path}/"]')).to_be_visible()
         page.locator("#directory-reset").click()
 
         # A missing index must leave tool results usable and retryable.
