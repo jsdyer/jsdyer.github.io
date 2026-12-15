@@ -624,3 +624,19 @@ sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 pr
 Opening Diary reads public game archives on request and can read a local PGN.
 Chord Steps uses a reviewed set of guitar shapes. Pinball Years uses selected
 collection records or a local CSV. These three tools have no scheduled jobs.
+
+### Strike Watch Canada
+
+The Pages workflow checks selected sources at minute 17 of each hour UTC.
+The probe reads `checkedAt` from [the status file](https://coolcode.ca/strikewatch/data/status.json).
+This records an automated check. A service summary can have an earlier review
+date, and a failed source can still need attention. Check the individual source
+results before assuming a labour notice has changed.
+
+The timer downloads this target automatically. If the GitHub App uses selected
+repositories, add `jsdyer/strikewatch` to that installation. Verify access and
+the collection result in the next private report.
+
+```sh
+sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 strikewatch
+```

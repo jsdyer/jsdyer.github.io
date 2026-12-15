@@ -368,6 +368,7 @@ const toolList = [
   "streamatlas",
   "streetnamesakes",
   "streetworkdiary",
+  "strikewatch",
   "subscriptionaudit",
   "sunledger",
   "sunshineledger",

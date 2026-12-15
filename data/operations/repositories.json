@@ -5327,6 +5327,23 @@
     ]
   },
   {
+    "repo": "jsdyer/strikewatch",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "17 * * * *"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/subscriptionaudit",
     "branch": "main",
     "workflows": [],

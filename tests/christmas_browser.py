@@ -11,10 +11,13 @@ def check_christmas(browser, base):
             strip.wait_for()
             assert '21 days until Christmas' in strip.text_content()
             assert strip.locator('h2 a').get_attribute('href') == guide
+            assert strip.locator('a[href="/strikewatch/porter-airlines/"]').is_visible()
             assert strip.evaluate('e => e.scrollWidth <= e.clientWidth')
             page.goto(base + guide)
             assert page.locator('[data-mail-year]').is_visible()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            for service in ["porter-airlines", "canada-post"]:
+                assert page.locator(f'a[href="/strikewatch/{service}/"]').first.is_visible()
             for link in ['/parcelbench/christmas/', '/maplelabel/records/gift-guide/', '#gift-tags']:
                 assert page.locator(f'a[href="{link}"]').first.is_visible()
         for date, visible in [('2026-12-26', False), ('2027-10-31', False), ('2027-11-01', True)]:

@@ -138,6 +138,8 @@
     if (words.length) {
       const score = e => (e.name === phrase || e.id === condensed ? 100 : 0)
         + (e.name.includes(phrase) ? 25 : 0) + (e.task.includes(phrase) ? 12 : 0)
+        // Prefer a complete term, e.g. Porter over importers, while keeping substring matches.
+        + ((" " + e.task + " ").includes(" " + phrase + " ") ? 1 : 0)
         + words.reduce((sum,w) => sum + (e.name.includes(w) ? 3 : 0) + (e.task.includes(w) ? 2 : 0),0);
       matches.sort((a,b) => score(b) - score(a) || a.order - b.order);
     }

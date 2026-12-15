@@ -7213,6 +7213,28 @@
       ]
     },
     {
+      "repo": "jsdyer/strikewatch",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "17 * * * *"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/strikewatch/data/status.json",
+          "json_path": [
+            "checkedAt"
+          ],
+          "precision": "timestamp",
+          "label": "Labour sources checked"
+        }
+      ],
+      "collection_steps": [
+        "Check official labour sources"
+      ]
+    },
+    {
       "repo": "jsdyer/sunledger",
       "branch": "main",
       "workflow": "refresh.yml",

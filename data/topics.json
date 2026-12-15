@@ -1947,6 +1947,18 @@
         "example": "results/screened-passenger-rankings/"
       },
       {
+        "tool": "strikewatch",
+        "example": "porter-airlines/",
+        "label": "Could a Porter Airlines strike affect my flight?",
+        "help": "Compare both travel dates with the pilot union’s notice. Check what the airline says about service and open your flight status."
+      },
+      {
+        "tool": "strikewatch",
+        "example": "westjet/",
+        "label": "What does a contract expiry mean for WestJet passengers?",
+        "help": "Follow the pilots’ negotiations. A contract date tells you when an agreement expires. A change to your flight needs separate confirmation."
+      },
+      {
         "tool": "sameflight",
         "label": "Why are there several decisions for the same flight?",
         "help": "Follow AC186 from Vancouver to Toronto on May 1, 2025. Open the decisions to see what happened to each complaint.",
@@ -2108,13 +2120,25 @@
   },
   "christmas-in-canada": {
     "title": "Christmas in Canada",
-    "intro": "Check Christmas delivery dates, trace where Canadian gifts are made and print your own gift tags. Plan a holiday outing or look up a charity before giving.",
+    "intro": "Check Canadian holiday travel and parcel delivery dates, trace where gifts are made and print gift tags. Plan an outing or look up a charity before giving.",
     "tasks": [
+      {
+        "tool": "strikewatch",
+        "example": "porter-airlines/",
+        "label": "Flying Porter over the holidays?",
+        "help": "Check your departure and return dates against the pilots’ announcements. Confirm your flight with Porter before leaving for the airport."
+      },
       {
         "tool": "parcelbench",
         "example": "christmas/",
         "label": "Will it arrive by Christmas?",
         "help": "Enter two Canadian postal codes and your packed parcel size. Compare Canada Post prices and expected arrivals against Christmas Eve or a date you choose."
+      },
+      {
+        "tool": "strikewatch",
+        "example": "canada-post/",
+        "label": "Could a postal dispute affect my parcel?",
+        "help": "Check which Canada Post workers are involved. A vote on a proposed agreement is different from a notice to stop work. Follow delivery alerts for your area."
       },
       {
         "tool": "maplelabel",

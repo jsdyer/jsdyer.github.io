@@ -34,6 +34,11 @@ def check_discovery(browser, base):
         expect(page.locator("#discovery-jump")).to_be_hidden()
         assert len(requests) == 1
 
+        page.locator("#tool-search").fill("Porter")
+        first = page.locator("#directory-results li").first
+        expect(first.locator('a[href$="/strikewatch/porter-airlines/"]')).to_be_visible()
+        page.locator("#directory-reset").click()
+
         # A missing index must leave tool results usable and retryable.
         page.route("**/assets/discovery.*.json", lambda route: route.abort(), times=1)
         page.goto(base + "/orbit/")
