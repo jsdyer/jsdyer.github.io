@@ -1,88 +1,153 @@
 {
-  "checked": "2026-12-14T21:28:51Z",
+  "checked": "2026-12-15T03:31:45Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-14T21:28:51Z",
+      "ok": "2026-12-15T03:31:45Z",
       "failed": false
     }
   },
   "items": [
     {
+      "id": "item-4199e3a8e2fad867d5",
+      "tool": "dockdiary",
+      "when": "2026-12-15T02:50:45Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Cambie & Water went from 0 to 18 available return spaces",
+      "detail": "Dec 14 at 18:48 MST · 30 bikes, 0 return spaces. Dec 14 at 19:50 MST · 14 bikes, 18 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=f97d5bf41f35aa181288429fb52e3488#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-15T03:31:45Z"
+    },
+    {
+      "id": "item-04b6fa854073ef48a5",
+      "tool": "roadpulse",
+      "when": "2026-12-15T02:26:29Z",
+      "kind": "Road reports compared",
+      "title": "British Columbia road listings fell from 403 to 350",
+      "detail": "Compare the 14 Dec 20:25 and 15 Dec 02:26 UTC snapshots in Road Pulse. These counts include published road work. Reports can be added, revised or withdrawn. The difference alone cannot tell us how many roads closed or reopened.",
+      "url": "/roadpulse/#explorer",
+      "source": "https://www.drivebc.ca/",
+      "publisher": "DriveBC",
+      "weight": 3,
+      "first": "2026-12-15T03:31:45Z"
+    },
+    {
+      "id": "item-093dd583b028d8209a",
+      "tool": "buoybench",
+      "when": "2026-12-15T02:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.3 m at Halibut Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.60 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4600146/2026-12-15-0205-4600146-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-15T03:31:45Z"
+    },
+    {
+      "id": "item-0ac0a653c5cef29dab",
+      "tool": "buoybench",
+      "when": "2026-12-15T00:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 2.1 m at Sentry Shoal",
+      "detail": "The median of 22 saved readings there in the preceding 24 hours was 1.20 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4600131/2026-12-15-0005-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-15T03:31:45Z"
+    },
+    {
       "id": "item-966dd6cc77ab78605b",
       "tool": "buoybench",
-      "when": "2026-12-14T20:05:00Z",
+      "when": "2026-12-14T22:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 1.8 m at Sentry Shoal",
-      "detail": "The median of 21 saved readings there in the preceding 24 hours was 0.80 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 2.1 m at Sentry Shoal",
+      "detail": "The median of 23 saved readings there in the preceding 24 hours was 1.00 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261214/WXO-DD/observations/swob-ml/marine/moored-buoys/20261214/4600131/2026-12-14-2005-4600131-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261214/WXO-DD/observations/swob-ml/marine/moored-buoys/20261214/4600131/2026-12-14-2205-4600131-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-14T15:33:20Z"
+    },
+    {
+      "id": "item-9106a7753961ed3a3d",
+      "tool": "buoybench",
+      "when": "2026-12-14T22:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.1 m at Halibut Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.50 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261214/WXO-DD/observations/swob-ml/marine/moored-buoys/20261214/4600146/2026-12-14-2205-4600146-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-15T03:31:45Z"
     },
     {
       "id": "item-687cbd8326b07897ef",
@@ -129,7 +194,7 @@
       "when": "2026-12-14T01:59:00Z",
       "kind": "Border wait reported",
       "title": "Lacolle: Route 221 reported a 60-minute traveller wait",
-      "detail": "At 2026-12-13 20:59 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 129 saved numeric reports for 2026-12-14 UTC at the time of comparison. The CBSA link shows the latest feed.",
+      "detail": "At 2026-12-13 20:59 local time, CBSA listed this wait entering Canada. It was the longest exact estimate among 157 saved numeric reports for 2026-12-14 UTC at the time of comparison. The CBSA link shows the latest feed.",
       "url": "/borderpulse/?crossing=lacolle-route-221&day=2026-12-13#quick",
       "source": "https://www.cbsa-asfc.gc.ca/bwt-taf/bwt-eng.csv",
       "publisher": "CBSA wait reports",
