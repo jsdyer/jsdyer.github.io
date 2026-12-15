@@ -183,7 +183,7 @@
   "borderpulse": {
     "date": "2026-12-13",
     "path": "scripts/patterns.py",
-    "through": "bb47b32ead9fdf185c2fe5e934e8c16e001c1e93",
+    "through": "3b1831b883009d02444de2b5c99a553715bbc6b7",
     "url": "https://github.com/jsdyer/borderpulse/commit/0d71a115424ecd2a7467fb465518390dd01c8151"
   },
   "bridgeledger": {
@@ -284,6 +284,7 @@
   "carehomeatlas": {
     "date": "2026-12-06",
     "path": "scripts/build.py",
+    "through": "11a6c8e50df75ad0029d280b27bc32700be2e94a",
     "url": "https://github.com/jsdyer/carehomeatlas/commit/5ffe8b1ad8b158fbb4c058919da17335e24fc76f"
   },
   "ccts-ledger": {
@@ -440,6 +441,7 @@
   "datadrawer": {
     "date": "2026-12-14",
     "path": "web/index.html",
+    "through": "d158695f3a1fcd42886ad24a8b8a2cc5421b2a4e",
     "url": "https://github.com/jsdyer/datadrawer/commit/cf1caa0c530fed442bfbe730b59f726d2a38febc"
   },
   "datasetdiff": {
@@ -788,7 +790,7 @@
   "gridreceipt": {
     "date": "2026-11-30",
     "path": "scripts/demand_example.py",
-    "through": "c21ec00ce8639cd64a761410b41df42cc072c1ae",
+    "through": "a123fd6a290a88dea70aa5260972bd3bc53733a7",
     "url": "https://github.com/jsdyer/gridreceipt/commit/479850eb7439ce454b7687a3177da54fc2556308"
   },
   "halifaxnext": {
@@ -1289,7 +1291,7 @@
   "parkready": {
     "date": "2026-12-02",
     "path": "scripts/alberta.py",
-    "through": "4e51ddf883d43e03dd97c6f9d608120d939fb6b6",
+    "through": "7bdb2baa8f5e27cd5c2b82ac4de3f54d65c37cb1",
     "url": "https://github.com/jsdyer/parkready/commit/20ef51068c504d43dbca3b673987659790d67b18"
   },
   "parkvisits": {
@@ -1850,6 +1852,11 @@
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/streetworkdiary/commit/e590b6f26ad62d49274439bd69cfd73a3b61278a"
   },
+  "strikewatch": {
+    "date": "2026-12-15",
+    "path": "scripts/history_view.py",
+    "url": "https://github.com/jsdyer/strikewatch/commit/b0adeff133cd33f25e2d9115a91858b41bda0654"
+  },
   "subscriptionaudit": {
     "date": "2026-12-06",
     "path": "scripts/build.py",
@@ -1987,7 +1994,7 @@
   "translink": {
     "date": "2026-11-26",
     "path": "web/index.html",
-    "through": "bb626bc670274de0fdfa3a2145480484f0184d06",
+    "through": "1348fc4ba0902bd11abc3ed75e55f705abdbeafe",
     "url": "https://github.com/jsdyer/translink/commit/0595b009ef0505e3c5544ec9ea8c3ca40fe995b7"
   },
   "trawldeck": {
@@ -2039,7 +2046,7 @@
   "warningreplay": {
     "date": "2026-12-12",
     "path": "scripts/uk_library.py",
-    "through": "49fdd7f8ac734ec1f55728aa6f4b31e091c13775",
+    "through": "23e855aadc77430e397986a0ca1d54103641aeae",
     "url": "https://github.com/jsdyer/warningreplay/commit/09fdb459f550b7098c85c47e264dc29b22281eed"
   },
   "waternotice": {

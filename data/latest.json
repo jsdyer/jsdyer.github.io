@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-15T03:31:45Z",
+  "checked": "2026-12-15T09:29:00Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-15T03:31:45Z",
+      "ok": "2026-12-15T09:29:00Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-712972583ac9618024",
+      "tool": "dockdiary",
+      "when": "2026-12-15T08:54:17Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Pape Ave / Gamble Ave went from 0 to 18 available return spaces",
+      "detail": "Dec 15 at 02:52 EST · 19 bikes, 0 return spaces. Dec 15 at 03:54 EST · 1 bikes, 18 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=052763ac927bce9197aa6381f508576f#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-15T09:29:00Z"
+    },
+    {
+      "id": "item-0f6c1bb329ef3764b1",
+      "tool": "buoybench",
+      "when": "2026-12-15T08:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.9 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.10 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4400150/2026-12-15-0805-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-15T09:29:00Z"
+    },
     {
       "id": "item-4199e3a8e2fad867d5",
       "tool": "dockdiary",
@@ -106,19 +132,6 @@
       "detail": "The median of 24 saved readings there in the preceding 24 hours was 0.60 m. Select Halibut Bank in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
       "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4600146/2026-12-15-0205-4600146-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 3,
-      "first": "2026-12-15T03:31:45Z"
-    },
-    {
-      "id": "item-0ac0a653c5cef29dab",
-      "tool": "buoybench",
-      "when": "2026-12-15T00:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 2.1 m at Sentry Shoal",
-      "detail": "The median of 22 saved readings there in the preceding 24 hours was 1.20 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4600131/2026-12-15-0005-4600131-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 3,
       "first": "2026-12-15T03:31:45Z"
@@ -176,6 +189,19 @@
       "first": "2026-12-14T21:28:51Z"
     },
     {
+      "id": "item-ee0f6a92c1a02b5746",
+      "tool": "hotspotledger",
+      "when": "2026-12-14T14:53:00Z",
+      "kind": "Bird checklist",
+      "title": "Inglewood Bird Sanctuary · Mallard count of 500",
+      "detail": "An eBird checklist in Calgary reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=ab&b=west",
+      "source": "https://ebird.org/checklist/S417169430",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 4,
+      "first": "2026-12-15T09:29:00Z"
+    },
+    {
       "id": "item-f870f282805249f2e8",
       "tool": "dockdiary",
       "when": "2026-12-14T14:32:45Z",
@@ -200,6 +226,19 @@
       "publisher": "CBSA wait reports",
       "weight": 4,
       "first": "2026-12-14T03:26:55Z"
+    },
+    {
+      "id": "item-725e3bc88534901781",
+      "tool": "consultationwatch",
+      "when": "2026-12-14",
+      "kind": "Consultation opened",
+      "title": "Consultation on new Gas Metering Specifications for Ultrasonic Gas Meters and Revised Gas Metering Specifications for…",
+      "detail": "Innovation, Science and Economic Development Canada listed 2027-02-22 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0295",
+      "source": "https://ised-isde.canada.ca/site/measurement-canada/en/measurement-canada/consultations/consultation-proposed-specifications-multipath-and-integral-ultrasonic-gas-meters-well-proposed",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-15T09:29:00Z"
     },
     {
       "id": "item-ba690bbcf62891032e",
@@ -664,7 +703,7 @@
       "title": "Canada-Nova Scotia Equivalency Agreement Regarding the Control of Greenhouse Gas Emissions from Natural Gas-fired…",
       "detail": "Environment and Climate Change Canada listed 2027-02-10 as the end of the comment period. Check the original consultation for changes.",
       "url": "/consultationwatch/?scope=all&q=C-0033908",
-      "source": "https://canada-preview.adobecqms.net/en/environment-climate-change/services/canadian-environmental-protection-act-registry/agreements/equivalency/agreement-equivalency-nova-scotia-federal-2027.html",
+      "source": "https://www.canada.ca/en/environment-climate-change/services/canadian-environmental-protection-act-registry/agreements/equivalency/agreement-equivalency-nova-scotia-federal-2027.html",
       "publisher": "Federal consultation",
       "weight": 3,
       "first": "2026-12-12T15:31:27Z"
@@ -1110,6 +1149,32 @@
       "publisher": "CanadaBuys",
       "weight": 3,
       "first": "2026-12-10T21:29:35Z"
+    },
+    {
+      "id": "item-8778fd3742ce857e0f",
+      "tool": "consultationwatch",
+      "when": "2026-12-09",
+      "kind": "Consultation opened",
+      "title": "Release of draft (Step 2) ICH S13: Nonclinical Safety Evaluation for Oligonucleotide Based Therapeutics",
+      "detail": "Health Canada listed 2027-03-09 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0001197",
+      "source": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/consultations-notices.html",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-15T09:29:00Z"
+    },
+    {
+      "id": "item-27ce955b028aeacc62",
+      "tool": "consultationwatch",
+      "when": "2026-12-09",
+      "kind": "Consultation opened",
+      "title": "Release of draft (Step 2) ICH Q3C(R10): Impurities: Residual Solvents",
+      "detail": "Health Canada listed 2027-03-09 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0001196",
+      "source": "https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/applications-submissions/guidance-documents/international-council-harmonisation/consultations-notices.html",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-15T09:29:00Z"
     },
     {
       "id": "item-55968d341093262074",
@@ -4221,6 +4286,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-15",
+      "title": "Filaments on the Rotating Sun",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-15-filaments-on-the-rotating-sun/",
+      "credit": "Alessandro Ravagnin (Unione Astrofili Italiani)",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/2026-05-16-28_Sequence.jpgHighRes_low1.jpg"
+    },
+    {
       "date": "2026-12-14",
       "title": "Wings of the Seagull Nebula",
       "page": "https://science.nasa.gov/image-article/apod/apod-2026-december-14-wings-of-the-seagull-nebula/",
@@ -4323,14 +4396,6 @@
       "credit": "Aldo Zanetti",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Abell35.jpg"
-    },
-    {
-      "date": "2026-12-01",
-      "title": "Asteroids Didymos and Dimorphos After Impact",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-1-asteroids-didymos-and-dimorphos-after-impact/",
-      "credit": "ESA, Hera mission",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/DimorphosDidymos_Hera_960.jpg"
     }
   ]
 }
