@@ -5800,5 +5800,21 @@
     "collection_steps": [
       "Check official labour sources"
     ]
+  },
+  "jsdyer/chartwatch/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/chartwatch/data/status.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Weekly Wikipedia and ListenBrainz charts checked",
+        "max_age_seconds": 345600
+      }
+    ],
+    "collection_steps": [
+      "Refresh weekly charts"
+    ]
   }
 }

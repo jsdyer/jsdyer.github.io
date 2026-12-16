@@ -640,3 +640,19 @@ the collection result in the next private report.
 ```sh
 sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 strikewatch
 ```
+
+### Chart Watch
+
+The Pages workflow checks the Canadian Wikipedia and global ListenBrainz
+archives at 21:35 UTC on Tuesday, Thursday and Saturday. The watchdog reads
+`checked_at` from [Chart Watch status](https://coolcode.ca/chartwatch/data/status.json)
+and allows four days between successful checks. The newest completed weeks
+appear separately as `latest` and `artist_latest`. The Apple, TMDB and Open
+Library charts load on request and have no scheduled snapshots.
+
+The existing timer downloads the target automatically. To verify access and
+the first collection, look for `jsdyer/chartwatch` in the next report.
+
+```sh
+sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 chartwatch
+```

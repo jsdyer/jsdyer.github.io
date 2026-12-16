@@ -965,6 +965,23 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/chartwatch",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "35 21 * * 2,4,6"
+        ],
+        "inputs": {}
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/chirproom",
     "branch": "main",
     "workflows": [

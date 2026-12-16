@@ -448,3 +448,21 @@ Radar Scenes serves five dated examples locally. A visitor can ask for a fresh r
 * `/api/radarscenes/observations` takes a numeric waterbody `id` and returns source CSV, from 1984 through today in UTC. Wet area as a percentage of the historical footprint measures surface extent. Cape Town’s storage percentages come from a separate municipal file.
 
 The Worker uses the existing request limiter, a shared 90 requests per minute and an 18-second source timeout. It does not store search coordinates or responses in the gateway cache. Hosts, projections, formats and selected properties are fixed. Requests pass no visitor headers to the provider. Check `tests/cloudflare-gateway.test.mjs` when changing the request or response shape.
+
+## Chart Watch
+
+`GET /api/chartwatch/list?chart=songs&country=ca` returns the current Canadian Apple Music top ten. Both parameters are required. The response includes `chart`, `country`, `checked` (the UTC time the Worker retrieved the list), a `source` link and ordered `rows`. Each row has `id`, `title`, `subtitle` and `url`. The first row ranks first. A failed or incomplete lookup never fills gaps by moving lower entries up.
+
+| Provider | Chart | Country | Coverage |
+| --- | --- | --- | --- |
+| [Apple Marketing Tools](https://rss.marketingtools.apple.com/) | `songs`, `albums`, `podcasts`, `episodes`, `books`, `freebooks`, `audiobooks`, `apps`, `paidapps` | `ca`, `us`, `gb`, `au`, `jp`, `fr`, `de` | Up to ten entries from the selected storefront. Books default to paid, apps to free. Availability varies by storefront. |
+| [TMDB movies](https://developer.themoviedb.org/reference/trending-movies) and [TV](https://developer.themoviedb.org/reference/trending-tv) | `movies`, `tv` | `global` | First page of weekly trends, up to 20 titles. The year refers to release or first broadcast. |
+| [Open Library](https://openlibrary.org/trending/weekly) | `reading` | `global` | Up to 25 works trending this week on Open Library. |
+
+Apple and Open Library require no key. TMDB reuses the existing Worker secret `TMDB_READ_ACCESS_TOKEN`. Only the TMDB charts depend on it. Check `/api/status` for the `chartwatch_tmdb` configuration flag. Keep source attribution and provider links visible in the tool.
+
+The Worker requests fixed URLs, rejects redirects, strips artwork and caches the current response for 15 minutes using a single replaceable D1 discovery cache entry per combination. Requests after expiry fetch a new list. There is no chart history or scheduled collection on this route. Do not use the retrieval time as the provider's publication date or assume that a storefront list represents a full week. The shared hourly limits are 400 Apple requests, 30 TMDB requests and 30 Open Library requests, in addition to the visitor limit. Open Library requests are also spaced at least 1.1 seconds apart.
+
+Apple sometimes serves one feed size while another times out. Each chart has two fixed sizes in `chartAppleFeeds`. A network error, timeout or server error allows one retry at the alternate size for the same chart and country. Each attempt counts against the hourly allowance. The first has up to eight seconds and the second up to ten within a 20-second deadline. Redirects, provider rate limits and invalid entries stop the lookup. The response always uses the first ten positions of one feed and links to the exact feed used.
+
+To change supported charts or markets, edit `chart-gateway.js` and the matching Chart Watch controls. Check feed availability for each new market. From the hub root run `python3 scripts/sync_operations.py`, `node --test tests/chart-gateway.test.mjs tests/cloudflare-gateway.test.mjs tests/cloudflare-outcomes.test.mjs` and `npm --prefix services/cloudflare-visitor run check` after installing the locked dependencies. Follow the content-only Worker deployment procedure. Confirm the registry and test the Canadian example and `?chart=reading&country=global` before publishing the tool.

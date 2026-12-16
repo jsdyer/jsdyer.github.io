@@ -4575,5 +4575,59 @@
       "ISBN cross-check",
       "Compare book editions"
     ]
+  },
+  {
+    "href": "/chartwatch/?chart=canada",
+    "title": "Which Wikipedia articles climbed the charts in Canada?",
+    "aliases": [
+      "weekly Wikipedia rankings in Canada",
+      "trending articles in Canada",
+      "Canada Pulse weekly archive"
+    ]
+  },
+  {
+    "href": "/chartwatch/?chart=artists",
+    "title": "Most played artists on ListenBrainz by week",
+    "aliases": [
+      "weekly artist charts",
+      "ListenBrainz top artists",
+      "global listening charts"
+    ]
+  },
+  {
+    "href": "/chartwatch/?chart=songs&country=ca",
+    "title": "Top songs on Apple Music in Canada",
+    "aliases": [
+      "Canadian music chart",
+      "most played songs in Canada",
+      "Canada and US song rankings"
+    ]
+  },
+  {
+    "href": "/chartwatch/?chart=movies",
+    "title": "Trending movies worldwide this week on TMDB",
+    "aliases": [
+      "popular films this week",
+      "weekly movie chart",
+      "TMDB trending movies"
+    ]
+  },
+  {
+    "href": "/chartwatch/?chart=podcasts&country=ca",
+    "title": "Top shows on Apple Podcasts in Canada",
+    "aliases": [
+      "Canadian podcast charts",
+      "popular podcasts in Canada",
+      "top ten podcasts"
+    ]
+  },
+  {
+    "href": "/chartwatch/?chart=reading",
+    "title": "Which books are trending on Open Library this week?",
+    "aliases": [
+      "weekly book chart",
+      "popular books this week",
+      "Open Library trending books"
+    ]
   }
 ]

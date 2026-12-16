@@ -1311,6 +1311,29 @@
       ]
     },
     {
+      "repo": "jsdyer/chartwatch",
+      "branch": "main",
+      "workflow": "pages.yml",
+      "crons": [
+        "35 21 * * 2,4,6"
+      ],
+      "inputs": {},
+      "freshness": [
+        {
+          "url": "https://coolcode.ca/chartwatch/data/status.json",
+          "json_path": [
+            "checked_at"
+          ],
+          "precision": "timestamp",
+          "label": "Weekly Wikipedia and ListenBrainz charts checked",
+          "max_age_seconds": 345600
+        }
+      ],
+      "collection_steps": [
+        "Refresh weekly charts"
+      ]
+    },
+    {
       "repo": "jsdyer/chirproom",
       "branch": "main",
       "workflow": "refresh.yml",

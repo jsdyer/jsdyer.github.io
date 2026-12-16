@@ -18105,6 +18105,83 @@
     ]
   },
   {
+    "id": "chartwatch",
+    "title": "Chart Watch",
+    "description": "See which Wikipedia articles climbed in Canada, follow global music listening and compare current songs, podcasts, books and apps across countries.",
+    "category": "media",
+    "tags": [
+      "charts",
+      "music",
+      "trending",
+      "Canada",
+      "Wikipedia",
+      "ListenBrainz",
+      "movies",
+      "TV",
+      "apps",
+      "podcasts",
+      "books",
+      "weekly rankings",
+      "Apple Music"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/chartwatch/",
+    "source": "https://github.com/jsdyer/chartwatch",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Weekly charts from Canada Pulse’s Wikimedia archive and ListenBrainz, plus current Apple, TMDB and Open Library rankings on request.",
+      "probes": [
+        {
+          "label": "Charts checked",
+          "url": "https://coolcode.ca/chartwatch/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "value": "2026-12-16 07:25 UTC"
+        },
+        {
+          "label": "Canadian Wikipedia chart",
+          "url": "https://coolcode.ca/chartwatch/data/status.json",
+          "path": [
+            "earliest"
+          ],
+          "end_path": [
+            "latest"
+          ],
+          "count_at": {
+            "path": [
+              "week_count"
+            ],
+            "unit": "weeks"
+          },
+          "value": "2021-01-04–2026-12-13",
+          "count": 296
+        },
+        {
+          "label": "ListenBrainz week ending",
+          "url": "https://coolcode.ca/chartwatch/data/status.json",
+          "path": [
+            "artist_latest"
+          ],
+          "value": "2026-12-13"
+        }
+      ]
+    },
+    "readme": {
+      "note": "Pick a week to see which Wikipedia articles climbed in Canada. Open a title to see its daily ranks and jump to its strongest day in Canada Pulse. Switch to global ListenBrainz artists or compare the current Canadian and US Apple charts. Only the Wikipedia and artist charts have saved weeks."
+    },
+    "task_label": "Canadian Weekly Charts, Music, Movies and Books",
+    "sync_manifest": true,
+    "dataset": {
+      "title": "Weekly Wikipedia rankings in Canada",
+      "file": "data/canada.json",
+      "format": "JSON"
+    }
+  },
+  {
     "id": "planehere",
     "title": "Plane Here",
     "description": "Identify nearby aircraft, compare Canadian airport traffic by month and explore common airliner sizes.",

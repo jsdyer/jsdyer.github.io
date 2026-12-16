@@ -41,6 +41,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | ccts-ledger | - | - | Canadian reports and saved Australian TIO and US FCC figures. Source links open by choice. |
 | certtrail | - | crt.sh | Certificate records |
 | channelqueue | channelqueue | - | YouTube |
+| chartwatch | chartwatch | - | Current Apple storefront, TMDB and Open Library charts. Canada Pulse and ListenBrainz weeks load from saved files. |
 | chordsteps | - | - | Reviewed Open Guitar Chords voicings and fret positions are bundled with the page. Practice and playback run in the tab. |
 | civiclookup | - | Open North Represent | Representative search |
 | clamcounter | - | - | Dated menu records and personal quotes |
