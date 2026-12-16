@@ -1,88 +1,140 @@
 {
-  "checked": "2026-12-15T21:33:38Z",
+  "checked": "2026-12-16T03:28:00Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-15T21:33:38Z",
+      "ok": "2026-12-16T03:28:00Z",
       "failed": false
     }
   },
   "items": [
     {
+      "id": "item-ead4a835ec7b839fb8",
+      "tool": "buoybench",
+      "when": "2026-12-16T01:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 6 m at La Have Bank",
+      "detail": "The median of 23 saved readings there in the preceding 24 hours was 2.90 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261216/WXO-DD/observations/swob-ml/marine/moored-buoys/20261216/4400150/2026-12-16-0105-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-16T03:28:00Z"
+    },
+    {
+      "id": "item-93a2f707349f68c512",
+      "tool": "buoybench",
+      "when": "2026-12-16T00:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 4.6 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.75 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261216/WXO-DD/observations/swob-ml/marine/moored-buoys/20261216/4400258/2026-12-16-0005-4400258-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-16T03:28:00Z"
+    },
+    {
+      "id": "item-712972583ac9618024",
+      "tool": "dockdiary",
+      "when": "2026-12-15T21:53:10Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Church St / Wood St went from 0 to 22 available bikes",
+      "detail": "Dec 15 at 15:53 EST · 0 bikes, 26 return spaces. Dec 15 at 16:53 EST · 22 bikes, 4 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=524590c5d3e31674dbdbda29cf6a13c6#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-16T03:28:00Z"
+    },
+    {
       "id": "item-dda71b05f9c02cf76f",
       "tool": "buoybench",
-      "when": "2026-12-15T20:05:00Z",
+      "when": "2026-12-15T21:05:00Z",
       "kind": "Buoy observation",
-      "title": "Significant wave height reached 4.3 m at Halifax Harbour",
-      "detail": "The median of 22 saved readings there in the preceding 24 hours was 1.30 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
+      "title": "Significant wave height reached 4.8 m at Halifax Harbour",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.35 m. Select Halifax Harbour in the buoy explorer to inspect the saved readings.",
       "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4400258/2026-12-15-2005-4400258-AUTO-swob.xml",
+      "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4400258/2026-12-15-2105-4400258-AUTO-swob.xml",
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-15T14:45:04Z"
+    },
+    {
+      "id": "item-0f6c1bb329ef3764b1",
+      "tool": "buoybench",
+      "when": "2026-12-15T21:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 7.5 m at La Have Bank",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 2.00 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4400150/2026-12-15-2105-4400150-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 5,
+      "first": "2026-12-15T09:29:00Z"
     },
     {
       "id": "item-6987a80c3445f95c41",
@@ -96,32 +148,6 @@
       "publisher": "CityBikes · current network feed",
       "weight": 3,
       "first": "2026-12-15T14:45:04Z"
-    },
-    {
-      "id": "item-1d10a7451246ca789c",
-      "tool": "dockdiary",
-      "when": "2026-12-15T17:56:06Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · Pender & Burrard went from 0 to 18 available return spaces",
-      "detail": "Dec 15 at 09:50 MST · 26 bikes, 0 return spaces. Dec 15 at 10:56 MST · 6 bikes, 18 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=bf8408067b0e0c963f3ff526977bcef3#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-15T21:33:38Z"
-    },
-    {
-      "id": "item-0f6c1bb329ef3764b1",
-      "tool": "buoybench",
-      "when": "2026-12-15T17:05:00Z",
-      "kind": "Buoy observation",
-      "title": "Significant wave height reached 6.4 m at La Have Bank",
-      "detail": "The median of 23 saved readings there in the preceding 24 hours was 1.40 m. Select La Have Bank in the buoy explorer to inspect the saved readings.",
-      "url": "/buoybench/#station",
-      "source": "https://dd.weather.gc.ca/20261215/WXO-DD/observations/swob-ml/marine/moored-buoys/20261215/4400150/2026-12-15-1705-4400150-AUTO-swob.xml",
-      "publisher": "Environment and Climate Change Canada",
-      "weight": 5,
-      "first": "2026-12-15T09:29:00Z"
     },
     {
       "id": "item-27ea2a3526de25d94c",
@@ -4241,123 +4267,6 @@
       "url": "/bidwindow/?ref=cb-175-54732496#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W6399-27-SS30",
       "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-8fc2a9b95d6b0ac44b",
-      "tool": "statusledger",
-      "when": "2026-11-16T21:40:00Z",
-      "kind": "Incident resolved",
-      "title": "DigitalOcean · App Platform Accessibility in Cloud Panel",
-      "detail": "DigitalOcean logged an incident. Its recorded start and resolution were 2 h 29 min apart.",
-      "url": "/statusledger/?capture=2026-12-15T15%3A26%3A55Z&report=digitalocean%3Aincident%3Afdvp47jv22nl#detail",
-      "source": "https://status.digitalocean.com/incidents/fdvp47jv22nl",
-      "publisher": "DigitalOcean",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-f98ebefb1ea7d027c3",
-      "tool": "statusledger",
-      "when": "2026-11-16T16:26:26Z",
-      "kind": "Incident resolved",
-      "title": "GitHub · Incident with Pull Requests",
-      "detail": "GitHub reported minor impact affecting Pull Requests, Actions. Its recorded start and resolution were 4 h 27 min apart.",
-      "url": "/statusledger/?capture=2026-12-15T15%3A26%3A55Z&report=github%3Aincident%3A2zfqmghmg3s3#detail",
-      "source": "https://www.githubstatus.com/incidents/2zfqmghmg3s3",
-      "publisher": "GitHub",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-9c3aab62f37470081c",
-      "tool": "voterecord",
-      "when": "2026-11-16",
-      "kind": "House vote",
-      "title": "Commons vote 191 splits 163 to 149 on C-41",
-      "detail": "Time allocation for Bill C-41, An Act to amend the Criminal Code and An Act to amend the Criminal Code (medical assistance… · Agreed To. 16 paired. Open the roll to see how each MP voted.",
-      "url": "/voterecord/#q=45-1+%23191",
-      "source": "https://www.ourcommons.ca/members/en/votes/45/1/191",
-      "publisher": "House of Commons",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-4b8cfa8d7e49b9f993",
-      "tool": "bankrates",
-      "when": "2026-11-16",
-      "kind": "Rate published",
-      "title": "Canadian price of US$1 reaches C$1.4298, its highest in 20 readings",
-      "detail": "The previous reading was C$1.4257. The 20 published observations since 2026-10-19 range from C$1.3960 to C$1.4298.",
-      "url": "/bankrates/?view=fx&series=FXUSDCAD&compare=&from=2026-10-19&through=2026-11-16",
-      "source": "https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2026-10-19&end_date=2026-11-16",
-      "publisher": "Bank of Canada",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-e32fc637f14daf5ad8",
-      "tool": "recallradar",
-      "when": "2026-11-16",
-      "kind": "Safety notice updated",
-      "title": "TARO-CANDESARTAN: affected lots may contain Esomeprazole 20mg capsules",
-      "detail": "The notice lists “Product quality”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/taro-candesartan-affected-lots-may-contain-esomeprazole-20mg-capsules",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-41be9110dcabbb9f40",
-      "tool": "recallradar",
-      "when": "2026-11-16",
-      "kind": "Safety notice updated",
-      "title": "Health Canada warns of inaccurate radon detectors sold online",
-      "detail": "The notice lists “Impact hazard - Injury hazard”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/health-canada-warns-inaccurate-radon-detectors-sold-online",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-4f2cbdfc546a063a65",
-      "tool": "oicdiary",
-      "when": "2026-11-16",
-      "kind": "Order approved",
-      "title": "Order directing a Commission do issue empowering the administration of Oaths",
-      "detail": "Cabinet approved P.C. 2026-1088, one of 3 orders in this collection approved that day. Order directing that a COMMISSION do issue under the Great Seal of Canada empowering Max Kaplan to administer the Oath of Allegiance, the Oath of Office or any other…",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1088",
-      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49292&lang=en&pc-number=2026-1088",
-      "publisher": "Privy Council Office",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-224772afe9959a09d8",
-      "tool": "bidwindow",
-      "when": "2026-11-16",
-      "kind": "Tender published",
-      "title": "Truck Crane",
-      "detail": "Department of National Defence (DND) listed this opportunity among 18 notices in the open file with this publication date. The file gives a closing time of 2026-12-21 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-486-79134921#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8476-277243%2FA",
-      "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-071a6a018172606dc2",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-16",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 4 notices including an advisory on IBM",
-      "detail": "Canada’s Cyber Centre updated AV26-1162 and 3 other notices, including notices on Qualcomm and Red Hat. The US known-exploited catalogue includes 0 of the 1 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1162",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/ibm-security-advisory-av26-1162",
-      "publisher": "Canadian Cyber Centre",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     }
