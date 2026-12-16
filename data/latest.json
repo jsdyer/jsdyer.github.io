@@ -1,88 +1,127 @@
 {
-  "checked": "2026-12-16T15:31:52Z",
+  "checked": "2026-12-16T21:30:09Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-16T15:31:52Z",
+      "ok": "2026-12-16T21:30:09Z",
       "failed": false
     }
   },
   "items": [
     {
-      "id": "item-8af48807fe50f56158",
+      "id": "item-05305b77b06ccf8740",
+      "tool": "nasa",
+      "when": "2026-12-16T19:50:00Z",
+      "kind": "Calculated close approach",
+      "title": "2017 YG1 · 38,373,732 km from Earth",
+      "detail": "NASA’s saved orbit estimate put this approach at 99.78 times the average Earth–Moon distance. It was the closest listed for this UTC date in the 2026-12-16 snapshot.",
+      "url": "/nasa/?capture=2026-12-16#asteroids",
+      "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3794966",
+      "publisher": "NASA JPL",
+      "weight": 2,
+      "first": "2026-12-16T21:30:09Z"
+    },
+    {
+      "id": "item-411986e81d420e922c",
       "tool": "dockdiary",
-      "when": "2026-12-16T13:20:53Z",
+      "when": "2026-12-16T19:48:52Z",
       "kind": "Bike-share availability",
-      "title": "Hamilton, ON · Sanders at Hollywood went from 12 to 0 available bikes",
-      "detail": "Dec 16 at 07:18 EST · 12 bikes, 0 return spaces. Dec 16 at 08:20 EST · 0 bikes, 11 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=sobi-hamilton&station=a7f3ee3b05806c3e979202c0590d5179#station-name",
-      "source": "https://api.citybik.es/v2/networks/sobi-hamilton",
+      "title": "Montréal, QC · Duke / Nazareth went from 0 to 27 available return spaces",
+      "detail": "Dec 16 at 13:49 EST · 37 bikes, 0 return spaces. Dec 16 at 14:48 EST · 10 bikes, 27 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=42dc8ba2d4e836ca6cc2a453202c539c#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-16T21:30:09Z"
+    },
+    {
+      "id": "item-8cdb61e0e9f5fbd1b7",
+      "tool": "bidwindow",
+      "when": "2026-12-16T17:27:11Z",
+      "kind": "Deadline changes observed",
+      "title": "CanadaBuys shows 21 changed deadlines",
+      "detail": "Compared with the 2026-12-15 file, 21 moved later. “EQ754-270345 Jordan Research Farm Building 30 Retrofit” moved from 2026-12-18 14:00 to 2027-01-12 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=WS6003769993-Doc6003799161#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS6003769993",
+      "publisher": "CanadaBuys",
+      "weight": 3,
+      "first": "2026-12-16T21:30:09Z"
+    },
+    {
+      "id": "item-0070430905515967c3",
+      "tool": "dockdiary",
+      "when": "2026-12-16T16:54:12Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Bute & Barclay went from 0 to 17 available bikes",
+      "detail": "Dec 16 at 08:48 MST · 0 bikes, 29 return spaces. Dec 16 at 09:54 MST · 17 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=5a34495280727a5b50b9aa41e14e9a16#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
       "publisher": "CityBikes · current network feed",
       "weight": 2,
-      "first": "2026-12-16T15:31:52Z"
+      "first": "2026-12-16T21:30:09Z"
     },
     {
       "id": "item-7eaac04e4b8962cf3a",
@@ -96,19 +135,6 @@
       "publisher": "NOAA Aviation Weather Center",
       "weight": 2,
       "first": "2026-12-16T15:31:52Z"
-    },
-    {
-      "id": "item-54c1aa82c713ff0cd2",
-      "tool": "dockdiary",
-      "when": "2026-12-16T05:51:57Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Lake Shore Blvd W / Ellis Ave went from 19 to 0 available bikes",
-      "detail": "Dec 15 at 23:47 EST · 19 bikes, 0 return spaces. Dec 16 at 00:51 EST · 0 bikes, 19 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=baedec3042f7094d0564ef8a1295e5d8#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-16T08:58:04Z"
     },
     {
       "id": "item-93a2f707349f68c512",
@@ -135,6 +161,45 @@
       "publisher": "Environment and Climate Change Canada",
       "weight": 5,
       "first": "2026-12-16T03:28:00Z"
+    },
+    {
+      "id": "item-a8fa7a13723ffa4fc6",
+      "tool": "patchsignal",
+      "when": "2026-12-16",
+      "kind": "Catalogue addition",
+      "title": "CISA lists a known exploited flaw in Liferay Portal and DXP",
+      "detail": "CISA describes CVE-2025-4576 as “Cross-Site Scripting Vulnerability”. CISA added 21 vulnerabilities across 16 vendors that day.",
+      "url": "/patchsignal/#cve=CVE-2025-4576",
+      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2025-4576",
+      "publisher": "US CISA",
+      "weight": 4,
+      "first": "2026-12-16T21:30:09Z"
+    },
+    {
+      "id": "item-68bc9e720d3b16b54e",
+      "tool": "exploitgraveyard",
+      "when": "2026-12-16",
+      "kind": "Notice updated",
+      "title": "Cyber Centre updates 10 notices including an advisory on Fortinet",
+      "detail": "Canada’s Cyber Centre updated AV26-1256 and 9 other notices, including notices on F5 and Nokia. The US known-exploited catalogue includes 6 of the 11 distinct CVE identifiers cited across these updates.",
+      "url": "/exploitgraveyard/?ca=AV26-1256",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/fortinet-security-advisory-av26-1256",
+      "publisher": "Canadian Cyber Centre",
+      "weight": 4,
+      "first": "2026-12-16T21:30:09Z"
+    },
+    {
+      "id": "item-99f22c859f34c456f9",
+      "tool": "consultationwatch",
+      "when": "2026-12-16",
+      "kind": "Consultation opened",
+      "title": "Notification concerning public consultations for proposed amendments to registered biopesticide active ingredients, Notice…",
+      "detail": "Health Canada listed 2027-02-14 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0001198",
+      "source": "https://www.canada.ca/en/health-canada/services/consumer-product-safety/pesticides-pest-management/public/consultations/notice-intent/2026/notification-concerning-public-consultations-proposed-amendments-registered-biopesticide-active-ingredients.html",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-16T21:30:09Z"
     },
     {
       "id": "item-712972583ac9618024",
@@ -228,19 +293,6 @@
       "first": "2026-12-15T03:31:45Z"
     },
     {
-      "id": "item-76704a52f2cc718aed",
-      "tool": "exploitgraveyard",
-      "when": "2026-12-15",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 4 notices including an advisory on VMware",
-      "detail": "Canada’s Cyber Centre updated AV26-1203 and 3 other notices, including notices on Mozilla and GitLab. The US known-exploited catalogue includes 1 of the 1 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1203",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/vmware-security-advisory-av26-1203",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 4,
-      "first": "2026-12-16T08:58:04Z"
-    },
-    {
       "id": "item-1e4acd7a4e8f295a3b",
       "tool": "bankrates",
       "when": "2026-12-15",
@@ -293,14 +345,27 @@
       "first": "2026-12-16T15:31:52Z"
     },
     {
+      "id": "item-76704a52f2cc718aed",
+      "tool": "exploitgraveyard",
+      "when": "2026-12-15",
+      "kind": "Notice updated",
+      "title": "Cyber Centre updates 3 notices including an advisory on Mozilla",
+      "detail": "Canada’s Cyber Centre updated AV26-1268 and 2 other notices, including notices on GitLab and Apple.",
+      "url": "/exploitgraveyard/?ca=AV26-1268",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/mozilla-security-advisory-av26-1268",
+      "publisher": "Canadian Cyber Centre",
+      "weight": 2,
+      "first": "2026-12-16T08:58:04Z"
+    },
+    {
       "id": "item-5327bca936dc16e94b",
       "tool": "bidwindow",
       "when": "2026-12-15",
       "kind": "Tender published",
-      "title": "01R11-270403 - Pilot-Scale Shelf Freeze Dryer",
-      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity. The file gives a closing time of 2026-12-30 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=WS5959265386-Doc6035098469#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5959265386",
+      "title": "Snowshoe Bindings",
+      "detail": "Department of National Defence (DND) listed this opportunity among 37 notices in the open file with this publication date. The file gives a closing time of 2027-01-26 17:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-905-68188115#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-270923",
       "publisher": "CanadaBuys",
       "weight": 2,
       "first": "2026-12-15T14:45:04Z"
@@ -480,7 +545,7 @@
       "when": "2026-12-14",
       "kind": "Tender published",
       "title": "Rotary Chairs",
-      "detail": "Department of National Defence (DND) listed this opportunity among 28 notices in the open file with this publication date. The file gives a closing time of 2026-12-24 16:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 29 notices in the open file with this publication date. The file gives a closing time of 2026-12-24 16:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-958-36764879#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W3827-27-J482",
       "publisher": "CanadaBuys",
@@ -1155,8 +1220,8 @@
       "tool": "exploitgraveyard",
       "when": "2026-12-10",
       "kind": "Notice updated",
-      "title": "Cyber Centre updates 8 notices including an advisory on Palo Alto Networks",
-      "detail": "Canada’s Cyber Centre updated AV26-1253 and 7 other notices, including notices on SolarWinds and Atlassian. The US known-exploited catalogue includes 3 of the 11 distinct CVE identifiers cited across these updates.",
+      "title": "Cyber Centre updates 7 notices including an advisory on Palo Alto Networks",
+      "detail": "Canada’s Cyber Centre updated AV26-1253 and 6 other notices, including notices on SolarWinds and Atlassian. The US known-exploited catalogue includes 2 of the 10 distinct CVE identifiers cited across these updates.",
       "url": "/exploitgraveyard/?ca=AV26-1253",
       "source": "https://www.cyber.gc.ca/en/alerts-advisories/palo-alto-networks-security-advisory-av26-1253",
       "publisher": "Canadian Cyber Centre",
@@ -1229,19 +1294,6 @@
       "first": "2026-12-09T21:08:31Z"
     },
     {
-      "id": "item-a0fe52534f9e22f49d",
-      "tool": "dockdiary",
-      "when": "2026-12-09T17:51:11Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Dundonald St / Church St went from 0 to 22 available bikes",
-      "detail": "Dec 09 at 11:51 EST · 0 bikes, 38 return spaces. Dec 09 at 12:51 EST · 22 bikes, 16 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=deb6cce4318ac072f72c4988efd9dbdf#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 3,
-      "first": "2026-12-09T15:31:06Z"
-    },
-    {
       "id": "item-a7eeb67045d14a3515",
       "tool": "bidwindow",
       "when": "2026-12-09T17:25:09Z",
@@ -1253,6 +1305,19 @@
       "publisher": "CanadaBuys",
       "weight": 4,
       "first": "2026-12-09T21:08:31Z"
+    },
+    {
+      "id": "item-b2ea399d500d5b1ed0",
+      "tool": "dockdiary",
+      "when": "2026-12-09T15:47:52Z",
+      "kind": "Bike-share availability",
+      "title": "Vancouver · Balsam & Cornwall went from 0 to 10 available return spaces",
+      "detail": "Dec 09 at 07:58 MST · 17 bikes, 0 return spaces. Dec 09 at 08:47 MST · 7 bikes, 10 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=mobibikes&station=5ba6e9725b1b0ee8cd25df976e47726b#station-name",
+      "source": "https://api.citybik.es/v2/networks/mobibikes",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-16T21:30:09Z"
     },
     {
       "id": "item-fd81f595544fb4453e",
@@ -1845,7 +1910,7 @@
       "when": "2026-12-07",
       "kind": "Tender published",
       "title": "Intensive Care Unit Beds",
-      "detail": "Government of the Northwest Territories (GNWT) listed this opportunity among 34 notices in the open file with this publication date. The file gives a closing time of 2026-12-18 16:00 UTC−05:00.",
+      "detail": "Government of the Northwest Territories (GNWT) listed this opportunity among 33 notices in the open file with this publication date. The file gives a closing time of 2026-12-18 16:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-92-43017251#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=EV9528",
       "publisher": "CanadaBuys",
@@ -2490,6 +2555,19 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
+      "id": "item-d6871906434e38f895",
+      "tool": "consultationwatch",
+      "when": "2026-12-03",
+      "kind": "Consultation opened",
+      "title": "Consultation on the Bureau’s proposal to update the filing fees for merger reviews",
+      "detail": "Innovation, Science and Economic Development Canada listed 2027-01-15 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0297",
+      "source": "https://competition-bureau.canada.ca/en/how-we-foster-competition/consultations/consultation-bureaus-proposal-update-filing-fees-merger-reviews",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-16T21:30:09Z"
+    },
+    {
       "id": "item-90234c8f8f7676c524",
       "tool": "patchsignal",
       "when": "2026-12-03",
@@ -2659,6 +2737,19 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
+      "id": "item-cad5ecea6995175c5f",
+      "tool": "exploitgraveyard",
+      "when": "2026-12-02",
+      "kind": "Notice updated",
+      "title": "Cyber Centre updates 7 notices including an advisory on Veeam",
+      "detail": "Canada’s Cyber Centre updated AV26-777 and 6 other notices, including notices on Citrix and WatchGuard. The US known-exploited catalogue includes 2 of the 6 distinct CVE identifiers cited across these updates.",
+      "url": "/exploitgraveyard/?ca=AV26-777",
+      "source": "https://www.cyber.gc.ca/en/alerts-advisories/veeam-security-advisory-av26-777",
+      "publisher": "Canadian Cyber Centre",
+      "weight": 4,
+      "first": "2026-12-04T21:33:23Z"
+    },
+    {
       "id": "item-a35439dfa872d88fdc",
       "tool": "voterecord",
       "when": "2026-12-02",
@@ -2711,25 +2802,12 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
-      "id": "item-cad5ecea6995175c5f",
-      "tool": "exploitgraveyard",
-      "when": "2026-12-02",
-      "kind": "Notice updated",
-      "title": "Cyber Centre updates 7 notices including an advisory on Citrix",
-      "detail": "Canada’s Cyber Centre updated AV26-1223 and 6 other notices, including notices on Veeam and WatchGuard. The US known-exploited catalogue includes 0 of the 6 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AV26-1223",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/citrix-security-advisory-av26-1223",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
       "id": "item-c3ecc14d2ccefe9dce",
       "tool": "bidwindow",
       "when": "2026-12-02",
       "kind": "Tender published",
       "title": "Engraving System",
-      "detail": "Department of National Defence (DND) listed this opportunity among 29 notices in the open file with this publication date. The file gives a closing time of 2026-12-16 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 28 notices in the open file with this publication date. The file gives a closing time of 2026-12-16 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-472-80712997#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-270864%2FB",
       "publisher": "CanadaBuys",
@@ -2858,10 +2936,10 @@
       "tool": "bidwindow",
       "when": "2026-12-01",
       "kind": "Tender published",
-      "title": "Wattmeter",
-      "detail": "Royal Canadian Mounted Police (RCMP) listed this opportunity among 42 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-633-6841762#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=202703049%2FA",
+      "title": "Detector, Gas",
+      "detail": "Department of National Defence (DND) listed this opportunity among 37 notices in the open file with this publication date. The file gives a closing time of 2027-01-07 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-582-87860832#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8485-279523%2FB",
       "publisher": "CanadaBuys",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
@@ -3015,7 +3093,7 @@
       "when": "2026-11-30",
       "kind": "Tender published",
       "title": "Soda Lime",
-      "detail": "Department of National Defence (DND) listed this opportunity among 31 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 24 notices in the open file with this publication date. The file gives a closing time of 2026-12-18 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-549-9593872#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8482-275856%2FA",
       "publisher": "CanadaBuys",
@@ -3522,7 +3600,7 @@
       "when": "2026-11-26",
       "kind": "Tender published",
       "title": "Truck, Medium",
-      "detail": "Department of National Defence (DND) listed this opportunity among 20 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 19 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-977-10781397#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8476-26N070%2FA",
       "publisher": "CanadaBuys",
@@ -3677,10 +3755,10 @@
       "tool": "bidwindow",
       "when": "2026-11-25",
       "kind": "Tender published",
-      "title": "Office Furniture",
-      "detail": "Shared Services Canada (SSC) listed this opportunity among 25 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-813-83245071#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=R-217805",
+      "title": "Two-horse Landau Carriage",
+      "detail": "Department of Public Works and Government Services (PSPC) listed this opportunity among 24 notices in the open file with this publication date. The file gives a closing time of 2026-12-21 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=WS5967400952-Doc5967443537#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS5967400952",
       "publisher": "CanadaBuys",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
@@ -3821,7 +3899,7 @@
       "when": "2026-11-24",
       "kind": "Tender published",
       "title": "Information Technology and Operational Technology Cybersecurity Source List",
-      "detail": "Defence Construction Canada / Construction de Défense Canada listed this opportunity among 14 notices in the open file with this publication date. The file gives a closing time of 2027-01-12 14:00 UTC−05:00.",
+      "detail": "Defence Construction Canada / Construction de Défense Canada listed this opportunity among 12 notices in the open file with this publication date. The file gives a closing time of 2027-01-12 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=MX-243100884220#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=MPDAES39_86747",
       "publisher": "CanadaBuys",
@@ -4063,19 +4141,6 @@
       "first": "2026-12-04T21:33:23Z"
     },
     {
-      "id": "item-877d66fa6374ba7f7c",
-      "tool": "bidwindow",
-      "when": "2026-11-20",
-      "kind": "Tender published",
-      "title": "Acquisition of a broadband dielectric measurement system",
-      "detail": "National Research Council of Canada (NRC) listed this opportunity among 19 notices in the open file with this publication date. The file gives a closing time of 2026-12-15 14:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-38-55280054#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=26-58218-B",
-      "publisher": "CanadaBuys",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
       "id": "item-6b5226e6aa5bfea342",
       "tool": "recallradar",
       "when": "2026-11-20",
@@ -4086,6 +4151,19 @@
       "source": "https://recalls-rappels.canada.ca/en/alert-recall/camp-mountain-ice-axes-recalled-due-fall-hazard",
       "publisher": "Government of Canada recalls",
       "weight": 3,
+      "first": "2026-12-04T21:33:23Z"
+    },
+    {
+      "id": "item-877d66fa6374ba7f7c",
+      "tool": "bidwindow",
+      "when": "2026-11-20",
+      "kind": "Tender published",
+      "title": "Office Furniture",
+      "detail": "Shared Services Canada (SSC) listed this opportunity among 16 notices in the open file with this publication date. The file gives a closing time of 2026-12-28 14:00 UTC−05:00.",
+      "url": "/bidwindow/?ref=cb-381-8731821#matches",
+      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=R-217085",
+      "publisher": "CanadaBuys",
+      "weight": 2,
       "first": "2026-12-04T21:33:23Z"
     },
     {
@@ -4198,7 +4276,7 @@
       "when": "2026-11-19",
       "kind": "Tender published",
       "title": "Licence Plate",
-      "detail": "Department of National Defence (DND) listed this opportunity among 18 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 15 notices in the open file with this publication date. The file gives a closing time of 2027-01-13 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-824-86003362#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W8486-271062%2FA",
       "publisher": "CanadaBuys",
@@ -4302,7 +4380,7 @@
       "when": "2026-11-18",
       "kind": "Tender published",
       "title": "Table Top Folder Inserters",
-      "detail": "Canada Revenue Agency (CRA) listed this opportunity among 13 notices in the open file with this publication date. The file gives a closing time of 2027-01-08 14:00 UTC−05:00.",
+      "detail": "Canada Revenue Agency (CRA) listed this opportunity among 11 notices in the open file with this publication date. The file gives a closing time of 2027-01-08 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-228-96192749#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=1000549828",
       "publisher": "CanadaBuys",
@@ -4393,7 +4471,7 @@
       "when": "2026-11-17",
       "kind": "Tender published",
       "title": "CNC Lathe",
-      "detail": "Department of National Defence (DND) listed this opportunity among 14 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
+      "detail": "Department of National Defence (DND) listed this opportunity among 11 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-175-54732496#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W6399-27-SS30",
       "publisher": "CanadaBuys",
