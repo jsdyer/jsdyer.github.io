@@ -163,6 +163,12 @@ def main():
                 ('Indonesia website blocking', '/blockedorgone/?case=archive-id&day=2025-05-26#day-story'),
                 ('Halifax grass cutting', '/bidwindow/?ref=WS4737881591-Doc4800315803#matches'),
                 ('Petrie Island water quality', '/beachsheet/results/compare-beaches/?region=ottawa&a=ottawa-petrie-east-bay&b=ottawa-petrie-river&year=2026&date=2026-08-11'),
+                ('CANIX history', '/ix-ledger/?view=canix#canix'),
+                ('CANIX Winnipeg', '/ix-ledger/?view=canix&exchange=5137#canix'),
+                ('HFXIX merger', '/ix-ledger/?view=canix&exchange=906#canix'),
+                ('AESO pool price', '/gridpulse/market-data/#daily-prices'),
+                ('Australian health workforce', '/datadrawer/?card=australian-health-workforce'),
+                ('Canadian author ISBN', '/bookgraveyard/google-books/'),
                 ('DOCX MIME type', '/mimecabinet/docx-mime-type/'),
             ]:
                 page.fill('#hero-search', term)
