@@ -52,6 +52,10 @@
       "description": "Find data about a particular place, from a Halifax street or a Langley development proposal to a community in the Northwest Territories.",
       "related": [
         {
+          "label": "Check for renumbered rows in Dataset Diff",
+          "url": "/datasetdiff/?example=bike-racks"
+        },
+        {
           "label": "Langley Changes",
           "url": "/langleychanges/"
         },

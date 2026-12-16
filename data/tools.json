@@ -2646,7 +2646,7 @@
       "install_detail": "Your collector stores dated copies of a file or HTTPS feed in SQLite."
     },
     "readme": {
-      "note": "Load the bridge inspections. Check the four shared columns, then confirm record_id. Four of nine Annapolis County bridges changed Level 1 rating. Follow ANN006 to Chute Bridge in Evidence Lab, or inspect all three ANN002 rows on the original page before comparing the 2020 and 2023 values."
+      "note": "Try the fictional bike rack example. Matching by _id pairs each rack with a different one. Switch to ID and exclude row number changes to see the one status change. You can also load the bridge inspections and confirm record_id. Four of nine Annapolis County bridges changed Level 1 rating. Follow ANN006 to Chute Bridge in Evidence Lab, or inspect all three ANN002 rows on the original page before comparing the 2020 and 2023 values."
     },
     "sync_manifest": true,
     "task_label": "CSV and GeoJSON Change Comparison"
