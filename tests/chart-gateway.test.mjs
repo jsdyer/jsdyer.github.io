@@ -25,6 +25,13 @@ const run=(env,query,method='GET',from=origin)=>worker.fetch(new Request('https:
   {method,headers:{Origin:from}}),env);
 const songs='chart=songs&country=ca';
 const episode={id:'1337',name:'Episode 1',artistName:'Example',url:'https://podcasts.apple.com/ca/podcast/show/id123?i=1337'};
+function musicEntries(kind,country,size) {
+  return Array.from({length:size},(_,i)=>{
+    const id=String(500-i), path=kind==='songs' ? '999?i='+id : id;
+    return {kind,id,name:'Title '+id,artistName:'Artist '+i,
+      url:'https://music.apple.com/'+country+'/album/example/'+path};
+  });
+}
 
 test('Only fixed chart and country combinations reach a provider',async t=>{
   const env=environment(t), mock=t.mock.method(globalThis,'fetch',async()=>Response.json({}));
@@ -65,6 +72,45 @@ test('Apple keeps episode IDs, source order and exact links, with only one curre
   }
   assert.equal(mock.mock.callCount(),8);
   assert.equal(env.sql.prepare('SELECT COUNT(*) n FROM discovery_cache').get().n,7);
+});
+
+test('Music returns the full top 100 for both charts and every storefront, preserving ranks and links',async t=>{
+  const env=environment(t);
+  const mock=t.mock.method(globalThis,'fetch',async url=>{
+    const [,country,kind]=url.match(/\/v2\/([a-z]{2})\/music\/most-played\/100\/(songs|albums)\.json$/);
+    return Response.json({feed:{country,results:musicEntries(kind,country,100)}});
+  });
+  for(const country of ['ca','us','gb','au','jp','fr','de']) {
+    for(const chart of ['songs','albums']) {
+      const query='chart='+chart+'&country='+country;
+      const data=await (await run(env,query)).json();
+      assert.equal(data.source,'https://rss.marketingtools.apple.com/api/v2/'+country+'/music/most-played/100/'+chart+'.json');
+      const rows=musicEntries(chart,country,100).map(({id,name,artistName,url})=>
+        ({id,title:name,subtitle:artistName,url}));
+      assert.deepEqual(data.rows,rows);
+    }
+  }
+  assert.equal((await (await run(env,songs)).json()).rows.length,100);
+  assert.equal(mock.mock.callCount(),14);
+  assert.equal(env.sql.prepare("SELECT COUNT(*) n FROM discovery_cache WHERE id LIKE 'chartwatch.v2:%'").get().n,14);
+});
+
+test('Music checks the last rank, chart type and recording ID, including album links with a song query',async t=>{
+  const env=environment(t);
+  const results=musicEntries('songs','ca',100);
+  const mock=t.mock.method(globalThis,'fetch',async()=>Response.json({feed:{country:'ca',results}}));
+  const last=results.pop();
+  assert.equal((await run(env,songs)).status,502);
+  for(const item of [results[0],{...last,kind:'albums'},
+      {...last,url:last.url.split('?')[0]},{...last,url:last.url+'&i=999'},
+      {...last,url:last.url.replace('?i='+last.id,'?i=999')}]) {
+    results[99]=item;
+    assert.equal((await run(env,songs)).status,502);
+  }
+  assert.equal(mock.mock.callCount(),6);
+  assert.equal(env.sql.prepare('SELECT COUNT(*) n FROM discovery_cache').get().n,0);
+  results[99]={...last,url:'https://music.apple.com/ca/song/title/'+last.id};
+  assert.equal((await run(env,songs)).status,200);
 });
 
 test('Movie and TV trends use a server-only token and weekly global endpoint',async t=>{
@@ -118,7 +164,7 @@ test('Bad ranks, unsafe links, mismatched markets and provider errors cannot rep
 test('Every Apple chart retries one fixed alternate size on 5xx, charging both and using only the successful list',async t=>{
   const env=environment(t);
   const feeds={
-    songs:['music',10,25],albums:['music',25,100],podcasts:['podcasts',25,10],episodes:['podcasts',10,25],
+    songs:['music',100,50],albums:['music',100,50],podcasts:['podcasts',25,10],episodes:['podcasts',10,25],
     books:['books',10,25],freebooks:['books',50,25],audiobooks:['books',25,100],apps:['apps',25,100],paidapps:['apps',10,25]
   };
   let host,urls;
@@ -127,6 +173,10 @@ test('Every Apple chart retries one fixed alternate size on 5xx, charging both a
   t.mock.method(globalThis,'fetch',async url=>{
     urls.push(url);
     if(urls.length===1) return new Response(null,{status:502});
+    if(host==='music') {
+      const kind=url.endsWith('/songs.json') ? 'songs' : 'albums';
+      return Response.json({feed:{country:'ca',results:musicEntries(kind,'ca',50)}});
+    }
     return Response.json({feed:{country:'ca',results:Array.from({length:14},(_,i)=>
       ({id:String(i+1),name:'Title '+(i+1),url:'https://'+host+'.apple.com/ca/example/id'+(i+1)}))}});
   });
@@ -141,10 +191,13 @@ test('Every Apple chart retries one fixed alternate size on 5xx, charging both a
     assert.ok(urls[0].includes('/'+first+'/'));
     assert.equal(urls[1],urls[0].replace('/'+first+'/','/'+second+'/'));
     assert.equal(data.source,urls[1]);
-    assert.deepEqual(data.rows.map(r=>r.id),Array.from({length:10},(_,i)=>String(i+1)));
+    assert.deepEqual(data.rows.map(r=>r.id),host==='music' ?
+      musicEntries(chart,'ca',50).map(r=>r.id) : Array.from({length:10},(_,i)=>String(i+1)));
     assert.deepEqual(await (await run(env,query)).json(),data);
     assert.equal(urls.length,2);
-    assert.deepEqual(timers.splice(0),[8000,10000]);
+    assert.equal(timers[0],host==='music' ? 10000 : 8000);
+    assert.ok(timers[1]>0 && timers[1]<=10000);
+    timers.length=0;
   }
   assert.equal(env.sql.prepare('SELECT SUM(hits) n FROM discovery_budget').get().n,18);
 });

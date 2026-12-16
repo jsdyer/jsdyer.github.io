@@ -1,8 +1,8 @@
 // Current charts only. Each chart/storefront has one replaceable, short-lived
 // cache slot. Preserve source order and fail closed instead of changing ranks.
 const chartAppleFeeds = {
-  songs:      {path:'music/most-played/#/songs.json',        host:'music',    sizes:[10,25]},
-  albums:     {path:'music/most-played/#/albums.json',       host:'music',    sizes:[25,100]},
+  songs:      {path:'music/most-played/#/songs.json',        host:'music',    sizes:[100,50]},
+  albums:     {path:'music/most-played/#/albums.json',       host:'music',    sizes:[100,50]},
   podcasts:   {path:'podcasts/top/#/podcasts.json',         host:'podcasts', sizes:[25,10]},
   episodes:   {path:'podcasts/top/#/podcast-episodes.json', host:'podcasts', sizes:[10,25]},
   books:      {path:'books/top-paid/#/books.json',          host:'books',    sizes:[10,25]},
@@ -22,13 +22,22 @@ function chartText(value) {
   return value.replace(/\s+/gu,' ').trim();
 }
 
-function chartAppleRow(row,host,country) {
+function chartAppleRow(row,chart,country) {
+  const {host}=chartAppleFeeds[chart];
   if(typeof row?.id!=='string' || !/^\d{1,24}$/.test(row.id) ||
      typeof row.url!=='string' || row.url.length>4096) chartInvalid();
   let link;
   try { link=new URL(row.url); } catch { chartInvalid(); }
   if(link.origin!=='https://'+host+'.apple.com' || link.username || link.password ||
      !link.pathname.startsWith('/'+country+'/')) chartInvalid();
+  if(host==='music') {
+    // Song links usually point to the parent album, with the recording ID in ?i=.
+    const parts=link.pathname.split('/').filter(Boolean), track=link.searchParams.getAll('i');
+    if(row.kind!==chart) chartInvalid();
+    if(chart==='songs' && parts[1]==='album') {
+      if(track.length!==1 || track[0]!==row.id) chartInvalid();
+    } else if(track.length || parts[1]+'s'!==chart || parts.at(-1)!==row.id) chartInvalid();
+  }
   return {id:row.id,title:chartText(row.name),subtitle:row.artistName ? chartText(row.artistName) : '',url:link.href};
 }
 
@@ -39,7 +48,7 @@ async function chartAppleList(db,chart,country,headers,deadline) {
   for(const [attempt,size] of sizes.entries()) {
     const now=Date.now(),hour=Math.floor(now/3600000);
     await sbBudget(db,'chartwatch:apple:'+hour,now,(hour+1)*3600000,400);
-    const timeout=Math.min(attempt ? 10000 : 8000,deadline-Date.now());
+    const timeout=Math.min(host==='music' || attempt ? 10000 : 8000,deadline-Date.now());
     if(timeout<=0) break;
     const source='https://rss.marketingtools.apple.com/api/v2/'+country+'/'+path.replace('#',String(size));
     const signal=AbortSignal.timeout(timeout);
@@ -62,7 +71,9 @@ async function chartAppleList(db,chart,country,headers,deadline) {
     let data;
     try { data=JSON.parse(raw); } catch { chartInvalid(); }
     if(data?.feed?.country!==country || !Array.isArray(data.feed.results)) chartInvalid();
-    return {source,rows:data.feed.results.slice(0,10).map(row=>chartAppleRow(row,host,country))};
+    if(host==='music' && data.feed.results.length!==size) chartInvalid();
+    const entries=host==='music' ? data.feed.results : data.feed.results.slice(0,10);
+    return {source,rows:entries.map(row=>chartAppleRow(row,chart,country))};
   }
   apiThrow(504,'source_timeout','Apple took too long to respond. Please try again later.');
 }
@@ -95,7 +106,8 @@ async function chartHandle(request,env,url) {
   if(!await allowed(db,request,new Date(now),'tool-api'))
     return apiFailure(429,'client_wait','Please wait a few minutes before checking more charts.',300);
   await sbSchema(db);
-  const key='chartwatch.v1:'+chart+':'+country;
+  const version=apple && chartAppleFeeds[chart].host==='music' ? 'v2' : 'v1';
+  const key='chartwatch.'+version+':'+chart+':'+country;
   const cached=await sbCacheGet(db,key,now);
   if(cached) return {body:cached};
   if(!apple) {
