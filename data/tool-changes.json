@@ -322,6 +322,11 @@
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/charttimemachine/commit/1e88813f4a36accb880c5e2cdcf7d1757af60354"
   },
+  "chartwatch": {
+    "date": "2026-12-16",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/chartwatch/commit/11aa49f8a00fbbc9f80ed5b78936ce287bc4c425"
+  },
   "chirproom": {
     "date": "2026-12-13",
     "path": "web/app.mjs",
@@ -445,9 +450,9 @@
     "url": "https://github.com/jsdyer/datadrawer/commit/cf1caa0c530fed442bfbe730b59f726d2a38febc"
   },
   "datasetdiff": {
-    "date": "2026-12-14",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/datasetdiff/commit/f0f322f86726a542a7d288f33720d596e8f5cbb6"
+    "date": "2026-12-16",
+    "path": "cli/datasetdiff.mjs",
+    "url": "https://github.com/jsdyer/datasetdiff/commit/6c67992264425ee4bc18b780b6ce28f3b0e0eb6c"
   },
   "datasetexplorer": {
     "date": "2026-12-12",
@@ -518,6 +523,7 @@
   "documenttrail": {
     "date": "2026-12-08",
     "path": "scripts/archive.py",
+    "through": "5e98c849a8760aa65200646534d790f8c668ad6b",
     "url": "https://github.com/jsdyer/documenttrail/commit/97052594ca42cc41b7afd654c620eaf5e85b04b7"
   },
   "domain-biography": {
@@ -591,9 +597,9 @@
     "url": "https://github.com/jsdyer/ephemeraatlas/commit/93547ce53fe159b32631fab7fcaae2f16b1b4222"
   },
   "eventradar": {
-    "date": "2026-12-06",
-    "path": "scripts/library_pages.py",
-    "url": "https://github.com/jsdyer/eventradar/commit/cce62e2a80239729065b436d3a31afc56b403b4c"
+    "date": "2026-12-16",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/eventradar/commit/64fc6895f86851194884fd163dcc8a7edc5a4d21"
   },
   "evidencelab": {
     "date": "2026-12-14",
@@ -909,9 +915,9 @@
     "url": "https://github.com/jsdyer/ispreportcard/commit/b71ee27326e3fa28abf9dd69f3fff8da6017b379"
   },
   "ix-ledger": {
-    "date": "2026-12-14",
+    "date": "2026-12-16",
     "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/ix-ledger/commit/a151f0ea4dc89c3c4ee9d9b42c05b65fd19340ae"
+    "url": "https://github.com/jsdyer/ix-ledger/commit/12418cc8fde170b04deb3973973927d58b6ca5dc"
   },
   "labelcompare": {
     "date": "2026-12-04",
@@ -929,9 +935,9 @@
     "url": "https://github.com/jsdyer/lakeprofiles/commit/941f9912711f8f9432be67282195a16519860945"
   },
   "langleychanges": {
-    "date": "2026-12-14",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/langleychanges/commit/d822c43dec41d5b5d36d1114c44cc3c4ed42d5bb"
+    "date": "2026-12-16",
+    "path": "scripts/regional_page.py",
+    "url": "https://github.com/jsdyer/langleychanges/commit/8101860573afb15a5c28dd62b8796b34cfa57c4c"
   },
   "langleytrades": {
     "date": "2026-12-04",
