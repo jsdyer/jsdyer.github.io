@@ -387,5 +387,35 @@
     "action": "Open the registration guide from a provincial wait comparison. Only the province travels. The guide points to the official register for that jurisdiction.",
     "example": "Find the Nova Scotia register",
     "topics": "health doctors physicians"
+  },
+  {
+    "id": "iss-voice",
+    "label": "An ISS downlink",
+    "question": "When will the International Space Station pass over Surrey, BC?",
+    "from": "/spectrum-explorer/?mhz=145.8#lookup",
+    "to": "/satpasses/?site=surrey&norad=25544&view=radio",
+    "action": "Start at 145.800 MHz and open the Surrey example. Move through a predicted ISS pass to see the direction and Doppler shift. Check the station schedule separately for voice contacts.",
+    "example": "Preview an ISS pass over Surrey",
+    "topics": "amateur radio ham Doppler space station Surrey satellite ARISS"
+  },
+  {
+    "id": "storm-radio",
+    "label": "A radio frequency",
+    "question": "What did two Canadian stations record during the October 2024 storm?",
+    "from": "/auroratrace/?night=2024-10-10&utc=2024-10-10T23%3A25Z#signals",
+    "to": "/spectrum-explorer/?mhz=14.2#lookup",
+    "action": "Compare the five minutes starting at 23:25 UTC in Victoria and St. John’s, then explore the Canadian band at 14.2 MHz. The magnetic readings alone can’t tell you what a listener heard.",
+    "example": "Explore the 20-metre band",
+    "topics": "amateur radio ham HF geomagnetic storm aurora logbook space weather"
+  },
+  {
+    "id": "band-sites",
+    "label": "A band and province",
+    "question": "Which transmitters are licensed in this band around Halifax?",
+    "from": "/spectrum-explorer/?mhz=3550&province=NS#sites",
+    "to": "/spectrumatlas/?province=NS&lowKHz=3500000&highKHz=3650000&city=halifax&km=25#compare",
+    "action": "Take the Nova Scotia band containing 3,550 MHz to a map within 25 km of Halifax. Pick a licensed transmitter and follow its exact frequency back to the allocation table. A licence doesn’t confirm it’s on the air.",
+    "example": "Map licensed transmitters near Halifax",
+    "topics": "spectrum radio licence frequency transmitter Nova Scotia Halifax ISED"
   }
 ]

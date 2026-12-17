@@ -95,6 +95,12 @@ def check_picker(browser, url):
     page.fill('#connection-query','  PHOTO LAB ')
     assert page.locator('#pass-paint').is_visible()
     assert not page.locator('#pass-meeting').is_visible()
+    page.fill('#connection-query','amateur radio')
+    for key in ('iss-voice','storm-radio'):
+        assert page.locator('#pass-' + key).is_visible()
+    page.fill('#connection-query','Halifax')
+    assert page.locator('#pass-band-sites').is_visible()
+    assert not page.locator('#pass-iss-voice').is_visible()
     page.fill('#connection-query','zzznomatchingexamples')
     assert 'No matching examples' in page.inner_text('#connection-count')
     page.click('#connection-clear')

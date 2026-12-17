@@ -4822,7 +4822,7 @@
       "cadence": "Every 4 hours"
     },
     "readme": {
-      "note": "Plan up to 14 days ahead. The planner starts with sunlit sightings lasting at least one minute in a dark enough sky. Change the duration or show all passes, then export a CSV or calendar. Recheck longer forecasts before observing."
+      "note": "Choose Surrey, BC and the ISS, then select Radio · all passes. Play the path to see when the station approaches and how a 145.800 MHz signal would shift. Reception depends on station activity. Choose Sightings for sunlit windows in a dark enough sky. Recheck forecasts before observing."
     },
     "sync_manifest": true,
     "task_label": "ISS and Satellite Pass Calculator",
@@ -7855,7 +7855,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Jump to the largest coast-to-coast difference. On October 10 at 23:25 UTC, Victoria was 552 nT above its reference and St. John’s was 622 nT below. Each Kp value covers three hours, while the station readings cover five minutes."
+      "note": "Replay a storm or enter October 10, 2024 at 23:29 UTC in the radio logbook. The five-minute average starting at 23:25 puts Victoria 552 nT above its reference and St. John’s 622 nT below. The planetary Kp covers three hours. Neither reading establishes whether a radio path was open."
     },
     "task_label": "Canadian Geomagnetic Storm Comparison"
   },
@@ -9945,7 +9945,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try 3,550 MHz and choose Nova Scotia. See the region’s share of Canadian transmitter records, then map the band around Halifax in Spectrum Atlas. Choose a site there to follow its exact frequency back to the Canadian allocation. Try 100 MHz to see why a zero in one licence file can coexist with FM reception. Explore auction prices, annual mobile fees, tower consultation rules, television reception and amateur call signs."
+      "note": "Play VE7SAR in Morse code or try 145.800 MHz and follow the ISS example to Satellite Pass. Try 3,550 MHz and choose Nova Scotia to map the band around Halifax in Spectrum Atlas. Select a transmitter there to check its frequency against the Canadian allocation."
     },
     "task_label": "Canadian radio spectrum chart, frequency allocations and licence records",
     "use_cases": [
