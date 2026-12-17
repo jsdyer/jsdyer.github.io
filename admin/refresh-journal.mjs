@@ -4,7 +4,7 @@ const runsUrl = 'https://api.github.com/repos/' + repo + '/actions/workflows/cat
 const journalUrl = 'https://raw.githubusercontent.com/' + repo + '/catalogue-refresh-log/refresh-history.json';
 
 export const refreshFilters = [
-  ['', 'All refreshes'], ['attention', 'Needs attention'], ['changed', 'Changed or recovered'],
+  ['', 'All refreshes'], ['attention', 'Needs attention'], ['review', 'Data changes to review'], ['changed', 'Changed or recovered'],
   ['unchanged', 'All checks unchanged'], ['unknown', 'No saved check details'],
 ];
 
@@ -23,6 +23,7 @@ function validReport(report) {
       !Array.isArray(report.checked_by_tool) && Object.values(report.checked_by_tool).every(whole))) &&
     Array.isArray(report.details) && report.details.every(item => item &&
       typeof item.tool === 'string' && typeof item.label === 'string' &&
+      (item.review === undefined || typeof item.review === 'string') &&
       ['changed', 'unavailable', 'recovered'].includes(item.status));
 }
 
@@ -90,8 +91,10 @@ export function matchingRefreshes(entries, filter, tool) {
   return entries.filter(({outcome, report}) => {
     const counts = checkCounts(report, tool);
     if (tool && !counts) return false;
+    const review = report?.details.some(row => row.review && (!tool || row.tool === tool));
     switch (filter) {
-      case 'attention': return attention.has(outcome) || counts?.unavailable > 0;
+      case 'review': return review;
+      case 'attention': return attention.has(outcome) || counts?.unavailable > 0 || review;
       case 'changed': return counts?.changed > 0 || counts?.recovered > 0;
       case 'unchanged': return counts?.unchanged > 0 && !counts.changed && !counts.recovered && !counts.unavailable;
       case 'unknown': return !report;
@@ -100,7 +103,7 @@ export function matchingRefreshes(entries, filter, tool) {
   });
 }
 
-export function renderRefresh(entry, tools, selectedTool) {
+export function renderRefresh(entry, tools, selectedTool, reviewsOnly = false) {
   const item = document.createElement('li');
   const runLink = document.createElement('a');
   runLink.href = 'https://github.com/' + repo + '/actions/runs/' + entry.id + '/attempts/' + entry.attempt;
@@ -123,9 +126,17 @@ export function renderRefresh(entry, tools, selectedTool) {
   summary.textContent = [scope, changed + ' changed', recovered + ' recovered',
     unavailable + ' unavailable', unchanged == null ? 'unchanged count unrecorded' : unchanged + ' unchanged'].join(' · ');
   item.append(summary);
-  const rows = report.details.filter(detail => !selectedTool || selectedTool === detail.tool);
+  const rows = report.details.filter(row => (!selectedTool || selectedTool === row.tool) && (!reviewsOnly || row.review));
+  const flagged = rows.filter(row => row.review);
+  if (flagged.length) {
+    const note = document.createElement('strong');
+    note.textContent = flagged.length + ' to review · ' + [...new Set(flagged.map(row => tools.get(row.tool) || row.tool))].join(', ');
+    item.append(note);
+    rows.sort((a,b) => Number(!!b.review) - Number(!!a.review));
+  }
   if (!rows.length) return item;
   const expand = document.createElement('details');
+  if (reviewsOnly) expand.open = true;
   const label = document.createElement('summary');
   label.textContent = 'Inspect ' + rows.length + (rows.length === 1 ? ' check' : ' checks');
   const list = document.createElement('ul');
@@ -135,7 +146,7 @@ export function renderRefresh(entry, tools, selectedTool) {
     for (const [field, pair] of Object.entries(row.fields || {})) {
       if (Array.isArray(pair) && pair.length === 2) values.push(field + ' ' + (pair[0] ?? '—') + ' → ' + (pair[1] ?? '—'));
     }
-    line.textContent = [tools.get(row.tool) || row.tool, row.label, row.status, ...values, row.reason].filter(Boolean).join(' · ');
+    line.textContent = [tools.get(row.tool) || row.tool, row.label, row.status, ...values, row.review || row.reason].filter(Boolean).join(' · ');
     list.append(line);
   }
   expand.append(label, list);

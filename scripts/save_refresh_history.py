@@ -5,6 +5,8 @@ import argparse
 import json
 from pathlib import Path
 
+from data_integrity import review_reason
+
 
 LIMIT = 120
 
@@ -18,6 +20,14 @@ def save(history_path, entry):
     runs.append(entry)
     runs.sort(key=lambda run: (run['checked_at'], int(run['run_id']), run['attempt']), reverse=True)
     history['runs'] = runs[:LIMIT]
+    # Review older before/after pairs as well. Do not rewrite the observed
+    # counts, status, dates or workflow outcome of any past run.
+    for attempt in history['runs']:
+        for detail in attempt['details']:
+            if reason := review_reason(detail):
+                detail['review'] = reason
+            else:
+                detail.pop('review', None)
     history_path.write_text(json.dumps(history, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
 
 

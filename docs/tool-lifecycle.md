@@ -27,6 +27,8 @@ The watchdog is operational infrastructure for the catalogue. It lives beside th
 other services here, not as a separately maintained ZIP or a public tool card.
 Application source imports still belong in the individual tool repositories.
 
+For new or changed collectors, follow [Checking downloads and historical comparisons](data-integrity.md). Verify how records survive parsing, grouping and comparisons, and test incomplete and reordered downloads.
+
 ## Required procedure
 
 1. **Review the change.** Read the project's instructions and this document. Decide

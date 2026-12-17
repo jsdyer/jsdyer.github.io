@@ -19,6 +19,8 @@ from urllib.parse import unquote, urlsplit
 from urllib.request import build_opener, HTTPRedirectHandler, Request
 from xml.etree import ElementTree
 
+from data_integrity import MONITORED, cross_checks, review_reason
+
 
 CATALOGUE = Path(__file__).resolve().parents[1] / 'data' / 'tools.json'
 MAX_BYTES = 24 * 1024 * 1024
@@ -156,6 +158,10 @@ def record_count(document, spec):
     return None
 
 
+class InvalidCount(ValueError):
+    """A configured count went missing or is no longer a whole number."""
+
+
 def update_probe(probe, document):
     value = probe_date(probe, document)
     condition = probe.get('notice_if')
@@ -168,16 +174,21 @@ def update_probe(probe, document):
             flag = None
         if flag == condition['equals']:
             notice = condition['text']
-    probe['value'] = value
-    probe.pop('unavailable', None)
-    probe.pop('count', None)
+    # A valid new date cannot vouch for a count that failed to parse.
+    # Validate the pair before touching the most recent known values.
+    count = None
     if 'count_at' in probe:
         try:
             count = record_count(document, probe['count_at'])
         except (KeyError, TypeError, ValueError):
-            count = None
-        if count is not None:
-            probe['count'] = count
+            pass
+        if count is None:
+            raise InvalidCount("Expected a nonnegative record count")
+    probe['value'] = value
+    probe.pop('unavailable', None)
+    probe.pop('count', None)
+    if count is not None:
+        probe['count'] = count
     if notice:
         probe['notice'] = notice
     else:
@@ -192,6 +203,7 @@ def refresh(tools, fetch=fetch_metadata, problems=None):
             grouped[probe['url']].append((tool['id'], index, probe))
 
     warnings = []
+    totals, pending = {}, {}
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
         jobs = {pool.submit(fetch, url): url for url in grouped}
         for job in as_completed(jobs):
@@ -207,18 +219,37 @@ def refresh(tools, fetch=fetch_metadata, problems=None):
                     reason = 'Source request failed'
                 else:
                     reason = 'Invalid source response'
+            if problem is None and url in MONITORED:
+                totals[url] = document
             for tool_id, index, probe in grouped[url]:
                 error = problem
                 if error is None:
                     try:
-                        update_probe(probe, document)
+                        candidate = probe.copy()
+                        update_probe(candidate, document)
+                        pending[tool_id, index] = (probe, candidate)
+                    except InvalidCount as exc:
+                        error = str(exc)
+                        reason = 'Check missing or invalid published count'
                     except (KeyError, TypeError, ValueError, OverflowError) as exc:
+                        reason = 'Published field could not be read'
                         error = str(exc)
                 if error is not None:
                     probe['unavailable'] = True
                     if problems is not None:
-                        problems[tool_id, index] = reason if problem is not None else 'Published field could not be read'
+                        problems[tool_id, index] = reason
                     warnings.append(f"{tool_id} — {probe['label']} ({url}): {error}")
+    issues = cross_checks(totals)
+    for key, (probe, candidate) in pending.items():
+        reason = issues.get(probe["url"])
+        if reason:
+            probe["unavailable"] = True
+            if problems is not None:
+                problems[key] = reason
+            warnings.append(f"{key[0]} — {probe['label']} ({probe['url']}): {reason}")
+        else:
+            probe.clear()
+            probe.update(candidate)
     return sorted(warnings)
 
 
@@ -252,12 +283,18 @@ def observation(before, after, problems):
         detail = {'tool': key[0], 'label': current[0], 'status': status, 'fields': fields}
         if key in problems:
             detail['reason'] = problems[key]
+        if reason := review_reason(detail):
+            detail["review"] = reason
         details.append(detail)
     return {'counts': counts, 'details': details, 'checked_by_tool': dict(checked_by_tool)}
 
 
-def check_summary(before, after, warnings):
-    report = observation(before, after, {})
+def review_lines(report):
+    return [f"{r['tool']} · {r['label']} · {r['review']}" for r in report['details'] if r.get('review')]
+
+
+def check_summary(before, after, warnings, problems=None):
+    report = observation(before, after, problems or {})
     counts = report['counts']
     changed = []
     for detail in report['details']:
@@ -270,7 +307,8 @@ def check_summary(before, after, warnings):
         changed.append(f"{detail['tool']} · {detail['label']} · {', '.join(fields)}")
     lines = ['## Published metadata checks', '',
              f"{len(changed)} changed or recovered · {counts['unchanged']} unchanged · {counts['unavailable']} unavailable", '']
-    for title, rows in [('Changes', changed), ('Unavailable checks', warnings)]:
+    for title, rows in [('Data changes to review', review_lines(report)),
+                        ('Changes', changed), ('Unavailable checks', warnings)]:
         if rows:
             lines.extend([f'### {title}', '<pre>', *(escape(row[:800]) for row in rows), '</pre>', ''])
     return '\n'.join(lines) + '\n'
@@ -294,9 +332,13 @@ def update_catalogue(path, journal_entry=None):
             temporary.replace(path)
     if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(summary, 'a', encoding='utf-8') as output:
-            output.write(check_summary(before, after, warnings))
+            output.write(check_summary(before, after, warnings, problems))
     if journal_entry is not None:
         entry = observation(before, after, problems)
+        if os.environ.get('GITHUB_ACTIONS') == 'true':
+            for line in review_lines(entry):
+                safe = line.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                print('::warning title=Data review::' + safe)
         entry.update(run_id=str(int(os.environ['GITHUB_RUN_ID'])), attempt=int(os.environ['GITHUB_RUN_ATTEMPT']),
                      checked_at=datetime.now(timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z'))
         journal_entry.write_text(json.dumps(entry, ensure_ascii=False) + '\n', encoding='utf-8')

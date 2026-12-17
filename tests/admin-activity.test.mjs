@@ -72,3 +72,16 @@ test('tool filters distinguish an unchanged check, an unobserved tool, and legac
   assert.equal(checkCounts(report, 'nightfinder').unchanged, null);
   assert.deepEqual(matchingRefreshes(entries, '', 'welllayers'), []);
 });
+
+test('data review finds a flagged change even when the release succeeded and respects tool filters', () => {
+  const report = {counts:{changed:2,recovered:0,unavailable:0,unchanged:0},
+    checked_by_tool:{one:1,two:1}, details:[
+      {tool:'one',status:'changed',review:'record count fell to zero'},
+      {tool:'two',status:'changed'}]};
+  const entries = [{report,outcome:'success'}];
+  assert.deepEqual(matchingRefreshes(entries,'attention','one'), entries);
+  assert.deepEqual(matchingRefreshes(entries,'review','one'), entries);
+  assert.deepEqual(matchingRefreshes(entries,'review',''), entries);
+  assert.deepEqual(matchingRefreshes(entries,'review','two'), []);
+  assert.deepEqual(matchingRefreshes(entries,'attention','two'), []);
+});

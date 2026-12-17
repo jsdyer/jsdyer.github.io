@@ -179,7 +179,9 @@ class CatalogueDateTests(unittest.TestCase):
         del document['fallback']  # Live snapshots omit the fallback-only flag.
         document.update(through='2026-04', rows=-1)
         refresh(tools, fetch)
-        self.assertNotIn('count', ok)
+        self.assertTrue(ok['unavailable'])
+        self.assertEqual(ok['count'], 0)
+        self.assertEqual(ok['notice'], 'Bundled fallback')
         ok['count_at']['measure'] = 'length'
         document['rows'] = [{'id': 2}, {'id': 3}]
         refresh(tools, fetch)

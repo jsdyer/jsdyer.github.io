@@ -119,7 +119,7 @@ export function initializeActivity(sessionSignal) {
       for (const t of missing) list.append(node('li', t.title + ' · ' + t.unavailable.join(', ')));
       warnings.append(list);
     }
-    const note = node('p', 'Each catalogue refresh checks the dates and counts published by the tools. Expand a run to see the earlier and later readings. Choose Workflow runs for an individual tool’s own updates.');
+    const note = node('p', 'Each catalogue refresh checks the dates and counts published by the tools. Choose “Data changes to review” for missing counts, conflicting totals, earlier dates or large drops. These are leads to check against the source. Counts alone can’t verify which records changed.');
     root.replaceChildren(actions, note, status, results, previous, next, source, warnings);
     let page = 1, active, journalCache;
     async function show() {
@@ -148,7 +148,7 @@ export function initializeActivity(sessionSignal) {
           journalCache = data;
           const entries = matchingRefreshes(data.entries, filter.input.value, scope.input.value);
           const rows = entries.slice((page - 1) * perPage, page * perPage);
-          for (const entry of rows) results.append(renderRefresh(entry, titles, scope.input.value));
+          for (const entry of rows) results.append(renderRefresh(entry, titles, scope.input.value, filter.input.value === 'review'));
           previous.disabled = page === 1;
           next.disabled = page * perPage >= entries.length;
           const count = entries.length ? 'Page ' + page + ' · ' + entries.length + ' matching attempts.' : 'No matching attempts.';
