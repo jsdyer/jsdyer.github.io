@@ -454,9 +454,162 @@ def institutions(branches, register):
     return bool(branches['banks']) and all(bank_names[v['name']]==1 for v in branches['banks'].values())
 
 
+# Fixed NOAA editions. Pin the complete sorted source metadata (including
+# column order, study IDs, raw-file hashes and DOIs) and the parsed samples
+# separately. Re-review both pins if a new edition replaces either study.
+ICE_PINS = {
+    'gas': ('1047585607f6c2f378876297a867a4e7e51cb957ca731181adbd6ffbf099ebc8',
+            '4aca2f3f76edc21505327c3ceec45ffdd9530dcdb2916f3c1fc9c4ce0af0d390'),
+    'ice': ('0a171ca1813d7714ab863e2e85f8a94b19a9b8d5ce20f2229329c8711faf2988',
+            'ab6a1c8debcc7c1c748a786081d817f6522d180975adfcb9d5408ecedee569c4'),
+}
+
+
+def deep_climate(d):
+    from import_checks import count
+    checked = date.fromisoformat(d['checked'])
+    total = 0
+    for kind, (source_digest, samples_digest) in ICE_PINS.items():
+        series = d[kind]
+        source, rows = series['source'], series['rows']
+        if (fingerprint(dict(sorted(source.items()))) != source_digest
+                or checked < date.fromisoformat(source['modified'])
+                or not fingerprint(rows) == series['digest'] == samples_digest):
+            return False
+        # The clocks are independent. Count CO2 and temperature readings
+        # separately, retaining missing ice measurements and valid zeroes.
+        time, value = (0, 1) if kind == 'gas' else (2, 4)
+        ages = [r[time] for r in rows]
+        usable = sum(r[value] is not None for r in rows)
+        if (not usable or usable != count(series['count']) or not all(map(number, ages))
+                or any(b <= a for a, b in zip(ages, ages[1:]))):
+            return False
+        total += usable
+    return count(d['schema']) == 1 and count(d['count']) == total
+
+
+def drawer_revisions(d):
+    from import_checks import count, digest, instant, period_index
+    instant(d['checked'])
+    periods = numeric = edits = 0
+    for key, drawer in d['drawers'].items():
+        if (not re.fullmatch('[a-z][a-z0-9_-]{0,49}', key) or not drawer['periods']
+                or not drawer['name'].strip() or urlsplit(drawer['url']).scheme != 'https'):
+            return False
+        for month, version in drawer['periods'].items():
+            period_index(month)
+            changed = count(version['changed'])
+            coverage = count(version['coverage'])
+            same = count(version['same'])
+            editions = count(version['editions'])
+            first, last = version['first'], version['last']
+            valid_files = {month[:4]+'.json', month[:7]+'.json', month[:3]+'0s.json'}
+            if (changed + coverage + same == 0 or editions < 2 or version['file'] not in valid_files
+                    or not digest(first) or not digest(last)
+                    # The third or later edition can revert to the original.
+                    or (first == last and (editions < 3 or changed or coverage))):
+                return False
+            periods += 1
+            numeric += bool(changed)
+            edits += changed
+    return (0 < periods == count(d['count']) and numeric == count(d['numeric'])
+            and edits == count(d['changes']))
+
+
+# First month, reporting step, series per period, units and StatCan product.
+# These are the reviewed dimensions, including suppressed values. Period counts
+# and latest months can grow automatically. Survey gaps are source-specific.
+DRAWER_GRIDS = {
+    'cametals': ('2020-01', 1, 14, 'metric tonnes', '16100019'),
+    'camineraltrade': ('1988-01', 1, 2*22, 'million CAD', '12100163'),
+    'railfreight': ('1999-01', 1, 3*75, 'tonnes', '23100216'),
+    'caemissions': ('1990-01', 12, 8, 'Mt CO₂e', None),
+    'debtservice': ('1990-01', 3, 7, '%', '11100065'),
+    'measures': ('2024-01', 12, 9, '%', None),
+    'dayminutes': ('2022-01', None, 3744, 'minutes per day', '45100104'),
+    'socialtime': ('1986-01', None, 180, 'minutes per day', '45100110'),
+    'onbuildingenergy': ('2021-01', 12, 12, 'GJ/m²', None),
+    'onbuildingghg': ('2021-01', 12, 12, 'kg CO₂e/m²', None),
+    'wastedisposal': ('2002-01', 24, 12*3, 'tonnes', '38100032'),
+    'wastediversion': ('2018-01', None, 12*18*3, 'tonnes', '38100179'),
+    'wastesectors': ('2002-01', 24, 12*2, 'tonnes', '38100033'),
+    'wasteearlier': ('2002-01', 24, None, 'tonnes', '38100034'),
+}
+
+
+def drawer_grids(drawers):
+    from import_checks import count, digest, month_index
+    for key, (start, step, size, unit, product) in DRAWER_GRIDS.items():
+        r = drawers[key]
+        periods = count(r['periods'])
+        cadence = {1: 'month', 3: 'quarter'}.get(step, 'year')
+        if (not periods or r['first'] != start or r['unit'] != unit or r['period'] != cadence
+                or r.get('interval_months') != step or not digest(r['archive_sha256'])
+                or r['complete_history'] is not True or periods < count(r['minimum_periods'])
+                or product and r['feed'] != f'https://www150.statcan.gc.ca/n1/tbl/csv/{product}-eng.zip'):
+            return False
+        if step and month_index(r['last']) - month_index(start) != count(r['interval_months']) * (periods - 1):
+            return False
+        if key in ('dayminutes', 'socialtime'):
+            years = r['years']
+            if (periods != len(years) or years != sorted(set(map(count, years)))
+                    or r['last'] != f'{years[-1]}-01' or start != f'{years[0]}-01'):
+                return False
+        if key == 'wastediversion':
+            # 2018, 2020 and 2022, then at most one observation per year.
+            if not r['last'].endswith('-01') or not 5 <= periods <= int(r['last'][:4]) - 2019:
+                return False
+        if key == 'wasteearlier':
+            # Archived 2002, 2004–08 and 2010–16 definitions have different widths.
+            if r['last'] != '2016-01':
+                return False
+            expected = (12*12 - 1) + 3*12*16 + 4*12*13
+        else:
+            # One school-year cohort ends earlier than the calendar-year series.
+            expected = periods * size - int(key in ('onbuildingenergy', 'onbuildingghg'))
+        if count(r['rows']) != expected:
+            return False
+    return all(drawers['onbuildingenergy'][k] == drawers['onbuildingghg'][k]
+               for k in ('periods', 'last', 'rows', 'feed'))
+
+
+def drawer_coverage(revisions, status):
+    """Compare the built revision index with the status from this same release."""
+    from import_checks import count, instant, period_index
+    drawers = status['drawers']
+    if instant(revisions['checked']) != instant(status['attempted']) or not drawer_grids(drawers):
+        return False
+    for key, entry in revisions['drawers'].items():
+        row = drawers[key]
+        if (key != row['id'] or len(entry['periods']) > count(row['periods'])
+                or entry['rate'] != row.get('period', 'year' if key == 'licences' else 'month')
+                or any(entry[k] != row.get(k, '') for k in ('name', 'publisher', 'url', 'unit', 'default'))):
+            return False
+        historical = row.get('complete_history') or row.get('adapter') in ('historical', 'profiles', 'experiments')
+        first, last = map(period_index, (row['first'], row['last']))
+        retained = 0
+        for period, record in entry['periods'].items():
+            if historical:
+                bucket = period[:7] if entry['rate'] == 'day' else period[:3]+'0s'
+            else:
+                bucket = period[:7] if 'T' in period else period[:4]
+            if (len(period) != len(row['first']) or not first <= period_index(period) <= last
+                    or record['file'] != bucket+'.json'):
+                return False
+            # Added and removed rows both count toward coverage. Only unchanged
+            # and numerically revised rows are guaranteed in the latest edition.
+            retained += count(record['same']) + count(record['changed'])
+        if retained > count(row['rows']):
+            return False
+    return True
+
+
+REVISIONS = 'datadrawer/revisions/index.json'
 BOOKS = 'bookgraveyard/sources/borrowed-pages.json'
 BRANCHES = 'bankfamily/branches.json'
 CHECKS = {
+    REVISIONS: ('revised periods, edition files, hashes and changed reading totals', drawer_revisions),
+    'datadrawer/deep-climate/records.json': ('NOAA study fingerprints, age order and separate climate sample totals', deep_climate),
     BRANCHES: ('branch locations, reporting periods, reported moves and separate notices', branches),
     'townheritage/world-heritage/sites.json': ('UNESCO site IDs, inscriptions, countries and content digest', heritage),
     'bikecounts/data/journeys/index.json': ('Toronto bike-share station IDs, time bands and trip outcomes', journeys),
@@ -469,6 +622,7 @@ CHECKS = {
 }
 
 COMPANIONS = {
+    REVISIONS: ('datadrawer/data/status.json', 'revision dates, units, source tables and collection dimensions', drawer_coverage),
     BRANCHES: ('bankfamily/data/institutions.json', 'unique bank legal names for branch reports', institutions),
     'processinghistory/data/index.json': ('processinghistory/data/program-inventory.json',
         'national IRCC inventory dates, program identities and visa subtotals', inventory),
