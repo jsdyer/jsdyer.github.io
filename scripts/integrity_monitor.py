@@ -10,6 +10,7 @@ from time import monotonic
 
 from data_integrity import MONITORED, PROPERTY, review_reason
 from import_checks import import_rule, DRAWERS, check_import, instant, period_index
+import index_checks
 import static_checks
 from refresh_dates import check_url, fetch_metadata, refresh
 
@@ -174,7 +175,8 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
         for i, p in enumerate(probes):
             url = p['url']
             rule = import_rule(slug, url)
-            if url in MONITORED or rule:
+            companion = index_checks.rule(slug, url)
+            if url in MONITORED or rule or companion:
                 row['reconciled'] = True
             issues = list(p.get('issues', []))
             if p.get('unavailable') and not issues and (slug, i) not in failures:
@@ -194,6 +196,20 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
                     candidate = drawer_history(responses[url], history, issues)
                     if sealed and not all('archive_sha256' in d for d in responses[url]['drawers'].values()):
                         issues.append('Archive checksums disappeared')
+            index_keys = accepted_keys = None
+            if companion:
+                index_url = f'https://coolcode.ca/{slug}/data/index.json'
+                accepted_keys = by_key[identity(slug, p)].get('index_keys', [])
+                if not issues and not p.get('unavailable') and url in responses:
+                    try:
+                        index = responses[index_url] if index_url in responses else read(index_url)
+                        index_keys = companion[1](responses[url], index)
+                        if set(accepted_keys).difference(index_keys):
+                            issues.append('Previously listed years or crop IDs disappeared from the index')
+                    except (HTTPException, OSError):
+                        issues.append('The accompanying index could not be downloaded')
+                    except (AttributeError, IndexError, KeyError, TypeError, ValueError, OverflowError, RecursionError):
+                        issues.append('Check ' + companion[0])
             retained = series = None
             if capture_index(slug, url):
                 retained = by_key[identity(slug, p)].get('captures', [])
@@ -202,7 +218,11 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
             reading = record(slug, p, by_key, issues, now)
             if retained is not None:
                 reading['captures'] = retained if 'issues' in reading or series is None else series
-            if rule:
+            if companion:
+                reading['scope'] = companion[0]
+                reading['index_url'] = index_url
+                reading['index_keys'] = accepted_keys if 'issues' in reading or index_keys is None else index_keys
+            elif rule:
                 reading['scope'] = rule[0]
             elif url == PROPERTY:
                 reading['scope'] = 'property source totals, retained listings and final count'

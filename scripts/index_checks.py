@@ -1,0 +1,110 @@
+"""Verify small companion indexes without downloading all of their data files hourly."""
+from datetime import date
+from hashlib import sha256
+import re
+from urllib.parse import urlsplit
+
+from import_checks import count, digest, unique
+
+
+def annual(rows, start):
+    if not isinstance(rows, dict) or not rows:
+        raise ValueError('Missing annual counts')
+    for year, total in rows.items():
+        if not re.fullmatch(r'[0-9]{4}', year) or int(year) < start or not count(total):
+            raise ValueError('Invalid annual coverage')
+    return sum(rows.values())
+
+
+def licences(status, index):
+    # A source ID is an array position on every licence row. The feeds
+    # overlap, and changing their order silently attributes older records
+    # to the wrong city edition.
+    feeds = ['business-licences', 'business-licences-2013-to-2024', 'business-licences-1997-to-2012']
+    if [u.split('?')[0] for u in index['urls']] != [
+        'https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/'+f+'/exports/csv' for f in feeds
+    ]:
+        raise ValueError('City sources changed')
+    names = unique(s for s, _, _ in index['streets'])
+    total = 0
+    for name, key, n in index['streets']:
+        if not name.strip() or key != sha256(name.encode()).hexdigest()[:2] or not count(n):
+            raise ValueError('Wrong street file')
+        total += n
+    years = index['totals']
+    if (len(names) != count(status['streets']) or
+            annual(years, 1997) != total or total != count(status['records'])):
+        raise ValueError('Street or year totals disagree')
+    return sorted(years)
+
+
+# Canadian and FAO crop identifiers can coincide. They are unique only within a source.
+CROPS = {'ca': 'https://www150.statcan.gc.ca/n1/tbl/csv/32100359-eng.zip',
+         'fao': 'https://bulks-faostat.fao.org/production/Production_Crops_Livestock_E_All_Data_(Normalized).zip'}
+
+
+def harvest(status, index):
+    if index.keys() != CROPS.keys():
+        raise ValueError('Crop sources changed')
+    total, keys = 0, []
+    for kind, group in index.items():
+        crops, places = group['crops'], group['places']
+        if (not isinstance(places, dict) or not places or not unique(c['id'] for c in crops)
+                or group['url'] != CROPS[kind] or not digest(group['sha256'])):
+            raise ValueError('Missing crop source or invalid archive identity')
+        for name, aggregate in places.values():
+            if not name.strip() or type(aggregate) is not bool:
+                raise ValueError('Unknown place or grouping')
+        edition = date.fromisoformat(group['edition'])
+        subtotal = 0
+        for crop in crops:
+            first, last, n = count(crop['first']), count(crop['last']), count(crop['count'])
+            if (not re.fullmatch(r'[0-9]+',crop['id']) or not crop['name'].strip()
+                    or not 0 < first <= last <= edition.year or not 0 < n <= len(places)*(last-first+1)):
+                raise ValueError('Check crop file and reporting years')
+            subtotal += n
+            keys.append(kind+'-'+crop['id'])
+        if (count(group['first']) != min(c['first'] for c in crops)
+                or count(group['last']) != max(c['last'] for c in crops)
+                or subtotal != count(group['records'])):
+            raise ValueError('Crop coverage differs from source summary')
+        total += subtotal
+    if total != count(status['records']):
+        raise ValueError('Crop rows differ from total')
+    return sorted(keys)
+
+
+PACKAGES = {'travel':'009f9a49-c2d9-4d29-a6d4-1a228da335ce','hospitality':'b9f51ef4-4605-4ef2-8231-62a2edda1b54'}
+
+
+def expenses(status, index):
+    if index['sources'].keys() != PACKAGES.keys() or not index['orgs']:
+        raise ValueError('Missing expense source')
+    total, keys = 0, []
+    for kind, package in PACKAGES.items():
+        source = index['sources'][kind]
+        path = urlsplit(source['csv'])
+        if (source['url'] != 'https://open.canada.ca/data/en/dataset/'+package
+                or path.scheme != 'https' or path.netloc != 'open.canada.ca'
+                or not re.fullmatch('/data/dataset/'+package+'/resource/[a-f0-9-]{36}/download/'+kind+r'q\.csv',path.path)):
+            raise ValueError('Wrong federal disclosure file')
+        # Only accepted rows are represented in the year files. Older records
+        # and identified padded duplicates are accounted for separately.
+        count(source['omitted_before_start'])
+        count(source['consolidated_padded_refs'])
+        total += annual(source['years'], count(index['first_year']))
+        keys.extend(kind+'-'+year for year in source['years'])
+    if total != count(status['count']):
+        raise ValueError('Expense years do not sum to the retained disclosures')
+    return sorted(keys)
+
+
+CHECKS = {
+    'licencestreets': ('licence source order, street file IDs, annual counts and total rows', licences),
+    'harvestcompare': ('source-specific crop IDs, reporting years, place limits and record totals', harvest),
+    'expensereceipt': ('travel and hospitality files, publication years and disclosure totals', expenses),
+}
+
+
+def rule(slug, url):
+    return CHECKS.get(slug) if url == 'https://coolcode.ca/'+slug+'/data/status.json' else None

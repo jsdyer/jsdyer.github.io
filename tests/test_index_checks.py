@@ -1,0 +1,84 @@
+"""The new and damaged examples have the same record count."""
+from copy import deepcopy
+from hashlib import sha256
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
+from index_checks import CROPS, PACKAGES, expenses, harvest, licences
+from integrity_monitor import CATALOGUE_URL, run
+
+
+def city():
+    feeds = ['business-licences', 'business-licences-2013-to-2024', 'business-licences-1997-to-2012']
+    return dict(streets=[[s, sha256(s.encode()).hexdigest()[:2], n] for s,n in [('MAIN',5),('HASTINGS',4)]],
+                totals={'2025':7,'2026':2},
+                urls=['https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/'+x+'/exports/csv' for x in feeds])
+
+
+class IndexChecks(unittest.TestCase):
+    def test_swapped_file_groups_and_overlapping_source_order(self):
+        d=city()
+        status=dict(records=9,streets=2)
+        self.assertEqual(licences(status,d),['2025','2026'])
+        with self.assertRaises(ValueError):
+            licences(status,dict(d,urls=d['urls'][::-1]))
+        with self.assertRaises(ValueError):
+            licences(status,dict(d,totals={'2025':9,'2026':2}))
+        a,b=d['streets']
+        a[1],b[1]=b[1],a[1]
+        with self.assertRaises(ValueError):
+            licences(status,d)
+
+    def test_crops_join_within_source_and_respect_possible_place_years(self):
+        # IDs may legitimately repeat across two different sources.
+        d={k:dict(places={'1':['Test',True]},first=2023,last=2025,records=3,
+                  edition='2025-11-20', sha256='c'*64, url=url,
+                  crops=[dict(id='6',name='Test',first=2023,last=2025,count=3)]) for k,url in CROPS.items()}
+        self.assertEqual(harvest({'records':6},d),['ca-6','fao-6'])
+        with self.assertRaises(ValueError):
+            harvest({'records':6},dict(d,ca=d['fao']))
+        d['fao']['crops'][0]['first']=d['fao']['first']=2024
+        with self.assertRaises(ValueError):
+            harvest({'records':6},d)
+
+    def test_expenses_exclude_known_omissions_and_distinguish_categories(self):
+        sources={}
+        for kind,key in PACKAGES.items():
+            sources[kind]=dict(years={'2024':4,'2025':9},omitted_before_start=7,consolidated_padded_refs=2,
+                url='https://open.canada.ca/data/en/dataset/'+key,
+                csv=f'https://open.canada.ca/data/dataset/{key}/resource/{key}/download/{kind}q.csv')
+        d=dict(sources=sources,orgs={'test':'Agency'},first_year=2003)
+        self.assertEqual(len(expenses({'count':26},d)),4)
+        with self.assertRaises(ValueError):
+            expenses({'count':44},d)
+        sources['travel']['csv']=sources['hospitality']['csv']
+        with self.assertRaises(ValueError):
+            expenses({'count':26},d)
+
+    def test_identity_loss_and_read_error_hold_last_verified_years(self):
+        root='https://coolcode.ca/licencestreets/data/'
+        p=dict(label='Years',url=root+'status.json',path=['checked'],count_at={'path':['records'],'unit':'rows'},
+               value='2026-12-12',count=9)
+        tool=dict(id='licencestreets',access='browser',source='x',title='Licences',url='/licencestreets/',
+                  data_info=dict(mode='snapshot',probes=[p]))
+        files={CATALOGUE_URL:[tool],root+'status.json':dict(checked='2026-12-15',records=9,streets=2),root+'index.json':city()}
+        def read(url):
+            if url not in files:raise TimeoutError()
+            return deepcopy(files[url])
+        def scan(old=None):
+            return run([tool],'2026-12-15T22:00:00Z',old,fetch=read)
+        def field(d):
+            return d['tools'][0]['checks'][0]
+        first=scan()
+        self.assertEqual(field(first)['index_keys'],['2025','2026'])
+        files[root+'index.json']['totals']={'2026':7,'2027':2}
+        bad=scan(first)
+        self.assertIn('disappeared',field(bad)['issues'][0])
+        del files[root+'index.json']
+        failed=scan(bad)
+        self.assertEqual(field(failed)['index_keys'],field(first)['index_keys'])
+        self.assertIn('downloaded',field(failed)['issues'][0])
+        files[root+'index.json']=city()
+        self.assertEqual(len(scan(failed)['recovered']),1)
