@@ -1,0 +1,3992 @@
+{
+  "catalogue_revision": "5ac2fd2",
+  "date": "2026-12-17",
+  "definition": "Root HTTP status only confirms that the HTML resolved. A passing existing local browser suite is not a full coverage/API audit; it may use fixtures. All source-completeness reviews remain open beyond specific documented fixes. Install tools require a separate setup/use test.",
+  "tools": [
+    {
+      "id": "rack-recipes",
+      "title": "Rack Recipes",
+      "url": "/rack-recipes/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Homelab Docker Compose Planner",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "switchboard",
+      "title": "Switchboard",
+      "url": "https://github.com/jsdyer/jsdyer.github.io/tree/main/tools/switchboard",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Self-Hosted Service Dashboard",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "logbook",
+      "title": "Vhost Logbook",
+      "url": "https://github.com/jsdyer/jsdyer.github.io/tree/main/tools/logbook",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Apache Access Log Analyzer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lanwatch",
+      "title": "LANWatch",
+      "url": "https://github.com/jsdyer/jsdyer.github.io/tree/main/tools/lanwatch",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Local Network Uptime Monitor",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "archive-shelf",
+      "title": "Archive Shelf",
+      "url": "/archive-shelf/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Statistics Archive Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "waystation",
+      "title": "Waystation",
+      "url": "https://github.com/jsdyer/jsdyer.github.io/tree/main/tools/waystation",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Offline Website Archiver",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "timefold",
+      "title": "Timefold",
+      "url": "https://github.com/jsdyer/jsdyer.github.io/tree/main/tools/timefold",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Personal Timeline and File Archive",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "tape-index",
+      "title": "Tape Index",
+      "url": "https://github.com/jsdyer/jsdyer.github.io/tree/main/tools/tape-index",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: File Fingerprint and Integrity Checker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "dnslens",
+      "title": "DNS Record Lookup & Mail Configuration Checker",
+      "url": "/dnslens/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: DNS Records and Email Setup Checker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ipsnapshot",
+      "title": "IP Snapshot",
+      "url": "/ipsnapshot/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Public IP Exposure Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "certtrail",
+      "title": "Certificate Trail",
+      "url": "/certtrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Certificate Transparency Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "domain-biography",
+      "title": "Website History & Domain Check",
+      "url": "/domain-biography/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Website History and Domain Check",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "renewalboard",
+      "title": "Renewal Board",
+      "url": "/renewalboard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Domain and Certificate Expiry Tracker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "routearchaeologist",
+      "title": "Route Archaeologist",
+      "url": "/routearchaeologist/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Trace Internet Routing History and Replay the YouTube Outage",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "rpkiguard",
+      "title": "RPKI Guard",
+      "url": "/rpkiguard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: RPKI Route Authorization Checker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "outagescope",
+      "title": "Canadian Internet Outage Check",
+      "url": "/outagescope/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Internet Outage Check",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "broadbandatlas",
+      "title": "Broadband Atlas",
+      "url": "/broadbandatlas/",
+      "root_http": 200,
+      "practical_review": "environment_blocker",
+      "test_case": "Find Halifax and Langley, check fixed broadband and mobile roads; distinguish addresses/coverage and availability claims.",
+      "source_completeness_review": "open",
+      "finding": "Node tests and four Python tests passed with system Python containing pyproj. Full build/browser review still open."
+    },
+    {
+      "id": "telecompulse",
+      "title": "Telecom Pulse",
+      "url": "/telecompulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Broadband Availability and Plan Prices",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "onionpulse",
+      "title": "Onion Pulse",
+      "url": "/onionpulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Tor Usage Trends",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "blockedorgone",
+      "title": "Blocked or Gone?",
+      "url": "/blockedorgone/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Website Blocking Tests by Country and Date",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "packet-detour",
+      "title": "Packet Detour",
+      "url": "/packet-detour/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Read Traceroutes and Compare Canadian Network Paths",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "protocol-cabinet",
+      "title": "Protocol Cabinet",
+      "url": "/protocol-cabinet/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Try Interactive Internet Protocols and Read HTTP, DNS and Email Captures",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "trackerxray",
+      "title": "Tracker X-Ray",
+      "url": "/trackerxray/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: HAR File Viewer and Request Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "headerautopsy",
+      "title": "Header Autopsy",
+      "url": "/headerautopsy/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: HTTP Header Analyzer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "mailpath",
+      "title": "Email Header Analyzer",
+      "url": "/mailpath/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Email Header and Authentication Analyzer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "packetpocket",
+      "title": "Packet Pocket",
+      "url": "/packetpocket/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Network Packet Capture Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "dependencyxray",
+      "title": "Dependency X-Ray",
+      "url": "/dependencyxray/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Dependency Lockfile Advisory Checker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "exploitgraveyard",
+      "title": "Exploit Graveyard",
+      "url": "/exploitgraveyard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Trace Cybersecurity Notices and Ubuntu Updates",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "patchsignal",
+      "title": "Patch Signal",
+      "url": "/patchsignal/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: CVE Patch and Advisory Checker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "fraudpulse",
+      "title": "FraudPulse Canada",
+      "url": "/fraudpulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Fraud and Cybercrime Statistics",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "registrarwatch",
+      "title": "RegistrarWatch",
+      "url": "/registrarwatch/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Domain Registrars, Extensions and Phishing Reports",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "scamtrace",
+      "title": "ScamTrace",
+      "url": "/scamtrace/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Scam Warnings and Takedown Records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "abusepulse",
+      "title": "AbusePulse",
+      "url": "/abusepulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Spam and Enforcement Statistics",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "phishintel",
+      "title": "PhishIntel",
+      "url": "/phishintel/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Phishing Advisory Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "atip",
+      "title": "ATIP Records Explorer",
+      "url": "/atip/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Find a known request ID/phrase, verify institution, date, request-text coverage and source link.",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "governmentmemory",
+      "title": "Government Memory Map",
+      "url": "/governmentmemory/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find Federal Records to Request and How Long Departments Keep Them",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "briefings",
+      "title": "The Briefing Room",
+      "url": "/briefings/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal Briefing Note Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "evidencelab",
+      "title": "Evidence Lab",
+      "url": "/evidencelab/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find PDF Passages and Save Page Citations",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "atippopularity",
+      "title": "The ATIP Popularity Index",
+      "url": "/atippopularity/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore the Most Requested Federal Records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "atipmetrics",
+      "title": "ATIP Metrics",
+      "url": "/atipmetrics/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal ATIP Request Statistics",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ministersays",
+      "title": "What the Minister Was Prepared to Say",
+      "url": "/ministersays/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Track Phrases in Question Period Briefing Notes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "wrongdoings",
+      "title": "The Government’s Wrongdoing Files",
+      "url": "/wrongdoings/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal Wrongdoing Findings Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "algorithmwatch",
+      "title": "Algorithm Watch",
+      "url": "/algorithmwatch/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal AI Register and Impact Assessments",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "datasetexplorer",
+      "title": "The Government Dataset Explorer",
+      "url": "/datasetexplorer/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Open Dataset Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "opendatagraveyard",
+      "title": "The Open Data Graveyard",
+      "url": "/opendatagraveyard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Removed Federal Dataset Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "canadaanalytics",
+      "title": "Canada.ca Pulse",
+      "url": "/canadaanalytics/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Government of Canada Website Traffic",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "salmonlines",
+      "title": "Salmon Lines",
+      "url": "/salmonlines/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Pacific and Atlantic Salmon Counts by River",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "datasetdiff",
+      "title": "Dataset Diff",
+      "url": "/datasetdiff/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: CSV and GeoJSON Change Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "corporateghosts",
+      "title": "Corporate Ghosts",
+      "url": "/corporateghosts/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Find a corporation by legal name and number; check separately scoped registries and active/dissolved status.",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lobbytrail",
+      "title": "Lobby Trail",
+      "url": "/lobbytrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal and Toronto lobbying records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "charityflows",
+      "title": "Charity Flows",
+      "url": "/charityflows/",
+      "root_http": 200,
+      "practical_review": "model_tests_pass_build_timeout",
+      "test_case": "Find Canadian Red Cross or a known foundation, inspect one named gift, compare registration identities and years.",
+      "source_completeness_review": "open",
+      "finding": "Node and Python suites passed; offline build timed out at three minutes. Browser/source review open."
+    },
+    {
+      "id": "tariffxray",
+      "title": "Tariff X-Ray",
+      "url": "/tariffxray/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Wholesale Fibre Rate Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "gearautopsy",
+      "title": "Gear Autopsy",
+      "url": "/gearautopsy/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: FCC ID and Device Filing Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "recallradar",
+      "title": "Recall Radar",
+      "url": "/recallradar/",
+      "root_http": 200,
+      "practical_review": "model_and_build_passed_browser_pending",
+      "test_case": "Look up a named recall and compare year filters; check Canada vs U.S. incident or recall.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "python": 0,
+        "build": 0
+      }
+    },
+    {
+      "id": "patentattic",
+      "title": "Patent Attic",
+      "url": "/patentattic/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Patent Application Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "trailglass",
+      "title": "Trailglass",
+      "url": "/trailglass/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Trail and Cycling Maps and GPX Route Viewer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "weatherarchive",
+      "title": "Weather Archive",
+      "url": "/weatherarchive/",
+      "root_http": 200,
+      "practical_review": "model_tests_pass_build_not_applicable",
+      "test_case": "Choose Halifax station and a past month, compare daily observations and normals; distinguish missing data from zero.",
+      "source_completeness_review": "open",
+      "finding": "Repository is not the shared template, uses separate browser scripts; production workflow remains to check."
+    },
+    {
+      "id": "spectrumatlas",
+      "title": "Spectrum Atlas",
+      "url": "/spectrumatlas/",
+      "root_http": 200,
+      "practical_review": "prior_fix_verify_again",
+      "test_case": "Find AM transmitter by call sign or 600 kHz, filter province, inspect transmitter source and source coverage.",
+      "source_completeness_review": "open",
+      "finding": "Previous broadcast layer repair; retest call sign, frequency, source attribution."
+    },
+    {
+      "id": "shipwrecks",
+      "title": "Shipwreck Explorer",
+      "url": "/shipwrecks/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Shipwreck Map and Historical Records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "forgottenplaces",
+      "title": "Forgotten Places",
+      "url": "/forgottenplaces/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Historic Places Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "namesforget",
+      "title": "Names That Time Forgot",
+      "url": "/namesforget/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Geographic Names Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "bcplacenames",
+      "title": "BC Place Names Explorer",
+      "url": "/bcplacenames/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: British Columbia Place Names and Origins",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "hiddenwater",
+      "title": "Hidden Water",
+      "url": "/hiddenwater/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Langley waterways, Canadian fishways and Toronto’s historical waterfront",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "halifaxtimelens",
+      "title": "Halifax Time Lens",
+      "url": "/halifaxtimelens/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax Historical Aerial Photo Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "langleychanges",
+      "title": "Langley Changes",
+      "url": "/langleychanges/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Langley Development Application and Permit Tracker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "langleytrades",
+      "title": "Langley Trades",
+      "url": "/langleytrades/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Township of Langley Business Licence Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "highwayframe",
+      "title": "Highway Frame",
+      "url": "/highwayframe/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Highway and Traffic Camera Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "violationsheet",
+      "title": "Violation Sheet",
+      "url": "/violationsheet/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Police-Reported Crime Rates by Province, Territory and Local Service",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "strangeskies",
+      "title": "Strange Skies Canada",
+      "url": "/strangeskies/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Aviation Occurrence Report Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lightkeeper",
+      "title": "Lightkeeper",
+      "url": "/lightkeeper/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Coastal Lights and Signals",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "stormtracks",
+      "title": "Storm Tracks",
+      "url": "/stormtracks/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Atlantic Canada Hurricane Tracks and Storm Tides",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "nightfinder",
+      "title": "Nightfinder",
+      "url": "/nightfinder/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Stargazing and Night Photography Planner",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "satpasses",
+      "title": "Satellite Pass",
+      "url": "/satpasses/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: ISS and Satellite Pass Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "skyarchive",
+      "title": "Sky Archive Explorer",
+      "url": "/skyarchive/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Hubble and Webb Observation Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "nasa",
+      "title": "NASA Overhead",
+      "url": "/nasa/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Night Sky and NASA Space Weather",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "photolab",
+      "title": "Photo Lab",
+      "url": "/photolab/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Photo Metadata Viewer and Remover",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "otherworldnames",
+      "title": "Otherworld Names",
+      "url": "/otherworldnames/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Moon and Mars Place Names",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "bankrates",
+      "title": "BankRate Lab",
+      "url": "/bankrates/",
+      "root_http": 200,
+      "practical_review": "fixed_local_browser_regression",
+      "test_case": "Find next Bank of Canada announcement, current USD/CAD and historical prime rate; test a date containing no prime observation.",
+      "source_completeness_review": "open",
+      "finding": "Calendar regression assertion expected no future date; now verifies next published date; browser passed."
+    },
+    {
+      "id": "priceatlas",
+      "title": "Canadian Grocery Price Comparison",
+      "url": "/priceatlas/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Compare 4 L milk per litre across provinces, compare potatoes by size and make a basket; distinguish average statistics from retailer prices.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "insolvencyatlas",
+      "title": "Insolvency Atlas",
+      "url": "/insolvencyatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Insolvency Statistics",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "marketshadows",
+      "title": "Market Shadows",
+      "url": "/marketshadows/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Short Sales and Short Positions",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "eventradar",
+      "title": "Event Radar",
+      "url": "/eventradar/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Local Canadian events and municipal calendars",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "atlanticdial",
+      "title": "Atlantic Dial",
+      "url": "/atlanticdial/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Atlantic Canadian Radio Schedule and Recordings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "screenradar",
+      "title": "Screen Radar",
+      "url": "/screenradar/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Film, TV and Actor Birthplace Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "mediaechoes",
+      "title": "Media Echoes",
+      "url": "/mediaechoes/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical Film and Digital Media Finder",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ghostlinks",
+      "title": "Ghost Links",
+      "url": "/ghostlinks/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Archived Website and Dead Link Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lostcode",
+      "title": "Lost Code",
+      "url": "/lostcode/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Historic Source Code and Find Archived Repositories",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "unreleased",
+      "title": "The Unreleased Worlds Index",
+      "url": "/unreleased/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canada Media Fund Project Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "clamground",
+      "title": "Clam Grounds",
+      "url": "/clamground/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Maritime Clam Habitat and Landings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ferrycountss",
+      "title": "Ferry Counts",
+      "url": "/ferrycountss/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax and Vancouver Ferry Passenger Counts",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "welllayers",
+      "title": "Well Layers",
+      "url": "/welllayers/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: BC, Nova Scotia and Ontario Well Logs",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "campcalendar",
+      "title": "Camp Calendar",
+      "url": "/campcalendar/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Find a Nova Scotia park and common booking date; ensure external booking and dates are distinct.",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "snowcourses",
+      "title": "Snow Courses",
+      "url": "/snowcourses/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: BC Snow Depth and Water Equivalent History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "prefixdiary",
+      "title": "Canadian Phone Prefix Lookup",
+      "url": "/prefixdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Phone Prefix Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "coalbelow",
+      "title": "Coal Below",
+      "url": "/coalbelow/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Nova Scotia Coal Maps and Abandoned Mine Openings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "iceweeks",
+      "title": "Ice Weeks",
+      "url": "/iceweeks/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Eastern Canada Historical Sea Ice Charts",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ferryrecord",
+      "title": "Ferry Record",
+      "url": "/ferryrecord/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: B.C. ferry traffic history and Canadian sailing status",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "schoolhouseledger",
+      "title": "Schoolhouse Ledger",
+      "url": "/schoolhouseledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical Lower Mainland School Records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "spillledger",
+      "title": "Spill Ledger",
+      "url": "/spillledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Marine Pollution Claims",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "pantryprices",
+      "title": "Pantry Prices",
+      "url": "/pantryprices/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Grocery Basket and Coffee Price History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "bridgeledger",
+      "title": "Bridge Ledger",
+      "url": "/bridgeledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Nova Scotia Bridge Inspections and Halifax Harbour Crossings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "libraryworkbench",
+      "title": "Library Workbench",
+      "url": "/libraryworkbench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Library 3D Printing and Tape Transfer Planner",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "shopfrontdiary",
+      "title": "Shopfront Diary",
+      "url": "/shopfrontdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Historical Storefronts in Five Canadian Cities",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "transferwindow",
+      "title": "Transfer Window",
+      "url": "/transferwindow/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Route 555 Bus Transfer Planner",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "seabusclock",
+      "title": "SeaBus Clock",
+      "url": "/seabusclock/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Vancouver SeaBus Passenger Patterns and Sailing Gaps",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "dispatchledger",
+      "title": "Dispatch Ledger",
+      "url": "/dispatchledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax Police Calls, Traffic Tickets and District Rates",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "crossingrecord",
+      "title": "Crossing Record",
+      "url": "/crossingrecord/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Langley Intersection Crash History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "parkvisits",
+      "title": "Park Visits",
+      "url": "/parkvisits/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Compare Banff/Jasper, select Ivvavik and fiscal year; verify units and missing annual observations.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "streetworkdiary",
+      "title": "Streetwork Diary",
+      "url": "/streetworkdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax Street Service Request Map",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "routemirror",
+      "title": "Route Mirror",
+      "url": "/routemirror/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Metro Vancouver Peak Bus Passenger Patterns",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "postmarkplaces",
+      "title": "Postmark Places",
+      "url": "/postmarkplaces/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical Canadian Post Office Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lakeprofiles",
+      "title": "Lake Profiles",
+      "url": "/lakeprofiles/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax Lake Oxygen and Temperature Profiles",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "forecastreceipt",
+      "title": "Forecast Receipt",
+      "url": "/forecastreceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Airport Forecast Errors Over Time",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "auroratrace",
+      "title": "Aurora Trace",
+      "url": "/auroratrace/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Geomagnetic Storm Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "fossilneighbours",
+      "title": "Fossil Neighbours",
+      "url": "/fossilneighbours/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Canadian Fossils by Place, Animal and Age",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "sunledger",
+      "title": "Sun Ledger",
+      "url": "/sunledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Monthly Solar Energy by Canadian City",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "planetpapers",
+      "title": "Planet Papers",
+      "url": "/planetpapers/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Select Mars or an exoplanet, show measured values and corresponding literature provenance.",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "sciencearcade",
+      "title": "Science Arcade",
+      "url": "/sciencearcade/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Play interactive physics and science experiments",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "masspeaks",
+      "title": "Mass Peaks",
+      "url": "/masspeaks/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find Particle Peaks in CERN Collision Data",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "airpair",
+      "title": "Air Pair",
+      "url": "/airpair/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Air Quality Monitor and Model Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "flybyfiles",
+      "title": "Flyby Files",
+      "url": "/flybyfiles/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Asteroid Flyby Discovery Timelines",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "plumediary",
+      "title": "Plume Diary",
+      "url": "/plumediary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Fraser River Plume Satellite Image Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "chirproom",
+      "title": "Chirp Room",
+      "url": "/chirproom/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Gravitational Wave Signal Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "quakeecho",
+      "title": "Quake Echo",
+      "url": "/quakeecho/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Earthquake Shaking and Nearby Quakes by Community",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "aircheckdiary",
+      "title": "Aircheck Diary",
+      "url": "/aircheckdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax and Vancouver Television Logs",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "committeereceipt",
+      "title": "Committee Receipt",
+      "url": "/committeereceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: House of Commons Committee Answer Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "donairafterdark",
+      "title": "Donair After Dark",
+      "url": "/donairafterdark/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax Donair Prices and Pickup Hours",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "paperchequetrail",
+      "title": "Paper Cheque Trail",
+      "url": "/paperchequetrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Federal Cheque Payment Statistics",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "sameflight",
+      "title": "Same Flight",
+      "url": "/sameflight/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Air Complaint Outcomes by Flight",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "strikewatch",
+      "title": "Strike Watch Canada",
+      "url": "/strikewatch/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Track Porter Airlines, Canada Post and Other Canadian Strike Notices",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lastrefill",
+      "title": "Last Refill",
+      "url": "/lastrefill/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Drinking Fountains and Washrooms Along Canadian City Routes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "metermath",
+      "title": "Meter Math",
+      "url": "/metermath/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Street Parking Costs and Time Limits in Eight Canadian Cities",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "signalwalk",
+      "title": "Signal Walk",
+      "url": "/signalwalk/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Android Cellular Coverage Survey Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lastmilepercentile",
+      "title": "Canadian Internet Speed Test & ISP Comparison",
+      "url": "/lastmilepercentile/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Internet Speed Test and City Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "drivecohort",
+      "title": "Drive Cohort",
+      "url": "/drivecohort/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Hard Drive Reliability by Model and SMART Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "federal-property-atlas",
+      "title": "Federal Property Atlas",
+      "url": "/federal-property-atlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Federal Land and Buildings in Every Province and Territory",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "inflation-basket",
+      "title": "Inflation Basket",
+      "url": "/inflation-basket/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Inflation Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "spectrum-explorer",
+      "title": "Spectrum Explorer",
+      "url": "/spectrum-explorer/",
+      "root_http": 200,
+      "practical_review": "prior_fix_verify_again",
+      "test_case": "Enter 600 kHz and 100 MHz, inspect allocation and actual broadcast records; switch units and see no false empty result.",
+      "source_completeness_review": "open",
+      "finding": "Previous AM broadcasting source repair; retest kHz, FM, cross-tool drill-down."
+    },
+    {
+      "id": "asn-canada",
+      "title": "ASN Canada",
+      "url": "/asn-canada/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian Internet Networks, IP Ranges and Registry Dates",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "rangeledger",
+      "title": "Range Ledger",
+      "url": "/rangeledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Cloud Provider IP Range Changes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "cancon-atlas",
+      "title": "CanCon Atlas",
+      "url": "/cancon-atlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Content Music Recording Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "census-lens",
+      "title": "Census Lens",
+      "url": "/census-lens/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Community Census Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "housing-pulse",
+      "title": "Housing Pulse",
+      "url": "/housing-pulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Rent, Earnings and Housing Construction",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "freenet-echo",
+      "title": "FreeNet Echo",
+      "url": "/freenet-echo/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canada’s Early Community Networks and ISPs",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "toxic-ground",
+      "title": "Toxic Ground",
+      "url": "/toxic-ground/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal Contaminated Site Spending and Cleanup History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "surplus-crown",
+      "title": "Surplus Crown",
+      "url": "/surplus-crown/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Public Land Sales, Listings and Price History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "cloud-ledger",
+      "title": "Cloud Ledger",
+      "url": "/cloud-ledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal Cloud and IT Contract Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ccts-ledger",
+      "title": "CCTS Ledger",
+      "url": "/ccts-ledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Telecom Complaint Statistics by Provider",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "pipeda-findings",
+      "title": "PIPEDA Findings",
+      "url": "/pipeda-findings/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Privacy Investigation Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "grid-dark",
+      "title": "Grid Dark",
+      "url": "/grid-dark/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Hourly Internet Reachability and Storm Power Reports",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "gc-subdomain-watch",
+      "title": "GC Subdomain Watch",
+      "url": "/gc-subdomain-watch/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Government of Canada Website Directory Changes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ix-ledger",
+      "title": "IX Ledger",
+      "url": "/ix-ledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Internet Exchange Network Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "boomerang-meter",
+      "title": "Boomerang Meter",
+      "url": "/boomerang-meter/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Internet Routing and Exchange Evidence",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "colocheck",
+      "title": "Colo Check",
+      "url": "/colocheck/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Cloudflare Edge Location and Latency Check",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "hosted-where",
+      "title": "Hosted Where",
+      "url": "/hosted-where/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Institutional Hosting Disclosures",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "gc-domain-graveyard",
+      "title": "GC Domain Graveyard",
+      "url": "/gc-domain-graveyard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Archived Canadian Government Website Finder",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "tide-and-dark",
+      "title": "Tide & Dark",
+      "url": "/tide-and-dark/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Coastal Tide and Photography Planner",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "releasereceipt",
+      "title": "Release Receipt",
+      "url": "/releasereceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Statistics Canada Releases and Series Watchlist",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "scorecard",
+      "title": "Policy Rate Scorecard",
+      "url": "/scorecard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Bank of Canada Interest Rate Forecast Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "exportneighbours",
+      "title": "Export Neighbours",
+      "url": "/exportneighbours/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Provincial Exports by Destination",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "metroeconomy",
+      "title": "Metro Economy",
+      "url": "/metroeconomy/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian City Employment and Unemployment Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "transitreceipt",
+      "title": "Transit Receipt",
+      "url": "/transitreceipt/",
+      "root_http": 200,
+      "practical_review": "browser_passed_python_dependency_blocked",
+      "test_case": "Find Vancouver 99 schedule at a stop, compare scheduled departure, forecast and observed passage; repeat Halifax, Edmonton and Winnipeg.",
+      "source_completeness_review": "open",
+      "finding": "Existing browser and Node tests passed. Python packet/position tests require gtfs-realtime bindings unavailable in this environment. Real multi-agency source and actual-versus-predicted completeness remain open.",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 1,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "tidereceipt",
+      "title": "Tide Receipt",
+      "url": "/tidereceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Tide Predictions and Gauge Readings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "gridreceipt",
+      "title": "Grid Receipt",
+      "url": "/gridreceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Ontario Electricity Demand Forecast Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "govtrackercensus",
+      "title": "Gov Tracker Census",
+      "url": "/govtrackercensus/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Federal, Provincial, Territorial and Municipal Website Requests",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "contractpatterns",
+      "title": "Contract Patterns",
+      "url": "/contractpatterns/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Federal Contract Awards and Amendments",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "maplehosting",
+      "title": "Maple Hosting Index",
+      "url": "/maplehosting/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare a Domain with Canadian Hosting Networks",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "atipdecisions",
+      "title": "ATIP Decision Lens",
+      "url": "/atipdecisions/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Access to Information Complaint Decisions",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ispreportcard",
+      "title": "ISP Report Card",
+      "url": "/ispreportcard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian ISP Networks and Explore CCTS Complaints",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "donationradar",
+      "title": "Donation Radar",
+      "url": "/donationradar/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Federal Political Contribution Records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "anycastcompass",
+      "title": "Anycast Compass",
+      "url": "/anycastcompass/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: DNS Root Server Locations Observed from Canada",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "sanctionsledger",
+      "title": "Sanctions Ledger",
+      "url": "/sanctionsledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Sanctions List and Change History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "borderpulse",
+      "title": "Border Pulse",
+      "url": "/borderpulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Find Peace Bridge or a known crossing, distinguish direction and timestamps.",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "oicdiary",
+      "title": "Order in Council Diary",
+      "url": "/oicdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Orders in Council Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "maplephish",
+      "title": "Maple Phish",
+      "url": "/maplephish/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Brand Phishing Reports",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "shieldcheck",
+      "title": "Shield Check",
+      "url": "/shieldcheck/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Phishing and Malware DNS Filter Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "scanreceipt",
+      "title": "Scan Receipt",
+      "url": "/scanreceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare CoolCode Screenshots and Saved Page Requests",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "govgrade",
+      "title": "Gov Grade",
+      "url": "/govgrade/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: CoolCode Website Report Archive",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "rackexpiry",
+      "title": "Rack Expiry",
+      "url": "/rackexpiry/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Check Software Versions and Support Dates",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "mushroomcalendar",
+      "title": "Mushroom Calendar",
+      "url": "/mushroomcalendar/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Mushroom Observation Calendars by City",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lawdelta",
+      "title": "Law Delta",
+      "url": "/lawdelta/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Search Provincial Laws and Compare Selected Changes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "dawnchorus",
+      "title": "Dawn Chorus",
+      "url": "/dawnchorus/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Listen to Canadian Bird Songs and Calls",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "radarscope",
+      "title": "Canadian Internet Traffic & Outage History",
+      "url": "/radarscope/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Internet Traffic and Disruption History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "museumdrawer",
+      "title": "Museum Drawer",
+      "url": "/museumdrawer/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Museum Specimens and Biodiversity Records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "hotspotledger",
+      "title": "Hotspot Ledger",
+      "url": "/hotspotledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian Bird Sightings by Hotspot",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "apiarchaeology",
+      "title": "API Archaeology",
+      "url": "/apiarchaeology/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: API Specification and Schema Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "govdatagaps",
+      "title": "Government Data Gap Detector",
+      "url": "/govdatagaps/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Check Federal Dataset Downloads and Changes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "researchledger",
+      "title": "Research Ledger",
+      "url": "/researchledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Research Paper, Funding and Update Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "statusledger",
+      "title": "Status Ledger",
+      "url": "/statusledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Cloud Service Incident and Maintenance History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "queryplan",
+      "title": "Query Plan Lab",
+      "url": "/queryplan/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: MySQL and MariaDB Query Plan Analyzer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "filingdelta",
+      "title": "Filing Delta",
+      "url": "/filingdelta/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Financial Statement Period Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "fxreceipt",
+      "title": "Currency Converter & Card Charge Comparison",
+      "url": "/fxreceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Daily and Annual Exchange Rates and Card Charge Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "packagepulse",
+      "title": "Package Pulse",
+      "url": "/packagepulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare npm Releases and Dependencies",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "arttimeline",
+      "title": "Art Timeline",
+      "url": "/arttimeline/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Museum Art Search and Print Size Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "labelcompare",
+      "title": "Label Compare",
+      "url": "/labelcompare/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Food Barcode and Nutrition Label Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "headlinevault",
+      "title": "Headline Vault",
+      "url": "/headlinevault/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical Newspaper Page and OCR Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "oldnews-oddities",
+      "title": "Old News Oddities",
+      "url": "/oldnews-oddities/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical Newspaper Phrase Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "marinenames",
+      "title": "Marine Names",
+      "url": "/marinenames/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Marine Species and Their Family Trees",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "civiclookup",
+      "title": "Civic Lookup",
+      "url": "/civiclookup/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find Representatives, Riding Results and MP Votes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "streamatlas",
+      "title": "Stream Atlas",
+      "url": "/streamatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Listen to Live Internet Radio",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "pwncheck-kanon",
+      "title": "Password Exposure Check",
+      "url": "/pwncheck-kanon/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Password Breach Checker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "bookgraveyard",
+      "title": "Book Graveyard",
+      "url": "/bookgraveyard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Author and Public Domain Book Finder",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "formatshift",
+      "title": "Format Shift",
+      "url": "/formatshift/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Music Album Formats and Edition History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "malwarelineage",
+      "title": "Malware Lineage",
+      "url": "/malwarelineage/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Malware History, Names and File Matches",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "launchledger",
+      "title": "Launch Ledger",
+      "url": "/launchledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Space Launch Schedule and Change History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "platesolvelab",
+      "title": "Plate Solve Lab",
+      "url": "/platesolvelab/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Astrophotography Plate Solve Result Viewer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "roadpulse",
+      "title": "Road Pulse",
+      "url": "/roadpulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Road Reports in BC, Alberta, Manitoba, Ontario and New Brunswick",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "riverpulse",
+      "title": "River Pulse",
+      "url": "/riverpulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian River Water Levels and Flow",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "accessreceipt",
+      "title": "Access Receipt",
+      "url": "/accessreceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Website Accessibility Report Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "dockdiary",
+      "title": "Dock Diary",
+      "url": "/dockdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Bike Share Stations and Bird Scooter Maps",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "buoybench",
+      "title": "Buoy Bench",
+      "url": "/buoybench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Marine Buoy and Forecast Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "orbitalcensus",
+      "title": "Orbital Census",
+      "url": "/orbitalcensus/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Satellite Catalogue by Launch and Owner",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "flightweather",
+      "title": "Flight Weather",
+      "url": "/flightweather/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian Airport Forecasts and Observations",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ephemeraatlas",
+      "title": "Ephemera Atlas",
+      "url": "/ephemeraatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical Menu, Postcard and Pamphlet Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "fireballledger",
+      "title": "Fireball Ledger",
+      "url": "/fireballledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Fireball Sightings and Energy Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "chargegaps",
+      "title": "Charge Gaps",
+      "url": "/chargegaps/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: EV Charging Station Coverage Map",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "rfctrail",
+      "title": "RFC Trail",
+      "url": "/rfctrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: RFC Search and Internet Standards History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "commonslens",
+      "title": "Commons Lens",
+      "url": "/commonslens/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Reusable Image and Audio Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "magneticnorth",
+      "title": "Magnetic North",
+      "url": "/magneticnorth/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Magnetic Declination and Bearing Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "restroomreach",
+      "title": "Restroom Reach",
+      "url": "/restroomreach/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Mapped Washrooms and Accessibility by Area",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "translationdesk",
+      "title": "Translation Desk",
+      "url": "/translationdesk/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Local Text Translation and Review",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "diagrambench",
+      "title": "Diagram Bench",
+      "url": "/diagrambench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Text to SVG and PNG Diagram Editor",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "wordweave",
+      "title": "Word Weave",
+      "url": "/wordweave/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Word Finder, Text Statistics and Unicode Tools",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "holidayclock",
+      "title": "Holiday Clock",
+      "url": "/holidayclock/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Business Day Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "screensaver",
+      "title": "Retro Screensavers",
+      "url": "https://github.com/jsdyer/screensaver",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Aquarium and Space Screensavers for Windows",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "pdfsigning",
+      "title": "PDF Signing Lab",
+      "url": "https://github.com/jsdyer/pdfsigning",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: PDF Digital Signature and Certificate Checker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "payments",
+      "title": "RTR Sandbox Explorer",
+      "url": "https://github.com/jsdyer/payments",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Real-Time Rail Sandbox Message Explorer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "composediff",
+      "title": "Compose Diff",
+      "url": "/composediff/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Docker Compose File Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "mimecabinet",
+      "title": "MIME Cabinet",
+      "url": "/mimecabinet/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: MIME Type and File Signature Lookup",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "translink",
+      "title": "Fleet Sheet",
+      "url": "/translink/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: TransLink Bus Locations and Route Bunching",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "atlas-canada",
+      "title": "Atlas Canada",
+      "url": "/atlas-canada/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Where Does Canadian Internet Traffic Travel?",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "takedown-watcher",
+      "title": "Takedown Watcher",
+      "url": "/takedown-watcher/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Domain DNS and Website Status Change Tracker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "abuse-kit",
+      "title": "Abuse Kit",
+      "url": "/abuse-kit/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Report Suspicious Sites and Ticket Scams",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "edge-map",
+      "title": "Edge Map",
+      "url": "/edge-map/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Map Cloudflare Centres and Compare Distances",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "backupledger",
+      "title": "Backup Ledger",
+      "url": "https://github.com/jsdyer/backupledger",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Linux Restic Backup Inventory and Check History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "queryconfessional",
+      "title": "Query Confessional",
+      "url": "https://github.com/jsdyer/queryconfessional#readme",
+      "root_http": null,
+      "practical_review": "install_review_queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Private DNS Log Dashboard for dnsmasq",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "contaminatedplaces",
+      "title": "Contaminated Places",
+      "url": "/contaminatedplaces/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Federal Contaminated Sites Map",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "parkready",
+      "title": "Park Ready",
+      "url": "/parkready/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Find Golden Ears, select planned visit date and facilities, save plan; official notices vs available campsite.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "tariffbench",
+      "title": "Tariff Bench",
+      "url": "/tariffbench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Electricity Cost and Utility Rate Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "basketmath",
+      "title": "Basket Math",
+      "url": "/basketmath/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Grocery Unit Price and Household Cost Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "clamcounter",
+      "title": "Clam Counter",
+      "url": "/clamcounter/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax Clam and Chips Price Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "manualshelf",
+      "title": "Manual Shelf",
+      "url": "/manualshelf/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Equipment Manual and PDF Page Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "podcastroute",
+      "title": "Podcast Route",
+      "url": "/podcastroute/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Podcast and Episode Finder",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "feedharbour",
+      "title": "Feed Harbour",
+      "url": "/feedharbour/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Find a Canadian news outlet and open a visitor-chosen valid RSS URL; identify unavailable feeds.",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "renewalbench",
+      "title": "Renewal Bench",
+      "url": "/renewalbench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Mortgage Renewal Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "portwindow",
+      "title": "Port Window",
+      "url": "/portwindow/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Cruise Port Schedule Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "distropilot",
+      "title": "Distro Pilot",
+      "url": "/distropilot/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Linux Packages, Support Dates and Installer Sizes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "recipemath",
+      "title": "RecipeMath",
+      "url": "/recipemath/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Recipe Nutrition Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "missionmedia",
+      "title": "Mission Media",
+      "url": "/missionmedia/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: NASA Image, Video and Audio Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "backbonecompare",
+      "title": "Backbone Compare",
+      "url": "/backbonecompare/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: ISP and Network Backbone Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "channelqueue",
+      "title": "Channel Queue",
+      "url": "/channelqueue/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: YouTube Playlist and Learning Queue",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "tripbrief",
+      "title": "Trip Brief",
+      "url": "/tripbrief/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Map Canadian Travel Advisories and Plan a Trip",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "halifaxnext",
+      "title": "Halifax Next",
+      "url": "/halifaxnext/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax Bus and Ferry Departures",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "parcelbench",
+      "title": "Canada Post Shipping Calculator & Parcel Tracker",
+      "url": "/parcelbench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canada Post Shipping Calculator and Parcel Organizer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "inspectiontrail",
+      "title": "Inspection Trail",
+      "url": "/inspectiontrail/",
+      "root_http": 200,
+      "practical_review": "fixed_local_browser_referral_only",
+      "test_case": "Find a restaurant by street in Surrey and Toronto, a Nova Scotia report, Montreal conviction; find the official route for Vancouver and Langley outside imported data.",
+      "source_completeness_review": "open",
+      "finding": "Added national/authority referrals outside searchable sources; no claim of imported Vancouver or Alberta data. Browser suite passed."
+    },
+    {
+      "id": "weatherwindow",
+      "title": "Weather Window",
+      "url": "/weatherwindow/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Find a Canadian city, see hourly and current forecast, alert area and units; signal a failed feed.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "fuelwindow",
+      "title": "Fuel Window",
+      "url": "/fuelwindow/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Calculate 50 L fill and 250 km trip, switch between gasoline and heating oil; not all regions are covered.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "wagewindow",
+      "title": "Wage Window",
+      "url": "/wagewindow/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Search occupation and compare regional offers; verify gross hourly/annual equivalents and avoid treating national figures as local.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "carecompass",
+      "title": "Care Compass",
+      "url": "/carecompass/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Search a child care facility by address and town; verify territory and provincial coverage, source edition, shortlist and local results.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "harbournow",
+      "title": "Harbour Now",
+      "url": "/harbournow/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Find vessels in Halifax and Vancouver; distinguish last position time from active connection.",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "screenplaces",
+      "title": "Screen Places",
+      "url": "/screenplaces/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Film and TV Location Map",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "wikitrails",
+      "title": "Wiki Trails",
+      "url": "/wikitrails/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Wikipedia Landmarks Near Me",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "addresschronicle",
+      "title": "Address Chronicle",
+      "url": "/addresschronicle/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Search Historical Street Addresses in Five Canadian Cities",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "torrentlens",
+      "title": "Torrent Lens",
+      "url": "/torrentlens/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Torrent File and Magnet Link Inspector",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "skygeometry",
+      "title": "Sky Geometry",
+      "url": "/skygeometry/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: RA and Declination to Altitude and Azimuth Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "budgetmirror",
+      "title": "Budget Mirror",
+      "url": "/budgetmirror/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Household Spending Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "movebench",
+      "title": "Move Bench",
+      "url": "/movebench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Moving Cost and Job Offer Comparison",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "canadapulse",
+      "title": "Canada Pulse",
+      "url": "/canadapulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Open national daily Wikipedia ranking; compare same term on two dates with missing values shown.",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "chartwatch",
+      "title": "Chart Watch",
+      "url": "/chartwatch/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Weekly Charts, Music, Movies and Books",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "planehere",
+      "title": "Plane Here",
+      "url": "/planehere/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Aircraft Near Me",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "civicrevision",
+      "title": "Civic Revision",
+      "url": "/civicrevision/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Canadian Wikipedia Edits and Citation Changes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "openseed",
+      "title": "Open Seed",
+      "url": "/openseed/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find Linux Images, Canadian Torrents and Open Downloads",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "noticeguide",
+      "title": "Notice Guide",
+      "url": "/noticeguide/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian ISP Copyright Notice Decoder",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "measurebench",
+      "title": "Measure Bench",
+      "url": "/measurebench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Download Time, Storage and Unit Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "browserreceipt",
+      "title": "Browser Privacy Checker",
+      "url": "/browserreceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Browser Privacy and Public IP Checker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "sessionharbour",
+      "title": "Session Harbour",
+      "url": "/sessionharbour/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Browser Session and Bookmark File Viewer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "carbench",
+      "title": "Car Bench",
+      "url": "/carbench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Gas vs Electric Car Cost Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "heatbench",
+      "title": "Heat Bench",
+      "url": "/heatbench/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Home Heating Cost Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "dincompare",
+      "title": "DIN Compare",
+      "url": "/dincompare/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Drug Identification Number and Provincial Formulary Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "canadaboard",
+      "title": "Canada Board",
+      "url": "/canadaboard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Economic Indicators and Release Dates",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "selfhostfinder",
+      "title": "Selfhost Finder",
+      "url": "/selfhostfinder/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Self-Hosted Software Directory",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "retrocomputerstore",
+      "title": "Retro Computer Store",
+      "url": "/retrocomputerstore/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Vintage computer prices and budgets",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "charttimemachine",
+      "title": "Chart Time Machine",
+      "url": "/charttimemachine/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian number one songs on your birthday",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "signalrelics",
+      "title": "Signal Relics",
+      "url": "/signalrelics/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical Computer, Modem and Telephone Museum Search",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "canadian78s",
+      "title": "Canadian 78s",
+      "url": "/canadian78s/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find early Canadian recordings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "benefitcalendar",
+      "title": "Canada Benefit Payment Dates",
+      "url": "/benefitcalendar/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Find upcoming and past CCB payments, filter Ontario, download official calendar; distinguish expiry or program renaming.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "plancost",
+      "title": "Internet & Mobile Plan Cost Calculator",
+      "url": "/plancost/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Internet & Mobile Plan Cost Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "salestax",
+      "title": "Canadian Sales Tax Calculator",
+      "url": "/salestax/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Calculate and reverse a Nova Scotia HST receipt just before/after April 1 2025; verify component rounding and territory rates.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "processinghistory",
+      "title": "IRCC Processing Time History",
+      "url": "/processinghistory/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Look up visitor visa from India by application date, compare Philippines; ensure future captures never appear as past estimates.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "gamblingregulatorwatch",
+      "title": "Gambling Regulator Watch",
+      "url": "/gamblingregulatorwatch/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Gambling Operator Licences and Enforcement Records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "offshorerecords",
+      "title": "Offshore Records Atlas",
+      "url": "/offshorerecords/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Offshore Leaks by Country and Investigation",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "fedifootprint",
+      "title": "FediFootprint",
+      "url": "/fedifootprint/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Fediverse Servers and Active Accounts",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "radioid",
+      "title": "Radio ID",
+      "url": "/radioid/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Read a Canadian IC number",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "maplelabel",
+      "title": "Maple Label",
+      "url": "/maplelabel/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian Product Labels and Ingredient Origins",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "slowweb",
+      "title": "Slow Web",
+      "url": "/slowweb/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Simulate dial-up speeds and find websites that work without JavaScript",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "disclosureatlas",
+      "title": "Disclosure Atlas",
+      "url": "/disclosureatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Disclosure Atlas",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "domainalmanac",
+      "title": "Domain Market Almanac",
+      "url": "/domainalmanac/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Compare .com and .ca histories, remove largest reported sale and examine dates and sale counts.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "businessbench",
+      "title": "Business Bench",
+      "url": "/businessbench/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Find full-service restaurants in BC even with a spelling mistake, enter annual revenues and expenses, compare the margin and select revenue cohort.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "mainstreetcensus",
+      "title": "Main Street Census",
+      "url": "/mainstreetcensus/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian employer locations by place and industry",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "importtrail",
+      "title": "Import Trail",
+      "url": "/importtrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Look up major importers by product in Canada",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "trademarktrail",
+      "title": "Trademark Trail",
+      "url": "/trademarktrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Selected Trademark Histories and Find the Canadian Register",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "tuitiontrail",
+      "title": "Tuition Trail",
+      "url": "/tuitiontrail/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Compare domestic undergraduate Education tuition in Ontario in 2019/20; check historical income, degree cost, funding limitations.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "lmiatrail",
+      "title": "LMIA Trail",
+      "url": "/lmiatrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Chart Canadian LMIA Approvals, Search Employers and Check Compliance Decisions",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "granttrail",
+      "title": "Grant Trail",
+      "url": "/granttrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Search Federal Grants and Contributions",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "hansardlines",
+      "title": "Hansard Lines",
+      "url": "/hansardlines/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Track Topics in Canadian House Debates Since 2021",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "drawledger",
+      "title": "Draw Ledger",
+      "url": "/drawledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Express Entry Invitation Rounds and CRS Cut-offs",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "collisionledger",
+      "title": "Collision Ledger",
+      "url": "/collisionledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian Road Collision Rates",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "firefootprints",
+      "title": "Fire Footprints",
+      "url": "/firefootprints/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Wildfire History Near Two Canadian Communities",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "subscriptionaudit",
+      "title": "Subscription Audit",
+      "url": "/subscriptionaudit/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Calculate Subscription Costs and Cost per Use",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "splittab",
+      "title": "Split Tab",
+      "url": "/splittab/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Split Shared Bills and Trip Expenses",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "tfsaroom",
+      "title": "TFSA Room",
+      "url": "/tfsaroom/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian TFSA Contribution Room Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "presencedays",
+      "title": "Presence Days",
+      "url": "/presencedays/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Citizenship Physical Presence and Travel Day Calculator",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "occurrenceatlas",
+      "title": "Occurrence Atlas",
+      "url": "/occurrenceatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Search Canadian Rail, Marine, Aviation and Pipeline Occurrences",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "gridpulse",
+      "title": "Grid Pulse",
+      "url": "/gridpulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian electricity generation, demand and supply",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "oceanobservatory",
+      "title": "Ocean Observatory",
+      "url": "/oceanobservatory/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Ocean Oxygen and Temperature Records",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "domainsales",
+      "title": "Domain Sales",
+      "url": "/domainsales/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Reported Domain Sales by Extension and Keyword",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "schoolcompass",
+      "title": "SchoolCompass",
+      "url": "/schoolcompass/",
+      "root_http": 200,
+      "practical_review": "fixed_local_browser_and_live_data_verified",
+      "test_case": "Find a named school in Whitehorse, Yellowknife and Iqaluit; search by street address, name and postal code; distinguish archived coverage from today.",
+      "source_completeness_review": "open",
+      "finding": "131 archived territorial records; address index searched; capital searches and current directory links pass browser tests."
+    },
+    {
+      "id": "carehomeatlas",
+      "title": "CareHomeAtlas",
+      "url": "/carehomeatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find Care Homes and Compare Provincial Directories",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "tradelicence",
+      "title": "TradeLicence",
+      "url": "/tradelicence/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Check a Québec contractor licence",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "waitatlas",
+      "title": "Wait Atlas",
+      "url": "/waitatlas/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Find Manitoba hip replacement and Nova Scotia consult waits; distinguish specialty, percentile, wait definition and province coverage.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "waternotice",
+      "title": "Water Notice",
+      "url": "/waternotice/",
+      "root_http": 200,
+      "practical_review": "fixed_local_browser_and_live_data_verified",
+      "test_case": "Find Grates Cove non-consumption advisory, a Fogo Island building-only advisory, and overlapping Rocky Harbour boil-water notices. Never infer a lift.",
+      "source_completeness_review": "open",
+      "finding": "15 distinct NL non-consumption rows; site and seasonal scope preserved; real refresh and targeted browser tests passed."
+    },
+    {
+      "id": "rebateroutes",
+      "title": "Rebate Routes",
+      "url": "/rebateroutes/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Home-Energy Rebate Application Checklists",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "rentaldesk",
+      "title": "Rental Desk",
+      "url": "/rentaldesk/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Find a province-specific renting question and verify official up-to-date notices, tenancy settings and date.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "plantatlas",
+      "title": "Plant Atlas",
+      "url": "/plantatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Plant Atlas",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "municipalballot",
+      "title": "Municipal Ballot",
+      "url": "/municipalballot/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Municipal Ballot",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "recreationatlas",
+      "title": "Recreation Atlas",
+      "url": "/recreationatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian recreation map and Toronto drop-in schedules",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "publicartatlas",
+      "title": "Public Art Atlas",
+      "url": "/publicartatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Public Art Atlas",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "townheritage",
+      "title": "Town Heritage",
+      "url": "/townheritage/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Town Heritage",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "railcrossings",
+      "title": "Rail Crossings",
+      "url": "/railcrossings/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Rail Crossings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "museumatlas",
+      "title": "Museum Atlas",
+      "url": "/museumatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Museum Atlas",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "consultationwatch",
+      "title": "Consultation Watch",
+      "url": "/consultationwatch/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Consultation Watch",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "terminalpulse",
+      "title": "Terminal Pulse",
+      "url": "/terminalpulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Graph Canadian Airport Passenger Traffic",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "pollutantledger",
+      "title": "Pollutant Ledger",
+      "url": "/pollutantledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Map Industrial Pollutant Releases and Explore Facility Reports",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "ballothistory",
+      "title": "Ballot History",
+      "url": "/ballothistory/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Ballot History",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "billclock",
+      "title": "Bill Clock",
+      "url": "/billclock/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Follow Canadian Bills from First Reading to Royal Assent",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "saraatlas",
+      "title": "SARA Atlas",
+      "url": "/saraatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Species at Risk by Region and Population",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "researchgrants",
+      "title": "Research Grants",
+      "url": "/researchgrants/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Trace Canadian Research Grants by Project, Researcher and Fiscal Year",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "canopycensus",
+      "title": "Canopy Census",
+      "url": "/canopycensus/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canopy Census",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "bikecounts",
+      "title": "Bike Counts",
+      "url": "/bikecounts/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore bicycle counters and compare bike-share trips",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "cratershelf",
+      "title": "Crater Shelf",
+      "url": "/cratershelf/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian Impact Craters by Size",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "burstboard",
+      "title": "Burst Board",
+      "url": "/burstboard/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Burst Board",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "shortagediary",
+      "title": "Shortage Diary",
+      "url": "/shortagediary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find Canadian drug shortage reports",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "labnextdoor",
+      "title": "Lab Next Door",
+      "url": "/labnextdoor/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Canadian labs and experiments",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "measuredhere",
+      "title": "Measured Here",
+      "url": "/measuredhere/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Trace a measurement to its source",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "namewaves",
+      "title": "Name Waves",
+      "url": "/namewaves/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian baby name popularity by province and year",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "streetnamesakes",
+      "title": "Street Namesakes",
+      "url": "/streetnamesakes/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Street Namesakes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "respiratoryseasons",
+      "title": "Respiratory Seasons",
+      "url": "/respiratoryseasons/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare COVID-19, Flu and RSV by Province, Territory and Season",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "vacancywindow",
+      "title": "Vacancy Window",
+      "url": "/vacancywindow/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian job vacancies and offered wages",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "eidesk",
+      "title": "EI Desk",
+      "url": "/eidesk/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: EI qualifying hours and rates by region",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "memberledger",
+      "title": "Member Ledger",
+      "url": "/memberledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian MP expenses by quarter",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "radonregions",
+      "title": "Radon Regions",
+      "url": "/radonregions/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical radon survey by Canadian health region",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "beachsheet",
+      "title": "Beach Sheet",
+      "url": "/beachsheet/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Read Beach Water Samples and Find Local Swimming Notices",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "backgrounddose",
+      "title": "Background Dose",
+      "url": "/backgrounddose/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian radiation station readings by month",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "voterecord",
+      "title": "Vote Record",
+      "url": "/voterecord/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: How Canadian MPs voted in the House of Commons",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "expensereceipt",
+      "title": "Expense Receipt",
+      "url": "/expensereceipt/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal travel and hospitality expense disclosures",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "sunshineledger",
+      "title": "Sunshine Ledger",
+      "url": "/sunshineledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Public Pay Disclosures in Ontario, B.C., Alberta and Manitoba",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "depotfinder",
+      "title": "Depot Finder",
+      "url": "/depotfinder/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find Recycling Depots That Take Several Items",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "programshelf",
+      "title": "Program Shelf",
+      "url": "/programshelf/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find Canadian Business Grants, Loans and Hiring Support",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "foodaccessatlas",
+      "title": "Food Access Atlas",
+      "url": "/foodaccessatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian Food Banks, Meal Programs and Referrals",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "pickupday",
+      "title": "Pickup Day",
+      "url": "/pickupday/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Calgary garbage, recycling and compost pickup days",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "bidwindow",
+      "title": "Bid Window",
+      "url": "/bidwindow/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal Tenders, Buyers and Closing Date Changes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "buildingreport",
+      "title": "Building Report",
+      "url": "/buildingreport/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Look Up Rental Building Records in Vancouver, Halifax, Toronto and Montréal",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "pipepulse",
+      "title": "Pipe Pulse",
+      "url": "/pipepulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Canadian Oil Exports by Pipeline, Rail and Ship",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "registrationcheck",
+      "title": "Registration Check",
+      "url": "/registrationcheck/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Check a Canadian Money Services Business or Payment Provider",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "fsaprofile",
+      "title": "FSA Profile",
+      "url": "/fsaprofile/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Child Benefit Payments by Postal Prefix",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "paygrid",
+      "title": "Pay Grid",
+      "url": "/paygrid/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Federal Pay by Occupation, Level and Salary Step",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "yesterdaysgroceries",
+      "title": "Yesterday’s Groceries",
+      "url": "/yesterdaysgroceries/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Historical grocery receipts and a year guessing game",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "internetbills",
+      "title": "Internet Bills",
+      "url": "/internetbills/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare internet and mobile bills",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "applianceplate",
+      "title": "Appliance Plate",
+      "url": "/applianceplate/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare fridge running costs",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "enforcementledger",
+      "title": "Enforcement Ledger",
+      "url": "/enforcementledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Search Federal Environmental Convictions",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "fineprintledger",
+      "title": "Fine Print Ledger",
+      "url": "/fineprintledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Search Competition Bureau Marketing Cases",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "dutycheck",
+      "title": "Duty Check",
+      "url": "/dutycheck/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Look Up Canadian Customs Tariff Rates",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "waterrights",
+      "title": "Water Rights",
+      "url": "/waterrights/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Look Up Ontario Water Permits and Reported Takings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "lockprofile",
+      "title": "Lock Profile",
+      "url": "/lockprofile/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: See How Canal Locks Lift Boats on the Trent–Severn Waterway",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "sightlines",
+      "title": "Sightlines",
+      "url": "/sightlines/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Protected public view maps in Vancouver, Ottawa and Halifax",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "torontofireplates",
+      "title": "Toronto Fire Plates",
+      "url": "/torontofireplates/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare historical Toronto fire insurance maps",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "prairiegrain",
+      "title": "Prairie Grain",
+      "url": "/prairiegrain/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare grain deliveries at Canadian shipping points",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "obsiledger",
+      "title": "OBSI Ledger",
+      "url": "/obsiledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Banking complaints by firm and year",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "petnamewaves",
+      "title": "Pet Name Waves",
+      "url": "/petnamewaves/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Toronto dog and cat names by year",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "businesssurvival",
+      "title": "Business Survival",
+      "url": "/businesssurvival/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian business survival by industry and age",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "herringshore",
+      "title": "Herring Shore",
+      "url": "/herringshore/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: British Columbia herring spawn dates by place",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "trawldeck",
+      "title": "Trawl Deck",
+      "url": "/trawldeck/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore 54 Summers of Atlantic Fish and Lobster Survey Catches",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "winterroadcalendar",
+      "title": "Winter Road Calendar",
+      "url": "/winterroadcalendar/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Northwest Territories winter road opening and closing history",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "elevatordiary",
+      "title": "Elevator Diary",
+      "url": "/elevatordiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare elevator outages by address",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "rinkweather",
+      "title": "Rink Weather",
+      "url": "/rinkweather/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare outdoor skating days and temperatures",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "maplegarage",
+      "title": "Maple Garage",
+      "url": "/maplegarage/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Look up cars built in Canada",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "datadrawer",
+      "title": "Data Drawer",
+      "url": "/datadrawer/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare data revisions, try an exhibit or explore historical charts",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "warningreplay",
+      "title": "Warning Replay",
+      "url": "/warningreplay/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Replay Canadian weather alerts on a map",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "documenttrail",
+      "title": "Document Trail",
+      "url": "/documenttrail/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare government document revisions",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "crtcfile",
+      "title": "CRTC File",
+      "url": "/crtcfile/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Trace CRTC applications and decisions",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "bankfamily",
+      "title": "Bank Family",
+      "url": "/bankfamily/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find the institution behind a banking brand",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "deviceledger",
+      "title": "Device Ledger",
+      "url": "/deviceledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Check active and archived medical device licences",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "foodlicence",
+      "title": "Food Licence",
+      "url": "/foodlicence/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Search Sydney provincial permit, import CFIA CSV by included establishment, then clear file; verify federal lookup parameters.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      },
+      "finding": "Browser suite passed after documented collector populated the Nova Scotia permit dataset. Initial empty local build was not a live-product defect."
+    },
+    {
+      "id": "noticegarage",
+      "title": "Notice Garage",
+      "url": "/noticegarage/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare recalls across vehicles and model years",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "petitionpulse",
+      "title": "Petition Pulse",
+      "url": "/petitionpulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Track Canadian petition signatures and deadlines",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "radarscenes",
+      "title": "Radar Scenes",
+      "url": "/radarscenes/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare satellite images and track changes in African lakes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "doctorcompass",
+      "title": "Doctor Compass",
+      "url": "/doctorcompass/",
+      "root_http": 200,
+      "practical_review": "existing_local_browser_suite_passed",
+      "test_case": "Find a family doctor registration route in Halifax and Vancouver; distinguish registration from available appointment.",
+      "source_completeness_review": "open",
+      "local_checks": {
+        "checkout": 0,
+        "node": 0,
+        "python": 0,
+        "build": 0,
+        "browser": 0
+      }
+    },
+    {
+      "id": "marketweekend",
+      "title": "Market Weekend",
+      "url": "/marketweekend/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find farmers’ market dates and holiday closures",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "licencestreets",
+      "title": "Licence Streets",
+      "url": "/licencestreets/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Vancouver business licence history by street",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "mergerdiary",
+      "title": "Merger Diary",
+      "url": "/mergerdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Search Canadian merger reviews and outcomes",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "powerreturn",
+      "title": "Power Return",
+      "url": "/powerreturn/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare power restoration estimates with actual return times",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "clockchanges",
+      "title": "Clock Changes",
+      "url": "/clockchanges/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Replay a clock change or check a missing local time",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "eclipseatlas",
+      "title": "Eclipse Atlas",
+      "url": "/eclipseatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Find and replay solar eclipses at a chosen location",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "cityglow",
+      "title": "City Glow",
+      "url": "/cityglow/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare night maps and satellite light readings",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "mintmarks",
+      "title": "Mint Marks",
+      "url": "/mintmarks/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Look up a Canadian coin by year",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "stampshelf",
+      "title": "Stamp Shelf",
+      "url": "/stampshelf/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Spend a dollar at an 1892 stamp dealer",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "collectorcatalogue",
+      "title": "Collector Catalogue",
+      "url": "/collectorcatalogue/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Keep an inventory of a personal collection",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "harvestcompare",
+      "title": "Harvest Compare",
+      "url": "/harvestcompare/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Crop Yields and Harvests",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "setlistatlas",
+      "title": "Setlist Atlas",
+      "url": "/setlistatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare Songs from Two Concerts",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "prizepaths",
+      "title": "Prize Paths",
+      "url": "/prizepaths/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore Nobel laureates and discoveries",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "chordsteps",
+      "title": "Chord Steps",
+      "url": "/chordsteps/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Learn guitar chord changes on a fretboard",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "openingdiary",
+      "title": "Opening Diary",
+      "url": "/openingdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Review your chess openings and win rates",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "pinballyears",
+      "title": "Pinball Years",
+      "url": "/pinballyears/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore pinball machines by decade and maker",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "mapeditions",
+      "title": "Map Editions",
+      "url": "/mapeditions/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Slide between historical Ontario maps",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "webhistory",
+      "title": "Web History",
+      "url": "/webhistory/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore how the web grew at different connection speeds",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "wordtimeline",
+      "title": "Word Timeline",
+      "url": "/wordtimeline/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare words and phrases across centuries",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "workplacesafety",
+      "title": "Workplace Safety",
+      "url": "/workplacesafety/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Explore inspection orders and workplace penalties",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "springclock",
+      "title": "Spring Clock",
+      "url": "/springclock/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Compare spring dates across Canada",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "watershedjourney",
+      "title": "Watershed Journey",
+      "url": "/watershedjourney/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Trace a stream to its outlet",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "meetbytime",
+      "title": "Meet by Time",
+      "url": "/meetbytime/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Halifax Transit Meeting Planner",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "servicepromise",
+      "title": "Service Promise",
+      "url": "/servicepromise/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal Service Standards and Results",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "aidatlas",
+      "title": "Aid Atlas",
+      "url": "/aidatlas/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian foreign aid by country and project",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "publicservicepulse",
+      "title": "Public Service Pulse",
+      "url": "/publicservicepulse/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal employee survey results by department",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "foodlabledger",
+      "title": "Food Lab Ledger",
+      "url": "/foodlabledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian food lab results by food and test",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "parkingledger",
+      "title": "Parking Ledger",
+      "url": "/parkingledger/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Toronto parking tickets and set fines",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "disasterdiary",
+      "title": "Disaster Diary",
+      "url": "/disasterdiary/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Canadian natural disasters from 1900 to 2022",
+      "source_completeness_review": "open"
+    },
+    {
+      "id": "projectimpact",
+      "title": "Project Impact",
+      "url": "/projectimpact/",
+      "root_http": 200,
+      "practical_review": "queued",
+      "test_case": "Derive a common, independently known user task from the catalogue promise: Federal impact assessments and public comment deadlines",
+      "source_completeness_review": "open"
+    }
+  ]
+}
