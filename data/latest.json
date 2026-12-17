@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-17T18:32:05Z",
+  "checked": "2026-12-17T21:29:20Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-17T18:32:05Z",
+      "ok": "2026-12-17T21:29:20Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-2f446b8f9ad459027d",
+      "tool": "buoybench",
+      "when": "2026-12-17T20:05:00Z",
+      "kind": "Buoy observation",
+      "title": "Significant wave height reached 1.7 m at Sentry Shoal",
+      "detail": "The median of 24 saved readings there in the preceding 24 hours was 1.00 m. Select Sentry Shoal in the buoy explorer to inspect the saved readings.",
+      "url": "/buoybench/#station",
+      "source": "https://dd.weather.gc.ca/20261217/WXO-DD/observations/swob-ml/marine/moored-buoys/20261217/4600131/2026-12-17-2005-4600131-AUTO-swob.xml",
+      "publisher": "Environment and Climate Change Canada",
+      "weight": 3,
+      "first": "2026-12-17T21:29:20Z"
+    },
     {
       "id": "item-5c93a8f833b8bc2285",
       "tool": "bidwindow",
@@ -1127,11 +1140,11 @@
     {
       "id": "item-80edd10b4252b592c6",
       "tool": "dockdiary",
-      "when": "2026-12-11T01:41:44Z",
+      "when": "2026-12-11T03:53:21Z",
       "kind": "Bike-share availability",
-      "title": "Montréal, QC · Complexe Desjardins (St-Urbain / René-Lévesque) went from 0 to 31 available return spaces",
-      "detail": "Dec 10 at 19:40 EST · 41 bikes, 0 return spaces. Dec 10 at 20:41 EST · 10 bikes, 31 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-montreal&station=afb936a3ae54566d7c227dc5b6ee94f3#station-name",
+      "title": "Montréal, QC · Laurier / St-Denis went from 0 to 30 available bikes",
+      "detail": "Dec 10 at 21:47 EST · 0 bikes, 37 return spaces. Dec 10 at 22:53 EST · 30 bikes, 7 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=3431652539e74854f532354fce307481#station-name",
       "source": "https://api.citybik.es/v2/networks/bixi-montreal",
       "publisher": "CityBikes · current network feed",
       "weight": 3,
