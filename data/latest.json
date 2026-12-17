@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-17T04:54:11Z",
+  "checked": "2026-12-17T07:26:31Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-17T04:54:11Z",
+      "ok": "2026-12-17T07:26:31Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-15e4cc1a92586d7f2c",
+      "tool": "dockdiary",
+      "when": "2026-12-17T06:42:20Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · St-Urbain / Laurier went from 0 to 15 available bikes",
+      "detail": "Dec 17 at 00:41 EST · 0 bikes, 19 return spaces. Dec 17 at 01:42 EST · 15 bikes, 4 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=f5252d0ea9c2fd8fb6fe88937a212b61#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-17T07:26:31Z"
+    },
+    {
+      "id": "item-a2013892e5a8bd178c",
+      "tool": "dockdiary",
+      "when": "2026-12-17T05:50:07Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · 1926 Lake Shore Blvd W went from 12 to 0 available bikes",
+      "detail": "Dec 16 at 23:54 EST · 12 bikes, 11 return spaces. Dec 17 at 00:50 EST · 0 bikes, 23 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=e7b2879f63e9d4253fe62838b99f9b4f#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-17T07:26:31Z"
+    },
     {
       "id": "item-ed9cd6833749e0e0e8",
       "tool": "roadpulse",
@@ -4416,6 +4442,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-17",
+      "title": "Geminids Between Winter Walnut Trees",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
+      "credit": "Eder Galway",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Nogales_Geminidas.jpeg"
+    },
+    {
       "date": "2026-12-16",
       "title": "LBN 777: the Baby Eagle Nebula",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-16-lbn-777-the-baby-eagle-nebula/",
@@ -4518,14 +4552,6 @@
       "credit": "ESA/BepiColombo/MTM License: CC BY-SA 3.0 IGO",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg"
-    },
-    {
-      "date": "2026-12-03",
-      "title": "The Dragon's Egg",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-3-the-dragons-egg/",
-      "credit": "Anirudh Shastry",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/dragon_egg.jpg"
     }
   ]
 }
