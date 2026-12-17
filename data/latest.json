@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-16T21:51:07Z",
+  "checked": "2026-12-17T01:57:36Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-16T21:51:07Z",
+      "ok": "2026-12-17T01:57:36Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-54c1aa82c713ff0cd2",
+      "tool": "dockdiary",
+      "when": "2026-12-16T23:48:07Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Elizabeth St / Elm St went from 0 to 21 available bikes",
+      "detail": "Dec 16 at 17:52 EST · 0 bikes, 22 return spaces. Dec 16 at 18:48 EST · 21 bikes, 2 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=7d618ea2f2211a41fac619c2c9bb261f#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 3,
+      "first": "2026-12-17T01:57:36Z"
+    },
     {
       "id": "item-3b8c32aaa7650b2674",
       "tool": "statusledger",
@@ -121,19 +134,6 @@
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=WS6003769993",
       "publisher": "CanadaBuys",
       "weight": 3,
-      "first": "2026-12-16T21:30:09Z"
-    },
-    {
-      "id": "item-0070430905515967c3",
-      "tool": "dockdiary",
-      "when": "2026-12-16T16:54:12Z",
-      "kind": "Bike-share availability",
-      "title": "Vancouver · Bute & Barclay went from 0 to 17 available bikes",
-      "detail": "Dec 16 at 08:48 MST · 0 bikes, 29 return spaces. Dec 16 at 09:54 MST · 17 bikes, 12 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=mobibikes&station=5a34495280727a5b50b9aa41e14e9a16#station-name",
-      "source": "https://api.citybik.es/v2/networks/mobibikes",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
       "first": "2026-12-16T21:30:09Z"
     },
     {
@@ -4396,97 +4396,6 @@
       "detail": "Canada Revenue Agency (CRA) listed this opportunity among 11 notices in the open file with this publication date. The file gives a closing time of 2027-01-08 14:00 UTC−05:00.",
       "url": "/bidwindow/?ref=cb-228-96192749#matches",
       "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=1000549828",
-      "publisher": "CanadaBuys",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-57cd1ff01a881d48e6",
-      "tool": "voterecord",
-      "when": "2026-11-17",
-      "kind": "House vote",
-      "title": "Commons vote 192 splits 161 to 150",
-      "detail": "Motion to proceed to Orders of the Day · Agreed To. 16 paired. The narrowest margin among 3 recorded votes that day.",
-      "url": "/voterecord/#q=45-1+%23192",
-      "source": "https://www.ourcommons.ca/members/en/votes/45/1/192",
-      "publisher": "House of Commons",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-05eb2ac1b96ed291d8",
-      "tool": "exploitgraveyard",
-      "when": "2026-11-17",
-      "kind": "Notice updated",
-      "title": "AL26-029 - Critical vulnerability impacting Oracle Java - CVE-2026-114938",
-      "detail": "Canada’s Cyber Centre updated AL26-029 and 4 other notices, including notices on [Control systems] CODESYS and GitLab. The US known-exploited catalogue includes 0 of the 3 distinct CVE identifiers cited across these updates.",
-      "url": "/exploitgraveyard/?ca=AL26-029",
-      "source": "https://www.cyber.gc.ca/en/alerts-advisories/al26-029-critical-vulnerability-impacting-oracle-java-cve-2026-114938",
-      "publisher": "Canadian Cyber Centre",
-      "weight": 4,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-563a396540e92c5fb3",
-      "tool": "recallradar",
-      "when": "2026-11-17",
-      "kind": "Safety notice updated",
-      "title": "Sorbelicious Dessert brand Dubai Chocolate Style Dessert - Dark recalled due to undeclared hazelnut and peanut",
-      "detail": "The notice lists “Peanut - Tree nut”. This was one of 2 notices from CFIA with this update date. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=CFIA#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/sorbelicious-dessert-brand-dubai-chocolate-style-dessert-dark-recalled-due-undeclared",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-3d47c66fd046342217",
-      "tool": "patchsignal",
-      "when": "2026-11-17",
-      "kind": "Catalogue addition",
-      "title": "CISA lists a known exploited flaw in Perforce Puppet Enterprise",
-      "detail": "CISA describes CVE-2026-115731 as “Deserialization of Untrusted Data Vulnerability”.",
-      "url": "/patchsignal/#cve=CVE-2026-115731",
-      "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext=CVE-2026-115731",
-      "publisher": "US CISA",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-3078126f4307c9e0ab",
-      "tool": "recallradar",
-      "when": "2026-11-17",
-      "kind": "Safety notice updated",
-      "title": "PegLyte Powder: Affected lots may contain foreign matter",
-      "detail": "The notice lists “Contamination”. Check the original notice for affected products and instructions.",
-      "url": "/recallradar/?issuer=other#results-title",
-      "source": "https://recalls-rappels.canada.ca/en/alert-recall/peglyte-powder-affected-lots-may-contain-foreign-matter",
-      "publisher": "Government of Canada recalls",
-      "weight": 3,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-ed56bd147749e0a633",
-      "tool": "oicdiary",
-      "when": "2026-11-17",
-      "kind": "Order approved",
-      "title": "Appointment of the High Commissioner for Canada in Tuvalu",
-      "detail": "Cabinet approved P.C. 2026-1089. Appointment of Jennifer Lalonde as High Commissioner for Canada in Tuvalu, with residence in Suva.",
-      "url": "/oicdiary/#at=2026-12-14T11%3A08%3A08Z&order=2026-1089",
-      "source": "https://orders-in-council.canada.ca/attachment.php?attach=49294&lang=en&pc-number=2026-1089",
-      "publisher": "Privy Council Office",
-      "weight": 2,
-      "first": "2026-12-04T21:33:23Z"
-    },
-    {
-      "id": "item-a2c7970295280c85cc",
-      "tool": "bidwindow",
-      "when": "2026-11-17",
-      "kind": "Tender published",
-      "title": "CNC Lathe",
-      "detail": "Department of National Defence (DND) listed this opportunity among 11 notices in the open file with this publication date. The file gives a closing time of 2026-12-17 12:00 UTC−05:00.",
-      "url": "/bidwindow/?ref=cb-175-54732496#matches",
-      "source": "https://canadabuys.canada.ca/en/tender-opportunities?words=W6399-27-SS30",
       "publisher": "CanadaBuys",
       "weight": 2,
       "first": "2026-12-04T21:33:23Z"
