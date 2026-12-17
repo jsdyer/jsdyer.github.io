@@ -39,6 +39,23 @@ class Hourly(unittest.TestCase):
     def scan(self, prior=None, **kw):
         return run(self.tools, LATER if prior else AT, prior, self.read, **kw)
 
+    def test_retained_source_needs_review_only_when_designated(self):
+        probes = self.tools[0]['data_info']['probes']
+        for i, p in enumerate(probes):
+            p['notice_if'] = dict(path=['kept'], equals=True, text='Saved copy', review=i == 0)
+        good = self.scan()
+        self.doc.update(kept=True, n=104)
+        bad = self.scan(good)
+        checked, normal = bad['tools'][0]['checks']
+        self.assertEqual(checked['issues'], ['Saved copy'])
+        self.assertEqual(checked['baseline'][1], 100)
+        self.assertEqual(normal['notice'], 'Saved copy')
+        self.assertNotIn('issues', normal)
+        self.doc.update(kept=False)
+        good = self.scan(bad)['tools'][0]['checks'][0]
+        self.assertNotIn('issues', good)
+        self.assertEqual(good['baseline'][1], 104)
+
     def test_current_reads_only_and_no_catalogue_edits(self):
         self.doc['n'] = 110
         report = self.scan()

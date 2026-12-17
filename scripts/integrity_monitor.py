@@ -138,7 +138,12 @@ def record(slug, probe, previous, problems, now):
         if not observed[0] and not probe.get('undated'):
             problems.append('Source date could not be verified')
         if probe.get('notice'):
-            result['notice'] = probe['notice']
+            # A labelled sample can be normal. A designated failed refresh
+            # needs review even when the saved copy still reconciles.
+            if probe.get('notice_if', {}).get('review') is True:
+                problems.append(probe['notice'])
+            else:
+                result['notice'] = probe['notice']
     if probe.get('undated'):
         result['undated'] = True
     if problems:

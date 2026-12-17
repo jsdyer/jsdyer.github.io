@@ -198,11 +198,17 @@ def check_outcomes(browser, base, screenshots):
                      observed=['2026-11-25',150000],baseline=['2026-11-24',270514],issues=['record count fell by at least 20%'],since=at,runs=2)
         report['integrity']=dict(version=1,checked_at=report['checked_at'],tools=[dict(id='lobbytrail',checks=[reading],mode='snapshot')],
                                  expected_checks=1,directory_warning='',changed_definitions=[],recovered=[])
+        report['visitor_checks']=dict(version=1,expected=1,checked_at=report['checked_at'],cases={
+            'lobbytrail':dict(task='Verify a public example',screens={'360':'task','1280':'pass'})})
         page.locator('#integrity-load').click()
         expect(page.locator('#integrity-status')).to_contain_text('1 tool flagged')
         expect(page.locator('#integrity-results')).to_contain_text('270,514 reports')
         expect(page.locator('#integrity-results')).to_contain_text('150,000 reports')
         expect(page.locator('#integrity-alert')).to_contain_text('Overdue')
+        page.locator('#integrity-coverage .visitor-results').click()
+        expect(page.locator('#integrity-filter')).to_have_value('visitors')
+        expect(page.locator('#integrity-results')).to_contain_text('Phone (360 px) · Unexpected result')
+        expect(page.locator('#integrity-results')).to_contain_text('Desktop (1280 px) · Passed')
         page.locator('#integrity-find').fill('nomatch')
         expect(page.locator('#integrity-results')).to_contain_text('No tools match')
         page.locator('#integrity-find').fill('lobby')

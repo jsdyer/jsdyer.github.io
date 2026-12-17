@@ -111,6 +111,10 @@ class RecordChecks(unittest.TestCase):
         self.examples('strikewatch/data/status.json',dict(good,porter=dict(direct,state='tentative')),
                       dict(good,westjet=dict(direct,state='tentative')),
                       dict(good,porter=dict(direct,state='tentative',lastVerifiedAt=None)))
+        self.examples('strikewatch/data/status.json',dict(good,postmasters=dict(direct,state='ratified')),
+                      dict(good,postmasters=dict(direct,state='ratified',lastVerifiedAt=None)),
+                      dict(good,postmasters=dict(direct,state='changed')),
+                      dict(good,postmasters=dict(direct,state='signed')))
         self.examples('strikewatch/data/status.json',good,bad,
                       dict(good,porter=dict(direct,state='changed')),dict(good,porter=dict(direct,state='unavailable')))
 

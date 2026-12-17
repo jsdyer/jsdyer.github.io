@@ -72,3 +72,41 @@ test('count tools once and distinguish the scheduled subset from other gaps',()=
   d.tools[1].reconciled=true;
   assert.equal(integrityData(report,catalog.concat(others)),null);
 });
+
+function visitorSample(phone='pass',desktop='pass'){
+  const report=make();
+  report.visitor_checks={version:1,expected:1,checked_at:at,
+    cases:{bus:{task:'Open the route and keep the selected stop',screens:{360:phone,1280:desktop}}}};
+  return report;
+}
+test('a mobile visitor failure is visible even when source totals are healthy',()=>{
+  const report=visitorSample('task','pass');
+  const view=integrityData(report,catalog);
+  assert.equal(view.flagged[0].id,'bus');
+  assert.equal(view.flagged[0].issues.length,0);
+  assert.equal(view.flagged[0].visitor.screens[1280],'pass');
+  assert.equal(view.measured,1);
+  assert.equal(view.active.length,1);
+  const summary=integritySummary(view,now);
+  assert.equal(summary.level,'urgent');
+  assert.match(summary.text,/selected stop/);
+  Object.assign(report.integrity.tools[0].checks[0],{issues:['Invalid count'],since:at,runs:1});
+  assert.equal(integrityData(report,catalog).flagged.length,1);
+});
+test('missing or stale browser evidence never converts to an all clear',()=>{
+  for (const damage of [
+    v=>v.expected++, v=>v.checked_at='2026-12-01T01:00:00Z', v=>delete v.cases.bus.screens[360],
+    v=>v.cases.bus.screens[360]='arbitrary text', v=>v.cases.bus.screens[1280]='unavailable',
+    v=>{v.cases.unknown=v.cases.bus;delete v.cases.bus;}
+  ]){
+    const report=visitorSample();
+    damage(report.visitor_checks);
+    const view=integrityData(report,catalog);
+    assert.equal(view.measured,1);
+    assert.equal(view.flagged.length,0);
+    assert.equal(integritySummary(view,now).level,'review');
+  }
+  const retried=integrityData(visitorSample('retry','pass'),catalog);
+  assert.equal(retried.visitors.checks.get('bus').screens[360],'retry');
+  assert.equal(integritySummary(retried,now).level,'quiet');
+});

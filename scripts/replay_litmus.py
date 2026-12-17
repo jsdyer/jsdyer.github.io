@@ -1,12 +1,15 @@
-"""Opt-in checks against public CoolCode deployments. No data collection or user accounts."""
+"""Browser checks against public CoolCode deployments. No data collection or user accounts."""
 import argparse
+import json
 import os
+from pathlib import Path
 import re
 import time
 from urllib.parse import urlsplit
 
 
 def spectrum(page, expect):
+    """Find AM and FM broadcasting records and check the map link."""
     page.wait_for_selector("#rows tr")
     for query, value, unit in [("AM radio", "600", "kHz"), ("FM radio", "100", "MHz")]:
         page.fill("#query", query)
@@ -19,6 +22,7 @@ def spectrum(page, expect):
 
 
 def prices(page, expect):
+    """Find milk, then compare eggs in ON and BC and keep the basket through Minutes of Work."""
     page.wait_for_selector("#product option", state="attached")
     for query in ("1L milk", "milk 1 liter", "1000 mL milk"):
         page.fill("#search", query)
@@ -26,8 +30,31 @@ def prices(page, expect):
         expect(page.locator("#product")).to_have_value("v1353834283")
         expect(page.locator("#plot")).to_be_visible()
 
+    page.goto("https://coolcode.ca/priceatlas/?from=2019-06&through=2020-06")
+    page.wait_for_selector("#product option", state="attached")
+    page.fill("#search", "12 eggs")
+    expect(page.locator("#product option")).to_have_count(1)
+    expect(page.locator("#product option:checked")).to_contain_text("Eggs, 1 dozen")
+    page.click("#areas-clear")
+    for code in ("ON", "BC"):
+        page.check(f'#areas input[value="{code}"]')
+    page.click("#basket-add")
+    page.click("#basket-receipt")
+    expect(page.locator("#rt-left")).to_have_value("ON")
+    expect(page.locator("#rt-right")).to_have_value("BC")
+    page.click("#rt-work")
+    expect(page.locator("#place")).to_have_value("ON")
+    expect(page.locator("#a")).to_have_value("2019-06")
+    expect(page.locator("#b")).to_have_value("2020-06")
+    expect(page.locator("#lines")).to_contain_text("Eggs")
+    page.click("#till-link")
+    expect(page.locator("#rt-right")).to_have_value("BC")
+    expect(page.locator("#rt-items")).to_contain_text("Eggs")
+    expect(page.locator("#rt-display")).to_contain_text(re.compile(r"Jun.*2020", re.I))
+
 
 def flights(page, expect):
+    """Check that AC186 with a space or a hyphen gives the same exact matches."""
     page.wait_for_selector(".route")
     page.select_option("#scope", "all")
     page.select_option("#year", "")
@@ -43,6 +70,7 @@ def flights(page, expect):
 
 
 def recalls(page, expect):
+    """Find Ford F-150 recalls and open the exact 2019 Honda Civic archive."""
     link = page.locator("#vehicle-result a")
     page.fill("#query", "Ford F150")
     expect(link).to_contain_text("FORD F-150")
@@ -58,6 +86,7 @@ def recalls(page, expect):
 
 
 def schools(page, expect):
+    """Find dated schools in Iqaluit, Yellowknife and Whitehorse."""
     page.wait_for_selector("#loading", state="hidden", timeout=60000)
     page.wait_for_selector("#results .record")
     for city, province in [("Iqaluit", "NU"), ("Yellowknife", "NT"), ("Whitehorse", "YT")]:
@@ -68,6 +97,7 @@ def schools(page, expect):
 
 
 def homes(page, expect):
+    """Find the same Edmonton care home by address and postal code."""
     page.wait_for_selector("#loading", state="hidden", timeout=60000)
     page.wait_for_selector("#results .record")
     for query in ("14407 McQueen Road", "T5N 3L3"):
@@ -78,13 +108,29 @@ def homes(page, expect):
 
 
 def drawer(page, expect):
+    """Find an ice core exhibit and Halifax inflation, then open Toronto two-bedroom rent in Housing Pulse."""
     page.fill("#q", "ice cores")
     exhibit = page.locator("#relatedExhibits a")
     expect(exhibit).to_be_visible()
     expect(exhibit).to_have_attribute("href", re.compile(r".*/deep-climate/$"))
 
+    page.wait_for_selector("#q", timeout=60000)
+    page.fill("#q", "Halifax inflation")
+    expect(page.locator("#prints [data-slug=halifax-vancouver-inflation]")).to_be_visible()
+    # More relevant charts can be added. Unrelated cities should remain filtered out.
+    expect(page.locator("#prints [data-slug] h2").filter(has_not_text=re.compile("Halifax", re.I))).to_have_count(0)
+    page.fill("#q", "Toronto rent")
+    rent = page.locator('#prints a.handoff[href*="/housing-pulse/"][href*="market=Toronto%2C"]').first
+    expect(rent).to_be_visible()
+    rent.click()
+    expect(page.locator("#left")).to_have_value("Toronto, Census metropolitan area (CMA)")
+    expect(page.locator("#metric")).to_have_value("Average asking rent")
+    expect(page.locator("#kind")).to_have_value("Apartment - 2 bedrooms")
+    expect(page.locator("#period")).to_have_value(re.compile(r"^\d{4}-\d{2}$"))
+
 
 def archive(page, expect):
+    """Find dial-up references and verify the linked issue dates and pages."""
     page.fill("#query", "dial-up")
     page.press("#query", "Enter")
     expect(page.locator("#results h4 a").first).to_be_visible()
@@ -95,6 +141,7 @@ def archive(page, expect):
 
 
 def regional_aid(page, expect):
+    """Open a saved Caribbean aid link and check the selected region and ranking."""
     # Open a saved selection as a first visit. Changing the hash in an open
     # session alone can miss an initial fallback to the worldwide figure.
     page.goto("about:blank")
@@ -109,6 +156,7 @@ def regional_aid(page, expect):
 
 
 def habitat(page, expect):
+    """Check the Digby habitat example, select a point and return to the overview."""
     page.select_option("#coast", "digby")
     result = page.locator("#inspect")
     expect(result).to_contain_text("Digby coast example")
@@ -120,6 +168,7 @@ def habitat(page, expect):
 
 
 def channel_guide(page, expect):
+    """Switch channels and subjects and check the suggested links before consent."""
     page.select_option("#subject", "science")
     page.get_by_role("button", name="RASC Vancouver").click()
     expect(page.locator("#query")).to_have_value("RASC Vancouver")
@@ -133,6 +182,7 @@ def channel_guide(page, expect):
 
 
 def program_search(page, expect):
+    """Find the research tax credit with both SR&ED and RS&DE."""
     expect(page.locator("#more")).to_be_visible()
     for query in ("SR&ED", "RS&DE"):
         page.fill("#q", query)
@@ -141,6 +191,7 @@ def program_search(page, expect):
 
 
 def port_coverage(page, expect):
+    """Distinguish available port schedules from unpublished or unavailable tables."""
     for code in ("HAL", "CHT", "SJN"):
         page.select_option("#port", code)
         page.click("#reset")
@@ -155,55 +206,180 @@ def port_coverage(page, expect):
             expect(page.locator("#call-list .call-card").first).to_be_visible()
 
 
+def businessbench(page, expect):
+    """Apply the break-even rent across years and check the two BC census locations."""
+    # Select a regional profile, try the tightest annual lease and keep private
+    # numbers out of the handoff to the comparable employer-count edition.
+    page.fill("#industry-find", "5415")
+    page.locator('#industry-matches a[href*="/5415/"]').first.click()
+    page.wait_for_url("**/businessbench/records/5415/", wait_until="load")
+    page.select_option("#region", "59")
+    page.click('a[href="#lease"]')
+    expect(page.locator("#history-industry")).to_contain_text("British Columbia")
+    page.fill("#history-sales", "200000")
+    result = page.locator("#history-result")
+    expect(result).to_contain_text("set by")
+    year = re.search(r"set by (\d{4})", result.inner_text()).group(1)
+    panel = page.locator("#history-breakdown")
+    if not panel.evaluate("e=>e.open"):
+        panel.locator("summary").click()
+    page.locator(f"#history-year-{year} button").click()
+    expect(result.locator("strong")).to_contain_text(re.compile(r"\b([1-9]\d*) of \1 matched years would cover costs"))
+    path = urlsplit(page.locator('#history-cards a[href*="/mainstreetcensus/"]').first.get_attribute("href"))
+    keys = dict(item.split("=", 1) for item in path.query.split("&"))
+    if (path.netloc != "coolcode.ca" or set(keys) != {"edition", "industry", "a", "b"}
+            or keys["industry"] != "5415" or keys["a"] == keys["b"]
+            or not all(keys[k].startswith("59") for k in ("a", "b"))):
+        raise AssertionError("Expected two BC towns and only public census fields")
+
+
+def carecompass(page, expect):
+    """Find Halifax by city and province, open its schools and check the link back."""
+    expect(page.locator("#status")).to_contain_text("Search a community", timeout=60000)
+    page.fill("#query", "Halifax, NS")
+    expect(page.locator("#status")).to_contain_text(re.compile(r"^[1-9][\d,]* matching facilit.+ in Halifax, NS", re.I))
+    first = page.locator("#status").inner_text()
+    page.fill("#query", "Halifax Nova Scotia")
+    expect(page.locator("#status")).to_have_text(first)
+    if "halifax" in page.url.lower():
+        raise AssertionError("Typing a community changed the public URL")
+    page.locator("#place-options button").click()
+    expect(page.locator("#community")).to_have_value("ns-halifax")
+    expect(page.locator("#status")).to_have_text(first)
+    page.locator("#school-link a").click()
+    expect(page.locator("#community")).to_have_value(re.compile("^Halifax$", re.I), timeout=60000)
+    expect(page.locator("#province")).to_have_value("NS")
+    expect(page.locator("#results .record").first).to_be_visible(timeout=60000)
+    back = page.locator("#care-link a")
+    expect(back).to_have_attribute("href", re.compile(r"/carecompass/\?province=NS&community=Halifax$", re.I))
+    back.click()
+    expect(page.locator("#community")).to_have_value("ns-halifax", timeout=60000)
+    expect(page.locator("#status")).to_have_text(first)
+
+
+def importtrail(page, expect):
+    """Look up US crude oil by HS code and retain origin and year through Duty Check."""
+    # Keep a historical trade year. Exact values can be revised.
+    page.goto("https://coolcode.ca/importtrail/?q=HS+2709.00&year=2024&origin=United+States")
+    result = page.locator('#matches [data-code="270900"]')
+    expect(result).to_contain_text("Import values only")
+    result.click()
+    expect(page.locator("#selected")).to_contain_text("270900")
+    expect(page.locator("#origin")).to_have_value("US")
+    expect(page.locator("#to")).to_have_value("2024")
+    expect(page.locator("#math")).to_contain_text(re.compile(r"\$[\d,]+ of \$[\d,]+ CAD"))
+    expect(page.locator("#duty")).to_have_attribute(
+        "href", re.compile(r"^https://coolcode\.ca/dutycheck/\?code=270900&origin=United\+States[^&]*&year=2024&classification=HS2022$"))
+    page.locator("#duty").click()
+    expect(page.locator("#origin h3")).to_contain_text("2024 imports · HS 270900")
+    page.locator("#origin a").click()
+    expect(page.locator("#origin")).to_have_value("US")
+    expect(page.locator("#to")).to_have_value("2024")
+
+
+def processinghistory(page, expect):
+    """Reopen March study permit volumes and compare the same values in Data Drawer."""
+    page.click("#volume-link")
+    expect(page.locator("#volume-bars svg").first).to_be_visible()
+    page.select_option("#volume-first", "2025")
+    page.select_option("#volume-second", "2023")
+    page.select_option("#detail-month", "3")
+    share = page.locator("#volume-share")
+    expect(share).to_have_attribute("href", re.compile(r"#permit-volume\?a=2025&b=2023&month=3$"))
+    page.reload()
+    expect(page.locator("#detail-month")).to_have_value("3")
+    expect(page.locator("#detail-link")).to_have_attribute(
+        "href", "/datadrawer/?drawer=castudypermits&id=processed&from=2023-03&to=2025-03#explore")
+    amounts = page.locator("#volume-months tr").nth(2).locator("td").all_text_contents()[:2]
+    page.click("#detail-link")
+    expect(page.locator("#series")).to_have_value("processed")
+    expect(page.locator("#a")).to_have_value("2023-03")
+    expect(page.locator("#b")).to_have_value("2025-03")
+    expect(page.locator("#figures .big")).to_have_count(2)
+    for i, amount in enumerate(reversed(amounts)):
+        expect(page.locator("#figures .big").nth(i)).to_contain_text(amount.strip() + " persons")
+
+
 CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
          "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
          "clamground": habitat, "channelqueue": channel_guide, "programshelf": program_search,
-         "portwindow": port_coverage}
+         "portwindow": port_coverage,
+         "businessbench": businessbench, "carecompass": carecompass,
+         "importtrail": importtrail, "processinghistory": processinghistory}
 
 
 def public_file(route):
     request = route.request
     url = urlsplit(request.url)
-    if (request.method != "GET" or url.scheme != "https" or url.hostname != "coolcode.ca"
+    if (request.method != "GET" or url.scheme != "https" or url.netloc != "coolcode.ca"
             or url.path.startswith(("/api/", "/metrics/", "/cdn-cgi/"))):
         return route.abort()
     return route.continue_()
 
 
+WIDTHS = (360, 1280)
+PASSED = {"pass", "retry"}
+RESULTS = PASSED | {"load", "task", "layout", "timeout", "unavailable"}
+
+
+def check_screen(browser, expect, slug, width, *, verbose=False):
+    """Do not include page content, browser diagnostics or query strings in saved results."""
+    context = browser.new_context(viewport={"width": width, "height": 860},
+                                  service_workers="block", extra_http_headers={"Sec-GPC": "1"})
+    stage = "load"
+    try:
+        context.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})")
+        context.route("**/*", public_file)
+        context.route_web_socket("**/*", lambda socket: socket.close())
+        page = context.new_page()
+        response = page.goto(f"https://coolcode.ca/{slug}/", wait_until="domcontentloaded", timeout=45000)
+        if response is None or not response.ok:
+            return stage
+        stage = "task"
+        CASES[slug](page, expect)
+        if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+            return "layout"
+        return "pass"
+    except Exception as error:
+        if verbose:
+            print(str(error)[:500], flush=True)
+        return "timeout" if type(error).__name__ == "TimeoutError" else stage
+    finally:
+        context.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--tool", choices=CASES, action="append", help="repeat to select tools")
-    parser.add_argument("--width", type=int, choices=(360, 1280), default=360)
+    parser.add_argument("--width", type=int, choices=WIDTHS, help="defaults to phone, or both with --report")
+    parser.add_argument("--report", type=Path, help="write bounded results for the service monitor")
     args = parser.parse_args()
     from playwright.sync_api import sync_playwright, expect
-    expect.set_options(timeout=30000)
-    failures = []
+    expect.set_options(timeout=20000 if args.report else 30000)
+    widths = (args.width,) if args.width else WIDTHS if args.report else (360,)
+    results = {}
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         for slug in args.tool or CASES:
-            context = browser.new_context(viewport={"width": args.width, "height": 860},
-                                          service_workers="block", extra_http_headers={"Sec-GPC": "1"})
-            context.add_init_script("Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})")
-            context.route("**/*", public_file)
-            page = context.new_page()
-            try:
-                response = page.goto(f"https://coolcode.ca/{slug}/", wait_until="domcontentloaded", timeout=60000)
-                if response is None or not response.ok:
-                    raise RuntimeError(f"Page response {response and response.status}")
-                CASES[slug](page, expect)
-                if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
-                    raise AssertionError("Document overflow after interaction")
-                print("PASS", slug, args.width, flush=True)
-            except Exception as error:
-                failures.append(slug)
-                print("REVIEW", slug, args.width, str(error)[:500], flush=True)
-            finally:
-                context.close()
-            time.sleep(1)
+            results[slug] = {}
+            for width in widths:
+                status = check_screen(browser, expect, slug, width, verbose=not args.report)
+                if args.report and status in ("load", "timeout"):
+                    # A brief load failure should be distinguishable from a repeatable problem.
+                    print("RETRY", slug, width, status, flush=True)
+                    time.sleep(2)
+                    status = check_screen(browser, expect, slug, width)
+                    if status == "pass":
+                        status = "retry"
+                results[slug][str(width)] = status
+                print(status.upper(), slug, width, flush=True)
+                time.sleep(0.5)
         browser.close()
-    if failures:
-        raise SystemExit("Recheck " + ", ".join(failures))
+    if args.report:
+        args.report.write_text(json.dumps(results), encoding="utf-8")
+    if any(v not in PASSED for screens in results.values() for v in screens.values()):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

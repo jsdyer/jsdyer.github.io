@@ -93,6 +93,7 @@ main:has(#dashboard) h1 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:1rem
 
 #integrity-coverage { display:grid; gap:.6rem; grid-template-columns:repeat(3,minmax(0,1fr)); margin:1em 0 }
 #integrity-coverage:empty { display:none }
+#integrity-coverage .visitor-results { grid-column:1/-1; flex-wrap:wrap; overflow-wrap:anywhere }
 #integrity-coverage > span { grid-column:1/-1 }
 #integrity-coverage button { display:flex; flex-flow:column; align-items:flex-start; justify-content:center; text-align:left; gap:.15rem; background:#eef5f2; border:1px solid #91afa4; color:#174438; line-height:1.25; padding:.65rem }
 #integrity-coverage button:hover { background:#deefe8 }

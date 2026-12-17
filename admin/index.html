@@ -71,7 +71,7 @@
 <p>Recording began when monitoring was enabled. Entries are best effort and cover up to 30 UTC calendar days including today. Outages that prevent logging can leave gaps. A scheduled request through the Worker can appear in both sections. <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/inspection-trail-replay.md">See an example of a 502 and recovery</a>.</p></details>
 </details>
 </section>
-<section id="integrity"><details id="integrity-panel"><summary>Data integrity <small>Missing records, conflicting totals and checks by tool</small></summary>
+<section id="integrity"><details id="integrity-panel"><summary>Data integrity <small>Data gaps, visitor checks and results by tool</small></summary>
 <div class="desk-heading"><p id="integrity-status" role="status">Reading the saved report…</p><button type="button" id="integrity-load">Reload integrity report</button></div>
 <p id="integrity-alert" role="alert"></p>
 <div id="integrity-coverage"></div>
@@ -83,6 +83,7 @@
 <p id="integrity-links"></p>
 <details><summary>Recently cleared flags</summary><p>These readings passed a later check. A later reading cannot confirm what happened during a gap.</p><ol id="integrity-recovered"></ol></details>
 <details><summary>What gets checked?</summary>
+<p>Daily visitor checks try selected tasks in a browser at phone and desktop widths. A problem can mean a search, layout, link or expected answer changed. The hourly file checks run separately. Choose <b>Visitor checks</b> to see the exact examples. Reload reads the saved report.</p>
 <p>Every directory entry is checked against the catalogue by tool ID, name, destination, access type and repository. Tools with published data can also have date, count or import checks. The filters overlap. For example, a tool can have both counts and import checks.</p>
 <p>We flag unreadable fields, dates moving backwards, counts falling to zero and drops of at least 20% from counts of 10 or more. We allow ordinary swings in active buses and power outages. A flagged value stays out of the comparison until it passes. An older copy may still be useful.</p>
 <p>An import check covers specific relationships in a published file. “Without import checks” includes tools with counts or dates alone. The scheduled subset has at least one workflow in Tool outcomes. A tool may also have its own tests before publication. “Some files checked” means at least one monitored file lacks a deeper check. Import checks vary by source. They include regional totals, identifiers and file lists. Equal counts can still hide swapped records. Open Tool outcomes for source delays or retained copies and Live errors for lookup failures.</p>

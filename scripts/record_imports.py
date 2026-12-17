@@ -186,7 +186,7 @@ def labour(d):
         if (urlsplit(row['url']).netloc != sources[row['source']]
                 or instant(row['publishedAt']) > checked):
             return False
-    signals = {'porter': ('notice', 'tentative'), 'westjet': ('direct',), 'postmasters': ('deadline',)}
+    signals = {'porter': ('notice', 'tentative'), 'westjet': ('direct',), 'postmasters': ('deadline', 'ratified')}
     for name, states in signals.items():
         if d[name]['state'] not in (*states, 'unavailable', 'changed') or instant(d[name]['checkedAt']) != checked:
             return False

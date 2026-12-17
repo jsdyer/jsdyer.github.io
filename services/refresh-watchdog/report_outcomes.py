@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from refresh_dates import record_count, fetch_metadata, parse_metadata
 import integrity_monitor
+import visitor_checks
 
 ACTIVE = wd.ACTIVE
 FAILED = {'failure', 'timed_out', 'cancelled', 'action_required', 'startup_failure'}
@@ -816,16 +817,26 @@ def main():
         result = observe(target, matched, dt.datetime.now(wd.UTC), ReportHTTP(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), stopped, public_reads), old.get((target['repo'], str(target['workflow']))), fresh=args.fresh)
         print(target['repo'], target['workflow'], result['status'], flush=True)
         return result
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        rows = list(pool.map(check, config['targets']))
-    if stopped.is_set():
-        raise RuntimeError('Incomplete workflow observation. Previous report retained.')
-    report = assemble(rows, dt.datetime.now(wd.UTC), previous, os.environ.get('GITHUB_RUN_ID'))
-    report['read_mode'] = 'fresh' if args.fresh else 'cached_where_unchanged'
-    # Do not persist source documents or send a token to a data URL. The
-    # integrity pass also covers unscheduled tools and bypasses old cached reads.
-    integrity = integrity_monitor.run(tools, report['checked_at'], (previous or {}).get('integrity'),
-                                      shared=public_reads, budget=min(360, 720 - (monotonic() - started)))
+    # Run the browser in parallel with the normal read-only observations.
+    # Never launch from a local watchdog install or during an offline replay.
+    browser = None
+    with ThreadPoolExecutor(max_workers=1) as independent:
+        if os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('GITHUB_REPOSITORY') == 'jsdyer/jsdyer.github.io':
+            browser = independent.submit(visitor_checks.observe, (previous or {}).get('visitor_checks'),
+                                         dt.datetime.now(wd.UTC), args.fresh)
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            rows = list(pool.map(check, config['targets']))
+        if stopped.is_set():
+            raise RuntimeError('Incomplete workflow observation. Previous report retained.')
+        report = assemble(rows, dt.datetime.now(wd.UTC), previous, os.environ.get('GITHUB_RUN_ID'))
+        report['read_mode'] = 'fresh' if args.fresh else 'cached_where_unchanged'
+        # Do not persist source documents or send a token to a data URL. The
+        # integrity pass also covers unscheduled tools and bypasses old cached reads.
+        integrity = integrity_monitor.run(tools, report['checked_at'], (previous or {}).get('integrity'),
+                                          shared=public_reads, budget=min(360, 720 - (monotonic() - started)))
+    if browser:
+        report['visitor_checks'] = browser.result()
+        visitor_checks.summary(report['visitor_checks'])
     report['integrity'] = integrity
     integrity_monitor.publish_summary(integrity)
     wd.atomic_json(args.output, report)

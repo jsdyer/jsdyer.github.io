@@ -11,6 +11,43 @@ def inspect(path, doc):
 
 
 class ImportChecks(unittest.TestCase):
+    def test_hourly_pay_pairs_and_suppressed_months(self):
+        from import_checks import WAGE_SERIES
+        path='priceatlas/work-time/hourly.json'
+        rates={f'{year}-{m:02d}':25.0 for year in range(2020,2026) for m in range(1,13)}
+        areas={k:{name:dict(vector=v, rates=rates.copy())
+                  for name,v in zip(('average','median'),pair)} for k,pair in WAGE_SERIES.items()}
+        data=dict(checked='2026-01-12',areas=areas)
+        del areas['ON']['median']['rates']['2024-10']
+        self.assertFalse(inspect(path,data))
+        areas['ON'],areas['BC']=areas['BC'],areas['ON']
+        self.assertTrue(inspect(path,data))
+        areas['ON'],areas['BC']=areas['BC'],areas['ON']
+        for value in (0, -1, True, float('nan'), None):
+            areas['AB']['average']['rates']['2025-04']=value
+            self.assertTrue(inspect(path,data))
+        areas['AB']['average']['rates']['2025-04']=27
+        self.assertTrue(inspect(path,dict(data,checked='2026-06-12')))
+        del areas['MB']
+        self.assertTrue(inspect(path,data))
+
+    def test_market_counts_must_balance_and_not_duplicate(self):
+        path='priceatlas/grocery-watch/data.json'
+        day='2026-12-10'
+        basket=dict(date=day,month='2026-12',through=day,slug='montreal',city='Montréal, QC',
+                    chain='Example',cents=12345,observed=48,estimated=2,low=False,result='not_compared')
+        week=dict(accessed=day,fallback=False,rows=[basket],source='https://grocerypulse.ca/free-data/basket-totals.csv')
+        month=dict(week,source='https://grocerypulse.ca/free-data/basket-totals-monthly.csv')
+        row=dict(date=day,value=100.2,change='+0.2%',items=700,setup=False)
+        index=dict(week,source='https://vynn.ai/index/weekly',rows=[row])
+        data=dict(schema=1,week=week,month=month,index=index)
+        self.assertFalse(inspect(path,data))
+        for bad in [[basket,basket],[dict(basket,estimated=1)],[dict(basket,observed=True)],
+                    [dict(basket,through='2027-01-01')]]:
+            self.assertTrue(inspect(path,dict(data,month=dict(month,rows=bad))))
+        self.assertTrue(inspect(path,dict(data,week=month)))
+        self.assertTrue(inspect(path,dict(data,index=dict(index,rows=[row,row]))))
+
     def test_device_ledger_splits_rows_by_identifier_state(self):
         key = 'deviceledger/data/status.json'
         url = 'https://health-products.canada.ca/api/medical-devices/'

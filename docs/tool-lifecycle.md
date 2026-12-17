@@ -27,6 +27,8 @@ The watchdog is operational infrastructure for the catalogue. It lives beside th
 other services here, not as a separately maintained ZIP or a public tool card.
 Application source imports still belong in the individual tool repositories.
 
+Use the [visitor task checklist](audits/visitor-paths-2026-12-17.md) to connect source checks to a real question, a comparable service, an expected result and the public handoff. Recheck the published result at phone and desktop widths after a change.
+
 For new or changed collectors, follow [Checking downloads and historical comparisons](data-integrity.md). Verify how records survive parsing, grouping and comparisons, and test incomplete and reordered downloads.
 
 ## Required procedure

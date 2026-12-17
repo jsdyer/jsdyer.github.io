@@ -395,6 +395,76 @@ def device_ledger(d):
     return count(d['links']) == total
 
 
+# Independent reference pairs for Table 14-10-0063-01. A change of province,
+# average or median can preserve every count while changing the result.
+WAGE_SERIES = {
+    'CA': (2132579, 2132581), 'NL': (2135999, 2136001), 'PE': (2139419, 2139421),
+    'NS': (2142839, 2142841), 'NB': (2146259, 2146261), 'QC': (2149679, 2149681),
+    'ON': (2153099, 2153101), 'MB': (2156519, 2156521), 'SK': (2159939, 2159941),
+    'AB': (2163359, 2163361), 'BC': (2166779, 2166781)
+}
+
+
+def hourly_wages(d):
+    areas = d['areas']
+    checked = date.fromisoformat(d['checked'])
+    through = checked.year * 12 + checked.month
+    if set(areas) != set(WAGE_SERIES) or type(d.get('fallback', False)) is not bool:
+        return False
+    for code, pair in WAGE_SERIES.items():
+        if set(areas[code]) != {'average', 'median'}:
+            return False
+        for name, vector in zip(('average', 'median'), pair):
+            series = areas[code][name]
+            rates = series['rates']
+            if count(series['vector']) != vector or not isinstance(rates, dict) or len(rates) < 60:
+                return False
+            # Suppressed rates are omitted from the public file. The collector
+            # checks continuity against all 160 months before that omission.
+            if any(month_index(m) > through or type(n) not in (int, float) or not math.isfinite(n)
+                   or n <= 0 for m, n in rates.items()):
+                return False
+            if through - max(map(month_index, rates)) > 3:
+                return False
+    return True
+
+
+def grocery_watch(d):
+    if count(d['schema']) != 1:
+        return False
+    for key, source in [('index', 'https://vynn.ai/index/weekly'),
+                        ('week', 'https://grocerypulse.ca/free-data/basket-totals.csv'),
+                        ('month', 'https://grocerypulse.ca/free-data/basket-totals-monthly.csv')]:
+        entry = d[key]
+        rows = entry['rows']
+        if not rows or type(entry['fallback']) is not bool or entry['source'] != source:
+            return False
+        checked = date.fromisoformat(entry['accessed'])
+        dates = [date.fromisoformat(row['date']) for row in rows]
+        if dates != sorted(dates) or dates[-1] > checked:
+            return False
+        if key == 'index':
+            unique(dates)
+            for row in rows:
+                val = row['value']
+                if type(val) not in (int, float) or not 0 < val < 10000 or type(row['setup']) is not bool:
+                    return False
+                if row['items'] is not None and not count(row['items']):
+                    return False
+                if row['change'] is not None and not re.fullmatch(r'[+−-]?\d+(\.\d+)?%', row['change']):
+                    return False
+        else:
+            unique((r['date'], r['slug'], r['chain']) for r in rows)
+            for stamp, r in zip(dates, rows):
+                if (not all(isinstance(r[k], str) and r[k].strip() for k in ('slug', 'chain', 'city'))
+                        or date.fromisoformat(r['through']) > stamp or month_index(r['month']) > stamp.year * 12 + stamp.month
+                        or not 0 < count(r['cents']) < 10000000 or type(r['low']) is not bool
+                        or count(r['observed']) + count(r['estimated']) != 50
+                        or r['result'] not in ('not_compared', 'lowest', 'too_close_to_call')):
+                    return False
+    return True
+
+
 def price_atlas(d):
     months, products, coverage = d['months'], d['products'], d['coverage']
     areas = set(d['groups'])
@@ -466,6 +536,8 @@ DRAWERS = 'datadrawer/data/status.json'
 CHECKS = {
     'deviceledger/data/status.json': ('device identifier links, repeated records and 256 lookup files', device_ledger),
     DRAWERS: ('collection IDs, dates, period and row counts, and archive checksum format', drawers),
+    'priceatlas/work-time/hourly.json': ('provincial wage vectors, months and positive hourly rates', hourly_wages),
+    'priceatlas/grocery-watch/data.json': ('Vynn release dates and GroceryPulse 50-item baskets by date, market and chain', grocery_watch),
     'priceatlas/snapshot.json': ('price vectors, monthly observations and geographic coverage', price_atlas),
     'importtrail/data/status.json': ('trade years and product counts', import_trail),
     'processinghistory/data/index.json': ('processing time releases and program counts', processing_history),

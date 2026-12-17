@@ -24,6 +24,10 @@ A newly added repository must also be accessible to the existing GitHub App inst
 | A browser-only calculator or private installable tool is added | No target or server change; there is no public collector to dispatch. |
 | The watchdog program, dependencies or systemd service changes | Pull the reviewed update and rerun the installer using the runtime-upgrade instructions below. Automatic target updates do not install new program code. |
 
+## Visitor checks in the hosted observer
+
+The GitHub observer also runs a [daily sample of public visitor tasks](../../docs/data-integrity.md#checking-the-answer-a-visitor-sees). It installs the pinned browser client in a temporary directory and uses the hosted runner's Chrome. A missing browser or interrupted test gets its own warning. Look in **Admin → Data integrity → Visitor checks** for the timestamp and the two screen results. The local watchdog does not launch a browser or require a new installation. Check the VPS heartbeat separately.
+
 ## December 10 update for stuck GitHub queues
 
 [Install the runtime once](#install-this-runtime-update) to get version `2026-12-10-queued-runs`. Registry sync alone cannot install this change.
