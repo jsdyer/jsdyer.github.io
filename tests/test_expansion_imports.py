@@ -1,5 +1,7 @@
 """Exercise each new import rule without relying on the network or sibling repositories."""
 from copy import deepcopy
+import json
+from hashlib import sha256
 from pathlib import Path
 import sys
 import unittest
@@ -13,6 +15,22 @@ HASH = 'a' * 64
 
 
 class ExpansionTests(unittest.TestCase):
+    def test_latest_pair_is_not_first_pair_or_changed_value_with_same_counts(self):
+        changes = [dict(id='a', name='Honey', x=34, y=30)]
+        pair = dict(drawer='honey', period='2025-01', observed=STAMP, saved=STAMP, records=changes,
+                    first='b'*64, last='c'*64)
+        feed = dict(checked=STAMP, pairs=[pair])
+        fingerprint = sha256((json.dumps(feed, separators=(',', ':'))+'\n').encode()).hexdigest()
+        info = dict(editions=3, changed=0, adjacent=dict(changed=1), first=HASH, previous=pair['first'], last=pair['last'])
+        index = dict(latest_hash=fingerprint, checked=STAMP, latest_changes=1,
+                     drawers={'honey': dict(periods={'2025-01':info})})
+        self.assertTrue(e.recent_figures(feed, index))
+        info['previous'] = HASH
+        self.assertFalse(e.recent_figures(feed, index))
+        info['previous'] = pair['first']
+        changes[0]['y'] = 31
+        self.assertFalse(e.recent_figures(feed, index))
+
     def test_inscription_shared_between_countries_counts_once(self):
         rows = [dict(id=str(i), year=1977+i, countries=['Canada','United States'], name='Québec', kind=kind)
                 for i,kind in enumerate(['Cultural','Mixed','Natural'],1)]

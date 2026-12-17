@@ -604,6 +604,39 @@ def drawer_coverage(revisions, status):
     return True
 
 
+def recent_figures(feed, index):
+    """Do not mix a first-to-last difference with two adjacent saved editions."""
+    from import_checks import count, instant, unique
+    raw = json.dumps(feed, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n'
+    if (sha256(raw.encode()).hexdigest() != index['latest_hash']
+            or instant(feed['checked']) != instant(index['checked'])):
+        return False
+    expected = {}
+    for key, drawer in index['drawers'].items():
+        for period, info in drawer['periods'].items():
+            many = info['editions'] > 2
+            changes = count((info['adjacent'] if many else info)['changed'])
+            if changes:
+                expected[(key, period)] = (info['previous' if many else 'first'], info['last'], changes)
+    totals = 0
+    last = None
+    for pair in feed['pairs']:
+        key = (pair['drawer'], pair['period'])
+        records = pair['records']
+        saved = instant(pair['saved'])
+        if (expected.pop(key, None) != (pair['first'], pair['last'], len(records))
+                or instant(pair['observed']) > saved or (last and saved > last)
+                or len(unique(r['id'] for r in records)) != len(records)):
+            return False
+        for row in records:
+            if (not all(type(n) in (int, float) and math.isfinite(n) for n in (row['x'], row['y']))
+                    or row['x'] == row['y'] or not row['name'].strip()):
+                return False
+        totals += len(records)
+        last = saved
+    return not expected and totals == count(index['latest_changes'])
+
+
 REVISIONS = 'datadrawer/revisions/index.json'
 BOOKS = 'bookgraveyard/sources/borrowed-pages.json'
 BRANCHES = 'bankfamily/branches.json'
@@ -622,6 +655,7 @@ CHECKS = {
 }
 
 COMPANIONS = {
+    'datadrawer/revisions/recent.json': (REVISIONS, 'recent changes, exact edition pairs and file digest', recent_figures),
     REVISIONS: ('datadrawer/data/status.json', 'revision dates, units, source tables and collection dimensions', drawer_coverage),
     BRANCHES: ('bankfamily/data/institutions.json', 'unique bank legal names for branch reports', institutions),
     'processinghistory/data/index.json': ('processinghistory/data/program-inventory.json',

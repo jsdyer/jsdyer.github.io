@@ -7,7 +7,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from network_imports import CHECKS
+from network_imports import CHECKS, announcement_days, exchange_days
 
 
 class NetworkImports(unittest.TestCase):
@@ -21,6 +21,27 @@ class NetworkImports(unittest.TestCase):
                 except (AttributeError, IndexError, KeyError, TypeError, ValueError, OverflowError):
                     valid = False
                 self.assertFalse(valid)
+
+    def test_dated_network_counts(self):
+        day, prior = '2026-12-16', '2026-12-15'
+        doc = dict(schema=1, retrieved=day, latest=day, count=2, min_peers=10)
+        rows = [dict(date=d, retrieved=d, registry=prior, registered=100, announced=91) for d in (prior, day)]
+        h = dict(doc, rows=rows)
+        s = dict(retrieved=day, v4=day, v6=day, registry=prior, count=100, routed=92, min_peers=10)
+        self.assertTrue(announcement_days(h, s))
+        self.assertFalse(announcement_days(dict(h, min_peers=1), s))
+        self.assertFalse(announcement_days(h, dict(s, count=99)))
+        self.assertFalse(announcement_days(h, dict(s, routed=90)))
+        rows[0]['announced'] = 120
+        self.assertFalse(announcement_days(h, s))
+        rows = [dict(date=d, distinct_asns=9, exchanges=3, memberships=15) for d in (prior, day)]
+        x = dict(doc, rows=rows)
+        status = dict(dates=[prior, day], retrieved=day, exchanges=3, memberships=15)
+        self.assertTrue(exchange_days(x, status))
+        self.assertFalse(exchange_days(x, dict(status, memberships=16)))
+        self.assertFalse(exchange_days(x, dict(status, dates=[day])))
+        rows[0]['distinct_asns'] = 20
+        self.assertFalse(exchange_days(x, status))
 
     def test_coverage_flag_and_row_digest_are_independent(self):
         path = 'atipdecisions/data/current.json'

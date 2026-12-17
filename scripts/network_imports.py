@@ -323,3 +323,53 @@ CHECKS = {
     'fraudpulse/data/manifest.json': ('fraud source table identities and extract coverage', fraud_sources),
     'cloud-ledger/data/status.json': ('contract reporting quarters against fiscal dates', cloud_periods),
 }
+
+
+def network_days(doc):
+    from import_checks import count, unique
+    rows = doc['rows']
+    days = [r['date'] for r in rows]
+    if (doc['schema'] != 1 or not rows or len(rows) != count(doc['count'])
+            or days != sorted(unique(days)) or days[-1] != doc['latest']
+            or any(date.fromisoformat(d) > date.fromisoformat(doc['retrieved']) for d in days)):
+        raise ValueError('Invalid public history coverage')
+    return days
+
+
+def exchange_days(doc, status):
+    from import_checks import count
+    rows = doc['rows']
+    return (network_days(doc) == status['dates'] and doc['retrieved'] == status['retrieved']
+            and all(0 < count(r['distinct_asns']) <= count(r['memberships'])
+                    and count(r['exchanges']) > 0 for r in rows)
+            and all(rows[-1][k] == status[k] for k in ('memberships', 'exchanges')))
+
+
+def announcement_days(doc, status):
+    from import_checks import count
+    # A partial address-family update cannot add a point. Keep the
+    # preceding matched day until both families have caught up.
+    network_days(doc)
+    if doc['min_peers'] != 10 or status['min_peers'] != 10:
+        return False
+    last = {}
+    for row in doc['rows']:
+        if (max(date.fromisoformat(row[k]) for k in ('date', 'registry')) > date.fromisoformat(row['retrieved'])
+                or any(row[k] < last.get(k, '') for k in ('registry', 'retrieved'))
+                or not 0 < count(row['announced']) <= count(row['registered'])):
+            return False
+        last = row
+    if not last['retrieved'] == doc['retrieved'] <= status['retrieved']:
+        return False
+    if status['v4'] != status['v6']:
+        return last['date'] <= max(status['v4'], status['v6'])
+    return (last['date'] == status['v4'] and last['registry'] == status['registry']
+            and last['registered'] == status['count'] and last['announced'] <= status['routed'])
+
+
+HISTORY_COMPANIONS = {
+    'ix-ledger/data/membership-history.json': ('ix-ledger/data/status.json',
+        'distinct networks, memberships and exchange archive coverage', exchange_days),
+    'asn-canada/data/history.json': ('asn-canada/data/status.json',
+        'matched announcement dates, threshold and registration totals', announcement_days),
+}

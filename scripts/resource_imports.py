@@ -2,6 +2,7 @@
 from datetime import date, timedelta
 import hashlib
 import json
+import math
 import re
 import unicodedata
 
@@ -213,13 +214,37 @@ def phac_weeks(year):
             for i in indices]
 
 
+def phac_hospital(h):
+    from import_checks import count, instant
+    # Figure 1 has four all-age series. CNISP publishes the Sunday start.
+    # Every stored observation must instead be the lab week ending Saturday.
+    names = {'Influenza A', 'Influenza B', 'RSV', 'COVID-19'}
+    end = date.fromisoformat(h['through'])
+    start = date(2024, 8, 10)
+    if (end < date(2026, 12, 5) or end.weekday() != 5 or h.get('stale')
+            or not end <= date.fromisoformat(h['released']) <= instant(h['checked']).date()
+            or set(h['sites']) != names or not all(0 < count(n) < 1000 for n in h['sites'].values())
+            or h['page'] != 'https://health-infobase.canada.ca/cnisp/viral-respiratory-infections.html'
+            or not h['url'].startswith('https://health-infobase.canada.ca/api/cnisp-vri/query?')):
+        return False
+    weeks = h['weeks']
+    if not count(h['count']) == len(weeks) == 1 + (end - start).days // 7:
+        return False
+    for i in range(len(weeks)):
+        row = weeks[(start + timedelta(weeks=i)).isoformat()]
+        if row.keys() != names or not all(type(x) in (int, float) and math.isfinite(x)
+                                           and 0 <= x <= 1000 for x in row.values()):
+            return False
+    return hashlib.sha256(json.dumps(weeks, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == h['digest']
+
+
 def respiratory(d):
     from import_checks import count, instant, unique
     areas = unique(d['areas'])
     viruses = d['viruses'].keys()
     full, current = d['seasons'], d['current']
     checked = instant(d['checked_at'])
-    if ('Canada' not in areas or not {'flu', 'rsv', 'sarscov2'} <= viruses
+    if (not phac_hospital(d['hospital']) or 'Canada' not in areas or not {'flu', 'rsv', 'sarscov2'} <= viruses
             or d['source_edition'] != full[0]['released']
             or count(d['count']) != sum(len(s['weeks']) for s in full)):
         return False
@@ -445,7 +470,7 @@ CHECKS = {
     'billclock/data/index.json': ('parliamentary sessions, bill totals and files', bills),
     'saraatlas/data/index.json': ('species by legal status and group file', species),
     'shortagediary/data/status.json': ('shortage report columns, edition checksum and file count', shortages),
-    'respiratoryseasons/data/index.json': ('weekly test counts, seasonal coverage and provisional revisions', respiratory),
+    'respiratoryseasons/data/index.json': ('weekly test counts, revisions, hospital release dates and all four hospital rates', respiratory),
     'vacancywindow/data/index.json': ('monthly and quarterly area coverage and period labels', vacancies),
     'eidesk/data/index.json': ('regional history and current benefit periods', insurance),
     'voterecord/data/status.json': ('division and member counts against participation', votes),

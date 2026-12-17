@@ -16,6 +16,8 @@ from regional_imports import COMPANIONS as REGIONAL
 from resource_imports import COMPANIONS as RESOURCE
 from series_imports import COMPANIONS as SERIES
 from edition_imports import COMPANIONS as EDITIONS
+from popular_imports import COMPANIONS as POPULAR
+from network_imports import HISTORY_COMPANIONS
 from expansion_imports import COMPANIONS as EXPANSIONS
 
 
@@ -120,7 +122,7 @@ CHECKS = {
 
 # The read list comes exclusively from reviewed paths, never from remote documents.
 PAIRS = {}
-for group in (EXPANSIONS, EDITIONS, COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES, LINKED, EXTENSION, SNAPSHOT):
+for group in (HISTORY_COMPANIONS, POPULAR, EXPANSIONS, EDITIONS, COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES, LINKED, EXTENSION, SNAPSHOT):
     for path, (related, label, check) in group.items():
         if path in PAIRS or path == related:
             raise ValueError('Duplicate file rule: ' + path)

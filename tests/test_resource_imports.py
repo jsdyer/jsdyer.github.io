@@ -1,5 +1,6 @@
 """Published-data checks. Simulate damage without relying on saved production files."""
 from pathlib import Path
+from datetime import date, timedelta
 import hashlib
 import json
 import sys
@@ -68,7 +69,21 @@ class ResourceImports(unittest.TestCase):
                    dict(checked=STAMP, through='2026-09-05', rows=[revised])]
         d = dict(count=53, areas=['Canada', 'Alberta'], viruses=viruses, source_edition=full['released'],
                  checked_at=STAMP, seasons=[full], current=now, revisions={'2026-27': entries})
+        names = ['Influenza A', 'Influenza B', 'RSV', 'COVID-19']
+        weeks = {(date(2024, 8, 10) + timedelta(weeks=i)).isoformat(): dict.fromkeys(names, 0.0)
+                 for i in range(122)}
+        fingerprint = hashlib.sha256(json.dumps(weeks, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        h = d['hospital'] = dict(through='2026-12-05', checked=STAMP, released='2026-12-11',
+                                 sites=dict.fromkeys(names, 60), count=122, weeks=weeks, digest=fingerprint,
+                                 page='https://health-infobase.canada.ca/cnisp/viral-respiratory-infections.html',
+                                 url='https://health-infobase.canada.ca/api/cnisp-vri/query?q=fixture')
         self.check('respiratoryseasons', d)
+        for damage in [dict(count=121), dict(stale=True), dict(through='2026-12-06'),
+                       dict(released='2026-12-04'), dict(digest='b' * 64), dict(sites={})]:
+            self.check('respiratoryseasons', dict(d, hospital={**h, **damage}), False)
+        weeks['2026-12-05']['RSV'] = None
+        self.check('respiratoryseasons', d, False)
+        weeks['2026-12-05']['RSV'] = 0.0
         self.check('respiratoryseasons', dict(d, count=54), False)
         self.check('respiratoryseasons', dict(d, current=None), True)
         revised[-1] = [0, 2]

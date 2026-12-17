@@ -5143,7 +5143,7 @@
   {
     "id": "priceatlas",
     "title": "Canadian Grocery Price Comparison",
-    "description": "Compare grocery bills in dollars or minutes of work across months and provinces, check Nunavut shelf prices and model Nutrition North subsidies.",
+    "description": "Compare grocery bills across provinces and months, separate price increases from smaller packages, and check the cost in minutes of work.",
     "category": "money",
     "tags": [
       "statcan",
@@ -5171,7 +5171,12 @@
       "50 items",
       "package sizes",
       "minutes of work",
-      "hourly wages"
+      "hourly wages",
+      "flyer comparison",
+      "Basket Math",
+      "shrinkflation",
+      "price per 100 g",
+      "receipt comparison"
     ],
     "icon": "shopping-basket",
     "url": "/priceatlas/",
@@ -5215,7 +5220,7 @@
       "cadence": "Weekly"
     },
     "readme": {
-      "note": "Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
+      "note": "Open Did the pack shrink? to compare two receipts privately. In the block cheese example the pack price rises by 40 cents, but buying the old quantity at the new rate costs $2 more. See which part comes from the smaller package and check the same months against the provincial average. Compare milk prices by the litre, or check loose produce against a bag of potatoes, onions or oranges. Choose a size to see its history. In British Columbia in October 2026, a 4 L container of milk averaged $6.28, or $1.57 per litre. Add the package to your basket and carry your list into the receipt or minutes of work comparison. Choose a product and open Check a shelf price. Enter a pack size and price to see how many of the last 12 monthly averages were lower in your area. Try $5.89 for 400 g of block cheese in BC through October 2026. Eight months were cheaper even though the October average works out to $5.93. Open the monthly prices or send the comparison to Basket Math to check whole packs. See which groceries got cheaper or more expensive in a year. Choose an area, inspect a month and open any ranked product on the chart. Only published packages priced in both months count. Compare a 50-item basket across local chains with GroceryPulse, then move through the weekly Vynn Canadian Grocery Price Index. Each chart shows its own dates. Compare federal Nutrition North subsidies for a shipment to two of 124 communities, then check separately dated Nunavut shelf prices. Try the grocery checkout. Drag a box of cereal over the scanner or tap it, then compare your receipt with another place or a year earlier. When a price is missing, compare subtotals for the packages priced on both sides. Look up individual staples in the grocery price guides. Each guide gives the monthly average for its published package and a conversion you can compare with a flyer. Compare all ten provinces and Canada, plus Whitehorse and Yellowknife where monthly prices are published. The northern series cover those cities only. For Nunavut, compare the March 2025 survey basket and its 24 package prices across 25 communities, three regions and the territory. See which packages have the largest price differences between two places. Add package quantities to a basket and compare exact endpoint months. Ring up the same basket in two places, scrub through the monthly receipt and see which item accounts for the largest line difference. Missing prices remain missing, and CSV exports retain Statistics Canada vector identifiers. Set From and Through to the same month to rank the selected areas by price. Step through adjacent months with the arrows or open the history ending in that month. On a history chart, inspect any month and choose Compare this month by area. Compare the same shopping list in minutes of paid work. Choose a provincial median or average, or enter your own gross hourly rates for both months. Open Check my flyer in the basket or try a staple guide. A hypothetical $6.49 for 400 g of block cheese works out to $8.11 for 500 g, $0.70 above British Columbia’s October 2026 monthly average. Send the average alone or add your offer to check whole packs in Basket Math."
     },
     "sync_manifest": true,
     "task_label": "Canadian Grocery Price History by Province",
@@ -5228,7 +5233,8 @@
         "receipt-time-machine/",
         "nutrition-north/",
         "grocery-watch/",
-        "work-time/"
+        "work-time/",
+        "shrinkflation/"
       ]
     },
     "dataset": {
@@ -5238,6 +5244,10 @@
       "section": "sources"
     },
     "use_cases": [
+      {
+        "path": "shrinkflation/",
+        "title": "Did the price rise, the package shrink or both?"
+      },
       {
         "path": "work-time/",
         "title": "How many minutes of paid work buy the same grocery basket?"
@@ -8116,7 +8126,7 @@
   {
     "id": "planetpapers",
     "title": "Planet Papers",
-    "description": "Trace Canadian exoplanet discoveries, compare two observations of HR 8799 and explore published measurements. Try five ways to find planets, compare orbital years and explore Webb observing time and Canadian research grants.",
+    "description": "Spot a real Kepler transit and predict its return. Explore Canadian discoveries, HR 8799, published measurements, orbital years, five discovery methods, Webb observing time and Canadian research grants.",
     "category": "field-kit",
     "tags": [
       "exoplanets",
@@ -8150,7 +8160,11 @@
       "Wolf 503 b",
       "Gamma Cephei",
       "MOST satellite",
-      "NIRISS"
+      "NIRISS",
+      "Kepler light curves",
+      "Kepler-6 b",
+      "Kepler-7 b",
+      "TrES-2 b"
     ],
     "icon": "telescope",
     "url": "/planetpapers/",
@@ -8159,7 +8173,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "NASA Exoplanet Archive Planetary Systems rows preserve separately cited measurements, uncertainties and limits for each planet.",
+      "detail": "NASA Exoplanet Archive records preserve cited measurements and uncertainties. A fixed Kepler Quarter 1 sample from MAST shows three known planets in transit.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -8181,17 +8195,23 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Explore nine planets with Canadian ties. Start with the 2004 dots, predict where background stars would appear, then reveal what the team saw in 2008. See why two predictions missed, why d has no diamond and how astronomers estimated the companions’ masses. On a planet page, compare the length of its year with another planet of similar size. Search for Montréal, Mont-Mégantic, MOST or Webb in the planet finder and follow the Canadian link beside each featured measurement. How close is TRAPPIST-1 e to Earth? Choose Mass and radius by study. The three paired estimates agree closely on radius and differ more on mass. Pick a dot or choose its number to see the source, orbit and exact measurements. Show uncertainty bars to compare the reported ranges. Open all source rows to see why some studies have no dot. Explore other planets lists the worlds with at least two pairs. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
+      "note": "In Find this planet, mark a dip in real Kepler starlight or choose Find the lowest dot. Add one orbit and check what the telescope saw. Try Kepler-6 b, Kepler-7 b or TrES-2 b. Take the same two crossings to Science Arcade to predict a third. Gaps stay visible and never count as misses. Explore nine planets with Canadian ties. Start with the 2004 dots, predict where background stars would appear, then reveal what the team saw in 2008. See why two predictions missed, why d has no diamond and how astronomers estimated the companions’ masses. On a planet page, compare the length of its year with another planet of similar size. Search for Montréal, Mont-Mégantic, MOST or Webb in the planet finder and follow the Canadian link beside each featured measurement. How close is TRAPPIST-1 e to Earth? Choose Mass and radius by study. The three paired estimates agree closely on radius and differ more on mass. Pick a dot or choose its number to see the source, orbit and exact measurements. Show uncertainty bars to compare the reported ranges. Open all source rows to see why some studies have no dot. Explore other planets lists the worlds with at least two pairs. The permanent measurement records compare exoplanets with at least three dated references reporting the same parameter and at least two distinct central estimates. Browse mass, radius, orbital period or minimum mass. Each profile links directly to the individual references and opens the matching planet and parameter in the chart. Other planets are linked when their records cite the same paper. On orbit and radius comparisons, the lead identifies the archive’s default solution when both measurements are available. Move the orbit clock on Kepler-1869 b or HD 181433 c through the same span of Earth days to see how many years each planet completes. Enter any nonnegative span of Earth days to compare the orbit counts. Each bright arc traces the fractional part of a turn. Choose a planet year to compare it with Earth, then read the paper and quoted orbital-period uncertainty. In Catch a planet, cut simulated glare to spot PDS 70 b in a real telescope image. Compare early and late crossings of Kepler-19 b to see how observers inferred another planet. You can also simulate a dip in brightness, a dark line shifting towards blue and red, or a star wobbling against distant stars. Play an orbit and follow the dot on the graph. Compare discovery counts, percentages and real examples for every method in the NASA archive. Compare Canadian research grant ceilings by role and project type. Explore Webb Cycle 5 observing time through a proposed orbit of HD 189733 b and archived TRAPPIST-1 observations."
     },
     "task_label": "Exoplanet Measurement and Research Comparison",
     "result_directory": {
       "path": "records/",
       "title": "Published exoplanet measurements by planet",
       "additional_paths": [
-        "canadian-discoveries/"
+        "find-transit/",
+        "canadian-discoveries/",
+        "webb-observing-time/"
       ]
     },
     "use_cases": [
+      {
+        "path": "find-transit/",
+        "title": "Find a planet in real Kepler observations"
+      },
       {
         "path": "canadian-discoveries/",
         "title": "Canadian exoplanet discoveries and observations"
@@ -10088,7 +10108,7 @@
   {
     "id": "asn-canada",
     "title": "ASN Canada",
-    "description": "Compare where public databases place Canadian networks’ IPv4 ranges and how far their registry dates go back. Explore routes and dated firewall reports.",
+    "description": "Compare announced Canadian networks and exchange memberships over time. Explore IPv4 locations, registry dates, routes and dated firewall reports.",
     "category": "liminal-tools",
     "tags": [
       "ASN",
@@ -10104,7 +10124,8 @@
       "TELUS",
       "IP geolocation",
       "DB-IP",
-      "address allocation"
+      "address allocation",
+      "Internet exchanges"
     ],
     "icon": "network",
     "url": "/asn-canada/",
@@ -10113,7 +10134,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "RIPE supplies registrations and visible routes. Monthly DB-IP City Lite estimates locations, NRO records give registry dates and SANS DShield supplies firewall reports.",
+      "detail": "RIPE registrations and routes, IX Ledger membership totals, DB-IP City Lite locations, NRO dates and SANS DShield reports.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -10161,12 +10182,27 @@
             "text": "Showing an earlier address comparison"
           },
           "value": "2026-12-16"
+        },
+        {
+          "url": "https://coolcode.ca/asn-canada/data/history.json",
+          "path": [
+            "latest"
+          ],
+          "label": "Latest matched announcement day",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "announcement snapshots"
+          },
+          "value": "2026-12-16",
+          "count": 8
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare TELUS AS852 with Bell AS577. Switch between province, city, country and registry decade, then download each network’s counts. A single city label can stand in for many locations. No address is contacted. Try AS852 and compare its distinct IPv4 total with its overlapping announcements. Pick an example IP or enter your own to find covering ranges. The DShield table shows individual IPv4 addresses reported by at least ten targets for one destination port and protocol. Follow up in IP Snapshot or RPKI Guard. Reports can include ordinary traffic, and a missing match gives no assurance of safety."
+      "note": "Open National history to compare announced Canadian network numbers with exchange memberships. Shared dates use observations from both archives. Switch to a single source for every saved date. Download the selected totals or carry two dates into IX Ledger. Compare TELUS AS852 with Bell AS577. Switch between province, city, country and registry decade, then download each network’s counts. A single city label can stand in for many locations. No address is contacted. Try AS852 and compare its distinct IPv4 total with its overlapping announcements. Pick an example IP or enter your own to find covering ranges. The DShield table shows individual IPv4 addresses reported by at least ten targets for one destination port and protocol. Follow up in IP Snapshot or RPKI Guard. Reports can include ordinary traffic, and a missing match gives no assurance of safety."
     },
     "task_label": "Compare Canadian Internet Networks, IP Ranges and Registry Dates"
   },
@@ -11199,12 +11235,27 @@
           ],
           "label": "TorIX traffic table checked",
           "value": "2026-12-17"
+        },
+        {
+          "url": "https://coolcode.ca/ix-ledger/data/membership-history.json",
+          "path": [
+            "latest"
+          ],
+          "label": "Latest exchange membership totals",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "membership snapshots"
+          },
+          "value": "2026-12-15",
+          "count": 33
         }
       ]
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger. Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately. Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list."
+      "note": "Open the national comparison in ASN Canada to see exchange memberships alongside network announcements on shared observation dates. One network can be listed at several exchanges. Open CANIX history and choose Regina or Winnipeg. Both appear in the November 18 directory before CANIX announced that peers could connect. Try Halifax to trace an earlier name through the Atlantic merger. Open the exchange map to browse by city. Check the coverage note to see which provinces and territories have no exchange city in the archive. Try FVIXP in Montreal and use its October 30 and November 1, 2023 snapshots. Choose Map a network and try Akamai. Open More networks to find names spanning several cities, including the Town of New Glasgow. Compare earlier maps for Shaw, Sun Life and Twitch. Inspect the matching ASNs, select a city, then follow a listing back to the exchange. Open public fees below Network changes for Toronto, Vancouver, Calgary, Winnipeg or Saskatoon. The examples exclude unpriced listings and cannot reveal a customer’s invoice. In the exchange view, select a band to filter networks or explore TorIX traffic milestones against listed speeds. Start with 20 readings and add a second spike. Then move a simulated traffic burst by five minutes to see how the 95th percentile can change the TorIX service tier. Compare real interface listings of the same speed without assigning a plan to a network. Try the second exchange comparison on November 18, 2026. VANIX and TorIX listed 270 distinct network numbers, with 42 shared, 37 only at VANIX and 191 only at TorIX. Select a group to inspect each listing. Choose a Vancouver service under Port fees to compare its annual cost across three schedules, with installation shown separately. Choose Check the dates in between and try Montréal. CANIX listed 60 networks at the start and 80 at the end. Select Both dates, with gaps to see how many of those 12 networks appeared on each intervening list."
     },
     "task_label": "Canadian Internet Exchange Network Comparison",
     "use_cases": [
@@ -14192,7 +14243,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter any food barcode to compare nutrition, including reported vitamins and minerals, ingredients and allergens. Inspect original label photos and additional product details. Switch between source-normalized 100 g/mL and each product’s own serving, then save a dated JSON receipt to reopen later; missing fields never become zero or an allergy-free claim. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request."
+      "note": "Enter any food barcode to compare nutrition, including reported vitamins and minerals, ingredients and allergens. Inspect original label photos and additional product details. Switch between source-normalized 100 g/mL and each product’s own serving, then save a dated JSON receipt to reopen later; missing fields never become zero or an allergy-free claim. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare the earliest and latest matching receipts in Price Atlas to separate a price change from a package change."
     },
     "task_label": "Food Barcode and Nutrition Label Comparison"
   },
@@ -16777,7 +16828,9 @@
       "calculator",
       "cost per use",
       "laundry detergent",
-      "pet food"
+      "pet food",
+      "Price Atlas",
+      "flyer comparison"
     ],
     "icon": "shopping-basket",
     "url": "/basketmath/",
@@ -16790,7 +16843,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "For a quick shelf comparison, enter two or three prices and sizes to find the cost per 100 g, litre or sheet. Use the grocery deal planner when a promotion or required quantity affects the checkout total. Basket Math calculates whole packs, checkout cost, unit price and extra quantity, including complete-bundle offers, qualifying per-pack prices and buy-X-get-Y-free deals. Set “Will I finish it?” to compare the cost of what you can use. With a 500 g target, $6 for a twin pack ties $4 for 500 g on unit value once you use 750 g. Enter coupon and tax assumptions explicitly; save or export only when you choose. The starting prices are invented examples, not live store prices. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare laundry detergents by the dose per wash, or pet food by the grams you already feed per day. Each comparison shows cost per use, the whole-package checkout total and what remains. Bring a dated package average from Price Atlas, optionally with your own offer. At $6.49 for 400 g, reaching 500 g takes two packs and costs $12.98 before any deal. Choose a bundle in option 2 to check its effect. From the RecipeMath shopping list, confirm that a pack has the same edible weight basis. For 1,200 g the example compares three 500 g packs at $3.90 each ($11.70 with 300 g left) with three 400 g packs on a buy-two-get-one-free deal ($6 with none left). Replace both example offers with your own."
+      "note": "For a quick shelf comparison, enter two or three prices and sizes to find the cost per 100 g, litre or sheet. Use the grocery deal planner when a promotion or required quantity affects the checkout total. Basket Math calculates whole packs, checkout cost, unit price and extra quantity, including complete-bundle offers, qualifying per-pack prices and buy-X-get-Y-free deals. Set “Will I finish it?” to compare the cost of what you can use. With a 500 g target, $6 for a twin pack ties $4 for 500 g on unit value once you use 750 g. Enter coupon and tax assumptions explicitly; save or export only when you choose. The starting prices are invented examples, not live store prices. You can also transcribe actual receipts into a private dated price/package ledger, compare compatible unit prices over time, and export/import the same history in Basket Math or Label Compare. History is saved only on request. Compare laundry detergents by the dose per wash, or pet food by the grams you already feed per day. Each comparison shows cost per use, the whole-package checkout total and what remains. Bring a dated package average from Price Atlas, optionally with your own offer. At $6.49 for 400 g, reaching 500 g takes two packs and costs $12.98 before any deal. Choose a bundle in option 2 to check its effect. From the RecipeMath shopping list, confirm that a pack has the same edible weight basis. For 1,200 g the example compares three 500 g packs at $3.90 each ($11.70 with 300 g left) with three 400 g packs on a buy-two-get-one-free deal ($6 with none left). Replace both example offers with your own. Compare the earliest and latest matching receipts in Price Atlas to separate a price change from a package change."
     },
     "task_label": "Grocery Unit Price and Household Cost Calculator",
     "use_cases": [
@@ -17954,7 +18007,7 @@
   {
     "id": "carecompass",
     "title": "Care Compass",
-    "description": "Find child care across Canada, filter by phone or email, save a private shortlist and explore how B.C. splits daycare fees between families and public funding.",
+    "description": "Find child care across Canada. Compare saved providers, review Alberta inspections, track B.C. opening reports and check nearby buses at eligible centres.",
     "category": "places",
     "tags": [
       "child care",
@@ -17979,7 +18032,9 @@
       "daycare age groups",
       "child care openings",
       "Alberta inspection history",
-      "licensed capacity"
+      "licensed capacity",
+      "opening reports",
+      "bus stops"
     ],
     "icon": "hand-heart",
     "url": "/carecompass/",
@@ -17988,7 +18043,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Official directories and a dated PEI registry centre index cover all provinces and territories. Provider coverage varies. PEI is manually reviewed. Other directories are checked daily. Ontario finder phones are checked separately each week. Openings require confirmation. B.C. funding examples use a separately reviewed 2026–27 guide.",
+      "detail": "Official directories and a dated PEI registry centre index cover all provinces and territories. Provider coverage varies. PEI is manually reviewed. Other directories are checked daily. Ontario finder phones are checked separately each week. Openings require confirmation. Vancouver bus stops are checked against Transit Receipt daily. B.C. funding examples use a separately reviewed 2026–27 guide.",
       "probes": [
         {
           "url": "https://coolcode.ca/carecompass/data/status.json",
@@ -18021,13 +18076,29 @@
           },
           "value": "2026-12-14 01:10 UTC",
           "count": 6270
+        },
+        {
+          "url": "https://coolcode.ca/carecompass/data/boarding-stops.json",
+          "path": [
+            "checked"
+          ],
+          "label": "Boarding stops checked",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "boarding stops"
+          },
+          "precision": "minute",
+          "value": "2026-12-17 15:25 UTC",
+          "count": 8556
         }
       ],
       "cadence": "Daily directories, weekly Ontario phones, manual PEI review"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Type Langley. Choose Langley, BC to limit results to that published community. Pressing Enter instead searches provider names and addresses too, so you can also find places such as Fort Langley. You can narrow those wider results to just Langley. Free text stays on this device. Selecting a community adds its public name and province to the page address. Choose Under 3 years in the main search. Age listed shows providers that name this group. Providers to ask shows those with missing age details, keeping your other filters. Past opening reports for this age shows the newest matching B.C. reports first. Check the report date even if the directory was checked today. Call to confirm availability. In Alberta, open Inspection history to see what prompted a visit and what the province recorded. Save two programs and choose Compare saved listings to check changes in licensed places and review findings by date. Ask about openings and the current status of any finding. Use the counts above the results to narrow a search to phone numbers, email addresses or marked openings. Compare all saved providers in one call sheet, including those outside the current filters. Try saving several Langley listings and prioritizing your age group. Identical phones with the same extension appear together. Keep a separate reply and follow-up date per listing. Private notes, recorded outcomes and reminders stay off the printed sheet. Start with a community, a postal code or a provider name. Results update as you type. Press Enter or select the result count to jump to the matches. Open a community guide to see the published services near you. Save providers and contact notes privately on this device. A blank search opens on the search controls. Need to call? Open the filters and choose Phone listed. Email listed is useful in Manitoba, where some providers publish only an email. Ontario’s licence list leaves out phones. We check the province’s separate finder and show numbers when the provider and location match uniquely. If a number is missing, search the official finder by name and check the street. Contact providers directly to ask about openings. British Columbia’s map covers licensed facilities receiving ministry funding. Its dated vacancy indicators come from that map. Ontario lists active centres and home child-care agency offices. Alberta lists programs in its quarterly publication. Québec lists operating CPEs and garderies by contact location. Manitoba lists licensed, open centres, nursery schools and family or group homes, with the provider’s public contact details. Hidden locations remain limited to the published postal prefix. The site leaves out malformed Manitoba area codes and keeps the email when available. New Brunswick publishes language of service and licensed age-group capacities. Newfoundland and Labrador lists named child-care centres with exact age ranges, public contact details and Operating Grant Program participation. Family-home community totals and family resource programs remain in the official provincial finder. Nova Scotia publishes licensed ages and program details. Yukon lists centres and family day homes with exact age wording and capacity. The Northwest Territories supplies open provider profiles and public contacts. Nunavut contributes four dated regional contact lists; mailing addresses are labelled. Saskatchewan adds centre contacts and explicitly published infant categories; family homes and unclassified providers remain in its official finder. PEI adds a dated review of public centre profiles with published ages, hours and direct registry links. Family homes remain in the PEI registry. Published capacity describes authorized places. Call a provider to check openings and fees. For PEI, try Charlottetown or Summerside; for Saskatchewan, try Saskatoon or Regina. PEI’s Under 3 filter matches under-two or two-year age labels, without claiming infant availability. Part-time registration does not establish a part-day program. PEI is manually reviewed and shows its original review date. For Newfoundland and Labrador, search by community, street or centre name; postal codes are not included in this extract. Its Under 3 filter matches a minimum age below 36 months, so read the exact range before calling. Communities and postal codes use the addresses in each source. Some official records contain only a locality or the address of an agency. Use the official finder for the most recent information. Choose Show on map beside a provider to see its location and public contacts. Select a point to see every listing there. Phone numbers and map coordinates vary by directory. Care Compass leaves missing and withheld locations off the map. Search stays in the browser. Opening the map requests map tiles from OpenStreetMap. The B.C. funding calculator splits a monthly fee between families and the Child Care Fee Reduction Initiative. Try the regional medians, change the number of children and compare fee increase rules. These examples assume participating providers. Ask a provider for its own approved fees. Choosing Langley brings up its community guide and a fee comparison set to Fraser Valley. The comparison uses regional examples. For a single matching community or an exact town search, Find schools opens SchoolCompass with the same province and community. The link leaves out names, postal codes, service filters and saved lists."
+      "note": "Type Langley. Choose Langley, BC to limit results to that published community. Pressing Enter instead searches provider names and addresses too, so you can also find places such as Fort Langley. You can narrow those wider results to just Langley. Free text stays on this device. Selecting a community adds its public name and province to the page address. Choose Under 3 years in the main search. Age listed shows providers that name this group. Providers to ask shows those with missing age details, keeping your other filters. Past opening reports for this age shows the newest matching B.C. reports first. Check the report date even if the directory was checked today. Call to confirm availability. In B.C., save a centre and check Compare all saved providers on your next visit. When the directory has a newer opening report, compare both dates and the age groups marked. Call before making plans. Choose Mark reviewed to use the latest record next time. For eligible Metro Vancouver centres, Find nearby bus stops shows straight-line distances and opens the bus timetable in Transit Receipt. In Alberta, open Inspection history to see what prompted a visit and what the province recorded. Save two programs and choose Compare saved listings to check changes in licensed places and review findings by date. Ask about openings and the current status of any finding. Use the counts above the results to narrow a search to phone numbers, email addresses or marked openings. Compare all saved providers in one call sheet, including those outside the current filters. Try saving several Langley listings and prioritizing your age group. Identical phones with the same extension appear together. Keep a separate reply and follow-up date per listing. Private notes, recorded outcomes and reminders stay off the printed sheet. Start with a community, a postal code or a provider name. Results update as you type. Press Enter or select the result count to jump to the matches. Open a community guide to see the published services near you. Save providers and contact notes privately on this device. A blank search opens on the search controls. Need to call? Open the filters and choose Phone listed. Email listed is useful in Manitoba, where some providers publish only an email. Ontario’s licence list leaves out phones. We check the province’s separate finder and show numbers when the provider and location match uniquely. If a number is missing, search the official finder by name and check the street. Contact providers directly to ask about openings. British Columbia’s map covers licensed facilities receiving ministry funding. Its dated vacancy indicators come from that map. Ontario lists active centres and home child-care agency offices. Alberta lists programs in its quarterly publication. Québec lists operating CPEs and garderies by contact location. Manitoba lists licensed, open centres, nursery schools and family or group homes, with the provider’s public contact details. Hidden locations remain limited to the published postal prefix. The site leaves out malformed Manitoba area codes and keeps the email when available. New Brunswick publishes language of service and licensed age-group capacities. Newfoundland and Labrador lists named child-care centres with exact age ranges, public contact details and Operating Grant Program participation. Family-home community totals and family resource programs remain in the official provincial finder. Nova Scotia publishes licensed ages and program details. Yukon lists centres and family day homes with exact age wording and capacity. The Northwest Territories supplies open provider profiles and public contacts. Nunavut contributes four dated regional contact lists; mailing addresses are labelled. Saskatchewan adds centre contacts and explicitly published infant categories; family homes and unclassified providers remain in its official finder. PEI adds a dated review of public centre profiles with published ages, hours and direct registry links. Family homes remain in the PEI registry. Published capacity describes authorized places. Call a provider to check openings and fees. For PEI, try Charlottetown or Summerside; for Saskatchewan, try Saskatoon or Regina. PEI’s Under 3 filter matches under-two or two-year age labels, without claiming infant availability. Part-time registration does not establish a part-day program. PEI is manually reviewed and shows its original review date. For Newfoundland and Labrador, search by community, street or centre name; postal codes are not included in this extract. Its Under 3 filter matches a minimum age below 36 months, so read the exact range before calling. Communities and postal codes use the addresses in each source. Some official records contain only a locality or the address of an agency. Use the official finder for the most recent information. Choose Show on map beside a provider to see its location and public contacts. Select a point to see every listing there. Phone numbers and map coordinates vary by directory. Care Compass leaves missing and withheld locations off the map. Search stays in the browser. Opening the map requests map tiles from OpenStreetMap. The B.C. funding calculator splits a monthly fee between families and the Child Care Fee Reduction Initiative. Try the regional medians, change the number of children and compare fee increase rules. These examples assume participating providers. Ask a provider for its own approved fees. Choosing Langley brings up its community guide and a fee comparison set to Fraser Valley. The comparison uses regional examples. For a single matching community or an exact town search, Find schools opens SchoolCompass with the same province and community. The link leaves out names, postal codes, service filters and saved lists."
     },
     "task_label": "Canadian Child Care Finder by Province, Territory and Community",
     "result_directory": {
@@ -19741,7 +19812,8 @@
       "study permits",
       "processing volumes",
       "filing date",
-      "IRCC processing inventory"
+      "IRCC processing inventory",
+      "application date"
     ],
     "icon": "calendar-days",
     "url": "/processinghistory/",
@@ -19772,7 +19844,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose an application and the country you’re applying from. Read the latest saved IRCC estimate and see how it changed from the date shown. Your own wait may differ. Choose When I applied to check the last copy saved by a private application date. Review the age of the copy and compare it with the latest one. Explore 90 days, one year or the full history. Tap a dot or use the slider to check the original source. Pick another edition below the chart to change the comparison. Open Compare countries to check two to four countries on the same dates. The table, CSV and RSS feed follow your selection. Service Promise shows the national target for the application. For study permits, explore Canadian tuition or compare national volumes for the same months in two years. Choose a shared month to open both years in Data Drawer."
+      "note": "Choose an application and the country you’re applying from. Read the latest saved IRCC estimate and see how it changed from the date shown. Your own wait may differ. Choose When I applied to check the last copy saved by a private application date. Check the age of that copy, follow each change to the latest figure and download the saved records as a CSV. Exclude copies from the same day if you applied earlier. Explore 90 days, one year or the full history. Tap a dot or use the slider to check the original source. Pick another edition below the chart to change the comparison. Open Compare countries to check two to four countries on the same dates. The table, CSV and RSS feed follow your selection. Service Promise shows the national target for the application. For study permits, explore Canadian tuition or compare national volumes for the same months in two years. Choose a shared month to open both years in Data Drawer."
     },
     "use_cases": [
       {
@@ -20427,7 +20499,7 @@
   {
     "id": "businessbench",
     "title": "Business Bench",
-    "description": "Compare your annual revenue, expenses and profit margin with published Canadian small-business financial benchmarks by industry and region. See how a rent change affects profit.",
+    "description": "Compare your margin with Canadian small businesses by industry and region. Test monthly rent against historical costs and an annual profit goal.",
     "category": "money",
     "tags": [
       "small business",
@@ -20442,7 +20514,9 @@
       "commercial rent",
       "break-even",
       "break-even rent",
-      "ISED historical expenses"
+      "ISED historical expenses",
+      "lease",
+      "profit goal"
     ],
     "icon": "chart-candlestick",
     "url": "/businessbench/",
@@ -20478,7 +20552,7 @@
         "compare/"
       ]
     },
-    "task_label": "Compare Canadian small-business finances by industry",
+    "task_label": "Compare Canadian small-business costs, profit and rent by industry",
     "dataset": {
       "title": "Canadian small-business financial benchmarks by industry and region",
       "file": "data/benchmarks.csv",
@@ -20486,7 +20560,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose full-service restaurants and British Columbia. Try $120,000 in sales and $84,000 in expenses to see a 30% margin and compare the annual dollar difference with the published revenue group. Follow Local business counts to compare employer locations in Surrey and Vancouver. That wider industry includes limited-service restaurants. Your figures stay in this tab. Choose Compare break-even rent by year to hold sales and annual rent fixed. Try the example amounts, then choose a year’s break-even rent to see how the same lease would look under each cost structure."
+      "note": "Choose full-service restaurants and British Columbia. Try $120,000 in sales and $84,000 in expenses to see a 30% margin and compare the annual dollar difference with the published revenue group. Follow Local business counts to compare employer locations in Surrey and Vancouver. That wider industry includes limited-service restaurants. Your figures stay in this tab. Choose Test a lease by year. Enter monthly rent and an annual profit goal. See how many matched years meet your goal and which year sets the lowest rent limit. Choose a year to check the revenue range and source."
     },
     "use_cases": [
       {
@@ -20546,7 +20620,7 @@
   {
     "id": "mainstreetcensus",
     "title": "Main Street Census",
-    "description": "Find Canadian communities where fishing, film, restaurants and other industries stand out. Compare local business counts, industry shares and workplace sizes.",
+    "description": "Compare business counts and industry shares across Canadian towns and metro areas. Find similar places and check locations per 10,000 residents where population estimates match.",
     "category": "places",
     "tags": [
       "business counts",
@@ -20564,7 +20638,10 @@
       "film",
       "workplace size",
       "restaurants",
-      "business concentration"
+      "business concentration",
+      "similar towns",
+      "population",
+      "locations without employees"
     ],
     "icon": "map",
     "url": "/mainstreetcensus/",
@@ -20573,7 +20650,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Choose a Statistics Canada edition from June 2020 onward. Each counts employer locations by industry, place and workplace size. Coverage varies. The catalogue is checked monthly.",
+      "detail": "Statistics Canada editions from June 2020. Local employer counts use matching July populations where available. Locations without employees are separate provincial and territorial totals.",
       "cadence": "Monthly",
       "probes": [
         {
@@ -20590,6 +20667,22 @@
           },
           "value": "2026-12-16",
           "count": 3348
+        },
+        {
+          "url": "https://coolcode.ca/mainstreetcensus/data/context.json",
+          "path": [
+            "checked"
+          ],
+          "label": "Population and provincial business tables checked",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "context observations"
+          },
+          "precision": "minute",
+          "value": "2026-12-17 15:26 UTC",
+          "count": 74798
         }
       ]
     },
@@ -20597,14 +20690,14 @@
       "path": "records/",
       "title": "Canadian employer locations by place and industry"
     },
-    "task_label": "Compare Canadian employer locations by place and industry",
+    "task_label": "Compare Canadian businesses across similar communities",
     "dataset": {
       "title": "Canadian employer-location counts by geography, industry and size",
       "section": "edition-source"
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Pick a June or December edition back to June 2020. The coverage table links each original publication. Compare places within one edition because boundaries and industry definitions change. Start with fishing, film or restaurants. Open a leading community to see the comparison behind its percentage, or cycle through more industries. Choose two places and find the industries where one has more locations but the other has a larger local share. Choose Share ratio (first ÷ second) to find industries that stand out in the first place. Swap places to reverse the comparison. Change the minimum size in the rankings to include smaller communities."
+      "note": "Choose Find similar places to compare either place with its three closest matches by employer locations or July population. Select a peer to compare the two directly. Per-resident rates require a matching population year and boundary. Locations without employees appear separately for whole provinces and territories. Pick a June or December edition back to June 2020. The coverage table links each original publication. Compare places within one edition because boundaries and industry definitions change. Start with fishing, film or restaurants. Open a leading community to see the comparison behind its percentage, or cycle through more industries. Choose two places and find the industries where one has more locations but the other has a larger local share. Choose Share ratio (first ÷ second) to find industries that stand out in the first place. Swap places to reverse the comparison. Change the minimum size in the rankings to include smaller communities."
     },
     "use_cases": [
       {
@@ -20640,7 +20733,7 @@
   {
     "id": "importtrail",
     "title": "Import Trail",
-    "description": "Explore thousands of Canadian import categories. Find companies, compare origin lists and browse annual reports by product or customs code. Compare customs deposits and guarantees.",
+    "description": "Compare Canadian import values by country, product and year. Find major importers by HS code and compare customs deposits and guarantees.",
     "category": "money",
     "tags": [
       "imports",
@@ -20656,7 +20749,9 @@
       "customs",
       "countries of origin",
       "CARM customs security",
-      "release prior to payment"
+      "release prior to payment",
+      "import value",
+      "Statistics Canada"
     ],
     "icon": "package-search",
     "url": "/importtrail/",
@@ -20666,7 +20761,7 @@
     "data_info": {
       "mode": "snapshot",
       "cadence": "Monthly",
-      "detail": "ISED annual workbooks supply national and country-specific major-importer lists. Monthly checks discover product codes automatically. Selected reports include cumulative import values.",
+      "detail": "Statistics Canada supplies annual customs import values by origin. ISED supplies separate national and country-specific major-importer lists.",
       "probes": [
         {
           "label": "Canadian Importers Database editions checked",
@@ -20682,6 +20777,22 @@
           },
           "value": "2026-12-08",
           "count": 4659
+        },
+        {
+          "url": "https://coolcode.ca/importtrail/data/origin-status.json",
+          "path": [
+            "checked_at"
+          ],
+          "label": "Import origins checked",
+          "count_at": {
+            "path": [
+              "product_count"
+            ],
+            "unit": "products by origin"
+          },
+          "precision": "minute",
+          "value": "2026-12-17 15:28 UTC",
+          "count": 5562
         }
       ]
     },
@@ -20689,7 +20800,7 @@
       "path": "records/",
       "title": "Canadian importers by product and trade year"
     },
-    "task_label": "Look up major importers by product in Canada",
+    "task_label": "Find Canadian importers and compare imports by country of origin",
     "dataset": {
       "title": "Major importers of green coffee into Canada by year and country of origin",
       "file": "data/products/090111.json",
@@ -20697,10 +20808,14 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Coffee from Brazil. Change the trade year from 2024 to 2023 to see the list go from ten entries to eight. Open the product and choose Compare years to see the five names and locations that appear in both lists. Check a source row or follow the six-digit code to Duty Check. List sizes tell you how many entries ISED published. Individual import values are confidential."
+      "note": "Open Origin shares and try green coffee from Brazil. Compare its share of Canadian import spending with Colombia’s, change the starting year or download the figures. The separate ISED lists identify major importers. Their length tells you how many entries ISED published. Individual company values are confidential."
     },
     "project_sitemap": true,
     "use_cases": [
+      {
+        "path": "origin-share/",
+        "title": "Compare Canada’s import shares by product and country"
+      },
       {
         "path": "customs-security/",
         "title": "How much financial security does a Canadian importer need?"
@@ -24920,7 +25035,7 @@
   {
     "id": "respiratoryseasons",
     "title": "Respiratory Seasons",
-    "description": "Compare flu, RSV and COVID-19 test positivity in all ten provinces and three territories. Inspect weekly detections and tests, or compare peaks in completed seasons.",
+    "description": "Compare flu, RSV and COVID-19 lab trends across Canada. Match each week with PHAC hospital reports or explore peaks in earlier seasons.",
     "category": "explorers",
     "tags": [
       "health",
@@ -24934,7 +25049,9 @@
       "flu",
       "COVID-19",
       "coronavirus",
-      "SARS-CoV-2"
+      "SARS-CoV-2",
+      "hospital surveillance",
+      "CNISP"
     ],
     "icon": "activity",
     "url": "/respiratoryseasons/",
@@ -24943,7 +25060,7 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "PHAC FluWatch+ laboratory reports by province and territory. Completed seasons use archived releases. A separately dated snapshot shows newer weeks when available.",
+      "detail": "PHAC FluWatch+ laboratory reports by province and territory. Completed seasons use archived releases. A separately dated snapshot shows newer weeks when available. National hospital rates come from PHAC’s separately dated CNISP reports.",
       "cadence": "Weekly",
       "probes": [
         {
@@ -24960,6 +25077,32 @@
           },
           "value": "2026-12-13",
           "count": 105
+        },
+        {
+          "url": "https://coolcode.ca/respiratoryseasons/data/index.json",
+          "path": [
+            "hospital",
+            "checked"
+          ],
+          "label": "National hospital reports checked",
+          "count_at": {
+            "path": [
+              "hospital",
+              "count"
+            ],
+            "unit": "hospital surveillance weeks"
+          },
+          "precision": "minute",
+          "notice_if": {
+            "path": [
+              "hospital",
+              "stale"
+            ],
+            "equals": true,
+            "text": "Last verified hospital report retained. The latest check failed."
+          },
+          "value": "2026-12-17 15:33 UTC",
+          "count": 122
         }
       ]
     },
@@ -24973,7 +25116,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Select a chart week and see influenza, RSV and COVID-19 together. Show all regions to compare the same week nationwide. Each rate opens both regional trends on that week, with test counts and the change in percentage points. Open COVID-19 to compare the latest reported week with one week earlier, four weeks earlier and the same surveillance week last season. The chart starts on the latest provisional week. Changing Season selects the preceding season when available. Use Compare with to choose a different year. Under Time shown, limit both curves and their highs to the weeks reached this season. Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons. Open the BC influenza revision example. Compare the same week in two saved copies of the provisional figures. A revised week can have more detections and a lower percentage when the number of tests grows faster."
+      "note": "Choose Canada and a week. Compare positive tests with hospital patients per 1,000 admissions. Open Recent weeks to see each source’s reporting dates. Select a chart week and see influenza, RSV and COVID-19 together. Show all regions to compare the same week nationwide. Each rate opens both regional trends on that week, with test counts and the change in percentage points. Open COVID-19 to compare the latest reported week with one week earlier, four weeks earlier and the same surveillance week last season. The chart starts on the latest provisional week. Changing Season selects the preceding season when available. Use Compare with to choose a different year. Under Time shown, limit both curves and their highs to the weeks reached this season. Try flu versus RSV in Canada. RSV test positivity peaked first in 2024–25 and influenza peaked first in 2025–26. Select a peak or move the week slider to see the tests behind each percentage. Open the peak calendar to compare provinces and territories. Changes in testing and laboratory participation affect comparisons. Open the BC influenza revision example. Compare the same week in two saved copies of the provisional figures. A revised week can have more detections and a lower percentage when the number of tests grows faster."
     },
     "use_cases": [
       {
@@ -24997,7 +25140,7 @@
         "title": "When did Influenza peak in British Columbia?"
       }
     ],
-    "task_label": "Compare COVID-19, Flu and RSV by Province, Territory and Season"
+    "task_label": "Compare flu, RSV and COVID-19 trends with hospital reports"
   },
   {
     "id": "vacancywindow",
@@ -27066,7 +27209,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Try computer, laptop, phone or bike without knowing a code. Search guides suggest branches of the English CBSA Customs Tariff. Check the full wording and expand a selected chapter title below the filters. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate."
+      "note": "Try the six-digit code 040610. Choose the Canadian tariff item first, then follow the trade link to compare origins. A country from Import Trail never selects a tariff treatment. Try computer, laptop, phone or bike without knowing a code. Search guides suggest branches of the English CBSA Customs Tariff. Check the full wording and expand a selected chapter title below the filters. Trace a ten-digit statistical code to its exact eight-digit parent and compare the published MFN, General Tariff and preferential columns. A blank treatment cell remains unspecified. Check classification, qualifying origin and the effective edition before relying on a rate."
     },
     "task_label": "Look Up Canadian Customs Tariff Rates",
     "project_sitemap": true,
@@ -28273,7 +28416,7 @@
             "measure": "length",
             "unit": "collections"
           },
-          "value": "2026-12-17 15:08 UTC",
+          "value": "2026-12-17 15:37 UTC",
           "count": 320
         },
         {
@@ -28289,7 +28432,7 @@
             "unit": "periods with multiple editions"
           },
           "precision": "minute",
-          "value": "2026-12-17 15:08 UTC",
+          "value": "2026-12-17 15:37 UTC",
           "count": 3046
         },
         {
@@ -28306,6 +28449,23 @@
           },
           "value": "2026-12-17",
           "count": 7689
+        },
+        {
+          "url": "https://coolcode.ca/datadrawer/revisions/recent.json",
+          "path": [
+            "checked"
+          ],
+          "label": "Most recent pair of saved editions",
+          "count_at": {
+            "path": [
+              "pairs"
+            ],
+            "unit": "periods with recent numeric revisions",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-12-17 15:37 UTC",
+          "count": 301
         }
       ]
     },
@@ -28317,7 +28477,7 @@
       "format": "JSON"
     },
     "readme": {
-      "note": "Open Exhibits to run the weekday and weekend clocks together, guess the busiest month for rail freight or travel through 800,000 years of Antarctic ice. Choose What changed? to compare the same period in two saved editions. Start with Canada’s honey harvest or select a year in the greenhouse gas inventory, then download both sets of figures side by side. Choose Just added for the rent gap between Halifax and Vancouver, the shift in Canadian housing starts, or economic output per hour in Canada and France. On a single monthly chart, compare the selected month with the same month a year earlier. Missing months stay blank. Search Halifax, open the ferry chart and choose First. Pin that date, then choose Latest to see how boardings changed. Copy the chart link to share both dates or download a CSV of the plotted readings with units and sources. Try Eggs to see historical prices. Follow the link for a dozen eggs to compare recent provincial prices. The two sources cover different periods and use different methods. The honey charts also link to Canadian importers. Try Guess Halifax inflation. Follow Canada’s line to June 2022, enter your guess and reveal the local rate. Compare both calculations, choose another place or change how many months to hide. Your challenge link gives a friend the same clues without your guess. Open New charts and pick Spring to see whether frogs called before the ice disappeared. Compare peak snowpack with peak Fraser River flow, then check how far ahead campers reserved long weekends in Nova Scotia. In Canada & the world, compare snow crab landings with Greenland, daily oil production in Newfoundland and Labrador with Norway, or sales to Canada and the U.S. in Estonian filings. Switch series, inspect shared dates and download the figures. Open Canada & the world to compare inflation in Vancouver, Halifax or any province with Canada or Hong Kong. Choose Banknotes to see when $100 bills passed half the value of Canadian notes. City spending compares employee costs in Canadian cities and South African metros over shared fiscal years. Compare rice inflation by household income or switch to mining to see how copper, cobalt and gold production changed in Canada and DR Congo. Malaysia cars shows fuel shares and counts. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households. You can also spot months when Peru and Canada set the same policy rate, or look for a birth season in Canada, Ontario, Hong Kong, five Nordic countries, Estonia and the Netherlands. South Korea records the filing month for birth registrations. Choose the year or date range, inspect a month and share your selection. Open Compare places to explore 25 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Explore Australia’s health workforce by profession, then check Medicare service volumes in a separate chart. The international shelf also covers short positions, liquidations and TV content. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
+      "note": "Open Exhibits to run the weekday and weekend clocks together, guess the busiest month for rail freight or travel through 800,000 years of Antarctic ice. Choose What changed? to see recent revisions. Filter by collection or record, then open a change to compare the same period in two saved editions. Try Canada’s 2025 honey harvest or choose Latest two in the greenhouse gas inventory. Download both sets of figures side by side. Choose Just added for the rent gap between Halifax and Vancouver, the shift in Canadian housing starts, or economic output per hour in Canada and France. On a single monthly chart, compare the selected month with the same month a year earlier. Missing months stay blank. Search Halifax, open the ferry chart and choose First. Pin that date, then choose Latest to see how boardings changed. Copy the chart link to share both dates or download a CSV of the plotted readings with units and sources. Try Eggs to see historical prices. Follow the link for a dozen eggs to compare recent provincial prices. The two sources cover different periods and use different methods. The honey charts also link to Canadian importers. Try Guess Halifax inflation. Follow Canada’s line to June 2022, enter your guess and reveal the local rate. Compare both calculations, choose another place or change how many months to hide. Your challenge link gives a friend the same clues without your guess. Open New charts and pick Spring to see whether frogs called before the ice disappeared. Compare peak snowpack with peak Fraser River flow, then check how far ahead campers reserved long weekends in Nova Scotia. In Canada & the world, compare snow crab landings with Greenland, daily oil production in Newfoundland and Labrador with Norway, or sales to Canada and the U.S. in Estonian filings. Switch series, inspect shared dates and download the figures. Open Canada & the world to compare inflation in Vancouver, Halifax or any province with Canada or Hong Kong. Choose Banknotes to see when $100 bills passed half the value of Canadian notes. City spending compares employee costs in Canadian cities and South African metros over shared fiscal years. Compare rice inflation by household income or switch to mining to see how copper, cobalt and gold production changed in Canada and DR Congo. Malaysia cars shows fuel shares and counts. Switch to month-end policy rates, Morocco’s guest nights or Cape Town’s reservoirs. Open Household surveys to compare electricity and mobile phone access within one survey, then split the results by urban and rural households. You can also spot months when Peru and Canada set the same policy rate, or look for a birth season in Canada, Ontario, Hong Kong, five Nordic countries, Estonia and the Netherlands. South Korea records the filing month for birth registrations. Choose the year or date range, inspect a month and share your selection. Open Compare places to explore 25 World Bank indicators, compare changes in wheat yield, race two airports or compare home prices across the UK. Try the hidden result challenge. Chart APIs shows which sources feed a collection. Other tools have their own directory. Open **New charts** to compare the share of local flying at Langley and Vancouver International, then choose two other airports. Follow Canada’s canola harvest by province, Canadian partners in European research and U.S. lobbying disclosures by quarter. Compare fishing seasons or check which federal software listings have an archived copy. Data Drawer shows charts. Choose a subject above the first chart or leave All subjects selected for a surprise. The Feed is a separate page for tools, news, experiments and pictures. Play a day in Canada to compare sleep on weekdays and weekends. Follow one point on the Fraser Valley crop map through the years, or compare solar estimates for two towns. Choose All sources in the scroll for Google Books, HTTP Archive and OpenAlex. Try Ontario births in 2023. Switch to Per calendar day and watch September overtake October. On the Moon chart, compare two almost full Moons on the same scale or pick your birthday. On Seattle’s Fremont Bridge, compare a weekday with a weekend hour by hour. On US bills, switch between counting notes and counting dollars. Choose Endless scroll and move the slider to read a date. Public sources is the default. Open Filters to search, pick a time scale, see saved charts or include independent collections with All sources. Try Dune. Pin October 2021, jump to High and open Check this number to see the Seattle library records. Each chart names the publisher. Expand Chart details, links & downloads for related tools. On the Red River chart, select a day and follow Satellite images in The Feed to see that pass. The same idea works for historical grocery receipts, night maps and Toronto pet names. Search for economic history to find coffee and electricity prices, factory hours, the share of people with jobs, egg and gasoline prices, home construction, women’s participation in the labour force, the Canadian dollar, US unemployment, industrial production and Treasury yields. On the UBC charts, pick a school year to see exactly which computer science numbers changed in that range. Look below zero on the yield chart to find months when two-year yields were higher. Explore 15 Perimeter Institute annual reports. Pick a year to open its source, then try building a quantum circuit in Science Arcade. The report ending in 2025 covers eight months. Browse international collections by geography in the source directory. It links Australian FOI requests and disclosure logs, AusTender and TED procurement, Eurostat aviation, OECD working hours, European product alerts and UK transport, spending and gambling duty. The international shelf also links euro area inflation, EU industrial emissions and UK financial complaints. Compare ESMA rating shares, FDIC bank deposits and EU customs code counts, or open the independent WhatDoTheyKnow milestone chart. Explore Fraser Valley library visits, Vancouver crime severity and Canadian hydrographic surveys. Use the Canadian federal agency filter to find Health Canada, the CRTC or PSPC and download their source entries. Try B.C. fraud reports through the CAFC file’s September 2025 cutoff, or explore CHIN’s museum study by province. Open the source directory to download the reusable API register or filter by a potential CoolCode tool. Try the US recalls that link to Canadian notices, compare a century of Atlantic hurricane seasons, or see the national flu testing volume Canada reported to WHO. Choose Asia, Africa or South America on the international shelf. Compare Tokyo and Kyoto’s flowering intervals, reopen a Cape Town reservoir reading by date, or split Brazil’s Pix registrations into individuals and legal entities. Open the Open Library chart to see which decades brought editions of three L. M. Montgomery novels. Compare B.C. and Washington methanol air releases in metric tonnes. Choose a NASA report set to see its incident years, or open monthly ASRS intake to see how many reports arrived. Explore Australia’s health workforce by profession, then check Medicare service volumes in a separate chart. The international shelf also covers short positions, liquidations and TV content. Compare Medicare enrollment, NHS England treatment waits, CMS Open Payments and federal OSHA inspections. US Justice Department charts cover False Claims Act matters and half-yearly FARA registrations. Each chart links to its source. Search for USPTO to compare US plant, design, utility and reissue patent grant records from 1977 through 2024. Pick a grant year to open the archived PatentsView source. Explore planets by discovery year. Compare transits with microlensing, then change the geometry in Science Arcade or inspect observations in Planet Papers. Play five charts a day. Name a mystery line, guess which of two records peaked first and draw the missing end of a real series. Follow Similar shapes to see what else rose and fell in the same pattern. Start with Shuffle, or search for Halifax to read a year of ferry traffic across each row. Choose 100+ years for longer stories. Guess first hides the last stretch of eligible charts until you make a prediction. Tap a chart or move its slider to inspect a date. Save keeps a favourite in this browser. Save image includes the source and a link back. Full archive opens the original search and comparisons. Put two years into the Yearbook to see what changed across collections. Try 2014 and 2024 for Great Lakes ice. Guess how the chart ends, then check the numbers or open the original NOAA table. Try a tool name and a place together, such as Gov Tracker Census Langley. Follow the link below a search result or open its chart for more CoolCode tools. Compare both Langleys in Census Lens, check departures from the selected Halifax ferry terminal or move the date slider on a government website chart to inspect that exact visit. Choose Surprise me for a mix of places and subjects, or search for coal, select One overtakes another and enter 2016. Open a card to see both readings, the full history and the original source. Try the Red River radar chart or compare Main Street with West Broadway, then open the same year in Licence Streets. Before you links one company name to five public searches. Monthly discoveries has a free RSS feed. For a housing comparison, inspect the survey period and margin of error in the US Census rent collection. The API register links each selection to its original source and related CoolCode tool. Search microplastics to compare yearly title counts in PubMed. Try IPv6 to compare snapshots from London and Singapore. Open Research Ledger or Route Archaeologist from a chart to explore the source."
     },
     "use_cases": [
       {
