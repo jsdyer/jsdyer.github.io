@@ -60,7 +60,45 @@ def check_picker(browser, url):
     page.goto(url + '/connections/charity-funding/')
     answer.wait_for()
     assert '$12.34' in answer.inner_text() and '$12.34' in page.locator('#cf-results').inner_text()
+    assert 'province=BC' in page.locator('#cf-links a').first.get_attribute('href')
+    assert page.locator('#cf-results details').count() == 1
+    assert 'q=test' in page.locator('#cf-results a').first.get_attribute('href')
+    # A reused number under another reference is a distinct history even
+    # after a change of recipient. Never form a combined dollar amount.
+    rows.extend([dict(rows[0],ref='002',value=44),
+                 dict(rows[0],ref='002',version=1,value=48,recipient='Another name'),
+                 dict(rows[0],owner='other',value=30)])
+    page.reload()
+    page.wait_for_selector('#cf-results summary')
+    assert page.locator('#cf-results details').count()==3
+    assert '$' not in page.locator('#comparison-answer').inner_text()
+    changed=page.locator('#cf-results details').filter(has_text='Another name')
+    changed.locator('summary').click()
+    assert 'Check versions' in changed.inner_text()
+    assert 'Agreement 001' in changed.inner_text()
+    assert 'Recipient or location changes' in changed.inner_text()
     page.fill('#cf-recipient','missing')
     assert 'No matching recipient' in answer.inner_text()
+    # Removed records in a bookmark must not turn into a different selection on reload.
+    for saved in ('charity=123&q=Simon&recipient=gone','charity=999'):
+        page.goto(url + '/connections/charity-funding/#' + saved)
+        for _ in range(2):
+            page.reload()
+            page.wait_for_selector('#cf-search')
+            assert not page.locator('#cf-results details').count()
+            assert page.url.endswith('#' + saved)
+    page.goto(url + '/connections/#together')
+    page.fill('#connection-query','music')
+    for key in ('artist-history','artist-albums','canadian-recording'):
+        assert page.locator('#pass-' + key).is_visible()
+    assert not page.locator('#pass-paint').is_visible()
+    page.fill('#connection-query','  PHOTO LAB ')
+    assert page.locator('#pass-paint').is_visible()
+    assert not page.locator('#pass-meeting').is_visible()
+    page.fill('#connection-query','zzznomatchingexamples')
+    assert 'No matching examples' in page.inner_text('#connection-count')
+    page.click('#connection-clear')
+    assert page.locator('#pass-meeting').is_visible()
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert not errors, errors
     page.close()

@@ -80,13 +80,19 @@ def handoff_section(rows):
         return ''
     examples = []
     for row in rows:
+        topics = e(row.get('topics', ''))
         examples.append(
-            f'<article id="pass-{row["id"]}"><p class="kind">{e(row["label"])}</p>'
+            f'<article id="pass-{row["id"]}" data-topics="{topics}"><p class="kind">{e(row["label"])}</p>'
             f'<h3>{e(row["question"])}</h3><p>{e(row["action"])}</p>'
             f'<div><a href="{e(row["from"])}">Start in {e(row["from_title"])}</a>'
             f'<a href="{e(row["to"])}">{e(row["example"])} in {e(row["to_title"])} →</a></div></article>')
     return ('<section id="together" class="handoffs"><h2>Take a result to another tool</h2>'
             '<p>Start with your own selection or jump straight to a worked example.</p>'
+            '<div id="connection-filter" role="search" aria-label="Tool connections" hidden>'
+            '<label for="connection-query">Find a tool or topic</label>'
+            '<input type="search" id="connection-query" placeholder="Try groceries, transit or music" autocomplete="off">'
+            '<button type="button" id="connection-clear" hidden>Clear</button>'
+            '<span role="status" id="connection-count"></span></div>'
             '<div class="guide-list">' + ''.join(examples) + '</div></section>')
 
 
@@ -201,4 +207,5 @@ def write_connections(stage, root, tools):
             f'<p class="lead">{INTRO}</p><p><a href="#together">Try two tools together ↓</a> · <a href="#comparisons">Browse comparisons ↓</a></p>'
             f'{examples}<h2 id="comparisons">Compare public records</h2><div class="guide-list">' + ''.join(cards) + '</div>')
     (folder / 'index.html').write_text(page(TITLE, INTRO, BASE, body,
-                                            listing((i['question'], i['href']) for i in items)))
+                                            listing((i['question'], i['href']) for i in items),
+                                            '<script defer src="/assets/connection-filter.js"></script>'))

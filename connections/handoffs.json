@@ -15,7 +15,8 @@
     "from": "/hotspotledger/?bird=Gavia+immer#ledger-title",
     "to": "/dawnchorus/?bird=Gavia+immer&both=0#comparison-heading",
     "action": "Choose Hear this species on a recent report. The scientific name finds recordings from other dates and places. Return to the same hotspot pair to compare sightings.",
-    "example": "Hear a Common Loon"
+    "example": "Hear a Common Loon",
+    "topics": "nature wildlife bird songs"
   },
   {
     "id": "meeting",
@@ -24,7 +25,8 @@
     "from": "/halifaxnext/?stop=8640",
     "to": "/meetbytime/?stop=8640&b=1074&time=11:50&sort=fair&delay=10",
     "action": "Choose a stop and date in Halifax Next and allow time to walk there. In Meet by Time, add the other stop and compare the earliest meeting with a smaller wait. Follow a boarding stop back to its departures.",
-    "example": "Compare waits from Mumford and Alderney"
+    "example": "Compare waits from Mumford and Alderney",
+    "topics": "transit bus schedules"
   },
   {
     "id": "permits",
@@ -42,7 +44,8 @@
     "from": "/orbitalcensus/?norad=48274#radio",
     "to": "/satpasses/?norad=48274",
     "action": "Listen to a recorded radio pass, then look for a visible pass of the same object. The satellite number travels with you. Pick a viewing location in Satellite Pass.",
-    "example": "Find a Tiangong pass"
+    "example": "Find a Tiangong pass",
+    "topics": "space astronomy"
   },
   {
     "id": "roads",
@@ -60,7 +63,8 @@
     "from": "/hansardlines/#mp=30552&bill=C-39&session=45-1",
     "to": "/voterecord/#mp=30552&q=C-39&session=45-1&all=1",
     "action": "Read a named House intervention and follow the member, bill and parliamentary session into Vote Record. Check each motion and division before drawing conclusions.",
-    "example": "Check C-39 in the 45th Parliament"
+    "example": "Check C-39 in the 45th Parliament",
+    "topics": "parliament elections voting"
   },
   {
     "id": "benefits",
@@ -78,7 +82,8 @@
     "from": "/civiclookup/#riding=12006",
     "to": "/voterecord/#riding=Halifax&province=Nova+Scotia",
     "action": "Open a federal district in Civic Lookup. Follow the riding name and province to House votes. On a representative card, you can also look up speeches by that MP.",
-    "example": "Look up Halifax"
+    "example": "Look up Halifax",
+    "topics": "parliament elections voting"
   },
   {
     "id": "ei",
@@ -114,7 +119,8 @@
     "action": "Try $6.49 for a 400 g pack. Choose Send my offer + average. In the same tab, compare the price per 500 g with the cost of buying two whole packs. Your price stays out of the link.",
     "example": "Open the calculator",
     "to": "/basketmath/",
-    "from": "/priceatlas/records/block-cheese/british-columbia/"
+    "from": "/priceatlas/records/block-cheese/british-columbia/",
+    "topics": "groceries grocery food basket prices"
   },
   {
     "id": "provider-pair",
@@ -123,7 +129,8 @@
     "action": "Compare the two shares for BC internet issues, then follow both providers to the network measurements. Check the dates and sample sizes before drawing conclusions. The return link restores the issue comparison.",
     "example": "Compare both networks",
     "to": "/ispreportcard/?asn=852&peer=812&iy=2025&place=British+Columbia&line=Internet#explorer",
-    "from": "/ccts-ledger/?iy=2025&ip=TELUS+Communications+Inc.&with=Rogers%2FShaw&place=British+Columbia&line=Internet#issues"
+    "from": "/ccts-ledger/?iy=2025&ip=TELUS+Communications+Inc.&with=Rogers%2FShaw&place=British+Columbia&line=Internet#issues",
+    "topics": "internet telecom providers"
   },
   {
     "id": "recipe-packs",
@@ -132,7 +139,8 @@
     "action": "Set the example to 16 servings. The oats increase from 300 g to 1,200 g. Compare packs to see the checkout total and how much you’d have left. Replace the example prices with your own.",
     "example": "Compare packs for 1,200 g",
     "to": "/basketmath/#recipe=1200&unit=g",
-    "from": "/recipemath/#shopping-list"
+    "from": "/recipemath/#shopping-list",
+    "topics": "groceries grocery food basket prices"
   },
   {
     "id": "vehicle-trip",
@@ -141,7 +149,8 @@
     "action": "Search the 2025 Canadian ratings for Corolla Cross. Choose the first and third vehicles, then compare one trip. Over 250 km the ratings differ by 4.5 L. Enter a local price to see the cost difference.",
     "example": "Compare both ratings",
     "to": "/fuelwindow/#cars=2025.82a3d3f5ee6e9cb8,2025.342f0a171150910c",
-    "from": "/carbench/"
+    "from": "/carbench/",
+    "topics": "cars vehicles"
   },
   {
     "id": "mountain-sky",
@@ -159,7 +168,8 @@
     "action": "Compare the two Civic years and choose Shared. Open either year below a recall to check that model’s history. For your own vehicle, confirm its VIN with the manufacturer.",
     "example": "See the 2017 Civic",
     "to": "/recallradar/vehicle-history/?make=HONDA&model=CIVIC&year=2017",
-    "from": "/noticegarage/#civics"
+    "from": "/noticegarage/#civics",
+    "topics": "cars vehicles"
   },
   {
     "id": "airport-hour",
@@ -168,7 +178,8 @@
     "action": "On December 6 at 8 a.m. Atlantic time, the forecast was +0.6°C and the airport measured −0.4°C. Select the missed hour to see earlier forecasts. Follow Halifax to check current airport conditions separately.",
     "example": "Check Halifax now",
     "to": "/flightweather/?airport=CYHZ#workspace",
-    "from": "/forecastreceipt/?station=halifax&provider=noaa-gfs&capture=2026-12-06T07%3A26%3A49Z&lead=1&limit=0&rule=below&cell=miss#threshold"
+    "from": "/forecastreceipt/?station=halifax&provider=noaa-gfs&capture=2026-12-06T07%3A26%3A49Z&lead=1&limit=0&rule=below&cell=miss#threshold",
+    "topics": "weather forecast"
   },
   {
     "id": "peggys-light",
@@ -186,7 +197,8 @@
     "action": "Estimate the next dip in TrES-2’s brightness from the first two. Reveal the Kepler measurements, then see how the published orbital periods compare.",
     "example": "Compare orbital periods",
     "from": "/sciencearcade/kepler/#predict=11446443-1",
-    "to": "/planetpapers/?planet=TrES-2+b&metric=orbital-period#measurements"
+    "to": "/planetpapers/?planet=TrES-2+b&metric=orbital-period#measurements",
+    "topics": "space astronomy"
   },
   {
     "id": "internet-quotes",
@@ -195,7 +207,8 @@
     "action": "Try the two quotes over one and two years. Then check complaint topics for the same province and service. Only those two filters travel.",
     "example": "Explore BC Internet complaints",
     "from": "/telecompulse/?province=BC&area=5915001-large&other=NS&compare=1209034-large&market=Urban&plan=50%2F10+Mbps&report-year=2025#quotes",
-    "to": "/ccts-ledger/?place=British+Columbia&line=Internet#issues"
+    "to": "/ccts-ledger/?place=British+Columbia&line=Internet#issues",
+    "topics": "internet telecom providers"
   },
   {
     "id": "snow-day",
@@ -204,7 +217,8 @@
     "action": "On February 19, 2007, Whitehorse and Yellowknife differed by one centimetre. Keep both cities and the day to compare daylight. Sun times refer to the cities, not the weather stations.",
     "example": "Compare that day’s daylight",
     "from": "/weatherarchive/?example=whitehorse-yellowknife-snow-depth&day=2007-02-19#archive-pairs",
-    "to": "/sunledger/daylight/?a=6180550&b=6185377&day=2007-02-19"
+    "to": "/sunledger/daylight/?a=6180550&b=6185377&day=2007-02-19",
+    "topics": "weather forecast"
   },
   {
     "id": "tuition-groceries",
@@ -213,7 +227,8 @@
     "action": "Try a one-time grant and a renewable grant. Open grocery prices for Ontario separately. Tuition and award amounts stay in the worksheet.",
     "example": "Explore Ontario groceries",
     "from": "/tuitiontrail/?field=Law&left=Ontario&year=2026%2F2027#tuition-plan",
-    "to": "/priceatlas/?areas=ON&yearArea=ON#year-changes"
+    "to": "/priceatlas/?areas=ON&yearArea=ON#year-changes",
+    "topics": "groceries grocery food basket prices"
   },
   {
     "id": "resale-period",
@@ -232,5 +247,145 @@
     "example": "Search the same address",
     "from": "/inspectiontrail/?jurisdiction=TO&id=001Vo000013QnXxIAK&compare=d0ba54bd69a65d1e8ee024c889001964",
     "to": "/buildingreport/?city=toronto&q=55+Charles+St+W#lookup"
+  },
+  {
+    "id": "grocery-receipt",
+    "label": "A grocery basket",
+    "question": "What would the same grocery basket cost in 1935 and 2008?",
+    "from": "/pantryprices/#receipt=1&s=yearbook&p=1935&c=2008&q=bacon.2%2Csteak.1%2Cflour.1%2Csugar.1%2Ccoffee.1%2Conions.1%2Cpotatoes.1%2Cmilk.1%2Ceggs.1%2Cbutter.1",
+    "to": "/yesterdaysgroceries/#via=pantryprices&s=yearbook&p=1935&c=2008&q=bacon.2%2Csteak.1%2Cflour.1%2Csugar.1%2Ccoffee.1%2Conions.1%2Cpotatoes.1%2Cmilk.1%2Ceggs.1%2Cbutter.1",
+    "action": "Change a quantity and open the receipt. Both tools use the same historical package sizes and years. Send the basket back to adjust it again.",
+    "example": "See a basket with double bacon",
+    "topics": "groceries grocery food basket prices"
+  },
+  {
+    "id": "receipt-inflation",
+    "label": "A receipt total",
+    "question": "Did the cost of groceries rise faster than prices overall?",
+    "from": "/yesterdaysgroceries/#s=yearbook&p=1935&c=2008",
+    "to": "/inflation-basket/#receipt=3150&from=1935&to=2008",
+    "action": "Compare the Year Book receipt for 1935 with the 2008 cost of the same items. Follow its total to see what general inflation alone would predict.",
+    "example": "Adjust $3.15 from 1935 to 2008",
+    "topics": "groceries grocery food basket prices"
+  },
+  {
+    "id": "package-price",
+    "label": "A product and two months",
+    "question": "How did the price of a dozen eggs change in BC?",
+    "from": "/pantryprices/?basketRegion=British+Columbia&from=2022-01&to=2022-10",
+    "to": "/priceatlas/?product=v1353834290&areas=BC&unit=package&from=2022-01&through=2022-10&month=2022-10#plot",
+    "action": "Choose a scanner package in the grocery comparison. Follow the link for that product to see the provincial prices between your two dates.",
+    "example": "Plot a dozen eggs in BC",
+    "topics": "groceries grocery food basket prices"
+  },
+  {
+    "id": "job-regions",
+    "label": "Two labour markets",
+    "question": "What do wages and job openings look like in the same two regions?",
+    "from": "/wagewindow/?noc=31301&region=ER1250&other=ER5920#wage-compare",
+    "to": "/vacancywindow/?via=wagewindow&group=quarterly&period=2026-07&region=ER1250&other=ER5920&noc=31301#output",
+    "action": "Start with nursing wages in Halifax and the Lower Mainland. The regional vacancy rates cover all occupations. Change one region and go back to the nursing comparison. Personal offers stay behind.",
+    "example": "Compare the two vacancy rates",
+    "topics": "jobs pay employment wages"
+  },
+  {
+    "id": "family-town",
+    "label": "A community",
+    "question": "Which schools and child care centres serve the same town?",
+    "from": "/schoolcompass/?province=BC&community=Fort+Langley",
+    "to": "/carecompass/?province=BC&community=Fort+Langley",
+    "action": "Follow a community name from one directory to the other. Only the town and province travel. Check individual listings for catchments, ages and availability.",
+    "example": "Find child care in Fort Langley",
+    "topics": "family schools daycare childcare child care"
+  },
+  {
+    "id": "bus-route",
+    "label": "A bus route",
+    "question": "What is the timetable for the bus I saw in Vancouver?",
+    "from": "/translink/#555",
+    "to": "/transitreceipt/?agency=translink&line=555#bus-guide",
+    "action": "Open a Vancouver bus route and follow its number to the timetable. Pick a direction and boarding stop to see scheduled departures. Return to the fleet view for the selected route.",
+    "example": "Check route 555",
+    "topics": "transit bus schedules"
+  },
+  {
+    "id": "artist-history",
+    "label": "An artist credit",
+    "question": "Where did a Canadian chart favourite appear decades later?",
+    "from": "/charttimemachine/#date=1970-06-27",
+    "to": "/chartwatch/?chart=artists&period=week&week=2026-12-07#credit=The+Beatles",
+    "action": "From a Canadian RPM number one, follow The Beatles to a saved global ListenBrainz artist chart. The two sources measure different audiences. The link matches the full printed artist credit.",
+    "example": "Find The Beatles in December 2026",
+    "topics": "music songs artists albums charts"
+  },
+  {
+    "id": "canadian-recording",
+    "label": "A song and artist",
+    "question": "When did Never Surrender reach number one in Canada?",
+    "from": "/cancon-atlas/?q=Corey+Hart+Never+Surrender#index",
+    "to": "/charttimemachine/#date=1985-07-13",
+    "action": "Choose Corey Hart’s recording and follow a matching RPM date. The title and artist match the printed entry. A specific mix may differ.",
+    "example": "Open the July 13, 1985 chart",
+    "topics": "music songs artists albums charts"
+  },
+  {
+    "id": "artist-albums",
+    "label": "An artist and store",
+    "question": "Which albums can I find by an artist on a music chart?",
+    "from": "/chartwatch/?chart=artists&period=year&week=2025-01-01#credit=The+Beatles",
+    "to": "/setlistatlas/#albums&artist=The+Beatles&store=CA",
+    "action": "Choose a chart entry to fill the album finder. Review the name and store, then choose Find artists to search the catalogue.",
+    "example": "Prepare a Beatles album search",
+    "topics": "music songs artists albums charts"
+  },
+  {
+    "id": "baby-pet",
+    "label": "A name and year",
+    "question": "Was Luna popular with Toronto pet owners in the same year?",
+    "from": "/namewaves/?name=LUNA&area=canada&sex=F&year=2020",
+    "to": "/petnamewaves/#name=LUNA&year=2020&mode=rank",
+    "action": "Start with Canadian baby names, then compare Luna’s cat and dog rankings in Toronto. Check the year above each result. Birth counts and licence counts cover different populations.",
+    "example": "Look up Luna in 2020",
+    "topics": "names baby pet cats dogs"
+  },
+  {
+    "id": "buyer-awards",
+    "label": "A federal buyer",
+    "question": "Who has supplied a department that is inviting bids?",
+    "from": "/bidwindow/?buyer=department%3Assc-spc#matches",
+    "to": "/contractpatterns/recipients/#buyer=ssc-spc&rank=value",
+    "action": "Open a tender and follow the buyer into past award records. The link matches the department. It does not establish who won that particular tender.",
+    "example": "See Shared Services Canada suppliers",
+    "topics": "government contracts procurement tenders"
+  },
+  {
+    "id": "grant-recipient",
+    "label": "A public name and province",
+    "question": "Can I find the grant recipient in the charity register?",
+    "from": "/granttrail/#q=YELL+Canada&province=BC",
+    "to": "/charityflows/#query=YELL+Canada&region=BC",
+    "action": "Follow the published recipient name and province into the charity search. Check the registration number, legal name and location before treating a result as the same organization.",
+    "example": "Search BC for YELL Canada",
+    "topics": "federal funding spending grants charities"
+  },
+  {
+    "id": "grant-department",
+    "label": "A government department",
+    "question": "What else does a department that funds sport buy?",
+    "from": "/granttrail/#q=Judo+Canada",
+    "to": "/contractpatterns/recipients/#buyer=pch&rank=value",
+    "action": "Follow a federal grant from Canadian Heritage to suppliers for the same department. Keep purchases and grants separate. The return link opens the selected sport program.",
+    "example": "Explore Canadian Heritage suppliers",
+    "topics": "federal funding spending grants charities government contracts procurement tenders"
+  },
+  {
+    "id": "physician-guide",
+    "label": "A province",
+    "question": "Where can I check a doctor’s registration in this province?",
+    "from": "/waitatlas/?province=NS",
+    "to": "/doctorcompass/#region=NS&goal=check",
+    "action": "Open the registration guide from a provincial wait comparison. Only the province travels. The guide points to the official register for that jurisdiction.",
+    "example": "Find the Nova Scotia register",
+    "topics": "health doctors physicians"
   }
 ]

@@ -42,3 +42,9 @@ h1 {max-width:27ch;font-size:clamp(2rem,5vw,3.3rem);text-wrap:balance}
 .handoffs article div {display:grid;gap:.4rem;margin-top:auto}
 .handoffs a {font-weight:650;color:#164c6a;text-underline-offset:.19em}
 .handoffs a:hover,.handoffs a:focus-visible {color:#803c10}
+#connection-filter:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:.55rem .85rem;padding:.9rem;background:#e4eee9;border-radius:.45rem;margin-top:1rem}
+#connection-filter label {font-weight:700}
+#connection-query {flex:1 1 17rem;min-width:0;max-width:100%;padding:.6rem;font-size:1rem;background:white}
+#connection-count {font-size:.94rem;color:#204e45}
+.handoffs .guide-list [hidden],#connection-filter[hidden],#connection-clear[hidden] {display:none}
+@media print {#connection-filter:not([hidden]) {display:none}}
