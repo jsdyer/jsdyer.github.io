@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from data_integrity import EXPLORER, ATLAS, DATASETS, PROPERTY, cross_checks, review_reason
+from data_integrity import SPECTRUM_KINDS, EXPLORER, ATLAS, DATASETS, PROPERTY, cross_checks, review_reason
 from refresh_dates import refresh, observation, probe_states, check_summary
 from save_refresh_history import save
 
@@ -19,9 +19,9 @@ def pair():
         EXPLORER: dict(edition="2026-01-01", assignment_count=128, source_rows=131,
                        skipped={"receive only": 2, "no station details": 1},
                        tx_by_region={**regions, "2": 8}, csv_sha256="a"*64, recovered_width=4),
-        ATLAS: dict(imports=dict(terrestrial=info, fixed=info.copy()),
+        ATLAS: dict(imports={k: info.copy() for k in SPECTRUM_KINDS},
                     shards=[dict(kind=k, province=r, count=10)
-                            for k in ("fixed", "terrestrial") for r in regions])
+                            for k in sorted(SPECTRUM_KINDS) for r in regions])
     }
 
 
@@ -53,6 +53,16 @@ class IntegrityTests(unittest.TestCase):
         self.assertEqual(cross_checks(m), {})
         m[EXPLORER]["assignment_count"] += 1
         self.assertEqual(set(cross_checks(m)), {EXPLORER})
+
+    def test_atlas_requires_every_source_and_every_region(self):
+        for kind in SPECTRUM_KINDS:
+            good = pair()[ATLAS]
+            good["imports"].pop(kind)
+            good["shards"] = [s for s in good["shards"] if s["kind"] != kind]
+            self.assertIn(ATLAS, cross_checks({ATLAS: good}))
+            bad = pair()
+            bad[ATLAS]["imports"][kind]["mappedRows"] += 1
+            self.assertIn(ATLAS, cross_checks(bad))
 
     def test_disagreement_retains_only_affected_probes(self):
         documents = {**pair(), "other": {"count": 23}}

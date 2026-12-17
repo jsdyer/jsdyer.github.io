@@ -3805,8 +3805,7 @@
             "field": "count"
           },
           "value": "2026-12-17",
-          "count": 2312109,
-          "unavailable": true
+          "count": 2844371
         }
       ],
       "cadence": "Monthly"
@@ -16983,7 +16982,7 @@
       "detail": "Podcast Index supplies directory and episode metadata on request; audio plays from publishers. Queues, subscriptions, notes and listening progress stay on your device."
     },
     "readme": {
-      "note": "Search a subject or open an indexed RSS feed, then explore a show and filter its latest 100 indexed episodes by keywords, language at show level, and duration. Unknown durations are explicitly included or excluded. Follow shows, import/export subscriptions as OPML, and keep a queue with notes and listening positions automatically saved in this browser on your device; publisher audio and available chapter/transcript links remain on their original hosts."
+      "note": "Search a subject or open an indexed RSS feed, then explore a show and filter its latest 100 indexed episodes by keywords, language at show level, and duration. If a phrase returns no shows, try one of its words with the suggested search buttons. Only your chosen search goes to the directory. Unknown durations are explicitly included or excluded. Follow shows, import/export subscriptions as OPML, and keep a queue with notes and listening positions automatically saved in this browser on your device; publisher audio and available chapter/transcript links remain on their original hosts."
     },
     "sync_manifest": true,
     "task_label": "Podcast and Episode Finder"
@@ -17447,7 +17446,7 @@
       "detail": "YouTube Data API supplies public metadata on request. Bookmarks, topics and timestamp notes stay on your device; playback uses YouTube’s official player."
     },
     "readme": {
-      "note": "Browse Canadian community subjects before opening the workspace. Pick a public channel or a search idea, then submit the filled form after accepting the terms. Each subject links to related Feed Harbour lists and community resources. Paste a public video, playlist or channel URL, a channel @handle, or a video ID. Explore loaded videos, filter by keywords or length, then add bookmarks to your own learning queue with topics, manual resume positions and timestamp notes. Saved workspace files contain your annotations and links; refresh YouTube details when reopening them. Playback uses the official YouTube player and restricted or child-directed videos open on YouTube instead."
+      "note": "Browse Canadian community subjects and choose a channel or a search phrase. Before you open the workspace, a new choice replaces the previous one and switching subjects clears the selection. Submit the filled form after accepting the terms. Each subject links to related Feed Harbour lists and community resources. Paste a public video, playlist or channel URL, a channel @handle, or a video ID. Explore loaded videos, filter by keywords or length, then add bookmarks to your own learning queue with topics, manual resume positions and timestamp notes. Saved workspace files contain your annotations and links; refresh YouTube details when reopening them. Playback uses the official YouTube player and restricted or child-directed videos open on YouTube instead."
     },
     "sync_manifest": true,
     "task_label": "YouTube Playlist and Learning Queue"
@@ -17627,7 +17626,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Open Will it arrive by Christmas? to set December 24, or choose any arrival date. Compare the lowest quoted price expected by your date for each box. Services without dates stay separate. Change the target to compare the same quote again, or find post office hours. Late in western Canada, the planner suggests the Eastern date if it is already tomorrow there. Save parcel numbers on this device to open official tracking and destination alerts. Follow the link under Box A to test the size rules. Move the length from 100 to 101 cm in the first example to see what one extra centimetre can cost a shop shipping 100 boxes. Send the dimensions to a new quote when you want a route price."
+      "note": "Open Will it arrive by Christmas? to set December 24, or choose any arrival date. Compare the lowest quoted price expected by your date for each box. Services without dates stay separate. A missing price never counts as a saving. For each box, the longest side plus twice the other two sides must total 300 cm or less. Change the target to compare the same quote again, or find post office hours. Late in western Canada, the planner suggests the Eastern date if it is already tomorrow there. Save parcel numbers on this device to open official tracking and destination alerts. Follow the link under Box A to test the size rules. Move the length from 100 to 101 cm in the first example to see what one extra centimetre can cost a shop shipping 100 boxes. Send the dimensions to a new quote when you want a route price."
     },
     "task_label": "Canada Post Shipping Calculator and Parcel Organizer",
     "brand_name": "Parcel Bench",
@@ -20184,12 +20183,12 @@
     "access": "browser",
     "data_info": {
       "mode": "reference",
-      "detail": "Radio ID searches a selection of published Canadian certificates and manufacturer labels. Each result identifies its evidence. Check current listing details with Innovation, Science and Economic Development Canada (ISED)."
+      "detail": "Radio ID searches selected Canadian certificates, manufacturer labels and historical ISED hardware records from February 2023. Check current status in the official Radio Equipment List."
     },
     "sync_manifest": true,
     "task_label": "Read a Canadian IC number",
     "readme": {
-      "note": "Find the IC number on a Canadian wireless product. Try 20953-RPI5 to split the label into its company and product numbers, read the published certificate and explore its listed frequencies. A manufacturer entry leads back to the original product table. The search runs in your browser."
+      "note": "Find the IC number on a Canadian wireless product. Try 20953-RPI5 to split the label into its company and product numbers, read the published certificate and explore its listed frequencies. Try NX-5700K to find the hardware version in ISED’s February 2023 model index. Check today’s status separately in the Radio Equipment List. The search runs in your browser."
     },
     "dataset": {
       "title": "Selected Canadian radio certificates",
@@ -22155,7 +22154,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare .ca, .com, .games and .lol for the past year, then switch to all-time retail. Use “cloud” to see how recorded retail sales differ when the keyword is the whole name, at the start, at the end or in the middle. Try **linux**. Switch between the whole name and longer names. See the share of the money from one highest sale and how much the average changes when you remove it."
+      "note": "Compare .ca, .com, .games and .lol for the past year, then switch to all-time retail. Use “cloud” to see how recorded retail sales differ when the keyword is the whole name, at the start, at the end or in the middle. Choose **Compare with Domain Market Almanac** for two dated views of the same reporting window. A rolling year can lose older sales as the date moves. Try **linux**. Switch between the whole name and longer names. See the share of the money from one highest sale and how much the average changes when you remove it."
     },
     "task_label": "Reported Domain Sales by Extension and Keyword",
     "result_directory": {
@@ -26092,7 +26091,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Choose Develop a product, then Tax credits. Try the SR&ED shortcut to find the federal research incentive and related mentions. Scan titles and organizations, open the promising listings and print a shortlist across searches. Check current eligibility and deadlines with each provider."
+      "note": "Choose Develop a product, then Tax credits. Try the SR&ED shortcut or search for RS&DE in French to find the federal research incentive and related mentions. Scan titles and organizations, open the promising listings and print a shortlist across searches. Check current eligibility and deadlines with each provider."
     },
     "task_label": "Find Canadian Business Grants, Loans and Hiring Support"
   },
@@ -28944,7 +28943,7 @@
       ]
     },
     "readme": {
-      "note": "Start with the legal operator on the package. For trade names and included establishments you can open the CFIA export locally. A provincial permit answers a separate question about premises."
+      "note": "Start with the legal operator on the package. For trade names and included establishments you can open the CFIA export locally. If a business name includes quotation marks, you can search for the quoted words alone. A provincial permit answers a separate question about premises."
     },
     "task_label": "Check a food licence or premises permit",
     "sync_manifest": true,

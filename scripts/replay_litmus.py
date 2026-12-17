@@ -94,9 +94,72 @@ def archive(page, expect):
             raise AssertionError(f"Missing dial-up citation for {date}, page {number}")
 
 
+def regional_aid(page, expect):
+    # Open a saved selection as a first visit. Changing the hash in an open
+    # session alone can miss an initial fallback to the worldwide figure.
+    page.goto("about:blank")
+    page.goto("https://coolcode.ca/aidatlas/#place=1031&year=2025&rank=regions")
+    expect(page.locator("#workspace")).to_be_visible()
+    expect(page.locator("#place")).to_have_value("1031")
+    expect(page.locator("#place option:checked")).to_contain_text("Caribbean")
+    expect(page.locator("#summary")).to_have_attribute("title", re.compile(r"\$[1-9][\d,]*\.\d\d"))
+    if page.locator("#expand").is_visible():
+        page.click("#expand")
+    expect(page.locator("#ranks button").filter(has_text="Caribbean, regional")).to_have_count(1)
+
+
+def habitat(page, expect):
+    page.select_option("#coast", "digby")
+    result = page.locator("#inspect")
+    expect(result).to_contain_text("Digby coast example")
+    expect(result).to_contain_text(re.compile(r" · (Not Suitable|Suitable( and Validated)?)\."))
+    page.locator("#map").click()
+    expect(result).not_to_contain_text("example")
+    page.select_option("#coast", "all")
+    expect(result).to_contain_text("Select a point")
+
+
+def channel_guide(page, expect):
+    page.select_option("#subject", "science")
+    page.get_by_role("button", name="RASC Vancouver").click()
+    expect(page.locator("#query")).to_have_value("RASC Vancouver")
+    page.get_by_role("button", name="Ocean Networks Canada").click()
+    expect(page.locator("#query")).to_have_value("")
+    expect(page.locator("#source-input")).to_have_value("@OceanNetworksCanada")
+    page.select_option("#subject", "internet")
+    expect(page.locator("#source-input")).to_have_value("")
+    expect(page.locator("#feed-link")).to_have_attribute("href", re.compile(r"\?subject=internet$"))
+    expect(page.locator("#agree")).not_to_be_checked()
+
+
+def program_search(page, expect):
+    expect(page.locator("#more")).to_be_visible()
+    for query in ("SR&ED", "RS&DE"):
+        page.fill("#q", query)
+        expect(page.locator("#records article").first).to_contain_text(
+            "Scientific Research and Experimental Development")
+
+
+def port_coverage(page, expect):
+    for code in ("HAL", "CHT", "SJN"):
+        page.select_option("#port", code)
+        page.click("#reset")
+        expect(page.locator("#port")).to_have_value(code)
+        expect(page.locator("#coverage-source")).to_have_attribute("href", re.compile("^https://"))
+        # A pending schedule can legitimately appear in a later release.
+        message = page.locator("#coverage-message").inner_text()
+        if "No verified schedule rows" in message or "No published call table" in message:
+            expect(page.locator("#result-count")).not_to_contain_text("0 ships")
+            expect(page.locator("#export")).to_be_disabled()
+        else:
+            expect(page.locator("#call-list .call-card").first).to_be_visible()
+
+
 CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
-         "datadrawer": drawer, "archive-shelf": archive}
+         "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
+         "clamground": habitat, "channelqueue": channel_guide, "programshelf": program_search,
+         "portwindow": port_coverage}
 
 
 def public_file(route):

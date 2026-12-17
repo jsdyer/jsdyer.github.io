@@ -18,6 +18,16 @@ Admin automatically rereads the saved report about every five minutes while visi
 
 To verify a release, inspect the workflow summary and its report on the `collector-outcomes-log` branch. Check the report time, unexpected scope changes, flagged measurements and coverage counts. The public report includes summary evidence only. Keep raw records, request errors and credentials out of integrity findings. Importers remain responsible for source-level parsing, identity and pre-publication safeguards.
 
+## When an everyday task exposes a missing dataset
+
+Reproduce the task on the published tool and keep a focused regression test with the fix. Rerun the [browser cases](audits/litmus-2026-12-17.md) after related changes. Add an hourly rule where a fresh publication could silently lose the same coverage.
+
+- Spectrum Atlas requires all seven source families and a distinct file entry for each of 13 regions per source. The manifest must balance mapped, omitted and source records. The hourly check requires positive counts for fixed and terrestrial records in every region, while specialised datasets can include empty regions. These checks read the manifest without downloading 91 map files.
+- Spectrum Explorer checks its six additional authorisation reports against the band counts and each matching Atlas edition. The terrestrial comparison remains separate. At 600 kHz and 100 MHz the corresponding allocation bands must include broadcasting records. This does not imply a station transmits at either exact frequency.
+- Recall Radar reports extra US headlines separately from recalls and warnings in the bulk files. An existing row with a new link still counts once. A later notice date must be supported by a dated addition. The four counts must sum to the published total.
+
+After deploying either collector, verify its current public file. Run the service checks on main, then inspect the resulting Admin readings and their timestamps. Keep the last accepted baseline until the totals agree.
+
 ## Past observations
 
 Open [Admin → Update log](https://coolcode.ca/admin/#activity), select **Catalogue refresh journal** and choose **Data changes to review**. Select a tool to see its earlier and later readings. The [catalogue refresh workflow](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/catalogue-freshness.yml) runs four times a day. Its step summary and GitHub annotations highlight new review items. The journal retains 120 runs and rechecks the saved differences when it receives a new run. A flag describes a past observation, even if a later refresh recovered.

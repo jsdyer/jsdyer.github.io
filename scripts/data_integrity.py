@@ -6,6 +6,8 @@ EXPLORER = "https://coolcode.ca/spectrum-explorer/data/status.json"
 ATLAS = "https://coolcode.ca/spectrumatlas/manifest.json"
 DATASETS = "https://coolcode.ca/datasetexplorer/data/manifest.json"
 PROPERTY = "https://coolcode.ca/surplus-crown/data/status.json"
+AUTHORIZATIONS = "https://coolcode.ca/spectrum-explorer/data/authorizations.json"
+SPECTRUM_KINDS = {"fixed", "terrestrial", "broadcast", "landmobile", "aero", "maritime", "satellite"}
 MONITORED = {EXPLORER, ATLAS, DATASETS, PROPERTY}
 
 # These are activity levels rather than inventory sizes. An empty bus feed
@@ -64,6 +66,17 @@ def terrestrial(source):
     return source
 
 
+def source_totals(info):
+    datetime.strptime(info["extractDate"], "%Y-%m-%d")
+    if not re.fullmatch("[0-9a-f]{64}", info["csvSha256"]):
+        raise ValueError("Invalid ISED source fingerprint")
+    equal(info["sourceRows"], info["mappedRows"], *info["excludedByReason"].values())
+    equal(info["mappedRows"], info["withTx"], info["receiveOnly"], info["withoutFrequency"])
+    equal(info["mappedRows"], *info["regions"].values())
+    if not info["withTx"] or total([info["recoveredRows"]]) > info["sourceRows"]:
+        raise ValueError("Missing transmitter coverage or invalid recovery count")
+
+
 def reconcile(url, doc):
     if url == EXPLORER:
         skipped = doc["skipped"]
@@ -73,16 +86,16 @@ def reconcile(url, doc):
                                 tx=doc["assignment_count"], rx=skipped.get("receive only", 0),
                                 omitted=skipped.get("no station details", 0), recovered=doc["recovered_width"]))
     if url == ATLAS:
-        for kind in ("fixed", "terrestrial"):
-            info = doc["imports"][kind]
-            equal(info["sourceRows"], info["mappedRows"], *info["excludedByReason"].values())
-            equal(info["mappedRows"], info["withTx"], info["receiveOnly"], info["withoutFrequency"])
+        if set(doc["imports"]) != SPECTRUM_KINDS:
+            raise ValueError("Missing or unexpected ISED dataset")
+        for kind, info in doc["imports"].items():
+            source_totals(info)
             shards = [s for s in doc["shards"] if s["kind"] == kind]
             by_region = {s["province"]: s["count"] for s in shards}
             if len(shards) != len(by_region) or by_region != info["regions"] or len(by_region) != 13:
                 raise ValueError("Missing, duplicate or mismatched region")
             equal(info["mappedRows"], *by_region.values())
-        if len(doc["shards"]) != 26:
+        if len(doc["shards"]) != 13 * len(SPECTRUM_KINDS):
             raise ValueError("Unexpected map files")
         info = doc["imports"]["terrestrial"]
         return terrestrial(dict(edition=info["extractDate"], hash=info["csvSha256"], rows=info["sourceRows"],

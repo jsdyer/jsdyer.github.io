@@ -96,11 +96,46 @@ class Records(unittest.TestCase):
         self.check('chargegaps/data/index.json',dict(schema='coolcode.chargegaps.index.v1',checkedAt=T,captures=[station]),
                    captures=[dict(station,sourceCommit='f'*40)])
 
+    def test_broadcasting_cannot_silently_leave_a_band_empty(self):
+        from data_integrity import SPECTRUM_KINDS, ATLAS, AUTHORIZATIONS
+        from integrity_monitor import spectrum_disagreement
+        from import_checks import REGIONS
+        report = dict(sourceRows=3, mappedRows=3, withTx=3, receiveOnly=0, withoutFrequency=0,
+                      recoveredRows=0, regions={**dict.fromkeys(REGIONS, 0), 'NS': 3},
+                      excludedByReason={}, csvSha256='b'*64, extractDate=DAY)
+        sources = {kind: dict(report=report, bands=[{'NS': [1, 1]} for _ in range(3)])
+                   for kind in SPECTRUM_KINDS - {'terrestrial'}}
+        d = dict(sources=sources, edges=[[0, 535], [535, 1605], [1605, 108000]])
+        self.assertTrue(index_checks.authorizations({'count':3}, d))
+        for i in (1, 2):
+            bad = deepcopy(d)
+            bands = bad['sources']['broadcast']['bands']
+            bands[i] = {}
+            bands[0]['NS'][0] += 1
+            self.assertFalse(index_checks.authorizations({'count':3}, bad))
+        documents = {AUTHORIZATIONS:d, ATLAS:dict(imports={k:dict(report) for k in sources})}
+        self.assertFalse(spectrum_disagreement(documents))
+        maritime = documents[ATLAS]['imports']['maritime']
+        maritime['csvSha256'] = 'a' * 64
+        self.assertTrue(spectrum_disagreement(documents))
+        maritime['extractDate'] = OLD[:10]
+        self.assertFalse(spectrum_disagreement(documents))
+
     def test_recalls(self):
         self.check('recallradar/data-status.json',dict(retrievedAt=T,built=DAY,transportUpdated=DAY,matched=5,records=12),
                    matched=13)
-        self.check('recallradar/us/data/status.json',dict(checked=T,exports=dict(Recall=DAY,Warning=OLD[:10]),
-                   latest=DAY,notices=10),latest=OLD[:10])
+        path = 'recallradar/us/data/status.json'
+        rows = dict(exported=4, added=0, latestAdded=None)
+        doc = dict(checked=T, exports=dict(Recall=DAY, Warning=OLD[:10]), latest=DAY, notices=8,
+                   sources=dict(Recall=rows, Warning=rows))
+        self.check(path, doc, latest=OLD[:10])
+        doc['exports']['Recall'] = OLD[:10]
+        doc['sources']['Warning'] = dict(rows, added=2, latestAdded=DAY)
+        doc['notices'] = 10
+        for damage in [dict(notices=8), dict(latest=OLD[:10]), dict(checked=OLD),
+                       dict(sources=dict(Recall=rows, Warning=dict(rows, added=2))),
+                       dict(sources=dict(Recall=rows, Warning=dict(rows, added=2, latestAdded=OLD[:10])))]:
+            self.check(path, doc, **damage)
         r=dict(start='2026-01',end='2026-02',models=['A','B'],seat='Example',subject='Label',published=DAY)
         self.check('recallradar/car-seats/notices.json',dict(records=[r,r],notices=2,models=2),models=4)
 

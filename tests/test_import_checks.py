@@ -48,12 +48,20 @@ class ImportChecks(unittest.TestCase):
     def test_balanced_counts_do_not_hide_wrong_regional_files(self):
         regions = dict.fromkeys(REGIONS, 1)
         info = dict(csvSha256='b' * 64, regions=regions, extractDate='2026-12-01')
-        doc = dict(imports=dict(fixed=info, terrestrial=info), shards=[
+        from data_integrity import SPECTRUM_KINDS
+        doc = dict(imports={k: dict(info, regions=regions.copy()) for k in SPECTRUM_KINDS}, shards=[
             dict(kind=k, province=r, file=f'{k}-{r.lower()}.json',
                  extractDate=info['extractDate'], csvSha256=info['csvSha256']) for r in regions
-            for k in ('fixed', 'terrestrial')])
+            for k in sorted(SPECTRUM_KINDS)])
         route = 'spectrumatlas/manifest.json'
         self.assertFalse(inspect(route, doc))
+        doc['imports']['maritime']['regions']['SK'] = 0
+        doc['imports']['satellite']['regions']['PE'] = 0
+        self.assertFalse(inspect(route, doc))
+        for kind in ('fixed', 'terrestrial'):
+            doc['imports'][kind]['regions']['SK'] = 0
+            self.assertTrue(inspect(route, doc))
+            doc['imports'][kind]['regions']['SK'] = 1
         row = doc['shards'][0]
         for field, value in [('file', 'other'), ('csvSha256', 'a' * 64), ('extractDate', '2026-11-30')]:
             bad = dict(doc, shards=[{**row, field: value}] + doc['shards'][1:])

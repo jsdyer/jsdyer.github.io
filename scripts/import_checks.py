@@ -1,5 +1,6 @@
 """Reconcile selected published snapshots in memory. Never fetch a second file."""
 from collections import Counter
+from data_integrity import SPECTRUM_KINDS
 from datetime import date, datetime, timezone
 import hashlib
 import json
@@ -127,10 +128,14 @@ def spectrum(d):
 
 
 def atlas(d):
-    for kind in ('fixed', 'terrestrial'):
-        info = d['imports'][kind]
+    if set(d['imports']) != SPECTRUM_KINDS:
+        return False
+    for kind, info in d['imports'].items():
+        # The original national sources must still cover every region.
+        # More specialized files can be empty, for example maritime in SK.
+        sizes = [count(n) for n in info['regions'].values()]
         if (not digest(info['csvSha256']) or set(info['regions']) != REGIONS
-                or not all(count(n) for n in info['regions'].values())):
+                or not sum(sizes) or (kind in ('fixed', 'terrestrial') and not all(sizes))):
             return False
     for shard in d['shards']:
         kind, province = shard['kind'], shard['province']

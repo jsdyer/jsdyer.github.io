@@ -9,13 +9,30 @@ import json
 import os
 from time import monotonic
 
-from data_integrity import MONITORED, PROPERTY, review_reason
+from data_integrity import ATLAS, EXPLORER, AUTHORIZATIONS, SPECTRUM_KINDS, MONITORED, PROPERTY, review_reason
 from import_checks import import_rule, DRAWERS, check_import, instant, period_index
 import index_checks
 import static_checks
 from refresh_dates import check_url, fetch_metadata, refresh
 
 CATALOGUE_URL = 'https://coolcode.ca/assets/tool-catalog.json'
+
+
+def spectrum_disagreement(responses):
+    """Monthly releases can overlap. Compare only matching source editions."""
+    if ATLAS not in responses or AUTHORIZATIONS not in responses:
+        return []
+    try:
+        for kind in sorted(SPECTRUM_KINDS - {'terrestrial'}):
+            atlas = responses[ATLAS]['imports'][kind]
+            explorer = responses[AUTHORIZATIONS]['sources'][kind]['report']
+            if atlas['extractDate'] == explorer['extractDate'] and any(
+                    atlas[k] != explorer[k] for k in ('csvSha256', 'sourceRows', 'mappedRows',
+                    'recoveredRows', 'excludedByReason', 'regions', 'withTx', 'receiveOnly', 'withoutFrequency')):
+                return ['Check conflicting ISED reports for the same edition · ' + kind]
+    except (TypeError, KeyError, IndexError):
+        pass  # Each file is independently checked for missing or invalid fields.
+    return []
 
 
 def identity(tool_id, probe):
@@ -177,6 +194,7 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(load_companion, sorted(related - responses.keys())))
 
+    spectrum_issues = spectrum_disagreement(responses)
     rows, cleared, observed_keys = [], [], set()
     for tool in tools:
         slug = tool['id']
@@ -210,6 +228,8 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
             if url in responses and url not in evidence:
                 evidence[url] = check_import(slug, url, responses[url])
             issues.extend(evidence.get(url, []))
+            if url in (EXPLORER, ATLAS):
+                issues.extend(spectrum_issues)
             history = candidate = None
             sealed = False
             if slug == 'datadrawer' and url == 'https://coolcode.ca/' + DRAWERS:

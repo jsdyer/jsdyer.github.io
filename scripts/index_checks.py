@@ -5,7 +5,8 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from import_checks import count, digest, unique
+from import_checks import count, digest, unique, REGIONS
+from data_integrity import SPECTRUM_KINDS, source_totals
 from community_imports import COMPANIONS as COMMUNITY
 from linked_imports import COMPANIONS as LINKED
 from extension_imports import COMPANIONS as EXTENSION
@@ -113,6 +114,39 @@ def expenses(status, index):
     return sorted(keys)
 
 
+def authorizations(status, doc):
+    edges = doc['edges']
+    if (len(edges) != count(status['count']) or not edges
+            or set(doc['sources']) != SPECTRUM_KINDS - {'terrestrial'}):
+        return False
+    last = 0
+    for low, high in edges:
+        if low != last or not low < high:
+            return False
+        last = high
+    for kind, source in doc['sources'].items():
+        info = source['report']
+        source_totals(info)
+        if set(info['regions']) != REGIONS or len(source['bands']) != len(edges):
+            return False
+        totals = dict.fromkeys(REGIONS, 0)
+        for band in source['bands']:
+            for province, (rows, sites) in band.items():
+                if not 0 < count(sites) <= count(rows):
+                    return False
+                totals[province] += rows
+        if (sum(totals.values()) != info['withTx']
+                or any(n > info['regions'][p] for p, n in totals.items())):
+            return False
+        # Catch the original coverage gap even when nationwide totals balance.
+        if kind == 'broadcast':
+            for frequency in (600, 100000):  # kHz
+                if not any(band for (low, high), band in zip(edges, source['bands'])
+                           if low <= frequency < high):
+                    return False
+    return True
+
+
 CHECKS = {
     'licencestreets': ('licence source order, street file IDs, annual counts and total rows', licences),
     'harvestcompare': ('source-specific crop IDs, reporting years, place limits and record totals', harvest),
@@ -136,6 +170,9 @@ def rule(slug, url):
     prefix = 'https://coolcode.ca/'
     if not url.startswith(prefix+slug+'/'):
         return None
+    if slug == 'spectrum-explorer' and url == prefix + slug + '/data/status.json':
+        return (prefix + slug + '/data/authorizations.json',
+                'ISED transmitter counts by band, including AM and FM coverage', authorizations)
     if slug in CHECKS and url == prefix+slug+'/data/status.json':
         return (prefix+slug+'/data/index.json', *CHECKS[slug])
     return PAIRS.get(url[len(prefix):])

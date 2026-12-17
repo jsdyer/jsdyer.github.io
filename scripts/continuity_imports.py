@@ -210,8 +210,22 @@ def recalls(d):
 
 def us_notices(d):
     from import_checks import instant, count
-    return (d['exports'].keys()=={'Recall','Warning'} and count(d['notices'])>0
-            and max(map(date.fromisoformat,d['exports'].values()))==date.fromisoformat(d['latest'])<=instant(d['checked']).date())
+    if d['exports'].keys() != {'Recall', 'Warning'} or d['sources'].keys() != d['exports'].keys():
+        return False
+    dates, rows = [], 0
+    for kind, stamp in d['exports'].items():
+        exported = date.fromisoformat(stamp)
+        source = d['sources'][kind]
+        extra = count(source['added'])
+        latest = source['latestAdded']
+        if not count(source['exported']) or (extra == 0) != (latest is None):
+            return False
+        if extra and date.fromisoformat(latest) <= exported:
+            return False
+        dates.append(date.fromisoformat(latest) if extra else exported)
+        rows += source['exported'] + extra
+    return (rows == count(d['notices']) and max(dates) == date.fromisoformat(d['latest'])
+            <= instant(d['checked']).date())
 
 
 def water(d):
@@ -288,7 +302,7 @@ CHECKS = {
     'weatherarchive/climate/layers.json': ('continuous monthly climate layers', layers),
     'recallradar/car-seats/notices.json': ('seat notices, manufacturing periods and distinct model numbers', seats),
     'recallradar/data-status.json': ('vehicle recall matches, export totals and source edition', recalls),
-    'recallradar/us/data/status.json': ('US recall and warning exports against latest notice date', us_notices),
+    'recallradar/us/data/status.json': ('US recall and warning exports, added headlines and latest notice date', us_notices),
     'waternotice/data/isc.json': ('water system advisory IDs, long-term dates and lifting status', water),
     'waternotice/data/quebec.json': ('Québec water reporting regions, editions and local counts', regions),
     'lmiatrail/data/compliance.json': ('employer decision dates and retained compliance rows', compliance),
