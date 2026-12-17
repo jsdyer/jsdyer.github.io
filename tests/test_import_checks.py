@@ -17,7 +17,7 @@ class ImportChecks(unittest.TestCase):
             with self.subTest(key=key):
                 for value in (None, {}, 'token', []):
                     self.assertTrue(inspect(key, value)[0].startswith('Check '))
-        self.assertEqual(inspect('carecompass/data/ontario-phone-status.json', {}), [])
+        self.assertEqual(inspect('carecompass/data/unrelated.json', {}), [])
         self.assertEqual(check_import('other', '/carecompass/data/status.json', {}), [])
 
     def test_document_errors_are_counted_without_copying_the_message(self):
@@ -48,15 +48,118 @@ class ImportChecks(unittest.TestCase):
         regions['XX'] = regions.pop('BC')
         self.assertTrue(inspect(route, tx))
 
-    def test_retained_and_duplicate_source_ids(self):
+    def test_child_care_retained_sources_and_review_dates(self):
         key = 'carecompass/data/status.json'
-        src = [dict(id='nb', record_count=5, check_status='verified'),
-               dict(id='bc', record_count=5, check_status='retained')]
-        doc = dict(sources=src, retained_sources=['bc'], record_count=10)
-        self.assertFalse(inspect(key, doc))
-        self.assertTrue(inspect(key, dict(doc, retained_sources=[])))
-        src[0]['id'] = 'bc'
-        self.assertTrue(inspect(key, doc))
+        oldest = '2026-10-19T13:00:00Z'
+        retained = '2026-11-02T22:00:00-07:00'
+        latest = '2026-12-06T10:00:00Z'
+        rows = [dict(id=region.lower(), checked_at=latest, record_count=10, check_status='verified')
+                for region in sorted(REGIONS - {'MB', 'PE'})]
+        rows += [dict(id='mb', checked_at=retained, record_count=5, check_status='retained'),
+                 dict(id='pe', checked_at=oldest, record_count=5, check_status='reviewed')]
+        d = dict(sources=rows, record_count=120, retained_sources=['mb'], checked_at=oldest,
+                 reviewed_sources={'pe': oldest}, automated_checked_at='2026-11-03T05:00:00Z')
+        self.assertFalse(inspect(key, d))
+        for change in (dict(retained_sources=[]), dict(checked_at=latest), dict(automated_checked_at=oldest),
+                       dict(reviewed_sources={}), dict(record_count=121), dict(sources=rows[1:], record_count=110),
+                       dict(sources=[rows[1], *rows[1:]])):
+            self.assertTrue(inspect(key, dict(d, **change)))
+
+    def test_ontario_phone_check_is_separate_from_main_inventory(self):
+        key = 'carecompass/data/ontario-phone-status.json'
+        d = dict(phone_checked_at='2026-12-06T10:00:00Z', phone_failed_at=None, phone_matches=10)
+        self.assertFalse(inspect(key, d))
+        self.assertTrue(inspect(key, dict(d, phone_failed_at='2026-12-16T10:00:00Z')))
+        self.assertTrue(inspect(key, dict(d, phone_matches=False)))
+
+    def test_sparse_product_editions_and_year_alignment(self):
+        key = 'importtrail/data/status.json'
+        d = dict(trade_years=[2018, 2024], latest_year=2024, checked_at='2026-12-01T00:00:00Z',
+                 product_count=12, product_year_count=19)
+        self.assertFalse(inspect(key, d))
+        d['products_by_year'] = {'2018': 8, '2024': 11}
+        self.assertFalse(inspect(key, d))
+        for change in (dict(trade_years=[2024, 2024]), dict(trade_years=[2024, 2018]),
+                       dict(latest_year=2018), dict(product_year_count=11), dict(product_year_count=25),
+                       dict(products_by_year={'2019': 8, '2024': 11}), dict(products_by_year={'2018': 6, '2024': 13}),
+                       dict(products_by_year=None)):
+            self.assertTrue(inspect(key, dict(d, **change)))
+
+        d['list_counts'] = {year: dict(codes=13, labels=9, national=21, origins=36) for year in ('2018', '2024')}
+        self.assertFalse(inspect(key, d))
+        d['list_counts']['2024']['codes'] = 10
+        self.assertTrue(inspect(key, d))
+
+    def test_business_profiles_need_canada_and_balance_regional_totals(self):
+        key = 'businessbench/data/status.json'
+        d = dict(year=2024, checked_at='2026-12-03T11:00:01+00:00', industry_count=5, regional_cohorts=8)
+        self.assertFalse(inspect(key, d))
+        self.assertTrue(inspect(key, dict(d, year=2027)))
+        self.assertTrue(inspect(key, dict(d, regional_cohorts=4)))
+        self.assertFalse(inspect(key, dict(d, cohorts_by_area={'00': 5, '10': 3})))
+        for areas in ({'00': 3, '10': 5}, {'00': 5, 'AB': 3}, {'00': 5, '10': 2}, {'00': 5, '10': None}):
+            self.assertTrue(inspect(key, dict(d, cohorts_by_area=areas)))
+
+    def test_ircc_issued_before_observation_and_different_program_dates(self):
+        key = 'processinghistory/data/index.json'
+        programs = {'visitor-outside-canada': 'Visit', 'study': 'Study', 'work': 'Work', 'supervisa': 'Super'}
+        d = dict(programs=programs, seriesCount=20, captureCount=3, latestHash='b'*64,
+                 latestSourceDate='2026-12-03', latestObservedAt='2026-12-04T11:30:00Z',
+                 checkedAt='2026-12-16T10:00:00Z')
+        self.assertFalse(inspect(key, d))
+        stats = {k: dict(issued='2026-12-03', rows=5, numbered=3, unavailable=2) for k in programs}
+        stats['work']['issued'] = '2026-11-24'
+        d['programStats'] = stats
+        self.assertFalse(inspect(key, d))
+        for change in (dict(checkedAt='2026-12-02T20:00:00Z'), dict(latestSourceDate='2026-12-06'),
+                       dict(seriesCount=21), dict(latestHash='abc'), dict(programStats={'work': stats['work']})):
+            self.assertTrue(inspect(key, dict(d, **change)))
+        stats['work']['unavailable'] = 1
+        self.assertTrue(inspect(key, d))
+
+    def test_drawer_history_can_be_sparse_or_include_future_predictions(self):
+        key = 'datadrawer/data/status.json'
+        now = '2026-11-11T00:00:00Z'
+        row = dict(id='moons', periods=4, rows=8, first='1900-02', last='2050-01',
+                   checked=now, attempted=now, errors=[])
+        d = dict(drawers={'moons': row}, attempted=now, checked_at=now, errors=[])
+        self.assertFalse(inspect(key, d))
+        for change in (dict(first='2050-01'), dict(first='2024-17'), dict(first='2049-12'),
+                       dict(rows=3), dict(periods=True), dict(id='other'), dict(checked=None),
+                       dict(complete_history=True, minimum_periods=10), dict(errors=['unreported failure'])):
+            self.assertTrue(inspect(key, dict(d, drawers={'moons': dict(row, **change)})))
+        row['errors'] = ['sensitive text']
+        d['errors'] = ['moons · sensitive text']
+        self.assertEqual(inspect(key, d), ['Data Drawer collection errors · 1'])
+
+    def test_price_atlas_late_entry_missing_values_and_suppressed_vectors(self):
+        key = 'priceatlas/snapshot.json'
+        months = ['2025-12', '2026-01', '2026-02']
+        codes = sorted(REGIONS | {'CA'})
+        vectors = {code: f'v{i}' for i, code in enumerate(codes) if code != 'NU'}
+        regions = {code: [None, 1.25, 1.75] for code in codes}
+        regions['NT'] = [None] * 3  # Vector exists but every observation is suppressed.
+        regions['NU'] = [None] * 3  # No vector for this region.
+        row = dict(id=vectors['CA'], name='Eggs', vectors=vectors, regions=regions)
+        coverage = {k: dict(products=1, first='2026-01', last='2026-02', status='published') for k in codes}
+        for code in ['NT', 'NU']:
+            coverage[code] = dict(products=0, first=None, last=None, status='unavailable')
+        d = dict(months=months, groups={k: k for k in codes}, coverage=coverage, products=[row])
+        self.assertFalse(inspect(key, d))
+        stats = dict(csvSha256='a'*64, sourceRows=27, observedRows=24, unavailableRows=3,
+                     seriesCount=13, latestMonth='2026-02')
+        d['integrity'] = stats
+        self.assertFalse(inspect(key, d))
+        for change in (dict(observedRows=23), dict(unavailableRows=2), dict(latestMonth='2026-01'),
+                       dict(seriesCount=14), dict(csvSha256='bad'), dict(sourceRows=24, unavailableRows=0)):
+            self.assertTrue(inspect(key, dict(d, integrity=dict(stats, **change))))
+        self.assertTrue(inspect(key, dict(d, months=['2025-12', '2025-12', '2026-02'])))
+        for change in (dict(id='v9999'), dict(vectors=dict(vectors, BC=vectors['CA'])),
+                       dict(regions=dict(regions, AB=[None, 1.25])), dict(regions=dict(regions, AB=[True]*3)),
+                       dict(regions=dict(regions, NU=[1, 2, 3])), dict(regions=dict(regions, AB=[float('nan')]*3))):
+            self.assertTrue(inspect(key, dict(d, products=[dict(row, **change)])))
+        coverage['BC']['first'] = '2025-12'
+        self.assertTrue(inspect(key, d))
 
     def test_contributions_cannot_move_across_versions(self):
         key = 'donationradar/data/current.json'

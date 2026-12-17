@@ -1,8 +1,9 @@
 """Reconcile selected published snapshots in memory. Never fetch a second file."""
 from collections import Counter
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 import hashlib
 import json
+import math
 import re
 from urllib.parse import urlsplit
 
@@ -189,10 +190,215 @@ def border(d):
     return hashlib.sha256(payload.encode()).hexdigest() == d['records_sha256']
 
 
+def instant(value):
+    stamp = datetime.fromisoformat(value.replace('Z', '+00:00'))
+    if stamp.tzinfo is None:
+        raise ValueError('missing timezone')
+    return stamp.astimezone(timezone.utc)
+
+
+def care(d):
+    if not retained_sources(d, 'record_count'):
+        return False
+    checked = {}
+    for row in d['sources']:
+        if row['check_status'] not in ('reviewed', 'retained', 'verified') or not row['record_count']:
+            return False
+        checked[row['id']] = instant(row['checked_at'])
+    if not {code.lower() for code in REGIONS} <= set(checked):
+        return False
+    # The batch starts before some provincial requests finish. The true
+    # collection-wide check date is the oldest included check, even on retry.
+    reviews = d['reviewed_sources']
+    if (set(reviews) != {r['id'] for r in d['sources'] if r['check_status'] == 'reviewed'}
+            or any(instant(when) != checked[key] for key, when in reviews.items())):
+        return False
+    automatic = [when for key, when in checked.items() if key not in reviews]
+    return (instant(d['checked_at']) == min(checked.values())
+            and instant(d['automated_checked_at']) == min(automatic))
+
+
+def ontario_phones(d):
+    instant(d['phone_checked_at'])
+    return count(d['phone_matches']) > 0 and d['phone_failed_at'] is None
+
+
+def import_trail(d):
+    years = d['trade_years']
+    checked_year = instant(d['checked_at']).year
+    profiles, pairs = count(d['product_count']), count(d['product_year_count'])
+    if (not years or any(not 1000 <= count(y) <= checked_year for y in years)
+            or sorted(set(years)) != years or years[-1] != count(d['latest_year'])
+            or not 0 < profiles <= pairs <= len(years) * profiles):
+        return False
+    # A code may exist in only one release. Do not require a dense panel.
+    if 'products_by_year' in d:
+        totals = d['products_by_year']
+        if (set(totals) != {str(y) for y in years} or sum(map(count, totals.values())) != pairs
+                or max(totals.values()) > profiles):
+            return False
+    if 'list_counts' in d:
+        # Raw importer code counts include unpublished profiles. Labels can
+        # be missing and one importer can be listed under several origins.
+        if set(d['list_counts']) != {str(y) for y in years}:
+            return False
+        for year, row in d['list_counts'].items():
+            if (count(row['labels']) > count(row['codes']) or d['products_by_year'][year] > row['codes']
+                    or not count(row['national']) or not count(row['origins'])):
+                return False
+    return True
+
+
+def business_bench(d):
+    profiles, cohorts = count(d['industry_count']), count(d['regional_cohorts'])
+    if not 1000 <= count(d['year']) <= instant(d['checked_at']).year or not 0 < profiles <= cohorts:
+        return False
+    # Earlier summaries only expose the two headline figures. The regional
+    # count includes Canada once per industry, plus published subgroups.
+    if 'cohorts_by_area' in d:
+        areas = d['cohorts_by_area']
+        return (areas['00'] == profiles and all(re.fullmatch('[0-9]{2}', k) for k in areas)
+                and sum(map(count, areas.values())) == cohorts and max(areas.values()) <= profiles)
+    # Seventeen ISED area codes were possible in the older summaries.
+    return cohorts <= profiles * 17
+
+
+def processing_history(d):
+    programs = d['programs']
+    observed = instant(d['latestObservedAt'])
+    issued = date.fromisoformat(d['latestSourceDate'])
+    if (not isinstance(programs, dict) or not {'visitor-outside-canada', 'supervisa', 'study', 'work'} <= set(programs)
+            or not digest(d['latestHash']) or not count(d['captureCount']) or not count(d['seriesCount'])
+            or issued > observed.date() or observed > instant(d['checkedAt'])):
+        return False
+    if 'programStats' not in d:
+        return True
+    stats = d['programStats']
+    if (set(stats) != set(programs) or stats['visitor-outside-canada']['issued'] != d['latestSourceDate']):
+        return False
+    # Permit programs can be issued on different days. Unavailable estimates
+    # are still present in the feed, unlike absent country/program pairs.
+    for row in stats.values():
+        if (date.fromisoformat(row['issued']) > observed.date() or not count(row['rows'])
+                or count(row['numbered']) + count(row['unavailable']) != row['rows']):
+            return False
+    return sum(row['rows'] for row in stats.values()) == d['seriesCount']
+
+
+def month_index(label):
+    first = date.fromisoformat(label + '-01')
+    if first.isoformat()[:7] != label:
+        raise ValueError('invalid month')
+    return first.year * 12 + first.month
+
+
+def period_index(label):
+    if len(label) == 7:
+        return month_index(label)
+    if len(label) == 10:
+        return date.fromisoformat(label).toordinal()
+    return instant(label).timestamp()
+
+
+def drawers(d):
+    attempted = instant(d['attempted'])
+    if not d['drawers'] or not isinstance(d['errors'], list):
+        return False
+    errors = 0
+    for key, row in d['drawers'].items():
+        if not key or key != row['id'] or not isinstance(row['errors'], list):
+            return False
+        errors += len(row['errors'])
+        when = instant(row['attempted'])
+        if (when > attempted or (not row['errors'] and not row['checked'])
+                or (row['checked'] is not None and instant(row['checked']) > when)):
+            return False
+        # Drawers can have gaps, different cadences, and future predictions.
+        # Compare like precisions and require at least one row per saved period.
+        first, last = row['first'], row['last']
+        periods = count(row['periods'])
+        if (not 0 < periods <= count(row['rows']) or len(first) != len(last)
+                or (first == last) != (periods == 1)
+                or period_index(last) - period_index(first) + 1 < periods):
+            return False
+        if row.get('complete_history') and periods < count(row['minimum_periods']):
+            return False
+    return errors == len(d['errors']) and (bool(errors) or instant(d['checked_at']) == attempted)
+
+
+def price_atlas(d):
+    months, products, coverage = d['months'], d['products'], d['coverage']
+    areas = set(d['groups'])
+    if (not isinstance(months, list) or not months or not products or set(coverage) != areas
+            or not (REGIONS | {'CA'}) <= areas):
+        return False
+    start = month_index(months[0])
+    if any(month_index(m) != start + i for i, m in enumerate(months)):
+        return False
+    unique(p['name'] for p in products)
+    vectors = unique(v for p in products for v in p['vectors'].values())
+    if not all(re.fullmatch(r'v[0-9]+', v) for v in vectors):
+        return False
+    # Recompute the published span and product count from numeric values.
+    # Late entry, full suppression and unavailable regions all use nulls.
+    first, last, totals = {}, {}, Counter()
+    observed = 0
+    # A vector needs at least one row. After its first numeric value the
+    # source supplies an entry every month, including any suppressions.
+    minimum_rows = len(vectors)
+    for row in products:
+        before = observed
+        if (row['id'] != row['vectors']['CA'] or set(row['regions']) != areas
+                or not set(row['vectors']) <= areas):
+            return False
+        for code, prices in row['regions'].items():
+            if not isinstance(prices, list) or len(prices) != len(months):
+                return False
+            seen = False
+            for i, price in enumerate(prices):
+                if price is None:
+                    continue
+                if type(price) not in (int, float) or not math.isfinite(price) or price <= 0:
+                    return False
+                if not seen:
+                    if code not in row['vectors']:
+                        return False
+                    minimum_rows += len(months) - i - 1
+                    totals[code] += 1
+                    first[code] = min(first.get(code, i), i)
+                    seen = True
+                observed += 1
+                last[code] = max(last.get(code, i), i)
+        if observed == before:
+            return False
+    for code, meta in coverage.items():
+        if (count(meta['products']) != totals[code]
+                or meta['status'] != ('published' if totals[code] else 'unavailable')
+                or meta['first'] != (months[first[code]] if totals[code] else None)
+                or meta['last'] != (months[last[code]] if totals[code] else None)):
+            return False
+    # Padded nulls before a vector starts and areas with no vector are not
+    # source rows. Only the importer can count explicitly unavailable rows.
+    if 'integrity' in d:
+        stats = d['integrity']
+        return (digest(stats['csvSha256']) and stats['latestMonth'] == months[-1]
+                and count(stats['seriesCount']) == len(vectors)
+                and count(stats['observedRows']) == observed
+                and count(stats['sourceRows']) == observed + count(stats['unavailableRows'])
+                and minimum_rows <= stats['sourceRows'] <= len(months) * len(vectors))
+    return True
+
+
 # Key by exact probe path. Other collections in the same tool often have
 # entirely different units, particularly records versus distinct identifiers.
 DOCUMENTS = 'documenttrail/data/status.json'
+DRAWERS = 'datadrawer/data/status.json'
 CHECKS = {
+    DRAWERS: ('collection IDs, check dates and saved periods', drawers),
+    'priceatlas/snapshot.json': ('price vectors, monthly observations and geographic coverage', price_atlas),
+    'importtrail/data/status.json': ('trade years and product counts', import_trail),
+    'processinghistory/data/index.json': ('processing time releases and program counts', processing_history),
+    'businessbench/data/status.json': ('industry profiles and regional counts', business_bench),
     'contractpatterns/data/history.json': ('contract capture identities and disclosure changes', contracts),
     'canopycensus/data/index.json': ('tree inventory cities, dates and totals', canopy),
     'borderpulse/data/current.json': ('crossing identities, wait ranges and report fingerprint', border),
@@ -202,8 +408,9 @@ CHECKS = {
     'spectrum-explorer/data/status.json': ('transmitter regions and band fingerprint', spectrum),
     'spectrumatlas/manifest.json': ('map file regions, source dates and fingerprints', atlas),
     'datasetexplorer/data/manifest.json': ('catalogue file sequence and ID fingerprint', catalogue),
-    'carecompass/data/status.json': ('child care source totals and retained provinces',
-                                     lambda d: retained_sources(d, 'record_count')),
+    'carecompass/data/ontario-phone-status.json': ('Ontario child care phone lookup and last successful check',
+                                                    ontario_phones),
+    'carecompass/data/status.json': ('child care regions, source dates and retained counts', care),
     'waitatlas/data/status.json': ('wait time source totals and retained captures',
                                    lambda d: retained_sources(d, 'rows')),
     'carehomeatlas/data/status.json': ('care home source identifiers and counts', facilities),
@@ -243,6 +450,8 @@ def check_import(tool_id, url, document):
     label, check = CHECKS[path]
     try:
         if check(document):
+            if path == DRAWERS and document['errors']:
+                return [f"Data Drawer collection errors · {len(document['errors'])}"]
             if path == DOCUMENTS and document['errors']:
                 errors = document['errors']
                 blocked = sum(isinstance(e, str) and e.endswith('HTTP Error 403: Forbidden') for e in errors)

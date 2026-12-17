@@ -88,6 +88,11 @@ class Connections(unittest.TestCase):
         self.assertIn('/arttimeline/#colour=487189', section)
         self.assertIn('/meetbytime/?stop=8640&amp;b=1074', section)
         self.assertIn('standard=1714', section)
+        self.assertIn('/dutycheck/?q=090111', section)
+        self.assertIn('industry=7225&amp;a=5915004&amp;b=5915022', section)
+        self.assertIn('/importtrail/records/hs-040900/2023/', section)
+        self.assertIn('product=v1353834290&amp;areas=CA%2CBC%2CON%2CNS', section)
+        self.assertIn('id=processed&amp;from=2023-03&amp;to=2025-03', section)
         for row in rows:
             self.assertIn('id="pass-' + row['id'] + '"', section)
         with tempfile.TemporaryDirectory() as tmp:

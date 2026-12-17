@@ -26,6 +26,21 @@ A configured count that disappears, becomes negative or changes type makes that 
 
 An earlier date at the same precision, a positive count falling to zero, or a loss of at least 20% from at least ten records prompts review. Routine swings in buses on the road and current outages are excluded from the percentage rule. An empty bus feed still prompts review. Zero active outages can be normal. These thresholds are for triage. Small losses and same-size substitutions can escape a count check. The journal observes released metadata and cannot stop or undo a separate tool's publication. Check **Tool outcomes** for failed collectors or sources retained at different dates.
 
+### Six examples of source checks
+
+The hourly monitor reads published files. Keep these checks separate from the more detailed comparisons inside each tool.
+
+| Tool | What Admin can detect | Where to investigate |
+| --- | --- | --- |
+| Data Drawer | Invalid collection periods, record totals and inconsistent refresh dates | Check the individual collection and the chart file against the index. |
+| Care Compass | Inconsistent regional totals, retained source dates or Ontario phone status | Check the affected province and the date on each vacancy report. A successful fetch cannot confirm space today. |
+| Business Bench | Disagreement between the Canada industry count and the regional breakdown | Compare matching NAICS and area codes across ISED files. |
+| Import Trail | Missing trade years or product totals that disagree with the year lists | Reconcile each workbook separately. A firm may be listed in several countries. |
+| IRCC Processing Time History | Program totals that disagree with published durations plus unavailable responses | Check country and program together. Preserve an explicit unavailable response separately from a missing row. |
+| Canadian Grocery Price Comparison | Repeated vectors, inconsistent months or observations that disagree with geographic coverage | Compare each product, area, vector and month in the Statistics Canada table, including withheld observations. |
+
+Earlier summaries without regional or program breakdowns receive the checks supported by their fields.
+
 ## Investigating a flag
 
 1. Open the run and find the source, edition and times of the two observations. Compare the same publication period and geography. Check rolling windows, data retention and scope changes before attributing an error.

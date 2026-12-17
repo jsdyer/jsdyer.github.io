@@ -294,7 +294,7 @@
     "question": "Which schools and child care centres serve the same town?",
     "from": "/schoolcompass/?province=BC&community=Fort+Langley",
     "to": "/carecompass/?province=BC&community=Fort+Langley",
-    "action": "Follow a community name from one directory to the other. Only the town and province travel. Check individual listings for catchments, ages and availability.",
+    "action": "Follow a community name in either direction. Only the town and province travel. In Care Compass, choose an age and check the report date before calling about space.",
     "example": "Find child care in Fort Langley",
     "topics": "family schools daycare childcare child care"
   },
@@ -417,5 +417,55 @@
     "action": "Take the Nova Scotia band containing 3,550 MHz to a map within 25 km of Halifax. Pick a licensed transmitter and follow its exact frequency back to the allocation table. A licence doesn’t confirm it’s on the air.",
     "example": "Map licensed transmitters near Halifax",
     "topics": "spectrum radio licence frequency transmitter Nova Scotia Halifax ISED"
+  },
+  {
+    "id": "egg-prices",
+    "label": "A grocery item",
+    "question": "What did a dozen eggs cost then, and what do they cost now?",
+    "from": "/datadrawer/?card=eggs-price",
+    "to": "/priceatlas/?product=v1353834290&areas=CA%2CBC%2CON%2CNS#explore",
+    "action": "Pin a historical price and pick another date on the chart. Choose Compare recent Canadian prices to see the same package size across provinces. The two sources use different methods, so compare dates within each series.",
+    "example": "Compare a dozen eggs",
+    "topics": "food groceries inflation provincial prices history"
+  },
+  {
+    "id": "restaurant-counts",
+    "label": "An industry and province",
+    "question": "How many restaurant locations are there in Surrey and Vancouver?",
+    "from": "/businessbench/records/722511/?area=59#local-counts",
+    "to": "/mainstreetcensus/?edition=33101176&industry=7225&a=5915004&b=5915022#result",
+    "action": "Open the local comparison from B.C.’s full-service restaurant profile. It counts locations with employees in a broader group that includes limited-service restaurants. You can change the communities. Your sales and profit figures stay private.",
+    "example": "Compare the two cities",
+    "topics": "business local NAICS British Columbia food services restaurants"
+  },
+  {
+    "id": "coffee-tariff",
+    "label": "A six-digit product code",
+    "question": "Which tariff entry covers this imported coffee?",
+    "from": "/importtrail/records/hs-090111/?from=2023&to=2024&origin=Brazil#compare",
+    "to": "/dutycheck/?q=090111",
+    "action": "Compare the Brazil lists for 2023 and 2024. Follow Find HS 090111 to check the tariff description. Only the code travels. Confirm the product details and origin before using a rate.",
+    "example": "Look up green coffee",
+    "topics": "trade HS importer customs duties origin Brazil"
+  },
+  {
+    "id": "permit-months",
+    "label": "Two months",
+    "question": "How many study permit applications did IRCC process in the same month two years apart?",
+    "from": "/processinghistory/#permit-volume?a=2025&b=2023",
+    "to": "/datadrawer/?drawer=castudypermits&id=processed&from=2023-03&to=2025-03#explore",
+    "action": "Choose March in the study permit volume comparison and open both dates. These are monthly application counts. They cannot predict how many weeks an individual applicant will wait.",
+    "example": "Compare March 2023 and 2025",
+    "topics": "IRCC immigration processing times international students Canada"
+  },
+  {
+    "id": "honey-imports",
+    "label": "A product and trade year",
+    "question": "Who imported honey in a year you can see on the production chart?",
+    "from": "/datadrawer/?card=honey&at=2023-01",
+    "to": "/importtrail/records/hs-040900/2023/",
+    "action": "Select 2023 on the Canadian honey chart and follow the link to that year’s importer list. It names businesses. It does not tell you how much each imported or what share of Canadian demand they supplied.",
+    "example": "See the 2023 honey list",
+    "topics": "agriculture food bees HS code production trade Canada"
   }
 ]
