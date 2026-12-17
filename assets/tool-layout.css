@@ -70,3 +70,16 @@ small a:focus-visible { outline-color: #174724 }
 .question p { margin: 4px 0 8px }
 .question a { color: #115849; font-weight: 600 }
 .question :focus-visible { outline-color: #174724 }
+.next-tools {
+  max-width:1200px; margin:auto; padding:20px clamp(12px,3vw,32px) 0;
+}
+.next-tools>div:first-child {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px
+}
+.next-tools>div+div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap:12px }
+.next-tools>div+div a {
+  display:block; padding:13px 15px; border:1px solid #ffffff55; border-radius:9px; background:#ffffff09; text-decoration:none
+}
+.next-tools>div+div a:is(:hover,:focus-visible) { background:#ffffff16; border-color:currentColor }
+.next-tools a strong { color:var(--cc-accent,#c4ed89); display:block; margin-bottom:4px }
+.next-tools span { color:#f6f6eb; font-size:14px }

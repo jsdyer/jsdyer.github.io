@@ -1,0 +1,1014 @@
+{
+  "Plan a home server": [
+    "rack-recipes",
+    "composediff",
+    "selfhostfinder",
+    "switchboard",
+    "distropilot"
+  ],
+  "Keep local services running": [
+    "lanwatch",
+    "logbook",
+    "switchboard",
+    "statusledger",
+    "selfhostfinder"
+  ],
+  "Plan backups and check your files": [
+    "backupledger",
+    "tape-index",
+    "timefold",
+    "drivecohort",
+    "measurebench"
+  ],
+  "Keep a copy of a disappearing site": [
+    "waystation",
+    "ghostlinks",
+    "domain-biography",
+    "sessionharbour"
+  ],
+  "Trace the history of a website": [
+    "domain-biography",
+    "ghostlinks",
+    "webhistory",
+    "gc-domain-graveyard"
+  ],
+  "Compare domain costs and renewal dates": [
+    "registrarwatch",
+    "renewalboard",
+    "domainsales",
+    "domainalmanac"
+  ],
+  "Check a domain’s configuration": [
+    "dnslens",
+    "certtrail",
+    "renewalboard",
+    "headerautopsy"
+  ],
+  "Investigate email delivery and spam": [
+    "mailpath",
+    "dnslens",
+    "abusepulse",
+    "phishintel"
+  ],
+  "Understand your browser’s privacy": [
+    "browserreceipt",
+    "trackerxray",
+    "headerautopsy",
+    "ipsnapshot"
+  ],
+  "Look up a network and its provider": [
+    "ipsnapshot",
+    "asn-canada",
+    "ispreportcard",
+    "hosted-where"
+  ],
+  "Compare internet routing over time": [
+    "routearchaeologist",
+    "rpkiguard",
+    "asn-canada",
+    "backbonecompare"
+  ],
+  "See where Canadian traffic travels": [
+    "boomerang-meter",
+    "packet-detour",
+    "ix-ledger",
+    "atlas-canada",
+    "backbonecompare"
+  ],
+  "Compare exchange participation": [
+    "ix-ledger",
+    "asn-canada",
+    "backbonecompare"
+  ],
+  "See where your requests go": [
+    "colocheck",
+    "edge-map",
+    "anycastcompass",
+    "atlas-canada"
+  ],
+  "Investigate a service interruption": [
+    "outagescope",
+    "radarscope",
+    "statusledger",
+    "grid-dark",
+    "powerreturn"
+  ],
+  "Compare regional service coverage": [
+    "broadbandatlas",
+    "telecompulse",
+    "signalwalk",
+    "lastmilepercentile"
+  ],
+  "Compare home internet options": [
+    "ispreportcard",
+    "lastmilepercentile",
+    "internetbills",
+    "broadbandatlas",
+    "tariffxray"
+  ],
+  "Compare telecom rates and complaints": [
+    "tariffxray",
+    "ccts-ledger",
+    "crtcfile",
+    "internetbills",
+    "plancost"
+  ],
+  "Compare beyond the advertised monthly price": [
+    "plancost",
+    "internetbills",
+    "subscriptionaudit"
+  ],
+  "Understand filtering and privacy": [
+    "blockedorgone",
+    "onionpulse",
+    "shieldcheck",
+    "queryconfessional"
+  ],
+  "Learn how internet protocols work": [
+    "protocol-cabinet",
+    "packetpocket",
+    "rfctrail",
+    "packet-detour"
+  ],
+  "Inspect a service you run": [
+    "headerautopsy",
+    "trackerxray",
+    "logbook",
+    "fedifootprint"
+  ],
+  "Review software support dates and updates": [
+    "rackexpiry",
+    "distropilot",
+    "patchsignal",
+    "packagepulse"
+  ],
+  "Check your project dependencies": [
+    "dependencyxray",
+    "packagepulse",
+    "patchsignal",
+    "composediff"
+  ],
+  "Read the history behind a security bulletin": [
+    "exploitgraveyard",
+    "malwarelineage",
+    "patchsignal"
+  ],
+  "Check a suspicious message": [
+    "phishintel",
+    "maplephish",
+    "mailpath",
+    "scamtrace"
+  ],
+  "Check the status of a reported website": [
+    "takedown-watcher",
+    "abuse-kit",
+    "maplephish",
+    "scamtrace"
+  ],
+  "Understand fraud reports and safeguards": [
+    "fraudpulse",
+    "scamtrace",
+    "registrationcheck",
+    "pwncheck-kanon"
+  ],
+  "Compare communications and privacy complaints": [
+    "abusepulse",
+    "ccts-ledger",
+    "pipeda-findings",
+    "fraudpulse"
+  ],
+  "Check the company behind a service": [
+    "registrationcheck",
+    "corporateghosts",
+    "gamblingregulatorwatch",
+    "sanctionsledger"
+  ],
+  "Find the business behind a brand": [
+    "trademarktrail",
+    "corporateghosts",
+    "mergerdiary",
+    "fineprintledger"
+  ],
+  "Follow international ownership records": [
+    "offshorerecords",
+    "corporateghosts",
+    "sanctionsledger"
+  ],
+  "Review an internet notice": [
+    "noticeguide",
+    "torrentlens",
+    "ccts-ledger",
+    "pipeda-findings"
+  ],
+  "Choose a Linux distribution and check its image": [
+    "openseed",
+    "distropilot",
+    "torrentlens",
+    "tape-index"
+  ],
+  "Estimate file sizes and transfer times": [
+    "measurebench",
+    "slowweb",
+    "mimecabinet",
+    "torrentlens"
+  ],
+  "Work with code and structured data": [
+    "queryplan",
+    "apiarchaeology",
+    "datasetdiff",
+    "diagrambench"
+  ],
+  "Choose software for a personal project": [
+    "lostcode",
+    "packagepulse",
+    "selfhostfinder",
+    "apiarchaeology"
+  ],
+  "Look behind a public website": [
+    "govgrade",
+    "scanreceipt",
+    "accessreceipt",
+    "govtrackercensus"
+  ],
+  "Explore federal web publishing": [
+    "gc-subdomain-watch",
+    "gc-domain-graveyard",
+    "canadaanalytics",
+    "govgrade"
+  ],
+  "Compare hosting and public cloud use": [
+    "hosted-where",
+    "maplehosting",
+    "rangeledger",
+    "cloud-ledger"
+  ],
+  "Explore community networks": [
+    "freenet-echo",
+    "fedifootprint",
+    "webhistory",
+    "slowweb"
+  ],
+  "Research a federal information request": [
+    "atip",
+    "governmentmemory",
+    "atippopularity",
+    "atipmetrics",
+    "atipdecisions"
+  ],
+  "Follow a briefing from request to debate": [
+    "briefings",
+    "ministersays",
+    "hansardlines",
+    "committeereceipt",
+    "governmentmemory"
+  ],
+  "Trace a change in a public document": [
+    "documenttrail",
+    "datasetdiff",
+    "evidencelab",
+    "lawdelta"
+  ],
+  "Work privately with documents": [
+    "evidencelab",
+    "pdfsigning",
+    "translationdesk",
+    "wordweave"
+  ],
+  "Check an open dataset before comparing it": [
+    "datasetexplorer",
+    "govdatagaps",
+    "opendatagraveyard",
+    "datasetdiff"
+  ],
+  "Follow a statistical release back in time": [
+    "datadrawer",
+    "archive-shelf",
+    "releasereceipt",
+    "canadaboard"
+  ],
+  "Check government service delivery": [
+    "servicepromise",
+    "publicservicepulse",
+    "algorithmwatch",
+    "wrongdoings"
+  ],
+  "Compare public pay and employment": [
+    "paygrid",
+    "sunshineledger",
+    "publicservicepulse",
+    "wagewindow"
+  ],
+  "Trace a federal spending decision": [
+    "disclosureatlas",
+    "contractpatterns",
+    "expensereceipt",
+    "cloud-ledger"
+  ],
+  "Look for public contracts": [
+    "bidwindow",
+    "contractpatterns",
+    "cloud-ledger"
+  ],
+  "Explore grant recipients": [
+    "granttrail",
+    "charityflows",
+    "researchgrants",
+    "aidatlas"
+  ],
+  "Find research behind a project": [
+    "researchgrants",
+    "researchledger",
+    "labnextdoor",
+    "prizepaths"
+  ],
+  "Explore corporate and political ties": [
+    "lobbytrail",
+    "donationradar",
+    "corporateghosts",
+    "disclosureatlas"
+  ],
+  "Check a representative’s record": [
+    "civiclookup",
+    "voterecord",
+    "hansardlines",
+    "memberledger",
+    "ballothistory"
+  ],
+  "Trace a bill and the debate": [
+    "billclock",
+    "voterecord",
+    "hansardlines",
+    "oicdiary"
+  ],
+  "Follow a public consultation": [
+    "consultationwatch",
+    "petitionpulse",
+    "committeereceipt",
+    "crtcfile"
+  ],
+  "Compare elections and representation": [
+    "ballothistory",
+    "municipalballot",
+    "civiclookup",
+    "donationradar"
+  ],
+  "Check travel and office expenses": [
+    "memberledger",
+    "expensereceipt",
+    "disclosureatlas"
+  ],
+  "Trace a product from idea to registration": [
+    "patentattic",
+    "trademarktrail",
+    "gearautopsy",
+    "radioid"
+  ],
+  "Check a radio product and its frequency": [
+    "radioid",
+    "gearautopsy",
+    "spectrumatlas",
+    "spectrum-explorer"
+  ],
+  "Find a station on the dial": [
+    "spectrum-explorer",
+    "spectrumatlas",
+    "streamatlas",
+    "atlanticdial"
+  ],
+  "What aired and when": [
+    "atlanticdial",
+    "aircheckdiary",
+    "cancon-atlas",
+    "streamatlas"
+  ],
+  "Explore popular music across decades": [
+    "chartwatch",
+    "charttimemachine",
+    "cancon-atlas",
+    "canadian78s"
+  ],
+  "Trace a recording and its releases": [
+    "canadian78s",
+    "formatshift",
+    "cancon-atlas",
+    "charttimemachine"
+  ],
+  "Follow a set list back to the music": [
+    "setlistatlas",
+    "chordsteps",
+    "formatshift",
+    "chartwatch"
+  ],
+  "Follow new episodes and releases": [
+    "podcastroute",
+    "feedharbour",
+    "channelqueue",
+    "chartwatch"
+  ],
+  "Explore films and production locations": [
+    "screenradar",
+    "screenplaces",
+    "unreleased",
+    "mediaechoes"
+  ],
+  "Find public images for a project": [
+    "commonslens",
+    "arttimeline",
+    "photolab",
+    "diagrambench"
+  ],
+  "Explore objects in Canadian collections": [
+    "museumatlas",
+    "museumdrawer",
+    "signalrelics",
+    "townheritage"
+  ],
+  "Look for the story in an old newspaper": [
+    "headlinevault",
+    "oldnews-oddities",
+    "wordtimeline",
+    "ephemeraatlas"
+  ],
+  "Explore changes in language": [
+    "wordtimeline",
+    "wordweave",
+    "translationdesk",
+    "bookgraveyard"
+  ],
+  "Find an old book or digitized edition": [
+    "bookgraveyard",
+    "headlinevault",
+    "commonslens",
+    "archive-shelf"
+  ],
+  "Preserve or identify old media": [
+    "libraryworkbench",
+    "mediaechoes",
+    "mimecabinet",
+    "manualshelf"
+  ],
+  "Recover an old computer’s story": [
+    "retrocomputerstore",
+    "signalrelics",
+    "lostcode",
+    "slowweb"
+  ],
+  "Explore games and gaming history": [
+    "openingdiary",
+    "pinballyears",
+    "mediaechoes",
+    "retrocomputerstore"
+  ],
+  "Try a new skill": [
+    "chordsteps",
+    "openingdiary",
+    "sciencearcade",
+    "channelqueue"
+  ],
+  "Start a collection": [
+    "collectorcatalogue",
+    "mintmarks",
+    "stampshelf",
+    "pinballyears"
+  ],
+  "Trace an old Canadian letter": [
+    "stampshelf",
+    "postmarkplaces",
+    "ephemeraatlas",
+    "parcelbench"
+  ],
+  "Follow a name across generations": [
+    "namewaves",
+    "petnamewaves",
+    "streetnamesakes"
+  ],
+  "Explore Canadian stories on Wikipedia": [
+    "canadapulse",
+    "civicrevision",
+    "wikitrails"
+  ],
+  "Trace a historic place name": [
+    "namesforget",
+    "bcplacenames",
+    "forgottenplaces",
+    "postmarkplaces"
+  ],
+  "See how a street changed": [
+    "addresschronicle",
+    "mapeditions",
+    "streetnamesakes",
+    "shopfrontdiary",
+    "torontofireplates"
+  ],
+  "Explore a Canadian neighbourhood": [
+    "townheritage",
+    "wikitrails",
+    "publicartatlas",
+    "forgottenplaces"
+  ],
+  "Explore Halifax streets": [
+    "halifaxtimelens",
+    "streetworkdiary",
+    "dispatchledger",
+    "addresschronicle"
+  ],
+  "Explore Langley development": [
+    "langleychanges",
+    "langleytrades",
+    "schoolhouseledger",
+    "hiddenwater"
+  ],
+  "Find a local business by address": [
+    "shopfrontdiary",
+    "licencestreets",
+    "langleytrades",
+    "tradelicence"
+  ],
+  "Plan a day out": [
+    "eventradar",
+    "marketweekend",
+    "recreationatlas",
+    "publicartatlas"
+  ],
+  "Follow a cycling route": [
+    "trailglass",
+    "bikecounts",
+    "dockdiary",
+    "lastrefill"
+  ],
+  "Plan accessible stops along the way": [
+    "restroomreach",
+    "lastrefill",
+    "recreationatlas",
+    "elevatordiary"
+  ],
+  "Check conditions for a drive": [
+    "roadpulse",
+    "highwayframe",
+    "winterroadcalendar",
+    "warningreplay"
+  ],
+  "Compare road safety records": [
+    "collisionledger",
+    "crossingrecord",
+    "railcrossings",
+    "bridgeledger"
+  ],
+  "Look up a transport incident": [
+    "occurrenceatlas",
+    "strangeskies",
+    "railcrossings",
+    "shipwrecks"
+  ],
+  "Compare parking rates and fines": [
+    "parkingledger",
+    "metermath"
+  ],
+  "Compare bus timings in Metro Vancouver": [
+    "transitreceipt",
+    "translink",
+    "transferwindow",
+    "routemirror"
+  ],
+  "Plan a Halifax connection": [
+    "meetbytime",
+    "halifaxnext",
+    "transitreceipt",
+    "ferrycountss"
+  ],
+  "Compare ferry traffic": [
+    "ferrycountss",
+    "ferryrecord",
+    "seabusclock",
+    "harbournow"
+  ],
+  "Check a sailing or a port visit": [
+    "harbournow",
+    "portwindow",
+    "ferryrecord",
+    "tide-and-dark"
+  ],
+  "Check travel disruptions": [
+    "strikewatch",
+    "tripbrief",
+    "borderpulse"
+  ],
+  "Check potential delivery delays": [
+    "parcelbench",
+    "strikewatch",
+    "holidayclock"
+  ],
+  "Explore air travel and passenger complaints": [
+    "terminalpulse",
+    "sameflight",
+    "planehere",
+    "flightweather"
+  ],
+  "Compare an airport forecast with observations": [
+    "flightweather",
+    "forecastreceipt",
+    "weatherarchive",
+    "weatherwindow"
+  ],
+  "Follow a weather alert": [
+    "warningreplay",
+    "weatherwindow",
+    "stormtracks",
+    "disasterdiary"
+  ],
+  "Compare winters and usable ice": [
+    "rinkweather",
+    "snowcourses",
+    "weatherarchive",
+    "winterroadcalendar"
+  ],
+  "Track a historic disaster": [
+    "disasterdiary",
+    "stormtracks",
+    "quakeecho",
+    "firefootprints"
+  ],
+  "Compare interruptions across services": [
+    "grid-dark",
+    "powerreturn",
+    "gridpulse",
+    "outagescope"
+  ],
+  "Read a Canadian harbour’s conditions": [
+    "tidereceipt",
+    "buoybench",
+    "harbournow",
+    "iceweeks"
+  ],
+  "Plan a coastal photograph": [
+    "tide-and-dark",
+    "tidereceipt",
+    "lightkeeper",
+    "nightfinder"
+  ],
+  "Research a wreck or coastal hazard": [
+    "shipwrecks",
+    "spillledger",
+    "lightkeeper",
+    "occurrenceatlas"
+  ],
+  "Explore Canadian waterways": [
+    "watershedjourney",
+    "riverpulse",
+    "plumediary",
+    "lockprofile"
+  ],
+  "Explore changes along a waterway": [
+    "hiddenwater",
+    "lakeprofiles",
+    "welllayers",
+    "waterrights"
+  ],
+  "Check local water conditions": [
+    "waternotice",
+    "beachsheet",
+    "lakeprofiles",
+    "riverpulse"
+  ],
+  "Check marine conditions": [
+    "oceanobservatory",
+    "buoybench",
+    "iceweeks",
+    "plumediary"
+  ],
+  "Compare what lives along the coast": [
+    "marinenames",
+    "clamground",
+    "trawldeck",
+    "herringshore"
+  ],
+  "Follow a fish population": [
+    "salmonlines",
+    "herringshore",
+    "trawldeck",
+    "saraatlas"
+  ],
+  "Compare outdoor access and park history": [
+    "campcalendar",
+    "parkready",
+    "parkvisits",
+    "firefootprints"
+  ],
+  "Explore local species records": [
+    "mushroomcalendar",
+    "museumdrawer",
+    "saraatlas",
+    "plantatlas"
+  ],
+  "Follow the signs of spring": [
+    "springclock",
+    "plantatlas",
+    "canopycensus"
+  ],
+  "Explore bird observations": [
+    "hotspotledger",
+    "dawnchorus",
+    "saraatlas",
+    "museumdrawer"
+  ],
+  "Compare satellite views of Earth": [
+    "radarscenes",
+    "cityglow",
+    "plumediary",
+    "firefootprints"
+  ],
+  "Explore the ground beneath a place": [
+    "coalbelow",
+    "welllayers",
+    "fossilneighbours",
+    "cratershelf"
+  ],
+  "Check land use and environmental records": [
+    "contaminatedplaces",
+    "toxic-ground",
+    "federal-property-atlas",
+    "surplus-crown"
+  ],
+  "Follow a project through environmental review": [
+    "projectimpact",
+    "pollutantledger",
+    "enforcementledger",
+    "waterrights"
+  ],
+  "Explore air and radiation readings": [
+    "airpair",
+    "radonregions",
+    "backgrounddose",
+    "pollutantledger"
+  ],
+  "Explore Canadian skies and light conditions": [
+    "nightfinder",
+    "cityglow",
+    "auroratrace",
+    "skygeometry"
+  ],
+  "Find a satellite overhead": [
+    "satpasses",
+    "orbitalcensus",
+    "launchledger",
+    "nightfinder"
+  ],
+  "Explore a telescope observation": [
+    "skyarchive",
+    "planetpapers",
+    "platesolvelab",
+    "skygeometry"
+  ],
+  "Explore NASA observations": [
+    "nasa",
+    "missionmedia",
+    "skyarchive",
+    "otherworldnames"
+  ],
+  "Explore meteors, asteroids and impact sites": [
+    "fireballledger",
+    "flybyfiles",
+    "cratershelf"
+  ],
+  "Practice reading scientific observations": [
+    "sciencearcade",
+    "planetpapers",
+    "masspeaks",
+    "chirproom",
+    "burstboard"
+  ],
+  "Explore a solar eclipse": [
+    "eclipseatlas",
+    "skygeometry",
+    "nightfinder",
+    "nasa"
+  ],
+  "Compare time and direction outdoors": [
+    "magneticnorth",
+    "measuredhere",
+    "clockchanges",
+    "skygeometry"
+  ],
+  "Change the scene on a screen": [
+    "screensaver",
+    "missionmedia",
+    "photolab"
+  ],
+  "Explore household energy use": [
+    "heatbench",
+    "applianceplate",
+    "tariffbench",
+    "rebateroutes",
+    "sunledger"
+  ],
+  "Compare the grid with electricity costs": [
+    "gridpulse",
+    "gridreceipt",
+    "tariffbench",
+    "sunledger"
+  ],
+  "Estimate car ownership costs": [
+    "carbench",
+    "fuelwindow",
+    "chargegaps"
+  ],
+  "Check a vehicle and its recalls": [
+    "noticegarage",
+    "maplegarage",
+    "recallradar"
+  ],
+  "See what a product costs to bring into Canada": [
+    "dutycheck",
+    "importtrail",
+    "salestax",
+    "fxreceipt"
+  ],
+  "Compare Canadian trade flows": [
+    "importtrail",
+    "exportneighbours",
+    "pipepulse",
+    "prairiegrain"
+  ],
+  "Trace food from farm to shelf": [
+    "harvestcompare",
+    "prairiegrain",
+    "pantryprices",
+    "marketweekend"
+  ],
+  "Compare grocery prices over time": [
+    "priceatlas",
+    "yesterdaysgroceries",
+    "inflation-basket",
+    "pantryprices"
+  ],
+  "Compare package sizes and recipe costs": [
+    "basketmath",
+    "priceatlas",
+    "labelcompare",
+    "recipemath"
+  ],
+  "Check a food product": [
+    "maplelabel",
+    "labelcompare",
+    "foodlabledger",
+    "recallradar"
+  ],
+  "Check a local food business": [
+    "inspectiontrail",
+    "foodlicence",
+    "marketweekend"
+  ],
+  "Compare a meal out in Halifax": [
+    "donairafterdark",
+    "clamcounter",
+    "inspectiontrail",
+    "splittab"
+  ],
+  "Estimate household spending": [
+    "budgetmirror",
+    "subscriptionaudit",
+    "basketmath",
+    "inflation-basket"
+  ],
+  "Plan shared travel costs": [
+    "splittab",
+    "fxreceipt",
+    "salestax",
+    "tripbrief"
+  ],
+  "Follow interest rates and renewals": [
+    "bankrates",
+    "scorecard",
+    "renewalbench",
+    "housing-pulse"
+  ],
+  "Compare the cost of a move": [
+    "movebench",
+    "housing-pulse",
+    "rentaldesk",
+    "wagewindow"
+  ],
+  "Look up a rental building": [
+    "buildingreport",
+    "elevatordiary",
+    "rentaldesk"
+  ],
+  "Compare Canadian communities": [
+    "census-lens",
+    "fsaprofile",
+    "metroeconomy",
+    "mainstreetcensus"
+  ],
+  "Find services for a family": [
+    "carecompass",
+    "schoolcompass",
+    "recreationatlas",
+    "benefitcalendar"
+  ],
+  "Find support for essentials": [
+    "benefitcalendar",
+    "foodaccessatlas",
+    "eidesk",
+    "fsaprofile"
+  ],
+  "Compare job prospects": [
+    "vacancywindow",
+    "metroeconomy",
+    "wagewindow",
+    "lmiatrail"
+  ],
+  "Prepare to study in Canada": [
+    "tuitiontrail",
+    "processinghistory",
+    "movebench"
+  ],
+  "Plan an immigration application": [
+    "drawledger",
+    "processinghistory",
+    "presencedays",
+    "lmiatrail"
+  ],
+  "Work out dates and deadlines": [
+    "holidayclock",
+    "clockchanges",
+    "presencedays",
+    "benefitcalendar"
+  ],
+  "Research a business location": [
+    "mainstreetcensus",
+    "businessbench",
+    "businesssurvival",
+    "licencestreets"
+  ],
+  "Look into business support": [
+    "programshelf",
+    "granttrail",
+    "businessbench",
+    "bidwindow"
+  ],
+  "Explore markets and company finances": [
+    "filingdelta",
+    "marketshadows",
+    "mergerdiary",
+    "insolvencyatlas"
+  ],
+  "Identify a financial institution": [
+    "bankfamily",
+    "obsiledger",
+    "registrationcheck"
+  ],
+  "Compare savings and their purchasing power": [
+    "tfsaroom",
+    "bankrates",
+    "inflation-basket"
+  ],
+  "Compare federal benefits, cheques and service targets": [
+    "paperchequetrail",
+    "servicepromise",
+    "benefitcalendar"
+  ],
+  "Explore how payments work": [
+    "payments",
+    "registrationcheck",
+    "bankfamily",
+    "paperchequetrail"
+  ],
+  "Explore health services and hospital data": [
+    "doctorcompass",
+    "waitatlas",
+    "carehomeatlas",
+    "respiratoryseasons"
+  ],
+  "Check a health product": [
+    "dincompare",
+    "shortagediary",
+    "deviceledger",
+    "recallradar"
+  ],
+  "Check a contractor or worksite": [
+    "tradelicence",
+    "workplacesafety",
+    "enforcementledger"
+  ],
+  "Plan waste collection or recycling": [
+    "depotfinder",
+    "pickupday"
+  ],
+  "Look up a phone prefix and review scam reports": [
+    "prefixdiary",
+    "scamtrace",
+    "fraudpulse",
+    "abusepulse"
+  ],
+  "Compare a changing skyline": [
+    "sightlines",
+    "halifaxtimelens",
+    "townheritage",
+    "publicartatlas"
+  ],
+  "Explore reports of local incidents": [
+    "violationsheet",
+    "dispatchledger",
+    "collisionledger"
+  ]
+}

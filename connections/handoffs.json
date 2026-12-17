@@ -80,8 +80,8 @@
     "label": "A riding",
     "question": "How did the MP for this riding vote?",
     "from": "/civiclookup/#riding=12006",
-    "to": "/voterecord/#riding=Halifax&province=Nova+Scotia",
-    "action": "Open a federal district in Civic Lookup. Follow the riding name and province to House votes. On a representative card, you can also look up speeches by that MP.",
+    "to": "/voterecord/#district=12006&session=45-1",
+    "action": "Choose a 2025 federal district in Civic Lookup. Its district number finds recorded voters in House session 45-1. If several MPs represented the riding, choose whose votes to see.",
     "example": "Look up Halifax",
     "topics": "parliament elections voting"
   },
@@ -467,5 +467,187 @@
     "action": "Select 2023 on the Canadian honey chart and follow the link to that year’s importer list. It names businesses. It does not tell you how much each imported or what share of Canadian demand they supplied.",
     "example": "See the 2023 honey list",
     "topics": "agriculture food bees HS code production trade Canada"
+  },
+  {
+    "id": "heritage-point",
+    "label": "A historic site",
+    "question": "Which official names are closest to a historic site?",
+    "from": "/forgottenplaces/?place=7614",
+    "to": "/namesforget/#group=bc&near=49.168833,-122.573067&km=10",
+    "action": "Open a site with a Parks Canada map point. Choose Official names within 10 km to see names in the same province or territory, nearest first. For sites without coordinates, try the locality search instead.",
+    "example": "Explore names around Fort Langley"
+  },
+  {
+    "id": "nearby-bc-names",
+    "label": "A BC place name",
+    "question": "Which nearby names have changed status?",
+    "from": "/namesforget/#q=JAGOL&group=bc",
+    "to": "/bcplacenames/#near=49.166389,-122.584444&km=10",
+    "action": "Open the Fort Langley record and choose Look up nearby BC naming decisions. Review the point and radius, then select Explore names to query the provincial service. Check the status and decision dates of individual records.",
+    "example": "Look up nearby BC naming decisions"
+  },
+  {
+    "id": "historic-map-neighbours",
+    "label": "A provincial reference point",
+    "question": "Which historic sites are mapped near a BC place?",
+    "from": "/bcplacenames/#name=3589",
+    "to": "/forgottenplaces/?nearLat=49.166662&nearLon=-122.583674&nearKm=25#nearby",
+    "action": "Use the historic places link on a provincial record to search within 25 km of its published point. Only sites with mapped locations appear. Nearby records may describe different places.",
+    "example": "Find mapped sites near Fort Langley"
+  },
+  {
+    "id": "fridge-bills",
+    "label": "Two fridge labels",
+    "question": "What would each fridge add to the same electricity bill?",
+    "from": "/applianceplate/?region=sk#a=2359704&b=4005825",
+    "to": "/tariffbench/?region=sk#first=2359704&second=4005825",
+    "action": "Choose two models and your provider. Compare each one against the same household use in Tariff Bench. Only the public model IDs and provider region travel.",
+    "example": "Compare two 12.1 ft³ fridges in Saskatchewan"
+  },
+  {
+    "id": "fridge-match",
+    "label": "A fridge model",
+    "question": "Can you find a similar fridge that uses less power?",
+    "from": "/tariffbench/?region=ns#appliance=2359704",
+    "to": "/applianceplate/?region=ns#compare=2359704",
+    "action": "Choose a rated model and follow the similar-fridge link. Appliance Plate keeps that model and looks for the closest capacity within 10% with the same freezer layout.",
+    "example": "Find a match for a Fisher & Paykel fridge"
+  },
+  {
+    "id": "pump-rebates",
+    "label": "A heat-pump project",
+    "question": "Which heat-pump programs could help with installation costs?",
+    "from": "/heatbench/#next-steps",
+    "to": "/rebateroutes/?province=ON&project=heat-pump&tenure=",
+    "action": "Select a province or territory in Heat Bench. Rebate Routes opens heat-pump programs for that area. Check intake and eligibility with the provider. Bills and quotes stay in Heat Bench.",
+    "example": "Check Ontario heat-pump programs"
+  },
+  {
+    "id": "ballot-votes",
+    "label": "A 2025 federal district",
+    "question": "Which MPs appear in the voting record for this riding?",
+    "from": "/ballothistory/?group=Federal+2025&q=fed-2025-48002#rows",
+    "to": "/voterecord/#district=48002&session=45-1",
+    "action": "Open House votes from the Battle River—Crowfoot result. Two MPs appear in the session. Choose one to read their recorded decisions.",
+    "example": "Choose an MP",
+    "topics": "parliament elections voting riding"
+  },
+  {
+    "id": "riding-shift",
+    "label": "A riding on the 2025 map",
+    "question": "How did the vote change on the same boundaries?",
+    "from": "/civiclookup/#riding=12006",
+    "to": "/ballothistory/boundaries/?id=12006",
+    "action": "Open the comparison for Halifax. Compare estimated 2021 party votes on the new map with actual 2025 counts.",
+    "example": "Compare Halifax",
+    "topics": "parliament elections voting riding"
+  },
+  {
+    "id": "votes-riding",
+    "label": "An MP’s riding",
+    "question": "What was the winning margin in this MP’s riding?",
+    "from": "/voterecord/#mp=122428&session=45-1",
+    "to": "/civiclookup/#riding=12006",
+    "action": "Follow Candidates, turnout and census from Shannon Miedema’s roll calls. Open the candidate list for the April 2025 election in Halifax.",
+    "example": "See the Halifax result",
+    "topics": "parliament elections voting riding"
+  },
+  {
+    "id": "station-day",
+    "label": "A weather station and date",
+    "question": "How close was the forecast at Halifax Stanfield?",
+    "from": "/weatherarchive/?a=8202251&from=2026-12-06&through=2026-12-06&metric=MEAN_TEMPERATURE#results",
+    "to": "/forecastreceipt/?station=halifax&climate=8202251&provider=noaa-gfs&on=2026-12-06#hour-panel",
+    "action": "Open the forecast check below the daily readings for December 6, 2026. Compare the NOAA prediction with the airport thermometer at 11 a.m. Atlantic time. The link back keeps the same station and date.",
+    "example": "Check the 11 a.m. forecast",
+    "topics": "weather climate forecast temperature archive"
+  },
+  {
+    "id": "airport-day",
+    "label": "An airport’s local date",
+    "question": "What were the daily high and low at the airport?",
+    "from": "/flightweather/?airport=CYHZ#workspace",
+    "to": "/weatherarchive/?a=8202251&from=2026-12-06&through=2026-12-06&metric=MEAN_TEMPERATURE#results",
+    "action": "Choose a Halifax weather report. The daily link converts UTC to the airport’s local date and picks the matching climate station. Recent daily readings may still be pending. Try December 6, 2026 for a published example.",
+    "example": "See December 6 in Halifax",
+    "topics": "aviation weather airport climate history temperature"
+  },
+  {
+    "id": "tree-status",
+    "label": "A city tree",
+    "question": "Is an aspen from Edmonton’s tree inventory native to Alberta?",
+    "from": "/canopycensus/?city=edmonton&species=Populus+tremuloides#search",
+    "to": "/plantatlas/?taxon=9053&species=Populus+tremuloides&province=AB#native",
+    "action": "Open the Plant Atlas link for Populus tremuloides. It carries the accepted species and province. A planted tree alone can’t establish native status.",
+    "example": "Try trembling aspen"
+  },
+  {
+    "id": "plant-season",
+    "label": "A flowering date",
+    "question": "When did Nova Scotians report the first red maple flowers?",
+    "from": "/plantatlas/?taxon=9212&species=Acer+rubrum&province=NS#native",
+    "to": "/springclock/#kind=bloom&name=Maple%2C+Red&a=NS&b=solo&year=2012&taxon=9212&species=Acer+rubrum",
+    "action": "Choose First bloom on the red maple record to see the median date for six reports in Nova Scotia in 2012. Switch years to compare earlier seasons.",
+    "example": "Try red maple in 2012"
+  },
+  {
+    "id": "child-care-bus",
+    "label": "A nearby bus stop",
+    "question": "Which bus stops near 5 Star Learning Centre in Langley?",
+    "from": "/carecompass/?province=BC&community=Langley",
+    "to": "/transitreceipt/?agency=translink&line=372&stop=60145",
+    "action": "Under 5 Star Learning Centre, open Find nearby bus stops. Choose Bus 372 at stop #60145 to see scheduled departures toward Langley Centre. Distances are straight lines, so check the walking route and crossings.",
+    "example": "See route 372 at stop #60145",
+    "topics": "child care daycare family bus transit schedule TransLink Langley British Columbia"
+  },
+  {
+    "id": "repair-shop-lease",
+    "label": "An industry and two towns",
+    "question": "How much rent could a Langley auto repair shop afford?",
+    "from": "/mainstreetcensus/?industry=8111&a=5915002&b=5915001&edition=33101176#peers",
+    "to": "/businessbench/records/8111/?area=59&edition=33101176&a=5915002&b=5915001#lease",
+    "action": "Choose Explore BC in Business Bench and adjust the annual rent. The lease estimates use province-wide figures for automotive repair. Return to your towns takes you back to the City and Township of Langley employer counts.",
+    "example": "Test a repair shop lease",
+    "topics": "small business local employer counts NAICS 8111 lease rent costs British Columbia Langley"
+  },
+  {
+    "id": "kepler-crossings",
+    "label": "Two dips in starlight",
+    "question": "When did Kepler-6 b next pass in front of its star?",
+    "from": "/planetpapers/find-transit/?planet=Kepler-6+b&pair=1",
+    "to": "/sciencearcade/kepler/#predict=10874614-1",
+    "action": "Choose Find the lowest dot, then Check the next crossing. Follow Predict a third crossing to try the same pair of observations in Science Arcade. The clock there starts at the first reading for this star.",
+    "example": "Predict the third crossing",
+    "topics": "space astronomy NASA Kepler exoplanets transit light curves starlight puzzle"
+  },
+  {
+    "id": "exchange-dates",
+    "label": "Two membership snapshots",
+    "question": "Which networks appeared or disappeared at one Canadian exchange?",
+    "from": "/asn-canada/#history",
+    "to": "/ix-ledger/?from=2026-12-01&to=2026-12-15#main",
+    "action": "Choose Exchange memberships and compare December 1 and 15, 2026. Follow Compare one exchange on these dates and pick an exchange. The listings show changes in reported membership. They do not measure traffic.",
+    "example": "Compare December memberships",
+    "topics": "internet exchange PeeringDB ASN Canada VANIX TorIX membership history networks"
+  },
+  {
+    "id": "package-size-change",
+    "label": "Two grocery receipts",
+    "question": "Did the unit price go up even though the shelf price stayed the same?",
+    "from": "/basketmath/#rh-form",
+    "to": "/priceatlas/shrinkflation/",
+    "action": "Enter two purchases on different dates using the same product group, units and tax basis. Save or export first to keep your history. Choose Compare this pair in Price Atlas. The pair stays in this tab, with no receipt details in the link.",
+    "example": "Open the shrinkflation calculator",
+    "topics": "groceries receipts shrinkflation package size food inflation unit price basket"
+  },
+  {
+    "id": "coffee-origin",
+    "label": "A product, origin and year",
+    "question": "How does Brazilian green coffee in the 2025 trade figures map to tariff items?",
+    "from": "/importtrail/origin-share/?code=090111&origin=Brazil&year=2025&from=2022",
+    "to": "/dutycheck/?code=090111&origin=Brazil&year=2025&classification=HS2022",
+    "action": "Choose Check tariff items to carry HS 090111, Brazil, 2025 and the HS 2022 classification into Duty Check. Compare the trade description with the current tariff. The country and trade year alone cannot establish a duty rate.",
+    "example": "Review the Brazilian coffee context",
+    "topics": "imports trade HS 2022 tariff origin shares coffee Brazil customs classification rates"
   }
 ]

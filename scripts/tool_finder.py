@@ -7,6 +7,7 @@ import unicodedata
 from urllib.parse import urlsplit
 
 import connections
+import tool_paths
 import curiosity
 import directory_notes
 import interactive_canada
@@ -75,7 +76,7 @@ RELATED = (
 )
 
 
-def suggestions(browser, contexts):
+def suggestions(browser, contexts, reviewed=None):
     """Pack five links per context as offsets into the existing ordered labels."""
     ids = list(browser)
     positions = {key: i for i, key in enumerate(ids)}
@@ -118,7 +119,9 @@ def suggestions(browser, contexts):
             return (3 * (other in curated[key]) + min(2, neighbours[key][other]) + 10 * similarity +
                     0.45 * (item.get("category") == browser[other].get("category")) +
                     0.12 * (other in popular))
-        ranked = sorted((k for k in ids if k != key), key=score, reverse=True)
+        weights_by_tool = (reviewed or {}).get(key, {})
+        ranked = sorted((k for k in ids if k != key),
+                        key=lambda k: (weights_by_tool.get(k, 0), score(k)), reverse=True)
         packed[key] = pack(ranked[:5], key)
     for path, keys in contexts.items():
         valid = list(dict.fromkeys(k for k in keys if k in positions))
@@ -270,4 +273,5 @@ def write_index(stage, root, tools):
     output = stage / "assets/tool-finder.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(list(pages.values()), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    return names, suggestions(browser, contexts)
+    reviewed = tool_paths.links(root, tools, connections.handoffs(root, tools))
+    return names, suggestions(browser, contexts, reviewed)

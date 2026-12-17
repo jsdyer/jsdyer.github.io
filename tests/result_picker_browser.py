@@ -87,6 +87,33 @@ def check_picker(browser, url):
             page.wait_for_selector('#cf-search')
             assert not page.locator('#cf-results details').count()
             assert page.url.endswith('#' + saved)
+    page.goto(url + '/connections/#tool=canopycensus')
+    assert page.locator('#path-view .transfers a[href="#pass-tree-status"]').is_visible()
+    assert page.locator('#path-view a[href="/canopycensus/"]').count() == 1
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    page.click('#path-view .transfers a[href="#pass-tree-status"]')
+    page.wait_for_url('**/#pass-tree-status')
+    page.go_back()
+    page.wait_for_url('**/#tool=canopycensus')
+    page.wait_for_function("document.querySelector('#path-query').value === 'Canopy Census'")
+    page.fill('#path-query', 'Plant Atlas')
+    page.press('#path-query', 'Enter')
+    page.wait_for_url('**/#tool=plantatlas')
+    for example in ['tree-status', 'plant-season']:
+        page.locator(f'#path-view a[href="#pass-{example}"]').wait_for(state='visible')
+    neighbour = page.locator('#path-view .path-grid > div > a:last-child').first
+    target = neighbour.get_attribute('href')
+    neighbour.click()
+    page.wait_for_url('**/' + target)
+    page.locator('#path-view .path-start a[href="/' + target.split('=')[1] + '/"]').wait_for()
+
+    page.fill('#path-query','my-private-unmatched-input')
+    assert 'No tools found' in page.inner_text('#path-count')
+    assert not page.locator('#path-view a').count() and 'private' not in page.url
+    page.click('#path-clear')
+    assert page.locator('#path-choices a').count() and page.input_value('#path-query') == ''
+    page.goto(url + '/connections/#tool=constructor')
+    page.wait_for_function("document.querySelector('#path-count').innerText.includes('Tool not found')")
     page.goto(url + '/connections/#together')
     page.fill('#connection-query','music')
     for key in ('artist-history','artist-albums','canadian-recording'):

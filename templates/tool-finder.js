@@ -9,6 +9,7 @@
   const picks = /*PICKS*/null;
   const ids = /*IDS*/null;
   const hints = /*HINTS*/null;
+  const reviewed = /*RELATED*/null;
   const section = location.pathname.split('/')[1];
   const homepage = ["/","/index.html"].includes(location.pathname);
   const name = homepage || Object.hasOwn(names, section) && names[section];
@@ -81,7 +82,8 @@
     }));
   const input = node('input');
   input.type = 'search';
-  input.placeholder = 'Find a tool or page…';
+  const count = Number(reviewed?.[ids.indexOf(section)] || 0);
+  input.placeholder = count ? 'Find a tool…' : 'Find a tool or page…';
   input.setAttribute('aria-label','Find a CoolCode tool or page');
   input.setAttribute('aria-controls','matches');
   input.setAttribute('aria-describedby','finder-status');
@@ -105,6 +107,30 @@
   preview.setAttribute('aria-hidden','true');
   search.append(input,preview,box);
   bar.append(trail,search);
+  // Only a catalogue identifier leaves the page, even on a personal result.
+  if (count && Object.hasOwn(picks, section)) {
+    const directory = '/connections/#tool=' + section;
+    const more = link('Related tools →', directory);
+    more.className = 'related';
+    bar.append(more);
+    const footer = document.querySelector('cc-links')?.shadowRoot?.querySelector('nav');
+    if (footer && !document.querySelector('[data-no-coolcode-discovery]')) {
+      const next = node('section');
+      next.className = 'next-tools';
+      next.setAttribute('aria-label', 'Related tools');
+      const title = node('div');
+      title.append(node('strong', 'Explore related tools'), link('See all connections →', directory));
+      const cards = node('div');
+      for (const i of picks[section].slice(0, count)) {
+        const other = ids[i];
+        const card = link('', '/' + other + '/');
+        card.append(node('strong', names[other]), node('span', hints[i]));
+        cards.append(card);
+      }
+      next.append(title, cards);
+      footer.before(next);
+    }
+  }
   const examples = /*CANADA*/null;
   if (Object.hasOwn(examples,section) && [home,home+'index.html'].includes(location.pathname)) {
     const [label,href] = examples[section];

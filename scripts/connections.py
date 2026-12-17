@@ -5,6 +5,7 @@ import json
 import re
 import shutil
 from urllib.parse import quote, urlsplit
+import tool_paths
 
 ORIGIN = 'https://coolcode.ca'
 BASE = '/connections/'
@@ -82,7 +83,7 @@ def handoff_section(rows):
     for row in rows:
         topics = e(row.get('topics', ''))
         examples.append(
-            f'<article id="pass-{row["id"]}" data-topics="{topics}"><p class="kind">{e(row["label"])}</p>'
+            f'<article id="pass-{row["id"]}" data-from="{row["from_id"]}" data-to="{row["to_id"]}" data-topics="{topics}"><p class="kind">{e(row["label"])}</p>'
             f'<h3>{e(row["question"])}</h3><p>{e(row["action"])}</p>'
             f'<div><a href="{e(row["from"])}">Start in {e(row["from_title"])}</a>'
             f'<a href="{e(row["to"])}">{e(row["example"])} in {e(row["to_title"])} →</a></div></article>')
@@ -203,9 +204,9 @@ def write_connections(stage, root, tools):
         (target / 'index.html').write_text(page(item['title'], item['description'], item['href'],
                                                 body, listing(pairs), script))
     examples = handoff_section(handoffs(root, tools))
-    body = ('<p class="kind">Public data connections</p><h1>What can two records tell you?</h1>'
+    body = ('<p class="kind">Public data connections</p><h1>Where can you take a result?</h1>'
             f'<p class="lead">{INTRO}</p><p><a href="#together">Try two tools together ↓</a> · <a href="#comparisons">Browse comparisons ↓</a></p>'
-            f'{examples}<h2 id="comparisons">Compare public records</h2><div class="guide-list">' + ''.join(cards) + '</div>')
+            f'{tool_paths.directory(root, tools)}{examples}<h2 id="comparisons">Compare public records</h2><div class="guide-list">' + ''.join(cards) + '</div>')
     (folder / 'index.html').write_text(page(TITLE, INTRO, BASE, body,
                                             listing((i['question'], i['href']) for i in items),
-                                            '<script defer src="/assets/connection-filter.js"></script>'))
+                                            '<script defer src="/assets/connection-filter.js"></script><script defer src="/assets/tool-paths.js"></script>'))

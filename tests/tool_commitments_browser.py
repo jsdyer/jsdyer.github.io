@@ -147,6 +147,14 @@ def check_tool_commitments(browser, built):
     assert not page.locator("h1 img").count()
     finder = page.locator("cc-finder")
     assert finder.locator('a[href="/surplus-crown/"]').is_visible()
+    assert finder.locator('a[href="/connections/#tool=surplus-crown"]').is_visible()
+    cards = page.locator('cc-links .next-tools div + div a')
+    assert 1 <= cards.count() <= 3
+    for a in cards.all():
+        href = a.get_attribute("href")
+        assert href.startswith("/") and href.endswith("/") and href.count("/") == 2
+        assert a.get_attribute("referrerpolicy") == "no-referrer"
+        assert a.locator("strong").inner_text() and a.locator("span").inner_text()
     query = finder.get_by_role("searchbox")
     query.focus()
     picks = finder.locator('li a[data-finder-kind=tool]')

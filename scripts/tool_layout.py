@@ -3,6 +3,7 @@ import update_display
 import curiosity
 import public_questions
 import connections
+import tool_paths
 import json
 import re
 from xml.etree import ElementTree
@@ -255,6 +256,12 @@ def write_finder(stage, root, tools, home_sections):
         names.pop(key, None)
     source = (root / "templates/tool-finder.js").read_text()
     navigation = source.replace("/*NAMES*/null", json.dumps(names, ensure_ascii=False, separators=(",", ":")))
+    # Suggestions after the reviewed prefix can be fuzzy matches. Keep those
+    # in search only. Titles, hints and destinations already ship in the finder.
+    reviewed = tool_paths.links(root, tools, connections.handoffs(root, tools))
+    browser_ids = set(labels)
+    lengths = ''.join(str(min(3, len(reviewed.get(key, {}).keys() & browser_ids))) for key in labels)
+    navigation = navigation.replace("/*RELATED*/null", json.dumps(lengths))
     index = (assets / "tool-finder.json").read_text()
     examples = canadian_examples(root / "data/finder-canada.json", labels, json.loads(index))
     navigation = navigation.replace("/*CANADA*/null", examples)

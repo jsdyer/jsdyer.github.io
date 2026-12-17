@@ -37,3 +37,10 @@ nav>div:first-child img{width:1.55rem;height:1.55rem;vertical-align:middle;margi
 #matches .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .canada{flex:1 1 100%;font-size:14px;color:#244943;line-height:1.55;padding:3px 0}
 .canada a{color:#075a50;text-underline-offset:3px;padding-block:4px}
+nav .related{font-size:.9em;font-weight:650;padding:8px 0;color:#146458;text-underline-offset:3px}
+@media(max-width:720px){
+  nav:has(.related){column-gap:9px;row-gap:2px}
+  nav:has(.related)>div:first-child{flex-basis:100%}
+  nav:has(.related) [role=search]{flex:1 1 9.5rem;min-width:0;max-width:none}
+  nav:has(.related) #matches{left:0;right:auto;width:min(94vw - 10px,100% + 112px)}
+}

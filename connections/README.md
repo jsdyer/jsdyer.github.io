@@ -73,3 +73,20 @@ routes against the catalogue and adds a shortcut to the shared footer. The
 first entry involving a tool is its footer destination. Examples do not track
 clicks or require a central redirect. Keep them stable across refreshes, check
 the generated links on mobile and verify the selected value at both ends.
+
+## Find a next step from any tool
+
+Link to `/connections/#tool=plantatlas` using only the source tool's catalogue ID.
+The directory reads the reviewed examples above in both directions and labels
+the actual direction of each link. No form data or arbitrary URL is accepted.
+It also shows related tools for fresh searches. Installation links open GitHub.
+
+Add each new tool to a relevant task in `paths.json`. Use a short phrase a
+visitor would use and at least two distinct browser tools in each group.
+List a tool in more than one group if the tasks differ. Avoid comparing
+unrelated datasets on the strength of a shared keyword. Group membership
+alone never claims a transfer or permission to share a result.
+
+Run the catalogue tests, build, and check the tool page and its directory
+selection at mobile width. Check any new transfer by following the link from
+the sending tool and confirming the receiver actually restores the selection.

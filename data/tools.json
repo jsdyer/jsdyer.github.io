@@ -3678,7 +3678,7 @@
       "cadence": "Hourly IPMA and ECCC reports on demand, twice-daily European maps, daily UK stations and rain forecasts, weekly global checks"
     },
     "readme": {
-      "note": "Choose Closest in the Whitehorse and Yellowknife snow depth chart. On February 19, 2007 Whitehorse had 39 cm on the ground and Yellowknife had 40 cm. Choose Largest gap to jump to February 1, when the difference was 27 cm. Copy a link to the day or compare daylight in both city centres in Sun Ledger. Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours."
+      "note": "Choose Closest in the Whitehorse and Yellowknife snow depth chart. On February 19, 2007 Whitehorse had 39 cm on the ground and Yellowknife had 40 cm. Choose Largest gap to jump to February 1, when the difference was 27 cm. Copy a link to the day or compare daylight in both city centres in Sun Ledger. Open Maple season and choose Sherbrooke & Fort Langley. Compare the same March dates and select a split square to see the high and low at each station. Try your own pair of Canadian stations. Open Climate matches and choose Halifax Stanfield. Among stations at least 500 km away, Wiarton, Ontario has the closest monthly temperatures. Switch to precipitation or choose winter to see which places move up. Open Was it a white Christmas? and compare December 25 at Halifax Stanfield with Fort Langley. Select a year to distinguish fresh snowfall from snow already on the ground. Search for a station and choose your birthday to repeat this across its archive. Search by place or station name. Province and archive years help distinguish stations with the same name. Compare rainfall, snowfall, snow depth, gusts, humidity and temperature on matching station dates. Explore published examples from Whitehorse and Yellowknife, Regina and Winnipeg, Halifax and St. John’s, or Toronto and Montréal. Trace and missing values stay visible in the daily tables. Explore 25 Shubenacadie Sam predictions alongside the next 42 days of highs, means, lows and snow depth at Halifax Stanfield. Weather Loom plots these observations in a 25-by-42 grid. Switch measures, then select a cell or use the arrow keys to follow daily conditions. Choose UK weather to play a day on the map. Select Compare extremes to follow the highest and lowest stations through the same day. Switch to Global climate to compare two NOAA station records in different months, or play the monthly ERA5 temperature map and compare the same month a year earlier. In Europe maps, pair cloud cover with precipitation or choose the other run to see two forecasts for the same hour. Open UK & Ireland rain and compare Glasgow with Edinburgh. Select a peak to see the rate in both towns at the same time, or search for Dublin and play the map. The three-hour samples show precipitation rates in mm/h. You cannot add them to get a daily total. Choose Portugal & Canada to compare the last 24 hourly reports in Halifax and Lisbon, or search for your own pair. Pick a Canadian station and see which places in Portugal had the most similar temperatures or humidity over the same hours. Choose Halifax Stanfield station 8202251 for December 6, 2026. Below the daily observations, open Forecast Receipt for the 11 a.m. temperature check. On longer visits, pick another date with a saved forecast."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historical Weather by Station",
@@ -3955,7 +3955,7 @@
       "cadence": "Weekly federal register rebuild; memorial and plaque snapshots refreshed manually"
     },
     "readme": {
-      "note": "Try the photo quiz or skip straight to a story. Find out where Fort Langley shipped salmon, then compare the Halifax Town Clock in 1948 and 2005. Each photo leads into the Canadian Register of Historic Places. Search a locality or choose a theme. Open a record and expand Explore related places to follow a town or subject. Previous place retraces your steps. Only records matched to published Parks Canada coordinates have atlas pins. Browse the separate memorials and plaques directory by community. The register describes historical significance. Check present conditions and access separately."
+      "note": "Open a site with a Parks Canada map point to explore nearby official names. For an unmapped site you can search by its listed locality when available. Try the photo quiz or skip straight to a story. Find out where Fort Langley shipped salmon, then compare the Halifax Town Clock in 1948 and 2005. Each photo leads into the Canadian Register of Historic Places. Search a locality or choose a theme. Open a record and expand Explore related places to follow a town or subject. Previous place retraces your steps. Only records matched to published Parks Canada coordinates have atlas pins. Browse the separate memorials and plaques directory by community. The register describes historical significance. Check present conditions and access separately."
     },
     "sync_manifest": true,
     "task_label": "Canadian Historic Places Search",
@@ -4040,7 +4040,7 @@
       "cadence": "Daily"
     },
     "readme": {
-      "note": "Choose a province, territory or undersea area and search a name, feature type or reference locality. Map points are published reference coordinates rather than boundaries or entrances; use the official lookup to investigate historical name status."
+      "note": "Choose a province, territory or undersea area and search a name, feature type or reference locality. Open a mapped name to find nearby names, explore mapped historic places or look up provincial naming decisions in BC. Distances use published reference points. Use the official lookup for historical status."
     },
     "sync_manifest": true,
     "task_label": "Canadian Geographic Names Lookup"
@@ -4068,7 +4068,7 @@
       "detail": "The BC Geographical Names service returns matches for the name or location you choose."
     },
     "readme": {
-      "note": "Search a name or nearby coordinates, inspect a naming decision and export the visible page as CSV or GeoJSON. Nearby official-status filtering applies to the current page only, and a reference point is not a feature boundary or entrance."
+      "note": "Choose a name to explore official Canadian features or historic sites around its published point. A nearby link from another tool fills in coordinates for you. Select Explore names to contact the provincial service. Search a name or nearby coordinates, inspect a naming decision and export the visible page as CSV or GeoJSON. Nearby official-status filtering applies to the current page only, and a reference point is not a feature boundary or entrance."
     },
     "sync_manifest": true,
     "task_label": "British Columbia Place Names and Origins"
@@ -7838,7 +7838,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try Halifax Stanfield and compare one to five days ahead. Switch from the average size of a miss to warm or cold bias. Compare two seven-day windows or look for a particular time of day. Follow the same airport into Flight Weather where available. Use the Met Office tab for the first 24 hours at a Canadian airport. The source picker gives each archive’s receipt count. Before the first score, the chart explains which forecast hour and airport observation are needed. Choose a saved forecast and check how often it correctly predicted temperatures below freezing or another limit. Select Misses to see the forecast and thermometer reading for each hour."
+      "note": "Try Halifax Stanfield and compare one to five days ahead. Switch from the average size of a miss to warm or cold bias. Compare two seven-day windows or look for a particular time of day. Follow the same airport into Flight Weather where available. Use the Met Office tab for the first 24 hours at a Canadian airport. The source picker gives each archive’s receipt count. Before the first score, the chart explains which forecast hour and airport observation are needed. Choose a saved forecast and check how often it correctly predicted temperatures below freezing or another limit. Select Misses to see the forecast and thermometer reading for each hour. Open an hour with a thermometer reading and choose Weather Archive to see that station’s daily high and low. When you arrive from a calendar date, the closest available reading to local noon is selected. Try Halifax Stanfield on December 6, 2026 at 11 a.m."
     },
     "task_label": "Compare Airport Forecast Errors Over Time",
     "project_sitemap": true,
@@ -14523,7 +14523,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. If several federal ridings match, compare the Elections Canada maps with your street and choose a riding for House votes. The postal centroid is approximate. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup. Choose Recent House speeches on a federal card to carry only the public MP identifier into Hansard Lines."
+      "note": "Enter a Canadian postal code or coordinates to see elected representatives and public office contacts. Only a submitted location goes to Open North. If several federal ridings match, compare the Elections Canada maps with your street and choose a riding for House votes. The postal centroid is approximate. Try Halifax or Langley in the separate riding search to see April 2025 turnout, candidate votes and census figures without sharing your location. Open House votes on an MP or riding card. Try Housing, Budget or Bill C-5 to see individual motions and how an MP voted. The opening Ottawa example is a saved lookup. Choose Recent House speeches on a federal card to carry only the public MP identifier into Hansard Lines. Use **Compare 2021 and 2025 on these boundaries** to see estimated 2021 votes on the 2025 map. Open the 2025 ballot for candidate results or House votes for this riding to choose among its MPs."
     },
     "task_label": "Find Representatives, Riding Results and MP Votes",
     "use_cases": [
@@ -15497,7 +15497,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Try the strongest winds or the coldest airport, then select a place to see its last 24 hours. Pick a dot to read the weather in everyday units and check the forecast saved before that report. Search by place, province or airport code. The separate airport directory includes facilities without saved weather."
+      "note": "Try the strongest winds or the coldest airport, then select a place to see its last 24 hours. Pick a dot to read the weather in everyday units and check the forecast saved before that report. Search by place, province or airport code. The separate airport directory includes facilities without saved weather. Choose a Halifax report in the 24-hour chart. See which local date it falls on and check the day’s high and low in Weather Archive. When a forecast check is available, open the separate temperature comparison near local noon."
     },
     "task_label": "Compare Canadian Airport Forecasts and Observations",
     "result_directory": {
@@ -16800,7 +16800,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check. Move a share of BC peak consumption overnight and compare both time-of-day bills with their standard rates."
+      "note": "Enter household kWh before the added devices, then add measured watts or an ENERGY STAR refrigeration model. Compare BC Hydro tiered and flat rates, match Manitoba Hydro’s service amperage, or estimate SaskPower E01/E03 and Nova Scotia Power standard service. Basic charges apply once. The example bills show what a 60 W device adds if it runs continuously for 30 days. Rate reviews are separate from the monthly appliance catalogue check. Find a similar refrigerator in Appliance Plate and bring both labels back for a side-by-side bill comparison. You can also price a heating range from Heat Bench."
     },
     "task_label": "Electricity Cost and Utility Rate Calculator",
     "use_cases": [
@@ -19169,7 +19169,7 @@
       "detail": "Local calculations from visitor-entered energy use and prices, with NRCan fuel conversion factors."
     },
     "readme": {
-      "note": "Start with a complete year of bills and separate space heating from hot water, cooking and other electricity use. Enter your own marginal prices, equipment efficiency, seasonal COP range and backup share. Results show delivered heat, annual costs, savings ranges and simple payback. Initial values are clearly labelled examples, not current utility tariffs. Scenarios are saved only when requested, in this browser; CSV exports preserve the assumptions. This tool does not size heating equipment or establish rebate eligibility."
+      "note": "Start with a complete year of bills and separate space heating from hot water, cooking and other electricity use. Enter your own marginal prices, equipment efficiency, seasonal COP range and backup share. Results show delivered heat, annual costs, savings ranges and simple payback. Initial values are clearly labelled examples, not current utility tariffs. Choose a province or territory to look up heat-pump programs. In BC, Manitoba, Saskatchewan or Nova Scotia, send estimated electricity use to Tariff Bench to see how the power bill might change. This tool does not size heating equipment or establish rebate eligibility."
     },
     "sync_manifest": true,
     "task_label": "Home Heating Cost Calculator",
@@ -23184,7 +23184,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Enter Butternut to see both its federal Schedule 1 listing and its matched COSEWIC assessment and date. Each listed population retains its own status and label. The saved Ontario Butternut result includes the federal and regional records."
+      "note": "Start with Halifax's 6b example or choose another community and check its coordinates against Natural Resources Canada's 1991–2020 Canadian hardiness map. Search VASCAN by common or scientific name and choose a province or territory to see recorded establishment status. Hardiness and native status answer different questions, and an unreported status is not evidence of absence. Enter Butternut to see both its federal Schedule 1 listing and its matched COSEWIC assessment and date. Each listed population retains its own status and label. The saved Ontario Butternut result includes the federal and regional records. Try red maple in Nova Scotia. Compare each named variety’s status, then follow the links to the Halifax tree inventory or the recorded first bloom. Choose Newfoundland and Labrador to see separately labelled statements for each area where available."
     }
   },
   {
@@ -23993,7 +23993,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election. Open Same boundaries and search Langley. Compare estimated 2021 party shares with the 2025 count inside each new district. Filter to places where different parties came first."
+      "note": "Each result uses district boundaries for its election. Federal elections in 2015, 2019 and 2021 use the 2013 Representation Order. The 2025 vote uses the 2023 order. A matching riding name does not guarantee the same electorate. Margins are votes separating the two leading candidates. Ontario covers all 124 districts in the February 27, 2025 general election. Open Same boundaries and search Langley. Compare estimated 2021 party shares with the 2025 count inside each new district. Filter to places where different parties came first. From a **Federal 2025** result, follow the same district into Civic Lookup for census figures or Vote Record for House decisions. If more than one MP appears, choose the person you want to follow."
     }
   },
   {
@@ -24413,7 +24413,7 @@
     ],
     "sync_manifest": true,
     "readme": {
-      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years."
+      "note": "Start with the Kwanzan cherries in Dunbar-Southlands, then change the city, neighbourhood or species. English, French and scientific names are searchable when the city supplies them. In Edmonton, choose the city’s edible-fruit flag to compare neighbourhoods, then search a recorded fruit type or species. Choose a botanical genus to compare its share of each city’s captured inventory. The record count uses the selected inventory or neighbourhood as its denominator. Planting-year ranges include only valid recorded years. Use Check provincial status on a matched species to open the botanical record in Plant Atlas. Try Halifax red maple to see how a species can have different records for each variety."
     }
   },
   {
@@ -25670,7 +25670,7 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "Compare **Tako Van Popta** and **Shannon Miedema** on C-5 in session 45-1. Choose **Disagreements** to see three report-stage amendments. They both voted Yea on each part at third reading. The bill code selects 13 divisions. Include the two related procedural votes to see how the count changes. Agreement requires a Yea or Nay from each MP. Pairings and missing entries are separate and cannot establish attendance. Open the roll call to search by riding or caucus, check recent tagged remarks in Hansard Lines or switch to one MP for their Member Ledger expense link."
+      "note": "Compare **Tako Van Popta** and **Shannon Miedema** on C-5 in session 45-1. Choose **Disagreements** to see three report-stage amendments. They both voted Yea on each part at third reading. The bill code selects 13 divisions. Include the two related procedural votes to see how the count changes. Agreement requires a Yea or Nay from each MP. Pairings and missing entries are separate and cannot establish attendance. Open the roll call to search by riding or caucus, check recent tagged remarks in Hansard Lines or switch to one MP for their Member Ledger expense link. Open **Candidates, turnout and census** below a matched MP for the riding’s April 2025 result. Compare elections on the same map in Ballot History. When two MPs appear in a riding, choose a person before reading the votes."
     },
     "task_label": "How Canadian MPs voted in the House of Commons",
     "result_directory": {
@@ -26950,7 +26950,7 @@
     "sync_manifest": true,
     "task_label": "Compare fridge running costs",
     "readme": {
-      "note": "Search the model printed on the label, then compare a second fridge with a similar volume and freezer layout. Change the electricity price and purchase difference to see when the cheaper model changes. Open either model in Tariff Bench for a household estimate."
+      "note": "Search the model printed on the label, then compare a second fridge with a similar volume and freezer layout. Change the electricity price and purchase difference to see when the cheaper model changes. Select your electricity provider to compare the models side by side under the same household bill assumptions in Tariff Bench."
     }
   },
   {
@@ -30150,7 +30150,7 @@
     "sync_manifest": true,
     "task_label": "Compare spring dates across Canada",
     "readme": {
-      "note": "Try bunchberry in Nova Scotia and Newfoundland and Labrador. In 1998, the median first bloom was May 24 in Nova Scotia and June 7 in Newfoundland and Labrador. Press Play to replay the 12 shared years. Switch to Calendar to find events recorded in the same region and year, or Guess first to test yourself before seeing the dates. Each region needs at least five qualifying reports per event and year. Participation varies by site and year."
+      "note": "Try bunchberry in Nova Scotia and Newfoundland and Labrador. In 1998, the median first bloom was May 24 in Nova Scotia and June 7 in Newfoundland and Labrador. Press Play to replay the 12 shared years. Switch to Calendar to find events recorded in the same region and year, or Guess first to test yourself before seeing the dates. Each region needs at least five qualifying reports per event and year. Participation varies by site and year. For a matched plant, follow the Plant Atlas link for either region to check its botanical name and recorded status. Return from the atlas to the most recent year with enough reports for that event."
     }
   },
   {

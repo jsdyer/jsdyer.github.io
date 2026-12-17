@@ -168,3 +168,14 @@ and use a short title. Both the shared finder and the main catalogue search
 include these titles and aliases. The build embeds the examples in the
 catalogue script so typing stays local. Each link inherits its tool icon.
 The sitemap continues to list canonical pages.
+
+## Related tools
+
+The navigation link uses the current tool ID to open its section of the
+[connections directory](../connections/README.md). The footer reuses the
+finder's existing titles and descriptions for up to three related tools.
+Outgoing examples rank first, then shared tasks, then incoming-only examples.
+Only reviewed neighbours are eligible. The footer opens each tool at its
+home page. Tools with `data-no-coolcode-discovery` retain the navigation
+link and skip the recommendation cards. No additional lookup or storage is
+needed. Check both shared includes with the browser tests.
