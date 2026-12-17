@@ -111,8 +111,8 @@ function reading(...checks) {
   if(first.scope)li.append(node('div','Import checks cover '+first.scope+'.'));
   if(/^https:\/\/(?:coolcode\.ca\/|raw\.githubusercontent\.com\/jsdyer\/)[\w./%-]+$/.test(first.url))
     li.append(link('Published file',first.url));
-  if(/^https:\/\/coolcode\.ca\/[a-z0-9-]+\/data\/index\.json$/.test(first.index_url))
-    li.append(' · ',link('Check the index',first.index_url));
+  if(/^https:\/\/coolcode\.ca\/[a-z0-9-]+\/(?:[\w-]+\/)*[\w.-]+\.json$/.test(first.index_url))
+    li.append(' · ',link(first.index_url.endsWith('/index.json') ? 'Check the index' : 'Related data file',first.index_url));
   return li;
 }
 function toolCard(row) {

@@ -7,6 +7,15 @@ import math
 import re
 from urllib.parse import urlsplit
 
+from curated_imports import CHECKS as CURATED_CHECKS
+from community_imports import CHECKS as COMMUNITY_CHECKS
+from inventory_imports import CHECKS as INVENTORY_CHECKS
+from reference_imports import CHECKS as REFERENCE_CHECKS
+from regional_imports import CHECKS as REGIONAL_CHECKS
+from resource_imports import CHECKS as RESOURCE_CHECKS
+from series_imports import CHECKS as SERIES_CHECKS
+from continuity_imports import CHECKS as CONTINUITY_CHECKS
+from reference_imports import review_issues
 from archive_imports import CHECKS as ARCHIVE_CHECKS
 from economic_imports import CHECKS as ECONOMIC_CHECKS
 from nature_imports import CHECKS as NATURE_CHECKS
@@ -486,7 +495,9 @@ CHECKS = {
         lambda d: bool(unique(r['date'] for r in d['nights'])) and files(d['nights'], 'count', d['count'])),
 }
 for additions in (LARGE_CHECKS, HISTORY_CHECKS, ARCHIVE_CHECKS, ECONOMIC_CHECKS, NATURE_CHECKS,
-                  NETWORK_CHECKS, PUBLIC_CHECKS, RECORD_CHECKS, TRANSPORT_CHECKS):
+                  NETWORK_CHECKS, PUBLIC_CHECKS, RECORD_CHECKS, TRANSPORT_CHECKS,
+                  COMMUNITY_CHECKS, INVENTORY_CHECKS, REFERENCE_CHECKS, REGIONAL_CHECKS,
+                  RESOURCE_CHECKS, SERIES_CHECKS, CONTINUITY_CHECKS, CURATED_CHECKS):
     if CHECKS.keys() & additions.keys():
         raise ValueError('Duplicate published import rule')
     CHECKS.update(additions)
@@ -499,7 +510,8 @@ def import_rule(tool_id, url):
     path = urlsplit(url).path.lstrip('/')
     # Notice Garage reads its index from Recall Radar. The file is shared,
     # but the make and campaign checks still apply.
-    if path.split('/')[0] == tool_id or (tool_id == 'noticegarage' and path == MEMBER_INDEX):
+    if (path.split('/')[0] == tool_id or (tool_id == 'noticegarage' and path == MEMBER_INDEX)
+            or (tool_id == 'harbournow' and path == 'portwindow/data/status.json')):
         return CHECKS.get(path)
 
 
@@ -512,6 +524,8 @@ def check_import(tool_id, url, document):
     label, check = rule
     try:
         if check(document):
+            if path in REFERENCE_CHECKS and tool_id != 'harbournow':
+                return review_issues(path, document)
             if path == LABOUR:
                 return labour_issues(document)
             if path == 'atipdecisions/data/current.json' and document['coverage_complete'] is False:
@@ -548,6 +562,6 @@ def check_import(tool_id, url, document):
                 detail = ' · ' + str(blocked) + ' requests denied (HTTP 403)' if blocked else ''
                 return [f"Document refresh errors · {len(errors)}{detail}"]
             return []
-    except (AttributeError, IndexError, KeyError, TypeError, ValueError, OverflowError, RecursionError):
+    except (AttributeError, IndexError, KeyError, TypeError, ValueError, ArithmeticError, RecursionError, StopIteration):
         pass
     return ['Check ' + label]

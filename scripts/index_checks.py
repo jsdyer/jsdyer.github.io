@@ -1,10 +1,17 @@
 """Verify small companion indexes without downloading all of their data files hourly."""
 from datetime import date
 from hashlib import sha256
+import json
 import re
 from urllib.parse import urlsplit
 
 from import_checks import count, digest, unique
+from community_imports import COMPANIONS as COMMUNITY
+from paired_imports import COMPANIONS as PAIRED
+from reference_imports import COMPANIONS as REFERENCE
+from regional_imports import COMPANIONS as REGIONAL
+from resource_imports import COMPANIONS as RESOURCE
+from series_imports import COMPANIONS as SERIES
 
 
 def annual(rows, start):
@@ -106,5 +113,37 @@ CHECKS = {
 }
 
 
+# The read list comes exclusively from reviewed paths, never from remote documents.
+PAIRS = {}
+for group in (COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES):
+    for path, (related, label, check) in group.items():
+        if path in PAIRS or path == related:
+            raise ValueError('Duplicate file rule: ' + path)
+        if (not related.startswith(path.split('/')[0]+'/')
+                or not re.fullmatch(r'[a-z0-9-]+/(?:[\w-]+/)*[\w.-]+\.json', related)):
+            raise ValueError('Unexpected companion file path: ' + related)
+        PAIRS[path] = ('https://coolcode.ca/'+related, label, check)
+
+
 def rule(slug, url):
-    return CHECKS.get(slug) if url == 'https://coolcode.ca/'+slug+'/data/status.json' else None
+    prefix = 'https://coolcode.ca/'
+    if not url.startswith(prefix+slug+'/'):
+        return None
+    if slug in CHECKS and url == prefix+slug+'/data/status.json':
+        return (prefix+slug+'/data/index.json', *CHECKS[slug])
+    return PAIRS.get(url[len(prefix):])
+
+
+def history(slug, result, doc):
+    # Restrict persistent comparisons to series expected to grow. Dynamic
+    # directories, latest-only reports and rolling windows can lose rows.
+    if slug in CHECKS:
+        return result
+    if slug == 'drawledger':
+        return sorted(row['number'] for row in doc)
+    if slug == 'collisionledger':
+        return sorted(str(row['year']) for row in doc)
+    if slug == 'crtcfile':
+        return [sha256(json.dumps(ed, sort_keys=True, separators=(',', ':')).encode()).hexdigest()[:24]
+                for ed in doc]
+    return []

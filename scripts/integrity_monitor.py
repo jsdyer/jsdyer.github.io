@@ -1,5 +1,6 @@
 """Hourly public data checks. Keep suspect readings out of the comparison baseline."""
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from hashlib import sha256
 from html import escape
@@ -72,18 +73,24 @@ def drawer_history(doc, previous, problems):
 def capture_index(slug, url):
     # Only immutable, newest-first captures. Some other indexes intentionally
     # revise old dates, so imposing append-only rules on them would be wrong.
-    return ((slug in ('statusledger', 'filingdelta', 'malwarelineage', 'launchledger')
+    return ((slug in ('statusledger', 'filingdelta', 'malwarelineage', 'launchledger',
+                      'chargegaps', 'orbitalcensus')
              and url == f'https://coolcode.ca/{slug}/data/index.json')
             or (slug == 'roadpulse' and url.endswith('/index.json') and import_rule(slug, url) is not None))
 
 
-def capture_history(document, previous, issues):
+def capture_history(document, previous, issues, slug=None):
     """Identify a swapped or lost entry inside the shared part of two rolling windows."""
     entries = []
     for row in document['captures']:
         key = row.get('capturedAt') or row.get('captured_at') or row['label']
         # The file check has already parsed the date and matched the public path.
         ref = [row.get('file', row.get('path')), row.get('sha256'), row.get('count', row.get('records'))]
+        if slug in ('orbitalcensus', 'chargegaps'):
+            # Compare the full source digest, not the truncated prefix in the filename.
+            ref += [row.get('sourceSha256'), row.get('sourceCommit'), row.get('recordCount'),
+                    row.get('sourceRecordCount'), row.get('sourceUpdatedAt'), row.get('bytes'),
+                    row.get('expandedBytes'), json.dumps(row['coverage'], sort_keys=True)]
         fingerprint = sha256(json.dumps(ref, separators=(',', ':')).encode()).hexdigest()[:24]
         entries.append([instant(key).strftime('%Y%m%dT%H%M%SZ'), fingerprint])
     if previous:
@@ -157,6 +164,19 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
             by_key.setdefault(identity(tool['id'], p), {'baseline': [p.get('value'), p.get('count')]})
     failures = {}
     refresh(tools, fetch=read, problems=failures)
+    # Resolve each companion once, using the same limits and overall deadline
+    # as the primary reads. A failed download must block baseline advancement.
+    related = {rule[0] for tool in tools for p in tool['data_info'].get('probes', [])
+               if p['url'] in responses and (rule := index_checks.rule(tool['id'], p['url']))}
+    def load_companion(url):
+        try:
+            read(url)
+        except (HTTPException, OSError, ValueError, RecursionError):
+            pass  # Report a missing response with the matching probe below.
+    if related:
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(load_companion, sorted(related - responses.keys())))
+
     rows, cleared, observed_keys = [], [], set()
     for tool in tools:
         slug = tool['id']
@@ -198,28 +218,36 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
                         issues.append('Archive checksums disappeared')
             index_keys = accepted_keys = None
             if companion:
-                index_url = f'https://coolcode.ca/{slug}/data/index.json'
+                index_url, scope, validate = companion
                 accepted_keys = by_key[identity(slug, p)].get('index_keys', [])
                 if not issues and not p.get('unavailable') and url in responses:
                     try:
-                        index = responses[index_url] if index_url in responses else read(index_url)
-                        index_keys = companion[1](responses[url], index)
+                        if index_url not in responses:
+                            raise OSError
+                        result = validate(responses[url], responses[index_url])
+                        if not result:
+                            raise ValueError
+                        index_keys = index_checks.history(slug, result, responses[index_url])
                         if set(accepted_keys).difference(index_keys):
-                            issues.append('Previously listed years or crop IDs disappeared from the index')
+                            issues.append('Previously listed years, identifiers or editions disappeared from the index')
                     except (HTTPException, OSError):
                         issues.append('The accompanying index could not be downloaded')
-                    except (AttributeError, IndexError, KeyError, TypeError, ValueError, OverflowError, RecursionError):
-                        issues.append('Check ' + companion[0])
+                    except (AttributeError, IndexError, KeyError, TypeError, ValueError,
+                            ArithmeticError, RecursionError, StopIteration):
+                        issues.append('Check ' + scope)
             retained = series = None
             if capture_index(slug, url):
                 retained = by_key[identity(slug, p)].get('captures', [])
                 if not issues and not p.get('unavailable') and url in responses:
-                    series = capture_history(responses[url], retained, issues)
+                    try:
+                        series = capture_history(responses[url], retained, issues, slug)
+                    except (AttributeError, IndexError, KeyError, TypeError, ValueError, ArithmeticError, RecursionError):
+                        issues.append('Check the saved capture identities and dates')
             reading = record(slug, p, by_key, issues, now)
             if retained is not None:
                 reading['captures'] = retained if 'issues' in reading or series is None else series
             if companion:
-                reading['scope'] = companion[0]
+                reading['scope'] = (rule[0] + ', ' if rule else '') + scope
                 reading['index_url'] = index_url
                 reading['index_keys'] = accepted_keys if 'issues' in reading or index_keys is None else index_keys
             elif rule:
