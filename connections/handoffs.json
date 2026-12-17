@@ -156,7 +156,7 @@
     "id": "mountain-sky",
     "label": "A mountain skyline",
     "question": "When does the Orion Nebula clear the ridge in Banff?",
-    "action": "Try Orion over Banff on December 21. Move the time forward from 7:30 to 8 p.m. Mountain time. The nebula rises above the estimated ridge. Nearby trees and buildings can still block the view.",
+    "action": "Open the Banff skyline for December 21, then move the time forward 30 minutes. The Orion Nebula rises above the estimated ridge during that interval. Nearby trees and buildings can still block the view.",
     "example": "Try the Banff skyline",
     "to": "/skygeometry/#lat=51.1784&lon=-115.5708&zone=America%2FEdmonton&at=2026-12-22T02%3A30%3A00.000Z&ra=5.588139&dec=-5.391111&name=Orion+Nebula&skyline=%7B%22format%22%3A%22sunledger-skyline-v1%22%2C%22latitude%22%3A51.1784%2C%22longitude%22%3A-115.5708%2C%22timeZone%22%3A%22America%2FEdmonton%22%2C%22elevationM%22%3A1387%2C%22name%22%3A%22Banff%22%2C%22model%22%3A%22PVGIS%22%2C%22retrieved%22%3A%222026-12-13%22%2C%22credit%22%3A%22Data+and+calculations+based+on+PVGIS+%E2%80%93+%C2%A9+European+Union%2C+Joint+Research+Centre%22%2C%22source%22%3A%22https%3A%2F%2Fre.jrc.ec.europa.eu%2Fapi%2Fv5_3%2Fprinthorizon%3Flat%3D51.1784%26lon%3D-115.5708%26outputformat%3Djson%22%2C%22bearings%22%3A%22degrees-clockwise-from-true-north%22%2C%22heights%22%3A%22degrees-above-horizontal%22%2C%22samples%22%3A%5B%5B0%2C13.8%5D%2C%5B7.5%2C14.5%5D%2C%5B15%2C10.3%5D%2C%5B22.5%2C5.7%5D%2C%5B30%2C5%5D%2C%5B37.5%2C3.4%5D%2C%5B45%2C3.8%5D%2C%5B52.5%2C6.1%5D%2C%5B60%2C6.5%5D%2C%5B67.5%2C8.8%5D%2C%5B75%2C12.2%5D%2C%5B82.5%2C14.1%5D%2C%5B90%2C13.4%5D%2C%5B97.5%2C12.2%5D%2C%5B105%2C10.7%5D%2C%5B112.5%2C8.4%5D%2C%5B120%2C14.1%5D%2C%5B127.5%2C11.5%5D%2C%5B135%2C8%5D%2C%5B142.5%2C3.8%5D%2C%5B150%2C2.7%5D%2C%5B157.5%2C4.2%5D%2C%5B165%2C7.6%5D%2C%5B172.5%2C9.9%5D%2C%5B180%2C11.5%5D%2C%5B187.5%2C13.8%5D%2C%5B195%2C15.7%5D%2C%5B202.5%2C15.3%5D%2C%5B210%2C13%5D%2C%5B217.5%2C10.7%5D%2C%5B225%2C8%5D%2C%5B232.5%2C7.6%5D%2C%5B240%2C3.8%5D%2C%5B247.5%2C4.2%5D%2C%5B255%2C4.6%5D%2C%5B262.5%2C4.6%5D%2C%5B270%2C4.6%5D%2C%5B277.5%2C6.5%5D%2C%5B285%2C9.5%5D%2C%5B292.5%2C11.5%5D%2C%5B300%2C13.4%5D%2C%5B307.5%2C13%5D%2C%5B315%2C9.2%5D%2C%5B322.5%2C8.4%5D%2C%5B330%2C6.9%5D%2C%5B337.5%2C8.8%5D%2C%5B345%2C10.3%5D%2C%5B352.5%2C11.5%5D%5D%7D",
     "from": "/sunledger/horizon/?place=banff&day=2026-12-21"
@@ -291,9 +291,9 @@
   {
     "id": "family-town",
     "label": "A community",
-    "question": "Which schools and child care centres serve the same town?",
+    "question": "Which schools and child care centres are listed in the same town?",
     "from": "/schoolcompass/?province=BC&community=Fort+Langley",
-    "to": "/carecompass/?province=BC&community=Fort+Langley",
+    "to": "/carecompass/?province=BC&community=FORT+LANGLEY",
     "action": "Follow a community name in either direction. Only the town and province travel. In Care Compass, choose an age and check the report date before calling about space.",
     "example": "Find child care in Fort Langley",
     "topics": "family schools daycare childcare child care"
@@ -451,10 +451,10 @@
   {
     "id": "permit-months",
     "label": "Two months",
-    "question": "How many study permit applications did IRCC process in the same month two years apart?",
+    "question": "How did study permit volumes change from March 2023 to March 2025?",
     "from": "/processinghistory/#permit-volume?a=2025&b=2023",
     "to": "/datadrawer/?drawer=castudypermits&id=processed&from=2023-03&to=2025-03#explore",
-    "action": "Choose March in the study permit volume comparison and open both dates. These are monthly application counts. They cannot predict how many weeks an individual applicant will wait.",
+    "action": "Choose March and open both dates. IRCC counts people covered by new study permit applications processed that month. These figures exclude extensions and can’t predict how long an individual will wait.",
     "example": "Compare March 2023 and 2025",
     "topics": "IRCC immigration processing times international students Canada"
   },
