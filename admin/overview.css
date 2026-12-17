@@ -91,6 +91,19 @@ main:has(#dashboard) h1 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:1rem
   #outcomes-body thead th:nth-child(3) { width:24% }
 }
 
+#integrity-coverage { display:grid; gap:.6rem; grid-template-columns:repeat(3,minmax(0,1fr)); margin:1em 0 }
+#integrity-coverage:empty { display:none }
+#integrity-coverage > span { grid-column:1/-1 }
+#integrity-coverage button { display:flex; flex-flow:column; align-items:flex-start; justify-content:center; text-align:left; gap:.15rem; background:#eef5f2; border:1px solid #91afa4; color:#174438; line-height:1.25; padding:.65rem }
+#integrity-coverage button:hover { background:#deefe8 }
+#integrity-coverage button:focus-visible { outline:3px solid #1858a5; outline-offset:2px }
+#integrity-coverage b { font-variant-numeric:tabular-nums; font-size:1.35rem }
+#integrity-filter { max-width:100% }
+@media(max-width:42rem) {
+  #integrity-coverage { grid-template-columns:minmax(0,1fr); gap:.35rem }
+  #integrity-coverage button { flex-direction:row; justify-content:flex-start; align-items:center; gap:.6rem }
+  #integrity-coverage b { min-width:2.4em }
+}
 #integrity-status { font-weight:650 }
 #integrity-alert:empty { display:none }
 #integrity-alert { background:#fff5db; border-left:.25rem solid #997121; color:#613d06; padding:.7rem }

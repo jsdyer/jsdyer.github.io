@@ -25,6 +25,25 @@ class HTTP:
         return {'state':'active'}
 
 class OutcomeTests(unittest.TestCase):
+
+    def test_shared_reads_use_verified_metadata_and_reject_ambiguous_input(self):
+        from threading import Event
+        from unittest.mock import Mock, patch
+        from report_outcomes import ReportHTTP
+        client = Mock(timeout=15)
+        saved = {}
+        http = ReportHTTP(client, Event(), saved)
+        url = 'https://coolcode.ca/example/data.json'
+        with patch('report_outcomes.fetch_metadata', side_effect=ValueError('secret detail')):
+            with self.assertRaisesRegex(wd.SafeError, '^invalid_json$'):
+                http.request('GET', url, public=True)
+        self.assertFalse(saved)
+        with patch('report_outcomes.fetch_metadata', side_effect=[OSError(), {'count': 1}]):
+            self.assertEqual(http.request('GET',url,public=True), {'count': 1})
+        client.retry_delay.assert_called_once_with(0)
+        client.request.assert_not_called()
+        self.assertEqual(saved, {url: {'count': 1}})
+
     def test_mlab_skipped_record_keeps_actual_sample_and_due_check(self):
         target=dict(TARGET, repo='jsdyer/lastmilepercentile', workflow='nightly.yml')
         class Sample(HTTP):

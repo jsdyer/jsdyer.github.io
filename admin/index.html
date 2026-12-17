@@ -74,7 +74,7 @@
 <section id="integrity"><details id="integrity-panel"><summary>Data integrity <small>Missing records, conflicting totals and checks by tool</small></summary>
 <div class="desk-heading"><p id="integrity-status" role="status">Reading the saved report…</p><button type="button" id="integrity-load">Reload integrity report</button></div>
 <p id="integrity-alert" role="alert"></p>
-<p id="integrity-coverage"></p>
+<div id="integrity-coverage"></div>
 <div class="stats-toolbar">
 <label>Show <select id="integrity-filter" aria-label="Integrity results"></select></label>
 <label>Search data checks <input type="search" id="integrity-find"></label>
@@ -85,7 +85,7 @@
 <details><summary>What gets checked?</summary>
 <p>Every directory entry is checked against the catalogue by tool ID, name, destination, access type and repository. Tools with published data can also have date, count or import checks. The filters overlap. For example, a tool can have both counts and import checks.</p>
 <p>We flag unreadable fields, dates moving backwards, counts falling to zero and drops of at least 20% from counts of 10 or more. We allow ordinary swings in active buses and power outages. A flagged value stays out of the comparison until it passes. An older copy may still be useful.</p>
-<p>Import checks vary by source. They include regional totals, identifiers and file lists. Equal counts can still hide swapped records. Open Tool outcomes for source delays or retained copies and Live errors for lookup failures.</p>
+<p>An import check covers specific relationships in a published file. “Without import checks” includes tools with counts or dates alone. The scheduled subset has at least one workflow in Tool outcomes. A tool may also have its own tests before publication. “Some files checked” means at least one monitored file lacks a deeper check. Import checks vary by source. They include regional totals, identifiers and file lists. Equal counts can still hide swapped records. Open Tool outcomes for source delays or retained copies and Live errors for lookup failures.</p>
 </details>
 <p class="desk-note">GitHub checks hourly and can run late. This view reads the saved report about every five minutes while open. To run a fresh check, select <a href="#outcomes">Tool outcomes</a> and then <b>Check GitHub now</b>.</p>
 <button type="button" id="integrity-listen" hidden>Alert me in this tab</button> <span id="integrity-hint" role="status"></span>

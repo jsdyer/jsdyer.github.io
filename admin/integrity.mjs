@@ -27,10 +27,16 @@ export function integrityData(report, catalog) {
     !Array.isArray(data.recovered) || !data.recovered.every(r=>text(r?.id)&&text(r.label)&&reasons(r.issues)&&dateOK(r.at)) ||
     !Array.isArray(data.changed_definitions) || !data.changed_definitions.every(r=>text(r?.id)&&text(r.label)))return null;
   const names=new Map(catalog.map(t=>[t.id,t])), seen=new Set(), keys=new Set();
+  // A tool can have several workflows and several readings of one file.
+  // Count it once. An older report may not identify scheduled tools.
+  const scheduled=Array.isArray(report.rows) && report.rows.length &&
+      report.rows.every(r=>Array.isArray(r?.tool_ids) && r.tool_ids.every(text))
+    ? new Set(report.rows.flatMap(r=>r.tool_ids)) : null;
   const rows=[], warnings=[], active=[];
   for(const row of data.tools) {
     if(!text(row?.id)||seen.has(row.id)||!Array.isArray(row.checks)||!row.checks.every(checkOK)||
       row.directory!==undefined&&!text(row.directory))return null;
+    if(row.reconciled!==undefined && (typeof row.reconciled!=='boolean'||(row.reconciled&&!row.checks.length)))return null;
     seen.add(row.id);
     const tool=names.get(row.id), title=tool?.title||row.id;
     for(const check of row.checks) {
@@ -40,7 +46,12 @@ export function integrityData(report, catalog) {
     }
     if(row.directory)active.push(row.id+' '+row.directory);
     const issues=row.checks.filter(c=>c.issues);
-    rows.push({...row,tool,title,issues,flagged:!!row.directory||!!issues.length,counts:row.checks.some(c=>c.unit)});
+    const pending=!!row.checks.length&&!row.reconciled;
+    const files=new Set(row.checks.map(c=>c.url));
+    const covered=new Set(row.checks.filter(c=>c.scope).map(c=>c.url));
+    rows.push({...row,tool,title,issues,flagged:!!row.directory||!!issues.length,counts:row.checks.some(c=>c.unit),
+      pending,scheduled:scheduled?.has(row.id),files:files.size,covered:covered.size,
+      partial:!!covered.size&&covered.size<files.size});
   }
   if(keys.size!==data.expected_checks)return null;
   if(data.directory_warning)warnings.push(data.directory_warning);
@@ -49,7 +60,9 @@ export function integrityData(report, catalog) {
   rows.sort((a,b)=>Number(b.flagged)-Number(a.flagged)||a.title.localeCompare(b.title,'en-CA'));
   return {checked_at:data.checked_at,rows,flagged:rows.filter(r=>r.flagged),active:[...active,...warnings],
     warnings,recovered:data.recovered,measured:rows.filter(r=>r.checks.length).length,
-    counted:rows.filter(r=>r.counts).length,deep:rows.filter(r=>r.reconciled).length};
+    counted:rows.filter(r=>r.counts).length,deep:rows.filter(r=>r.reconciled).length,
+    pending:rows.filter(r=>r.pending).length,partial:rows.filter(r=>r.partial).length,
+    scheduledPending:scheduled ? rows.filter(r=>r.pending&&r.scheduled).length : null};
 }
 
 export function integritySummary(data,now=Date.now()) {
@@ -81,33 +94,46 @@ function display(pair,check) {
   return [check.unit ? (count===null?'No count':count.toLocaleString('en-CA')+' '+check.unit) : '',
     date||(check.undated?'Fixed edition':'Date unavailable')].filter(Boolean).join(' · ');
 }
-function reading(check) {
-  const li=node('li');
-  li.append(node('b',check.label));
-  if(check.issues) {
+function reading(...checks) {
+  const li=node('li'), first=checks[0];
+  if(first.issues) {
     li.dataset.flag='true';
-    li.append(node('strong',check.issues.join(' · ')),node('small','First flagged '+when(check.since)+' · '+(check.runs===1?'First check':check.runs+' consecutive checks')));
-    if(check.baseline.some(x=>x!==null) && JSON.stringify(check.baseline)!==JSON.stringify(check.observed))li.append(node('div','Comparison · '+display(check.baseline,check)));
+    li.append(node('strong',first.issues.join(' · ')),node('small','First flagged '+when(first.since)+' · '+(first.runs===1?'First check':first.runs+' consecutive checks')));
   }
-  if(!check.observed || check.observed[0] || check.undated || !check.notice)
-    li.append(node('div','Latest · '+display(check.observed,check)));
-  if(check.scope)li.append(node('div','Import checks cover '+check.scope+'.'));
-  if(check.notice)li.append(node('div',check.notice));
-  if(/^https:\/\/(?:coolcode\.ca\/|raw\.githubusercontent\.com\/jsdyer\/)[\w./%-]+$/.test(check.url))
-    li.append(link('Published file',check.url));
+  for(const check of checks) {
+    li.append(node('b',check.label));
+    if(check.issues && check.baseline.some(x=>x!==null) && JSON.stringify(check.baseline)!==JSON.stringify(check.observed))
+      li.append(node('div','Comparison · '+display(check.baseline,check)));
+    if(!check.observed || check.observed[0] || check.undated || !check.notice)
+      li.append(node('div','Latest · '+display(check.observed,check)));
+    if(check.notice)li.append(node('div',check.notice));
+  }
+  if(first.scope)li.append(node('div','Import checks cover '+first.scope+'.'));
+  if(/^https:\/\/(?:coolcode\.ca\/|raw\.githubusercontent\.com\/jsdyer\/)[\w./%-]+$/.test(first.url))
+    li.append(link('Published file',first.url));
   return li;
 }
 function toolCard(row) {
   const box=node('article');
   const title=node('h3');
   title.append(catalogueLink(row.tool,row.title));
-  const what=[modes[row.mode],row.reconciled?'Import checks':'',row.counts?'Record counts':'',
+  const imports=row.partial?'Import checks on '+row.covered+' of '+row.files+' monitored files':
+    row.reconciled?'Import checks':row.pending?'No import check':'';
+  const what=[modes[row.mode],row.scheduled?'Scheduled':'',imports,row.counts?'Record counts':'',
     row.checks.some(c=>!c.undated)?'Dates':'',!row.checks.length?'Directory entry only':''].filter(Boolean);
   box.append(title,node('small',what.join(' · ')));
   if(row.directory)box.append(node('strong',row.directory),node('p','Compare the published directory with the latest Pages deployment.'));
   if(row.issues.length) {
     const ul=node('ul');
-    ul.append(...row.issues.map(reading));
+    // Two independent readings of one document can carry the same warning.
+    // Keep both dates and counts visible without repeating the entire warning.
+    const groups=new Map();
+    for(const check of row.issues) {
+      const key=JSON.stringify([check.url,check.issues,check.since,check.runs,check.scope]);
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push(check);
+    }
+    for(const group of groups.values())ul.append(reading(...group));
     box.append(ul);
     const cause=row.issues.flatMap(c=>c.issues).join(' ');
     const action=/previously numeric readings/i.test(cause)?
@@ -116,6 +142,8 @@ function toolCard(row) {
       'Open the collection status and check the affected IDs against the last good archive. Review the collection run before accepting a shorter history.':
       row.id==='deviceledger'?
       'Compare each identifier source with the duplicate, unmatched and retained counts. An archived identifier can belong to an active licence.':
+      row.id==='atipdecisions'?'A listing can appear on more than one source page. Compare decision IDs before treating a difference as missing data.':
+      row.id==='strikewatch'?'Review the latest direct statements. A failed check or a change of wording cannot establish a service disruption.':
       /document refresh/i.test(cause)?'The list still includes the affected documents. Check which pages failed before relying on the saved editions.':
       /Source date could not be verified/.test(cause)?'A missing date leaves coverage unknown. Check the operator’s schedule before interpreting a zero.':
       row.issues.some(c=>!c.observed)?
@@ -129,7 +157,7 @@ function toolCard(row) {
   const rest=row.checks.filter(c=>!c.issues);
   if(rest.length) {
     const details=node('details'), ul=node('ul');
-    ul.append(...rest.map(reading));
+    ul.append(...rest.map(check=>reading(check)));
     details.append(node('summary',rest.length===1?rest[0].label+' · '+display(rest[0].observed,rest[0]):'See '+rest.length+' other readings'),ul);
     box.append(details);
   }
@@ -144,7 +172,9 @@ export function initializeIntegrity(session,catalog,notify) {
   let data, last, listening=false, notice, loading, lastRead=0, limit=20;
   const filters={
     review:['Needs review',r=>r.flagged],deep:['Import checks',r=>r.reconciled],
-    totals:['Record counts',r=>r.counts],dates:['Dates only',r=>!r.counts&&r.checks.length],
+    pending:['No import check',r=>r.pending], priority:['Scheduled without import checks',r=>r.pending&&r.scheduled],
+    partial:['Some files checked',r=>r.partial],
+    totals:['Record counts',r=>r.counts],dates:['Dates only',r=>!r.counts&&!r.reconciled&&r.checks.length],
     gaps:['Directory only',r=>!r.checks.length],all:['All tools',()=>true]
   };
   for(const [key,[name]] of Object.entries(filters))filter.add(new Option(name,key));
@@ -194,10 +224,12 @@ export function initializeIntegrity(session,catalog,notify) {
     data=next;notify(data);
     const recovery=$('integrity-recovered');
     recovery.replaceChildren();
-    $('integrity-coverage').textContent='';
+    $('integrity-coverage').replaceChildren();
     alert.textContent='';
     for(const opt of filter.options) {
       const [name,test]=filters[opt.value];
+      opt.disabled=opt.value==='priority'&&data?.scheduledPending==null;
+      if(opt.disabled&&filter.value==='priority')filter.value='pending';
       opt.textContent=name+(data?' ('+data.rows.filter(test).length+')':'');
     }
     if(!data) {
@@ -205,7 +237,20 @@ export function initializeIntegrity(session,catalog,notify) {
       signal(['unknown']);render();return;
     }
     summary();
-    $('integrity-coverage').textContent=data.measured+' of '+data.rows.length+' tools have data checks. '+data.counted+' include record counts and '+data.deep+' have additional import checks. '+(data.rows.length-data.measured)+' have directory checks only.';
+    const coverage=$('integrity-coverage');
+    coverage.append(node('span',data.measured+' of '+data.rows.length+' tools have data checks. '+data.counted+
+      ' include counts. '+(data.rows.length-data.measured)+' have directory checks only.'));
+    const choices=[['deep',data.deep,'With import checks'],['pending',data.pending,'Without import checks'],
+      ['priority',data.scheduledPending,'Of those, scheduled']];
+    for(const [value,count,label] of choices) {
+      if(count===null)continue;
+      const button=node('button');
+      button.type='button';
+      button.append(node('b',count),node('span',label));
+      button.onclick=()=>{filter.value=value;search.value='';reset();filter.focus();};
+      coverage.append(button);
+    }
+    if(data.partial)coverage.append(node('span',data.partial+' tools have import checks on only some monitored files.'));
     for(const old of data.recovered)recovery.append(node('li',when(old.at)+' · '+(catalog.find(t=>t.id===old.id)?.title||old.id)+' · '+old.label+' · '+old.issues.join(', ')));
     if(!data.recovered.length)recovery.append(node('li','No cleared flags recorded yet.'));
     render();

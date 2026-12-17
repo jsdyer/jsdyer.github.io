@@ -50,3 +50,21 @@ test('field descriptions work with older reports and reject malformed content', 
   row.scope=['malformed'];
   assert.equal(integrityData(report,catalog),null);
 });
+
+test('count tools once and distinguish the scheduled subset from other gaps',()=>{
+  const report=make(), d=report.integrity;
+  report.rows=[{tool_ids:['bus','station']},{tool_ids:['station']}];
+  const others=['station','archive'].map(id=>({id,title:id}));
+  for(const {id} of others)d.tools.push({id,checks:[{...check,key:id}]});
+  d.tools[0].checks[0].scope='stop IDs';
+  d.tools[0].checks.push({...check,key:'same file'},{...check,key:'other file',url:'https://coolcode.ca/bus/index.json'});
+  d.expected_checks=5;
+  const view=integrityData(report,catalog.concat(others));
+  assert.deepEqual([view.measured,view.deep,view.pending,view.scheduledPending,view.partial],[3,1,2,1,1]);
+  const bus=view.rows.find(r=>r.id==='bus');
+  assert.deepEqual([bus.covered,bus.files],[1,2]);
+  assert.equal(view.rows.find(r=>r.id==='map').pending,false);
+  assert.equal(integrityData(make(),catalog).scheduledPending,null);
+  d.tools[1].reconciled=true;
+  assert.equal(integrityData(report,catalog.concat(others)),null);
+});

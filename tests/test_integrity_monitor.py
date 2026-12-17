@@ -176,3 +176,45 @@ class DrawerChecks(unittest.TestCase):
         self.assertIn('Archive checksums disappeared', self.reading(self.scan(sealed))['issues'])
         self.rows['jobs']['archive_sha256'] = 'bad'
         self.assertIn('issues', self.reading(self.scan(self.good)))
+
+
+class RetainedCaptures(unittest.TestCase):
+    def setUp(self):
+        self.tool = sample()
+        self.tool['id'] = 'statusledger'
+        self.url = 'https://coolcode.ca/statusledger/data/index.json'
+        self.tool['data_info']['probes'] = [
+            dict(url=self.url, label='Last check', value='2026-12-12', path=['captures',0,'captured_at'])]
+
+    def verify(self, days, previous=None):
+        def read(url):
+            if url == CATALOGUE_URL:
+                return [self.tool]
+            self.assertEqual(url,self.url)
+            return {'retention_captures':3,'captures':[
+                dict(captured_at=f'2026-12-{day:02d}T12:00:00Z',file=f'202612{day:02d}T120000Z.json')
+                for day in days]}
+        return run([self.tool], LATER, previous, read)
+
+    def test_mid_window_substitution_retains_last_good_then_rolls_normally(self):
+        first=self.verify([12,11,10])
+        altered=self.verify([13,12,10],first)
+        def reading(report):
+            return report['tools'][0]['checks'][0]
+        self.assertIn('capture missing',reading(altered)['issues'][0])
+        self.assertEqual(reading(altered)['captures'],reading(first)['captures'])
+        self.assertEqual(reading(altered)['baseline'],reading(first)['baseline'])
+        restored=self.verify([13,12,11],altered)
+        self.assertNotIn('issues',reading(restored))
+        self.assertEqual(len(restored['recovered']),1)
+        self.assertNotIn('issues',reading(self.verify([16,15,14],restored)))
+        self.assertIn('Fewer saved',reading(self.verify([15,14],restored))['issues'][0])
+
+    def test_relabelled_same_time_and_missing_count(self):
+        from integrity_monitor import capture_history
+        r=dict(capturedAt='2026-12-11T00:00:00Z',file='abc',sha256='a'*64,count=10)
+        saved=capture_history(dict(captures=[r]),[],[])
+        for change in (dict(count=11),dict(sha256='b'*64),dict(file='def')):
+            issues=[]
+            capture_history(dict(captures=[dict(r,**change)]),saved,issues)
+            self.assertEqual(len(issues),1)

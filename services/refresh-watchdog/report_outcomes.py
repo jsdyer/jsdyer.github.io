@@ -8,6 +8,8 @@ import copy
 import datetime as dt
 import hashlib
 import json
+from http.client import HTTPException
+from urllib.error import HTTPError
 import os
 from pathlib import Path
 import re
@@ -21,7 +23,7 @@ from lobby_receipt import verify_lobby_receipt
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from refresh_dates import record_count
+from refresh_dates import record_count, fetch_metadata, parse_metadata
 import integrity_monitor
 
 ACTIVE = wd.ACTIVE
@@ -60,7 +62,7 @@ def matches_daily_edition(http, documents, row, check, start):
         if saved.get('encoding') != 'base64':
             return False
         raw = base64.b64decode(''.join(saved['content'].split()), validate=True)
-        return json.loads(raw) == documents.documents[url]
+        return parse_metadata(raw) == documents.documents[url]
     except (wd.SafeError, AttributeError, KeyError, TypeError, ValueError):
         return False
 
@@ -74,6 +76,23 @@ def run_record(run, repo):
             'url': f"https://github.com/{repo}/actions/runs/{run['id']}"}
 
 
+def public_metadata(url, client):
+    """Apply the same completeness checks before sharing a read with the integrity pass."""
+    for attempt in range(3):
+        try:
+            return fetch_metadata(url, timeout=client.timeout, redirects=wd.NoRedirect())
+        except HTTPError as error:
+            if error.code < 500 or attempt == 2:
+                kind = {401: 'authentication_failed', 403: 'permission_denied', 429: 'rate_limited'}
+                raise wd.SafeError(kind.get(error.code, 'http_error'), error.code) from None
+        except (OSError, HTTPException):
+            if attempt == 2:
+                raise wd.SafeError('network_error') from None
+        except (ValueError, RecursionError):
+            raise wd.SafeError('invalid_json') from None
+        client.retry_delay(attempt)
+
+
 class ReportHTTP:
     """Stop the whole observation on a shared GitHub limit, before replacing the report."""
     def __init__(self, client, stopped, public_reads=None):
@@ -83,10 +102,11 @@ class ReportHTTP:
         if self.stopped.is_set():
             raise RuntimeError('GitHub observation stopped. Keeping the previous dated report.')
         try:
-            result = self.client.request(method, path, **kwargs)
             if self.public_reads is not None and kwargs.get('public') and method == 'GET':
+                result = public_metadata(path, self.client)
                 self.public_reads.setdefault(path, result)
-            return result
+                return result
+            return self.client.request(method, path, **kwargs)
         except wd.SafeError as exc:
             if exc.kind != 'rate_limited' or kwargs.get('public'):
                 raise

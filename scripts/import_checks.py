@@ -7,6 +7,14 @@ import math
 import re
 from urllib.parse import urlsplit
 
+from archive_imports import CHECKS as ARCHIVE_CHECKS
+from economic_imports import CHECKS as ECONOMIC_CHECKS
+from nature_imports import CHECKS as NATURE_CHECKS
+from network_imports import CHECKS as NETWORK_CHECKS
+from public_imports import CHECKS as PUBLIC_CHECKS
+from record_imports import CHECKS as RECORD_CHECKS
+from transport_imports import CHECKS as TRANSPORT_CHECKS
+from record_imports import LABOUR, MEMBER_INDEX, labour_issues
 from history_imports import CHECKS as HISTORY_CHECKS
 from large_imports import CHECKS as LARGE_CHECKS
 
@@ -477,7 +485,8 @@ CHECKS = {
     'auroratrace/data/archive.json': ('storm dates, files and measurement counts',
         lambda d: bool(unique(r['date'] for r in d['nights'])) and files(d['nights'], 'count', d['count'])),
 }
-for additions in (LARGE_CHECKS, HISTORY_CHECKS):
+for additions in (LARGE_CHECKS, HISTORY_CHECKS, ARCHIVE_CHECKS, ECONOMIC_CHECKS, NATURE_CHECKS,
+                  NETWORK_CHECKS, PUBLIC_CHECKS, RECORD_CHECKS, TRANSPORT_CHECKS):
     if CHECKS.keys() & additions.keys():
         raise ValueError('Duplicate published import rule')
     CHECKS.update(additions)
@@ -485,14 +494,29 @@ for additions in (LARGE_CHECKS, HISTORY_CHECKS):
 SUPPORTED = {path.split('/')[0] for path in CHECKS}
 
 
+def import_rule(tool_id, url):
+    """Only report a file check on a tool that actually runs it."""
+    path = urlsplit(url).path.lstrip('/')
+    # Notice Garage reads its index from Recall Radar. The file is shared,
+    # but the make and campaign checks still apply.
+    if path.split('/')[0] == tool_id or (tool_id == 'noticegarage' and path == MEMBER_INDEX):
+        return CHECKS.get(path)
+
+
 def check_import(tool_id, url, document):
     """Return static review prompts. Do not copy downloaded field values to Admin."""
     path = urlsplit(url).path.lstrip('/')
-    if path not in CHECKS or path.split('/')[0] != tool_id:
+    rule = import_rule(tool_id, url)
+    if not rule:
         return []
-    label, check = CHECKS[path]
+    label, check = rule
     try:
         if check(document):
+            if path == LABOUR:
+                return labour_issues(document)
+            if path == 'atipdecisions/data/current.json' and document['coverage_complete'] is False:
+                n, advertised = len(document['records']), document['source_reported_count']
+                return [f'{n:,} distinct decisions. The source lists {advertised:,}. Check for repeated listings across pages.']
             if path == CARE:
                 # A safety stop preserves the last complete count, masking the
                 # rejected download in a comparison of published totals alone.

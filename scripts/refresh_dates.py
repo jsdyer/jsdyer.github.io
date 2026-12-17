@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 from http.client import HTTPException
 from html import escape
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -65,17 +66,44 @@ def badge_metadata(payload):
     return {'retrieved': date.fromisoformat(match[1]).isoformat()}
 
 
-def fetch_metadata(url):
+def _unique_object(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError('Duplicate field in published JSON')
+        obj[key] = value
+    return obj
+
+
+def _finite(value):
+    result = float(value)
+    if not math.isfinite(result):
+        raise ValueError('Non-finite value in published JSON')
+    return result
+
+
+def parse_metadata(payload):
+    # Do not silently keep the last of two counts, archive keys or source IDs.
+    return json.loads(payload, object_pairs_hook=_unique_object, parse_constant=_finite, parse_float=_finite)
+
+
+def fetch_metadata(url, *, timeout=TIMEOUT, redirects=None):
     check_url(url)
     is_badge = urlsplit(url).path.endswith('/data-date.svg')
     limit = 8192 if is_badge else MAX_BYTES
     media_type = 'image/svg+xml' if is_badge else 'application/json'
     request = Request(url, headers={'Accept': media_type, 'User-Agent': 'CoolCode catalogue dates/1.0'})
-    with build_opener(AllowedRedirects()).open(request, timeout=TIMEOUT) as response:
+    with build_opener(redirects or AllowedRedirects()).open(request, timeout=timeout) as response:
+        if response.status != 200 or response.headers.get('Content-Range') is not None:
+            raise ValueError('Expected a complete published file')
+        size = response.headers.get('Content-Length')
         payload = response.read(limit + 1)
     if len(payload) > limit:
         raise ValueError(f'Metadata exceeds the {limit:,}-byte limit')
-    return badge_metadata(payload) if is_badge else json.loads(payload)
+    # A partial read can itself be valid JSON, e.g. a shorter scalar or object.
+    if size is not None and (not size.isdecimal() or int(size) != len(payload)):
+        raise ValueError('Incomplete published file')
+    return badge_metadata(payload) if is_badge else parse_metadata(payload)
 
 
 def select(document, path):

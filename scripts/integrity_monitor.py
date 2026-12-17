@@ -9,7 +9,7 @@ import os
 from time import monotonic
 
 from data_integrity import MONITORED, PROPERTY, review_reason
-from import_checks import CHECKS, DRAWERS, check_import, instant, period_index
+from import_checks import import_rule, DRAWERS, check_import, instant, period_index
 import static_checks
 from refresh_dates import check_url, fetch_metadata, refresh
 
@@ -66,6 +66,35 @@ def drawer_history(doc, previous, problems):
             examples = ', '.join(sorted(keys)[:4])
             problems.append(f'{label} ({len(keys)}) · {examples}')
     return latest
+
+
+def capture_index(slug, url):
+    # Only immutable, newest-first captures. Some other indexes intentionally
+    # revise old dates, so imposing append-only rules on them would be wrong.
+    return ((slug in ('statusledger', 'filingdelta', 'malwarelineage', 'launchledger')
+             and url == f'https://coolcode.ca/{slug}/data/index.json')
+            or (slug == 'roadpulse' and url.endswith('/index.json') and import_rule(slug, url) is not None))
+
+
+def capture_history(document, previous, issues):
+    """Identify a swapped or lost entry inside the shared part of two rolling windows."""
+    entries = []
+    for row in document['captures']:
+        key = row.get('capturedAt') or row.get('captured_at') or row['label']
+        # The file check has already parsed the date and matched the public path.
+        ref = [row.get('file', row.get('path')), row.get('sha256'), row.get('count', row.get('records'))]
+        fingerprint = sha256(json.dumps(ref, separators=(',', ':')).encode()).hexdigest()[:24]
+        entries.append([instant(key).strftime('%Y%m%dT%H%M%SZ'), fingerprint])
+    if previous:
+        stop = previous[0][0]
+        start = entries[-1][0]
+        before = [e for e in previous if e[0] >= start]
+        current = [e for e in entries if e[0] <= stop]
+        if len(entries) < len(previous):
+            issues.append('Fewer saved captures. Check the archive retention window.')
+        elif current != before:
+            issues.append('Earlier capture missing or changed within the retained history')
+    return entries
 
 
 def record(slug, probe, previous, problems, now):
@@ -144,7 +173,8 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
                                    unavailable=item['count'] is None, issues=item['issues']))
         for i, p in enumerate(probes):
             url = p['url']
-            if url in MONITORED or url.removeprefix('https://coolcode.ca/') in CHECKS:
+            rule = import_rule(slug, url)
+            if url in MONITORED or rule:
                 row['reconciled'] = True
             issues = list(p.get('issues', []))
             if p.get('unavailable') and not issues and (slug, i) not in failures:
@@ -164,8 +194,14 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
                     candidate = drawer_history(responses[url], history, issues)
                     if sealed and not all('archive_sha256' in d for d in responses[url]['drawers'].values()):
                         issues.append('Archive checksums disappeared')
+            retained = series = None
+            if capture_index(slug, url):
+                retained = by_key[identity(slug, p)].get('captures', [])
+                if not issues and not p.get('unavailable') and url in responses:
+                    series = capture_history(responses[url], retained, issues)
             reading = record(slug, p, by_key, issues, now)
-            rule = CHECKS.get(url.removeprefix('https://coolcode.ca/'))
+            if retained is not None:
+                reading['captures'] = retained if 'issues' in reading or series is None else series
             if rule:
                 reading['scope'] = rule[0]
             elif url == PROPERTY:
