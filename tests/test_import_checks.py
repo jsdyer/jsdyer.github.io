@@ -161,7 +161,10 @@ class ImportChecks(unittest.TestCase):
                    checked=now, attempted=now, errors=[])
         d = dict(drawers={'moons': row}, attempted=now, checked_at=now, errors=[])
         self.assertFalse(inspect(key, d))
-        for change in (dict(first='2050-01'), dict(first='2024-17'), dict(first='2049-12'),
+        row['newly_blank'] = 1
+        self.assertEqual(inspect(key, d), ['Previously numeric readings now blank (1) · moons'])
+        del row['newly_blank']
+        for change in (dict(newly_blank=True), dict(newly_blank=9), dict(first='2050-01'), dict(first='2024-17'), dict(first='2049-12'),
                        dict(rows=3), dict(periods=True), dict(id='other'), dict(checked=None),
                        dict(complete_history=True, minimum_periods=10), dict(errors=['unreported failure'])):
             self.assertTrue(inspect(key, dict(d, drawers={'moons': dict(row, **change)})))

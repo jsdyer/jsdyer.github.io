@@ -110,7 +110,9 @@ function toolCard(row) {
     ul.append(...row.issues.map(reading));
     box.append(ul);
     const cause=row.issues.flatMap(c=>c.issues).join(' ');
-    const action=row.id==='datadrawer'?
+    const action=/previously numeric readings/i.test(cause)?
+      'Check for withdrawals or suppression in the source. Compare the same period and series in both editions. A blank is different from zero.':
+      row.id==='datadrawer'?
       'Open the collection status and check the affected IDs against the last good archive. Review the collection run before accepting a shorter history.':
       row.id==='deviceledger'?
       'Compare each identifier source with the duplicate, unmatched and retained counts. An archived identifier can belong to an active licence.':

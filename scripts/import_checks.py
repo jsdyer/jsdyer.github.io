@@ -329,6 +329,8 @@ def drawers(d):
                 or (first == last) != (periods == 1)
                 or period_index(last) - period_index(first) + 1 < periods):
             return False
+        if count(row.get('newly_blank', 0)) > row['rows']:
+            return False
         if row.get('complete_history') and periods < count(row['minimum_periods']):
             return False
     return errors == len(d['errors']) and (bool(errors) or instant(d['checked_at']) == attempted)
@@ -507,8 +509,15 @@ def check_import(tool_id, url, document):
                         day = instant(source['checked_at']).date().isoformat()
                         issues.append(f'{reason}. Kept {kept:,} listings verified {day} UTC.')
                 return issues
-            if path == DRAWERS and document['errors']:
-                return [f"Data Drawer collection errors · {len(document['errors'])}"]
+            if path == DRAWERS:
+                issues = []
+                if document['errors']:
+                    issues.append(f"Data Drawer collection errors · {len(document['errors'])}")
+                gaps = {k: r['newly_blank'] for k, r in document['drawers'].items() if r.get('newly_blank')}
+                if gaps:
+                    examples = ', '.join(sorted(gaps)[:4])
+                    issues.append(f"Previously numeric readings now blank ({sum(gaps.values())}) · {examples}")
+                return issues
             if path == DOCUMENTS and document['errors']:
                 errors = document['errors']
                 blocked = sum(isinstance(e, str) and e.endswith('HTTP Error 403: Forbidden') for e in errors)
