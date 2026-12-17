@@ -32,6 +32,7 @@ def check_outcomes(browser, base, screenshots):
         page.clock.set_fixed_time(now)
         context.route('**/admin/sign-in.mjs*',lambda route:route.fulfill(content_type='text/javascript',body='''
           import {initializeOverview} from './overview.mjs';
+          import {initializeIntegrity} from './integrity.mjs';
           import {initializeOutcomes} from './tool-outcomes.mjs';
           document.getElementById('gate').hidden=true;
           const root=document.getElementById('dashboard');
@@ -39,7 +40,10 @@ def check_outcomes(browser, base, screenshots):
           root.hidden=false;
           const session={signal:new AbortController().signal,token:'browser-fixture-token'};
           const overview=initializeOverview(session);
-          initializeOutcomes(session,overview.observe('outcomes'),()=>document.body.dataset.reloaded='yes',await (await fetch('/assets/tool-catalog.json')).json());
+          const catalog=await (await fetch('/assets/tool-catalog.json')).json();
+          const integrity=initializeIntegrity(session,catalog,overview.observe('integrity'));
+          const observe=overview.observe('outcomes');
+          integrity.bind(initializeOutcomes(session,report=>{observe(report);integrity.update(report);},()=>document.body.dataset.reloaded='yes',catalog));
         '''))
         cached=json.dumps(report);raw_reads=[]
         def raw_report(route):
@@ -188,10 +192,26 @@ def check_outcomes(browser, base, screenshots):
         expect(overview).to_contain_text('3 to inspect · 1 with incomplete evidence')
         expect(overview).to_contain_text('Overdue')
         expect(page.locator('#outcomes-body option[value=review]')).to_have_text('Needs review (4)')
+        page.locator('#integrity-panel > summary').click()
+        expect(page.locator('#integrity-status')).to_contain_text('unknown')
+        reading=dict(label='Records',unit='reports',url='https://coolcode.ca/lobbytrail/index.json',key='sample',
+                     observed=['2026-11-25',150000],baseline=['2026-11-24',270514],issues=['record count fell by at least 20%'],since=at,runs=2)
+        report['integrity']=dict(version=1,checked_at=report['checked_at'],tools=[dict(id='lobbytrail',checks=[reading],mode='snapshot')],
+                                 expected_checks=1,directory_warning='',changed_definitions=[],recovered=[])
+        page.locator('#integrity-load').click()
+        expect(page.locator('#integrity-status')).to_contain_text('1 tool flagged')
+        expect(page.locator('#integrity-results')).to_contain_text('270,514 reports')
+        expect(page.locator('#integrity-results')).to_contain_text('150,000 reports')
+        expect(page.locator('#integrity-alert')).to_contain_text('Overdue')
+        page.locator('#integrity-find').fill('nomatch')
+        expect(page.locator('#integrity-results')).to_contain_text('No tools match')
+        page.locator('#integrity-find').fill('lobby')
+        expect(page.locator('#integrity-results')).to_contain_text('2 consecutive checks')
         report['rows']=[{'bad':'result'}]
         page.get_by_role('button',name='Load saved report').click()
         expect(page.locator('#outcomes-body [role=status]').first).to_contain_text('invalid tool result')
         expect(page.locator('#outcomes-body tbody tr')).to_have_count(0)
+        expect(page.locator('#integrity-status')).to_contain_text('unknown')
         assert not errors,errors
     finally:
         context.close()

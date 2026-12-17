@@ -1,4 +1,4 @@
-/* Keep the four sources distinct. A single outage can affect more than one. */
+/* Keep the sources distinct. A single outage can affect more than one. */
 #dashboard { overflow-wrap:anywhere }
 main:has(#dashboard) h1 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:1rem }
 .desk-heading { display:flex; justify-content:space-between; gap:.7rem; align-items:center; flex-wrap:wrap }
@@ -90,3 +90,18 @@ main:has(#dashboard) h1 { font-size:clamp(1.6rem,4vw,2.4rem); margin-bottom:1rem
   #outcomes-body thead th:nth-child(2) { width:32% }
   #outcomes-body thead th:nth-child(3) { width:24% }
 }
+
+#integrity-status { font-weight:650 }
+#integrity-alert:empty { display:none }
+#integrity-alert { background:#fff5db; border-left:.25rem solid #997121; color:#613d06; padding:.7rem }
+#integrity-results article { margin:1rem 0; border-top:1px solid #c6d4cb; padding-top:.8rem }
+#integrity-results h3 { margin:0; font-size:1.14rem }
+#integrity-results small { display:block; color:#405b50; font-size:.9rem }
+#integrity-results ul { padding:0; list-style:none }
+#integrity-results li { margin:.5rem 0; padding:.55rem .85rem; background:#eef5f2; border-left:.23rem solid #477162 }
+#integrity-results [data-flag] { background:#fff4ec; border-left-color:#a7451c }
+#integrity-results strong { display:block; color:#832f12; font-weight:650 }
+#integrity-results p { margin:.45rem 0 }
+#integrity-panel :is(input,select) { max-width:100% }
+#integrity-panel .desk-note { margin-top:1rem }
+#integrity-recovered { padding-left:1.5rem }

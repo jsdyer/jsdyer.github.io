@@ -8,8 +8,9 @@ Local storage holds only a preference. A secure, HttpOnly, partitioned cookie ho
 
 ## Start with the overview
 
-**What needs attention?** reads four reports on sign-in. Items that need investigation appear first. Follow a row to see its evidence. **Refresh overview** rereads saved results without starting a workflow, running a test or changing the homepage.
+**What needs attention?** shows five areas on sign-in. Items that need investigation appear first. Follow a row to see its evidence. **Refresh overview** rereads saved results without starting a workflow, running a test or changing the homepage.
 
+- **[Data integrity](https://coolcode.ca/admin/#integrity)** groups discrepancies by tool. **Review data** shows the latest observation, the comparison when different and the first time a problem appeared. Look under **Recently cleared flags** for later successful readings. Select **Alert me in this tab** to enable desktop alerts for new findings during this unlocked session. See [coverage and investigation steps](data-integrity.md).
 - **Hourly lookups** tests fixed examples on the site, the Worker and selected external services. A failed example is different from a missing or overdue report. Expand recent changes in Live errors for recoveries.
 - **Worker requests** flags failure groups without a later successful response in the selected period. **Inspect log** opens Live errors, including separately retained test records. A test stays visible even when there are no visitor failures.
 - **Tool updates** flags failed or overdue collectors. Limited verification means evidence is incomplete. Use **Review updates** to see the latest run beside the publication status. Expand **Run details** or **Dates, counts and evidence** for the supporting records.
@@ -17,7 +18,7 @@ Local storage holds only a preference. A secure, HttpOnly, partitioned cookie ho
 
 The overview counts sections that need review. Each badge keeps the count from its own last report. The Worker badge counts distinct routes with at least one failure lacking a confirmed later success. Hourly failures count sample lookups. The Tool updates badge prioritizes issues beyond a late run. The full review list also includes timing delays with recent data and incomplete verification. Select a count to filter, or search a tool, failed step, region or reported HTTP code. A checked date describes published evidence. It cannot prove that every underlying record changed. Visitor reports count open submissions. Recorded tests stay separate.
 
-An overdue warning describes the age of the saved evidence. It leaves the last count visible even when that count was zero. Hourly samples and tool outcomes come from the same GitHub workflow. Use **Check GitHub now** under Tool outcomes to request both. When the new inspection arrives in the open panel, the dashboard also reloads the sample and Worker reports. **Refresh overview** only reads saved results. One failed lookup can appear in multiple areas. Unknown or late evidence needs checking even if the last available example passed. The summary uses the same results as the detail panels. Refresh when returning to a long-running tab. The browser only runs regional checks or requests Cloudflare usage when you use those controls.
+An overdue warning describes the age of the saved evidence. It leaves the last count visible even when that count was zero. Hourly samples, integrity checks and tool outcomes come from the same GitHub workflow. Use **Check GitHub now** under Tool outcomes to request a fresh run. When the new inspection arrives in the open panel, the dashboard also reloads the sample and Worker reports. **Refresh overview** only reads saved results. One failed lookup can appear in multiple areas. Unknown or late evidence needs checking even if the last available example passed. The summary uses the same results as the detail panels. Refresh when returning to a long-running tab. The browser only runs regional checks or requests Cloudflare usage when you use those controls.
 
 A build key keeps the dashboard styles and modules together. When the dashboard detects a newer edition, save unfinished work and follow its reload link. On older tabs without this hint, reload the page and sign in again.
 
@@ -178,14 +179,14 @@ labelled workflow-only checks. They are not missing dataset-monitoring coverage.
 
 These checks do not certify the accuracy of every record or exercise every tool's
 interactive features. Source validation and browser checks remain in each tool's
-workflow. Tools without scheduled workflows are outside this report. An expected
+workflow. Tools without scheduled workflows are outside the Tool outcomes table. They still appear under Data integrity. An expected
 unpublished archive, such as Air Check Diary's next month, can be a successful
 source check with unchanged retained data.
 
 The existing hourly `service-monitor.yml` workflow has a separate read-only
 observation job. It reads workflow state and the latest 20 runs per registered
 workflow, then reads public output metadata. It never dispatches, enables or
-retries collectors, and it does not send additional alerts. The Linux watchdog
+retries collectors. The integrity check writes review annotations and a run summary. The browser can display optional alerts. The Linux watchdog
 continues to own recovery and Healthchecks signalling. Its Healthchecks heartbeat
 monitors the watchdog service executing and saving its results. Collector download
 failures, old datasets, unreadable published timestamps and handled per-target

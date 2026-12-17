@@ -1,0 +1,169 @@
+"""Hourly public data checks. Keep suspect readings out of the comparison baseline."""
+from collections import Counter
+from copy import deepcopy
+from hashlib import sha256
+from html import escape
+from http.client import HTTPException
+import json
+import os
+from time import monotonic
+
+from data_integrity import MONITORED, review_reason
+from import_checks import CHECKS, check_import
+import static_checks
+from refresh_dates import check_url, fetch_metadata, refresh
+
+CATALOGUE_URL = 'https://coolcode.ca/assets/tool-catalog.json'
+
+
+def identity(tool_id, probe):
+    # A new file, coverage definition, counter, unit or explicit scope revision
+    # starts its own series. Labels and the position in an array are cosmetic.
+    spec = {k: probe[k] for k in ('url', 'path', 'precision', 'end_path', 'count_at', 'integrity_revision') if k in probe}
+    return sha256(json.dumps([tool_id, spec], sort_keys=True).encode()).hexdigest()[:24]
+
+
+def check_catalogue(tools, published):
+    """Catch equal-size omissions, duplicates and IDs pointed at the wrong project."""
+    if not isinstance(published, list) or not all(isinstance(t, dict) and isinstance(t.get('id'), str) for t in published):
+        return {}, 'The published tool directory could not be verified.'
+    counts = Counter(t['id'] for t in published)
+    by_id = {t['id']: t for t in published}
+    problems = {}
+    for tool in tools:
+        slug = tool['id']
+        if not counts[slug]:
+            problems[slug] = 'Missing from the published directory'
+        elif counts[slug] > 1:
+            problems[slug] = 'Duplicate tool ID in the published directory'
+        elif any(tool[k] != by_id[slug].get(k) for k in ('url', 'access', 'source', 'title')):
+            problems[slug] = 'Published tool name, destination or repository differs from the catalogue'
+    extra = len(counts.keys() - {t['id'] for t in tools})
+    return problems, (f'{extra} unexpected tool IDs in the published directory.' if extra else '')
+
+
+def record(slug, probe, previous, problems, now):
+    key = identity(slug, probe)
+    old = previous.get(key)
+    baseline = old['baseline'] if old else [probe.get('value'), probe.get('count')]
+    observed = [probe.get('value'), probe.get('count')] if not probe.get('unavailable') else None
+    result = dict(key=key, label=probe['label'], url=probe['url'], observed=observed, baseline=baseline)
+    if 'count_at' in probe:
+        result['unit'] = probe['count_at']['unit']
+    if observed:
+        fields = dict(date=[baseline[0], observed[0]], count=[baseline[1], observed[1]])
+        reason = review_reason(dict(tool=slug, label=probe['label'], fields=fields))
+        if reason:
+            problems.append(reason)
+        if not observed[0] and not probe.get('undated'):
+            problems.append('Source date could not be verified')
+        if probe.get('notice'):
+            result['notice'] = probe['notice']
+    if probe.get('undated'):
+        result['undated'] = True
+    if problems:
+        result['issues'] = list(dict.fromkeys(problems))
+        result['since'] = (old or {}).get('since', now)
+        result['runs'] = (old or {}).get('runs', 0) + 1
+    else:
+        result['baseline'] = observed
+    return result
+
+
+def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360):
+    """Reuse only responses read this run. Never reuse a previous run's HTTP cache."""
+    tools = deepcopy(tools)
+    prior = previous or {}
+    by_key = {x['key']: x for row in prior.get('tools', []) for x in row['checks']}
+    # Limit the extra work if a host stops responding. Queued probes remain
+    # unavailable until a real read succeeds, never silently passed or removed.
+    deadline = monotonic() + budget
+    responses = {}
+    def read(url):
+        check_url(url)
+        if shared is not None and url in shared:
+            doc = shared[url]
+        elif monotonic() < deadline:
+            doc = fetch(url)
+        else:
+            raise TimeoutError
+        responses[url] = doc
+        return doc
+
+    try:
+        directory = read(CATALOGUE_URL)
+    except (HTTPException, OSError, ValueError, RecursionError):
+        directory = None
+    directory_errors, warning = check_catalogue(tools, directory)
+    # Seed before refreshing, including the first run after adding a new probe.
+    for tool in tools:
+        for p in tool['data_info'].get('probes', []):
+            by_key.setdefault(identity(tool['id'], p), {'baseline': [p.get('value'), p.get('count')]})
+    failures = {}
+    refresh(tools, fetch=read, problems=failures)
+    rows, cleared, observed_keys = [], [], set()
+    for tool in tools:
+        slug = tool['id']
+        info = tool['data_info']
+        row = dict(id=slug, mode=info['mode'], checks=[])
+        if slug in directory_errors:
+            row['directory'] = directory_errors[slug]
+        evidence = {}
+        probes = list(info.get('probes', []))
+        if slug in static_checks.SUPPORTED:
+            row['reconciled'] = True
+            for item in static_checks.snapshot(slug, read):
+                probes.append(dict(undated=True, url=item['url'], label=item['label'],
+                                   count_at={'unit': item['unit']}, count=item['count'],
+                                   unavailable=item['count'] is None, issues=item['issues']))
+        for i, p in enumerate(probes):
+            url = p['url']
+            if url in MONITORED or url.removeprefix('https://coolcode.ca/') in CHECKS:
+                row['reconciled'] = True
+            issues = list(p.get('issues', []))
+            if p.get('unavailable') and not issues and (slug, i) not in failures:
+                issues.append('Published file could not be read')
+            if (slug, i) in failures:
+                issues.append(failures[slug, i])
+            if url in responses and url not in evidence:
+                evidence[url] = check_import(slug, url, responses[url])
+            issues.extend(evidence.get(url, []))
+            reading = record(slug, p, by_key, issues, now)
+            key = reading['key']
+            if key in observed_keys:
+                raise ValueError('Duplicate integrity measurement')
+            observed_keys.add(key)
+            before = by_key.get(key, {})
+            if before.get('issues') and not reading.get('issues'):
+                cleared.append(dict(id=slug, label=p['label'], issues=before['issues'], since=before['since'], at=now))
+            row['checks'].append(reading)
+        rows.append(row)
+    # An accidental deletion of a probe must not count as a recovery.
+    missing = {x['key']: dict(id=r['id'], label=x['label'], key=x['key'])
+               for r in prior.get('tools', []) for x in r['checks'] if x['key'] not in observed_keys}
+    return dict(version=1, checked_at=now, tools=rows, expected_checks=len(observed_keys), directory_warning=warning,
+                changed_definitions=list(missing.values()), recovered=(cleared + prior.get('recovered', []))[:60])
+
+
+def publish_summary(report):
+    lines = []
+    if report['directory_warning']:
+        lines.append(report['directory_warning'])
+    for row in report['tools']:
+        if 'directory' in row:
+            lines.append(row['id'] + ' · ' + row['directory'])
+        for check in row['checks']:
+            if 'issues' in check:
+                lines.append(' · '.join((row['id'], check['label'], ', '.join(check['issues']))))
+    if report['changed_definitions']:
+        lines.append(f"{len(report['changed_definitions'])} measurements removed or redefined. Review catalogue changes.")
+    if os.getenv('GITHUB_ACTIONS') == 'true':
+        for line in lines[:25]:
+            print('::warning title=Data integrity::' + line.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))
+    if path := os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(path, 'a', encoding='utf-8') as out:
+            count = sum(len(row['checks']) for row in report['tools'])
+            print('## Data integrity\n', file=out)
+            print(f"{count} published measurements · {len(lines)} review items · [Open Admin](https://coolcode.ca/admin/#integrity)\n", file=out)
+            if lines:
+                print('<pre>' + escape('\n'.join(lines[:100])) + '</pre>', file=out)

@@ -32,11 +32,11 @@
 <div id="dashboard" hidden></div>
 <template id="dashboard-layout">
 <div class="desk-heading"><h2 id="overview" tabindex="-1">What needs attention?</h2><span id="session-kind"></span><button type="button" id="sign-out">Lock admin</button></div>
-<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#errors">Live errors</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
+<nav aria-label="Admin navigation"><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="https://github.com/jsdyer/coolcode-admin/actions/workflows/check-search-console.yml">Private Google report</a><a href="#errors">Live errors</a><a href="#integrity">Data integrity</a><a href="#outcomes">Tool outcomes</a><a href="#statistics">Stats &amp; reports</a><a href="#services">Service status</a><a href="#cloudflare">Cloudflare usage</a><a href="#activity">Update log</a><a href="#homepage">Homepage &amp; polls</a><a href="#main-home">Main homepage</a><a href="#featured">V1 featured tools</a></nav>
 <section id="attention" aria-labelledby="overview">
 <div class="desk-heading"><p id="attention-status" role="status">Reading saved reports…</p><button type="button" id="refresh-overview">Refresh overview</button></div>
 <ul id="attention-list"></ul>
-<p id="monitor-delay" hidden>The same GitHub workflow checks hourly lookups and tool updates. An overdue report leaves their current status unknown. Open <a href="#outcomes">Tool outcomes</a> and select <b>Check GitHub now</b> to request both.</p>
+<p id="monitor-delay" hidden>The same GitHub workflow checks hourly lookups, data integrity and tool updates. An overdue report leaves their current status unknown. Open <a href="#outcomes">Tool outcomes</a> and select <b>Check GitHub now</b> to request a new report.</p>
 <p class="desk-note">Refresh overview reads saved results. The same failed lookup can appear in both the Worker log and hourly checks.</p>
 </section>
 <h2>Investigate</h2>
@@ -71,6 +71,25 @@
 <p>Recording began when monitoring was enabled. Entries are best effort and cover up to 30 UTC calendar days including today. Outages that prevent logging can leave gaps. A scheduled request through the Worker can appear in both sections. <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/inspection-trail-replay.md">See an example of a 502 and recovery</a>.</p></details>
 </details>
 </section>
+<section id="integrity"><details id="integrity-panel"><summary>Data integrity <small>Missing records, conflicting totals and checks by tool</small></summary>
+<div class="desk-heading"><p id="integrity-status" role="status">Reading the saved report…</p><button type="button" id="integrity-load">Reload integrity report</button></div>
+<p id="integrity-alert" role="alert"></p>
+<p id="integrity-coverage"></p>
+<div class="stats-toolbar">
+<label>Show <select id="integrity-filter" aria-label="Integrity results"></select></label>
+<label>Find a tool or check <input type="search" id="integrity-find"></label>
+</div>
+<div id="integrity-results"></div>
+<p id="integrity-links"></p>
+<details><summary>Recently cleared flags</summary><p>These readings passed a later check. A later reading cannot confirm what happened during a gap.</p><ol id="integrity-recovered"></ol></details>
+<details><summary>What gets checked?</summary>
+<p>Every directory entry is checked against the catalogue by tool ID, name, destination, access type and repository. Tools with published data can also have date, count or import checks. The filters overlap. For example, a tool can have both counts and import checks.</p>
+<p>We flag unreadable fields, dates moving backwards, counts falling to zero and drops of at least 20% from counts of 10 or more. We allow ordinary swings in active buses and power outages. A flagged value stays out of the comparison until it passes. An older copy may still be useful.</p>
+<p>Import checks vary by source. They include regional totals, identifiers and file lists. Equal counts can still hide swapped records. Open Tool outcomes for source delays or retained copies and Live errors for lookup failures.</p>
+</details>
+<p class="desk-note">GitHub checks hourly and can run late. This view reads the saved report about every five minutes while open. To run a fresh check, select <a href="#outcomes">Tool outcomes</a> and then <b>Check GitHub now</b>.</p>
+<button type="button" id="integrity-listen" hidden>Alert me in this tab</button> <span id="integrity-hint" role="status"></span>
+</details></section>
 <section id="outcomes"><details id="outcomes-panel"><summary>Tool outcomes <small>Scheduled collections and what readers can still use</small></summary>
 <p>Each row tracks one scheduled update. A late run can leave recent data online. A failed source can affect just one region. Start with the reason below, then open the run or published evidence.</p>
 <p>Load saved report reads the latest results. Check GitHub now requests new hourly samples and a workflow inspection. This can take several minutes. Neither button retries failed tool updates. Each flagged update appears under one main reason. The GitHub failure filter includes failures across those groups.</p>
@@ -163,7 +182,7 @@
 <p><a href="https://dash.cloudflare.com/?to=/:account/workers-and-pages">Workers dashboard</a> · <a href="https://dash.cloudflare.com/?to=/:account/workers/d1">D1 dashboard</a> · <a href="https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/site-administration.md#cloudflare-usage">Connect live usage</a></p>
 </details></section>
 <section id="activity"><details id="activity-panel"><summary>Update log <small>Browse past runs, refresh attempts and changes by project</small></summary>
-<p>For current problems and changes in record counts, see <a href="#outcomes">Tool outcomes</a>.</p><div id="activity-body"></div></details></section>
+<p>For current problems, see <a href="#integrity">Data integrity</a> and <a href="#outcomes">Tool outcomes</a>.</p><div id="activity-body"></div></details></section>
 <p id="health" aria-live="polite">Loading the published catalogue…</p>
 <a href="#overview">Back to overview</a>
 <footer><a href="/sitemap.xml">Sitemap</a><a href="https://search.google.com/search-console?resource_id=sc-domain%3Acoolcode.ca">Google Search Console</a><a href="/report/">Report an issue</a></footer>

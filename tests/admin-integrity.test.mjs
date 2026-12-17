@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {integrityData,integritySummary} from '../admin/integrity.mjs';
+import {describe} from '../admin/overview.mjs';
+
+const at='2026-12-16T02:00:00Z',now=Date.parse(at);
+const catalog=[{id:'bus',title:'Bus tracker'},{id:'map',title:'Map'}];
+const check={key:'first',url:'https://coolcode.ca/bus/status.json',label:'Stops',unit:'stops',baseline:['2026-12-16',100],observed:['2026-12-16',100]};
+const make=()=>({checked_at:at,integrity:{version:1,checked_at:at,directory_warning:'',changed_definitions:[],recovered:[],expected_checks:1,
+  tools:[{id:'bus',mode:'snapshot',checks:[structuredClone(check)],reconciled:true},{id:'map',mode:'local',checks:[]}]}});
+
+test('distinguish coverage from findings and expire a saved pass',()=>{
+  const data=integrityData(make(),catalog);
+  assert.deepEqual([data.measured,data.counted,data.deep,data.flagged.length],[1,1,1,0]);
+  assert.equal(describe('integrity',data,now).level,'quiet');
+  assert.match(integritySummary(data,now).note,/1 of 2/);
+  assert.equal(integritySummary(data,now+7200001).label,'Unknown');
+  assert.match(integritySummary(data,now-301000).warning,/future/);
+});
+
+test('issues are grouped per tool and retain evidence even when stale',()=>{
+  const input=make();
+  Object.assign(input.integrity.tools[0].checks[0],{issues:['count fell to zero'],since:at,runs:2,observed:['2026-12-16',0]});
+  input.integrity.tools[0].directory='Duplicate entry';
+  const data=integrityData(input,catalog);
+  assert.equal(data.flagged.length,1);
+  assert.equal(data.active.length,2);
+  assert.equal(integritySummary(data,now).level,'urgent');
+  assert.match(integritySummary(data,now+8000000).text,/Bus tracker/);
+});
+
+test('missing, incomplete or inconsistent reports cannot give an all clear',()=>{
+  assert.equal(integrityData({},catalog),null);
+  for(const update of [d=>d.tools[0].checks.pop(),d=>d.tools.push(d.tools[0]),
+    d=>d.tools[0].checks[0].observed=null,d=>d.tools[0].checks[0].observed[1]=-1,
+    d=>d.tools[0].checks[0].issues=[],d=>d.checked_at='invalid']) {
+    const report=make();update(report.integrity);
+    assert.equal(integrityData(report,catalog),null);
+  }
+  const data=integrityData(make(),catalog.slice(0,1));
+  assert.equal(integritySummary(data,now).level,'review');
+  assert.match(integritySummary(data,now).text,/different tools/);
+});

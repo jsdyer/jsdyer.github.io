@@ -5637,7 +5637,26 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "A dated Prelinger film selection sits alongside live Internet Archive search, previews and file lists."
+      "detail": "A dated Prelinger film selection sits alongside live Internet Archive search, previews and file lists.",
+      "probes": [
+        {
+          "label": "Introductory film selection checked",
+          "url": "https://coolcode.ca/mediaechoes/data/reels.json",
+          "path": [
+            "checkedAt"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "film examples",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-12-04 19:19 UTC",
+          "count": 82
+        }
+      ]
     },
     "readme": {
       "note": "Use Encarta software · 1995 to narrow the search to software records with Encarta in the title and a catalogue date in 1995. The source search included Microsoft Encarta ’95 (1995 MPEG Edition), identifier encarta95. Inspect its files or refine the search by creator. The Myst software · 1993 and Homestar Runner · Flash shortcuts also combine title and collection or year filters. In Public Reels, try City life and the 1900s to find San Francisco earthquake footage, or explore railways, television and home movies across decades. Search catalogue descriptions, load optional stills or continue into the full Archive with shortcuts for Halifax, Vancouver and vintage software. Filter the collection, play or shuffle a film, and save a local playlist with JSON import/export. Only films with an explicit public-domain designation in Archive metadata enter this shelf; the source designation does not guarantee rights in every jurisdiction. Playback loads Internet Archive only after you choose a film. The wider software/media search remains available below."
@@ -13485,7 +13504,29 @@
     "data_info": {
       "mode": "mixed",
       "detail": "Weekly retained APIs.guru definitions, with optional local OpenAPI JSON comparison.",
-      "cadence": "Weekly"
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Source snapshot generated",
+          "url": "https://coolcode.ca/apiarchaeology/data/manifest.json",
+          "path": [
+            "captures",
+            0,
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "apiCount"
+            ],
+            "unit": "tracked APIs"
+          },
+          "value": "2026-12-16 02:55 UTC",
+          "count": 6
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -13893,7 +13934,26 @@
     "data_info": {
       "mode": "mixed",
       "detail": "Public package records from npm, Packagist, NuGet and Hex, jsDelivr CDN counts, weekly examples, npm RSS and optional local watchlists.",
-      "cadence": "Weekly"
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Package registry capture",
+          "url": "https://coolcode.ca/packagepulse/data/defaults.json",
+          "path": [
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "packages"
+            ],
+            "unit": "default packages",
+            "measure": "length"
+          },
+          "value": "2026-12-16 03:46 UTC",
+          "count": 2
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -13937,7 +13997,60 @@
     "data_info": {
       "mode": "mixed",
       "detail": "Search the Met, Chicago, Cleveland and Harvard live. Compare saved Chicago colours and dated records from NGA, Getty and Montréal.",
-      "cadence": "Live museum searches; opening collection and Montréal selection refreshed manually"
+      "cadence": "Live museum searches; opening collection and Montréal selection refreshed manually",
+      "probes": [
+        {
+          "label": "Opening art selection retrieved",
+          "url": "https://coolcode.ca/arttimeline/data/collection.json",
+          "path": [
+            "retrievedAt"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "opening works",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-11-26 04:47 UTC",
+          "count": 55
+        },
+        {
+          "label": "Chicago colour index built",
+          "url": "https://coolcode.ca/arttimeline/data/colours.json",
+          "path": [
+            "indexedAt"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "indexed works",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-12-14 01:20 UTC",
+          "count": 1887
+        },
+        {
+          "label": "Montréal collection retrieved",
+          "url": "https://coolcode.ca/arttimeline/data/mac.json",
+          "path": [
+            "retrievedAt"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "Montréal works",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-11-29 19:01 UTC",
+          "count": 138
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -13968,7 +14081,26 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Live Open Food Facts barcode lookups, dated starter labels and local receipt comparisons. Optional private receipt history compares dated package quantities and actual prices."
+      "detail": "Live Open Food Facts barcode lookups, dated starter labels and local receipt comparisons. Optional private receipt history compares dated package quantities and actual prices.",
+      "probes": [
+        {
+          "label": "Starter labels captured",
+          "url": "https://coolcode.ca/labelcompare/data/examples.json",
+          "path": [
+            "capturedAt"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "label examples",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-11-23 05:20 UTC",
+          "count": 3
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -14072,7 +14204,35 @@
     "data_info": {
       "mode": "mixed",
       "detail": "Curated shelves, reusable Headline Vault captures and live full-text searches from Library of Congress Chronicling America.",
-      "cadence": "Weekly"
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Oldest newspaper source response",
+          "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
+          "path": [
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "topics"
+            ],
+            "unit": "newspaper topics",
+            "measure": "length"
+          },
+          "value": "2026-12-16 19:31 UTC",
+          "count": 5
+        },
+        {
+          "label": "All newspaper shelf responses checked",
+          "url": "https://coolcode.ca/oldnews-oddities/data/shelf.json",
+          "path": [
+            "collectionCheckedAt"
+          ],
+          "precision": "minute",
+          "value": "2026-12-16 19:35 UTC"
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -14186,7 +14346,41 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Open North supplies representatives on demand. All 343 federal ridings include April 2025 Elections Canada results and 2021 Census figures on the 2023 boundaries."
+      "detail": "Open North supplies representatives on demand. All 343 federal ridings include April 2025 Elections Canada results and 2021 Census figures on the 2023 boundaries.",
+      "probes": [
+        {
+          "label": "Federal riding profiles checked",
+          "url": "https://coolcode.ca/civiclookup/federal-riding-profiles/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "riding profiles"
+          },
+          "precision": "minute",
+          "value": "2026-11-30 12:03 UTC",
+          "count": 343
+        },
+        {
+          "label": "Federal election date",
+          "url": "https://coolcode.ca/civiclookup/data/election-2025.json",
+          "path": [
+            "election"
+          ],
+          "count_at": {
+            "path": [
+              "districts"
+            ],
+            "unit": "electoral districts",
+            "measure": "length"
+          },
+          "value": "2025-04-28",
+          "count": 343
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -14228,7 +14422,26 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Radio Browser supplies station metadata, with a dated starting collection and live directory searches. The funding calculator uses section 15 of the Radio Regulations."
+      "detail": "Radio Browser supplies station metadata, with a dated starting collection and live directory searches. The funding calculator uses section 15 of the Radio Regulations.",
+      "probes": [
+        {
+          "label": "Starting radio directory captured",
+          "url": "https://coolcode.ca/streamatlas/data/stations.json",
+          "path": [
+            "capturedAt"
+          ],
+          "count_at": {
+            "path": [
+              "stations"
+            ],
+            "unit": "station examples",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-11-23 06:14 UTC",
+          "count": 34
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -14359,7 +14572,26 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "MusicBrainz release metadata, with a retained edition selection and on-demand artist and release searches."
+      "detail": "MusicBrainz release metadata, with a retained edition selection and on-demand artist and release searches.",
+      "probes": [
+        {
+          "label": "Opening album comparison captured",
+          "url": "https://coolcode.ca/formatshift/data/opening.json",
+          "path": [
+            "capturedAt"
+          ],
+          "count_at": {
+            "path": [
+              "releases"
+            ],
+            "unit": "release examples",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-11-23 06:10 UTC",
+          "count": 8
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -14510,7 +14742,26 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Dated Astrometry.net metadata, imported receipts and owner-triggered image solves; photos are submitted only by an explicit action."
+      "detail": "Dated Astrometry.net metadata, imported receipts and owner-triggered image solves; photos are submitted only by an explicit action.",
+      "probes": [
+        {
+          "label": "Example astrometric solution captured",
+          "url": "https://coolcode.ca/platesolvelab/data/example.json",
+          "path": [
+            "capturedAt"
+          ],
+          "count_at": {
+            "path": [
+              "objects"
+            ],
+            "unit": "objects in the example",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-11-23 08:09 UTC",
+          "count": 5
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -14713,7 +14964,30 @@
     "data_info": {
       "mode": "mixed",
       "detail": "Search ECCC's station catalogue, explore retained Canadian gauge observations, or fetch recent readings and historical daily means for any station.",
-      "cadence": "Daily"
+      "cadence": "Daily",
+      "probes": [
+        {
+          "label": "River observation capture",
+          "url": "https://coolcode.ca/riverpulse/data/index.json",
+          "path": [
+            "captures",
+            0,
+            "capturedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "captures",
+              0,
+              "stationIds"
+            ],
+            "unit": "station IDs in capture",
+            "measure": "length"
+          },
+          "value": "2026-12-16 11:57 UTC",
+          "count": 3
+        }
+      ]
     },
     "sync_manifest": true,
     "readme": {
@@ -16855,7 +17129,25 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "NASA supplies live search results, file manifests and credits. Curated collections preserve checked identifiers, media types and catalogue dates."
+      "detail": "NASA supplies live search results, file manifests and credits. Curated collections preserve checked identifiers, media types and catalogue dates.",
+      "probes": [
+        {
+          "label": "First NASA selection entry checked",
+          "url": "https://coolcode.ca/missionmedia/collection-records.json",
+          "path": [
+            0,
+            "checkedAt"
+          ],
+          "count_at": {
+            "path": [],
+            "unit": "curated entries",
+            "measure": "length"
+          },
+          "precision": "minute",
+          "value": "2026-12-02 05:04 UTC",
+          "count": 17
+        }
+      ]
     },
     "readme": {
       "note": "Try Canadarm2 photos, a Perseverance landing video search or Houston podcasts. The buttons reset year filters and jump to live NASA results. If NASA is unavailable, the saved archive selections still have source notes and links. Search NASA by subject, paste a NASA ID or record URL, or browse the curated archive collections. Open a record to inspect its original assets and captions. Save records into private local boards with notes; export a backup or credits for the selected board. Dates reflect source records, and credits do not grant reuse rights. The exact record link can be shared without sharing board names or notes. No API key is needed."
@@ -17790,7 +18082,25 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Weekly regional Wikidata filming-location captures across Canada, with optional live TMDb details."
+      "detail": "Weekly regional Wikidata filming-location captures across Canada, with optional live TMDb details.",
+      "probes": [
+        {
+          "label": "Wikidata filming locations fetched",
+          "url": "https://coolcode.ca/screenplaces/data/catalogue.json",
+          "path": [
+            "fetched_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "total_records"
+            ],
+            "unit": "regional filming records"
+          },
+          "value": "2026-12-11 02:50 UTC",
+          "count": 1852
+        }
+      ]
     },
     "readme": {
       "note": "Search for a production such as The X-Files, then inspect the precision label before planning a visit. A city-level record only establishes that Wikidata associates the production with that city; choose recorded venues/sites for more specific leads and inspect each filming statement's references. Select **Map** to open the marker, then return directly to the production. **Link to this location** opens the same catalogue record in a shareable view. Live Wikidata lookups have no saved record link. Use **Pictures of this place** on a result to open Commons Lens with that record’s coordinates prefilled. Commons Lens waits for you to submit before requesting media."
@@ -18023,7 +18333,25 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Your moving budget alongside Statistics Canada spending context and a dated comparison of official vehicle renewal fees."
+      "detail": "Your moving budget alongside Statistics Canada spending context and a dated comparison of official vehicle renewal fees.",
+      "probes": [
+        {
+          "label": "Statistics Canada spending sources checked",
+          "url": "https://coolcode.ca/movebench/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "profile_count"
+            ],
+            "unit": "profiles"
+          },
+          "value": "2026-12-07 09:27 UTC",
+          "count": 143
+        }
+      ]
     },
     "readme": {
       "note": "Enter actual pay and expenses for your current and proposed places. Move Bench separates the gross-pay change from the expense change, calculates an equivalent gross salary and shows moving-cost recovery. All salary comparisons are before income tax and payroll deductions; provincial household averages appear only as dated context and never fill your budget automatically. Vancouver/Halifax place presets preserve your financial entries, and a research checklist links to product prices, groceries, housing, wages and regulated Atlantic fuel limits with their geographic and date limitations. The vehicle-fee guide charts annual registration costs across all ten provinces and three territories. Select a bar to compare two renewal bills and share the comparison link. It separates insurance, shows both Newfoundland and Labrador payment rates and distinguishes Nunavut communities by highway access."
@@ -23936,7 +24264,25 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Schmieder and Kring’s September 2019 compilation records the ages, sizes and locations of Canadian impact structures."
+      "detail": "Schmieder and Kring’s September 2019 compilation records the ages, sizes and locations of Canadian impact structures.",
+      "probes": [
+        {
+          "label": "Impact structure compilation edition",
+          "url": "https://coolcode.ca/cratershelf/data/catalogue.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "impact structures",
+            "measure": "length"
+          },
+          "value": "2019-09",
+          "count": 31
+        }
+      ]
     },
     "result_directory": {
       "path": "results/",
@@ -24172,7 +24518,17 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Weekly checks of IERS daily rotation estimates since 1962 alongside fixed CHS, ECCC and BIPM examples. Dates are processed locally."
+      "detail": "Weekly checks of IERS daily rotation estimates since 1962 alongside fixed CHS, ECCC and BIPM examples. Dates are processed locally.",
+      "probes": [
+        {
+          "label": "IERS series checked",
+          "url": "https://coolcode.ca/measuredhere/data/rotation-check.json",
+          "path": [
+            "checked"
+          ],
+          "value": "2026-12-16"
+        }
+      ]
     },
     "sync_manifest": true,
     "task_label": "Trace a measurement to its source",
@@ -27853,7 +28209,26 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Selected official Canadian HTML pages, PDFs and public document histories. Observation times and publisher dates are recorded separately."
+      "detail": "Selected official Canadian HTML pages, PDFs and public document histories. Observation times and publisher dates are recorded separately.",
+      "probes": [
+        {
+          "label": "Government document editions and saved text checked",
+          "url": "https://coolcode.ca/documenttrail/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "documents"
+            ],
+            "unit": "monitored documents",
+            "measure": "length"
+          },
+          "value": "2026-12-13 12:32 UTC",
+          "count": 25
+        }
+      ]
     },
     "task_label": "Compare government document revisions",
     "sync_manifest": true,
@@ -27891,7 +28266,25 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "CRTC Public Proceedings and linked Commission records. Dates and status follow the saved register. Check the official file before participating."
+      "detail": "CRTC Public Proceedings and linked Commission records. Dates and status follow the saved register. Check the official file before participating.",
+      "probes": [
+        {
+          "label": "Part 1 applications, decisions and register history checked",
+          "url": "https://coolcode.ca/crtcfile/data/status.json",
+          "path": [
+            "checked_at"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "applications"
+          },
+          "value": "2026-12-16 21:50 UTC",
+          "count": 1970
+        }
+      ]
     },
     "task_label": "Trace CRTC applications and decisions",
     "sync_manifest": true,
@@ -28220,7 +28613,25 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "Search worldwide radar scenes, explore saved Canadian examples or compare Landsat water records from Digital Earth Africa."
+      "detail": "Search worldwide radar scenes, explore saved Canadian examples or compare Landsat water records from Digital Earth Africa.",
+      "probes": [
+        {
+          "label": "Terrain examples retrieved",
+          "url": "https://coolcode.ca/radarscenes/data/terrain/index.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "studies"
+            ],
+            "unit": "studies",
+            "measure": "length"
+          },
+          "value": "2026-12-12",
+          "count": 2
+        }
+      ]
     },
     "readme": {
       "note": "Look up your town, pick it from the results and press **Last 12 weeks**. Keep the first radar pass fixed and move through matching dates. Slide across the images to spot changes around shorelines and fields. Try **Add NASA true colour** to compare the radar with daylight images. The flood example and elevation studies are separate saved views. In Africa water, compare Lake Naivasha with Theewaterskloof, switch to a single calendar month and choose a year to see the individual readings. Search another area to replace either waterbody. Each percentage uses that site’s mapped footprint. Use Find radar scenes to inspect recent images there."
@@ -29011,7 +29422,25 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "The Ontario Council of University Libraries indexes historical topographic maps of Ontario published from 1906 to 1977."
+      "detail": "The Ontario Council of University Libraries indexes historical topographic maps of Ontario published from 1906 to 1977.",
+      "probes": [
+        {
+          "label": "Scanned map catalogue checked",
+          "url": "https://coolcode.ca/mapeditions/catalogue.json",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "records"
+            ],
+            "unit": "catalogue records",
+            "measure": "length"
+          },
+          "value": "2026-12-13",
+          "count": 1088
+        }
+      ]
     },
     "dataset": {
       "title": "Ontario historical topographic map index, 1906–1977",
@@ -29062,7 +29491,25 @@
     "data_info": {
       "mode": "snapshot",
       "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026.",
-      "cadence": "Historical edition"
+      "cadence": "Historical edition",
+      "probes": [
+        {
+          "label": "HTTP Archive comparison cutoff",
+          "url": "https://coolcode.ca/webhistory/data.json",
+          "path": [
+            "cutoff"
+          ],
+          "count_at": {
+            "path": [
+              "metrics"
+            ],
+            "unit": "metrics",
+            "measure": "length"
+          },
+          "value": "2026-11-01",
+          "count": 15
+        }
+      ]
     },
     "dataset": {
       "title": "Historical desktop and mobile web measures from HTTP Archive",
@@ -29156,7 +29603,27 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Ontario publishes field visits from closed cases. WorkSafeBC reports annual enforcement totals and revises penalties after reviews."
+      "detail": "Ontario publishes field visits from closed cases. WorkSafeBC reports annual enforcement totals and revises penalties after reviews.",
+      "probes": [
+        {
+          "label": "B.C. penalty series in the 2024 report",
+          "url": "https://coolcode.ca/workplacesafety/bc.json",
+          "path": [
+            "2024",
+            "asOf"
+          ],
+          "count_at": {
+            "path": [
+              "2024",
+              "years"
+            ],
+            "unit": "report years",
+            "measure": "length"
+          },
+          "value": "2025-01-20",
+          "count": 5
+        }
+      ]
     },
     "sync_manifest": true,
     "task_label": "Explore inspection orders and workplace penalties",
@@ -29186,7 +29653,25 @@
     "access": "browser",
     "data_info": {
       "mode": "snapshot",
-      "detail": "Canadian PlantWatch, FrogWatch and IceWatch observations from the NatureWatch archive of August 31, 2026."
+      "detail": "Canadian PlantWatch, FrogWatch and IceWatch observations from the NatureWatch archive of August 31, 2026.",
+      "probes": [
+        {
+          "label": "NatureWatch archive edition",
+          "url": "https://coolcode.ca/springclock/data/seasons.json",
+          "path": [
+            "edition"
+          ],
+          "count_at": {
+            "path": [
+              "series"
+            ],
+            "unit": "seasonal series",
+            "measure": "length"
+          },
+          "value": "2026-08-31",
+          "count": 85
+        }
+      ]
     },
     "sync_manifest": true,
     "task_label": "Compare spring dates across Canada",

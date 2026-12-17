@@ -12,6 +12,7 @@ import os
 from pathlib import Path
 import re
 import sys
+from time import monotonic
 from threading import Event
 from urllib.parse import quote, urlencode
 
@@ -21,6 +22,7 @@ from lobby_receipt import verify_lobby_receipt
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 from refresh_dates import record_count
+import integrity_monitor
 
 ACTIVE = wd.ACTIVE
 FAILED = {'failure', 'timed_out', 'cancelled', 'action_required', 'startup_failure'}
@@ -74,14 +76,17 @@ def run_record(run, repo):
 
 class ReportHTTP:
     """Stop the whole observation on a shared GitHub limit, before replacing the report."""
-    def __init__(self, client, stopped):
-        self.client, self.stopped = client, stopped
+    def __init__(self, client, stopped, public_reads=None):
+        self.client, self.stopped, self.public_reads = client, stopped, public_reads
 
     def request(self, method, path, **kwargs):
         if self.stopped.is_set():
             raise RuntimeError('GitHub observation stopped. Keeping the previous dated report.')
         try:
-            return self.client.request(method, path, **kwargs)
+            result = self.client.request(method, path, **kwargs)
+            if self.public_reads is not None and kwargs.get('public') and method == 'GET':
+                self.public_reads.setdefault(path, result)
+            return result
         except wd.SafeError as exc:
             if exc.kind != 'rate_limited' or kwargs.get('public'):
                 raise
@@ -783,10 +788,12 @@ def main():
     tools = json.loads((ROOT / 'data/tools.json').read_text())
     previous = json.loads(args.previous.read_text()) if args.previous and args.previous.exists() else None
     old = {(r['repo'], r['workflow']): r for r in (previous or {}).get('rows', [])}
+    started = monotonic()
     stopped = Event()
+    public_reads = {}
     def check(target):
         matched = [t for t in tools if t['source'].rstrip('/') == 'https://github.com/' + target['repo']]
-        result = observe(target, matched, dt.datetime.now(wd.UTC), ReportHTTP(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), stopped), old.get((target['repo'], str(target['workflow']))), fresh=args.fresh)
+        result = observe(target, matched, dt.datetime.now(wd.UTC), ReportHTTP(wd.HTTP(os.environ.get('GH_TOKEN'), timeout=15), stopped, public_reads), old.get((target['repo'], str(target['workflow']))), fresh=args.fresh)
         print(target['repo'], target['workflow'], result['status'], flush=True)
         return result
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -795,6 +802,12 @@ def main():
         raise RuntimeError('Incomplete workflow observation. Previous report retained.')
     report = assemble(rows, dt.datetime.now(wd.UTC), previous, os.environ.get('GITHUB_RUN_ID'))
     report['read_mode'] = 'fresh' if args.fresh else 'cached_where_unchanged'
+    # Do not persist source documents or send a token to a data URL. The
+    # integrity pass also covers unscheduled tools and bypasses old cached reads.
+    integrity = integrity_monitor.run(tools, report['checked_at'], (previous or {}).get('integrity'),
+                                      shared=public_reads, budget=min(360, 720 - (monotonic() - started)))
+    report['integrity'] = integrity
+    integrity_monitor.publish_summary(integrity)
     wd.atomic_json(args.output, report)
     print(json.dumps(report['summary']))
     # Observed failures belong in the report; failure to produce/save the report

@@ -9,6 +9,7 @@ import {initializeCanadaChecks} from './canada-panel.mjs';
 import {initializeCloudflareUsage} from './cloudflare-usage.mjs';
 import {initializeHomepage,initializeV2} from './homepage.mjs';
 import {initializeErrors} from './errors.mjs';
+import {initializeIntegrity} from './integrity.mjs';
 import {initializeOutcomes} from './tool-outcomes.mjs';
 const $ = id => document.getElementById(id);
 const api = 'https://api.github.com/repos/jsdyer/jsdyer.github.io/contents/data/featured.json';
@@ -109,7 +110,13 @@ export async function openDashboard(session, initialMetrics) {
   initializeActivity(session.signal);
   const samples = initializeScheduledChecks(session.signal, $('scheduled-checks'), $('errors-samples'),overview.observe('samples'));
   const errors=initializeErrors(session, catalog, samples,overview.observe('worker'),refreshNames);
-  const outcomes=initializeOutcomes(session,overview.observe('outcomes'),()=>Promise.allSettled([samples(true),errors()]),catalog,refreshNames);
+  const integrity=initializeIntegrity(session,catalog,overview.observe('integrity'));
+  const observeOutcomes=overview.observe('outcomes');
+  const outcomes=initializeOutcomes(session,report=>{
+    observeOutcomes(report);
+    integrity.update(report);
+  },()=>Promise.allSettled([samples(true),errors()]),catalog,refreshNames);
+  integrity.bind(outcomes);
   errors();
   samples();
   overview.bind([reports,outcomes,errors,()=>samples(true)]);

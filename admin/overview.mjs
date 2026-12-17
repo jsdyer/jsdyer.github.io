@@ -1,8 +1,10 @@
 import {explainLookup,groupLookups} from './lookup-diagnosis.mjs';
 import {elapsed,sampleDetail} from './report-time.mjs';
 import {lateOnly,reportAge,reviewCounts,diagnosis} from './tool-outcomes.mjs';
+import {integritySummary} from './integrity.mjs';
 
 const names = {
+  integrity:['Data integrity','integrity','Review data'],
   samples:['Hourly lookups','errors','Check samples'],
   worker:['Worker requests','worker-log','Inspect log'],
   outcomes:['Tool updates','outcomes','Review updates'],
@@ -23,6 +25,7 @@ function warning(age,at,now) {
 export function describe(key,data,now=Date.now()) {
   if (data === undefined) return result('waiting','Checking','Reading the saved report…');
   if (data === null) return result('review','Unknown','Could not read this report. Open the details or refresh.');
+  if (key==='integrity') return integritySummary(data,now);
   if (key==='samples') {
     const bad=data.checks.filter(x=>!x.ok);
     const age=now-Date.parse(data.checked_at);
@@ -98,7 +101,7 @@ export function initializeOverview(session) {
     let delayed=false;
     for (const key of keys) {
       const {level,label,text,note,warning}=describe(key,evidence[key]);
-      if ((key==='samples' || key==='outcomes') && warning && Date.parse(evidence[key]?.checked_at)<Date.now()) delayed=true;
+      if ((key==='samples' || key==='outcomes' || key==='integrity') && warning && Date.parse(evidence[key]?.checked_at)<Date.now()) delayed=true;
       const row=rows[key];
       const alert=row.querySelector('.report-warning');
       if(row.dataset.level===level && alert.textContent===warning && row.querySelector('span').textContent===text && row.querySelector('small').textContent===note && row.querySelector('strong').textContent===label)continue;

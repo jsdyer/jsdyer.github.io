@@ -1,5 +1,25 @@
 # Checking downloads and historical comparisons
 
+## What needs review now
+
+Open [Admin → Data integrity](https://coolcode.ca/admin/#integrity). The overview highlights tools that need review, even when a fetch or build passed. Select **All tools** and search by title, field or unit to see what each check covers. A tool can appear in several filters. **Directory only** means that this panel verifies the published listing. It cannot validate an individual live lookup, local input or installed program. Use **Live errors** for request failures and **Tool outcomes** for stale data, failed workflows and retained copies.
+
+The [hourly service monitor](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/service-monitor.yml) writes the integrity section of the existing public collector report, even when no one has Admin open. It uses the existing report branch and permissions. Deploy the main branch with the normal Pages build and run **CoolCode service checks** on main after changing a rule. **Tool outcomes → Check GitHub now** also requests a new observation. The check does not start individual collectors or replace their data. No VPS install or update is involved.
+
+Admin automatically rereads the saved report about every five minutes while visible. Allow **Alert me in this tab** for desktop notifications of new findings while the tab stays unlocked. Locking Admin ends notifications. A closed or suspended tab cannot deliver them. The dashboard also warns when a report is missing, unreadable, more than two hours old or more than five minutes in the future. Scheduling, publication and browser delays apply.
+
+## What is checked
+
+- Compare each tool ID, destination, repository, access type and title with the deployed directory. A deployment in progress can temporarily show a mismatch.
+- Read each configured public file, using any fresh response from this same workflow. Previous HTTP cache entries do not count. A time limit or unreadable response leaves a check unavailable. There is no automatic rollback.
+- Read dates and counts from the catalogue definitions. Check selected import summaries and records in `scripts/import_checks.py` and `scripts/data_integrity.py`. Examples include duplicate IDs, missing regions, counts by file, contract history arithmetic and the Border Pulse report hash. Fixed editions without trustworthy capture dates have separate tests in `scripts/static_checks.py`. For a new edition, review and update its documented inventory and tests together.
+- Compare against the last passing observation of that field. The initial comparison uses the existing catalogue reading where available. A suspicious reading stays out of the baseline. The first flagged time and number of consecutive checks apply to that measurement even if the error changes. Up to 60 later successful readings of previously flagged measurements appear under **Recently cleared flags**. Directory differences and definition changes are separate.
+- Tool ID, source URL, selectors, date precision and count definition identify a series. Renaming a label or reordering fields keeps the baseline. If the source changes meaning without changing any of those fields, verify the replacement edition, update the catalogue value and document a new `integrity_revision` on the probe. A removed or redefined measurement is flagged at the transition and never counted as a recovery.
+
+To verify a release, inspect the workflow summary and its report on the `collector-outcomes-log` branch. Check the report time, unexpected scope changes, flagged measurements and coverage counts. The public report includes summary evidence only. Keep raw records, request errors and credentials out of integrity findings. Importers remain responsible for source-level parsing, identity and pre-publication safeguards.
+
+## Past observations
+
 Open [Admin → Update log](https://coolcode.ca/admin/#activity), select **Catalogue refresh journal** and choose **Data changes to review**. Select a tool to see its earlier and later readings. The [catalogue refresh workflow](https://github.com/jsdyer/jsdyer.github.io/actions/workflows/catalogue-freshness.yml) runs four times a day. Its step summary and GitHub annotations highlight new review items. The journal retains 120 runs and rechecks the saved differences when it receives a new run. A flag describes a past observation, even if a later refresh recovered.
 
 A configured count that disappears, becomes negative or changes type makes that check unavailable. The catalogue keeps the prior date and count together. It also checks the published import totals for Spectrum Explorer, Spectrum Atlas, Surplus Crown and Government Dataset Explorer. Where both maps report the same ISED edition, the terrestrial file hash, record count, transmitter count, receive-only rows, exclusions and repair totals must agree. Different editions can coexist during a release. The four checks use files the journal already reads.
