@@ -8,6 +8,14 @@ def check_archive_shelf(browser, base, screenshots):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base + "/archive-shelf/")
+    page.goto(base + "/archive-shelf/?q=dial-up&issue=2013-09-11")
+    assert "0 pages" in page.locator("#summary").inner_text()
+    page.get_by_role("button", name="Show 3 matching pages across all issues").click()
+    assert page.locator("#results h4 a").count() == 3
+    assert "issue=" not in page.url and "q=dial-up" in page.url
+    page.go_back()
+    assert page.locator("#issue").input_value() == "2013-09-11"
+    page.goto(base + "/archive-shelf/")
     issue_count = page.evaluate("archiveIssues.length")
     assert issue_count > 9 and page.locator(".issue-list li").count() == issue_count
     page.locator("#browse").click()

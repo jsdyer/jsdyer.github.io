@@ -267,11 +267,32 @@ function render() {
   if (hits.length) {
     showMore();
   } else {
-    const hint = local && !localPages.length ? 'Choose files above to search this tab’s collection.'
+    const hint = term && !pattern ? 'Enter at least one letter or number.'
+      : local && !localPages.length ? 'Choose files above to search this tab’s collection.'
       : local ? 'Try another word or add a file that contains this phrase.'
-      : issue.value ? 'Choose All issues to search the rest of the collection.'
+      : issue.value || subject.value ? 'This search is limited by the selected issue or topic.'
       : 'Try broadband or dial-up, or choose Browse originals.';
-    results.append(el('li', hint, 'empty'));
+    const message = el('li', hint, 'empty');
+    if (!local && pattern && (subject.value || issue.value)) {
+      const matches = publicPages.filter(page => pattern.test(searchableText(page))).length;
+      if (matches) {
+        const expand = el('button', 'Show ' + matches + (matches === 1 ? ' matching page' : ' matching pages') + ' across all issues', 'reset');
+        expand.type = 'button';
+        expand.addEventListener('click', () => {
+          subject.value = '';
+          scopeIssues();
+          issue.value = '';
+          search(term);
+          byId('summary').focus();
+        });
+        message.append(' ', expand);
+      } else {
+        message.append(' No matches in the other selected editions either. This collection covers only ' + archiveIssues.length + ' issues of The Daily.');
+      }
+    } else if (!local && pattern && !footerOnly) {
+      message.append(' This collection covers only ' + archiveIssues.length + ' issues of The Daily.');
+    }
+    results.append(message);
   }
 }
 

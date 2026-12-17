@@ -12,7 +12,7 @@ Use Python 3.8 or newer with SQLite FTS5. PDF extraction uses Poppler's `pdftote
 python3 -c "import sqlite3; sqlite3.connect(':memory:').execute('CREATE VIRTUAL TABLE test USING fts5(body)')"
 ```
 
-Clone the site to search nine complete issues of Statistics Canada’s *The Daily*, published from 2001 to 2010. If you already have the checkout, run `git pull --ff-only` in it and start at the `mkdir` command.
+Clone the site to search 28 complete issues of Statistics Canada’s *The Daily*, published from 2001 to 2013. If you already have the checkout, run `git pull --ff-only` in it and start at the `mkdir` command.
 
 ```sh
 git clone https://github.com/jsdyer/jsdyer.github.io.git
@@ -52,3 +52,5 @@ From the repository root:
 ```sh
 python3 -m unittest discover -s tools/archive-shelf -p 'test_*.py'
 ```
+
+The public collection check compares the manifest, every original PDF on disk, physical page counts from `pdfinfo`, indexed text, displayed totals and known page citations. Run it with Poppler installed before updating the collection.
