@@ -367,7 +367,48 @@ def announcement_days(doc, status):
             and last['registered'] == status['count'] and last['announced'] <= status['routed'])
 
 
+def west_kelowna(status, archive):
+    """Check grouped permit variants against source rows and the final state in the history."""
+    from import_checks import count, instant, unique
+    files, history = archive['files'], archive['history']
+    checked = instant(status['checked_at'])
+    if (status['source'] != 'https://gis.westkelownacity.ca/arcgis/rest/services/Public/BuildingPermits/FeatureServer/0'
+            or not files or len(files) != count(status['permit_count']) or not files.keys() <= history.keys()):
+        return False
+    rows = count(status['unidentified_rows'])
+    for key, events in history.items():
+        if not key.strip() or not events:
+            return False
+        statuses = set()
+        variants = files.get(key, [])
+        if key in files and not variants:
+            return False
+        unique(tuple(row[:-1]) for row in variants)
+        for row in variants:
+            if len(row) != 7 or not count(row[-1]):
+                return False
+            rows += row[-1]
+            statuses.add(row[0] or 'Status unavailable')
+            for value in row[3:6]:
+                if value is not None and date.fromisoformat(value).isoformat() != value:
+                    return False
+        previous = stamp = None
+        for recorded, values in events:
+            current = instant(recorded)
+            if (not isinstance(values, list) or values != sorted(unique(values))
+                    or current > checked or (stamp and current <= stamp)
+                    or previous == values or (stamp is None and not values)):
+                return False
+            previous, stamp = values, current
+        # A permit leaving the current list must still have an archived entry.
+        if previous != sorted(statuses):
+            return False
+    return rows == count(status['feature_count'])
+
+
 HISTORY_COMPANIONS = {
+    'langleychanges/data/west-kelowna-status.json': ('langleychanges/data/west-kelowna.json',
+        'permit files, unidentified rows, grouped features and dated status changes', west_kelowna),
     'ix-ledger/data/membership-history.json': ('ix-ledger/data/status.json',
         'distinct networks, memberships and exchange archive coverage', exchange_days),
     'asn-canada/data/history.json': ('asn-canada/data/status.json',

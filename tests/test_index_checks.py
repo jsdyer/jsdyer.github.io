@@ -4,6 +4,8 @@ from hashlib import sha256
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from index_checks import CROPS, PACKAGES, expenses, harvest, licences
@@ -82,3 +84,40 @@ class IndexChecks(unittest.TestCase):
         self.assertIn('downloaded',field(failed)['issues'][0])
         files[root+'index.json']=city()
         self.assertEqual(len(scan(failed)['recovered']),1)
+
+
+    @patch('integrity_monitor.sleep')
+    def test_companion_retry_requires_time_and_valid_data(self, wait):
+        root='https://coolcode.ca/licencestreets/data/'
+        probe=dict(label='Years',url=root+'status.json',path=['checked'],value='2026-12-12')
+        tool=dict(id='licencestreets',access='browser',source='x',title='Licences',url='/licencestreets/',
+                  data_info=dict(mode='snapshot',probes=[probe]))
+        def scan(error, *, budget=360, second=None):
+            calls=[]
+            def read(url):
+                if url == CATALOGUE_URL: return [tool]
+                if url == probe['url']: return dict(checked='2026-12-15',records=9,streets=2)
+                self.assertEqual(url,root+'index.json')
+                calls.append(url)
+                if len(calls)==1: raise error
+                return city() if second is None else second
+            check=run([tool],'2026-12-15T22:00:00Z',fetch=read,budget=budget)['tools'][0]['checks'][0]
+            return len(calls),check
+        def http(code, headers=None):
+            return HTTPError(root,code,'sensitive error',headers,None)
+        for err in (TimeoutError(),URLError(ConnectionResetError()),http(502),http(503),http(504)):
+            n, check=scan(err)
+            self.assertEqual(n,2)
+            self.assertIn('second attempt',check['notice'])
+            self.assertEqual(check['index_keys'],['2025','2026'])
+            self.assertNotIn('issues',check)
+        for err in (http(403),http(404),http(429),http(503,{'Retry-After':'60'}),ValueError('sensitive error')):
+            n, check=scan(err)
+            self.assertEqual(n,1)
+            self.assertIn('issues',check)
+            self.assertNotIn('sensitive error',str(check))
+        self.assertEqual(scan(TimeoutError(),budget=4)[0],1)
+        n, check=scan(TimeoutError(),second={})
+        self.assertEqual(n,2)
+        self.assertIn('issues',check)
+        self.assertEqual(check['baseline'][0],'2026-12-12')

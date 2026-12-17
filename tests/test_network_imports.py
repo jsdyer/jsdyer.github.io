@@ -177,3 +177,33 @@ class NetworkImports(unittest.TestCase):
                    periodEnd='2025-06-30', count=3, scanned=15, sourceMD5='b'*32)
         self.verify('cloud-ledger/data/status.json', doc, dict(doc, periodStart='2024-01-01'),
                     dict(doc, latestPeriod='2025-2027-Q1'), dict(doc, scanned=2))
+
+
+    def test_west_kelowna_repeats_anonymous_rows_and_withdrawals(self):
+        from index_checks import history, rule
+        root = 'https://coolcode.ca/langleychanges/data/'
+        url, _, valid = rule('langleychanges', root+'west-kelowna-status.json')
+        self.assertEqual(url, root+'west-kelowna.json')
+        start, now = '2026-12-08T08:00:00Z', '2026-12-10T08:00:00Z'
+        status = dict(checked_at=now, feature_count=3, permit_count=1, unidentified_rows=1,
+                      source='https://gis.westkelownacity.ca/arcgis/rest/services/Public/BuildingPermits/FeatureServer/0')
+        row = ['Issued', 'Residential', 'New', '2026-11-27', None, None, 2]
+        entry = [start, ['Issued']]
+        data = dict(files={'A':[row]}, history={'A':[entry], 'B':[deepcopy(entry), [now, []]]})
+        self.assertTrue(valid(status, data))
+        self.assertFalse(valid(dict(status, unidentified_rows=0), data))
+        self.assertFalse(valid(status, dict(data, files={'A':[]})))
+        wrong = deepcopy(data)
+        wrong['files']['A'][0][0] = 'Closed'
+        self.assertFalse(valid(status, wrong))
+        wrong = deepcopy(data)
+        wrong['history']['B'].pop()
+        self.assertFalse(valid(status, wrong))
+        prior = set(history('langleychanges', True, data))
+        self.assertEqual(len(prior), 3)
+        edited = deepcopy(data)
+        edited['history']['B'][0][0] = '2026-12-09T08:00:00Z'
+        self.assertTrue(valid(status, edited))
+        self.assertEqual(len(prior.difference(history('langleychanges', True, edited))), 1)
+        data['history']['B'].append(['2026-12-11T08:00:00Z', ['Issued']])
+        self.assertFalse(valid(status, data))

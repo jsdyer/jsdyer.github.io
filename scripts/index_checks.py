@@ -183,6 +183,11 @@ def history(slug, result, doc):
     # directories, latest-only reports and rolling windows can lose rows.
     if slug in CHECKS:
         return result
+    if slug == 'langleychanges':
+        # Current permits can disappear. Previously recorded transitions are
+        # append-only. Save fingerprints rather than permit numbers and values.
+        return sorted(sha256(json.dumps([key, event], separators=(',', ':')).encode()).hexdigest()[:24]
+                      for key, events in doc['history'].items() for event in events)
     if slug == 'drawledger':
         return sorted(row['number'] for row in doc)
     if slug == 'collisionledger':

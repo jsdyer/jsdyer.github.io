@@ -7,13 +7,14 @@ from html import escape
 from http.client import HTTPException
 import json
 import os
-from time import monotonic
+from time import monotonic, sleep
+from urllib.error import HTTPError, URLError
 
 from data_integrity import ATLAS, EXPLORER, AUTHORIZATIONS, SPECTRUM_KINDS, MONITORED, PROPERTY, review_reason
 from import_checks import import_rule, DRAWERS, check_import, instant, period_index
 import index_checks
 import static_checks
-from refresh_dates import check_url, fetch_metadata, refresh
+from refresh_dates import TIMEOUT, check_url, fetch_metadata, refresh
 
 CATALOGUE_URL = 'https://coolcode.ca/assets/tool-catalog.json'
 
@@ -186,15 +187,33 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
             by_key.setdefault(identity(tool['id'], p), {'baseline': [p.get('value'), p.get('count')]})
     failures = {}
     refresh(tools, fetch=read, problems=failures)
-    # Resolve each companion once, using the same limits and overall deadline
-    # as the primary reads. A failed download must block baseline advancement.
+    # A good status file cannot make up for a missing index. Group repeated
+    # references and allow one bounded retry for intermittent network errors
+    # on our own static site. Never retry a bad document to get a green check.
     related = {rule[0] for tool in tools for p in tool['data_info'].get('probes', [])
                if p['url'] in responses and (rule := index_checks.rule(tool['id'], p['url']))}
+    companion_errors, recovered_reads = {}, set()
     def load_companion(url):
-        try:
-            read(url)
-        except (HTTPException, OSError, ValueError, RecursionError):
-            pass  # Report a missing response with the matching probe below.
+        for attempt in range(2):
+            try:
+                read(url)
+                if attempt:
+                    recovered_reads.add(url)
+                return
+            except (ValueError, RecursionError):
+                companion_errors[url] = 'The accompanying index returned incomplete or invalid data'
+                return
+            except (HTTPException, OSError) as exc:
+                reason = exc.reason if isinstance(exc, URLError) else exc
+                transient = isinstance(reason, (TimeoutError, ConnectionResetError))
+                if isinstance(exc, HTTPError):
+                    transient = exc.code in (502, 503, 504) and not (exc.headers or {}).get('Retry-After')
+                if (attempt or not transient or not url.startswith('https://coolcode.ca/')
+                        or deadline - monotonic() < TIMEOUT + 1):
+                    companion_errors[url] = 'The accompanying index could not be downloaded' + (
+                        ' after one retry' if attempt else '')
+                    return
+                sleep(1)
     if related:
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(load_companion, sorted(related - responses.keys())))
@@ -260,7 +279,7 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
                         if set(accepted_keys).difference(index_keys):
                             issues.append('Previously listed years, identifiers or editions disappeared from the index')
                     except (HTTPException, OSError):
-                        issues.append('The accompanying index could not be downloaded')
+                        issues.append(companion_errors.get(index_url, 'The accompanying index could not be downloaded'))
                     except (AttributeError, IndexError, KeyError, TypeError, ValueError,
                             ArithmeticError, RecursionError, StopIteration):
                         issues.append('Check ' + scope)
@@ -278,6 +297,8 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
             if companion:
                 reading['scope'] = (rule[0] + ', ' if rule else '') + scope
                 reading['index_url'] = index_url
+                if index_url in recovered_reads:
+                    reading['notice'] = (reading.get('notice', '') + ' Index downloaded on the second attempt.').strip()
                 reading['index_keys'] = accepted_keys if 'issues' in reading or index_keys is None else index_keys
             elif rule:
                 reading['scope'] = rule[0]

@@ -18,6 +18,8 @@ Admin automatically rereads the saved report about every five minutes while visi
 
 To verify a release, inspect the workflow summary and its report on the `collector-outcomes-log` branch. Check the report time, unexpected scope changes, flagged measurements and coverage counts. The public report includes summary evidence only. Keep raw records, request errors and credentials out of integrity findings. Importers remain responsible for source-level parsing, identity and pre-publication safeguards.
 
+A companion index on CoolCode may get one more download after a timeout, connection reset or HTTP 502, 503 or 504 if enough time remains. The reading notes a successful second download. Both attempts require the same data checks. An invalid file, access refusal, rate limit or explicit waiting period stops the check. A failed check preserves the previous baseline and known identifiers.
+
 ## Checking the answer a visitor sees
 
 In [Admin → Data integrity](https://coolcode.ca/admin/#integrity), select **Visitor checks** to see the last run, task and separate phone and desktop results. **Needs review** includes a tool if its task fails on either screen. The [second review of popular tools](audits/visitor-paths-2026-12-17.md) explains what we verified manually and what repeats.
@@ -35,6 +37,7 @@ To repeat one task, install the versions in `tests/browser-requirements.txt` and
 
 Reproduce the task on the published tool and keep a focused regression test with the fix. Rerun the [browser cases](audits/litmus-2026-12-17.md) after related changes. Add an hourly rule where a fresh publication could silently lose the same coverage.
 
+- Langley Changes checks the West Kelowna permit archive alongside its summary. A file can have several features and some features lack an identifier. Check the grouped row counts, the unidentified count and each file's last status against the archive. Retain fingerprints of earlier transitions so an equal-size replacement cannot silently rewrite history.
 - Price Atlas checks the average and median wage series for Canada and each province separately from grocery prices. A series from the wrong province can have the right number of months. GroceryPulse baskets must account for 50 items and the Vynn index must have unique publication dates. Each feed has its own reading. Setting `review` to true in a probe's `notice_if` keeps a failed refresh in **Needs review** until that feed recovers. Ordinary informational notices remain visible without creating incidents.
 - Spectrum Atlas requires all seven source families and a distinct file entry for each of 13 regions per source. The manifest must balance mapped, omitted and source records. The hourly check requires positive counts for fixed and terrestrial records in every region, while specialised datasets can include empty regions. These checks read the manifest without downloading 91 map files.
 - Spectrum Explorer checks its six additional authorisation reports against the band counts and each matching Atlas edition. The terrestrial comparison remains separate. At 600 kHz and 100 MHz the corresponding allocation bands must include broadcasting records. This does not imply a station transmits at either exact frequency.
