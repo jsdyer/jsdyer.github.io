@@ -656,3 +656,27 @@ the first collection, look for `jsdyer/chartwatch` in the next report.
 ```sh
 sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -C 12 chartwatch
 ```
+
+### Aid Atlas and Project Impact
+
+Aid Atlas checks six Global Affairs Canada files on Wednesdays at 05:17 UTC.
+The [aid manifest](https://coolcode.ca/aidatlas/data/manifest.json) records
+the last successful check separately from the source edition. Project Impact
+checks the three Canadian assessment layers and public comment notices daily
+at 10:39 UTC. Its [index](https://coolcode.ca/projectimpact/data/index.json)
+records the inventory's latest update separately from the time of collection.
+
+Both targets dispatch `pages.yml` with `refresh_data=true`. The freshness
+limits for `checked_at` are eight days and 36 hours, respectively. A failed
+collection leaves the verified edition available. Parking Ledger, Disaster
+Diary, Food Lab Ledger and Public Service Pulse cover fixed editions that
+require review before replacement. Admin checks all six published datasets.
+
+The existing service picks up both targets automatically. If the watchdog
+App uses selected repositories, add `jsdyer/aidatlas` and `jsdyer/projectimpact`
+under [installed GitHub Apps](https://github.com/settings/installations).
+Check the next private report for both targets and any access errors.
+
+```sh
+sudo python3 -m json.tool /var/lib/coolcode-watchdog/report.json | grep -E -C 12 'jsdyer/(aidatlas|projectimpact)'
+```

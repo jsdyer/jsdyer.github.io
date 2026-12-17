@@ -15,6 +15,7 @@ from reference_imports import COMPANIONS as REFERENCE
 from regional_imports import COMPANIONS as REGIONAL
 from resource_imports import COMPANIONS as RESOURCE
 from series_imports import COMPANIONS as SERIES
+from edition_imports import COMPANIONS as EDITIONS
 
 
 def annual(rows, start):
@@ -118,7 +119,7 @@ CHECKS = {
 
 # The read list comes exclusively from reviewed paths, never from remote documents.
 PAIRS = {}
-for group in (COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES, LINKED, EXTENSION, SNAPSHOT):
+for group in (EDITIONS, COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES, LINKED, EXTENSION, SNAPSHOT):
     for path, (related, label, check) in group.items():
         if path in PAIRS or path == related:
             raise ValueError('Duplicate file rule: ' + path)

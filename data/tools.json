@@ -29821,5 +29821,323 @@
     "readme": {
       "note": "Choose Passports, By mail and 2024–25. IRCC reported processing 490,138 of 758,062 applications within 20 business days, or 64.66% against a 90% target. Switch the fiscal year to compare all three domestic routes side by side. Select a route to review its wording and history. Search either official language by service name, department or ID. Open a study permit result to check processing estimates by country. A past result cannot predict an individual wait."
     }
+  },
+  {
+    "id": "aidatlas",
+    "title": "Aid Atlas",
+    "description": "Explore Canadian international aid by country, year or project. See what Global Affairs Canada committed and when funds were paid out.",
+    "category": "disclosures",
+    "tags": [
+      "foreign aid",
+      "international assistance",
+      "development projects",
+      "Global Affairs Canada",
+      "IATI",
+      "humanitarian aid",
+      "country",
+      "payments",
+      "map"
+    ],
+    "icon": "map",
+    "url": "/aidatlas/",
+    "source": "https://github.com/jsdyer/aidatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Global Affairs Canada publishes project commitments and disbursements through the International Aid Transparency Initiative.",
+      "cadence": "Weekly",
+      "probes": [
+        {
+          "label": "Canadian aid projects checked",
+          "url": "https://coolcode.ca/aidatlas/data/manifest.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "project_count"
+            ],
+            "unit": "IATI activities"
+          },
+          "precision": "minute",
+          "value": "2026-12-17 08:10 UTC",
+          "count": 8927
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Canadian foreign aid by country and project",
+    "dataset": {
+      "title": "Global Affairs Canada aid commitments and disbursements",
+      "file": "data/projects.json",
+      "format": "JSON",
+      "section": "notes"
+    },
+    "readme": {
+      "note": "Try the Egypt example to see how one commitment in 2024 became two payments in 2025. Choose a country for projects that list it, then open the yearly comparison or download the filtered CSV. Country totals include only projects listing that country alone. Shared projects appear separately so a payment never counts in full for several places."
+    }
+  },
+  {
+    "id": "publicservicepulse",
+    "title": "Public Service Pulse",
+    "description": "Compare how federal employees answered the Public Service Employee Survey across departments and years.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "public service",
+      "PSES",
+      "employee survey",
+      "federal departments",
+      "workplace",
+      "mental health",
+      "work-life balance"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/publicservicepulse/",
+    "source": "https://github.com/jsdyer/publicservicepulse",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Treasury Board’s 2024 Public Service Employee Survey includes earlier results back to 2019 for selected questions.",
+      "probes": [
+        {
+          "label": "Treasury Board survey edition checked",
+          "url": "https://coolcode.ca/publicservicepulse/survey-2024.json",
+          "path": [
+            "captured"
+          ],
+          "count_at": {
+            "path": [
+              "questions"
+            ],
+            "unit": "scored questions",
+            "measure": "length"
+          },
+          "value": "2026-12-17",
+          "count": 112
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Federal employee survey results by department",
+    "dataset": {
+      "title": "Positive responses by federal organization, question and survey year",
+      "file": "survey-2024.json",
+      "format": "JSON",
+      "section": "method"
+    },
+    "readme": {
+      "note": "Compare work-life support at the Canada Revenue Agency with the public service overall. In 2024, 70% at the agency agreed they had support to balance work and personal life, down from 86% in 2022–23. Open Stress to see how the answer scale changes, or search all questions and download the matching histories."
+    }
+  },
+  {
+    "id": "foodlabledger",
+    "title": "Food Lab Ledger",
+    "description": "Explore Canadian Food Inspection Agency lab results by food, test and origin. See what the lab measured and how CFIA assessed it.",
+    "category": "disclosures",
+    "tags": [
+      "food",
+      "CFIA",
+      "laboratory",
+      "inspection",
+      "Salmonella",
+      "Listeria",
+      "microbiology",
+      "Canada"
+    ],
+    "icon": "scan-search",
+    "url": "/foodlabledger/",
+    "source": "https://github.com/jsdyer/foodlabledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "20,486 published results from six Canadian Food Inspection Agency monitoring files, April 2024 to March 2025.",
+      "probes": [
+        {
+          "label": "CFIA laboratory files checked",
+          "url": "https://coolcode.ca/foodlabledger/edition.json",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "rowCount"
+            ],
+            "unit": "test records"
+          },
+          "value": "2026-12-17",
+          "count": 20486
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Canadian food lab results by food and test",
+    "dataset": {
+      "title": "CFIA food and environmental laboratory results for 2024–25",
+      "file": "ledger.json",
+      "format": "JSON",
+      "section": "files"
+    },
+    "readme": {
+      "note": "Choose pasteurized milk cheese and select E. coli count. The file contains 538 results for that test, including 15 marked unsatisfactory. A sample can produce several results, so those figures cannot establish how often shoppers encounter a problem."
+    }
+  },
+  {
+    "id": "parkingledger",
+    "title": "Parking Ledger",
+    "description": "Compare Toronto parking tickets by year, month, hour and offence. See how fines changed and download the figures.",
+    "category": "places",
+    "tags": [
+      "Toronto",
+      "parking",
+      "fines",
+      "history"
+    ],
+    "icon": "receipt-text",
+    "url": "/parkingledger/",
+    "source": "https://github.com/jsdyer/parkingledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "City of Toronto parking ticket records for 2008–2025, grouped by offence and time.",
+      "cadence": "Fixed annual editions reviewed manually.",
+      "probes": [
+        {
+          "label": "Toronto ticket archive checked",
+          "url": "https://coolcode.ca/parkingledger/data/ledger.json",
+          "path": [
+            "checked"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "ticket records"
+          },
+          "value": "2026-12-17",
+          "count": 41040491
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Toronto parking tickets and set fines",
+    "dataset": {
+      "title": "Toronto parking tickets by year, offence, month and set fine",
+      "file": "data/ledger.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Choose Unpaid parking machine and compare 2023 with 2025. Switch to Fine and select 2024 to see how many tickets carried each amount during the change from $30 to $50."
+    }
+  },
+  {
+    "id": "disasterdiary",
+    "title": "Disaster Diary",
+    "description": "Explore Canadian disaster records from 1900 to 2022. Find floods, fires and storms by place, decade and event type.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "floods",
+      "wildfires",
+      "hurricanes",
+      "earthquakes",
+      "weather",
+      "Public Safety Canada"
+    ],
+    "icon": "map-pin",
+    "url": "/disasterdiary/",
+    "source": "https://github.com/jsdyer/disasterdiary",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Public Safety Canada’s Canadian Disaster Database, 2022 extract. Historical events only.",
+      "probes": [
+        {
+          "label": "Disaster workbook checked",
+          "url": "https://coolcode.ca/disasterdiary/data-status.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "natural disasters"
+          },
+          "value": "2026-12-17",
+          "count": 1048
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Canadian natural disasters from 1900 to 2022",
+    "dataset": {
+      "title": "Canadian Disaster Database natural events by province and territory",
+      "file": "data/events.json",
+      "format": "JSON",
+      "section": "sources"
+    },
+    "readme": {
+      "note": "Try Fiona for a dated account of the storm, then open the Charlottetown tide gauge at its peak or check temperatures at Halifax airport. Select Manitoba and Flood, then choose the 1990s bar to find the Red River flood."
+    }
+  },
+  {
+    "id": "projectimpact",
+    "title": "Project Impact",
+    "description": "Find federal assessments by place, project or proponent and see how to comment on proposals in Canada.",
+    "category": "explorers",
+    "tags": [
+      "impact assessments",
+      "environment",
+      "public comments",
+      "infrastructure",
+      "federal projects",
+      "IAAC",
+      "Canada"
+    ],
+    "icon": "landmark",
+    "url": "/projectimpact/",
+    "source": "https://github.com/jsdyer/projectimpact",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "The Canadian Impact Assessment Registry supplies project records and separate public comment notices.",
+      "probes": [
+        {
+          "label": "Federal inventory and comment notices checked",
+          "url": "https://coolcode.ca/projectimpact/data/index.json",
+          "path": [
+            "checked_at"
+          ],
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "assessments"
+          },
+          "precision": "minute",
+          "value": "2026-12-17 08:09 UTC",
+          "count": 6600
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "task_label": "Federal impact assessments and public comment deadlines",
+    "dataset": {
+      "title": "Canadian federal assessment inventory by project and location",
+      "file": "data/projects.json",
+      "format": "JSON",
+      "section": "about"
+    },
+    "readme": {
+      "note": "Search for a community, proponent or Registry ID and use the filters to narrow the results. The inventory can lag behind the official file. Open **Comment dates** to check the Registry’s separate notice list, including new proposals and extensions. The calendar file marks the listed day. Check the official notice for the cutoff time and submission instructions."
+    }
   }
 ]

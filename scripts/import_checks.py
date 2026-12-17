@@ -27,6 +27,7 @@ from transport_imports import CHECKS as TRANSPORT_CHECKS
 from record_imports import LABOUR, MEMBER_INDEX, labour_issues
 from history_imports import CHECKS as HISTORY_CHECKS
 from large_imports import CHECKS as LARGE_CHECKS
+from edition_imports import CHECKS as EDITION_CHECKS
 
 
 REGIONS = set('AB BC MB NB NL NS NT NU ON PE QC SK YT'.split())
@@ -502,7 +503,7 @@ CHECKS = {
     'auroratrace/data/archive.json': ('storm dates, files and measurement counts',
         lambda d: bool(unique(r['date'] for r in d['nights'])) and files(d['nights'], 'count', d['count'])),
 }
-for additions in (LARGE_CHECKS, HISTORY_CHECKS, ARCHIVE_CHECKS, ECONOMIC_CHECKS, NATURE_CHECKS,
+for additions in (EDITION_CHECKS, LARGE_CHECKS, HISTORY_CHECKS, ARCHIVE_CHECKS, ECONOMIC_CHECKS, NATURE_CHECKS,
                   NETWORK_CHECKS, PUBLIC_CHECKS, RECORD_CHECKS, TRANSPORT_CHECKS,
                   COMMUNITY_CHECKS, INVENTORY_CHECKS, REFERENCE_CHECKS, REGIONAL_CHECKS,
                   RESOURCE_CHECKS, SERIES_CHECKS, CONTINUITY_CHECKS, CURATED_CHECKS, SNAPSHOT_CHECKS):

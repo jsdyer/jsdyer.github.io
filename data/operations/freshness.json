@@ -5816,5 +5816,37 @@
     "collection_steps": [
       "Refresh weekly charts"
     ]
+  },
+  "jsdyer/aidatlas/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/aidatlas/data/manifest.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Canadian aid projects checked",
+        "max_age_seconds": 691200
+      }
+    ],
+    "collection_steps": [
+      "Collect Canadian aid releases"
+    ]
+  },
+  "jsdyer/projectimpact/pages.yml": {
+    "freshness": [
+      {
+        "url": "https://coolcode.ca/projectimpact/data/index.json",
+        "json_path": [
+          "checked_at"
+        ],
+        "precision": "timestamp",
+        "label": "Federal inventory and comment notices checked",
+        "max_age_seconds": 129600
+      }
+    ],
+    "collection_steps": [
+      "Collect assessment records and deadlines"
+    ]
   }
 }

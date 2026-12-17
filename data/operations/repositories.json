@@ -57,6 +57,25 @@
     ]
   },
   {
+    "repo": "jsdyer/aidatlas",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "17 5 * * 3"
+        ],
+        "inputs": {
+          "refresh_data": "true"
+        }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/aircheckdiary",
     "branch": "main",
     "workflows": [
@@ -1383,6 +1402,12 @@
     ]
   },
   {
+    "repo": "jsdyer/disasterdiary",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/disclosureatlas",
     "branch": "main",
     "workflows": [],
@@ -1950,6 +1975,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/foodlabledger",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/foodlicence",
@@ -3754,6 +3785,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/parkingledger",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/parkready",
     "branch": "main",
     "workflows": [
@@ -4234,6 +4271,25 @@
     ]
   },
   {
+    "repo": "jsdyer/projectimpact",
+    "branch": "main",
+    "workflows": [
+      {
+        "workflow": "pages.yml",
+        "crons": [
+          "39 10 * * *"
+        ],
+        "inputs": {
+          "refresh_data": "true"
+        }
+      }
+    ],
+    "guarded_paths": [
+      ".github/workflows/pages.yml",
+      ".github/workflows/schedule-guard.yml"
+    ]
+  },
+  {
     "repo": "jsdyer/publicartatlas",
     "branch": "main",
     "workflows": [
@@ -4249,6 +4305,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/publicservicepulse",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/pwncheck-kanon",
