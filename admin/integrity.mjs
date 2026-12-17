@@ -51,7 +51,7 @@ export function integrityData(report, catalog) {
     const covered=new Set(row.checks.filter(c=>c.scope).map(c=>c.url));
     rows.push({...row,tool,title,issues,flagged:!!row.directory||!!issues.length,counts:row.checks.some(c=>c.unit),
       pending,scheduled:scheduled?.has(row.id),files:files.size,covered:covered.size,
-      partial:!!covered.size&&covered.size<files.size});
+      partial:!!covered.size&&row.checks.some(c=>!c.scope)});
   }
   if(keys.size!==data.expected_checks)return null;
   if(data.directory_warning)warnings.push(data.directory_warning);
@@ -119,7 +119,8 @@ function toolCard(row) {
   const box=node('article');
   const title=node('h3');
   title.append(catalogueLink(row.tool,row.title));
-  const imports=row.partial?'Import checks on '+row.covered+' of '+row.files+' monitored files':
+  const imports=row.partial?(row.covered<row.files?'Import checks on '+row.covered+' of '+row.files+' monitored files':
+    'Import checks on some fields in the same file'):
     row.reconciled?'Import checks':row.pending?'No import check':'';
   const what=[modes[row.mode],row.scheduled?'Scheduled':'',imports,row.counts?'Record counts':'',
     row.checks.some(c=>!c.undated)?'Dates':'',!row.checks.length?'Directory entry only':''].filter(Boolean);
@@ -144,7 +145,12 @@ function toolCard(row) {
       'Open the collection status and check the affected IDs against the last good archive. Review the collection run before accepting a shorter history.':
       row.id==='deviceledger'?
       'Compare each identifier source with the duplicate, unmatched and retained counts. An archived identifier can belong to an active licence.':
-      row.id==='atipdecisions'?'A listing can appear on more than one source page. Compare decision IDs before treating a difference as missing data.':
+      row.id==='atipdecisions'?'Check for duplicate listings across pages. Compare missing decision IDs with the official final reports index.':
+      row.id==='harbournow'&&/Source date could not be verified/.test(cause)?
+      'The cruise schedule comes from Port Window. Check the same port there. This warning does not cover live vessel positions.':
+      row.id==='portwindow'?'Compare the last verified date for each port with its latest attempt. A missing schedule cannot tell us how many ships will visit.':
+      row.id==='carecompass'&&/Manitoba returned/.test(cause)?
+      'Compare the province’s full search with the previous facility IDs before replacing the directory.':
       row.id==='strikewatch'?'Review the latest direct statements. A failed check or a change of wording cannot establish a service disruption.':
       /document refresh/i.test(cause)?'The list still includes the affected documents. Check which pages failed before relying on the saved editions.':
       /Source date could not be verified/.test(cause)?'A missing date leaves coverage unknown. Check the operator’s schedule before interpreting a zero.':
@@ -175,7 +181,7 @@ export function initializeIntegrity(session,catalog,notify) {
   const filters={
     review:['Needs review',r=>r.flagged],deep:['Import checks',r=>r.reconciled],
     pending:['No import check',r=>r.pending], priority:['Scheduled without import checks',r=>r.pending&&r.scheduled],
-    partial:['Some files checked',r=>r.partial],
+    partial:['Partial import checks',r=>r.partial],
     totals:['Record counts',r=>r.counts],dates:['Dates only',r=>!r.counts&&!r.reconciled&&r.checks.length],
     gaps:['Directory only',r=>!r.checks.length],all:['All tools',()=>true]
   };
@@ -242,8 +248,8 @@ export function initializeIntegrity(session,catalog,notify) {
     const coverage=$('integrity-coverage');
     coverage.append(node('span',data.measured+' of '+data.rows.length+' tools have data checks. '+data.counted+
       ' include counts. '+(data.rows.length-data.measured)+' have directory checks only.'));
-    const choices=[['deep',data.deep,'With import checks'],['pending',data.pending,'Without import checks'],
-      ['priority',data.scheduledPending,'Of those, scheduled']];
+    const choices=[['deep',data.deep,'With import checks'],['partial',data.partial,'Of those, partial'],
+      ['pending',data.pending,'Without import checks']];
     for(const [value,count,label] of choices) {
       if(count===null)continue;
       const button=node('button');
@@ -252,7 +258,13 @@ export function initializeIntegrity(session,catalog,notify) {
       button.onclick=()=>{filter.value=value;search.value='';reset();filter.focus();};
       coverage.append(button);
     }
-    if(data.partial)coverage.append(node('span',data.partial+' tools have import checks on only some monitored files.'));
+    if(data.scheduledPending) {
+      const scheduled=node('button',data.scheduledPending+' scheduled tools without import checks');
+      scheduled.type='button';
+      scheduled.onclick=()=>{filter.value='priority';search.value='';reset();filter.focus();};
+      coverage.append(scheduled);
+    }
+    coverage.append(node('span','Partial means some monitored files or fields lack an import check. Open a tool to see exactly what is tested.'));
     for(const old of data.recovered)recovery.append(node('li',when(old.at)+' · '+(catalog.find(t=>t.id===old.id)?.title||old.id)+' · '+old.label+' · '+old.issues.join(', ')));
     if(!data.recovered.length)recovery.append(node('li','No cleared flags recorded yet.'));
     render();

@@ -325,6 +325,13 @@ def review_issues(path, d):
                  [('retained', 'kept from earlier checks'), ('unavailable', 'unavailable'), ('pending', 'pending')]
                  if statuses[key]]
         issues.append('Port schedules · ' + ', '.join(parts))
+        names = {'VAN':'Vancouver', 'VIC':'Victoria', 'JNU':'Juneau', 'HAL':'Halifax',
+                 'CHT':'Charlottetown', 'SJN':'Saint John', 'SYD':'Sydney', 'LOU':'Louisbourg'}
+        for state, label in [('retained','Using the last verified schedule'), ('unavailable','No verified schedule'),
+                             ('pending','Awaiting publication')]:
+            ports = [names[row['code']] for row in d['ports'] if row['status'] == state and row['code'] in names]
+            if ports:
+                issues.append(label + ' · ' + ', '.join(ports))
     return issues
 
 

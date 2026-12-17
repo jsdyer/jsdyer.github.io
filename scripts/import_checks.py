@@ -7,6 +7,7 @@ import math
 import re
 from urllib.parse import urlsplit
 
+from snapshot_imports import CHECKS as SNAPSHOT_CHECKS
 from curated_imports import CHECKS as CURATED_CHECKS
 from community_imports import CHECKS as COMMUNITY_CHECKS
 from inventory_imports import CHECKS as INVENTORY_CHECKS
@@ -224,6 +225,13 @@ def care(d):
     for row in d['sources']:
         if row['check_status'] not in ('reviewed', 'retained', 'verified') or not row['record_count']:
             return False
+        if 'finder_comparison' in row:
+            comparison = row['finder_comparison']
+            if (row['id'] != 'mb' or row['check_status'] != 'retained'
+                    or row.get('check_failed_at') != 'short_inventory'
+                    or not count(comparison['matched']) <= count(comparison['open']) <= count(comparison['reported'])
+                    or comparison['matched'] > row['record_count']):
+                return False
         checked[row['id']] = instant(row['checked_at'])
     if not {code.lower() for code in REGIONS} <= set(checked):
         return False
@@ -497,7 +505,7 @@ CHECKS = {
 for additions in (LARGE_CHECKS, HISTORY_CHECKS, ARCHIVE_CHECKS, ECONOMIC_CHECKS, NATURE_CHECKS,
                   NETWORK_CHECKS, PUBLIC_CHECKS, RECORD_CHECKS, TRANSPORT_CHECKS,
                   COMMUNITY_CHECKS, INVENTORY_CHECKS, REFERENCE_CHECKS, REGIONAL_CHECKS,
-                  RESOURCE_CHECKS, SERIES_CHECKS, CONTINUITY_CHECKS, CURATED_CHECKS):
+                  RESOURCE_CHECKS, SERIES_CHECKS, CONTINUITY_CHECKS, CURATED_CHECKS, SNAPSHOT_CHECKS):
     if CHECKS.keys() & additions.keys():
         raise ValueError('Duplicate published import rule')
     CHECKS.update(additions)
@@ -545,6 +553,11 @@ def check_import(tool_id, url, document):
                     if reason:
                         kept = source['record_count']
                         day = instant(source['checked_at']).date().isoformat()
+                        if 'finder_comparison' in source:
+                            match = source['finder_comparison']
+                            reason = (f"Manitoba returned {match['open']:,} open listings. "
+                                      f"{kept - match['matched']:,} earlier IDs were absent. "
+                                      "Absence does not confirm closure")
                         issues.append(f'{reason}. Kept {kept:,} listings verified {day} UTC.')
                 return issues
             if path == DRAWERS:

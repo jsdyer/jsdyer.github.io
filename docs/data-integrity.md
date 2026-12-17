@@ -79,6 +79,14 @@ Earlier summaries without regional or program breakdowns receive the checks supp
 5. Simulate a missing complete last row, duplicated page, equal-count substitution, reordered records, changed field and older edition. Valid reordered input should preserve the result. A failed refresh must leave the last good publication and date intact. Keep the tests in the importing tool and run them on future changes.
 6. After release, open the actual page and a downloadable result. Verify an example by stable ID and compare the published checks against the staged totals. Follow up on missing source areas even when the workflow succeeded.
 
+## When the source and the download disagree
+
+- ATIP Decision Lens checks IDs in both listing directions and consults the official final reports index for exact links when pagination repeats a result. Inspect prior IDs and the replacement records even when the headline total matches. An incomplete new edition is blocked before publication, so check Tool outcomes for failed runs too.
+- Care Compass retains the previous Manitoba list if the finder falls below its publication threshold. The missing count uses the intersection of open facility IDs with the previous list. It cannot establish closures. Harbour Now uses Port Window’s cruise schedule, so a failed port check can appear under both tools.
+- The scheduled monitor compares public summaries to reviewed related files using the same bounded collection window. Examples include the title positions in Headline Vault, Dawn Chorus audio IDs and content hash, Radar Scope’s hourly values, and Flight Weather’s cumulative counts in its airport picker. Domain Sales combines complementary periods for normalized keys before reconciling retail and wholesale sales.
+- Contaminated Places checks the full inventory at build time. Admin compares the two edition hashes and independently totals the compact regional, mapping and fiscal-year breakdowns. Signal Walk runs the parser on synthetic CSVs in its project tests. Admin compares that public summary to the declared formats. Personal recordings never enter Admin.
+- In Admin, **Partial import checks** includes tools with two independent imports sharing a single file when just one is checked. Coverage describes the published fields named in each rule. A passing check cannot prove that the original provider returned every record or that all its values are correct.
+
 ## Maintaining the checks
 
 The catalogue uses the existing count and date definitions in data/tools.json. Keep a count's unit, source and meaning stable. Record changes of scope in the tool README and review historical comparisons across that boundary. New checks of public import summaries go in scripts/data_integrity.py with fixtures in tests/test_integrity.py. Keep source-specific release conditions in the individual importers. Avoid uploading raw records or contact details to the central journal.

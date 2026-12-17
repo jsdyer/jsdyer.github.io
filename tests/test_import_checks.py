@@ -95,6 +95,11 @@ class ImportChecks(unittest.TestCase):
         self.assertEqual(inspect(key, doc), [
             'Manitoba returned too few listings. Kept 1,239 listings verified 2026-12-14 UTC.',
             'Saskatchewan changed its registry. Kept 408 listings verified 2026-12-14 UTC.'])
+        rows['mb']['finder_comparison'] = dict(reported=644, open=643, matched=640)
+        self.assertIn('599 earlier IDs were absent', inspect(key, doc)[0])
+        rows['mb']['finder_comparison']['matched'] = 644
+        self.assertTrue(inspect(key, doc)[0].startswith('Check '))
+        del rows['mb']['finder_comparison']
         # A later successful import clears the warning, even at equal totals.
         for code in ('mb','sk'):
             rows[code]['check_status'] = 'verified'

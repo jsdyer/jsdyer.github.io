@@ -108,6 +108,9 @@ class RecordChecks(unittest.TestCase):
                   quebec=dict(state='ok',url=notice['url'],notices=[notice]),headlines=[])
         bad=deepcopy(good)
         bad['quebec']['notices'][0]['start']='2026-12-16'
+        self.examples('strikewatch/data/status.json',dict(good,porter=dict(direct,state='tentative')),
+                      dict(good,westjet=dict(direct,state='tentative')),
+                      dict(good,porter=dict(direct,state='tentative',lastVerifiedAt=None)))
         self.examples('strikewatch/data/status.json',good,bad,
                       dict(good,porter=dict(direct,state='changed')),dict(good,porter=dict(direct,state='unavailable')))
 

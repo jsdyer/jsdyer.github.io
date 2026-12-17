@@ -7,6 +7,9 @@ from urllib.parse import urlsplit
 
 from import_checks import count, digest, unique
 from community_imports import COMPANIONS as COMMUNITY
+from linked_imports import COMPANIONS as LINKED
+from extension_imports import COMPANIONS as EXTENSION
+from snapshot_imports import COMPANIONS as SNAPSHOT
 from paired_imports import COMPANIONS as PAIRED
 from reference_imports import COMPANIONS as REFERENCE
 from regional_imports import COMPANIONS as REGIONAL
@@ -115,7 +118,7 @@ CHECKS = {
 
 # The read list comes exclusively from reviewed paths, never from remote documents.
 PAIRS = {}
-for group in (COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES):
+for group in (COMMUNITY, PAIRED, REFERENCE, REGIONAL, RESOURCE, SERIES, LINKED, EXTENSION, SNAPSHOT):
     for path, (related, label, check) in group.items():
         if path in PAIRS or path == related:
             raise ValueError('Duplicate file rule: ' + path)

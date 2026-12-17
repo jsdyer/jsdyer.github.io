@@ -159,6 +159,11 @@ class ReferenceChecks(unittest.TestCase):
                     dict(doc,ports=[loaded,held,dict(absent,status='unavailable')]))
         self.assertEqual(review_issues(PORTS,doc),['Port schedules · 1 kept from earlier checks, 1 pending'])
 
+        public = dict(doc, ports=[dict(held, code='SYD'), dict(absent,code='SJN'),
+                                 dict(absent, code='HAL',status='unavailable')])
+        self.assertEqual(review_issues(PORTS,public)[1:], ['Using the last verified schedule · Sydney',
+                        'No verified schedule · Halifax', 'Awaiting publication · Saint John'])
+
     def test_failed_checks_cannot_advance_last_success(self):
         doc = dict(checked=2,failed=1,watched=3,last_success=OLDER,last_attempt=NOW)
         self.verify('takedown-watcher/data/status.json',doc,dict(doc,checked=3),dict(doc,last_success=NOW))

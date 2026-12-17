@@ -74,7 +74,7 @@ def capture_index(slug, url):
     # Only immutable, newest-first captures. Some other indexes intentionally
     # revise old dates, so imposing append-only rules on them would be wrong.
     return ((slug in ('statusledger', 'filingdelta', 'malwarelineage', 'launchledger',
-                      'chargegaps', 'orbitalcensus')
+                      'chargegaps', 'orbitalcensus', 'marinenames')
              and url == f'https://coolcode.ca/{slug}/data/index.json')
             or (slug == 'roadpulse' and url.endswith('/index.json') and import_rule(slug, url) is not None))
 
@@ -196,6 +196,10 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
             url = p['url']
             rule = import_rule(slug, url)
             companion = index_checks.rule(slug, url)
+            # Two independent imports share this status file. The crossing
+            # samples say nothing about the separate mapped stream segments.
+            if slug == 'hiddenwater' and p.get('path') != ['crossing_retrieved']:
+                companion = None
             if url in MONITORED or rule or companion:
                 row['reconciled'] = True
             issues = list(p.get('issues', []))

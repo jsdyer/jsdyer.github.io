@@ -64,6 +64,10 @@ test('count tools once and distinguish the scheduled subset from other gaps',()=
   const bus=view.rows.find(r=>r.id==='bus');
   assert.deepEqual([bus.covered,bus.files],[1,2]);
   assert.equal(view.rows.find(r=>r.id==='map').pending,false);
+  const sameFile=structuredClone(report);
+  sameFile.integrity.tools[0].checks.pop();
+  sameFile.integrity.expected_checks--;
+  assert.equal(integrityData(sameFile,catalog.concat(others)).partial,1);
   assert.equal(integrityData(make(),catalog).scheduledPending,null);
   d.tools[1].reconciled=true;
   assert.equal(integrityData(report,catalog.concat(others)),null);
