@@ -11,6 +11,22 @@ def inspect(path, doc):
 
 
 class ImportChecks(unittest.TestCase):
+    def test_device_ledger_splits_rows_by_identifier_state(self):
+        key = 'deviceledger/data/status.json'
+        url = 'https://health-products.canada.ca/api/medical-devices/'
+        sources = [dict(state=state, latest='2026-12-01', licences=4, links=8,
+                        identifier_rows=12, matched_rows=10, repeated_rows=2, blank_rows=1,
+                        unmatched_rows=1, url=url + f'licence/?state={state}&type=json&lang=en',
+                        identifiers=url + f'deviceidentifier/?state={state}&type={fmt}')
+                   for state, fmt in [('active', 'json'), ('archived', 'xml')]]
+        d = dict(checked_at='2026-12-03T00:00:00Z', sources=sources, verified_shards=256, links=16)
+        self.assertFalse(inspect(key, d))
+        for changed in [dict(links=17), dict(verified_shards=255), dict(sources=sources[:1] * 2)]:
+            self.assertTrue(inspect(key, dict(d, **changed)))
+        for changed in [dict(url=sources[1]['url']), dict(repeated_rows=1), dict(blank_rows=True),
+                        dict(matched_rows=9), dict(unmatched_rows=2), dict(identifier_rows=13)]:
+            self.assertTrue(inspect(key, dict(d, sources=[dict(sources[0], **changed), sources[1]])))
+
     def test_exact_routes_only_and_incomplete_manifests(self):
         self.assertEqual(SUPPORTED, {k.split('/')[0] for k in CHECKS})
         for key in CHECKS:

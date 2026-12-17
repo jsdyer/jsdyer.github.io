@@ -109,3 +109,70 @@ class Hourly(unittest.TestCase):
         for tool in tools:
             for p in tool['data_info'].get('probes', []):
                 check_url(p['url'])
+
+
+class DrawerChecks(unittest.TestCase):
+    def setUp(self):
+        self.tool = sample()
+        self.tool['id'] = 'datadrawer'
+        self.url = 'https://coolcode.ca/datadrawer/data/status.json'
+        self.tool['data_info']['probes'] = [dict(
+            url=self.url, path=['attempted'], precision='minute', label='Latest collection attempt',
+            count_at=dict(path=['drawers'], measure='length', unit='collections'), count=2,
+            value='2026-12-15 20:00 UTC')]
+        self.rows = {k: dict(id=k, attempted=AT, checked=AT, errors=[], first='2000-01',
+                             last='2003-01', periods=4, rows=12) for k in ('rent', 'jobs')}
+        self.doc = dict(drawers=self.rows, attempted=AT, checked_at=AT, errors=[])
+        self.good = self.scan()
+        self.assertNotIn('issues', self.reading(self.good))
+
+    def scan(self, prior=None):
+        def read(url):
+            if url == CATALOGUE_URL:
+                return [self.tool]
+            self.assertEqual(url, self.url)
+            if not self.doc:
+                raise OSError
+            return self.doc
+        return run([self.tool], LATER if prior else AT, prior, read)
+
+    def reading(self, report):
+        return report['tools'][0]['checks'][0]
+
+    def test_substitution_outage_and_recovery_preserve_accepted_coverage(self):
+        before = self.reading(self.good)['collections']
+        self.rows['extra'] = dict(self.rows.pop('rent'), id='extra')
+        first = self.scan(self.good)
+        self.assertIn('Missing collections (1) · rent', self.reading(first)['issues'])
+        self.assertEqual(self.reading(first)['collections'], before)
+        saved, self.doc = self.doc, None
+        offline = self.scan(first)
+        self.assertEqual(self.reading(offline)['collections'], before)
+        self.doc = saved
+        still_bad = self.scan(offline)
+        self.assertEqual(self.reading(still_bad)['runs'], 3)
+        self.rows['rent'] = dict(self.rows['extra'], id='rent', first='1999-01', periods=5, rows=15)
+        ok = self.scan(still_bad)
+        self.assertNotIn('issues', self.reading(ok))
+        self.assertEqual(len(self.reading(ok)['collections']), 3)
+        self.assertEqual(len(ok['recovered']), 1)
+
+    def test_same_count_shorter_coverage_or_one_older_check(self):
+        for change in [dict(first='2001-01'), dict(last='2002-01'), dict(periods=3),
+                       dict(rows=11), dict(checked='2026-12-14T00:00:00Z')]:
+            with self.subTest(change=change):
+                self.rows['rent'] = dict(self.rows['jobs'], id='rent', **change)
+                self.assertIn('rent', self.reading(self.scan(self.good))['issues'][0])
+
+    def test_require_uniform_digest_format_when_archive_is_sealed(self):
+        self.rows['jobs']['archive_sha256'] = 'a' * 64
+        self.assertIn('issues', self.reading(self.scan(self.good)))
+        self.rows['rent']['archive_sha256'] = 'b' * 64
+        sealed = self.scan(self.good)
+        self.assertNotIn('issues', self.reading(sealed))
+        self.assertIn('checksum', self.reading(sealed)['scope'])
+        for row in self.rows.values():
+            del row['archive_sha256']
+        self.assertIn('Archive checksums disappeared', self.reading(self.scan(sealed))['issues'])
+        self.rows['jobs']['archive_sha256'] = 'bad'
+        self.assertIn('issues', self.reading(self.scan(self.good)))

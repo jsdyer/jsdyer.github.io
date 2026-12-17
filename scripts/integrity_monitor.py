@@ -8,8 +8,8 @@ import json
 import os
 from time import monotonic
 
-from data_integrity import MONITORED, review_reason
-from import_checks import CHECKS, check_import
+from data_integrity import MONITORED, PROPERTY, review_reason
+from import_checks import CHECKS, DRAWERS, check_import, instant, period_index
 import static_checks
 from refresh_dates import check_url, fetch_metadata, refresh
 
@@ -40,6 +40,32 @@ def check_catalogue(tools, published):
             problems[slug] = 'Published tool name, destination or repository differs from the catalogue'
     extra = len(counts.keys() - {t['id'] for t in tools})
     return problems, (f'{extra} unexpected tool IDs in the published directory.' if extra else '')
+
+
+def drawer_history(doc, previous, problems):
+    """Compare accepted coverage by collection ID. Equal totals can hide losses.
+
+    Called only after import_checks validates all IDs, times and counts. Keep
+    the timeline boundaries, never the downloaded notes, errors or values.
+    """
+    latest = {key: [d['first'], d['last'], d['periods'], d['rows'], d['checked']]
+              for key, d in doc['drawers'].items()}
+    lost = previous.keys() - latest.keys()
+    shrank, older = [], []
+    for key in previous.keys() & latest.keys():
+        first, last, periods, rows, checked = latest[key]
+        a, b, n, total, stamp = previous[key]
+        if (len(first) != len(a) or period_index(first) > period_index(a)
+                or period_index(last) < period_index(b) or periods < n or rows < total):
+            shrank.append(key)
+        if instant(checked) < instant(stamp):
+            older.append(key)
+    for label, keys in [('Missing collections', lost), ('Reduced history', shrank),
+                        ('Earlier collection checks', older)]:
+        if keys:
+            examples = ', '.join(sorted(keys)[:4])
+            problems.append(f'{label} ({len(keys)}) · {examples}')
+    return latest
 
 
 def record(slug, probe, previous, problems, now):
@@ -128,7 +154,31 @@ def run(tools, now, previous=None, fetch=fetch_metadata, shared=None, budget=360
             if url in responses and url not in evidence:
                 evidence[url] = check_import(slug, url, responses[url])
             issues.extend(evidence.get(url, []))
+            history = candidate = None
+            sealed = False
+            if slug == 'datadrawer' and url == 'https://coolcode.ca/' + DRAWERS:
+                accepted = by_key[identity(slug, p)]
+                history = accepted.get('collections', {})
+                sealed = accepted.get('sealed', False)
+                if not issues and not p.get('unavailable') and url in responses:
+                    candidate = drawer_history(responses[url], history, issues)
+                    if sealed and not all('archive_sha256' in d for d in responses[url]['drawers'].values()):
+                        issues.append('Archive checksums disappeared')
             reading = record(slug, p, by_key, issues, now)
+            rule = CHECKS.get(url.removeprefix('https://coolcode.ca/'))
+            if rule:
+                reading['scope'] = rule[0]
+            elif url == PROPERTY:
+                reading['scope'] = 'property source totals, retained listings and final count'
+            elif p.get('undated') and slug in static_checks.SUPPORTED:
+                reading['scope'] = ('region IDs, sample counts and reported percentages' if slug == 'radonregions'
+                                    else 'river network IDs, connections and fixed edition totals')
+            if history is not None:
+                if 'issues' in reading or candidate is None:
+                    reading.update(collections=history, sealed=sealed)
+                else:
+                    reading.update(collections=candidate, sealed=all(
+                        'archive_sha256' in d for d in responses[url]['drawers'].values()))
             key = reading['key']
             if key in observed_keys:
                 raise ValueError('Duplicate integrity measurement')

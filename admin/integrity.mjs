@@ -12,7 +12,7 @@ const runs = 'https://github.com/jsdyer/jsdyer.github.io/actions/workflows/servi
 
 function checkOK(c) {
   return c && text(c.label) && text(c.key) && text(c.url) && validPair(c.baseline) &&
-    (c.unit===undefined || text(c.unit)) && (!c.notice || text(c.notice)) &&
+    (c.scope===undefined || text(c.scope)) && (c.unit===undefined || text(c.unit)) && (!c.notice || text(c.notice)) &&
     (c.observed===null || validPair(c.observed)) && (c.issues===undefined
       ? c.observed && (c.undated || c.observed[0]) && (!c.unit || c.observed[1]!==null)
       : reasons(c.issues) && dateOK(c.since) && Number.isSafeInteger(c.runs) && c.runs>0);
@@ -91,6 +91,7 @@ function reading(check) {
   }
   if(!check.observed || check.observed[0] || check.undated || !check.notice)
     li.append(node('div','Latest · '+display(check.observed,check)));
+  if(check.scope)li.append(node('div','Import checks cover '+check.scope+'.'));
   if(check.notice)li.append(node('div',check.notice));
   if(/^https:\/\/(?:coolcode\.ca\/|raw\.githubusercontent\.com\/jsdyer\/)[\w./%-]+$/.test(check.url))
     li.append(link('Published file',check.url));
@@ -109,7 +110,11 @@ function toolCard(row) {
     ul.append(...row.issues.map(reading));
     box.append(ul);
     const cause=row.issues.flatMap(c=>c.issues).join(' ');
-    const action=/document refresh/i.test(cause)?'The list still includes the affected documents. Check which pages failed before relying on the saved editions.':
+    const action=row.id==='datadrawer'?
+      'Open the collection status and check the affected IDs against the last good archive. Review the collection run before accepting a shorter history.':
+      row.id==='deviceledger'?
+      'Compare each identifier source with the duplicate, unmatched and retained counts. An archived identifier can belong to an active licence.':
+      /document refresh/i.test(cause)?'The list still includes the affected documents. Check which pages failed before relying on the saved editions.':
       /Source date could not be verified/.test(cause)?'A missing date leaves coverage unknown. Check the operator’s schedule before interpreting a zero.':
       row.issues.some(c=>!c.observed)?
       'Open the published file and check the last update. A failed read can leave the previous data online.':
@@ -166,7 +171,7 @@ export function initializeIntegrity(session,catalog,notify) {
     results.replaceChildren();
     if(!data)return;
     const query=search.value.trim().toLowerCase();
-    const found=data.rows.filter(r=>filters[filter.value][1](r)&&[r.title,r.id,r.directory,...r.checks.flatMap(c=>[c.label,c.unit,c.notice,c.issues])].join(' ').toLowerCase().includes(query));
+    const found=data.rows.filter(r=>filters[filter.value][1](r)&&[r.title,r.id,r.directory,...r.checks.flatMap(c=>[c.label,c.unit,c.notice,c.scope,c.issues])].join(' ').toLowerCase().includes(query));
     if(!found.length) {
       results.append(node('p',query||filter.value!=='review'?'No tools match this filter.':'No individual tools flagged in this report. Choose All tools to inspect coverage.'));
       return;

@@ -7,6 +7,9 @@ import math
 import re
 from urllib.parse import urlsplit
 
+from history_imports import CHECKS as HISTORY_CHECKS
+from large_imports import CHECKS as LARGE_CHECKS
+
 
 REGIONS = set('AB BC MB NB NL NS NT NU ON PE QC SK YT'.split())
 
@@ -305,7 +308,12 @@ def drawers(d):
     if not d['drawers'] or not isinstance(d['errors'], list):
         return False
     errors = 0
+    sealed = any('archive_sha256' in r for r in d['drawers'].values())
     for key, row in d['drawers'].items():
+        if not re.fullmatch(r'[a-z][a-z0-9_-]{0,49}', key):
+            return False
+        if sealed and not re.fullmatch(r'[a-f0-9]{64}', row.get('archive_sha256', '')):
+            return False
         if not key or key != row['id'] or not isinstance(row['errors'], list):
             return False
         errors += len(row['errors'])
@@ -324,6 +332,32 @@ def drawers(d):
         if row.get('complete_history') and periods < count(row['minimum_periods']):
             return False
     return errors == len(d['errors']) and (bool(errors) or instant(d['checked_at']) == attempted)
+
+
+def device_ledger(d):
+    """Use the signed-off source accounting from the lookup readback."""
+    checked = instant(d['checked_at']).date()
+    sources = d['sources']
+    if (count(d['verified_shards']) != 256 or not isinstance(sources, list) or
+            unique(r['state'] for r in sources) != {'active', 'archived'}):
+        return False
+    total = 0
+    for r in sources:
+        state = r['state']
+        fmt = 'json' if state == 'active' else 'xml'
+        base = 'https://health-products.canada.ca/api/medical-devices/'
+        if (r['url'] != base + f'licence/?state={state}&type=json&lang=en'
+                or r['identifiers'] != base + f'deviceidentifier/?state={state}&type={fmt}'
+                or not count(r['licences']) or date.fromisoformat(r['latest']) > checked):
+            return False
+        # An active licence can have archived identifiers. Compare source
+        # identifiers to distinct (identifier, licence, source) links.
+        linked, matches = count(r['links']), count(r['matched_rows'])
+        if (not linked or matches != linked + count(r['repeated_rows'])
+                or count(r['identifier_rows']) != matches + count(r['blank_rows']) + count(r['unmatched_rows'])):
+            return False
+        total += linked
+    return count(d['links']) == total
 
 
 def price_atlas(d):
@@ -395,7 +429,8 @@ DOCUMENTS = 'documenttrail/data/status.json'
 CARE = 'carecompass/data/status.json'
 DRAWERS = 'datadrawer/data/status.json'
 CHECKS = {
-    DRAWERS: ('collection IDs, check dates and saved periods', drawers),
+    'deviceledger/data/status.json': ('device identifier links, repeated records and 256 lookup files', device_ledger),
+    DRAWERS: ('collection IDs, dates, period and row counts, and archive checksum format', drawers),
     'priceatlas/snapshot.json': ('price vectors, monthly observations and geographic coverage', price_atlas),
     'importtrail/data/status.json': ('trade years and product counts', import_trail),
     'processinghistory/data/index.json': ('processing time releases and program counts', processing_history),
@@ -440,6 +475,11 @@ CHECKS = {
     'auroratrace/data/archive.json': ('storm dates, files and measurement counts',
         lambda d: bool(unique(r['date'] for r in d['nights'])) and files(d['nights'], 'count', d['count'])),
 }
+for additions in (LARGE_CHECKS, HISTORY_CHECKS):
+    if CHECKS.keys() & additions.keys():
+        raise ValueError('Duplicate published import rule')
+    CHECKS.update(additions)
+
 SUPPORTED = {path.split('/')[0] for path in CHECKS}
 
 

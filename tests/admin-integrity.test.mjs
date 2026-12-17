@@ -41,3 +41,12 @@ test('missing, incomplete or inconsistent reports cannot give an all clear',()=>
   assert.equal(integritySummary(data,now).level,'review');
   assert.match(integritySummary(data,now).text,/different tools/);
 });
+
+test('field descriptions work with older reports and reject malformed content', () => {
+  const report=make();
+  const row=report.integrity.tools[0].checks[0];
+  row.scope='routes and stop names';
+  assert.equal(integrityData(report,catalog).rows[0].checks[0].scope, row.scope);
+  row.scope=['malformed'];
+  assert.equal(integrityData(report,catalog),null);
+});
