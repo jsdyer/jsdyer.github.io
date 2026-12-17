@@ -65,6 +65,27 @@ class ImportChecks(unittest.TestCase):
                        dict(sources=[rows[1], *rows[1:]])):
             self.assertTrue(inspect(key, dict(d, **change)))
 
+    def test_rejected_regional_lists_prompt_review_even_if_public_counts_are_unchanged(self):
+        key = 'carecompass/data/status.json'
+        date = '2026-12-13T19:00:00-08:00'
+        rows = {region.lower(): dict(id=region.lower(), checked_at=date, record_count=1,
+                                     check_status='verified') for region in sorted(REGIONS)}
+        rows['mb'].update(record_count=1239, check_status='retained', check_failed_at='short_inventory',
+                          check_error='sensitive message')
+        rows['sk'].update(record_count=408, check_status='retained', check_failed_at='interactive_registry')
+        rows['nu'].update(check_status='retained', check_failed_at='permission_page')
+        doc = dict(sources=list(rows.values()), record_count=1658, retained_sources=['sk','mb','nu'],
+                   checked_at=date, automated_checked_at=date, reviewed_sources={})
+        self.assertEqual(inspect(key, doc), [
+            'Manitoba returned too few listings. Kept 1,239 listings verified 2026-12-14 UTC.',
+            'Saskatchewan changed its registry. Kept 408 listings verified 2026-12-14 UTC.'])
+        # A later successful import clears the warning, even at equal totals.
+        for code in ('mb','sk'):
+            rows[code]['check_status'] = 'verified'
+            doc['retained_sources'].remove(code)
+        self.assertFalse(inspect(key, doc))
+        self.assertTrue(inspect(key, dict(doc,record_count=1659))[0].startswith('Check '))
+
     def test_ontario_phone_check_is_separate_from_main_inventory(self):
         key = 'carecompass/data/ontario-phone-status.json'
         d = dict(phone_checked_at='2026-12-06T10:00:00Z', phone_failed_at=None, phone_matches=10)

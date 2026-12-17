@@ -39,6 +39,8 @@ The hourly monitor reads published files. Keep these checks separate from the mo
 | IRCC Processing Time History | Program totals that disagree with published durations plus unavailable responses | Check country and program together. Preserve an explicit unavailable response separately from a missing row. |
 | Canadian Grocery Price Comparison | Repeated vectors, inconsistent months or observations that disagree with geographic coverage | Compare each product, area, vector and month in the Statistics Canada table, including withheld observations. |
 
+When Care Compass rejects a short Manitoba list or detects a replacement Saskatchewan registry, the published facility total can stay unchanged. **Data integrity** identifies the reason, the number of listings kept and their last verified date. Check **Tool outcomes** for all retained directories, including network failures. These alerts do not indicate that providers closed.
+
 Earlier summaries without regional or program breakdowns receive the checks supported by their fields.
 
 ## Investigating a flag

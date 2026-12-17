@@ -392,6 +392,7 @@ def price_atlas(d):
 # Key by exact probe path. Other collections in the same tool often have
 # entirely different units, particularly records versus distinct identifiers.
 DOCUMENTS = 'documenttrail/data/status.json'
+CARE = 'carecompass/data/status.json'
 DRAWERS = 'datadrawer/data/status.json'
 CHECKS = {
     DRAWERS: ('collection IDs, check dates and saved periods', drawers),
@@ -410,7 +411,7 @@ CHECKS = {
     'datasetexplorer/data/manifest.json': ('catalogue file sequence and ID fingerprint', catalogue),
     'carecompass/data/ontario-phone-status.json': ('Ontario child care phone lookup and last successful check',
                                                     ontario_phones),
-    'carecompass/data/status.json': ('child care regions, source dates and retained counts', care),
+    CARE: ('child care regions, source dates and retained counts', care),
     'waitatlas/data/status.json': ('wait time source totals and retained captures',
                                    lambda d: retained_sources(d, 'rows')),
     'carehomeatlas/data/status.json': ('care home source identifiers and counts', facilities),
@@ -450,6 +451,22 @@ def check_import(tool_id, url, document):
     label, check = CHECKS[path]
     try:
         if check(document):
+            if path == CARE:
+                # A safety stop preserves the last complete count, masking the
+                # rejected download in a comparison of published totals alone.
+                # Never pass through source error text, URLs or provider data.
+                failures = {('mb', 'short_inventory'): 'Manitoba returned too few listings',
+                            ('sk', 'interactive_registry'): 'Saskatchewan changed its registry'}
+                issues = []
+                for source in document['sources']:
+                    if source['check_status'] != 'retained':
+                        continue
+                    reason = failures.get((source['id'], source.get('check_failed_at')))
+                    if reason:
+                        kept = source['record_count']
+                        day = instant(source['checked_at']).date().isoformat()
+                        issues.append(f'{reason}. Kept {kept:,} listings verified {day} UTC.')
+                return issues
             if path == DRAWERS and document['errors']:
                 return [f"Data Drawer collection errors · {len(document['errors'])}"]
             if path == DOCUMENTS and document['errors']:
