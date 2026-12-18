@@ -4,6 +4,12 @@ Search across subjects by tool name, publisher, place or wording on the facts in
 
 The public collection lives at [/facts/](https://coolcode.ca/facts/). Each entry has a stable fragment on its subject page, a calculation, a dated input edition, a CoolCode record and the original publisher. The quiz draws its questions and answers from those same entries. A mixed five-question set visits each available subject before drawing from it again.
 
+## Glaciers and ice caps
+
+[Three glacier questions](https://coolcode.ca/facts/glaciers/) use 65 annual balances from the [February 2026 WGMS release](https://doi.org/10.5904/wgms-fog-2026-02-10). Each link opens Glacier Ledger at the cited edition and year. The water equivalent measures mass change per unit area. Different glaciers can have different survey dates. The 2025 Peyto balance is preliminary.
+
+Run `python3 facts/miners/glaciers.py --check` to reproduce the cards from the saved extract. Add `--archive PATH` with the [original ZIP](https://wgms.ch/downloads/DOI-WGMS-FoG-2026-02-10.zip) to check its digest, units, Canadian site and year selections, and source flags against `data/mass_balance.csv`. To regenerate, omit `--check`. For a new edition, retain this snapshot, check for revised figures and qualifications, and review the comparison years, answer choices, citation and Glacier Ledger links together.
+
 ## Canada in charts
 
 Six [Canadian questions](https://coolcode.ca/facts/canada-in-charts/) link to the selected time, town, year or quarter in Data Drawer. They keep their reviewed answers when the underlying series changes. Run `python3 facts/miners/canada-in-charts.py --check` offline. Add `--checkout ../datadrawer` to check the inputs against the pinned archive. For a new edition update the revision, input date, prompts and options together and review the public publisher pairs.

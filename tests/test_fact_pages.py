@@ -77,6 +77,23 @@ class FactPagesTest(unittest.TestCase):
                 self.selection.write_text(json.dumps(ids))
                 discovery_feed(self.root, bank)
 
+    def test_glacier_facts_reproduce_and_open_the_reviewed_reporting_years(self):
+        root = Path(__file__).resolve().parents[1]
+        subprocess.run([sys.executable, root / "facts/miners/glaciers.py", "--check"], check=True)
+        rows = read_collections(root)["glaciers"]
+        self.assertEqual([row["answer"] for row in rows], ["2000", "Place Glacier only", "1,310 litres"])
+        self.assertIn(rows[0]["id"], json.loads((root / "facts/discovery-ids.json").read_text()))
+        self.assertIn("preliminary", rows[0]["fact"])
+        self.assertTrue(rows[0]["prompt"].endswith("?"))
+        self.assertIn("site=57&compare=41&from=2010&to=2012&year=2011", rows[1]["record"])
+        self.assertIn("site=16&compare=39&year=2011", rows[2]["record"])
+        for row in rows:
+            self.assertEqual(row["source"], "https://doi.org/10.5904/wgms-fog-2026-02-10")
+            self.assertIn(row["source"], row["snapshot"])
+            for url in [row["record"], *(item["url"] for item in row["evidence"])]:
+                self.assertTrue(url.startswith("https://coolcode.ca/glacierledger/?"))
+                self.assertIn("edition=2026-02-10", url)
+
     def test_december_records_keep_evidence_quiz_and_discovery_together(self):
         root = Path(__file__).resolve().parents[1]
         subprocess.run([sys.executable, root / "facts/miners/december-records.py", "--check"], check=True)

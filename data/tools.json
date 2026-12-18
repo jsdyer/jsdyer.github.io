@@ -31070,5 +31070,154 @@
     "readme": {
       "note": "Open the example desk lamp, choose Edit entry and change Awaiting refund to Refund received. The pending amount drops from $74.50 to zero. Your first purchase starts a separate ledger. Back up before leaving or opt into browser storage."
     }
+  },
+  {
+    "id": "glacierledger",
+    "title": "Glacier Ledger",
+    "description": "See when Canadian glaciers gained or lost mass and compare two sites over years they both reported.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "mass balance",
+      "glaciers",
+      "climate",
+      "ice caps",
+      "Peyto Glacier",
+      "Place Glacier",
+      "Helm Glacier",
+      "Arctic",
+      "WGMS",
+      "water equivalent",
+      "Rockies",
+      "CSV"
+    ],
+    "icon": "chart-no-axes-combined",
+    "url": "/glacierledger/",
+    "source": "https://github.com/jsdyer/glacierledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Annual glacier mass balances from the World Glacier Monitoring Service’s February 2026 Fluctuations of Glaciers release."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Canadian Glacier Gains and Losses",
+    "readme": {
+      "note": "Peyto Glacier gained mass in 8 of 60 reported years from 1966 to 2025. Compare Peyto with Place Glacier to see how a gap in 2014 changes the years used for their averages."
+    }
+  },
+  {
+    "id": "benchmarkwalk",
+    "title": "Benchmark Walk",
+    "description": "Find a BC survey monument by its stamped marking, GCM number or coordinates, then compare nearby markers and save a field list.",
+    "category": "places",
+    "tags": [
+      "British Columbia",
+      "MASCOT",
+      "GeoNetBC",
+      "geodetic control",
+      "benchmark",
+      "survey monuments",
+      "map",
+      "tablet markings",
+      "GCM",
+      "Langley",
+      "Vancouver",
+      "Victoria",
+      "coordinates",
+      "GPS",
+      "GPX",
+      "walking"
+    ],
+    "icon": "map-pin",
+    "url": "/benchmarkwalk/",
+    "source": "https://github.com/jsdyer/benchmarkwalk",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "snapshot",
+      "detail": "Search a dated copy of British Columbia’s MASCOT Geodetic Control Monuments layer from GeoBC."
+    },
+    "sync_manifest": true,
+    "task_label": "Find Survey Monuments in British Columbia",
+    "readme": {
+      "note": "Try 88H4682 in Langley Township. The December 18, 2026 layer places GCM 41210 about 147 m southwest of GCM 415133. Compare the 500 m and 1 km circles, inspect a neighbour and save both records in your field list. Export the points as CSV or GPX before leaving the tab. A point in the catalogue does not establish its condition or public access."
+    }
+  },
+  {
+    "id": "tidedial",
+    "title": "Tide Dial",
+    "description": "Preview a Halifax or Vancouver tide clock, print the face and drive a pointer with a Raspberry Pi.",
+    "category": "projects",
+    "tags": [
+      "tides",
+      "tide clock",
+      "Halifax",
+      "Vancouver",
+      "CHS",
+      "IWLS",
+      "high tide",
+      "low tide",
+      "Canadian Hydrographic Service",
+      "build HAT",
+      "Raspberry Pi",
+      "LEGO",
+      "SPIKE",
+      "Python",
+      "paper clock",
+      "maker"
+    ],
+    "icon": "cpu",
+    "url": "/tidedial/",
+    "source": "https://github.com/jsdyer/tidedial",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Use a saved clock plan or request Canadian Hydrographic Service high and low predictions for another date or station. For non-commercial learning only. Never use for navigation."
+    },
+    "sync_manifest": true,
+    "task_label": "Build a Halifax or Vancouver Tide Clock",
+    "readme": {
+      "note": "At Vancouver on December 18, 2026, the predicted fall took 4 h 33 min and the next rise took 6 h 46 min. Open the Vancouver example, advance one half-turn and watch the clock change speed. Download the paper face or use the Raspberry Pi program to move a hand."
+    }
+  },
+  {
+    "id": "explainthelight",
+    "title": "Explain the Light",
+    "description": "Check a light in the sky against fireball records, magnetic activity and dated satellite passes for your place and time.",
+    "category": "field-kit",
+    "tags": [
+      "night sky",
+      "meteor",
+      "fireball",
+      "aurora",
+      "northern lights",
+      "geomagnetic storm",
+      "Kp",
+      "satellite",
+      "ISS",
+      "astronomy",
+      "UFO",
+      "NASA",
+      "GFZ",
+      "Canada",
+      "sighting",
+      "JPL"
+    ],
+    "icon": "satellite",
+    "url": "/explainthelight/",
+    "source": "https://github.com/jsdyer/explainthelight",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "Check saved NASA/JPL fireballs, GFZ magnetic activity and CelesTrak orbit data with optional updates from CoolCode and NOAA."
+    },
+    "sync_manifest": true,
+    "task_label": "Investigate a Light in the Night Sky",
+    "readme": {
+      "note": "Try the Manitoba flash at 20:12 on September 10, 2026 in The Pas. A NASA/JPL sensor peak came 11 seconds later, about 99 km northeast. Switch the direction to southwest and check again to see why a time match alone cannot identify a sighting."
+    }
   }
 ]

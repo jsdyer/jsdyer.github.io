@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 ORIGIN = "https://coolcode.ca"
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 TOPIC_DESCRIPTIONS = {
+    "glaciers": "When did Peyto Glacier last gain mass? Compare it with Place Glacier and see how much water a square metre of Meighen Ice Cap lost in a year.",
     "science-arcade": "Guess how much time passes on a spaceship, or how a third filter can let more light through. Change the settings in each experiment to check your answer.",
     "economic-history": "Find a time when the Canadian dollar bought more than a US dollar. Explore jobs, factory hours, coffee prices, industry and interest rates in historical charts.",
     "data-drawer": "Try questions about changing places, technology, harvests and weather. Open a chart to see the years between the two readings.",

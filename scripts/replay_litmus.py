@@ -488,6 +488,74 @@ def releasereceipt(page, expect):
     assert window["from"] == ["2025-10"] and window["to"] == ["2026-10"]
 
 
+def glacierledger(page, expect):
+    """Compare Peyto and Place, check the missing 2014 value and verify the 2023 readings in the export."""
+    page.goto("https://coolcode.ca/glacierledger/?site=57&compare=41&from=2014&to=2023&year=2023&edition=2026-02-10",
+              wait_until="domcontentloaded")
+    expect(page.locator("#compare")).to_have_value("41")
+    expect(page.locator("#snapshot")).to_contain_text(re.compile(r"[-−]3\.721"))
+    with page.expect_download() as download:
+        page.click("#download")
+    data = list(csv.DictReader(download.value.path().read_text(encoding="utf-8-sig").splitlines(keepends=True)))
+    records = {(r["glacier_id"], r["year"]): r for r in data}
+    assert len(records) == len(data) == 20
+    assert records["41", "2014"]["annual_balance_m_we"] == ""
+    assert records["57", "2014"]["used_in_summary"] == "no"
+    for site, value in (("57", -2.76), ("41", -3.721)):
+        row = records[site, "2023"]
+        assert row["used_in_summary"] == "yes" and float(row["annual_balance_m_we"]) == value
+
+
+def benchmarkwalk(page, expect):
+    """Find tablet 88H4682 in Langley and check its monument number and the nearby place-name search."""
+    page.goto("https://coolcode.ca/benchmarkwalk/?gcm=813733", wait_until="domcontentloaded")
+    expect(page.locator("#gcm")).to_contain_text("813733")
+    expect(page.locator("#find")).to_be_enabled()
+    page.fill("#query", "88H4682")
+    page.click("#find")
+    expect(page.locator("#mark")).to_have_text("88H4682")
+    expect(page.locator("#gcm")).to_contain_text("415133")
+    expect(page.locator("#municipality")).to_contain_text(re.compile("langley", re.I))
+    link = urlsplit(page.locator("#names").get_attribute("href"))
+    assert link.path == "/bcplacenames/"
+    params = parse_qs(link.fragment)
+    lat, lon = map(float, params["near"][0].split(","))
+    assert abs(lat - 49.185609) < 0.00001 and abs(lon + 122.675335) < 0.00001
+
+
+def tidedial(page, expect):
+    """Check consecutive Vancouver half-turns, the dial angle and the matching station in Tide Receipt."""
+    page.goto("https://coolcode.ca/tidedial/?station=07735&at=2026-12-18T10:00Z", wait_until="domcontentloaded")
+    expect(page.locator("#duration")).to_have_text("4 h 33 min")
+    expect(page.locator("#following")).to_have_text("6 h 46 min")
+    expect(page.locator("#angle")).to_contain_text("57.4°")
+    expect(page.locator("#receipt")).to_have_attribute("href", re.compile(r"/tidereceipt/\?station=07735$"))
+    with page.expect_download() as download:
+        page.click("#controller")
+    program = download.value.path().read_text(encoding="utf-8")
+    # Inspect the downloaded schedule without executing user-facing code.
+    plan = json.loads(next(line[7:] for line in program.splitlines() if line.startswith("PLAN = ")))
+    assert plan["station"] == "07735" and "--drive" in program
+    # 2026-12-18 08:33 UTC, then the predicted low at 13:06 and high at 19:52.
+    start = plan["start"]
+    for i, length in enumerate(plan["minutes"]):
+        if start == 1797582780:
+            assert plan["minutes"][i:i + 2] == [273, 406]
+            break
+        start += length * 60
+    else:
+        raise AssertionError("Vancouver demonstration interval missing from the controller")
+
+
+def explainthelight(page, expect):
+    """Check the Manitoba example across midnight UTC and verify the date passed to Fireball Ledger."""
+    page.goto("https://coolcode.ca/explainthelight/?example=manitoba", wait_until="domcontentloaded")
+    expect(page.locator("#utc")).to_contain_text("2026-09-11 01:12:00 UTC")
+    expect(page.locator("#fireball")).to_contain_text("01:12:11")
+    expect(page.locator("#magnetic")).to_contain_text(re.compile(r"Kp\s+1\b"))
+    expect(page.locator("#ledger")).to_have_attribute("href", re.compile(r"/fireballledger/\?day=2026-09-11$"))
+
+
 CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
          "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
@@ -498,7 +566,9 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "returnledger": returnledger, "calendarrepair": calendarrepair,
          "clockdrift": clockdrift, "stationkit": stationkit,
          "roadpulse": roadpulse, "projectimpact": projectimpact, "releasereceipt": releasereceipt,
-         "streetworkdiary": streetworkdiary, "sciencearcade": sciencearcade}
+         "streetworkdiary": streetworkdiary, "sciencearcade": sciencearcade,
+         "glacierledger": glacierledger, "benchmarkwalk": benchmarkwalk,
+         "tidedial": tidedial, "explainthelight": explainthelight}
 
 
 def public_file(route):

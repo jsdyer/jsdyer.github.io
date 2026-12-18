@@ -1,0 +1,105 @@
+{
+  "citation": "WGMS (2026): Fluctuations of Glaciers (FoG) Database. World Glacier Monitoring Service (WGMS), Zurich, Switzerland. https://doi.org/10.5904/wgms-fog-2026-02-10",
+  "terms": "Open access under the requirement of correct citation",
+  "source": "https://doi.org/10.5904/wgms-fog-2026-02-10",
+  "archive": "https://wgms.ch/downloads/DOI-WGMS-FoG-2026-02-10.zip",
+  "sha256": "60e925b5ad7e319df6742790f02fa14b6012bea49a75b4c6a04b8f50ac30d612",
+  "file": "data/mass_balance.csv",
+  "country": "CA",
+  "units": "Metres of water equivalent per hydrological year",
+  "by_glacier_id": {
+    "39": {
+      "glacier_name": "DEVON ICE CAP NW",
+      "annual_balance": {
+        "2011": "-0.683"
+      },
+      "flags": {}
+    },
+    "16": {
+      "glacier_name": "MEIGHEN ICE CAP",
+      "annual_balance": {
+        "2011": "-1.31"
+      },
+      "flags": {}
+    },
+    "57": {
+      "glacier_name": "PEYTO",
+      "annual_balance": {
+        "1966": "0.15",
+        "1967": "0.01",
+        "1968": "0.35",
+        "1969": "-0.4",
+        "1970": "-1.7",
+        "1971": "-0.41",
+        "1972": "-0.25",
+        "1973": "0.43",
+        "1974": "0.24",
+        "1975": "-0.57",
+        "1976": "0.64",
+        "1977": "-0.21",
+        "1978": "-1.05",
+        "1979": "-0.81",
+        "1980": "-0.58",
+        "1981": "-1.13",
+        "1982": "-0.56",
+        "1983": "-0.39",
+        "1984": "-0.58",
+        "1985": "-0.81",
+        "1986": "-0.47",
+        "1987": "-0.62",
+        "1988": "-0.99",
+        "1989": "-0.59",
+        "1990": "-0.74",
+        "1991": "-1.215",
+        "1992": "-0.74",
+        "1993": "-1.215",
+        "1994": "-1.295",
+        "1995": "-0.3",
+        "1996": "0.129",
+        "1997": "-0.818",
+        "1998": "-2.21",
+        "1999": "-0.32",
+        "2000": "0.81",
+        "2001": "-0.92",
+        "2002": "-0.5",
+        "2003": "-1.37",
+        "2004": "-0.55",
+        "2005": "-0.81",
+        "2006": "-1.65",
+        "2007": "-1.85",
+        "2008": "-0.23",
+        "2009": "-1.02",
+        "2010": "-0.34",
+        "2011": "-0.95",
+        "2012": "-0.36",
+        "2013": "-0.91",
+        "2014": "-1.63",
+        "2015": "-1.538",
+        "2016": "-1.844",
+        "2017": "-1.605",
+        "2018": "-1.02",
+        "2019": "-1.67",
+        "2020": "-0.474",
+        "2021": "-1.925",
+        "2022": "-0.848",
+        "2023": "-2.76",
+        "2024": "-1.63",
+        "2025": "-1.91"
+      },
+      "flags": {
+        "1979": "ELA, AAR, Ba, Bw from Demuth & Keller (2006). | Bs calculated from reported Ba and Bw. | [flag] area/aar: Inconsistent (> 5% error) with submitted accumulation (6320000 m2) and ablation (7090000 m2) areas",
+        "2023": "[flag] Due to significant loss of mass balance stakes in summer 2023, the net balance was estimated using data from both stake and geodetic data sources. Winter balance was calculated using only stake data. Only glacier-wide balances were calculated for 2023.",
+        "2025": "[flag] Preliminary results. Final melt data collected in spring 2026."
+      }
+    },
+    "41": {
+      "glacier_name": "PLACE",
+      "annual_balance": {
+        "2010": "0.08",
+        "2011": "0.355",
+        "2012": "0.12"
+      },
+      "flags": {}
+    }
+  }
+}

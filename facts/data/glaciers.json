@@ -1,0 +1,113 @@
+[
+  {
+    "id": "glaciers-peyto",
+    "topic": "Glaciers and ice caps",
+    "title": "Peyto Glacier’s last gain through 2025",
+    "fact": "Peyto Glacier gained mass in 8 of 60 years from 1966 to 2025, most recently in 2000. The 2025 value is preliminary.",
+    "method": "In data/mass_balance.csv, count positive annual_balance values for glacier_id 57, then read the last positive year. A gain measures mass added over a full seasonal cycle. It cannot tell us whether the glacier’s front advanced.",
+    "question": "In the 1966–2025 record, when did Peyto Glacier last finish a year with a net gain in mass?",
+    "options": [
+      "1976",
+      "1996",
+      "2000",
+      "2011"
+    ],
+    "answer": "2000",
+    "record": "https://coolcode.ca/glacierledger/?site=57&year=2000&edition=2026-02-10",
+    "publisher": "World Glacier Monitoring Service",
+    "source": "https://doi.org/10.5904/wgms-fog-2026-02-10",
+    "snapshot": "WGMS (2026): Fluctuations of Glaciers (FoG) Database. World Glacier Monitoring Service (WGMS), Zurich, Switzerland. https://doi.org/10.5904/wgms-fog-2026-02-10",
+    "input": "https://coolcode.ca/facts/inputs/glaciers-2026-02-10.json",
+    "evidence": [
+      {
+        "label": "Years with gains",
+        "value": "1966, 1967, 1968, 1973, 1974, 1976, 1996, 2000",
+        "url": "https://coolcode.ca/glacierledger/?site=57&year=2000&edition=2026-02-10"
+      },
+      {
+        "label": "2000",
+        "value": "+0.810 m of water equivalent",
+        "url": "https://coolcode.ca/glacierledger/?site=57&year=2000&edition=2026-02-10"
+      },
+      {
+        "label": "2025 · preliminary",
+        "value": "−1.910 m of water equivalent",
+        "url": "https://coolcode.ca/glacierledger/?site=57&year=2025&edition=2026-02-10"
+      }
+    ]
+  },
+  {
+    "id": "glaciers-opposites",
+    "topic": "Glaciers and ice caps",
+    "title": "Three years on opposite sides of zero",
+    "fact": "In 2010, 2011 and 2012, Place Glacier in BC gained mass each year while Peyto Glacier in Alberta lost mass each year.",
+    "method": "Read annual_balance in data/mass_balance.csv for Place (41) and Peyto (57). Compare the signs for each reporting year. Values are metres of water equivalent. Survey dates can differ between glaciers.",
+    "question": "Which of these two glaciers gained mass in 2010, 2011 and 2012?",
+    "options": [
+      "Peyto Glacier only",
+      "Place Glacier only",
+      "Both glaciers",
+      "Neither glacier"
+    ],
+    "answer": "Place Glacier only",
+    "record": "https://coolcode.ca/glacierledger/?site=57&compare=41&from=2010&to=2012&year=2011&edition=2026-02-10",
+    "publisher": "World Glacier Monitoring Service",
+    "source": "https://doi.org/10.5904/wgms-fog-2026-02-10",
+    "snapshot": "WGMS (2026): Fluctuations of Glaciers (FoG) Database. World Glacier Monitoring Service (WGMS), Zurich, Switzerland. https://doi.org/10.5904/wgms-fog-2026-02-10",
+    "input": "https://coolcode.ca/facts/inputs/glaciers-2026-02-10.json",
+    "evidence": [
+      {
+        "label": "2010 · Peyto and Place",
+        "value": "−0.340 m · +0.080 m",
+        "url": "https://coolcode.ca/glacierledger/?site=57&compare=41&from=2010&to=2012&year=2010&edition=2026-02-10"
+      },
+      {
+        "label": "2011 · Peyto and Place",
+        "value": "−0.950 m · +0.355 m",
+        "url": "https://coolcode.ca/glacierledger/?site=57&compare=41&from=2010&to=2012&year=2011&edition=2026-02-10"
+      },
+      {
+        "label": "2012 · Peyto and Place",
+        "value": "−0.360 m · +0.120 m",
+        "url": "https://coolcode.ca/glacierledger/?site=57&compare=41&from=2010&to=2012&year=2012&edition=2026-02-10"
+      }
+    ]
+  },
+  {
+    "id": "glaciers-arctic",
+    "topic": "Glaciers and ice caps",
+    "title": "A square metre on Meighen Ice Cap",
+    "fact": "In 2011, Meighen Ice Cap lost the equivalent of 1,310 litres of water per square metre. The loss for Devon Ice Cap’s northwest sector was 683 litres per square metre.",
+    "method": "Read annual_balance in data/mass_balance.csv for IDs 16 and 39. Over one square metre, one metre of water equals 1,000 litres. Multiply each loss by 1,000. These averages describe mass change per unit area. Runoff would need a separate measurement.",
+    "question": "Meighen Ice Cap’s 2011 balance was −1.310 m of water equivalent. How much water does that loss represent per square metre?",
+    "options": [
+      "131 litres",
+      "683 litres",
+      "1,000 litres",
+      "1,310 litres"
+    ],
+    "answer": "1,310 litres",
+    "record": "https://coolcode.ca/glacierledger/?site=16&compare=39&year=2011&edition=2026-02-10",
+    "publisher": "World Glacier Monitoring Service",
+    "source": "https://doi.org/10.5904/wgms-fog-2026-02-10",
+    "snapshot": "WGMS (2026): Fluctuations of Glaciers (FoG) Database. World Glacier Monitoring Service (WGMS), Zurich, Switzerland. https://doi.org/10.5904/wgms-fog-2026-02-10",
+    "input": "https://coolcode.ca/facts/inputs/glaciers-2026-02-10.json",
+    "evidence": [
+      {
+        "label": "Meighen Ice Cap · 2011",
+        "value": "−1.310 m of water equivalent",
+        "url": "https://coolcode.ca/glacierledger/?site=16&year=2011&edition=2026-02-10"
+      },
+      {
+        "label": "Devon Ice Cap NW · 2011",
+        "value": "−0.683 m of water equivalent",
+        "url": "https://coolcode.ca/glacierledger/?site=39&year=2011&edition=2026-02-10"
+      },
+      {
+        "label": "Meighen loss ÷ Devon NW loss",
+        "value": "1.92",
+        "url": "https://coolcode.ca/glacierledger/?site=16&compare=39&year=2011&edition=2026-02-10"
+      }
+    ]
+  }
+]

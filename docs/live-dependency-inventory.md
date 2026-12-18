@@ -34,6 +34,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | backbonecompare | - | RIPEstat, PeeringDB | Network details |
 | bankfamily | - | - | Saved OSFI names, CDIC member failures, selected Canadian name changes and FDIC failures. External checks open by choice. |
 | bcplacenames | - | BC Geographical Names | Place search |
+| benchmarkwalk | - | OpenStreetMap | The MASCOT search, field list and distance plot use a local edition. Opening the optional street map requests tiles for the displayed area. |
 | bookgraveyard | - | Open Library, HathiTrust, PoetryDB, Seattle Public Library | Book and poetry searches. A submitted title or creator can query Seattle checkouts. The adaptation examples and Gutenberg catalogue are saved. |
 | breachledger | - | - | Searches the saved Canadian notice index locally. Official notices and school directories open by choice. |
 | browserreceipt | browserreceipt | Separate DNS check service | Optional connection check uses Worker |
@@ -60,6 +61,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | drivecohort | - | - | Saved Backblaze records and local imports |
 | edge-map | - | Cloudflare | Connection measurements |
 | eventradar | - | Has Things | City feeds alongside saved listings |
+| explainthelight | - | Fireball Ledger, Satellite Pass, NOAA | Saved records support local comparisons. Optional data checks request shared files without sending the sighting location. |
 | feedharbour | feedharbour | - | Feed retrieval |
 | ferryrecord | - | Community BC Ferries API | Sailing data |
 | foodlicence | - | - | Provincial snapshot and local CSV. Submitting the federal form opens the CFIA registry. |
@@ -67,6 +69,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | fossilneighbours | - | Macrostrat | Compare rock units with saved fossil ages |
 | fxreceipt | - | Bank of Canada, Frankfurter | Exchange rates |
 | ghostlinks | - | Internet Archive | Archive availability and optional link checks |
+| glacierledger | - | - | Searches the local WGMS edition. The original publication and archive open by choice. |
 | govgrade | govgrade | - | Visitor lookups for phone LCP history alongside the saved weekly directory |
 | gridpulse | - | NESO Carbon Intensity | Compare British half-hour regional forecasts and generation mixes. Replay saved Canadian generation, monthly exchanges and five hourly New Brunswick connections. |
 | halifaxnext | halifaxnext | - | Halifax Transit realtime |
@@ -143,6 +146,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | takedown-watcher | - | DNS, RDAP | Optional record checks |
 | tariffbench | - | - | Bundled utility data |
 | tide-and-dark | - | Environment and Climate Change Canada | Optional weather |
+| tidedial | - | CHS water levels | Two saved clock plans run locally. A request for another plan sends the station and dates to Fisheries and Oceans Canada. |
 | tidereceipt | - | NOAA CO-OPS | Compare predicted and measured US water levels. Canadian predictions are saved in advance. |
 | trailglass | - | Open-Meteo, Environment and Climate Change Canada, DriveBC Open511 | Conditions alongside local tracks |
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |

@@ -7,6 +7,10 @@
     "status": "curated",
     "reason": "Museum searches run live. The Chicago public-domain colour index is an edition from the museum archive. Other selections need image rights and caption reviews."
   },
+  "benchmarkwalk": {
+    "status": "edition",
+    "reason": "The map and field lists use a dated British Columbia MASCOT extract. Review the complete provincial download and its coverage before replacing this edition."
+  },
   "businesssurvival": {
     "status": "curated",
     "reason": "Reviewed ISED editions and a fixed Statistics Canada cohort study. Population, table layout and definitions require review for each new edition."
@@ -83,6 +87,10 @@
     "status": "edition",
     "reason": "The main collection is the named December 2015 NYPL archive with two selected Library of Congress examples."
   },
+  "explainthelight": {
+    "status": "live",
+    "reason": "Recorded examples use dated copies of fireball, geomagnetic and orbital records. The optional browser checks do not update the saved edition."
+  },
   "foodlabledger": {
     "status": "edition",
     "reason": "Six CFIA files for fiscal 2024–25. Review commodity columns, result definitions and missing identifiers before changing the edition."
@@ -98,6 +106,10 @@
   "ghostlinks": {
     "status": "curated",
     "reason": "Archive captures search live. Selected Canadian redirect histories require editorial review."
+  },
+  "glacierledger": {
+    "status": "edition",
+    "reason": "Annual mass balances are tied to the February 2026 WGMS scientific edition. Review new releases and preserve the version used by historical comparisons."
   },
   "internetbills": {
     "status": "curated",
@@ -234,6 +246,10 @@
   "tariffxray": {
     "status": "curated",
     "reason": "Selected CRTC orders and tariff sheets are interpreted into comparable rate entries."
+  },
+  "tidedial": {
+    "status": "live",
+    "reason": "The dial requests Canadian Hydrographic Service predictions on demand. Saved plans cover fixed demonstration windows and stop at their final turn."
   },
   "torontofireplates": {
     "status": "edition",

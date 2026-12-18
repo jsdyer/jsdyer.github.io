@@ -439,6 +439,12 @@
     ]
   },
   {
+    "repo": "jsdyer/benchmarkwalk",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/benefitcalendar",
     "branch": "main",
     "workflows": [
@@ -1748,6 +1754,12 @@
     ]
   },
   {
+    "repo": "jsdyer/explainthelight",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/exploitgraveyard",
     "branch": "main",
     "workflows": [
@@ -2231,6 +2243,12 @@
   },
   {
     "repo": "jsdyer/ghostlinks",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/glacierledger",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -5624,6 +5642,12 @@
       ".github/workflows/pages.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/tidedial",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/tidereceipt",

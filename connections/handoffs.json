@@ -699,5 +699,35 @@
     "action": "Use the first 48 hours to guess the highest hourly reading on day three. Reveal the observations and check the two saved files. Follow the Vancouver station into Tide Receipt for other dates. The station carries over, and the challenge keeps its original dates.",
     "example": "See Vancouver gauge 07735",
     "topics": "water level tide forecast Vancouver observation harbour hourly gauge British Columbia"
+  },
+  {
+    "id": "survey-names",
+    "label": "A survey marker in Langley",
+    "question": "Which names are on record near survey marker 88H4682?",
+    "from": "/benchmarkwalk/?gcm=415133",
+    "to": "/bcplacenames/#near=49.185609,-122.675335&km=10",
+    "action": "Find tablet 88H4682 in Benchmark Walk. Follow the link to BC Place Names Explorer, check the 10 km radius and select Explore names to query the province. The point comes from the survey record. A nearby place can have a different name or history.",
+    "example": "Explore names around the Langley marker",
+    "topics": "British Columbia survey monuments GCM 415133 MASCOT place names names history Township of Langley"
+  },
+  {
+    "id": "clock-gauge",
+    "label": "A tide clock and its gauge",
+    "question": "Why does a Vancouver tide clock change speed?",
+    "from": "/tidedial/?station=07735&at=2026-12-18T10:00Z",
+    "to": "/tidereceipt/?station=07735",
+    "action": "Compare the two half-turns at Vancouver station 07735 on December 18, 2026. Each spans 180 degrees but the time between turns changes. Check the same station in Tide Receipt for measured and predicted water levels on its available dates. Only the station carries over.",
+    "example": "Check Vancouver in Tide Receipt",
+    "topics": "Canadian Hydrographic Service Pacific tide clock predictions high low water gauge station Vancouver"
+  },
+  {
+    "id": "manitoba-light",
+    "label": "A local time and a fireball record",
+    "question": "What did sensors record near The Pas on September 10, 2026?",
+    "from": "/explainthelight/?example=manitoba",
+    "to": "/fireballledger/?day=2026-09-11",
+    "action": "Open the Manitoba example at 8:12 pm. The time converts to September 11 at 01:12 UTC. Follow the UTC date into Fireball Ledger and look for the peak at 01:12:11. Compare the coordinates as well as the time. A close match still leaves the cause of an individual sighting uncertain.",
+    "example": "Check the September 11 UTC records",
+    "topics": "Manitoba The Pas sky fireball meteor light sighting JPL NASA time zone CDT UTC"
   }
 ]
