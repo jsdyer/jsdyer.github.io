@@ -4,6 +4,10 @@ Edit `data/visual-gallery.json` and update its editorial date when the collectio
 
 Capture the loaded tool, including any map attribution. Save a 720 × 450 WebP in `assets/visual-data-tools/` and describe what the image shows. A preview illustrates one edition. Counts in rolling tools can change.
 
+## OPC breach reporting
+
+Open the saved April–October comparison in Breach Ledger at a width of 1110 CSS pixels and double device resolution. Wait for seven pairs of bars and the 386 to 499 comparison. Move focus off the controls. Capture from 10 pixels left and 8 pixels above the explorer panel with 10 pixels of space on the right. Crop to 8∶5 and resize to 720 × 450 for `opc-receipts.webp`. Keep the full OPC source notice beside this preview. The separate offline checklist preview stays available.
+
 ## How Canada Works
 
 Edit the collection and individual lessons in `topics/how-canada-works/`. The lesson pages contain the questions, controls, assumptions and source links. Keep calculation functions and the selected NRCan listings in `assets/how-canada-works/model.mjs`. Append new fridge rows after checking the model, capacity, kWh/year and listing ID against NRCan. Keep the existing order so saved links still select the same models. The controls read this list directly. Update the introduction when the selection changes. The other examples use teaching inputs. They need no scheduled downloads.

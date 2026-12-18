@@ -307,6 +307,18 @@
       "alt": "The digital disruption checklist offers 30 steps, four situations and options to print or download an offline copy."
     },
     {
+      "id": "opc-receipts",
+      "group": "public-records",
+      "kind": "time",
+      "href": "/breachledger/opc/#from=2026-04&to=2026-10",
+      "image": "opc-receipts.webp",
+      "project": "OPC Breach Reporting Explorer",
+      "title": "How many reports reached Canada’s Privacy Commissioner?",
+      "description": "Compare April through October. The OPC recorded 386 entries in 2025 and 499 in 2026. Select unauthorized access to see how much of that change it accounts for.",
+      "action": "Compare months",
+      "alt": "Monthly bars compare April through October in 2025 and 2026. The 2026 breakdown includes 393 unauthorized access records out of 499."
+    },
+    {
       "id": "calendarrepair",
       "group": "internet",
       "kind": "compare",

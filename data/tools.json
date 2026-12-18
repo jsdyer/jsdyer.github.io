@@ -1451,7 +1451,12 @@
       "NEXCOL",
       "Interac",
       "cybersecurity",
-      "identity theft"
+      "identity theft",
+      "OPC breach reports",
+      "PIPEDA",
+      "RROSH",
+      "notification compliance",
+      "A-2026-00044"
     ],
     "icon": "shield-alert",
     "url": "/breachledger/",
@@ -1460,7 +1465,7 @@
     "access": "browser",
     "data_info": {
       "mode": "mixed",
-      "detail": "CybersecurityNews.ca breach tracker records, official notices and Canadian Cyber Centre guidance. Some public reports are still under investigation.",
+      "detail": "CybersecurityNews.ca public tracker, official notices and Cyber Centre guidance. A separate OPC release covers 2,622 records received from April 2023 through November 16, 2026.",
       "probes": [
         {
           "label": "Tracker checked",
@@ -1487,12 +1492,12 @@
           "value": "2026-12-17"
         }
       ],
-      "cadence": "Twice daily"
+      "cadence": "Twice daily for notices, fixed December 2026 OPC release"
     },
     "sync_manifest": true,
     "project_sitemap": true,
     "readme": {
-      "note": "Search PowerSchool and compare Toronto student records with Cape Breton–Victoria staff records. A public report describes groups and cannot establish personal exposure. The printable checklist covers offline backups, payment outages and what to do after a notice."
+      "note": "Search PowerSchool to compare the groups listed in different notices. A report cannot establish personal exposure. Print the outage checklist or use the OPC explorer to compare reports received in April–October 2025 and 2026."
     },
     "task_label": "Check Canadian Data Breaches and Prepare for Digital Outages",
     "dataset": {
@@ -1501,6 +1506,10 @@
       "format": "JSON"
     },
     "use_cases": [
+      {
+        "path": "opc/",
+        "title": "Explore OPC breach reports and harm assessments from 2023 to 2026"
+      },
       {
         "path": "protect/",
         "title": "Digital disruption checklist, offline backups and emergency cash"

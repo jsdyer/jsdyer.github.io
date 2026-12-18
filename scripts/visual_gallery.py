@@ -13,6 +13,7 @@ ROUTE = '/topics/visual-data-tools/'
 ASSETS = '/assets/visual-data-tools/'
 KINDS = {'time':'Changes over time', 'map':'Maps and places', 'compare':'Side-by-side comparisons', 'model':'Interactive models'}
 FULL_NOTICES = {
+    'opc-receipts': 'Office of the Privacy Commissioner of Canada · Access to Information release A-2026-00044, December 18, 2026. Counts by CoolCode.',
     'insolvencyatlas': ('Office of the Superintendent of Bankruptcy, Innovation, Science and Economic '
                         'Development Canada. Contains information licensed under the '
                         '<a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>.'),

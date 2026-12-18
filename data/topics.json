@@ -1816,6 +1816,12 @@
         "preview": "breachledger"
       },
       {
+        "tool": "breachledger",
+        "label": "How did breach reporting change between 2025 and 2026?",
+        "help": "Compare April through October in both years, then choose Unauthorized access. Each month shows when the Privacy Commissioner received reports. The dates cannot tell us when breaches occurred.",
+        "preview": "opc-receipts"
+      },
+      {
         "tool": "exploitgraveyard",
         "label": "When did fixes appear for the Linux kernel issue known as Copy Fail?",
         "help": "Read the dated notices and distribution updates. A published fix date cannot tell you when an individual machine installed it.",
