@@ -739,5 +739,25 @@
     "action": "Open the July 1 game and follow its chart link. Chart Time Machine uses the most recent listing on or before the game. Check the chart date and follow the link to the original RPM issue. Only the game date carries over.",
     "example": "Check the chart for July 1",
     "topics": "Canada Day Toronto Blue Jays Montréal Expos music SkyDome RPM 1990s 1997 baseball radio"
+  },
+  {
+    "id": "circuit-word-search",
+    "label": "A circuit and its parts",
+    "question": "Can you spot eight electronics terms after choosing an LED resistor?",
+    "from": "/circuitbench/",
+    "to": "/puzzlepress/#theme=circuits&seed=1997",
+    "action": "Try a different supply voltage in Circuit Bench. Follow the word search link to play or print the same eight-word challenge with a friend. The link carries the theme and puzzle number. Your component values stay on the page.",
+    "example": "Find the circuit words",
+    "topics": "electronics LED classroom resistor worksheet electricity circuits word search"
+  },
+  {
+    "id": "midway-word-search",
+    "label": "A park outing and a travel puzzle",
+    "question": "What can we print for the ride to the midway?",
+    "from": "/midwayatlas/",
+    "to": "/puzzlepress/#theme=midway&seed=1997",
+    "action": "Choose a park in Midway Atlas, then open its word search link. Print the midway puzzle before leaving. The link opens the same grid for everyone and leaves the group budget and plan behind.",
+    "example": "Open the midway word search",
+    "topics": "amusement park water park travel family games midway printable road trip"
   }
 ]

@@ -159,6 +159,10 @@
     "status": "live",
     "reason": "Internet Archive searches run live. The Prelinger selection is a dated introduction."
   },
+  "midwayatlas": {
+    "status": "curated",
+    "reason": "Visitor access, seasonal fair listings and former parks require individual review. Follow the operator links for dates, admission prices and closures."
+  },
   "mintmarks": {
     "status": "curated",
     "reason": "Selected Mint circulation tables are reviewed by hand. Optional Numista lookups are live and never archived."
@@ -278,6 +282,10 @@
   "translationdesk": {
     "status": "live",
     "reason": "Translation uses an on-device model or the server selected by the visitor."
+  },
+  "unexplainedfiles": {
+    "status": "curated",
+    "reason": "Each case distinguishes witness accounts from documentary findings. Review the linked reports and archival scans before updating the timeline or the status of a claim."
   },
   "watershedjourney": {
     "status": "edition",

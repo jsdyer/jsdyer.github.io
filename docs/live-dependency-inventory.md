@@ -44,11 +44,13 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | budgetmirror | - | - | Published spending tables |
 | cameracabinet | - | - | Film and power lookups use a saved model list. Prices and rejected exposures stay local. |
 | carbench | - | NHTSA | Check US recall campaigns for a selected model year, make and model. Canadian and US fuel data are saved separately. |
+| cardreceipt | - | - | Local examples and visitor-entered terms drive the rewards, fee and interest comparisons. |
 | ccts-ledger | - | - | Canadian reports and saved Australian TIO and US FCC figures. Source links open by choice. |
 | certtrail | - | crt.sh | Certificate records |
 | channelqueue | channelqueue | - | YouTube |
 | chartwatch | chartwatch | - | Current Apple storefront, TMDB and Open Library charts. Canada Pulse and ListenBrainz weeks load from saved files. |
 | chordsteps | - | - | Reviewed Open Guitar Chords voicings and fret positions are bundled with the page. Practice and playback run in the tab. |
+| circuitbench | - | - | Component values, voltage calculations and circuit drawings stay in the browser. |
 | civiclookup | - | Open North Represent | Representative search |
 | clamcounter | - | - | Dated menu records and personal quotes |
 | collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
@@ -100,6 +102,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | measuredhere | - | - | Weekly IERS Earth rotation updates and fixed observation examples use same-site data. Dates and anniversary comparisons stay in the browser. |
 | mediaechoes | - | Internet Archive | Collection search |
 | meetbytime | - | - | Daily Halifax Transit GTFS snapshot. Both itineraries are calculated locally. |
+| midwayatlas | - | - | The planner uses a saved park directory and visitor-entered prices. Operators publish dates and admission rules. |
 | mintmarks | mintmarks | - | Optional Numista title and catalogue number search. Only aggregate status enters monitoring. |
 | missionmedia | - | NASA | Media search |
 | movebench | - | - | Published spending tables |
@@ -125,6 +128,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | powerreturn | - | - | Saved Hydro-Québec observations and nearby labels. Entered restoration times stay in the tab. |
 | prizepaths | - | - | The page reads a weekly snapshot of the Nobel Prize API. Links open the original award records. |
 | protocol-cabinet | - | Visitor-selected HTTP sources, Google DNS | Also accepts local imports |
+| puzzlepress | - | - | The browser generates puzzles and answers from a theme or a private word list. |
 | pwncheck-kanon | - | Have I Been Pwned | Private interactive use |
 | quakeecho | - | Earthquakes Canada FDSN dataselect | Visitor-initiated requests load station recordings from NRCan. No stored copies. |
 | rackexpiry | - | - | Saved release history and local inventory |
@@ -158,6 +162,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | translationdesk | - | Visitor-selected LibreTranslate service | Optional translation |
 | transitreceipt | - | Fintraffic Digitraffic railway API | Finnish train calls and timings on request. Canadian receipts, Laval schedules and GPS samples, Winnipeg departures and Edmonton timing-point rates use saved data. Connection calculations run locally. |
 | tripbrief | - | - | Saved advisories and ECB rates with local itinerary and budget calculations |
+| unexplainedfiles | - | - | The case files, timelines and comparisons use a reviewed set of Canadian records. Source documents open on request. |
 | weatherarchive | - | ECCC GeoMet, NOAA GHCN-Daily, Open-Meteo | Canadian normals, station and month comparisons, freeze–thaw calendars, saved ERA5 and NASA GISTEMP grids, UK observations, precipitation forecasts, model schedules and Europe maps. |
 | weatherwindow | - | Environment and Climate Change Canada, Open-Meteo | Current observations, place search and hourly Canadian ensemble forecasts |
 | webhistory | - | - | A fixed edition of HTTP Archive metrics supports local comparisons and a link to the Slow Web transfer simulator. |

@@ -905,6 +905,12 @@
     ]
   },
   {
+    "repo": "jsdyer/cardreceipt",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/carecompass",
     "branch": "main",
     "workflows": [
@@ -1072,6 +1078,12 @@
   },
   {
     "repo": "jsdyer/chordsteps",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/circuitbench",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -3430,6 +3442,12 @@
     ]
   },
   {
+    "repo": "jsdyer/midwayatlas",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/mimecabinet",
     "branch": "main",
     "workflows": [],
@@ -4391,6 +4409,12 @@
   },
   {
     "repo": "jsdyer/publicservicepulse",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
+    "repo": "jsdyer/puzzlepress",
     "branch": "main",
     "workflows": [],
     "guarded_paths": []
@@ -5912,6 +5936,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/unexplainedfiles",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/unreleased",

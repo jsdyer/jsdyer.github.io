@@ -24,9 +24,11 @@ A companion index on CoolCode may get one more download after a timeout, connect
 
 In [Admin → Data integrity](https://coolcode.ca/admin/#integrity), select **Visitor checks** to see the last run, task and separate phone and desktop results. **Needs review** includes a tool if its task fails on either screen. The [second review of popular tools](audits/visitor-paths-2026-12-17.md) explains what we verified manually and what repeats.
 
-The hourly service observer runs 37 selected tasks in a fresh browser on GitHub about once a day. It keeps the original run time between checks. A failed page load or timeout gets one immediate retry. A failure or an unavailable browser makes the suite due again after four hours. A manual **CoolCode service checks** run requests a fresh observation. The VPS watchdog and data collection schedules are unchanged.
+The hourly service observer runs 42 selected tasks in a fresh browser on GitHub about once a day. It keeps the original run time between checks. A failed page load or timeout gets one immediate retry. A failure or an unavailable browser makes the suite due again after four hours. A manual **CoolCode service checks** run requests a fresh observation. The VPS watchdog and data collection schedules are unchanged.
 
 The [field tool checks](audits/field-tools-2026-12-18.md) test a gap in two glacier records, a Langley survey marker, a Vancouver clock download and the UTC date of a Manitoba sky example.
+
+The [five interactive tool checks](audits/interactive-tools-2026-12-18.md) cover archival comparisons, a loaded voltage divider, a water park visit, a printable puzzle and a change in credit card costs after the first year.
 
 The [six everyday tool checks](audits/everyday-tools-2026-12-18.md) cover tape playback, a missed fee waiver, a 13-inning game, instant film costs, a sports subscription and public observatory access.
 

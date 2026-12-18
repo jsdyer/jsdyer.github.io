@@ -31442,5 +31442,160 @@
     "readme": {
       "note": "Search for Burnaby and choose Online viewing. SFU’s Trottier Observatory holds its last Friday session online only. For Halifax, Burke-Gaffney’s free weekend open houses require an online reservation and the selected night depends on the weather."
     }
+  },
+  {
+    "id": "unexplainedfiles",
+    "title": "Unexplained Files",
+    "description": "Explore Canadian UFO reports. Compare what people saw with the investigation records, follow each timeline and open the original sources.",
+    "category": "explorers",
+    "tags": [
+      "Canada",
+      "UFO",
+      "UAP",
+      "archives",
+      "Shag Harbour",
+      "investigations"
+    ],
+    "icon": "scan-search",
+    "url": "/unexplainedfiles/",
+    "source": "https://github.com/jsdyer/unexplainedfiles",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Read Canadian archival files and compare them with later accounts and the 2025 Sky Canada report."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Canadian UFO Reports and Investigation Records",
+    "readme": {
+      "note": "Open Shag Harbour and follow the numbered links from the rescue report to the final diving message. Compare a second case, then save both timelines and their citations in a text file."
+    }
+  },
+  {
+    "id": "circuitbench",
+    "title": "Circuit Bench",
+    "description": "Choose an LED resistor, check a loaded voltage divider or time a charging capacitor. Change the parts and print a build sheet.",
+    "category": "projects",
+    "tags": [
+      "electronics",
+      "LED",
+      "Ohm’s law",
+      "resistor colour bands",
+      "voltage divider",
+      "RC circuit",
+      "time constant",
+      "capacitor",
+      "breadboard"
+    ],
+    "icon": "cpu",
+    "url": "/circuitbench/",
+    "source": "https://github.com/jsdyer/circuitbench",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Your component values and the E24 resistor series drive three low-voltage DC calculations."
+    },
+    "sync_manifest": true,
+    "task_label": "Choose an LED Resistor or Check a Voltage Divider",
+    "readme": {
+      "note": "Try two 10 kΩ resistors on 5 V in Voltage divider. Add a 10 kΩ load and watch the midpoint fall from 2.50 V to 1.67 V. Print the circuit and compare your reading with the prediction."
+    }
+  },
+  {
+    "id": "midwayatlas",
+    "title": "Midway Atlas",
+    "description": "Find Canadian amusement parks, fair midways and water parks. Compare costs for your group and print a day plan.",
+    "category": "places",
+    "tags": [
+      "Canada",
+      "amusement parks",
+      "midways",
+      "roller coasters",
+      "water parks",
+      "day trips",
+      "fair",
+      "family",
+      "tickets",
+      "travel budget",
+      "historic parks",
+      "Playland",
+      "Crystal Palace"
+    ],
+    "icon": "map",
+    "url": "/midwayatlas/",
+    "source": "https://github.com/jsdyer/midwayatlas",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "reference",
+      "detail": "Operator and municipal guides cover visitor options, and local reporting documents former parks."
+    },
+    "sync_manifest": true,
+    "task_label": "Plan a Canadian Amusement or Water Park Visit",
+    "readme": {
+      "note": "Search Edmonton to compare Galaxyland with World Waterpark. Add each to your plan, enter the ticket rates for your group and include shared costs such as parking or lockers. Print the plan before you leave. Check the operator’s calendar for your date. The map groups nearby places, including permanently closed parks marked for historical interest."
+    }
+  },
+  {
+    "id": "puzzlepress",
+    "title": "Puzzle Press",
+    "description": "Play and print word searches and logic puzzles. Pick a Canadian theme or make a word search from your own list.",
+    "category": "media",
+    "tags": [
+      "puzzles",
+      "word search",
+      "logic",
+      "printable",
+      "Canada",
+      "classroom",
+      "games"
+    ],
+    "icon": "gamepad-2",
+    "url": "/puzzlepress/",
+    "source": "https://github.com/jsdyer/puzzlepress",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "The browser builds puzzles from a puzzle number and built-in themes or your own word list."
+    },
+    "sync_manifest": true,
+    "task_label": "Make a Printable Word Search or Logic Puzzle",
+    "readme": {
+      "note": "In Observatory towns, issue 1997 on Classic, drag from the H in row 8, column 9 to the X in row 2, column 9 to find HALIFAX. Print puzzle gives a clean sheet even after you solve it. Use Print key for a separate copy with each word’s start and end."
+    }
+  },
+  {
+    "id": "cardreceipt",
+    "title": "Card Receipt",
+    "description": "Compare two credit cards in Canadian dollars after rewards, annual fees, welcome bonuses and interest.",
+    "category": "money",
+    "tags": [
+      "Canada",
+      "credit card",
+      "cash back",
+      "points",
+      "annual fee",
+      "interest",
+      "rewards calculator",
+      "category caps",
+      "welcome bonus",
+      "comparison"
+    ],
+    "icon": "receipt-text",
+    "url": "/cardreceipt/",
+    "source": "https://github.com/jsdyer/cardreceipt",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "local",
+      "detail": "Your browser compares your spending and card terms using editable fictional examples."
+    },
+    "sync_manifest": true,
+    "task_label": "Compare Credit Card Rewards After Fees and Interest",
+    "readme": {
+      "note": "At $1,500 a month, the example points card leads by $97 in year one. Select Ongoing year and the cash back card leads by $53. Enter a $1,000 average balance for 12 months to see how the lower example purchase rate changes the result."
+    }
   }
 ]

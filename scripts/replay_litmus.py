@@ -623,6 +623,75 @@ def observatoryatlas(page, expect):
     expect(page.locator("#operator")).to_have_attribute("href", re.compile(r"^https://(www\.)?sfu\.ca/"))
 
 
+def unexplainedfiles(page, expect):
+    """Find the Montréal report and compare it with Shag Harbour’s October 1967 case."""
+    expect(page.locator("#case-title")).to_contain_text("Shag Harbour")
+    expect(page.locator("#case-date")).to_contain_text("4 October 1967")
+    page.fill("#search", "Montreal")
+    page.locator("#files a").filter(has_text="Montréal").first.click()
+    expect(page.locator("#case-title")).to_contain_text("Montréal")
+    page.select_option("#compare", "shag-harbour")
+    expect(page.locator("#comparison")).to_contain_text("Shag Harbour")
+
+
+def circuitbench(page, expect):
+    """Change an LED supply voltage, then load the divider with a 10 kΩ resistor."""
+    answer = page.locator("#answer")
+    expect(answer).to_contain_text("330 Ω")
+    page.fill("#supply", "3.3")
+    expect(answer).to_contain_text("150 Ω")
+    page.click("#tab-divider")
+    expect(answer).to_contain_text("2.50 V")
+    page.fill("#load", "10")
+    expect(answer).to_contain_text("1.67 V")
+    page.click("#tab-rc")
+    expect(answer).to_contain_text("2.30 s")
+    expect(page.locator('a[href$="/puzzlepress/#theme=circuits&seed=1997"]').first).to_be_visible()
+
+
+def midwayatlas(page, expect):
+    """Find World Waterpark in Edmonton, verify its operator link and put it on a day plan."""
+    page.fill("#query", "Edmonton")
+    page.select_option("#type", "water")
+    expect(page.locator("#park-name")).to_contain_text("World Waterpark")
+    expect(page.locator("#operator")).to_have_attribute(
+        "href", re.compile(r"^https://www\.wem\.ca/things-to-do/attractions/world-waterpark/?$"))
+    page.click("#add")
+    expect(page.locator("#plan-count")).to_contain_text("1")
+    page.fill("#other", "1")
+    page.fill("#world-waterpark-rate", "41.25")
+    page.fill("#world-waterpark-second", "22.50")
+    page.fill("#world-waterpark-extras", "10")
+    expect(page.locator("#budgets")).to_contain_text("$115.00")
+    expect(page.locator('a[href$="/puzzlepress/#theme=midway&seed=1997"]').first).to_be_visible()
+
+
+def puzzlepress(page, expect):
+    """Open the midway word search, reveal one hint and check the logic puzzle answer key."""
+    page.goto("https://coolcode.ca/puzzlepress/#theme=midway&seed=1997", wait_until="domcontentloaded")
+    expect(page.locator("#theme")).to_have_value("midway")
+    expect(page.locator("#list")).to_contain_text("CAROUSEL")
+    expect(page.locator("#progress")).to_contain_text("0 of 8")
+    page.click("#hint")
+    expect(page.locator("#board .hint")).to_have_count(1)
+    page.click("#logic")
+    expect(page.locator("#matrix button")).to_have_count(16)
+    page.click("#solution")
+    expect(page.locator("#status")).to_contain_text("Answer key")
+
+
+def cardreceipt(page, expect):
+    """Compare a first-year credit card bonus with ongoing rewards, then add a $1,000 balance."""
+    expect(page.locator("#net-a")).to_have_text("$270.00")
+    expect(page.locator("#net-b")).to_have_text("$367.00")
+    expect(page.locator("#gap")).to_contain_text("$97.00")
+    page.click("#ongoing")
+    expect(page.locator("#net-b")).to_have_text("$217.00")
+    page.fill("#balance", "1000")
+    expect(page.locator("#net-a")).to_have_text("$70.00")
+    expect(page.locator("#net-b")).to_have_text("$97.00")
+
+
 CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flights,
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
          "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
@@ -638,7 +707,9 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "tidedial": tidedial, "explainthelight": explainthelight,
          "analogbench": analogbench, "accountcheck": accountcheck,
          "ballparkdiary": ballparkdiary, "cameracabinet": cameracabinet,
-         "cordcutbench": cordcutbench, "observatoryatlas": observatoryatlas}
+         "cordcutbench": cordcutbench, "observatoryatlas": observatoryatlas,
+         "unexplainedfiles": unexplainedfiles, "circuitbench": circuitbench,
+         "midwayatlas": midwayatlas, "puzzlepress": puzzlepress, "cardreceipt": cardreceipt}
 
 
 def public_file(route):

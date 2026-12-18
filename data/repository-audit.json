@@ -1,12 +1,12 @@
 {
   "schema": "coolcode.repository-audit.v1",
-  "checked_at": "2026-12-18T08:18:15+00:00",
+  "checked_at": "2026-12-18T09:09:13+00:00",
   "owner": "jsdyer",
   "scope": "Public repositories; private repository identities are omitted. Functional readiness is reviewed before listing.",
-  "catalogue_tools": 442,
+  "catalogue_tools": 447,
   "public_repositories": 454,
   "private_repositories_omitted": 0,
-  "listed_source_repositories": 433,
+  "listed_source_repositories": 438,
   "public_repository_names": [
     "abuse-kit",
     "abusepulse",
@@ -478,18 +478,6 @@
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "cardreceipt",
-      "status": "starter",
-      "reason": "The project still carries the CoolCode template manifest. Review it again when its first usable version goes live.",
-      "reviewed_at": "2026-12-18"
-    },
-    {
-      "repo": "circuitbench",
-      "status": "starter",
-      "reason": "The project still carries the CoolCode template manifest. Review it again when its first usable version goes live.",
-      "reviewed_at": "2026-12-18"
-    },
-    {
       "repo": "coolcode-tool-template",
       "status": "template",
       "reason": "Starter template used to create tools; not a finished utility.",
@@ -550,12 +538,6 @@
       "reviewed_at": "2026-11-28"
     },
     {
-      "repo": "midwayatlas",
-      "status": "starter",
-      "reason": "The project still carries the CoolCode template manifest. Review it again when its first usable version goes live.",
-      "reviewed_at": "2026-12-18"
-    },
-    {
       "repo": "nethush-com",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -568,12 +550,6 @@
       "reviewed_at": "2026-11-23"
     },
     {
-      "repo": "puzzlepress",
-      "status": "starter",
-      "reason": "The project still carries the CoolCode template manifest. Review it again when its first usable version goes live.",
-      "reviewed_at": "2026-12-18"
-    },
-    {
       "repo": "slash-access",
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
@@ -584,12 +560,6 @@
       "status": "personal-or-business-site",
       "reason": "Separate personal or business website, not a standalone CoolCode utility.",
       "reviewed_at": "2026-11-23"
-    },
-    {
-      "repo": "unexplainedfiles",
-      "status": "starter",
-      "reason": "The project still carries the CoolCode template manifest. Review it again when its first usable version goes live.",
-      "reviewed_at": "2026-12-18"
     }
   ],
   "stale_exclusions": [],
