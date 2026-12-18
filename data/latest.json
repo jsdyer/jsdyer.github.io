@@ -1,76 +1,89 @@
 {
-  "checked": "2026-12-18T09:34:55Z",
+  "checked": "2026-12-18T14:08:25Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-18T09:34:55Z",
+      "ok": "2026-12-18T14:08:25Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-a4979bee372d481d27",
+      "tool": "dockdiary",
+      "when": "2026-12-18T13:51:19Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Ted Rogers Way / Bloor St E went from 0 to 17 available bikes",
+      "detail": "Dec 18 at 07:49 EST · 0 bikes, 26 return spaces. Dec 18 at 08:51 EST · 17 bikes, 9 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=501cea9e754b07ac8713b850ea9b13f2#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-18T06:49:05Z"
+    },
     {
       "id": "item-ab75885f9d4a0eda7d",
       "tool": "roadpulse",
@@ -83,19 +96,6 @@
       "publisher": "Ontario 511 via Esri Canada",
       "weight": 3,
       "first": "2026-12-18T09:34:55Z"
-    },
-    {
-      "id": "item-a4979bee372d481d27",
-      "tool": "dockdiary",
-      "when": "2026-12-18T05:48:57Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Lake Shore Blvd W / Legion Rd went from 0 to 14 available return spaces",
-      "detail": "Dec 17 at 23:55 EST · 19 bikes, 0 return spaces. Dec 18 at 00:48 EST · 5 bikes, 14 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=73a39d0e39f18c0201caac2def38140f#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-18T06:49:05Z"
     },
     {
       "id": "item-7d52ccc273652a9a91",
@@ -150,6 +150,19 @@
       "first": "2026-12-17T21:29:20Z"
     },
     {
+      "id": "item-30e290c2d9cd0a182b",
+      "tool": "hotspotledger",
+      "when": "2026-12-17T20:14:00Z",
+      "kind": "Bird checklist",
+      "title": "Inglewood Bird Sanctuary · Mallard count of 1,400",
+      "detail": "An eBird checklist in Calgary reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
+      "url": "/hotspotledger/?a=ab&b=west",
+      "source": "https://ebird.org/checklist/S417724882",
+      "publisher": "eBird contributors · Cornell Lab of Ornithology",
+      "weight": 4,
+      "first": "2026-12-18T14:08:25Z"
+    },
+    {
       "id": "item-5c93a8f833b8bc2285",
       "tool": "bidwindow",
       "when": "2026-12-17T17:33:21Z",
@@ -172,19 +185,6 @@
       "url": "/nasa/?capture=2026-12-17#asteroids",
       "source": "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=3309857",
       "publisher": "NASA JPL",
-      "weight": 2,
-      "first": "2026-12-17T18:32:05Z"
-    },
-    {
-      "id": "item-54caca64a8b6be1367",
-      "tool": "hotspotledger",
-      "when": "2026-12-17T16:35:00Z",
-      "kind": "Bird checklist",
-      "title": "Parc des Rapides · Canada Goose count of 100",
-      "detail": "An eBird checklist in Montréal reported this count. It is one observation and may be revised. Compare the latest species reports at two sites.",
-      "url": "/hotspotledger/?a=qc&b=west",
-      "source": "https://ebird.org/checklist/S417679667",
-      "publisher": "eBird contributors · Cornell Lab of Ornithology",
       "weight": 2,
       "first": "2026-12-17T18:32:05Z"
     },
@@ -447,6 +447,19 @@
       "publisher": "Government of Canada recalls",
       "weight": 3,
       "first": "2026-12-17T18:32:05Z"
+    },
+    {
+      "id": "item-c57dbc6ee42b54ca91",
+      "tool": "consultationwatch",
+      "when": "2026-12-16",
+      "kind": "Consultation opened",
+      "title": "Consultation on Potential Measures to Strengthen Canada's Trade Remedy System and Improve its Administrative Efficiency",
+      "detail": "Department of Finance Canada listed 2027-02-13 as the end of the comment period. Check the original consultation for changes.",
+      "url": "/consultationwatch/?scope=all&q=C-0000150",
+      "source": "https://www.canada.ca/en/department-finance/programs/consultations/2026/consultation-potentialeasures-strengthen-canada-trade-remedy-system-improve-administrative-efficiency.html",
+      "publisher": "Federal consultation",
+      "weight": 3,
+      "first": "2026-12-18T14:08:25Z"
     },
     {
       "id": "item-b94ee7dc0c8c8ee842",
@@ -1138,6 +1151,19 @@
       "first": "2026-12-12T09:29:39Z"
     },
     {
+      "id": "item-594bb50a26ed329eda",
+      "tool": "dockdiary",
+      "when": "2026-12-11T18:51:25Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Church St / Wood St went from 0 to 17 available bikes",
+      "detail": "Dec 11 at 12:49 EST · 0 bikes, 26 return spaces. Dec 11 at 13:51 EST · 17 bikes, 10 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=524590c5d3e31674dbdbda29cf6a13c6#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-17T22:55:43Z"
+    },
+    {
       "id": "item-4abfba6561ed29eb28",
       "tool": "dockdiary",
       "when": "2026-12-11T18:50:58Z",
@@ -1162,19 +1188,6 @@
       "publisher": "CanadaBuys",
       "weight": 3,
       "first": "2026-12-11T21:29:30Z"
-    },
-    {
-      "id": "item-594bb50a26ed329eda",
-      "tool": "dockdiary",
-      "when": "2026-12-11T15:50:47Z",
-      "kind": "Bike-share availability",
-      "title": "Toronto, ON · Front St W / Yonge St (Hockey Hall of Fame) went from 0 to 17 available return spaces",
-      "detail": "Dec 11 at 09:50 EST · 44 bikes, 0 return spaces. Dec 11 at 10:50 EST · 27 bikes, 17 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
-      "url": "/dockdiary/?network=bixi-toronto&station=e99bed859a8958b67c57848ecbf63b31#station-name",
-      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
-      "publisher": "CityBikes · current network feed",
-      "weight": 2,
-      "first": "2026-12-17T22:55:43Z"
     },
     {
       "id": "item-94cfa2efb874f82b99",
