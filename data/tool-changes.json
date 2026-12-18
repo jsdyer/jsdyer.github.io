@@ -70,9 +70,9 @@
     "url": "https://github.com/jsdyer/asn-canada/commit/8a611ebf82d9b6f4972e9365da49078bb2e4f759"
   },
   "atip": {
-    "date": "2026-12-06",
-    "path": "scripts/archive_finds.py",
-    "url": "https://github.com/jsdyer/atip/commit/48285663d8195b6f882468d9658d41e676ee05c6"
+    "date": "2026-12-18",
+    "path": "web/app.js",
+    "url": "https://github.com/jsdyer/atip/commit/1a39cb03121875a7100532bdadc82a12c91daa96"
   },
   "atipdecisions": {
     "date": "2026-12-17",
@@ -148,6 +148,11 @@
     "date": "2026-12-14",
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/beachsheet/commit/b6f61496290902fcdb45b2a890f337d3666e86dc"
+  },
+  "benchmarkwalk": {
+    "date": "2026-12-18",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/benchmarkwalk/commit/40a989c01d7f7872a1fd4dc2b9bfb89cb491af3e"
   },
   "benefitcalendar": {
     "date": "2026-12-14",
@@ -243,6 +248,11 @@
     "date": "2026-12-07",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/businesssurvival/commit/b5fa481ea2ed79f6005c4785ea6c2a2bbb497746"
+  },
+  "calendarrepair": {
+    "date": "2026-12-18",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/calendarrepair/commit/3d1c36c6946d73f8d9daf98f9eea195368d350ec"
   },
   "campcalendar": {
     "date": "2026-12-16",
@@ -375,6 +385,11 @@
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/clockchanges/commit/3f417fd32d35bf49177c859930b86ac44993ad1f"
   },
+  "clockdrift": {
+    "date": "2026-12-18",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/clockdrift/commit/8d9f9c5666584f36ae92a7b90dbb32c4686f6b12"
+  },
   "cloud-ledger": {
     "date": "2026-12-07",
     "path": "scripts/stories.py",
@@ -451,9 +466,9 @@
     "url": "https://github.com/jsdyer/crtcfile/commit/bf64283b5bcf5737aba5c722f4471dbcdb48255e"
   },
   "datadrawer": {
-    "date": "2026-12-17",
-    "path": "scripts/chart_integrity.py",
-    "url": "https://github.com/jsdyer/datadrawer/commit/53fc044aa3df2ba8f2b1c2a91950b79ca6e5b277"
+    "date": "2026-12-18",
+    "path": "scripts/gallery.py",
+    "url": "https://github.com/jsdyer/datadrawer/commit/31ab55ba7a3685d20f67ef19e97d22b1fef6cec1"
   },
   "datasetdiff": {
     "date": "2026-12-16",
@@ -621,6 +636,11 @@
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/expensereceipt/commit/4bb73ba7c6732f7728cd7e0dd6b1e65bf400db57"
   },
+  "explainthelight": {
+    "date": "2026-12-18",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/explainthelight/commit/7d0a1d73986c6d82d90dc1847dc9b030f86705a0"
+  },
   "exploitgraveyard": {
     "date": "2026-12-07",
     "path": "web/app.js",
@@ -770,6 +790,11 @@
     "date": "2026-12-06",
     "path": "scripts/history.py",
     "url": "https://github.com/jsdyer/ghostlinks/commit/95f381b641a641e45f2bf321fe02c8c127181aea"
+  },
+  "glacierledger": {
+    "date": "2026-12-18",
+    "path": "scripts/build.py",
+    "url": "https://github.com/jsdyer/glacierledger/commit/c14ad2445ce63e16df698dadd20a147f251d8db7"
   },
   "govdatagaps": {
     "date": "2026-12-16",
@@ -1592,9 +1617,9 @@
     "url": "https://github.com/jsdyer/registrationcheck/commit/be930be53b55f551050df6646187a314a26446f0"
   },
   "releasereceipt": {
-    "date": "2026-12-13",
-    "path": "web/index.html",
-    "url": "https://github.com/jsdyer/releasereceipt/commit/4bc468a75da4062189ae7079beeec05627342b58"
+    "date": "2026-12-18",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/releasereceipt/commit/c520cf3832e527705a7b862764768d917642280a"
   },
   "renewalbench": {
     "date": "2026-12-04",
@@ -1635,6 +1660,11 @@
     "date": "2026-12-17",
     "path": "web/app.mjs",
     "url": "https://github.com/jsdyer/retrocomputerstore/commit/ecb5bc283639f6c5b468ddf6144e180bf190136c"
+  },
+  "returnledger": {
+    "date": "2026-12-18",
+    "path": "web/app.mjs",
+    "url": "https://github.com/jsdyer/returnledger/commit/76ae8f11850433817dc89ee803dc6ac0b7b6bb50"
   },
   "rfctrail": {
     "date": "2026-12-17",
@@ -1857,6 +1887,11 @@
     "path": "scripts/build.py",
     "url": "https://github.com/jsdyer/stampshelf/commit/926b652610711bf73dfbeead9e5970f79bcd4d6f"
   },
+  "stationkit": {
+    "date": "2026-12-18",
+    "path": "scripts/pack_stations.py",
+    "url": "https://github.com/jsdyer/stationkit/commit/dcbcbccd61cbc7e351f19ab95b756d4909c15478"
+  },
   "statusledger": {
     "date": "2026-12-04",
     "path": "web/app.mjs",
@@ -1883,9 +1918,9 @@
     "url": "https://github.com/jsdyer/streetnamesakes/commit/b042d1445f0d5a108cc2820d2dddff8f4db73c0d"
   },
   "streetworkdiary": {
-    "date": "2026-12-05",
-    "path": "web/app.mjs",
-    "url": "https://github.com/jsdyer/streetworkdiary/commit/e590b6f26ad62d49274439bd69cfd73a3b61278a"
+    "date": "2026-12-18",
+    "path": "scripts/cities.py",
+    "url": "https://github.com/jsdyer/streetworkdiary/commit/176048b2f24227c52f381d2cb1c918884386e613"
   },
   "strikewatch": {
     "date": "2026-12-17",
@@ -1959,6 +1994,11 @@
     "date": "2026-12-06",
     "path": "web/index.html",
     "url": "https://github.com/jsdyer/tide-and-dark/commit/5cbfaf6b8968d2ca217a531eae66e793b61b49b4"
+  },
+  "tidedial": {
+    "date": "2026-12-18",
+    "path": "scripts/refresh.py",
+    "url": "https://github.com/jsdyer/tidedial/commit/0b8d3272e9568021a3e61d874466d6b5bbf98e8e"
   },
   "tidereceipt": {
     "date": "2026-12-13",

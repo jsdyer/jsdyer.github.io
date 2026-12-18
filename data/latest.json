@@ -1,76 +1,102 @@
 {
-  "checked": "2026-12-18T03:31:23Z",
+  "checked": "2026-12-18T06:49:05Z",
   "sources": {
     "voterecord": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "bankrates": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "borderpulse": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "buoybench": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "flightweather": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "hotspotledger": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "nasa": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "recallradar": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "consultationwatch": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "exploitgraveyard": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "patchsignal": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "pipeda-findings": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "oicdiary": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "statusledger": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "bidwindow": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "dockdiary": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     },
     "roadpulse": {
-      "ok": "2026-12-18T03:31:23Z",
+      "ok": "2026-12-18T06:49:05Z",
       "failed": false
     }
   },
   "items": [
+    {
+      "id": "item-a4979bee372d481d27",
+      "tool": "dockdiary",
+      "when": "2026-12-18T05:48:57Z",
+      "kind": "Bike-share availability",
+      "title": "Toronto, ON · Lake Shore Blvd W / Legion Rd went from 0 to 14 available return spaces",
+      "detail": "Dec 17 at 23:55 EST · 19 bikes, 0 return spaces. Dec 18 at 00:48 EST · 5 bikes, 14 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-toronto&station=73a39d0e39f18c0201caac2def38140f#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-toronto",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-18T06:49:05Z"
+    },
+    {
+      "id": "item-7d52ccc273652a9a91",
+      "tool": "dockdiary",
+      "when": "2026-12-18T05:37:27Z",
+      "kind": "Bike-share availability",
+      "title": "Montréal, QC · Métro Atwater (Atwater / Ste-Catherine) went from 0 to 15 available bikes",
+      "detail": "Dec 17 at 23:36 EST · 0 bikes, 43 return spaces. Dec 18 at 00:37 EST · 15 bikes, 28 return spaces. These two station readings cannot count trips or show how long conditions lasted. Operators can move bikes. Open the station’s rolling history for nearby readings.",
+      "url": "/dockdiary/?network=bixi-montreal&station=62fafdc0382babfac2b9351e6004d3da#station-name",
+      "source": "https://api.citybik.es/v2/networks/bixi-montreal",
+      "publisher": "CityBikes · current network feed",
+      "weight": 2,
+      "first": "2026-12-18T06:49:05Z"
+    },
     {
       "id": "item-4d9cb5b7523107d122",
       "tool": "buoybench",
@@ -4507,6 +4533,14 @@
   ],
   "apod": [
     {
+      "date": "2026-12-18",
+      "title": "Candidate GRB Lens Pair",
+      "page": "https://science.nasa.gov/image-article/apod-2026-december-18-candidate-grb-lens-pair/",
+      "credit": "NASA, Fermi Mission, Swift Mission; h/t: D. Palmer",
+      "video": false,
+      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/GrbLensB_FermiSwift_3200.jpg"
+    },
+    {
       "date": "2026-12-17",
       "title": "Geminids Between Winter Walnut Trees",
       "page": "https://science.nasa.gov/image-article/apod-2026-december-17-geminids-between-winter-walnut-trees/",
@@ -4609,14 +4643,6 @@
       "credit": "NASA/JHU APL/CIW",
       "video": false,
       "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/mercuryMonoColorMap_messenger.jpg"
-    },
-    {
-      "date": "2026-12-04",
-      "title": "Northern Mercury from BepiColombo",
-      "page": "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/",
-      "credit": "ESA/BepiColombo/MTM License: CC BY-SA 3.0 IGO",
-      "video": false,
-      "photo": "https://assets.science.nasa.gov/content/dam/science/cds/apod/apod/2026/december/Mercury_north_pole_bepicolomboM-CAM_1.jpg"
     }
   ]
 }
