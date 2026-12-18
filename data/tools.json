@@ -1507,16 +1507,12 @@
     },
     "use_cases": [
       {
-        "path": "opc/",
-        "title": "Explore OPC breach reports and harm assessments from 2023 to 2026"
-      },
-      {
         "path": "protect/",
         "title": "Digital disruption checklist, offline backups and emergency cash"
       },
       {
         "path": "cases/powerschool/",
-        "title": "PowerSchool by school system"
+        "title": "PowerSchool data breach by school system"
       },
       {
         "path": "cases/interac/",
@@ -1529,6 +1525,10 @@
       {
         "path": "cases/nexcol/",
         "title": "NEXCOL breach"
+      },
+      {
+        "path": "opc/",
+        "title": "OPC breach reports, RROSH assessments and notification compliance"
       }
     ]
   },

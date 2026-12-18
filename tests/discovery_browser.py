@@ -42,7 +42,9 @@ def check_discovery(browser, base):
             page.locator("#directory-query").fill(query)
             expect(first.locator(f'a[href$="/strikewatch/{path}/"]')).to_be_visible()
         for query, path in (("PowerSchool breach", "cases/powerschool"), ("Interac data breach", "cases/interac"),
-                            ("Bell breach", "cases/bell"), ("offline backups", "protect")):
+                            ("Bell breach", "cases/bell"), ("offline backups", "protect"),
+                            ("OPC breach reports", "opc"), ("RROSH", "opc"),
+                            ("notification compliance", "opc"), ("PowerSchool breach reports", "cases/powerschool")):
             page.locator("#directory-query").fill(query)
             expect(first.locator(f'a[href$="/breachledger/{path}/"]')).to_be_visible()
         page.locator("#directory-reset").click()
