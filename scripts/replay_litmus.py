@@ -9,6 +9,35 @@ import time
 from urllib.parse import parse_qs, urlsplit
 
 
+def welllayers(page, expect):
+    """Check the Alberta 10 km summary, compare two drilling logs at 10 m and reopen them at 5 m."""
+    page.click("#ab-tab")
+    expect(page.locator("#ab-count")).to_contain_text("AWWID snapshot retrieved")
+    summary = page.locator("#ab-summary")
+    for value in ("343 GIC records", "10 km", "326 records", "30.48 m"):
+        expect(summary).to_contain_text(value)
+    expect(page.locator("#ab-depth")).to_have_value("10")
+    materials = page.locator("#ab-probe strong")
+    expect(materials).to_have_text(["Shale", "Shale"])
+    cards = page.locator("#ab-cards article")
+    expect(cards).to_have_count(2)
+    for i, gic in enumerate(("40000", "257312")):
+        expect(cards.nth(i).locator("h3")).to_contain_text("GIC " + gic)
+        # Verify each provincial handoff without requesting the full report.
+        expect(cards.nth(i).locator('a[href*="ViewReport.aspx"]')).to_have_attribute(
+            "href", "https://environment.extranet.gov.ab.ca/apps/GIC/Report/ViewReport.aspx?wellid=" + gic)
+    page.click('[data-ab-metres="5"]')
+    expect(materials).to_have_text(["Shale", "Till"])
+    share = page.locator("#ab-link")
+    query = parse_qs(urlsplit(share.get_attribute("href")).query, keep_blank_values=True)
+    assert query == {"view": ["ab"], "metres": ["5"], "wells": ["40000,257312"],
+                     "reports": ["40000,257312"]}
+    share.click()
+    expect(page.locator("#ab-depth")).to_have_value("5")
+    expect(materials).to_have_text(["Shale", "Till"])
+    expect(page.locator("#ab-title")).to_be_in_viewport()
+
+
 def spectrum(page, expect):
     """Find AM and FM records, compare two 20 m frequencies and play Surrey’s VE7SAR in Morse."""
     page.wait_for_selector("#rows tr")
@@ -828,7 +857,8 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "cordcutbench": cordcutbench, "observatoryatlas": observatoryatlas,
          "unexplainedfiles": unexplainedfiles, "circuitbench": circuitbench,
          "midwayatlas": midwayatlas, "puzzlepress": puzzlepress, "cardreceipt": cardreceipt,
-         "campcalendar": campcalendar, "auroratrace": auroratrace, "satpasses": satpasses}
+         "campcalendar": campcalendar, "auroratrace": auroratrace, "satpasses": satpasses,
+         "welllayers": welllayers}
 
 
 def public_file(route):

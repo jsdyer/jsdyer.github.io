@@ -6265,7 +6265,23 @@
       "cadence": "Monthly",
       "probes": [
         {
-          "label": "Data retrieved",
+          "label": "Alberta snapshot retrieved",
+          "url": "https://coolcode.ca/welllayers/data/ab/edition.json",
+          "path": [
+            "retrieved"
+          ],
+          "count_at": {
+            "path": [
+              "counts",
+              "wells"
+            ],
+            "unit": "mapped Alberta GIC IDs"
+          },
+          "value": "2026-12-17",
+          "count": 454365
+        },
+        {
+          "label": "B.C. and Nova Scotia sample retrieved",
           "url": "https://coolcode.ca/welllayers/data/status.json",
           "path": [
             "retrieved"
@@ -6274,7 +6290,7 @@
             "path": [
               "count"
             ],
-            "unit": "well logs"
+            "unit": "sampled logs including Ontario"
           },
           "value": "2026-12-04",
           "count": 226
@@ -6299,15 +6315,15 @@
     },
     "sync_manifest": true,
     "readme": {
-      "note": "On the Alberta map, choose a community or enter a GIC well ID. Compare the two example records at 10 m, where both report shale. Within 10 km of GIC 40000, the December 17, 2026 snapshot has 343 records. The 326 with a positive drilled depth have a median of 30.48 m. Locations can be approximations from a legal land description. Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey. At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log. On the B.C. well map, choose a community or enter coordinates. Select a nearby tag and choose which column to replace. Move the slider to compare three wells from their own ground surfaces. A mapped tag can have no usable drilling intervals."
+      "note": "On the Alberta map, choose a community or enter a GIC well ID. At 5 m below ground, GIC 40000 shows shale and GIC 257312 shows till. At 10 m both show shale. Choose a material interval to move the marker in both logs. Within 10 km of GIC 40000, the December 17, 2026 snapshot has 343 records. The 326 with a positive drilled depth have a median of 30.48 m. Locations can be approximations from a legal land description. Ontario adds selected geological logs from eight configurable townships and an on-demand lookup for any well record ID. The source’s material codes and explicit feet/metre bounds are retained, with drilling dates where supplied. Community pages contain the sampled intervals, dates and CSV exports; samples are not a complete inventory or a geological survey. At 20 m, Langley 30145 records “coarse sand” and Hammonds Plains 000119 records “shale / unknown”. Use the paired example to read both intervals, then open the all-logs table to see what every sampled well records at that same depth. Switch units without moving the selected physical depth. The table distinguishes explicit unknown terms, an empty material field, overlapping intervals, gaps and the end of a log. On the B.C. well map, choose a community or enter coordinates. Select a nearby tag and choose which column to replace. Move the slider to compare three wells from their own ground surfaces. A mapped tag can have no usable drilling intervals."
     },
-    "task_label": "BC, Nova Scotia and Ontario Well Logs",
+    "task_label": "Alberta, B.C., Nova Scotia and Ontario Well Logs",
     "result_directory": {
       "path": "communities/",
       "title": "Community well-log guides"
     },
     "dataset": {
-      "title": "BC, NS and Ontario well-log sources",
+      "title": "Alberta, B.C., Nova Scotia and Ontario well-log sources",
       "section": "sources"
     }
   },
