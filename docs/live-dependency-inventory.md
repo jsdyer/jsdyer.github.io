@@ -56,6 +56,7 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | collectorcatalogue | mintmarks | - | Optional Numista searches and temporary detail previews share the Mint Marks quota. Only a chosen reference link enters the local inventory. |
 | colocheck | - | Cloudflare | Connection measurements |
 | commonslens | - | Wikimedia Commons | Media search |
+| consolechronicle | - | - | A local guide matches console revisions and display inputs. Manuals open on request. |
 | cordcutbench | - | - | Bundle prices, monthly service selections and one-time costs are calculated locally. |
 | corporateghosts | corporateghosts | BC OrgBook | Worker handles federal detail. Nova Scotia co-operatives use saved data |
 | datasetexplorer | datasetexplorer | Open Government Canada, CKAN, Socrata, Opendatasoft, udata | Compare two of 27 open data catalogues in the browser. Data.gov search uses the Worker. |
@@ -83,10 +84,12 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | halifaxtimelens | - | NRCan, Halifax ArcGIS | Historical imagery is the main result |
 | harbournow | - | Separate CoolCode harbour service | VPS collects AIS observations |
 | harvestcompare | - | NRCan GeoNames, Agriculture and Agri-Food Canada Annual Crop Inventory | Search a Canadian location and read annual crop pixels. Regional trends and sample fields use saved editions. |
+| hauntatlas | - | - | Reviewed stories and historical evidence are included locally. Open archival links on request. |
 | headlinevault | newspapers, headlinevault | - | Library of Congress, Trove and weekly U.S. Media Cloud counts |
 | holidayclock | - | OpenHolidays | Compare school breaks and public holidays. Canadian and UK calendars are saved separately. |
 | hosted-where | - | - | Dated hosting records |
 | housing-pulse | - | HM Land Registry Price Paid Data | A submitted postcode or street and town goes directly to HM Land Registry. Saved examples omit street addresses. |
+| illusionlab | - | - | Subject heights, distances and camera geometry are calculated in the browser. |
 | inspectiontrail | inspectiontrail | - | Nova Scotia search and reports. Toronto uses saved data |
 | ipsnapshot | - | InternetDB | Public IP records. GreyNoise and VirusTotal open only as external links. |
 | labelcompare | labelcompare | Open Food Facts | Direct barcode lookup and optional NutriGraphAPI check via the Worker when configured. No scheduled API queries. |
@@ -136,8 +139,10 @@ When adding a tool or changing its data sources, follow the public page’s scri
 | rebateroutes | - | - | Saved RebateHub directory checked weekly alongside separately reviewed program guides. Links open official program pages. |
 | recipemath | recipemath | - | USDA food records |
 | renewalboard | - | RDAP, crt.sh | Registration and optional certificate data |
+| repairreceipt | - | - | Repair quotes, costs and service life comparisons stay in the browser. A link can prefill two public energy ratings. |
 | researchledger | - | Crossref, OpenAlex, PubMed, DataCite, Europe PMC | Search papers, references and datasets. The project view uses saved NIH funding, patent, publication and DataCite records. |
 | riverpulse | - | Environment and Climate Change Canada | Water observations |
+| roadplanhistory | - | - | Five fixed provincial highway plan editions. Source links open the relevant PDF pages. |
 | roadpulse | - | WSDOT ArcGIS and WZDx, OpenStreetMap tiles | Washington border waits and work zones alongside saved corridor times and a historical DriveBC event calendar. |
 | routearchaeologist | - | RIPEstat | Routing history alongside saved RouteViews collector comparisons |
 | rpkiguard | - | RIPEstat | Routing records |

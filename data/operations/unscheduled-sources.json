@@ -67,6 +67,10 @@
     "status": "curated",
     "reason": "The selected transcripts and linked written replies need editorial matching and review."
   },
+  "consolechronicle": {
+    "status": "curated",
+    "reason": "Model revisions, regional outputs and display assumptions are checked against individual manuals and specialist references. Review each entry before publication."
+  },
   "cratershelf": {
     "status": "edition",
     "reason": "The explorer documents the named September 2019 impact-structure compilation."
@@ -122,6 +126,10 @@
   "glacierledger": {
     "status": "edition",
     "reason": "Annual mass balances are tied to the February 2026 WGMS scientific edition. Review new releases and preserve the version used by historical comparisons."
+  },
+  "hauntatlas": {
+    "status": "curated",
+    "reason": "Each legend is paired with dated historical sources. Review the provenance of the story and the evidence for the site separately."
   },
   "internetbills": {
     "status": "curated",
@@ -234,6 +242,10 @@
   "retrocomputerstore": {
     "status": "curated",
     "reason": "Historical configurations, market prices and citations are individually checked. Both CPI series use the same fixed comparison year."
+  },
+  "roadplanhistory": {
+    "status": "edition",
+    "reason": "Five published Nova Scotia highway plan editions form a historical comparison. Check project name changes and the prior-year status tables before extending the archive."
   },
   "scamtrace": {
     "status": "curated",

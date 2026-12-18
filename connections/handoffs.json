@@ -759,5 +759,35 @@
     "action": "Choose a park in Midway Atlas, then open its word search link. Print the midway puzzle before leaving. The link opens the same grid for everyone and leaves the group budget and plan behind.",
     "example": "Open the midway word search",
     "topics": "amusement park water park travel family games midway printable road trip"
+  },
+  {
+    "id": "plans-to-cameras",
+    "label": "A Nova Scotia bridge",
+    "question": "Where can I see the road at Seal Island?",
+    "from": "/roadplanhistory/#project=seal-island",
+    "to": "/highwayframe/#area=ns&q=Seal+Island",
+    "action": "Find Seal Island in the provincial highway plans. Follow the camera link for views to the east and west. Check the image timestamps. Use the provincial status tables for evidence of project progress.",
+    "example": "Find the Seal Island cameras",
+    "topics": "bridge highway Nova Scotia construction cameras plans"
+  },
+  {
+    "id": "fridge-repair",
+    "label": "Two energy ratings",
+    "question": "How much could lower electricity use change a repair decision?",
+    "from": "/applianceplate/#a=2359704&b=4005825",
+    "to": "/repairreceipt/#a=2359704&b=4005825&oldKwh=439&newKwh=298",
+    "action": "Use model A as the fridge you own and B as the replacement. Carry the two public IDs and annual energy ratings into Repair Receipt. Enter your repair quote, replacement price, rate and expected lifetimes there.",
+    "example": "Compare 439 and 298 kWh per year",
+    "topics": "repair replacement fridge appliance energy label electricity kWh price"
+  },
+  {
+    "id": "console-signal",
+    "label": "A console video signal",
+    "question": "How can I connect a composite video output to HDMI?",
+    "from": "/consolechronicle/#model=gc-us-101&display=composite",
+    "to": "/analogbench/#mode=connect&source=game&output=composite&target=hdmi",
+    "action": "Check the DOL-101 model and its composite video cable. Open Analog Bench to see what has to happen between the yellow video plug and an HDMI display.",
+    "example": "Trace composite video to HDMI",
+    "topics": "GameCube console retro video TV analog cable composite HDMI converter"
   }
 ]

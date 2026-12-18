@@ -9,6 +9,157 @@ import time
 from urllib.parse import parse_qs, urlsplit
 
 
+def roadplanhistory(page, expect):
+    """Follow Highway 103 at Argyle to the plan’s status table, find Aerotech and return by county."""
+    title = page.locator("#project-title")
+    history = page.locator("#status-history")
+    expect(title).to_contain_text("Argyle")
+    # The 2025–26 status and a later listing can both be true for the same project.
+    report = history.locator("div").filter(has=page.locator(
+        'a[href="https://novascotia.ca/tran/highways/5yearplan/highway-plan-2026-27.pdf#page=33"]'))
+    expect(report.locator("strong")).to_have_text("Moved Out")
+    expect(report.locator("span")).to_have_text("2025–26")
+    expect(page.locator('#calendar a[href$="highway-plan-2026-27.pdf#page=24"]')).to_be_visible()
+    page.select_option("#earlier", "2025")
+    page.select_option("#later", "2026")
+    shared = page.locator("#difference div").filter(has_text="In both plans")
+    expect(shared.locator("a")).to_have_text(["2028–29"])
+    page.fill("#search", "Aerotech")
+    matches = page.locator("#matches button")
+    matches.filter(has_text="Aerotech").first.click()
+    expect(title).to_contain_text("Aerotech")
+    expect(report.locator("strong")).to_have_text("Completed")
+    expect(history).to_contain_text("Section Completed")
+    expect(page.locator("#permalink")).to_have_attribute("href", re.compile(r"#project=aerotech$"))
+    page.fill("#search", "")
+    page.select_option("#county", "Yarmouth")
+    matches.filter(has_text="Argyle Interchange").first.click()
+    expect(title).to_contain_text("Argyle")
+    expect(report.locator("strong")).to_have_text("Moved Out")
+    expect(page.locator('#related a[href="https://coolcode.ca/highwayframe/#area=ns&q=103"]')).to_be_visible()
+
+
+def applianceplate(page, expect):
+    """Carry two refrigerator ratings to Repair Receipt, leave costs behind and reopen both model labels."""
+    handoff = "/repairreceipt/#a=2359704&b=4005825&oldKwh=439&newKwh=298"
+    link = page.locator("#repair-pair")
+    expect(link).to_have_attribute("href", handoff)
+    # Change two local assumptions. Only public model numbers and ratings may travel.
+    page.fill("#extra", "300")
+    page.fill("#rate", "20")
+    page.click("#repair-jump")
+    expect(page.locator("#repair-rating")).to_contain_text("141 kWh less")
+    expect(page.locator("#repair-rating")).to_contain_text("$28.20 saved")
+    expect(link).to_have_attribute("href", handoff)
+    expect(link).to_have_attribute("referrerpolicy", "no-referrer")
+    link.click()
+    expect(page.locator("#handoff")).to_be_visible()
+    expect(page.locator("#oldKwh")).to_have_value("439")
+    expect(page.locator("#newKwh")).to_have_value("298")
+    # The calculator's own example uses 15 cents per kWh over four years.
+    expect(page.locator("#limit")).to_have_text("$395.40")
+    back = page.locator("#back-models")
+    expect(back).to_have_attribute("href", "https://coolcode.ca/applianceplate/#a=2359704&b=4005825&similar=0")
+    back.click()
+    expect(page.locator("#a")).to_have_value("2359704")
+    expect(page.locator("#b")).to_have_value("4005825")
+    expect(link).to_have_attribute("href", handoff)
+
+
+def repairreceipt(page, expect):
+    """Find the fridge repair break-even quote and see whether a fifth year changes the decision."""
+    expect(page.locator("#appliance")).to_have_value("fridge")
+    limit = page.locator("#limit")
+    verdict = page.locator("#verdict")
+    expect(limit).to_have_text("$360.00")
+    expect(verdict).to_contain_text("Repair saves $120.00")
+    page.fill("#quote", "360")
+    for selector in ("#repair-total", "#replace-total"):
+        expect(page.locator(selector)).to_have_text("$720.00")
+    expect(verdict).to_contain_text("Even to the cent")
+    page.fill("#quote", "400")
+    expect(verdict).to_contain_text("Replace saves $40.00")
+    page.fill("#years", "5")
+    expect(limit).to_have_text("$450.00")
+    expect(verdict).to_contain_text("Repair saves $50.00")
+
+
+def consolechronicle(page, expect):
+    """Compare GameCube video outputs, find DOL-101 by model number and switch to a compatible display."""
+    model = page.locator("#model")
+    route = page.locator("#route")
+    verdict = page.locator("#verdict")
+    expect(model).to_have_value("gc-us-001")
+    expect(page.locator("#display")).to_have_value("component")
+    expect(verdict).to_have_text("Direct cable")
+    expect(route).to_contain_text("Digital AV Out")
+    expect(route).to_contain_text(re.compile("stereo", re.I))
+    page.fill("#search", "DOL-101")
+    model.select_option("gc-us-101")
+    expect(verdict).to_have_text("No direct cable")
+    expect(route).to_contain_text(re.compile("composite", re.I))
+    page.select_option("#display", "composite")
+    expect(verdict).to_have_text("Direct cable")
+    expect(page.locator('#sources a[href*="gcn101_manual_english#page=8"]').first).to_have_attribute(
+        "href", re.compile(r"^https://csassets\.nintendo\.com/"))
+    link = page.locator("#bookmark")
+    settings = parse_qs(urlsplit(link.get_attribute("href")).fragment)
+    assert settings["model"] == ["gc-us-101"] and settings["display"] == ["composite"]
+
+
+def illusionlab(page, expect):
+    """Match the apparent heights, inspect the mug shot and fit the custom shot to the frame."""
+    ratio = page.locator("#ratio")
+    expect(ratio).to_have_text("1×")
+    page.fill("#far", "150")
+    expect(ratio).to_have_text("0.5×")
+    page.click("#match-near")
+    expect(page.locator("#near")).to_have_value("1.5")
+    expect(ratio).to_have_text("1×")
+    page.click("#side")
+    expect(page.locator("#diagram")).to_be_visible()
+    expect(page.locator("#side-near")).to_have_text("1.5 m")
+    expect(page.locator("#side-far")).to_have_text("150 m")
+    expect(page.locator("#steps")).to_contain_text("1.386 m")
+    page.click('[data-preset="mug"]')
+    expect(page.locator("#shot-title")).to_contain_text("Hiker in a mug")
+    expect(ratio).to_have_text("1.5×")
+    # The custom example has room for a 135 mm lens with a 5% margin on each edge.
+    page.click('[data-preset="custom"]')
+    page.click("#fit")
+    expect(page.locator("#zoom")).to_have_value("135")
+
+
+def hauntatlas(page, expect):
+    """Check the Banff Springs bride story against hotel records and compare it with Montmorency Falls."""
+    place = page.locator("#place")
+    legend = page.locator("#legend")
+    source = page.locator("#story-source")
+    record = page.locator("#record-source")
+    expect(place).to_contain_text("Lower Fort Garry")
+    expect(legend).to_contain_text(re.compile("gravel", re.I))
+    expect(source).to_have_attribute("href", re.compile(r"/effrayante-spooky"))
+    expect(record).to_have_attribute("href", re.compile(r"/autoguide-selfguided"))
+    page.fill("#search", "Banff")
+    page.locator("#search").press("Enter")
+    expect(place).to_contain_text("Banff Springs")
+    expect(legend).to_contain_text(re.compile("bride", re.I))
+    expect(page.locator("#record")).to_contain_text("1888")
+    expect(source).to_have_attribute("href", re.compile(r"/ghost-stories"))
+    expect(record).to_have_attribute("href", re.compile(r"/fairmont-banff-springs/story\.html"))
+    expect(page.locator("#answer")).to_be_hidden()
+    page.click("#reveal")
+    expect(page.locator("#answer")).to_be_visible()
+    expect(page.locator("#answer")).to_contain_text("no written confirmation")
+    expect(page.locator("#permalink")).to_have_attribute("href", re.compile(r"#banff$"))
+    expect(page.locator("#second")).to_have_value("montmorency")
+    page.click("#compare")
+    comparison = page.locator("#comparison")
+    expect(comparison).to_be_visible()
+    expect(comparison.locator("strong")).to_have_text(["Banff Springs Hotel · AB", "Montmorency Falls · QC"])
+    expect(comparison).to_contain_text("31 July 1759")
+
+
 def welllayers(page, expect):
     """Check the Alberta 10 km summary, compare two drilling logs at 10 m and reopen them at 5 m."""
     page.click("#ab-tab")
@@ -858,7 +1009,9 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "unexplainedfiles": unexplainedfiles, "circuitbench": circuitbench,
          "midwayatlas": midwayatlas, "puzzlepress": puzzlepress, "cardreceipt": cardreceipt,
          "campcalendar": campcalendar, "auroratrace": auroratrace, "satpasses": satpasses,
-         "welllayers": welllayers}
+         "welllayers": welllayers, "roadplanhistory": roadplanhistory,
+         "repairreceipt": repairreceipt, "consolechronicle": consolechronicle,
+         "illusionlab": illusionlab, "hauntatlas": hauntatlas, "applianceplate": applianceplate}
 
 
 def public_file(route):

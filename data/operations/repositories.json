@@ -1245,6 +1245,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/consolechronicle",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/consultationwatch",
     "branch": "main",
     "workflows": [
@@ -2543,6 +2549,12 @@
     ]
   },
   {
+    "repo": "jsdyer/hauntatlas",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/headerautopsy",
     "branch": "main",
     "workflows": [],
@@ -2722,6 +2734,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/illusionlab",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/importtrail",
@@ -4694,6 +4712,12 @@
     "guarded_paths": []
   },
   {
+    "repo": "jsdyer/repairreceipt",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
+  },
+  {
     "repo": "jsdyer/researchgrants",
     "branch": "main",
     "workflows": [
@@ -4831,6 +4855,12 @@
       ".github/workflows/refresh.yml",
       ".github/workflows/schedule-guard.yml"
     ]
+  },
+  {
+    "repo": "jsdyer/roadplanhistory",
+    "branch": "main",
+    "workflows": [],
+    "guarded_paths": []
   },
   {
     "repo": "jsdyer/roadpulse",
