@@ -147,6 +147,30 @@ def authorizations(status, doc):
     return True
 
 
+def breach_records(status, index):
+    # Check the same file visitors search, including equal-count substitutions.
+    # Never store names or summaries in the hourly monitor.
+    rows = index['records']
+    if not rows or len(unique(r['id'] for r in rows)) != count(status['count']):
+        return False
+    unknown = 0
+    for r in rows:
+        if (r['url'] != 'https://cybersecuritynews.ca/breaches/' + r['id']
+                or date.fromisoformat(r['disclosed']) > date.fromisoformat(r['record_updated'])):
+            return False
+        if r['users_affected'] is None:
+            unknown += 1
+        else:
+            count(r['users_affected'])
+    raw = json.dumps(rows, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
+    return (sha256(raw).hexdigest() == status['recordsSha256'] == index['recordsSha256']
+            and len(rows) == count(index['count'])
+            and unknown == count(status['unknownCount']) == count(index['unknownCount'])
+            and min(r['disclosed'] for r in rows) == status['firstDisclosure']
+            and max(r['disclosed'] for r in rows) == status['lastDisclosure']
+            and max(r['record_updated'] for r in rows) == status['sourceDate'])
+
+
 CHECKS = {
     'licencestreets': ('licence source order, street file IDs, annual counts and total rows', licences),
     'harvestcompare': ('source-specific crop IDs, reporting years, place limits and record totals', harvest),
@@ -170,6 +194,9 @@ def rule(slug, url):
     prefix = 'https://coolcode.ca/'
     if not url.startswith(prefix+slug+'/'):
         return None
+    if url == prefix + 'breachledger/data/status.json':
+        return (prefix + 'breachledger/data/latest.json',
+                'published breach IDs, missing counts and record fingerprint', breach_records)
     if slug == 'spectrum-explorer' and url == prefix + slug + '/data/status.json':
         return (prefix + slug + '/data/authorizations.json',
                 'ISED transmitter counts by band, including AM and FM coverage', authorizations)

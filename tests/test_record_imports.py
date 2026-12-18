@@ -98,6 +98,25 @@ class RecordChecks(unittest.TestCase):
         c['series'][1]['id'],c['series'][2]['id']=c['series'][2]['id'],c['series'][1]['id']
         self.examples('canadaboard/data/snapshot.json',good,a,b,c)
 
+    def test_breach_totals_and_regulator_status(self):
+        now = '2026-12-17T21:00:00Z'
+        earlier = '2026-12-16T21:00:00Z'
+        delta = dict(initial=False, added=1, revised=1, removed=0)
+        doc = dict(count=3, knownCount=2, unknownCount=1, sourceCount=3, sourceUnknownCount=1,
+                   firstDisclosure='2021-01-01', lastDisclosure='2026-10-01', sourceDate='2026-12-16',
+                   csvSha256='a'*64, recordsSha256='b'*64, checkedAt=now, delta=delta,
+                   opcStatus='current', opcCheckedAt=now, opcCount=2)
+        path = 'breachledger/data/status.json'
+        self.examples(path, doc, dict(doc, unknownCount=True), dict(doc, knownCount=3),
+                      dict(doc, knownCount=3, unknownCount=0), dict(doc, sourceCount=2),
+                      dict(doc, sourceDate='2026-09-01'), dict(doc, sourceDate='2026-12-19'),
+                      dict(doc, delta=dict(delta, revised=3)), dict(doc, opcCheckedAt=earlier),
+                      dict(doc, delta=dict(delta, initial=True)), dict(doc, csvSha256=''))
+        for status, timestamp, n in [('retained', earlier, 2), ('unavailable', None, 0)]:
+            warning = dict(doc, opcStatus=status, opcCheckedAt=timestamp, opcCount=n)
+            issues = check_import('breachledger', 'https://coolcode.ca/' + path, warning)
+            self.assertIn('Privacy Commissioner', issues[0])
+
     def test_tribunal_dates_in_eastern_time_and_source_outages(self):
         now='2026-12-14T12:00:00Z'
         notice=dict(case='12',startAt='2026-12-16T04:30:00Z',endAt='2026-12-16T05:00:00Z',

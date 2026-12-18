@@ -25,7 +25,7 @@ from network_imports import CHECKS as NETWORK_CHECKS
 from public_imports import CHECKS as PUBLIC_CHECKS
 from record_imports import CHECKS as RECORD_CHECKS
 from transport_imports import CHECKS as TRANSPORT_CHECKS
-from record_imports import LABOUR, MEMBER_INDEX, labour_issues
+from record_imports import BREACHES, LABOUR, MEMBER_INDEX, labour_issues
 from history_imports import CHECKS as HISTORY_CHECKS
 from large_imports import CHECKS as LARGE_CHECKS
 from edition_imports import CHECKS as EDITION_CHECKS
@@ -616,6 +616,8 @@ def check_import(tool_id, url, document):
                 return review_issues(path, document)
             if path == LABOUR:
                 return labour_issues(document)
+            if path == BREACHES and document['opcStatus'] != 'current':
+                return ['Privacy Commissioner news could not be refreshed. The breach tracker is checked separately.']
             if path == 'atipdecisions/data/current.json' and document['coverage_complete'] is False:
                 n, advertised = len(document['records']), document['source_reported_count']
                 return [f'{n:,} distinct decisions. The source lists {advertised:,}. Check for repeated listings across pages.']

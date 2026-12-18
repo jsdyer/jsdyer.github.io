@@ -159,6 +159,13 @@
     "mailpath",
     "scamtrace"
   ],
+  "Check a breach notice and protect your accounts": [
+    "breachledger",
+    "scamtrace",
+    "pipeda-findings",
+    "pwncheck-kanon",
+    "backupledger"
+  ],
   "Check the status of a reported website": [
     "takedown-watcher",
     "abuse-kit",

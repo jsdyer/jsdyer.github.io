@@ -170,9 +170,34 @@ def canada(d):
     return True
 
 
+BREACHES = 'breachledger/data/status.json'
 LABOUR = 'strikewatch/data/status.json'
 CONTACTS = {'porter': 'Porter pilots', 'westjet': 'WestJet pilots', 'postmasters': 'Postmasters'}
 MEMBER_INDEX = 'recallradar/vehicle-history/data/index.json'
+
+
+def breaches(d):
+    """The publisher's missing counts refer to notices, not affected people."""
+    from import_checks import count, digest, instant
+    total, known, unknown = (count(d[k]) for k in ('count', 'knownCount', 'unknownCount'))
+    if (not total or known + unknown != total or count(d['sourceCount']) != total
+            or count(d['sourceUnknownCount']) != unknown):
+        return False
+    checked = instant(d['checkedAt'])
+    first, last, updated = (date.fromisoformat(d[k]) for k in ('firstDisclosure', 'lastDisclosure', 'sourceDate'))
+    if not (first <= last <= updated <= checked.date() and digest(d['csvSha256']) and digest(d['recordsSha256'])):
+        return False
+    delta = d['delta']
+    added, revised, removed = (count(delta[k]) for k in ('added', 'revised', 'removed'))
+    if (type(delta['initial']) is not bool or added + revised > total
+            or (delta['initial'] and (added or revised or removed))):
+        return False
+    items = count(d['opcCount'])
+    if d['opcStatus'] == 'unavailable':
+        return not items and d['opcCheckedAt'] is None
+    verified = instant(d['opcCheckedAt'])
+    return items > 0 and ((d['opcStatus'] == 'current' and verified == checked)
+                          or (d['opcStatus'] == 'retained' and verified <= checked))
 
 
 def labour(d):
@@ -230,5 +255,6 @@ CHECKS = {
     MEMBER_INDEX: ('vehicle make file identities and campaign associations', vehicles),
     'weatherwindow/data/source-health.json': ('ECCC source names, endpoints and file fingerprints', weather),
     'canadaboard/data/snapshot.json': ('series identifiers, units and calendar-year inflation calculations', canada),
+    BREACHES: ('tracker totals, missing impact counts, disclosure dates, changes and regulator checks', breaches),
     LABOUR: ('direct source verification times, news links and Quebec notice dates', labour),
 }

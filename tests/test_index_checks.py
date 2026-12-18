@@ -1,6 +1,7 @@
 """The new and damaged examples have the same record count."""
 from copy import deepcopy
 from hashlib import sha256
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -8,7 +9,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
-from index_checks import CROPS, PACKAGES, expenses, harvest, licences
+from index_checks import CROPS, PACKAGES, expenses, harvest, licences, rule
 from integrity_monitor import CATALOGUE_URL, run
 
 
@@ -20,6 +21,26 @@ def city():
 
 
 class IndexChecks(unittest.TestCase):
+    def test_breach_search_index_matches_the_publication(self):
+        root = 'https://coolcode.ca/breachledger/data/'
+        href, _, check = rule('breachledger', root+'status.json')
+        self.assertEqual(href, root+'latest.json')
+        rows = [dict(id=k, url='https://cybersecuritynews.ca/breaches/'+k,
+                     disclosed='2026-12-01', record_updated='2026-12-02', users_affected=n)
+                for k, n in [('one', 0), ('two', None)]]
+        def stamp(records):
+            return sha256(json.dumps(records, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        status = dict(count=2, unknownCount=1, firstDisclosure='2026-12-01', lastDisclosure='2026-12-01',
+                      sourceDate='2026-12-02', recordsSha256=stamp(rows))
+        index = dict(status, records=rows)
+        self.assertTrue(check(status, index))
+        swap = [dict(rows[0], users_affected=None), dict(rows[1], users_affected=0)]
+        self.assertFalse(check(status, dict(index, records=swap, recordsSha256=stamp(swap))))
+        wrong_url = [dict(rows[0], url=rows[1]['url']), rows[1]]
+        self.assertFalse(check(dict(status, recordsSha256=stamp(wrong_url)),
+                               dict(index, records=wrong_url, recordsSha256=stamp(wrong_url))))
+        self.assertFalse(check(dict(status, unknownCount=0), index))
+
     def test_swapped_file_groups_and_overlapping_source_order(self):
         d=city()
         status=dict(records=9,streets=2)

@@ -21,6 +21,33 @@ def spectrum(page, expect):
             expect(page.locator("#wavelength")).to_contain_text("499.65 m")
 
 
+def breaches(page, expect):
+    """Find PowerSchool, compare Toronto and Cape Breton, then check the offline backup and payment steps."""
+    page.wait_for_selector("#results .record")
+    page.fill("#search", "PowerSchool")
+    row = page.locator("#results .record").filter(has=page.locator('a[href$="cases/powerschool/"]'))
+    expect(row.locator("summary")).to_contain_text(re.compile("PowerSchool", re.I))
+    row.locator("summary").click()
+    row.locator('a[href$="cases/powerschool/"]').click()
+    page.select_option("#board", "toronto")
+    page.select_option("#role", "recent-student")
+    expect(page.locator("#summary")).to_contain_text(re.compile("health card", re.I))
+    page.select_option("#board", "cape-breton")
+    page.select_option("#role", "staff-before")
+    expect(page.locator("#summary")).to_contain_text("250")
+    expect(page.locator("#schools")).to_have_attribute("href", re.compile(r"/schoolcompass/.*province=NS"))
+    page.locator('[data-tab="protect"]').click()
+    page.wait_for_url("**/breachledger/protect/")
+    expect(page.locator("#backups")).to_contain_text(re.compile("offline backup", re.I))
+    expect(page.locator("#outages")).to_contain_text(re.compile("cash", re.I))
+    expect(page.locator("#remember")).not_to_be_checked()
+    task = page.locator('#step-cash')
+    task.check()
+    expect(page.locator("#outages .counter")).to_contain_text("1 of ")
+    task.uncheck()
+    expect(page.locator("#outages .counter")).to_contain_text("0 of ")
+
+
 def prices(page, expect):
     """Find milk, then compare eggs in ON and BC and keep the basket through Minutes of Work."""
     page.wait_for_selector("#product option", state="attached")
@@ -86,7 +113,7 @@ def recalls(page, expect):
 
 
 def schools(page, expect):
-    """Find dated schools in Iqaluit, Yellowknife and Whitehorse."""
+    """Find dated northern schools and check a board-specific PowerSchool link."""
     page.wait_for_selector("#loading", state="hidden", timeout=60000)
     page.wait_for_selector("#results .record")
     for city, province in [("Iqaluit", "NU"), ("Yellowknife", "NT"), ("Whitehorse", "YT")]:
@@ -94,6 +121,11 @@ def schools(page, expect):
         expect(page.locator("#results[aria-busy=false] .eyebrow").first).to_contain_text(province + " · ")
         expect(page.locator("#results .source-date").first).to_contain_text("202")
         expect(page.locator("#province")).to_have_value("")
+    page.goto("https://coolcode.ca/schoolcompass/?province=ON&board=Toronto+DSB")
+    expect(page.locator("#board")).to_have_value("Toronto DSB", timeout=60000)
+    expect(page.locator("#results[aria-busy=false] .record").first).to_contain_text("Board or operator · Toronto DSB")
+    expect(page.locator("#powerschool-link a")).to_have_attribute(
+        "href", "https://coolcode.ca/breachledger/cases/powerschool/?board=toronto")
 
 
 def homes(page, expect):
@@ -304,7 +336,7 @@ CASES = {"spectrum-explorer": spectrum, "priceatlas": prices, "sameflight": flig
          "recallradar": recalls, "schoolcompass": schools, "carehomeatlas": homes,
          "datadrawer": drawer, "archive-shelf": archive, "aidatlas": regional_aid,
          "clamground": habitat, "channelqueue": channel_guide, "programshelf": program_search,
-         "portwindow": port_coverage,
+         "portwindow": port_coverage, "breachledger": breaches,
          "businessbench": businessbench, "carecompass": carecompass,
          "importtrail": importtrail, "processinghistory": processinghistory}
 

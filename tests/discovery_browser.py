@@ -41,6 +41,10 @@ def check_discovery(browser, base):
                             ("WestJet strike", "westjet"), ("past Canadian strikes", "history")):
             page.locator("#directory-query").fill(query)
             expect(first.locator(f'a[href$="/strikewatch/{path}/"]')).to_be_visible()
+        for query, path in (("PowerSchool breach", "cases/powerschool"), ("Interac data breach", "cases/interac"),
+                            ("Bell breach", "cases/bell"), ("offline backups", "protect")):
+            page.locator("#directory-query").fill(query)
+            expect(first.locator(f'a[href$="/breachledger/{path}/"]')).to_be_visible()
         page.locator("#directory-reset").click()
 
         # A missing index must leave tool results usable and retryable.

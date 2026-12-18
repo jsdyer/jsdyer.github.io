@@ -1423,6 +1423,96 @@
     "project_sitemap": true
   },
   {
+    "id": "breachledger",
+    "title": "Breach Ledger Canada",
+    "description": "Search public breach notices, check who may be affected and make a plan for account theft or a digital outage.",
+    "category": "security",
+    "tags": [
+      "Canadian data breach tracker",
+      "cyber attacks",
+      "privacy",
+      "what to do after a data breach",
+      "digital disruption checklist",
+      "offline backups",
+      "cash",
+      "AI",
+      "Bell Canada",
+      "PowerSchool",
+      "NEXCOL",
+      "Interac",
+      "cybersecurity",
+      "identity theft"
+    ],
+    "icon": "shield-alert",
+    "url": "/breachledger/",
+    "source": "https://github.com/jsdyer/breachledger",
+    "hosting": "project",
+    "access": "browser",
+    "data_info": {
+      "mode": "mixed",
+      "detail": "CybersecurityNews.ca breach tracker records, official notices and Canadian Cyber Centre guidance. Some public reports are still under investigation.",
+      "probes": [
+        {
+          "label": "Tracker checked",
+          "url": "https://coolcode.ca/breachledger/data/status.json",
+          "path": [
+            "checkedAt"
+          ],
+          "precision": "minute",
+          "count_at": {
+            "path": [
+              "count"
+            ],
+            "unit": "public records"
+          },
+          "value": "2026-12-18 00:58 UTC",
+          "count": 456
+        },
+        {
+          "label": "Latest tracker revision",
+          "url": "https://coolcode.ca/breachledger/data/status.json",
+          "path": [
+            "sourceDate"
+          ],
+          "value": "2026-12-16"
+        }
+      ]
+    },
+    "sync_manifest": true,
+    "project_sitemap": true,
+    "readme": {
+      "note": "Search PowerSchool and compare Toronto student records with Cape Breton–Victoria staff records. A public report describes groups and cannot establish personal exposure. The printable checklist covers offline backups, payment outages and what to do after a notice."
+    },
+    "task_label": "Check Canadian Data Breaches and Prepare for Digital Outages",
+    "dataset": {
+      "title": "Public breach notices with Canadian connections",
+      "file": "data/latest.json",
+      "format": "JSON"
+    },
+    "use_cases": [
+      {
+        "path": "protect/",
+        "title": "Digital disruption checklist, offline backups and emergency cash"
+      },
+      {
+        "path": "cases/powerschool/",
+        "title": "PowerSchool by school system"
+      },
+      {
+        "path": "cases/interac/",
+        "title": "Interac data breach"
+      },
+      {
+        "path": "cases/bell/",
+        "title": "Bell Canada data breach"
+      },
+      {
+        "path": "cases/nexcol/",
+        "title": "NEXCOL breach"
+      }
+    ]
+  },
+  {
     "id": "fraudpulse",
     "title": "FraudPulse Canada",
     "description": "Explore Canadian fraud reports, losses, police-reported cybercrime and business cyber security data.",
